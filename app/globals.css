@@ -644,103 +644,128 @@ html[data-theme-switch] *::after {
   --bubble-out-text: #1f1d1a;
   --read-on-out: #1f5fd8;
 }
-/* Soft: a pillow of the colour, pale, its words in a deep shade of the same; a cushion of its own tint under it. */
+/* Each style has a character of its own (the app's are ui/theme/BubbleStyles.kt). All list their shadows in the same order, so one
+   eases into the next.
+   Soft: a cushion, very round, a pastel of the colour, lit from above and shaded under its foot. */
 [data-chat-bubble="soft"] {
-  --bubble-radius: 22px;
-  --bubble-corner: 10px;
-  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 2px 12px rgb(60 56 80 / 0.1);
+  --bubble-radius: 26px;
+  --bubble-corner: 14px;
+  --bubble-in-shadow: inset 0 12px 14px -10px rgb(255 255 255 / 0.9), inset 0 -10px 12px -9px rgb(60 56 80 / 0.16), 0 0 0 0 transparent;
 }
 [data-chat-bubble="soft"] [data-bubble-face][data-mine] {
   background-color: color-mix(in oklab, var(--bubble-out) 32%, #ffffff);
   --bubble-out-text: color-mix(in oklab, var(--bubble-out) 40%, #000000);
   --bubble-out-wash: var(--bubble-out-text);
   --read-on-out: #1f5fd8;
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 14px color-mix(in oklab, var(--bubble-out) 26%, transparent);
+  box-shadow: inset 0 14px 14px -10px rgb(255 255 255 / 0.75), inset 0 -10px 12px -9px color-mix(in oklab, var(--bubble-out) 40%, transparent), 0 0 0 0 transparent;
 }
 .dark [data-chat-bubble="soft"] {
-  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 2px 12px rgb(0 0 0 / 0.32);
+  --bubble-in-shadow: inset 0 12px 14px -10px rgb(255 255 255 / 0.12), inset 0 -10px 12px -9px rgb(0 0 0 / 0.5), 0 0 0 0 transparent;
 }
 .dark [data-chat-bubble="soft"] [data-bubble-face][data-mine] {
   background-color: color-mix(in oklab, var(--bubble-out) 30%, #1c1b19);
   --bubble-out-text: color-mix(in oklab, var(--bubble-out) 40%, #ffffff);
   --bubble-out-wash: var(--bubble-out-text);
   --read-on-out: #8fb9ff;
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 14px color-mix(in oklab, var(--bubble-out) 18%, transparent);
+  box-shadow: inset 0 14px 14px -10px rgb(255 255 255 / 0.16), inset 0 -10px 12px -9px rgb(0 0 0 / 0.45), 0 0 0 0 transparent;
 }
-/* Glass: the colour as tinted glass over the wallpaper, frosted, with a bright hairline round it; received in clear glass. */
+/* Glass: a clear pane, the wallpaper frosted through it, a bright rim and a streak of light across it. */
 [data-chat-bubble="glass"] {
   --bubble-radius: 20px;
   --bubble-corner: 6px;
-  --bubble-in: rgb(255 255 255 / 0.5);
-  --bubble-backdrop: blur(16px) saturate(1.6);
-  --bubble-in-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 6px 18px rgb(31 29 26 / 0.08);
+  --bubble-in: rgb(255 255 255 / 0.42);
+  --bubble-backdrop: blur(9px) saturate(1.7);
+  --bubble-in-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1.2px rgb(255 255 255 / 0.5), 0 0 0 0 transparent;
+}
+[data-chat-bubble="glass"] [data-bubble-face] {
+  background-image: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.26) 43%, rgb(255 255 255 / 0.1) 55%, transparent 56%);
 }
 [data-chat-bubble="glass"] [data-bubble-face][data-mine] {
-  background-color: color-mix(in oklab, var(--bubble-out) 82%, transparent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 6px 18px color-mix(in oklab, var(--bubble-out) 30%, transparent);
+  background-color: color-mix(in oklab, var(--bubble-out) 66%, transparent);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1.2px rgb(255 255 255 / 0.22), 0 0 0 0 transparent;
 }
 .dark [data-chat-bubble="glass"] {
-  --bubble-in: rgb(255 248 235 / 0.09);
-  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.12), 0 6px 18px rgb(0 0 0 / 0.22);
+  --bubble-in: rgb(255 248 235 / 0.1);
+  --bubble-in-shadow: inset 1px 1px 0 rgb(255 248 235 / 0.3), inset 0 0 0 1.2px rgb(255 248 235 / 0.12), 0 0 0 0 transparent;
 }
-.dark [data-chat-bubble="glass"] [data-bubble-face][data-mine] {
-  background-color: color-mix(in oklab, var(--bubble-out) 84%, transparent);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 6px 18px rgb(0 0 0 / 0.28);
+.dark [data-chat-bubble="glass"] [data-bubble-face] {
+  background-image: linear-gradient(115deg, transparent 36%, rgb(255 255 255 / 0.09) 43%, rgb(255 255 255 / 0.04) 55%, transparent 56%);
 }
-/* Pill: round all the way, no corner for a tail, the colour solid with a soft shadow of itself. */
+/* Pill: a balloon, a full capsule with a high gloss, two small ones trailing off to its sender. */
 [data-chat-bubble="pill"] {
-  --bubble-radius: 24px;
-  --bubble-corner: 24px;
-  --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.06), 0 2px 6px rgb(31 29 26 / 0.06);
+  --bubble-radius: 26px;
+  --bubble-corner: 26px;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.06), inset 0 -8px 10px -8px rgb(31 29 26 / 0.1), 0 0 0 0 transparent;
+}
+[data-chat-bubble="pill"] [data-bubble-face] {
+  background-image: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.05));
+  background-size: calc(100% - 22px) min(42%, 15px);
+  background-position: 50% 2px;
+  background-repeat: no-repeat;
 }
 [data-chat-bubble="pill"] [data-bubble-face][data-mine] {
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 4px 12px color-mix(in oklab, var(--bubble-out) 34%, transparent);
+  background-image: radial-gradient(60% 100% at 50% 0, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.02));
+  box-shadow: inset 0 0 0 0 transparent, inset 0 -12px 12px -10px rgb(0 0 0 / 0.3), 0 0 0 0 transparent;
 }
-.dark [data-chat-bubble="pill"] {
-  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.06), 0 2px 8px rgb(0 0 0 / 0.3);
+.dark [data-chat-bubble="pill"] { --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.06), inset 0 -8px 10px -8px rgb(0 0 0 / 0.4), 0 0 0 0 transparent; }
+.dark [data-chat-bubble="pill"] [data-bubble-face]:not([data-mine]) { background-image: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.01)); }
+[data-chat-bubble="pill"] [data-bubble-face]:is(:has(> [data-tail]), .deck-bubble)::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  inset-inline-start: -11px;
+  width: 16px;
+  height: 14px;
+  pointer-events: none;
+  background: radial-gradient(circle at 11px 6px, var(--bubble-in) 3.9px, transparent 4.4px), radial-gradient(circle at 3.5px 11px, var(--bubble-in) 2.1px, transparent 2.6px);
 }
-.dark [data-chat-bubble="pill"] [data-bubble-face][data-mine] {
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 4px 12px rgb(0 0 0 / 0.32);
+[data-chat-bubble="pill"] [data-bubble-face][data-mine]:is(:has(> [data-tail]), .deck-bubble)::after {
+  inset-inline: auto -11px;
+  background: radial-gradient(circle at 5px 6px, var(--bubble-out) 3.9px, transparent 4.4px), radial-gradient(circle at 12.5px 11px, var(--bubble-out) 2.1px, transparent 2.6px);
 }
-/* Sticker: a cut-out sticker, an outline in the page's ink and a hard shadow under it; sent in a light tint of the colour
-   with the words in ink, received in white. */
+/* Sticker: cut out of paper, a thick white edge round the colour, its corner peeling up. */
 [data-chat-bubble="sticker"] {
-  --bubble-radius: 16px;
-  --bubble-corner: 4px;
-  --bubble-in-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
-  --read-on-out: #1f5fd8;
+  --bubble-radius: 17px;
+  --bubble-corner: 14px;
+  --paper: #ffffff;
+  --bubble-in: #f3eee3;
+  --bubble-in-shadow: inset 0 0 0 1.5px var(--paper), 0 0 0 1.5px var(--paper), 0 3px 4px rgb(0 0 0 / 0.28);
 }
 [data-chat-bubble="sticker"] [data-bubble-face][data-mine] {
-  background-color: color-mix(in oklab, var(--bubble-out) 40%, #ffffff);
-  --bubble-out-text: #1f1d1a;
-  --bubble-out-wash: #1f1d1a;
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
+  box-shadow: inset 0 0 0 1.5px var(--paper), 0 0 0 1.5px var(--paper), 0 3px 4px rgb(0 0 0 / 0.28);
 }
-.dark [data-chat-bubble="sticker"] {
-  --bubble-in-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
-  --read-on-out: #8fb9ff;
+.dark [data-chat-bubble="sticker"] { --paper: #f7f2e8; --bubble-in: #3a3630; }
+[data-chat-bubble="sticker"] [data-bubble-face]:is(:has(> [data-tail]), .deck-bubble) { corner-start-start-shape: bevel; }
+[data-chat-bubble="sticker"] [data-bubble-face][data-mine]:is(:has(> [data-tail]), .deck-bubble) { corner-start-start-shape: round; corner-start-end-shape: bevel; }
+[data-chat-bubble="sticker"] [data-bubble-face]:is(:has(> [data-tail]), .deck-bubble)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  border-radius: 0 0 5px 0;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(135deg, #ffffff 45%, #d9d3c6);
+  filter: drop-shadow(1px 1px 1px rgb(0 0 0 / 0.3));
 }
-.dark [data-chat-bubble="sticker"] [data-bubble-face][data-mine] {
-  background-color: color-mix(in oklab, var(--bubble-out) 34%, #22201d);
-  --bubble-out-text: #f2ede3;
-  --bubble-out-wash: #f2ede3;
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
-}
-/* Pop: the colour solid, with a raised lower edge in a deeper shade of it, like a key you can press. */
+[data-chat-bubble="sticker"] [data-bubble-face]:is([data-mine], [dir="rtl"] *):is(:has(> [data-tail]), .deck-bubble)::after { left: auto; right: 0; scale: -1 1; }
+[dir="rtl"] [data-chat-bubble="sticker"] [data-bubble-face][data-mine]::after { left: 0; right: auto; scale: 1; }
+/* Pop: out of a comic, an ink outline, a pointed tail and a hard shadow. */
 [data-chat-bubble="pop"] {
-  --bubble-radius: 22px;
-  --bubble-corner: 6px;
-  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 3px 0 #e2ddd3;
+  --bubble-radius: 13px;
+  --bubble-corner: 0px;
+  --bubble-tail: block;
+  --ink-line: #1f1d1a;
+  --bubble-in-shadow: inset 0 0 0 2px var(--ink-line), inset 0 0 0 0 transparent, 3px 3.5px 0 var(--ink-line);
 }
 [data-chat-bubble="pop"] [data-bubble-face][data-mine] {
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 0 color-mix(in oklab, var(--bubble-out) 62%, #000000);
+  box-shadow: inset 0 0 0 2px var(--ink-line), inset 0 0 0 0 transparent, -3px 3.5px 0 var(--ink-line);
 }
-.dark [data-chat-bubble="pop"] {
-  --bubble-in-shadow: inset 0 0 0 0 transparent, 0 3px 0 #0b0a09;
-}
-.dark [data-chat-bubble="pop"] [data-bubble-face][data-mine] {
-  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 3px 0 color-mix(in oklab, var(--bubble-out) 55%, #000000);
-}
+.dark [data-chat-bubble="pop"] { --ink-line: #f2ede3; }
+/* The tail's outline, all but the side that meets the bubble. */
+[data-chat-bubble="pop"] [data-tail] { overflow: visible; stroke: var(--ink-line); stroke-width: 2px; stroke-linejoin: round; stroke-dasharray: 27.5 100; }
 
 /* The colours of a payment's state, in a sent bubble and in a received one: the light ones on the ink, the deep ones on the
    white, and the other way round at night. */

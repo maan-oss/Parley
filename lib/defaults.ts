@@ -5,7 +5,7 @@ import { readMediaAutoDownload } from "./settings-merge";
 import { DEFAULT_BUBBLE, isBubbleChoice } from "./bubbles";
 import { isPhotoWallpaper } from "./hues";
 import { isThemeMode } from "./theme";
-import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, DEFAULT_CHAT_STYLE, NO_LOOK, isAppIcon, isAppTheme, isChatStyle, isLookChoice } from "./billing-rules";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, DEFAULT_CHAT_STYLE, isAppIcon, isAppTheme, isChatStyle } from "./billing-rules";
 import { DEFAULT_RINGTONE, isRingtoneChoice } from "./ringtones";
 
 const MIN = 60_000;
@@ -21,7 +21,6 @@ export function defaultSettings(): Settings {
     bubbleDefault: DEFAULT_BUBBLE,
     plusTheme: DEFAULT_APP_THEME,
     appIcon: DEFAULT_APP_ICON,
-    plusLook: NO_LOOK,
     chatStyle: DEFAULT_CHAT_STYLE,
     wallpaperPhotos: [],
     lastSeen: "everyone",
@@ -86,7 +85,6 @@ export function normaliseState(s: State): State {
   // Plus's colours and browser icon: an id this build doesn't know (or none) takes the default, so nothing unknown styles the page.
   if (!isAppTheme(settings.plusTheme)) settings.plusTheme = base.plusTheme;
   if (!isAppIcon(settings.appIcon)) settings.appIcon = base.appIcon;
-  if (!isLookChoice(settings.plusLook)) settings.plusLook = base.plusLook;
   if (!isChatStyle(settings.chatStyle)) settings.chatStyle = base.chatStyle;
   if (!isRingtoneChoice(settings.ringtone)) settings.ringtone = base.ringtone;
   settings.wallpaperPhotos = Array.isArray(settings.wallpaperPhotos) ? settings.wallpaperPhotos.filter((id): id is string => isPhotoWallpaper(id)) : base.wallpaperPhotos;

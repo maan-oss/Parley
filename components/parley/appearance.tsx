@@ -3,7 +3,6 @@
 // Appearance's own controls, after Telegram's: the colour themes as small chat pictures side by side, the chat colours as a
 // row of circles, and sliders for the text size and the message corners that move the preview above them as they slide.
 
-import { SlideBubble } from "./slide-preview";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { CheckCheck } from "lucide-react";
@@ -85,7 +84,6 @@ export function StopSlider({
   start,
   end,
   dots = true,
-  preview,
 }: {
   values: number[];
   value: number;
@@ -96,8 +94,6 @@ export function StopSlider({
   start: ReactNode;
   end: ReactNode;
   dots?: boolean;
-  // What the bubble over the knob shows while it is held; left out, the value in words.
-  preview?: (v: number) => ReactNode;
 }) {
   const { dir } = useI18n();
   const track = useRef<HTMLDivElement>(null);
@@ -186,9 +182,6 @@ export function StopSlider({
               style={{ insetInlineStart: `${(i / (values.length - 1)) * 100}%` }}
             />
           ))}
-        <SlideBubble on={live !== null} at={frac}>
-          {preview ? preview(values[at]) : valueText(values[at])}
-        </SlideBubble>
         <span
           aria-hidden
           className="absolute top-1/2 size-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.08),0_3px_8px_rgb(0_0_0/0.22)] transition-[inset-inline-start] duration-150 ease-out rtl:translate-x-1/2"

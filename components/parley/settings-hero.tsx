@@ -13,43 +13,53 @@ import { openAccounts, useOtherAccounts } from "./accounts-store";
 
 // The top of Settings, as Telegram's: you, large and centred (your photo, your name, your number and username), under
 // floating glass keys rather than a bar: your QR code on the start side, Search and ⋯ on the end.
-const HOLE = 9; // the camera's dot, drawn as the photo is pulled into it
 const ramp = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 const smooth = (p: number) => p * p * (3 - 2 * p);
 const mix = (a: number, b: number, p: number) => a + (b - a) * p;
 
-// The neck between two circles (the photo and the camera), as a soft bridge: the shape two drops make as they pull apart.
-// A circle at (x1, y1) of radius r1 and one at (x2, y2) of radius r2; empty once they are too far apart.
-function neck(x1: number, y1: number, r1: number, x2: number, y2: number, r2: number, reach: number): string {
-  const d = Math.hypot(x2 - x1, y2 - y1);
-  if (r1 <= 0.5 || r2 <= 0.5 || d > r1 + r2 + reach || d <= Math.abs(r1 - r2)) return "";
-  const v = 0.5;
-  const handle = 2.4;
-  let u1 = 0;
-  let u2 = 0;
-  if (d < r1 + r2) {
-    u1 = Math.acos(Math.min(1, Math.max(-1, (r1 * r1 + d * d - r2 * r2) / (2 * r1 * d))));
-    u2 = Math.acos(Math.min(1, Math.max(-1, (r2 * r2 + d * d - r1 * r1) / (2 * r2 * d))));
+// The camera the photo is drawn into: a phone's island, notch or hole where the page runs up behind one, else the screen's own
+// top edge, which a drop grows out of. Its middle, and half its width and height.
+type Hole = { x: number; y: number; w: number; h: number; real: boolean };
+function holeFor(width: number, safe: number): Hole {
+  const x = width / 2;
+  if (safe >= 50) return { x, y: safe / 2, w: 62, h: 18, real: true };
+  if (safe >= 42) return { x, y: 0, w: 78, h: 30, real: true };
+  if (safe > 6) return { x, y: safe / 2, w: 7, h: 7, real: true };
+  return { x, y: -3, w: 10, h: 10, real: false };
+}
+
+// The outline of the photo's circle and the camera run together as liquid is: a smooth union of the two, found along rays from
+// the photo's middle, closest together towards the camera. Points relative to (ox, oy).
+function liquid(px: number, py: number, r: number, o: Hole, join: number, ox: number, oy: number): string {
+  const hr = Math.min(o.w, o.h);
+  const dist = (x: number, y: number) => {
+    const a = Math.hypot(x - px, y - py) - r;
+    const qx = Math.abs(x - o.x) - o.w + hr;
+    const qy = Math.abs(y - o.y) - o.h + hr;
+    const b = Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - hr;
+    const h = Math.min(1, Math.max(0, 0.5 + (0.5 * (b - a)) / join));
+    return b + (a - b) * h - join * h * (1 - h);
+  };
+  const far = Math.hypot(o.x - px, o.y - py) + o.w + o.h + 4;
+  const to = Math.atan2(o.y - py, o.x - px);
+  const n = 84;
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const u = (i / n) * 2 - 1;
+    const a = to + Math.PI * Math.sign(u) * Math.pow(Math.abs(u), 1.7);
+    const cx = Math.cos(a);
+    const cy = Math.sin(a);
+    // From outside in, so the camera's own end is taken with it.
+    let t = Math.max(far, r + 1);
+    for (let k = 0; k < 28; k++) {
+      const v = dist(px + cx * t, py + cy * t);
+      if (v < 0.15) break;
+      t -= Math.max(0.3, v * 0.9);
+      if (t <= 0) break;
+    }
+    d += `${i ? "L" : "M"}${(px + cx * Math.max(t, 0) - ox).toFixed(1)} ${(py + cy * Math.max(t, 0) - oy).toFixed(1)}`;
   }
-  const between = Math.atan2(y2 - y1, x2 - x1);
-  const spread = Math.acos(Math.min(1, Math.max(-1, (r1 - r2) / d)));
-  const a1 = between + u1 + (spread - u1) * v;
-  const a2 = between - u1 - (spread - u1) * v;
-  const a3 = between + Math.PI - u2 - (Math.PI - u2 - spread) * v;
-  const a4 = between - Math.PI + u2 + (Math.PI - u2 - spread) * v;
-  const at = (x: number, y: number, a: number, r: number): [number, number] => [x + r * Math.cos(a), y + r * Math.sin(a)];
-  const p1 = at(x1, y1, a1, r1);
-  const p2 = at(x1, y1, a2, r1);
-  const p3 = at(x2, y2, a3, r2);
-  const p4 = at(x2, y2, a4, r2);
-  const total = r1 + r2;
-  const pull = Math.min(v * handle, Math.hypot(p1[0] - p3[0], p1[1] - p3[1]) / total) * Math.min(1, (d * 2) / total);
-  const h1 = at(p1[0], p1[1], a1 - Math.PI / 2, r1 * pull);
-  const h2 = at(p2[0], p2[1], a2 + Math.PI / 2, r1 * pull);
-  const h3 = at(p3[0], p3[1], a3 + Math.PI / 2, r2 * pull);
-  const h4 = at(p4[0], p4[1], a4 - Math.PI / 2, r2 * pull);
-  const f = (p: [number, number]) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-  return `M${f(p1)}C${f(h1)} ${f(h3)} ${f(p3)}A${r2.toFixed(1)} ${r2.toFixed(1)} 0 ${d > r1 ? 1 : 0} 0 ${f(p4)}C${f(h4)} ${f(h2)} ${f(p2)}Z`;
+  return `path("${d}Z")`;
 }
 
 export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () => void; qrRef: RefObject<HTMLButtonElement | null>; onSearch: (from: DOMRect) => void; onSignOut: () => void }) {
@@ -76,13 +86,8 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
         name={me.name}
         line={<bdi dir="auto">{[me.phone, `@${me.handle}`].filter(Boolean).join("  \u2022  ")}</bdi>}
         cover={me.photo || undefined}
-        backdrop={me.banner ? <HeroBanner src={me.banner} /> : undefined}
-        avatar={(size) => (
-          <>
-            <Avatar name={me.name} hue={me.hue} photo={me.photo} size={size} />
-            {!me.guest && <ModePicker size={size} />}
-          </>
-        )}
+        avatar={(size) => <Avatar name={me.name} hue={me.hue} photo={me.photo} size={size} />}
+        badge={(size, swell) => (me.guest ? null : <ModePicker size={size} onOpen={swell} />)}
         start={
           <button ref={qrRef} data-morph-key type="button" aria-label={t("settings.qr.open")} onClick={onQr} className={HERO_KEY}>
             <QrCode size={20} strokeWidth={1.8} />
@@ -123,24 +128,20 @@ export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () =>
 export const HERO_KEY = "crisp-face pointer-events-auto relative grid size-11 place-items-center rounded-full text-foreground transition-transform duration-base active:scale-[0.92]";
 export const HERO_FADE = "[mask-image:linear-gradient(to_bottom,#000_40%,transparent)]";
 
-// A banner as a profile's backdrop.
-export function HeroBanner({ src }: { src: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" draggable={false} className={cn("size-full object-cover", HERO_FADE)} />;
-}
-
 // The top of a profile page (Settings, a contact, a group, a channel): the photo, name and a line under it, large and centred
 // under floating glass keys (`start` and `end`).
 //
-// Scrolled up, the photo goes up with the page and shrinks into the camera, and the name fades out as a small one, on its own
-// with nothing behind it, comes up between the keys. The big name and the photo only ever move as the page moves them, so
-// nothing trembles against the finger. Pulled down, a real photo (`cover`) opens: the circle grows into a picture as wide as
+// Scrolled up, the photo is drawn into the camera as a drop is: it blurs, darkens from the camera's side, a neck of ink joins the
+// two, and it is gone. The name goes up with the page, grows small as it nears the keys and stays between them in a small glass
+// pill: one piece of text all the way. Pulled down, a real photo (`cover`) opens: the circle grows into a picture as wide as
 // the screen, running up behind the keys and melting into the page at its foot, and stays open until the page is scrolled.
 // `backdrop`: a banner, behind the keys and the photo's top half, fading into the page.
 type HeroProps = {
   name: string;
   line: ReactNode;
   avatar: (size: number) => ReactNode;
+  // What sits on the photo's edge and isn't part of the picture (the status dot); it hears how to swell the photo a little.
+  badge?: (size: number, swell: (open: boolean) => void) => ReactNode;
   cover?: string;
   backdrop?: ReactNode;
   start: ReactNode;
@@ -151,16 +152,17 @@ type HeroProps = {
   photoMark?: string;
   after?: ReactNode;
 };
-export function ProfileHero({ name: who, line: lineText, avatar, cover, backdrop, start, end, settings = false, children, nameMark, photoMark, after }: HeroProps) {
+export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, backdrop, start, end, settings = false, children, nameMark, photoMark, after }: HeroProps) {
   const desktop = useIsDesktop();
   const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const pocket = useRef<HTMLDivElement>(null);
-  const draw = useRef<SVGSVGElement>(null);
-  const bridge = useRef<SVGPathElement>(null);
-  const hole = useRef<SVGCircleElement>(null);
+  const pill = useRef<HTMLSpanElement>(null);
   const photo = useRef<HTMLDivElement>(null);
+  const drop = useRef<HTMLDivElement>(null);
+  const face = useRef<HTMLDivElement>(null);
+  const mark = useRef<HTMLDivElement>(null);
+  const [swollen, setSwollen] = useState(false);
   const shade = useRef<HTMLDivElement>(null);
   const picture = useRef<HTMLDivElement>(null);
   const banner = useRef<HTMLDivElement>(null);
@@ -188,56 +190,81 @@ export function ProfileHero({ name: who, line: lineText, avatar, cover, backdrop
     let speed = 0;
     let running = 0;
     let last = 0;
-    let rest = { barH: 0, safe: 0, w: 0, avatarY: 0, nameY: 0, room: 0 };
+    let rest = { barH: 0, safe: 0, w: 0, avatarY: 0, nameY: 0, room: 0, nameH: 0, nameW: 0 };
     const measure = () => {
       const pad = rest.room * open;
       const w = page.clientWidth;
       const avatarY = topIn(av) + av.offsetHeight / 2;
       const nameY = topIn(nm) - pad;
-      rest = { barH: b.offsetHeight, safe: Math.max(0, b.offsetHeight - 52), w, avatarY, nameY, room: Math.max(0, Math.min(w, 520) - 18 - nameY) };
+      rest = { barH: b.offsetHeight, safe: Math.max(0, b.offsetHeight - 52), w, avatarY, nameY, room: Math.max(0, Math.min(w, 520) - 18 - nameY), nameH: nm.offsetHeight, nameW: small.current?.offsetWidth ?? 0 };
     };
     let raf = 0;
     const apply = () => {
       raf = 0;
       const s = page.scrollTop;
-      const { barH, safe, w, avatarY, nameY, room } = rest;
+      const { barH, safe, w, avatarY, nameY, room, nameH, nameW } = rest;
       const restR = size / 2;
-      // The camera: in the safe area where there is one (the app edge to edge on a phone with a cutout). With none there is no
-      // dark hole to draw into: the photo shrinks, blurs and fades up into the top edge instead.
-      const hx = w / 2;
-      const camera = safe > 6;
-      const hy = camera ? safe / 2 : 2;
-      const far = Math.max(60, avatarY - hy);
+      const hole = holeFor(w, safe);
+      // It follows the page until the camera has hold of it, then is taken in a little quicker than the page moves.
+      const far = Math.max(60, (avatarY - hole.y) * 0.94);
       const p = reduce || s <= 0 ? 0 : ramp(s, 0, far);
-      const r = restR * Math.pow(1 - p, 0.8);
-      av.style.transform = p ? `scale(${(r / restR).toFixed(4)})` : "";
-      av.style.opacity = open > 0.004 ? "0" : reduce ? String(1 - ramp(s, 20, 110)) : String(1 - smooth(ramp(p, 0.9, 1)));
-      av.style.filter = p > 0.3 ? `blur(${(smooth(ramp(p, 0.3, 0.85)) * 3).toFixed(2)}px)` : "";
+      const took = smooth(ramp(p, 0.55, 1));
+      const y = mix(avatarY - s, hole.y, took);
+      const r = mix(restR, Math.min(hole.w, hole.h) * 0.5, Math.pow(ramp(p, 0.12, 1), 1.35));
+      const d = drop.current;
+      const f = face.current;
+      if (d && f) {
+        // The drop's own box stays where the page has it: everything in it is placed from that box's corner.
+        const cx = restR;
+        const cy = restR + y - (avatarY - s);
+        const held = smooth(ramp(p, 0.25, 0.7));
+        const swell = hole.real ? 1 + 0.12 * smooth(ramp(p, 0.45, 0.8)) * (1 - smooth(ramp(p, 0.86, 1))) : 0.01 + smooth(ramp(p, 0.2, 0.6)) * (1 - smooth(ramp(p, 0.88, 1)));
+        const ink = ramp(p, 0.3, 0.94);
+        d.style.opacity = open > 0.004 || p >= 1 ? "0" : reduce ? String(1 - ramp(s, 20, 110)) : "1";
+        d.style.clipPath = p > 0 ? liquid(w / 2, y, r, { ...hole, w: hole.w * swell, h: hole.h * swell }, Math.max(1, held * 34 * (1 - 0.75 * smooth(ramp(p, 0.82, 1)))), w / 2 - restR, avatarY - s - restR) : "";
+        d.style.setProperty("--ink", p > 0 ? "1" : "0");
+        const soft = smooth(ramp(p, 0.28, 0.8)) * 9;
+        // A little bigger as it blurs, so its softened rim lies outside the drop's edge.
+        f.style.transform = p > 0 ? `translate3d(0, ${(cy - restR).toFixed(1)}px, 0) scale(${((r / restR) * (1 + soft * 0.014)).toFixed(4)})` : "";
+        f.style.filter = soft > 0.2 ? `blur(${soft.toFixed(1)}px)` : "";
+        if (shade.current) {
+          const top = hole.y + hole.h * swell - (avatarY - s - restR) + restR * 3;
+          const near = Math.min(1, ink * 2.2);
+          const all = smooth(ramp(ink, 0.45, 0.95));
+          shade.current.style.background = p > 0 ? `radial-gradient(ellipse ${hole.w + 74}px 62px at ${(cx + restR * 3).toFixed(1)}px ${top.toFixed(1)}px, rgb(0 0 0 / ${near.toFixed(3)}) 25%, rgb(0 0 0 / ${all.toFixed(3)}) 100%)` : "none";
+        }
+      }
+      if (mark.current) {
+        const on = open > 0.004 ? 0 : 1 - ramp(s, 0, 24);
+        mark.current.style.opacity = on.toFixed(3);
+        mark.current.style.visibility = on < 0.05 ? "hidden" : "";
+      }
       av.style.pointerEvents = p > 0.4 ? "none" : "";
-      if (shade.current) shade.current.style.opacity = camera ? smooth(ramp(p, 0.35, 0.95)).toFixed(3) : "0";
-      const seen = reduce || !camera ? 0 : smooth(ramp(s, 0.5, 8)) * (1 - smooth(ramp(p, 0.96, 1)));
-      if (draw.current) draw.current.style.opacity = seen.toFixed(3);
-      if (hole.current) {
-        hole.current.setAttribute("cx", hx.toFixed(1));
-        hole.current.setAttribute("cy", hy.toFixed(1));
-        hole.current.setAttribute("r", (HOLE * smooth(ramp(p, 0, 0.3))).toFixed(2));
-      }
-      if (bridge.current) bridge.current.setAttribute("d", p > 0 ? neck(hx, avatarY - s, r, hx, hy, HOLE, 70) : "");
-      // The two names trade places as the big one goes under the keys.
-      const gone = nameY + room * open - (barH - 34);
-      const trade = smooth(ramp(s, gone - 22, gone + 4));
-      nm.style.opacity = (1 - trade).toFixed(3);
-      if (under.current) under.current.style.opacity = (1 - ramp(s, gone - 16, gone + 18)).toFixed(3);
+      // The name: where the page has it until it reaches its place between the keys, growing small over the last of the way.
+      const dock = barH - 28;
+      const mid = nameY + room * open + nameH / 2 - s;
+      const at = Math.max(mid, dock);
+      const near = smooth(1 - ramp(at - dock, 0, 64));
+      const least = Math.min(17 / 28, (w - 216 - 32) / Math.max(1, nameW));
+      const moving = s > 0.5 && !reduce;
+      const docked = ramp(dock - mid, -8, 12);
+      nm.style.opacity = moving ? "0" : reduce ? (1 - docked).toFixed(3) : "1";
       if (small.current) {
-        small.current.style.opacity = smooth(ramp(trade, 0.4, 1)).toFixed(3);
-        small.current.style.transform = `translate3d(0, ${((1 - trade) * 7).toFixed(1)}px, 0)`;
+        const k = mix(1, least, reduce ? 1 : near);
+        small.current.style.opacity = moving ? "1" : reduce ? docked.toFixed(3) : "0";
+        small.current.style.transform = `translate3d(-50%, ${((reduce ? dock : at) - barH / 2).toFixed(1)}px, 0) translateY(-50%) scale(${k.toFixed(4)})`;
       }
-      if (pocket.current) pocket.current.style.opacity = ramp(s, gone - 40, gone).toFixed(3);
+      if (pill.current) {
+        pill.current.style.width = `${(nameW * least + 36).toFixed(1)}px`;
+        pill.current.style.opacity = docked.toFixed(3);
+        pill.current.style.transform = `translate3d(-50%, 0, 0) scale(${mix(0.86, 1, docked).toFixed(3)})`;
+      }
+      if (under.current) under.current.style.opacity = (1 - ramp(dock + 34 - mid, 0, 34)).toFixed(3);
       if (banner.current) {
         banner.current.style.opacity = (1 - ramp(s, 40, 170)).toFixed(3);
         banner.current.style.transform = s < 0 ? `scale(${(1 - s / 300).toFixed(4)})` : "";
       }
-      head.toggleAttribute("data-docked", trade >= 1);
+      head.toggleAttribute("data-docked", docked >= 1);
       // The photo opened out.
       const pic = picture.current;
       if (pic) {
@@ -358,19 +385,10 @@ export function ProfileHero({ name: who, line: lineText, avatar, cover, backdrop
       {/* The keys: floating glass, sticky at the top of the page (a sibling of the rest, so they stay for the whole list). The
           page softens under them once the name has gone up, and the small name stands between them. */}
       <div ref={bar} className="pointer-events-none sticky top-0 z-40 -mb-px flex h-[calc(env(safe-area-inset-top)+58px)] w-full shrink-0 items-end justify-between px-4 pb-1.5 md:px-4">
-        <div
-          ref={pocket}
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-[calc(100%+22px)] opacity-0 backdrop-blur-md [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
-          style={{ background: "linear-gradient(to bottom, var(--background) 30%, color-mix(in oklab, var(--background) 55%, transparent) 70%, transparent)" }}
-        />
-        <svg ref={draw} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[260px] w-full overflow-visible opacity-0">
-          <path ref={bridge} fill="#000" />
-          <circle ref={hole} fill="#000" r="0" />
-        </svg>
         {start}
-        <span ref={small} aria-hidden dir="auto" className="absolute inset-x-[112px] bottom-1.5 flex h-11 items-center justify-center text-[17px] font-semibold tracking-[-0.012em] opacity-0">
-          <bdi className="truncate">{who}</bdi>
+        <span ref={pill} aria-hidden data-hero-pill className="crisp-face absolute bottom-1.5 left-1/2 h-11 rounded-full opacity-0" />
+        <span ref={small} aria-hidden dir="auto" className="absolute top-1/2 left-1/2 max-w-[88%] truncate px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] whitespace-nowrap opacity-0 will-change-transform">
+          <bdi>{who}</bdi>
         </span>
         {end}
       </div>
@@ -381,9 +399,14 @@ export function ProfileHero({ name: who, line: lineText, avatar, cover, backdrop
           </div>
         )}
         {cover && <div ref={picture} aria-hidden data-hero-picture className="pointer-events-none invisible absolute z-10 bg-cover bg-center" style={{ backgroundImage: `url("${cover}")` }} />}
-        <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-1 rounded-full will-change-transform", banded && "mt-5 ring-4 ring-background")} style={{ width: size, height: size }}>
-          {avatar(size)}
-          <div ref={shade} aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-black opacity-0" />
+        <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-[18px] rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]", banded && "ring-4 ring-background")} style={{ width: size, height: size, scale: swollen ? "1.07" : undefined }}>
+          {/* The drop: the photo over ink, cut to the liquid's outline; the shade falls from the camera's side. */}
+          <div ref={drop} className="absolute inset-0 will-change-[clip-path]">
+            <div aria-hidden className="absolute inset-[-150%] bg-black" style={{ opacity: "var(--ink, 0)" }} />
+            <div ref={face} className="absolute inset-0 will-change-transform">{avatar(size)}</div>
+            <div ref={shade} aria-hidden className="pointer-events-none absolute" style={{ inset: -size * 1.5 }} />
+          </div>
+          <div ref={mark} className="absolute inset-0 z-10 pointer-events-none [&>*]:pointer-events-auto">{badge?.(size, setSwollen)}</div>
         </div>
         <h1 ref={name} data-info-name={nameMark} className="relative z-30 mt-3.5 flex max-w-[88%] min-w-0 items-center justify-center gap-1.5 px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em]" dir="auto">
           {/* A spacer as wide as the edit key keeps the name in the middle. */}

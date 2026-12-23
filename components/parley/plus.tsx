@@ -14,6 +14,7 @@ import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, stickerSrc, type PlusSetId } from "@/lib/stickers";
 import { bubbleName } from "./theme-bubbles";
+import { Tail } from "./bubble-tail";
 import { AUTO_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape } from "@/lib/bubbles";
 import { cn } from "@/lib/cn";
 import { inPhoneApp } from "@/lib/native/plugin";
@@ -27,7 +28,6 @@ import { spring } from "./motion";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
 import { BubbleChat, DECK, PlusDeck } from "./plus-deck";
-import { PlusLooks } from "./plus-looks";
 import { stickerName } from "./sticker-art";
 import { PlusStickerArt } from "./plus-sticker-art";
 import { PlusWelcome } from "./plus-welcome";
@@ -467,7 +467,6 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <PlusColourSheet open={open === "colours"} onClose={closeOpen} />
           <RingtoneSheet open={open === "ringtones"} onClose={closeOpen} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
           <FoldersSheet open={open === "lists"} onClose={closeOpen} />
-          <LooksSheet open={open === "looks"} onClose={closeOpen} />
           <WallpaperSheet open={open === "wallpapers"} onClose={closeOpen} current={state.settings.wallpaperDefault} onPick={(id) => act({ type: "settings", patch: { wallpaperDefault: id } })} />
           <BubbleSheet open={open === "bubbles"} onClose={closeOpen} choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
           <HeaderSheet open={open === "portrait"} onClose={closeOpen} style={state.settings.chatStyle} />
@@ -580,18 +579,6 @@ function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }
   );
 }
 
-// A member's looks: the row of whole looks (plus-looks.tsx), in its drawer.
-function LooksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const t = useT();
-  return (
-    <Sheet open={open} onClose={onClose} title={t("settings.plus.row.looks")}>
-      <div className="px-4 pb-6 md:px-5" data-plus-sheet="looks">
-        <PlusLooks premium />
-      </div>
-    </Sheet>
-  );
-}
-
 // A pick shows at once, however fast one follows another: the page takes its colours there and then (applyPlusLook puts them on
 // the root), the ring moves to it, and the app's own state, with the save to the account, follows at a lower priority. Before,
 // each pick was a cross-fade of the whole page (a view transition) that waited for the whole app to be drawn again first, and
@@ -629,7 +616,7 @@ function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolea
         </div>
         {/* Each style as a small swatch of itself (a received bubble and a sent one, in that style), its name under it; the
             chosen one ringed, the ring gliding to the next. */}
-        <div role="radiogroup" aria-label={t("thread.wallpaper.bubbleGroup")} className="grid grid-cols-3 gap-2">
+        <div role="radiogroup" aria-label={t("thread.wallpaper.bubbleGroup")} className="grid grid-cols-2 gap-2">
           {PLUS_BUBBLES.map((id) => {
             const on = shape === id;
             return (
@@ -650,11 +637,11 @@ function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolea
                 <span
                   aria-hidden
                   data-chat-bubble={id}
-                  className="relative flex h-[60px] flex-col justify-center gap-[5px] overflow-hidden rounded-[14px] px-1.5"
+                  className="relative flex h-[96px] flex-col justify-center gap-2.5 overflow-hidden rounded-[15px] px-4"
                   style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}
                 >
-                  <span data-bubble-face className="max-w-full self-start truncate rounded-[calc(var(--bubble-radius)*0.55)] rounded-es-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-in) px-[6px] py-[2px] text-[9px] leading-[1.3] text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]">{t("settings.plus.previewIn")}</span>
-                  <span data-bubble-face data-mine className="max-w-full self-end truncate rounded-[calc(var(--bubble-radius)*0.55)] rounded-ee-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-out) px-[6px] py-[2px] text-[9px] leading-[1.3] text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]">{t("settings.plus.previewOut")}</span>
+                  <span data-bubble-face className="deck-bubble relative self-start rounded-(--bubble-radius) rounded-ss-(--bubble-corner) bg-(--bubble-in) px-3 py-[5px] text-[12px] leading-[1.3] whitespace-nowrap text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]"><Tail mine={false} />{t("settings.plus.previewIn")}</span>
+                  <span data-bubble-face data-mine className="deck-bubble relative self-end rounded-(--bubble-radius) rounded-se-(--bubble-corner) bg-(--bubble-out) px-3 py-[5px] text-[12px] leading-[1.3] whitespace-nowrap text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]"><Tail mine />{t("settings.plus.previewOut")}</span>
                 </span>
                 <span className={cn("relative text-center text-[13.5px] transition-colors duration-200", on ? "font-semibold text-foreground" : "font-medium text-foreground/70")}>{bubbleName(id, t)}</span>
               </button>

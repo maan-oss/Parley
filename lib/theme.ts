@@ -75,25 +75,31 @@ export function setPageTheme(mode?: ThemeMode, extra?: { black?: boolean; hours?
   const key = `${mode ?? ""}|${extra?.black ? 1 : 0}`;
   const before = lastApplied;
   lastApplied = key;
-  if (before !== null && before !== key && mode && !looksTheSame(mode, !!extra?.black, extra?.hours)) {
+  if (before !== null && before !== key && mode) {
     // Chosen with a tap (Appearance's Light, Dark, Automatic): the new theme opens out in a circle from it.
     const at = lastPress && performance.now() - lastPress.t < 1200 ? lastPress : null;
     const inward = nextInward;
     nextInward = false;
-    import("./theme-reveal").then((m) => m.circleReveal(at, apply, inward), apply);
+    const want = lookFor(mode, !!extra?.black, extra?.hours);
+    import("./theme-reveal").then((m) => {
+      if (m.steerReveal(want, apply)) return;
+      const on = document.documentElement.classList;
+      const from = !on.contains("dark") ? "light" : on.contains("black") ? "black" : "dark";
+      // A choice that leaves the page in the colours it has (Light to Automatic by day) has nothing to open out.
+      if (from === want) apply();
+      else m.circleReveal(at, apply, inward, { from, to: want });
+    }, apply);
     return;
   }
   apply();
 }
-// Whether a choice leaves the page in the colours it already has (Automatic to Dark at night): then nothing opens out, since
-// a circle of the same colours over themselves only shows as a flicker.
-function looksTheSame(mode: ThemeMode, black: boolean, hours?: { from: number; to: number }): boolean {
+// The colours a choice comes out as now: light, dark or black.
+function lookFor(mode: ThemeMode, black: boolean, hours?: { from: number; to: number }): string {
   const now = new Date();
   const at = now.getHours() * 60 + now.getMinutes();
   const h = hours && darkHoursOk(hours) ? hours : DEFAULT_DARK_HOURS;
   const dark = mode === "dark" || (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches) || (mode === "schedule" && (h.from < h.to ? at >= h.from && at < h.to : at >= h.from || at < h.to));
-  const on = document.documentElement.classList;
-  return on.contains("dark") === dark && on.contains("black") === (dark && black);
+  return !dark ? "light" : black ? "black" : "dark";
 }
 let lastApplied: string | null = null;
 // The next change closes the old colours back into the tap rather than opening the new out of it (Appearance's day key).

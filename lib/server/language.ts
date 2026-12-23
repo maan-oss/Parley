@@ -6,11 +6,11 @@ import { cookieSecure, currentUserId } from "./accounts";
 import { DEFAULT_LANG, LANG_COOKIE, LANG_COOKIE_MAX_AGE, isLang, parseLang, type Lang } from "../i18n/languages";
 import { THEME_COOKIE, isThemeMode, parseTheme } from "../theme";
 import type { ThemeMode } from "../types";
-import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, isAppIcon, isAppTheme, isCustomAppTheme, isPlusLook } from "../billing-rules";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, isAppIcon, isAppTheme, isCustomAppTheme } from "../billing-rules";
 
 // The account's Plus look for the first paint: its complete look, its colours (one of its own is put on by the page) and its icon.
-export type RequestPlus = { look: string; theme: string; icon: string };
-const NO_PLUS: RequestPlus = { look: "", theme: DEFAULT_APP_THEME, icon: DEFAULT_APP_ICON };
+export type RequestPlus = { theme: string; icon: string };
+const NO_PLUS: RequestPlus = { theme: DEFAULT_APP_THEME, icon: DEFAULT_APP_ICON };
 
 // The language an account has chosen. Accounts saved before languages existed read as English,
 // as they do in the browser (normaliseState in lib/defaults.ts).
@@ -34,10 +34,9 @@ const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; text
   const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
   if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme, textScale: 1, userId, plus: NO_PLUS };
   const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
-  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown; messageSize?: unknown; plusLook?: unknown; plusTheme?: unknown; appIcon?: unknown } | null }).settings : undefined;
+  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown; messageSize?: unknown; plusTheme?: unknown; appIcon?: unknown } | null }).settings : undefined;
   const textScale = isTextScale(settings?.textScale) ? (settings?.textScale as number) : 1;
   const plus: RequestPlus = {
-    look: isPlusLook(settings?.plusLook) ? settings.plusLook : "",
     theme: isAppTheme(settings?.plusTheme) && !isCustomAppTheme(settings?.plusTheme) ? settings.plusTheme : DEFAULT_APP_THEME,
     icon: isAppIcon(settings?.appIcon) ? settings.appIcon : DEFAULT_APP_ICON,
   };

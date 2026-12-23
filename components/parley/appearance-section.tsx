@@ -8,7 +8,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { CheckCheck, ChevronLeft, Contrast, Ellipsis, Gem, LayoutGrid, MoonStar, Palette, RotateCcw, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
+import { CheckCheck, ChevronLeft, Clock3, Contrast, Ellipsis, Gem, LayoutGrid, MoonStar, Palette, RotateCcw, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
 import { ACCENTS, CornerGlyph, MessageStyleCards, NightKey, QuoteFace, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
 import type { MessageStyle } from "@/lib/message-style";
@@ -25,7 +25,7 @@ import { useI18n, useT } from "./i18n";
 import { usePhotoAccent } from "./photo-accent";
 import { WallpaperSheet, wallpaperName } from "./pickers";
 import { LanguageSetting } from "./language-picker";
-import { ActionMenu, Choices, Group, Row, Sheet, Switch, useLayer, useMounted, useReduceMotion, type MenuItem } from "./ui";
+import { ActionMenu, Group, Row, SectionLabel, Segmented, Switch, Unfold, useLayer, useMounted, useReduceMotion, type MenuItem } from "./ui";
 import { Pad, TimeRow, useSettings } from "./settings";
 
 const SIZES = Array.from({ length: MESSAGE_SIZE_MAX - MESSAGE_SIZE_MIN + 1 }, (_, i) => MESSAGE_SIZE_MIN + i);
@@ -82,7 +82,6 @@ export function AppearanceSection() {
   const t = useT();
   const { format } = useI18n();
   const [wall, setWall] = useState(false);
-  const [nightSheet, setNightSheet] = useState(false);
   const hours = s.darkHours ?? DEFAULT_DARK_HOURS;
   // A time of day as this device writes it (9:00 pm, 21:00).
   const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
@@ -107,11 +106,45 @@ export function AppearanceSection() {
   const size = s.messageSize ?? MESSAGE_SIZE;
   const corners = s.bubbleCorners ?? BUBBLE_CORNERS_DEFAULT;
   const number = "min-w-[2ch] text-end text-[16px] font-semibold tabular-nums";
-  const nightMode = s.theme === "schedule" ? t("settings.appearance.nightScheduled") : s.theme === "auto" ? t("settings.appearance.themeAuto") : s.theme === "dark" ? t("settings.appearance.nightOn") : t("settings.appearance.nightOff");
   // Taken on at once: the page itself opens out into the theme from the swatch tapped.
   const wear = (p: ThemePreset) => set(themePatch(p, p.accent, s.bubbleDefault));
   return (
     <Pad>
+      {/* Light, dark or with the phone (or on hours of its own), first, as in the app. */}
+      <section className="mb-6">
+        <SectionLabel>{t("settings.appearance.theme")}</SectionLabel>
+        <div className="mb-3">
+          <Segmented
+            id="theme-choice"
+            label={t("settings.appearance.theme")}
+            value={s.theme === "schedule" ? "auto" : s.theme}
+            onChange={(v) => set({ theme: v })}
+            options={[
+              { value: "light", label: t("settings.appearance.themeLight") },
+              { value: "dark", label: t("settings.appearance.themeDark") },
+              { value: "auto", label: t("settings.appearance.themeAuto") },
+            ]}
+          />
+        </div>
+        <AnimatePresence initial={false}>
+          {s.theme !== "light" && (
+            <Unfold key="night" className="glass-tile overflow-hidden rounded-[22px]">
+              <Row icon={MoonStar} title={t("settings.appearance.black")} chevron={false} trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />} />
+              {s.theme !== "dark" && (
+                <Row
+                  icon={Clock3}
+                  title={t("settings.appearance.schedule")}
+                  subtitle={s.theme === "schedule" ? t("settings.appearance.scheduleSub", { from: clockOf(hours.from), to: clockOf(hours.to) }) : t("settings.appearance.scheduleOff")}
+                  chevron={false}
+                  trailing={<Switch checked={s.theme === "schedule"} onChange={(v) => set(v ? { theme: "schedule", darkHours: hours } : { theme: "auto" })} label={t("settings.appearance.schedule")} />}
+                />
+              )}
+              {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
+              {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
+            </Unfold>
+          )}
+        </AnimatePresence>
+      </section>
       {/* Message text size, the chat it changes, and what else that chat is made of: one card. */}
       <Group title={t("settings.appearance.messageSize")}>
         <div ref={card}>
@@ -121,7 +154,6 @@ export function AppearanceSection() {
               values={SIZES}
               dots={false}
               value={size}
-              preview={(v) => <span className="font-semibold" style={{ fontSize: v }}>Aa</span>}
               valueText={(v) => format.number(v)}
               onSlide={(v) => {
                 setLiveSize(v);
@@ -138,7 +170,7 @@ export function AppearanceSection() {
           </div>
           <AppearancePreview words={words} />
         </div>
-        <Row icon={Wallpaper} title={t("settings.appearance.wallpaper")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
+        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
         <Row
           icon={Palette}
           title={t("settings.appearance.chatColour")}
@@ -177,7 +209,6 @@ export function AppearanceSection() {
             values={CORNERS}
             value={corners}
             dots={false}
-            preview={(v) => <span className="block h-[22px] w-[34px] border-2 border-current" style={{ borderRadius: v / 2, borderEndEndRadius: 3 }} />}
             valueText={(v) => format.number(v)}
             onSlide={(v) => {
               setLiveCorners(v);
@@ -192,39 +223,8 @@ export function AppearanceSection() {
           />
         </div>
       </Group>
-      <Group>
-        <Row icon={MoonStar} title={t("settings.appearance.nightMode")} subtitle={nightMode} onClick={() => setNightSheet(true)} />
-      </Group>
       <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
-      <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} startTab="chat" />
-      {/* Night mode: off, on, with the phone, or on a schedule of its own, with pure black for any of the night. */}
-      <Sheet open={nightSheet} onClose={() => setNightSheet(false)} title={t("settings.appearance.nightMode")}>
-        <div className="flex flex-col gap-4 pb-2">
-          <div className="overflow-hidden rounded-[20px] glass-tile">
-            <Choices
-              label={t("settings.appearance.nightMode")}
-              value={s.theme}
-              onChange={(v) => set(v === "schedule" ? { theme: "schedule", darkHours: hours } : { theme: v })}
-              options={[
-                { value: "light", label: t("settings.appearance.nightOff") },
-                { value: "dark", label: t("settings.appearance.nightOn") },
-                { value: "auto", label: t("settings.appearance.themeAuto"), sub: t("settings.appearance.themeNote") },
-                { value: "schedule", label: t("settings.appearance.nightScheduled"), sub: t("settings.appearance.scheduleSub", { from: clockOf(hours.from), to: clockOf(hours.to) }) },
-              ]}
-            />
-          </div>
-          <div className="overflow-hidden rounded-[20px] glass-tile">
-            {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
-            {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
-            <Row
-              icon={MoonStar}
-              title={t("settings.appearance.blackAtNight")}
-              chevron={false}
-              trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.blackAtNight")} />}
-            />
-          </div>
-        </div>
-      </Sheet>
+      <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} only="colours" />
       <Group title={t("settings.a11y.textSize")}>
         <div className="px-4 py-1.5">
           <StopSlider
@@ -232,7 +232,6 @@ export function AppearanceSection() {
             values={[...TEXT_STEPS]}
             dots={false}
             value={s.textScale}
-            preview={(v) => <span className="font-semibold" style={{ fontSize: 15 * v }}>Aa</span>}
             valueText={(v) => `${format.number(Math.round(v * 100))}%`}
             onChange={(v) => set({ textScale: v })}
             start={<span className="text-[13px] font-semibold">A</span>}

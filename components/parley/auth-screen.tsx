@@ -192,7 +192,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   useEffect(() => {
     if (adding) return;
     const root = document.documentElement;
-    root.removeAttribute("data-plus-look");
     root.removeAttribute("data-plus-theme");
     root.style.removeProperty("--text-scale");
     document.cookie = `${LOOK_COOKIE}=; Max-Age=0; Path=/; SameSite=Lax`;

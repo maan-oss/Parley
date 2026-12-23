@@ -1,0 +1,95 @@
+// Settings, watched as it moves (pictures, frame by frame): the photo melting into the camera, the status tray, the theme
+// switches, the QR screen, the theme and colour drawers, languages. Pictures go to $SHOTS; ONLY=qr,theme runs some of it.
+import { chromium } from "playwright-core";
+import fs from "node:fs";
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.SHOTS ?? "/tmp/settings-web";
+fs.mkdirSync(OUT, { recursive: true });
+const only = (process.env.ONLY ?? "").split(",").filter(Boolean);
+const R = Date.now().toString(36).slice(-5);
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, args: ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] });
+const ctx = await browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "en-AU", permissions: ["camera"], colorScheme: "light" });
+const page = await ctx.newPage();
+page.on("pageerror", (e) => console.log("pageerror", e.message));
+const next = () => page.locator("form button[type=submit]").click();
+await ctx.addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
+await page.goto(`${BASE}/welcome`);
+await page.getByRole("button", { name: "Create account", exact: true }).click(); await page.waitForTimeout(700);
+await page.getByLabel("First name", { exact: true }).fill("Tyler"); await page.getByLabel("Last name", { exact: true }).fill("Brooks");
+await next(); await page.getByLabel("Username", { exact: true }).fill(`tyler${R}`); await next();
+await page.getByLabel("Password", { exact: true }).fill("st-pass-9"); await next();
+await page.locator("#auth-birthDate").fill("2000-01-01"); await next();
+await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+await page.waitForURL("**/setup", { timeout: 20000 }); await page.waitForTimeout(3300);
+await page.getByRole("button", { name: "Skip setup", exact: true }).click(); await page.waitForURL("**/chats", { timeout: 20000 });
+const cdp = await ctx.newCDPSession(page);
+const w = (ms) => page.waitForTimeout(ms);
+const shot = (n) => page.screenshot({ path: `${OUT}/${n}.png` });
+// A film: the page's own frames as the browser draws them, for `ms`.
+async function film(name, ms, run) {
+  const frames = [];
+  const on = (f) => { frames.push(f); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); };
+  cdp.on("Page.screencastFrame", on);
+  await cdp.send("Page.startScreencast", { format: "jpeg", quality: 70, maxWidth: 393, maxHeight: 852, everyNthFrame: 1 });
+  await w(60); await run(); await w(ms);
+  await cdp.send("Page.stopScreencast"); cdp.off("Page.screencastFrame", on);
+  const t0 = frames[0]?.metadata.timestamp ?? 0;
+  for (const f of fs.readdirSync(OUT)) if (f.startsWith(`${name}-`)) fs.unlinkSync(`${OUT}/${f}`);
+  frames.forEach((f, i) => fs.writeFileSync(`${OUT}/${name}-${String(i).padStart(2, "0")}-${Math.round((f.metadata.timestamp - t0) * 1000)}.jpg`, Buffer.from(f.data, "base64")));
+  console.log("ok", name, frames.length, "frames");
+}
+const step = async (n, fn) => { if (only.length && !only.includes(n)) return; try { await fn(); console.log("ok", n); } catch (e) { console.log("fail", n, String(e.message).split("\n").slice(0, 3).join(" | ")); await shot(`fail-${n}`); } };
+const tap = (role, name) => page.getByRole(role, { name, exact: true }).first().click();
+
+await step("photo", async () => {
+  await page.goto(`${BASE}/settings/account`); await w(1500);
+  await page.locator('input[type="file"][accept*="image"]').first().setInputFiles("/home/claude/work/portrait.jpg"); await w(1500);
+  await shot("w0-photo");
+  const save = page.getByRole("button", { name: /^(Save|Done|Use photo|Set photo|Apply)$/ }).first();
+  if (await save.count()) await save.click();
+  await w(2500);
+});
+await step("melt", async () => {
+  await page.goto(`${BASE}/settings`); await w(1800); await shot("w1-rest");
+  const to = (y) => page.evaluate((y) => { document.querySelector("[data-settings-hero]").closest("[data-scroll-page]").scrollTop = y; }, y);
+  for (let i = 0; i <= 22; i++) { await to(i * 9); await w(60); await page.screenshot({ path: `${OUT}/w1-up-${String(i).padStart(2, "0")}.png`, clip: { x: 0, y: 0, width: 393, height: 300 } }); }
+  await to(0); await w(300);
+  const touch = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: 200, y }] });
+  await touch("touchStart", 420);
+  for (let i = 1; i <= 14; i++) { await touch("touchMove", 420 + i * 14); await w(16); if (i % 2 === 0) await shot(`w1-down-${String(i).padStart(2, "0")}`); }
+  await touch("touchEnd"); await w(700); await shot("w1-open");
+});
+await step("status", async () => {
+  await page.goto(`${BASE}/settings`); await w(1500);
+  await film("w2-open", 700, () => page.locator("[data-mode-picker] [aria-checked=true]").click()); await shot("w2-tray");
+  await film("w2-pick", 900, () => tap("radio", "Do Not Disturb")); await shot("w2-done");
+  await film("w2-again", 700, () => page.locator("[data-mode-picker] [aria-checked=true]").click()); await shot("w2-dnd");
+  await tap("radio", "Online");
+});
+await step("theme", async () => {
+  await page.goto(`${BASE}/settings/appearance`); await w(1800); await shot("w4-page");
+  for (const [a, b] of [["Light", "Dark"], ["Dark", "Light"], ["Light", "Automatic"], ["Automatic", "Dark"], ["Dark", "Automatic"], ["Automatic", "Light"]]) await film(`w4-${a}-${b}`, 800, () => tap("radio", b));
+  await film("w4-fast", 1200, async () => { for (const n of ["Dark", "Automatic", "Dark", "Light", "Dark"]) { await tap("radio", n); await w(130); } });
+  await tap("radio", "Light"); await w(800);
+});
+await step("qr", async () => {
+  await page.goto(`${BASE}/settings`); await w(3000);
+  await film("w3-open", 900, () => tap("button", "QR code")); await w(1500); await shot("w3-code");
+  await film("w3-colours", 800, () => tap("button", "Colours"));
+  await film("w3-red", 900, () => tap("radio", "#c9373f")); await shot("w3-panel");
+  await film("w3-shut", 700, () => page.touchscreen.tap(20, 330));
+  await film("w3-night", 900, () => tap("button", "Dark colours")); await shot("w3-dark");
+  await film("w3-scan", 1200, () => tap("button", "Scan QR")); await shot("w3-scanner");
+  await film("w3-back", 700, () => tap("button", "Back"));
+  await film("w3-close", 800, () => page.getByRole("button", { name: "Close", exact: true }).last().click());
+});
+await step("drawers", async () => {
+  await page.goto(`${BASE}/settings/appearance`); await w(1500);
+  await page.getByText("Chat theme", { exact: true }).or(page.getByText("Chat wallpaper", { exact: true })).first().click(); await w(3500); await shot("w5-themes");
+  const sheet = page.getByRole("dialog").last();
+  console.log("broken pictures", await sheet.evaluate((el) => [...el.querySelectorAll("img")].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src).join(" ")));
+  await page.keyboard.press("Escape"); await w(700);
+  await page.getByText("Chat colour", { exact: true }).first().click(); await w(1500); await shot("w6-colour");
+});
+await step("language", async () => { await page.goto(`${BASE}/settings/appearance`); await w(1500); const l = page.getByText("Language", { exact: true }).last(); await l.scrollIntoViewIfNeeded(); await l.click(); await w(1200); await shot("w10-language"); });
+await browser.close();

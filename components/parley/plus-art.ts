@@ -30,12 +30,11 @@ export const COVER_ART: Record<RingtoneName | "yours", SpriteArt> = {
   yours: art("ringtones", "yours", "pulse"),
 };
 
-export type PicturedPerk = "colours" | "lists" | "pins" | "looks" | "wallpapers" | "bubbles" | "portrait" | "moving" | "gift";
+export type PicturedPerk = "colours" | "lists" | "pins" | "wallpapers" | "bubbles" | "portrait" | "moving" | "gift";
 export const PERK_ART: Record<PicturedPerk, SpriteArt> = {
   colours: art("plus-art", "colours", "pulse"),
   lists: art("plus-art", "lists", "float"),
   pins: art("plus-art", "pins", "bounce"),
-  looks: art("plus-art", "looks", "pulse"),
   wallpapers: art("plus-art", "wallpapers", "float"),
   bubbles: art("plus-art", "bubbles", "bounce"),
   portrait: art("plus-art", "portrait", "float"),

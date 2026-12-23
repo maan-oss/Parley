@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { createPortal } from "react-dom";
 import { AnimatePresence, animate, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ChevronLeft, Copy, Download, Flashlight, FlashlightOff, Image as ImageIcon, MessageCircle, Palette, QrCode, RotateCw, ScanQrCode, Share2, X } from "lucide-react";
@@ -308,33 +308,40 @@ function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
   const look = useMemo(() => lookFor(colour, night), [colour, night]);
   const [scan, setScan] = useState<null | { from: DOMRect | null }>(first === "scan" ? { from: null } : null);
   const [mine, setMine] = useState(first === "mine");
-  // A new colour, or day and night, opens out in a circle from where it was asked for (lib/theme-reveal.ts).
-  const reveal = (at: { x: number; y: number } | null, change: () => void) => {
-    void import("@/lib/theme-reveal").then(
-      (m) => m.circleReveal(at, () => flushSync(change)),
-      () => change(),
-    );
+  // A new colour, or day and night, opens out in a circle from where it was asked for: the backdrop alone, each new one over the
+  // last, so the card, the keys and the panel over it never redraw, and any number can be opening at once.
+  const [floods, setFloods] = useState<{ id: number; look: Look; at: { x: number; y: number } | null }[]>([]);
+  const ids = useRef(0);
+  const [ground, setGround] = useState(look);
+  const turn = (hex: string, dark: boolean, at: { x: number; y: number } | null) => {
+    setColour(hex);
+    setNight(dark);
+    store(COLOUR_KEY, hex);
+    store(NIGHT_KEY, dark ? "1" : "0");
+    setFloods((f) => [...f, { id: ++ids.current, look: lookFor(hex, dark), at }]);
   };
+  const flooded = (id: number) =>
+    setFloods((f) => {
+      const i = f.findIndex((x) => x.id === id);
+      if (i < 0) return f;
+      setGround(f[i].look);
+      return f.slice(i + 1);
+    });
   return (
     <div className="absolute inset-0 overflow-hidden">
-      <div aria-hidden className="absolute inset-0" style={{ background: backdrop(look), opacity: "var(--qr-bg, 1)" }} />
+      <div aria-hidden className="absolute inset-0" style={{ opacity: "var(--qr-bg, 1)" }}>
+        <div className="absolute inset-0" style={{ background: backdrop(ground) }} />
+        {floods.map((f) => (
+          <Flood key={f.id} look={f.look} at={f.at} onDone={() => flooded(f.id)} />
+        ))}
+      </div>
       {mine && (
         <MyCode
           look={look}
           colour={colour}
           night={night}
-          onColour={(hex, at) =>
-            reveal(at, () => {
-              setColour(hex);
-              store(COLOUR_KEY, hex);
-            })
-          }
-          onNight={(at) =>
-            reveal(at, () => {
-              setNight(!night);
-              store(NIGHT_KEY, night ? "0" : "1");
-            })
-          }
+          onColour={(hex, at) => hex !== colour && turn(hex, night, at)}
+          onNight={(at) => turn(colour, !night, at)}
           onScan={(from) => setScan({ from })}
           onClose={onClose}
         />
@@ -356,6 +363,24 @@ function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
       </AnimatePresence>
     </div>
   );
+}
+
+// One colour flooding in over the last, in a circle from a point.
+function Flood({ look, at, onDone }: { look: Look; at: { x: number; y: number } | null; onDone: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReduceMotion();
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const { x, y } = at ?? { x: innerWidth / 2, y: innerHeight / 2 };
+    const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const run = el.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: reduce ? 1 : 620, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "both" });
+    run.onfinish = onDone;
+    return () => run.cancel();
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return <div ref={ref} className="absolute inset-0 will-change-[clip-path]" style={{ background: backdrop(look), clipPath: "circle(0px)" }} />;
 }
 
 // The scanner growing out of the Scan QR pill: the pill's dark glass swells into the screen, its corners easing out, and the
@@ -518,8 +543,8 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
     shapeRef.current = shape;
   }, [shape]);
   useEffect(() => {
-    // A new code each time the screen opens (the one kept from before shows first and breaks away into it).
-    void next(true);
+    // The code kept from before stays while it has time left; it breaks into dust only as a new one takes its place.
+    if (!code || code.deadline - Date.now() < 30_000) void next();
     const id = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(id);
     // Once, as it opens.
@@ -635,7 +660,7 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
     color: look.glassText,
     boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.35)",
   };
-  const glassClass = "backdrop-blur-xl backdrop-saturate-150 transition-[transform,background-color] duration-200 active:scale-[0.94]";
+  const glassClass = "transition-transform duration-200 active:scale-[0.94]";
   const shown = !open;
   const spring = { type: "spring", visualDuration: 0.42, bounce: 0.14 } as const;
 
@@ -729,7 +754,7 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
         >
           <Share2 size={21} strokeWidth={1.9} />
         </button>
-        <div ref={capsule} className={cn("flex h-12 items-center gap-1 rounded-full px-1.5", "backdrop-blur-xl backdrop-saturate-150")} style={glass}>
+        <div ref={capsule} className={cn("flex h-12 items-center gap-1 rounded-full px-1.5")} style={glass}>
           <button type="button" aria-label={t("settings.qr.colours")} aria-expanded={!!open} onClick={() => capsule.current && setOpen(capsule.current.getBoundingClientRect())} className="grid size-10 place-items-center rounded-full transition active:scale-[0.9]">
             <Palette size={21} strokeWidth={1.9} />
           </button>
@@ -766,8 +791,8 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
   );
 }
 
-// The colours, grown out of the middle button: its glass swells into a panel above the foot, the grid sharpening into view
-// as it opens; it shrinks back into the button as it closes. The chosen one is ringed in white.
+// The colours, grown out of the middle button: its glass swells into a panel above the foot, the colours coming up
+// inside it as it opens; it shrinks back into the button as it closes. The chosen one is ringed in white.
 function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: DOMRect; root: HTMLElement | null; top: number; height: number; colour: string; look: Look; onPick: (hex: string) => void }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
@@ -798,7 +823,7 @@ function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: 
     if (grid.current) {
       const c = smooth(ramp(t, 0.25, 0.85));
       grid.current.style.opacity = c.toFixed(3);
-      grid.current.style.filter = c < 1 ? `blur(${((1 - c) * 10).toFixed(1)}px)` : "";
+      grid.current.style.transform = c < 1 ? `scale(${mix(0.92, 1, c).toFixed(4)})` : "";
     }
   };
   useLayoutEffect(() => {
@@ -825,7 +850,7 @@ function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: 
     <div
       ref={ref}
       data-qr-colours
-      className={cn("absolute inset-x-[10px] mx-auto max-w-[430px] backdrop-blur-2xl backdrop-saturate-150", !present && "pointer-events-none")}
+      className={cn("absolute inset-x-[10px] mx-auto max-w-[430px]", !present && "pointer-events-none")}
       style={{ top, height, background: look.glass, boxShadow: "inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.3)" }}
     >
       <div

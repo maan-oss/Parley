@@ -42,7 +42,7 @@ export function PlusBackdrop({ className }: { className?: string }) {
     };
     read();
     const watch = new MutationObserver(read);
-    watch.observe(root, { attributes: true, attributeFilter: ["class", "data-plus-theme", "data-plus-look"] });
+    watch.observe(root, { attributes: true, attributeFilter: ["class", "data-plus-theme"] });
     if (stage) watch.observe(stage, { attributes: true, attributeFilter: ["data-scrolled"] });
     return () => {
       watch.disconnect();
@@ -59,7 +59,7 @@ export function PlusBackdrop({ className }: { className?: string }) {
 }
 
 // The pages after the first: the biggest things Plus adds, each shown working.
-const PAGES: PerkKey[] = ["stickers", "colours", "looks", "bubbles"];
+const PAGES: PerkKey[] = ["stickers", "colours", "ringtones", "bubbles"];
 
 const RISE = { type: "spring", visualDuration: 0.5, bounce: 0.12 } as const;
 const POP = { type: "spring", visualDuration: 0.55, bounce: 0.32 } as const;

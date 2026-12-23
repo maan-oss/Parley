@@ -9,14 +9,15 @@ import { useI18n } from "./i18n";
 import { MorphText } from "./morph-text";
 import { ModeGlyph } from "./ui";
 
-// Your status, on your own photo: the dot at its corner opens into the three there are, side by side, out of the one you have
-// on; picking one, they fold back into it. A finger held on the dot can slide along them and let go on the one it wants. The
+// Your status, on your own photo: the dot at its corner opens into a small tray of the three there are, growing out of the dot;
+// picking one, the tray folds back into it. A finger held on the dot can slide along them and let go on the one it wants. The
 // name of the one under the finger stands over them, its letters turning into the next one's.
 const MODES: ("" | PresenceMode)[] = ["", "focus", "dnd"];
 const KEY = 34;
-const STEP = 38;
+const STEP = 39;
+const PAD = 4;
 
-export function ModePicker({ size }: { size: number }) {
+export function ModePicker({ size, onOpen }: { size: number; onOpen?: (open: boolean) => void }) {
   const { state, act, toast } = useApp();
   const { t, dir } = useI18n();
   const now = state.settings.mode ?? "";
@@ -25,7 +26,8 @@ export function ModePicker({ size }: { size: number }) {
   const root = useRef<HTMLDivElement>(null);
   const slid = useRef<{ x: number; moved: boolean } | null>(null);
   const names = { "": t("settings.mode.online"), focus: t("settings.mode.focus"), dnd: t("settings.mode.dnd") };
-  const dot = Math.round(size * 0.24);
+  const dot = Math.round(size * 0.23);
+  useEffect(() => onOpen?.(open), [open, onOpen]);
   // The photo's edge at half past one.
   const edge = size / 2 + (size / 2) * Math.SQRT1_2;
   const side = dir === "rtl" ? -1 : 1;
@@ -71,8 +73,9 @@ export function ModePicker({ size }: { size: number }) {
       data-mode-picker={open ? "open" : ""}
       role="radiogroup"
       aria-label={t("settings.mode.title")}
-      className="absolute z-40 size-0"
-      style={{ insetInlineStart: edge, top: size / 2 - (size / 2) * Math.SQRT1_2 }}
+      className="mode-tray absolute z-40 size-0"
+      // Open, it hangs a little lower on the photo's shoulder, so the name over it stays clear of the page's keys.
+      style={{ insetInlineStart: edge, top: size / 2 - (size / 2) * Math.SQRT1_2, translate: open ? "0 13px" : "0 0" }}
       onPointerDown={(e) => {
         slid.current = { x: e.clientX, moved: false };
       }}
@@ -98,9 +101,15 @@ export function ModePicker({ size }: { size: number }) {
       }}
       onPointerCancel={() => (slid.current = null)}
     >
-      <span aria-hidden className={cn("mode-name crisp-face pointer-events-none absolute bottom-[26px] rounded-full px-3 py-1 text-[13px] leading-[18px] font-semibold whitespace-nowrap", open && "mode-name-on")} style={{ insetInlineStart: 0, translate: `calc(${side * STEP * MODES.indexOf(over)}px - ${side * 50}%) 0` }}>
+      <span aria-hidden className={cn("mode-name mode-paper pointer-events-none absolute rounded-full px-[11px] py-1 text-[13px] leading-[18px] font-semibold whitespace-nowrap", open && "mode-name-on")} style={{ insetInlineStart: 0, bottom: KEY / 2 + PAD + 5, translate: `calc(${side * STEP * MODES.indexOf(over)}px - ${side * 50}%) 0` }}>
         <MorphText text={names[over]} />
       </span>
+      {/* The tray the keys sit in: folded, it is the ring round the dot. */}
+      <span
+        aria-hidden
+        className={cn("mode-paper absolute rounded-full", !open && "mode-paper-shut")}
+        style={open ? { height: KEY + PAD * 2, width: KEY + PAD * 2 + STEP * 2, top: -(KEY / 2 + PAD), insetInlineStart: -(KEY / 2 + PAD) } : { height: dot + 6, width: dot + 6, top: -(dot + 6) / 2, insetInlineStart: -(dot + 6) / 2 }}
+      />
       {MODES.map((m, i) => {
         const on = m === now;
         const x = open ? i * STEP * side : 0;

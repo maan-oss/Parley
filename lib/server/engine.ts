@@ -71,7 +71,7 @@ import { isMessageSize } from "../text-scale";
 import { bubbleCornersOk, isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
 import { findWallpaper, isPhotoWallpaper } from "../look";
-import { isAppIcon, isAppTheme, isChatStyle, isLookChoice, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, isPremiumLook, pinnedChatLimit } from "../billing-rules";
+import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, pinnedChatLimit } from "../billing-rules";
 import { isPremiumRingtone, isRingtoneChoice } from "../ringtones";
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
@@ -1378,7 +1378,6 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   // Plus's colours and browser icon: only the known ids. The page reads them from a closed list, never from the value itself.
   if (patch.plusTheme !== undefined && !isAppTheme(patch.plusTheme)) return "settings.unavailable";
   if (patch.appIcon !== undefined && !isAppIcon(patch.appIcon)) return "settings.unavailable";
-  if (patch.plusLook !== undefined && !isLookChoice(patch.plusLook)) return "settings.unavailable";
   if (patch.chatStyle !== undefined && !isChatStyle(patch.chatStyle)) return "settings.unavailable";
   if (patch.listFilter !== undefined && !LIST_FILTERS.includes(patch.listFilter)) return "settings.unavailable";
   if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
@@ -2188,7 +2187,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if ("language" in op.patch && !isLang(op.patch.language)) return failure("settings.languageUnavailable");
       const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in op.patch);
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumLook(op.patch.plusLook) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumRingtone(op.patch.ringtone)) && !(await plusFor(actor)) ? "plus.required" : null);
+      // An app from before whole looks went still sends one; it is dropped.
+      delete (op.patch as { plusLook?: unknown }).plusLook;
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumRingtone(op.patch.ringtone)) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).

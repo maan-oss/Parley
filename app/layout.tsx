@@ -50,7 +50,6 @@ import {
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
 import { requestAccount, requestLanguage, requestMessageSize, requestPlus, requestTextScale, requestTheme } from "@/lib/server/language";
 import { LOOK_SCRIPT } from "@/lib/plus-look-script";
-import { LOOK_BARS } from "@/lib/plus-look-bars";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME } from "@/lib/billing-rules";
 import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
 import { BOOT_AGAIN_SCRIPT } from "@/lib/boot-again";
@@ -226,8 +225,7 @@ const metadata: Metadata = {
 // The browser's bar takes the page's colour in the theme the page is drawn in; for Automatic, the one that matches the phone.
 export async function generateViewport(): Promise<Viewport> {
   const theme = await requestTheme();
-  // A complete look has a page colour of its own, and the bar takes that.
-  const bar = LOOK_BARS[(await requestPlus()).look] ?? THEME_BAR;
+  const bar = THEME_BAR;
   // Safari on an iPhone zooms the whole page in when a field whose words are smaller than 16px is tapped (the message box,
   // a search), and leaves it zoomed: the screen is then cut off at its sides and everything is too big. A largest scale of 1
   // stops that zoom; Safari still lets a person pinch to zoom whatever this says. Only there: elsewhere it would stop the pinch.
@@ -287,7 +285,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} ${roundedFace.variable} h-full antialiased${theme === "dark" ? " dark" : ""}`}
       style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light", ...(textScale !== 1 ? { "--text-scale": String(textScale) } : null), ...(messageSize ? { "--msg-text": `${messageSize / 16}rem` } : null) } as CSSProperties}
       data-theme={theme}
-      data-plus-look={plus.look || undefined}
       data-plus-theme={plus.theme !== DEFAULT_APP_THEME ? plus.theme : undefined}
       suppressHydrationWarning
     >

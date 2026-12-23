@@ -16,7 +16,8 @@ import { bubbleColourStyle } from "@/lib/bubbles";
 import type { RingtoneName } from "@/lib/ringtones";
 import { useI18n, useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
-import { LOOKS, LookPhone, useCycle, useInView, type Look } from "./plus-showcase";
+import { Tail } from "./bubble-tail";
+import { useCycle, useInView } from "./plus-showcase";
 import { PERKS, iconSrc, type PerkKey } from "./plus-perks";
 import { PlusStickerArt } from "./plus-sticker-art";
 import { ArtSprite } from "./sticker-sprite";
@@ -28,7 +29,7 @@ const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => 
 
 // The order of the stack: what Plus is best known for first. Only what can be shown working: the chat lists and the pins,
 // which were only a still picture each, are in the rows under it.
-export const DECK: PerkKey[] = ["stickers", "looks", "bubbles", "icon", "colours", "ringtones", "wallpapers"];
+export const DECK: PerkKey[] = ["stickers", "bubbles", "icon", "colours", "ringtones", "wallpapers"];
 
 // How long a card stays in front before the next one comes by itself.
 const DEAL_MS = 4200;
@@ -192,7 +193,6 @@ export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { o
 export function DeckCard({ perk, on, near }: { perk: PerkKey; on: boolean; near: boolean }) {
   if (!near) return <span className="absolute inset-0 bg-(--surface)" />;
   if (perk === "stickers") return <StickersCard on={on} />;
-  if (perk === "looks") return <LooksCard on={on} />;
   if (perk === "bubbles") return <BubbleCard on={on} />;
   if (perk === "icon") return <IconCard on={on} />;
   if (perk === "colours") return <ColoursCard on={on} />;
@@ -231,25 +231,6 @@ function StickersCard({ on }: { on: boolean }) {
   );
 }
 
-// A phone going from one look to the next: the portrait header, the bar, the chat under it.
-const LOOK_TURNS: Look[] = LOOKS.map((l, i) => ({ ...l, head: i % 2 === 0 ? "portrait" : "classic" }));
-function LooksCard({ on }: { on: boolean }) {
-  const at = useCycle(LOOK_TURNS.length, 1500, on);
-  const look = LOOK_TURNS[at];
-  return (
-    <span className="absolute inset-0 isolate overflow-hidden" data-plus-theme={look.colour}>
-      {/* The look's own wallpaper under the phone, softened; the next one fades in over the last, which stays solid under it. */}
-      {LOOK_TURNS.map((l, i) => (
-        <span key={l.id} className={cn("absolute inset-0 transition-opacity", i === at ? "z-0 opacity-100 duration-700" : "-z-10 opacity-0 delay-700 duration-0")} style={{ background: findWallpaper(l.wallpaper)?.css }} />
-      ))}
-      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.18),rgb(0_0_0/0.18))]" />
-      <span className="absolute top-[7%] left-1/2 block origin-top -translate-x-1/2 scale-[0.78] @[40rem]/plus:scale-[0.9]">
-        <LookPhone look={look} on={on} />
-      </span>
-    </span>
-  );
-}
-
 // Two messages in a bubble style, as they look in a chat: one received, one sent, each with its time, the sent one with its
 // ticks, on whatever ground is under them (the chat's style comes from the nearest data-chat-bubble). The words are the app's
 // own sample lines (Appearance's), without their emoji. `big`: the deck's card, a little larger.
@@ -266,13 +247,15 @@ export function BubbleChat({ big = false }: { big?: boolean }) {
     <span className="flex w-full flex-col gap-2">
       {/* The time sits at the end of the words' last line, or under them at the far end when the line is full, as a chat's
           own bubbles keep it. */}
-      <span data-bubble-face className={cn("deck-bubble flex max-w-[88%] flex-wrap items-end gap-x-2 self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
+      <span data-bubble-face className={cn("deck-bubble relative flex max-w-[88%] flex-wrap items-end gap-x-2 self-start rounded-(--bubble-radius) rounded-ss-(--bubble-corner) bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
+        <Tail mine={false} />
         <span className="min-w-0">{plain(t("settings.appearance.previewIn"))}</span>
         <span suppressHydrationWarning className="ms-auto translate-y-[1px] text-[10.5px] leading-[1.6] text-muted-foreground tabular-nums">
           {format.clock(early)}
         </span>
       </span>
-      <span data-bubble-face data-mine className={cn("deck-bubble flex max-w-[88%] flex-wrap items-end gap-x-2 self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
+      <span data-bubble-face data-mine className={cn("deck-bubble relative flex max-w-[88%] flex-wrap items-end gap-x-2 self-end rounded-(--bubble-radius) rounded-se-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
+        <Tail mine />
         <span className="min-w-0">{plain(t("settings.appearance.previewOut"))}</span>
         <span className="ms-auto inline-flex translate-y-[1px] items-center gap-[3px] text-[10.5px] leading-[1.6] tabular-nums">
           <span suppressHydrationWarning className="opacity-65">{format.clock(late)}</span>

@@ -8,7 +8,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BellRing, Film, Folders, Gem, MessageCircle, Palette, PanelTop, Pin, Play, Shapes, Sparkles, Square, Sticker, Wallpaper, X, type LucideIcon } from "lucide-react";
+import { BellRing, Film, Folders, Gem, MessageCircle, Palette, PanelTop, Pin, Play, Shapes, Square, Sticker, Wallpaper, X, type LucideIcon } from "lucide-react";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { PLUS_APP_ICONS } from "@/lib/billing-rules";
@@ -25,7 +25,7 @@ import { CoverTile } from "./cover-tile";
 import { previewRingtone, stopRingtonePreview } from "./tone-preview";
 import { ringtoneKey } from "./ringtone-name";
 
-export type PerkKey = "stickers" | "icon" | "colours" | "ringtones" | "lists" | "pins" | "looks" | "wallpapers" | "bubbles" | "portrait" | "moving";
+export type PerkKey = "stickers" | "icon" | "colours" | "ringtones" | "lists" | "pins" | "wallpapers" | "bubbles" | "portrait" | "moving";
 
 export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> = {
   stickers: { icon: Sticker, row: "settings.plus.row.stickers", text: "settings.plus.perkText.stickers" },
@@ -34,7 +34,6 @@ export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> =
   ringtones: { icon: BellRing, row: "settings.plus.row.ringtones", text: "settings.plus.perkText.ringtones" },
   lists: { icon: Folders, row: "settings.plus.row.lists", text: "settings.plus.perkText.lists" },
   pins: { icon: Pin, row: "settings.plus.row.pins", text: "settings.plus.perkText.pins" },
-  looks: { icon: Sparkles, row: "settings.plus.row.looks", text: "settings.plus.perkText.looks" },
   wallpapers: { icon: Wallpaper, row: "settings.plus.row.wallpapers", text: "settings.plus.perkText.wallpapers" },
   bubbles: { icon: MessageCircle, row: "settings.plus.row.bubbles", text: "thread.wallpaper.bubbleHint" },
   portrait: { icon: PanelTop, row: "settings.plus.row.portrait", text: "settings.plus.perkText.portrait" },
@@ -43,7 +42,7 @@ export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> =
 
 // WhatsApp Plus's six, in its order, then Parley's own. The app icon is a browser tab's, so the phone app leaves it out.
 export const MAIN_PERKS: PerkKey[] = ["stickers", "icon", "colours", "ringtones", "lists", "pins"];
-export const MORE_PERKS: PerkKey[] = ["looks", "wallpapers", "bubbles", "portrait", "moving"];
+export const MORE_PERKS: PerkKey[] = ["wallpapers", "bubbles", "portrait", "moving"];
 export function shownPerks(keys: PerkKey[]): PerkKey[] {
   return inPhoneApp() ? keys.filter((k) => k !== "icon") : keys;
 }

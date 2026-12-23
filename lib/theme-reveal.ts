@@ -1,15 +1,31 @@
 import { inPhoneApp } from "./native/plugin";
-// A change to the whole page's colours shown opening out in a circle from a point: Appearance's Light, Dark and Automatic
-// (lib/theme.ts) and a Plus look taken on (components/parley/plus-looks.tsx). Kept off the app's first load.
+// Appearance's Light, Dark and Automatic (lib/theme.ts), and the QR page's day and night. Kept off the app's first load. Taps go
+// through to the page while a circle opens (globals.css, ::view-transition), so another choice can be made at once: going back to
+// the colours it came from runs the same circle backwards from where it is, so nothing jumps however fast it is changed.
 type VT = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
-let running: VT | null = null;
+type Running = { vt: VT; circle: Animation | null; look: Look | null; back: boolean; last: (() => void) | null };
+// The colours a page is in before a change and after it (light, dark or black), where the caller knows them.
+type Look = { from: string; to: string };
+let running: Running | null = null;
+
+// While a circle is opening: `want` are the colours now asked for. True when the circle on screen can take it on.
+export function steerReveal(want: string, change: () => void): boolean {
+  const r = running;
+  if (!r?.look || !r.circle || (want !== r.look.from && want !== r.look.to)) return false;
+  const back = want === r.look.from;
+  r.last = change;
+  if (back !== r.back) {
+    r.back = back;
+    r.circle.reverse();
+  }
+  return true;
+}
+
 // A change to the whole page's colours shown opening out in a circle from a point (a View Transition: the new page is clipped
-// to a widening circle over a picture of the old), or crossfading quickly without one. Taps go through to the page while it
-// runs (globals.css, ::view-transition), so a list can be swiped and another choice made at once: the next change finishes this
-// one where it is and opens from its own point. Straight on, with no motion, where it can't or shouldn't move.
-// `inward`: the other way round, the old colours closing back into the point with the new ones under them (Appearance's day
-// key, as Telegram's sun pulls the night back into itself).
-export function circleReveal(at: { x: number; y: number } | null, change: () => void, inward = false): void {
+// to a widening circle over a picture of the old), or crossfading quickly without one. Straight on, with no motion, where it
+// can't or shouldn't move. `inward`: the other way round, the old colours closing back into the point with the new ones under
+// them (Appearance's day key, as Telegram's sun pulls the night back into itself).
+export function circleReveal(at: { x: number; y: number } | null, change: () => void, inward = false, look: Look | null = null): void {
   const doc = document as Document & { startViewTransition?: (update: () => void) => VT };
   const root = document.documentElement;
   // Not in the phone app: its web view showed the new page, then the picture of the old one over it, then the new again.
@@ -17,27 +33,39 @@ export function circleReveal(at: { x: number; y: number } | null, change: () => 
     change();
     return;
   }
-  running?.skipTransition();
+  running?.vt.skipTransition();
   if (at) {
     root.style.setProperty("--reveal-x", `${at.x}px`);
     root.style.setProperty("--reveal-y", `${at.y}px`);
     root.dataset.lookReveal = inward ? "in" : "";
   } else delete root.dataset.lookReveal;
   const vt = doc.startViewTransition(change);
-  running = vt;
+  const me: Running = { vt, circle: null, look, back: false, last: null };
+  running = me;
   if (at) {
     const end = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y));
+    const [shut, wide] = [`circle(0px at ${at.x}px ${at.y}px)`, `circle(${end}px at ${at.x}px ${at.y}px)`];
     vt.ready
       .then(() => {
-        if (inward)
-          root.animate({ clipPath: [`circle(${end}px at ${at.x}px ${at.y}px)`, `circle(0px at ${at.x}px ${at.y}px)`] }, { duration: 560, easing: "cubic-bezier(0.55, 0, 0.3, 1)", pseudoElement: "::view-transition-old(root)", fill: "forwards" });
-        else root.animate({ clipPath: [`circle(0px at ${at.x}px ${at.y}px)`, `circle(${end}px at ${at.x}px ${at.y}px)`] }, { duration: 560, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)", fill: "forwards" });
+        const circle = root.animate(
+          { clipPath: inward ? [wide, shut] : [shut, wide] },
+          { duration: 560, easing: inward ? "cubic-bezier(0.55, 0, 0.3, 1)" : "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: inward ? "::view-transition-old(root)" : "::view-transition-new(root)", fill: "both" },
+        );
+        me.circle = circle;
+        // The last choice made while it ran is the page's, before the pictures go.
+        circle.onfinish = () => {
+          me.last?.();
+          me.last = null;
+          vt.skipTransition();
+        };
       })
       .catch(() => {});
   }
   vt.finished
     .finally(() => {
-      if (running !== vt) return;
+      me.last?.();
+      me.last = null;
+      if (running !== me) return;
       running = null;
       delete root.dataset.lookReveal;
     })

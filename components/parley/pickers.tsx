@@ -24,9 +24,9 @@ import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
-import { ImagePlus, Lock, Trash2 } from "lucide-react";
+import { ImagePlus, Lock, Palette, Trash2 } from "lucide-react";
 import { LivingStill, PlusSheet, usePlusPlace } from "./plus";
-import { PLUS_WALLPAPERS, findWallpaper, onPage, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
+import { PLUS_WALLPAPERS, findWallpaper, onPage, photoWallpaperId, photoWallpapers, wallpaperPhoto, wallpaperThumb } from "@/lib/look";
 import { chatWallpaperId } from "@/lib/folders";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
@@ -944,23 +944,22 @@ export function WallpaperSheet({
   onPick,
   backgroundOnly = false,
   layer,
-  startTab = "background",
+  only = "themes",
 }: {
   open: boolean;
   onClose: () => void;
   chat?: Chat;
   current?: string;
   onPick?: (id: string) => void;
-  // Only the backgrounds, with no bubble tab (a list's theme sets the background alone).
+  // Only the backgrounds, with no way on to the chat's colour (a list's theme sets the background alone).
   backgroundOnly?: boolean;
   layer?: string;
-  // The tab it opens on: Settings' Chat colour row opens it at the bubble colours.
-  startTab?: "background" | "chat";
+  // The themes, or the bubble colours: two drawers, never one with both.
+  only?: "themes" | "colours";
 }) {
   const { state, act, toast } = useApp();
   const { t, format, errorText } = useI18n();
-  const reduce = useReduceMotion();
-  const [tab, setTab] = useState<"background" | "chat">(startTab);
+  const [colours, setColours] = useState(false);
   // The colour mixer under the bubble colours, and the colour a finger is moving through in it.
   const [mixing, setMixing] = useState(false);
   const [mixLive, setMixLive] = useState<string | null>(null);
@@ -1086,14 +1085,14 @@ export function WallpaperSheet({
     const w = findWallpaper(id === "default" && chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : id);
     return w && w.css !== "none" ? onPage(wallpaperTile(w)) : "var(--background)";
   };
+  const dark = typeof document !== "undefined" && document.documentElement.classList.contains("dark");
   const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
   // The background tab is one continuous grid: your photos, then the tile that uploads one, then the plain background and
   // the generated pictures. The select and delete controls for the photos sit on the line above the grid.
   const gridItem = "min-w-0";
   const wallTile = (w: Wallpaper) => (
     <div key={w.id} className={gridItem}>
-      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} data={w.id} disabled={selecting} warm={w.css} onClick={() => setPreviewing(w.id)}>
-      </ThemeTile>
+      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} picture={wallpaperThumb(w, dark)} data={w.id} disabled={selecting} warm={w.css} onClick={() => setPreviewing(w.id)} />
     </div>
   );
   // A Plus look: picked when the account has Plus; otherwise it shows a lock and opens Parley Plus instead. A look already in use
@@ -1229,7 +1228,9 @@ export function WallpaperSheet({
   // chat it is the one in Settings, and in Settings it is the app's own.
   const bubbleEffective = bubbleActive === "default" ? chatBubble(undefined, state.settings.bubbleDefault) : bubbleActive;
   const bubbleHex = bubbleColour(bubbleEffective);
-  const defaultOn = (chat ? bubbleActive === "default" : bubbleActive === DEFAULT_BUBBLE) || bubbleHex === DEFAULT_BUBBLE_COLOUR;
+  // The style of the bubbles (Parley Plus) stays: only their colour is chosen here.
+  const style = bubbleShape(bubbleEffective) || DEFAULT_BUBBLE;
+  const defaultOn = (chat ? bubbleActive === "default" : bubbleActive === style) || bubbleHex === DEFAULT_BUBBLE_COLOUR;
   const customOn = bubbleHex !== undefined && bubbleHex !== DEFAULT_BUBBLE_COLOUR && !SET_COLOURS.includes(bubbleHex);
   // The preview shows the colour a finger is moving through in the mixer before it is saved.
   const previewHex = mixLive ?? bubbleHex ?? DEFAULT_BUBBLE_COLOUR;
@@ -1248,9 +1249,9 @@ export function WallpaperSheet({
       </span>
     </div>
     <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-x-2.5 gap-y-3 px-1 pt-2">
-      <BubbleColourTile id="default" hex={DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : DEFAULT_BUBBLE)} />
+      <BubbleColourTile id="default" hex={DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : style)} />
       {SET_COLOURS.map((hex) => (
-        <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex} name={hex} onPick={() => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} />
+        <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex} name={hex} onPick={() => pickBubble(`${style}@${hex}`)} />
       ))}
       <CustomColourTile on={customOn} open={mixing} name={t("thread.wallpaper.customColour")} onToggle={() => setMixing((m) => !m)} />
     </div>
@@ -1260,7 +1261,7 @@ export function WallpaperSheet({
         // edge (it hangs half outside the field there) and its shadow isn't cut off.
         <Unfold key="mixer" className="-mx-4 overflow-hidden px-4">
           <div className="pt-5 pb-1">
-            <ColourMixer hex={bubbleHex ?? DEFAULT_BUBBLE_COLOUR} onLive={setMixLive} onCommit={(hex) => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} onDone={() => setMixing(false)} />
+            <ColourMixer hex={bubbleHex ?? DEFAULT_BUBBLE_COLOUR} onLive={setMixLive} onCommit={(hex) => pickBubble(`${style}@${hex}`)} onDone={() => setMixing(false)} />
           </div>
         </Unfold>
       )}
@@ -1278,42 +1279,24 @@ export function WallpaperSheet({
         setMixLive(null);
         onClose();
       }}
-      title={t("thread.wallpaper.title")}
+      title={t(only === "colours" ? "settings.appearance.chatColour" : "settings.chats.theme")}
       layer={layer}
     >
       {picker.input}
-      {!backgroundOnly && <div className="mb-4">
-        <Segmented
-          id="theme-tab"
-          label={t("thread.wallpaper.tabs")}
-          value={tab}
-          onChange={setTab}
-          options={[
-            { value: "background", label: t("thread.wallpaper.tabBackground") },
-            { value: "chat", label: t("thread.wallpaper.tabChat") },
-          ]}
-        />
-      </div>}
+      {/* One chat's colour is a drawer of its own, over this one. */}
+      {chat && !backgroundOnly && only === "themes" && (
+        <button type="button" onClick={() => setColours(true)} className="mb-3 flex w-full items-center gap-3 rounded-[16px] px-1 py-2 text-start active:opacity-60">
+          <Palette size={22} strokeWidth={1.8} aria-hidden />
+          <span className="flex-1 text-[15.5px] font-medium">{t("settings.appearance.chatColour")}</span>
+          <span aria-hidden className="size-6 rounded-full ring-1 ring-foreground/[0.1]" style={{ background: bubbleHex ?? DEFAULT_BUBBLE_COLOUR }} />
+        </button>
+      )}
       {/* What a pick did is told to screen readers only: on the screen the picked tile's own mark says it, and the tiles sit
           right under the tabs with no line of words above them. */}
       <p role="status" aria-live="polite" className="sr-only">
         {note?.text ?? ""}
       </p>
-      {/* The other tab's content comes in at once, as the sheet starts to take its size: the one going fades over it rather
-          than holding the change back until it has gone. */}
-      <div className="relative">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
-          key={tab}
-          initial={reduce ? false : { opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
-          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {tab === "background" || backgroundOnly ? background : bubbles}
-        </motion.div>
-      </AnimatePresence>
-      </div>
+      {only === "themes" || backgroundOnly ? background : bubbles}
     </PickerSheet>
     <WallpaperPreview
       open={previewing}
@@ -1326,6 +1309,7 @@ export function WallpaperSheet({
         pickWall(id, photos.includes(id) ? t("settings.wallpaper.photoSet") : t("thread.wallpaper.applied", { name: label(id) }));
       }}
     />
+    {chat && only === "themes" && <WallpaperSheet open={colours} onClose={() => setColours(false)} chat={chat} only="colours" layer={layer ?? "z-[60]"} />}
     <PlusSheet open={plusOpen} onClose={() => setPlusOpen(false)} />
     <PhotoCropper picked={adjusting} title={t("settings.wallpaper.photo")} aspect={screenShape} output={WALLPAPER_OUTPUT} onCancel={dropAdjusting} onSave={saveAdjusted} onDone={dropAdjusting} />
     </>
@@ -1345,6 +1329,7 @@ function ThemeTile({
   on,
   dashed = false,
   background,
+  picture,
   data,
   bubble = false,
   disabled = false,
@@ -1358,6 +1343,8 @@ function ThemeTile({
   on: boolean;
   dashed?: boolean;
   background?: string;
+  // Its small picture, where it has one.
+  picture?: string;
   // The theme's id, on the button (data-theme-tile, or data-bubble-tile for a bubble style), for tests.
   data?: string;
   bubble?: boolean;
@@ -1406,8 +1393,9 @@ function ThemeTile({
           bubble ? "aspect-square" : "aspect-[3/4]",
           dashed ? "border border-dashed border-foreground/25 bg-foreground/[0.025]" : "shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]",
         )}
-        style={background ? { background } : undefined}
+        style={background && !picture ? { background } : undefined}
       >
+        {picture && <TilePicture key={picture} src={picture} />}
         {children}
         {selecting && (
           <>
@@ -1426,6 +1414,30 @@ function ThemeTile({
       </span>
       <span className={cn("line-clamp-2 w-full text-center text-[12.5px] leading-tight", on ? "font-medium text-foreground" : "text-muted-foreground")}>{label}</span>
     </button>
+  );
+}
+
+// A theme's small picture, asked for again (four times, further and further apart) when a request for it is dropped: as a CSS
+// background, one dropped request left its tile empty until the page was opened again.
+function TilePicture({ src }: { src: string }) {
+  const [go, setGo] = useState(0);
+  const [there, setThere] = useState(false);
+  return (
+    <span aria-hidden className={cn("absolute inset-0 bg-foreground/[0.06]", !there && "animate-pulse")}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        key={go}
+        src={go ? `${src}?again=${go}` : src}
+        alt=""
+        draggable={false}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setThere(true)}
+        onError={() => go < 4 && window.setTimeout(() => setGo((g) => g + 1), 500 * 2 ** go)}
+        className={cn("size-full object-cover transition-opacity duration-200", !there && "opacity-0")}
+      />
+      <span className="absolute inset-0" style={{ background: "var(--wp-photo-dim)" }} />
+    </span>
   );
 }
 

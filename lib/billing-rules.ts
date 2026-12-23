@@ -52,21 +52,6 @@ export function isAppIcon(id: unknown): id is string {
   return id === DEFAULT_APP_ICON || (typeof id === "string" && ((PLUS_APP_ICONS as readonly string[]).includes(id) || (KEPT_APP_ICONS as readonly string[]).includes(id)));
 }
 // Whether a choice is one of Plus's (anything but the default).
-// Complete looks (Settings, Parley Plus): each makes the whole app over at once, its surfaces tinted (app/globals.css,
-// data-plus-look) and its colours, wallpaper, bubbles, icon and ringtone set together (components/parley/plus.tsx). "" is none,
-// Parley's own cream. Anything else needs Plus to choose.
-export const PLUS_LOOKS = ["dawn", "tide", "ember", "fern", "dusk", "rose"] as const;
-export type PlusLook = (typeof PLUS_LOOKS)[number];
-export const NO_LOOK = "";
-export function isPlusLook(id: unknown): id is PlusLook {
-  return typeof id === "string" && (PLUS_LOOKS as readonly string[]).includes(id);
-}
-export function isLookChoice(id: unknown): id is string {
-  return id === NO_LOOK || isPlusLook(id);
-}
-export function isPremiumLook(id: unknown): boolean {
-  return isPlusLook(id);
-}
 export function isPremiumAppTheme(id: unknown): boolean {
   return isAppTheme(id) && id !== DEFAULT_APP_THEME;
 }

@@ -373,6 +373,13 @@ export function wallpaperTile(w: Wallpaper): string {
   return picture ? `url("/wallpapers/thumbs/${picture[1]}.webp") center / cover no-repeat` : w.css;
 }
 
+// The small copy of a theme's picture, as a file: its own night one where it has one. None for a drawn theme.
+export function wallpaperThumb(w: Wallpaper, dark: boolean): string | undefined {
+  const own = PICTURE.exec(w.css)?.[1];
+  if (own) return `/wallpapers/thumbs/${own}.webp`;
+  return /^glass-[a-z]+$/.test(w.id) ? `/wallpapers/thumbs/${w.id}${dark ? "-night" : ""}.webp` : undefined;
+}
+
 // The artwork: the pictures made for the chat backgrounds, each one scene (public/wallpapers). Default is the plain page.
 // Each picture sets the tint its outgoing bubbles take when they match the theme. The pictures offered before these are in
 // LEGACY_WALLPAPERS, still drawn for a chat set to one of them.
