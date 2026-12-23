@@ -29,14 +29,16 @@ export function quoteOf(message: Message): Quote {
   return { id: message.id, senderId: message.senderId, kind: message.kind, body: message.body.slice(0, QUOTE_CHARS) };
 }
 
-// The message a reply answers, for showing its quote: the one in this chat, or the copy the reply carries.
-export function quotedFrom(m: Message, messages: Message[]): Message | null {
+// The message a reply answers, for showing its quote: the one in this chat, or the copy the reply carries. A copy of a message
+// since deleted where it was said (`all`, every chat's messages by chat) isn't shown: a deleted message leaves nothing anywhere.
+export function quotedFrom(m: Message, messages: Message[], all: Record<string, Message[]>): Message | null {
   if (m.replyToId) {
     const here = messages.find((x) => x.id === m.replyToId);
     if (here) return here;
   }
   const q = m.meta.quote;
   if (!q) return null;
+  for (const list of Object.values(all)) if (list.some((x) => x.id === q.id && x.deleted)) return null;
   return {
     id: q.id,
     chatId: m.chatId,

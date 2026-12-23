@@ -56,7 +56,7 @@ A.on("pageerror", (e) => errors.push(e.message));
 const cdp = await ctxA.newCDPSession(A);
 const wait = (ms) => A.waitForTimeout(ms);
 const shot = (name, clip) => A.screenshot({ path: path.join(OUT, `${name}.png`), clip });
-const touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y }] });
+const touch = (type, x, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1, radiusX: 8, radiusY: 8, force: 1 }] });
 const box = async (loc) => (await loc.boundingBox()) ?? { x: NaN, y: NaN, width: 0, height: 0 };
 const mid = async (loc) => {
   const b = await box(loc);
@@ -239,10 +239,23 @@ try {
     // Both ways once more, up and down on every frame.
     const [hx, hy] = await mid(A.locator("a[data-row]:has-text('Group F')"));
     let rise = watch(row("Group F"), 1300, "top");
+    // Any row but the one held that is tinted, on any frame: they rise under the finger, and the next one lit up.
+    const lit = A.evaluate(() => new Promise((done) => {
+      const seen = new Set();
+      const t0 = performance.now();
+      const step = () => {
+        for (const a of document.querySelectorAll("a[data-row]")) if (!a.textContent.includes("Group F") && !/, 0\)$|\/ 0\)$|transparent/.test(getComputedStyle(a).backgroundColor)) seen.add(a.textContent.slice(0, 12));
+        if (performance.now() - t0 < 1600) requestAnimationFrame(step);
+        else done([...seen]);
+      };
+      step();
+    }));
     await touch("touchStart", hx, hy);
-    await wait(700);
+    await wait(900);
     await touch("touchEnd");
     oneMove("the rows rise in one move", await rise);
+    const tinted = await lit;
+    log(tinted.length === 0, "no other row lights up under the finger", tinted.join(", "));
     rise = watch(row("Group F"), 900, "top");
     await tap(A.getByRole("button", { name: "Cancel selection" }));
     oneMove("and come down in one", await rise);

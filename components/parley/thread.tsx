@@ -1605,11 +1605,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 transition={spring}
                 // No bar: glass keys and a glass name standing over the chat, the messages fading out as they go up behind them (Telegram's
                 // on an iPhone).
-                className="relative flex items-center gap-2 px-2.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
+                // Its keys keep their size at a large text size, as a phone's own bars do: grown with it, they left the name no room.
+                className="relative flex items-center gap-[8px] px-[10px] pt-[calc(env(safe-area-inset-top)+8px)] pb-[8px] md:h-[69px] md:px-4 md:py-0"
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="crisp-face size-11 split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
+                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="crisp-face size-[44px] split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
                 <div className="flex min-w-0 flex-1">
                 <button
                   data-chat-header
@@ -1621,7 +1622,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className={cn("flex h-11 max-w-full items-center gap-2.5 rounded-full ps-0.5 pe-2 text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
+                  className={cn("flex h-[44px] max-w-full items-center gap-[10px] rounded-full ps-[2px] pe-[4px] text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
@@ -1679,7 +1680,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {canCall && partner && (
                     // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
                     // The handset is drawn a little smaller than the camera, so the two weigh the same.
-                    <div className="crisp-face flex h-11 shrink-0 items-center rounded-full px-0.5">
+                    <div className="crisp-face flex h-[44px] shrink-0 items-center rounded-full px-[2px] [&>button]:size-[40px]">
                       <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => callNow(partner, "video")} />
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => callNow(partner, "voice")} />
                     </div>
@@ -1696,7 +1697,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       size="md"
                       iconSize={20}
                       tip="bottom"
-                      className="crisp-face size-11"
+                      className="crisp-face size-[44px]"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
@@ -2017,7 +2018,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           onOpenMedia={(items, index) => setViewer({ items, start: index })}
                           onOpenContact={(id) => void messageContact(id)}
                           onOpenPerson={isGroup ? (id) => setPerson(state.users[id] ? { id, name: state.users[id].name } : { id, name: t("common.unknown") }) : undefined}
-                          quoted={quotedFrom(m, messages)}
+                          quoted={quotedFrom(m, messages, state.messages)}
                           pinned={pinnedIds.has(m.id)}
                           picking={!!picked}
                           picked={!!picked?.includes(m.id)}

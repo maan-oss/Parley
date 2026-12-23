@@ -468,9 +468,9 @@ function NewChat() {
         {split ? (
           header(t("chats.newChat"), t("common.back"), close)
         ) : (
-          // The name in the middle of its row, the close at the end.
-          <header className="relative flex h-[60px] shrink-0 items-center justify-center px-16 pb-2">
-            <h1 ref={bigName} data-morph="big" className="min-w-0 truncate text-[24px] leading-[30px] font-bold tracking-[-0.02em]">
+          // The name large at the start, the close at the end, as every drawer's (ui.tsx, Sheet).
+          <header className="relative flex h-[60px] shrink-0 items-center ps-5 pe-16 pb-2">
+            <h1 ref={bigName} data-morph="big" className="min-w-0 truncate text-[26px] leading-8 font-bold tracking-[-0.02em]">
               {t("chats.newChat")}
             </h1>
             <span ref={pillName} aria-hidden data-morph="small" className={cn(SHEET_TITLE_PILL, "pointer-events-none absolute inset-x-0 top-2 mx-auto w-fit")}>
