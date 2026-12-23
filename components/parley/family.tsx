@@ -141,7 +141,7 @@ function Hero({ icon: Icon, title, text, person }: { icon?: LucideIcon; title: R
       {person ? (
         <Avatar name={person.name} hue={person.hue} photo={person.photo} size={56} />
       ) : Icon ? (
-        <span aria-hidden className="metal grid size-12 shrink-0 place-items-center rounded-[16px]">
+        <span aria-hidden className="grid size-12 shrink-0 place-items-center text-foreground">
           <Icon size={24} strokeWidth={1.7} />
         </span>
       ) : null}
@@ -285,7 +285,7 @@ function CodeSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
 function Outcome({ icon: Icon, title, text, action }: { icon: LucideIcon; title: string; text?: string; action: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-4 py-8 text-center" role="status">
-      <span className="metal grid size-16 place-items-center rounded-[22px]">
+      <span className="grid size-16 place-items-center text-foreground">
         <Icon size={28} strokeWidth={1.7} />
       </span>
       <div>

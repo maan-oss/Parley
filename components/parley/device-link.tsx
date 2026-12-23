@@ -279,7 +279,7 @@ function Ask({ device, at, name, allowing, onDecide }: { device: string; at: num
   return (
     <div className="flex flex-col gap-5 pt-2" role="alertdialog" aria-labelledby="link-ask-title" aria-describedby="link-ask-text">
       <div className="flex flex-col items-center gap-4 text-center">
-        <span className="metal grid size-16 place-items-center rounded-[22px]">
+        <span className="grid size-16 place-items-center text-foreground">
           <DeviceIcon device={device} size={30} />
         </span>
         <h3 id="link-ask-title" className="max-w-[26ch] text-[19px] leading-snug font-semibold tracking-[-0.01em]">
@@ -310,7 +310,7 @@ function Ask({ device, at, name, allowing, onDecide }: { device: string; at: num
 function Outcome({ icon: Icon, title, text, action }: { icon: typeof Check; title: string; text?: string; action: React.ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-4 py-8 text-center" role="status">
-      <span className="metal grid size-16 place-items-center rounded-[22px]">
+      <span className="grid size-16 place-items-center text-foreground">
         <Icon size={28} strokeWidth={1.7} />
       </span>
       <div>

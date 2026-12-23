@@ -31,8 +31,10 @@ async function film(name, ms, run) {
   const on = (f) => { frames.push(f); cdp.send("Page.screencastFrameAck", { sessionId: f.sessionId }).catch(() => {}); };
   cdp.on("Page.screencastFrame", on);
   await cdp.send("Page.startScreencast", { format: "jpeg", quality: 70, maxWidth: 393, maxHeight: 852, everyNthFrame: 1 });
-  await w(60); await run(); await w(ms);
+  await w(60);
+  try { await run(); await w(ms); } finally {
   await cdp.send("Page.stopScreencast"); cdp.off("Page.screencastFrame", on);
+  }
   const t0 = frames[0]?.metadata.timestamp ?? 0;
   for (const f of fs.readdirSync(OUT)) if (f.startsWith(`${name}-`)) fs.unlinkSync(`${OUT}/${f}`);
   frames.forEach((f, i) => fs.writeFileSync(`${OUT}/${name}-${String(i).padStart(2, "0")}-${Math.round((f.metadata.timestamp - t0) * 1000)}.jpg`, Buffer.from(f.data, "base64")));
@@ -41,11 +43,13 @@ async function film(name, ms, run) {
 const step = async (n, fn) => { if (only.length && !only.includes(n)) return; try { await fn(); console.log("ok", n); } catch (e) { console.log("fail", n, String(e.message).split("\n").slice(0, 3).join(" | ")); await shot(`fail-${n}`); } };
 const tap = (role, name) => page.getByRole(role, { name, exact: true }).first().click();
 
+const choose = (n) => page.getByText(n, { exact: true }).first().click({ timeout: 4000 });
+
 await step("photo", async () => {
   await page.goto(`${BASE}/settings/account`); await w(1500);
-  await page.locator('input[type="file"][accept*="image"]').first().setInputFiles("/home/claude/work/portrait.jpg"); await w(1500);
+  await page.locator('input[type="file"][accept*="image"]').last().setInputFiles("/home/claude/work/portrait.jpg"); await w(1500);
   await shot("w0-photo");
-  const save = page.getByRole("button", { name: /^(Save|Done|Use photo|Set photo|Apply)$/ }).first();
+  const save = page.getByRole("button", { name: /^(Save photo|Save|Done|Use photo|Set photo|Apply)$/ }).first();
   if (await save.count()) await save.click();
   await w(2500);
 });
@@ -68,9 +72,9 @@ await step("status", async () => {
 });
 await step("theme", async () => {
   await page.goto(`${BASE}/settings/appearance`); await w(1800); await shot("w4-page");
-  for (const [a, b] of [["Light", "Dark"], ["Dark", "Light"], ["Light", "Automatic"], ["Automatic", "Dark"], ["Dark", "Automatic"], ["Automatic", "Light"]]) await film(`w4-${a}-${b}`, 800, () => tap("radio", b));
-  await film("w4-fast", 1200, async () => { for (const n of ["Dark", "Automatic", "Dark", "Light", "Dark"]) { await tap("radio", n); await w(130); } });
-  await tap("radio", "Light"); await w(800);
+  for (const [a, b] of [["Light", "Dark"], ["Dark", "Light"], ["Light", "Automatic"], ["Automatic", "Dark"], ["Dark", "Automatic"], ["Automatic", "Light"]]) await film(`w4-${a}-${b}`, 800, () => choose(b));
+  await film("w4-fast", 1200, async () => { for (const n of ["Dark", "Automatic", "Dark", "Light", "Dark"]) { await choose(n); await w(130); } });
+  await choose("Light"); await w(800);
 });
 await step("qr", async () => {
   await page.goto(`${BASE}/settings`); await w(3000);

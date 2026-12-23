@@ -28,38 +28,52 @@ function holeFor(width: number, safe: number): Hole {
   return { x, y: -3, w: 10, h: 10, real: false };
 }
 
-// The outline of the photo's circle and the camera run together as liquid is: a smooth union of the two, found along rays from
-// the photo's middle, closest together towards the camera. Points relative to (ox, oy).
+// The outline of the photo's circle and the camera run together as liquid is: a smooth union of the two. Both stand on one upright
+// line, so the outline is read off row by row, half a width each way; two pieces while they are apart, one once they have met.
+// Points relative to (ox, oy).
 function liquid(px: number, py: number, r: number, o: Hole, join: number, ox: number, oy: number): string {
   const hr = Math.min(o.w, o.h);
   const dist = (x: number, y: number) => {
-    const a = Math.hypot(x - px, y - py) - r;
-    const qx = Math.abs(x - o.x) - o.w + hr;
+    const a = Math.hypot(x, y - py) - r;
+    const qx = Math.abs(x) - o.w + hr;
     const qy = Math.abs(y - o.y) - o.h + hr;
     const b = Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - hr;
     const h = Math.min(1, Math.max(0, 0.5 + (0.5 * (b - a)) / join));
     return b + (a - b) * h - join * h * (1 - h);
   };
-  const far = Math.hypot(o.x - px, o.y - py) + o.w + o.h + 4;
-  const to = Math.atan2(o.y - py, o.x - px);
-  const n = 84;
-  let d = "";
-  for (let i = 0; i < n; i++) {
-    const u = (i / n) * 2 - 1;
-    const a = to + Math.PI * Math.sign(u) * Math.pow(Math.abs(u), 1.7);
-    const cx = Math.cos(a);
-    const cy = Math.sin(a);
-    // From outside in, so the camera's own end is taken with it.
-    let t = Math.max(far, r + 1);
-    for (let k = 0; k < 28; k++) {
-      const v = dist(px + cx * t, py + cy * t);
-      if (v < 0.15) break;
-      t -= Math.max(0.3, v * 0.9);
-      if (t <= 0) break;
+  const cross = (f: (v: number) => number, inside: number, outside: number) => {
+    for (let k = 0; k < 11; k++) {
+      const m = (inside + outside) / 2;
+      if (f(m) < 0) inside = m;
+      else outside = m;
     }
-    d += `${i ? "L" : "M"}${(px + cx * Math.max(t, 0) - ox).toFixed(1)} ${(py + cy * Math.max(t, 0) - oy).toFixed(1)}`;
+    return inside;
+  };
+  // The stretches of the upright line that are inside.
+  const top = Math.min(o.y - o.h, py - r) - 12;
+  const foot = Math.max(o.y + o.h, py + r) + 12;
+  const runs: [number, number][] = [];
+  let from: number | null = null;
+  for (let y = top; y <= foot; y += 1.5) {
+    const on = dist(0, y) < 0;
+    if (on && from === null) from = cross((v) => dist(0, v), y, y - 1.5);
+    if (!on && from !== null) {
+      runs.push([from, cross((v) => dist(0, v), y - 1.5, y)]);
+      from = null;
+    }
   }
-  return `path("${d}Z")`;
+  const wide = r + o.w + join;
+  const n = 44;
+  let d = "";
+  for (const [a, b] of runs) {
+    // Closer together towards both ends, where the outline turns.
+    const rows = Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * (1 - Math.cos((Math.PI * i) / n))) / 2);
+    const half = rows.map((y, i) => (i === 0 || i === n ? 0 : cross((v) => dist(v, y), 0, wide)));
+    d += `M${rows.map((y, i) => `${(px + half[i] - ox).toFixed(1)} ${(y - oy).toFixed(1)}`).join("L")}`;
+    for (let i = n - 1; i > 0; i--) d += `L${(px - half[i] - ox).toFixed(1)} ${(rows[i] - oy).toFixed(1)}`;
+    d += "Z";
+  }
+  return d ? `path("${d}")` : "circle(0px)";
 }
 
 export function SettingsHero({ onQr, qrRef, onSearch, onSignOut }: { onQr: () => void; qrRef: RefObject<HTMLButtonElement | null>; onSearch: (from: DOMRect) => void; onSignOut: () => void }) {

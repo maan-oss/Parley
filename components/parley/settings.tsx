@@ -1488,7 +1488,7 @@ function DevicesSection() {
   return (
     <Pad>
       <section className="glass mb-6 flex flex-col items-start gap-4 rounded-[24px] p-5 md:flex-row md:items-center">
-        <span className="metal grid size-12 shrink-0 place-items-center rounded-[16px]">
+        <span className="grid size-12 shrink-0 place-items-center text-foreground">
           <QrCode size={24} strokeWidth={1.7} />
         </span>
         <div className="min-w-0 flex-1">

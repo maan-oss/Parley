@@ -103,7 +103,7 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
 function BackupHead({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text?: string }) {
   return (
     <div className={cn("flex gap-3.5", text ? "items-start" : "items-center")}>
-      <span className="metal grid size-10 shrink-0 place-items-center rounded-[13px]">
+      <span className="grid size-10 shrink-0 place-items-center text-foreground">
         <Icon size={18} strokeWidth={1.9} aria-hidden />
       </span>
       <div className={cn("min-w-0 flex-1", text && "pt-0.5")}>

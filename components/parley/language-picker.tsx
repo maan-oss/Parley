@@ -60,13 +60,13 @@ function LanguageRow({ code, native, here, locale, on, onPick }: { code: Lang; n
       onClick={() => onPick(code)}
       className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] md:py-2.5"
     >
-      <PickMark on={on} />
       <span className="min-w-0 flex-1">
         <span className="block text-[15.5px] font-medium">
           <bdi lang={locale}>{native}</bdi>
         </span>
         {here !== native && <span className="mt-0.5 block text-[13px] text-muted-foreground">{here}</span>}
       </span>
+      <PickMark on={on} />
     </button>
   );
 }

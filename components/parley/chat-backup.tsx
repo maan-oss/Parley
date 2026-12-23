@@ -845,7 +845,7 @@ function UnlockSheet({
     body = (
       <>
         <div className="flex flex-col items-center gap-4 pt-1 text-center">
-          <span className="metal grid size-14 place-items-center rounded-full" aria-hidden>
+          <span className="grid size-14 place-items-center text-foreground" aria-hidden>
             <Check size={26} strokeWidth={2.2} />
           </span>
           <p className="text-[15.5px] leading-relaxed font-medium">

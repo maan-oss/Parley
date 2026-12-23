@@ -295,7 +295,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
     </div>
   ) : !selling ? (
     <div role="status" className="glass flex w-full items-center gap-3.5 rounded-[20px] px-4 py-4 text-start">
-      <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
+      <span className="grid size-10 shrink-0 place-items-center text-foreground">
         <Sparkles size={18} strokeWidth={1.9} aria-hidden />
       </span>
       <span className="min-w-0">
@@ -379,7 +379,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           {plusNow && (
             <section className="glass flex flex-col gap-3 rounded-[24px] p-4" data-plus-renewal>
               <div className="flex items-center gap-3">
-                <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
+                <span className="grid size-10 shrink-0 place-items-center text-foreground">
                   <Gem size={17} strokeWidth={2.1} aria-hidden />
                 </span>
                 <span className="min-w-0">

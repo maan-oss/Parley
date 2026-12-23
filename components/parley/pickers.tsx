@@ -739,7 +739,7 @@ function CustomColourTile({ on, open, name, onToggle }: { on: boolean; open: boo
       className="group grid min-w-0 place-items-center rounded-full focus-visible:outline-none"
     >
       <span style={{ background: RAINBOW }} className="relative block aspect-square w-full max-w-11 rounded-full transition-transform duration-base group-active:scale-[0.9]">
-        {(on || open) && <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.85)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />}
+        {on && <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.85)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />}
       </span>
     </button>
   );

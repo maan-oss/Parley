@@ -132,6 +132,8 @@ function lookFor(hex: string, night: boolean): Look {
     swatch: `linear-gradient(135deg, ${hsl(h, s, Math.min(80, l + 9))}, ${hsl(h, s, Math.max(8, l - 9))})`,
   };
 }
+// Each colour's own circle in the panel, worked out once.
+const SWATCHES: Record<string, string> = Object.fromEntries(COLOURS.map((hex) => [hex, lookFor(hex, false).swatch]));
 const backdrop = (o: Look) => `radial-gradient(120% 75% at 50% 40%, ${o.light} 0%, ${o.base} 45%, ${o.deep} 100%)`;
 function readStored(key: string): string | null {
   try {
@@ -483,18 +485,20 @@ const clockText = (ms: number) => {
 // Where things sit: the timer just under the top keys, and the card (square, up to 340 across) centred in the room between
 // it and the foot. With the colours open the timer steps aside and the card rides up and shrinks into the room above the panel.
 type Lay = { side: number; x: number; y: number; img: number; radius: number; panelTop: number; panelH: number; openY: number; openK: number; pillTop: number };
+// The time left, on a small pill under the card, and the space over it.
+const CHIP = 42;
 function layout(w: number, h: number, top: number, bottom: number): Lay {
   const pill = 46;
   const below = top + pill;
   const room = bottom - 18 - below;
-  const side = Math.floor(Math.max(150, Math.min(340, w - 56, room - 8)));
-  const y = Math.floor(below + Math.max(6, (room - side) / 2));
+  const side = Math.floor(Math.max(150, Math.min(340, w - 56, room - 8 - CHIP)));
+  const y = Math.floor(below + Math.max(6, (room - side - CHIP) / 2));
   const panelH = Math.floor(Math.min(440, Math.max(250, h * 0.48)));
   // The panel takes the foot's place: its bottom on the foot's buttons' bottom line.
   const panelTop = bottom + 48 - panelH;
   const openRoom = panelTop - 12 - top;
-  const openSide = Math.min(side, Math.max(120, openRoom - 8));
-  const openY = Math.floor(top + Math.max(4, (openRoom - openSide) / 2));
+  const openSide = Math.min(side, Math.max(120, openRoom - 8 - CHIP));
+  const openY = Math.floor(top + Math.max(4, (openRoom - openSide - CHIP) / 2));
   return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side, pillTop: top + 4 };
 }
 
@@ -728,6 +732,17 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
               {gone && <Dust key={gone.key} shape={gone.shape} ink={look.ink} size={lay.img} onDone={() => setGone(null)} />}
             </div>
           </motion.div>
+          {code && (
+            <motion.span
+              className="absolute left-1/2 rounded-full bg-black/[0.16] px-[13px] py-[6px] text-[13px] leading-[17px] font-medium whitespace-nowrap text-white tabular-nums"
+              style={{ top: lay.y + lay.side + 12, x: "-50%", opacity: "var(--qr-in, 1)" }}
+              initial={false}
+              animate={{ y: open ? lay.openY + lay.side * lay.openK + 10 - (lay.y + lay.side + 12) : 0 }}
+              transition={spring}
+            >
+              {t("settings.qr.expires", { time: clockText(left) })}
+            </motion.span>
+          )}
         </>
       )}
 
@@ -862,7 +877,6 @@ function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: 
         <div className="mx-auto grid max-w-[372px] grid-cols-6 gap-x-[10px] gap-y-[14px]">
           {COLOURS.map((hex) => {
             const on = hex === colour;
-            const sw = lookFor(hex, false).swatch;
             return (
               <button
                 key={hex}
@@ -871,16 +885,10 @@ function ColourPanel({ from, root, top, height, colour, look, onPick }: { from: 
                 aria-checked={on}
                 aria-label={hex}
                 onClick={() => onPick(hex)}
-                className="relative aspect-square w-full rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08),0_4px_10px_-6px_rgb(0_0_0/0.4)] transition-transform duration-150 active:scale-90"
-                style={{ background: sw }}
+                className="relative aspect-square w-full rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] transition-transform duration-150 active:scale-90"
+                style={{ background: SWATCHES[hex] }}
               >
-                <motion.span
-                  aria-hidden
-                  className="absolute inset-[5px] rounded-full border-[2.5px] border-white"
-                  initial={false}
-                  animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.6 }}
-                  transition={{ type: "spring", visualDuration: 0.3, bounce: 0.3 }}
-                />
+                <span aria-hidden className={cn("absolute inset-[5px] rounded-full border-[2.5px] border-white transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]", on ? "opacity-100" : "scale-60 opacity-0")} />
               </button>
             );
           })}
