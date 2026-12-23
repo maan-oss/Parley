@@ -98,6 +98,9 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
 /** The drawer a piece of content is drawn in, so it can fold the drawer's name away for a lifted search. */
 val LocalSheet = androidx.compose.runtime.compositionLocalOf<SheetSpec?> { null }
 
+/** A drawer's own ground. */
+internal fun sheetGround(c: app.parley.android.ui.theme.Palette) = if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7)
+
 object Sheets {
     /** `parked`: stepped down out of view under a drawer opened over it (push), kept alive, and back up when that one goes. */
     /**
@@ -315,7 +318,7 @@ object Sheets {
                     .graphicsLayer { translationY = rise.value * drop() + pull.value }
                     .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
                     // Being reshaped into another drawer, it has no ground of its own: only its content, fading over that one.
-                    .background(if (entry.morphOut) Color.Transparent else if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
+                    .background(if (entry.morphOut) Color.Transparent else sheetGround(c))
                     // Reshaping: as tall as the drawer it came from at first, then its own height, on the spring.
                     .layout { m, cons ->
                         val p = m.measure(cons)
@@ -371,6 +374,7 @@ object Sheets {
                         )
                     },
             ) {
+                val under = rememberGlassSource(sheetGround(c))
                 val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
                 // Scrolled, what goes up under the pill and the close fades out before it gets there (the pages' edgeTop), so a
                 // search field or a row never shows cut through behind them. Read while drawn: scrolling composes nothing.
@@ -388,7 +392,7 @@ object Sheets {
                             )
                         }
                     }
-                Column(Modifier.fillMaxWidth().graphicsLayer { alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
+                Column(Modifier.fillMaxWidth().glassSource(under).graphicsLayer { alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding()) {
                     if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
@@ -412,10 +416,10 @@ object Sheets {
                         foot { if (!entry.leaving) entry.leaving = true }
                     }
                 }
-                if (over) {
+                if (over) GlassOver(under) {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
                     if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
-                        MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 48.dp))
+                        MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }
                 }
@@ -425,23 +429,9 @@ object Sheets {
     }
 }
 
-/** ui.tsx CloseX, round: a glass circle of 36 with an X of 18 at 2.1, the words at 70%. */
+/** A drawer's close: the app's one key. */
 @Composable
-fun CloseX(modifier: Modifier = Modifier, label: String = t("common.close"), onClick: () -> Unit) {
-    val c = P.colors
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val scale by androidx.compose.animation.core.animateFloatAsState(if (pressed) 0.92f else 1f, tween(Motion.Base), label = "x")
-    Box(
-        modifier
-            .size(36.dp)
-            .graphicsLayer { scaleX = scale; scaleY = scale }
-            .glass(c, CircleShape)
-            .clickable(interactionSource = source, indication = null, onClick = onClick)
-            .semantics { contentDescription = label },
-        contentAlignment = Alignment.Center,
-    ) { Icon(Lucide.x, c.foreground.copy(alpha = 0.7f), size = 18.dp, stroke = 2.1f) }
-}
+fun CloseX(modifier: Modifier = Modifier, label: String = t("common.close"), onClick: () -> Unit) = CircleButton(Lucide.x, label, modifier, onClick = onClick)
 
 /** A sheet's card of choices with one tick that travels to the one picked (chat-sheets.tsx MuteSheet's list, RadioMark). */
 @Composable

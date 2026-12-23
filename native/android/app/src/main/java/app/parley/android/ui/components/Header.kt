@@ -245,7 +245,7 @@ fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowSc
     var pillBox by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     Box(Modifier.fillMaxWidth()) {
         Row(
-            Modifier.fillMaxWidth().statusBarsPadding().height(66.dp).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
+            Modifier.fillMaxWidth().statusBarsPadding().height(66.dp).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // The pill's words are 15.5 to the big name's 34.
@@ -273,7 +273,7 @@ fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowSc
                         },
                 )
             }
-            Row(Modifier.height(40.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            Row(Modifier.height(KEY), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
         }
         // The small name on its pill, in the middle of the row at the status bar plus 16 (SHEET_TITLE_PILL).
         Box(
@@ -296,7 +296,7 @@ fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowSc
                         scaleY = g
                     }
                 }
-                .glass(c, CircleShape)
+                .liquidGlass(c, CircleShape)
                 .padding(horizontal = 16.dp, vertical = 6.dp),
         ) { Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }
     }
@@ -353,7 +353,7 @@ fun Modifier.morphPill(m: TitleMorph, scale: Float, morph: () -> Float): Modifie
 fun MorphPill(title: String, m: TitleMorph, scale: Float, morph: () -> Float, modifier: Modifier = Modifier) {
     val c = P.colors
     Box(
-        modifier.morphPill(m, scale, morph).glass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
+        modifier.morphPill(m, scale, morph).liquidGlass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
     ) { Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }
 }
 
@@ -432,27 +432,15 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
     }
     // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
     Box(modifier.fillMaxWidth().statusBarsPadding()) {
-        Row(Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            // Scrolled, with the name on its pill, the back arrow and the page's own keys stand on the same glass as the pill,
-            // grown in with it, so they read over what scrolls under them.
-            val c = P.colors
-            Box(
-                Modifier.size(40.dp).semantics { contentDescription = t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (morph != null) Box(Modifier.matchParentSize().graphicsLayer { val k = morph(); alpha = k; scaleX = 0.8f + 0.2f * k; scaleY = 0.8f + 0.2f * k }.glass(c, CircleShape))
-                app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground, size = 24.dp, stroke = 2f)
-            }
-            Spacer(Modifier.width(6.dp))
+        Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
+            Spacer(Modifier.width(12.dp))
             Box(Modifier.weight(1f)) {
                 Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.56).sp), maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, morph) else Modifier)
             }
-            Box(contentAlignment = Alignment.Center) {
-                if (morph != null) Box(Modifier.matchParentSize().graphicsLayer { val k = morph(); alpha = k; scaleX = 0.9f + 0.1f * k; scaleY = 0.9f + 0.1f * k }.glass(c, CircleShape))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
-            }
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
         }
-        if (morph != null) MorphPill(title, tm, 15.5f / 28f, morph, Modifier.align(Alignment.TopCenter).padding(top = 16.dp).padding(horizontal = 56.dp))
+        if (morph != null) MorphPill(title, tm, 15.5f / 28f, morph, Modifier.align(Alignment.TopCenter).padding(top = 12.dp).padding(horizontal = 64.dp))
     }
 }
 
@@ -499,10 +487,11 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     val density = androidx.compose.ui.platform.LocalDensity.current
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val fade = Modifier.fadeUnder { headH }
+    val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().background(P.colors.background)) {
         val composedHeadH = headH
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
-        Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { header() }
+        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
+        GlassOver(behind) { Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { header() } }
     }
 }
 

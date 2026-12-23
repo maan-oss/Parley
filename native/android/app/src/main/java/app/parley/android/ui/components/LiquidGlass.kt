@@ -25,20 +25,14 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.colorControls
-import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.runtimeShaderEffect
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.geometry.isSpecified
 
 // Liquid glass, one material for everything that floats over what scrolls: a chat's keys and message box, the tab bar, a title's
-// keys, a menu. What is behind is softened, a little brighter in colour, and bent inwards in the last 15 at its edge, where a thin
-// light runs along the top. The page behind is marked with [glassSource], and what floats over it is put in [GlassOver]; a piece
-// outside one (on a card, in a sheet) lies on flat ground, where glass shows nothing, and is drawn solid with the same rim.
-//
-// The numbers are globals.css --lg-*: a blur of 10, a rim of 15 that bends by up to a third of the corner.
-
-internal val GLASS_BLUR = 10.dp
-/** Behind what carries words of its own over a busy page (a menu): --lg-deep. */
-internal val GLASS_DEEP = 20.dp
-internal val GLASS_RIM = 15.dp
-internal val GLASS_BEND = 22.dp
+// keys, a menu. How it looks is in GlassOptics.kt, how it moves in GlassMotion.kt, and one piece of it is GlassPiece.kt. The page
+// behind is marked with [glassSource], and what floats over it is put in [GlassOver]; a piece outside one (on a card, in a sheet)
+// lies on flat ground and is drawn with the colour the same glass has over that ground, the same edge and the same shadow.
 
 /** The page behind the glass drawn here, or null where there is none (or the phone can't, or is saving power). */
 val LocalGlassSource = compositionLocalOf<Backdrop?> { null }
@@ -66,42 +60,88 @@ fun Modifier.glassSource(source: LayerBackdrop?): Modifier = if (source == null)
 @Composable
 fun GlassOver(source: Backdrop?, content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassSource provides source, content = content)
 
-/** A menu's glass: frosted deeper, with more of its own colour, so its words read over anything. */
-fun Modifier.menuGlass(c: Palette, shape: Shape, solid: Color = c.surface): Modifier = this.liquidGlass(c, shape, face = if (c.dark) 0.7f else 0.72f, solid = solid, deep = true)
+/** A menu's glass: the same material, floating higher (a wider shadow). It never turns dark over a dark page, as small pieces may. */
+fun Modifier.menuGlass(c: Palette, shape: Shape, solid: Color = c.glassFace()): Modifier = this.liquidGlass(c, shape, solid = solid, deep = true)
 
-/** The light along the top of a piece of glass and the breath of shade along its foot. */
-fun Modifier.glassRim(c: Palette, shape: Shape): Modifier = this
-    .innerShadow(shape, Shadow(radius = 1.dp, color = Color.White.copy(alpha = if (c.dark) 0.2f else 0.95f), offset = DpOffset(0.dp, 0.75.dp)))
-    .innerShadow(shape, Shadow(radius = 6.dp, color = Color.White.copy(alpha = if (c.dark) 0.05f else 0.45f), offset = DpOffset(0.dp, 2.dp)))
-    .innerShadow(shape, Shadow(radius = 1.dp, color = if (c.dark) Color.White.copy(alpha = 0.09f) else Color.Black.copy(alpha = 0.05f), offset = DpOffset(0.dp, (-0.75).dp)))
+/** The light along the edge of a piece of glass, for a surface that draws its own face. */
+fun Modifier.glassRim(c: Palette, shape: Shape): Modifier = this.then(GlassRimElement(c.dark, shape))
 
-/** The short shadow close under a floating piece, and the hairline just outside its edge. */
-private fun Modifier.glassLift(c: Palette, shape: Shape): Modifier = this
-    .softShadow(shape, Shadow(radius = if (c.dark) 20.dp else 22.dp, spread = (-8).dp, color = Color.Black.copy(alpha = if (c.dark) 0.55f else 0.2f), offset = DpOffset(0.dp, 8.dp)))
-    .softShadow(shape, Shadow(radius = 3.dp, color = Color.Black.copy(alpha = if (c.dark) 0.3f else 0.05f), offset = DpOffset(0.dp, 1.dp)))
-    .softShadow(shape, Shadow(radius = 0.dp, spread = 0.5.dp, color = if (c.dark) Color.Black.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.07f)))
+private data class GlassRimElement(val dark: Boolean, val shape: Shape) : androidx.compose.ui.node.ModifierNodeElement<GlassRimNode>() {
+    override fun create() = GlassRimNode(dark, shape)
+    override fun update(node: GlassRimNode) { node.dark = dark; node.shape = shape }
+    override fun androidx.compose.ui.platform.InspectorInfo.inspectableProperties() { name = "glassRim" }
+}
+
+private class GlassRimNode(var dark: Boolean, var shape: Shape) : Modifier.Node(), androidx.compose.ui.node.DrawModifierNode {
+    private val edge = GlassEdge()
+    override fun androidx.compose.ui.graphics.drawscope.ContentDrawScope.draw() {
+        edge.fit(shape, size, layoutDirection, this, dark)
+        drawContent()
+        with(edge) { bevel() }
+    }
+}
 
 /**
- * A floating piece of glass. `face` is how much of its own colour it has (a menu, which carries words, has more), `solid` what it
- * is where it can't be seen through.
+ * A floating piece of glass. `solid` is what it is where nothing scrolls under it (or the phone can't show it); `deep` a piece
+ * that floats over the page (a menu, a popover). `face` is kept for its callers: glass has one face.
  */
-fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = if (c.dark) 0.52f else 0.6f, solid: Color = c.surface, lifted: Boolean = true, deep: Boolean = false): Modifier = composed {
+@Suppress("UNUSED_PARAMETER")
+fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Color = c.glassFace(), lifted: Boolean = true, deep: Boolean = false, tint: Color = Color.Transparent): Modifier = composed {
     val source = LocalGlassSource.current
-    val base = if (lifted) Modifier.glassLift(c, shape) else Modifier
-    if (source == null) return@composed base.clip(shape).background(solid).glassRim(c, shape)
+    val touch = remember { GlassTouch() }
+    if (source == null) return@composed this.then(GlassPieceElement(c, shape, Face.Flat, if (tint.alpha > 0f) tint.compositeOver(solid) else solid, lifted, deep, true, touch)).clip(shape)
+    val shaded = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    val base = this.then(GlassPieceElement(c, shape, Face.None, Color.Transparent, lifted, deep, true, touch))
+    val edge = remember { GlassEdge() }
     base.drawBackdrop(
         backdrop = source,
         shape = { shape },
-        effects = {
-            colorControls(brightness = if (c.dark) 0f else 0.03f, saturation = 1.6f)
-            blur((if (deep) GLASS_DEEP else GLASS_BLUR).toPx())
-            lens(GLASS_RIM.toPx(), GLASS_BEND.toPx())
+        effects = effects@{
+            // Attached before it was laid out: there is nothing to light yet.
+            if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
+            val short = size.minDimension / density
+            if (shaded) {
+                blur(blurRadius(FROST * density))
+                // Room for the light that spills in from outside the edge.
+                val reach = 60f
+                padding = maxOf(padding, reach * density)
+                edge.fit(shape, size, layoutDirection, this, c.dark)
+                val r = edge.radii
+                val pad = padding
+                val lit = touch.light
+                runtimeShaderEffect("parley-glass", GLASS_AGSL, "content") {
+                    setFloatUniform("offset", -pad, -pad)
+                    setFloatUniform("size", size.width / density, size.height / density)
+                    setFloatUniform("radii", r[0] / density, r[1] / density, r[2] / density, r[3] / density)
+                    setFloatUniform("px", density)
+                    setFloatUniform("dark", if (c.dark) 1f else 0f)
+                    setFloatUniform("optics", minOf(20f, short * 0.25f), minOf(1f, 120f / short), 0f, 0f)
+                    val t = faceTone(c.dark)
+                    setFloatUniform("tone", t[0], t[1], t[2], t[3])
+                    setFloatUniform("lights", if (c.dark) 0.275f else 0.198f, if (c.dark) 0.0825f else 0.099f, lit)
+                    setFloatUniform("paper", if (c.dark) 0f else PAPER)
+                    setFloatUniform("reach", reach)
+                    setFloatUniform("tint", tint.red, tint.green, tint.blue, tint.alpha)
+                    setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)
+                }
+            } else {
+                // Android 12: the same face as near as a colour matrix and a wash can take it, without the bend.
+                colorControls(saturation = 1.9f)
+                blur(blurRadius(FROST * density))
+            }
         },
-        // The rim and the shadow are the app's own, the same on glass that is solid.
+        // The edge and the shadow are the piece's own, the same on glass that is solid.
         highlight = null,
         shadow = null,
-        onDrawSurface = { drawRect(c.surface.copy(alpha = face)) },
-    ).clip(shape).glassRim(c, shape)
+        onDrawSurface = {
+            if (!shaded) {
+                drawRect(if (c.dark) Color(0x803C3C3C) else Color(0x8CFFFFFF))
+                if (tint.alpha > 0f) drawRect(tint)
+                edge.fit(shape, size, layoutDirection, this, c.dark)
+                with(edge) { bevel() }
+            }
+        },
+    )
 }
 
 /** globals.css glass-clear: clear glass over a picture or a video (a play key, a photo's time): a breath of shade and the same rim. */

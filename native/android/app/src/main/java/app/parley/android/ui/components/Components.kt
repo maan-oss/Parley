@@ -118,11 +118,20 @@ internal class PressLook private constructor(private val scaleTo: Float) : andro
         override fun onAttach() {
             coroutineScope.launch {
                 var down = 0
+                var piece: GlassPieceNode? = null
                 source.interactions.collect { i ->
                     when (i) {
-                        is androidx.compose.foundation.interaction.PressInteraction.Press -> down++
-                        is androidx.compose.foundation.interaction.PressInteraction.Release, is androidx.compose.foundation.interaction.PressInteraction.Cancel -> down = (down - 1).coerceAtLeast(0)
+                        is androidx.compose.foundation.interaction.PressInteraction.Press -> {
+                            down++
+                            // A piece of glass answers as glass does; a row or plain words keep the give below.
+                            if (down == 1 && scaleTo < 0.995f) piece = pieceUnder()?.also { it.press(i.pressPosition) }
+                        }
+                        is androidx.compose.foundation.interaction.PressInteraction.Release, is androidx.compose.foundation.interaction.PressInteraction.Cancel -> {
+                            down = (down - 1).coerceAtLeast(0)
+                            if (down == 0) { val p = piece; piece = null; if (p != null) { p.release(); return@collect } }
+                        }
                     }
+                    if (piece != null) return@collect
                     val target = if (down > 0) 1f else 0f
                     launch { k.animateTo(target, Motion.press) }
                 }
@@ -242,23 +251,60 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
 /** lib/format.ts initials: the first letter of each of the first two words. */
 fun initials(name: String): String = name.split(" ").filter { it.isNotEmpty() }.take(2).joinToString("") { it.substring(0, it.offsetByCodePoints(0, 1)).uppercase() }
 
-/** A round button with its own solid background (header and footer controls never sit on a band). */
+/** Every round key in the app is this high, whatever it holds: back, more, new, camera, close. */
+val KEY = 44.dp
+
+/** A key's symbol: one weight and one optical size (a chevron and a cross fill less of their box than a camera does). */
+private fun keySymbol(icon: LineIcon): Dp = when (icon) {
+    Lucide.chevronLeft, Lucide.chevronRight -> 27.dp
+    Lucide.x, Lucide.plus, Lucide.ellipsis -> 23.dp
+    else -> 21.dp
+}
+
+/**
+ * The one round key: the ⋯, the plus, the camera, back and close, on every page, in every sheet and over every chat. The same
+ * glass, size, symbol weight and press. `size` and `iconSize` are kept for its callers and no longer change it, but for a key
+ * asked to be small (under 36) inside something else.
+ */
 @Composable
-fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, size: Dp = 40.dp, iconSize: Dp = 20.dp, dark: Boolean = false, onClick: () -> Unit) {
+fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, size: Dp = KEY, iconSize: Dp = 0.dp, dark: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     val c = P.colors
+    val small = size < 36.dp
     Box(
         modifier
-            .size(size)
+            .size(if (small) size else KEY)
             .semantics {
                 contentDescription = label
                 role = Role.Button
             }
-            .press(onClick = onClick)
-            .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape, solid = c.chrome, lifted = LocalGlassSource.current != null)),
+            .press(enabled = enabled, onClick = onClick)
+            .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, if (dark) c.metalText else c.foreground, size = iconSize, stroke = 1.8f)
+        Icon(icon, if (dark) c.metalText else c.foreground, Modifier.graphicsLayer { alpha = if (enabled) 1f else 0.35f; if (icon == Lucide.chevronLeft) translationX = -1.dp.toPx() }, size = if (small) (if (iconSize > 0.dp) iconSize else 16.dp) else keySymbol(icon), stroke = 2f)
     }
+}
+
+/** The same key made wide, for words or for several symbols side by side (each a [KeyPart]). */
+@Composable
+fun PillKey(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, dark: Boolean = false, padding: Dp = 16.dp, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+    val c = P.colors
+    Row(
+        modifier.height(KEY).then(if (onClick != null) Modifier.press(onClick = onClick) else Modifier)
+            .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)).padding(horizontal = padding),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
+}
+
+/** One symbol of a [PillKey] that holds several: pressed, the whole pill answers. */
+@Composable
+fun KeyPart(icon: LineIcon, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = P.colors
+    Box(
+        modifier.size(KEY).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.9f, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, c.foreground, size = keySymbol(icon), stroke = 2f) }
 }
 
 /** The main button of a screen: dark, full pill. */
