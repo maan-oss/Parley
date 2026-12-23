@@ -83,6 +83,7 @@ fun previewOf(kind: String, body: String, meta: JSONObject, deleted: Boolean, mi
     val gif = (kind == "video" || kind == "image") && meta.optBoolean("gif")
     return when (kind) {
         "text" -> {
+            if (meta.optInt("locAsk") == 1) return PreviewLine(Lucide.locateFixed, t(if (mine) "thread.askLocation.menu" else "thread.askLocation.preview"))
             if (meta.optBoolean("statusMention")) return PreviewLine(Lucide.atSign, t("thread.preview.statusMention"))
             val direct = !mine && meta.optJSONArray("mentions")?.let { a -> (0 until a.length()).any { a.optString(it) == meId } } == true && !meta.optBoolean("mentionRole")
             val tag = "@$meName"

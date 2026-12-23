@@ -258,13 +258,16 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val scope = rememberCoroutineScope()
     // Location: the phone's permission first, then the choice of now or live.
     var locationNext by remember { mutableStateOf(false) }
+    // The ask it answers (LocationAsk.kt): what is shared goes as a reply to it.
+    var answering by remember { mutableStateOf<String?>(null) }
     val askWhere = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()) { got ->
         if (got.values.any { it }) locationNext = true else app.parley.android.ui.components.Toasts.show(t("thread.native.needLocation"))
     }
     LaunchedEffect(locationNext) {
         if (!locationNext) return@LaunchedEffect
         locationNext = false
-        showLocationSheet(context, chatId)
+        showLocationSheet(context, chatId, answering)
+        answering = null
     }
     // When the other person's safety number changed (their devices' keys), looked at again as the chat opens. Off with
     // Security notifications off, as on the website.
@@ -416,6 +419,14 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
 
     // The quoted messages' colour and picture, from the messages here (a reply carries only the name and words).
     val byId = remember(messages) { messages.associateBy { it.id } }
+    // Who has answered each "where are you", and how to answer one.
+    val asks = remember(messages, chat?.kind, chat?.name) {
+        LocationAsks(messages.filter { it.kind == "location" && !it.deleted && it.reply != null }.groupBy { it.reply!!.messageId }, if (chat?.kind == "direct") chat?.name else null) { id ->
+            answering = id
+            if (app.parley.android.data.Where.allowed(context)) locationNext = true
+            else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
+        }
+    }
     // Days, from the newest item to the oldest: which day each row of the list belongs to (for the label that floats at the top).
     val dayOf = remember(items) {
         val out = arrayOfNulls<Item.Day>(items.size)
@@ -532,7 +543,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     is Chip.Money -> moneySheet(chip, if (m.mine) myId.orEmpty() else m.senderId, if (m.mine) "" else m.senderName)
                 }
             }
-            androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalLocationAsks provides asks, LocalFind provides if (searching) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
                 // What the glass looks through to is never drawn as that glass.
                 app.parley.android.ui.components.GlassOver(null) { Box(Modifier.fillMaxSize().glassSource(listBehind)) {
                 LazyColumn(
@@ -683,8 +694,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     else askCamera.launch(android.Manifest.permission.CAMERA)
                 })
                 add(AttachItem("location", t("thread.preview.location"), Lucide.mapPin) {
+                    answering = null
                     if (app.parley.android.data.Where.allowed(context)) locationNext = true
                     else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
+                })
+                add(AttachItem("askLocation", t("thread.askLocation.menu"), Lucide.locateFixed) {
+                    try { repo.engine.sendKind(chatId, "text", t("thread.askLocation.body"), "{\"locAsk\":1}", null) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
                 })
                 add(AttachItem("contact", t("thread.preview.contact"), Lucide.contact) {
                     val reply = replyTo?.id
@@ -2612,7 +2627,7 @@ private fun reactSheet(messageId: String) {
 }
 
 /** Where to share from: this spot once, or live for a while (15 minutes, an hour, 8 hours, as the website offers), in a drawer. */
-private fun showLocationSheet(context: android.content.Context, chatId: String) {
+private fun showLocationSheet(context: android.content.Context, chatId: String, answers: String? = null) {
     val repo = ParleyApp.instance.repo
     val toast = app.parley.android.ui.components.Toasts
     // location-sheet.tsx liveLength: "15 minutes", "1 hour", "8 hours", in the app's language.
@@ -2627,7 +2642,7 @@ private fun showLocationSheet(context: android.content.Context, chatId: String) 
             val at = app.parley.android.data.Where.now(context)
             if (at == null) toast.show(t("thread.location.unavailableTitle"))
             else try {
-                val id = repo.engine.shareLiveLocation(chatId, at.latitude, at.longitude, minutes.toUInt())
+                val id = repo.engine.shareLiveLocation(chatId, at.latitude, at.longitude, minutes.toUInt(), answers)
                 app.parley.android.data.LiveLocationService.start(context, id, System.currentTimeMillis() + minutes * 60_000L)
             } catch (e: Exception) {
                 toast.show(t("errors.network"))
@@ -2643,7 +2658,7 @@ private fun showLocationSheet(context: android.content.Context, chatId: String) 
                     val at = app.parley.android.data.Where.now(context)
                     if (at == null) toast.show(t("thread.location.unavailableTitle"))
                     else try {
-                        repo.engine.sendKind(chatId, "location", "", org.json.JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), null)
+                        repo.engine.sendKind(chatId, "location", "", org.json.JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), answers)
                     } catch (e: Exception) {
                         toast.show(t("errors.network"))
                     }

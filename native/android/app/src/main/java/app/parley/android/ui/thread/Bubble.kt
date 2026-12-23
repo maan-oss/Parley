@@ -357,6 +357,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 }
                 return@BubbleFace
             }
+            if (isLocationAsk(m)) return@BubbleFace LocationAskBlock(m, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
                 Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)) {
@@ -655,7 +656,7 @@ fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb
         Row(
             Modifier
                 .widthIn(max = 260.dp)
-                .graphicsLayer { alpha = 0.86f }
+                .graphicsLayer { alpha = 0.86f; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha }
                 .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = if (c.dark) Color.Black.copy(alpha = 0.25f) else Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(shape)
                 .background(face)

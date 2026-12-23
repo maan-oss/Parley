@@ -1882,6 +1882,82 @@ class ScreenShots {
 
     /** A plan whose maker lets each guest in: someone waiting counts nowhere until then, and can be turned away. */
     @Test
+    fun planCosts() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val start = System.currentTimeMillis() + 9 * 86_400_000L
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Mia’s 30th").put("tz", "Australia/Brisbane").put("currency", "AUD").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 19)
+        val made = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan.toString(), "Lena Brooks") })
+        val id = made.optString("id"); val key = made.optString("key")
+        fun say(e: Engine, name: String, paid: String?) = runBlocking { e.planAnswer(id, key, org.json.JSONObject().put("name", name).put("choice", "yes").put("can", org.json.JSONArray()).put("bring", org.json.JSONArray()).apply { if (paid != null) put("paid", org.json.JSONArray(paid)) }.toString()) }
+        val ravi = friend("Ravi Kumar"); val noor = friend("Noor Haddad")
+        // Known to her, so each can be asked in their own chat.
+        val raviChat = runBlocking { ravi.openDirect(me) }; ravi.sendText(raviChat, "Hey", null)
+        runBlocking { noor.openDirect(me) }
+        say(repo.engine, "Lena Brooks", null); say(ravi, "Ravi Kumar", """[{"what":"Balloons","cents":3000,"kind":"shopping"}]"""); say(noor, "Noor Haddad", null)
+        fun mine() = org.json.JSONObject(runBlocking { repo.engine.planPage(id, key) }).getJSONArray("people").let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.first { it.optString("who") == me }.getJSONObject("answer")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Add expense").fetchSemanticsNodes().isNotEmpty() }
+        fun go(n: Int = 20) = repeat(n) { compose.mainClock.advanceTimeBy(50); Thread.sleep(15) }
+        compose.onNodeWithText("Add expense").performScrollTo(); go()
+        compose.onNodeWithText("You owe Ravi Kumar").assertExists()
+        shot("330-costs")
+        compose.onNodeWithText("Add expense").performClick(); go()
+        for (k in listOf("8", "4", ".", "5")) { compose.onNodeWithContentDescription(k).performClick(); go(4) }
+        shot("331-expense")
+        compose.onNodeWithText("Save expense").performClick(); go(30)
+        waitFor("the expense kept") { mine().optJSONArray("paid")?.optJSONObject(0)?.optInt("cents") == 8450 }
+        org.junit.Assert.assertEquals("Food", mine().getJSONArray("paid").getJSONObject(0).getString("what"))
+        shot("332-costs-added")
+        compose.onNodeWithText("Split").performScrollTo().performClick(); go(30)
+        shot("333-split-one")
+        // Ravi tapped in; Noor held a moment, carried up into the drop and let go.
+        compose.onNodeWithContentDescription("Ravi Kumar").performTouchInput { down(center); up() }; go(3)
+        shot("334-split-neck"); go(30)
+        compose.onNodeWithContentDescription("Ravi Kumar $42.25").assertExists()
+        val noorAt = compose.onNodeWithContentDescription("Noor Haddad")
+        noorAt.performTouchInput { down(center) }; compose.mainClock.advanceTimeBy(250); Thread.sleep(260); go(4)
+        noorAt.performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(-20f, -200f)) }; go(3)
+        noorAt.performTouchInput { moveBy(androidx.compose.ui.geometry.Offset(-60f, -330f)) }; go(6)
+        shot("335-split-held")
+        noorAt.performTouchInput { up() }; go(30)
+        shot("336-split-three")
+        compose.onNodeWithContentDescription("Noor Haddad $28.16").assertExists()
+        compose.mainClock.autoAdvance = false
+        compose.onNodeWithText("Request $56.33").performClick()
+        for (i in 0..9) { compose.mainClock.advanceTimeBy(110); Thread.sleep(15); org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.onRoot().captureRoboImage("$shots/337-split-$i.png") }
+        compose.mainClock.autoAdvance = true
+        go(20); shot("339-split-sent")
+        waitFor("the split kept") { mine().getJSONArray("paid").getJSONObject(0).optJSONArray("with")?.length() == 2 }
+        waitFor("Ravi asked for his share") { runBlocking { ravi.refresh() }; ravi.messages(raviChat, null, 20L).any { "Your share of Food is $28.17" in it.body } }
+    }
+
+    @Test
+    fun askLocation() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(repo.engine.me()!!.id) }
+        val asked = ravi.sendKind(chat, "text", "Where are you? Share your location with me.", """{"locAsk":1}""", null)
+        waitFor("the ask") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20L).any { it.id == asked } }
+        val mine = repo.engine.sendKind(chat, "text", "Where are you? Share your location with me.", """{"locAsk":1}""", null)
+        waitFor("both asks") { runBlocking { ravi.refresh() }; ravi.messages(chat, null, 20L).any { it.id == mine } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Share my location").fetchSemanticsNodes().isNotEmpty() }
+        shot("340-ask")
+        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, mine)
+        repo.engine.sendKind(chat, "location", "", """{"lat":-27.471,"lng":153.03}""", asked)
+        compose.waitUntil(20_000) { runBlocking { repo.refresh() }; compose.onAllNodesWithText("You shared your location").fetchSemanticsNodes().isNotEmpty() && compose.onAllNodesWithText("Ravi shared their location").fetchSemanticsNodes().isNotEmpty() }
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("341-answered")
+    }
+
+    @Test
     fun planApprove() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
@@ -2467,10 +2543,10 @@ class ScreenShots {
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
         ravi.sendText(chat, "On my way, follow along", null)
-        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u)
+        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, null)
         waitFor("Ravi's live share") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { it.kind == "location" && !it.waiting } }
         repo.send(chat, "See you soon", null)
-        repo.engine.shareLiveLocation(chat, -27.4710, 153.0300, 15u)
+        repo.engine.shareLiveLocation(chat, -27.4710, 153.0300, 15u, null)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Stop sharing").fetchSemanticsNodes().isNotEmpty() }

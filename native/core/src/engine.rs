@@ -2515,8 +2515,8 @@ impl Engine {
         }
         let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
         let has = |k: &str| meta.get(k).map(|p| p.is_object()).unwrap_or(false);
-        // A text with meta carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
-        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention")) {
+        // A text with meta asks where someone is (location-ask.tsx), or carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
+        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention") && meta.get("locAsk").is_none()) {
             return Err(fail("failed"));
         }
         let id = self.inner.queue_message_with(&chat_id, &kind, body, meta, reply_to, vec![])?;
@@ -2527,13 +2527,13 @@ impl Engine {
 
     /// Starts sharing this phone's live location in a chat for 15, 60 or 480 minutes (lib/message-meta.ts LIVE_DURATIONS): a
     /// location message whose later positions are sealed with a key of its own that the message carries. Returns its id.
-    pub fn share_live_location(&self, chat_id: String, lat: f64, lng: f64, minutes: u32) -> Result<String, EngineError> {
+    pub fn share_live_location(&self, chat_id: String, lat: f64, lng: f64, minutes: u32, reply_to: Option<String>) -> Result<String, EngineError> {
         if ![15, 60, 480].contains(&minutes) || !lat.is_finite() || !lng.is_finite() || lat.abs() > 90.0 || lng.abs() > 180.0 {
             return Err(fail("location.liveLength"));
         }
         let now = self.inner.server_now();
         let meta = json!({ "place": "Live location", "lat": lat, "lng": lng, "live": { "until": now + minutes as i64 * 60_000, "at": now }, "key": secret::new_key() });
-        let id = self.inner.queue_message_with(&chat_id, "location", String::new(), meta, None, vec![])?;
+        let id = self.inner.queue_message_with(&chat_id, "location", String::new(), meta, reply_to, vec![])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)

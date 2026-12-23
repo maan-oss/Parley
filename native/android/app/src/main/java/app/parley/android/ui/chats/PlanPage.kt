@@ -110,6 +110,7 @@ import org.json.JSONObject
 /** lib/hues.ts CHAT_HUES, and plan-parts.tsx hueOf: the colour a person's face takes on a plan. */
 private val CHAT_HUES = listOf(24, 200, 330, 150, 280, 15, 230, 60, 120, 300, 170)
 
+internal fun planHue(who: String): Int = hueOf(who)
 private fun hueOf(who: String): Int {
     var h = 0L
     for (ch in who) h = (h * 31 + ch.code) and 0xffffffffL
@@ -254,6 +255,8 @@ internal class PlanActs(
     /** People waiting to be let in, for its maker; and letting one in, or taking an answer out. */
     val queue: List<Person> = emptyList(),
     val guest: (String, Boolean) -> Unit = { _, _ -> },
+    /** Its maker changes the money its costs are in. */
+    val currency: (String) -> Unit = {},
 )
 
 @Composable
@@ -380,6 +383,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         again = { PlanSheet.duplicate(plan, shownPhoto) },
         refresh = { tick++ },
         queue = if (isMaker) queue else emptyList(),
+        currency = { change(JSONObject(plan.toString()).put("currency", it), "", "") },
         guest = { who, letIn ->
             scope.launch {
                 val res = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(repo.engine.planGuest(id, who, letIn)) }.getOrNull() }
@@ -743,6 +747,9 @@ internal fun PlanContent(
                     }
                 }
 
+                // What it cost: who paid, the split, and settling up (PlanCosts.kt).
+                if (ref != null) PlanCosts(plan, people.filter { !it.waiting }, me, makerId, makerHue, off, accent, tint, Modifier.fillMaxWidth().tile().enter(6), act?.answer) { act?.currency?.invoke(it) }
+
                 // Photos: everyone who has answered can add theirs, whether they're going or not (plan-photos.tsx).
                 val own = remember(plan.toString()) { planOwnPhotos(plan) }
                 val shared = album.filter { it.optString("id") !in own }
@@ -754,6 +761,7 @@ internal fun PlanContent(
         Box(Modifier.fillMaxWidth().height(top + 92.dp).graphicsLayer { alpha = (scroll.value / 200f).coerceIn(0f, 1f) }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to PlanTint.deep(tint), 0.66f to PlanTint.deep(tint).copy(alpha = 0.97f), 1f to Color.Transparent)))
         bar()
         InviteSheets.Host(tint)
+        SplitSentPill(top)
     }
 }
 
