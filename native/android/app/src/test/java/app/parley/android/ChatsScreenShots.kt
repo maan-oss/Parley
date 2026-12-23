@@ -134,7 +134,8 @@ class ChatsScreenShots {
         tap(text("Cancel"))
         // The field and the rows under what folds, both on every frame: the rows once dropped 109 in one.
         val ys = mutableListOf<Float>(); val rows = mutableListOf<Float>()
-        for (i in 0 until 70) { frame(); ys += y(says(field)); rows += y(text(under)); if (i in listOf(3, 7, 11, 16)) shot("b1-$name-cancelling-$i") }
+        for (i in 0 until 70) { frame(); ys += y(says(field)); rows += y(text(under)); 
+            if (i in 3..13) { shot("b1-$name-cancelling-$i"); val a = text(below); println("TRACE fold $i '$below' " + (if (a == null) "none" else "y ${a.positionInRoot.y / d} h ${a.boundsInRoot.height / d}")) } }
         oneMove("$name field back", ys)
         oneMove("$name rows back", rows)
         check(abs(y(text(under)) - row0) < 1f) { "$name row ${y(text(under))} was $row0" }

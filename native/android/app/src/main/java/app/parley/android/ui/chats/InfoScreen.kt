@@ -313,7 +313,9 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         // As wide as this page, which on a tablet is less than the screen.
         val pageW = maxWidth
         val alone = !app.parley.android.ui.nav.LocalWide.current
-        val room = if (facePhoto.isEmpty() || !alone) 0.dp else (minOf(pageW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
+        // It opens only once the large picture is here: pulled before that, it opened on nothing.
+        val ready by produceState(false, facePhoto) { value = facePhoto.isNotEmpty() && repo.picture(facePhoto, maxSide = 1280) != null }
+        val room = if (!ready || !alone) 0.dp else (minOf(pageW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
         pull.room = with(density) { room.toPx() }
         Box(Modifier.fillMaxSize().glassSource(behind)) {
             Box(Modifier.fillMaxWidth().height(top + 172.dp).graphicsLayer {
@@ -340,7 +342,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 Box(Modifier.size(hero).then(
                     when {
                         isGroup && canEditInfo -> Modifier.press(scaleTo = 1f) { pictureMenu("photo") }
-                        facePhoto.isNotEmpty() && alone -> Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) }
+                        ready && alone -> Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) }
                         else -> Modifier
                     },
                 )) {
