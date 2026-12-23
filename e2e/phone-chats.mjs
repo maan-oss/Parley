@@ -109,6 +109,13 @@ const oneMove = (label, t, slack = 1.2) => {
   const ok = back <= slack && (Math.abs(whole) < 8 || most <= Math.max(4, Math.abs(whole) * 0.5));
   log(ok, label, `${v[0]} to ${v[v.length - 1]}, back ${back.toFixed(1)}, biggest step ${most.toFixed(1)}${ok ? "" : ` [${v.join(" ")}]`}`);
 };
+// The line about alerts comes up when it likes and lies over the rows these touches need: put away whenever it is there.
+const quiet = async () => {
+  const hide = A.locator("[data-rides-tab-bar] button").last();
+  if (!(await hide.count()) || !(await hide.isVisible())) return;
+  await tap(hide);
+  await wait(600);
+};
 const top = (js) => A.evaluate((s) => new Function(`return (${s})`)()?.getBoundingClientRect().top ?? null, js);
 const vis = `[...document.querySelectorAll('[data-screen]')].find((s) => s.offsetParent !== null || s.getClientRects().length)`;
 const FIELD = `[...document.querySelectorAll('[data-search-field]')].find((e) => e.getClientRects().length && e.closest('aside,[data-screen]'))`;
@@ -144,9 +151,7 @@ try {
   await A.locator("a[data-row]").first().waitFor({ timeout: T });
   await wait(2200);
   // The line about alerts lies over the rows these touches need.
-  const hide = A.locator("[data-rides-tab-bar] button").last();
-  if (await hide.count()) await tap(hide);
-  await wait(500);
+  await quiet();
   await shot("0-chats");
 
   await part("search", async () => {
@@ -191,6 +196,7 @@ try {
     await tap(cancel);
     await wait(900);
     // B3: it goes with the scroll.
+    await quiet();
     await drag(200, 640, 420);
     await wait(700);
     await shot("b3-scrolled");
@@ -323,8 +329,11 @@ try {
     await shot("e2-new-contact");
     gone = watch(`[...document.querySelectorAll('span,a')].find((h) => h.childElementCount === 0 && h.textContent === 'New group')`, 700, "left");
     await tap(A.getByRole("button", { name: "Back", exact: true }).last());
-    const behind = await gone;
-    log(!behind.includes(null), "New chat is behind it on every frame as it leaves");
+    // (Before the tap lands New chat isn't there at all; from the first frame of the move it must be, to the last.)
+    const all = await gone;
+    const first = all.findIndex((v) => v !== null);
+    const behind = all.slice(first);
+    log(first >= 0 && first < 12 && !behind.includes(null), "New chat is behind it on every frame as it leaves", `there from frame ${first} of ${all.length}`);
     oneMove("and comes back in one move", behind);
     for (const ms of [80, 100, 120]) {
       await wait(ms);

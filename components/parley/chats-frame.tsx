@@ -426,7 +426,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           onClose={closeNew}
           title={t("chats.newChat")}
           bare
-          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] max-h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] [--sheet-top:calc(max(10px,env(safe-area-inset-top))+8px)] !bg-background"
+          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] max-h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] [--sheet-top:calc(max(10px,env(safe-area-inset-top))+8px)] !bg-background bg-none!"
           bodyClassName="relative flex flex-col overflow-hidden"
         >
           {sheetPage && <SheetPages path={sheetPage.path}>{sheetPage.page}</SheetPages>}
@@ -465,7 +465,7 @@ function SheetPages({ path, children }: { path: string; children: ReactNode }) {
         exit="out"
         // In the sheet the header has no status bar to keep clear of (its room is the sheet's own top), and the big name beside the
         // back arrow moves up with it: left at the status bar's height, it sat under the search field (globals.css, .big-title).
-        className={cn("absolute inset-0 flex min-h-0 flex-col bg-background [&_.sub-header]:min-h-[52px] [&_.sub-header]:pt-1 [&_.sub-header>.big-title]:!top-1 [&_.sub-header>.big-sub]:!top-11 [&_.sub-header[data-big-sub]]:!min-h-[70px]", forward ? "z-[1]" : "z-0")}
+        className={cn("absolute inset-0 flex min-h-0 flex-col bg-background [&_.sub-header]:min-h-[52px] [&_.sub-header]:pt-1 [&_.sub-header_h1]:text-[24px] [&_.sub-header_h1]:font-bold [&_.sub-header_h1]:tracking-[-0.02em] [&_.sub-header>.big-title]:!top-1 [&_.sub-header>.big-sub]:!top-11 [&_.sub-header[data-big-sub]]:!min-h-[70px]", forward ? "z-[1]" : "z-0")}
       >
         {children}
       </motion.div>

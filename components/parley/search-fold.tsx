@@ -356,7 +356,8 @@ function SearchBarView({
   useScrollsAway(rowRef, !split && !on && !value && !stays);
   return (
     <div ref={rowRef} className={cn("relative z-[1] shrink-0", className, on && liftPad)}>
-      <div className="relative flex items-center overflow-x-clip [overflow-clip-margin:4px]">
+      {/* Cut at the row's outer edge, not the field's, so the field's shadow is whole and Cancel still waits out of sight. */}
+      <div className="relative -mx-4 flex items-center overflow-x-clip px-4">
         <label
           data-search-field
           className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full px-4"
@@ -420,8 +421,8 @@ function SearchBarView({
           onClick={stop}
           // It rides on the field's own end: as the field draws in by just its width, it comes in from the edge beside it, on the
           // same curve, and goes back out the same way.
-          className={cn("absolute end-0 h-11 px-0.5 text-[16px] font-medium whitespace-nowrap text-foreground split:hidden", !on && "pointer-events-none")}
-          style={{ transform: `translateX(${on ? 0 : (dir === "rtl" ? -1 : 1) * (room + 6)}px)`, opacity: on ? 1 : 0, transition: `transform ${LONG}ms ${CURVE}, opacity ${LONG}ms ${CURVE}` }}
+          className={cn("absolute end-4 h-11 px-0.5 text-[16px] font-medium whitespace-nowrap text-foreground split:hidden", !on && "pointer-events-none")}
+          style={{ transform: `translateX(${on ? 0 : (dir === "rtl" ? -1 : 1) * (room + 22)}px)`, opacity: on ? 1 : 0, transition: `transform ${LONG}ms ${CURVE}, opacity ${LONG}ms ${CURVE}` }}
         >
           {t("common.cancel")}
         </button>

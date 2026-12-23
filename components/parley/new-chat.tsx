@@ -49,7 +49,7 @@ export function NewChatScreen({ mode }: { mode: "chat" | "group" | "contact" | "
 
 // Rows edge to edge on Chats' own margins: a picture (or a symbol standing where one would) on the 16 column, the name, a line under
 // it. No cards: the page reads as one list of people with three ways to start something over it.
-const LIST = "inset-rows relative";
+const LIST = "inset-rows relative [&>*+*]:before:end-4";
 const ROW = "group flex min-h-14 w-full items-center gap-3.5 px-4 py-1.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.05] hover:duration-100 active:bg-foreground/[0.08] active:duration-0 md:px-6";
 const HEADING = "search-tight px-4 pt-6 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-6";
 function Action({ icon: Icon, title, href, onClick }: { icon: LucideIcon; title: string; href?: string; onClick?: () => void }) {
@@ -468,7 +468,7 @@ function NewChat() {
           header(t("chats.newChat"), t("common.back"), close)
         ) : (
           // The name in the middle of its row, the close at the end.
-          <header className="relative flex h-[52px] shrink-0 items-center justify-center px-16">
+          <header className="relative flex h-[60px] shrink-0 items-center justify-center px-16 pb-2">
             <h1 ref={bigName} data-morph="big" className="min-w-0 truncate text-[24px] leading-[30px] font-bold tracking-[-0.02em]">
               {t("chats.newChat")}
             </h1>
@@ -483,7 +483,7 @@ function NewChat() {
           round
           label={t("common.close")}
           onClick={close}
-          className={cn("absolute end-3 top-2 z-[3] transition-opacity duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]", looking ? "pointer-events-none opacity-0" : "opacity-100")}
+          className={cn("absolute end-3 top-1 z-[3] transition-opacity duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]", looking ? "pointer-events-none opacity-0" : "opacity-100")}
         />
       )}
       <SearchBar stays fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
