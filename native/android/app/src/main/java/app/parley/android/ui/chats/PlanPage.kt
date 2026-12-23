@@ -74,6 +74,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
@@ -517,7 +518,15 @@ internal fun PlanContent(
             // On the picture: the name, when and where.
             Box {
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0),
+                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
+                        // A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one.
+                        .drawBehind {
+                            val w = size.width * 1.1f; val h = 210.dp.toPx()
+                            val at = Offset(size.width / 2, size.height - 52.dp.toPx())
+                            withTransform({ scale(1f, h / w, at) }) {
+                                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(0f to Color.Black.copy(alpha = 0.46f), 0.45f to Color.Black.copy(alpha = 0.3f), 1f to Color.Transparent, center = at, radius = w / 2), w / 2, at)
+                            }
+                        },
 
                     verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.Bottom), horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
