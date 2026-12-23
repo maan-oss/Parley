@@ -423,4 +423,9 @@ export const uz: Translation<typeof en> = {
   "member.mod": "Moderator qilish",
   "member.unmod": "Moderatorlikdan olish",
   "member.modHint": "O‘chira va chiqara oladi",
+  "streak.title": "Ketma-ketlik",
+  "streak.how": "Ikkalangiz yozgan ketma-ket kunlar",
+  "streak.frozen": "Kechani o‘tkazib yubordingiz. Saqlash uchun bugun bir-biringizga yozing.",
+  "streak.garden": "Bog‘",
+  "streak.gardenHow": "Har {days} kunda yangi o‘simlik o‘sadi.",
 };

@@ -423,4 +423,9 @@ export const nl: Translation<typeof en> = {
   "member.mod": "Moderator maken",
   "member.unmod": "Verwijderen als moderator",
   "member.modHint": "Kan wissen en verwijderen",
+  "streak.title": "Reeks",
+  "streak.how": "Dagen op rij dat jullie allebei schreven",
+  "streak.frozen": "Gisteren gemist. Schrijf elkaar vandaag om hem te houden.",
+  "streak.garden": "Tuin",
+  "streak.gardenHow": "Elke {days} dagen groeit er een nieuwe plant.",
 };

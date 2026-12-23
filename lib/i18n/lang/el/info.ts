@@ -423,4 +423,9 @@ export const el: Translation<typeof en> = {
   "member.mod": "Ορισμός ως συντονιστή",
   "member.unmod": "Αφαίρεση ως συντονιστή",
   "member.modHint": "Μπορεί να διαγράφει και να αφαιρεί",
+  "streak.title": "Σερί",
+  "streak.how": "Συνεχόμενες μέρες που γράψατε και οι δύο",
+  "streak.frozen": "Χάσατε τη χθεσινή μέρα. Γράψτε ο ένας στον άλλον σήμερα για να το κρατήσετε.",
+  "streak.garden": "Κήπος",
+  "streak.gardenHow": "Κάθε {days} μέρες μεγαλώνει ένα νέο φυτό.",
 };

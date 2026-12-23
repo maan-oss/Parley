@@ -351,20 +351,32 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
      * An audio file from the phone, sent as something to play in the chat (composer.tsx onAudioFile): kind voice, with how long
      * it runs and a wave of its own drawn from its size, as the website sends one.
      */
+    private fun songOf(r: android.media.MediaMetadataRetriever, file: String, into: org.json.JSONObject) {
+        val title = r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_TITLE)?.trim().orEmpty()
+        into.put("title", title.ifEmpty { file.substringBeforeLast('.').replace('_', ' ').trim() }.take(120).ifEmpty { return })
+        r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST)?.trim()?.takeIf { it.isNotEmpty() }?.let { into.put("artist", it.take(120)) }
+        val art = r.embeddedPicture?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) } ?: return
+        val side = minOf(art.width, art.height)
+        val small = android.graphics.Bitmap.createScaledBitmap(android.graphics.Bitmap.createBitmap(art, (art.width - side) / 2, (art.height - side) / 2, side, side), 240, 240, true)
+        val jpeg = java.io.ByteArrayOutputStream().also { small.compress(android.graphics.Bitmap.CompressFormat.JPEG, 78, it) }.toByteArray()
+        if (jpeg.size < 40_000) into.put("art", "data:image/jpeg;base64," + android.util.Base64.encodeToString(jpeg, android.util.Base64.NO_WRAP))
+    }
+
     fun startAudio(context: android.content.Context, chatId: String, uri: android.net.Uri, replyTo: String?) {
         val appContext = context.applicationContext
         scope.launch {
             val d = Documents.copy(appContext, uri)
             val ok = d != null && withContext(Dispatchers.IO) {
                 try {
+                    val song = org.json.JSONObject()
                     val seconds = runCatching {
                         val r = android.media.MediaMetadataRetriever()
-                        try { r.setDataSource(d.file.absolutePath); (r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L) / 1000.0 } finally { r.release() }
+                        try { r.setDataSource(d.file.absolutePath); runCatching { songOf(r, d.name, song) }; (r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L) / 1000.0 } finally { r.release() }
                     }.getOrDefault(0.0)
                     var x = (d.size % 97) * 9301L + 49297L
                     val wave = org.json.JSONArray()
                     repeat(28) { x = (x * 9301L + 49297L) % 233280L; wave.put(0.2 + x / 233280.0 * 0.8) }
-                    val meta = org.json.JSONObject().put("duration", Math.round(seconds)).put("wave", wave)
+                    val meta = org.json.JSONObject().put("duration", Math.round(seconds)).put("wave", wave).apply { if (song.has("title")) put("song", song) }
                     Usage.mediaOut(app.parley.android.ParleyApp.instance, d.file.length())
                     engine.sendFile(chatId, "voice", d.file.absolutePath, d.mime.ifEmpty { "audio/mpeg" }, meta.toString(), "", replyTo, null, "")
                     true

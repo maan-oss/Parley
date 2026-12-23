@@ -423,4 +423,9 @@ export const af: Translation<typeof en> = {
   "member.mod": "Maak moderator",
   "member.unmod": "Verwyder as moderator",
   "member.modHint": "Kan uitvee en verwyder",
+  "streak.title": "Reeks",
+  "streak.how": "Dae ná mekaar wat julle albei geskryf het",
+  "streak.frozen": "Julle het gister gemis. Skryf vandag vir mekaar om dit te behou.",
+  "streak.garden": "Tuin",
+  "streak.gardenHow": "Elke {days} dae groei ’n nuwe plant.",
 };

@@ -423,4 +423,9 @@ export const fa: Translation<typeof en> = {
   "member.mod": "ناظر کردن",
   "member.unmod": "برداشتن از نظارت",
   "member.modHint": "می‌تواند حذف و اخراج کند",
+  "streak.title": "روزهای پیاپی",
+  "streak.how": "روزهای پشت سر هم که هر دو نوشتید",
+  "streak.frozen": "دیروز را از دست دادید. امروز برای هم بنویسید تا حفظ شود.",
+  "streak.garden": "باغ",
+  "streak.gardenHow": "هر {days} روز یک گیاه تازه می‌روید.",
 };

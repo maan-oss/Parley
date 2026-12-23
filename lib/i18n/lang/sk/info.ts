@@ -442,4 +442,9 @@ export const sk: Translation<typeof en> = {
   "member.mod": "Vymenovať za moderátora",
   "member.unmod": "Odobrať rolu moderátora",
   "member.modHint": "Môže mazať a odoberať",
+  "streak.title": "Séria",
+  "streak.how": "Dni po sebe, keď ste písali obaja",
+  "streak.frozen": "Včerajšok ste vynechali. Napíšte si dnes, aby ste ju udržali.",
+  "streak.garden": "Záhrada",
+  "streak.gardenHow": "Každých {days} dní vyrastie nová rastlina.",
 };

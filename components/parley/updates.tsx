@@ -709,19 +709,6 @@ export function UpdatesScreen() {
         onClose={() => setMenu(null)}
         anchor={menu?.anchor}
         title={menu ? menu.person.user.name : undefined}
-        // Held on a phone: their newest update lifts over the page, with who it is, above the menu.
-        preview={
-          menu ? (
-            <div className="relative aspect-[9/16] h-[min(46dvh,380px)] overflow-hidden rounded-[24px] bg-[#12110f] shadow-[0_30px_70px_-26px_rgb(0_0_0/0.7)] ring-1 ring-white/10">
-              <UpdateThumb status={menu.person.latest} size={240} />
-              <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 to-transparent" />
-              <span className="absolute inset-x-0 bottom-0 flex items-center gap-2.5 p-3 text-white">
-                <Avatar name={menu.person.user.name} hue={menu.person.user.hue} photo={menu.person.user.photo} size={32} />
-                <span className="min-w-0 truncate text-[15px] font-semibold [text-shadow:0_1px_3px_rgb(0_0_0/0.5)]">{menu.person.user.name}</span>
-              </span>
-            </div>
-          ) : undefined
-        }
         items={
           menu
             ? [
@@ -1027,7 +1014,7 @@ const StoryCard = memo(
     // Whether each update shows as seen, one digit each.
     seenKey: string;
     onOpen: (section: "recent" | "seen", personId: Id, e: ReactMouseEvent<HTMLElement>) => void;
-    onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void;
+    onMenu: (personId: Id, anchor: { x: number; y: number }) => void;
   }) {
     const { t, dir } = useI18n();
     const when = useStatusTime();
@@ -1040,7 +1027,7 @@ const StoryCard = memo(
     // How wide the card is drawn, for the words of a text update to be set to fit it: a phone's card spans the screen, a
     // computer's is one of three across.
     const wide = useIsSplit() ? 250 : 360;
-    // Held under a finger, the card presses in a little, then lifts over the page with its menu (ActionMenu's preview).
+    // Held under a finger, the card presses in a little, then its menu opens where the finger is.
     // Lifting the finger after a hold opens nothing.
     const hold = useRef<{ x: number; y: number; timer: number } | null>(null);
     const held = useRef(false);
@@ -1060,6 +1047,7 @@ const StoryCard = memo(
           if (e.pointerType === "mouse") return;
           endHold();
           setPressing(true);
+          const at = { x: e.clientX, y: e.clientY };
           hold.current = {
             x: e.clientX,
             y: e.clientY,
@@ -1069,7 +1057,7 @@ const StoryCard = memo(
               setPressing(false);
               haptic("light");
               swallowNextClick();
-              onMenu(user.id, null);
+              onMenu(user.id, at);
             }, 440),
           };
         }}
@@ -1183,7 +1171,7 @@ const StoryCard = memo(
 // newest update small at the end; and the ones muted (quieter still, folded away). Holding one (or a right-click) gives its
 // menu; on a computer a … at the end of the row gives it too.
 const PersonRow = memo(
-  function PersonRow({ ref, section, person, pieces, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "recent" | "seen" | "quiet"; person: Person; pieces: string; now: number | null; onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
+  function PersonRow({ ref, section, person, pieces, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "recent" | "seen" | "quiet"; person: Person; pieces: string; now: number | null; onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number }) => void }) {
     const { t, dir } = useI18n();
     const when = useStatusTime();
     const { user, latest: s, items } = person;
@@ -1211,6 +1199,7 @@ const PersonRow = memo(
           held.current = false;
           if (e.pointerType === "mouse") return;
           endHold();
+          const at = { x: e.clientX, y: e.clientY };
           hold.current = {
             x: e.clientX,
             y: e.clientY,
@@ -1219,7 +1208,7 @@ const PersonRow = memo(
               hold.current = null;
               haptic("light");
               swallowNextClick();
-              onMenu(user.id, null);
+              onMenu(user.id, at);
             }, 440),
           };
         }}

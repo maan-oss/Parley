@@ -449,4 +449,9 @@ export const uk: Translation<typeof en> = {
   "member.mod": "Зробити модератором",
   "member.unmod": "Зняти з модераторів",
   "member.modHint": "Може видаляти й вилучати",
+  "streak.title": "Серія",
+  "streak.how": "Дні поспіль, коли писали ви обоє",
+  "streak.frozen": "Учора ви пропустили. Напишіть одне одному сьогодні, щоб зберегти серію.",
+  "streak.garden": "Сад",
+  "streak.gardenHow": "Нова рослина виростає кожні {days} днів.",
 };

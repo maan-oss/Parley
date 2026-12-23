@@ -423,4 +423,9 @@ export const et: Translation<typeof en> = {
   "member.mod": "Tee moderaatoriks",
   "member.unmod": "Eemalda moderaatori roll",
   "member.modHint": "Saab kustutada ja eemaldada",
+  "streak.title": "Seeria",
+  "streak.how": "Järjestikused päevad, mil mõlemad kirjutasite",
+  "streak.frozen": "Eile jäi vahele. Kirjutage teineteisele täna, et seda hoida.",
+  "streak.garden": "Aed",
+  "streak.gardenHow": "Iga {days} päeva järel kasvab uus taim.",
 };

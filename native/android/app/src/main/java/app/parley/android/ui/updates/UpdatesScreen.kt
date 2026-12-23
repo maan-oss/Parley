@@ -242,6 +242,7 @@ private fun PersonRow(p: StatusPerson, section: String, isMuted: Boolean, nav: N
     val repo = ParleyApp.instance.repo
     val quiet = section == "quiet"
     val latest by androidx.compose.runtime.produceState<uniffi.parley_core.StatusView?>(null, p.userId, p.latestAt) { value = repo.engine.statusesOf(p.userId).maxByOrNull { it.at } }
+    var box by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     val menu = {
         val first = p.name.substringBefore(' ').ifEmpty { p.name }
         app.parley.android.ui.components.Menus.show(
@@ -252,13 +253,12 @@ private fun PersonRow(p: StatusPerson, section: String, isMuted: Boolean, nav: N
                     app.parley.android.ui.components.MenuItem("message", t("status.story.message", "name" to first), Lucide.messageCircle) { messageFrom(nav, p.userId) },
                 ),
                 title = p.name,
-                // Held on a phone: their newest update lifts over the page, with who it is, above the menu.
-                preview = { HeldUpdate(p, latest) },
+                anchor = box,
             ),
         )
     }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 68.dp)
+        Modifier.fillMaxWidth().heightIn(min = 68.dp).boundsInto { box = it }
             .pointerInput(p.userId) { detectTapGestures(onLongPress = { menu() }, onTap = { nav.push(Route.Status(p.userId)) }) }
             .padding(start = 14.dp, end = 18.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -280,26 +280,6 @@ private fun PersonRow(p: StatusPerson, section: String, isMuted: Boolean, nav: N
 
 /** Read Muted updates again once a hold menu changes it (the list isn't in the sync's chat list). */
 private object MutedTick { var bump: () -> Unit = {} }
-
-/** updates.tsx menu preview: the newest update at 9:16, as tall as 46% of the screen up to 380, its picture and name at the foot. */
-@Composable
-private fun HeldUpdate(p: StatusPerson, latest: uniffi.parley_core.StatusView?) {
-    val h = minOf(androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.46f, 380f).dp
-    val shape = RoundedCornerShape(24.dp)
-    Box(
-        Modifier.height(h).width(h * 9f / 16f)
-            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 70.dp, spread = (-26).dp, color = Color(0xB3000000), offset = androidx.compose.ui.unit.DpOffset(0.dp, 30.dp)))
-            .clip(shape).background(Color(0xFF12110F)),
-    ) {
-        latest?.let { UpdateThumb(it, maxSide = 900) }
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(112.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.75f)))))
-        Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Avatar(p.name, p.hue, p.photo, 32.dp)
-            Txt(p.name, P.type.headline.copy(fontSize = 15.sp, lineHeight = 22.5.sp, shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.5f), Offset(0f, 1f), 3f)), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-        }
-        Box(Modifier.matchParentSize().border(1.dp, Color.White.copy(alpha = 0.1f), shape))
-    }
-}
 
 private fun setMuted(p: StatusPerson, value: Boolean) {
     val repo = ParleyApp.instance.repo

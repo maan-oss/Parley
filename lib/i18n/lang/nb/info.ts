@@ -423,4 +423,9 @@ export const nb: Translation<typeof en> = {
   "member.mod": "Gjør til moderator",
   "member.unmod": "Fjern som moderator",
   "member.modHint": "Kan slette og fjerne",
+  "streak.title": "Rekke",
+  "streak.how": "Dager på rad der begge skrev",
+  "streak.frozen": "Dere hoppet over i går. Skriv til hverandre i dag for å beholde den.",
+  "streak.garden": "Hage",
+  "streak.gardenHow": "En ny plante vokser hver {days}. dag.",
 };

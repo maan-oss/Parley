@@ -423,4 +423,9 @@ export const pa: Translation<typeof en> = {
   "member.mod": "ਮਾਡਰੇਟਰ ਬਣਾਓ",
   "member.unmod": "ਮਾਡਰੇਟਰ ਤੋਂ ਹਟਾਓ",
   "member.modHint": "ਮਿਟਾ ਅਤੇ ਹਟਾ ਸਕਦੇ ਹਨ",
+  "streak.title": "ਲੜੀ",
+  "streak.how": "ਲਗਾਤਾਰ ਦਿਨ ਜਦੋਂ ਤੁਸੀਂ ਦੋਵਾਂ ਨੇ ਲਿਖਿਆ",
+  "streak.frozen": "ਕੱਲ੍ਹ ਰਹਿ ਗਿਆ। ਇਸਨੂੰ ਬਣਾਈ ਰੱਖਣ ਲਈ ਅੱਜ ਇੱਕ-ਦੂਜੇ ਨੂੰ ਲਿਖੋ।",
+  "streak.garden": "ਬਾਗ਼",
+  "streak.gardenHow": "ਹਰ {days} ਦਿਨਾਂ ਵਿੱਚ ਇੱਕ ਨਵਾਂ ਪੌਦਾ ਉੱਗਦਾ ਹੈ।",
 };

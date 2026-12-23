@@ -423,4 +423,9 @@ export const th: Translation<typeof en> = {
   "member.mod": "ตั้งเป็นผู้ดูแล",
   "member.unmod": "ถอดจากผู้ดูแล",
   "member.modHint": "ลบและนำออกได้",
+  "streak.title": "ต่อเนื่อง",
+  "streak.how": "จำนวนวันติดต่อกันที่ทั้งคู่เขียนหากัน",
+  "streak.frozen": "เมื่อวานขาดไป เขียนหากันวันนี้เพื่อรักษาไว้",
+  "streak.garden": "สวน",
+  "streak.gardenHow": "ต้นไม้ใหม่จะเติบโตทุก {days} วัน",
 };

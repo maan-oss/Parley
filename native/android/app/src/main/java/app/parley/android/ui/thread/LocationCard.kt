@@ -270,6 +270,8 @@ private fun DrawScope.drawPlan(plan: MapPlan, k: Float, dark: Boolean, dim: Bool
 @Composable
 private fun CardMap(lat: Double, lng: Double, dest: Pair<Double, Double>?, seed: String, dim: Boolean, modifier: Modifier, pin: @Composable BoxScope.() -> Unit) {
     if (lat.isNaN() || lng.isNaN()) return MapArt(seed, dim, modifier, pin)
+    // It moves to its next place rather than being there at once.
+    @Suppress("NAME_SHADOWING") val (lat, lng) = glide(lat, lng)
     val c = P.colors
     var ready by remember { mutableStateOf(false) }
     val look = remember(lat, lng, dest) { if (dest == null) null else app.parley.android.ui.map.MapCamera.around(listOf(lat to lng, dest), 150.0, 62.0, 15.6) }
@@ -281,7 +283,11 @@ private fun CardMap(lat: Double, lng: Double, dest: Pair<Double, Double>?, seed:
             pins = listOfNotNull(
                 dest?.let { d -> app.parley.android.ui.map.MapPin(d.first, d.second, 14f) { Box(Modifier.size(24.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.flag, c.metalText, size = 12.dp, stroke = 2.2f) } } },
             ),
-            under = if (dest == null) null else { at -> val a = at(lat, lng); val b = at(dest.first, dest.second); drawLine(a.first, a.second, b.first, b.second, dotted(if (c.dark) 0xCCF2EEE5.toInt() else 0xBF2A2723.toInt(), density())) },
+            under = if (dest == null) null else { at -> val a = at(lat, lng); val b = at(dest.first, dest.second); drawLine(a.first, a.second, b.first, b.second, dotted(if (c.dark) 0xCCF2EEE5.toInt() else 0xBF2A2723.toInt(), density()))
+                // The way they have come, while this phone watched, as a line.
+                val been = OnTheWay.trail(seed)
+                if (been.size > 1) { val ink = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { style = android.graphics.Paint.Style.STROKE; strokeWidth = 4.5f * density(); strokeCap = android.graphics.Paint.Cap.ROUND; strokeJoin = android.graphics.Paint.Join.ROUND; color = 0xFF2F7BE5.toInt() }
+                    val way = android.graphics.Path(); been.forEachIndexed { i, (y, x) -> val q = at(y, x); if (i == 0) way.moveTo(q.first, q.second) else way.lineTo(q.first, q.second) }; way.lineTo(a.first, a.second); drawPath(way, ink) } },
         )
         if (!ready) MapArt(seed, dim, Modifier.fillMaxSize())
         // Over, it is greyed back under a wash of the page.
@@ -462,6 +468,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
     val left = if (dest != null && point) metersBetween(lat, lng, dest.optDouble("lat"), dest.optDouble("lng")) else null
     val destName = dest?.optString("name").orEmpty()
     val updated = live.optLong("at", m.createdAt)
+    remember(updated, left) { if (running && left != null) OnTheWay.note(m.id, lat, lng, left, updated); updated }
     val headline = when {
         !running -> t("thread.preview.liveEnded")
         dest == null -> t("thread.location.liveUntil", "time" to Fmt.clock(until))
@@ -472,9 +479,10 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
     }
     val subline = if (running) t("thread.location.updated", "time" to Fmt.clock(updated)) else t("thread.location.lastUpdated", "time" to Fmt.clock(updated))
     Column(Modifier.width(240.dp)) {
-        CardMap(lat, lng, dest?.let { it.optDouble("lat") to it.optDouble("lng") }?.takeIf { running }, m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(132.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
+        Box { CardMap(lat, lng, dest?.let { it.optDouble("lat") to it.optDouble("lng") }?.takeIf { running }, m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(132.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
             AvatarPin(who.first, who.second, who.third, running, 30.dp)
         }
+        if (running) EtaChip(m.id, updated, Modifier.align(Alignment.TopStart).padding(3.dp)) }
         // Two lines and no more: where it stands (live until, or how far to go) with its live dot, then when it last moved beside
         // the time; the map itself opens Maps. The sharer's own has a small Stop pill.
         Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 7.dp, bottom = 8.dp)) {

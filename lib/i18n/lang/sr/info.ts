@@ -436,4 +436,9 @@ export const sr: Translation<typeof en> = {
   "member.mod": "Постави за модератора",
   "member.unmod": "Уклони као модератора",
   "member.modHint": "Може да брише и уклања",
+  "streak.title": "Niz",
+  "streak.how": "Dani zaredom kada ste oboje pisali",
+  "streak.frozen": "Juče ste propustili. Pišite jedno drugom danas da biste ga zadržali.",
+  "streak.garden": "Bašta",
+  "streak.gardenHow": "Nova biljka izraste na svakih {days} dana.",
 };

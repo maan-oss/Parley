@@ -170,6 +170,8 @@ export interface Meta {
   name?: string;
   size?: number;
   pages?: number;
+  // A song sent as a file: its name, whose it is and its small cover as a data: URL (components/parley/message-cards.tsx).
+  song?: { title: string; artist?: string; art?: string };
   // voice notes
   duration?: number;
   wave?: number[];
@@ -789,8 +791,6 @@ export interface Settings {
   // Parley's icon (lib/billing-rules.ts): on the browser tab, alerts and the home screen. "default" is the Parley mark.
   // Anything else needs Plus to choose.
   appIcon: string;
-  // A complete look (lib/billing-rules.ts, PLUS_LOOKS) the whole app wears, or "" for none. Needs Plus to choose.
-  plusLook: string;
   // How a chat's header looks (lib/billing-rules.ts, ChatStyle): "classic", or "portrait", which needs Plus to choose.
   chatStyle: string;
   // The photos the person uploaded as chat themes, as wallpaper ids (photo:<media id>), in the order added.

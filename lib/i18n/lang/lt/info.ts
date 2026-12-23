@@ -442,4 +442,9 @@ export const lt: Translation<typeof en> = {
   "member.mod": "Skirti moderatoriumi",
   "member.unmod": "Pašalinti iš moderatorių",
   "member.modHint": "Gali ištrinti ir pašalinti",
+  "streak.title": "Serija",
+  "streak.how": "Dienos iš eilės, kai rašėte abu",
+  "streak.frozen": "Vakar praleidote. Parašykite vienas kitam šiandien, kad ją išsaugotumėte.",
+  "streak.garden": "Sodas",
+  "streak.gardenHow": "Kas {days} dienas išauga naujas augalas.",
 };

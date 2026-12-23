@@ -1,0 +1,48 @@
+/* Numbers that roll, the button of many states, the song's record, a plan's ticket and bill, and the streak's plant
+   (roll-text.tsx, state-button.tsx, message-cards.tsx, streak.tsx). */
+.roll { display: inline-flex; font-variant-numeric: tabular-nums; }
+.roll > span { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: 1px; white-space: pre; }
+.roll-in { display: inline-block; animation: roll-in 460ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+.roll-out { position: absolute; inset-inline-start: 0; top: 0; animation: roll-out 460ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes roll-in { from { transform: translateY(calc(var(--way, 1) * 90%)); opacity: 0; filter: blur(3px); } 60% { opacity: 1; } to { transform: none; filter: none; } }
+@keyframes roll-out { from { transform: none; filter: none; } 60% { opacity: 0; } to { transform: translateY(calc(var(--way, 1) * -90%)); opacity: 0; filter: blur(3px); } }
+
+.state-button { position: relative; display: inline-grid; place-items: center; overflow: clip; border-radius: 999px; transition: width 380ms linear(0, 0.055, 0.19, 0.36, 0.53, 0.68, 0.81, 0.9, 0.97, 1.01, 1.03, 1.035, 1.03, 1.02, 1.01, 1), background-color 200ms ease-out, scale 160ms ease-out; }
+.state-button:active { scale: 0.95; }
+.state-say { grid-area: 1 / 1; display: grid; place-items: center; white-space: nowrap; }
+.state-say[data-in] { animation: say-in 280ms 50ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+.state-say[data-out] { animation: say-out 160ms ease-in both; pointer-events: none; }
+@keyframes say-in { from { opacity: 0; filter: blur(6px); scale: 0.86; } }
+@keyframes say-out { to { opacity: 0; filter: blur(5px); scale: 0.9; } }
+.state-turn { animation: state-turn 900ms linear infinite; }
+@keyframes state-turn { to { rotate: 360deg; } }
+
+/* A song: `--k` runs 0 to 1 as it opens. */
+@property --k { syntax: "<number>"; inherits: true; initial-value: 0; }
+.song { --k: 0; --side: calc(62px + 34px * var(--k)); position: relative; height: calc(82px + 78px * var(--k)); overflow: clip; border-radius: var(--bubble-inner-radius, 15px); color: #fff; transition: --k 620ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.012, 1.028, 1.032, 1.028, 1.02, 1.012, 1.006, 1.002, 1); }
+.song[data-open] { --k: 1; }
+.song-sleeve { position: absolute; left: 10px; top: 10px; width: var(--side); height: var(--side); border-radius: 9px; overflow: hidden; box-shadow: 0 5px 14px -4px rgb(0 0 0 / 0.55); }
+.song-disc { position: absolute; left: calc(10px + var(--side) * (0.02 + 0.68 * var(--k))); top: calc(10px + var(--side) * 0.02); width: calc(var(--side) * 0.96); height: calc(var(--side) * 0.96); border-radius: 50%; background: repeating-radial-gradient(circle, #1a1817 0 1.6px, #121110 1.6px 3.4px); box-shadow: 0 3px 10px -2px rgb(0 0 0 / 0.5); opacity: min(1, var(--k) * 12); }
+.song-disc::after { content: ""; position: absolute; inset: 1%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 1%, rgb(255 255 255 / 0.17) 9%, transparent 18% 50%, rgb(255 255 255 / 0.13) 59%, transparent 68%); }
+.song-label { position: absolute; inset: 32%; border-radius: 50%; overflow: hidden; background: linear-gradient(#f3d9a8 48%, #5b4a35 48% 52%, #f3d9a8 52%); }
+.song-hole { position: absolute; inset: 47.6%; border-radius: 50%; background: #121110; z-index: 1; }
+.song-words { position: absolute; left: calc(84px - 71px * var(--k)); top: calc(20px + 94px * var(--k)); width: calc(122px + 40px * var(--k)); }
+.song-key { position: absolute; right: 10px; top: calc(23px + 91px * var(--k)); width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / 0.18); display: grid; place-items: center; transition: scale 160ms ease-out; }
+.song-key:active { scale: 0.9; }
+[dir="rtl"] .song { direction: ltr; }
+
+/* A ticket: a bite out of each side at `--tear`, dashes between. */
+.ticket { mask: radial-gradient(circle 7px at 0 var(--tear), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% var(--tear), transparent 97%, #000) 100% 0 / 51% 100% no-repeat; }
+.ticket-tear { height: 0; margin-inline: 13px; border-top: 1.5px dashed color-mix(in srgb, currentColor 30%, transparent); }
+.bill-row { display: grid; grid-template-rows: 0fr; opacity: 0; translate: 0 10px; transition: grid-template-rows 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms ease-out, translate 420ms cubic-bezier(0.32, 0.72, 0, 1); }
+.bill-row > * { min-height: 0; overflow: hidden; }
+.bill-row[data-in] { grid-template-rows: 1fr; opacity: 1; translate: 0 0; }
+
+/* One answer of a poll. */
+.poll-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 12px; transition: width 620ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.008, 1.016, 1.014, 1.008, 1.003, 1), background-color 220ms ease-out; }
+
+/* The streak. */
+.plant-sway { transform-box: view-box; transform-origin: 50% 89%; animation: plant-sway 5.2s ease-in-out infinite alternate; }
+@keyframes plant-sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+html[data-reduce-motion="true"] :is(.roll-in, .roll-out, .state-say, .state-turn, .plant-sway) { animation-duration: 1ms; animation-iteration-count: 1; }
+html[data-reduce-motion="true"] :is(.song, .state-button, .bill-row, .poll-fill) { transition-duration: 1ms; }

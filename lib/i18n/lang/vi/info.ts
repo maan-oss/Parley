@@ -423,4 +423,9 @@ export const vi: Translation<typeof en> = {
   "member.mod": "Đặt làm người kiểm duyệt",
   "member.unmod": "Bỏ quyền kiểm duyệt",
   "member.modHint": "Có thể xóa tin và người",
+  "streak.title": "Chuỗi ngày",
+  "streak.how": "Số ngày liên tiếp cả hai cùng viết",
+  "streak.frozen": "Hôm qua đã bị lỡ. Hãy viết cho nhau hôm nay để giữ chuỗi.",
+  "streak.garden": "Khu vườn",
+  "streak.gardenHow": "Cứ {days} ngày lại có một cây mới lớn lên.",
 };

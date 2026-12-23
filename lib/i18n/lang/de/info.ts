@@ -423,4 +423,9 @@ export const de: Translation<typeof en> = {
   "member.mod": "Zum Moderator machen",
   "member.unmod": "Als Moderator entfernen",
   "member.modHint": "Kann löschen und entfernen",
+  "streak.title": "Serie",
+  "streak.how": "Tage in Folge, an denen ihr beide geschrieben habt",
+  "streak.frozen": "Gestern habt ihr ausgelassen. Schreibt euch heute, um sie zu behalten.",
+  "streak.garden": "Garten",
+  "streak.gardenHow": "Alle {days} Tage wächst eine neue Pflanze.",
 };

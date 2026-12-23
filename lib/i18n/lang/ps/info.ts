@@ -423,4 +423,9 @@ export const ps: Translation<typeof en> = {
   "member.mod": "څارونکی یې کړئ",
   "member.unmod": "له څارنې یې لرې کړئ",
   "member.modHint": "ړنګولی او لرې کولی شي",
+  "streak.title": "پرله‌پسې ورځې",
+  "streak.how": "پرله‌پسې ورځې چې تاسو دواړو لیکلي",
+  "streak.frozen": "پرون پاتې شو. د ساتلو لپاره نن یو بل ته ولیکئ.",
+  "streak.garden": "باغ",
+  "streak.gardenHow": "په هرو {days} ورځو کې یو نوی بوټی وده کوي.",
 };

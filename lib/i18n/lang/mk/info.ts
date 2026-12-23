@@ -423,4 +423,9 @@ export const mk: Translation<typeof en> = {
   "member.mod": "Направи модератор",
   "member.unmod": "Отстрани како модератор",
   "member.modHint": "Може да брише и отстранува",
+  "streak.title": "Низа",
+  "streak.how": "Последователни денови кога двајцата пишувавте",
+  "streak.frozen": "Го пропуштивте вчера. Пишете си денес за да ја задржите.",
+  "streak.garden": "Градина",
+  "streak.gardenHow": "Ново растение расте на секои {days} дена.",
 };

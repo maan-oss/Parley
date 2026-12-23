@@ -38,6 +38,7 @@ import { ShareLinkPanel } from "./invite";
 import { LinkedText } from "./channel-parts";
 import { morphToChat } from "./chat-morph";
 import { StarredList } from "./starred";
+import { StreakRow } from "./streak";
 import { SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, DisappearingSheet, ForwardSheet, PickerSheet, SearchField, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { bubbleName } from "./theme-bubbles";
@@ -678,6 +679,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             <Row icon={CalendarDays} title={t("chats.front.plans")} value={format.number(chatPlans.length)} onClick={() => setPlansOpen(true)} />
           )}
           {/* Opens over the info in a sheet, as Media, links and docs does. */}
+          <StreakRow chat={chat} />
           <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : undefined} onClick={() => setStarredOpen(true)} />
         </Group>
 

@@ -423,4 +423,9 @@ export const zu: Translation<typeof en> = {
   "member.mod": "Menze umengameli",
   "member.unmod": "Mkhiphe njengomengameli",
   "member.modHint": "Angasula futhi akhiphe",
+  "streak.title": "Uchungechunge",
+  "streak.how": "Izinsuku ezilandelanayo nobabili enibhale ngazo",
+  "streak.frozen": "Niphuthe izolo. Bhalelanani namuhla ukuze nilugcine.",
+  "streak.garden": "Ingadi",
+  "streak.gardenHow": "Isitshalo esisha sikhula njalo ezinsukwini ezingu-{days}.",
 };

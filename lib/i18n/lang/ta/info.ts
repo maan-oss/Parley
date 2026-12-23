@@ -423,4 +423,9 @@ export const ta: Translation<typeof en> = {
   "member.mod": "மதிப்பீட்டாளராக்கு",
   "member.unmod": "மதிப்பீட்டாளரிலிருந்து நீக்கு",
   "member.modHint": "அழிக்கவும் நீக்கவும் முடியும்",
+  "streak.title": "தொடர்",
+  "streak.how": "நீங்கள் இருவரும் எழுதிய தொடர் நாட்கள்",
+  "streak.frozen": "நேற்று தவறிவிட்டது. தொடர இன்று ஒருவருக்கொருவர் எழுதுங்கள்.",
+  "streak.garden": "தோட்டம்",
+  "streak.gardenHow": "ஒவ்வொரு {days} நாட்களுக்கும் ஒரு புதிய செடி வளரும்.",
 };

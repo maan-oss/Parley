@@ -423,4 +423,9 @@ export const zhCN: Translation<typeof en> = {
   "member.mod": "设为版主",
   "member.unmod": "取消版主",
   "member.modHint": "可删除消息和移除成员",
+  "streak.title": "连续天数",
+  "streak.how": "你们俩都写过消息的连续天数",
+  "streak.frozen": "昨天断了。今天互相发条消息就能保住。",
+  "streak.garden": "花园",
+  "streak.gardenHow": "每 {days} 天长出一株新植物。",
 };

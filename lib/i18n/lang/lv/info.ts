@@ -436,4 +436,9 @@ export const lv: Translation<typeof en> = {
   "member.mod": "Iecelt par moderatoru",
   "member.unmod": "Noņemt moderatora lomu",
   "member.modHint": "Var dzēst un noņemt",
+  "streak.title": "Sērija",
+  "streak.how": "Dienas pēc kārtas, kad rakstījāt abi",
+  "streak.frozen": "Vakardiena izlaista. Uzrakstiet viens otram šodien, lai to saglabātu.",
+  "streak.garden": "Dārzs",
+  "streak.gardenHow": "Ik pēc {days} dienām izaug jauns augs.",
 };

@@ -455,4 +455,9 @@ export const sl: Translation<typeof en> = {
   "member.mod": "Imenuj za moderatorja",
   "member.unmod": "Odstrani kot moderatorja",
   "member.modHint": "Lahko briše in odstranjuje",
+  "streak.title": "Niz",
+  "streak.how": "Zaporedni dnevi, ko sta pisala oba",
+  "streak.frozen": "Včeraj je izpadlo. Pišita si danes, da ga ohranita.",
+  "streak.garden": "Vrt",
+  "streak.gardenHow": "Vsakih {days} dni zraste nova rastlina.",
 };

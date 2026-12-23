@@ -423,4 +423,9 @@ export const ja: Translation<typeof en> = {
   "member.mod": "モデレーターにする",
   "member.unmod": "モデレーターから外す",
   "member.modHint": "削除と退会ができます",
+  "streak.title": "連続記録",
+  "streak.how": "ふたりとも書いた連続日数",
+  "streak.frozen": "昨日は途切れました。今日メッセージを送り合えば続きます。",
+  "streak.garden": "庭",
+  "streak.gardenHow": "{days}日ごとに新しい植物が育ちます。",
 };

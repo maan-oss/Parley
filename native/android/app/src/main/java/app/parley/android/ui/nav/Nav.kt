@@ -97,6 +97,7 @@ sealed interface Route {
     data object LockedChats : Route { override val key = "locked-chats" }
     data class Channel(val id: String) : Route { override val key = "channel:$id" }
     data object ChannelsDirectory : Route { override val key = "channels" }
+    data object NewContact : Route { override val key = "new-contact" }
     data object NewChannel : Route { override val key = "new-channel" }
     data class ChannelComments(val postId: String) : Route { override val key = "channel-comments:$postId" }
     data class LockChat(val chatId: String, val lock: Boolean) : Route { override val key = "lock-chat:$chatId" }
@@ -149,6 +150,9 @@ class Navigator(private val scope: CoroutineScope) {
     val busy: Boolean get() = move != null || pulling
 
     val canPop get() = stack.size > 1
+
+    /** A page open inside the top screen (a channel's own page over its posts): a pull from the edge closes that first. */
+    var layer: (() -> Unit)? = null
 
     /** The screen the running move takes off the stack when it ends (the one going back, or the one a swap covers). */
     private var gone: String? = null
@@ -480,7 +484,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
 }
 
 /** Screens drawn as the tall drawer (chats-frame.tsx): New chat and the pages it opens. */
-val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGroup || this is Route.NewBroadcast ||
+val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGroup || this is Route.NewContact || this is Route.NewBroadcast ||
     // Drawers on the website (pickers.tsx, message-info.tsx, chat-media.tsx, chat-sheets.tsx, safety-number.tsx,
     // channel-comments.tsx, channel-create.tsx, event-sheet.tsx), drawn as the same tall drawer here.
     this is Route.Forward || this is Route.NewPoll || this is Route.NewEvent || this is Route.MessageInfo || this is Route.Timer ||
@@ -513,6 +517,7 @@ private fun Modifier.sheetPull(nav: Navigator, height: Float, scope: CoroutineSc
             if (!on) {
                 if (abs(dx) > slop && abs(dx) > abs(dy)) return@awaitEachGesture
                 if (dy < slop) continue
+                nav.layer?.let { ch.consume(); it(); return@awaitEachGesture }
                 if (!nav.beginPull()) return@awaitEachGesture
                 on = true
             }

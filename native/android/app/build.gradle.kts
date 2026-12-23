@@ -130,6 +130,8 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
     // Scan in the + menu: Google's document scanner (Play services), which hands back the pages as one PDF.
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
+    // A new version taken from Google Play without leaving the app (ui/AppUpdate.kt).
+    implementation("com.google.android.play:app-update:2.1.0")
     // The phone's own photo picker drawn inside the dock (Android 14 and later with its update); no permission to read photos.
     implementation("androidx.photopicker:photopicker-compose:1.0.0-alpha02")
     implementation("androidx.media3:media3-exoplayer:1.11.1")

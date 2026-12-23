@@ -423,4 +423,9 @@ export const ml: Translation<typeof en> = {
   "member.mod": "മോഡറേറ്റർ ആക്കുക",
   "member.unmod": "മോഡറേറ്റർ സ്ഥാനം മാറ്റുക",
   "member.modHint": "മായ്ക്കാനും നീക്കാനും കഴിയും",
+  "streak.title": "തുടർച്ച",
+  "streak.how": "നിങ്ങൾ രണ്ടുപേരും എഴുതിയ തുടർച്ചയായ ദിവസങ്ങൾ",
+  "streak.frozen": "ഇന്നലെ വിട്ടുപോയി. നിലനിർത്താൻ ഇന്ന് പരസ്പരം എഴുതുക.",
+  "streak.garden": "പൂന്തോട്ടം",
+  "streak.gardenHow": "ഓരോ {days} ദിവസത്തിലും ഒരു പുതിയ ചെടി വളരുന്നു.",
 };

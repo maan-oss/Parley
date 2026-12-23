@@ -423,4 +423,9 @@ export const si: Translation<typeof en> = {
   "member.mod": "මොඩරේටර් කරන්න",
   "member.unmod": "මොඩරේටර් තනතුරෙන් ඉවත් කරන්න",
   "member.modHint": "මැකීමට සහ ඉවත් කිරීමට හැක",
+  "streak.title": "අඛණ්ඩතාව",
+  "streak.how": "ඔබ දෙදෙනාම ලියූ අඛණ්ඩ දින",
+  "streak.frozen": "ඊයේ මඟ හැරුණා. එය රැක ගැනීමට අද එකිනෙකාට ලියන්න.",
+  "streak.garden": "උද්‍යානය",
+  "streak.gardenHow": "සෑම දින {days} කට වරක් නව පැළයක් වැඩේ.",
 };

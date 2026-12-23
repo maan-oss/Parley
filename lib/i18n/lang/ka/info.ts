@@ -429,4 +429,9 @@ export const ka: Translation<typeof en> = {
   "member.mod": "მოდერატორად დანიშვნა",
   "member.unmod": "მოდერატორობის მოხსნა",
   "member.modHint": "შეუძლია წაშლა და გაყვანა",
+  "streak.title": "სერია",
+  "streak.how": "ზედიზედ დღეები, როცა ორივემ დაწერეთ",
+  "streak.frozen": "გუშინ გამოტოვეთ. შესანარჩუნებლად დღეს მისწერეთ ერთმანეთს.",
+  "streak.garden": "ბაღი",
+  "streak.gardenHow": "ყოველ {days} დღეში ახალი მცენარე იზრდება.",
 };

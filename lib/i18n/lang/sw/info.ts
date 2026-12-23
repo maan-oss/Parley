@@ -423,4 +423,9 @@ export const sw: Translation<typeof en> = {
   "member.mod": "Fanya msimamizi",
   "member.unmod": "Ondoa kama msimamizi",
   "member.modHint": "Anaweza kufuta na kuondoa",
+  "streak.title": "Mfululizo",
+  "streak.how": "Siku mfululizo ambazo nyote wawili mliandika",
+  "streak.frozen": "Mlikosa jana. Andikianeni leo ili kuudumisha.",
+  "streak.garden": "Bustani",
+  "streak.gardenHow": "Mmea mpya hukua kila siku {days}.",
 };

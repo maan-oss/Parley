@@ -423,4 +423,9 @@ export const kn: Translation<typeof en> = {
   "member.mod": "ಮಾಡರೇಟರ್ ಮಾಡಿ",
   "member.unmod": "ಮಾಡರೇಟರ್‌ನಿಂದ ತೆಗೆಯಿರಿ",
   "member.modHint": "ಅಳಿಸಿ ತೆಗೆಯಬಲ್ಲರು",
+  "streak.title": "ಸರಣಿ",
+  "streak.how": "ನೀವಿಬ್ಬರೂ ಬರೆದ ಸತತ ದಿನಗಳು",
+  "streak.frozen": "ನಿನ್ನೆ ತಪ್ಪಿಹೋಯಿತು. ಉಳಿಸಿಕೊಳ್ಳಲು ಇಂದು ಪರಸ್ಪರ ಬರೆಯಿರಿ.",
+  "streak.garden": "ತೋಟ",
+  "streak.gardenHow": "ಪ್ರತಿ {days} ದಿನಗಳಿಗೊಮ್ಮೆ ಹೊಸ ಗಿಡ ಬೆಳೆಯುತ್ತದೆ.",
 };

@@ -1,0 +1,251 @@
+// The pieces that move, watched frame by frame on a phone-sized page: thumbs pressed fast over a slow server that answers unevenly
+// (what shows only ever goes where the finger put it, and one hand is drawn at a time); a channel's page growing out of its name
+// and going back; a poll's bars, a song that plays with its record out, and the streak with its plant and garden.
+import { chromium } from "playwright-core";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "x-motion");
+fs.mkdirSync(OUT, { recursive: true });
+const R = Date.now().toString(36).slice(-5);
+const ADA = { name: "Ada Lind", handle: `adax${R}`, pw: "motion-pass-1" };
+const BEN = { name: "Ben Hart", handle: `benx${R}`, pw: "motion-pass-2" };
+const T = 25_000;
+let failures = 0;
+const log = (ok, label, extra = "") => {
+  if (!ok) failures += 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--autoplay-policy=no-user-gesture-required"] });
+const phone = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
+const A = await (await browser.newContext(phone)).newPage();
+const B = await (await browser.newContext(phone)).newPage();
+const errors = [];
+for (const [n, p] of [["A", A], ["B", B]]) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
+const step = async (label, run) => {
+  try {
+    const extra = await run();
+    log(true, label, extra ?? "");
+  } catch (e) {
+    await A.screenshot({ path: path.join(OUT, `fail-${failures}.png`) }).catch(() => {});
+    log(false, label, String(e?.message ?? e).split("\n").slice(0, 3).join(" | "));
+  }
+};
+async function signUp(page, who) {
+  await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
+  await page.goto(`${BASE}/welcome`);
+  await page.getByRole("button", { name: "Create account", exact: true }).click();
+  await page.getByLabel("First name", { exact: true }).fill(who.name);
+  await page.locator("form button[type=submit]").click();
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
+  await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await page.waitForURL("**/setup", { timeout: T });
+  await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+// `n` pictures as fast as they come, each with its time.
+async function film(page, name, n, clip) {
+  for (let i = 0; i < n; i++) await page.screenshot({ path: path.join(OUT, `${name}-${String(i).padStart(2, "0")}.jpg`), type: "jpeg", quality: 80, ...(clip ? { clip } : {}) }).catch(() => {});
+}
+
+await step("two people sign up", async () => {
+  await signUp(A, ADA);
+  await signUp(B, BEN);
+});
+await step("Ada makes a channel and posts to it", async () => {
+  await A.goto(`${BASE}/channels`);
+  await A.getByRole("button", { name: "Create channel" }).first().click();
+  const sheet = A.getByRole("dialog", { name: "Create channel" });
+  await sheet.locator("#channel-name").fill(`Harbour swims ${R}`);
+  await sheet.locator("#channel-description").fill("Ocean swims every weekend, all levels welcome.");
+  await sheet.getByRole("button", { name: "Next", exact: true }).click();
+  await sheet.getByRole("button", { name: "Next", exact: true }).click();
+  await sheet.getByRole("button", { name: "Create", exact: true }).click();
+  await A.waitForURL(/\/channels\/[0-9a-f-]{36}/, { timeout: T });
+  await A.getByPlaceholder("Write a post").fill("Saturday swim moves to 7am.");
+  await A.getByRole("button", { name: "Post", exact: true }).click();
+  await A.locator("[data-thumb=up]").first().waitFor({ timeout: T });
+  await A.waitForTimeout(900);
+});
+
+await step("thumbs pressed fast over a slow server never go back", async () => {
+  const waits = [900, 120, 1400, 60, 500];
+  let sent = 0;
+  await A.route("**/*", async (route) => {
+    const q = route.request();
+    if (q.method() === "POST" && /👍|👎/u.test(q.postData() ?? "")) await new Promise((r) => setTimeout(r, waits[sent++ % waits.length]));
+    await route.continue().catch(() => {});
+  });
+  await A.evaluate(() => {
+    const row = document.querySelector("[data-post-thumbs]");
+    const frames = (window.__thumbs = []);
+    const x0 = row.querySelector("[data-thumb=down]").getBoundingClientRect().left;
+    const tick = () => {
+      const up = row.querySelector("[data-thumb=up]");
+      const down = row.querySelector("[data-thumb=down]");
+      const hand = up.querySelector("[data-hand]");
+      const flying = document.querySelectorAll(".thumb-leap").length;
+      frames.push({ t: performance.now(), up: up.getAttribute("aria-pressed") === "true", down: down.getAttribute("aria-pressed") === "true", hands: (getComputedStyle(hand).visibility === "hidden" ? 0 : 1) + flying, moved: Math.abs(down.getBoundingClientRect().left - x0) });
+      window.__raf = requestAnimationFrame(tick);
+    };
+    window.__taps = [];
+    row.addEventListener("click", (e) => window.__taps.push({ t: performance.now(), who: e.target.closest("[data-thumb]").dataset.thumb }), true);
+    tick();
+  });
+  const shots = film(A, "thumb", 16);
+  const seq = ["up", "down", "up", "down", "up"];
+  for (const s of seq) {
+    await A.evaluate((w) => document.querySelector(`[data-thumb=${w}]`).click(), s);
+    await A.waitForTimeout(90);
+  }
+  await A.waitForTimeout(900);
+  for (const s of ["down", "up", "down"]) {
+    await A.evaluate((w) => document.querySelector(`[data-thumb=${w}]`).click(), s);
+    await A.waitForTimeout(70);
+  }
+  await shots;
+  await A.waitForTimeout(5200);
+  const { frames, taps } = await A.evaluate(() => {
+    cancelAnimationFrame(window.__raf);
+    return { frames: window.__thumbs, taps: window.__taps };
+  });
+  await A.unroute("**/*");
+  let want = null;
+  let i = 0;
+  for (const f of frames) {
+    while (taps[i] && taps[i].t < f.t) {
+      want = want === taps[i].who ? null : taps[i].who;
+      i++;
+    }
+    // A frame may be drawn just as a tap lands.
+    if (taps.some((x) => Math.abs(x.t - f.t) < 40)) continue;
+    if (f.up !== (want === "up") || f.down !== (want === "down")) throw new Error(`at ${Math.round(f.t - taps[0].t)} ms: wanted ${want}, shown up ${f.up} down ${f.down}`);
+    if (f.hands !== 1) throw new Error(`${f.hands} thumbs up drawn at ${Math.round(f.t - taps[0].t)} ms`);
+    if (f.moved > 0.6) throw new Error(`the thumb down moved ${f.moved}px`);
+  }
+  if (sent > 5) throw new Error(`${sent} requests for ${taps.length} taps`);
+  await A.reload();
+  await A.locator('[data-thumb=down][aria-pressed="true"]').waitFor({ timeout: T });
+  return `${taps.length} taps, ${sent} requests, ${frames.length} frames`;
+});
+
+await step("the channel's page grows out of its name, and goes back", async () => {
+  await A.waitForTimeout(600);
+  const watch = (sel) =>
+    A.evaluate((s) => {
+      const out = (window.__path = []);
+      const end = performance.now() + 900;
+      const tick = () => {
+        const r = document.querySelector(s)?.getBoundingClientRect();
+        if (r) out.push([Math.round(r.left), Math.round(r.top), Math.round(r.width)]);
+        if (performance.now() < end) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, sel);
+  const PIC = "[data-channel-page] [data-info-avatar], [data-channel-page] [data-hero-photo]";
+  await watch(PIC);
+  const f1 = film(A, "info-in", 8);
+  await A.locator("[data-channel-head]").click();
+  await f1;
+  await A.waitForTimeout(500);
+  const there = await A.evaluate(() => window.__path);
+  await A.screenshot({ path: path.join(OUT, "info.png") });
+  await watch(PIC);
+  const f2 = film(A, "info-out", 7);
+  await A.locator("[data-channel-page]").getByRole("button", { name: "Back", exact: true }).click();
+  await f2;
+  await A.waitForTimeout(400);
+  const back = await A.evaluate(() => window.__path);
+  if (there.length < 8) throw new Error(`only ${there.length} frames of it opening`);
+  // One way only, but for the spring's own small overshoot.
+  let turned = 0;
+  for (let i = 1; i < there.length; i++) if (there[i][2] < there[i - 1][2] - 6) turned++;
+  if (turned) throw new Error(`it went back ${turned} times on the way in`);
+  if (there[0][2] > there.at(-1)[2] * 0.75) throw new Error(`it began at ${there[0][2]} of ${there.at(-1)[2]}`);
+  return `in ${there[0]} to ${there.at(-1)}, out from ${back[0]} to ${back.at(-1)}`;
+});
+
+let chatId = "";
+await step("they open a chat", async () => {
+  for (const [p, who] of [[A, BEN], [B, ADA]]) {
+    await p.goto(`${BASE}/new/chat`);
+    await p.getByPlaceholder("Name or username").fill(who.handle);
+    await p.locator(`button:has-text("${who.name}")`).first().click();
+    await p.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+    await p.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+  }
+  chatId = decodeURIComponent(new URL(A.url()).pathname.split("/").pop());
+  for (const [p, words] of [[A, "Swim on Saturday?"], [B, "Always"]]) {
+    await p.getByLabel("Message", { exact: true }).fill(words);
+    await p.getByRole("button", { name: "Send", exact: true }).click();
+  }
+  await A.getByText("Always", { exact: true }).first().waitFor({ timeout: T });
+});
+
+const song = process.env.SONG ?? "/tmp/x/song/song.mp3";
+if (fs.existsSync(song))
+  await step("a song keeps its name and cover, and plays with its record out", async () => {
+    await B.locator('input[type=file][accept="audio/*"]').first().setInputFiles(song);
+    const card = A.locator("[data-song]").first();
+    await card.waitFor({ timeout: T });
+    await A.waitForTimeout(700);
+    if (!(await card.innerText()).includes("Golden Hour Drive")) throw new Error(await card.innerText());
+    const shut = (await card.boundingBox()).height;
+    const f = film(A, "song", 10);
+    await card.getByRole("button", { name: "Play" }).click();
+    await f;
+    await A.waitForTimeout(600);
+    const open = (await card.boundingBox()).height;
+    if (open < shut + 60) throw new Error(`${shut} to ${open}`);
+    const turn = () => A.evaluate(() => document.querySelector(".song-label").style.transform);
+    const a = await turn();
+    await A.waitForTimeout(300);
+    if (a === (await turn())) throw new Error("the record isn't turning");
+    await A.screenshot({ path: path.join(OUT, "song.png") });
+    await card.getByRole("button", { name: "Pause" }).click();
+    return `${Math.round(shut)} to ${Math.round(open)} px`;
+  });
+
+await step("the streak: its mark, its plant and its garden", async () => {
+  const days = await A.evaluate((id) => {
+    const today = Math.round(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86_400_000);
+    // The days this browser would have kept from messages of the last weeks.
+    const list = Array.from({ length: 17 }, (_, i) => today - 17 + i).filter((d) => d !== today - 6);
+    for (const k of Object.keys(localStorage)) if (k.startsWith("parley.streak.") && k.endsWith(id)) {
+      localStorage.setItem(k, [...new Set([...list, today])].join(","));
+      return list.length + 1;
+    }
+    return `nothing kept: ${Object.keys(localStorage).filter((k) => k.includes("streak"))}`;
+  }, chatId);
+  if (typeof days !== "number") throw new Error(days);
+  await A.goto(`${BASE}/chats`);
+  const mark = A.locator("[data-streak]").first();
+  await mark.waitFor({ timeout: T });
+  if ((await mark.getAttribute("data-streak")) !== String(days)) throw new Error(`${await mark.getAttribute("data-streak")}, not ${days}`);
+  await A.screenshot({ path: path.join(OUT, "streak-list.png") });
+  await A.goto(`${BASE}/chats/${encodeURIComponent(chatId)}/info`);
+  const row = A.getByText("Streak", { exact: true }).first();
+  await row.scrollIntoViewIfNeeded();
+  await row.click();
+  await A.locator("[data-streak-page]").waitFor({ timeout: T });
+  await film(A, "streak", 9);
+  await A.waitForTimeout(2200);
+  await A.screenshot({ path: path.join(OUT, "streak.png") });
+  await A.getByRole("button", { name: "Garden", exact: true }).click();
+  await A.locator("[data-streak-garden]").waitFor({ timeout: T });
+  await A.waitForTimeout(900);
+  await A.screenshot({ path: path.join(OUT, "garden.png") });
+  return `${days} days`;
+});
+
+log(errors.length === 0, "no errors in the page", errors.slice(0, 3).join(" | "));
+await browser.close();
+console.log(failures ? `${failures} failed` : "all passed");
+process.exit(failures ? 1 : 0);

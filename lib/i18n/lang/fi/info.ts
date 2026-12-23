@@ -423,4 +423,9 @@ export const fi: Translation<typeof en> = {
   "member.mod": "Tee moderaattoriksi",
   "member.unmod": "Poista moderaattorin rooli",
   "member.modHint": "Voi poistaa viestejä ja jäseniä",
+  "streak.title": "Putki",
+  "streak.how": "Peräkkäiset päivät, joina molemmat kirjoititte",
+  "streak.frozen": "Eilinen jäi väliin. Kirjoittakaa toisillenne tänään, niin putki säilyy.",
+  "streak.garden": "Puutarha",
+  "streak.gardenHow": "Uusi kasvi kasvaa {days} päivän välein.",
 };

@@ -324,6 +324,9 @@ private fun VoiceMark(video: Boolean, a: Color, b: Color) {
 internal class Grow(val spot: TypingSpot.Spot) {
     val p = Animatable(0f)
 
+    /** What is in the message comes into focus as the bubble opens round it: 1 out of focus, 0 sharp. */
+    fun soft(): Float = 1f - ((p.value - 0.25f) / 0.6f).coerceIn(0f, 1f)
+
     /** The cut, in the message's own box; `gutter`: room at its side for the sender's photo, which stands outside the bubble. */
     fun shape(gutter: Dp): androidx.compose.ui.graphics.Shape = object : androidx.compose.ui.graphics.Shape {
         override fun createOutline(size: Size, layoutDirection: androidx.compose.ui.unit.LayoutDirection, density: androidx.compose.ui.unit.Density): androidx.compose.ui.graphics.Outline = with(density) {
@@ -337,6 +340,12 @@ internal class Grow(val spot: TypingSpot.Spot) {
             androidx.compose.ui.graphics.Outline.Generic(path)
         }
     }
+}
+
+/** The message's own contents while its bubble opens: out of focus at first (send-flight.ts grow), under the bubble's crisp edge. */
+internal fun Modifier.comesIntoFocus(g: Grow): Modifier = graphicsLayer {
+    val r = g.soft() * 7.dp.toPx()
+    if (r > 0.4f && android.os.Build.VERSION.SDK_INT >= 31) renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
 }
 
 /** Over the message while it grows: the bubble's plain face, clearing as there is room for the words, and what the bubble held. */

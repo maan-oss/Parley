@@ -26,7 +26,8 @@ import {
 } from "@/app/channel-actions";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
-import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
+import { heldReactions, pressReaction, reactionMoves } from "@/lib/react-line";
+import { CHANNEL_POST_MAX, canPost, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Sheet } from "./ui";
@@ -112,6 +113,7 @@ export function ChannelFeed({ id }: { id: string }) {
   const reads = useRef(0);
   const load = useCallback(async () => {
     const ticket = ++reads.current;
+    const moved = reactionMoves();
     const res = await answered(() => channelView(id));
     if (ticket !== reads.current) return;
     if (!res.ok) {
@@ -119,7 +121,12 @@ export function ChannelFeed({ id }: { id: string }) {
       return;
     }
     setMissing(false);
-    setView(res.view);
+    // A reaction pressed since this read left keeps what it shows: the read may be from before it.
+    const late = moved !== reactionMoves();
+    setView((v) => ({
+      ...res.view,
+      posts: res.view.posts?.map((p) => ({ ...p, reactions: (late && v?.posts?.find((x) => x.id === p.id)?.reactions) || heldReactions(p.id, p.reactions) })) ?? null,
+    }));
     setFirstIds((prev) => prev ?? new Set((res.view.posts ?? []).map((p) => p.id)));
   }, [id]);
 
@@ -273,18 +280,16 @@ export function ChannelFeed({ id }: { id: string }) {
     toast(ok ? t("channels.feed.linkCopied") : t("channels.feed.linkFailed"));
   };
 
-  // A reaction shows at once; the server's count replaces it when it answers, or the feed is read again if it refuses.
-  const react = (post: ChannelPost, emoji: string) => {
-    const on = !post.reactions.some((r) => r.emoji === emoji && r.mine);
-    patchPosts((list) => list.map((p) => (p.id === post.id ? { ...p, reactions: reactionsWith(p.reactions, emoji, on) } : p)));
-    void answered(() => reactToPost(post.id, emoji, on)).then((res) => {
-      if (res.ok) patchPosts((list) => list.map((p) => (p.id === post.id ? { ...p, reactions: res.reactions } : p)));
-      else {
-        toast(errorText(res));
+  // A reaction shows at once and stays what was last pressed, however fast (lib/react-line.ts).
+  const react = (post: ChannelPost, emoji: string) =>
+    pressReaction(post.id, post.reactions, emoji, {
+      send: (e, on) => answered(() => reactToPost(post.id, e, on)),
+      show: (reactions) => patchPosts((list) => list.map((p) => (p.id === post.id ? { ...p, reactions } : p))),
+      refused: (res) => {
+        if (!res.ok) toast(errorText(res));
         void load();
-      }
+      },
     });
-  };
 
   // A vote ticks at once; the results come with the server's answer (a follower sees them once they have voted).
   const vote = (post: ChannelPost, choices: number[]) => {

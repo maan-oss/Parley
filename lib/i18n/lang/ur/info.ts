@@ -423,4 +423,9 @@ export const ur: Translation<typeof en> = {
   "member.mod": "ماڈریٹر بنائیں",
   "member.unmod": "ماڈریٹر سے ہٹائیں",
   "member.modHint": "حذف کر اور نکال سکتا ہے",
+  "streak.title": "سلسلہ",
+  "streak.how": "لگاتار دن جب آپ دونوں نے لکھا",
+  "streak.frozen": "کل رہ گیا۔ اسے برقرار رکھنے کے لیے آج ایک دوسرے کو لکھیں۔",
+  "streak.garden": "باغ",
+  "streak.gardenHow": "ہر {days} دن میں ایک نیا پودا اگتا ہے۔",
 };

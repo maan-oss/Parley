@@ -449,4 +449,9 @@ export const pl: Translation<typeof en> = {
   "member.mod": "Mianuj moderatorem",
   "member.unmod": "Usuń z moderatorów",
   "member.modHint": "Może usuwać treści i osoby",
+  "streak.title": "Seria",
+  "streak.how": "Dni z rzędu, w których pisaliście oboje",
+  "streak.frozen": "Wczoraj wypadło. Napiszcie do siebie dziś, aby ją utrzymać.",
+  "streak.garden": "Ogród",
+  "streak.gardenHow": "Co {days} dni wyrasta nowa roślina.",
 };

@@ -423,4 +423,9 @@ export const gu: Translation<typeof en> = {
   "member.mod": "મોડરેટર બનાવો",
   "member.unmod": "મોડરેટર પરથી હટાવો",
   "member.modHint": "ડિલીટ અને દૂર કરી શકે",
+  "streak.title": "સિલસિલો",
+  "streak.how": "સળંગ દિવસો જેમાં તમે બંનેએ લખ્યું",
+  "streak.frozen": "ગઈકાલ ચૂકી ગયા. તેને જાળવવા આજે એકબીજાને લખો.",
+  "streak.garden": "બગીચો",
+  "streak.gardenHow": "દર {days} દિવસે એક નવો છોડ ઊગે છે.",
 };

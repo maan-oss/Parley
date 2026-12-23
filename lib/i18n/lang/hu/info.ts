@@ -423,4 +423,9 @@ export const hu: Translation<typeof en> = {
   "member.mod": "Legyen moderátor",
   "member.unmod": "Moderátori szerep elvétele",
   "member.modHint": "Törölhet és eltávolíthat",
+  "streak.title": "Sorozat",
+  "streak.how": "Egymást követő napok, amikor mindketten írtatok",
+  "streak.frozen": "A tegnapi kimaradt. Írjatok ma egymásnak, hogy megmaradjon.",
+  "streak.garden": "Kert",
+  "streak.gardenHow": "{days} naponta új növény nő.",
 };

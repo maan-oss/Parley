@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Radio } from "lucide-react";
 import { channelNews, markChannelSeen, reactToPost, voteInPoll } from "@/app/channel-actions";
-import { reactionsWith, type ChannelNews, type ChannelNewsPost } from "@/lib/channel";
+import { heldReactions, pressReaction, reactionMoves } from "@/lib/react-line";
+import type { ChannelNews, ChannelNewsPost } from "@/lib/channel";
 import { answered } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
@@ -47,10 +48,13 @@ export function ChannelNewsPage() {
   }, []);
   // The newest page, put over what is here: older pages already read stay under it.
   const load = useCallback(async () => {
+    const moved = reactionMoves();
     const res = await answered(() => channelNews());
     if (!res.ok) return;
     rememberChannels(Object.values(res.news.channels));
+    const late = moved !== reactionMoves();
     change((n) => {
+      for (const p of res.news.posts) p.reactions = (late && n?.posts.find((x) => x.id === p.id)?.reactions) || heldReactions(p.id, p.reactions);
       if (!n || !res.news.more) return res.news;
       const oldest = res.news.posts.at(-1)?.at ?? 0;
       const older = n.posts.filter((p) => p.at < oldest);
@@ -119,15 +123,15 @@ export function ChannelNewsPage() {
   const newestOf = new Set(newest.split(","));
 
   const patch = (id: string, make: (p: ChannelNewsPost) => ChannelNewsPost) => change((n) => (n ? { ...n, posts: n.posts.map((p) => (p.id === id ? make(p) : p)) } : n));
-  const react = (post: ChannelNewsPost, emoji: string) => {
-    const on = !post.reactions.some((r) => r.emoji === emoji && r.mine);
-    patch(post.id, (p) => ({ ...p, reactions: reactionsWith(p.reactions, emoji, on) }));
-    void answered(() => reactToPost(post.id, emoji, on)).then((res) => {
-      if (res.ok) return patch(post.id, (p) => ({ ...p, reactions: res.reactions }));
-      toast(errorText(res));
-      void load();
+  const react = (post: ChannelNewsPost, emoji: string) =>
+    pressReaction(post.id, post.reactions, emoji, {
+      send: (e, on) => answered(() => reactToPost(post.id, e, on)),
+      show: (reactions) => patch(post.id, (p) => ({ ...p, reactions })),
+      refused: (res) => {
+        if (!res.ok) toast(errorText(res));
+        void load();
+      },
     });
-  };
   const vote = (post: ChannelNewsPost, choices: number[]) => {
     patch(post.id, (p) => (p.poll ? { ...p, poll: { ...p.poll, mine: choices } } : p));
     void answered(() => voteInPoll(post.id, choices)).then((res) => {

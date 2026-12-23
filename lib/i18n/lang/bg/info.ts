@@ -423,4 +423,9 @@ export const bg: Translation<typeof en> = {
   "member.mod": "Направи модератор",
   "member.unmod": "Премахни като модератор",
   "member.modHint": "Може да трие и премахва",
+  "streak.title": "Серия",
+  "streak.how": "Поредни дни, в които и двамата сте писали",
+  "streak.frozen": "Пропуснахте вчера. Пишете си днес, за да я запазите.",
+  "streak.garden": "Градина",
+  "streak.gardenHow": "Ново растение пораства на всеки {days} дни.",
 };

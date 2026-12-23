@@ -384,6 +384,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                             }
                         }
                         Box(Modifier.fillMaxWidth().padding(start = 54.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                        if (partner != null && !selfChat) StreakRow(chat.id, chat.lastAt)
                         SettingRow(Lucide.star, t("chats.starred"), value = if (starred > 0) app.parley.android.data.Fmt.number(starred) else null, last = true) { nav.push(Route.Starred(chat.id)) }
                     }
                 }
