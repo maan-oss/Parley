@@ -12,20 +12,22 @@ const PRESSABLE = "button, a[href], [role='button'], label, summary";
 const PILL = "[data-composer-pill], [data-search-field], .crisp-face";
 const TALLEST = 72;
 
+type Five = [number, number, number, number, number];
 interface Press {
   el: HTMLElement;
   id: number;
   still: boolean;
-  // Swell, lean across and down, light: each with where it is going and how fast.
-  at: [number, number, number, number];
-  v: [number, number, number, number];
-  to: [number, number, number, number];
+  // Swell, lean across and down, light, stretch: each with where it is going and how fast.
+  at: Five;
+  v: Five;
+  to: Five;
   w: number;
   h: number;
   x: number;
   y: number;
+  box: { x: number; y: number };
   swell: number;
-  lean: number;
+  lean: boolean;
   down: boolean;
   since: number;
   anim: Animation | null;
@@ -43,12 +45,11 @@ function pieceOf(target: Element): HTMLElement | null {
 }
 
 function draw(p: Press) {
-  const [grown, x, y, light] = p.at;
+  const [grown, x, y, light, strain] = p.at;
   // A key that becomes something wider under the finger (the search) grows by the same few points, not by the same share.
   const s = grown * (Math.max(p.w, p.h) / Math.max(p.w, p.h, p.el.offsetWidth));
   if (!p.still) {
     // Leaning, it is longer the way it is pulled and a little thinner across.
-    const strain = (Math.abs(x) / p.w - Math.abs(y) / p.h) * 0.6;
     const sx = 1 + s + strain;
     const sy = 1 + s - strain;
     const frame = { transform: [`translate(${x}px, ${y}px) scale(${sx}, ${sy})`, `translate(${x}px, ${y}px) scale(${sx}, ${sy})`] };
@@ -72,7 +73,7 @@ function run(p: Press) {
     if (!p.el.isConnected) return end(p);
     // A quick tap still shows its whole swell: the letting go waits until the glass has risen.
     const held = p.down || now - p.since < 110;
-    const to = held ? p.to : [0, 0, 0, 0];
+    const to = held ? p.to : [0, 0, 0, 0, 0];
     // The springs an iPhone's glass keys have: held, a 0.26 s response at 0.625 damping; let go, 0.4 s at 0.375, so a small key
     // passes its size and settles, and a wide one, 0.36 s at 0.6, barely does.
     const wide = Math.min(1, Math.max(0, (Math.max(p.w, p.h) - 44) / 116));
@@ -82,7 +83,7 @@ function run(p: Press) {
     last = now;
     for (let t = 0; t < dt; t += 1 / 240) {
       const h = Math.min(1 / 240, dt - t);
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         // The light comes on at once and goes slowly, with no bounce.
         const o = i === 3 ? (held ? 62.8 : 12.6) : om;
         const z = i === 3 ? 1 : damping;
@@ -92,7 +93,7 @@ function run(p: Press) {
     }
     draw(p);
     const near = (i: number, e: number) => Math.abs(p.at[i] - to[i]) < e && Math.abs(p.v[i]) < e * 12;
-    const rest = near(0, 0.0006) && near(1, 0.06) && near(2, 0.06) && near(3, 0.01);
+    const rest = near(0, 0.0006) && near(1, 0.06) && near(2, 0.06) && near(3, 0.01) && near(4, 0.0006);
     if (rest && !held) return end(p);
     p.raf = rest && p.down ? 0 : requestAnimationFrame(step);
   };
@@ -114,7 +115,7 @@ export function trackGlassPress(): () => void {
     const h = el.offsetHeight;
     const cs = getComputedStyle(el);
     const p: Press = again ?? {
-      el, id: 0, still: false, at: [0, 0, 0, 0], v: [0, 0, 0, 0], to: [0, 0, 0, 0], w, h, x: 0, y: 0, swell: 0, lean: 0, down: true, since: 0, anim: null, raf: 0,
+      el, id: 0, still: false, at: [0, 0, 0, 0, 0], v: [0, 0, 0, 0, 0], to: [0, 0, 0, 0, 0], w, h, x: 0, y: 0, box: { x: box.left, y: box.top }, swell: 0, lean: false, down: true, since: 0, anim: null, raf: 0,
     };
     p.id = e.pointerId;
     p.still = root.dataset.reduceMotion === "true" || reduced.matches;
@@ -122,13 +123,13 @@ export function trackGlassPress(): () => void {
     p.y = e.clientY;
     p.down = true;
     p.since = performance.now();
-    // A small key grows by sixteen points, as an iPhone's does; one packed inside a pill by half that, so it stays in it; a
-    // wide pill by a few.
+    // It grows by sixteen points, as an iPhone's does (a tall one by fewer); a key packed inside a pill by half that, so it
+    // stays in it.
     const inPill = !!el.parentElement?.closest(PILL);
-    p.swell = (w > 120 ? 11 : inPill ? 8 : 16) / Math.max(w, h);
+    p.swell = (inPill ? 8 : 16 - (Math.max(w, h) < 120 ? 0 : 12 * Math.min(1, Math.max(0, (Math.min(w, h) - 44) / 116)))) / Math.max(w, h);
     // A key that is dragged for something of its own (the microphone) doesn't also lean.
-    p.lean = cs.touchAction === "none" ? 0 : w > 200 ? 4 : 7;
-    p.to = [p.swell, 0, 0, 1];
+    p.lean = cs.touchAction !== "none";
+    p.to = [p.swell, 0, 0, 1, 0];
     if (!again) {
       el.style.setProperty("--press-base", cs.backgroundImage === "none" ? "linear-gradient(transparent, transparent)" : cs.backgroundImage);
       el.style.setProperty("--press-face", cs.backgroundColor);
@@ -144,8 +145,19 @@ export function trackGlassPress(): () => void {
   const onMove = (e: PointerEvent) => {
     const p = now;
     if (!p || e.pointerId !== p.id || !p.down) return;
-    const pull = (d: number) => Math.sign(d) * p.lean * (1 - Math.exp(-Math.abs(d) / 46));
-    p.to = [p.swell, pull(e.clientX - p.x), pull(e.clientY - p.y), 1];
+    if (!p.lean) return;
+    // motion/press.ts (@moerat/liquid-glass, MIT): how far it gives, as a share of its size, the part inside it counting less.
+    const box = p.box;
+    const long = Math.max(p.w, p.h);
+    const t = long < 120 ? 0 : Math.min(1, Math.max(0, (Math.min(p.w, p.h) - 44) / 116));
+    const stiff = long < 120 ? 2000 : 6000 + 18000 * t;
+    const pull = (at: number, from: number, size: number) => {
+      const inside = Math.min(size, Math.max(0, at)) - Math.min(size, Math.max(0, from));
+      return Math.sign(at - from) * Math.min(32 / size, (Math.abs(at - from) - 0.75 * Math.abs(inside)) / stiff);
+    };
+    const dx = pull(e.clientX - box.x, p.x - box.x, p.w);
+    const dy = pull(e.clientY - box.y, p.y - box.y, p.h);
+    p.to = [p.swell, dx * p.w, dy * p.h, 1, Math.abs(dx) - Math.abs(dy)];
     if (!p.raf) run(p);
   };
   const onUp = (e: PointerEvent) => {

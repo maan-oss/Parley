@@ -9,7 +9,7 @@ import { glideTo, springTo } from "./motion-lazy";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
-import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
+import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Ellipsis, Lock, MoreHorizontal, Plus, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { pageVar, setPageVar } from "@/lib/page-vars";
 import { hueGradient } from "@/lib/hues";
@@ -883,15 +883,23 @@ type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   tip?: TipSide;
 };
 
-// The way back, as an iPhone and a Mac draw it: a chevron rather than an arrow, a size up from the icons beside it and a
-// little heavier, so it reads at a glance at the start of a bar.
+// One weight and one optical size for a key's symbol: a chevron, a cross, a plus and three dots fill less of their box than a
+// camera does, so they are drawn larger in it.
+const KEY_WIDE = new Set<unknown>([X, Plus, MoreHorizontal, Ellipsis]);
 export const BackChevron = forwardRef<SVGSVGElement, LucideProps>(function BackChevron(props, ref) {
-  return <ChevronLeft ref={ref} {...props} size={Number(props.size ?? 20) + 7} strokeWidth={2.1} />;
+  return <ChevronLeft ref={ref} {...props} size={Number(props.size ?? 21) + 6} strokeWidth={2} />;
 }) as LucideIcon;
 
+/** The size of every round key, in px: back, more, new, camera, close, on every page, sheet and chat. */
+export const KEY = 44;
+
+// The one round key. `tone` picks its face: glass wherever it stands (glass and bar are the same key), metal for the ink one,
+// ghost for a symbol inside something that is glass already. `sm` is a small key inside a card or a row; every other size is
+// the one size. `iconSize` is kept for its callers and no longer changes a full key.
 export function IconButton({ label, icon: Icon, tone = "glass", size = "md", iconSize, mirror = false, tip, className, ...rest }: IconButtonProps) {
-  const dims = { sm: "size-8", md: "size-10", lg: "size-12" }[size];
-  const px = iconSize ?? { sm: 17, md: 20, lg: 22 }[size];
+  const small = size === "sm";
+  const ghost = tone === "ghost";
+  const px = small || ghost ? (iconSize ?? (small ? 17 : 20)) : KEY_WIDE.has(Icon) ? 23 : 21;
   const bubble = useTooltip(tip ? label : undefined, tip);
   return (
     <>
@@ -900,50 +908,44 @@ export function IconButton({ label, icon: Icon, tone = "glass", size = "md", ico
       aria-label={label}
       title={tip ? undefined : label}
       className={cn(
-        "hit-area relative inline-flex shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color,box-shadow] duration-base active:scale-[0.92] disabled:pointer-events-none disabled:opacity-40",
-        dims,
-        tone === "glass" && "glass text-foreground hover:bg-foreground/[0.06]",
-        tone === "ghost" && "text-foreground hover:bg-foreground/[0.07]",
+        "hit-area relative inline-flex shrink-0 items-center justify-center rounded-full transition-[background-color,color] duration-base disabled:pointer-events-none disabled:opacity-40",
+        small ? "size-8" : ghost ? "size-10" : "size-11",
+        (tone === "glass" || tone === "bar") && "bar-button",
+        ghost && "text-foreground hover:bg-foreground/[0.07] active:scale-[0.92]",
         tone === "metal" && "metal metal-hover",
-        tone === "bar" && "bar-button",
         className,
       )}
       {...withTip(rest, bubble.props)}
     >
-      <Icon size={px} strokeWidth={1.8} className={mirror ? "rtl:-scale-x-100" : undefined} />
+      <Icon size={px} strokeWidth={small || ghost ? 1.8 : 2} className={mirror ? "rtl:-scale-x-100" : undefined} />
     </button>
     {bubble.node}
     </>
   );
 }
 
-// The close mark of a sheet, a dialog or a panel: the X alone, with no circle behind it, 32 px tall so it centres on a
-// title's first line. It darkens a little under a pointer, and shrinks a touch when pressed.
-// `round`: on its own round glass, as a sheet's close sits beside its title pill (SheetPanel), each with its own background.
+// The close of a sheet, a dialog or a panel. `round`: the one key, on its own glass; otherwise the X alone, 32 high so it
+// centres on a title's first line.
 export function CloseX({ label, onClick, className, icon: Icon = X, round = false }: { label: string; onClick: () => void; className?: string; icon?: LucideIcon; round?: boolean }) {
+  if (round) return <IconButton label={label} icon={Icon} onClick={onClick} className={className} />;
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
       onClick={onClick}
-      className={cn(
-        round
-          ? "glass hit-area relative inline-flex size-9 shrink-0 items-center justify-center rounded-full text-foreground/70 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]"
-          : "hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]",
-        className,
-      )}
+      className={cn("hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]", className)}
     >
-      <Icon size={round ? 18 : 22} strokeWidth={round ? 2.1 : 1.9} />
+      <Icon size={22} strokeWidth={1.9} />
     </button>
   );
 }
 
 // A sheet's title as its header shows it: in the middle, on a pill of its own, the way a button has its own background, with
 // nothing drawn across the top of the sheet behind it.
-// The room a titled sheet's floating title and close take at its top: 12 above, 36 for the pill, 10 under it. Content that
+// The room a titled sheet's floating title and close take at its top: 12 above, 44 for the keys, 10 under them. Content that
 // stays put as the sheet scrolls (a search field) sits below it: top-[var(--sheet-head)].
-export const SHEET_HEAD = 58;
+export const SHEET_HEAD = 66;
 export const SHEET_TITLE_PILL = "crisp-face max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
 
 // A title that turns from big into small and back (a tab's name, a step-in page's, a sheet's), as one piece of type: the big

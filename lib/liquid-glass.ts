@@ -1,12 +1,12 @@
 // Glass that bends what is behind it. Every floating piece of glass is softened the same way in CSS (globals.css, --lg-soft); on
-// a computer, in a browser that can, the last 15 px at its edge also pull what is behind inwards, by up to a third of the corner's
-// radius and falling away quickly, as thick glass does (the numbers are those of @moerat/liquid-glass, MIT; the drawing is ours).
+// a computer, in a browser that can, the last band at its edge (a quarter of its height, 20 px at most) also pulls what is behind
+// inwards along a circular lens, by up to half its height, as thick glass does (the profile and its numbers are those of
+// @moerat/liquid-glass, MIT: core/material.ts and render/shaders/glass.frag.glsl).
 //
 // The bend is an SVG displacement over the softened backdrop, one filter for each size of glass there is, its map drawn once on a
 // small canvas. Only Chromium runs an SVG filter over a backdrop; elsewhere, on a phone (whose app bends it natively), with
 // power saving on or motion reduced, glass keeps its frost and its rim and nothing here runs.
-const PIECES = ".crisp-face, .menu-glass, .glass-clear, .plan-glass, [data-tab-bar] > div";
-const RIM = 15;
+const PIECES = ".crisp-face, .bar-button, .search-field, .menu-glass, .glass-clear, .glass-dark, .plan-glass, [data-tab-bar] > div";
 const NS = "http://www.w3.org/2000/svg";
 const MOST = 60; // filters kept
 
@@ -31,6 +31,7 @@ function mapFor(w: number, h: number, r: number): string {
   const px = ctx.createImageData(w, h);
   const hw = w / 2;
   const hh = h / 2;
+  const rim = Math.min(20, Math.min(w, h) * 0.25);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const dx = x + 0.5 - hw;
@@ -53,7 +54,8 @@ function mapFor(w: number, h: number, r: number): string {
         depth = r - qy;
         ny = Math.sign(dy);
       }
-      const k = depth >= RIM || depth < 0 ? (depth < 0 ? 1 : 0) : Math.pow(1 - depth / RIM, 2.5);
+      const t = Math.min(1, Math.max(0, depth / rim));
+      const k = 1 - Math.sqrt(t * (2 - t));
       const i = (y * w + x) * 4;
       px.data[i] = Math.round(128 - nx * k * 127);
       px.data[i + 1] = Math.round(128 - ny * k * 127);
@@ -81,7 +83,8 @@ function filterFor(w: number, h: number, r: number): string {
     el.remove();
     made.delete(old);
   }
-  const bend = Math.min(RIM, Math.max(5, r / 3));
+  const short = Math.min(w, h);
+  const bend = (short / 2) * Math.min(1, 120 / short);
   const f = document.createElementNS(NS, "filter");
   const set = (el: Element, a: Record<string, string | number>) => Object.entries(a).forEach(([k, v]) => el.setAttribute(k, String(v)));
   set(f, { id, x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", primitiveUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" });
