@@ -307,6 +307,7 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
     flying.delete(id);
     bubble.style.visibility = "";
     ghost.remove();
+    land(bubble);
   };
 
   // Slow motion for checking the flight by eye (set window.__flightSlow = 8 in the console).
@@ -423,6 +424,7 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
     flying.delete(id);
     bubble.style.visibility = "";
     ghost.remove();
+    land(bubble);
   };
   const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
   const place = (d: { left: number; right: number; top: number; bottom: number }, pt: number, pf: number, pa: number, t: number) => {
@@ -533,6 +535,7 @@ function morph(bubble: HTMLElement, id: string, origin: Extract<FlightOrigin, { 
     flying.delete(id);
     bubble.style.visibility = "";
     ghost.remove();
+    land(bubble);
   };
   const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
   const place = (x: number, y: number, w: number, h: number, radius: number, t: number) => {
@@ -709,4 +712,30 @@ export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLEle
   };
   place(0, 0);
   raf = requestAnimationFrame(frame);
+}
+
+// How a message you've just sent comes down, each bubble style in a way of its own (the app's BubbleStyles.kt landing): the cushion
+// gives and springs back, light runs across the glass, the balloon bobs, the sticker is slapped on a little crooked, the comic one
+// punches in. Plain simply arrives.
+const LANDINGS: Record<string, Keyframe[]> = {
+  soft: [{ transform: "scale(1.07, 0.87)" }, { transform: "scale(0.975, 1.045)" }, { transform: "scale(1.012, 0.98)" }, { transform: "none" }],
+  pill: [{ transform: "none" }, { transform: "translateY(-6px)" }, { transform: "translateY(2.5px)" }, { transform: "translateY(-1px)" }, { transform: "none" }],
+  sticker: [{ transform: "scale(1.12) rotate(-4deg)" }, { transform: "scale(0.97) rotate(1.3deg)" }, { transform: "scale(1.01) rotate(-0.4deg)" }, { transform: "none" }],
+  pop: [{ transform: "scale(1.16)" }, { transform: "scale(0.94)" }, { transform: "scale(1.025)" }, { transform: "none" }],
+};
+function land(bubble: HTMLElement): void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true") return;
+  const style = bubble.closest<HTMLElement>("[data-chat-bubble]")?.dataset.chatBubble ?? "";
+  const face = bubble.matches("[data-bubble-face]") ? bubble : (bubble.querySelector<HTMLElement>("[data-bubble-face]") ?? bubble);
+  const frames = LANDINGS[style];
+  if (frames) {
+    const origin = getComputedStyle(face).direction === "rtl" ? "0% 100%" : "100% 100%";
+    face.animate(frames.map((f) => ({ ...f, transformOrigin: origin })), { duration: 460, easing: "ease-in-out" });
+  } else if (style === "glass") {
+    const light = document.createElement("span");
+    light.setAttribute("aria-hidden", "true");
+    light.style.cssText = "position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgb(255 255 255/.5) 50%,transparent 62%) no-repeat 0 0/250% 100%";
+    face.append(light);
+    light.animate({ backgroundPosition: ["100% 0", "0% 0"], opacity: [1, 0.2] }, { duration: 620, easing: "ease-out" }).finished.finally(() => light.remove());
+  }
 }
