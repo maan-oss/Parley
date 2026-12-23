@@ -135,6 +135,51 @@ async function kept(page) {
   });
 }
 
+// Where any of `words` can be read in what this browser keeps for the site: every database, both storages, every cached answer
+// and the cookies a page can see. Bytes are read as text too, so a word inside a stored file counts.
+async function traces(page, words) {
+  return page.evaluate(async (words) => {
+    const found = [];
+    const look = (where, text) => {
+      for (const w of words) if (text.includes(w)) found.push(`${where}: ${w}`);
+    };
+    const textOf = async (v, depth = 0) => {
+      if (v === null || v === undefined || depth > 8) return "";
+      if (typeof v !== "object") return String(v);
+      if (v instanceof Blob) return v.size < 5e6 ? v.text() : "";
+      if (v instanceof ArrayBuffer || ArrayBuffer.isView(v)) return new TextDecoder().decode(v);
+      if (v instanceof CryptoKey || v instanceof Date) return "";
+      const parts = [];
+      for (const [k, x] of v instanceof Map ? v : v instanceof Set ? [...v].map((x) => ["", x]) : Object.entries(v)) parts.push(await textOf(k, depth + 1), await textOf(x, depth + 1));
+      return parts.join("\n");
+    };
+    const asked = (req) => new Promise((ok, no) => ((req.onsuccess = () => ok(req.result)), (req.onerror = () => no(req.error))));
+    let records = 0;
+    const stores = [];
+    for (const { name } of await indexedDB.databases()) {
+      const db = await asked(indexedDB.open(name));
+      for (const s of db.objectStoreNames) {
+        const store = db.transaction(s, "readonly").objectStore(s);
+        const [keys, all] = await Promise.all([asked(store.getAllKeys()), asked(store.getAll())]);
+        records += all.length;
+        if (all.length) stores.push(`${name}/${s} ${all.length}`);
+        look(`${name}/${s}`, `${await textOf(keys)}\n${await textOf(all)}`);
+      }
+      db.close();
+    }
+    for (const [n, st] of [["localStorage", localStorage], ["sessionStorage", sessionStorage]]) for (const [k, v] of Object.entries(st)) look(`${n} ${k}`, `${k}\n${v}`);
+    for (const n of await caches.keys()) {
+      const c = await caches.open(n);
+      for (const req of await c.keys()) {
+        if (/\/_next\/static\//.test(req.url)) continue;
+        look(`cache ${n} ${new URL(req.url).pathname}`, `${req.url}\n${await (await c.match(req)).text().catch(() => "")}`);
+      }
+    }
+    look("cookie", document.cookie);
+    return { found: [...new Set(found)], records, stores };
+  }, words);
+}
+
 // Every byte the network carries for one open of the page: the page's own requests, counted with CDP (Network domain, which
 // also sees the event stream as it arrives), and its service worker's (Playwright reports those, with
 // PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS set above). A response the worker answers from what this device keeps carries
@@ -407,13 +452,20 @@ try {
   // ===== Sign-out wipes the copy =====
   await check("sign-out wipes the copy, the kept screens and the cookie", (async () => {
     await A.goto(`${BASE}/settings`);
-    await A.getByRole("button", { name: "Sign out", exact: true }).click();
-    await A.getByRole("dialog").getByRole("button", { name: "Sign out", exact: true }).click();
+    const words = [BEN.name, BEN.handle, ANN.handle, ...Object.values(W)];
+    const before = await traces(A, words);
+    // Without anything to find before, finding nothing after would prove nothing.
+    if (!before.found.some((f) => f.endsWith(BEN.name)) || !before.found.some((f) => Object.values(W).some((w) => f.endsWith(w)))) throw new Error(`nothing kept to wipe: ${before.found.join(" | ")}`);
+    await A.getByRole("button", { name: "Sign out", exact: true }).last().click();
+    await A.getByRole("alertdialog").getByRole("button", { name: "Sign out", exact: true }).click();
     // The sign-out's server action already moves the page to /welcome; the wipe finishes before the full load that follows it.
     await A.waitForURL("**/welcome", { timeout: T });
     await A.waitForFunction(() => performance.getEntriesByType("navigation")[0]?.name.endsWith("/welcome"), null, { timeout: T }).catch(() => null);
     await A.waitForLoadState("load");
     const k = await kept(A);
+    const after = await traces(A, words);
+    console.log(`     before: ${before.records} records, ${before.found.length} traces; after: ${after.records} records, ${after.found.length} traces${after.stores.length ? ` (left: ${after.stores.join(", ")})` : ""}`);
+    if (after.found.length) throw new Error(`still kept: ${after.found.slice(0, 6).join(" | ")}`);
     if (k.head || k.cookie || k.shells) throw new Error(JSON.stringify({ head: !!k.head, cookie: k.cookie, shells: k.shells }));
     await ctxA.setOffline(true);
     await A.goto(`${BASE}/chats`).catch(() => null);

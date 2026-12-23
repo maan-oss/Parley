@@ -99,7 +99,7 @@ const member = (page, who) => infoPanel(page).getByRole("button", { name: new Re
 async function memberAction(page, who, item, confirmLabel) {
   await member(page, who).click();
   await page.getByRole("menuitem", { name: item, exact: true }).click();
-  const dialog = page.getByRole("dialog").last();
+  const dialog = page.getByRole("alertdialog").last();
   await dialog.getByRole("button", { name: confirmLabel, exact: true }).click();
   await dialog.waitFor({ state: "detached", timeout: T });
 }
@@ -158,7 +158,7 @@ try {
   await A.getByRole("menuitem", { name: "Make group admin", exact: true }).waitFor({ timeout: T });
   await shot(A, "2-ada-member-menu.png");
   await A.getByRole("menuitem", { name: "Make group admin", exact: true }).click();
-  const confirmAdmin = A.getByRole("dialog", { name: `Make ${BEN.name.split(" ")[0]} a group admin?` });
+  const confirmAdmin = A.getByRole("alertdialog", { name: `Make ${BEN.name.split(" ")[0]} a group admin?` });
   await confirmAdmin.waitFor({ timeout: T });
   await shot(A, "3-ada-confirm-admin.png");
   await confirmAdmin.getByRole("button", { name: "Make admin", exact: true }).click();
@@ -224,8 +224,9 @@ try {
   log((await B.getByRole("button", { name: "Edit group name" }).count()) === 0, "dismissed, Ben loses the rename control");
 
   // 7. A broadcast list to Ben and Cy. Each gets it in a separate one-to-one chat with Ada.
-  await A.goto(`${BASE}/new/chat`);
-  await A.getByText("New broadcast list", { exact: true }).click();
+  await A.goto(`${BASE}/chats`);
+  await A.locator("aside").getByRole("button", { name: "More", exact: true }).first().click();
+  await A.getByRole("menuitem", { name: "New broadcast list", exact: true }).click();
   await A.waitForURL("**/new/broadcast", { timeout: T });
   for (const who of [BEN, CY]) await A.getByRole("checkbox", { name: new RegExp(who.name) }).click();
   await A.getByText("2 of 256 selected", { exact: true }).waitFor({ timeout: T });
@@ -419,7 +420,7 @@ try {
   // 11. Deleting the list removes it from Ada's chats, and it stays gone after a reload.
   await A.goto(`${BASE}/chats/${listId}/info`);
   await A.getByText("Delete broadcast list", { exact: true }).click();
-  await A.getByRole("dialog", { name: `Delete “${LIST}”?` }).getByRole("button", { name: "Delete list", exact: true }).click();
+  await A.getByRole("alertdialog", { name: `Delete “${LIST}”?` }).getByRole("button", { name: "Delete list", exact: true }).click();
   await A.waitForURL("**/chats", { timeout: T });
   await A.reload();
   await A.locator("aside").getByText(second, { exact: true }).first().waitFor({ timeout: T });

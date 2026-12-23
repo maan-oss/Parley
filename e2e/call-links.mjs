@@ -99,7 +99,7 @@ try {
 
   // Copy puts the link on the clipboard.
   await A.locator("[data-share-card]").click();
-  await A.locator("[data-share-card]").getByText("Copied", { exact: true }).waitFor({ timeout: T });
+  await A.locator("[data-share-card]").getByText("Copied", { exact: true }).first().waitFor({ timeout: T });
   const copied = await A.evaluate(() => navigator.clipboard.readText());
   log(copied === url, "pressing the link's card puts the link on the clipboard");
 
@@ -175,7 +175,7 @@ try {
   await A.waitForTimeout(300);
   await A.screenshot({ path: path.join(OUT, "8-details-in-call.png") });
   await details.getByRole("button", { name: "Revoke link", exact: true }).click();
-  await A.getByRole("dialog", { name: "Revoke this call link?" }).getByRole("button", { name: "Revoke link", exact: true }).click();
+  await A.getByRole("alertdialog", { name: "Revoke this call link?" }).getByRole("button", { name: "Revoke link", exact: true }).click();
   await A.getByText("The call link was revoked", { exact: true }).waitFor({ timeout: T });
   await B.getByText("The call link was revoked", { exact: true }).waitFor({ timeout: T });
   log(true, "revoking ends the call for everyone in it, with a message saying why");

@@ -443,8 +443,11 @@ try {
       await B.locator("[data-note-stage]").waitFor({ state: "detached", timeout: 15_000 });
       await B.getByText("Video messages can be up to 1 minute long, so yours was sent.").waitFor({ timeout: 5000 });
       await until(async () => (await notes(A)) === n + 1, "Ada didn't get it", 60_000);
-      const pill = await A.locator("[data-video-note] [data-note-length]").last().innerText();
-      if (!/1:00|0:59/.test(pill)) throw new Error(`length shows ${pill}`);
+      // As it arrives it is kept unseen until it has its place in the chat (a flight from the message box), so its length is
+      // read once it shows.
+      const length = A.locator("[data-video-note] [data-note-length]").last();
+      await until(async () => /1:00|0:59/.test(await length.innerText()), "the length doesn't show 1:00", 10_000);
+      const pill = await length.innerText();
       return `length ${pill}`;
     });
   }

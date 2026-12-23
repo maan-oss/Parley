@@ -112,7 +112,7 @@ try {
   const nextA = () => A.locator("form button[type=submit]").click();
   await A.getByRole("button", { name: "खाता बनाएँ", exact: true }).click();
   await check("the first question is in Hindi", A.getByRole("heading", { level: 1, name: "आपका नाम क्या है?", exact: true }).waitFor({ timeout: T }));
-  await A.getByLabel("आपका नाम", { exact: true }).fill(ASHA.name);
+  await A.getByLabel("पहला नाम", { exact: true }).fill(ASHA.name);
   await nextA();
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(ASHA.handle);
   await nextA();
@@ -150,7 +150,7 @@ try {
   // Signing out keeps the welcome screen in Hindi.
   await A.goto(`${BASE}/settings`);
   await A.getByRole("button", { name: "साइन आउट करें", exact: true }).click();
-  await A.getByRole("dialog").getByRole("button", { name: "साइन आउट करें", exact: true }).click();
+  await A.getByRole("alertdialog").getByRole("button", { name: "साइन आउट करें", exact: true }).click();
   await A.waitForURL("**/welcome", { timeout: T });
   await check("after signing out, the sign-in screen is still Hindi", A.getByRole("button", { name: "साइन इन करें", exact: true }).waitFor({ timeout: T }));
   await check("with its links in Hindi", A.getByRole("button", { name: "पासवर्ड भूल गए?" }).waitFor({ timeout: T }));
@@ -180,7 +180,7 @@ try {
   const backBox = await box(B.locator("main button.hit-area").first());
   const barBox = await box(B.locator('[role="progressbar"]'));
   log(backBox.x + backBox.width / 2 > barBox.x + barBox.width / 2, "the create-account screens are mirrored: Back is on the right");
-  await B.getByLabel("اسمك", { exact: true }).fill(OMAR.name);
+  await B.getByLabel("الاسم الأول", { exact: true }).fill(OMAR.name);
   await nextB();
   await B.getByLabel("اسم المستخدم", { exact: true }).fill(OMAR.handle);
   await nextB();
@@ -244,7 +244,7 @@ try {
   // ----- 4. Signing in uses the account's language -----
   await B.goto(`${BASE}/settings`);
   await B.getByRole("button", { name: "Sign out", exact: true }).click();
-  await B.getByRole("dialog").getByRole("button", { name: "Sign out", exact: true }).click();
+  await B.getByRole("alertdialog").getByRole("button", { name: "Sign out", exact: true }).click();
   await B.waitForURL("**/welcome", { timeout: T });
   // The sign-out loads the welcome screen in full: the form is filled once the page has settled, so a submit cannot
   // land before the page's scripts are running.

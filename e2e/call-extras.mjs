@@ -135,13 +135,16 @@ try {
   await shot(A, "0b-select-people");
   await select.getByRole("button", { name: "Voice", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
+  // The line is up for under four seconds, so it is waited for from before Cy can press Join.
+  const cyJoined = A.getByText("Cy joined", { exact: true }).waitFor({ timeout: T * 2 });
+  cyJoined.catch(() => {});
   for (const p of [B, C]) {
     const ring = p.getByRole("dialog", { name: "Incoming group call" });
     await ring.waitFor({ timeout: T });
     await ring.getByRole("button", { name: "Join", exact: true }).click();
     await p.waitForURL(/\/group-call\//, { timeout: T });
   }
-  await check("Ada sees a line at the top when Cy joins", A.getByText("Cy joined", { exact: true }).waitFor({ timeout: T }));
+  await check("Ada sees a line at the top when Cy joins", cyJoined);
   await tile(A, "Ben").waitFor({ timeout: T });
   await tile(A, "Cy").waitFor({ timeout: T });
   await tile(B, "Cy").waitFor({ timeout: T });
