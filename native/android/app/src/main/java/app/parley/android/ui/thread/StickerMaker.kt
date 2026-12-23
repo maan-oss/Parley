@@ -118,6 +118,7 @@ object StickerMaker {
 
     @Composable
     fun Host() {
+        StickerPeek.Host()
         val a = asked
         AnimatedVisibility(a != null, enter = fadeIn(tween(180)) + slideInVertically(spring(dampingRatio = 1f, stiffness = 420f)) { it / 10 }, exit = fadeOut(tween(160)) + slideOutVertically { it / 12 }) {
             val keep = remember { mutableStateOf(a) }

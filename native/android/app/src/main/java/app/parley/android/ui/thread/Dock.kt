@@ -196,6 +196,7 @@ internal fun ComposerDock(
     onRunAttach: (AttachItem) -> Unit,
     onClose: () -> Unit,
     onEmoji: (String) -> Unit,
+    onDelete: (() -> Unit)? = null,
     pillAt: Array<androidx.compose.ui.layout.LayoutCoordinates?>,
     replyTo: String?,
     onSent: () -> Unit,
@@ -332,6 +333,7 @@ internal fun ComposerDock(
                 if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (emojiOn) fade.value else 0f }) {
                     app.parley.android.ui.thread.EmojiPanel(
                         onPick = onEmoji,
+                        onDelete = onDelete,
                         onSticker = { pick ->
                             // A sticker grows out of the tile that was tapped.
                             SendFlight.armTile(chatId, pillAt[0]?.boundsInWindowSafe())

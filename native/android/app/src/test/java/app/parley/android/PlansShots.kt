@@ -1,6 +1,7 @@
 package app.parley.android
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
@@ -190,5 +191,40 @@ class PlansShots {
         show { app.parley.android.ui.updates.CollageComposer(it, List(8) { i -> listOf("col1.jpg", "col2.jpg", "col3.jpg", "editor-photo.jpg")[i % 4] }.map(::file)) }
         compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("Photo 8 of 8").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(900); shot("collage-8")
+    }
+
+    /** A sticker held, the finger slid to another, let go; then held on for its menu; and the delete key, pressed and held. */
+    @Test fun peek() {
+        me()
+        var gone = 0
+        compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.then(androidx.compose.ui.Modifier)) {
+            androidx.compose.foundation.layout.Column {
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.then(androidx.compose.foundation.layout.PaddingValues(top = androidx.compose.ui.unit.Dp(430f)).let { p -> androidx.compose.ui.Modifier.padding(p) }))
+                app.parley.android.ui.thread.EmojiPanel(onPick = {}, onSticker = {}, onCreateSticker = {}, onGif = {}, onMakeGif = {}, onDelete = { gone++ }, height = androidx.compose.ui.unit.Dp(340f))
+            }
+            app.parley.android.ui.thread.StickerPeek.Host()
+        } } }
+        compose.mainClock.advanceTimeBy(1500); shot("delete-key")
+        compose.mainClock.autoAdvance = false
+        fun run(ms: Long) { repeat((ms / 16).toInt()) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); compose.mainClock.advanceTimeBy(16) } }
+        compose.onNodeWithContentDescription("Delete").performTouchInput { down(center) }; run(1200)
+        compose.onNodeWithContentDescription("Delete").performTouchInput { up() }; run(200)
+        println("wheel deleted $gone"); assert(gone in 6..14)
+        compose.onNodeWithText("Stickers").performClick(); repeat(30) { run(48); Thread.sleep(30) }
+        val stickers = compose.onAllNodes(hasContentDescription("Send sticker", substring = true))
+        val a = stickers[0].fetchSemanticsNode().boundsInRoot.center; val b = stickers[2].fetchSemanticsNode().boundsInRoot.center
+        compose.onRoot().performTouchInput { down(a) }; run(500); Thread.sleep(300); run(300); compose.onRoot().captureRoboImage("$shots/pl-peek-1.png")
+        val first = app.parley.android.ui.thread.StickerPeek.shown?.ref
+        compose.onRoot().performTouchInput { repeat(8) { moveTo(androidx.compose.ui.geometry.lerp(a, b, (it + 1) / 8f), 16) } }; run(300); Thread.sleep(300); run(100)
+        val second = app.parley.android.ui.thread.StickerPeek.shown?.ref
+        compose.onRoot().captureRoboImage("$shots/pl-peek-2.png")
+        compose.onRoot().performTouchInput { up() }; run(400)
+        println("wheel peek $first to $second then ${app.parley.android.ui.thread.StickerPeek.shown?.ref}")
+        assert(first != null && second != null && first != second && app.parley.android.ui.thread.StickerPeek.shown == null)
+        compose.onRoot().performTouchInput { down(a) }; run(1400); compose.onRoot().performTouchInput { up() }; run(500)
+        assert(app.parley.android.ui.thread.StickerPeek.menu)
+        compose.onRoot().captureRoboImage("$shots/pl-peek-3.png")
+        compose.onNodeWithText("Add to favourites").performClick(); run(400)
+        assert(app.parley.android.ui.thread.StickerPeek.shown == null && app.parley.android.ui.thread.StickerShelf.favourites().isNotEmpty())
     }
 }

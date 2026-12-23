@@ -31,6 +31,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.runtime.Composable
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.liquidGlass
@@ -165,6 +170,8 @@ fun EmojiPanel(
     onGif: ((GifSend) -> Unit)? = null,
     onMakeGif: (() -> Unit)? = null,
     onBrowse: (() -> Unit)? = null,
+    /** Takes out what stands before the caret, where the panel writes into a box: the key at the panel's foot. */
+    onDelete: (() -> Unit)? = null,
     height: androidx.compose.ui.unit.Dp? = null,
     live: Boolean = true,
 ) {
@@ -249,7 +256,37 @@ fun EmojiPanel(
                 }
             }
         }
+        if (onDelete != null) app.parley.android.ui.components.GlassOver(source) { DeleteKey(tab == "emoji", Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 10.dp), onDelete) }
     }
+}
+
+/**
+ * The delete key at the end of the panel's foot, level with the pill: a press takes one out; held it keeps on, faster after a
+ * moment, as a keyboard's does.
+ */
+@Composable
+private fun DeleteKey(shown: Boolean, modifier: Modifier, onDelete: () -> Unit) {
+    val c = P.colors
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val run by androidx.compose.runtime.rememberUpdatedState(onDelete)
+    var down by remember { mutableStateOf(false) }
+    val a by androidx.compose.animation.core.animateFloatAsState(if (shown) 1f else 0f, androidx.compose.animation.core.tween(150), label = "delete")
+    val k by androidx.compose.animation.core.animateFloatAsState(if (down) 0.92f else 1f, androidx.compose.animation.core.spring(stiffness = 700f), label = "deletePress")
+    LaunchedEffect(down) {
+        if (!down) return@LaunchedEffect
+        var n = 0
+        while (true) {
+            feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+            run(); n++
+            kotlinx.coroutines.delay(if (n == 1) 420L else if (n < 12) 95L else 55L)
+        }
+    }
+    if (a > 0f) Box(
+        modifier.size(44.dp).graphicsLayer { alpha = a; val s = (0.75f + 0.25f * a) * k; scaleX = s; scaleY = s }.liquidGlass(c, CircleShape)
+            .semantics { contentDescription = t("common.delete"); role = androidx.compose.ui.semantics.Role.Button; this.onClick { run(); true } }
+            .pointerInput(shown) { if (shown) awaitEachGesture { awaitFirstDown().consume(); down = true; try { waitForUpOrCancellation() } finally { down = false } } },
+        contentAlignment = Alignment.Center,
+    ) { Icon(Lucide.delete, c.foreground, Modifier.graphicsLayer { translationX = -1.dp.toPx() }, size = 21.dp, stroke = 2f) }
 }
 
 /** Scrolled down by hand through a panel, what holds it gives it more room (the dock grows). */

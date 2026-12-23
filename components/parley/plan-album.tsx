@@ -148,7 +148,7 @@ export function PlanAlbum({
 
 // A piece of a sentence on the key's own glass ("[84] photos over [5 days]"): it tells, and takes no press.
 function Chip({ children }: { children: ReactNode }) {
-  return <span className="glass inline-flex h-[34px] items-center gap-1.5 rounded-full px-3.5 align-middle text-[15.5px] font-semibold">{children}</span>;
+  return <span className="glass inline-flex h-[34px] text-foreground items-center gap-1.5 rounded-full px-3.5 align-middle text-[15.5px] font-semibold">{children}</span>;
 }
 
 // A sentence from a translation with chips in it: the translation is given markers for its placeholders and split on them,

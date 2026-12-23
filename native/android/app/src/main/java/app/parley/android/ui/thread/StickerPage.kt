@@ -193,10 +193,10 @@ object StickerArt {
  * on the panel's one clock (`tick`, read only as it is drawn, so a frame is a draw and nothing more). `tick` null: the still.
  */
 @Composable
-internal fun StickerArtwork(id: String, tick: State<Int>?, modifier: Modifier) {
+internal fun StickerArtwork(id: String, tick: State<Int>?, modifier: Modifier, large: Boolean = false) {
     val repo = ParleyApp.instance.repo
     val density = LocalDensity.current
-    val px = with(density) { 84.dp.roundToPx() }
+    val px = with(density) { (if (large) 210.dp else 84.dp).roundToPx() }
     val still by produceState(repo.cachedPicture(StickerArt.stillPath(id))?.asImageBitmap(), id) { if (value == null) value = repo.picture(StickerArt.stillPath(id), maxSide = 512)?.asImageBitmap() }
     val sheet by produceState(if (tick != null) StickerArt.cachedSheet(id, px) else null, id, tick != null) {
         if (tick != null && value == null) { delay(120); value = StickerArt.sheet(id, px) }
@@ -246,7 +246,8 @@ private fun cellOf(ref: String, own: Set<String>): Cell? {
 /**
  * sticker-panel.tsx StickerPanel: a search over the stickers' names, a bar of the sections to jump between, then one list:
  * Recent (one row), Favourites, Your stickers (with Create, which makes one from a photo), Parley's four packs, and Plus's sets on
- * their own ground for an account with Plus. A long press offers Add to favourites, and Delete for one's own. Every sticker plays
+ * their own ground for an account with Plus. Held, one is seen large, with
+ * Add to favourites, and Delete for one's own, under it (StickerPeek.kt). Every sticker plays
  * while it can be seen. Scrolled down by hand, the search tucks away and the dock grows (onBrowse).
  */
 @Composable
@@ -285,7 +286,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     androidx.compose.runtime.LaunchedEffect(imeUp) { if (!imeUp && DockSearch.focused) { kotlinx.coroutines.delay(120); panelFocus.clearFocus() } }
     val foot = 64.dp
     val searchRow: @Composable () -> Unit = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 2.dp, end = 2.dp, top = 8.dp, bottom = 2.dp)) }
-    Column(Modifier.fillMaxSize()) {
+    val tiles = remember { PeekTiles() }
+    androidx.compose.runtime.CompositionLocalProvider(LocalPeekTiles provides tiles) {
+    Column(Modifier.fillMaxSize().peeks(tiles)) {
         if (results == null) {
             SectionBar(sections, active, Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)) { s ->
                 val at = sections.indexOf(s)
@@ -338,6 +341,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
         SectionHeading(stuck?.let { sectionName(it) })
         }
     }
+    }
 }
 
 private fun sectionName(s: String): String = when (s) {
@@ -367,63 +371,44 @@ private fun <T> Grid(items: List<T>, cell: @Composable (T) -> Unit) {
     }
 }
 
-/** A sticker to tap and send, or hold for its menu (sticker-panel.tsx cellButton). */
-@OptIn(ExperimentalFoundationApi::class)
+/** The panel's tiles, for the hold that looks at one closely (StickerPeek.kt). */
+private val LocalPeekTiles = androidx.compose.runtime.staticCompositionLocalOf { PeekTiles() }
+
+/** A sticker to tap and send, or hold to see it large (sticker-panel.tsx cellButton). */
 @Composable
 private fun StickerCell(cell: Cell, tick: State<Int>?, onPick: (StickerPick) -> Unit, plus: Boolean = false) {
     val c = P.colors
-    val source = remember { MutableInteractionSource() }
-    val pressed by source.collectIsPressedAsState()
-    val k = remember { Animatable(1f) }
-    LaunchedEffect(pressed) { k.animateTo(if (pressed) 0.92f else 1f, Motion.press) }
-    val feel = LocalHapticFeedback.current
-    val at = remember { arrayOfNulls<LayoutCoordinates>(1) }
-    var held by remember { mutableStateOf(false) }
+    val tiles = LocalPeekTiles.current
+    val spot = remember { Any() }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { tiles.all.remove(spot) } }
+    val held = StickerPeek.shown?.ref == cell.ref
     val name = Stickers.of(cell.ref)?.let { t("media.sticker.name.${it.name}") }
+    val art: @Composable (Modifier) -> Unit = { m -> if (cell.pic != null) OwnStickerArtwork(cell.pic, m) else StickerArtwork(cell.ref, tick, m) }
     Box(
         Modifier.fillMaxSize()
-            .onGloballyPositioned { at[0] = it }
+            .onGloballyPositioned { at -> tiles.all[spot] = PeekTiles.Tile(at) { from -> StickerPeek.Shown(cell.ref, from, { m -> if (cell.pic != null) OwnStickerArtwork(cell.pic, m) else StickerArtwork(cell.ref, tick, m, large = true) }, if (plus) emptyList() else stickerItems(cell)) } }
             .flightTile()
-            .graphicsLayer { scaleX = k.value; scaleY = k.value }
             .clip(RoundedCornerShape(18.dp))
             .background(if (held) c.foreground.copy(alpha = 0.07f) else Color.Transparent)
             .semantics { contentDescription = if (name != null) t("thread.sticker.sendNamed", "name" to name) else t("thread.sticker.sendPicture") }
-            .combinedClickable(
-                interactionSource = source,
-                indication = null,
-                onLongClick = if (plus) null else ({
-                    feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                    val rect = at[0]?.takeIf { it.isAttached }?.boundsInWindow()
-                    held = true
-                    stickerMenu(cell, rect) { held = false }
-                }),
-            ) {
-                if (cell.pic != null) onPick(StickerPick.Picture(cell.pic)) else onPick(StickerPick.Pack(cell.ref))
-            }
+            .press(scaleTo = 0.92f) { if (cell.pic != null) onPick(StickerPick.Picture(cell.pic)) else onPick(StickerPick.Pack(cell.ref)) }
             .padding(if (plus) 5.dp else 7.dp),
-    ) {
-        if (cell.pic != null) OwnStickerArtwork(cell.pic, Modifier.fillMaxSize()) else StickerArtwork(cell.ref, tick, Modifier.fillMaxSize())
-    }
+    ) { art(Modifier.fillMaxSize()) }
 }
 
-/** Add to favourites (or take it out), and Delete for one's own. */
-private fun stickerMenu(cell: Cell, at: Rect?, onDone: () -> Unit) {
+/** What can be done with one held: Add to favourites (or take it out), and Delete for one's own. */
+private fun stickerItems(cell: Cell): List<StickerPeek.Item> {
     val favourite = cell.ref in StickerShelf.favourites()
-    val items = buildList {
-        add(MenuItem("fav", if (favourite) t("thread.sticker.removeFavourite") else t("thread.sticker.addFavourite"), if (favourite) Lucide.heartOff else Lucide.heart) {
+    return buildList {
+        add(StickerPeek.Item(if (favourite) t("thread.sticker.removeFavourite") else t("thread.sticker.addFavourite"), if (favourite) Lucide.heartOff else Lucide.heart) {
             StickerShelf.setFavourite(cell.ref, !favourite)
             Toasts.show(if (favourite) t("thread.sticker.unfavourited") else t("thread.sticker.favourited"))
-            onDone()
         })
-        if (cell.pic != null) add(MenuItem("delete", t("thread.sticker.delete"), Lucide.trash2, danger = true) {
+        if (cell.pic != null) add(StickerPeek.Item(t("thread.sticker.delete"), Lucide.trash2, danger = true) {
             StickerShelf.removeOwn(cell.pic)
             Toasts.show(t("thread.sticker.deleted"))
-            onDone()
         })
     }
-    Menus.show(MenuSpec(items, anchor = at))
-    // The menu's own going is not reported back: the tile's tint lifts a moment after it opens.
-    ParleyApp.instance.repo.scope.launch { delay(1600); onDone() }
 }
 
 /** Your stickers' first tile: a soft square with the picture-and-plus mark and Create under it. */
