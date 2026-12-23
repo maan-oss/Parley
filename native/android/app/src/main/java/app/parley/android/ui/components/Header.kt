@@ -242,7 +242,9 @@ fun Modifier.stepsAside(gone: () -> Float): Modifier = this
     .layout { m, cons ->
         val p = m.measure(cons)
         val f = gone().coerceIn(0f, 1f)
-        layout(p.width, (p.height * (1f - f)).toInt().coerceAtLeast(0)) { if (f < 0.999f) p.placeWithLayer(0, 0) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
+        // Never quite nothing: a lazy list lets go of blocks with no height at its very top, and coming back they were drawn some
+        // frames late, the rows leaving an empty stretch above them.
+        layout(p.width, (p.height * (1f - f)).toInt().coerceAtLeast(1)) { if (f < 0.999f) p.placeWithLayer(0, 0) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
     }
 
 /** What scrolls up under the floating title is gone by the title row's middle (globals.css, data-over-page: 30 to 63). */

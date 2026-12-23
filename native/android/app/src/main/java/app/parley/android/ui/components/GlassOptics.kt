@@ -63,6 +63,7 @@ uniform float4 optics;   // bezel, pull, split, dimming
 uniform float4 tone;     // lift, gain, curve, saturation
 uniform float3 lights;   // specular, sheen, press
 uniform float paper;
+uniform float2 veil;     // what it goes towards, how far
 uniform float reach;
 uniform float4 tint;
 uniform float4 ground;
@@ -89,7 +90,9 @@ float3 faced(float3 seen) {
   float3 c = clamp(float3(tl) + (seen - float3(l)) * sat, 0.0, 1.0);
   // The last of the way to white is taken only over what is light and plain; a picture keeps its colour.
   float plain = smoothstep(0.55, 0.9, l) * (1.0 - smoothstep(0.06, 0.3, chroma));
-  return c + (1.0 - c) * paper * plain;
+  c += (1.0 - c) * paper * plain;
+  // Glass that carries words is thicker: what is behind it only tints the face.
+  return mix(c, float3(veil.x), veil.y);
 }
 
 float rim(float d, float width) {
@@ -166,27 +169,62 @@ half4 main(float2 coord) {
 }
 """
 
-private const val FIELD_ONE = """
-// The signed distance to the edge, and the way out of it.
-float4 field(float2 p) {
-  float2 h = size * 0.5;
-  float2 rel = p - h;
-  float r = rel.x < 0.0 ? (rel.y < 0.0 ? radii.x : radii.w) : (rel.y < 0.0 ? radii.y : radii.z);
+private const val CORNERS = """
+// Continuous corners (corners.glsl): a corner of radius r keeps an arc round its middle and eases into each edge over a stretch
+// that reaches (1 + s) r along it; in polar form round the arc's centre. psi: the angle from that edge. Gives rho / r, its slope.
+float2 eased(float s, float psi) {
+  float pa = 1.5707963 - 0.7853982 * s;
+  if (s < 0.001 || psi <= pa) return float2(1.0, 0.0);
+  float span = 1.5707963 + atan(s, 1.0) - pa;
+  float root = sqrt(1.0 + s * s);
+  float m1 = s * root * span;
+  float s2 = s * s;
+  float k1 = s2 * (-0.76417 + s * (0.00658 + s * (1.63745 - 0.77474 * s)));
+  float k2 = s2 * (0.29963 + s * (-0.15395 + s * (0.60184 + 0.57503 * s)));
+  float u = clamp((psi - pa) / span, 0.0, 1.0);
+  float v = 1.0 - u;
+  float bump = u * u * v * v;
+  float dBump = 2.0 * u * v * v - 2.0 * u * u * v;
+  float value = 1.0 + u * u * ((3.0 - 2.0 * u) * (root - 1.0) + (u - 1.0) * m1) + k1 * bump + k2 * bump * u;
+  float slope = u * (6.0 * v * (root - 1.0) + (3.0 * u - 2.0) * m1) + k1 * dBump + k2 * (dBump * u + bump);
+  return float2(value, slope / span);
+}
+
+// The signed distance to the edge, the way out of it, and half the short side.
+float4 cornered(float2 rel, float2 h, float r, float smoothing) {
   float2 s = float2(rel.x < 0.0 ? -1.0 : 1.0, rel.y < 0.0 ? -1.0 : 1.0);
   float2 q = abs(rel) - (h - r);
-  if (q.x > 0.0 && q.y > 0.0) {
-    float d = max(length(q), 1e-4);
-    return float4(d - r, q / d * s, min(h.x, h.y));
-  }
+  float l = min(h.x, h.y);
   float edge = max(q.x, q.y) - r;
-  if (max(q.x, q.y) > 0.0) return float4(edge, (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0)) * s, min(h.x, h.y));
+  float sx = r > 0.5 ? clamp(h.x / r - 1.0, 0.0, 0.8125) * smoothing : 0.0;
+  float sy = r > 0.5 ? clamp(h.y / r - 1.0, 0.0, 0.8125) * smoothing : 0.0;
+  float span = length(q);
+  if (span > 0.001 && q.y >= -sy * q.x && q.x >= -sx * q.y && max(q.x, q.y) > 0.0) {
+    float phi = atan(q.y, q.x);
+    bool top = phi > 0.7853982;
+    float2 e = eased(top ? sx : sy, top ? phi : 1.5707963 - phi);
+    float slope = (top ? e.y : -e.y) / e.x;
+    float inv = 1.0 / sqrt(1.0 + slope * slope);
+    float2 ray = q / span;
+    return float4(max((span - r * e.x) * inv, edge), (ray - slope * float2(-ray.y, ray.x)) * inv * s, l);
+  }
+  if (max(q.x, q.y) > 0.0) return float4(edge, (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0)) * s, l);
   float diff = abs(q.x - q.y);
   float scale = max(optics.x * 0.35, 1.0);
   float e = diff > 18.0 * scale ? 0.0 : exp(-diff / scale);
   float2 n = (q.x > q.y ? float2(1.0, e) : float2(e, 1.0)) / sqrt(1.0 + e * e);
-  return float4(edge, n * s, min(h.x, h.y));
+  return float4(edge, n * s, l);
 }
+"""
 
+private const val FIELD_ONE = """
+uniform float smoothing;
+float4 field(float2 p) {
+  float2 h = size * 0.5;
+  float2 rel = p - h;
+  float r = rel.x < 0.0 ? (rel.y < 0.0 ? radii.x : radii.w) : (rel.y < 0.0 ? radii.y : radii.z);
+  return cornered(rel, h, r, smoothing);
+}
 """
 
 /** Two bodies melted into one by a smooth minimum (a menu's panel and the key it comes out of). */
@@ -197,21 +235,7 @@ uniform float2 corners;
 uniform float melt;
 uniform float shadow;
 uniform float seen0;
-float4 body(float2 p, float4 b, float r0) {
-  float r = min(r0, min(b.z, b.w));
-  float2 rel = p - b.xy;
-  float2 s = float2(rel.x < 0.0 ? -1.0 : 1.0, rel.y < 0.0 ? -1.0 : 1.0);
-  float2 q = abs(rel) - (b.zw - r);
-  float l = min(b.z, b.w);
-  if (q.x > 0.0 && q.y > 0.0) { float d = max(length(q), 1e-4); return float4(d - r, q / d * s, l); }
-  float edge = max(q.x, q.y) - r;
-  if (max(q.x, q.y) > 0.0) return float4(edge, (q.x > q.y ? float2(1.0, 0.0) : float2(0.0, 1.0)) * s, l);
-  float diff = abs(q.x - q.y);
-  float scale = max(optics.x * 0.35, 1.0);
-  float e = diff > 18.0 * scale ? 0.0 : exp(-diff / scale);
-  float2 n = (q.x > q.y ? float2(1.0, e) : float2(e, 1.0)) / sqrt(1.0 + e * e);
-  return float4(edge, n * s, l);
-}
+float4 body(float2 p, float4 b, float r0) { return cornered(p - b.xy, b.zw, min(r0, min(b.z, b.w)), 1.0); }
 float4 field(float2 p) {
   float4 a = body(p, bodyA, corners.x);
   if (bodyB.z <= 0.5) return a;
@@ -224,9 +248,9 @@ float4 field(float2 p) {
 float soft(float x) { return 1.0 - smoothstep(-1.0, 1.0, x); }
 """
 
-internal val GLASS_AGSL = GLASS_BASE.replace("//FIELD", FIELD_ONE).replace("//OUTSIDE", "if (d > 1.5) return half4(0.0);").replace("//END", "return half4(half3(clamp(seen, 0.0, 1.0)), 1.0);")
+internal val GLASS_AGSL = GLASS_BASE.replace("//FIELD", CORNERS + FIELD_ONE).replace("//OUTSIDE", "if (d > 1.5) return half4(0.0);").replace("//END", "return half4(half3(clamp(seen, 0.0, 1.0)), 1.0);")
 
-internal val MELT_AGSL = GLASS_BASE.replace("//FIELD", FIELD_TWO).replace("//OUTSIDE", """
+internal val MELT_AGSL = GLASS_BASE.replace("//FIELD", CORNERS + FIELD_TWO).replace("//OUTSIDE", """
   float inside = 1.0 - smoothstep(-0.8 / px, 0.8 / px, d);
   float dim = shadow * soft(field(p - float2(0.0, 8.0)).x / 40.0);
   float line = rim(d, 0.85) * mix(mix(0.05, 0.2, abs(n.x)), mix(0.1, 0.42, abs(n.x)), dark);
@@ -267,7 +291,12 @@ internal class GlassEdge {
                 inn.addRoundRect(grown(q, -by))
             }
             is Outline.Rectangle -> { radii = floatArrayOf(0f, 0f, 0f, 0f); out.addRect(o.rect.inflate(by)); inn.addRect(o.rect.deflate(by)) }
-            is Outline.Generic -> { val c = min(22f * d.density, size.minDimension / 2f); radii = floatArrayOf(c, c, c, c); bare = o.path }
+            is Outline.Generic -> if (shape is ContinuousShape) {
+                val q = shape.rounded(size, dir, d)
+                radii = floatArrayOf(q.topLeftCornerRadius.x, q.topRightCornerRadius.x, q.bottomRightCornerRadius.x, q.bottomLeftCornerRadius.x)
+                out.addPath(continuousPath(grown(q, by)))
+                inn.addPath(continuousPath(grown(q, -by)))
+            } else { val c = min(22f * d.density, size.minDimension / 2f); radii = floatArrayOf(c, c, c, c); bare = o.path }
         }
         val rad = max(1f, radii.max())
         val f = (rad / max(1f, size.height)).coerceIn(0.001f, 0.5f)
@@ -315,6 +344,12 @@ internal class GlassEdge {
         if (bare == null) drawPath(inn, b, alpha = alpha, style = Stroke(1f * density))
     }
 }
+
+/** What the face of glass that carries words goes towards, and how far: it reads over a strong photo and is still tinted by it. */
+internal fun veilOf(dark: Boolean) = if (dark) floatArrayOf(0.1f, 0.42f) else floatArrayOf(1f, 0.46f)
+
+/** The frost behind words is a little deeper too (the reference's tinted end). */
+internal const val FROST_WORDS = 14f
 
 /** What a piece of glass casts. Small pieces cast a close one, what floats over the page (a menu, a dialog) a wide one. */
 internal fun glassShadows(c: Palette, floating: Boolean, card: Boolean = false): Array<androidx.compose.ui.graphics.shadow.Shadow> {

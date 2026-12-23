@@ -28,6 +28,7 @@ import com.kyant.backdrop.effects.colorControls
 import com.kyant.backdrop.effects.runtimeShaderEffect
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 
 // Liquid glass, one material for everything that floats over what scrolls: a chat's keys and message box, the tab bar, a title's
 // keys, a menu. How it looks is in GlassOptics.kt, how it moves in GlassMotion.kt, and one piece of it is GlassPiece.kt. The page
@@ -52,10 +53,10 @@ fun rememberGlassSource(ground: Color = Color.Transparent): LayerBackdrop? {
 /** Two pages one over the other (a chat's wallpaper, which keeps still, and its messages, which move), seen as one. */
 @Composable
 fun rememberGlassSources(under: LayerBackdrop?, over: LayerBackdrop?): Backdrop? =
-    if (under == null || over == null) null else com.kyant.backdrop.backdrops.rememberCombinedBackdrop(under, over)
+    if (under == null || over == null) null else com.kyant.backdrop.backdrops.rememberCombinedBackdrop(under, over).also { GlassReading.join(it, under, over) }
 
 /** What the glass over it looks through to. Nothing drawn inside it may be that same glass. */
-fun Modifier.glassSource(source: LayerBackdrop?): Modifier = if (source == null) this else this.layerBackdrop(source)
+fun Modifier.glassSource(source: LayerBackdrop?): Modifier = if (source == null) this else GlassReading.of(source).let { this.layerBackdrop(source).nestedScroll(it.scrolls).then(ReadingElement(it)) }
 
 @Composable
 fun GlassOver(source: Backdrop?, content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassSource provides source, content = content)
@@ -87,7 +88,10 @@ private class GlassRimNode(var dark: Boolean, var shape: Shape) : Modifier.Node(
  */
 @Suppress("UNUSED_PARAMETER")
 fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Color = c.glassFace(), lifted: Boolean = true, deep: Boolean = false, tint: Color = Color.Transparent): Modifier = composed {
+    @Suppress("NAME_SHADOWING") val shape = shape.continuous()
     val source = LocalGlassSource.current
+    // In a bar that turns light or dark with what is behind it, how dark the glass is now (else it is as the page is).
+    val tone = LocalGlassTone.current.takeIf { !deep }
     val touch = remember { GlassTouch() }
     if (source == null) return@composed this.then(GlassPieceElement(c, shape, Face.Flat, if (tint.alpha > 0f) tint.compositeOver(solid) else solid, lifted, deep, true, touch)).clip(shape)
     val shaded = lensAble
@@ -99,11 +103,12 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
         effects = effects@{
             // What moves it is read first, laid out or not: only what is read here redraws it when it changes.
             val lit = touch.light
+            val night = tone?.mix?.value ?: if (c.dark) 1f else 0f
             // Attached before it was laid out: there is nothing to light yet.
             if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
             val short = size.minDimension / density
             if (shaded) {
-                blur(blurRadius(FROST * density))
+                blur(blurRadius((if (deep) FROST_WORDS else FROST) * density))
                 // Room for the light that spills in from outside the edge.
                 val reach = 60f
                 padding = maxOf(padding, reach * density)
@@ -115,12 +120,15 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
                     setFloatUniform("size", size.width / density, size.height / density)
                     setFloatUniform("radii", r[0] / density, r[1] / density, r[2] / density, r[3] / density)
                     setFloatUniform("px", density)
-                    setFloatUniform("dark", if (c.dark) 1f else 0f)
+                    setFloatUniform("smoothing", if (shape is ContinuousShape) 1f else 0f)
+                    setFloatUniform("dark", night)
                     setFloatUniform("optics", minOf(20f, short * 0.25f), minOf(1f, 120f / short), 0f, 0f)
-                    val t = faceTone(c.dark)
-                    setFloatUniform("tone", t[0], t[1], t[2], t[3])
-                    setFloatUniform("lights", if (c.dark) 0.275f else 0.198f, if (c.dark) 0.0825f else 0.099f, lit)
-                    setFloatUniform("paper", if (c.dark) 0f else PAPER)
+                    val l = faceTone(false); val k = faceTone(true)
+                    fun mid(i: Int) = l[i] + (k[i] - l[i]) * night
+                    setFloatUniform("tone", mid(0), mid(1), mid(2), mid(3))
+                    setFloatUniform("lights", 0.198f + 0.077f * night, 0.099f - 0.0165f * night, lit)
+                    setFloatUniform("paper", PAPER * (1f - night))
+                    veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else 0f) }
                     setFloatUniform("reach", reach)
                     setFloatUniform("tint", tint.red, tint.green, tint.blue, tint.alpha)
                     setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)
@@ -152,7 +160,7 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
     effects = effects@{
         val f = frame()
         if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
-        blur(blurRadius(FROST * density))
+        blur(blurRadius((FROST + (FROST_WORDS - FROST) * f.thick) * density))
         val pad = padding
         val o = origin()
         fun dp(v: Float) = v / density
@@ -168,6 +176,7 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
             setFloatUniform("tone", t[0], t[1], t[2], t[3])
             setFloatUniform("lights", if (c.dark) 0.275f else 0.198f, if (c.dark) 0.0825f else 0.099f, 0f)
             setFloatUniform("paper", if (c.dark) 0f else PAPER)
+            veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], v[1] * f.thick) }
             setFloatUniform("reach", 40f)
             setFloatUniform("tint", 0f, 0f, 0f, 0f)
             setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)

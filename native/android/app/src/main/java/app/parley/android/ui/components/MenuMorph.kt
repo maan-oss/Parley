@@ -68,7 +68,7 @@ internal class MenuMorph {
     val gone get() = !opening && open.value < 0.004f && abs(open.velocity) < 0.05f && trigger.value > 0.99f
     val fadedOut get() = !opening && veil.value < 0.004f && label.value < 0.004f
 
-    class Frame(val panel: Rect, val corner: Float, val key: Rect, val keyScale: Float, val merge: Float, val alpha: Float, val iconAlpha: Float, val words: Float, val wordsScale: Float, val blur: Float, val shift: Offset)
+    class Frame(val panel: Rect, val corner: Float, val key: Rect, val keyScale: Float, val merge: Float, val alpha: Float, val iconAlpha: Float, val words: Float, val wordsScale: Float, val blur: Float, val shift: Offset, /** How thick its face is: a key's at first, a panel of words' once it is one. */ val thick: Float = 1f)
 
     companion object { val NOTHING = Frame(Rect.Zero, 0f, Rect.Zero, 0f, 0f, 0f, 0f, 0f, 1f, 0f, Offset.Zero) }
 
@@ -112,6 +112,7 @@ internal class MenuMorph {
             label.value.coerceIn(0f, 1f) * there,
             1f + 0.3f * (scale.value - 1f), 2.5f * (scale.value - 1f).coerceIn(0f, 1f) * d,
             Offset(x + w / 2f - p.center.x, y + hh / 2f - p.center.y),
+            if (seed) smooth((h - 0.1f) / 0.5f) else 1f,
         )
     }
 }

@@ -176,6 +176,36 @@ class GlassScreenShots {
     @Test fun controlsLight() = controls(false, "g1-light")
     @Test fun controlsDark() = controls(true, "g1-dark")
 
+    /** The colour pickers' knobs, held and slid. */
+    @Test fun pads() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ParleyTheme(false) { Column(Modifier.fillMaxSize().background(P.colors.background)) {
+            Box(Modifier.fillMaxWidth().height(320.dp).padding(16.dp)) { app.parley.android.ui.thread.Wallpapers.ColourMixer("#3f8f6b", {}, {}, {}) }
+            Box(Modifier.fillMaxWidth().height(260.dp).background(androidx.compose.ui.graphics.Color(0xFF1B1A18)).padding(16.dp)) {
+                var hex by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("#c0563bcc") }
+                app.parley.android.ui.updates.ColourPicker(hex, alpha = true, light = false) { hex = it }
+            }
+        } } }
+        compose.mainClock.advanceTimeBy(600)
+        val root = compose.onRoot()
+        val d = compose.density.density
+        root.captureRoboImage("$shots/g3-pads-rest.png")
+        fun hold(n: String, x: Float, y: Float, sx: Float, sy: Float) {
+            root.performTouchInput { down(androidx.compose.ui.geometry.Offset(x * d, y * d)); moveBy(androidx.compose.ui.geometry.Offset(12f * d, 0f), 16) }
+            for (f in 0 until 5) { compose.mainClock.advanceTimeBy(40); root.captureRoboImage("$shots/g3-pads-$n-a$f.png") }
+            root.performTouchInput { repeat(6) { moveBy(androidx.compose.ui.geometry.Offset(sx * d / 6f, sy * d / 6f), 16) } }
+            for (f in 0 until 2) { compose.mainClock.advanceTimeBy(40); root.captureRoboImage("$shots/g3-pads-$n-b$f.png") }
+            root.performTouchInput { up() }
+            for (f in 0 until 4) { compose.mainClock.advanceTimeBy(70); root.captureRoboImage("$shots/g3-pads-$n-c$f.png") }
+            compose.mainClock.advanceTimeBy(1200)
+        }
+        hold("sq", 120f, 90f, 90f, 40f)
+        hold("hue", 150f, 224f, 60f, 0f)
+        hold("col", 150f, 320f + 16f + 38f, 60f, 0f)
+        hold("clear", 150f, 320f + 16f + 38f + 136f, 60f, 0f)
+        compose.mainClock.autoAdvance = true
+    }
+
     /** A page of rows with a key at its corner, whose menu, a question and a notice are opened over it and filmed. */
     private fun floats(dark: Boolean, name: String, kind: Int) {
         app.parley.android.ui.components.Menus.clear(); app.parley.android.ui.components.Dialogs.clear(); app.parley.android.ui.components.Toasts.clear()
