@@ -79,7 +79,7 @@ private fun Modifier.gives(k: () -> Float) = graphicsLayer { val v = (1f - k() *
 
 /** `k`: how far the search has opened, 0 to 1 (a touch past, as it springs). */
 @Composable
-internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpots, away: Boolean, onBack: () -> Unit, onOpen: () -> Unit, onFind: (String) -> Unit, onDate: () -> Unit, more: @Composable () -> Unit) {
+internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpots, away: () -> Float, onBack: () -> Unit, onOpen: () -> Unit, onFind: (String) -> Unit, onDate: () -> Unit, more: @Composable () -> Unit) {
     val c = P.colors
     val on = find != null
     val focus = remember { FocusRequester() }
@@ -95,11 +95,11 @@ internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpot
                 .then(if (on) Modifier else Modifier.semantics { contentDescription = t("channels.info.title"); role = Role.Button }.press(scaleTo = 0.98f) { onOpen() }),
         ) {
             // The glass on its own under the words, so what it does as it stretches never touches them.
-            Box(Modifier.matchParentSize().liquidGlass(c, CircleShape))
+            Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - away() * 3.2f).coerceIn(0f, 1f); clip = false }.liquidGlass(c, CircleShape))
             // Both are always there, one of them unseen: nothing comes or goes in the middle of the change.
             Row(Modifier.fillMaxSize().soft(!on) { 1f - k * 1.8f }.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 // What travels into the page isn't here while it is up there; the glass it stood on stays.
-                val here = Modifier.graphicsLayer { alpha = if (away) 0f else 1f }
+                val here = Modifier.graphicsLayer { alpha = if (away() > 0f) 0f else 1f }
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Txt(ch.optString("name"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.sp, letterSpacing = (-0.16).sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false).onGloballyPositioned { spots.name = it.boundsInWindow() }.then(here))

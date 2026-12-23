@@ -386,7 +386,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             Box(Modifier.fillMaxWidth().then(hush).padding(start = 16.dp, end = 16.dp, top = top + 8.dp)) {
                 if (ch == null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { nav.pop() }
                 else ChannelTop(
-                    ch, seek, find, spots, infoUp, onBack = { if (find != null) endFind() else nav.pop() }, onOpen = openInfo, onFind = { find = it },
+                    ch, seek, find, spots, { if (infoUp) share.value.coerceAtLeast(0.0001f) else 0f }, onBack = { if (find != null) endFind() else nav.pop() }, onOpen = openInfo, onFind = { find = it },
                     onDate = { calendar(posts) { id -> scope.launch { listing = false; go(id) } } },
                 ) {
                     var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
@@ -643,8 +643,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
  *  the app's ink, whatever the theme. */
 @Composable
 fun ChannelFace(c: JSONObject, size: androidx.compose.ui.unit.Dp) {
-    // Rounded to sit with the 22dp cards and rows around it (a 46dp face takes 19dp corners), not a sharper tile inside them.
-    val shape = RoundedCornerShape(size * 0.41f)
+    val shape = CircleShape
     if (c.optBoolean("official")) Box(
         Modifier.size(size).clip(shape).background(androidx.compose.ui.graphics.Color(0xFF151311)).border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.1f), shape),
         contentAlignment = Alignment.Center,

@@ -183,7 +183,7 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
     // Scrolled away from its top there is nothing to send home: the page only fades.
     val flies by remember { derivedStateOf { scroll.value < with(density) { 24.dp.toPx() } } }
     val rest = Modifier.graphicsLayer {
-        val k = ((p.value - 0.2f) / 0.8f).coerceIn(0f, 1f)
+        val k = ((p.value - 0.32f) / 0.68f).coerceIn(0f, 1f)
         alpha = k
         translationY = if (open) 18.dp.toPx() * (1f - k) else 0f
     }
@@ -203,7 +203,7 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
     androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxSize()
             .graphicsLayer { if (!flies && !open) alpha = p.value.coerceIn(0f, 1f) }
-            .drawBehind { drawRect(c.background, alpha = (p.value * 1.7f).coerceIn(0f, 1f)) }
+            .drawBehind { drawRect(c.background, alpha = (p.value * 3.2f).coerceIn(0f, 1f)) }
             // Nothing under it is pressed through it. It only listens: taking the touch here would take it from the page's own keys,
             // which let go when a finger that moves a hair is taken by something else.
             .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
@@ -218,7 +218,7 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
         Box(Modifier.fillMaxSize().glassSource(behind)) {
             // The whole layer it is drawn on is brought to where the picture stood in the bar, and grows from there.
             Box(Modifier.fillMaxWidth().travels({ spots.face }, { p.value }, { flies }) { Rect(Offset((wide - hero.toPx()) / 2f, photoTop.toPx()), Size(hero.toPx(), hero.toPx())) }) {
-                app.parley.android.ui.settings.MeltingPhoto(ch.optString("name"), ch.optInt("hue"), photo, hero, photoTop, ::scrolled, pull, corner = 0.41f, face = { ChannelFace(ch, hero) }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
+                app.parley.android.ui.settings.MeltingPhoto(ch.optString("name"), ch.optInt("hue"), photo, hero, photoTop, ::scrolled, pull, face = { ChannelFace(ch, hero) }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             }
             Column(Modifier.fillMaxSize().nestedScroll(pull).fadesUnder(top) { (scroll.value / 40.dp.toPx()).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }.verticalScroll(scroll).navigationBarsPadding().padding(bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.padding(top = photoTop).size(hero).then(if (photo.isNotEmpty()) Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) } else Modifier))
