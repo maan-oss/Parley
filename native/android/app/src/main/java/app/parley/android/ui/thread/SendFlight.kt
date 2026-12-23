@@ -74,6 +74,9 @@ object SendFlight {
     private const val TTL = 2500L
     private val byChat = HashMap<String, ArrayDeque<Armed>>()
 
+    /** The message that came down last, for its bubble to settle in the way of its style (BubbleStyles.kt landing). */
+    internal var landed by mutableStateOf<String?>(null)
+
     /** Motion is off (Reduce motion): nothing flies, the bubble simply rises. */
     var still = false
 
@@ -218,6 +221,7 @@ class Flights {
         f.done = true
         list.remove(f)
         SendFlight.flying.remove(f.id)
+        SendFlight.landed = f.id
     }
 
     val any: Boolean get() = list.isNotEmpty()

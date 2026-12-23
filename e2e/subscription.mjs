@@ -126,18 +126,19 @@ try {
   log(await page.getByRole("button", { name: "Manage subscription", exact: true }).isVisible(), "a monthly subscriber can manage the subscription");
   await shot(page, "4-active.png");
 
-  // Plus unlocks the app's colours, in their drawer: a colour set takes effect on the spot, and the choice shows as chosen.
+  // Plus unlocks the app's colours. On a computer they open as a page in Settings' own pane: a set takes effect on the spot, and
+  // the choice shows as chosen.
   await page.locator('[data-plus-perk-row="colours"]').click();
-  await page.locator('[data-plus-sheet="colours"]').waitFor({ timeout: T });
-  log(await page.getByRole("dialog", { name: "App colour", exact: true }).isVisible(), "the colours open in their drawer");
+  await page.waitForURL("**/settings/plus-colour", { timeout: T });
+  log(await page.getByRole("radio", { name: /Tide/ }).first().waitFor({ timeout: T }).then(() => true, () => false), "the app's colours open");
   const tide = page.getByRole("radio", { name: /Tide/ }).first();
   await tide.click();
   await page.waitForTimeout(400);
   log((await page.evaluate(() => document.documentElement.dataset.plusTheme ?? null)) === "tide", "a colour set takes effect at once");
   log((await tide.getAttribute("aria-checked")) === "true", "the chosen colour shows as chosen");
   await shot(page, "4b-colours.png");
-  await page.keyboard.press("Escape");
-  await page.locator('[data-plus-sheet="colours"]').waitFor({ state: "detached", timeout: T }).catch(() => {});
+  await page.goBack();
+  await page.waitForURL("**/settings/plus", { timeout: T });
 
   const rows = await subsOf(piaId);
   log(rows.length === 1, "exactly one subscription row for the user", `rows=${rows.length}`);

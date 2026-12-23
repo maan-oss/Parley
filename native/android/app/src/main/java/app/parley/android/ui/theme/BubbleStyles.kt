@@ -12,6 +12,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -204,4 +205,44 @@ private class FaceState(first: Finish, var style: String) {
     var to = first
     var over: Animatable<Float, androidx.compose.animation.core.AnimationVector1D> by mutableStateOf(Animatable(1f))
     fun now() = lerp(from, to, over.value)
+}
+
+/**
+ * How a message you've just sent comes down, each style in a way of its own (lib/send-flight.ts land): the cushion gives and springs
+ * back, light runs across the glass, the balloon bobs, the sticker is slapped on a little crooked, the comic one punches in. Plain
+ * simply arrives.
+ */
+@Composable
+internal fun Modifier.landing(style: String, now: Boolean, done: () -> Unit): Modifier {
+    if (style == "plain") return this
+    val still = LocalReduceMotion.current
+    val at = remember { Animatable(1f) }
+    LaunchedEffect(now) {
+        if (!now) return@LaunchedEffect
+        if (!still) { at.snapTo(0f); at.animateTo(1f, tween(if (style == "glass") 620 else 460, easing = androidx.compose.animation.core.LinearEasing)) }
+        done()
+    }
+    return this.graphicsLayer {
+        val t = at.value
+        if (t >= 1f) return@graphicsLayer
+        // A swing that dies away: 1, back past 0, and to rest.
+        val swing = kotlin.math.exp(-4.6f * t) * kotlin.math.cos(t * 3f * Math.PI.toFloat()) * (1f - t)
+        transformOrigin = androidx.compose.ui.graphics.TransformOrigin(1f, 1f)
+        when (style) {
+            "soft" -> { scaleX = 1f + 0.07f * swing; scaleY = 1f - 0.13f * swing }
+            "pill" -> translationY = -9.dp.toPx() * kotlin.math.sin(t * 3f * Math.PI.toFloat()) * kotlin.math.exp(-3f * t)
+            "sticker" -> { val k = 1f + 0.12f * swing; scaleX = k; scaleY = k; rotationZ = -4f * swing }
+            "pop" -> { val k = 1f + 0.16f * swing; scaleX = k; scaleY = k }
+        }
+    }.then(if (style != "glass") Modifier else Modifier.drawWithContent {
+        drawContent()
+        val t = at.value
+        if (t < 1f) {
+            val r = min(20.dp.toPx())
+            val x = size.width * (-0.4f + 1.8f * t)
+            clipPath(Path().apply { addRoundRect(RoundRect(Rect(Offset.Zero, size), CornerRadius(r))) }) {
+                drawRect(Brush.linearGradient(0f to Color.Transparent, 0.5f to Color.White.copy(alpha = 0.5f * (1f - t)), 1f to Color.Transparent, start = Offset(x - 46.dp.toPx(), 0f), end = Offset(x + 46.dp.toPx(), 26.dp.toPx())))
+            }
+        }
+    })
 }

@@ -69,6 +69,7 @@ import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.theme.bubbleFace
+import app.parley.android.ui.theme.landing
 import app.parley.android.ui.theme.hueColors
 import uniffi.parley_core.MessageRow
 import androidx.compose.ui.draw.drawBehind
@@ -240,7 +241,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
         // and the time sits in the card's own foot, not on a strip of bubble under it.
         val planOnly = plainText && !m.waiting && m.kind == "text" && m.body.contains("/plan/") &&
             remember(m.body) { planIn(m.body)?.let { m.body.trim() == it.third } == true }
-        BubbleFace(mine, tail, modifier.widthIn(max = maxWidth).padding(0.dp)) {
+        BubbleFace(mine, tail, modifier.widthIn(max = maxWidth).landing(LocalBubbleStyle.current, mine && SendFlight.landed == m.id) { SendFlight.landed = null }.padding(0.dp)) {
             if (planOnly) {
                 val p = remember(m.body) { planIn(m.body)!! }
                 Column(Modifier.padding(3.dp)) {

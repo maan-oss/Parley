@@ -356,4 +356,23 @@ class SettingsScreenShots {
             compose.onNode(hasScrollToNodeAction()).performScrollToIndex(0); settle(400)
         }
     }
+
+    /** A message sent in each bubble style: how it comes down. */
+    @Test
+    fun settingsLanding() {
+        val repo = ParleyApp.instance.repo
+        signUp(photo = false, plus = true); app()
+        val me = repo.engine.me()!!.id
+        val chat = runBlocking { repo.engine.openDirect(me) }
+        repo.openRequest.value = chat; settle(2000)
+        for (st in listOf("soft", "glass", "pill", "sticker", "pop")) {
+            repo.changeSettings(org.json.JSONObject().put("bubbleDefault", "$st@#2aabee").put("wallpaperDefault", "doodle-sea")); settle(1500)
+            compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("See you at nine"); settle(400)
+            compose.mainClock.autoAdvance = false
+            compose.onAllNodesWithContentDescription("Send").onLast().performClick()
+            for (i in 0 until 90) { compose.mainClock.advanceTimeByFrame(); Thread.sleep(8); if (app.parley.android.ui.thread.SendFlight.landed != null) break }
+            println("LANDED $st " + (app.parley.android.ui.thread.SendFlight.landed != null))
+            film("s14-$st", 7, 64); settle(900)
+        }
+    }
 }
