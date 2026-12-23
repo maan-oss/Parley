@@ -187,7 +187,8 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
         }
       }}
     >
-      <div style={barWidth} className="mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
+      {/* Done stands where the bar over the card has it (globals.css, Story screens). */}
+      <div style={barWidth} className="mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2 max-md:pt-[calc(env(safe-area-inset-top)+8px+max(0px,(100lvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-60px-100vw*16/9)/3))]">
         <span className="min-w-0 flex-1" />
         <button type="button" onClick={onDone} className={DONE_BUTTON}>
           {t("common.done")}

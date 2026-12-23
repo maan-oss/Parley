@@ -367,7 +367,7 @@ try {
   );
   await colours.getByRole("slider", { name: "Darkness" }).focus();
   await B.keyboard.press("Home");
-  await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
+  await B.getByRole("button", { name: "Done", exact: true }).click();
   await B.getByRole("textbox", { name: "Update text", exact: true }).fill("Chai at four?");
   await check(
     B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Update text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
