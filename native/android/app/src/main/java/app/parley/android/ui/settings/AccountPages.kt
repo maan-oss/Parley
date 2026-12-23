@@ -237,7 +237,13 @@ object AccountExtras {
 fun AccountScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val me by repo.me.collectAsStateWithLifecycle()
-    SettingsPage(nav, t("settings.section.account")) {
+    // settings.tsx: a lock at the top once the profile is sealed, which says what that means.
+    val sealed = remember(me) { runCatching { JSONObject(repo.engine.single("me")).optJSONObject("sealed") != null }.getOrDefault(false) }
+    SettingsPage(nav, t("settings.section.account"), actions = {
+        if (sealed) app.parley.android.ui.components.CircleButton(Lucide.lock, t("info.encryption.title")) {
+            app.parley.android.ui.components.Sheets.show(t("info.encryption.title")) { _ -> Txt(t("settings.profile.sealedNote"), P.type.body.copy(fontSize = 15.sp, lineHeight = 22.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 28.dp)) }
+        }
+    }) {
         // The profile card: tap the banner, the photo, the name or the line to change it. Bump to share under it on a phone.
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             ProfileCard()

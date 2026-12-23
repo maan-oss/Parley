@@ -31,7 +31,6 @@ internal val SETTINGS_ROWS: List<Pair<String, String>> = listOf(
     "privacy" to "settings.privacy.groups",
     "privacy" to "settings.privacy.calls",
     "privacy" to "settings.privacy.protectIp",
-    "privacy" to "settings.privacy.cameraEffects",
     "devices" to "settings.devices.signedIn",
     "devices" to "settings.devices.signOutAll",
     "chats" to "settings.chats.display",

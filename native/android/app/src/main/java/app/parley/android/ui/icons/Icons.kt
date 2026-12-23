@@ -91,7 +91,7 @@ object Glyphs {
         "M17.75 12.75c.35 2 1.6 3.25 3.6 3.6-2 .35-3.25 1.6-3.6 3.6-.35-2-1.6-3.25-3.6-3.6 2-.35 3.25-1.6 3.6-3.6z",
     )
     /** glyphs.tsx Send: the composer's send key, an arrow up out of two arcs. */
-    val send = LineIcon("parley-send", "M20 12a8 8 0 0 1-8-8", "M12 4a8 8 0 0 1-8 8", "M12 4v16")
+    val send = LineIcon("parley-send", "M4.6 11.6 12 4.2l7.4 7.4", "M12 5.2V20.6")
     /** glyphs.tsx StrictShield: a shield with a keyhole. */
     val strict = LineIcon(
         "parley-strict",

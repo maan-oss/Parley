@@ -358,7 +358,7 @@ fun PrivacyScreen(nav: Navigator) {
                 }()
             }
             if (relay) ToggleRow(t("settings.privacy.protectIp"), on = s.optBoolean("protectCallIp"), icon = Lucide.shieldCheck, enabled = !strict) { set(JSONObject().put("protectCallIp", it)) }
-            ToggleRow(t("settings.privacy.cameraEffects"), on = s.optBoolean("allowCameraEffects", true), icon = Lucide.wandSparkles) { set(JSONObject().put("allowCameraEffects", it)) }
+            // Allow camera effects is the website's: calls in this app have none to allow.
             // Signal's screen security: no screenshots or screen recordings of Parley, and a blank card in recent apps.
             ToggleRow(t("settings.privacy.blockScreenshots"), on = s.optBoolean("blockScreenshots"), icon = Lucide.cameraOff, last = true) { set(JSONObject().put("blockScreenshots", it)) }
         }
@@ -1073,7 +1073,7 @@ fun YourDataScreen(nav: Navigator) {
     val auto = s.optJSONObject("mediaAutoDownload") ?: JSONObject()
     val on = { kind: String, network: String ->
         if (network == "roaming") (s.optJSONArray("mediaRoaming")?.let { a -> (0 until a.length()).any { a.optString(it) == kind } } ?: false)
-        else when (auto.optString(kind, if (kind == "photos") "cellular" else "wifi")) { "cellular" -> true; "wifi" -> network == "wifi"; "mobileOnly" -> network == "mobile"; else -> false }
+        else when (auto.optString(kind, if (kind == "photos" || kind == "audio") "cellular" else "wifi")) { "cellular" -> true; "wifi" -> network == "wifi"; "mobileOnly" -> network == "mobile"; else -> false }
     }
     val listOf = { network: String ->
         val list = kinds.filter { on(it, network) }

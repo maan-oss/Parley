@@ -174,7 +174,7 @@ object DeviceMedia {
 
     fun kindLoadsOn(s: JSONObject, kind: String, network: String): Boolean {
         if (network == "roaming") return s.optJSONArray("mediaRoaming")?.let { a -> (0 until a.length()).any { a.optString(it) == kind } } ?: false
-        return when (s.optJSONObject("mediaAutoDownload")?.optString(kind).orEmpty().ifEmpty { if (kind == "photos") "cellular" else "wifi" }) {
+        return when (s.optJSONObject("mediaAutoDownload")?.optString(kind).orEmpty().ifEmpty { if (kind == "photos" || kind == "audio") "cellular" else "wifi" }) {
             "cellular" -> true; "wifi" -> network == "wifi"; "mobileOnly" -> network == "mobile"; else -> false
         }
     }

@@ -431,7 +431,7 @@ class SettingsScreenShots {
         compose.onAllNodesWithText("Strict mode").onFirst().performClick(); settle(1500); shot("p5-strict"); words("Turn on").performClick(); settle(1800); shot("p5-strict-on"); check(s().optBoolean("strictMode")) { "strict mode is off" }
         compose.onAllNodesWithText("Strict mode").onFirst().performClick(); settle(1200)
         app.parley.android.data.AppLock.setPin(ParleyApp.instance, "1234")
-        scrollPage(); scrollPage(); shot("p6-lock"); scrollPage(); shot("p6-end")
+        scrollPage(); scrollPage(); shot("p6-lock"); settle(1500); shot("p6-lock-later"); scrollPage(); shot("p6-end")
         app.parley.android.data.AppLock.turnOff(ParleyApp.instance); settle(600); back()
         // Notifications.
         openRow("Notifications"); settle(1200); scrollPage(); words("Groups: mentions and replies only").performClick(); settle(700); shot("p7-notify")
@@ -585,5 +585,13 @@ class SettingsScreenShots {
         words("Languages").performClick(); settle(1200); shot("v2-languages"); app.parley.android.ui.components.Sheets.clear(); settle(700)
         compose.onAllNodesWithText("What others see", substring = true).onLast().performClick(); settle(1200); shot("v2-about"); app.parley.android.ui.components.Sheets.clear(); settle(700); back()
         repo.changeSettings(org.json.JSONObject().put("showUpdates", false)); settle(900); shot("v3-tabs")
+    }
+
+    /** Account's lock, and the last row of Notifications. */
+    @Test
+    fun settingsAccount() {
+        signUp(); app(); openRow("Account"); settle(1800); shot("w1-account")
+        compose.onAllNodesWithContentDescription("Encryption").onLast().performClick(); settle(900); shot("w1-lock")
+        app.parley.android.ui.components.Sheets.clear(); settle(600); back(); openRow("Notifications"); settle(1200); scrollPage(); shot("w2-notify")
     }
 }
