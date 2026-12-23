@@ -423,9 +423,4 @@ export const te: Translation<typeof en> = {
   "member.mod": "మోడరేటర్ చేయండి",
   "member.unmod": "మోడరేటర్‌గా తీసివేయండి",
   "member.modHint": "తొలగించగలరు",
-  "streak.title": "వరుస",
-  "streak.how": "మీరిద్దరూ రాసిన వరుస రోజులు",
-  "streak.frozen": "నిన్న తప్పిపోయింది. నిలుపుకోవడానికి ఈరోజు ఒకరికొకరు రాయండి.",
-  "streak.garden": "తోట",
-  "streak.gardenHow": "ప్రతి {days} రోజులకు ఒక కొత్త మొక్క పెరుగుతుంది.",
 };

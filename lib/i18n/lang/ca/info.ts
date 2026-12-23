@@ -430,9 +430,4 @@ export const ca: Translation<typeof en> = {
   "member.mod": "Fes moderador",
   "member.unmod": "Treu com a moderador",
   "member.modHint": "Pot esborrar i expulsar",
-  "streak.title": "Ratxa",
-  "streak.how": "Dies seguits que tots dos heu escrit",
-  "streak.frozen": "Ahir us ho vau saltar. Escriviu-vos avui per mantenir-la.",
-  "streak.garden": "Jardí",
-  "streak.gardenHow": "Cada {days} dies creix una planta nova.",
 };

@@ -436,9 +436,4 @@ export const ro: Translation<typeof en> = {
   "member.mod": "Fă moderator",
   "member.unmod": "Elimină ca moderator",
   "member.modHint": "Poate șterge și elimina",
-  "streak.title": "Serie",
-  "streak.how": "Zile la rând în care ați scris amândoi",
-  "streak.frozen": "Ați sărit ziua de ieri. Scrieți-vă azi ca să o păstrați.",
-  "streak.garden": "Grădină",
-  "streak.gardenHow": "O plantă nouă crește la fiecare {days} de zile.",
 };

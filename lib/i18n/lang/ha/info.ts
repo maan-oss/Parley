@@ -423,9 +423,4 @@ export const ha: Translation<typeof en> = {
   "member.mod": "Mai da shi mai kula",
   "member.unmod": "Cire daga mai kula",
   "member.modHint": "Zai iya gogewa da cirewa",
-  "streak.title": "Jeri",
-  "streak.how": "Kwanaki a jere da ku biyu kuka rubuta",
-  "streak.frozen": "Kun tsallake jiya. Ku rubuta wa juna yau don ku riƙe shi.",
-  "streak.garden": "Lambu",
-  "streak.gardenHow": "Sabon shuka yana girma kowane kwana {days}.",
 };

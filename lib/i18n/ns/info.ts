@@ -432,9 +432,4 @@ export const en = {
   "profile.unmute": "Unmute {name}",
   "profile.muted": "Messages from {name} will come quietly",
   "profile.unmuted": "{name} is unmuted",
-  "streak.title": "Streak",
-  "streak.how": "Days in a row you both wrote",
-  "streak.frozen": "You missed yesterday. Write to each other today to keep it.",
-  "streak.garden": "Garden",
-  "streak.gardenHow": "A new plant grows every {days} days.",
 } satisfies Messages;

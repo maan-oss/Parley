@@ -429,9 +429,4 @@ export const he: Translation<typeof en> = {
   "member.mod": "הפיכה למנחה",
   "member.unmod": "הסרה מתפקיד מנחה",
   "member.modHint": "יכול למחוק ולהסיר",
-  "streak.title": "רצף",
-  "streak.how": "ימים ברצף ששניכם כתבתם",
-  "streak.frozen": "פספסתם את אתמול. כתבו זה לזה היום כדי לשמור עליו.",
-  "streak.garden": "גינה",
-  "streak.gardenHow": "צמח חדש גדל כל {days} ימים.",
 };

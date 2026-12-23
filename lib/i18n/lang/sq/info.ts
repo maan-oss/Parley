@@ -423,9 +423,4 @@ export const sq: Translation<typeof en> = {
   "member.mod": "Bëje moderator",
   "member.unmod": "Hiqe si moderator",
   "member.modHint": "Mund të fshijë dhe të heqë",
-  "streak.title": "Seri",
-  "streak.how": "Ditë rresht kur keni shkruar të dy",
-  "streak.frozen": "E humbët të djeshmen. Shkruajini njëri-tjetrit sot për ta mbajtur.",
-  "streak.garden": "Kopsht",
-  "streak.gardenHow": "Një bimë e re rritet çdo {days} ditë.",
 };

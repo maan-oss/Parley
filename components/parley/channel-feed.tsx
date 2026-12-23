@@ -1,11 +1,10 @@
 "use client";
 
-import { SearchMorph } from "./search-morph";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { CircleX, BarChart3, Bell, BellOff, CalendarClock, Ellipsis, Eraser, Flag, ImagePlus, LogOut, Plus, Radio, Search, X } from "lucide-react";
+import { BarChart3, Bell, BellOff, CalendarClock, Ellipsis, Eraser, Flag, ImagePlus, LogOut, Plus, Radio, Search, X } from "lucide-react";
 import {
   cancelScheduledChannelPost,
   clearChannelPosts,
@@ -28,18 +27,17 @@ import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
 import { heldReactions, pressReaction, reactionMoves } from "@/lib/react-line";
 import { CHANNEL_POST_MAX, canPost, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
+import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Sheet } from "./ui";
 import { Send } from "./glyphs";
 import { compressVideo } from "@/lib/media/video-compress";
-import { SearchFoot } from "./search-foot";
+import { ChannelFoot, ChannelFound, ChannelTop, CHANNEL_KEY } from "./channel-bars";
 
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { FormatBar } from "./format-bar";
-import { AssistantBadge } from "./assistant-badge";
-import { ChannelAvatar } from "./channel-parts";
 import { peekChannel } from "./channel-context";
 import { PostCard } from "./channel-post";
 import { ChannelPollSheet } from "./channel-poll";
@@ -64,7 +62,7 @@ type Confirm = "unfollow" | "report" | "clear" | "delete" | { remove: ChannelPos
 // The header's row, over the posts.
 // The posts are gone by the time they reach the name, which stands on the wallpaper with nothing behind it, as in a chat.
 const FEED_FADE = "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 44px), #000 calc(env(safe-area-inset-top, 0px) + 72px))";
-const HEADER = "absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-5 md:pt-4";
+const HEADER = "absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-4 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:pt-4";
 
 type Refusal = Pick<Failure, "error" | "code" | "vars">;
 
@@ -438,18 +436,12 @@ export function ChannelFeed({ id }: { id: string }) {
     return (
       <section className="relative flex min-h-0 flex-1 flex-col">
         <header className={HEADER}>
-          <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" iconSize={22} className="crisp-face size-11 md:hidden" onClick={() => goBack(router, "/channels")} />
-          {peek && (
-            <div className="crisp-face flex h-[50px] min-w-0 items-center gap-2.5 rounded-full ps-1.5 pe-4">
-              <ChannelAvatar name={peek.name} hue={peek.hue} photo={peek.photo} size={38} official={peek.official} />
-              <div className="min-w-0">
-                <h1 className="flex items-center gap-1.5 text-[16px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
-                  <span className="truncate">{peek.name}</span>
-                  {peek.official && <AssistantBadge />}
-                </h1>
-                <p className="truncate text-[12.5px] text-muted-foreground">{t("channels.followers", { count: peek.followers })}</p>
-              </div>
-            </div>
+          {peek ? (
+            <ChannelTop channel={peek} search={null} onBack={() => goBack(router, "/channels")} onSearch={() => {}} onEnter={() => {}} onDate={() => {}} />
+          ) : (
+            <button type="button" aria-label={t("common.back")} onClick={() => goBack(router, "/channels")} className={cn(CHANNEL_KEY, "size-11 md:hidden")}>
+              <BackChevron size={22} className="rtl:-scale-x-100" />
+            </button>
           )}
         </header>
       </section>
@@ -495,84 +487,55 @@ export function ChannelFeed({ id }: { id: string }) {
           : null;
 
   // Oldest first, in runs: posts within five minutes of each other on one day read as one.
-  const shown = listing && looking ? matches : (posts ?? []);
-  const ordered = [...shown].reverse();
+  const ordered = [...(posts ?? [])].reverse();
   const dayOf = (at: number) => new Date(at).toDateString();
   return (
     <section ref={sectionRef} className="relative flex min-h-0 flex-1 flex-col">
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: wall }} />
-      {/* The keys float over the posts, as a chat's do; what goes up under them softens (globals.css, .edge-blur). Searching,
-          the ⋯ key opens out into the field: it grows from the key's end across the bar as the rest steps aside. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: wall, opacity: listing && looking ? 0 : 1, transition: "opacity 260ms ease-out" }} />
+      {/* The keys float over the posts, as a chat's do (channel-bars.tsx). */}
       <header className={HEADER}>
-        <AnimatePresence initial={false} mode="popLayout">
-          {search !== null ? (
-            <motion.div key="search" data-channel-search exit={{ opacity: 1 }} className="flex w-full items-center">
-              <SearchMorph
-                solo
-                glass="crisp-face"
-                autoFocus
-                data-focus-free
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") closeSearch();
-                  if (e.key === "Enter") showMatch(matchNow);
-                }}
-                placeholder={t("settings.search.placeholder")}
-                aria-label={t("settings.search.placeholder")}
-                closeLabel={t("thread.search.close")}
-                onClose={closeSearch}
-              >
-                {search && (
-                  <button type="button" aria-label={t("chats.search.clear")} onClick={() => setSearch("")} className="grid size-9 shrink-0 place-items-center text-muted-foreground hover:text-foreground">
-                    <CircleX size={18} strokeWidth={2} aria-hidden />
-                  </button>
-                )}
-              </SearchMorph>
-            </motion.div>
-          ) : (
-            <motion.div key="bar" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.2 }} className="flex w-full items-center gap-2">
-              <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" iconSize={22} className="crisp-face size-11 md:hidden" onClick={() => goBack(router, "/channels")} />
-              {/* The mark and the name straight on the bar, as a chat's header has them: they open its page, going up into it. */}
-              <div className="flex min-w-0 flex-1">
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-label={t("channels.info.title")}
-                  data-channel-head
-                  onClick={(e) => setInfo(heroFrom(e.currentTarget, sectionRef.current))}
-                  className="flex h-11 min-w-0 items-center gap-2.5 rounded-full ps-0.5 pe-2 text-start transition-transform active:scale-[0.97]"
-                >
-                  <ChannelAvatar name={channel.name} hue={channel.hue} photo={channel.photo} size={40} official={channel.official} />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5 text-[16px] leading-tight font-bold tracking-[-0.01em]" dir="auto" role="heading" aria-level={1}>
-                      <span data-head-name className="min-w-0 truncate">{channel.name}</span>
-                      {channel.official && <AssistantBadge />}
-                      {channel.muted && <BellOff size={13} strokeWidth={2} aria-label={t("channels.muted")} className="shrink-0 text-muted-foreground" />}
-                    </span>
-                    <span className="block truncate text-[12.5px] text-muted-foreground">{t("channels.followers", { count: channel.followers })}</span>
-                  </span>
-                </button>
-              </div>
-              <IconButton
-                label={t("channels.feed.more")}
-                icon={Ellipsis}
-                tone="ghost"
-                className="crisp-face size-11"
-                aria-haspopup="menu"
-                aria-expanded={!!menu}
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-                }}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <ChannelTop
+          channel={channel}
+          search={search}
+          onBack={() => (search !== null ? closeSearch() : goBack(router, "/channels"))}
+          onOpen={(head) => setInfo(heroFrom(head, sectionRef.current))}
+          onSearch={setSearch}
+          onEnter={() => (listing ? undefined : showMatch(matchNow))}
+          onDate={() => setDates(true)}
+          more={
+            <button
+              type="button"
+              aria-label={t("channels.feed.more")}
+              aria-haspopup="menu"
+              aria-expanded={!!menu}
+              data-morph-key
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+              }}
+              className={cn(CHANNEL_KEY, "size-11")}
+            >
+              <Ellipsis size={20} strokeWidth={1.9} aria-hidden />
+            </button>
+          }
+        />
       </header>
 
       <div ref={feedRef} onScroll={onFeedScroll} style={{ maskImage: FEED_FADE, WebkitMaskImage: FEED_FADE }} className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain [scroll-padding-top:calc(env(safe-area-inset-top)+76px)]">
         {/* Oldest at the top and newest at the foot, by the box you post from, as a chat reads; a short feed sits at the foot. */}
+        {listing && looking ? (
+          <ChannelFound
+            posts={matches}
+            channel={channel}
+            query={looking}
+            onOpen={(p) => {
+              const n = matches.indexOf(p);
+              setMatchAt(n);
+              setListing(false);
+              window.setTimeout(() => showMatch(n), 80);
+            }}
+          />
+        ) : (
         <div className="mx-auto flex min-h-full w-full max-w-[760px] flex-col justify-end px-3 pt-[calc(env(safe-area-inset-top)+72px)] pb-3 md:px-5">
           {staff && <ScheduledStrip items={scheduled} role={channel.role} busy={bookedBusy} onEdit={setEditingBooked} onSendNow={(item) => void sendBookedNow(item)} onCancel={(item) => void cancelBooked(item)} />}
           {posts !== null && posts.length === 0 && !scheduled.length && (
@@ -616,20 +579,33 @@ export function ChannelFeed({ id }: { id: string }) {
             );
           })}
         </div>
+        )}
       </div>
 
-      {search !== null && <SearchFoot query={search} count={matches.length} at={matchNow} onStep={(by) => { const n = Math.min(matches.length - 1, Math.max(0, matchNow + by)); setMatchAt(n); showMatch(n); }} listing={listing} onListing={(on) => { setListing(on); if (!on) window.setTimeout(() => showMatch(matchNow), 60); }} onDate={() => setDates(true)} root={feedRoot} />}
       {/* Not followed: following it is the one thing to do. Followed: muting it, where a chat's box would be. */}
-      {!staff && search === null && (
-        <div className="relative flex justify-center px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:pb-4">
-          {channel.following ? (
-            <button type="button" onClick={() => void toggleMute()} className="crisp-face h-12 min-w-[160px] rounded-full px-6 text-[15.5px] font-semibold transition-transform active:scale-[0.97]" data-channel-mute>
-              {channel.muted ? t("chats.swipe.unmute") : t("chats.swipe.mute")}
-            </button>
-          ) : (
-            <Button className="h-12 w-full max-w-[420px]" data-channel-follow onClick={() => void follow(true)}>{t("channels.follow")}</Button>
-          )}
-        </div>
+      {(!staff || search !== null) && (
+        <ChannelFoot
+          search={search}
+          count={matches.length}
+          at={matchNow}
+          onStep={(by) => {
+            const n = Math.min(matches.length - 1, Math.max(0, matchNow + by));
+            setMatchAt(n);
+            showMatch(n);
+          }}
+          listing={listing}
+          onListing={(on) => {
+            setListing(on);
+            if (!on) window.setTimeout(() => showMatch(matchNow), 80);
+          }}
+          onSearch={openSearch}
+          onShare={() => void share()}
+          root={feedRoot}
+        >
+          {channel.following
+            ? { label: channel.muted ? t("chats.swipe.unmute") : t("chats.swipe.mute"), run: () => void toggleMute(), mark: "mute" }
+            : { label: t("channels.follow"), strong: true, run: () => void follow(true), mark: "follow" }}
+        </ChannelFoot>
       )}
       {staff && search === null && (
         <form

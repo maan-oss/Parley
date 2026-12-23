@@ -423,9 +423,4 @@ export const bn: Translation<typeof en> = {
   "member.mod": "মডারেটর করুন",
   "member.unmod": "মডারেটর থেকে সরান",
   "member.modHint": "মুছতে ও সরাতে পারেন",
-  "streak.title": "ধারাবাহিকতা",
-  "streak.how": "পরপর যত দিন আপনারা দুজনেই লিখেছেন",
-  "streak.frozen": "গতকাল বাদ পড়েছে। এটি ধরে রাখতে আজ একে অপরকে লিখুন।",
-  "streak.garden": "বাগান",
-  "streak.gardenHow": "প্রতি {days} দিনে একটি নতুন গাছ জন্মায়।",
 };

@@ -423,9 +423,4 @@ export const sv: Translation<typeof en> = {
   "member.mod": "Gör till moderator",
   "member.unmod": "Ta bort som moderator",
   "member.modHint": "Kan radera och ta bort",
-  "streak.title": "Svit",
-  "streak.how": "Dagar i rad då ni båda skrev",
-  "streak.frozen": "Ni missade i går. Skriv till varandra i dag för att behålla den.",
-  "streak.garden": "Trädgård",
-  "streak.gardenHow": "En ny växt växer var {days}:e dag.",
 };

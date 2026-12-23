@@ -423,9 +423,4 @@ export const id: Translation<typeof en> = {
   "member.mod": "Jadikan moderator",
   "member.unmod": "Copot sebagai moderator",
   "member.modHint": "Bisa menghapus dan mengeluarkan",
-  "streak.title": "Rentetan",
-  "streak.how": "Hari berturut-turut kalian berdua menulis",
-  "streak.frozen": "Kemarin terlewat. Saling menulislah hari ini agar tetap berlanjut.",
-  "streak.garden": "Taman",
-  "streak.gardenHow": "Tanaman baru tumbuh setiap {days} hari.",
 };

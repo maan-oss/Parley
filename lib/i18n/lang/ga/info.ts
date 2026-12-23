@@ -459,9 +459,4 @@ export const ga: Translation<typeof en> = {
   "member.mod": "Déan modhnóir de",
   "member.unmod": "Bain mar mhodhnóir",
   "member.modHint": "Is féidir leis scriosadh agus baint",
-  "streak.title": "Sraith",
-  "streak.how": "Laethanta as a chéile ar scríobh sibh beirt",
-  "streak.frozen": "Chaill sibh inné. Scríobhaigí chuig a chéile inniu chun í a choinneáil.",
-  "streak.garden": "Gairdín",
-  "streak.gardenHow": "Fásann planda nua gach {days} lá.",
 };

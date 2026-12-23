@@ -423,9 +423,4 @@ export const fil: Translation<typeof en> = {
   "member.mod": "Gawing moderator",
   "member.unmod": "Alisin bilang moderator",
   "member.modHint": "Puwedeng magbura at mag-alis",
-  "streak.title": "Sunod-sunod",
-  "streak.how": "Magkakasunod na araw na pareho kayong sumulat",
-  "streak.frozen": "Nalaktawan ninyo ang kahapon. Sulatan ang isa’t isa ngayon para mapanatili ito.",
-  "streak.garden": "Hardin",
-  "streak.gardenHow": "May bagong halamang tumutubo kada {days} araw.",
 };

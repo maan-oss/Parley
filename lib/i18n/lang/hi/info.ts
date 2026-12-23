@@ -423,9 +423,4 @@ export const hi: Translation<typeof en> = {
   "member.mod": "मॉडरेटर बनाएँ",
   "member.unmod": "मॉडरेटर से हटाएँ",
   "member.modHint": "मिटा और हटा सकते हैं",
-  "streak.title": "सिलसिला",
-  "streak.how": "लगातार दिन जब आप दोनों ने लिखा",
-  "streak.frozen": "कल छूट गया। इसे बनाए रखने के लिए आज एक-दूसरे को लिखें।",
-  "streak.garden": "बगीचा",
-  "streak.gardenHow": "हर {days} दिन में एक नया पौधा उगता है।",
 };

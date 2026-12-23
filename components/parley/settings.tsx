@@ -1,6 +1,5 @@
 "use client";
 
-import { StreakToggleRow } from "./streak";
 import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
@@ -1714,7 +1713,6 @@ function ChatsSection() {
       </Group>
       <AssistantRow />
       <Group title={t("settings.chats.links")}>
-        <StreakToggleRow />
         <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.strictMode ? t("settings.strict.heldShort") : undefined} chevron={false} trailing={<Switch checked={s.linkPreviews} disabled={s.strictMode === true} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
       </Group>
       <LockedChatsSettings />

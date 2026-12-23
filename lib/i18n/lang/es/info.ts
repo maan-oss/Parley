@@ -427,9 +427,4 @@ export const es: Translation<typeof en> = {
   "member.mod": "Hacer moderador",
   "member.unmod": "Quitar como moderador",
   "member.modHint": "Puede borrar y expulsar",
-  "streak.title": "Racha",
-  "streak.how": "Días seguidos en los que escribisteis los dos",
-  "streak.frozen": "Ayer os lo saltasteis. Escribíos hoy para mantenerla.",
-  "streak.garden": "Jardín",
-  "streak.gardenHow": "Cada {days} días crece una planta nueva.",
 };

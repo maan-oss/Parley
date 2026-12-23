@@ -1,5 +1,5 @@
-/* Numbers that roll, the button of many states, the song's record, a plan's ticket and bill, and the streak's plant
-   (roll-text.tsx, state-button.tsx, message-cards.tsx, streak.tsx). */
+/* Numbers that roll, the button of many states, the song's record and a plan's ticket and bill
+   (roll-text.tsx, state-button.tsx, message-cards.tsx). */
 .roll { display: inline-flex; font-variant-numeric: tabular-nums; }
 .roll > span { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: 1px; white-space: pre; }
 .roll-in { display: inline-block; animation: roll-in 460ms cubic-bezier(0.32, 0.72, 0, 1) both; }
@@ -41,8 +41,5 @@
 /* One answer of a poll. */
 .poll-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 12px; transition: width 620ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.008, 1.016, 1.014, 1.008, 1.003, 1), background-color 220ms ease-out; }
 
-/* The streak. */
-.plant-sway { transform-box: view-box; transform-origin: 50% 89%; animation: plant-sway 5.2s ease-in-out infinite alternate; }
-@keyframes plant-sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
-html[data-reduce-motion="true"] :is(.roll-in, .roll-out, .state-say, .state-turn, .plant-sway) { animation-duration: 1ms; animation-iteration-count: 1; }
+html[data-reduce-motion="true"] :is(.roll-in, .roll-out, .state-say, .state-turn) { animation-duration: 1ms; animation-iteration-count: 1; }
 html[data-reduce-motion="true"] :is(.song, .state-button, .bill-row, .poll-fill) { transition-duration: 1ms; }

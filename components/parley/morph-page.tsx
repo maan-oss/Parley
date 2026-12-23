@@ -8,7 +8,7 @@ import { motionReduced, springCss } from "./spring-css";
 // Pages that open out of what was pressed, inside the pane they belong to: a channel's page out of its header (its picture and
 // name travel to the middle of the page as they grow), and a post's comments out of the post. Both go back the way they came.
 type Box = { left: number; top: number; width: number; height: number };
-export type HeroFrom = { pic: Box | null; name: Box | null; head?: HTMLElement };
+export type HeroFrom = { pic: Box | null; name: Box | null; line?: Box | null; head?: HTMLElement };
 const boxOf = (el: Element | null | undefined): Box | null => {
   const r = el?.getBoundingClientRect();
   return r && r.width ? { left: r.left, top: r.top, width: r.width, height: r.height } : null;
@@ -16,7 +16,7 @@ const boxOf = (el: Element | null | undefined): Box | null => {
 
 export function heroFrom(head: HTMLElement, area: HTMLElement | null): HeroFrom {
   void area;
-  return { pic: boxOf(head.querySelector("[data-avatar]")), name: boxOf(head.querySelector("[data-head-name]")), head };
+  return { pic: boxOf(head.querySelector("[data-avatar]")), name: boxOf(head.querySelector("[data-head-name]")), line: boxOf(head.querySelector("[data-head-line]")), head };
 }
 // A box on the screen as one inside `area`, for a page laid over it.
 export function within(r: DOMRect, area: HTMLElement | null): DOMRect {
@@ -33,8 +33,16 @@ function toBox(el: HTMLElement, to: Box): string {
   return `translate(${(to.left - r.left).toFixed(1)}px, ${(to.top - r.top).toFixed(1)}px) scale(${(to.height / r.height).toFixed(4)})`;
 }
 
+// The pieces in the header that travel: there, or away while they are up in the page.
+function seen(head: HTMLElement | undefined, on: boolean) {
+  for (const x of head?.querySelectorAll<HTMLElement>("[data-avatar], [data-head-name], [data-head-line]") ?? []) x.style.visibility = on ? "" : "hidden";
+}
+
 // How far through going back the picture and the name are as good as in place.
 const LANDED = 0.8;
+
+// What comes up behind the pieces that travel.
+const REST = (line: boolean) => (line ? "[data-hero-rest]:not([data-hero-line])" : "[data-hero-rest]");
 
 const PANEL = "absolute inset-0 z-[45] flex flex-col overflow-hidden bg-background";
 
@@ -43,31 +51,28 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
   const [present, done] = usePresence();
   const parts = () => {
     const el = root.current;
-    return { el, pic: el?.querySelector<HTMLElement>("[data-info-avatar], [data-hero-photo]") ?? null, name: el?.querySelector<HTMLElement>("[data-hero-name]") ?? null };
+    return { el, pic: el?.querySelector<HTMLElement>("[data-info-avatar], [data-hero-photo]") ?? null, name: el?.querySelector<HTMLElement>("[data-hero-name]") ?? null, line: from.line ? (el?.querySelector<HTMLElement>("[data-hero-line]") ?? null) : null };
   };
   useLayoutEffect(() => {
-    const { el, pic, name } = parts();
+    const { el, pic, name, line } = parts();
     if (!el) return;
     // One picture and one name: while they are up here, the header they left has none.
-    const head = from.head;
-    if (head) head.style.visibility = "hidden";
-    const back = () => {
-      if (head) head.style.visibility = "";
-    };
+    const back = () => seen(from.head, true);
+    seen(from.head, false);
     if (motionReduced()) {
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140 });
       return back;
     }
     el.animate([{ backgroundColor: "transparent" }, { backgroundColor: getComputedStyle(el).backgroundColor }], { duration: 200, easing: "ease-out" });
     // The name goes ahead of the picture, so the two never cross.
-    for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
+    for (const [part, box] of [[pic, from.pic], [name, from.name], [line, from.line ?? null]] as const)
       if (part && box) {
         part.style.transformOrigin = "0 0";
-        const run = part.animate([{ transform: toBox(part, box) }, { transform: "none" }], { duration: GO.duration * (part === name ? 0.7 : 1), easing: GO.easing });
+        const run = part.animate([{ transform: toBox(part, box) }, { transform: "none" }], { duration: GO.duration * (part === pic ? 1 : 0.7), easing: GO.easing });
         run.onfinish = run.oncancel = () => (part.style.transformOrigin = "");
       }
     // Everything else comes up into place just behind them.
-    for (const x of el.querySelectorAll<HTMLElement>("[data-hero-rest]")) x.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+    for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 0, translate: "0 18px" }, { opacity: 1, translate: "0 0" }], { duration: 320, delay: 60, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
     return back;
     // Once, as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -75,7 +80,7 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
   const removed = useEffectEvent(() => done?.());
   useEffect(() => {
     if (present) return;
-    const { el, pic, name } = parts();
+    const { el, pic, name, line } = parts();
     if (!el) return void removed();
     el.style.pointerEvents = "none";
     if (motionReduced()) return void el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" }).finished.then(removed, removed);
@@ -83,16 +88,14 @@ export function HeroMorphPage({ from, label, className, children }: { from: Hero
     const page = el.querySelector<HTMLElement>("[data-scroll-page]");
     const home = (page?.scrollTop ?? 0) < 60;
     // The header takes them over as they land, when the two stand on each other; faded, it is simply there.
-    const shown = window.setTimeout(() => {
-      if (from.head) from.head.style.visibility = "";
-    }, home ? BACK.duration * LANDED : 0);
+    const shown = window.setTimeout(() => seen(from.head, true), home ? BACK.duration * LANDED : 0);
     if (home)
-      for (const [part, box] of [[pic, from.pic], [name, from.name]] as const)
+      for (const [part, box] of [[pic, from.pic], [name, from.name], [line, from.line ?? null]] as const)
         if (part && box) {
           part.style.transformOrigin = "0 0";
           part.animate([{ transform: "none" }, { transform: toBox(part, box) }], { ...BACK, fill: "forwards" });
         }
-    for (const x of el.querySelectorAll<HTMLElement>("[data-hero-rest]")) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
+    for (const x of el.querySelectorAll<HTMLElement>(REST(!!line))) x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards" });
     el.animate([{ backgroundColor: getComputedStyle(el).backgroundColor }, { backgroundColor: "transparent" }], { ...BACK, fill: "forwards" });
     void el.animate(home ? [{ opacity: 1 }, { opacity: 1, offset: LANDED }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: BACK.duration, easing: "linear", fill: "forwards" }).finished.then(removed, removed);
     return () => window.clearTimeout(shown);

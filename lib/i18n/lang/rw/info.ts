@@ -423,9 +423,4 @@ export const rw: Translation<typeof en> = {
   "member.mod": "Mugire umugenzuzi",
   "member.unmod": "Mukure mu bagenzuzi",
   "member.modHint": "Ashobora gusiba no gukuramo",
-  "streak.title": "Uruhererekane",
-  "streak.how": "Iminsi ikurikirana mwembi mwanditse",
-  "streak.frozen": "Ejo hashize mwarasibye. Mwandikirane uyu munsi kugira ngo murugumane.",
-  "streak.garden": "Ubusitani",
-  "streak.gardenHow": "Ikimera gishya gikura buri minsi {days}.",
 };

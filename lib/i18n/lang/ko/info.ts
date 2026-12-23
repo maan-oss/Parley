@@ -423,9 +423,4 @@ export const ko: Translation<typeof en> = {
   "member.mod": "운영자로 지정",
   "member.unmod": "운영자에서 해제",
   "member.modHint": "삭제하고 내보낼 수 있음",
-  "streak.title": "연속 기록",
-  "streak.how": "둘 다 메시지를 쓴 연속 일수",
-  "streak.frozen": "어제를 놓쳤어요. 오늘 서로 메시지를 보내면 이어집니다.",
-  "streak.garden": "정원",
-  "streak.gardenHow": "{days}일마다 새 식물이 자랍니다.",
 };

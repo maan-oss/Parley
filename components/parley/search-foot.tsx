@@ -6,12 +6,8 @@ import { CalendarSearch, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 
-// The bar at the foot of a chat or a channel while it is searched, where the message box was (Telegram's): the days to jump to,
-// which match is showing out of how many, all of them as a list, and the keys to the older one and the newer one. The words
-// looked for are lit where they stand, with nothing drawn again for it (the CSS Custom Highlight API; app/globals.css).
-export function SearchFoot({ query, count, at, onStep, listing, onListing, onDate, root }: { query: string; count: number; at: number; onStep: (by: 1 | -1) => void; listing?: boolean; onListing?: (on: boolean) => void; onDate?: () => void; root: () => HTMLElement | null }) {
-  const { t, format } = useI18n();
-  const words = query.trim().toLowerCase();
+// The words looked for, lit where they stand, while something is searched.
+export function useLitWords(words: string, root: () => HTMLElement | null, listing?: boolean) {
   const light = useEffectEvent(() => {
     const reg = (CSS as unknown as { highlights?: Map<string, unknown> }).highlights;
     const Make = (window as unknown as { Highlight?: new (...r: Range[]) => unknown }).Highlight;
@@ -49,6 +45,15 @@ export function SearchFoot({ query, count, at, onStep, listing, onListing, onDat
       (CSS as unknown as { highlights?: Map<string, unknown> }).highlights?.delete("parley-search");
     };
   }, [words, listing, root]);
+}
+
+// The bar at the foot of a chat or a channel while it is searched, where the message box was (Telegram's): the days to jump to,
+// which match is showing out of how many, all of them as a list, and the keys to the older one and the newer one. The words
+// looked for are lit where they stand, with nothing drawn again for it (the CSS Custom Highlight API; app/globals.css).
+export function SearchFoot({ query, count, at, onStep, listing, onListing, onDate, root }: { query: string; count: number; at: number; onStep: (by: 1 | -1) => void; listing?: boolean; onListing?: (on: boolean) => void; onDate?: () => void; root: () => HTMLElement | null }) {
+  const { t, format } = useI18n();
+  const words = query.trim().toLowerCase();
+  useLitWords(words, root, listing);
   const key = "crisp-face hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-[scale,opacity] duration-150 active:scale-[0.92] disabled:opacity-35";
   return (
     <motion.div

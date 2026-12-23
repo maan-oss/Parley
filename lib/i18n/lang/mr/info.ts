@@ -423,9 +423,4 @@ export const mr: Translation<typeof en> = {
   "member.mod": "मॉडरेटर करा",
   "member.unmod": "मॉडरेटर पदावरून काढा",
   "member.modHint": "हटवू आणि काढू शकतात",
-  "streak.title": "सलग दिवस",
-  "streak.how": "तुम्ही दोघांनी लिहिलेले सलग दिवस",
-  "streak.frozen": "काल चुकला. ते टिकवण्यासाठी आज एकमेकांना लिहा.",
-  "streak.garden": "बाग",
-  "streak.gardenHow": "दर {days} दिवसांनी एक नवीन रोप वाढते.",
 };

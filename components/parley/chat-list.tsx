@@ -1,7 +1,6 @@
 "use client";
 
 import { viewOnceGone } from "@/lib/view-once";
-import { StreakMark } from "./streak";
 import { noteUnreadAtOpen } from "@/lib/unread-at-open";
 import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
@@ -1018,11 +1017,11 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         )}
 
         {/* Archived, Locked chats and Requests as rows over the chats, as WhatsApp's Archived row is: the icon where a picture
-            would be, the name, and how many on the far side. Only under All, and folded away while a search is on. While
-            chats are being chosen they stay where they are, faded and out of reach: folded away, they moved the whole list. */}
+            would be, the name, and how many on the far side. Only under All, and folded away while a search is on and while
+            chats are being chosen: none of them can be chosen. */}
         <div data-search-aside="" data-aside-away={fold.on ? "" : undefined}>
-        <Folding show={view === "chats" && !searching && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
-          <div data-list-rows inert={selecting || undefined} className={cn("-mt-1.5 pb-1 transition-opacity duration-[220ms]", selecting && "opacity-35", headDrop && "list-drop")}>
+        <Folding show={view === "chats" && !searching && !selecting && activeFilter === "all" && shortcuts.length > 0} id="list-rows">
+          <div data-list-rows className={cn("-mt-1.5 pb-1", headDrop && "list-drop")}>
             {shortcuts.map((s) => (
               <button
                 key={s.key}
@@ -1046,7 +1045,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
         {/* The pinned people fold away as a search starts and back as it ends, rather than vanishing. */}
         <div data-search-aside="" data-aside-away={fold.on ? "" : undefined}>
-        <Folding show={shortcutChats.length > 0 && view === "chats" && !searching} id="shortcut-people">
+        <Folding show={shortcutChats.length > 0 && view === "chats" && !searching && !selecting} id="shortcut-people">
           <div ref={shortcutRowRef} className="no-scrollbar edge-fade flex gap-4 overflow-x-auto px-4 pe-8 pt-1 pb-3 md:cursor-grab md:px-6 md:pe-8" aria-label={t("chats.shortcut.list")}>
             {shortcutChats.map((c, i) => (
               <motion.button
@@ -1150,7 +1149,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           </section>
         </Folding>
 
-        {view === "chats" && filter === "all" && state.broadcasts.length > 0 && <BroadcastSection query={shownQuery} selectedId={selectedId} compact={!desktop} />}
+        <Folding show={view === "chats" && filter === "all" && state.broadcasts.length > 0 && !selecting} id="broadcasts">
+          <BroadcastSection query={shownQuery} selectedId={selectedId} compact={!desktop} />
+        </Folding>
 
         {/* Someone new wrote first and there is nothing else yet: their request is right here, not behind the shortcut above
             under "No chats yet" (a first message to a new person used to land on a screen saying there were none). */}
@@ -1950,7 +1951,6 @@ function ChatRowView({
                 </span>
                 {selfChat && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-px text-[10.5px] leading-[16px] font-semibold text-muted-foreground">{t("common.you")}</span>}
                 <LabelDots labels={labels} named={desktop} />
-                <StreakMark chat={chat} />
                 {safety ? <ShieldQuestion size={14} strokeWidth={1.9} aria-label={t("chats.requests.reviewGroup")} className="shrink-0 text-muted-foreground" /> : muted && <MuteMark chat={chat} left={muteLeft} />}
               </span>
               {lastAt > 0 && (

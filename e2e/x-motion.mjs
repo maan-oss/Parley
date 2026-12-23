@@ -1,6 +1,6 @@
 // The pieces that move, watched frame by frame on a phone-sized page: thumbs pressed fast over a slow server that answers unevenly
 // (what shows only ever goes where the finger put it, and one hand is drawn at a time); a channel's page growing out of its name
-// and going back; a poll's bars, a song that plays with its record out, and the streak with its plant and garden.
+// and going back; a poll's bars, and a song that plays with its record out.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -174,6 +174,71 @@ await step("the channel's page grows out of its name, and goes back", async () =
   return `in ${there[0]} to ${there.at(-1)}, out from ${back[0]} to ${back.at(-1)}`;
 });
 
+await step("a follower's channel: its bars, search, list and steps", async () => {
+  const url = A.url();
+  for (const w of ["Lap night: warm up at six.", "New caps are in, say hello at the kiosk.", "Bring fins for lap night on Tuesday.", "The kiosk is closed on Sunday.", "Tide is low at noon, swim early."]) {
+    await A.getByPlaceholder("Write a post").fill(w);
+    await A.getByRole("button", { name: "Post", exact: true }).click();
+    await A.locator("[data-channel-post]").filter({ hasText: w }).first().waitFor({ timeout: T });
+  }
+  await B.goto(url);
+  const main = B.locator("[data-channel-main=follow]");
+  await main.waitFor({ timeout: T });
+  await B.waitForTimeout(700);
+  await B.screenshot({ path: path.join(OUT, "k7-follow.png") });
+  await main.click();
+  await B.locator("[data-channel-main=mute]").waitFor({ timeout: T });
+  await B.waitForTimeout(3200);
+  await B.screenshot({ path: path.join(OUT, "k7-feed.png") });
+  const box = (sel) => B.locator(sel).boundingBox();
+  const back0 = await box("[data-channel-back]");
+  const pill0 = await box("[data-channel-pill]");
+  const f = film(B, "k7-search", 8);
+  await B.locator("[data-channel-search-open]").click();
+  await f;
+  await B.waitForTimeout(500);
+  const back1 = await box("[data-channel-back]");
+  const pill1 = await box("[data-channel-pill]");
+  if (Math.abs(back0.x - back1.x) > 0.5 || Math.abs(back0.y - back1.y) > 0.5) throw new Error("the back key moved");
+  if (Math.abs(pill1.width - pill0.width - 52) > 1.5) throw new Error(`the field is ${pill1.width}, the pill was ${pill0.width}`);
+  await B.getByLabel("Search", { exact: true }).last().fill("kiosk");
+  await B.getByText("1 of 2", { exact: true }).waitFor({ timeout: T });
+  await B.waitForTimeout(700);
+  await B.screenshot({ path: path.join(OUT, "k7-found.png") });
+  await B.locator("[data-channel-steps] button").first().click();
+  await B.getByText("2 of 2", { exact: true }).waitFor({ timeout: T });
+  const g = film(B, "k7-list", 5);
+  await B.locator("[data-search-list]").click();
+  await g;
+  if ((await B.locator("[data-channel-found] li").count()) !== 2) throw new Error("not two in the list");
+  await B.screenshot({ path: path.join(OUT, "k7-list.png") });
+  await B.locator("[data-channel-found] li button").first().click();
+  await B.getByText("1 of 2", { exact: true }).waitFor({ timeout: T });
+  await B.locator("[data-channel-date]").click();
+  await B.waitForTimeout(900);
+  await B.screenshot({ path: path.join(OUT, "k7-date.png") });
+  await B.keyboard.press("Escape");
+  await B.waitForTimeout(600);
+  const h = film(B, "k7-close", 6);
+  await B.locator("[data-channel-back]").click();
+  await h;
+  await B.waitForTimeout(400);
+  await film(B, "k7-info", 1);
+  const i1 = film(B, "k7-info", 8);
+  await B.locator("[data-channel-head]").click();
+  await i1;
+  await B.waitForTimeout(600);
+  await B.screenshot({ path: path.join(OUT, "k7-info.png") });
+  for (let y = 0, n = 0; y <= 130; y += 13, n++) {
+    await B.evaluate((v) => (document.querySelector("[data-channel-page]").scrollTop = v), y);
+    await B.waitForTimeout(60);
+    await B.screenshot({ path: path.join(OUT, `k7-melt-${String(n).padStart(2, "0")}.jpg`), type: "jpeg", quality: 85, clip: { x: 0, y: 0, width: 393, height: 330 } });
+  }
+  const o = film(B, "k7-scrolled-out", 6);
+  await B.locator("[data-channel-page]").getByRole("button", { name: "Back", exact: true }).click();
+  await o;
+});
+
 let chatId = "";
 await step("they open a chat", async () => {
   for (const [p, who] of [[A, BEN], [B, ADA]]) {
@@ -255,38 +320,6 @@ if (fs.existsSync(song))
     await card.getByRole("button", { name: "Pause" }).click();
     return `${Math.round(shut)} to ${Math.round(open)} px`;
   });
-
-await step("the streak: its mark, its plant and its garden", async () => {
-  const days = await A.evaluate((id) => {
-    const today = Math.round(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86_400_000);
-    // The days this browser would have kept from messages of the last weeks.
-    const list = Array.from({ length: 17 }, (_, i) => today - 17 + i).filter((d) => d !== today - 6);
-    for (const k of Object.keys(localStorage)) if (k.startsWith("parley.streak.") && k.endsWith(id)) {
-      localStorage.setItem(k, [...new Set([...list, today])].join(","));
-      return list.length + 1;
-    }
-    return `nothing kept: ${Object.keys(localStorage).filter((k) => k.includes("streak"))}`;
-  }, chatId);
-  if (typeof days !== "number") throw new Error(days);
-  await A.goto(`${BASE}/chats`);
-  const mark = A.locator("[data-streak]").first();
-  await mark.waitFor({ timeout: T });
-  if ((await mark.getAttribute("data-streak")) !== String(days)) throw new Error(`${await mark.getAttribute("data-streak")}, not ${days}`);
-  await A.screenshot({ path: path.join(OUT, "streak-list.png") });
-  await A.goto(`${BASE}/chats/${encodeURIComponent(chatId)}/info`);
-  const row = A.getByText("Streak", { exact: true }).first();
-  await row.scrollIntoViewIfNeeded();
-  await row.click();
-  await A.locator("[data-streak-page]").waitFor({ timeout: T });
-  await film(A, "streak", 9);
-  await A.waitForTimeout(2200);
-  await A.screenshot({ path: path.join(OUT, "streak.png") });
-  await A.getByRole("button", { name: "Garden", exact: true }).click();
-  await A.locator("[data-streak-garden]").waitFor({ timeout: T });
-  await A.waitForTimeout(900);
-  await A.screenshot({ path: path.join(OUT, "garden.png") });
-  return `${days} days`;
-});
 
 log(errors.length === 0, "no errors in the page", errors.slice(0, 3).join(" | "));
 await browser.close();

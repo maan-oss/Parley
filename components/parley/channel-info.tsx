@@ -2,7 +2,7 @@
 
 import { RangeWithPreview } from "./slide-preview";
 import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { Archive, BarChart3, Bell, BellOff, CalendarDays, Check, ChevronDown, CirclePlus, Ellipsis, Eraser, Flag, Globe2, Lock, LogOut, MessageCircle, MessageSquareWarning, Minus, Pencil, PenLine, Plus, QrCode, Search, Share, ShieldCheck, Timer, TimerReset, Trash2, UserMinus, UserPlus, Users, X, type LucideIcon } from "lucide-react";
+import { Archive, BarChart3, Bell, BellOff, CalendarDays, Check, ChevronDown, CirclePlus, Ellipsis, Eraser, Flag, Globe2, Link2, Lock, LogOut, MessageCircle, MessageSquareWarning, Minus, Pencil, PenLine, Plus, QrCode, Search, Share, ShieldCheck, Timer, TimerReset, Trash2, UserMinus, UserPlus, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -13,6 +13,7 @@ import { cn } from "@/lib/cn";
 import { channelAdmins, channelSubscribers, editChannelAction, findChannelFollowers, removeChannelSubscriber, setChannelAdmin, setChannelComments, setChannelKeep, setChannelSlow, setChannelVisibility } from "@/app/channel-actions";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { CHANNEL_ADMINS_MAX, CHANNEL_DESCRIPTION_MAX, CHANNEL_KEEP, CHANNEL_KEEP_MAX_DAYS, CHANNEL_NAME_MAX, CHANNEL_SLOW, CHANNEL_STAFF, canPost, type ChannelStaff, type ChannelInfo, type ChannelPerson, type ChannelPost, type ChannelView } from "@/lib/channel";
+import { copyToClipboard } from "@/lib/clipboard";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, BackChevron, Button, ConfirmSheet, FitText, FloatField, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton, useLayer, type MenuItem } from "./ui";
@@ -171,23 +172,19 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
             </button>
           }
           end={
-            <div className="glass pointer-events-auto relative flex h-11 items-center rounded-full px-0.5">
-              <button type="button" aria-label={t("channels.info.qr")} onClick={() => setSheet("qr")} className="grid size-10 place-items-center rounded-full active:scale-90" data-channel-qr-open>
-                <QrCode size={19} strokeWidth={1.9} />
-              </button>
-              <button
-                type="button"
-                aria-label={t("common.more")}
-                aria-haspopup="menu"
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-                }}
-                className="grid size-10 place-items-center rounded-full active:scale-90"
-              >
-                <Ellipsis size={20} strokeWidth={1.9} />
-              </button>
-            </div>
+            <button
+              type="button"
+              aria-label={t("common.more")}
+              aria-haspopup="menu"
+              data-morph-key
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+              }}
+              className={HERO_KEY}
+            >
+              <Ellipsis size={20} strokeWidth={1.9} />
+            </button>
           }
         />
         <div data-hero-rest className="mx-auto flex w-full max-w-[640px] flex-col gap-5 px-4 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-5">
@@ -200,20 +197,17 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
             ))}
           </div>
 
-          {(channel.description || channel.link) && (
+          {channel.description && (
             <Group className="mb-0">
-              {channel.description && (
-                <p dir="auto" className="px-4 py-3.5 text-[15.5px] leading-relaxed break-words whitespace-pre-wrap">
-                  <LinkedText text={channel.description} />
-                </p>
-              )}
-              {channel.link && (
-                <button type="button" onClick={() => setSheet("qr")} className="block w-full px-4 py-3 text-start" data-channel-address>
-                  <span dir="ltr" className="block truncate text-[15.5px] font-medium">{channelUrl(channel).replace(/^https?:\/\//, "")}</span>
-                </button>
-              )}
+              <p dir="auto" className="px-4 py-3.5 text-[15.5px] leading-relaxed break-words whitespace-pre-wrap">
+                <LinkedText text={channel.description} />
+              </p>
             </Group>
           )}
+          <Group className="mb-0">
+            <Row icon={Link2} title={<span dir="ltr">{channelUrl(channel).replace(/^https?:\/\//, "")}</span>} chevron={false} onClick={() => void copyToClipboard(channelUrl(channel)).then((ok) => toast(ok ? t("channels.feed.linkCopied") : t("channels.feed.linkFailed")))} />
+            <Row icon={QrCode} title={t("channels.info.qr")} onClick={() => setSheet("qr")} />
+          </Group>
 
           {runs && (
             <Group className="mb-0">

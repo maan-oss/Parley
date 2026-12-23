@@ -429,9 +429,4 @@ export const ptPT: Translation<typeof en> = {
   "member.mod": "Tornar moderador",
   "member.unmod": "Remover como moderador",
   "member.modHint": "Pode apagar e remover",
-  "streak.title": "Sequência",
-  "streak.how": "Dias seguidos em que ambos escreveram",
-  "streak.frozen": "Ontem falhou. Escrevam um ao outro hoje para a manter.",
-  "streak.garden": "Jardim",
-  "streak.gardenHow": "Cresce uma nova planta a cada {days} dias.",
 };

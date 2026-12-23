@@ -442,9 +442,4 @@ export const hr: Translation<typeof en> = {
   "member.mod": "Postavi za moderatora",
   "member.unmod": "Ukloni kao moderatora",
   "member.modHint": "Može brisati i uklanjati",
-  "streak.title": "Niz",
-  "streak.how": "Dani zaredom kad ste oboje pisali",
-  "streak.frozen": "Jučer ste preskočili. Pišite si danas da ga zadržite.",
-  "streak.garden": "Vrt",
-  "streak.gardenHow": "Nova biljka naraste svakih {days} dana.",
 };

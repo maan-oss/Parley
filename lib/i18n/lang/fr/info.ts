@@ -430,9 +430,4 @@ export const fr: Translation<typeof en> = {
   "member.mod": "Nommer modérateur",
   "member.unmod": "Retirer comme modérateur",
   "member.modHint": "Peut supprimer et exclure",
-  "streak.title": "Série",
-  "streak.how": "Jours d’affilée où vous avez écrit tous les deux",
-  "streak.frozen": "Vous avez manqué hier. Écrivez-vous aujourd’hui pour la garder.",
-  "streak.garden": "Jardin",
-  "streak.gardenHow": "Une nouvelle plante pousse tous les {days} jours.",
 };

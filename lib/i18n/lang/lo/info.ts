@@ -423,9 +423,4 @@ export const lo: Translation<typeof en> = {
   "member.mod": "ຕັ້ງເປັນຜູ້ດູແລ",
   "member.unmod": "ຖອດຈາກຜູ້ດູແລ",
   "member.modHint": "ລຶບ ແລະ ເອົາອອກໄດ້",
-  "streak.title": "ຕໍ່ເນື່ອງ",
-  "streak.how": "ມື້ຕິດຕໍ່ກັນທີ່ທັງສອງຂຽນຫາກັນ",
-  "streak.frozen": "ມື້ວານຂາດໄປ. ຂຽນຫາກັນມື້ນີ້ເພື່ອຮັກສາໄວ້.",
-  "streak.garden": "ສວນ",
-  "streak.gardenHow": "ຕົ້ນໄມ້ໃໝ່ເຕີບໃຫຍ່ທຸກ {days} ມື້.",
 };

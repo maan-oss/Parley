@@ -447,9 +447,4 @@ export const be: Translation<typeof en> = {
   "member.mod": "Зрабіць мадэратарам",
   "member.unmod": "Зняць з мадэратараў",
   "member.modHint": "Можа выдаляць і выключаць",
-  "streak.title": "Серыя",
-  "streak.how": "Дні запар, калі вы абое пісалі",
-  "streak.frozen": "Учора вы прапусцілі. Напішыце адно аднаму сёння, каб захаваць серыю.",
-  "streak.garden": "Сад",
-  "streak.gardenHow": "Новая расліна вырастае кожныя {days} дзён.",
 };

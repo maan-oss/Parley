@@ -464,9 +464,4 @@ export const ar: Translation<typeof en> = {
   "member.mod": "تعيين كمشرف",
   "member.unmod": "إزالة من الإشراف",
   "member.modHint": "يمكنه الحذف والإزالة",
-  "streak.title": "سلسلة الأيام",
-  "streak.how": "أيام متتالية كتبتما فيها معًا",
-  "streak.frozen": "فاتكما يوم أمس. تراسلا اليوم للحفاظ عليها.",
-  "streak.garden": "الحديقة",
-  "streak.gardenHow": "تنمو نبتة جديدة كل {days} يومًا.",
 };

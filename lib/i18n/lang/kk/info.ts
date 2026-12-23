@@ -423,9 +423,4 @@ export const kk: Translation<typeof en> = {
   "member.mod": "Модератор ету",
   "member.unmod": "Модераторлықтан алу",
   "member.modHint": "Өшіре және шығара алады",
-  "streak.title": "Қатар күндер",
-  "streak.how": "Екеуіңіз де жазған қатар күндер",
-  "streak.frozen": "Кеше өткізіп алдыңыздар. Сақтау үшін бүгін бір-біріңізге жазыңыздар.",
-  "streak.garden": "Бақ",
-  "streak.gardenHow": "Әр {days} күн сайын жаңа өсімдік өседі.",
 };
