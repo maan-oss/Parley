@@ -5,7 +5,7 @@ import { Clock3 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { Popover } from "./date-picker";
-import { TimeWheels } from "./schedule";
+import { TimeWheels } from "./time-wheel";
 
 // A time of day, as minutes after midnight, picked on Parley's own wheels (the ones a scheduled message uses) in a small card
 // under the field, on a phone as on a computer: these fields sit inside sheets and rows, where a second sheet would stack.

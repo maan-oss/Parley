@@ -467,12 +467,11 @@ internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Bo
                 give(day, month, year)
             }
             Box(Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(20.dp)).padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-                Box(Modifier.padding(horizontal = 12.dp).fillMaxWidth().height(40.dp).clip(RoundedCornerShape(14.dp)).background(c.foreground.copy(alpha = 0.06f)))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     for (part in order) when (part) {
-                        'd' -> app.parley.android.ui.calls.Wheel(t("calls.schedule.day"), (1..daysIn).toList(), d, { app.parley.android.data.Fmt.number(it) }) { set(it, mo, y) }
-                        'M' -> app.parley.android.ui.calls.Wheel(t("auth.field.birthDate"), (1..12).toList(), mo, { months[it - 1] }, wide = true) { set(d, it, y) }
-                        else -> app.parley.android.ui.calls.Wheel(t("auth.field.birthDate"), (nowYear downTo nowYear - 110).toList(), y, { "$it" }, wide = true) { set(d, mo, it) }
+                        'd' -> app.parley.android.ui.calls.Wheel(t("calls.schedule.day"), (1..daysIn).toList(), d, { app.parley.android.data.Fmt.number(it) }, loop = true, width = 60.dp, figure = 34.dp) { set(it, mo, y) }
+                        'M' -> app.parley.android.ui.calls.Wheel(t("auth.field.birthDate"), (1..12).toList(), mo, { months[it - 1] }, loop = true, width = 86.dp, figure = 34.dp) { set(d, it, y) }
+                        else -> app.parley.android.ui.calls.Wheel(t("auth.field.birthDate"), (nowYear downTo nowYear - 110).toList(), y, { "$it" }, width = 96.dp, figure = 34.dp) { set(d, mo, it) }
                     }
                 }
             }

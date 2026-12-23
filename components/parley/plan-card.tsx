@@ -50,6 +50,7 @@ export function PlanCard({ id, planKey, mine, className, chatId }: { id: string;
         {ready ? (
           // Called off, the cover loses its colour and its name is struck through.
           <PlanCover
+            size="card"
             cover={ready.plan.cover}
             photo={own}
             className="flex h-[156px] w-full flex-col justify-end px-3.5 pb-3 transition-[filter] duration-500"

@@ -116,7 +116,7 @@ internal const val PLAN_GOING_MAX = 100
 private const val PLAN_SPOTS_MAX = PLAN_GOING_MAX
 
 /** The photographs' own deep colours, shown while each is read (scripts/plan-photos.mjs prints them). */
-private val PHOTO_GROUNDS = listOf(0xFF776158, 0xFF1C1A19, 0xFF625A50, 0xFF515B64, 0xFF6B5045, 0xFF1C1328, 0xFF322519, 0xFF0F0D0E, 0xFF4F473E, 0xFF1A1618, 0xFF5E4C3A, 0xFF3A3420, 0xFF2E2C26, 0xFF1E1A16, 0xFF32261E, 0xFF172534, 0xFF32341D, 0xFF383320, 0xFF3A4741, 0xFF2F2115, 0xFF1F142C, 0xFF413831, 0xFF3A352E, 0xFF1D1815, 0xFF1A1716, 0xFF283743, 0xFF46352E, 0xFF141317, 0xFF432657, 0xFF7B2E36, 0xFF183376, 0xFF4C2475, 0xFF58140D, 0xFF104C37, 0xFF2A1F58, 0xFF2F3740)
+private val PHOTO_GROUNDS = listOf(0xFF0A5662, 0xFF47311F, 0xFF52463B, 0xFF656256, 0xFF645965, 0xFF0D051E, 0xFF544538, 0xFF2E2C30, 0xFF553541, 0xFF342418, 0xFF6E5E4E, 0xFF4B5547, 0xFF535754, 0xFF402022, 0xFF3C251A, 0xFF4F505B, 0xFF494332, 0xFF3D342D, 0xFF446C69, 0xFF1B1E1F, 0xFF373450, 0xFF352D28, 0xFF3B3328, 0xFF1C1C1D, 0xFF3D3839, 0xFF5C584F, 0xFF4A313E, 0xFF1D0D05, 0xFF432656, 0xFF7A2D35, 0xFF173274, 0xFF4C2374, 0xFF57140C, 0xFF0F4B35, 0xFF291F58, 0xFF2F3640)
 private fun coverGround(i: Int): Long = PHOTO_GROUNDS.getOrElse(i - 16) { 0xFF2A2A30 }
 
 /** Where the colour backgrounds start. (The numbers before it were drawn scenes, since taken out: see coverShown.) */
@@ -165,7 +165,7 @@ internal fun coverColours(cover: Int): List<Color>? = COVER_COLOURS.getOrNull(co
 internal object PlanCoverArt {
     // A few whole pictures at a time (a photograph is some megabytes once opened); the small copies for the shelves all stay.
     private val kept = object : LinkedHashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>(8, 0.75f, true) {
-        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, androidx.compose.ui.graphics.ImageBitmap?>?) = size > 5
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Int, androidx.compose.ui.graphics.ImageBitmap?>?) = size > 3
     }
     private val small = HashMap<Int, androidx.compose.ui.graphics.ImageBitmap?>()
     private fun open(name: String) = runCatching { app.parley.android.ParleyApp.instance.assets.open("plan-covers/$name.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull()
@@ -625,13 +625,13 @@ internal fun planLinkHost(url: String): String = runCatching { java.net.URI(url)
 internal object PlanPhotos {
     class Pick(val full: ByteArray, val thumb: ByteArray)
 
-    /** The photo and its small copy, as plan-photos.tsx prepare makes them: 2048 across at most, and 360 for the small one. */
+    /** The photo and its small copy, as plan-photos.tsx prepare makes them: 2560 across at most, and 360 for the small one. */
     suspend fun prepare(context: android.content.Context, uri: android.net.Uri): Pick? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
         runCatching {
             val src = android.graphics.ImageDecoder.createSource(context.contentResolver, uri)
             val big = android.graphics.ImageDecoder.decodeBitmap(src) { dec, info, _ ->
                 val side = maxOf(info.size.width, info.size.height)
-                if (side > 2048) { val k = 2048f / side; dec.setTargetSize((info.size.width * k).toInt().coerceAtLeast(1), (info.size.height * k).toInt().coerceAtLeast(1)) }
+                if (side > 2560) { val k = 2560f / side; dec.setTargetSize((info.size.width * k).toInt().coerceAtLeast(1), (info.size.height * k).toInt().coerceAtLeast(1)) }
                 dec.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
             }
             fun jpeg(b: android.graphics.Bitmap, q: Int) = java.io.ByteArrayOutputStream().also { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, q, it) }.toByteArray()
@@ -642,7 +642,7 @@ internal object PlanPhotos {
                 return android.graphics.Bitmap.createScaledBitmap(b, (b.width * k).toInt().coerceAtLeast(1), (b.height * k).toInt().coerceAtLeast(1), true)
             }
             var full = jpeg(big, 86)
-            if (full.size > 4_000_000 - 64) full = jpeg(scaled(big, 1600), 78)
+            if (full.size > 4_000_000 - 64) full = jpeg(scaled(big, 2048), 80)
             var thumb = jpeg(scaled(big, 360), 72)
             if (thumb.size > 200_000 - 64) thumb = jpeg(scaled(big, 240), 60)
             Pick(full, thumb)
@@ -856,7 +856,6 @@ object PlanComposer {
         d.chosen = true
         d.party = plan.optBoolean("party")
         d.approve = plan.optBoolean("approve")
-        d.preview = plan.optBoolean("preview")
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
@@ -1102,8 +1101,8 @@ object PlanComposer {
     }
 
     /** Date and Time: the time, or a few for people to choose between. Any change counts as its time being set, and so does Done. */
-    private fun pickTime(d: PlanDraft) {
-        InviteSheets.show(t("chats.plan.dateTime"), done = t("common.done"), onDone = { d.timeSet = true }) { _ ->
+    private fun pickTime(d: PlanDraft, then: () -> Unit = {}) {
+        InviteSheets.show(t("chats.plan.dateTime"), done = t("common.done"), onDone = { d.timeSet = true; then() }) { _ ->
             val c = P.colors
             val opened = d.opened
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -1199,11 +1198,6 @@ object PlanComposer {
                         Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End) { Stepper(d.spots ?: 10, 2, PLAN_SPOTS_MAX) { d.spots = it } }
                     }
                 }
-                // Its name and time on its link's card in other apps: off unless its maker says so, and says what it lets out.
-                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
-                    SwitchLine(Lucide.share2, t("chats.plan.previewName"), d.preview) { d.preview = it }
-                    Txt(t("chats.plan.previewNameHint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), modifier = Modifier.padding(start = 29.dp, bottom = 12.dp))
-                }
             }
         }
     }
@@ -1248,7 +1242,7 @@ object PlanComposer {
     @Composable
     private fun PillOnCover(label: String, enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
         Box(
-            Modifier.height(40.dp).clip(CircleShape).background(if (enabled) Color.White else Color.White.copy(alpha = 0.3f)).press(scaleTo = 0.95f, onClick = onClick).padding(horizontal = 18.dp),
+            Modifier.height(40.dp).clip(CircleShape).background(if (enabled) Color.White else Color.White.copy(alpha = 0.3f)).press(scaleTo = 0.95f, enabled = enabled, onClick = onClick).padding(horizontal = 18.dp),
             contentAlignment = Alignment.Center,
         ) {
             if (busy) Spinner(Color(0xFF111111), 16.dp)
@@ -1392,8 +1386,6 @@ object PlanComposer {
                         Txt(t("chats.plan.settings"), P.type.body.copy(fontSize = 16.sp), color = Color.White, modifier = Modifier.weight(1f))
                         Icon(Lucide.chevronRight, Color.White.copy(alpha = 0.5f), size = 17.dp, stroke = 2f)
                     }
-                    // How long it lasts and what it holds, said plainly once.
-                    Txt(t("chats.plan.limits"), P.type.footnote.copy(fontSize = 12.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.6f), align = center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp))
                 }
             }
             // Close, and Preview (a plan being changed: Done), on the picture: always there, never on the keys.
@@ -1401,11 +1393,12 @@ object PlanComposer {
                 RoundOnCover(Lucide.x, t("common.close")) { close() }
                 Spacer(Modifier.weight(1f))
                 if (d.editing) PillOnCover(t("common.done"), d.title.isNotBlank() && !d.busy && !d.readying, d.busy) { if (d.title.isNotBlank() && !d.busy && !d.readying) save(s, scope) }
-                else PillOnCover(t("chats.plan.preview"), d.valid, false) {
-                    // What's still missing is asked for, rather than a button that does nothing.
+                // Off until the plan has a name, as there is nothing to preview before that; with no time yet, it asks for one and
+                // goes on to the preview from there.
+                else PillOnCover(t("chats.plan.preview"), d.title.isNotBlank() && !d.readying, false) {
                     when {
-                        d.title.isBlank() -> Toasts.show(t("chats.plan.name"))
-                        !d.timeSet || d.past -> pickTime(d)
+                        d.title.isBlank() || d.readying -> {}
+                        !d.timeSet || d.past -> pickTime(d) { if (d.valid) d.previewing = true }
                         d.valid -> d.previewing = true
                     }
                 }

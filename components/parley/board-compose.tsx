@@ -312,7 +312,7 @@ export function BoardSettings({ chat, onClose }: { chat: Chat; onClose: () => vo
         <div className="flex flex-col gap-4 px-4 pt-1 pb-[calc(env(safe-area-inset-bottom)+16px)]" data-board-settings-sheet>
           {mayDress && (
             <section className="flex flex-col gap-3">
-              <PlanCover cover={cover} className="flex h-[112px] items-end gap-3 rounded-[22px] p-3.5 transition-[background] duration-500">
+              <PlanCover size="card" cover={cover} className="flex h-[112px] items-end gap-3 rounded-[22px] p-3.5 transition-[background] duration-500">
                 <span className="line-clamp-2 text-[21px] leading-[1.1] font-bold tracking-[-0.02em] break-words" dir="auto">{chat.name}</span>
               </PlanCover>
               <div role="radiogroup" aria-label={t("groups.board.cover")} className="flex justify-center gap-2.5">

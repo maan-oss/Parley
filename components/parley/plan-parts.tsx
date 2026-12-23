@@ -26,33 +26,37 @@ export const COVER_COLOURS = PLAN_COVER_COLOURS;
 
 // The colour a plan's page takes from each cover, as Apple Invites tints an invitation from its picture: the lower part of
 // the picture averaged, a little richer, and dark enough for white words (the same sum the app does: PlanTint in Plans.kt).
-const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#80594d", "#4d3420", "#807e77", "#4b6880", "#80533e", "#2b134d", "#533921", "#4d2b13", "#735f49", "#4d3749", "#805a38", "#4d4b12", "#4d4322", "#4d3a2a", "#4d2b1d", "#163457", "#50551d", "#53471c", "#336661", "#5e3918", "#35194d", "#4d3f34", "#5b4935", "#4d2e25", "#4d301a", "#1e4156", "#4d3628", "#4d3644", "#571676", "#801730", "#172680", "#471780", "#701e14", "#115f49", "#181367", "#27364d"];
+const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#177380", "#80461b", "#806241", "#806f3e", "#6a5a80", "#170e4d", "#805e41", "#543939", "#80334b", "#4d2913", "#80634d", "#3e5e33", "#788067", "#53151d", "#71331a", "#5f6180", "#806640", "#614737", "#518076", "#394d4c", "#463f79", "#464d3a", "#4d4323", "#4d403c", "#523d42", "#746345", "#803433", "#4d240e", "#561575", "#801731", "#172680", "#471780", "#6f1e14", "#115f49", "#171367", "#26364d"];
 export const coverTint = (cover: number): string => COVER_TINTS[coverShown(cover) - PLAN_ART];
 // Whether a cover is a picture kept with the site (an illustration or a photograph), not a colour.
 export const coverIsPicture = (cover: number): boolean => coverShown(cover) >= PLAN_PHOTO_FIRST;
 // The photographs' own deep colours, shown while each loads (scripts/plan-photos.mjs prints them).
-const PHOTO_GROUNDS: readonly string[] = ["#776158", "#1c1a19", "#625a50", "#515b64", "#6b5045", "#1c1328", "#322519", "#0f0d0e", "#4f473e", "#1a1618", "#5e4c3a", "#3a3420", "#2e2c26", "#1e1a16", "#32261e", "#172534", "#32341d", "#383320", "#3a4741", "#2f2115", "#1f142c", "#413831", "#3a352e", "#1d1815", "#1a1716", "#283743", "#46352e", "#141317", "#432657", "#7b2e36", "#183376", "#4c2475", "#58140d", "#104c37", "#2a1f58", "#2f3740"];
+const PHOTO_GROUNDS: readonly string[] = ["#0a5662", "#47311f", "#52463b", "#656256", "#645965", "#0d051e", "#544538", "#2e2c30", "#553541", "#342418", "#6e5e4e", "#4b5547", "#535754", "#402022", "#3c251a", "#4f505b", "#494332", "#3d342d", "#446c69", "#1b1e1f", "#373450", "#352d28", "#3b3328", "#1c1c1d", "#3d3839", "#5c584f", "#4a313e", "#1d0d05", "#432656", "#7a2d35", "#173274", "#4c2374", "#57140c", "#0f4b35", "#291f58", "#2f3640"];
 const coverGround = (i: number): string => PHOTO_GROUNDS[i - PLAN_PHOTO_FIRST] ?? "#2a2a30";
 
 // `photo`: the address of the plan's own photo, opened in this page (a blob: address), worn in place of the cover's picture.
-export function coverStyle(cover: number, photo?: string | null, small = false): CSSProperties {
+// `size`: a whole page or a wide head wears the largest copy, a card in a chat the middle one, a shelf's tile the small one
+// (scripts/plan-photos.mjs), so a picture is never drawn larger than it is, nor a big one fetched for a small place.
+// The v is raised when the pictures themselves change: their addresses are kept by browsers.
+const coverFile = (name: string) => `/plan-covers/${name}.webp?v=2`;
+export function coverStyle(cover: number, photo?: string | null, size: "page" | "card" | "tile" = "page"): CSSProperties {
   const i = coverShown(cover);
   const colours = photo ? undefined : COVER_COLOURS[i - PLAN_ART];
   if (colours) return { backgroundColor: colours[1], backgroundImage: `linear-gradient(180deg, ${colours[0]}, ${colours[1]} 52%, ${colours[2]})` };
-  // A shelf's small tile wears the small copy and no shade (there are no words on it).
-  if (small) return { backgroundColor: coverGround(i), backgroundImage: `url(/plan-covers/t${i}.webp)`, backgroundSize: "cover", backgroundPosition: "center" };
+  // A shelf's small tile has no shade (there are no words on it).
+  if (size === "tile") return { backgroundColor: coverGround(i), backgroundImage: `url(${coverFile(`t${i}`)})`, backgroundSize: "cover", backgroundPosition: "center" };
   return {
     backgroundColor: coverGround(i),
-    backgroundImage: `linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.3) 100%), url(${photo ?? `/plan-covers/${i}.webp`})`,
+    backgroundImage: `linear-gradient(180deg, transparent 40%, rgb(0 0 0 / 0.3) 100%), url(${photo ?? coverFile(size === "card" ? `m${i}` : `${i}`)})`,
     backgroundSize: "cover",
     backgroundPosition: "center",
   };
 }
 
 // A cover with what goes on it (a title, a line about who made it), the words in white with a soft shade under them.
-export function PlanCover({ cover, photo, className, children, style }: { cover: number; photo?: string | null; className?: string; children?: ReactNode; style?: CSSProperties }) {
+export function PlanCover({ cover, photo, size, className, children, style }: { cover: number; photo?: string | null; size?: "page" | "card"; className?: string; children?: ReactNode; style?: CSSProperties }) {
   return (
-    <div className={cn("relative isolate overflow-hidden text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.28)]", className)} style={{ ...coverStyle(cover, photo), ...style }}>
+    <div className={cn("relative isolate overflow-hidden text-white [text-shadow:0_1px_12px_rgb(0_0_0/0.28)]", className)} style={{ ...coverStyle(cover, photo, size), ...style }}>
       {children}
     </div>
   );
@@ -71,7 +75,7 @@ export function CoverSwatch({ cover, on, label, onPick }: { cover: number; on: b
         "relative h-[132px] w-[88px] shrink-0 rounded-[14px] transition-[transform,box-shadow] duration-200 active:scale-[0.96]",
         on ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14)] hover:scale-[1.02]",
       )}
-      style={coverStyle(cover, null, true)}
+      style={coverStyle(cover, null, "tile")}
     />
   );
 }

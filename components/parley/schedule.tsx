@@ -19,6 +19,7 @@ import { Popover } from "./date-picker";
 import { ContactSheet, TALL_SHEET } from "./pickers";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
+import { TimeWheels } from "./time-wheel";
 
 const MIN = 60_000;
 const DAY = 86_400_000;
@@ -593,17 +594,6 @@ function firstWeekday(locale: string): number {
   return /^en(-US)?$/i.test(locale) || /-(US|CA|BR|IN|JP)$/i.test(locale) || locale === "pt" ? 7 : 1;
 }
 
-// Whether the locale tells the time on a 12-hour clock, and the words for morning and afternoon on it.
-function clockStyle(locale: string) {
-  const cycle = new Intl.DateTimeFormat(locale, { hour: "numeric" }).resolvedOptions().hourCycle;
-  const h12 = cycle === "h12" || cycle === "h11";
-  const period = (h: number) => {
-    const at = new Date(2024, 0, 1, h);
-    return new Intl.DateTimeFormat(locale, { hour: "numeric", hour12: true }).formatToParts(at).find((p) => p.type === "dayPeriod")?.value ?? (h < 12 ? "AM" : "PM");
-  };
-  return { h12, am: period(9), pm: period(21) };
-}
-
 /** Books the composer's words to go later. Quick picks first, then the date and the time, each in a picker of the
  *  app's own: a month calendar, and wheels for the hour and minute. The words show at the top, as they will go. */
 // `chat`: the chat it goes to, so the words show in its own bubbles, as they will be sent.
@@ -978,172 +968,6 @@ function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { va
           );
         })}
       </div>
-    </div>
-  );
-}
-
-const WHEEL_ROW = 46;
-const WHEEL_SHOWN = 5;
-
-// The hour and minute (and morning or afternoon, on a 12-hour clock) as wheels that scroll and settle on a value, with
-// the chosen one in heavy figures and the ones above and below it shrinking and fading away from it. Arrow keys step each wheel.
-export function TimeWheels({ value, onChange }: { value: number; onChange: (at: number) => void }) {
-  const { t, locale } = useI18n();
-  const style = clockStyle(locale);
-  const digits = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2, useGrouping: false });
-  const plain = new Intl.NumberFormat(locale, { useGrouping: false });
-  const d = new Date(value);
-  const hours = d.getHours();
-  const minutes = d.getMinutes();
-  const set = (h: number, m: number) => {
-    const next = new Date(value);
-    next.setHours(h, m, 0, 0);
-    onChange(next.getTime());
-  };
-  const pm = hours >= 12;
-  return (
-    <div className="relative mx-4 mb-4 flex justify-center gap-1" dir="ltr">
-      {style.h12 ? (
-        <Wheel
-          label={t("thread.schedule.hour")}
-          values={[12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-          value={hours % 12 === 0 ? 12 : hours % 12}
-          show={(h) => plain.format(h)}
-          onChange={(h) => set((h % 12) + (pm ? 12 : 0), minutes)}
-        />
-      ) : (
-        <Wheel label={t("thread.schedule.hour")} values={Array.from({ length: 24 }, (_, i) => i)} value={hours} show={(h) => digits.format(h)} onChange={(h) => set(h, minutes)} />
-      )}
-      <span aria-hidden className="grid w-3 place-items-center pb-1 text-[32px] font-extrabold">:</span>
-      <Wheel label={t("thread.schedule.minute")} values={Array.from({ length: 60 }, (_, i) => i)} value={minutes} show={(m) => digits.format(m)} onChange={(m) => set(hours, m)} />
-      {style.h12 && (
-        <Wheel label={t("thread.schedule.period")} values={[0, 1]} value={pm ? 1 : 0} show={(p) => (p ? style.pm : style.am)} onChange={(p) => set((hours % 12) + (p ? 12 : 0), minutes)} wide />
-      )}
-    </div>
-  );
-}
-
-function Wheel({ label, values, value, show, onChange, wide = false }: { label: string; values: number[]; value: number; show: (v: number) => string; onChange: (v: number) => void; wide?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const settle = useRef<number | undefined>(undefined);
-  const index = Math.max(0, values.indexOf(value));
-  const first = useRef(true);
-  // Where the wheel is gliding to after a value was chosen elsewhere (a quick pick, an arrow key). Until it gets there, its
-  // scrolling isn't read as a choice, so a slow glide (a busy phone) can't settle on a row it passes on the way.
-  const gliding = useRef<number | null>(null);
-
-  // The wheel follows a value chosen elsewhere, and starts on its value without moving.
-  useEffect(() => {
-    const el = ref.current;
-    const smooth = !first.current;
-    first.current = false;
-    if (!el || Math.round(el.scrollTop / WHEEL_ROW) === index) return;
-    gliding.current = smooth ? index * WHEEL_ROW : null;
-    el.scrollTo({ top: index * WHEEL_ROW, behavior: smooth ? "smooth" : "auto" });
-  }, [index]);
-  useEffect(() => () => window.clearTimeout(settle.current), []);
-
-  const step = (by: number) => {
-    const next = values[Math.min(values.length - 1, Math.max(0, index + by))];
-    if (next !== undefined && next !== value) onChange(next);
-  };
-
-  // With a mouse the wheel can be dragged as a finger drags it: its snapping waits while it moves, and on letting go it glides
-  // to the nearest row. A press that didn't move is still a tap on that row.
-  const drag = useRef<{ y: number; top: number; moved: boolean; id: number } | null>(null);
-  const swallow = useRef(false);
-  const endDrag = () => {
-    const d = drag.current;
-    drag.current = null;
-    const el = ref.current;
-    if (!d?.moved || !el) return;
-    swallow.current = true;
-    el.style.scrollSnapType = "";
-    el.scrollTo({ top: Math.round(el.scrollTop / WHEEL_ROW) * WHEEL_ROW, behavior: "smooth" });
-  };
-
-  return (
-    <div
-      ref={ref}
-      role="spinbutton"
-      tabIndex={0}
-      aria-label={label}
-      aria-valuenow={value}
-      aria-valuetext={show(value)}
-      aria-valuemin={values[0]}
-      aria-valuemax={values[values.length - 1]}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-          e.preventDefault();
-          step(e.key === "ArrowDown" ? 1 : -1);
-        }
-      }}
-      // A finger, a mouse wheel or a tap on a row takes over from a glide.
-      onPointerDown={(e) => {
-        gliding.current = null;
-        if (e.pointerType !== "mouse" || e.button !== 0 || !ref.current) return;
-        drag.current = { y: e.clientY, top: ref.current.scrollTop, moved: false, id: e.pointerId };
-      }}
-      onPointerMove={(e) => {
-        const d = drag.current;
-        const el = ref.current;
-        if (!d || !el || e.pointerId !== d.id) return;
-        const dy = e.clientY - d.y;
-        if (!d.moved && Math.abs(dy) < 4) return;
-        if (!d.moved) {
-          d.moved = true;
-          el.setPointerCapture(e.pointerId);
-          el.style.scrollSnapType = "none";
-        }
-        el.scrollTop = d.top - dy;
-      }}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onClickCapture={(e) => {
-        if (!swallow.current) return;
-        swallow.current = false;
-        e.preventDefault();
-        e.stopPropagation();
-      }}
-      onWheel={() => (gliding.current = null)}
-      onScroll={(e) => {
-        const el = e.currentTarget;
-        window.clearTimeout(settle.current);
-        if (gliding.current !== null) {
-          if (Math.abs(el.scrollTop - gliding.current) < 2) gliding.current = null;
-          return;
-        }
-        // Once the wheel stops, the row in the middle is the value.
-        settle.current = window.setTimeout(() => {
-          const at = Math.min(values.length - 1, Math.max(0, Math.round(el.scrollTop / WHEEL_ROW)));
-          if (values[at] !== value) onChange(values[at]);
-        }, 90);
-      }}
-      className={cn(
-        "time-wheel no-scrollbar relative cursor-grab snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[14px] outline-none select-none focus-visible:ring-2 focus-visible:ring-foreground/25 active:cursor-grabbing",
-        wide ? "w-[84px]" : "w-[68px]",
-      )}
-      style={{
-        height: WHEEL_ROW * WHEEL_SHOWN,
-        paddingBlock: WHEEL_ROW * Math.floor(WHEEL_SHOWN / 2),
-        maskImage: "linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent)",
-        WebkitMaskImage: "linear-gradient(to bottom, transparent, #000 32%, #000 68%, transparent)",
-      }}
-    >
-      {values.map((v) => (
-        <button
-          key={v}
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={() => ref.current?.scrollTo({ top: values.indexOf(v) * WHEEL_ROW, behavior: "smooth" })}
-          data-on={v === value ? "" : undefined}
-          style={{ height: WHEEL_ROW }}
-          className="grid w-full snap-center place-items-center"
-        >
-          <span className="time-digit tabular-nums">{show(v)}</span>
-        </button>
-      ))}
     </div>
   );
 }

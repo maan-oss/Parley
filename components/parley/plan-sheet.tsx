@@ -128,7 +128,7 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
       {/* As the invitation itself opens: the picture edge to edge, melting into the sheet's own colour (taken from it), and the
           name and time set under it on that colour, not on a dark band laid over the picture. */}
       <div className="-mx-5 flex flex-col items-center md:-mx-6" data-plan-made-cover>
-        <PlanCover cover={plan.cover} photo={own} className="h-[248px] w-full [text-shadow:none] [mask-image:linear-gradient(180deg,transparent,black_16%,black_40%,transparent_96%)]" />
+        <PlanCover size="card" cover={plan.cover} photo={own} className="h-[248px] w-full [text-shadow:none] [mask-image:linear-gradient(180deg,transparent,black_16%,black_40%,transparent_96%)]" />
         <div className="relative -mt-[62px] flex max-w-full flex-col items-center gap-1.5 px-6 text-center">
           <span className={cn("line-clamp-2 text-[30px] leading-[1.08] break-words text-white", planFontClass(plan.font))} dir="auto">{plan.title}</span>
           <span className="text-[15px] font-medium text-white/75" suppressHydrationWarning>

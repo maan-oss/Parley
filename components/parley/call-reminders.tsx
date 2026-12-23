@@ -12,7 +12,7 @@ import { PickerSheet } from "./pickers";
 import { uid, useApp } from "./provider";
 import { Unfold, Button, useNow } from "./ui";
 import { Calendar } from "./date-picker";
-import { TimeWheels } from "./schedule";
+import { TimeWheels } from "./time-wheel";
 import { cn } from "@/lib/cn";
 
 // Reminders to call back, for a call this person missed: "Remind me" on the call (its bubble in the chat, or its menu in

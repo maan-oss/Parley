@@ -1,0 +1,31 @@
+The photographs a plan can wear (public/plan-covers, numbered as lib/plan-rules.ts counts them). All from Unsplash under the
+Unsplash licence (free to use in an app, no credit needed); none from Unsplash+. Checked 23 Dec 2026: no recognisable faces,
+no brands. Each was fetched at 1800 by 2400 from the picture named beside its page. 44 to 51 are Parley's own, drawn by code.
+16  https://unsplash.com/photos/selective-focus-photography-of-multicolored-confetti-lot-Xaanw0s0pMk  photo-1513151233558-d860c5398176
+17  https://unsplash.com/photos/a-long-table-with-plates-and-candles-on-it-PyL-lApI1F8  photo-1731481382640-4859340396a7
+18  https://unsplash.com/photos/birthday-cake-with-lit-candles-d8s13D29QiE  photo-1545696563-af8f6ec2295a
+19  https://unsplash.com/photos/a-cluster-of-colorful-balloons-against-a-blue-sky-FsDjlsr5V2U  photo-1777120032206-7094d3ef151f
+20  https://unsplash.com/photos/gentle-ocean-waves-under-a-soft-pink-sky-7YR1itRXH-E  photo-1757665727455-139990a1a7c6
+21  https://unsplash.com/photos/purple-and-blue-ball-with-light-x5ni_iWECWs  photo-1614703556146-b426ea85a33d
+22  https://unsplash.com/photos/champagne-pouring-into-celebration-flutes-xzKtOI1Cnxo  photo-1580657274234-7339717f4541
+23  https://unsplash.com/photos/bonfire-on-forest-xqV9QdGOSas  photo-1486915309851-b0cc1f8a0084
+24  https://unsplash.com/photos/a-beautiful-bouquet-of-pink-peonies-with-green-leaves-i2WvDMRhFD8  photo-1781459915600-30847613eea0
+25  https://unsplash.com/photos/fireworks-light-up-the-night-sky-over-the-water-BfjiFxfollE  photo-1753581222172-9479df352d48
+26  https://unsplash.com/photos/breakfast-spread-with-waffles-eggs-and-juice-hrlvr2ZlUNk  photo-1504754524776-8f4f37790ca0
+27  https://unsplash.com/photos/white-and-black-soccer-ball-KWQ2kQtxiKE  photo-1543351611-58f69d7c1781
+28  https://unsplash.com/photos/person-hiking-above-mountain-overlooking-river-znoL1m6MD_k  photo-1533240332313-0db49b459ad6
+29  https://unsplash.com/photos/turned-on-led-projector-on-table-MAYsdoYpGuk  photo-1535016120720-40c646be5580
+30  https://unsplash.com/photos/Ds5-yNVD9dE  photo-1766864498780-5281de81e2c5
+31  https://unsplash.com/photos/HQ6d_0748xU  photo-1768100290420-a8ba79e25fd3
+32  https://unsplash.com/photos/23AaleTpDz0  photo-1586802005224-03286636cbca
+33  https://unsplash.com/photos/hheyAWLGj18  photo-1781004889918-3d98c02f42ec
+34  https://unsplash.com/photos/3jS4ikqbe1o  photo-1795817142129-a4c1085d5b3a
+35  https://unsplash.com/photos/5m-UdNC6YC4  photo-1587840856843-02422d531bab
+36  https://unsplash.com/photos/3BcNKoySAq0  photo-1603910234616-3b5f4a6be2b4
+37  https://unsplash.com/photos/_B0efO8WXXI  photo-1559627712-fa1c99c217a8
+38  https://unsplash.com/photos/1_xwVP_vsGY  photo-1780312239639-738b1da1dfa2
+39  https://unsplash.com/photos/Ye79mjjcllI  photo-1788843304208-e162c3f039d0
+40  https://unsplash.com/photos/wTgPXMAWAm4  photo-1630840274967-ece6eaa61dfc
+41  https://unsplash.com/photos/people-throwing-hats-on-air-_kd5cxwZOK4  photo-1541339907198-e08756dedf3f
+42  https://unsplash.com/photos/Dw0J5Aec2qE  photo-1574381541017-a0a12ae998a9
+43  https://unsplash.com/photos/wwYvNI94mac  photo-1544070643-24128d1f6033

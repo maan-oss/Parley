@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, Share2, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
+import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
@@ -220,7 +220,6 @@ export function PlanForm({
   const [party, setParty] = useState(from ? !!from.party : true);
   const [approve, setApprove] = useState(!!from?.approve);
   // Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook): off unless its maker says so.
-  const [preview, setPreview] = useState(!!from?.preview);
   const [spots, setSpots] = useState<number | null>(from?.spots ?? null);
   const [asks, setAsks] = useState<string[]>(from?.asks ?? []);
   const [ask, setAsk] = useState("");
@@ -286,7 +285,8 @@ export function PlanForm({
       ...(keepPhoto && !picked && initial?.photo ? { photo: initial.photo } : {}),
       // Its own photo's colour, for its link's card (the photo itself never goes there).
       ...(photoUrl && colourHex(photoTint) ? { tint: colourHex(photoTint) } : keepPhoto && !picked && initial?.tint ? { tint: initial.tint } : {}),
-      ...(preview ? { preview: true } : {}),
+      // Its link's card says nothing of the plan (lib/plans.ts PlanLook), unless its maker had it say so before.
+      ...(initial?.preview ? { preview: true } : {}),
     };
     // The pictures that go up with it: its background, its links' cards, and its host's face (once: a plan that has one keeps it).
     const shots: PlanShots = {};
@@ -629,15 +629,6 @@ export function PlanForm({
               </Unfold>
             )}
           </AnimatePresence>
-          <div className="h-px bg-foreground/[0.07]" />
-          <div className="flex items-center gap-3 py-3">
-            <Share2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 self-start mt-0.5 text-muted-foreground" />
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15px]">{t("chats.plan.previewName")}</span>
-              <span className="block text-[12.5px] leading-snug text-muted-foreground">{t("chats.plan.previewNameHint")}</span>
-            </span>
-            <Switch checked={preview} onChange={setPreview} label={t("chats.plan.previewName")} />
-          </div>
         </div>
 
         <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">

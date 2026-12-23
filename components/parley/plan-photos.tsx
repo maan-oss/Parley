@@ -72,14 +72,14 @@ async function jpegOf(canvas: HTMLCanvasElement, quality: number): Promise<Uint8
   return new Uint8Array(await blob.arrayBuffer());
 }
 
-// The photo and its small copy, as small as they need to be to go: opened once, the photo drawn at 2048 and the small copy
+// The photo and its small copy, as small as they need to be to go: opened once, the photo drawn at 2560 (a whole phone screen tall, and more) and the small copy
 // from that (a 12 or 50 megapixel camera photo was opened at full size four times over before, two at a time).
 export async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> }> {
   const bitmap = await openPicture(file);
   try {
-    const big = drawn(bitmap, 2048);
+    const big = drawn(bitmap, 2560);
     let full = await jpegOf(big, 0.86);
-    if (full.byteLength > PLAN_PHOTO_BYTES - 64) full = await jpegOf(drawn(big, 1600), 0.78);
+    if (full.byteLength > PLAN_PHOTO_BYTES - 64) full = await jpegOf(drawn(big, 2048), 0.8);
     const small = drawn(big, 360);
     let thumb = await jpegOf(small, 0.72);
     if (thumb.byteLength > PLAN_THUMB_BYTES - 64) thumb = await jpegOf(drawn(small, 240), 0.6);
