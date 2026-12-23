@@ -49,7 +49,7 @@ export function NewChatScreen({ mode }: { mode: "chat" | "group" | "contact" | "
 
 // Rows edge to edge on Chats' own margins: a picture (or a symbol standing where one would) on the 16 column, the name, a line under
 // it. No cards: the page reads as one list of people with three ways to start something over it.
-const LIST = "inset-rows relative [&>*+*]:before:end-4";
+const LIST = "inset-rows relative [&>*+*]:before:end-4!";
 const ROW = "group flex min-h-14 w-full items-center gap-3.5 px-4 py-1.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.05] hover:duration-100 active:bg-foreground/[0.08] active:duration-0 md:px-6";
 const HEADING = "search-tight px-4 pt-6 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-6";
 function Action({ icon: Icon, title, href, onClick }: { icon: LucideIcon; title: string; href?: string; onClick?: () => void }) {

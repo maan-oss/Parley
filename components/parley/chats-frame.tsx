@@ -174,8 +174,9 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     };
   }, [onNew, closeNew]);
   // The phone's back on a page opened inside the sheet (New contact over New chat) goes to the page before it, as the page's own
-  // arrow does. The sheet took it as its own and closed whole, back to the chats.
-  useLayer(newSheet && SHEET_DEPTH(pathname) > 0, () => goBack(chatsRouter, "/chats"));
+  // arrow does. The sheet took it as its own and closed whole, back to the chats. (A moment later: the browser still counts the
+  // back it was just refused, and one asked for at once went two steps.)
+  useLayer(newSheet && SHEET_DEPTH(pathname) > 0, () => void window.setTimeout(() => goBack(chatsRouter, "/chats"), 60));
   const [sheetPage, setSheetPage] = useState<{ path: string; page: ReactNode } | null>(null);
   if (onNew && !leavingNew && (sheetPage?.path !== pathname || sheetPage.page !== page)) setSheetPage({ path: pathname, page });
   // Beside a side panel the chat that was open stays open, while it is still there.
@@ -429,7 +430,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           onClose={closeNew}
           title={t("chats.newChat")}
           bare
-          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] max-h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] [--sheet-top:calc(max(10px,env(safe-area-inset-top))+8px)] !bg-background bg-none!"
+          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] max-h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] [--sheet-top:calc(max(10px,env(safe-area-inset-top))+8px)] !bg-background bg-none! before:hidden!"
           bodyClassName="relative flex flex-col overflow-hidden"
         >
           {sheetPage && <SheetPages path={sheetPage.path}>{sheetPage.page}</SheetPages>}

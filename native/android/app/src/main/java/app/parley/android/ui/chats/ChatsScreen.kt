@@ -114,6 +114,7 @@ import app.parley.android.ui.components.Menus
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.TitledList
 import app.parley.android.ui.components.Toasts
+import app.parley.android.ui.components.stepsAside
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.glassSource
@@ -212,6 +213,9 @@ fun ChatsScreen(nav: Navigator) {
     val searching = query.trim().isNotEmpty()
     // search-fold.tsx: the search lifted to the top (focused, or with words in it), the title folded away above it.
     var lifted by remember { mutableStateOf(false) }
+    val fold = app.parley.android.ui.components.rememberFold(lifted || searching)
+    // While it moves, the rows ride on what folds above them; their own spring on top of that would trail behind.
+    val folding by remember(fold) { androidx.compose.runtime.derivedStateOf { fold.value > 0f && fold.value < 1f } }
     val q = query.trim().lowercase()
     BackHandler(view != "chats") { ChatsView.view = "chats" }
     BackHandler(searching || lifted) { query = ""; lifted = false }
@@ -243,6 +247,10 @@ fun ChatsScreen(nav: Navigator) {
     // read it, in and out, so nothing arrives after the rest or lands twice.
     val pick = animateFloatAsState(if (selecting) 1f else 0f, Motion.springOf(0.32f), label = "pick")
     val pickK = remember(pick) { { pick.value.coerceIn(0f, 1f) } }
+    // The rows that can't be chosen (Archived, Locked chats, Requests, Communities, the shortcuts) go for a search and for a choosing
+    // alike, each on the clock of what sends them away.
+    val aside = remember(fold, pick) { { maxOf(fold.value, pickK()) } }
+    val pickMoves by remember(pick) { androidx.compose.runtime.derivedStateOf { pick.value > 0f && pick.value < 1f } }
     val pickShown by remember(pick) { androidx.compose.runtime.derivedStateOf { pick.value > 0.002f } }
     val feel = LocalHapticFeedback.current
     fun choose(chat: ChatRow) {
@@ -272,7 +280,7 @@ fun ChatsScreen(nav: Navigator) {
         .filter { chat -> !searching || chat.name.lowercase().contains(q) || (chat.otherId?.let { repo.person(it) }?.handle?.lowercase()?.contains(q) == true) }
         .let { list -> if (activeFilter == "favorites" && !searching) list else list.sortedWith(compareByDescending<ChatRow> { it.pinned }.thenByDescending { lastAtOf(it) }) }
     val hasChats = all.any { !it.locked && it.screen != "request" }
-    val shelfOpen = view == "chats" && !searching
+    val shelfHere = view == "chats"
     var found by remember { mutableStateOf(emptyList<uniffi.parley_core.MessageRow>()) }
     LaunchedEffect(q) {
         if (q.isEmpty()) { found = emptyList(); return@LaunchedEffect }
@@ -412,32 +420,30 @@ fun ChatsScreen(nav: Navigator) {
         val body: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
             // Searching is for finding: the filters, the shelf and the shortcuts fold away with the title, and come back with it on
             // the same curve, so nothing jumps into place after the title has landed.
-            if (view == "chats" && !lifted && !searching) item(key = "filters", contentType = "filters") {
-                Box(Modifier.animateItem(fadeInSpec = tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = tween(200, easing = app.parley.android.ui.components.LiftCurve))) {
+            if (view == "chats") item(key = "filters", contentType = "filters") {
+                Box(Modifier.stepsAside(fold)) {
                 FilterRow(tabs, liveFilter, colors = tabColors, onPick = { value ->
                     val own = if (value == liveFilter) folders.firstOrNull { "folder:${it.id}" == value } else null
                     if (own != null) editFolder(own, folders, scope) else { filter = value; swiped = null }
                 }, onNewFolder = { editFolder(null, folders, scope) })
                 }
-            } else if (view != "chats") item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
+            } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
             // A device that signed in to this account after this phone did: said once, at the top, until it's looked at or closed.
             if (view == "chats" && !searching) signIns.firstOrNull()?.let { s ->
                 item(key = "signin:" + s.optString("id"), contentType = "signin") {
                     NewSignInCard(s, Modifier.animateItem(), onReview = { SignInNotices.seen(s.optString("id")); nav.push(Route.Devices) }) { SignInNotices.seen(s.optString("id")) }
                 }
             }
-            // Choosing chats, the rows above them (Archived, Requests, Communities…) stay where they are, faded and out of reach: they
-            // can't be chosen. (Taking them out moved the list, and the title with it: leaving the choosing, "Chats" came back
-            // down from its small pill and slid across to its place.)
-            if (shelfOpen && !lifted && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
-                val dim by androidx.compose.animation.core.animateFloatAsState(if (selecting) 0.35f else 1f, tween(220), label = "rowsDim")
-                Box(Modifier.animateItem(fadeInSpec = tween(300, easing = app.parley.android.ui.components.LiftCurve), placementSpec = null, fadeOutSpec = tween(260, easing = app.parley.android.ui.components.LiftCurve)).graphicsLayer { alpha = dim }) {
+            // Choosing chats, the rows above them (Archived, Requests, Communities…) close up and go, the chats rising with them on the
+            // circles' own clock, and open again as it ends: none of them can be chosen.
+            if (shelfHere && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
+                Box(Modifier.stepsAside(aside)) {
                     ListRows(tiles)
                     if (selecting) Box(Modifier.matchParentSize().pointerInput(Unit) { detectTapGestures { } })
                 }
             }
-            if (shortcutChats.isNotEmpty() && view == "chats" && !searching && !lifted) item(key = "people", contentType = "people") {
-                LazyRow(Modifier.animateItem(fadeInSpec = tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = tween(200, easing = app.parley.android.ui.components.LiftCurve)), contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (shortcutChats.isNotEmpty() && view == "chats") item(key = "people", contentType = "people") {
+                LazyRow(Modifier.stepsAside(aside), contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(shortcutChats, key = { it.id }) { chat ->
                         Column(
                             Modifier.width(64.dp).semantics { contentDescription = t("chats.shortcut.open", "name" to chat.name) }
@@ -491,12 +497,12 @@ fun ChatsScreen(nav: Navigator) {
                     onOpen = { if (selection != null) choose(chat) else { repo.read(chat.id); nav.push(Route.Thread(chat.id)) } },
                     labels = labelsOf(chat.id),
                     modifier = Modifier
-                        .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = if (swapping) null else Motion.springOf(0.28f))
+                        .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = if (swapping || folding || pickMoves) null else Motion.springOf(0.28f))
                         .then(if (drop != null) Modifier.graphicsLayer { val k = drop.value; alpha = k; translationY = (1f - k) * -14.dp.toPx() } else Modifier),
                 )
             }
             if (view == "chats" && activeFilter == "all" && broadcastLists.isNotEmpty()) item(key = "broadcasts", contentType = "broadcasts") {
-                BroadcastSection(broadcastLists, if (searching) query else "", nav)
+                Box(Modifier.stepsAside(pickK)) { BroadcastSection(broadcastLists, if (searching) query else "", nav) }
             }
             if (view == "chats" && activeFilter == "favorites" && !searching && chats.isNotEmpty()) item(key = "fav-edit", contentType = "button") {
                 Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp), contentAlignment = Alignment.Center) {
@@ -568,6 +574,7 @@ fun ChatsScreen(nav: Navigator) {
                 },
                 under = header,
                 folded = lifted || searching,
+                clock = fold,
                 over = if (selecting || pickShown) selectHead else null,
                 overK = pickK,
                 content = body,
@@ -951,7 +958,6 @@ private fun ChatRowView(
                         if (labels.isNotEmpty()) Row(Modifier.semantics { contentDescription = t("chats.labels.on", "names" to labels.joinToString(", ") { it.optString("name") }) }, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                             labels.take(4).forEach { l -> Box(Modifier.size(11.dp).clip(CircleShape).background(c.background).padding(1.5.dp).clip(CircleShape).background(app.parley.android.ui.settings.labelColor(l.optInt("color")))) }
                         }
-                        if (chat.kind == "direct" && !selfChat) StreakMark(chat.id, chat.lastAt)
                         if (safety) Icon(Lucide.shieldQuestion, c.mutedForeground, size = 14.dp, stroke = 1.9f)
                         else if (isMuted) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                             Icon(Lucide.bellOff, c.mutedForeground, size = 13.dp, stroke = 2f)

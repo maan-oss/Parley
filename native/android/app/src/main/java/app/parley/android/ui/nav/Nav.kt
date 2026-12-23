@@ -154,6 +154,14 @@ class Navigator(private val scope: CoroutineScope) {
     /** A page open inside the top screen (a channel's own page over its posts): a pull from the edge closes that first. */
     var layer: (() -> Unit)? = null
 
+    /**
+     * The page that has finished leaving. Its place in the stack and [shown] can't change in the same drawn frame: the numbers are
+     * read as a frame is drawn, the stack when the screen is next composed, so for one frame the page that had just slid off stood
+     * back in its place, whole. While this names the page still composed on top, it counts as off ([shownFor]).
+     */
+    private var left by mutableStateOf<String?>(null)
+    fun shownFor(top: Route): Float = if (left == top.key) 0f else shown.value
+
     /** The screen the running move takes off the stack when it ends (the one going back, or the one a swap covers). */
     private var gone: String? = null
 
@@ -184,6 +192,7 @@ class Navigator(private val scope: CoroutineScope) {
     fun push(route: Route) {
         if (pulling || stack.lastOrNull()?.key == route.key) return
         settle()
+        left = null
         stack.add(route)
         play(Move.In) {
             shown.snapTo(0f)
@@ -202,6 +211,7 @@ class Navigator(private val scope: CoroutineScope) {
         play(Move.Out) {
             val from = shown.value
             shown.animateTo(0f, tween((Motion.PopMs * max(0.4f, from)).toInt(), easing = Motion.Push))
+            left = gone
             drop()
             shown.snapTo(1f)
         }
@@ -213,6 +223,7 @@ class Navigator(private val scope: CoroutineScope) {
         settle()
         // The screen it slides over leaves the stack once it's covered, unseen: back goes to the one before.
         gone = stack.last().key
+        left = null
         stack.add(route)
         play(Move.Swap) {
             shown.snapTo(0f)
@@ -242,6 +253,7 @@ class Navigator(private val scope: CoroutineScope) {
         play(if (go) Move.Out else Move.In) {
             shown.animateTo(if (go) 0f else 1f, tween(ms, easing = easing))
             if (go) {
+                left = gone
                 drop()
                 shown.snapTo(1f)
             }
@@ -277,6 +289,7 @@ class Navigator(private val scope: CoroutineScope) {
         job = null
         move = null
         gone = null
+        left = null
         pulling = false
         stack.clear()
         stack.add(route)
@@ -419,7 +432,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         .drawWithContent {
                             drawContent()
                             // The dim under the drawer: full while a drawer is up, following the drawer as it rises or falls.
-                            val k = if (rising) nav.shown.value else 1f
+                            val k = if (rising) nav.shownFor(top) else 1f
                             // Under a small drawer that took the page drawer's place, that drawer's own shade is the dim.
                             if (!covered) drawRect(Color.Black.copy(alpha = (if (c.dark) 0.55f else 0.35f) * k))
                         }
@@ -428,7 +441,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         .padding(top = with(density) { sheetY.toDp() })
                         // The drawer's top is below the status bar: what's inside keeps no room for it.
                         .consumeWindowInsets(WindowInsets.statusBars)
-                        .graphicsLayer { translationY = (height - sheetY) * (1f - nav.shown.value) }
+                        .graphicsLayer { translationY = (height - sheetY) * (1f - nav.shownFor(top)) }
                         .clip(sheetShape)
                         .background(sheetBg)
                         .sheetPull(nav, height - sheetY, scope)
@@ -440,12 +453,12 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         .then(if (isTop) Modifier.edgePull(nav, width, 64 * density.density, scope) else Modifier.clearAndSetSemantics { })
                     isTop -> Modifier
                         .fillMaxSize()
-                        .graphicsLayer { translationX = width * (1f - nav.shown.value) }
+                        .graphicsLayer { translationX = width * (1f - nav.shownFor(top)) }
                         .drawWithCache {
                             val w = 40.dp.toPx()
                             val shade = Brush.horizontalGradient(*EdgeShade.map { (at, a) -> at to Color.Black.copy(alpha = a) }.toTypedArray(), startX = -w, endX = 0f)
                             onDrawBehind {
-                                if (nav.shown.value < 1f && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
+                                if (nav.shownFor(top) < 1f && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
                             }
                         }
                         .then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
@@ -453,20 +466,20 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         .fillMaxSize()
                         // Out of sight under the top screen: nothing in it is read out or found by a screen reader.
                         .clearAndSetSemantics { }
-                        .graphicsLayer { translationX = -0.28f * width * nav.shown.value }
+                        .graphicsLayer { translationX = -0.28f * width * nav.shownFor(top) }
                         .drawWithContent {
                             // Hidden under the top screen except while one is moving; the shade between them dims it.
-                            if (nav.shown.value < 1f) {
+                            if (nav.shownFor(top) < 1f) {
                                 drawContent()
-                                drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value))
+                                drawRect(Color.Black.copy(alpha = 0.10f * nav.shownFor(top)))
                             }
                         }
                 }
                 // Inside the drawer a page moves within it: the one coming in from the end, the one under it back a little.
                 val inner: Modifier = when {
-                    inSheet && !(isTop && rising) && isTop -> Modifier.fillMaxSize().graphicsLayer { translationX = width * (1f - nav.shown.value) }.background(sheetBg)
-                    inSheet && !(isTop && rising) && !isBase -> Modifier.fillMaxSize().graphicsLayer { translationX = -0.28f * width * nav.shown.value }
-                        .drawWithContent { if (nav.shown.value < 1f || !top.isSheet) { drawContent(); drawRect(Color.Black.copy(alpha = 0.10f * nav.shown.value)) } }.background(sheetBg)
+                    inSheet && !(isTop && rising) && isTop -> Modifier.fillMaxSize().graphicsLayer { translationX = width * (1f - nav.shownFor(top)) }.background(sheetBg)
+                    inSheet && !(isTop && rising) && !isBase -> Modifier.fillMaxSize().graphicsLayer { translationX = -0.28f * width * nav.shownFor(top) }
+                        .drawWithContent { if (nav.shownFor(top) < 1f || !top.isSheet) { drawContent(); drawRect(Color.Black.copy(alpha = 0.10f * nav.shownFor(top))) } }.background(sheetBg)
                     else -> Modifier.fillMaxSize()
                 }
                 Box(if (inSheet && covered) mod.graphicsLayer { alpha = 0f } else mod) {

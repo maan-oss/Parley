@@ -78,6 +78,8 @@ fun TitledList(
     actions: @Composable RowScope.() -> Unit = {},
     under: (@Composable () -> Unit)? = null,
     folded: Boolean = false,
+    /** The fold's own clock ([rememberFold]), handed in where rows of the list fold away with the title ([stepsAside]). */
+    clock: androidx.compose.runtime.State<Float>? = null,
     /** What takes the title row's place as [overK] runs 0 to 1 (choosing chats: the count and its keys). */
     over: (@Composable () -> Unit)? = null,
     overK: () -> Float = { 0f },
@@ -102,7 +104,7 @@ fun TitledList(
     val composedHeadH = headH
     // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes. One curve for all of
     // it, and the list's own room at the top follows the same curve, so on Cancel nothing lands after the rest or jumps.
-    val fold = androidx.compose.animation.core.animateFloatAsState(if (folded) 1f else 0f, androidx.compose.animation.core.tween(380, easing = LiftCurve), label = "fold")
+    val fold = clock ?: rememberFold(folded)
     // The title's own height, unfolded: kept from when it was last seen whole, so the room above the list never shrinks with it.
     var titleFull by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
     val restPx = with(density) { (statusTop + 8.dp).roundToPx() }
@@ -221,6 +223,27 @@ fun Modifier.foldAway(fold: androidx.compose.runtime.State<Float>, rest: Dp = 0.
     // its place (Cancel, over Connect's interest themes).
     layout(p.width, h) { if (f < 0.999f) p.placeWithLayer(0, h - p.height) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
 }
+
+/** A search lifting (1) and coming back down (0), on the lift's own curve. */
+@Composable
+fun rememberFold(folded: Boolean): androidx.compose.runtime.State<Float> =
+    androidx.compose.animation.core.animateFloatAsState(if (folded) 1f else 0f, androidx.compose.animation.core.tween(380, easing = LiftCurve), label = "fold")
+
+/**
+ * A block of the list that steps aside (Chats' filters and Communities for a search, Calls' switch and favourites, Communities and the
+ * like while chats are chosen), as far gone as it says (0 to 1). It stays in the
+ * list and its room closes and opens on the very clock the field moves on, covered from its foot up as it fades, so what is under
+ * it rises and comes back in one move with the rest. (Taken out and put back whole, it dropped everything under it by its height
+ * in a single frame.)
+ */
+fun Modifier.stepsAside(fold: androidx.compose.runtime.State<Float>): Modifier = stepsAside { fold.value }
+fun Modifier.stepsAside(gone: () -> Float): Modifier = this
+    .graphicsLayer { clip = gone() > 0f }
+    .layout { m, cons ->
+        val p = m.measure(cons)
+        val f = gone().coerceIn(0f, 1f)
+        layout(p.width, (p.height * (1f - f)).toInt().coerceAtLeast(0)) { if (f < 0.999f) p.placeWithLayer(0, 0) { alpha = (1f - f * 1.15f).coerceIn(0f, 1f) } }
+    }
 
 /** What scrolls up under the floating title is gone by the title row's middle (globals.css, data-over-page: 30 to 63). */
 fun Modifier.edgeTop(statusTop: Dp): Modifier = this
@@ -489,7 +512,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     Box(modifier.fillMaxSize().background(P.colors.background)) {
         val composedHeadH = headH
         Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
-        GlassOver(behind) { Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { header() } }
+        GlassOver(behind) { AdaptiveGlass { here -> Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }.then(here)) { header() } } }
     }
 }
 

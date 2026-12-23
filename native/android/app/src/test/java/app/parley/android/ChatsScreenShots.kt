@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.parley.android.ui.AppRoot
 import app.parley.android.ui.theme.ParleyTheme
@@ -121,16 +122,22 @@ class ChatsScreenShots {
     private var focus: androidx.compose.ui.focus.FocusManager? = null
 
     // ----- B: search -----
-    private fun searchThere(field: String, below: String, name: String) {
+    private fun searchThere(field: String, below: String, name: String, under: String) {
         val title0 = y(text(name)); val field0 = y(says(field)); val under0 = y(text(below))
         check(!field0.isNaN() && !under0.isNaN()) { "field and what is under it show: $field0 $under0" }
         // B1: opened from the top and cancelled, all of it is back exactly where it was.
-        tap(says(field)); settle(1000)
+        val row0 = y(text(under))
+        tap(says(field))
+        oneMove("$name rows rise", trace(60) { y(text(under)) }); settle(200)
         check(text("Cancel") != null) { "lifted" }
         shot("b1-$name-open")
         tap(text("Cancel"))
-        val ys = trace(70) { y(says(field)) }
+        // The field and the rows under what folds, both on every frame: the rows once dropped 109 in one.
+        val ys = mutableListOf<Float>(); val rows = mutableListOf<Float>()
+        for (i in 0 until 70) { frame(); ys += y(says(field)); rows += y(text(under)); if (i in listOf(3, 7, 11, 16)) shot("b1-$name-cancelling-$i") }
         oneMove("$name field back", ys)
+        oneMove("$name rows back", rows)
+        check(abs(y(text(under)) - row0) < 1f) { "$name row ${y(text(under))} was $row0" }
         settle(600)
         shot("b1-$name-cancelled")
         check(abs(y(says(field)) - field0) < 1f) { "$name field ${y(says(field))} was $field0" }
@@ -158,12 +165,12 @@ class ChatsScreenShots {
         check(abs(y(says(field)) - field0) < 1f) { "$name back at the top ${y(says(field))} was $field0" }
     }
 
-    @Test fun chatsSearch() { many(); start(); shot("c0-chats"); searchThere("Search chats", "All", "Chats") }
+    @Test fun chatsSearch() { many(); start(); shot("c0-chats"); searchThere("Search chats", "All", "Chats", "Group K") }
 
-    @Test fun callsSearch() {
+    @Test fun callsAndTheirSearch() {
         many(2)
         start()
-        compose.runOnUiThread { app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Calls); app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Calls }; settle(1500)
+        compose.runOnUiThread { app.parley.android.ui.Tabs.opened.clear(); app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Calls); app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Calls }; settle(1500)
         shot("d1-calls")
         check(text("New call link") == null) { "New call link only in the menu" }
         tap(says("Call log options")); settle(700)
@@ -189,7 +196,9 @@ class ChatsScreenShots {
         val x0 = x(text(name)); val y0 = y(text(name))
         val b = text(name)!!.boundsInRoot.center
         compose.onRoot().performTouchInput { down(b) }
-        val go = trace(75) { x(text(name)) }
+        // K1: Communities and the like close up as the circles come, the rows rising with them, and open again after.
+        val go = mutableListOf<Float>(); val rise = mutableListOf<Float>()
+        repeat(75) { frame(); go += x(text(name)); rise += y(text(name)) }
         compose.onRoot().performTouchInput { up() }
         settle(500)
         shot("c1-held")
@@ -197,12 +206,18 @@ class ChatsScreenShots {
         check(says("Cancel selection") != null) { "choosing" }
         oneMove("circles in", go)
         check(x(text(name)) > x0 + 20f) { "moved over for the circles" }
-        check(abs(y(text(name)) - y0) < 1f) { "the list stays put: ${y(text(name))} was $y0" }
+        oneMove("rows rise", rise)
+        check(y(text(name)) < y0 - 30f) { "the rows rose: ${y(text(name))} was $y0" }
+        check(text("Communities") == null) { "Communities is gone" }
         // A second one, then out again: one clean move back.
         tap(text("Group L")); settle(500)
         shot("c1-two")
         tap(says("Cancel selection"))
-        val back = trace(75) { x(text(name)) }
+        val back = mutableListOf<Float>(); val fall = mutableListOf<Float>()
+        for (i in 0 until 75) { frame(); back += x(text(name)); fall += y(text(name)); if (i in listOf(4, 8, 12)) shot("c2-closing-$i") }
+        oneMove("rows come down", fall)
+        check(abs(y(text(name)) - y0) < 1f) { "back at $y0: ${y(text(name))}" }
+        check(text("Communities") != null) { "Communities is back" }
         oneMove("circles out", back)
         shot("c2-closed")
         check(abs(x(text(name)) - x0) < 0.6f) { "back at $x0: ${x(text(name))}" }
@@ -231,6 +246,19 @@ class ChatsScreenShots {
         start()
         shot("c3-list")
         check(text("Answer to it") != null) { "the list shows the one before it" }
+        // Searched for: the words of it are nowhere, those of the one left are.
+        fun finds(q: String): Boolean {
+            tap(says("Search chats")); settle(600)
+            compose.onAllNodes(hasSetTextAction())[0].performTextInput(q)
+            repeat(25) { Thread.sleep(40); frame(3) }
+            shot("c3-search-${q.take(5)}")
+            var hit = false
+            walk(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()) { n -> if (n.config.getOrNull(SemanticsProperties.EditableText) == null && n.config.getOrNull(SemanticsProperties.Text)?.any { it.text.contains(q) && !it.text.contains("“") } == true) hit = true }
+            tap(text("Cancel")); settle(900)
+            return hit
+        }
+        check(finds("Answer to")) { "a message still there is found" }
+        check(!finds("Wrong chat")) { "a deleted one is not" }
         tap(text("Ravi Kumar")); settle(1400)
         shot("c3-thread")
         val words = mutableListOf<String>()
@@ -248,6 +276,12 @@ class ChatsScreenShots {
         val out = java.io.ByteArrayOutputStream().also { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) }
         return out.toByteArray() to app.parley.android.data.Photos.thumbOf(bmp)
     }
+    private val note = "{\"duration\":7.4,\"wave\":[0.2,0.4,0.7,1,0.6,0.3,0.5,0.8,0.9,0.4,0.2,0.3,0.6,0.7,0.5,0.4,0.8,1,0.7,0.3,0.2,0.4,0.6,0.5,0.3,0.2,0.4,0.3,0.2,0.16]}"
+    private fun voice(e: Engine, chat: String) = e.sendMedia(chat, "voice", ByteArray(2000) { (it % 251).toByte() }, "audio/mp4", note, "", null)
+    private fun file(e: Engine, chat: String): String {
+        val doc = File.createTempFile("timetable", ".pdf").apply { writeBytes(ByteArray(4000) { 7 }) }
+        return e.sendFile(chat, "document", doc.absolutePath, "application/pdf", "{\"name\":\"Ferry timetable December.pdf\",\"size\":248000}", "", null, null, "")
+    }
     private fun everyKind(e: Engine, chat: String, who: String) {
         fun pic(w: Int, h: Int, k: Int, words: String) = picture(w, h, k).let { (b, t) -> e.sendPhoto(chat, b, "image/jpeg", w, h, t, words, null) }
         fun next() = Thread.sleep(140)
@@ -260,6 +294,8 @@ class ChatsScreenShots {
         e.sendKind(chat, "location", "", "{\"place\":\"Howard Smith Wharves\",\"lat\":-27.4625,\"lng\":153.0352}", null); next()
         e.sendKind(chat, "contact", "", "{\"contactId\":\"$who\"}", null); next()
         e.sendPoll(chat, "Where to?", listOf("Bay", "Hills"), false); next()
+        voice(e, chat); next()
+        file(e, chat); next()
         val head = e.sendText(chat, "ok", null); next()
         e.sendText(chat, "yes", head); next()
         e.sendText(chat, "Look at this https://example.com", null); next()
@@ -274,19 +310,19 @@ class ChatsScreenShots {
         waitFor("chat") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.id == chat } }
         everyKind(ravi, chat, ravi.me()!!.id)
         everyKind(repo.engine, chat, ravi.me()!!.id)
-        waitFor("all of them") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 60).let { l -> l.size >= 24 && l.none { it.waiting || it.ticks == "sending" } } }
+        waitFor("all of them") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 80).let { l -> l.size >= 28 && l.none { it.waiting || it.ticks == "sending" } } }
         start()
         tap(text("Ravi Kumar")); settle(1800)
         // C5: the stamp of every bubble ends at the bubble's far right (3 to 14 in from its edge), wherever its words stop.
         val seen = mutableSetOf<String>()
         val wrong = linkedSetOf<String>()
-        for (page in 0..9) {
+        for (page in 0..12) {
             repeat(10) { Thread.sleep(60); frame(3) }
             shot("c5-kinds-$page")
             val bubbles = mutableListOf<Pair<String, SemanticsNode>>()
             walk(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode()) { n -> n.config.getOrNull(SemanticsProperties.TestTag)?.takeIf { it.startsWith("bubble:") }?.let { bubbles += it.removePrefix("bubble:") to n } }
             bubbles.forEach { (id, bubble) ->
-                val m = repo.engine.messages(chat, null, 60).firstOrNull { it.id == id } ?: return@forEach
+                val m = repo.engine.messages(chat, null, 80).firstOrNull { it.id == id } ?: return@forEach
                 var stamp: SemanticsNode? = null
                 walk(bubble) { if (it.config.getOrNull(SemanticsProperties.TestTag) == "stamp") stamp = it }
                 val s = stamp ?: return@forEach
@@ -297,7 +333,7 @@ class ChatsScreenShots {
             drag(200f, 260f, 760f); settle(300)
         }
         check(wrong.isEmpty()) { "stamps short of the bubble's right: $wrong" }
-        check(seen.size >= 20) { "measured ${seen.size}" }
+        check(seen.size >= 24) { "measured ${seen.size}" }
     }
 
     @Test fun holdAMessage() {
@@ -308,8 +344,10 @@ class ChatsScreenShots {
         waitFor("chat") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.id == chat } }
         val (b, th) = picture(900, 600, 1)
         ravi.sendPhoto(chat, b, "image/jpeg", 900, 600, th, "Dusk", null); Thread.sleep(200)
+        val said = voice(ravi, chat); Thread.sleep(200)
+        val paper = file(ravi, chat); Thread.sleep(200)
         ravi.sendText(chat, "Dinner at eight?", null)
-        waitFor("two") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).count { !it.waiting && it.kind != "system" } >= 2 }
+        waitFor("four") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).count { !it.waiting && it.kind != "system" } >= 4 }
         start()
         tap(text("Ravi Kumar")); settle(1600)
         fun chosen(what: String, n: SemanticsNode?, shotName: String) {
@@ -331,9 +369,14 @@ class ChatsScreenShots {
         shot("c4-held-photo")
         check(app.parley.android.ui.components.Menus.spec == null && says("Cancel selection") != null) { "photo: choosing, nothing opened" }
         tap(says("Cancel selection")); settle(700)
+        for ((what, id) in listOf("voice" to said, "file" to paper)) {
+            val at = find { it.config.getOrNull(SemanticsProperties.TestTag) == "bubble:$id" } ?: error("no $what bubble")
+            chosen(what, at, "c4-held-$what")
+        }
         // A tap: the menu, with the reactions over it.
         tap(text("Dinner at eight?")); settle(800)
         shot("c4-tapped")
+        check(y(text("Delete")) + 20 < 852f - 12f) { "all of the menu is on the screen: Delete at ${y(text("Delete"))}" }
         for (w in listOf("Reply", "Copy", "Forward", "Star", "Select", "Delete")) check(text(w) != null) { "$w in a tapped message's menu" }
     }
 
@@ -349,15 +392,33 @@ class ChatsScreenShots {
         for (gone in listOf("Scan QR code", "From your phone’s contacts", "Invite someone")) check(text(gone) == null) { "$gone is off this page" }
         // E2: New contact comes in and goes out in one move, with New chat still drawn behind it all the way.
         tap(text("New contact"))
-        val into = trace(50) { x(text("Name you see")) }
+        val into = trace(50) { x(text("Name")) }
         settle(400); shot("e2-new-contact")
         oneMove("new contact in", into)
         tap(says("Back") ?: says("Close"))
         val seen = mutableListOf<Boolean>()
-        val out = (0 until 45).map { i -> frame(); if (i in listOf(4, 8, 12, 18)) shot("e2-leaving-$i"); seen += text("New group") != null; x(text("Name you see")).let { v -> if (v > 392f) Float.NaN else v } }
+        val out = (0 until 45).map { i -> frame(); if (i in 8..30) shot("e2-leaving-%02d".format(i)); seen += text("New group") != null; x(text("Name")).let { v -> if (v > 392f) Float.NaN else v } }
         oneMove("new contact out", out)
         check(seen.all { it }) { "New chat drawn behind on every frame: $seen" }
         settle(500); shot("e2-back")
+        // Used: a name, a username typed, the person found, kept, and there under Your contacts.
+        val sam = friend("Sam Okafor")
+        tap(text("New contact")); settle(900)
+        val fields = compose.onAllNodes(hasSetTextAction())
+        val n0 = fields.fetchSemanticsNodes().size - 2
+        fields[n0].performTextInput("Sam from climbing"); frame(4)
+        fields[n0 + 1].performTextInput(sam.me()!!.handle)
+        for (i in 0 until 200) { frame(4); Thread.sleep(40); if (text("@" + sam.me()!!.handle) != null) break }
+        settle(400)
+        tap(text("Add more")); settle(700)
+        shot("e2-filled")
+        tap(text("Save"))
+        val t0 = System.currentTimeMillis()
+        for (i in 0 until 600) { frame(4); Thread.sleep(40); if (text("New group") != null && text("Save") == null && text("Sam from climbing") != null) break }
+        println("TRACE saving a contact took ${System.currentTimeMillis() - t0} ms, name kept ${app.parley.android.data.ContactCards.nickname(sam.me()!!.id)}, chat ${repo.engine.chats().any { it.otherId == sam.me()!!.id }}, toast ${app.parley.android.ui.components.Toasts}, texts ${listOf("Save", "New group", "Sam from climbing", "Sam Okafor").map { text(it) != null }}")
+        settle(900)
+        shot("e2-saved")
+        check(text("Sam from climbing") != null) { "kept, and under Your contacts by the name given" }
     }
 }
 

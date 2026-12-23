@@ -53,6 +53,7 @@ import app.parley.android.ui.components.PersonPicker
 import app.parley.android.ui.components.Segmented
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.TitledList
+import app.parley.android.ui.components.stepsAside
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.boundsInto
@@ -121,6 +122,7 @@ fun CallsScreen(nav: Navigator) {
     val startCall = { PersonPicker.show(t("calls.pick.title")) { p -> dial(p.id, false) } }
     // The chats search exactly: lifted to the top while focused or holding words, the title and its buttons folded away.
     var lifted by remember { mutableStateOf(false) }
+    val fold = app.parley.android.ui.components.rememberFold(lifted || looking)
     androidx.activity.compose.BackHandler(looking || lifted) { needle = ""; lifted = false }
     val header: @Composable () -> Unit = {
         app.parley.android.ui.chats.SearchBar(
@@ -134,6 +136,7 @@ fun CallsScreen(nav: Navigator) {
         bottom = TabBarClearance,
         under = header,
         folded = lifted || looking,
+        clock = fold,
         actions = {
             CircleButton(Lucide.ellipsis, t("calls.header.options"), Modifier.boundsInto { moreAt = it }) {
                 val items = buildList {
@@ -154,16 +157,16 @@ fun CallsScreen(nav: Navigator) {
     ) {
         // While searching only what's found shows: the switch, the favourites, the link and booked calls fold away with the title.
         val searching = lifted || looking
-        if (!searching) item(key = "filter") {
+        item(key = "filter") {
             // The search bar's own room under it (pb-3), then the switch.
-            Segmented(listOf("all" to t("calls.filter.all"), "missed" to t("calls.filter.missed")), tab, Modifier.animateItem(fadeInSpec = androidx.compose.animation.core.tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.components.LiftCurve)).padding(start = 16.dp, end = 16.dp, top = 2.dp)) { tab = it }
+            Segmented(listOf("all" to t("calls.filter.all"), "missed" to t("calls.filter.missed")), tab, Modifier.stepsAside(fold).padding(start = 16.dp, end = 16.dp, top = 2.dp)) { tab = it }
         }
-        if (!searching) {
+        run {
             // The favourites, when there are any: tap to call, hold for the rest. Calling someone new, booking a call and choosing
             // favourites live in the + and the ⋯ at the top, so they aren't repeated here.
             if (favorites.isNotEmpty()) item(key = "shortcuts") {
                 LazyRow(
-                    Modifier.animateItem(fadeInSpec = androidx.compose.animation.core.tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.components.LiftCurve)).fillMaxWidth().padding(top = 8.dp).semantics { contentDescription = t("calls.shortcuts.label") },
+                    Modifier.stepsAside(fold).fillMaxWidth().padding(top = 8.dp).semantics { contentDescription = t("calls.shortcuts.label") },
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
@@ -190,11 +193,11 @@ fun CallsScreen(nav: Navigator) {
                 }
             }
             item(key = "upcoming") {
-                UpcomingCalls(now, onEdit = { scheduleSheet(it) }, onStart = { s ->
+                Box(Modifier.fillMaxWidth().stepsAside(fold)) { UpcomingCalls(now, onEdit = { scheduleSheet(it) }, onStart = { s ->
                     act(JSONObject().put("type", "unschedule").put("id", s.id))
                     Toasts.show(t("calls.schedule.calling", "name" to (repo.person(s.userId)?.name?.substringBefore(' ') ?: "")))
                     dial(s.userId, s.media == "video")
-                })
+                }) }
             }
         }
         // No heading over nothing: with no calls the empty picture says it.
