@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type WheelEvent as ReactWheelEvent } from "react";
 import { ArrowLeftRight, ImagePlus, LayoutGrid, Sticker, Trash2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { StoryBar, StoryTool } from "./story-frame";
+import { StoryFoot, StoryHead, StoryTool } from "./story-frame";
 import { haptic } from "@/lib/haptics";
 import {
   COLLAGE_BACKGROUND,
@@ -16,8 +16,7 @@ import {
   CROP_START,
   cellRect,
   drawCollage,
-  layoutById,
-  layoutsFor,
+  layoutFor,
   panCrop,
   placeInCell,
   zoomCrop,
@@ -67,20 +66,12 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
   const { t } = useI18n();
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [crops, setCrops] = useState<CellCrop[]>([]);
-  const [layoutId, setLayoutId] = useState("");
   const [selected, setSelected] = useState<number | null>(null);
   const [lifted, setLifted] = useState<{ from: number; over: number | null; x: number; y: number } | null>(null);
   const [caption, setCaption] = useState("");
   const [sticker, setSticker] = useState<StickerDraft | null>(null);
   const [stickerOpen, setStickerOpen] = useState(false);
   const [stickerPicked, setStickerPicked] = useState(false);
-  // The layout just picked, named for a moment over the card.
-  const [named, setNamed] = useState<{ id: CollageLayout["id"]; at: number } | null>(null);
-  useEffect(() => {
-    if (!named) return;
-    const id = window.setTimeout(() => setNamed(null), 1100);
-    return () => clearTimeout(id);
-  }, [named]);
   const captionRef = useRef<HTMLInputElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
@@ -137,8 +128,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
   );
 
   const n = photos.length;
-  const layouts = useMemo(() => layoutsFor(n), [n]);
-  const layout: CollageLayout | undefined = n >= COLLAGE_MIN ? layoutById(n, layoutId) : undefined;
+  const layout = useMemo(() => layoutFor(n), [n]);
 
   // ----- Moving, zooming and swapping the photos in their cells -----
   const card = () => cardRef.current?.getBoundingClientRect() ?? null;
@@ -333,54 +323,47 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
         </div>
       }
       bar={
-        <StoryBar label={t("status.compose.tools")} send={<ShareButton label={t("status.collage.share")} disabled={!layout} onClick={() => void send()} />}>
-          {/* The layouts for this many photos, each drawn small. The one in use sits on a white tile that slides from layout to
-              layout, its cells drawn in ink; the cells of the card above move to the new layout with it. */}
-          <div role="radiogroup" aria-label={t("status.collage.layouts")} className="flex items-center gap-1" data-collage-layouts>
-            {layouts.map((l) => {
-              const on = layout?.id === l.id;
-              return (
-                <button
-                  key={l.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  aria-label={t(`status.collage.layout.${l.id}`)}
-                  title={t(`status.collage.layout.${l.id}`)}
-                  data-layout={l.id}
-                  onClick={() => {
-                    if (on) return;
-                    setLayoutId(l.id);
-                    setNamed({ id: l.id, at: Date.now() });
-                  }}
-                  className={cn("group relative grid h-10 w-[38px] shrink-0 place-items-center rounded-[13px] transition-[transform,background-color] duration-150 active:scale-[0.94]", !on && "hover:bg-white/10")}
-                >
-                  {on && <motion.span layoutId="collage-layout-tile" aria-hidden transition={spring} className="absolute inset-0 rounded-[13px] bg-white shadow-[0_6px_14px_-6px_rgb(0_0_0/0.6)]" />}
-                  <span aria-hidden className="relative block h-[28px] w-[17px]">
-                    {l.cells.map((c, i) => {
-                      const b = cellRect(c, 17, 28, 1.5);
-                      return <span key={i} className={cn("absolute rounded-[2.5px] transition-colors duration-200", on ? "bg-[#1d1b18]" : "bg-white/55 group-hover:bg-white/80")} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />;
-                    })}
-                  </span>
-                </button>
-              );
-            })}
-            {n < COLLAGE_MAX && (
-              <button
-                type="button"
-                onClick={() => onAddMore((more) => void add(more))}
-                aria-label={t("status.collage.add")}
-                title={t("status.collage.add")}
-                className="ms-0.5 grid h-10 w-[38px] shrink-0 place-items-center rounded-[13px] text-white/85 transition-[transform,background-color,color] duration-150 hover:bg-white/10 hover:text-white active:scale-[0.94]"
-              >
-                <ImagePlus size={19} strokeWidth={1.8} />
-              </button>
+        <>
+          <StoryHead
+            count={sel === null ? 2 : 4}
+            label={t("status.compose.tools")}
+            close={
+              <StageButton label={t("status.compose.close")} onClick={onClose}>
+                <X size={20} />
+              </StageButton>
+            }
+          >
+            {/* Adding photos and a sticker; with one photo picked, what can be done with it. */}
+            {sel === null ? (
+              <>
+                <StoryTool label={t("status.collage.add")} disabled={n >= COLLAGE_MAX} onClick={() => onAddMore((more) => void add(more))}>
+                  <ImagePlus size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} on={!!sticker} onClick={() => setStickerOpen(true)}>
+                  <Sticker size={22} strokeWidth={2} />
+                </StoryTool>
+              </>
+            ) : (
+              <>
+                <StoryTool label={t("media.photo.zoomOut")} onClick={() => setCrops((cs) => cs.map((c, j) => (j === sel ? zoomCrop(c, c.zoom / 1.25) : c)))} disabled={(crops[sel]?.zoom ?? 1) <= 1.001}>
+                  <ZoomOut size={21} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool label={t("media.photo.zoomIn")} onClick={() => setCrops((cs) => cs.map((c, j) => (j === sel ? zoomCrop(c, c.zoom * 1.25) : c)))} disabled={(crops[sel]?.zoom ?? 1) >= CROP_MAX_ZOOM - 0.01}>
+                  <ZoomIn size={21} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool label={t("status.collage.swap")} onClick={() => swap(sel, (sel + 1) % n)}>
+                  <ArrowLeftRight size={21} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool label={t("status.collage.remove")} onClick={() => remove(sel)} disabled={n <= COLLAGE_MIN}>
+                  <Trash2 size={21} strokeWidth={2} />
+                </StoryTool>
+              </>
             )}
-          </div>
-          <StoryTool label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} on={!!sticker} onClick={() => setStickerOpen(true)}>
-            <Sticker size={22} strokeWidth={2} />
-          </StoryTool>
-        </StoryBar>
+          </StoryHead>
+          <StoryFoot send={<ShareButton label={t("status.collage.share")} disabled={!layout} onClick={() => void send()} />}>
+            <AudienceChip />
+          </StoryFoot>
+        </>
       }
     >
       {/* The card, the shape the collage is made at. */}
@@ -457,9 +440,8 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
               onPlace={(_, p) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x: p.x, dy: p.dy, s: p.s, r: p.r } } : d))}
               onRemove={() => setSticker(null)}
               light={false}
-              // The top bar and the layouts, caption and audience float over the collage where it reaches them: what is put
-              // on it stays clear of them.
-              safe={{ top: 64, bottom: 60 }}
+              // The keys along the top float over the collage: what is put on it stays clear of them.
+              safe={{ top: 64, bottom: 16 }}
             />
           )}
           {/* Fewer than two photos: what a collage needs, and the way to add them. */}
@@ -494,46 +476,6 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
           </motion.span>
         )}
       </AnimatePresence>
-      <AnimatePresence>
-        {named && (
-          <motion.span
-            key={named.at}
-            aria-live="polite"
-            initial={{ opacity: 0, transform: "translateY(6px) scale(0.94)" }}
-            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-            exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
-            transition={spring}
-            className="pointer-events-none absolute inset-x-0 top-[62px] z-20 flex justify-center"
-          >
-            <span className="glass-dark rounded-full px-3 py-1 text-[12.5px] font-semibold text-white">{t(`status.collage.layout.${named.id}`)}</span>
-          </motion.span>
-        )}
-      </AnimatePresence>
-      <div className="pointer-events-none relative z-10 flex items-center gap-2 p-2 text-white [&_button]:pointer-events-auto">
-        <StageButton label={t("status.compose.close")} onClick={onClose}>
-          <X size={20} />
-        </StageButton>
-        {sel === null ? <AudienceChip /> : <span className="flex-1" />}
-        <AnimatePresence initial={false}>
-          {sel !== null && (
-            <motion.div key="tools" className="flex items-center gap-2" initial={{ opacity: 0, transform: "translateY(-6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-6px)" }} transition={spring}>
-              <StageButton label={t("media.photo.zoomOut")} onClick={() => setCrops((cs) => cs.map((c, j) => (j === sel ? zoomCrop(c, c.zoom / 1.25) : c)))} disabled={(crops[sel]?.zoom ?? 1) <= 1.001}>
-                <ZoomOut size={18} />
-              </StageButton>
-              <StageButton label={t("media.photo.zoomIn")} onClick={() => setCrops((cs) => cs.map((c, j) => (j === sel ? zoomCrop(c, c.zoom * 1.25) : c)))} disabled={(crops[sel]?.zoom ?? 1) >= CROP_MAX_ZOOM - 0.01}>
-                <ZoomIn size={18} />
-              </StageButton>
-              <StageButton label={t("status.collage.swap")} onClick={() => swap(sel, (sel + 1) % n)}>
-                <ArrowLeftRight size={18} />
-              </StageButton>
-              <StageButton label={t("status.collage.remove")} onClick={() => remove(sel)} disabled={n <= COLLAGE_MIN}>
-                <Trash2 size={18} />
-              </StageButton>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-
       <StickerSheet
         open={stickerOpen}
         onClose={() => setStickerOpen(false)}

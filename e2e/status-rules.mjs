@@ -1,7 +1,7 @@
 // Unit checks for status updates' collage layouts (lib/collage.ts) and poll sticker sealing (lib/e2e/status-poll.ts). No server
 // needed:
 //   node --experimental-strip-types e2e/status-rules.mjs
-import { COLLAGE_GAP, COLLAGE_H, COLLAGE_LAYOUTS, COLLAGE_W, CROP_START, cellRect, layoutById, layoutsFor, panCrop, placeInCell, zoomCrop } from "../lib/collage.ts";
+import { COLLAGE_GAP, COLLAGE_H, COLLAGE_W, CROP_START, cellRect, layoutFor, panCrop, placeInCell, zoomCrop } from "../lib/collage.ts";
 import { newPollKeys, openOwnVote, openPollVote, sealOwnVote, sealPollVote } from "../lib/e2e/status-poll.ts";
 
 let failed = 0;
@@ -12,25 +12,23 @@ const check = (ok, label, extra = "") => {
 const close = (a, b, e = 1e-6) => Math.abs(a - b) <= e;
 
 // ----- Collage layouts -----
-for (let n = 2; n <= 6; n++) {
-  const list = layoutsFor(n);
-  check(list.length >= 2 && list.every((l) => l.cells.length === n), `${n} photos have at least two layouts of ${n} cells each`, list.map((l) => l.id).join(", "));
-  for (const l of list) {
-    // The cells tile the card: their areas add up to the whole, and none is outside it or overlaps another.
-    const area = l.cells.reduce((s, c) => s + c.w * c.h, 0);
-    const inside = l.cells.every((c) => c.x >= -1e-9 && c.y >= -1e-9 && c.x + c.w <= 1 + 1e-9 && c.y + c.h <= 1 + 1e-9);
-    const overlap = l.cells.some((a, i) => l.cells.some((b, j) => j > i && Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1e-6 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1e-6));
-    check(close(area, 1) && inside && !overlap, `layout ${l.id} covers the card exactly once`, `area ${area.toFixed(4)}`);
-  }
+for (const n of [2, 3, 4, 5, 6, 7, 12, 30]) {
+  const l = layoutFor(n);
+  // The cells tile the card: their areas add up to the whole, and none is outside it or overlaps another.
+  const area = l.cells.reduce((s, c) => s + c.w * c.h, 0);
+  const inside = l.cells.every((c) => c.x >= -1e-9 && c.y >= -1e-9 && c.x + c.w <= 1 + 1e-9 && c.y + c.h <= 1 + 1e-9);
+  const overlap = l.cells.some((a, i) => l.cells.some((b, j) => j > i && Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) > 1e-6 && Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) > 1e-6));
+  check(l.cells.length === n && close(area, 1) && inside && !overlap, `${n} photos cover the card exactly once`, `area ${area.toFixed(4)}`);
+  const sides = l.cells.slice(1).map((c) => (c.w === 1 ? "across" : c.x === 0 ? "left" : "right"));
+  check(l.cells[0].w === 1 && l.cells[0].y === 0 && sides.every((s, i) => s === (i === sides.length - 1 && sides.length % 2 ? "across" : i % 2 ? "right" : "left")), `${n}: the first across the top, then left and right in turn`);
 }
-check(layoutsFor(1).length === 0 && layoutsFor(7)[0]?.cells.length === 6, "one photo makes no collage; more than six use six's layouts");
-check(layoutById(4, "4-top")?.id === "4-top" && layoutById(4, "nope")?.id === COLLAGE_LAYOUTS[4][0].id, "a layout is found by its id, else the first for that count");
+check(layoutFor(1) === undefined, "one photo makes no collage");
 
 // Gaps: the same space between photos and around them.
-const grid = layoutById(4, "4-grid");
-const a = cellRect(grid.cells[0], COLLAGE_W, COLLAGE_H, COLLAGE_GAP);
-const b = cellRect(grid.cells[1], COLLAGE_W, COLLAGE_H, COLLAGE_GAP);
-check(close(a.x, COLLAGE_GAP) && close(a.y, COLLAGE_GAP) && close(b.x - (a.x + a.w), COLLAGE_GAP) && close(COLLAGE_W - (b.x + b.w), COLLAGE_GAP), "a grid's cells have one gap between them and at the edges");
+const grid = layoutFor(5);
+const a = cellRect(grid.cells[1], COLLAGE_W, COLLAGE_H, COLLAGE_GAP);
+const b = cellRect(grid.cells[2], COLLAGE_W, COLLAGE_H, COLLAGE_GAP);
+check(close(a.x, COLLAGE_GAP) && close(b.x - (a.x + a.w), COLLAGE_GAP) && close(COLLAGE_W - (b.x + b.w), COLLAGE_GAP), "a grid's cells have one gap between them and at the edges");
 
 // A photo covers its cell whatever its shape, centred to start with, and its crop moves with the finger.
 for (const [iw, ih] of [[600, 800], [1600, 900], [500, 500]]) {

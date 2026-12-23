@@ -8,7 +8,7 @@ import { CalendarClock, ChevronDown, Link2, Lock, Music, Repeat2, Sticker, X } f
 import { Send } from "./glyphs";
 import { allowTyping } from "@/lib/focus-gate";
 import { cn } from "@/lib/cn";
-import { StoryBar, StoryTool, useStoryOpen } from "./story-frame";
+import { StoryFoot, StoryHead, StoryTool, useStoryOpen } from "./story-frame";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusEdges, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure } from "@/lib/i18n/errors";
@@ -200,8 +200,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             {close ? <CloseMark size={22} /> : <Lock size={13} strokeWidth={2} className="opacity-80" />}
           </motion.span>
         </AnimatePresence>
-        {/* On a small phone with Undo in the row as well there is no room for the words: the padlock stands for them. */}
-        <span className="truncate max-[429px]:group-has-[[data-editor-undo]]/top:hidden">{who}</span>
+        <span className="truncate">{who}</span>
         <ChevronDown size={14} strokeWidth={2} className="shrink-0 opacity-70" />
       </button>
       {/* When: a round button until a time is picked, then the time, with a way to go back to sharing now. */}
@@ -509,7 +508,7 @@ export function Stage({ label, background, onClose, children, stageRef, bar, ove
     >
       <div aria-hidden className="absolute inset-0 bg-[#0b0b0a]/90" onClick={onClose} />
       <motion.div
-        className="story relative h-full w-full overflow-hidden md:h-[min(92vh,900px)] md:w-[calc((min(92vh,900px)-60px)*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
+        className="story relative h-full w-full overflow-hidden md:h-[min(92vh,900px)] md:w-[max(376px,calc((min(92vh,900px)-112px)*9/16))] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         initial={handover ? false : { opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         variants={{ out: cardOut }}
@@ -573,7 +572,7 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
       whileTap={{ scale: 0.92 }}
       animate={{ scale: disabled ? 0.92 : 1, opacity: disabled ? 0.45 : 1 }}
       transition={spring}
-      className={cn("grid size-12 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
+      className={cn("grid size-11 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
     >
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.6)" }} transition={spring} className="grid place-items-center">
@@ -1214,51 +1213,53 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       stageRef={stageRef}
       over={<StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={light} />}
       bar={
-        <StoryBar
-          label={t("status.compose.tools")}
-          typing
-          away={arranging || colourOpen}
-          send={<ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} />}
-        >
-          <StoryTool label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont}>
-            <span aria-hidden className="text-[19px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
-              Aa
-            </span>
-          </StoryTool>
-          <span className="contents" data-colour-toggle>
-            <StoryTool label={t("status.compose.backgrounds")} on={colourOpen} onClick={() => setColourOpen((v) => !v)}>
-              <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={false} />
-            </StoryTool>
-          </span>
-          <StoryTool
-            label={t("thread.emoji.stickers")}
-            on={trayOpen}
-            onClick={() => {
-              setPicked(null);
-              setColourOpen(false);
-              setTrayOpen(true);
-            }}
+        <>
+          <StoryHead
+            count={3}
+            label={t("status.compose.tools")}
+            light={light}
+            away={arranging}
+            close={
+              <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
+                <X size={20} />
+              </StageButton>
+            }
           >
-            <Sticker size={22} strokeWidth={2} />
-          </StoryTool>
-        </StoryBar>
+            <StoryTool light={light} label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont}>
+              <span aria-hidden className="text-[19px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
+                Aa
+              </span>
+            </StoryTool>
+            <span className="contents" data-colour-toggle>
+              <StoryTool light={light} label={t("status.compose.backgrounds")} on={colourOpen} onClick={() => setColourOpen((v) => !v)}>
+                <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
+              </StoryTool>
+            </span>
+            <StoryTool
+              light={light}
+              label={t("thread.emoji.stickers")}
+              on={trayOpen}
+              onClick={() => {
+                setPicked(null);
+                setColourOpen(false);
+                setTrayOpen(true);
+              }}
+            >
+              <Sticker size={22} strokeWidth={2} />
+            </StoryTool>
+          </StoryHead>
+          {/* Under the card: the kinds of story where a photo has its caption, then who sees it, when, and Share. */}
+          <div inert={colourOpen || undefined} className={cn("story-foot z-20 flex h-11 items-center justify-center text-white transition-opacity duration-200", colourOpen && "opacity-0")} style={{ translate: "none" }}>
+            <ModeBar light={false} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "photo")} onVideo={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "video")} />
+          </div>
+          <StoryFoot away={colourOpen} send={<ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} />}>
+            <AudienceChip />
+          </StoryFoot>
+        </>
       }
     >
-      {/* On the card, along its top: close, who sees it and when. It steps off while something on the card is being moved. */}
-      <motion.div
-        initial={false}
-        animate={{ y: arranging ? -90 : 0 }}
-        transition={SLIDE}
-        inert={arranging || undefined}
-        className={cn("relative z-20 flex items-center gap-2 p-2", ink, arranging && "pointer-events-none")}
-      >
-        <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
-          <X size={20} />
-        </StageButton>
-        <AudienceChip light={light} />
-      </motion.div>
       {start?.reshare && (
-        <div className="relative z-10 flex justify-center px-3">
+        <div className="relative z-10 mt-[60px] flex justify-center px-3">
           <ReshareLine name={start.reshare.name} light={light} />
         </div>
       )}
@@ -1315,13 +1316,12 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
       {picker.open && <div className="absolute inset-x-2 top-[60px] z-20">{picker.list}</div>}
 
-      <motion.div initial={false} animate={{ y: footGone ? 120 : 0 }} transition={SLIDE} inert={footGone || undefined} data-status-foot className={cn("story-modes relative z-[11] flex flex-col gap-2.5 px-2 pb-2.5", ink, footGone && "pointer-events-none")}>
+      <motion.div initial={false} animate={{ y: footGone ? 120 : 0 }} transition={SLIDE} inert={footGone || undefined} data-status-foot className={cn("relative z-[11] flex flex-col gap-2.5 px-2 pb-2.5", ink, footGone && "pointer-events-none")}>
         {music && music.shown === false && (
           <div className="flex">
             <MusicChip pick={music} light={light} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
           </div>
         )}
-        <ModeBar light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "photo")} onVideo={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "video")} />
       </motion.div>
 
       <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />
@@ -1446,16 +1446,13 @@ export function PhotoComposer({ file, onClose, reshare, caption: startCaption = 
         maxCaption={CAPTION_MAX}
         mentionPeople={people}
         story
-        head={
-          <>
-            <AudienceChip />
-            {!music && (
-              <StageButton label={t("status.music.add")} onClick={() => setMusicOpen(true)}>
-                <Music size={19} strokeWidth={2} />
-              </StageButton>
-            )}
-          </>
+        extraTools={1}
+        extra={
+          <StoryTool label={t("status.music.add")} on={!!music} onClick={() => setMusicOpen(true)}>
+            <Music size={21} strokeWidth={2} />
+          </StoryTool>
         }
+        foot={<AudienceChip />}
         over={
           music || reshare ? (
             <div className="flex flex-wrap items-center gap-2">
@@ -1609,7 +1606,7 @@ export function VideoComposer({ video, onClose, reshare, caption: startCaption =
       maxBytes={STATUS_VIDEO_MAX_BYTES}
       people={people}
       shareLabel={t("status.compose.shareVideo")}
-      head={<AudienceChip />}
+      foot={<AudienceChip />}
       over={reshare ? <ReshareLine name={reshare.name} /> : null}
       onClose={() => onClose()}
       onPrepare={prepare}

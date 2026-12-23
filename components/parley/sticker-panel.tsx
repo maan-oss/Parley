@@ -4,14 +4,12 @@
 // sections to jump between, then one scrolling list: Recent (one row), Favourites, Your stickers (with the tile that
 // makes one from a photo, a video or a GIF, and Send as pack), the packs added from chats, Parley's four packs
 // (lib/stickers.ts), and last Parley Plus's, locked for anyone it's offered to. Every sticker plays while it can be seen
-// (sticker-art.tsx). A long press, or a right click, on a
-// sticker offers Add to favourites, and Delete for one's own. The lists live on this device only (lib/sticker-store.ts).
+// (sticker-art.tsx). Held, or right clicked, a sticker is seen large with
+// Add to favourites, and Delete for one's own, under it (sticker-peek.tsx). The lists live on this device only (lib/sticker-store.ts).
 
-import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Clock3, Gem, Heart, HeartOff, ImagePlus, Lock, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
-import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { ALL_PACK_STICKERS, PLUS_SETS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type PlusSetId, type StickerPackId } from "@/lib/stickers";
 import { pictureIdOf, pictureRef, removeOwnSticker, removePack, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
@@ -21,6 +19,7 @@ import { useApp } from "./provider";
 import { spring } from "./ui";
 import { useTuck } from "./panel-tuck";
 import { OwnSticker, PackStickerImage, PlusSticker, stickerName } from "./sticker-art";
+import { StickerPeek, useStickerPeek, type PeekItem } from "./sticker-peek";
 import { inPhoneApp } from "@/lib/native/plugin";
 import { lazyPart } from "./lazy";
 
@@ -73,8 +72,6 @@ function cellsOf(refs: string[], shelf: Shelf): Cell[] {
     });
 }
 
-const LONG_PRESS_MS = 450;
-
 // Where a section starts in the list, as the scrollTop that brings it to the top.
 function offsetIn(list: HTMLElement, el: HTMLElement): number {
   return el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
@@ -90,16 +87,13 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   const plus = member || (!!state.plusOn && !inPhoneApp()) ? { member, onLocked: () => setPerk(true) } : undefined;
   const shelf = useShelf();
   const [q, setQ] = useState("");
-  const [menu, setMenu] = useState<{ cell: Cell; x: number; y: number; below: boolean; scrollTop: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const floating = useSectionHeading(listRef, 18);
   // Scrolled down by hand, the search tucks away (panel-tuck.ts), as the emoji's does.
   const tuckShelf = useTuck(onBrowse);
   const searchRef = useRef<HTMLInputElement>(null);
-  const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
-  // A tap outside an open menu only closes it: the sticker under that tap isn't sent.
-  const dismissing = useRef(false);
+  const { peek, over, close } = useStickerPeek(rootRef, (ref) => !!cellOf(ref, shelf));
 
   const recent = cellsOf(shelf.recent, shelf);
   const favourites = cellsOf(shelf.favourites, shelf);
@@ -125,8 +119,6 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
     ? ALL_PACK_STICKERS.filter((s) => `${stickerName(s, t)} ${s.name} ${s.tags}`.toLocaleLowerCase().includes(needle))
     : null;
 
-  useEffect(() => () => window.clearTimeout(press.current?.timer), []);
-
   // A tap on the bar holds its highlight on the section picked until the scroll there has finished: the sections passed
   // on the way (or the one the list stops at, when the last is too short to reach the top) never pull it back and forth.
   // A finger or wheel on the list lets go of it.
@@ -149,9 +141,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   const onScroll = (e: { timeStamp: number }) => {
     const list = listRef.current;
     if (!list) return;
-    tuckShelf.follow(list, e.timeStamp, !!q || !!menu || document.activeElement === searchRef.current);
-    // The list moving away from under an open menu closes it (a scroll that was still arriving as it opened doesn't).
-    if (menu && Math.abs(list.scrollTop - menu.scrollTop) > 6) setMenu(null);
+    tuckShelf.follow(list, e.timeStamp, !!q || !!peek || document.activeElement === searchRef.current);
     if (held(holdUntil)) return;
     let current = sections[0];
     for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
@@ -165,44 +155,6 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
     else onPick({ kind: "picture", id: pictureIdOf(cell.ref) ?? "" });
   };
 
-  // The menu opens over the sticker (under it near the top of the panel), inside the panel's edges.
-  const openMenu = (cell: Cell, target: HTMLElement) => {
-    const root = rootRef.current;
-    if (!root) return;
-    const box = root.getBoundingClientRect();
-    const r = target.getBoundingClientRect();
-    const below = r.top - box.top < 112;
-    const x = Math.min(Math.max(r.left + r.width / 2 - box.left, 112), box.width - 112);
-    setMenu({ cell, x, y: below ? r.bottom - box.top + 4 : r.top - box.top - 4, below, scrollTop: listRef.current?.scrollTop ?? 0 });
-  };
-
-  const onPointerDown = (e: ReactPointerEvent<HTMLButtonElement>, cell: Cell) => {
-    if (e.pointerType === "mouse") return;
-    const target = e.currentTarget;
-    window.clearTimeout(press.current?.timer);
-    const timer = window.setTimeout(() => {
-      if (!press.current) return;
-      press.current.fired = true;
-      haptic("light");
-      openMenu(cell, target);
-    }, LONG_PRESS_MS);
-    press.current = { timer, x: e.clientX, y: e.clientY, fired: false };
-  };
-  const onPointerMove = (e: ReactPointerEvent) => {
-    const p = press.current;
-    if (p && !p.fired && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 8) {
-      window.clearTimeout(p.timer);
-      press.current = null;
-    }
-  };
-  const onPointerEnd = () => {
-    const p = press.current;
-    if (p && !p.fired) {
-      window.clearTimeout(p.timer);
-      press.current = null;
-    }
-  };
-
   const cellButton = (cell: Cell, key: string, className?: string) => {
     const label = cell.pack ? t("thread.sticker.sendNamed", { name: stickerName(cell.pack, t) }) : t("thread.sticker.sendPicture");
     return (
@@ -214,29 +166,11 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
         aria-label={label}
         title={cell.pack ? stickerName(cell.pack, t) : undefined}
         onClick={() => {
-          // A long press opened the menu: the finger lifting isn't a pick.
-          if (press.current?.fired) {
-            press.current = null;
-            return;
-          }
-          if (dismissing.current) {
-            dismissing.current = false;
-            return;
-          }
           pick(cell);
         }}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          openMenu(cell, e.currentTarget);
-        }}
-        onPointerDown={(e) => onPointerDown(e, cell)}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onPointerLeave={onPointerEnd}
         className={cn(
           "group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[8%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:scale-[0.92]",
-          menu?.cell.ref === cell.ref && "bg-foreground/[0.07]",
+          peek?.ref === cell.ref && "bg-foreground/[0.07]",
           className,
         )}
       >
@@ -265,18 +199,46 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
             ? (added.find((p) => `added-${p.pack.id}` === s)?.pack.name ?? "")
             : (STICKER_PACKS.find((p) => p.id === s)?.title ?? "");
 
-  const favourite = menu ? shelf.favourites.includes(menu.cell.ref) : false;
-  const closeMenu = (focusBack = false) => {
-    const ref = menu?.cell.ref;
-    setMenu(null);
-    if (focusBack && ref) rootRef.current?.querySelector<HTMLElement>(`[data-sticker="${CSS.escape(ref)}"]`)?.focus();
+  const peeked = peek ? cellOf(peek.ref, shelf) : null;
+  const favourite = peek ? shelf.favourites.includes(peek.ref) : false;
+  const closePeek = (focusBack = false) => {
+    const ref = peek?.ref;
+    close();
+    if (focusBack && ref) rootRef.current?.querySelector<HTMLElement>(`[data-sticker="${CSS.escape(ref)}"]`)?.focus({ preventScroll: true });
   };
-  const onMenuKey = (e: ReactKeyboardEvent) => {
-    if (e.key === "Escape") {
-      e.preventDefault();
-      e.stopPropagation();
-      closeMenu(true);
-    }
+  const peekItems: PeekItem[] = peeked
+    ? [
+        {
+          key: "favourite",
+          label: favourite ? t("thread.sticker.removeFavourite") : t("thread.sticker.addFavourite"),
+          icon: favourite ? <HeartOff size={18} strokeWidth={2} aria-hidden /> : <Heart size={18} strokeWidth={2} aria-hidden />,
+          run: () => {
+            setFavourite(peeked.ref, !favourite);
+            toast(favourite ? t("thread.sticker.unfavourited") : t("thread.sticker.favourited"));
+            closePeek();
+          },
+        },
+        ...(peeked.own
+          ? [
+              {
+                key: "delete",
+                label: t("thread.sticker.delete"),
+                icon: <Trash2 size={18} strokeWidth={2} aria-hidden />,
+                danger: true,
+                run: () => {
+                  const id = pictureIdOf(peeked.ref);
+                  closePeek();
+                  if (id) void removeOwnSticker(id).then(() => toast(t("thread.sticker.deleted")));
+                },
+              },
+            ]
+          : []),
+      ]
+    : [];
+  const peekArt = (ref: string) => {
+    const cell = cellOf(ref, shelf);
+    if (!cell) return <PlusSticker id={ref} className="size-full" />;
+    return cell.pack ? <PackStickerImage id={cell.pack.id} className="size-full" /> : <OwnSticker src={cell.url} clip={cell.clip} alt="" />;
   };
 
   // Each of Plus's sets on its own ground, the set's name over it with Plus's mark; locked tiles for anyone without Plus.
@@ -317,16 +279,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   return (
     <div
       ref={rootRef}
-      // While a sticker's menu is open, Escape is the menu's (composer.tsx leaves it alone).
-      data-sticker-menu-open={menu ? "" : undefined}
-      className="relative flex h-full flex-col"
-      onPointerDown={(e) => {
-        dismissing.current = false;
-        if (menu && !(e.target as HTMLElement).closest("[data-sticker-menu]")) {
-          dismissing.current = true;
-          setMenu(null);
-        }
-      }}
+      className="relative flex h-full flex-col [-webkit-touch-callout:none]"
     >
       {!results && (
         <div
@@ -489,68 +442,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
       </div>
       </div>
 
-      <AnimatePresence>
-        {menu && (
-          <motion.div
-            key={menu.cell.ref}
-            data-sticker-menu
-            role="menu"
-            aria-label={menu.cell.pack ? stickerName(menu.cell.pack, t) : t("thread.sticker.yours")}
-            onKeyDown={onMenuKey}
-            className={cn(
-              "menu-surface absolute z-10 w-[208px] -translate-x-1/2 rounded-[16px] p-1",
-              !menu.below && "-translate-y-full",
-            )}
-            style={{ left: menu.x, top: menu.y }}
-            initial={{ opacity: 0, transform: "scale(0.94)" }}
-            animate={{ opacity: 1, transform: "scale(1)" }}
-            exit={{ opacity: 0, transform: "scale(0.96)", transition: { duration: 0.12 } }}
-            transition={spring}
-          >
-            <MenuButton
-              autoFocus
-              icon={favourite ? HeartOff : Heart}
-              label={favourite ? t("thread.sticker.removeFavourite") : t("thread.sticker.addFavourite")}
-              onClick={() => {
-                setFavourite(menu.cell.ref, !favourite);
-                toast(favourite ? t("thread.sticker.unfavourited") : t("thread.sticker.favourited"));
-                closeMenu(true);
-              }}
-            />
-            {menu.cell.own && (
-              <MenuButton
-                danger
-                icon={Trash2}
-                label={t("thread.sticker.delete")}
-                onClick={() => {
-                  const id = pictureIdOf(menu.cell.ref);
-                  closeMenu();
-                  if (id) void removeOwnSticker(id).then(() => toast(t("thread.sticker.deleted")));
-                }}
-              />
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <StickerPeek peek={peek} over={over} onClose={closePeek} art={peekArt} items={peekItems} label={peeked?.pack ? stickerName(peeked.pack, t) : t("thread.sticker.yours")} />
       {plus && !plus.member && <PerkSheet perk={perk ? "stickers" : null} onClose={() => setPerk(false)} />}
     </div>
-  );
-}
-
-function MenuButton({ icon: Icon, label, onClick, danger = false, autoFocus = false }: { icon: LucideIcon; label: string; onClick: () => void; danger?: boolean; autoFocus?: boolean }) {
-  return (
-    <button
-      type="button"
-      role="menuitem"
-      autoFocus={autoFocus}
-      onClick={onClick}
-      className={cn(
-        "focus-inset flex w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
-        danger && "text-(--danger)",
-      )}
-    >
-      <Icon size={17} strokeWidth={1.9} className="shrink-0" />
-      {label}
-    </button>
   );
 }

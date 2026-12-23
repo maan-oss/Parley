@@ -1,7 +1,7 @@
-// Collages for status updates: two to six photos laid out on one picture, made in the browser and shared as one photo update
+// Collages for status updates: two or more photos laid out on one picture, made in the browser and shared as one photo update
 // (sealed like any other). A layout is a list of cells, each a rectangle in fractions of the picture, which is the shape of the
 // status card (9:16). Each photo fills its cell as a cover crop that can be zoomed and moved (CellCrop). No runtime imports, so
-// the unit checks (e2e/status-rules.mjs) can run it on its own. The counts it has layouts for are COLLAGE_MIN to COLLAGE_MAX
+// the unit checks (e2e/status-rules.mjs) can run it on its own. How many it takes: COLLAGE_MIN to COLLAGE_MAX
 // (lib/status.ts).
 
 export interface Cell {
@@ -11,10 +11,8 @@ export interface Cell {
   h: number;
 }
 
-type CollageLayoutId = "2-cols" | "2-rows" | "3-top" | "3-rows" | "3-side" | "4-grid" | "4-top" | "4-rows" | "5-split" | "5-top" | "6-grid" | "6-tall";
-
 export interface CollageLayout {
-  id: CollageLayoutId;
+  id: string;
   cells: Cell[];
 }
 
@@ -37,46 +35,25 @@ export const COLLAGE_GAP = 12;
 export const COLLAGE_RADIUS = 22;
 export const COLLAGE_BACKGROUND = "#0d0d0c";
 
-const third = 1 / 3;
-const rows = (n: number): Cell[] => Array.from({ length: n }, (_, i) => ({ x: 0, y: i / n, w: 1, h: 1 / n }));
-const grid = (cols: number, rowCount: number): Cell[] =>
-  Array.from({ length: cols * rowCount }, (_, i) => ({ x: (i % cols) / cols, y: Math.floor(i / cols) / rowCount, w: 1 / cols, h: 1 / rowCount }));
-
-// The layouts for each number of photos, the first being the one a collage starts with.
-export const COLLAGE_LAYOUTS: Record<number, CollageLayout[]> = {
-  2: [
-    { id: "2-cols", cells: grid(2, 1) },
-    { id: "2-rows", cells: rows(2) },
-  ],
-  3: [
-    { id: "3-top", cells: [{ x: 0, y: 0, w: 1, h: 0.5 }, { x: 0, y: 0.5, w: 0.5, h: 0.5 }, { x: 0.5, y: 0.5, w: 0.5, h: 0.5 }] },
-    { id: "3-rows", cells: rows(3) },
-    { id: "3-side", cells: [{ x: 0, y: 0, w: 0.5, h: 1 }, { x: 0.5, y: 0, w: 0.5, h: 0.5 }, { x: 0.5, y: 0.5, w: 0.5, h: 0.5 }] },
-  ],
-  4: [
-    { id: "4-grid", cells: grid(2, 2) },
-    { id: "4-top", cells: [{ x: 0, y: 0, w: 1, h: 0.55 }, ...[0, 1, 2].map((i) => ({ x: i * third, y: 0.55, w: third, h: 0.45 }))] },
-    { id: "4-rows", cells: rows(4) },
-  ],
-  5: [
-    { id: "5-split", cells: [...grid(2, 1).map((c) => ({ ...c, h: 0.5 })), ...[0, 1, 2].map((i) => ({ x: i * third, y: 0.5, w: third, h: 0.5 }))] },
-    { id: "5-top", cells: [{ x: 0, y: 0, w: 1, h: 0.4 }, ...grid(2, 2).map((c) => ({ ...c, y: 0.4 + c.y * 0.6, h: c.h * 0.6 }))] },
-  ],
-  6: [
-    { id: "6-grid", cells: grid(2, 3) },
-    { id: "6-tall", cells: grid(3, 2) },
-  ],
-};
-
-// The layouts for n photos; none for fewer than two, and six's for more than six.
-export function layoutsFor(n: number): CollageLayout[] {
-  if (n < 2) return [];
-  return COLLAGE_LAYOUTS[Math.min(6, n)] ?? [];
-}
-
-export function layoutById(n: number, id: string): CollageLayout | undefined {
-  const list = layoutsFor(n);
-  return list.find((l) => l.id === id) ?? list[0];
+// One layout for any number: the first across the top, then left and right in turn, one left over across a row of its own.
+// None for fewer than two. The app has the same (updates/Collage.kt).
+export function layoutFor(n: number): CollageLayout | undefined {
+  if (n < 2) return undefined;
+  const rest = n - 1;
+  const rows = 1 + Math.ceil(rest / 2);
+  // The first is a little taller than the rows under it, but for the one of two or three photos.
+  const first = rows === 2 ? 0.5 : 1.25 / (rows + 0.25);
+  const each = (1 - first) / (rows - 1);
+  return {
+    id: `${n}-flow`,
+    cells: [
+      { x: 0, y: 0, w: 1, h: first },
+      ...Array.from({ length: rest }, (_, i) => {
+        const y = first + Math.floor(i / 2) * each;
+        return i === rest - 1 && rest % 2 === 1 ? { x: 0, y, w: 1, h: each } : { x: i % 2 ? 0.5 : 0, y, w: 0.5, h: each };
+      }),
+    ],
+  };
 }
 
 // A cell's rectangle in some box (the picture, or the card on screen), with the gap taken off: half a gap on each inner side,

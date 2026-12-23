@@ -12,6 +12,7 @@ import { spring } from "./ui";
 import { ColourButtonFace } from "./colour-popover";
 import { useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { uploadBlob } from "./upload";
+import { StoryFoot, StoryHead, StoryTool } from "./story-frame";
 import { AudienceChip, ReshareLine, ShareButton, Stage, StageButton, StatusColours, shareInBackground, useShareStatus } from "./status-composer";
 import { WaveBars } from "./status-bits";
 import { useI18n } from "./i18n";
@@ -116,21 +117,40 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
   const ring = 2 * Math.PI * 46;
 
   return (
-    <Stage label={t("status.voice.title")} background={statusBackground(bg)} onClose={onClose}>
-      <div className={cn("relative z-10 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink)}>
-        <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
-          <X size={20} />
-        </StageButton>
-        <span className="flex-1" />
-        {reshare && <ReshareLine name={reshare.name} light={light} />}
-        <span data-colour-toggle className="contents">
-          <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
-            <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
-          </StageButton>
-        </span>
-      </div>
-      <StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} light={light} />
-
+    <Stage
+      label={t("status.voice.title")}
+      background={statusBackground(bg)}
+      onClose={onClose}
+      over={<StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} light={light} />}
+      bar={
+        <>
+          <StoryHead
+            count={1}
+            label={t("status.compose.tools")}
+            light={light}
+            close={
+              <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
+                <X size={20} />
+              </StageButton>
+            }
+          >
+            <span data-colour-toggle className="contents">
+              <StoryTool label={t("status.compose.backgrounds")} on={colourOpen} light={light} onClick={() => setColourOpen((v) => !v)}>
+                <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
+              </StoryTool>
+            </span>
+          </StoryHead>
+          <StoryFoot away={colourOpen} send={<ShareButton label={t("status.voice.share")} disabled={!take} onClick={send} />}>
+            <AudienceChip />
+          </StoryFoot>
+        </>
+      }
+    >
+      {reshare && (
+        <div className={cn("relative z-10 mt-[60px] flex justify-center px-3", ink)}>
+          <ReshareLine name={reshare.name} light={light} />
+        </div>
+      )}
       <div className={cn("relative flex min-h-0 flex-1 flex-col items-center justify-center gap-7 px-7", ink)}>
         <div className="flex h-[132px] w-full max-w-[340px] items-center justify-center">
           {take ? (
@@ -201,18 +221,6 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
         {take && <audio ref={audioRef} src={take.url} preload="auto" onEnded={() => (setPlaying(false), setAt(0))} onPause={() => setPlaying(false)} className="hidden" />}
       </div>
 
-      <motion.div
-        animate={{ y: colourOpen ? "125%" : "0%" }}
-        transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
-        inert={colourOpen || undefined}
-        className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink)}
-      >
-        <div className="flex items-center gap-2">
-          <AudienceChip light={light} />
-          <span className="flex-1" />
-          <ShareButton label={t("status.voice.share")} disabled={!take} onClick={send} light={light} />
-        </div>
-      </motion.div>
     </Stage>
   );
 }

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Crop, TrianglesCenterlineDashedVertical, Play, RotateCw, Sticker, Type, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { StoryBar, StoryTool } from "./story-frame";
+import { StoryFoot, StoryHead, StoryTool } from "./story-frame";
 import { haptic } from "@/lib/haptics";
 import { editedBytes, type VideoEdit } from "@/lib/media/video-plan";
 import { openFrames, type VideoFrames } from "@/lib/media/video-frames";
@@ -106,7 +106,7 @@ export function VideoEditor({
   maxSeconds,
   maxBytes,
   people,
-  head,
+  foot,
   over,
   shareLabel,
   onClose,
@@ -123,7 +123,7 @@ export function VideoEditor({
   // Who can be named in the caption or tagged on it.
   people: User[];
   // What stands along the card's top after close (who sees it), and what stands over the filmstrip.
-  head?: ReactNode;
+  foot?: ReactNode;
   over?: ReactNode;
   shareLabel: string;
   onClose: () => void;
@@ -622,11 +622,7 @@ export function VideoEditor({
       stageRef={stageRef}
       over={
         <>
-          {/* The card's foot: the filmstrip, then the caption, which rides up on the keys alone, over the tools. */}
-          <div inert={!!cropping || arranging || undefined} className={cn("story-foot story-strip z-20 text-white transition-opacity duration-200", (cropping || arranging) && "opacity-0")}>
-            {tooLong && <p className="px-1 pb-2 text-center text-[12.5px] leading-snug text-white/80">{t("media.editor.trimLong", { max: maxSeconds })}</p>}
-            <ClipTrimmer dark duration={video.duration} max={maxSeconds} value={stretch} onChange={changeStretch} frames={frames} turn={turns * 90} flip={flip} playhead={() => videoRef.current?.currentTime ?? null} />
-          </div>
+          {/* Under the card: the caption, which rides up on the keys alone. */}
           <div data-page-vars inert={!!cropping || arranging || undefined} className={cn("story-foot z-20 text-white", (cropping || arranging) && "opacity-0")}>
             {picker.open && <div className="absolute inset-x-0 bottom-full mb-2">{picker.list}</div>}
                 <input
@@ -653,7 +649,7 @@ export function VideoEditor({
                     }
                   }}
                 />
-            {over && <div className="absolute inset-x-0 bottom-full mb-16 flex">{over}</div>}
+            {over && <div className="absolute inset-x-0 bottom-full mb-4 flex">{over}</div>}
           </div>
           {cropping && (
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="absolute inset-x-0 bottom-[calc(var(--sb)+8px)] z-20 flex flex-col items-center gap-3 px-3 text-white">
@@ -680,25 +676,68 @@ export function VideoEditor({
       }
       bar={
         cropping ? null : (
-          <StoryBar label={t("status.compose.tools")} away={arranging} send={<ShareButton label={shareLabel} onClick={() => void share()} />}>
-            <StoryTool label={t("media.editor.cropZoom")} onClick={openCrop}>
-              <Crop size={22} strokeWidth={2} />
-            </StoryTool>
-            <StoryTool label={t("media.editor.addText")} onClick={() => openText(null)} disabled={decor.length >= STATUS_DECOR_MAX}>
-              <Type size={22} strokeWidth={2} />
-            </StoryTool>
-            <StoryTool
-              label={t("thread.emoji.stickers")}
-              on={trayOpen}
-              disabled={decor.length >= STATUS_DECOR_MAX}
-              onClick={() => {
-                setPicked(null);
-                setTrayOpen(true);
-              }}
+          <>
+            <StoryHead
+              count={5}
+              label={t("status.compose.tools")}
+              away={arranging}
+              close={
+                <StageButton label={t("status.compose.close")} onClick={onClose}>
+                  <X size={20} />
+                </StageButton>
+              }
+              under={
+                <div data-story-under>
+                  {tooLong && <p className="px-1 pb-2 text-center text-[12.5px] leading-snug text-white/80">{t("media.editor.trimLong", { max: maxSeconds })}</p>}
+                  <ClipTrimmer dark duration={video.duration} max={maxSeconds} value={stretch} onChange={changeStretch} frames={frames} turn={turns * 90} flip={flip} playhead={() => videoRef.current?.currentTime ?? null} />
+                  <div aria-live="polite" className="pointer-events-none grid justify-items-center pt-2">
+                    <AnimatePresence initial={false}>
+                      {note && (
+                        <motion.p
+                          key={note.at}
+                          initial={{ opacity: 0, y: -4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={spring}
+                          className="glass-dark flex max-w-full items-center gap-2 rounded-full py-2 ps-3 pe-4 text-[13px] leading-snug font-semibold text-white [grid-area:1/1]"
+                        >
+                          {note.hd && <HdIcon size={18} strokeWidth={1.8} />}
+                          {note.text}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              }
             >
-              <Sticker size={22} strokeWidth={2} />
-            </StoryTool>
-          </StoryBar>
+              <StoryTool label={t("media.editor.cropZoom")} onClick={openCrop}>
+                <Crop size={22} strokeWidth={2} />
+              </StoryTool>
+              <StoryTool label={t("media.editor.addText")} onClick={() => openText(null)} disabled={decor.length >= STATUS_DECOR_MAX}>
+                <Type size={22} strokeWidth={2} />
+              </StoryTool>
+              <StoryTool
+                label={t("thread.emoji.stickers")}
+                on={trayOpen}
+                disabled={decor.length >= STATUS_DECOR_MAX}
+                onClick={() => {
+                  setPicked(null);
+                  setTrayOpen(true);
+                }}
+              >
+                <Sticker size={22} strokeWidth={2} />
+              </StoryTool>
+              <StoryTool label={t("media.hd.label")} on={hdOn} pressed={hdOn} onClick={toggleHd}>
+                <HdIcon size={22} strokeWidth={1.8} />
+              </StoryTool>
+              <StoryTool label={mute ? t("status.story.unmute") : t("status.story.mute")} on={mute} pressed={mute} onClick={() => setMute((m) => !m)}>
+                {mute ? <VolumeX size={21} strokeWidth={2} /> : <Volume2 size={21} strokeWidth={2} />}
+              </StoryTool>
+            </StoryHead>
+            <StoryFoot away={arranging} send={<ShareButton label={shareLabel} onClick={() => void share()} />}>
+              {foot}
+            </StoryFoot>
+          </>
         )
       }
     >
@@ -771,53 +810,17 @@ export function VideoEditor({
         </div>
       </div>
 
-      {/* On the card, along its top: close, who sees it and when, HD and the sound; the crop tool's own keys while it is open. */}
-      <motion.div initial={false} animate={{ y: arranging ? -90 : 0 }} transition={SLIDE} inert={arranging || undefined} className="pointer-events-none relative z-20 text-white [&_button]:pointer-events-auto">
-        <div className="flex items-center gap-2 p-2">
-          {cropping ? (
-            <>
-              <button type="button" onClick={cancelCrop} className="glass-dark inline-flex h-11 items-center rounded-full px-4 text-[15px] font-semibold focus-light">
-                {t("common.cancel")}
-              </button>
-              <span className="min-w-0 flex-1" />
-              <button type="button" onClick={doneCrop} className={DONE_BUTTON}>
-                {t("common.done")}
-              </button>
-            </>
-          ) : (
-            <>
-              <StageButton label={t("status.compose.close")} onClick={onClose}>
-                <X size={20} />
-              </StageButton>
-              {head}
-              <StageButton label={t("media.hd.label")} pressed={hdOn} onClick={toggleHd}>
-                <HdIcon size={22} strokeWidth={1.8} />
-              </StageButton>
-              <StageButton label={mute ? t("status.story.unmute") : t("status.story.mute")} pressed={mute} onClick={() => setMute((m) => !m)}>
-                {mute ? <VolumeX size={20} /> : <Volume2 size={20} />}
-              </StageButton>
-            </>
-          )}
+      {/* The crop tool's own keys, along the top while it is open. */}
+      {cropping && (
+        <div className="relative z-20 flex items-center justify-between p-2 text-white">
+          <button type="button" onClick={cancelCrop} className="glass-dark inline-flex h-11 items-center rounded-full px-4 text-[15px] font-semibold focus-light">
+            {t("common.cancel")}
+          </button>
+          <button type="button" onClick={doneCrop} className={DONE_BUTTON}>
+            {t("common.done")}
+          </button>
         </div>
-        {/* A note for a moment under the bar: HD on or off, or how long a clip HD fits. */}
-        <div aria-live="polite" className="pointer-events-none grid justify-items-center px-4 pt-1">
-          <AnimatePresence initial={false}>
-            {note && (
-              <motion.p
-                key={note.at}
-                initial={{ opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={spring}
-                className="glass-dark flex max-w-full items-center gap-2 rounded-full py-2 ps-3 pe-4 text-[13px] leading-snug font-semibold text-white [grid-area:1/1]"
-              >
-                {note.hd && <HdIcon size={18} strokeWidth={1.8} />}
-                {note.text}
-              </motion.p>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
+      )}
 
       <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg="dusk" me={state.me} onPick={fromTray} mentionOff={mentionOff} only={["mention"]} />
       <MentionSheet

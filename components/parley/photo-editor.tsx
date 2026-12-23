@@ -21,7 +21,8 @@ import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
 import { ColourPopover, StrokeIcon } from "./colour-popover";
 import { cn } from "@/lib/cn";
-import { StoryBar, StoryTool, useStoryOpen } from "./story-frame";
+import { StoryTool, useStoryOpen } from "./story-frame";
+import { HdIcon } from "./ui";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { useI18n } from "./i18n";
@@ -636,7 +637,9 @@ export function PhotoEditor({
   sendLabel,
   maxCaption = 1000,
   story = false,
-  head,
+  extra,
+  extraTools = 0,
+  foot,
   over,
   mentionPeople,
   motion: withMotion = false,
@@ -664,7 +667,10 @@ export function PhotoEditor({
   // A story's: laid out on its card, 9 by 16 (story-frame.tsx), with what stands along the card's top after close, and what
   // stands over its caption.
   story?: boolean;
-  head?: ReactNode;
+  // A story's: more tools at the end of the row along its top (and how many), and the row under the caption that Send ends.
+  extra?: ReactNode;
+  extraTools?: number;
+  foot?: ReactNode;
   over?: ReactNode;
   // The people "@" in the caption offers (a status update's audience, status-mentions.tsx). None: no list.
   mentionPeople?: User[];
@@ -2023,6 +2029,18 @@ export function PhotoEditor({
   };
   const tool = "glass-dark relative grid size-11 shrink-0 place-items-center rounded-full text-white transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] focus-light disabled:opacity-35";
   const doneButton = "metal-bright inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96] focus-light";
+  const sendKey = (
+    <button
+      type="button"
+      aria-label={sendLabel ?? t("media.editor.send")}
+      title={sendLabel ?? t("media.editor.send")}
+      onClick={() => void send()}
+      disabled={!bmp}
+      className="metal-bright grid size-11 shrink-0 place-items-center rounded-full leading-none transition-transform active:scale-[0.92] disabled:opacity-40 focus-light"
+    >
+      <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" />
+    </button>
+  );
   const fill = ((zoom - 1) / (MAX_ZOOM - 1)) * 100;
   const rtl = dir === "rtl";
   // The bars step aside while a stroke is drawn, a text is moved or written, as WhatsApp's do.
@@ -2061,8 +2079,8 @@ export function PhotoEditor({
     >
       {/* Laid out as every story is (story-frame.tsx): the card, or for a photo to a chat the whole room between the bars, with
           the tools in one row under it. Neither the keyboard nor a drawer ever changes the picture's size. */}
-      <div className={cn("story relative h-full w-full overflow-hidden", story ? "md:h-[min(92vh,900px)] md:w-[calc((min(92vh,900px)-60px)*9/16)] md:rounded-[28px]" : "story-room")}>
-      <div className={cn("story-top group/top z-[5] flex items-center", bars)}>
+      <div className={cn("story relative h-full w-full overflow-hidden", story ? "md:h-[min(92vh,900px)] md:w-[max(376px,calc((min(92vh,900px)-112px)*9/16))] md:rounded-[28px]" : "story-room")}>
+      <div className={cn("story-top z-[5] flex items-center", bars)} style={{ "--tools": 6 + extraTools } as React.CSSProperties}>
         {/* Each mode's buttons come in as the last mode's go: a short drop and a fade, so the bar is seen to change. */}
         <AnimatePresence mode="popLayout" initial={false}>
         {cropping ? (
@@ -2105,11 +2123,54 @@ export function PhotoEditor({
             </button>
           </motion.div>
         ) : (
-          <motion.div key="main" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
-            <button type="button" data-editor-tool="close" aria-label={t("media.editor.close")} title={t("media.editor.close")} onClick={onCancel} className={tool}>
-              <X size={20} strokeWidth={2} />
-            </button>
-            {head ?? <span className="min-w-0 flex-1" />}
+          <motion.div key="main" className="w-full" initial={barIn} animate={barRest} exit={barOut} transition={spring}>
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" data-editor-tool="close" aria-label={t("media.editor.close")} title={t("media.editor.close")} onClick={onCancel} className={tool}>
+                <X size={20} strokeWidth={2} />
+              </button>
+              <div role="toolbar" aria-label={t("media.editor.tools")} data-story-tools className="glass-dark flex h-11 items-center rounded-full px-[3px]">
+                <StoryTool label={t("media.editor.crop")} onClick={startCrop} disabled={!bmp}>
+                  <Crop size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool ref={textButtonRef} tool="text" label={t("media.editor.addText")} onClick={() => openText(null)} disabled={!bmp}>
+                  <Type size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool
+                  tool="sticker"
+                  label={t("thread.emoji.stickers")}
+                  disabled={!bmp}
+                  onClick={() => {
+                    setChosen(null);
+                    setStickersAsked(true);
+                    setStickersOpen(true);
+                  }}
+                >
+                  <Sticker size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool
+                  tool="filters"
+                  label={t("calls.effects.filters")}
+                  on={!!tones}
+                  disabled={!bmp}
+                  onClick={() => {
+                    if (!bmp) return;
+                    haptic("light");
+                    setTones((now) => (now ? null : toneSwatches(bmp, 132)));
+                  }}
+                >
+                  <WandSparkles size={22} strokeWidth={2} />
+                </StoryTool>
+                <StoryTool ref={drawButtonRef} tool="draw" label={t("media.editor.draw")} onClick={startDraw} disabled={!bmp}>
+                  <Pencil size={22} strokeWidth={2} />
+                </StoryTool>
+                {extra}
+                {/* HD: the photo goes at up to 2560 pixels instead of 1280. Send original sends the file itself, so HD rests then. */}
+                <StoryTool label={t("media.hd.label")} on={hdOn} pressed={hdOn} disabled={!bmp} onClick={toggleHd}>
+                  <HdIcon size={22} strokeWidth={1.8} />
+                </StoryTool>
+              </div>
+            </div>
+            {/* Under close, once there is something to take back. */}
             <AnimatePresence initial={false}>
               {past.length > 0 && (
                 <motion.button
@@ -2123,14 +2184,12 @@ export function PhotoEditor({
                   animate={{ opacity: 1, transform: "scale(1)" }}
                   exit={{ opacity: 0, transform: `scale(${reduce ? 1 : 0.7})` }}
                   transition={spring}
-                  className={tool}
+                  className={cn(tool, "absolute top-[52px] left-0")}
                 >
-                  <Undo2 size={20} strokeWidth={1.8} />
+                  <Undo2 size={20} strokeWidth={2} />
                 </motion.button>
               )}
             </AnimatePresence>
-            {/* HD: the photo goes at up to 2560 pixels instead of 1280. Send original sends the file itself, so HD rests then. */}
-            <HdButton hd={hdOn} disabled={!bmp} onToggle={toggleHd} className={cn("size-11", !hdOn && "glass-dark")} />
           </motion.div>
         )}
         </AnimatePresence>
@@ -2394,7 +2453,7 @@ export function PhotoEditor({
         )}
       </div>
 
-      {/* The caption, along the card's foot; it rides up on the keys, over the tools. */}
+      {/* The caption, under the picture; it rides up on the keys. For a chat, Send ends its row. */}
       <div data-page-vars inert={cropping || drawing || undefined} className={cn("story-foot z-[4] flex flex-col gap-2", bars, (cropping || drawing) && "pointer-events-none opacity-0")}>
               <AnimatePresence initial={false}>
                 {tones && (
@@ -2459,9 +2518,9 @@ export function PhotoEditor({
                   onPick={(at) => void pickCover(at)}
                 />
               )}
-              <div className="relative">
+              <div className="relative flex items-center gap-2">
                 {mentions.open && <div className="absolute inset-x-0 bottom-full z-10 mb-2">{mentions.list}</div>}
-                <label className="glass-dark flex h-11 min-w-0 items-center gap-1 rounded-full ps-4 pe-1.5">
+                <label className="glass-dark flex h-11 min-w-0 flex-1 items-center gap-1 rounded-full ps-4 pe-1.5">
                   <input
                     ref={captionRef}
                     value={viewOnce ? "" : caption}
@@ -2531,7 +2590,14 @@ export function PhotoEditor({
                     </button>
                   )}
                 </label>
+                {!foot && sendKey}
               </div>
+      {foot && (
+        <div inert={cropping || drawing || undefined} className={cn("story-who z-[4] flex items-center gap-2 text-white", bars, (cropping || drawing) && "pointer-events-none opacity-0")}>
+          {foot}
+          {sendKey}
+        </div>
+      )}
       </div>
 
       <div className={cn("transition-opacity duration-300", (quiet || !settled) && "pointer-events-none opacity-0")}>
@@ -2629,60 +2695,7 @@ export function PhotoEditor({
               />
             </Dock>
             </motion.div>
-          ) : (
-            <motion.div key="main" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade}>
-              <StoryBar
-                label={t("media.editor.tools")}
-                send={
-                <button
-                  type="button"
-                  aria-label={sendLabel ?? t("media.editor.send")}
-                  title={sendLabel ?? t("media.editor.send")}
-                  onClick={() => void send()}
-                  disabled={!bmp}
-                  className="metal-bright grid size-12 shrink-0 place-items-center rounded-full leading-none transition-transform active:scale-[0.92] disabled:opacity-40 focus-light"
-                >
-                  <Send size={20} strokeWidth={2} className="block rtl:-scale-x-100" />
-                </button>
-                }
-              >
-                <StoryTool label={t("media.editor.crop")} onClick={startCrop} disabled={!bmp}>
-                  <Crop size={22} strokeWidth={2} />
-                </StoryTool>
-                <StoryTool ref={textButtonRef} tool="text" label={t("media.editor.addText")} onClick={() => openText(null)} disabled={!bmp}>
-                  <Type size={22} strokeWidth={2} />
-                </StoryTool>
-                <StoryTool
-                  tool="sticker"
-                  label={t("thread.emoji.stickers")}
-                  disabled={!bmp}
-                  onClick={() => {
-                    setChosen(null);
-                    setStickersAsked(true);
-                    setStickersOpen(true);
-                  }}
-                >
-                  <Sticker size={22} strokeWidth={2} />
-                </StoryTool>
-                <StoryTool
-                  tool="filters"
-                  label={t("calls.effects.filters")}
-                  on={!!tones}
-                  disabled={!bmp}
-                  onClick={() => {
-                    if (!bmp) return;
-                    haptic("light");
-                    setTones((now) => (now ? null : toneSwatches(bmp, 132)));
-                  }}
-                >
-                  <WandSparkles size={22} strokeWidth={2} />
-                </StoryTool>
-                <StoryTool ref={drawButtonRef} tool="draw" label={t("media.editor.draw")} onClick={startDraw} disabled={!bmp}>
-                  <Pencil size={22} strokeWidth={2} />
-                </StoryTool>
-              </StoryBar>
-            </motion.div>
-          )}
+          ) : null}
           </AnimatePresence>
         </div>
       </div>

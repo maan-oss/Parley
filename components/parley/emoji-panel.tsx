@@ -4,8 +4,9 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Suspense, lazy, startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { Clock3, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trophy, X } from "lucide-react";
+import { Clock3, Delete, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
 import { Unfold, useReduceMotion } from "./ui";
 import { useSlidingPill } from "./sliding-pill";
@@ -135,6 +136,7 @@ const CATEGORY_NAMES: Record<EmojiCategory | "recent", Key> = {
 // message box, so several can go in one after another.
 export function EmojiPanel({
   onPick,
+  onDelete,
   onGif,
   onMakeGif,
   onSticker,
@@ -146,6 +148,8 @@ export function EmojiPanel({
   onBrowse,
 }: {
   onPick: (emoji: string) => void;
+  // Takes out what stands before the caret, where the panel writes into a box: the key at the panel's foot.
+  onDelete?: () => void;
   onGif?: (gif: GifSend) => void;
   onMakeGif?: () => void;
   onSticker?: (pick: StickerPick) => void;
@@ -267,7 +271,57 @@ export function EmojiPanel({
           </div>
         </div>
       )}
+      {onDelete && <DeleteKey shown={tab === "emoji"} onDelete={onDelete} />}
     </div>
+  );
+}
+
+// The delete key at the end of the panel's foot, level with the pill: a press takes one out, held it keeps on, faster after a
+// moment, as a keyboard's does.
+function DeleteKey({ shown, onDelete }: { shown: boolean; onDelete: () => void }) {
+  const { t } = useI18n();
+  const latest = useRef(onDelete);
+  useLayoutEffect(() => {
+    latest.current = onDelete;
+  });
+  const timer = useRef(0);
+  const stop = () => window.clearTimeout(timer.current);
+  useEffect(() => stop, []);
+  const press = () => {
+    stop();
+    let n = 0;
+    const again = () => {
+      haptic("selection");
+      latest.current();
+      n += 1;
+      timer.current = window.setTimeout(again, n === 1 ? 420 : n < 12 ? 95 : 55);
+    };
+    again();
+  };
+  return (
+    <button
+      type="button"
+      aria-label={t("common.delete")}
+      data-emoji-delete
+      inert={!shown || undefined}
+      onMouseDown={keep}
+      onContextMenu={keep}
+      onPointerDown={(e) => {
+        if (e.button !== 0) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        press();
+      }}
+      onPointerUp={stop}
+      onPointerCancel={stop}
+      onKeyDown={(e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        latest.current();
+      }}
+      className={cn("menu-glass absolute end-3 bottom-2.5 z-[3] grid size-11 touch-none place-items-center rounded-full text-foreground transition-[scale,opacity] duration-150 select-none [-webkit-touch-callout:none] active:scale-[0.92]", !shown && "pointer-events-none scale-75 opacity-0")}
+    >
+      <Delete size={21} strokeWidth={2} aria-hidden className="-translate-x-px rtl:-scale-x-100" />
+    </button>
   );
 }
 

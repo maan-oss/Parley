@@ -21,7 +21,7 @@ import { ChevronLeft, ChevronRight, Clock, Images, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { useI18n } from "./i18n";
-import { Avatar, useLayer, useMounted, useReduceMotion } from "./ui";
+import { Avatar, IconButton, useLayer, useMounted, useReduceMotion } from "./ui";
 import { keptPhotoUrl, photoUrl } from "./plan-api";
 import { RollingText } from "./plan-expense";
 
@@ -146,11 +146,9 @@ export function PlanAlbum({
   );
 }
 
-const plainKey = "grid size-10 place-items-center rounded-full bg-black/[0.05] text-current transition-[background-color,scale] hover:bg-black/[0.08] active:scale-[0.9] dark:bg-white/[0.1]";
-
-// A white chip in a sentence ("[84] photos over [5 days]").
+// A piece of a sentence on the key's own glass ("[84] photos over [5 days]"): it tells, and takes no press.
 function Chip({ children }: { children: ReactNode }) {
-  return <span className="inline-flex h-[32px] items-center gap-1.5 rounded-full bg-white px-3 align-middle text-[15.5px] font-semibold text-[#111114] dark:bg-white/[0.12] dark:text-white">{children}</span>;
+  return <span className="glass inline-flex h-[34px] items-center gap-1.5 rounded-full px-3.5 align-middle text-[15.5px] font-semibold">{children}</span>;
 }
 
 // A sentence from a translation with chips in it: the translation is given markers for its placeholders and split on them,
@@ -200,6 +198,21 @@ function dayCount(locale: string, n: number): string {
 }
 
 // ---------- 1. Gathering ----------
+
+// A name set as large as it goes: short words share a line, and the widest line runs a little past the drawer's sides. Up to
+// four lines.
+function bigWords(title: string, w: number): { lines: string[]; size: number } {
+  const words = title.trim().split(/\s+/).filter(Boolean);
+  const longest = Math.max(5, ...words.map((x) => [...x].length));
+  const lines: string[] = [];
+  for (const x of words) {
+    const last = lines.at(-1);
+    if (last && [...last].length + 1 + [...x].length <= longest) lines[lines.length - 1] = `${last} ${x}`;
+    else lines.push(x);
+  }
+  const shown = lines.slice(0, 4);
+  return { lines: shown, size: Math.min(200, (w * 1.08) / (Math.max(4, ...shown.map((x) => [...x].length)) * 0.55)) };
+}
 
 const GRID = 3;
 const CELLS = GRID * GRID;
@@ -366,19 +379,22 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
   const ready = !!box;
   const come = (y: number) => (reduce ? 0 : 0.18 + (y / h) * 0.75);
   const giving = flights.length ? flights[flights.length - 1].photo.who : null;
+  const bigName = useMemo(() => bigWords(title, w), [title, w]);
   const stack = [tiles[0], tiles[1], tiles[2]].map((p) => p && urls[p.id]);
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
       <div className="relative z-20 flex shrink-0 items-center px-3.5 pt-3.5">
-        <button type="button" aria-label={t("common.close")} onClick={onClose} className={plainKey}>
-          <X size={19} strokeWidth={2.2} aria-hidden />
-        </button>
+        <IconButton label={t("common.close")} icon={X} onClick={onClose} />
         <p className="min-w-0 flex-1 truncate text-center text-[17px] font-semibold">{t("chats.plan.albumTitle")}</p>
-        <span className="size-10" />
+        <span className="size-11" />
       </div>
-      {/* The plan's name, huge and faint, behind everything. */}
-      <p aria-hidden dir="auto" className="pointer-events-none absolute inset-x-0 top-[54px] line-clamp-2 px-3 text-center leading-[0.95] font-black tracking-[-0.055em] [overflow-wrap:anywhere] text-black/[0.055] dark:text-white/[0.06]" style={{ fontSize: `clamp(38px, ${Math.round((w * 1.5) / Math.max(5, title.length > 12 ? Math.max(title.length * 0.56, ...title.split(/\s+/).map((x) => x.length * 1.15)) : title.length))}px, 100px)` }}>
-        {title}
+      {/* The plan's name, as large as the drawer is wide and a little more, a word to a line, faint behind everything. */}
+      <p aria-hidden dir="auto" data-album-name className="pointer-events-none absolute inset-x-[-10%] top-[50px] text-center leading-[0.84] font-black tracking-[-0.06em] text-foreground/[0.07]" style={{ fontSize: bigName.size }}>
+        {bigName.lines.map((x, i) => (
+          <span key={i} className="block whitespace-nowrap">
+            {x}
+          </span>
+        ))}
       </p>
       <div
         ref={stage}
@@ -510,7 +526,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
               else setCount(total);
             }
           }}
-          className="flex h-[46px] items-center gap-1 rounded-full bg-white px-6 text-[15.5px] font-semibold text-[#111] transition-transform select-none [-webkit-touch-callout:none] active:scale-[0.95] dark:bg-white/[0.14] dark:text-white"
+          className="glass flex h-[46px] items-center gap-1 rounded-full px-6 text-[15.5px] font-semibold transition-transform select-none [-webkit-touch-callout:none] active:scale-[0.95]"
           data-album-gather
         >
           <AnimatePresence mode="popLayout" initial={false}>
@@ -612,9 +628,7 @@ function People({ planId, planKey, title, photos, who, away, onBack, onOpen }: {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex shrink-0 items-center px-3.5 pt-3.5">
-        <button type="button" aria-label={t("common.back")} onClick={onBack} className={plainKey}>
-          <ChevronLeft size={23} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
-        </button>
+        <IconButton label={t("common.back")} icon={ChevronLeft} mirror onClick={onBack} />
       </div>
       <motion.div className="flex min-h-0 flex-1 flex-col" initial={false} animate={away ? { opacity: 0, filter: "blur(8px)", scale: 1.02 } : { opacity: 1, filter: "blur(0px)", scale: 1 }} transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}>
         <div className="shrink-0 pt-0.5 pb-4 text-center">
@@ -890,9 +904,7 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
   return (
     <div ref={root} className="absolute inset-0 flex flex-col">
       <div className="flex shrink-0 items-center px-3.5 pt-3.5">
-        <button type="button" aria-label={t("common.back")} onClick={onBack} className={plainKey}>
-          <ChevronLeft size={23} strokeWidth={2} aria-hidden className="rtl:-scale-x-100" />
-        </button>
+        <IconButton label={t("common.back")} icon={ChevronLeft} mirror onClick={onBack} />
       </div>
       <motion.div className="shrink-0 pt-0.5 text-center" {...words} transition={{ duration: closing ? 0.2 : 0.6, delay: closing ? 0 : 0.12 }}>
         <p dir="auto" className="truncate px-6 text-[21px] font-bold tracking-[-0.02em]">

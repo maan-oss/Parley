@@ -23,9 +23,9 @@ export const STATUS_VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"]
 export const STATUS_VOICE_MAX_SECONDS = 30;
 export const STATUS_VOICE_BARS = 44;
 
-// A collage: two to six photos laid out on one picture (lib/collage.ts).
+// A collage: two or more photos laid out on one picture (lib/collage.ts).
 export const COLLAGE_MIN = 2;
-export const COLLAGE_MAX = 6;
+export const COLLAGE_MAX = 30;
 
 // The most people one update may mention, and the lengths of a sticker's words.
 export const STATUS_MENTIONS_MAX = 10;

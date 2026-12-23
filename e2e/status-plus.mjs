@@ -558,7 +558,7 @@ try {
   const collage = A.getByRole("dialog", { name: "New collage" });
   await collage.waitFor({ timeout: T });
   await collage.getByRole("button", { name: "Photo 4 of 4" }).waitFor({ timeout: T });
-  await collage.getByRole("radio", { name: "One big, three below" }).click();
+  // The first across the top, the next two side by side, the last across a row of its own (lib/collage.ts).
   await A.waitForTimeout(500);
   const box1 = await collage.getByRole("button", { name: "Photo 1 of 4" }).boundingBox();
   const box2 = await collage.getByRole("button", { name: "Photo 2 of 4" }).boundingBox();
@@ -578,7 +578,7 @@ try {
   await B.waitForFunction((el) => el.complete && el.naturalWidth > 0, await img.elementHandle(), { timeout: T });
   await B.waitForTimeout(300);
   await shot(B, "20-ben-collage-viewer-phone.png");
-  // The colour at the middle of each cell of "One big, three below", after the first two photos were swapped.
+  // The colour at the middle of each cell, after the first two photos were swapped.
   const sampled = await img.evaluate((el) => {
     const c = document.createElement("canvas");
     c.width = el.naturalWidth;
@@ -586,7 +586,7 @@ try {
     const g = c.getContext("2d");
     g.drawImage(el, 0, 0);
     const at = (fx, fy) => [...g.getImageData(Math.round(fx * c.width), Math.round(fy * c.height), 1, 1).data].slice(0, 3);
-    return { w: c.width, h: c.height, cells: [at(0.5, 0.275), at(1 / 6, 0.775), at(0.5, 0.775), at(5 / 6, 0.775)], gap: at(0.5, 0.551) };
+    return { w: c.width, h: c.height, cells: [at(0.5, 0.19), at(0.25, 0.54), at(0.75, 0.54), at(0.5, 0.85)], gap: at(0.5, 1.25 / 3.25) };
   });
   const near = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 40);
   const want = [COLOURS[1][2], COLOURS[0][2], COLOURS[2][2], COLOURS[3][2]];

@@ -744,13 +744,15 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       const el = e.target as HTMLElement | null;
       if (el instanceof HTMLInputElement && el.value && (panel === "emoji" ? emojiRef : attachRef).current?.contains(el)) return;
       // A sticker's menu inside the panel closes first (sticker-panel.tsx).
-      if ((panel === "emoji" ? emojiRef : attachRef).current?.querySelector("[data-sticker-menu-open]")) return;
+      if ((panel === "emoji" ? emojiRef : attachRef).current?.querySelector("[data-sticker-menu-open]") || document.querySelector("[data-sticker-peek]")) return;
       e.preventDefault();
       e.stopImmediatePropagation();
       setPanel(null);
       if (keys) taRef.current?.focus({ preventScroll: true });
     };
     const onDown = (e: PointerEvent) => {
+      // A sticker seen large (sticker-peek.tsx) is over everything, and the panel's own.
+      if ((e.target as HTMLElement).closest?.("[data-sticker-peek]")) return;
       // The emoji panel standing as a keyboard is outside the composer (along the screen's foot), and counts as in it.
       if (!rootRef.current?.contains(e.target as Node) && !emojiRef.current?.contains(e.target as Node)) setPanel(null);
     };
@@ -1323,6 +1325,21 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     const next = text.slice(0, start) + emoji + text.slice(end);
     onTextChange(next);
     placeCaret(caretAfter, start + emoji.length);
+  };
+
+  // The panel's delete key: what is selected, or the one character (a whole emoji, however it is made up) before the caret.
+  const deleteBack = () => {
+    const ta = taRef.current;
+    const end = ta?.selectionEnd ?? text.length;
+    let start = ta?.selectionStart ?? text.length;
+    if (start === end) {
+      if (!start) return;
+      const before = text.slice(0, start);
+      const last = typeof Intl.Segmenter === "function" ? [...new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(before.slice(-40))].at(-1)?.segment : [...before].at(-1);
+      start -= last?.length ?? 1;
+    }
+    onTextChange(text.slice(0, start) + text.slice(end));
+    placeCaret(caretAfter, start);
   };
 
   // On a phone or a tablet a panel takes the keyboard's place: with the keys up, straight into it, as they go. From the
@@ -1907,9 +1924,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   // The emoji, sticker and GIF panel is drawn once and kept: it doesn't draw again with each letter typed (its callbacks are
   // read from a ref that follows them), which made every key in the box redraw the whole panel behind it.
-  const panelActs = useRef({ insertEmoji, sendSticker, sendGif, growDock });
+  const panelActs = useRef({ insertEmoji, deleteBack, sendSticker, sendGif, growDock });
   useLayoutEffect(() => {
-    panelActs.current = { insertEmoji, sendSticker, sendGif, growDock };
+    panelActs.current = { insertEmoji, deleteBack, sendSticker, sendGif, growDock };
   });
   const emojiPanel = useMemo(
     () => (
@@ -1918,6 +1935,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         fill={docked}
         ahead={!emojiSeen}
         onPick={(e) => panelActs.current.insertEmoji(e)}
+        onDelete={() => panelActs.current.deleteBack()}
         onSticker={broadcast || wordsOnly ? undefined : (pick) => panelActs.current.sendSticker(pick)}
         // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
         // leaves it where it was.
