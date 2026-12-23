@@ -366,7 +366,9 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                                     if (before == null || app.parley.android.data.Fmt.dayLabel(before.optLong("at")) != day) Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
                                         Txt(day, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.sp), weight = FontWeight.Medium, modifier = Modifier.clip(CircleShape).background(c.bubbleIn.copy(alpha = 0.86f)).padding(horizontal = 12.dp, vertical = 3.dp))
                                     }
-                                    PostCard(p, ch!!, nav, role) { tick++ }
+                                    // Posts minutes apart read as one run, named once.
+                                    val first = before == null || p.optLong("at") - before.optLong("at") > 5 * 60_000 || app.parley.android.data.Fmt.dayLabel(before.optLong("at")) != day
+                                    PostCard(p, ch!!, nav, role, first) { tick++ }
                                 }
                             }
                         }
@@ -458,7 +460,7 @@ private fun ChannelNote(ch: JSONObject, following: Boolean, modifier: Modifier) 
 }
 
 @Composable
-private fun PostCard(p: JSONObject, ch: JSONObject, nav: Navigator, role: String, onChanged: () -> Unit) {
+private fun PostCard(p: JSONObject, ch: JSONObject, nav: Navigator, role: String, first: Boolean, onChanged: () -> Unit) {
     val owner = role == "owner"
     val repo = ParleyApp.instance.repo
     val scope = rememberCoroutineScope()
@@ -494,7 +496,7 @@ private fun PostCard(p: JSONObject, ch: JSONObject, nav: Navigator, role: String
     }
     val staff = role == "owner" || role == "admin" || role == "editor"
     val full = media != null || poll != null
-    Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 44.dp, top = 3.dp, bottom = 3.dp)) {
+    Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 44.dp, top = if (first) 6.dp else 1.5.dp, bottom = 1.5.dp)) {
         Column(Modifier.widthIn(max = 460.dp).then(if (full) Modifier.fillMaxWidth() else Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)).onGloballyPositioned { at = it.boundsInWindow() }.press(scaleTo = 0.99f) { menu() }.clip(RoundedCornerShape(20.dp)).background(c.bubbleIn).border(0.5.dp, c.border, RoundedCornerShape(20.dp))) {
             if (media != null) {
                 var bmp by remember(media) { mutableStateOf<Bitmap?>(repo.cachedPicture("/media/$media")) }
@@ -504,7 +506,7 @@ private fun PostCard(p: JSONObject, ch: JSONObject, nav: Navigator, role: String
                 }
             }
             Column(Modifier.fillMaxWidth().padding(start = 14.dp, end = 12.dp, top = 8.dp)) {
-                Txt(ch.optString("name"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = app.parley.android.ui.theme.nameInk(ch.optInt("hue"), c.dark), weight = FontWeight.SemiBold, maxLines = 1)
+                if (first) Txt(ch.optString("name"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = app.parley.android.ui.theme.nameInk(ch.optInt("hue"), c.dark), weight = FontWeight.SemiBold, maxLines = 1)
                 val body = p.optString("body")
                 val find = app.parley.android.ui.thread.LocalFind.current
                 if (body.isNotBlank()) androidx.compose.foundation.text.BasicText(remember(body, find, c.dark) { app.parley.android.ui.thread.linked(body, find) }, style = P.type.body.copy(fontSize = 16.sp, lineHeight = 21.8.sp, color = c.foreground), modifier = Modifier.padding(top = 1.dp))

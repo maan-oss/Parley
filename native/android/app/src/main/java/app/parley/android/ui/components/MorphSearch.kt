@@ -73,7 +73,9 @@ fun MorphSearch(value: String, onChange: (String) -> Unit, placeholder: String, 
         val k = m.coerceIn(0f, 1f)
         val wide = maxWidth - 52.dp
         // Beside the key once there is room for both; it comes out from behind it.
-        Box(Modifier.align(Alignment.CenterEnd).padding(end = lerp(0.dp, 52.dp, (k / 0.3f).coerceAtMost(1f))).width(lerp(44.dp, wide, m).coerceIn(44.dp, wide + 4.dp)).height(44.dp).liquidGlass(c, CircleShape)) {
+        Box(Modifier.align(Alignment.CenterEnd).padding(end = lerp(0.dp, 52.dp, (k / 0.3f).coerceAtMost(1f))).width(lerp(44.dp, wide, m).coerceIn(44.dp, wide + 4.dp)).height(44.dp)) {
+            // The glass on its own under the words, so what it does as it stretches never touches them.
+            Box(Modifier.matchParentSize().liquidGlass(c, CircleShape))
             Row(Modifier.fillMaxSize().graphicsLayer { alpha = ((k - 0.15f) / 0.5f).coerceIn(0f, 1f) }.padding(start = 15.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Lucide.search, c.mutedForeground, size = 18.dp, stroke = 2f)
                 Box(Modifier.padding(start = 9.dp).weight(1f), contentAlignment = Alignment.CenterStart) {

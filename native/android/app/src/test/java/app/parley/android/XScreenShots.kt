@@ -325,6 +325,15 @@ class XScreenShots {
         compose.mainClock.autoAdvance = true
         ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u, null, JSONObject().put("lat", -27.4800).put("lng", 153.0400).put("name", "North end").toString())
         settle(2500); shot("x-chat-live")
+        // Search comes out of the ⋯ key and goes back into it.
+        compose.mainClock.autoAdvance = false
+        tap(compose.onNodeWithContentDescription(app.parley.android.data.t("thread.moreOptions"))); settle(900)
+        tap(compose.onNodeWithText("Search"))
+        for (i in 0 until 10) { settle(50); shot("x-tfind-%02d".format(i)) }
+        settle(700); shot("x-tfind-open")
+        compose.onNodeWithContentDescription("Close search").performClick()
+        for (i in 0 until 8) { settle(50); shot("x-tfindout-%02d".format(i)) }
+        compose.mainClock.autoAdvance = true
     }
 
     /** A voice message's words lighting up as they are said; the copy key turning; a language the phone has in another region. */
@@ -334,6 +343,12 @@ class XScreenShots {
         assertEquals("en-US", T.match(listOf("de-DE", "en-US"), "en-AU"))
         assertEquals("en_AU", T.match(listOf("en-US", "en_AU"), "en-AU"))
         assertEquals(null, T.match(listOf("de-DE"), "en-AU"))
+        // Minutes left, from how fast they have really come closer: nothing until that can be told.
+        val way = app.parley.android.ui.thread.OnTheWay
+        way.note("w", -27.46, 153.02, 3000.0, 0L); way.note("w", -27.461, 153.021, 2950.0, 20_000L)
+        assertEquals(null, way.minutes("w"))
+        way.note("w", -27.465, 153.025, 2400.0, 60_000L)
+        assertEquals(4, way.minutes("w")); assertTrue(way.riding("w")); assertEquals(3, way.trail("w").size)
         var played by mutableStateOf<Float?>(null)
         compose.mainClock.autoAdvance = false
         val words = "Morning! The water is lovely, bring a towel and meet us at the north end around seven."

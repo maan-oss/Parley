@@ -189,7 +189,7 @@ export function ChannelFoot({
               </motion.div>
             ) : (
               children && (
-                <motion.button key={children.label} {...SOFT} transition={QUICK} type="button" onClick={children.run} data-channel-main={children.mark} className="absolute inset-0 truncate px-5 text-[16px] font-semibold active:opacity-70">
+                <motion.button key={children.label} {...SOFT} transition={QUICK} type="button" onClick={children.run} data-channel-main={children.mark} {...{ [`data-channel-${children.mark}`]: "" }} className="absolute inset-0 truncate px-5 text-[16px] font-semibold active:opacity-70">
                   {children.label}
                 </motion.button>
               )

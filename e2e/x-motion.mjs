@@ -268,7 +268,7 @@ await step("a friend's recording: its mark, its bars and the words under it with
   await A.waitForTimeout(500);
   const pass = () => line.evaluate((el) => getComputedStyle(el).backgroundPositionX);
   const a = await pass();
-  await film(A, "recording", 8, { x: 0, y: 560, width: 393, height: 292 });
+  await film(A, "recording", 8, { x: 0, y: 90, width: 393, height: 230 });
   if (a === (await pass())) throw new Error("the light stands still");
   const f = film(A, "grow", 10);
   await finger.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
@@ -321,6 +321,49 @@ if (fs.existsSync(song))
     await card.getByRole("button", { name: "Pause" }).click();
     return `${Math.round(shut)} to ${Math.round(open)} px`;
   });
+
+await step("a plan in the chat is a ticket with its bill, settling", async () => {
+  await A.goto(`${BASE}/new/chat`);
+  await A.getByRole("button", { name: /^New plan/ }).click();
+  const sheet = A.getByRole("dialog", { name: "New plan" });
+  await sheet.getByLabel("What’s the plan?", { exact: true }).fill("Dinner at the wharf");
+  await sheet.locator("[data-plan-when]").click();
+  await A.waitForTimeout(400);
+  await sheet.locator("[data-plan-submit]").click();
+  await A.locator("[data-plan-made]").waitFor({ timeout: T });
+  const link = (await A.locator("[data-plan-link]").innerText()).trim();
+  await B.goto(link);
+  await B.locator("[data-plan-choice=yes]").click();
+  const reply = B.locator("[data-plan-reply-sheet]");
+  await reply.waitFor({ timeout: T });
+  const name = reply.locator("[data-plan-name]");
+  if (await name.count()) await name.fill("Ben Hart");
+  await reply.locator("[data-plan-send]").click();
+  await B.locator("[data-plan-choice=yes][aria-checked=true]").waitFor({ timeout: T });
+  await A.goto(link);
+  await A.locator("[data-plan-add-cost]").click();
+  const cost = A.locator("[data-add-expense]");
+  await cost.waitFor({ timeout: T });
+  for (const k of "90") await cost.locator(`[data-key="${k}"]`).click();
+  await cost.locator("[data-expense=what]").fill("Pizza");
+  await A.waitForTimeout(400);
+  await cost.locator("[data-expense-save]").click();
+  await cost.waitFor({ state: "detached", timeout: T });
+  await B.reload();
+  await B.locator("[data-plan-mark-paid]").click();
+  await B.locator("[data-plan-settled]").waitFor({ timeout: T });
+  await B.goto(`${BASE}/chats/${encodeURIComponent(chatId)}`);
+  await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+  await A.goto(`${BASE}/chats/${encodeURIComponent(chatId)}`);
+  await A.getByLabel("Message", { exact: true }).fill(link);
+  await A.getByRole("button", { name: "Send", exact: true }).click();
+  const card = B.locator("[data-plan-card]").last();
+  await card.locator("[data-plan-bill]").waitFor({ timeout: T });
+  await film(B, "plan", 12);
+  await B.waitForTimeout(3000);
+  await B.screenshot({ path: path.join(OUT, "plan.png") });
+  return (await card.innerText()).replace(/\s+/g, " ").slice(0, 160);
+});
 
 log(errors.length === 0, "no errors in the page", errors.slice(0, 3).join(" | "));
 await browser.close();

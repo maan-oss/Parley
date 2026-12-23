@@ -92,9 +92,10 @@ internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpot
         Box(Modifier.align(Alignment.CenterEnd).gives { k }) { if (k < 0.5f) more() }
         Box(
             Modifier.offset(x = 44.dp + GAP).width(full - 44.dp - GAP - (44.dp + GAP) * (1f - k)).height(44.dp)
-                .then(if (on) Modifier else Modifier.semantics { contentDescription = t("channels.info.title"); role = Role.Button }.press(scaleTo = 0.98f) { onOpen() })
-                .liquidGlass(c, CircleShape),
+                .then(if (on) Modifier else Modifier.semantics { contentDescription = t("channels.info.title"); role = Role.Button }.press(scaleTo = 0.98f) { onOpen() }),
         ) {
+            // The glass on its own under the words, so what it does as it stretches never touches them.
+            Box(Modifier.matchParentSize().liquidGlass(c, CircleShape))
             // Both are always there, one of them unseen: nothing comes or goes in the middle of the change.
             Row(Modifier.fillMaxSize().soft(!on) { 1f - k * 1.8f }.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 // What travels into the page isn't here while it is up there; the glass it stood on stays.
@@ -161,9 +162,9 @@ internal fun ChannelFoot(k: Float, find: String?, count: Int, at: Int, listing: 
         val room = FOOT + GAP
         Box(
             Modifier.offset(x = room * (1f - k)).width(full - room - room * (1f - k)).height(FOOT)
-                .then(if (!on && does != null) Modifier.semantics { role = Role.Button }.press(scaleTo = 0.98f) { does.run() } else Modifier)
-                .then(if (does?.strong == true && k < 0.5f) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)),
+                .then(if (!on && does != null) Modifier.semantics { role = Role.Button }.press(scaleTo = 0.98f) { does.run() } else Modifier),
         ) {
+            Box(Modifier.matchParentSize().then(if (does?.strong == true && k < 0.5f) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)))
             if (does != null) Box(Modifier.fillMaxSize().soft(!on) { 1f - k * 1.8f }, contentAlignment = Alignment.Center) {
                 Txt(does.label, P.type.headline.copy(fontSize = 16.sp), color = if (does.strong) c.metalText else c.foreground, weight = FontWeight.SemiBold, maxLines = 1)
             }
