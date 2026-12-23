@@ -121,6 +121,17 @@ await step("dock", async () => {
   console.log(await page.evaluate(() => { const p = document.querySelector("[data-hero-pill]"); const n = p.nextElementSibling; const r = (e) => { const b = e.getBoundingClientRect(); return [b.top, b.height, b.top + b.height / 2].join(" "); }; return `bar ${r(p.parentElement)} | pill ${r(p)} | name ${r(n)} | ${n.style.transform} | words ${r(n.firstElementChild)}`; }));
   await page.goto(`${BASE}/settings/parley-ai`); await w(2000); await shot("k9-ai");
 });
+// A message sent in each bubble style, as it comes down (the style put on the chat by hand, so no Plus account is needed).
+await step("landing", async () => {
+  await page.goto(`${BASE}/chats`); await w(2500); await page.getByRole("button", { name: "New chat", exact: true }).first().click(); await w(1500); await shot("w16-new");
+  await page.getByText("Notes and reminders for yourself").first().click(); await page.waitForURL(/\/chats\/(?!new)/, { timeout: 15000 }); await w(2500);
+  for (const st of ["soft", "glass", "pill", "sticker", "pop"]) {
+    await page.evaluate((st) => { document.querySelector("[data-chat-bubble]").dataset.chatBubble = st; window.__land = 0; const a = Element.prototype.animate; if (!window.__was) { window.__was = a; Element.prototype.animate = function (...x) { if (this.closest?.("[data-bubble-face]")) window.__land++; return window.__was.apply(this, x); }; } }, st);
+    await page.locator("textarea, [contenteditable=true]").last().fill("See you at nine"); await w(300);
+    await film(`w16-${st}`, 1700, () => page.getByRole("button", { name: "Send", exact: true }).last().click());
+    console.log("landed", st, await page.evaluate(() => window.__land));
+  }
+});
 // Every page of Settings, whole, for judging margins and spacing.
 await step("pages", async () => {
   for (const n of ["", "account", "privacy", "safety", "family", "devices", "chats", "notifications", "storage", "appearance", "plus", "help", "business", "chat-backup", "ai"]) {
