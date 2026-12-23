@@ -236,6 +236,10 @@ object Wallpapers {
         decode(bytes, maxSide)?.also { memory.put("a:$path@$maxSide", it) }
     }
 
+    /** A drawn theme's picture, read and kept for when it is shown at this size. */
+    internal suspend fun warm(id: String, dark: Boolean, side: Int) { if (id.startsWith("doodle-")) assetBitmap(fullOf(id, dark), side) }
+    private fun fullOf(id: String, dark: Boolean) = "wallpapers/full/$id-${if (dark) "d" else "l"}.webp"
+
     private fun decode(bytes: ByteArray, maxSide: Int): Bitmap? {
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, o)
@@ -271,7 +275,7 @@ object Wallpapers {
                 val photo = PHOTO.matchEntire(id)?.groupValues?.get(1)
                 // A small preview (a look's card) decodes the picture small: seven screen-sized pictures at once was a heavy load.
                 val side = maxSide ?: (LocalConfiguration.current.screenHeightDp * 3)
-                val bmp by produceState<Bitmap?>(null, id, dark) {
+                val bmp by produceState<Bitmap?>(remember(id, dark, side) { memory.get("a:${fullOf(id, dark)}@$side") }, id, dark) {
                     value = when {
                         photo != null -> ParleyApp.instance.repo.picture("/media/$photo", maxSide = side)
                         id.startsWith("plus-") || id.startsWith("doodle-") || id in DRAWN -> assetBitmap("wallpapers/full/$id-${if (dark) "d" else "l"}.webp", side)

@@ -401,6 +401,8 @@ private fun StyleCard(style: String, p: Preset, accent: String?, on: Boolean, pi
     }
 }
 
+private const val BIG = 1200
+
 /** One look of the preview, opening over the last as a circle. */
 private class ThemeFlood(val preset: Preset, val accent: String?, val fromKey: Boolean, open: Float) { val radius = Animatable(open) }
 
@@ -426,6 +428,8 @@ private fun ThemePage(current: Preset, accentNow: String?, style: String, bubble
         floods.add(ThemeFlood(p, a, fromKey, if (still) 1f else 0f))
         if (still) while (floods.size > 1) floods.removeAt(0)
     }
+    // Each theme's whole picture is read before it is asked for, so none floods in as its small tile first.
+    LaunchedEffect(Unit) { for (p in PRESETS.sortedBy { it.day != current.day }) Wallpapers.warm(p.wall, !p.day, BIG) }
     // Under it, nothing of the page is reached.
     Column(Modifier.fillMaxSize().background(c.background).press(scaleTo = 1f) {}.statusBarsPadding().navigationBarsPadding().padding(bottom = 14.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -447,14 +451,14 @@ private fun ThemePage(current: Preset, accentNow: String?, style: String, bubble
                     clipPath(Path().apply { addOval(Rect(at, hypot(size.width, size.height + 20.dp.toPx()) * k)) }) { this@drawWithContent.drawContent() }
                 }.background(pal.background).clearAndSetSemantics {}) {
                     CompositionLocalProvider(LocalPalette provides pal, LocalBubbleStyle provides "plain") {
-                        Wallpapers.Layer(f.preset.wall, Modifier.matchParentSize())
+                        Wallpapers.Layer(f.preset.wall, Modifier.matchParentSize(), maxSide = BIG)
                         Chat(Modifier.fillMaxWidth().align(Alignment.Center).padding(horizontal = 14.dp))
                     }
                 }
             }
         }
         Row(Modifier.fillMaxWidth().padding(top = 12.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (p in PRESETS.filter { it.day == pick.day }) ThemeCard(p, if (p === pick) accent else p.accent, style, p === pick) { show(p, p.accent) }
+            for (p in PRESETS.filter { it.day == pick.day }) androidx.compose.runtime.key(p.id) { ThemeCard(p, if (p === pick) accent else p.accent, style, p === pick) { show(p, p.accent) } }
         }
         Row(Modifier.fillMaxWidth().padding(top = 4.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (a in listOf(pick.accent) + ACCENTS.filter { it != pick.accent }) {

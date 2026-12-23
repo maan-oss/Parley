@@ -186,7 +186,11 @@ internal fun Modifier.bubbleFace(style: String, mine: Boolean, tail: Boolean, c:
     val over = state.over
     LaunchedEffect(over) { if (over.value < 1f) over.animateTo(1f, tween(520, easing = TURN)) }
     return this
-        .drawBehind { face(state.now(), mine, c.dark) }
+        .drawBehind {
+            // Read from the right, a bubble leans the other way: its tail is still on its sender's side.
+            if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Rtl) drawContext.canvas.run { save(); translate(size.width, 0f); scale(-1f, 1f); face(state.now(), mine, c.dark); restore() }
+            else face(state.now(), mine, c.dark)
+        }
         .graphicsLayer {
             val f = state.now()
             val r = f.radius; val k = f.corner

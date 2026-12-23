@@ -169,6 +169,8 @@ internal class PressLook private constructor(private val scaleTo: Float, private
 
 @Composable
 fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null, weight: FontWeight? = null, mark: String? = null) {
+    // Letters that join, and those that carry marks, are never drawn closer together: it cut an Arabic page's name short.
+    @Suppress("NAME_SHADOWING") val style = if (text.any { it in '\u0590'..'\u0DFF' || it in '\uFB1D'..'\uFEFF' }) style.copy(letterSpacing = 0.sp) else style
     if (!mark.isNullOrBlank()) {
         BasicText(
             text = searchMarked(text, mark, P.colors.metalMid),

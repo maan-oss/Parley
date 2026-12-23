@@ -256,7 +256,7 @@ class SettingsScreenShots {
     @Test
     fun settingsPlus() {
         signUp(photo = false, plus = true); app()
-        for (u in listOf("/stickers/still/plus-hi.webp?r=17", "/ringtones/still/marimba.webp", "/stickers/plus-hi.webp?r=17")) println("PIC $u " + runBlocking { val t0 = System.nanoTime(); val r = runCatching { ParleyApp.instance.repo.engine.media(u).size }; val b = ParleyApp.instance.repo.picture(u, 512); "$r bmp=${b?.width} ${(System.nanoTime() - t0) / 1_000_000}ms" })
+        for (u in listOf("/stickers/still/plus-hi.webp?r=17", "/ringtones/still/marimba.webp", "/stickers/plus-hi.webp?r=17", "/stickers/still/plus-laughing.webp?r=17", "/stickers/still/plus-bao-hi.webp?r=17", "/stickers/still/plus-cool.webp?r=17")) println("PIC $u " + runBlocking { val t0 = System.nanoTime(); val r = runCatching { ParleyApp.instance.repo.engine.media(u).size }; val b = ParleyApp.instance.repo.picture(u, 512); "$r bmp=${b?.width} ${(System.nanoTime() - t0) / 1_000_000}ms" })
         for (k in listOf("ringtones", "stickers")) { compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; repeat(8) { settle(500); Thread.sleep(400) }; shot("s11-$k"); compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600) }
         openRow("Parley Plus"); settle(1500); Thread.sleep(3000); settle(1500); shot("s11-plus")
         compose.onRoot().performTouchInput { swipeUp() }; settle(900); shot("s11-plus-2")
@@ -275,12 +275,72 @@ class SettingsScreenShots {
             check(app.parley.android.data.Words.language == l.code) { "no words for ${l.code}" }
         }
         app.parley.android.data.Words.use("en")
-        for ((name, code) in listOf("Fran\u00e7ais" to "fr", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629" to "ar", "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0" to "gu", "English" to "en")) {
+        for ((name, code) in listOf("\u0627\u0644\u0639\u0631\u0628\u064a\u0629" to "ar", "\u0a97\u0ac1\u0a9c\u0ab0\u0abe\u0aa4\u0ac0" to "gu", "English" to "en")) {
             compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }; settle(1200)
             compose.onAllNodes(hasSetTextAction()).onLast().performTextInput(name); settle(500)
             compose.onAllNodesWithText(name).onLast().performClick(); settle(1800)
             check(ParleyApp.instance.repo.language.value == code) { "$name picked ${ParleyApp.instance.repo.language.value}" }
             shot("s10-in-$code")
         }
+    }
+
+    /** Appearance: all it offers, each part changing the chat over it, a chat in each style, and the themes' own page. */
+    @Test
+    fun settingsAppearance() {
+        val repo = ParleyApp.instance.repo
+        signUp(photo = false); app()
+        openRow("Appearance"); settle(1500); shot("s12-page-0")
+        // Brings what's asked for into the middle of the page: along its own row, then up or down the page.
+        fun find(n: () -> SemanticsNodeInteraction): SemanticsNodeInteraction {
+            runCatching { n().performScrollTo() }; settle(200)
+            repeat(12) {
+                val y = n().fetchSemanticsNode().positionInRoot.y
+                if (y in 500f..1900f) return n()
+                compose.onRoot().performTouchInput { val up = y > 1900f; swipe(androidx.compose.ui.geometry.Offset(20f, if (up) 1700f else 900f), androidx.compose.ui.geometry.Offset(20f, if (up) 900f else 1700f), 500) }
+                settle(500)
+            }
+            return n()
+        }
+        fun text(w: String) = find { compose.onAllNodesWithText(w).onLast() }
+        fun drag(label: String, to: Float) {
+            find { compose.onAllNodesWithContentDescription(label).onLast() }
+            compose.onAllNodesWithContentDescription(label).onLast().performTouchInput { down(centerLeft + androidx.compose.ui.geometry.Offset(4f, 0f)); moveTo(androidx.compose.ui.geometry.Offset(width * to, centerY)) }
+            settle(200); shot("s12-hold-" + label.take(9).trim().replace(' ', '-'))
+            compose.onAllNodesWithContentDescription(label).onLast().performTouchInput { up() }; settle(500)
+        }
+        drag("Message text size", 0.5f)
+        println("SIZE " + repo.settings.value.opt("messageSize"))
+        for (w in listOf("Bubbles", "Edge")) { text(w); settle(300); shot("s12-at-$w") }
+        for (st in listOf("Outline", "Compact", "Edge", "Plain", "Bubbles")) {
+            text(st).performClick(); settle(900)
+            check(repo.settings.value.optString("messageStyle") == st.lowercase()) { "$st: " + repo.settings.value.optString("messageStyle") }
+            text("Chat theme"); settle(300); shot("s12-style-$st")
+        }
+        drag("Message corners", 0.1f)
+        println("CORNERS " + repo.settings.value.opt("bubbleCorners"))
+        text("Chat theme"); settle(300); shot("s12-corners")
+        text("Browse themes").performClick(); settle(1500); shot("s12-themes")
+        compose.mainClock.autoAdvance = false
+        text("Sunset").performClick(); film("s12-flood", 8, 80); settle(900)
+        compose.onAllNodesWithContentDescription("Switch to night mode").onLast().performClick(); settle(1500); shot("s12-night")
+        text("Deep sea").performClick(); settle(1500)
+        compose.onAllNodesWithText("Apply").onLast().performClick(); settle(1800); shot("s12-applied")
+        check(repo.settings.value.optString("wallpaperDefault") == "doodle-sea") { repo.settings.value.toString() }
+        text("English"); settle(300); shot("s12-foot")
+        compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }; settle(1500); shot("s12-language")
+    }
+
+    /** The themes' page alone: a card tapped floods the preview, then another before it has finished, night and back. */
+    @Test
+    fun settingsThemes() {
+        signUp(photo = false); app()
+        openRow("Appearance"); settle(1200)
+        compose.onAllNodesWithText("Browse themes").onLast().performScrollTo().performClick(); settle(1500)
+        fun card(w: String) { val n = compose.onAllNodesWithText(w); println("CARD $w " + n.fetchSemanticsNodes().map { it.boundsInRoot }); n.onLast().performClick() }
+        compose.mainClock.autoAdvance = false
+        card("Classic"); film("s13-classic", 8, 64); settle(800)
+        compose.mainClock.autoAdvance = false
+        card("Ocean"); compose.mainClock.advanceTimeBy(150); card("Classic"); film("s13-fast", 8, 64); settle(800); shot("s13-after")
+        compose.onAllNodesWithContentDescription("Switch to night mode").onLast().performClick(); compose.mainClock.autoAdvance = false; film("s13-night", 8, 64)
     }
 }
