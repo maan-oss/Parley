@@ -6,6 +6,8 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Column
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import kotlinx.coroutines.flow.first
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
@@ -507,6 +509,8 @@ object Toasts {
     /** At most three at a time, the newest at the foot (provider.tsx pushToast). */
     val list = androidx.compose.runtime.mutableStateListOf<Item>()
     private var seq = 0L
+    /** Where they stand: at the top (true), at the foot, or not settled yet. */
+    private var high by mutableStateOf<Boolean?>(null)
 
     /**
      * How high the bars along the foot of the screen reach (the tab bar, the message box, the selection bar), in px from the
@@ -543,13 +547,30 @@ object Toasts {
         // Where each notice stands above the foot of the stack: one already showing glides up as a new one comes in under it
         // (and down as one goes), on the spring, as the website's do (layout="position").
         val ys = remember { HashMap<Long, Animatable<Float, androidx.compose.animation.core.AnimationVector1D>>() }
+        // With words where it would stand at the foot, it stands at the top instead, under the status bar, as Apple's do. Settled
+        // as the first one comes, from one small look at the page; the ones after it keep it company.
+        val source = LocalGlassSource.current
+        val screen = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toFloat()
+        val any = list.isNotEmpty()
+        LaunchedEffect(any) {
+            if (!any) { high = null; return@LaunchedEffect }
+            val seen = GlassReading.behind(source)
+            val before = seen.map { it.tick }
+            seen.forEach { it.users++; it.node?.look() }
+            kotlinx.coroutines.withTimeoutOrNull(240) { androidx.compose.runtime.snapshotFlow { seen.map { it.tick } }.first { now -> now.indices.all { now[it] != before[it] } } }
+            seen.forEach { it.users-- }
+            val foot = screen - lift - with(density) { 12.dp.toPx() }
+            high = seen.any { it.stir(foot - with(density) { 48.dp.toPx() }, foot) > 0.035f }
+        }
         if (list.isEmpty()) { ys.clear(); return }
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        val up = high ?: return
+        val under = WindowInsets.statusBars.getTop(density)
+        Box(Modifier.fillMaxSize(), contentAlignment = if (up) Alignment.TopCenter else Alignment.BottomCenter) {
             androidx.compose.ui.layout.Layout(
-                content = { for (item in list) androidx.compose.runtime.key(item.id) { Pill(item) } },
+                content = { for (item in list) androidx.compose.runtime.key(item.id) { Pill(item, if (up) -1f else 1f) } },
                 modifier = Modifier.padding(horizontal = 16.dp).layout { m, cons ->
                     val p = m.measure(cons)
-                    layout(p.width, p.height) { p.place(0, -(bottom + 12.dp.toPx()).roundToInt()) }
+                    layout(p.width, p.height) { p.place(0, if (up) under + 8.dp.roundToPx() else -(bottom + 12.dp.toPx()).roundToInt()) }
                 },
             ) { measurables, cons ->
                 val loose = cons.copy(minWidth = 0, minHeight = 0)
@@ -568,7 +589,7 @@ object Toasts {
                         val target = under.toFloat()
                         val y = ys.getOrPut(id) { Animatable(target) }
                         if (y.targetValue != target) scope.launch { y.animateTo(target, Motion.webSpring) }
-                        p.place((width - p.width) / 2, height - p.height - y.value.roundToInt())
+                        p.place((width - p.width) / 2, if (up) y.value.roundToInt() else height - p.height - y.value.roundToInt())
                         under += p.height + gap
                     }
                 }
@@ -577,7 +598,7 @@ object Toasts {
     }
 
     @Composable
-    private fun Pill(item: Item) {
+    private fun Pill(item: Item, way: Float) {
         val c = P.colors
         // It rises in on the spring from 14 below at 96%; it leaves the way it came, quickly.
         val k = remember { Animatable(0f) }
@@ -601,7 +622,7 @@ object Toasts {
                 .graphicsLayer {
                     val v = k.value
                     alpha = (v * 1.6f).coerceIn(0f, 1f)
-                    translationY = (1f - v) * 12.dp.toPx() + pull.value
+                    translationY = way * (1f - v) * 12.dp.toPx() + pull.value
                     val s = 0.93f + 0.07f * v
                     scaleX = s
                     scaleY = s
@@ -612,8 +633,8 @@ object Toasts {
                 .widthIn(max = 420.dp)
                 .pointerInput(item) {
                     detectVerticalDragGestures(
-                        onDragEnd = { if (pull.value > 18.dp.toPx()) item.leaving = true else scope.launch { pull.animateTo(0f, Motion.webSpring) } },
-                    ) { ch, dy -> ch.consume(); scope.launch { pull.snapTo((pull.value + dy * (if (pull.value + dy < 0f) 0.1f else 0.8f))) } }
+                        onDragEnd = { if (pull.value * way > 18.dp.toPx()) item.leaving = true else scope.launch { pull.animateTo(0f, Motion.webSpring) } },
+                    ) { ch, dy -> ch.consume(); scope.launch { pull.snapTo((pull.value + dy * (if ((pull.value + dy) * way < 0f) 0.1f else 0.8f))) } }
                 }
                 .press(scaleTo = 0.99f) { dismiss(item.id) }
                 .liquidGlass(c, shape, deep = true)

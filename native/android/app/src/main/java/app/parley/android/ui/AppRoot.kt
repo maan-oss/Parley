@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.draw.drawWithContent
 import app.parley.android.ParleyApp
 import app.parley.android.ui.auth.AuthFlow
 import app.parley.android.ui.chats.NewChatScreen
@@ -50,8 +51,12 @@ fun AppRoot() {
         val barRoom by androidx.compose.animation.core.animateDpAsState(if (barShown) app.parley.android.calls.CallBarRoom else 0.dp, androidx.compose.animation.core.tween(260), label = "callBar")
         // Everything a menu, a question or a notice can lie over, drawers included.
         Box(Modifier.fillMaxSize().then(if (menu) Modifier.glassSource(behind) else Modifier)) {
-        AnimatedContent(signedIn, modifier = Modifier.padding(top = barRoom), transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
+        // A plan's page, once open, hides everything under it: that isn't drawn meanwhile, nor any of its glass.
+        val under = androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { app.parley.android.ui.chats.PlanOverlay.covers } }
+        androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalUnder provides under) {
+        AnimatedContent(signedIn, modifier = Modifier.drawWithContent { if (!under.value) drawContent() }.padding(top = barRoom), transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
+        }
         }
         if (signedIn) app.parley.android.calls.CallBarHost()
         app.parley.android.ui.components.Overlays.current?.invoke()
@@ -93,6 +98,8 @@ private fun SignedIn() {
             }
         }
         Resume.fresh = false
+        // Made here if nothing has made it yet: made inside the flow's own read-only look, its state can't be read (a crash).
+        app.parley.android.ui.Tabs.current
         androidx.compose.runtime.snapshotFlow { (nav.stack.lastOrNull() as? Route.Thread)?.chatId to app.parley.android.ui.Tabs.current.name }.collect { (chat, tab) ->
             prefs.edit().putString("resume-tab", tab).putLong("resume-at", System.currentTimeMillis()).apply {
                 if (chat != null) putString("resume-chat", chat) else remove("resume-chat")

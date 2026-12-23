@@ -60,10 +60,19 @@ internal class GlassReading {
     var users = 0
     private var luma = FloatArray(0)
     private var cover = FloatArray(0)
+    private var stir = FloatArray(0)
     private var box = Rect.Zero
     internal var node: ReadingNode? = null
 
-    fun take(luma: FloatArray, cover: FloatArray, box: Rect) { this.luma = luma; this.cover = cover; this.box = box; tick++ }
+    fun take(luma: FloatArray, cover: FloatArray, stir: FloatArray, box: Rect) { this.luma = luma; this.cover = cover; this.stir = stir; this.box = box; tick++ }
+
+    /** How much is going on between two heights of the window: none over plain ground, more over words and pictures. */
+    fun stir(top: Float, bottom: Float): Float {
+        if (stir.isEmpty() || box.height <= 0f) return 0f
+        val a = ((top - box.top) / box.height * ROWS).toInt().coerceIn(0, ROWS - 1)
+        val b = ((bottom - box.top) / box.height * ROWS).toInt().coerceIn(a, ROWS - 1)
+        return (a..b).maxOf { stir[it] }
+    }
 
     /** The mean brightness of the band between two heights of the window, times how covered it is, and how covered it is. */
     fun band(top: Float, bottom: Float): Pair<Float, Float>? {
@@ -136,25 +145,30 @@ internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), DrawMod
         if (want || l.size.width <= 0) return
         val box = requireLayoutCoordinates().boundsInWindow()
         val pic = runCatching { l.toImageBitmap().asAndroidBitmap() }.getOrNull() ?: return
-        val (luma, cover) = withContext(Dispatchers.Default) {
+        val (luma, cover, stir) = withContext(Dispatchers.Default) {
             val soft = if (pic.config == Bitmap.Config.HARDWARE) pic.copy(Bitmap.Config.ARGB_8888, false) else pic
             val px = IntArray(soft.width * soft.height)
             soft.getPixels(px, 0, soft.width, 0, 0, soft.width, soft.height)
             val lit = FloatArray(GlassReading.ROWS)
             val over = FloatArray(GlassReading.ROWS)
+            val busy = FloatArray(GlassReading.ROWS)
             for (y in 0 until minOf(GlassReading.ROWS, soft.height)) {
-                var a = 0f; var b = 0f
+                var a = 0f; var b = 0f; var was = -1f
                 for (x in 0 until soft.width) {
                     val p = px[y * soft.width + x]
                     val k = (p ushr 24) / 255f
-                    a += k * (0.2126f * ((p shr 16) and 255) + 0.7152f * ((p shr 8) and 255) + 0.0722f * (p and 255)) / 255f
+                    val l = k * (0.2126f * ((p shr 16) and 255) + 0.7152f * ((p shr 8) and 255) + 0.0722f * (p and 255)) / 255f
+                    a += l
+                    // The biggest step from one place to the next: a wash of colour has none, a word has.
+                    if (was >= 0f && x in 3 until soft.width - 2) busy[y] = maxOf(busy[y], kotlin.math.abs(l - was))
+                    was = l
                     b += k
                 }
                 lit[y] = a / soft.width; over[y] = b / soft.width
             }
-            lit to over
+            Triple(lit, over, busy)
         }
-        reading.take(luma, cover, box)
+        reading.take(luma, cover, stir, box)
     }
 
     override fun ContentDrawScope.draw() {

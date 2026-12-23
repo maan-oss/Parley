@@ -29,6 +29,8 @@ import com.kyant.backdrop.effects.runtimeShaderEffect
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 
 // Liquid glass, one material for everything that floats over what scrolls: a chat's keys and message box, the tab bar, a title's
 // keys, a menu. How it looks is in GlassOptics.kt, how it moves in GlassMotion.kt, and one piece of it is GlassPiece.kt. The page
@@ -59,7 +61,7 @@ fun rememberGlassSources(under: LayerBackdrop?, over: LayerBackdrop?): Backdrop?
 fun Modifier.glassSource(source: LayerBackdrop?): Modifier = if (source == null) this else GlassReading.of(source).let { this.layerBackdrop(source).nestedScroll(it.scrolls).then(ReadingElement(it)) }
 
 @Composable
-fun GlassOver(source: Backdrop?, content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassSource provides source, content = content)
+fun GlassOver(source: Backdrop?, content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassSource provides source, LocalGlassFrost provides rememberGlassFrost(source), content = content)
 
 /** A menu's glass: the same material, floating higher (a wider shadow). It never turns dark over a dark page, as small pieces may. */
 fun Modifier.menuGlass(c: Palette, shape: Shape, solid: Color = c.glassFace()): Modifier = this.liquidGlass(c, shape, solid = solid, deep = true)
@@ -95,10 +97,17 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
     val touch = remember { GlassTouch() }
     if (source == null) return@composed this.then(GlassPieceElement(c, shape, Face.Flat, if (tint.alpha > 0f) tint.compositeOver(solid) else solid, lifted, deep, true, touch)).clip(shape)
     val shaded = lensAble
-    val base = this.then(GlassPieceElement(c, shape, Face.None, Color.Transparent, lifted, deep, true, touch))
+    // One frost for all the glass over a page (GlassFrost.kt). What floats over everything, and has a thicker one, makes its own.
+    val frost = LocalGlassFrost.current.takeIf { !deep && it?.source === source }
+    val piece = remember { Any() }
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    androidx.compose.runtime.DisposableEffect(frost) { onDispose { frost?.drop(piece, density); GlassLoad.own.remove(piece) } }
+    val behind = remember(frost, source) { frost?.Behind(piece) ?: source }
+    val base = this.onGloballyPositioned { if (frost != null) frost.place(piece, it, density) else if (it.isAttached) GlassLoad.own[piece] = it.boundsInWindow() }
+        .then(GlassPieceElement(c, shape, Face.None, Color.Transparent, lifted, deep, true, touch))
     val edge = remember { GlassEdge() }
     base.drawBackdrop(
-        backdrop = source,
+        backdrop = behind,
         shape = { shape },
         effects = effects@{
             // What moves it is read first, laid out or not: only what is read here redraws it when it changes.
@@ -108,9 +117,9 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
             if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
             val short = size.minDimension / density
             if (shaded) {
-                blur(blurRadius((if (deep) FROST_WORDS else FROST) * density))
+                if (frost == null) blur(blurRadius((if (deep) FROST_WORDS else FROST) * density))
                 // Room for the light that spills in from outside the edge.
-                val reach = 60f
+                val reach = SPILL
                 padding = maxOf(padding, reach * density)
                 edge.fit(shape, size, layoutDirection, this, c.dark)
                 val r = edge.radii
@@ -136,7 +145,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
             } else {
                 // Android 12: the same face as near as a colour matrix and a wash can take it, without the bend.
                 colorControls(saturation = 1.9f)
-                blur(blurRadius(FROST * density))
+                if (frost == null) blur(blurRadius(FROST * density))
             }
         },
         // The edge and the shadow are the piece's own, the same on glass that is solid.

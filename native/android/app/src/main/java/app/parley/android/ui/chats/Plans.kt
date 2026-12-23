@@ -5,6 +5,7 @@ import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.colorControls
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.drawBackdrop
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.composed
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.animation.AnimatedContent
@@ -230,9 +231,15 @@ internal object PlanTint {
 internal fun Modifier.tile(shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp)): Modifier = composed {
     val source = app.parley.android.ui.components.LocalGlassSource.current
     val edge = remember { Brush.linearGradient(0f to Color.White.copy(alpha = 0.6f), 0.3f to Color.White.copy(alpha = 0.16f), 0.62f to Color.White.copy(alpha = 0.07f), 1f to Color.White.copy(alpha = 0.34f)) }
-    val glass = if (source == null) Modifier.clip(shape).background(Color.Black.copy(alpha = 0.26f)) else Modifier.drawBackdrop(
-        backdrop = source, shape = { shape },
-        effects = { colorControls(brightness = -0.04f, saturation = 1.5f); blur(14.dp.toPx()); lens(20.dp.toPx(), 34.dp.toPx()) },
+    // The picture behind is blurred once for every tile (GlassFrost.kt), not by each for itself.
+    val frost = app.parley.android.ui.components.LocalGlassFrost.current
+    val piece = remember { Any() }
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    androidx.compose.runtime.DisposableEffect(frost) { onDispose { frost?.drop(piece, density) } }
+    val behind = remember(frost, source) { frost?.Behind(piece) ?: source }
+    val glass = if (source == null || behind == null) Modifier.clip(shape).background(Color.Black.copy(alpha = 0.26f)) else Modifier.then(Modifier.onGloballyPositioned { frost?.place(piece, it, density) }).drawBackdrop(
+        backdrop = behind, shape = { shape },
+        effects = { colorControls(brightness = -0.04f, saturation = 1.5f); if (frost == null) blur(14.dp.toPx()); lens(20.dp.toPx(), 34.dp.toPx()) },
         highlight = null, shadow = null,
         onDrawSurface = { drawRect(Color(0xFF101014).copy(alpha = 0.3f)); drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.09f), 0.5f to Color.Transparent)) },
     ).clip(shape)
