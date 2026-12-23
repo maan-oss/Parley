@@ -12,6 +12,7 @@ import { goBack } from "./app-nav";
 import { useDirectory } from "./pickers";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
+import { TitledPage } from "./shell";
 import { ActionMenu, Avatar, BackChevron, Button, Folding, IconButton, NotchedField, SUB_HEADER, SUB_TITLE, useMounted } from "./ui";
 
 // New contact (NewContact.kt in the Android app): a picture that takes the name's initials as it is typed, the name to show them by,
@@ -114,7 +115,7 @@ export function NewContact() {
 
   const shown = name.trim() || who?.name || "";
   return (
-    <>
+    <TitledPage>
       <header className={SUB_HEADER}>
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={back} />
         <h1 className={SUB_TITLE}>{t("chats.newContact.title")}</h1>
@@ -131,7 +132,7 @@ export function NewContact() {
           />
         )}
       </header>
-      <div data-new-contact className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-6">
+      <div data-new-contact data-title-scroll className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-6">
         <form
           className="flex flex-col gap-4"
           onSubmit={(e) => {
@@ -185,6 +186,6 @@ export function NewContact() {
         </form>
       </div>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} anchor={menu} items={[{ key: "phone", label: t("chats.new.fromContacts"), icon: ContactRound, onSelect: () => void pick() }]} />
-    </>
+    </TitledPage>
   );
 }

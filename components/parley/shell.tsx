@@ -1780,6 +1780,21 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
   };
 }
 
+// The same for a page of the New chat drawer: its header (.sub-header) over what scrolls (data-title-scroll).
+export function TitledPage({ children }: { children: ReactNode }) {
+  const page = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const head = page.current?.querySelector<HTMLElement>(":scope > .sub-header");
+    const list = page.current?.querySelector<HTMLElement>(":scope > [data-title-scroll]");
+    if (head && list) return titleMorph(head, list);
+  }, []);
+  return (
+    <div ref={page} className="flex min-h-0 flex-1 flex-col">
+      {children}
+    </div>
+  );
+}
+
 // What a page's title in a floating header does when tapped: takes the page back to its top, as tapping an iPhone's bar does.
 export function scrollPageTop(from: Element) {
   const page = from.closest(".sub-header")?.parentElement?.querySelector(":scope > [data-scroll-page]");

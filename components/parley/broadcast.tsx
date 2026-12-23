@@ -18,7 +18,7 @@ import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { Unfold, BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, ConfirmSheet, SUB_HEADER, SUB_TITLE, PickMark, Skeleton } from "./ui";
 import { SearchField } from "./pickers";
-import { titleMorph } from "./shell";
+import { TitledPage, titleMorph } from "./shell";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
 import { PhotoViewer, type ViewerItem } from "./viewer";
@@ -221,10 +221,11 @@ export function NewBroadcast() {
 
   const chosen = picked.map((id) => state.users[id] ?? people?.find((u) => u.id === id)).filter((u): u is User => !!u);
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <TitledPage>
       {headerFor(recipientsLabel({ recipients: picked }, t))}
       <form
-        className="flex flex-col gap-5 px-5 md:px-6"
+        data-title-scroll
+        className="edge-top flex min-h-0 flex-1 flex-col gap-5 [&>*]:shrink-0 overflow-y-auto overscroll-contain px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-6"
         onSubmit={(e) => {
           e.preventDefault();
           create();
@@ -251,7 +252,7 @@ export function NewBroadcast() {
           {t("groups.broadcast.create")}
         </Button>
       </form>
-    </div>
+    </TitledPage>
   );
 }
 

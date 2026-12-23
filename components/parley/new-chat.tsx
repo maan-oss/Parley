@@ -28,7 +28,7 @@ import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { goBack, newSheetCloser, startedChat } from "./app-nav";
-import { titleMorph } from "./shell";
+import { TitledPage, titleMorph } from "./shell";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
   return (
@@ -763,10 +763,9 @@ function NewGroup() {
   );
 
   const stepTwo = (
-    <div className="flex min-h-0 flex-1 flex-col">
-    <>
+    <TitledPage>
       {header(t("chats.menu.newGroup"), t("common.back"), () => goStep(1))}
-      <div className="flex flex-col gap-5 px-5 md:px-6">
+      <div data-title-scroll className="edge-top flex min-h-0 flex-1 flex-col gap-5 [&>*]:shrink-0 overflow-y-auto overscroll-contain px-4 pt-3 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-6">
         <div className="flex items-center gap-4">
           <span className="metal grid size-[72px] shrink-0 place-items-center rounded-full">
             <Users size={28} />
@@ -803,8 +802,7 @@ function NewGroup() {
           if (id) startedChat(router, `/chats/${id}`);
         }}
       />
-    </>
-    </div>
+    </TitledPage>
   );
 
   const s = dir === "rtl" ? -1 : 1;
