@@ -31,10 +31,12 @@ function holeFor(width: number, safe: number): Hole {
 // The outline of the photo's circle and the camera run together as liquid is: a smooth union of the two. Both stand on one upright
 // line, so the outline is read off row by row, half a width each way; two pieces while they are apart, one once they have met.
 // Points relative to (ox, oy).
-function liquid(px: number, py: number, r: number, o: Hole, join: number, ox: number, oy: number): string {
+function liquid(px: number, py: number, r: number, corner: number, o: Hole, join: number, ox: number, oy: number): string {
   const hr = Math.min(o.w, o.h);
   const dist = (x: number, y: number) => {
-    const a = Math.hypot(x, y - py) - r;
+    const ax = Math.abs(x) - r + corner;
+    const ay = Math.abs(y - py) - r + corner;
+    const a = Math.min(Math.max(ax, ay), 0) + Math.hypot(Math.max(ax, 0), Math.max(ay, 0)) - corner;
     const qx = Math.abs(x) - o.w + hr;
     const qy = Math.abs(y - o.y) - o.h + hr;
     const b = Math.min(Math.max(qx, qy), 0) + Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) - hr;
@@ -157,6 +159,8 @@ type HeroProps = {
   // What sits on the photo's edge and isn't part of the picture (the status dot); it hears how to swell the photo a little.
   badge?: (size: number, swell: (open: boolean) => void) => ReactNode;
   cover?: string;
+  // The picture's corners as a part of its size: 0.5 a round one, less for a squarer one (it rounds into a drop as it melts).
+  corner?: number;
   backdrop?: ReactNode;
   start: ReactNode;
   end: ReactNode;
@@ -166,7 +170,7 @@ type HeroProps = {
   photoMark?: string;
   after?: ReactNode;
 };
-export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, backdrop, start, end, settings = false, children, nameMark, photoMark, after }: HeroProps) {
+export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, corner = 0.5, backdrop, start, end, settings = false, children, nameMark, photoMark, after }: HeroProps) {
   const desktop = useIsDesktop();
   const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -235,7 +239,7 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, b
         const swell = hole.real ? 1 + 0.12 * smooth(ramp(p, 0.45, 0.8)) * (1 - smooth(ramp(p, 0.86, 1))) : 0.01 + smooth(ramp(p, 0.2, 0.6)) * (1 - smooth(ramp(p, 0.88, 1)));
         const ink = ramp(p, 0.3, 0.94);
         d.style.opacity = open > 0.004 || p >= 1 ? "0" : reduce ? String(1 - ramp(s, 20, 110)) : "1";
-        d.style.clipPath = p > 0 ? liquid(w / 2, y, r, { ...hole, w: hole.w * swell, h: hole.h * swell }, Math.max(1, held * 34 * (1 - 0.75 * smooth(ramp(p, 0.82, 1)))), w / 2 - restR, avatarY - s - restR) : "";
+        d.style.clipPath = p > 0 ? liquid(w / 2, y, r, r * mix(corner * 2, 1, smooth(ramp(p, 0, 0.45))), { ...hole, w: hole.w * swell, h: hole.h * swell }, Math.max(1, held * 34 * (1 - 0.75 * smooth(ramp(p, 0.82, 1)))), w / 2 - restR, avatarY - s - restR) : "";
         d.style.setProperty("--ink", p > 0 ? "1" : "0");
         const soft = smooth(ramp(p, 0.28, 0.8)) * 9;
         // A little bigger as it blurs, so its softened rim lies outside the drop's edge.
@@ -392,7 +396,7 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, b
       page.removeEventListener("touchcancel", up);
       nm.style.marginTop = "";
     };
-  }, [reduce, size, cover, banded]);
+  }, [reduce, size, cover, corner, banded]);
 
   return (
     <>
@@ -413,7 +417,7 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, b
           </div>
         )}
         {cover && <div ref={picture} aria-hidden data-hero-picture className="pointer-events-none invisible absolute z-10 bg-cover bg-center" style={{ backgroundImage: `url("${cover}")` }} />}
-        <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-[18px] rounded-full transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]", banded && "ring-4 ring-background")} style={{ width: size, height: size, scale: swollen ? "1.07" : undefined }}>
+        <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-[18px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]", banded && "ring-4 ring-background")} style={{ width: size, height: size, borderRadius: size * corner, scale: swollen ? "1.07" : undefined }}>
           {/* The drop: the photo over ink, cut to the liquid's outline; the shade falls from the camera's side. */}
           <div ref={drop} className="absolute inset-0 will-change-[clip-path]">
             <div aria-hidden className="absolute inset-[-150%] bg-black" style={{ opacity: "var(--ink, 0)" }} />
@@ -428,7 +432,7 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, b
           <bdi data-hero-name className="inline-block min-w-0 truncate">{who}</bdi>
           {after}
         </h1>
-        <div ref={under} data-hero-rest className="relative z-30 mt-1 max-w-[88%] text-[15px] leading-tight text-muted-foreground">{lineText}</div>
+        <div ref={under} data-hero-rest data-hero-line className="relative z-30 mt-1 max-w-[88%] text-[15px] leading-tight text-muted-foreground">{lineText}</div>
         {children}
       </div>
     </>
