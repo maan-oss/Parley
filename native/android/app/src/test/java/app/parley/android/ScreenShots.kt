@@ -750,6 +750,15 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Text").performTextInput("Bondi at dusk")
         compose.mainClock.advanceTimeBy(800)
         shot("94-editor-text")
+        // Held: what the slider is set to stands over the knob, and goes when the finger does.
+        val samples = compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size
+        compose.onNodeWithContentDescription("Text size").performTouchInput { down(center); moveTo(center + androidx.compose.ui.geometry.Offset(width * 0.2f, 0f)) }
+        compose.mainClock.advanceTimeBy(500)
+        check(compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size == samples + 1) { "no bubble over the held slider" }
+        shot("94b-editor-size")
+        compose.onNodeWithContentDescription("Text size").performTouchInput { up() }
+        compose.mainClock.advanceTimeBy(600)
+        check(compose.onAllNodesWithText("Aa").fetchSemanticsNodes().size == samples) { "the slider's bubble stayed" }
         compose.onNodeWithText("Done").performClick()
         compose.mainClock.advanceTimeBy(800)
         shot("95-editor-texted")
@@ -2540,6 +2549,11 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Backgrounds").performClick()
         compose.waitForIdle()
         shot("18-compose-colour")
+        compose.onNodeWithContentDescription("Darkness").performTouchInput { down(center) }
+        compose.mainClock.advanceTimeBy(500)
+        shot("18a-compose-slide")
+        compose.onNodeWithContentDescription("Darkness").performTouchInput { up() }
+        compose.waitForIdle()
         compose.onNodeWithText("Done").performClick()
         compose.waitForIdle()
         compose.onNodeWithContentDescription("Update text").performTextInput("Sunrise swim done. The water was perfect")

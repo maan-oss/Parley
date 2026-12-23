@@ -177,16 +177,6 @@ private fun Tape(modifier: Modifier = Modifier) {
     )
 }
 
-/** A small heading over a stretch of the wall. */
-@Composable
-private fun WallLabel(icon: app.parley.android.ui.icons.LineIcon, text: String, modifier: Modifier = Modifier) {
-    val c = P.colors
-    Row(modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Icon(icon, c.mutedForeground, size = 13.dp, stroke = 2.2f)
-        Txt(text, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
-    }
-}
-
 /** One thing on the board, as opened. */
 internal class BoardEntry(val id: String, val by: String, val at: Long, val pinned: Long?, val item: JSONObject, val done: List<Int>, val seen: List<String> = emptyList()) {
     val kind: String get() = item.optString("kind")
@@ -681,30 +671,57 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                         else {
                             val first = entries.firstOrNull { it.id == board?.start }
                             val (pinned, rest) = order(if (first == null) entries else entries.filter { it.id != first.id })
-                            val cols = remember(rest) {
-                                val out = listOf(mutableListOf<BoardEntry>(), mutableListOf<BoardEntry>())
-                                val h = intArrayOf(0, 0)
-                                for (e in rest) { val i = if (h[0] <= h[1]) 0 else 1; out[i] += e; h[i] += heightOf(e) + 12 }
-                                out
-                            }
                             val author = { e: BoardEntry -> if (e.by.isEmpty()) null else repo.person(e.by) }
                             val seenBy = { e: BoardEntry -> e.seen.mapNotNull { id -> if (id == me) repo.me.value else repo.person(id) } }
                             if (first != null) {
-                                WallLabel(Lucide.compass, t("groups.board.startHere"), Modifier.padding(bottom = 14.dp))
-                                Box(Modifier.fillMaxWidth().padding(bottom = 22.dp)) { androidx.compose.runtime.key(first.id) { BoardCard(first, true, 0, author(first), now, !rights.exited, ::menu, ::tick, seenBy(first)) } }
+                                ShelfHead(Lucide.compass, t("groups.board.startHere"), 0)
+                                Box(Modifier.fillMaxWidth().padding(bottom = 28.dp)) { androidx.compose.runtime.key(first.id) { BoardCard(first, true, 0, author(first), now, !rights.exited, ::menu, ::tick, seenBy(first)) } }
+                            }
+                            // The rest by section, as the website has them: what's coming up, lists, notes, links, then what has been.
+                            val whenOf = { e: BoardEntry -> e.item.optLong("when") }
+                            val over = { e: BoardEntry -> (e.item.optLong("end").takeIf { it > 0 } ?: (whenOf(e) + 3_600_000L)) < now }
+                            val dates = rest.filter { it.kind == "date" }
+                            val coming = dates.filter { !over(it) }.sortedBy(whenOf)
+                            val past = dates.filter(over).sortedByDescending(whenOf)
+                            val card: @Composable (BoardEntry, Boolean, Int) -> Unit = { e, wide, i -> androidx.compose.runtime.key(e.id) { BoardCard(e, wide, i, author(e), now, !rights.exited, ::menu, ::tick, if (e.pinned != null) seenBy(e) else emptyList()) } }
+                            val wideShelf: @Composable (List<BoardEntry>) -> Unit = { list ->
+                                Column(Modifier.fillMaxWidth().padding(bottom = 28.dp).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(12.dp)) { list.forEachIndexed { i, e -> card(e, true, i) } }
+                            }
+                            val pairShelf: @Composable (List<BoardEntry>) -> Unit = { list ->
+                                val cols = remember(list) {
+                                    val out = listOf(mutableListOf<BoardEntry>(), mutableListOf<BoardEntry>())
+                                    val h = intArrayOf(0, 0)
+                                    for (e in list) { val k = if (h[0] <= h[1]) 0 else 1; out[k] += e; h[k] += heightOf(e) + 12 }
+                                    out
+                                }
+                                Row(Modifier.fillMaxWidth().padding(bottom = 28.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                                    cols.forEachIndexed { k, col -> Column(Modifier.weight(1f).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(12.dp)) { col.forEachIndexed { i, e -> card(e, false, i * 2 + k) } } }
+                                }
                             }
                             if (pinned.isNotEmpty()) {
-                                WallLabel(Lucide.pin, t("groups.board.pinned"), Modifier.padding(bottom = 14.dp))
-                                Column(Modifier.fillMaxWidth().padding(bottom = 18.dp).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                                    pinned.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, true, i, author(e), now, !rights.exited, ::menu, ::tick, seenBy(e)) } }
-                                }
-                            }
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-                                cols.forEachIndexed { k, col ->
-                                    Column(Modifier.weight(1f).resizeWithRoom(spring(dampingRatio = 0.86f, stiffness = 420f)), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                        col.forEachIndexed { i, e -> androidx.compose.runtime.key(e.id) { BoardCard(e, false, pinned.size + i * 2 + k, author(e), now, !rights.exited, ::menu, ::tick) } }
+                                ShelfHead(Lucide.megaphone, t("groups.board.notices"), pinned.size)
+                                if (pinned.size == 1) Box(Modifier.padding(bottom = 28.dp)) { card(pinned[0], true, 0) }
+                                // More than one: side by side, pulled along, the next one's edge in sight.
+                                else androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
+                                    val each = minOf(maxWidth * 0.86f, 420.dp)
+                                    val row = androidx.compose.foundation.lazy.rememberLazyListState()
+                                    androidx.compose.foundation.lazy.LazyRow(Modifier.fillMaxWidth(), state = row, flingBehavior = androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior(row), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = 10.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                        items(pinned.size, key = { pinned[it].id }) { i -> Box(Modifier.width(each)) { card(pinned[i], true, i) } }
                                     }
                                 }
+                            }
+                            if (coming.isNotEmpty()) { ShelfHead(Lucide.calendarDays, t("groups.board.comingUp"), 0); wideShelf(coming) }
+                            rest.filter { it.kind == "list" }.let { if (it.isNotEmpty()) { ShelfHead(Lucide.listChecks, t("groups.board.lists"), it.size); wideShelf(it) } }
+                            rest.filter { it.kind == "note" }.let { if (it.isNotEmpty()) { ShelfHead(Lucide.stickyNote, t("groups.board.notes"), it.size); pairShelf(it) } }
+                            rest.filter { it.kind == "link" }.let { if (it.isNotEmpty()) { ShelfHead(Lucide.link2, t("groups.board.links"), it.size); pairShelf(it) } }
+                            if (past.isNotEmpty()) {
+                                var open by remember { mutableStateOf(false) }
+                                val turn by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, label = "gone")
+                                Row(Modifier.height(44.dp).press(scaleTo = 0.98f) { open = !open }.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Icon(Lucide.chevronDown, c.mutedForeground, Modifier.graphicsLayer { rotationZ = turn }, size = 16.dp, stroke = 2.2f)
+                                    Txt(t("groups.board.earlier", "count" to past.size), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
+                                }
+                                androidx.compose.animation.AnimatedVisibility(open) { Box(Modifier.padding(top = 8.dp)) { wideShelf(past) } }
                             }
                         }
                     }
@@ -907,6 +924,17 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
         }
     }
         if (e.pinned != null) Tape(Modifier.align(Alignment.TopCenter).offset(y = (-9).dp).semantics { contentDescription = t("groups.board.pinned") })
+    }
+}
+
+/** A section's head (board-view.tsx Shelf): its mark in a small round, its name, and how many when there is more than one. */
+@Composable
+private fun ShelfHead(icon: app.parley.android.ui.icons.LineIcon, title: String, count: Int) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().padding(start = 2.dp, end = 4.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Box(Modifier.size(28.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 15.dp, stroke = 2.1f) }
+        Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+        if (count > 1) Txt(Fmt.number(count), P.type.footnote.copy(fontSize = 13.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium)
     }
 }
 

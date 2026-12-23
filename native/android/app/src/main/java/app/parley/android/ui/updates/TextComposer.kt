@@ -1069,6 +1069,8 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
                     .innerShadow(CircleShape, Shadow(radius = 3.dp, color = Color.Black.copy(alpha = if (light) 0.18f else 0.35f), offset = DpOffset(0.dp, 1.dp))),
             )
             val f = value.coerceIn(0f, 1f)
+            // The colour itself, larger, over the knob while a finger is on it.
+            app.parley.android.ui.components.SlideBubble(held, Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp), 30.dp) { Box(Modifier.size(32.dp).clip(CircleShape).background(thumb)) }
             Box(
                 Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp).size(30.dp).scale(grow)
                     // A tight shadow: held at either end, or in a panel's last row, nothing of the knob is cut off.

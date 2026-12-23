@@ -1,5 +1,11 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.components.glassSource
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
@@ -281,32 +287,76 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     val canPost = role == "owner" || role == "admin"
     val following = ch?.optBoolean("following") == true
     val posts = view?.list("posts").orEmpty().reversed()
-    Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
-        BackHeader(ch?.optString("name").orEmpty(), onBack = { nav.pop() }) {
-            if (ch != null && role != "owner") FollowButton(following) {
-                scope.launch {
-                    val res = repo.action("followChannelAction", JSONArray().put(channelId).put(!following).toString())
-                    if (res?.optBoolean("ok") == true) tick++ else Toasts.show(t("errors.network"))
+    val c = P.colors
+    val muted = ch?.optBoolean("muted") == true
+    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
+    fun follow(on: Boolean) = scope.launch {
+        val res = repo.action("followChannelAction", JSONArray().put(channelId).put(on).toString())
+        if (res?.optBoolean("ok") == true) tick++ else Toasts.show(t("errors.network"))
+    }
+    fun mute() = scope.launch {
+        // Shown at once, then told.
+        view = view?.let { v -> JSONObject(v.toString()).also { it.optJSONObject("channel")?.put("muted", !muted) } }
+        val res = repo.action("setChannelMuted", JSONArray().put(channelId).put(!muted).toString())
+        if (res?.optBoolean("ok") != true) { Toasts.show(t("errors.network")); tick++ }
+    }
+    var foot by remember { mutableIntStateOf(0) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    // As a chat (channel-feed.tsx): glass keys and the channel's mark and name over the feed, the posts fading as they go up under them.
+    Box(Modifier.fillMaxSize().background(c.background).imePadding()) {
+        Box(Modifier.fillMaxSize().glassSource(behind)) {
+            when {
+                failed -> Txt(app.parley.android.data.t("channels.feed.missingTitle"), P.type.callout, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(40.dp))
+                view == null -> Box(Modifier.padding(top = top + 64.dp)) { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 6) }
+                // Nothing posted yet: the channel's picture, name and followers in the middle of the page, a little above it,
+                // rather than sunk to the foot where the newest post would be.
+                posts.isEmpty() -> Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
+                    Box(Modifier.fillMaxWidth().padding(bottom = 72.dp)) { ChannelHead(ch!!, following, true) }
+                }
+                else -> LazyColumn(Modifier.fillMaxSize().edgeTop(top), reverseLayout = true, contentPadding = PaddingValues(top = top + 72.dp, bottom = with(density) { foot.toDp() } + 8.dp)) {
+                    items(posts.reversed(), key = { it.optString("id") }) { p -> PostCard(p, nav) }
+                    item(key = "head") { ChannelHead(ch!!, following, false) }
                 }
             }
         }
-        when {
-            failed -> Txt(app.parley.android.data.t("channels.feed.missingTitle"), P.type.callout, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(40.dp))
-            view == null -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 6)
-            // Nothing posted yet: the channel's picture, name and followers in the middle of the page, a little above it,
-            // rather than sunk to the foot where the newest post would be.
-            posts.isEmpty() -> Box(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
-                Box(Modifier.fillMaxWidth().padding(bottom = 72.dp)) { ChannelHead(ch!!, following, true) }
+        app.parley.android.ui.components.GlassOver(behind) {
+            Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = top + 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { nav.pop() }
+                if (ch != null) Row(Modifier.weight(1f).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    ChannelFace(ch, 40.dp)
+                    Column(Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Txt(ch.optString("name"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.16).sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                            if (ch.optBoolean("official")) app.parley.android.ai.AiBadge()
+                            if (muted) Icon(Lucide.bellOff, c.mutedForeground, size = 13.dp, stroke = 2f)
+                        }
+                        Txt(t("channels.followers", "count" to ch.optInt("followers")), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = c.mutedForeground, maxLines = 1)
+                    }
+                    var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+                    if (following && role != "owner") app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("channels.feed.more"), Modifier.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) {
+                        app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(
+                            app.parley.android.ui.components.MenuItem("mute", t(if (muted) "chats.swipe.unmute" else "chats.swipe.mute"), if (muted) Lucide.bell else Lucide.bellOff) { mute() },
+                            app.parley.android.ui.components.MenuItem("leave", t("channels.leave"), Lucide.logOut, danger = true, divider = true) { follow(false) },
+                        ), anchor = moreAt))
+                    }
+                }
             }
-            else -> LazyColumn(Modifier.weight(1f).fillMaxWidth(), reverseLayout = true, contentPadding = PaddingValues(vertical = 10.dp)) {
-                items(posts.reversed(), key = { it.optString("id") }) { p -> PostCard(p, nav) }
-                item(key = "head") { ChannelHead(ch!!, following, posts.isEmpty()) }
-            }
-        }
-        if (canPost) PostBox { text ->
-            scope.launch {
-                val res = repo.action("postToChannel", JSONArray().put(channelId).put(text).toString())
-                if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
+            if (ch != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { foot = it.height }) {
+                if (canPost) PostBox { text ->
+                    scope.launch {
+                        val res = repo.action("postToChannel", JSONArray().put(channelId).put(text).toString())
+                        if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
+                    }
+                }
+                // Not followed: following it is the one thing to do. Followed: muting it, where a chat's box would be.
+                else Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp), contentAlignment = Alignment.Center) {
+                    if (following) Box(
+                        Modifier.height(48.dp).widthIn(min = 160.dp).liquidGlass(c, CircleShape).semantics { this.role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.97f) { mute() }.padding(horizontal = 24.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Txt(t(if (muted) "chats.swipe.unmute" else "chats.swipe.mute"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold) }
+                    else PrimaryButton(t("channels.follow"), Modifier.fillMaxWidth().widthIn(max = 420.dp)) { follow(true) }
+                }
             }
         }
     }
@@ -535,7 +585,7 @@ private fun PostBox(placeholder: String = t("channels.composer.placeholder"), on
     var text by remember { mutableStateOf("") }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom) {
-        Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(24.dp)).padding(horizontal = 18.dp, vertical = 13.dp)) {
+        Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp), face = if (c.dark) 0.6f else 0.7f).padding(horizontal = 18.dp, vertical = 13.dp)) {
             if (text.isEmpty()) Txt(placeholder, P.type.body, color = c.mutedForeground)
             BasicTextField(text, { if (it.length <= 4000) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.fillMaxWidth())
         }

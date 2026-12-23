@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.SlideBubble
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas as ACanvas
@@ -1001,7 +1002,7 @@ fun PhotoEditor(
                             }
                             Row(Modifier.fillMaxWidth().widthIn(max = 640.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 ToolKey(Lucide.zoomOut, t("media.photo.zoomOut"), enabled = zoom > 1.001f) { zoomTo(zoom - ZOOM_STEP) }
-                                RangeSlider(t("media.photo.zoom"), (zoom - 1) / (MAX_ZOOM - 1), Modifier.weight(1f)) { zoomTo(1 + it * (MAX_ZOOM - 1)) }
+                                RangeSlider(t("media.photo.zoom"), (zoom - 1) / (MAX_ZOOM - 1), Modifier.weight(1f), preview = { Txt("%.1f×".format(zoom), P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold) }) { zoomTo(1 + it * (MAX_ZOOM - 1)) }
                                 ToolKey(Lucide.zoomIn, t("media.photo.zoomIn"), enabled = zoom < MAX_ZOOM - 0.001f) { zoomTo(zoom + ZOOM_STEP) }
                                 Spacer(Modifier.width(8.dp))
                                 DoneKey { finishCrop() }
@@ -1452,7 +1453,8 @@ private fun ViewOnceKey(on: Boolean, onClick: () -> Unit) {
 
 /** The range the website draws: a 6-high track filled white up to the value, and a metal thumb 22 across. */
 @Composable
-private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, onChange: (Float) -> Unit) {
+private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifier, preview: (@Composable () -> Unit)? = null, onChange: (Float) -> Unit) {
+    var held by remember { mutableStateOf(false) }
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
     val changeNow by rememberUpdatedState(onChange)
     BoxWithConstraints(
@@ -1461,12 +1463,14 @@ private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifi
                 val down = awaitFirstDown()
                 fun at(x: Float) { val f = ((x - 11.dp.toPx()) / (size.width - 22.dp.toPx())).coerceIn(0f, 1f); changeNow(if (rtl) 1 - f else f) }
                 at(down.position.x); down.consume()
+                held = true
                 while (true) {
                     val ev = awaitPointerEvent()
                     val ch = ev.changes.firstOrNull { it.id == down.id } ?: break
                     if (!ch.pressed) break
                     at(ch.position.x); ch.consume()
                 }
+                held = false
             }
         },
         contentAlignment = Alignment.CenterStart,
@@ -1476,15 +1480,16 @@ private fun RangeSlider(label: String, value: Float, modifier: Modifier = Modifi
         Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.2f)))
         Box(Modifier.align(if (rtl) Alignment.CenterEnd else Alignment.CenterStart).fillMaxWidth(f).height(6.dp).clip(CircleShape).background(Color.White))
         Box(Modifier.offset(x = (maxWidth - 22.dp) * shown).size(22.dp).brightMetal(CircleShape))
+        if (preview != null) SlideBubble(held, Modifier.offset(x = (maxWidth - 22.dp) * shown), 22.dp) { Box(Modifier.padding(horizontal = 6.dp)) { preview() } }
     }
 }
 
 /** SizeSlider: the slider between a small mark and a large one. */
 @Composable
-private fun SizeSlider(label: String, value: Float, lo: Float, hi: Float, start: @Composable () -> Unit, end: @Composable () -> Unit, onChange: (Float) -> Unit) {
+private fun SizeSlider(label: String, value: Float, lo: Float, hi: Float, start: @Composable () -> Unit, end: @Composable () -> Unit, preview: (@Composable () -> Unit)? = null, onChange: (Float) -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.size(28.dp), contentAlignment = Alignment.Center) { start() }
-        RangeSlider(label, (value - lo) / (hi - lo), Modifier.weight(1f)) { onChange((lo + it * (hi - lo)).roundToInt().toFloat()) }
+        RangeSlider(label, (value - lo) / (hi - lo), Modifier.weight(1f), preview = preview ?: { Txt(app.parley.android.data.Fmt.number(value.roundToInt()), P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold) }) { onChange((lo + it * (hi - lo)).roundToInt().toFloat()) }
         Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) { end() }
     }
 }
@@ -1641,6 +1646,7 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
                             SizeSlider(t("media.editor.textSize"), ty.px, TEXT_MIN, TEXT_MAX,
                                 { Txt("A", P.type.footnote.copy(fontSize = 12.sp, lineHeight = 12.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.Bold) },
                                 { Txt("A", P.type.title.copy(fontSize = 21.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.Bold) },
+                                preview = { Txt("Aa", P.type.headline.copy(fontSize = (ty.px * 0.62f).coerceIn(12f, 40f).sp, lineHeight = (ty.px * 0.76f).coerceIn(16f, 48f).sp), color = Color.White) },
                             ) { ty.px = it }
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 TEXT_STYLES.forEach { s ->

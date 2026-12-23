@@ -262,7 +262,7 @@ fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), black: Boolean = false, c
         glassLine = if (dark) Color(0x66FFFFFF) else Color(0x731F1D1A),
         danger = if (dark) Color(0xFFFF6961) else Color(0xFFC00012),
     )
-    CompositionLocalProvider(LocalPalette provides palette, LocalType provides ParleyType, content = content)
+    CompositionLocalProvider(LocalPalette provides palette, LocalType provides ParleyType) { app.parley.android.ui.components.SlideStage(content) }
 }
 
 /** The avatar gradient for a hue, as lib/hues.ts draws it: hsl(h 70% 62%) to hsl(h+40 65% 42%). */
