@@ -1344,7 +1344,7 @@ export function MediaBody({ initial, photos, photoDates, docs, voices, state, li
                   </div>
                   {/* The same rules as in the chat for what loads by itself (media-gate.ts). */}
                   <MediaFrom value={mediaSourceOf(state, m.chatId, m.senderId)}>
-                    <VoiceNote m={m} mine={false} state={state} stamp={null} showWho={false} />
+                    <VoiceNote m={m} mine={false} state={state} stamp={null} />
                   </MediaFrom>
                 </li>
               ))}

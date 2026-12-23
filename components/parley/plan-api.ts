@@ -154,6 +154,11 @@ export async function readPlanWire(id: string, tag: string | null): Promise<{ wi
   }
 }
 
+// Its maker takes someone's answer off the plan.
+export function dropAnswer(id: string, who: string): Promise<Out<{ version: number }>> {
+  return call(`/api/plans/${id}/answer`, { method: "DELETE", body: JSON.stringify({ who }) });
+}
+
 // This person's answer (null takes it back). Someone signed in answers as their account, anyone else with this browser's token.
 export async function sendAnswer(id: string, key: string, answer: PlanAnswer | null, signedIn: boolean): Promise<Out<{ version: number; you: string }>> {
   const sealed = answer ? await sealAnswer(key, answer) : null;

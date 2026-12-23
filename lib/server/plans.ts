@@ -183,6 +183,18 @@ export async function answerPlan(id: string, responder: string, userId: string |
   });
 }
 
+// Its maker takes someone's answer off the plan: a name nobody knows, or someone who isn't coming after all. Never their own.
+// The photos that person added stay, each removable on its own.
+export async function removeAnswer(userId: string, id: string, who: unknown): Promise<PlanResult<{ version: number }>> {
+  if (typeof who !== "string" || !who || who.length > 80) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  if (row.creator_id !== userId || who === userId) return fail(403, "forbidden");
+  await run("DELETE FROM plan_answers WHERE plan_id = ? AND responder = ?", [id, who]);
+  const out = await one<{ version: number }>("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ? RETURNING version", [Date.now(), id]);
+  return { ok: true, value: { version: Number(out?.version ?? row.version) } };
+}
+
 // The plan's version alone, for a page asking whether anything changed (an ETag of it answers 304).
 export async function planVersion(id: string): Promise<number | null> {
   const row = await live(id);

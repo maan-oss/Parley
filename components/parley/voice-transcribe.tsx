@@ -78,7 +78,7 @@ async function onPhone(bytes: () => Promise<ArrayBuffer>, lang: string, stage: (
   }
 }
 
-const LINE = "mt-1 ps-[50px] leading-snug";
+const LINE = "mt-1.5 px-0.5 leading-snug";
 
 // Under a voice note that came without words: the words written down here, or how that is going.
 export function HeardWords({ messageId, lang }: { messageId: string; lang: Lang }) {
@@ -88,7 +88,7 @@ export function HeardWords({ messageId, lang }: { messageId: string; lang: Lang 
   const phone = inPhoneApp();
   const language = languageInfo(lang).native;
 
-  // The finished words open over the note, from its sender's picture (voice-live.tsx).
+  // The finished words are the note's own to show (messages.tsx, VoiceNote).
   if (h.phase === "done") return null;
 
   if (h.phase === "failed") {

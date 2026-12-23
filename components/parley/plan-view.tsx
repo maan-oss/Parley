@@ -14,7 +14,7 @@ import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
 import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
-import { callOffPlan, changePlan, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
+import { callOffPlan, changePlan, dropAnswer, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
 import { PlaceGlyph, PlaceMap } from "./plan-place";
 import type { PlanShots } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
@@ -691,6 +691,25 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
                       </span>
                       {p.answer.note && <span className="line-clamp-2 text-[13px] leading-snug text-muted-foreground italic [overflow-wrap:anywhere]" dir="auto">{p.answer.note}</span>}
                     </span>
+                    {isMaker && p.who !== wire.creator.id && (
+                      <button
+                        type="button"
+                        data-plan-remove
+                        aria-label={t("calls.remove.name", { name: p.answer.name })}
+                        onClick={() =>
+                          setConfirm({
+                            title: t("calls.remove.name", { name: p.answer.name }),
+                            body: "",
+                            label: t("calls.remove.remove"),
+                            danger: true,
+                            run: () => void dropAnswer(id, p.who).then(() => live.refresh()),
+                          })
+                        }
+                        className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-150 hover:text-foreground active:scale-[0.88]"
+                      >
+                        <X size={17} strokeWidth={2} aria-hidden />
+                      </button>
+                    )}
                   </div>
                 ))}
               </div>

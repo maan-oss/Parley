@@ -94,3 +94,21 @@ export function useHeard(messageId: string): Heard | undefined {
     () => undefined,
   );
 }
+
+// The voice messages whose words are open under them, asked for from the message's menu. For this visit only.
+const open = new Set<string>();
+export function wordsShown(messageId: string): boolean {
+  return open.has(messageId);
+}
+export function showWords(messageId: string, on = true) {
+  if (on) open.add(messageId);
+  else open.delete(messageId);
+  changed();
+}
+export function useWordsShown(messageId: string): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => open.has(messageId),
+    () => false,
+  );
+}

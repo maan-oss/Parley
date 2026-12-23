@@ -78,7 +78,7 @@ import { GroupSafetyCard, RequestPanel } from "./request-cards";
 import { MessageRow, TypingBubble, captionOf, previewBody, quoteThumb, retryable, useRowState } from "./messages";
 import { ActivityMark, activityLine, nameList } from "./activity";
 import { transcribeNote } from "./voice-transcribe";
-import { localTranscript, useLocalTranscripts } from "./voice-words";
+import { localTranscript, showWords, useLocalTranscripts, wordsShown } from "./voice-words";
 import { MessageInfoSheet } from "./message-info";
 import { GroupCallBanner } from "./group-call-screen";
 import { VoiceChatDock, useVoiceChat } from "./voice-chat";
@@ -181,10 +181,10 @@ function scrollBy(el: HTMLElement, dy: number) {
   el.scrollTop += dy;
 }
 // Neither header has a bar behind it (the usual one's glass keys and name, or Plus's "Portrait", portrait-head.tsx): the
-// messages scroll on behind them, over the wallpaper, and fade out only near the very top of the screen, over the safe area
-// and about a key's height.
+// messages go up over the wallpaper and are gone by the time they reach the name, which stands on the wallpaper with nothing
+// behind it.
 const HEAD_FADE =
-  "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 6px), #000 calc(env(safe-area-inset-top, 0px) + 58px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+  "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 44px), #000 calc(env(safe-area-inset-top, 0px) + 72px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // While the chat is searched, the field and its kinds float under the header with no band behind them: the messages fade
 // out as they go up under them too, so the field and the pills stand on the wallpaper alone.
 const SEARCH_FADE =
@@ -839,6 +839,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const line = activityLine(active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })), false, "header", t, locale);
     return line ? active.filter((x) => x.kind === line.kind).map((x) => ({ ...x.user, kind: line.kind, line: line.text })) : [];
   }, [active, t, locale]);
+  const lastTypers = useRef(0);
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -846,6 +847,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const isNew = !!last && last.id !== lastId.current;
     lastId.current = last?.id ?? null;
     if (isNew) noteArrival();
+    // Someone starting or stopping typing makes its own room, frame by frame (TypingBubble).
+    if (!isNew && typers.length !== lastTypers.current) {
+      lastTypers.current = typers.length;
+      return;
+    }
+    lastTypers.current = typers.length;
     const mine = isNew && last.senderId === state.me.id;
     // Your own message sent while reading far back: the newest page is drawn again, and the chat goes down to it. Sent
     // with older pages still drawn above the newest, those are let go too, so the chat is light again for what follows.
@@ -1413,8 +1420,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     // A voice message that came without words can be written down here, on this device only (voice-transcribe.tsx).
     if (m.kind === "voice" && m.meta.src && !m.meta.transcript && !m.meta.undecryptable && !localTranscript(m.id)) {
       const src = m.meta.src;
-      items.push({ key: "transcribe", label: t("thread.voice.transcribe"), icon: Captions, onSelect: () => transcribeNote(m.id, src, state.settings.language) });
+      items.push({ key: "transcribe", label: t("thread.voice.transcribe"), icon: Captions, onSelect: () => (showWords(m.id), transcribeNote(m.id, src, state.settings.language)) });
     }
+    // Its words, when there are any: opened under it, or put away again.
+    if (m.kind === "voice" && (m.meta.transcript || localTranscript(m.id))) items.push({ key: "words", label: t("thread.voice.transcript"), icon: Captions, onSelect: () => showWords(m.id, !wordsShown(m.id)) });
     // A message forwarded many times can be looked up on the web, after a word that its text then leaves Parley.
     const lookUp = forwardedManyTimes(m) ? searchableText(m) : "";
     if (lookUp) items.push({ key: "searchWeb", label: t("thread.searchWeb.action"), icon: Search, onSelect: toSheet(() => setSearching(lookUp)) });
@@ -1662,6 +1671,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 <div className="flex min-w-0 flex-1">
                 <button
                   data-chat-header
+                  data-on-wall={glassTone.name ?? undefined}
                   onClick={(e) => {
                     if (safety || guest) return;
                     // A tap on the picture of someone with an update opens their updates, as their ring says it would.
@@ -1669,13 +1679,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className={cn("crisp-face flex h-11 max-w-full items-center gap-2 rounded-full ps-1 pe-4 text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
+                  className={cn("flex h-11 max-w-full items-center gap-2.5 rounded-full ps-0.5 pe-2 text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
                         Someone with a live update has their story ring round it (StatusHalo). */}
                     <StatusHalo ring={storyRing} segments={[...storyPieces].map((c) => c === "1")}>
-                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={36} online={!!partner?.online && !blocked} mode={blocked ? undefined : partner?.mode} away={!!partner && !blocked && !selfChat && (partner.lastSeen !== null || partner.online)} />
+                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={40} online={!!partner?.online && !blocked} mode={blocked ? undefined : partner?.mode} away={!!partner && !blocked && !selfChat && (partner.lastSeen !== null || partner.online)} />
                     </StatusHalo>
                   </span>
                   <span className="min-w-0 flex-1">

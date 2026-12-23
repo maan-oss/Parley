@@ -2821,9 +2821,6 @@ body[data-select-bar] [data-toasts] {
   --bubble-in-shadow: none;
   --bubble-backdrop: none;
 }
-.flight-words .voice-key {
-  visibility: hidden;
-}
 
 /* The message box's placeholder while words fly out of it (components/parley/composer.tsx). */
 textarea::placeholder {
@@ -3826,6 +3823,23 @@ html[data-reduce-motion="true"] [role="alert"] {
   --lens: inset 1px 1px 0.5px -0.5px rgb(255 255 255 / 0.5), inset -1px -1px 0.5px -0.5px rgb(255 255 255 / 0.3), inset 0 0 0 0.5px rgb(255 255 255 / 0.09), inset 0 0 8px rgb(255 255 255 / 0.05);
   --sheen-glass: linear-gradient(180deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.008) 46%, rgb(255 255 255 / 0.02));
   color: var(--foreground);
+}
+
+/* The name at the top of a chat over a picture (glass-tone.ts): bare words, white or ink by the part of the picture under them,
+   with a soft light or shade of their own so they hold over its busier parts. */
+[data-on-wall] { color: var(--foreground); }
+[data-on-wall="dark"] {
+  --foreground: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.84);
+  --live: #5fe29b;
+  --live-ink: #b4f7d0;
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.38);
+}
+[data-on-wall="light"] {
+  --foreground: #1f1d1a;
+  --muted-foreground: #46423b;
+  --live-ink: #0c5a30;
+  text-shadow: 0 0 8px rgb(255 255 255 / 0.55);
 }
 
 /* A piece of glass under a finger (lib/press-glass.ts swells it, leans it and springs it back): lit from the spot touched, and
@@ -6633,21 +6647,9 @@ html[data-answering] [data-call-controls] > * { opacity: 0; }
 /* While it is up, the keys it grew from are not also on screen. */
 html[data-search-morphing] [data-morph-key], html[data-search-morphing] [data-morph-key] * { visibility: hidden; transition: none !important; }
 
-/* ----- A voice message's words as they are said (voice-live.tsx) ----- */
-/* The sender's photo, as the key to the words: pressed it gives, and while the words are up a ring stands round it. */
-.voice-key { transition: scale 380ms linear(0, 0.12, 0.38, 0.68, 0.9, 1.03, 1.06, 1.04, 1.01, 1); }
-.voice-key:active { scale: 0.88; transition: scale 100ms ease-out; }
-.voice-key::after { content: ""; position: absolute; inset: 0; border-radius: 999px; box-shadow: inset 0 0 0 0 var(--foreground); opacity: 0; transition: box-shadow 260ms ease-out, opacity 200ms ease-out; }
-.voice-key[aria-expanded="true"]::after { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 80%, transparent), inset 0 0 0 3.5px var(--surface); opacity: 1; }
-.voice-live { transition: height 420ms cubic-bezier(0.32, 0.72, 0, 1); }
-.voice-live-face { transform-origin: 34px 100%; transition: height 300ms cubic-bezier(0.32, 0.72, 0, 1), transform 440ms linear(0, 0.1, 0.32, 0.57, 0.78, 0.93, 1.01, 1.035, 1.03, 1.015, 1.005, 1), opacity 200ms ease-out, filter 240ms ease-out; }
-.voice-puff { transition: scale 340ms cubic-bezier(0.34, 1.6, 0.5, 1), opacity 160ms ease-out; }
-.voice-puff:nth-of-type(1) { transition-delay: 70ms; }
-.voice-live[data-voice-live="closed"] .voice-live-face { transform: translateY(8px) scale(0.86); opacity: 0; filter: blur(9px); }
-.voice-live[data-voice-live="closed"] .voice-puff { scale: 0; opacity: 0; }
-.voice-letter { animation: voice-letter 300ms ease-out; }
-@keyframes voice-letter {
-  from { opacity: 0; filter: blur(3px); }
-}
-html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .voice-letter, .thumb-jump-down) { animation-duration: 1ms; }
-html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .slide-bubble, .voice-live, .voice-live *) { transition-duration: 1ms; }
+/* ----- A message's time (messages.tsx, Stamp; stamp-place.ts) ----- */
+.stamp-inline { top: 4px; margin-top: 6px; }
+.stamp-inline[data-own-line] { top: 1px; margin-top: 0; }
+
+html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot, .thumb-jump-down) { animation-duration: 1ms; }
+html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .slide-bubble) { transition-duration: 1ms; }

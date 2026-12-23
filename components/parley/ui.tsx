@@ -5331,7 +5331,7 @@ function ConfirmSheetView({
   return (
     <Sheet open={!!state} onClose={onClose} title={state?.title} className={className}>
       <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state?.body}</p>
+        {state?.body && <p className="text-[14.5px] leading-relaxed text-muted-foreground">{state.body}</p>}
         <div className="grid grid-cols-2 gap-2.5">
           <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
           <Button

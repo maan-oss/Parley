@@ -403,12 +403,6 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
   if (tip) ghost.append(tip);
 
   bubble.style.visibility = "hidden";
-  // A voice message's photo stands beside its pill: it isn't carried in the pane, and pops up in its place as the pill nears.
-  const photo = bubble.querySelector<HTMLElement>(".voice-key");
-  if (photo) {
-    photo.style.visibility = "visible";
-    photo.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.07)", opacity: 1, offset: 0.65 }, { transform: "scale(1)", opacity: 1 }], { duration: 340, delay: 240, easing: "ease-out", fill: "backwards" });
-  }
   document.body.appendChild(ghost);
   flying.add(id);
   document.querySelector<HTMLElement>("[data-composer-pill]")?.animate(
@@ -427,7 +421,6 @@ function pour(bubble: HTMLElement, face: HTMLElement, id: string, origin: Exclud
   const finish = () => {
     cancelAnimationFrame(raf);
     flying.delete(id);
-    if (photo) photo.style.visibility = "";
     bubble.style.visibility = "";
     ghost.remove();
   };
@@ -573,7 +566,7 @@ function morph(bubble: HTMLElement, id: string, origin: Extract<FlightOrigin, { 
 
 // What showed someone typing, recording or sending turns into the message itself: its capsule opens out into the bubble. A
 // recording's bars spread along the message and become its waveform as its microphone becomes play; the dots of typing melt
-// as the words come up through them; a photo opens out of it. In a group the small photo beside it becomes the message's.
+// as the words come up through them; a photo opens out of it. In a group the small photo beside it goes to the message's.
 export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLElement; photo: { rect: DOMRect; copy: HTMLElement } | null }) {
   const start = bubble.getBoundingClientRect();
   if (motionOff() || !start.width || !start.height || !from.rect.width) return;
@@ -592,7 +585,7 @@ export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLEle
     ghost.setAttribute("style", stage.getAttribute("style") ?? "");
     ghost.setAttribute("data-chat-bubble", stage.getAttribute("data-chat-bubble") ?? "");
   }
-  Object.assign(ghost.style, { position: "fixed", left: "0px", top: "0px", width: "0px", height: "0px", pointerEvents: "none", zIndex: "15" });
+  Object.assign(ghost.style, { position: "fixed", left: "0px", top: "0px", width: "0px", height: "0px", pointerEvents: "none", zIndex: "45" });
   const pane = document.createElement("div");
   Object.assign(pane.style, { position: "absolute", left: "0px", top: "0px", overflow: "hidden", willChange: "transform, width, height" });
   if (face) Object.assign(pane.style, { backgroundColor: cs.backgroundColor, backgroundImage: cs.backgroundImage, boxShadow: cs.boxShadow, backdropFilter: cs.backdropFilter });
@@ -605,6 +598,12 @@ export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLEle
   inside.removeAttribute("data-typer");
   inside.classList.add("act");
   inside.querySelector("[data-tail]")?.remove();
+  // Its microphone's colours are its own from here: the ones it was drawn with go with the row it came from.
+  for (const g of inside.querySelectorAll("linearGradient[id]")) {
+    const was = g.id;
+    g.id = `${was}-grow`;
+    for (const el of inside.querySelectorAll("[stroke]")) if (el.getAttribute("stroke") === `url(#${was})`) el.setAttribute("stroke", `url(#${g.id})`);
+  }
   Object.assign(inside.style, { position: "absolute", left: "0px", top: "0px", width: `${from.rect.width}px`, height: `${from.rect.height}px`, background: "none", boxShadow: "none", transformOrigin: "0 0" });
   pane.append(inside);
   ghost.append(pane);
@@ -616,7 +615,7 @@ export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLEle
     ghost.append(tip);
   }
   // Someone's small photo beside it goes to where the message has it.
-  const seat = bubble.querySelector<HTMLElement>(".voice-key, [data-sender-photo]");
+  const seat = bubble.querySelector<HTMLElement>("[data-sender-photo]");
   const small = from.photo && seat ? from.photo : null;
   if (small) {
     Object.assign(small.copy.style, { position: "absolute", left: "0px", top: "0px", margin: "0", transformOrigin: "0 0" });
@@ -626,8 +625,7 @@ export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLEle
   const wave = bubble.querySelector<HTMLElement>("[data-wave]");
   const bars = wave ? [...inside.querySelectorAll<HTMLElement>(".act-voice")] : [];
   const mark = bars.length ? inside.querySelector<SVGElement>("svg") : null;
-  const stage0 = scrollerOf(bubble) ?? document.body;
-  stage0.parentElement!.append(ghost);
+  document.body.append(ghost);
   const origin = ghost.getBoundingClientRect();
   const base = inside.getBoundingClientRect();
   const barAt = bars.map((b) => b.getBoundingClientRect());
@@ -637,10 +635,6 @@ export function grow(bubble: HTMLElement, from: { rect: DOMRect; inside: HTMLEle
   const play = bubble.querySelector<HTMLElement>("[data-voice-play]")?.getBoundingClientRect();
   const slow = Math.max(1, Number((window as unknown as { __flightSlow?: number }).__flightSlow) || 1);
   bubble.style.visibility = "hidden";
-  if (seat && !small && seat.classList.contains("voice-key")) {
-    seat.style.visibility = "visible";
-    seat.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.07)", opacity: 1, offset: 0.65 }, { transform: "scale(1)", opacity: 1 }], { duration: 340 * slow, delay: 60 * slow, easing: "ease-out", fill: "backwards" });
-  }
 
   const wide = spring(190, 22);
   const high = spring(230, 26);

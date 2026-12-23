@@ -514,6 +514,16 @@ try {
   await A.waitForTimeout(400);
   await shot(A, "3d-off-host.png");
   await whole(G, "3b-off-whole.png");
+  // The maker takes an answer off the plan; nobody else is offered it.
+  await G.locator("[data-plan-people] button").first().click();
+  await G.locator("[data-plan-group]").first().waitFor({ timeout: 5000 });
+  log((await G.locator("[data-plan-remove]").count()) === 0, "a guest isn't offered to remove anyone");
+  await A.locator("[data-plan-people] button").first().click();
+  await A.getByRole("button", { name: "Remove Gus Guest", exact: true }).click();
+  await A.waitForTimeout(500);
+  await shot(A, "3e-remove.png");
+  await A.getByRole("button", { name: "Remove", exact: true }).click();
+  await check("Gus's answer is gone from the plan", A.locator("[data-plan-group]", { hasText: "Gus Guest" }).waitFor({ state: "detached", timeout: 8000 }));
 } catch (e) {
   log(false, "plans run", String(e.message ?? e).split("\n")[0].slice(0, 200));
 }
