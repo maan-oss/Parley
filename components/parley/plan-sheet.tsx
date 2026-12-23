@@ -18,6 +18,7 @@ import { PlanForm } from "./plan-form";
 import { PlanCover, coverTint, dayWords, hoursWords, planFontClass, usePlanPhoto } from "./plan-parts";
 import { changePlan, makePlan, placeShots, sendAnswer } from "./plan-api";
 import { PlanOverlay } from "./plan-view";
+import { keepPlanName } from "./plan-name";
 
 // New plan, from New chat: the form, then the plan's link to pass on. The link goes wherever people are (any app, any
 // browser), into a Parley chat, or is opened here. A copy goes into the chat with yourself, so it can be found again.
@@ -76,6 +77,7 @@ export function PlanSheet({ open, onClose }: { open: boolean; onClose: () => voi
                 setMade({ id: res.value.id, key, link, plan });
                 // Its maker is going, and can make every time they offered.
                 void sendAnswer(res.value.id, key, { name: app.state.me.name, choice: "yes", can: plan.times.map((_, i) => i), bring: [] }, true);
+                keepPlanName(res.value.id, plan.title);
                 void keepInSelfChat(app, link);
                 return true;
               }} />

@@ -133,13 +133,14 @@ function Shelf({ icon: Icon, title, count, id, children }: { icon: LucideIcon; t
   const { format } = useI18n();
   return (
     <section className="mb-7" aria-label={title} data-board-shelf={id}>
-      <div className="mb-3 flex items-center gap-2.5 ps-0.5">
+      {/* Glides with the cards when one above it grows, so none slides over it. */}
+      <motion.div layout="position" transition={{ type: "spring", stiffness: 420, damping: 34 }} className="mb-3 flex items-center gap-2.5 ps-0.5">
         <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground/[0.07]">
           <Icon size={15} strokeWidth={2.1} />
         </span>
         <h2 className="min-w-0 flex-1 truncate text-[17px] leading-[22px] font-semibold tracking-[-0.012em]">{title}</h2>
         {count !== undefined && count > 1 && <span className="shrink-0 pe-1 text-[13.5px] font-medium text-muted-foreground tabular-nums">{format.number(count)}</span>}
-      </div>
+      </motion.div>
       {children}
     </section>
   );

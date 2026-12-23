@@ -141,6 +141,7 @@ export function PlanPhotos({
   me,
   makerId,
   makerHue,
+  makerPhoto,
   planTitle,
   isMaker,
   canAdd,
@@ -154,6 +155,7 @@ export function PlanPhotos({
   me: string;
   makerId: string;
   makerHue: number;
+  makerPhoto?: string | null;
   planTitle?: string;
   isMaker: boolean;
   canAdd: boolean;
@@ -164,7 +166,8 @@ export function PlanPhotos({
   const [pending, setPending] = useState<Pending[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const [album, setAlbum] = useState(false);
-  const users = useAppMaybe()?.state.users;
+  const mineToo = useAppMaybe()?.state;
+  const users = mineToo?.users;
   const [problem, setProblem] = useState<string | null>(null);
   // Taken off here and on their way off the server: gone from the grid at once.
   const [gone, setGone] = useState<string[]>([]);
@@ -384,7 +387,7 @@ export function PlanPhotos({
         photos={ordered}
         nameOf={(who) => (who === me ? t("common.you") : (people.find((p) => p.who === who)?.answer.name ?? "?"))}
         hueOf={(who) => (who === makerId ? makerHue : hueOf(who))}
-        photoOf={(who) => users?.[who]?.photo}
+        photoOf={(who) => (mineToo && who === mineToo.me.id ? mineToo.me.photo : users?.[who]?.photo) || (who === makerId && makerPhoto) || undefined}
       />
       <AnimatePresence>
         {open !== null && ordered[open] && (

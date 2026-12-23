@@ -589,16 +589,19 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                     ),
                   }}
                 />
-                <Sentence
-                  text={t("chats.plan.albumLine2", { count: `${M}c` })}
-                  parts={{
-                    c: (
-                      <Chip>
-                        <RollingText text={format.number(count)} />
-                      </Chip>
-                    ),
-                  }}
-                />
+                {/* Only while they gather: before that, the line above already says how many there are. */}
+                {count > 0 && (
+                  <Sentence
+                    text={t("chats.plan.albumLine2", { count: `${M}c` })}
+                    parts={{
+                      c: (
+                        <Chip>
+                          <RollingText text={format.number(count)} />
+                        </Chip>
+                      ),
+                    }}
+                  />
+                )}
               </motion.div>
             )}
           </AnimatePresence>

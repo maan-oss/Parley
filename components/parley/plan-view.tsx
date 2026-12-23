@@ -660,6 +660,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
               me={me}
               makerId={wire.creator.id}
               makerHue={wire.creator.hue}
+              makerPhoto={face.url}
               planTitle={plan.title}
               isMaker={isMaker}
               canAdd={((!!mine && !people.some((p) => p.who === me && p.waiting)) || isMaker) && !off}

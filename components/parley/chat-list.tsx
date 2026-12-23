@@ -47,6 +47,7 @@ import { BackChevron, useRootMark, fadeFast, ActionMenu, ClosingRow, Avatar, Fli
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
+import { usePlanWords } from "./plan-name";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { PickSlot, SelectTop, pickSlide } from "./select-foot";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
@@ -1399,7 +1400,8 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
   const messages = state.messages[chat.id];
   const last = lastShown(messages, (m) => viewOnceGone(m, state.me.id, chat.memberIds.length - 1));
-  const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
+  const placed = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
+  const preview = { ...placed, text: usePlanWords(last, placed.text, t) };
   // Marked when their messages asked for something scams ask for (lib/scam.ts), or when several people they wrote to blocked
   // or reported them. Writing to many people who mostly don't answer is said in the request, but isn't a mark on its own: a
   // school or a club writes to many people who only read.
@@ -1753,7 +1755,8 @@ function ChatRowView({
   const last = pendingLast?.message ?? sentLast;
   // The time of what the row shows: with the newest message deleted, the one before it.
   const lastAt = Math.max(said?.createdAt ?? chat.lastAt, pendingLast?.message.createdAt ?? 0, callLast?.createdAt ?? 0);
-  const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
+  const placed = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
+  const preview = { ...placed, text: usePlanWords(last, placed.text, t) };
   // Someone mentioned you in a message you haven't read yet: an "@" sits by the count, as in WhatsApp.
   const unreadMention = chat.kind !== "direct" && chat.unread > 0 && messages.slice(-chat.unread).some((m) => !m.deleted && mentionsUser(m, state.me.id) !== null);
   const fromMe = last?.senderId === state.me.id;
@@ -1932,7 +1935,9 @@ function ChatRowView({
             // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
             // against it (the name near the picture's top, the last message under it), as a phone's list reads.
             "relative flex items-center gap-3 ps-[calc(1rem+var(--pick))] pe-4 py-[7px] outline-none select-none [-webkit-touch-callout:none] md:gap-3.5 md:ps-[calc(1.5rem+var(--pick))] md:pe-6 md:py-2.5",
-            "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:active:bg-transparent",
+            "focus-inset focus-visible:bg-foreground/[0.06]",
+            // Not while choosing: the rows rise under the finger as it starts, and the next one lit up for a moment. The tick answers.
+            !selecting && "active:bg-foreground/[0.1] md:active:bg-transparent",
           )}
           style={pickSlide(selecting)}
         >

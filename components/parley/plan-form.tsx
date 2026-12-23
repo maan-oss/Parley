@@ -117,6 +117,8 @@ export function PlanForm({
   const [picking, setPicking] = useState(false);
   const [naming, setNaming] = useState(false);
   const [timeSet, setTimeSet] = useState(!!initial);
+  const nameField = useRef<HTMLTextAreaElement>(null);
+  const whenRow = useRef<HTMLButtonElement>(null);
   const [timing, setTiming] = useState(false);
   const pickPhoto = useRef<HTMLInputElement>(null);
   const keptUrl = usePlanPhoto(planRef?.id ?? "", planRef?.key, keepPhoto ? initial?.photo : undefined).url;
@@ -257,6 +259,14 @@ export function PlanForm({
   };
 
   const submit = async () => {
+    // Something missing: the key goes to it, its name first, then when it is.
+    if (!title.trim()) return nameField.current?.focus();
+    if (!timeSet) {
+      setTimeSet(true);
+      setTiming(true);
+      whenRow.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+      return;
+    }
     if (!valid) return;
     setBusy(true);
     setFailed(false);
@@ -375,6 +385,7 @@ export function PlanForm({
         <div className="glass flex flex-col rounded-[28px]">
           <div className={cn("flex flex-col gap-3 px-[18px] pt-[22px]", naming ? "pb-3.5" : "pb-[22px]")}>
             <textarea
+              ref={nameField}
               value={title}
               onChange={(e) => setTitle(e.target.value.replace(/\n/g, " "))}
               onFocus={() => setNaming(true)}
@@ -413,7 +424,7 @@ export function PlanForm({
             </AnimatePresence>
           </div>
           <div className="h-px bg-foreground/[0.09]" />
-          <button type="button" onClick={() => { setTiming((v) => !v); setTimeSet(true); }} aria-expanded={timing} className="flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-when>
+          <button ref={whenRow} type="button" onClick={() => { setTiming((v) => !v); setTimeSet(true); }} aria-expanded={timing} className="flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-when>
             <CalendarPlus size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />
             <span className={cn("text-[17px] leading-[22px]", timeSet && "font-medium")} suppressHydrationWarning>
               {!timeSet ? t("chats.plan.dateTime") : times.length > 1 ? t("chats.plan.finding") : whenWords({ start: first }, locale, format)}
@@ -685,7 +696,7 @@ export function PlanForm({
             {failed ? t("chats.plan.failed") : t("thread.event.past")}
           </p>
         )}
-        <Button className="w-full" disabled={!valid} onClick={() => void submit()} data-plan-submit>
+        <Button className="w-full" disabled={past || busy || readying} onClick={() => void submit()} data-plan-submit>
           {busy ? <Spinner size={16} /> : submitLabel}
         </Button>
       </div>

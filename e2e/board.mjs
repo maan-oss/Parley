@@ -177,7 +177,7 @@ try {
   await B.locator("[data-board-tile]").click();
   await check("Ben's board has the note, pinned", B.locator("[data-board-pinned] [data-board-card=note]").waitFor({ timeout: T }));
   await check("and the tick Ann made", B.locator('[data-board-card="list"] [data-board-done]').filter({ hasText: "1 of 4" }).waitFor({ timeout: T }));
-  await B.waitForTimeout(900);
+  await B.waitForTimeout(2600);
   await shot(B, "07-board-desktop.png");
   await check("Ann sees that Ben has seen the notice", A.locator('[data-board-pinned] [data-board-seen="1"]').waitFor({ timeout: T }));
   await A.locator('[data-board-pinned] [data-board-seen="1"]').click();
