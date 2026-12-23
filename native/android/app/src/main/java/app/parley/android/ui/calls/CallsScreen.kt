@@ -137,6 +137,7 @@ fun CallsScreen(nav: Navigator) {
         actions = {
             CircleButton(Lucide.ellipsis, t("calls.header.options"), Modifier.boundsInto { moreAt = it }) {
                 val items = buildList {
+                    add(MenuItem("link", t("calls.link.new"), Lucide.link2) { callLinkSheet(null) })
                     add(MenuItem("schedule", t("calls.header.schedule"), Lucide.calendarClock) { scheduleSheet(null) })
                     add(MenuItem("fav", t("calls.menu.manageFavorites"), Lucide.star, divider = true) { manageFavorites(favorites.map { it.id }) })
                     if (calls.isNotEmpty()) add(MenuItem("clear", t("calls.menu.clearLog"), Lucide.trash2, danger = true, divider = true) {
@@ -188,7 +189,6 @@ fun CallsScreen(nav: Navigator) {
                     }
                 }
             }
-            item(key = "link") { Box(Modifier.animateItem(fadeInSpec = androidx.compose.animation.core.tween(320, easing = app.parley.android.ui.components.LiftCurve), placementSpec = androidx.compose.animation.core.tween(380, easing = app.parley.android.ui.components.LiftCurve), fadeOutSpec = androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.components.LiftCurve))) { NewCallLinkRow { callLinkSheet(null) } } }
             item(key = "upcoming") {
                 UpcomingCalls(now, onEdit = { scheduleSheet(it) }, onStart = { s ->
                     act(JSONObject().put("type", "unschedule").put("id", s.id))
@@ -267,22 +267,6 @@ private fun Shortcut(icon: LineIcon, label: String, onClick: () -> Unit) {
         Box(Modifier.size(60.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.065f)), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 23.dp, stroke = 1.9f) }
         Spacer(Modifier.height(6.dp))
         Txt(label, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), weight = FontWeight.Medium, maxLines = 1, align = TextAlign.Center)
-    }
-}
-
-/** call-link.tsx NewCallLinkRow: a glass card with the link mark in metal and "New call link". */
-@Composable
-private fun NewCallLinkRow(onClick: () -> Unit) {
-    val c = P.colors
-    val shape = RoundedCornerShape(24.dp)
-    Row(
-        Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp).fillMaxWidth().press(scaleTo = 0.98f, onClick = onClick)
-            .glass(c, shape, floating = true).padding(16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(48.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.link2, c.metalText, size = 21.dp, stroke = 1.9f) }
-        Spacer(Modifier.width(14.dp))
-        Txt(t("calls.link.new"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 23.25.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
     }
 }
 

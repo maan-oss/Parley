@@ -1967,7 +1967,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 98] = [
+        const ALLOWED: &[&str] = &[
             // A plan's place found by typing (plan-place.tsx), the tiles for its small map (plan-map.ts), and a link's own
             // card for a plan's links (plan-form.tsx).
             "findVenue",
@@ -2052,6 +2052,21 @@ impl Engine {
             "deleteChannelPost",
             "editChannelPost",
             "reportChannelAction",
+            // A channel's page for the people who run it (channel-info.tsx): its words, picture, address, how it works, who helps
+            // and who follows, how it is doing, clearing it and deleting it.
+            "editChannelAction",
+            "checkChannelLink",
+            "setChannelComments",
+            "setChannelSlow",
+            "setChannelKeep",
+            "setChannelVisibility",
+            "channelAdmins",
+            "setChannelAdmin",
+            "channelSubscribers",
+            "removeChannelSubscriber",
+            "channelInsights",
+            "clearChannelPosts",
+            "deleteChannelAction",
             // Why a chat was reported (components/parley/feedback.tsx); the report itself is the "report" op (chat_op).
             "sendReportReason",
             // Accept on a message request, Stay on a group's safety card.
@@ -2059,6 +2074,7 @@ impl Engine {
             // Report a bug (components/parley/feedback.tsx), and the person's own contact link for inviting someone (invite.tsx).
             "sendFeedback",
             "myContactLink",
+            "myContactCode",
             // Calls (calls.tsx, call-link.tsx): a new call link, taking one back, what one is, and whether someone can be called.
             "newCallLink",
             "revokeCallLink",
@@ -5530,8 +5546,12 @@ impl Inner {
             .collect();
         let once_opened = view_once && if s(m, "senderId") == me { !opened_by.is_empty() } else { opened_by.iter().any(|u| u == me) || self.store.get("onceOpened", s(m, "id")).is_some() };
         let media = if view_once { Vec::new() } else { crate::media::refs_of(s(m, "kind"), &meta, self.e2e.plain_for(s(m, "id")).as_ref()) };
-        let reply = m.get("replyToId").and_then(|x| x.as_str()).filter(|x| !x.is_empty()).map(|rid| {
+        let reply = m.get("replyToId").and_then(|x| x.as_str()).filter(|x| !x.is_empty()).and_then(|rid| {
             let quoted = self.store.message(rid);
+            // An answer to a message since deleted stands on its own: nothing of the deleted one is quoted.
+            if quoted.as_ref().is_some_and(|(r, o)| b(r, "deleted") || o.as_ref().is_some_and(|o| b(o, "deleted"))) {
+                return None;
+            }
             let (text, kind, from) = match &quoted {
                 Some((r, o)) => {
                     let q = o.as_ref().unwrap_or(r);
@@ -5539,7 +5559,7 @@ impl Inner {
                 }
                 None => (String::new(), String::new(), String::new()),
             };
-            ReplyRef { message_id: rid.to_string(), sender_name: copy.user(&from).map(|u| s(u, "name").to_string()).unwrap_or_default(), text, kind, mine: from == me }
+            Some(ReplyRef { message_id: rid.to_string(), sender_name: copy.user(&from).map(|u| s(u, "name").to_string()).unwrap_or_default(), text, kind, mine: from == me })
         });
         MessageRow {
             id: s(m, "id").to_string(),
@@ -5576,7 +5596,7 @@ impl Inner {
     }
 
     fn message_rows(&self, chat_id: &str, before: Option<i64>, limit: i64) -> Vec<MessageRow> {
-        let rows = self.store.chat_messages(chat_id, before, limit);
+        let rows = self.store.shown_messages(chat_id, before, limit);
         let copy = self.copy.read().unwrap();
         let me = copy.me_id();
         let ttl = copy.chats.iter().find(|c| s(c, "id") == chat_id).and_then(|c| timer_ms(s(c, "disappearing")));

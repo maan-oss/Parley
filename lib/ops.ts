@@ -284,8 +284,15 @@ function reduceOp(state: State, op: Op): State {
       if (!op.forEveryone) {
         return { ...state, messages: { ...state.messages, [chatId]: state.messages[chatId].filter((m) => m.id !== op.messageId) } };
       }
+      // One that hadn't been read is no longer waiting to be: it leaves the count it was in (the last `unread` that came in), so
+      // nothing says there is something new where there is nothing to see.
+      const list = state.messages[chatId];
+      const at = list.findIndex((m) => m.id === op.messageId);
+      const counted = (m: Message) => !m.deleted && m.senderId !== state.me.id && m.kind !== "system" && m.kind !== "pin";
+      const after = counted(list[at]) ? list.slice(at + 1).filter(counted).length : Infinity;
+      const chats = state.chats.some((c) => c.id === chatId && after < c.unread) ? state.chats.map((c) => (c.id === chatId ? { ...c, unread: c.unread - 1 } : c)) : state.chats;
       // The envelope goes too, so the deleted text can't be opened again from it.
-      return mapMessage(state, op.messageId, (m) => ({ ...m, deleted: true, body: "", kind: "text", meta: {}, reactions: {}, starred: false, cipher: undefined }));
+      return mapMessage({ ...state, chats }, op.messageId, (m) => ({ ...m, deleted: true, body: "", kind: "text", meta: {}, reactions: {}, starred: false, cipher: undefined }));
     }
 
     case "star":

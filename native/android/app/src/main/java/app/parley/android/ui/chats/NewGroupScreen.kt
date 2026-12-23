@@ -136,7 +136,7 @@ fun NewGroupScreen(nav: Navigator) {
                 val letters = remember(filed) { app.parley.android.ui.components.indexLetters(filed) }
                 val lettered = q.isBlank() && unpickedContacts.size >= 2 && (listState.canScrollForward || listState.canScrollBackward || listState.firstVisibleItemIndex > 0)
                 Box(Modifier.weight(1f).fillMaxWidth().reachUnder { headH }) {
-                LazyColumn(Modifier.fillMaxSize().fadeUnder { headH }, state = listState, contentPadding = PaddingValues(top = headDp, bottom = 16.dp, end = if (unpickedContacts.size >= 2) app.parley.android.ui.components.railRoom() else 0.dp)) {
+                LazyColumn(Modifier.fillMaxSize().fadeUnder { headH }, state = listState, contentPadding = PaddingValues(top = headDp, bottom = 16.dp, end = if (unpickedContacts.size >= 2 && app.parley.android.data.Release.LETTER_INDEX) app.parley.android.ui.components.railRoom() else 0.dp)) {
                     if (picked.isNotEmpty()) item(key = "h-picked") { ListLabel(t("chats.group.selected"), top = 0.dp) }
                     items(picked, key = { "p:" + it.id }) { u -> PickPerson(u, true) { toggle(u) } }
                     if (unpickedContacts.isNotEmpty()) item(key = "h-contacts") { ListLabel(t("chats.new.contacts"), top = 12.dp) }

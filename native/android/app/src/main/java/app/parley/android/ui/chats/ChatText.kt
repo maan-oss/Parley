@@ -70,8 +70,7 @@ fun placeLabel(place: String?): String = when {
  * chat-list.tsx previewOf: the last message as the chat list shows it. `body` is the message's words (the engine's preview text
  * for a text message), `meta` its details.
  */
-fun previewOf(kind: String, body: String, meta: JSONObject, deleted: Boolean, mine: Boolean, senderFirst: String, meId: String, meName: String, contactName: (String) -> String, now: Long): PreviewLine {
-    if (deleted) return PreviewLine(text = t("thread.preview.deleted"))
+fun previewOf(kind: String, body: String, meta: JSONObject, mine: Boolean, senderFirst: String, meId: String, meName: String, contactName: (String) -> String, now: Long): PreviewLine {
     // Not opened on this device yet (its key is still on its way): said as a message, never an empty "Ada:".
     if (meta.optBoolean("undecryptable")) return PreviewLine(app.parley.android.ui.icons.Lucide.clock3, t("thread.preview.message"))
     if (meta.optBoolean("viewOnce")) {

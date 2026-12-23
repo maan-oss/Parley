@@ -58,6 +58,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import kotlin.math.max
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -88,38 +91,19 @@ class MenuItem(
 )
 
 /**
- * A menu as the website's ActionMenu shows it on a phone, as an iPhone does: from a button (`anchor`, the button's box in the
- * window) a pull-down card under it; from a held thing (`preview`) the thing lifted over the frosted screen with the card
- * beneath it; with neither, a sheet from the foot of the screen.
+ * A menu as the website's ActionMenu shows it on a phone, as an iPhone does: from a button or from where a finger tapped
+ * (`anchor`, its box in the window) a pull-down card beside it; with no anchor, a sheet from the foot of the screen. Nothing is
+ * ever lifted or previewed: holding a chat or a message chooses it.
  */
 class MenuSpec(
     val items: List<MenuItem>,
     val title: String? = null,
     val anchor: Rect? = null,
-    val preview: (@Composable () -> Unit)? = null,
-    val onPreview: (() -> Unit)? = null,
     val note: String? = null,
-    val lift: Lift? = null,
-)
-
-/**
- * A held message (thread.tsx FocusLayer): drawn again (`copy`) where it sits, lifted a little (1.03) and moved up only as far
- * as the card under it needs, with the reactions row (`reactions`) over it, both lined up with its outer edge (the right for
- * one's own). `rect`: the message in the window; `below`: the room its reaction chip takes under its foot. `key`: the message,
- * hidden in the chat while its copy is up.
- */
-class Lift(
-    val key: String,
-    val rect: Rect,
-    /** Where the message itself is now: the copy follows it (the keyboard going, a reply bar coming) and settles onto it. */
-    val live: (() -> Rect?)? = null,
-    val atRight: Boolean,
-    val below: Float,
-    val reactions: (@Composable () -> Unit)?,
-    val copy: @Composable () -> Unit,
-    /** Where the chat's own view ends (the composer's top, in the window): settling back, the copy goes under it there, as the
-     * message itself does, rather than over the composer and then cut off at the last moment. */
-    val floor: (() -> Float)? = null,
+    /** Over the card, on its own (a message's quick reactions). */
+    val top: (@Composable () -> Unit)? = null,
+    /** The card hangs from the anchor's start and grows to the right, rather than from its end. */
+    val fromStart: Boolean = false,
 )
 
 object Menus {
@@ -128,20 +112,27 @@ object Menus {
         private set
     var leaving by mutableStateOf(false)
         private set
+    /** The key pressed last: its symbol and where it is. A menu hung from that very key comes out of it, and goes back into it. */
+    private class Face(val icon: LineIcon, val size: androidx.compose.ui.unit.Dp, val at: Rect)
+    private var last: Face? = null
+    private var face by mutableStateOf<Face?>(null)
+    internal fun from(icon: LineIcon, size: androidx.compose.ui.unit.Dp, at: Rect) { last = Face(icon, size, at) }
+    internal fun took(at: Rect): Boolean = spec != null && face?.at == at && at != Rect.Zero
+
     private var seq = 0
     var shownSeq by mutableStateOf(0)
         private set
 
     fun show(spec: MenuSpec) {
         // With nothing to open from (no button, nothing held), it's one of the app's drawers, drawn as every other is.
-        if (spec.anchor == null && spec.preview == null && spec.lift == null) {
+        if (spec.anchor == null) {
             menuDrawer(spec.title, spec.items, spec.note)
             return
         }
+        face = last?.takeIf { lensAble && (it.at.center - spec.anchor.center).getDistance() < 6f && spec.top == null }
+        last = null
         this.spec = spec
         leaving = false
-        held = false
-        vanishing = false
         shownSeq = ++seq
     }
 
@@ -149,84 +140,33 @@ object Menus {
         if (spec != null) leaving = true
     }
 
-    /**
-     * The held message was deleted: its lifted copy fades and shrinks away where it stands instead of settling back onto a
-     * place that is no longer there (or that now says it was deleted), so no ghost of it flies back over the chat.
-     */
-    var vanishing by mutableStateOf(false)
-        private set
-
-    fun vanish() {
-        if (spec?.lift == null) return
-        vanishing = true
-        leaving = true
-    }
-
-    /**
-     * thread.tsx `held`: a drawer chosen from a held message (More reactions) comes up under the same lifted message. The
-     * reactions and the card go, the message glides to sit just above the drawer, and it settles back as the drawer closes.
-     */
-    var held by mutableStateOf(false)
-        private set
-
-    fun hold() {
-        if (spec?.lift != null && !leaving) held = true
-    }
-
-    // thread.tsx messageItems: from a held message, what opens a drawer about it keeps it lifted over that drawer (hold); what
-    // opens a page or a drawer about something else lets it go at once (toSheet, dropLift), so it never sinks back over the
-    // drawer coming up; the rest settle it back as the menu goes.
-    private val HOLDS = setOf("react", "delete", "remind", "pin")
-    private val DROPS = setOf("forward", "minfo", "searchWeb")
-
-    internal fun leave(key: String) {
-        when {
-            spec?.lift != null && key in HOLDS -> hold()
-            spec?.lift != null && key in DROPS -> clear()
-            else -> close()
-        }
-    }
-
     /** Takes the menu away at once (a fresh start). */
     fun clear() {
         spec = null
         leaving = false
-        held = false
-        vanishing = false
     }
 
     internal fun gone(at: Int) {
         if (at == shownSeq && leaving) {
             spec = null
             leaving = false
-            held = false
-            vanishing = false
         }
     }
 
     /** One is up: the app behind it is what its glass looks through to (AppRoot). */
     val up: Boolean get() = spec != null
 
-    /** The screen under a held thing's card is frosted (held-veil): the root blurs while this is true. */
-    val frosted: Boolean get() = (spec?.preview != null || spec?.lift != null) && !leaving
-
-    /** The message lifted over the chat now (or settling back): the chat hides its own while the copy is up. */
-    val liftedKey: String? get() = spec?.lift?.key
-
-    private const val CARD_W = 254
+    private const val CARD_W = 256
+    /** The card with the quick reactions over it is as wide as they are. */
+    private const val TOP_W = 304
 
     @Composable
     fun Host() {
         val spec = spec ?: return
         val at = shownSeq
-        // Over a drawer it was held for, Back is the drawer's.
-        BackHandler(enabled = !held) { close() }
-        when {
-            spec.lift != null -> Lifted(spec, at)
-            spec.preview != null -> Context(spec, at)
-            spec.anchor != null -> Pull(spec, at)
-            else -> Sheet(spec, at)
-        }
+        BackHandler { close() }
+        val source = LocalGlassSource.current
+        if (spec.anchor == null) Sheet(spec, at) else androidx.compose.runtime.key(at) { if (lensAble && source != null && spec.top == null) Melt(spec, at, source) else Pull(spec, at) }
     }
 
     /** The shade: only a press that starts on it closes the menu (the finger that held something lifts over it). */
@@ -237,9 +177,86 @@ object Menus {
                 .fillMaxSize()
                 .graphicsLayer { this.alpha = alpha() }
                 .background(color)
-                // Held over a drawer, taps go through to the drawer under it.
-                .then(if (held) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } }),
+                .pointerInput(Unit) { detectTapGestures { close() } },
         )
+    }
+
+    /** A key's menu: the key's own glass swells into the panel, which covers it, and is drawn back into it on closing (MenuMorph). */
+    @Composable
+    private fun Melt(spec: MenuSpec, at: Int, source: com.kyant.backdrop.Backdrop) {
+        val c = P.colors
+        val density = LocalDensity.current
+        val window = LocalWindowInfo.current.containerSize
+        val key = face
+        val anchor = key?.at ?: spec.anchor!!
+        val still = app.parley.android.ui.theme.LocalReduceMotion.current
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val m = remember { MenuMorph() }
+        val clock = remember { Clock(scope) { m.step(it) } }
+        var tall by remember { mutableStateOf(0) }
+        LaunchedEffect(tall > 0) { if (tall > 0 && !leaving) { m.go(true, still); clock.wake() } }
+        LaunchedEffect(leaving) {
+            if (!leaving) return@LaunchedEffect
+            m.go(false, still); clock.wake()
+            var left = 90
+            while (left-- > 0 && !(if (key != null) m.gone else m.fadedOut) && !still) androidx.compose.runtime.withFrameNanos { }
+            gone(at)
+        }
+        with(density) {
+            val d = this.density
+            val w = CARD_W.dp.toPx()
+            val gap = 8.dp.toPx()
+            val x = (if (spec.fromStart) anchor.left else anchor.right - w).coerceIn(gap, max(gap, window.width - w - gap))
+            val floor = window.height - 12.dp.toPx() - navBar()
+            // Out of a key, it lies over it from the same corner; from a point, beside it.
+            val from = if (key != null) anchor.top else anchor.bottom + 6.dp.toPx()
+            val up = tall > 0 && from + tall > floor && (if (key != null) anchor.bottom else anchor.top) - tall > 12.dp.toPx()
+            val y = when { up && key != null -> anchor.bottom - tall; up -> anchor.top - 6.dp.toPx() - tall; else -> from.coerceAtMost(max(12.dp.toPx(), floor - tall)) }
+            val panel = Rect(x, y, x + w, y + max(1, tall))
+            val now = { clock.tick; m.frame(panel, anchor, key != null, if (up) 1f else 0f, 32.dp.toPx(), d) }
+            val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(52.dp.toPx())
+            Box(Modifier.fillMaxSize()) {
+                Shade(Color.Transparent) { 1f }
+                if (tall > 0) Box(
+                    Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }.size(room.width.toDp(), room.height.toDp())
+                        .meltingGlass(c, source, now) { androidx.compose.ui.geometry.Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
+                )
+                val path = remember { androidx.compose.ui.graphics.Path() }
+                Box(
+                    Modifier.offset { IntOffset(x.toInt(), y.toInt()) }.width(CARD_W.dp)
+                        .drawWithContent {
+                            val f = now()
+                            if (tall <= 0 || f.words <= 0.004f) return@drawWithContent
+                            path.reset()
+                            path.addRoundRect(androidx.compose.ui.geometry.RoundRect(f.panel.translate(-x, -y), androidx.compose.ui.geometry.CornerRadius(f.corner)))
+                            drawContext.canvas.save()
+                            drawContext.canvas.clipPath(path)
+                            drawContent()
+                            drawContext.canvas.restore()
+                        }
+                        .graphicsLayer {
+                            val f = now()
+                            alpha = f.words
+                            scaleX = f.wordsScale; scaleY = f.wordsScale
+                            translationX = f.shift.x; translationY = f.shift.y
+                            renderEffect = if (f.blur > 0.5f) androidx.compose.ui.graphics.BlurEffect(f.blur, f.blur, androidx.compose.ui.graphics.TileMode.Decal) else null
+                        }
+                        .heightIn(max = (if (up) floor else floor - y).coerceAtLeast(160f).toDp())
+                        .onSizeChanged { tall = it.height },
+                ) { CardBody(spec) }
+                if (key != null) Box(
+                    Modifier.offset { IntOffset(anchor.left.toInt(), anchor.top.toInt()) }.size(anchor.width.toDp(), anchor.height.toDp())
+                        .graphicsLayer {
+                            val f = now()
+                            alpha = f.iconAlpha
+                            val s = max(0.01f, f.keyScale)
+                            scaleX = s; scaleY = s
+                            translationX = f.key.center.x - anchor.center.x; translationY = f.key.center.y - anchor.center.y
+                        },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(key.icon, c.foreground, size = key.size, stroke = 2f) }
+            }
+        }
     }
 
     /** A button's menu: a card hung under the button, its far edge on the button's, opening above it when there's no room. */
@@ -269,8 +286,8 @@ object Menus {
         Box(Modifier.fillMaxSize()) {
             Shade(Color.Transparent) { shade.value }
             with(density) {
-                val w = CARD_W.dp.toPx()
-                val x = (anchor.right - w).coerceIn(8.dp.toPx(), window.width - w - 8.dp.toPx())
+                val w = (if (spec.top != null) TOP_W else CARD_W).dp.toPx()
+                val x = (if (spec.fromStart) anchor.left else anchor.right - w).coerceIn(8.dp.toPx(), window.width - w - 8.dp.toPx())
                 val floor = window.height - 12.dp.toPx() - navBar()
                 val below = anchor.bottom + 6.dp.toPx()
                 val up = tall > 0 && below + tall > floor
@@ -279,7 +296,7 @@ object Menus {
                 Column(
                     Modifier
                         .offset { IntOffset(x.toInt(), y.toInt()) }
-                        .width(CARD_W.dp)
+                        .width(w.toDp())
                         .onSizeChanged { tall = it.height }
                         .graphicsLayer {
                             scaleX = pop.value
@@ -288,9 +305,12 @@ object Menus {
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             transformOrigin = TransformOrigin(originX, if (up) 1f else 0f)
                         }
-                        .menuGlass(P.colors, RoundedCornerShape(20.dp))
                         .heightIn(max = with(density) { (floor - y).coerceAtLeast(120f).toDp() }),
-                ) { CardBody(spec) }
+                    horizontalAlignment = if (spec.fromStart) Alignment.Start else Alignment.End,
+                ) {
+                    spec.top?.let { it(); Spacer(Modifier.height(8.dp)) }
+                    Column(Modifier.width(CARD_W.dp).menuGlass(P.colors, RoundedCornerShape(32.dp))) { CardBody(spec) }
+                }
             }
         }
     }
@@ -298,227 +318,6 @@ object Menus {
     @Composable
     private fun navBar(): Float = with(LocalDensity.current) {
         androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.getBottom(this).toFloat()
-    }
-
-    /** A held thing lifted over the frosted screen, its card hanging from its leading edge, the two as one column. */
-    @Composable
-    private fun Context(spec: MenuSpec, at: Int) {
-        val c = P.colors
-        val rise = remember { Animatable(0f) }
-        val fade = remember { Animatable(0f) }
-        val shade = remember { Animatable(0f) }
-        LaunchedEffect(Unit) {
-            launch { shade.animateTo(1f, tween(200, easing = Motion.Ease)) }
-            launch { fade.animateTo(1f, tween(150)) }
-            rise.animateTo(1f, Motion.springOf(0.34f, 0.14f))
-        }
-        LaunchedEffect(leaving) {
-            if (!leaving) return@LaunchedEffect
-            coroutineScope {
-                launch { shade.animateTo(0f, tween(200)) }
-                launch { fade.animateTo(0f, tween(240, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))) }
-                rise.animateTo(0.25f, tween(240, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f)))
-            }
-            gone(at)
-        }
-        Box(Modifier.fillMaxSize()) {
-            // held-veil: the screen frosted and light (the root blurs under it on Android 12 and later; before that the wash is
-            // a little stronger, as there is no blur).
-            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f)) { shade.value }
-            Column(
-                Modifier
-                    .fillMaxSize()
-                    .statusBarsPadding()
-                    .navigationBarsPadding()
-                    .padding(horizontal = 16.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Column(
-                    Modifier
-                        .wrapContentSize()
-                        .graphicsLayer {
-                            val leaving = this@Menus.leaving
-                            val t = rise.value
-                            val s = if (leaving) 0.94f + 0.06f * ((t - 0.25f) / 0.75f).coerceIn(0f, 1f) else 0.92f + 0.08f * t
-                            scaleX = s
-                            scaleY = s
-                            translationY = if (leaving) 0f else (1f - t) * 22.dp.toPx()
-                            alpha = fade.value
-                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                        },
-                    horizontalAlignment = Alignment.Start,
-                ) {
-                    Box(
-                        Modifier
-                            .weight(1f, fill = false)
-                            .padding(bottom = 10.dp)
-                            .clickable(interactionSource = null, indication = null) {
-                                close()
-                                spec.onPreview?.invoke()
-                            },
-                    ) { spec.preview!!.invoke() }
-                    Column(Modifier.width(CARD_W.dp).menuGlass(c, RoundedCornerShape(20.dp))) { CardBody(spec) }
-                }
-            }
-        }
-    }
-
-    /** thread.tsx FocusLayer and focusLayout, on a phone: the message lifted in place, the reactions over it, the card under it. */
-    @Composable
-    private fun Lifted(spec: MenuSpec, at: Int) {
-        val c = P.colors
-        val lift = spec.lift!!
-        val density = LocalDensity.current
-        val window = LocalWindowInfo.current.containerSize
-        var cardH by remember { mutableStateOf(0) }
-        val shade = remember { Animatable(0f) }
-        val up = remember { Animatable(0f) }
-        val pop = remember { Animatable(0.55f) }
-        val fade = remember { Animatable(0f) }
-        val ease = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
-        val still = app.parley.android.ui.theme.LocalReduceMotion.current
-        LaunchedEffect(Unit) {
-            // Reduce motion: the menu is simply there, and simply gone.
-            if (still) { shade.snapTo(1f); fade.snapTo(1f); pop.snapTo(1f); up.snapTo(1f); return@LaunchedEffect }
-            launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
-            launch { fade.animateTo(1f, tween(120)) }
-            launch { pop.animateTo(1f, Motion.springOf(0.36f, 0.14f)) }
-            up.animateTo(1f, Motion.springOf(0.34f, 0.18f))
-        }
-        val away = remember { Animatable(0f) }
-        LaunchedEffect(leaving) {
-            if (!leaving) return@LaunchedEffect
-            if (still) { gone(at); return@LaunchedEffect }
-            if (vanishing) {
-                // Deleted: it goes where it stands.
-                coroutineScope {
-                    launch { shade.animateTo(0f, tween(240, easing = ease)) }
-                    launch { fade.animateTo(0f, tween(140, easing = ease)) }
-                    away.animateTo(1f, tween(220, easing = ease))
-                }
-                gone(at)
-                return@LaunchedEffect
-            }
-            coroutineScope {
-                launch { shade.animateTo(0f, tween(260, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))) }
-                launch { fade.animateTo(0f, tween(150, easing = ease)) }
-                launch { pop.animateTo(0.6f, tween(240, easing = ease)) }
-                up.animateTo(0f, Motion.springOf(0.3f, 0f))
-            }
-            gone(at)
-        }
-        // Held for a drawer: the reactions and the card go and the frost's tint with them (the drawer dims the screen), and
-        // once that drawer has come and gone again, the message settles back down.
-        val toSheet = remember { Animatable(0f) }
-        LaunchedEffect(held) {
-            if (!held) return@LaunchedEffect
-            coroutineScope {
-                launch { fade.animateTo(0f, tween(140, easing = ease)) }
-                launch { pop.animateTo(0.6f, tween(200, easing = ease)) }
-                launch { shade.animateTo(0f, tween(220, easing = ease)) }
-                launch { toSheet.animateTo(1f, Motion.springOf(0.42f, 0f)) }
-                // No drawer came after all (Unpin, say): it settles back at once rather than waiting for one.
-                val came = kotlinx.coroutines.withTimeoutOrNull(700) { androidx.compose.runtime.snapshotFlow { Sheets.open }.first { it } }
-                if (came != null) androidx.compose.runtime.snapshotFlow { Sheets.open }.first { !it }
-                close()
-            }
-        }
-        val status = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toFloat()
-        val nav = navBar()
-        Box(Modifier.fillMaxSize()) {
-            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f)) { shade.value }
-            with(density) {
-                val r = lift.live?.invoke()?.takeIf { it.height > 0f } ?: lift.rect
-                val vh = window.height - nav
-                // The card's height with the gap over it and the margin under it; a guess until it has been measured.
-                val menuH = if (cardH > 0) cardH + 20.dp.toPx() else (12 + 8 + 70 + 44 * 5).dp.toPx()
-                val top = status + 72.dp.toPx()
-                val ceiling = top + 52.dp.toPx() + 8.dp.toPx()
-                val limit = vh - menuH - 12.dp.toPx() - lift.below
-                var shift = 0f
-                if (r.bottom > limit) shift = limit - r.bottom
-                if (r.top + shift < ceiling) shift = ceiling - r.top
-                val room = maxOf(64.dp.toPx(), vh - menuH - 12.dp.toPx() - lift.below - (r.top + shift))
-                val tall = r.height > room
-                // How much of the message shows (all of it, unless it is taller than the room it has).
-                var shownH = if (tall) room else r.height
-                // Over a drawer it was held for: sitting right on the drawer's top, its foot (and its reactions) 10 over it,
-                // never above the header. A message too tall for that room shows its start, cut off where the drawer begins,
-                // so nothing of it ever lies over the drawer.
-                val sheetTop = Sheets.restTop
-                if (toSheet.value > 0f && !sheetTop.isNaN()) {
-                    val gap = 12.dp.toPx()
-                    val ceilingY = top + 8.dp.toPx()
-                    val heldTop = maxOf(sheetTop - gap - lift.below - r.height, ceilingY)
-                    val heldH = minOf(r.height, sheetTop - gap - lift.below - heldTop).coerceAtLeast(24.dp.toPx())
-                    val k = toSheet.value.coerceIn(0f, 1f)
-                    shift += (heldTop - r.top - shift) * k
-                    shownH += (heldH - shownH) * k
-                }
-                // A message taller than its room is shown whole, made smaller to fit (scaled from its top), never cut off: it
-                // shrinks as it lifts and grows back as it settles, so the whole of it is always seen.
-                val fit = (shownH / r.height).coerceIn(0.3f, 1f)
-                val barW = 304.dp.toPx()
-                val barH = 52.dp.toPx()
-                val left = (if (lift.atRight) r.right - barW else r.left).coerceIn(12.dp.toPx(), maxOf(12.dp.toPx(), window.width - barW - 12.dp.toPx()))
-                var barTop = r.top + shift - barH - 8.dp.toPx()
-                if (barTop < top - 12.dp.toPx()) barTop = top - 12.dp.toPx()
-                val cardW = CARD_W.dp.toPx()
-                val cardX = (if (lift.atRight) r.right - cardW else r.left).coerceIn(8.dp.toPx(), window.width - cardW - 8.dp.toPx())
-                val cardY = r.top + shift + minOf(r.height, room) + lift.below + 10.dp.toPx()
-                // The copy: lifted on a spring with a little give, set back down exactly on its place as it closes.
-                val floorY = lift.floor?.invoke()
-                Box(
-                    Modifier
-                        .offset { IntOffset(r.left.toInt(), (r.top + shift * up.value).toInt()) }
-                        .width(r.width.toDp())
-                        // Settling back: what of it is below the composer's top is hidden, so it slides in under the composer.
-                        .then(if (leaving && floorY != null && !floorY.isNaN()) Modifier.drawWithContent {
-                            val y = floorY - (r.top + shift * up.value)
-                            clipRect(left = -size.width, top = -size.height * 2, right = size.width * 2, bottom = y) { this@drawWithContent.drawContent() }
-                        } else Modifier)
-                        .graphicsLayer {
-                            val k = up.value.coerceIn(0f, 1f)
-                            val sc = (1f + 0.03f * up.value) * (1f + (fit - 1f) * k) * (1f - 0.12f * away.value)
-                            scaleX = sc
-                            scaleY = sc
-                            alpha = 1f - away.value
-                            transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, if (fit < 1f) 0f else 0.5f)
-                        },
-                ) { lift.copy() }
-                // The reactions row rides up with the message from over where it starts, and sinks back into it.
-                lift.reactions?.takeIf { !held || fade.value > 0.02f }?.let { bar ->
-                    Box(
-                        Modifier
-                            .offset { IntOffset(left.toInt(), (barTop - shift * (1f - up.value)).toInt()) }
-                            .graphicsLayer {
-                                alpha = fade.value
-                                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                                val sc = 0.7f + 0.3f * up.value.coerceIn(0f, 1.1f)
-                                scaleX = sc
-                                scaleY = sc
-                                transformOrigin = TransformOrigin(if (lift.atRight) 0.9f else 0.1f, 1f)
-                            },
-                    ) { bar() }
-                }
-                if (!held || fade.value > 0.02f) Column(
-                    Modifier
-                        .offset { IntOffset(cardX.toInt(), cardY.toInt()) }
-                        .width(CARD_W.dp)
-                        .onSizeChanged { cardH = it.height }
-                        .graphicsLayer {
-                            scaleX = pop.value
-                            scaleY = pop.value
-                            alpha = fade.value
-                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                            transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0f)
-                        }
-                        .menuGlass(c, RoundedCornerShape(20.dp))
-                        .heightIn(max = (vh - cardY - 12.dp.toPx()).coerceAtLeast(120f).toDp()),
-                ) { CardBody(spec) }
-            }
-        }
     }
 
     /** With no point to open at: a sheet from the foot of the screen over a dimmed one. */
@@ -563,7 +362,7 @@ object Menus {
     private fun CardBody(spec: MenuSpec) {
         val c = P.colors
         var expanded by remember { mutableStateOf<String?>(null) }
-        Column(Modifier.verticalScroll(rememberScrollState())) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(6.dp)) {
             spec.note?.let {
                 Txt(it, P.type.footnote.copy(lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.09f)))
@@ -571,26 +370,22 @@ object Menus {
             val strip = spec.items.filter { it.strip }
             val list = spec.items.filter { !it.strip }
             if (strip.isNotEmpty()) {
-                Row(Modifier.fillMaxWidth().padding(5.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     strip.forEach { item -> StripTile(item, Modifier.weight(1f)) }
                 }
             }
             list.forEachIndexed { i, item ->
                 val first = i == 0 && strip.isEmpty()
-                if (item.divider) Box(Modifier.fillMaxWidth().height(0.5.dp).background(c.foreground.copy(alpha = 0.14f)))
-                else if (!first && !(i == 0 && strip.isNotEmpty())) Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(0.5.dp).background(c.foreground.copy(alpha = 0.14f)))
+                if (item.divider && !first) Box(Modifier.padding(horizontal = 18.dp, vertical = 6.dp).fillMaxWidth().height(0.75.dp).background(c.foreground.copy(alpha = 0.12f)))
                 if (item.children.isNotEmpty()) {
                     val open = expanded == item.key
-                    CardRow(item, chevron = if (open) 1 else 0, tint = if (open) c.foreground.copy(alpha = 0.05f) else Color.Transparent) { expanded = if (open) null else item.key }
+                    CardRow(item, chevron = if (open) 1 else 0, tint = Color.Transparent) { expanded = if (open) null else item.key }
                     androidx.compose.animation.AnimatedVisibility(open, enter = androidx.compose.animation.expandVertically(Motion.springOf(0.28f)) + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically(Motion.springOf(0.28f)) + androidx.compose.animation.fadeOut()) {
-                        Column(Modifier.background(c.foreground.copy(alpha = 0.05f))) {
-                            item.children.forEachIndexed { j, child ->
-                                Box(Modifier.padding(start = if (j == 0) 0.dp else 16.dp).fillMaxWidth().height(0.5.dp).background(c.foreground.copy(alpha = 0.14f)))
-                                CardRow(child) { leave(child.key); child.onSelect() }
-                            }
+                        Column {
+                            item.children.forEach { child -> CardRow(child) { close(); child.onSelect() } }
                         }
                     }
-                } else CardRow(item) { leave(item.key); item.onSelect() }
+                } else CardRow(item) { close(); item.onSelect() }
             }
         }
     }
@@ -607,7 +402,7 @@ object Menus {
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .clip15()
                 .background(c.foreground.copy(alpha = if (pressed) 0.1f else 0.045f))
-                .clickable(interactionSource = source, indication = null) { leave(item.key); item.onSelect() }
+                .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }
                 .semantics { role = Role.Button }
                 .padding(vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -619,7 +414,7 @@ object Menus {
         }
     }
 
-    private fun Modifier.clip15() = this.clip(RoundedCornerShape(15.dp))
+    private fun Modifier.clip15() = this.clip(RoundedCornerShape(26.dp))
 
     /** `chevron`: -1 none, 0 shut, 1 open (a row that opens in place). */
     @Composable
@@ -628,29 +423,33 @@ object Menus {
         val source = remember { MutableInteractionSource() }
         val pressed by source.collectIsPressedAsState()
         val color = if (item.danger) c.danger else c.foreground
+        val lit by androidx.compose.animation.core.animateFloatAsState(if (pressed) 1f else 0f, tween(if (pressed) 60 else 180), label = "lit")
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
-                .background(if (pressed) c.foreground.copy(alpha = 0.1f) else tint)
+                .clip(RoundedCornerShape(22.dp))
+                .background(tint)
+                .drawBehind { if (lit > 0f) drawRect(c.foreground.copy(alpha = 0.1f * lit)) }
                 .clickable(interactionSource = source, indication = null, onClick = onClick)
                 .semantics { role = Role.Button }
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 14.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            val style = P.type.body.copy(fontSize = 16.5.sp, lineHeight = 20.6.sp, letterSpacing = (-0.198).sp)
+            item.icon?.let { Icon(it, color, size = 21.dp, stroke = 1.9f) }
+            val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.42).sp)
             if (item.detail != null) {
                 Column(Modifier.weight(1f)) {
                     Txt(item.label, style, color = color, maxLines = 1)
-                    Txt(item.detail, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = c.mutedForeground, maxLines = 1)
+                    Txt(item.detail, P.type.body.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.7f), maxLines = 1)
                 }
             } else Txt(item.label, style, color = color, modifier = Modifier.weight(1f))
-            item.hint?.let { Txt(it, P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground) }
+            item.hint?.let { Txt(it, P.type.body.copy(fontSize = 14.sp), color = c.foreground.copy(alpha = 0.7f)) }
             if (chevron >= 0) {
                 val turn by androidx.compose.animation.core.animateFloatAsState(if (chevron == 1) 180f else 0f, tween(200), label = "chev")
-                Icon(app.parley.android.ui.icons.Lucide.chevronDown, color.copy(alpha = 0.7f), size = 19.dp, stroke = 2f, modifier = Modifier.graphicsLayer { rotationZ = turn })
-            } else item.icon?.let { Icon(it, color, size = 20.dp, stroke = 1.8f) }
+                Icon(app.parley.android.ui.icons.Lucide.chevronDown, color.copy(alpha = 0.7f), size = 18.dp, stroke = 2.2f, modifier = Modifier.graphicsLayer { rotationZ = turn })
+            }
         }
     }
 
@@ -667,7 +466,7 @@ object Menus {
                     val pressed by source.collectIsPressedAsState()
                     Column(
                         Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                            .clickable(interactionSource = source, indication = null) { leave(item.key); item.onSelect() }.padding(vertical = 12.dp),
+                            .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }.padding(vertical = 12.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
@@ -683,7 +482,7 @@ object Menus {
             val pressed by source.collectIsPressedAsState()
             Row(
                 Modifier.fillMaxWidth().background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                    .clickable(interactionSource = source, indication = null) { leave(item.key); item.onSelect() }
+                    .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }
                     .padding(horizontal = 20.dp, vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

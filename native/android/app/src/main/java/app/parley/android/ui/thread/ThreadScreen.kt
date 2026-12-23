@@ -372,6 +372,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // thread.tsx pick: messages selected (Select in a message's menu), a tap toggling each; the bar at the foot acts on them.
     var choosing by remember(chatId) { mutableStateOf<List<String>?>(null) }
     androidx.activity.compose.BackHandler(choosing != null) { choosing = null }
+    // One clock for all of choosing (SelectBar.kt): the circles, the header giving way and the bar over the message box, in and out.
+    val sel = animateFloatAsState(if (choosing != null) 1f else 0f, Motion.springOf(0.32f), label = "choosing")
+    val selK = remember(sel) { { sel.value.coerceIn(0f, 1f) } }
+    val selShown by remember(sel) { derivedStateOf { sel.value > 0.002f } }
 
     // Asked for from elsewhere: a starred or found message, or this chat's search. Taken once this chat is the top screen
     // (a screen moving from below to the top is composed afresh, so anything set while below would be lost).
@@ -421,7 +425,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val byId = remember(messages) { messages.associateBy { it.id } }
     // Who has answered each "where are you", and how to answer one.
     val asks = remember(messages, chat?.kind, chat?.name) {
-        LocationAsks(messages.filter { it.kind == "location" && !it.deleted && it.reply != null }.groupBy { it.reply!!.messageId }, if (chat?.kind == "direct") chat?.name else null) { id ->
+        LocationAsks(messages.filter { it.kind == "location" && it.reply != null }.groupBy { it.reply!!.messageId }, if (chat?.kind == "direct") chat?.name else null) { id ->
             answering = id
             if (app.parley.android.data.Where.allowed(context)) locationNext = true
             else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
@@ -468,60 +472,52 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // On a tablet a bubble keeps to a comfortable reading width (as WhatsApp's do) rather than 84% of a wide pane.
         val bubbleMax = minOf((maxWidth - 24.dp) * 0.86f, 460.dp)
         val density = androidx.compose.ui.platform.LocalDensity.current
-        // Held on a message (thread.tsx FocusLayer and messageItems): it lifts where it is over the frosted chat, the quick
-        // reactions over it and its card under it.
         val latest = androidx.compose.runtime.rememberUpdatedState(byId)
-        val holdKeys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-        val holdFocus = androidx.compose.ui.platform.LocalFocusManager.current
-        val holdMessage = { item: Item.Msg, rect: androidx.compose.ui.geometry.Rect, quoteHue: Int, quoted: MessageRow? ->
-            val m = item.m
-            // Holding a message puts the keys away, so the menu has the room; the lifted copy follows the message down.
-            holdFocus.clearFocus()
-            holdKeys?.hide()
-            HeldAt.key = m.id
-            HeldAt.rect = rect
+        val chatKeys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+        val chatFocus = androidx.compose.ui.platform.LocalFocusManager.current
+        // Held, whatever kind of message it is: choosing, with that one ticked. The keys go, so the bar has their place.
+        val holdMessage = { m: MessageRow ->
+            chatFocus.clearFocus()
+            chatKeys?.hide()
+            choosing = listOf(m.id)
+        }
+        val itemsOf = { m: MessageRow ->
             val pinnedNow = pins.any { it.id == m.id }
+            if (listMode) listItems(m, blist) else messageItems(m, chat, pinnedNow, group,
+                reply = { replyTo = m },
+                edit = { editing = m; replyTo = null },
+                forward = { nav.push(Route.Forward(m.id)) },
+                info = { nav.push(Route.MessageInfo(chatId, m.id)) },
+                privately = { scope.launch { try { nav.toThread(repo.engine.openDirect(m.senderId)) } catch (e: Exception) {} } },
+                pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
+                react = { reactSheet(m.id) },
+                select = { holdMessage(m) },
+                admin = iAmAdmin,
+            )
+        }
+        // Tapped: its menu, opening from the finger, with the quick reactions over it.
+        val tapMessage = { m: MessageRow, at: androidx.compose.ui.geometry.Offset ->
+            val quiet = listMode || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed"
             app.parley.android.ui.components.Menus.show(
                 app.parley.android.ui.components.MenuSpec(
-                    items = if (listMode) listItems(m, blist) else messageItems(m, chat, pinnedNow, group,
-                        reply = { replyTo = m },
-                        edit = { editing = m; replyTo = null },
-                        forward = { nav.push(Route.Forward(m.id)) },
-                        info = { nav.push(Route.MessageInfo(chatId, m.id)) },
-                        privately = { scope.launch { try { nav.toThread(repo.engine.openDirect(m.senderId)) } catch (e: Exception) {} } },
-                        pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
-                        react = { reactSheet(m.id) },
-                        select = { choosing = listOf(m.id) },
-                        admin = iAmAdmin,
-                    ),
-                    lift = app.parley.android.ui.components.Lift(
-                        key = m.id,
-                        rect = rect,
-                        live = { HeldAt.rect.takeIf { HeldAt.key == m.id } },
-                        floor = { composerTop.floatValue },
-                        atRight = m.mine,
-                        below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
-                        reactions = if (listMode || m.deleted || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
-                            val live = latest.value[m.id] ?: m
-                            // More: the message stays lifted, now just above the emoji sheet, so it's clear what the reaction is for.
-                            ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji, onMore = { app.parley.android.ui.components.Menus.hold(); reactSheet(m.id) }) { e ->
-                                val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
-                                repo.react(m.id, if (mineNow == e) "" else e)
-                                scope.launch { delay(160); app.parley.android.ui.components.Menus.close() }
-                            }
-                        }),
-                        copy = {
-                            val live = latest.value[m.id] ?: m
-                            // The copy is drawn over the whole app, outside the chat: it wears the chat's own colours and bubble
-                            // style, so the held message looks exactly as it does in the chat.
-                            androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle, LocalNoTicks provides selfThread) {
-                                MessageColumn(live, item.run, group, bubbleMax, pins.any { it.id == m.id }, quoteHue, quoted, {}, {}, {}, {}, Modifier, item.time)
-                            }
-                        },
-                    ),
+                    itemsOf(m),
+                    anchor = androidx.compose.ui.geometry.Rect(at, at),
+                    fromStart = !m.mine,
+                    top = if (quiet) null else ({
+                        val live = latest.value[m.id] ?: m
+                        val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
+                        ReactionBar(mineNow, onMore = { app.parley.android.ui.components.Menus.close(); reactSheet(m.id) }) { e ->
+                            repo.react(m.id, if (mineNow == e) "" else e)
+                            scope.launch { delay(160); app.parley.android.ui.components.Menus.close() }
+                        }
+                    }),
                 ),
             )
         }
+        // The choice as it was while it goes away, so its count and keys leave as they were.
+        val lastPicks = remember { arrayOf(emptyList<String>()) }
+        choosing?.let { lastPicks[0] = it }
+        val picksNow = choosing ?: lastPicks[0]
         // How tall the foot is (the box, and the dock or the keys under it), read only where it is laid out or drawn: the dock
         // and the keys moving lay the list out again, frame by frame, without composing the chat again.
         val dockH = remember { androidx.compose.runtime.mutableIntStateOf(0) }
@@ -572,9 +568,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     item, group, bubbleMax, flash == item.m.id, pins.any { it.id == item.m.id },
                                     quoteHue = when { r == null -> 0; r.mine -> 0; quoted != null -> quoted.senderHue; else -> chat?.hue ?: 0 },
                                     quoteThumb = quoted,
-                                    onReply = { replyTo = item.m }, onHold = { rect -> holdMessage(item, rect, when { r == null -> 0; r.mine -> repo.me.value?.hue ?: 0; quoted != null -> quoted.senderHue; else -> chat?.hue ?: 0 }, quoted) }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
+                                    onReply = { replyTo = item.m }, onHold = { holdMessage(item.m) }, onTap = { tapMessage(item.m, it) }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
                                     onJump = { r?.let { jumpTo(it.messageId) } },
                                     onPerson = { nav.push(Route.Person(item.m.senderId)) },
+                                    pickShown = selShown, pickK = selK,
                                     picking = choosing != null, isPicked = choosing?.contains(item.m.id) == true,
                                     onPick = { choosing = choosing?.let { p -> (if (item.m.id in p) p - item.m.id else p + item.m.id).ifEmpty { null } } },
                                     arrivals = arrivals,
@@ -730,7 +727,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 })
             }
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()) {
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()
+                .graphicsLayer { val k = selK(); alpha = (1f - k * 1.7f).coerceIn(0f, 1f); translationY = k * 28.dp.toPx() }) {
                 if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
                 else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Column {
                 if (!listMode) ScheduledBar(chatId)
@@ -769,37 +767,46 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }
             }
         }
-        Box(Modifier.fillMaxWidth()) {
-            if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onClose = { searching = false; query = ""; searchKind = "all" })
-            else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
-            else if (portrait) PortraitHeader(nav, chat, typing, group)
-            else ThreadHeader(nav, chat, typing, group, wallTone)
-            // Choosing: the header turns into what can be done to the messages picked (WhatsApp's way). It comes over the
-            // chat's own on the spring, and the picks it acts on stay drawn while it goes.
-            val pickedNow = choosing
-            val shownPick = remember { arrayOf(emptyList<String>()) }
-            if (pickedNow != null) shownPick[0] = pickedNow
-            val selK = remember { Animatable(0f) }
-            LaunchedEffect(pickedNow != null) { selK.animateTo(if (pickedNow != null) 1f else 0f, if (pickedNow != null) Motion.springOf(0.3f) else androidx.compose.animation.core.tween(Motion.Fast, easing = Motion.Ease)) }
-            val drawSel by remember { derivedStateOf { selK.value > 0.002f } }
-            if (pickedNow != null || drawSel) {
-                val msgs = shownPick[0].mapNotNull { byId[it] }.filter { !it.deleted }
-                val closed = chat?.exited == true || chat?.blocked == true
-                SelectHeader(
-                    count = shownPick[0].size,
-                    canReply = msgs.size == 1 && !closed && msgs[0].ticks != "sending" && msgs[0].ticks != "failed",
-                    hasText = msgs.any { it.kind == "text" },
-                    allStarred = msgs.isNotEmpty() && msgs.filter { !it.viewOnce }.all { it.starred },
-                    canStar = msgs.any { !it.viewOnce },
-                    canForward = chat?.rawJson?.contains("\"advancedPrivacy\":true") != true && msgs.none { it.viewOnce || it.waiting },
-                    shown = { selK.value },
-                    onCancel = { choosing = null },
-                    onReply = { msgs.firstOrNull()?.let { replyTo = it }; choosing = null },
-                    onStar = { val v = !msgs.filter { !it.viewOnce }.all { it.starred }; msgs.filter { it.starred != v && !it.viewOnce }.forEach { repo.star(it.id, v) }; choosing = null },
-                    onCopy = { copyWords(msgs.filter { it.kind == "text" }.sortedBy { it.createdAt }.joinToString("\n") { it.body }); choosing = null },
-                    onForward = { nav.push(Route.Forward(msgs.sortedBy { it.createdAt }.joinToString(",") { it.id })); choosing = null },
-                    onDelete = { askDeleteMany(msgs, iAmAdmin) { choosing = null } },
+        // Choosing, the bar over the message box: what can be done to the messages chosen.
+        if (choosing != null || selShown) {
+            val msgs = picksNow.mapNotNull { byId[it] }.sortedBy { it.createdAt }
+            val closed = chat?.exited == true || chat?.blocked == true
+            val settled = msgs.isNotEmpty() && msgs.none { it.ticks == "sending" || it.ticks == "failed" }
+            val starrable = msgs.filter { !it.viewOnce }
+            val unstar = starrable.isNotEmpty() && starrable.all { it.starred }
+            val texts = msgs.filter { it.kind == "text" }
+            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().pointerInput(Unit) { detectTapGestures { } }) {
+                app.parley.android.ui.chats.SelectFoot(
+                    buildList {
+                        if (!listMode) add(app.parley.android.ui.chats.SelectKey(t("thread.msg.reply"), Lucide.reply, msgs.size == 1 && !closed && settled) { replyTo = msgs.firstOrNull(); choosing = null })
+                        if (!listMode) add(app.parley.android.ui.chats.SelectKey(t("thread.msg.forward"), Lucide.forward, settled && chat?.rawJson?.contains("\"advancedPrivacy\":true") != true && msgs.none { it.viewOnce || it.waiting }) { nav.push(Route.Forward(msgs.joinToString(",") { it.id })); choosing = null })
+                        add(app.parley.android.ui.chats.SelectKey(t("common.copy"), Lucide.copy, texts.isNotEmpty()) { copyWords(texts.joinToString("\n") { it.body }); choosing = null })
+                        if (!listMode) add(app.parley.android.ui.chats.SelectKey(if (unstar) t("thread.msg.unstar") else t("thread.msg.star"), if (unstar) Lucide.starOff else Lucide.star, settled && starrable.isNotEmpty()) { starrable.filter { it.starred == unstar }.forEach { repo.star(it.id, !unstar) }; choosing = null })
+                        add(app.parley.android.ui.chats.SelectKey(t("common.delete"), Lucide.trash2, msgs.isNotEmpty(), danger = true) { askDeleteMany(msgs, iAmAdmin) { choosing = null } })
+                    },
+                    selK,
                 )
+            }
+        }
+        Box(Modifier.fillMaxWidth()) {
+            Box(Modifier.graphicsLayer { alpha = (1f - selK() * 1.7f).coerceIn(0f, 1f) }) {
+                if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onClose = { searching = false; query = ""; searchKind = "all" })
+                else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
+                else if (portrait) PortraitHeader(nav, chat, typing, group)
+                else ThreadHeader(nav, chat, typing, group, wallTone)
+            }
+            // Choosing: the header gives way to how many, and the rest of what one message offers.
+            if (choosing != null || selShown) Box(Modifier.graphicsLayer { alpha = ((selK() - 0.3f) / 0.7f).coerceIn(0f, 1f) }) {
+                app.parley.android.ui.chats.SelectTop(picksNow.size, { choosing = null }) {
+                    val one = picksNow.singleOrNull()?.let { byId[it] }
+                    var box by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+                    if (one == null) Spacer(Modifier.size(44.dp))
+                    else app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { box = it.boundsInWindow() }) {
+                        // Everything its menu has that the bar at the foot hasn't; choosing ends as one is picked.
+                        val rest = itemsOf(one).flatMap { if (it.children.isEmpty()) listOf(it) else it.children }.filter { it.key !in setOf("reply", "copy", "forward", "star", "select", "delete", "del") }
+                        app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(rest.map { i -> app.parley.android.ui.components.MenuItem(i.key, i.label, i.icon, hint = i.hint) { choosing = null; i.onSelect() } }, anchor = box))
+                    }
+                }
             }
         }
         val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
@@ -975,7 +982,8 @@ private fun MessageLine(
     quoteHue: Int,
     quoteThumb: MessageRow?,
     onReply: () -> Unit,
-    onHold: (androidx.compose.ui.geometry.Rect) -> Unit,
+    onHold: () -> Unit,
+    onTap: (androidx.compose.ui.geometry.Offset) -> Unit,
     onRetry: () -> Unit,
     onOpenMedia: (String) -> Unit,
     onJump: () -> Unit,
@@ -983,6 +991,8 @@ private fun MessageLine(
     picking: Boolean = false,
     isPicked: Boolean = false,
     onPick: () -> Unit = {},
+    pickShown: Boolean = false,
+    pickK: () -> Float = { 0f },
     arrivals: Arrivals? = null,
 ) {
     val m = item.m
@@ -990,11 +1000,9 @@ private fun MessageLine(
     // is now, so a menu opened after an unstar says Star.
     val holdNow = androidx.compose.runtime.rememberUpdatedState(onHold)
     val replyNow = androidx.compose.runtime.rememberUpdatedState(onReply)
-    val retryNow = androidx.compose.runtime.rememberUpdatedState(onRetry)
+    val tapNow = androidx.compose.runtime.rememberUpdatedState(onTap)
     // Where the bubble is, read when it's held or flown to (kept out of state: it changes on every frame of a scroll).
     val at = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
-    // While its lifted copy is up over the chat, the message itself is hidden, so there is only ever one of it.
-    val lifted = app.parley.android.ui.components.Menus.liftedKey == m.id
     val c = P.colors
     val mine = m.mine
     val feel = LocalHapticFeedback.current
@@ -1005,7 +1013,8 @@ private fun MessageLine(
     val pop = remember { Animatable(1f) }
     val line = 56f * density.density
     val most = 72f * density.density
-    val inert = m.deleted || picking
+    val inert = picking
+    val inertNow = androidx.compose.runtime.rememberUpdatedState(inert)
     // A wash across the whole row for a moment when it's jumped to: in, held, out over 1.5 s.
     val wash = remember { Animatable(0f) }
     var pressing by remember(m.id) { mutableStateOf(false) }
@@ -1029,7 +1038,7 @@ private fun MessageLine(
     }
     // It grows out of the bubble its sender was typing in, unless it has no plain bubble of its own to grow into.
     val grow = remember(m.id) {
-        if (entrance == Entrance.In && !still && m.reply == null && m.kind in setOf("text", "voice", "image", "video", "album", "document") && jumboCount(m) == 0) TypingSpot.take(m.chatId, m.senderId)?.let { Grow(it) } else null
+        if (entrance == Entrance.In && !still && m.reply == null && m.kind in setOf("text", "voice", "image", "video", "album", "document", "poll", "event", "location", "contact") && jumboCount(m) == 0) TypingSpot.take(m.chatId, m.senderId)?.let { Grow(it) } else null
     }
     LaunchedEffect(grow) { grow?.p?.animateTo(1f, Motion.springOf(0.34f, 0.12f)) }
     val growing by remember(grow) { derivedStateOf { grow != null && grow.p.value < 0.9995f && (grow.p.isRunning || grow.p.value == 0f) } }
@@ -1049,9 +1058,9 @@ private fun MessageLine(
             .fillMaxWidth()
             .padding(top = if (item.run.first) 12.dp else 3.dp, bottom = if (m.reactions.isNotEmpty()) 30.dp else 0.dp),
     ) {
-        // Selected: the same wash across the whole row, edge to edge, while it stays picked; and while a finger holds it and it is
-        // lifted, so the row held is plain to see under the frost.
-        val pickWash by animateFloatAsState(if ((picking && isPicked) || pressing || lifted) 1f else 0f, androidx.compose.animation.core.tween(if (pressing || lifted) 220 else 180), label = "pickWash")
+        // Selected: the same wash across the whole row, edge to edge, while it stays picked; and while a finger rests on it, as
+        // the hold builds.
+        val pickWash by animateFloatAsState(if ((picking && isPicked) || pressing) 1f else 0f, androidx.compose.animation.core.tween(if (pressing) 220 else 180), label = "pickWash")
         if (wash.value > 0f || pickWash > 0f) Box(
             // As the website's wash: from halfway into the gap over the row to halfway into the gap under it (its reactions
             // included), so two picked rows meet without a seam and the wash sits squarely on the message.
@@ -1069,17 +1078,15 @@ private fun MessageLine(
             horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start,
             verticalAlignment = Alignment.Bottom,
         ) {
-            // The pick mark at the start of every row while choosing (messages.tsx PickMark), sliding in from the side.
-            AnimatedVisibility(picking && !m.deleted, Modifier.align(Alignment.CenterVertically), enter = fadeIn(Motion.webSpring) + androidx.compose.animation.slideInHorizontally(Motion.springOf(0.3f)) { -it / 2 } + androidx.compose.animation.expandHorizontally(), exit = fadeOut(Motion.webSpring) + androidx.compose.animation.shrinkHorizontally()) {
-                Box(Modifier.padding(end = 8.dp)) { app.parley.android.ui.components.PickMark(isPicked) }
-            }
-            if (mine && picking) Spacer(Modifier.weight(1f))
+            // The circle at the start of every row while choosing: someone else's message moves over for it; one's own, at the
+            // other side, has room already (below).
+            if (!mine && pickShown) Box(Modifier.align(Alignment.CenterVertically)) { app.parley.android.ui.chats.PickSlot(pickK) { app.parley.android.ui.components.PickMark(isPicked) } }
             // The gutter for the sender's photo in a group; the photo sits with the bubble.
             if (!mine && group) Spacer(Modifier.width(36.dp))
             Box(
                 Modifier
                     .widthIn(max = bubbleMax)
-                    .onGloballyPositioned { at[0] = it; if (lifted && it.isAttached) HeldAt.rect = it.boundsInWindow() }
+                    .onGloballyPositioned { at[0] = it }
                     // Growing, it goes from where the typing bubble's top was to its own place, wherever the chat has that by now.
                     .then(if (growing && grow != null) Modifier.layout { m, cc ->
                         val p = m.measure(cc)
@@ -1091,7 +1098,7 @@ private fun MessageLine(
                     .graphicsLayer {
                         translationX = -drag.value
                         val r = rise.value
-                        alpha = if (lifted || (flight != null && !flight.done)) 0f else r.coerceIn(0f, 1f)
+                        alpha = if (flight != null && !flight.done) 0f else r.coerceIn(0f, 1f)
                         val out = entrance == Entrance.Out
                         translationY = (1f - r) * (if (out) 12f else 10f) * density.density
                         if (growing && grow != null) {
@@ -1106,12 +1113,14 @@ private fun MessageLine(
                     // Held anywhere on it, a photo, a video, a contact or a document as much as words: the hold is seen before
                     // what is inside it (a photo opening on a tap), and once it fires, the press is the hold's alone, so the
                     // photo doesn't open as the finger lifts.
-                    .holdOver(m.id, onTap = { if (m.ticks == "failed") retryNow.value() }, onPress = { pressing = it }) {
-                        if (!inert) {
+                    .holdOver(m.id, onPress = { pressing = it }) {
+                        if (!inertNow.value) {
                             feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                            at[0]?.takeIf { it.isAttached }?.let { holdNow.value(it.boundsInWindow()) }
+                            holdNow.value()
                         }
                     }
+                    // A tap that nothing inside takes (a photo opens, a link opens, a voice message plays) opens its menu.
+                    .pointerInput(m.id) { detectTapGestures { o -> if (!inertNow.value) at[0]?.takeIf { it.isAttached }?.let { tapNow.value(it.localToWindow(o)) } } }
                     .then(if (inert) Modifier else Modifier.pointerInput(m.id) {
                         // Seen before what's inside (a photo, a video, a card), so the pull works over any message.
                         swipeOver(
@@ -1135,7 +1144,7 @@ private fun MessageLine(
                         }
                     }),
             ) {
-                MessageColumn(m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, onOpenMedia, onJump, onPerson, onRetry, Modifier, item.time)
+                MessageColumn(m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, onOpenMedia, onJump, onPerson, onRetry, if (growing && grow != null) Modifier.comesIntoFocus(grow) else Modifier, item.time)
                 if (growing && grow != null) GrowVeil(grow, Modifier.matchParentSize())
                 // The reply arrow: 36 out from the bubble's side, filling and popping once letting go would reply.
                 val pulled = (drag.value / line).coerceIn(0f, 1f)
@@ -1148,7 +1157,8 @@ private fun MessageLine(
             }
         }
         // While choosing, a tap anywhere on the row picks it or lets it go (over the bubble, which takes no taps of its own then).
-        if (picking && !m.deleted) Box(Modifier.matchParentSize().pointerInput(m.id) { detectTapGestures(onLongPress = { onPick() }) { onPick() } }.semantics { contentDescription = m.body.take(40); selected = isPicked })
+        if (mine && pickShown) Box(Modifier.align(Alignment.CenterStart).padding(start = 12.dp).graphicsLayer { val k = pickK(); translationX = (k - 1f) * 34.dp.toPx(); alpha = k; val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }) { app.parley.android.ui.components.PickMark(isPicked) }
+        if (picking) Box(Modifier.matchParentSize().pointerInput(m.id) { detectTapGestures(onLongPress = { onPick() }) { onPick() } }.semantics { contentDescription = m.body.take(40); selected = isPicked })
     }
 }
 
@@ -1197,12 +1207,11 @@ private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.swipeOve
 
 /**
  * A long press over the whole of a message, seen before anything inside it: a photo, a video, a contact card or a file takes
- * its own taps, but a hold is the message's. A short tap is left to what is under the finger ([onTap] also runs); moving
+ * its own taps, but a hold is the message's. A short tap is left to what is under the finger; moving
  * past the slop is a swipe or a scroll and lets go. Once the hold fires, the rest of the press is consumed, so nothing under
  * it opens and the list doesn't scroll under the menu.
  */
-private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onPress: (Boolean) -> Unit = {}, onLong: () -> Unit): Modifier = composed {
-    val tapNow = androidx.compose.runtime.rememberUpdatedState(onTap)
+private fun Modifier.holdOver(key: Any, onPress: (Boolean) -> Unit = {}, onLong: () -> Unit): Modifier = composed {
     val longNow = androidx.compose.runtime.rememberUpdatedState(onLong)
     val pressNow = androidx.compose.runtime.rememberUpdatedState(onPress)
     pointerInput(key) { kotlinx.coroutines.coroutineScope {
@@ -1212,7 +1221,7 @@ private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onPress: (Boolean) ->
             val slop = viewConfiguration.touchSlop
             // A finger resting on it a moment (not one passing over it in a scroll) washes the row grey as the hold builds.
             val pressing = outer.launch { delay(110); pressNow.value(true) }
-            // 0: lifted in time (a tap), 1: moved off or taken by something else, null: held long enough.
+            // 0: lifted in time, 1: moved off or taken by something else, null: held long enough.
             val outcome = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
                 var r = 1
                 while (true) {
@@ -1226,8 +1235,7 @@ private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onPress: (Boolean) ->
             }
             pressing.cancel()
             if (outcome != null) pressNow.value(false)
-            when (outcome) {
-                null -> {
+            if (outcome == null) {
                     longNow.value()
                     // The rest of the press is the hold's.
                     while (true) {
@@ -1235,9 +1243,6 @@ private fun Modifier.holdOver(key: Any, onTap: () -> Unit, onPress: (Boolean) ->
                         ev.changes.forEach { it.consume() }
                         if (ev.changes.none { it.pressed }) break
                     }
-                }
-                0 -> tapNow.value()
-                else -> {}
             }
             pressNow.value(false)
         }
@@ -1266,9 +1271,9 @@ private fun MessageColumn(
         Column(horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
             QuoteAndBubble(
                 mine,
-                quote = m.reply?.takeIf { !m.deleted }?.let { r ->
+                quote = m.reply?.let { r ->
                     {
-                        val thumb = quoteThumb?.let { q -> if (q.deleted || q.viewOnce) null else q.media.firstOrNull()?.takeIf { q.kind in setOf("image", "album") } }
+                        val thumb = quoteThumb?.let { q -> if (q.viewOnce) null else q.media.firstOrNull()?.takeIf { q.kind in setOf("image", "album") } }
                         val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(thumb?.let { ParleyApp.instance.repo.cachedPicture(it.src) }, thumb?.src) {
                             if (value == null && thumb != null) value = ParleyApp.instance.repo.picture(thumb.src)
                         }
@@ -2314,8 +2319,9 @@ private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, modifi
 private fun listItems(m: MessageRow, list: org.json.JSONObject?): List<app.parley.android.ui.components.MenuItem> = buildList {
     val repo = ParleyApp.instance.repo
     if (m.ticks == "failed") add(app.parley.android.ui.components.MenuItem("retry", t("thread.send.retry"), Lucide.rotateCw) { repo.retry(m.id) })
-    if (m.kind == "text" && !m.deleted) add(app.parley.android.ui.components.MenuItem("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) })
-    if (!m.deleted && list != null && m.ticks != "failed") add(app.parley.android.ui.components.MenuItem("info", t("thread.msg.info"), Lucide.info) { app.parley.android.ui.chats.Broadcasts.info(m, list) })
+    if (m.kind == "voice" && songIn(m.metaJson) == null) add(app.parley.android.ui.components.MenuItem("words", t(if (wordsOf(m) != null) "thread.voice.transcript" else "thread.voice.transcribe"), Lucide.captions) { toggleWords(m) })
+    if (m.kind == "text") add(app.parley.android.ui.components.MenuItem("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) })
+    if (list != null && m.ticks != "failed") add(app.parley.android.ui.components.MenuItem("info", t("thread.msg.info"), Lucide.info) { app.parley.android.ui.chats.Broadcasts.info(m, list) })
     add(app.parley.android.ui.components.MenuItem("del", t("thread.msg.deleteForMe"), Lucide.trash2, danger = true, divider = isNotEmpty()) { repo.engine.deleteMessage(m.id, false) })
 }
 
@@ -2335,16 +2341,12 @@ private fun messageItems(
     admin: Boolean = false,
 ): List<app.parley.android.ui.components.MenuItem> {
     val repo = ParleyApp.instance.repo
-    // A deleted one ("This message was deleted") can only be picked, or taken off this phone too.
-    if (m.deleted) return listOf(
-        app.parley.android.ui.components.MenuItem("select", t("thread.msg.select"), Lucide.listChecks, false, null, null, false, false, emptyList(), select),
-        app.parley.android.ui.components.MenuItem("deleteNow", t("thread.msg.deleteForMe"), Lucide.trash2, true, null, null, true, false, emptyList()) { app.parley.android.ui.components.Menus.vanish(); repo.delete(m.id, false) },
-    )
     val exited = chat?.exited == true || chat?.blocked == true
     // Still going, or not sent: only what can be done with it here.
     if (m.ticks == "sending" || m.ticks == "failed") {
         val out = mutableListOf<app.parley.android.ui.components.MenuItem>()
         if (m.ticks == "failed") out += app.parley.android.ui.components.MenuItem("retry", t("thread.send.retry"), Lucide.rotateCw, false, null, null, false, false, emptyList()) { repo.retry(m.id) }
+        if (m.kind == "voice" && songIn(m.metaJson) == null) out += app.parley.android.ui.components.MenuItem("words", t(if (wordsOf(m) != null) "thread.voice.transcript" else "thread.voice.transcribe"), Lucide.captions) { toggleWords(m) }
         if (m.kind == "text") out += app.parley.android.ui.components.MenuItem("copy", t("common.copy"), Lucide.copy, false, null, null, false, false, emptyList()) { copyWords(m.body) }
         out += app.parley.android.ui.components.MenuItem("delete", t("common.delete"), Lucide.trash2, true, null, null, out.isNotEmpty(), false, emptyList()) { repo.delete(m.id, false) }
         return out
@@ -2380,98 +2382,10 @@ private fun messageItems(
     return tiles + main + more + del
 }
 
-/**
- * The chat's header while choosing (WhatsApp's way): close and how many on the left; on the right, on one round face like the
- * call keys, Reply (one message), Star, Copy (words) and Forward; Delete apart, on Apple's soft red. Each key comes and goes on
- * the spring as the picks change what can be done; the count rolls up or down as messages are picked or let go.
- */
-@Composable
-private fun SelectHeader(
-    count: Int,
-    canReply: Boolean,
-    hasText: Boolean,
-    allStarred: Boolean,
-    canStar: Boolean,
-    canForward: Boolean,
-    shown: () -> Float,
-    onCancel: () -> Unit,
-    onReply: () -> Unit,
-    onStar: () -> Unit,
-    onCopy: () -> Unit,
-    onForward: () -> Unit,
-    onDelete: () -> Unit,
-) {
-    val c = P.colors
-    val density = androidx.compose.ui.platform.LocalDensity.current.density
-    Box(
-        Modifier.fillMaxWidth()
-            .graphicsLayer { alpha = shown().coerceIn(0f, 1f) }
-            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
-            .background(c.card)
-            .statusBarsPadding()
-            // Taps stop here while it shows, so none reach the chat's own header under it.
-            .pointerInput(Unit) { detectTapGestures { } },
-    ) {
-        Row(
-            Modifier.fillMaxWidth().height(62.dp).padding(start = 2.dp, end = 10.dp)
-                // Its keys settle down into place from a little above as it comes in.
-                .graphicsLayer { translationY = (1f - shown().coerceIn(0f, 1f)) * -6f * density },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("thread.select.cancel"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.9f, onClick = onCancel), contentAlignment = Alignment.Center) {
-                Icon(Lucide.x, c.foreground, size = 22.dp, stroke = 2f)
-            }
-            Spacer(Modifier.width(6.dp))
-            androidx.compose.animation.AnimatedContent(
-                count, Modifier.weight(1f),
-                transitionSpec = {
-                    val up = targetState > initialState
-                    (fadeIn(androidx.compose.animation.core.tween(160)) + androidx.compose.animation.slideInVertically(Motion.springOf(0.3f)) { if (up) it / 2 else -it / 2 }) togetherWith
-                        (fadeOut(androidx.compose.animation.core.tween(110)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.3f)) { if (up) -it / 2 else it / 2 }) using
-                        androidx.compose.animation.SizeTransform(clip = false)
-                },
-                contentAlignment = Alignment.CenterStart,
-                label = "picked",
-            ) { n ->
-                Txt(t("chats.selected", "count" to n), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 1)
-            }
-            Row(Modifier.height(40.dp).clip(CircleShape).background(c.chrome), verticalAlignment = Alignment.CenterVertically) {
-                PickKey(canReply, Lucide.reply, t("thread.msg.reply"), onReply)
-                PickKey(canStar, if (allStarred) Lucide.starOff else Lucide.star, if (allStarred) t("thread.msg.unstar") else t("thread.msg.star"), onStar)
-                PickKey(hasText, Lucide.copy, t("common.copy"), onCopy)
-                PickKey(canForward, Lucide.forward, t("thread.msg.forward"), onForward)
-            }
-            Spacer(Modifier.width(8.dp))
-            Box(
-                Modifier.size(40.dp).semantics { contentDescription = t("common.delete"); role = androidx.compose.ui.semantics.Role.Button }
-                    .press(scaleTo = 0.9f, onClick = onDelete)
-                    .clip(CircleShape).background(androidx.compose.ui.graphics.lerp(c.card, c.danger, 0.11f)),
-                contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.trash2, c.danger, size = 19.dp, stroke = 1.9f) }
-        }
-    }
-}
-
-/** One key on the choosing header's round face: it grows in from nothing on the spring when it can be used, and goes the same way. */
-@Composable
-private fun PickKey(on: Boolean, icon: app.parley.android.ui.icons.LineIcon, label: String, run: () -> Unit) {
-    val c = P.colors
-    AnimatedVisibility(
-        on,
-        enter = fadeIn(androidx.compose.animation.core.tween(140)) + scaleIn(Motion.springOf(0.3f), initialScale = 0.4f) + androidx.compose.animation.expandHorizontally(Motion.springOf(0.3f), expandFrom = Alignment.Start),
-        exit = fadeOut(androidx.compose.animation.core.tween(100)) + scaleOut(androidx.compose.animation.core.tween(160), targetScale = 0.4f) + androidx.compose.animation.shrinkHorizontally(Motion.springOf(0.3f), shrinkTowards = Alignment.Start),
-    ) {
-        Box(Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.88f, onClick = run), contentAlignment = Alignment.Center) {
-            Icon(icon, c.foreground, size = 20.dp, stroke = 1.8f)
-        }
-    }
-}
-
 /** thread.tsx DeleteSheet for several: for everyone (all one's own, still in time) or for me. */
 /** message-policy.ts: one's own for 60 hours after it went, or anyone's for an admin of the group (thread.tsx everyoneOk). */
 private const val UNSEND_WINDOW_MS = 60L * 60 * 60_000
-private fun everyoneOk(m: MessageRow, admin: Boolean) = !m.deleted && (if (m.mine) System.currentTimeMillis() - m.createdAt < UNSEND_WINDOW_MS else admin)
+private fun everyoneOk(m: MessageRow, admin: Boolean) = (if (m.mine) System.currentTimeMillis() - m.createdAt < UNSEND_WINDOW_MS else admin)
 
 private fun askDeleteMany(msgs: List<MessageRow>, admin: Boolean = false, done: () -> Unit) {
     val repo = ParleyApp.instance.repo
@@ -2498,8 +2412,8 @@ private fun askDelete(m: MessageRow, admin: Boolean = false) {
     app.parley.android.ui.components.Sheets.show(t("thread.deleteOne")) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             val tall = Modifier.fillMaxWidth().height(48.dp)
-            if (everyoneOk(m, admin)) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { app.parley.android.ui.components.Menus.vanish(); repo.delete(m.id, true); close() }
-            app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { app.parley.android.ui.components.Menus.vanish(); repo.delete(m.id, false); close() }
+            if (everyoneOk(m, admin)) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, true); close() }
+            app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, false); close() }
             app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
         }
     }
@@ -2649,13 +2563,6 @@ private fun Modifier.chatPaper(): Modifier {
     }
     return this.background(brush)
 }
-
-/** Where the held message is in the window right now, so its lifted copy follows it (the keys going, a reply bar coming). */
-internal object HeldAt {
-    var key: String? = null
-    var rect by androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null)
-}
-
 
 /** thread.tsx's unread divider: hairlines either side of a small metal pill with the count. */
 @Composable

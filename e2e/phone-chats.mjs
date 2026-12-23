@@ -234,7 +234,7 @@ try {
     await say(B, "Yes, see you there");
     await A.getByText("Yes, see you there").last().waitFor({ timeout: T });
     await wait(900);
-    const theirs = `[...document.querySelectorAll('[data-bubble], [id^="m-"]')].reverse().find((e) => e.textContent.includes('Yes, see you there'))?.querySelector('*') && [...document.querySelectorAll('span,p,div')].reverse().find((e) => e.childElementCount === 0 && e.textContent.trim() === 'Yes, see you there')`;
+    const theirs = `[...document.querySelectorAll('[data-bubble]')].reverse().find((e) => e.textContent.includes('Yes, see you there'))`;
     const [x, y] = await mid(A.getByText("Yes, see you there").last());
     let seen = watch(theirs, 1300, "left");
     await touch("touchStart", x, y);
@@ -254,6 +254,51 @@ try {
     log((await A.getByRole("menuitem", { name: "Reply", exact: true }).count()) > 0, "a tap opens its menu");
     await A.keyboard.press("Escape");
     await wait(500);
+  });
+
+  await part("stamps", async () => {
+    await A.goto(`${BASE}/chats/${chatId}`);
+    await wait(1500);
+    const words = "the ferry leaves at nine so be at the wharf a little before that and bring something warm because it blows out there".split(" ");
+    for (let n = 1; n <= words.length; n += 2) await say(A, words.slice(0, n).join(" "));
+    for (const scale of [1, 1.4]) {
+      await A.evaluate((s) => document.documentElement.style.setProperty("--text-scale", String(s)), scale);
+      await A.evaluate(() => window.dispatchEvent(new Event("resize")));
+      await wait(500);
+      const wrong = await A.evaluate(() =>
+        [...document.querySelectorAll("[data-bubble-face]")].flatMap((b) => {
+          const s = b.querySelector("time")?.closest("span[class*=whitespace-nowrap]");
+          if (!s) return [];
+          const gap = b.getBoundingClientRect().right - s.getBoundingClientRect().right;
+          return gap < 2 || gap > 18 ? [`${gap.toFixed(0)}: ${b.textContent.slice(0, 40)}`] : [];
+        }),
+      );
+      log(wrong.length === 0, `every time at the bubble's far right, text at ${scale}`, wrong.slice(0, 5).join(" | "));
+      await shot(`c5-text-${scale}`);
+    }
+  });
+
+  await part("stay", async () => {
+    await A.goto(`${BASE}/chats/${chatId}`);
+    await wait(1500);
+    await drag(200, 260, 620);
+    await wait(900);
+    const mark = `[...document.querySelectorAll('[data-bubble]')].find((e) => { const r = e.getBoundingClientRect(); return r.top > 250 && r.bottom < 480; })`;
+    const id = await A.evaluate(`(${mark})?.dataset.message`);
+    const one = `document.querySelector('[data-message="${id}"]')`;
+    const y0 = await top(one);
+    const [x, y] = await mid(A.locator(`[data-message="${id}"]`));
+    let seen = watch(one, 1300, "top");
+    await touch("touchStart", x, y);
+    await wait(700);
+    await touch("touchEnd");
+    const a = (await seen).filter((v) => v !== null);
+    log(Math.max(...a) - Math.min(...a) < 1.5, "holding a message higher up leaves the chat where it is", `${Math.min(...a)} to ${Math.max(...a)}`);
+    await shot("c4-stay");
+    seen = watch(one, 900, "top");
+    await tap(A.getByRole("button", { name: "Cancel selection" }).last());
+    const b = (await seen).filter((v) => v !== null);
+    log(Math.max(...b) - Math.min(...b) < 1.5 && Math.abs(b[b.length - 1] - y0) < 1.5, "and so does closing", `${Math.min(...b)} to ${Math.max(...b)}, was ${y0}`);
   });
 
   await part("new", async () => {

@@ -78,6 +78,9 @@ fun TitledList(
     actions: @Composable RowScope.() -> Unit = {},
     under: (@Composable () -> Unit)? = null,
     folded: Boolean = false,
+    /** What takes the title row's place as [overK] runs 0 to 1 (choosing chats: the count and its keys). */
+    over: (@Composable () -> Unit)? = null,
+    overK: () -> Float = { 0f },
     content: LazyListScope.() -> Unit,
 ) {
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -103,49 +106,23 @@ fun TitledList(
     // The title's own height, unfolded: kept from when it was last seen whole, so the room above the list never shrinks with it.
     var titleFull by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
     val restPx = with(density) { (statusTop + 8.dp).roundToPx() }
-    // iOS's search under a large title: it goes as the rows scroll up over it, and once gone it stays gone at the top of the
-    // list; pulling down past the top (a little further than the list goes) brings it back. The room for it is the first
-    // stretch of the list's own scroll, so the list simply rests at the end of that stretch while the search is put away.
-    var putAway by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    val pullPx = with(density) { 44.dp.toPx() }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // iOS's search under a large title: the first stretch of the list's own scroll takes it away, and coming back to the top
+    // brings it back. Where it stands is only ever where the list is, so there is no state of its own to be wrong. Let go half
+    // way, it settles shown or away, whichever is nearer.
     val searchRoom = { if (under != null && !folded) underFull else 0 }
     val atTopOf = { if (state.firstVisibleItemIndex > 0) Int.MAX_VALUE else state.firstVisibleItemScrollOffset }
-    androidx.compose.runtime.LaunchedEffect(state, underFull, folded) {
-        androidx.compose.runtime.snapshotFlow { atTopOf() }.collect { pos ->
-            val room = searchRoom()
-            if (room <= 0) return@collect
-            if (pos >= room) putAway = true else if (pos == 0) putAway = false
-        }
-    }
-    val pulled = androidx.compose.runtime.remember { floatArrayOf(0f) }
+    val roomNow = androidx.compose.runtime.rememberUpdatedState(searchRoom)
     val connection = androidx.compose.runtime.remember(state) {
         object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
-            override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
-                val room = searchRoom()
-                if (!putAway || room <= 0 || available.y <= 0f) { if (available.y < 0f) pulled[0] = 0f; return androidx.compose.ui.geometry.Offset.Zero }
-                val pos = atTopOf()
-                if (pos == Int.MAX_VALUE || pos - available.y >= room) return androidx.compose.ui.geometry.Offset.Zero
-                // Reaching the top with the search put away: the list stops where the search would start, and only a pull of
-                // its own past that point brings the search back. A fling stops there too.
-                val toEdge = (pos - room).coerceAtLeast(0).toFloat()
-                if (source != androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput) return androidx.compose.ui.geometry.Offset(0f, available.y - toEdge)
-                pulled[0] += available.y - toEdge
-                if (pulled[0] < pullPx) return androidx.compose.ui.geometry.Offset(0f, available.y - toEdge)
-                putAway = false
-                pulled[0] = 0f
-                return androidx.compose.ui.geometry.Offset.Zero
-            }
             override suspend fun onPostFling(consumed: androidx.compose.ui.unit.Velocity, available: androidx.compose.ui.unit.Velocity): androidx.compose.ui.unit.Velocity {
-                pulled[0] = 0f
-                // Let go half way, the search settles shown or put away, whichever is nearer, as on the iPhone.
-                val room = searchRoom()
+                val room = roomNow.value()
                 val pos = atTopOf()
                 if (room > 0 && pos in 1 until room) state.animateScrollBy((if (pos < room / 2) -pos else room - pos).toFloat(), androidx.compose.animation.core.tween(260, easing = Motion.Ease))
                 return androidx.compose.ui.unit.Velocity.Zero
             }
         }
     }
+    KeepPlace(state, folded)
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().nestedScroll(connection)) {
         val padTop = with(density) {
@@ -169,7 +146,10 @@ fun TitledList(
         val glass by animateFloatAsState(if (scrolled) 1f else 0f, androidx.compose.animation.core.tween(260, easing = Motion.Ease), label = "glass")
         GlassBehind(headH, { glass })
         GlassOver(behind) { androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
-            Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp).onSizeChanged { titleH = it.height; if (!folded && fold.value == 0f) titleFull = it.height }) { PageTitleRow(title, { morph }, actions) }
+            Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp).onSizeChanged { titleH = it.height; if (!folded && fold.value == 0f) titleFull = it.height }) {
+                Box(Modifier.graphicsLayer { alpha = (1f - overK() * 1.7f).coerceIn(0f, 1f) }) { PageTitleRow(title, { morph }, actions) }
+                over?.let { o -> Box(Modifier.matchParentSize().graphicsLayer { alpha = ((overK() - 0.3f) / 0.7f).coerceIn(0f, 1f) }) { o() } }
+            }
             // The search goes away as the list is scrolled (the rows pass over it and it folds up under the title). Read while laid
             // out, so scrolling never composes the header again; the list keeps the room for it, so nothing jumps. A lifted
             // search stays put.
@@ -183,8 +163,26 @@ fun TitledList(
             ) { Box(Modifier.onSizeChanged { underFull = it.height }) { under() } }
         } }
     }
-    // A tab opened afresh starts with its search showing; coming back to it scrolled keeps it as it was.
-    @Suppress("UNUSED_VARIABLE") val keep = scope
+}
+
+/**
+ * A search opened ([folded]) starts its results at the top; Cancel puts the list back exactly where it was. Asked for in the very
+ * frame the rows change: a lazy list otherwise holds on to the first row it was showing, so the rows that come back over it (the
+ * filters, Archived…) came back out of sight above, and the list was left scrolled down.
+ */
+@Composable
+fun KeepPlace(state: LazyListState, folded: Boolean) {
+    val before = androidx.compose.runtime.remember { intArrayOf(0, 0) }
+    val was = androidx.compose.runtime.remember { booleanArrayOf(folded) }
+    androidx.compose.runtime.SideEffect {
+        if (was[0] == folded) return@SideEffect
+        was[0] = folded
+        if (folded) {
+            before[0] = state.firstVisibleItemIndex
+            before[1] = state.firstVisibleItemScrollOffset
+            state.requestScrollToItem(0)
+        } else state.requestScrollToItem(before[0], before[1])
+    }
 }
 
 /**

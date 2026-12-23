@@ -9,8 +9,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,7 +43,6 @@ import app.parley.android.ui.auth.FloatField
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.Button
 import app.parley.android.ui.components.ButtonKind
-import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
@@ -45,15 +54,27 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 /**
- * New contact (the iPhone's Contacts and WhatsApp's New contact): a picture that takes the name's initials as it's typed, the
+ * New contact's form (the iPhone's Contacts and WhatsApp's New contact): a picture that takes the name's initials as it's typed, the
  * name to show them by, their username on Parley (looked up as it's typed, the person found shown under it), and a number, an
  * email and a note kept only on the person's own devices (ContactCards). Save adds them; Message opens the chat with them.
  */
+@Composable
+fun NewContactScreen(nav: Navigator) {
+    // A page of New chat's own drawer, as New group is: it comes in from the side over New chat and goes back the same way, so
+    // New chat is there behind it the whole time. (A drawer of its own put New chat away, and the page behind was blank.)
+    val scroll = androidx.compose.foundation.rememberScrollState()
+    val tucked = app.parley.android.ui.components.rememberTitleMorph(scroll)
+    Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
+        app.parley.android.ui.components.BackHeader(t("chats.newContact.title"), { nav.pop() }, morph = { tucked.value })
+        Box(Modifier.weight(1f).verticalScroll(scroll)) { NewContact.Form(nav) { nav.pop() } }
+    }
+}
+
 object NewContact {
-    fun open(nav: Navigator) = Sheets.show(t("chats.newContact.title")) { close -> Form(nav, close) }
+    fun open(nav: Navigator) = nav.push(Route.NewContact)
 
     @Composable
-    private fun Form(nav: Navigator, close: () -> Unit) {
+    internal fun Form(nav: Navigator, close: () -> Unit) {
         val c = P.colors
         val repo = ParleyApp.instance.repo
         val scope = rememberCoroutineScope()
@@ -75,6 +96,27 @@ object NewContact {
             found = runCatching { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.findPeople(h) } }.getOrDefault(emptyList()).firstOrNull { it.handle.equals(h, true) && !it.isMe }
             looking = false
         }
+        // One contact picked from the phone's own list fills the form, and finds them on Parley by their number. Only the one
+        // picked is read, and nothing is asked for first.
+        val context = androidx.compose.ui.platform.LocalContext.current
+        var matching by remember { mutableStateOf(false) }
+        val picker = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { res ->
+            val uri = res.data?.data ?: return@rememberLauncherForActivityResult
+            val row = runCatching {
+                context.contentResolver.query(uri, arrayOf(android.provider.ContactsContract.CommonDataKinds.Phone.NUMBER, android.provider.ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME), null, null, null)
+                    ?.use { cur -> if (cur.moveToFirst()) (cur.getString(0).orEmpty() to cur.getString(1).orEmpty()) else null }
+            }.getOrNull() ?: return@rememberLauncherForActivityResult
+            phone = row.first.take(ContactCards.PHONE_MAX)
+            if (name.isBlank()) name = row.second.take(ContactCards.NICKNAME_MAX)
+            matching = true
+            scope.launch {
+                val region = java.util.Locale.getDefault().country.ifEmpty { null }
+                val got = repo.action("findByNumbers", org.json.JSONArray().put(org.json.JSONArray(listOf(row.first))).put(region ?: JSONObject.NULL).toString())
+                matching = false
+                val h = got?.optJSONArray("people")?.optJSONObject(0)?.optString("handle").orEmpty()
+                if (h.isNotEmpty()) handle = h else Toasts.show(t(if (got?.has("people") == true) "chats.new.importNone" else "errors.network"))
+            }
+        }
         val who = found
         val valid = who != null && ContactCards.phoneOk(phone) && ContactCards.emailOk(email)
         fun save(then: (() -> Unit)?) {
@@ -88,15 +130,18 @@ object NewContact {
                 busy = false
                 if (!ok) return@launch Toasts.show(t("errors.network"))
                 Toasts.show(t("info.contact.saved"))
-                close()
-                then?.invoke()
+                if (then == null) close() else then()
             }
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             // The picture, made from the name as it's typed (or the person's own once they're found).
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 val shown = name.ifBlank { who?.name.orEmpty() }
-                Avatar(shown.ifBlank { "?" }, who?.hue ?: 210, who?.photo.orEmpty(), 92.dp)
+                if (shown.isBlank()) Box(Modifier.size(92.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(Lucide.userRound, c.mutedForeground, size = 40.dp, stroke = 1.5f) }
+                else Avatar(shown, who?.hue ?: 210, who?.photo.orEmpty(), 92.dp)
+                Button(t("chats.new.fromContacts"), Modifier.padding(top = 14.dp), ButtonKind.Glass, small = true, busy = matching) {
+                    runCatching { picker.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }
+                }
             }
             FloatField(name, { name = it.take(ContactCards.NICKNAME_MAX) }, t("info.contact.nickname"), capitalize = true)
             FloatField(handle, { handle = it.trim().lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '.' || ch == '_' }.take(24) }, t("auth.field.username"), prefix = "@")
@@ -126,7 +171,7 @@ object NewContact {
                     save {
                         scope.launch {
                             val id = repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == p.id }?.id ?: repo.openDirect(p.id)
-                            if (id != null) nav.toThread(id)
+                            if (id != null) nav.swap(Route.Thread(id))
                         }
                     }
                 }

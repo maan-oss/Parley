@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { UserRound } from "lucide-react";
 import { findByNumbers, openDirect } from "@/app/actions";
 import { CARD_LIMITS, cleanCard, emailOk, phoneOk } from "@/lib/contact-cards";
 import { answered } from "@/lib/i18n/errors";
@@ -111,7 +112,13 @@ export function NewContact() {
           }}
         >
           <div className="flex flex-col items-center gap-3.5 pt-1 pb-1">
-            <Avatar name={shown || "?"} hue={who?.hue ?? 210} photo={who?.photo} size={92} />
+            {shown ? (
+              <Avatar name={shown} hue={who?.hue ?? 210} photo={who?.photo} size={92} />
+            ) : (
+              <span aria-hidden className="grid size-[92px] place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground">
+                <UserRound size={40} strokeWidth={1.5} />
+              </span>
+            )}
             {canPick && (
               <Button type="button" variant="glass" size="sm" disabled={matching} onClick={() => void pick()}>
                 {matching ? t("chats.new.importing") : t("chats.new.fromContacts")}

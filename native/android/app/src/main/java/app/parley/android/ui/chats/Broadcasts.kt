@@ -580,7 +580,7 @@ fun BroadcastSection(lists: List<JSONObject>, query: String, nav: Navigator) {
                     }
                     Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         if (last != null && ticks != null) Ticks(ticks, c.mutedForeground)
-                        val line = last?.let { previewOf(it.kind, it.body, metaOf(it.metaJson), it.deleted, it.mine, "", me?.id ?: "", me?.name ?: "", { n -> repo.person(n)?.name ?: "" }, System.currentTimeMillis()) }
+                        val line = last?.let { previewOf(it.kind, it.body, metaOf(it.metaJson), it.mine, "", me?.id ?: "", me?.name ?: "", { n -> repo.person(n)?.name ?: "" }, System.currentTimeMillis()) }
                         line?.icon?.let { Icon(it, c.mutedForeground, size = 14.dp, stroke = 2f) }
                         Txt(line?.text ?: Broadcasts.recipientsLabel(Broadcasts.recipients(b).size), P.type.body.copy(fontSize = 14.sp, lineHeight = 19.sp), color = c.mutedForeground, maxLines = 1)
                     }

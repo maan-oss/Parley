@@ -132,7 +132,7 @@ fun FoundMessageRow(m: MessageRow, needle: String?, showChat: Boolean = true, on
                 Txt(When.short(m.createdAt), P.type.footnote, color = c.mutedForeground)
             }
             Spacer(Modifier.height(3.dp))
-            val words = if (m.deleted) t("thread.preview.deleted") else previewText(m.kind, m.body)
+            val words = previewText(m.kind, m.body)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (m.starred && needle != null) {
                     Icon(Lucide.star, c.mutedForeground, size = 13.dp)

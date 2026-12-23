@@ -410,7 +410,8 @@ function NewChat() {
 
   // The contacts filed under their letters, for the list and the letters down its edge.
   const sections = useMemo(() => {
-    if (bySeen) return contacts.length ? [{ letter: "", people: contacts }] : [];
+    // A handful of people is one short list; letters come in once there are enough to look through.
+    if (bySeen || contacts.length < 12) return contacts.length ? [{ letter: "", people: contacts }] : [];
     const out: { letter: string; people: User[] }[] = [];
     for (const u of contacts) {
       const l = letterOf(u.name);
@@ -605,7 +606,7 @@ function NewChat() {
           </div>
         </div>
         <AnimatePresence initial={false}>
-          {!split && !looking && scrolls && !bySeen && (
+          {!split && !looking && scrolls && !bySeen && contacts.length >= 12 && (
             <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }} className="pointer-events-none absolute inset-x-0 top-14 bottom-0 z-[2]">
               <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>

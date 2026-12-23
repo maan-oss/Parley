@@ -14,6 +14,9 @@ use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::Mutex;
 
+/// Kept out of every list a screen draws: deleted for everyone, whether the sealed copy or the opened one says so.
+const NOT_DELETED: &str = "AND COALESCE(json_extract(raw, '$.deleted'), 0) = 0 AND COALESCE(json_extract(opened, '$.deleted'), 0) = 0";
+
 pub struct Write {
     pub ns: String,
     pub entries: Vec<(String, Option<Value>)>,
@@ -236,8 +239,18 @@ impl Store {
 
     /// A chat's newest `limit` messages before `before` (ms), oldest first, opened where they have been.
     pub fn chat_messages(&self, chat_id: &str, before: Option<i64>, limit: i64) -> Vec<(Value, Option<Value>)> {
+        self.chat_rows_where(chat_id, before, limit, "")
+    }
+
+    /// The same, as the screens show them: a message deleted for everyone keeps its marker here (so it can't come back with a
+    /// sync), but it is never handed to a screen.
+    pub fn shown_messages(&self, chat_id: &str, before: Option<i64>, limit: i64) -> Vec<(Value, Option<Value>)> {
+        self.chat_rows_where(chat_id, before, limit, NOT_DELETED)
+    }
+
+    fn chat_rows_where(&self, chat_id: &str, before: Option<i64>, limit: i64, only: &str) -> Vec<(Value, Option<Value>)> {
         self.with(|c| {
-            let mut stmt = c.prepare_cached("SELECT raw, opened FROM messages WHERE chat_id = ?1 AND created_at < ?2 ORDER BY created_at DESC LIMIT ?3")?;
+            let mut stmt = c.prepare_cached(&format!("SELECT raw, opened FROM messages WHERE chat_id = ?1 AND created_at < ?2 {only} ORDER BY created_at DESC LIMIT ?3"))?;
             let rows = stmt.query_map(params![chat_id, before.unwrap_or(i64::MAX), limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
             let mut out: Vec<(Value, Option<Value>)> = rows
                 .filter_map(|r| r.ok())
@@ -249,7 +262,7 @@ impl Store {
         .unwrap_or_default()
     }
 
-    /// The newest message of each chat, for the chat list.
+    /// The newest message of each chat, for the chat list: the one before it when the newest was deleted.
     pub fn last_messages(&self) -> HashMap<String, (Value, Option<Value>)> {
         // Chat by chat down the (chat_id, created_at) index, so the list reads a few rows per chat rather than
         // opening every message there is (lib/pins.ts lastShown: a pin message never shows as a chat's latest).
@@ -259,9 +272,9 @@ impl Store {
                 let ids = st.query_map([], |r| r.get::<_, String>(0))?.filter_map(|r| r.ok()).collect();
                 ids
             };
-            let mut one = c.prepare_cached(
-                "SELECT raw, opened FROM messages WHERE chat_id = ?1 AND COALESCE(json_extract(opened, '$.kind'), '') != 'pin' ORDER BY created_at DESC LIMIT 1",
-            )?;
+            let mut one = c.prepare_cached(&format!(
+                "SELECT raw, opened FROM messages WHERE chat_id = ?1 AND COALESCE(json_extract(opened, '$.kind'), '') != 'pin' {NOT_DELETED} ORDER BY created_at DESC LIMIT 1"
+            ))?;
             let mut out = HashMap::new();
             for chat in chats {
                 let row = one.query_row(params![chat], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?))).optional()?;
@@ -311,9 +324,9 @@ impl Store {
     /// Starred messages, newest first: every chat's, or one chat's.
     pub fn starred(&self, chat_id: Option<&str>, limit: i64) -> Vec<(Value, Option<Value>)> {
         self.with(|c| {
-            let mut stmt = c.prepare_cached(
-                "SELECT raw, opened FROM messages WHERE json_extract(raw, '$.starred') = 1 AND (?1 IS NULL OR chat_id = ?1) ORDER BY created_at DESC LIMIT ?2",
-            )?;
+            let mut stmt = c.prepare_cached(&format!(
+                "SELECT raw, opened FROM messages WHERE json_extract(raw, '$.starred') = 1 AND (?1 IS NULL OR chat_id = ?1) {NOT_DELETED} ORDER BY created_at DESC LIMIT ?2"
+            ))?;
             let rows = stmt.query_map(params![chat_id, limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
             Ok(rows
                 .filter_map(|r| r.ok())
@@ -384,7 +397,7 @@ impl Store {
     pub fn position(&self, chat_id: &str, id: &str) -> Option<i64> {
         self.with(|c| {
             c.query_row(
-                "SELECT COUNT(*) FROM messages WHERE chat_id = ?1 AND created_at >= (SELECT created_at FROM messages WHERE id = ?2)",
+                &format!("SELECT COUNT(*) FROM messages WHERE chat_id = ?1 AND created_at >= (SELECT created_at FROM messages WHERE id = ?2) {NOT_DELETED}"),
                 params![chat_id, id],
                 |r| r.get::<_, i64>(0),
             )
@@ -436,7 +449,8 @@ mod last_tests {
             for n in 0..500i64 {
                 let raw = json!({"id": format!("m{chat}-{n}"), "chatId": format!("c{chat}"), "createdAt": n});
                 let kind = if n == 499 && chat % 2 == 0 { "pin" } else { "text" };
-                rows.push((raw, Some(json!({"kind": kind, "body": "x".repeat(300)}))));
+                // In one chat the newest three were deleted for everyone: nothing of them shows.
+                rows.push((raw, Some(json!({"kind": kind, "body": "x".repeat(300), "deleted": chat == 3 && n > 496}))));
             }
         }
         st.put_messages(&rows).unwrap();
@@ -446,6 +460,11 @@ mod last_tests {
         assert_eq!(last.len(), 60);
         assert_eq!(last["c0"].0["id"], "m0-498");
         assert_eq!(last["c1"].0["id"], "m1-499");
+        assert_eq!(last["c3"].0["id"], "m3-496");
+        assert_eq!(st.shown_messages("c3", None, 2).last().unwrap().0["id"], "m3-496");
+        assert_eq!(st.shown_messages("c3", None, 2).len(), 2);
+        assert_eq!(st.chat_messages("c3", None, 2).last().unwrap().0["id"], "m3-499");
+        assert_eq!(st.position("c3", "m3-496"), Some(1));
         let _ = std::fs::remove_file(&dir);
     }
 }
