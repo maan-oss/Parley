@@ -192,7 +192,8 @@ export function StickerPeek({ peek, over, onClose, art, items, label }: { peek: 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.16 } }}
           transition={{ duration: 0.18 }}
-          onPointerDown={(e) => e.target === e.currentTarget && onClose()}
+          // On the lift, not the press: gone at the press, the same tap went on to the sticker under it and sent it.
+          onClick={(e) => e.target === e.currentTarget && onClose()}
           onContextMenu={(e) => e.preventDefault()}
         >
           <div className="pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center justify-center" style={{ height: top }}>
