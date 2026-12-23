@@ -120,7 +120,9 @@ fun StatusViewer(nav: Navigator, userId: String) {
     // read before it ended, and the viewer stayed on its spinner.
     LaunchedEffect(userId) {
         repo.chats.collect {
-            val list = runCatching { repo.engine.statusesOf(userId) }.getOrNull() ?: return@collect
+            // Read off the screen's own thread: asked for straight from it, the answer now and then never came back to it in the
+            // screen tests, and the viewer stayed on its spinner.
+            val list = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.statusesOf(userId) }.getOrNull() } ?: return@collect
             items = list
             if (shownId == null || list.none { it.id == shownId }) shownId = (list.firstOrNull { !it.viewed && !it.mine } ?: list.firstOrNull())?.id
         }
