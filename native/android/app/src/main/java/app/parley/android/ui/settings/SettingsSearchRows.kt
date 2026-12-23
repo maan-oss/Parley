@@ -44,7 +44,6 @@ internal val SETTINGS_ROWS: List<Pair<String, String>> = listOf(
     "chats" to "settings.chats.archive",
     "chats" to "settings.chats.keepArchived",
     "chats" to "settings.chats.showUpdates",
-    "chats" to "settings.chats.voiceTranscripts",
     "chats" to "settings.chats.links",
     "chats" to "settings.chats.linkPreviews",
     "chats" to "settings.chats.history",

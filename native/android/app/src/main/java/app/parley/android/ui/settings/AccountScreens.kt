@@ -802,9 +802,7 @@ fun ChatSettingsScreen(nav: Navigator) {
         app.parley.android.ui.components.GroupTitle(t("settings.chats.archive"))
         Group { ToggleRow(t("settings.chats.keepArchived"), on = s.optBoolean("keepArchived", true), icon = Lucide.archive, last = true) { set(JSONObject().put("keepArchived", it)) } }
         Group { ToggleRow(t("settings.chats.showUpdates"), on = s.optBoolean("showUpdates", true), icon = Lucide.circleDashed, last = true) { set(JSONObject().put("showUpdates", it)) } }
-        Group {
-            ToggleRow(t("settings.chats.voiceTranscripts"), on = s.optBoolean("voiceTranscripts", true), icon = Lucide.mic, last = true) { set(JSONObject().put("voiceTranscripts", it)) }
-        }
+        // No row for voiceTranscripts: it writes words down while recording on the website; here a voice message is written down by a tap (VoiceWords.kt).
         // Parley AI has a page of its own (assistant-settings.tsx): the model, Wi-Fi only downloads, the chat in Chats.
         app.parley.android.ai.AiSettingsRow(nav)
         app.parley.android.ui.components.GroupTitle(t("settings.chats.links"))
