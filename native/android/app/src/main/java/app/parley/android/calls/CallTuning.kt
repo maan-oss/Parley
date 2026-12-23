@@ -108,8 +108,11 @@ internal object CallTuning {
                 val p = s.parameters
                 if (p.encodings.isEmpty()) return@runCatching
                 val want = if (kind == MediaStreamTrack.AUDIO_TRACK_KIND) Priority.HIGH else Priority.MEDIUM
-                if (p.encodings.all { it.networkPriority == want }) return@runCatching
-                for (e in p.encodings) e.networkPriority = want
+                // Use less data for calls (Your data): the website's smaller rates (call-controller.ts capBitrate).
+                val less = app.parley.android.ParleyApp.instance.repo.settings.value.optBoolean("lessDataCalls")
+                val most = if (!less) null else if (kind == MediaStreamTrack.AUDIO_TRACK_KIND) 32_000 else 300_000
+                if (p.encodings.all { it.networkPriority == want && it.maxBitrateBps == most }) return@runCatching
+                for (e in p.encodings) { e.networkPriority = want; e.maxBitrateBps = most }
                 s.setParameters(p)
             }
         }

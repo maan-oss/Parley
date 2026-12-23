@@ -532,6 +532,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // How tall the foot is (the box, and the dock or the keys under it), read only where it is laid out or drawn: the dock
         // and the keys moving lay the list out again, frame by frame, without composing the chat again.
         val dockH = remember { androidx.compose.runtime.mutableIntStateOf(0) }
+        // The scam warning's card, which the messages start under.
+        val riskPx = remember { androidx.compose.runtime.mutableIntStateOf(0) }
         val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
@@ -559,7 +561,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
                     modifier = Modifier.fillMaxSize().underKeys(keysPx).dockFade(dockH, keysPx).then(if (portrait) Modifier.portraitFade(headH) else if (searching) Modifier.headFade(headH - 80.dp) else Modifier.headFade(status)),
-                    contentPadding = remember(headH, bands, density) { FootPadding(headH + bands, dockH, density, 12.dp, keysPx) },
+                    contentPadding = remember(headH, bands, riskPx.intValue, density) { FootPadding(headH + bands + with(density) { riskPx.intValue.toDp() }, dockH, density, 12.dp, keysPx) },
                 ) {
                     typer?.let { ty -> item(key = "typing", contentType = "typing") { TypingBubble(chatId, typing.isNotEmpty(), ty, typingLine, group) { if (typing.isEmpty()) typer = null } } }
                     if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
@@ -738,11 +740,13 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     scheduleFromMenu(chatId, chat?.kind == "direct" && chat.otherId != meId, replyTo?.id) { replyTo = null }
                 })
             }
+            // A verified contact's new safety number holds the message box until it is checked (Safety > Hold messages).
+            val heldBy = heldNumber(other.takeIf { !listMode && chat?.kind == "direct" && it != meId }, settingsNow.optBoolean("verifiedHold"), keyChanges.size)
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()
                 .graphicsLayer { val k = selK(); alpha = (1f - k * 1.7f).coerceIn(0f, 1f); translationY = k * 28.dp.toPx() }) {
                 if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
-                else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else Column {
+                else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else if (heldBy != null && other != null) KeyHoldPanel(chat?.name.orEmpty().substringBefore(' '), other, heldBy) { nav.push(Route.SafetyNumber(other)) } else Column {
                 if (!listMode) ScheduledBar(chatId)
                 Composer(
                     chatId = chatId,
@@ -762,7 +766,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     partnerBusiness = partnerBusiness,
                     partnerName = other?.let { repo.person(it)?.name } ?: "",
                     iAmBusiness = iAmBusiness,
+                    guard = { text, go -> !listMode && sendGuard(chat, messages, text, go) },
                     onSend = { text ->
+                        app.parley.android.data.Sounds.sent(runCatching { org.json.JSONObject(chat?.rawJson ?: "{}").optString("tone") }.getOrNull())
                         val (ids, all) = if (group) mentionsIn(text, groupPeople, iAmAdmin) else emptyList<String>() to false
                         val ask = BusinessAsk.asks[chatId]
                         if (ask != null) {
@@ -844,6 +850,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 })
             }
         }
+        // A chat that did what scams do, or uses the name of someone you know (Safety > Warn me about scam chats).
+        val risk by androidx.compose.runtime.produceState<ChatRisk?>(null, chat, messages, keyChanges, settingsNow.optBoolean("scamShield", true)) { value = chat?.takeIf { !listMode && !it.blocked }?.let { ch -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { riskOf(ch, messages, keyChanges) } } }
+        risk?.let { r -> if (chat != null && !searching && choosing == null) ScamWarning(nav, chat, r, { riskPx.intValue = it }, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp)) }
         // Someone new to a group is pointed to where its board says to start.
         val isNew = remember(messages, chat?.kind) { chat?.kind == "group" && hasBoard(chat) && app.parley.android.ui.chats.newHere(messages) }
         if (isNew && !searching && !chat!!.exited && chat.screen.isEmpty()) app.parley.android.ui.chats.StartHere(chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp))
@@ -1931,7 +1940,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */
 @Composable
-private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, attachOpen: Boolean = false, plusAt: Array<androidx.compose.ui.layout.LayoutCoordinates?> = arrayOfNulls(1), attachItems: List<AttachItem> = emptyList(), onCloseAttach: () -> Unit = {}, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
+private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, guard: (String, () -> Unit) -> Boolean = { _, _ -> false }, onAttach: () -> Unit, attachOpen: Boolean = false, plusAt: Array<androidx.compose.ui.layout.LayoutCoordinates?> = arrayOfNulls(1), attachItems: List<AttachItem> = emptyList(), onCloseAttach: () -> Unit = {}, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val typeHereRef = remember { arrayOfNulls<androidx.compose.ui.focus.FocusRequester>(1) }
@@ -1962,6 +1971,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     fun startRecording() {
         if (recorder.start()) {
             recording = true
+            app.parley.android.data.Sounds.ui("record")
             feel.performHapticFeedback(HapticFeedbackType.LongPress)
             repo.engine.typing(chatId, "recording")
         }
@@ -2114,6 +2124,9 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         }
                         if (text.isBlank()) return@sendWords
                         val e = editing
+                        // A card number, a code, a password or an ID number is asked about first; the words stay in the box.
+                        val words0 = text.trim()
+                        if (e == null && guard(words0) { onSend(words0); setText(""); focus.clearFocus() }) return@sendWords
                         if (e != null) onEdit(e.id, text.trim()) else {
                             // The words leave from where their first line sits in the box.
                             val f = fieldAt[0]?.takeIf { it.isAttached }

@@ -71,6 +71,7 @@ sealed interface Route {
     data object Account : Route { override val key = "account" }
     data class Forward(val messageId: String) : Route { override val key = "forward:$messageId" }
     data class NewPoll(val chatId: String) : Route { override val key = "new-poll:$chatId" }
+    data class NewChannelPoll(val channelId: String) : Route { override val key = "new-channel-poll:$channelId" }
     data class NewEvent(val chatId: String, val title: String = "", val at: Long = 0L) : Route { override val key = "new-event:$chatId" }
     data class GroupInfo(val chatId: String) : Route { override val key = "group-info:$chatId" }
     data class EditGroup(val chatId: String) : Route { override val key = "edit-group:$chatId" }
@@ -111,7 +112,10 @@ sealed interface Route {
     data object Safety : Route { override val key = "safety" }
     data object Help : Route { override val key = "help" }
     data object Appearance : Route { override val key = "appearance" }
+    data object MeetSettings : Route { override val key = "meet-settings" }
     data object YourData : Route { override val key = "your-data" }
+    /** Manage storage; `view`: "" (all), "large", "biggest", "dupes", "status", "other", or "chat:<id>". */
+    data class ManageStorage(val view: String = "") : Route { override val key = "manage-storage:$view" }
     data object Family : Route { override val key = "family" }
     data object Business : Route { override val key = "business" }
     data object Plus : Route { override val key = "plus" }

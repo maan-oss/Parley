@@ -711,6 +711,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private val pictureLock = Mutex()
 
     fun cachedPicture(src: String): Bitmap? = pictures.get(src)
+    /** Taken off this phone (Manage storage): not kept in memory either. */
+    fun forgetPicture(src: String) { pictures.remove(src); wholePictures -= src }
 
     // ----- GIFs (Parley's GIPHY proxy, /api/gifs; nothing is asked of GIPHY by the phone) -----
 

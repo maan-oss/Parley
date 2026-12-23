@@ -598,6 +598,7 @@ fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb
 /** A voice message: play, its bars filling as it plays, and how long it is. */
 @Composable
 private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, ticks: String?) {
+    FetchAhead(m)
     val song = remember(m.metaJson) { songIn(m.metaJson) }
     if (song != null) return Column(Modifier.padding(3.dp)) {
         SongFile(m, song)
@@ -679,7 +680,10 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     val thumb = remember(media.thumb) { if (media.thumb.isNotEmpty()) app.parley.android.data.Photos.fromDataUrl(media.thumb) else null }
     // A video shows its still (meta.poster, a picture of its own); a photo is itself the picture.
     val poster = remember(m.metaJson) { runCatching { org.json.JSONObject(m.metaJson).optString("poster", "") }.getOrDefault("") }
-    LaunchedEffect(media.src) {
+    // A photo may wait for a tap (Your data > Media auto-download); a video's still always shows, and the video comes ahead when it may.
+    val gate = rememberGate(m, media.src, if (m.kind == "video") "videos" else "photos", ahead = m.kind == "video")
+    LaunchedEffect(media.src, gate.waits) {
+        if (gate.waits && m.kind != "video") return@LaunchedEffect
         if (bmp == null && (m.kind == "image" || m.kind == "sticker" || m.kind == "album")) bmp = repo.picture(media.src)
         if (bmp == null && m.kind == "video" && poster.isNotEmpty()) bmp = repo.picture(poster)
     }
@@ -722,13 +726,14 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
                     Txt("%d:%02d".format(total / 60, total % 60), P.type.caption, color = Color.White)
                 }
             }
-        }
+        } else if (gate.waits && bmp == null) TapToLoad(gate, "", media.size)
     }
 }
 
 /** A document: its kind, name and size; tap to open it in the app the phone has for it. Opened part by part to a file. */
 @Composable
 private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+    FetchAhead(m)
     val context = androidx.compose.ui.platform.LocalContext.current
     val repo = app.parley.android.ParleyApp.instance.repo
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -956,7 +961,7 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
                     factory = { ctx -> android.widget.ImageView(ctx).apply { scaleType = android.widget.ImageView.ScaleType.FIT_CENTER } },
                     update = { v ->
                         v.setImageDrawable(d)
-                        if (android.os.Build.VERSION.SDK_INT >= 28 && d is android.graphics.drawable.AnimatedImageDrawable) d.start()
+                        if (android.os.Build.VERSION.SDK_INT >= 28 && d is android.graphics.drawable.AnimatedImageDrawable) { if (app.parley.android.ui.theme.PowerSave.loops) d.stop() else d.start() }
                     },
                     modifier = Modifier.size(150.dp),
                 )
@@ -974,8 +979,9 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
 fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Modifier) {
     val frames = (sheet.width / sheet.height.coerceAtLeast(1)).coerceIn(1, 32)
     var frame by remember(sheet) { androidx.compose.runtime.mutableIntStateOf(0) }
-    LaunchedEffect(sheet) {
-        if (frames <= 1) return@LaunchedEffect
+    val rest = app.parley.android.ui.theme.PowerSave.loops
+    LaunchedEffect(sheet, rest) {
+        if (frames <= 1 || rest) return@LaunchedEffect
         while (true) {
             kotlinx.coroutines.delay(83)
             frame = (frame + 1) % frames

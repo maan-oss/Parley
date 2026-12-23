@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import kotlinx.coroutines.launch
 import app.parley.android.data.t
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,7 +36,8 @@ import app.parley.android.ui.theme.P
 
 /** A new poll: a question, two to twelve options (a new empty one appears as the last is filled), one choice or several. */
 @Composable
-fun PollComposer(nav: Navigator, chatId: String) {
+fun PollComposer(nav: Navigator, chatId: String, channelId: String? = null) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val repo = ParleyApp.instance.repo
     var question by remember { mutableStateOf("") }
     val options = remember { mutableStateListOf("", "") }
@@ -66,8 +68,15 @@ fun PollComposer(nav: Navigator, chatId: String) {
         }
         Spacer(Modifier.height(8.dp))
         Group { ToggleRow(t("thread.native.pollMulti"), on = multi, last = true) { multi = it } }
-        Txt(t("thread.native.pollPrivate"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp))
+        // A channel is public: only a chat's poll is sealed.
+        if (channelId == null) Txt(t("thread.native.pollPrivate"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp))
         PrimaryButton(t("thread.poll.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = ready) {
+            // In a channel it is a post, which its followers vote in (channel-actions.ts postToChannel).
+            if (channelId != null) return@PrimaryButton run { scope.launch {
+                val poll = org.json.JSONObject().put("question", question).put("options", org.json.JSONArray(filled)).put("multi", multi).put("duration", org.json.JSONObject.NULL)
+                val res = repo.action("postToChannel", org.json.JSONArray().put(channelId).put("").put(org.json.JSONObject.NULL).put(poll).toString())
+                if (res?.optBoolean("ok") == true) nav.swap(app.parley.android.ui.nav.Route.Channel(channelId)) else Toasts.show(app.parley.android.ui.settings.failText(res))
+            }; Unit }
             val ok = try { repo.engine.sendPoll(chatId, question, filled, multi); true } catch (e: Exception) { false }
             if (ok) nav.pop() else Toasts.show(t("thread.native.pollFailed"))
         }

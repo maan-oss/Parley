@@ -80,15 +80,17 @@ import kotlin.math.abs
 
 /** One photo of an album in its bubble: its tiny preview at once, then the picture. */
 @Composable
-private fun AlbumTile(r: MediaRef, modifier: Modifier, more: Int, onOpen: () -> Unit) {
+private fun AlbumTile(m: MessageRow, r: MediaRef, modifier: Modifier, more: Int, onOpen: () -> Unit) {
     val repo = ParleyApp.instance.repo
     val thumb = remember(r.thumb) { if (r.thumb.isNotEmpty()) Photos.fromDataUrl(r.thumb) else null }
-    val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) { if (value == null) value = repo.picture(r.src, 900) }
-    Box(modifier.clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { onOpen() }) }, contentAlignment = Alignment.Center) {
+    val gate = rememberGate(m, r.src, "photos")
+    val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src, gate.waits) { if (value == null && !gate.waits) value = repo.picture(r.src, 900) }
+    Box(modifier.clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { if (gate.waits && bmp == null) m.media.forEach { gate.load(it.src) } else onOpen() }) }, contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else if (thumb != null) Image(thumb.remembered(), null, Modifier.fillMaxSize().blur(12.dp), contentScale = ContentScale.Crop)
         else Icon(Lucide.image, P.colors.mutedForeground, size = 22.dp)
+        if (gate.waits && !gate.asking && bmp == null) LoadDisc(34.dp)
         if (more > 0) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
             Txt("+$more", P.type.title.copy(fontSize = 26.sp), color = Color.White, weight = FontWeight.SemiBold)
         }
@@ -108,21 +110,21 @@ fun AlbumBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     Box(Modifier.width(width).clip(LocalMediaShape.current)) {
         when (items.size) {
             2 -> Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                AlbumTile(items[0], Modifier.weight(1f).aspectRatio(0.8f), 0) { open(0) }
-                AlbumTile(items[1], Modifier.weight(1f).aspectRatio(0.8f), 0) { open(1) }
+                AlbumTile(m, items[0], Modifier.weight(1f).aspectRatio(0.8f), 0) { open(0) }
+                AlbumTile(m, items[1], Modifier.weight(1f).aspectRatio(0.8f), 0) { open(1) }
             }
             3 -> Column(verticalArrangement = Arrangement.spacedBy(gap)) {
-                AlbumTile(items[0], Modifier.fillMaxWidth().aspectRatio(1.6f), 0) { open(0) }
+                AlbumTile(m, items[0], Modifier.fillMaxWidth().aspectRatio(1.6f), 0) { open(0) }
                 Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-                    AlbumTile(items[1], Modifier.weight(1f).aspectRatio(1f), 0) { open(1) }
-                    AlbumTile(items[2], Modifier.weight(1f).aspectRatio(1f), 0) { open(2) }
+                    AlbumTile(m, items[1], Modifier.weight(1f).aspectRatio(1f), 0) { open(1) }
+                    AlbumTile(m, items[2], Modifier.weight(1f).aspectRatio(1f), 0) { open(2) }
                 }
             }
             else -> Column(verticalArrangement = Arrangement.spacedBy(gap)) {
                 for (row in 0 until 2) Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
                     for (col in 0 until 2) {
                         val k = row * 2 + col
-                        AlbumTile(items[k], Modifier.weight(1f).aspectRatio(1f), if (k == 3) items.size - 4 else 0) { open(k) }
+                        AlbumTile(m, items[k], Modifier.weight(1f).aspectRatio(1f), if (k == 3) items.size - 4 else 0) { open(k) }
                     }
                 }
             }

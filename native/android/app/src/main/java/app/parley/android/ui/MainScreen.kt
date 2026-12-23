@@ -122,6 +122,8 @@ fun MainScreen(nav: Navigator) {
         // The tab showing is always among those drawn, even one never opened in this run (a tab restored, or set before
         // the screen came up): it was left out, and the page was blank under its tab bar.
         androidx.compose.runtime.LaunchedEffect(tab) { if (tab !in opened) opened.add(tab) }
+        val showing = shownTabs()
+        androidx.compose.runtime.LaunchedEffect(showing, tab) { if (tab !in showing) tab = Tab.Chats }
         Box(Modifier.fillMaxSize().glassSource(behind)) { for (t in if (tab in opened) opened.toList() else opened.toList() + tab) {
             key(t) {
                 val on = t == tab
@@ -173,20 +175,25 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
     val unread = chats.count { it.unread > 0 && !it.locked && it.screen.isEmpty() && !(it.mutedUntil == -1L || it.mutedUntil > System.currentTimeMillis()) }
     Box(modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 10.dp), contentAlignment = Alignment.BottomCenter) {
         app.parley.android.ui.components.LensBar(
-            Tab.entries.size, current.ordinal, false,
+            shownTabs().size, shownTabs().indexOf(current).coerceAtLeast(0), false,
             Modifier.liftsToasts().widthIn(max = 420.dp).fillMaxWidth().height(62.dp), 4.dp,
             Modifier.liquidGlass(c, CircleShape),
-            { onPick(Tab.entries[it]) },
+            { i -> tabsNow().getOrNull(i)?.let(onPick) },
         ) { open -> Box(Modifier.fillMaxSize().padding(horizontal = 4.dp)) { TabRow(unread, if (open) c.foreground else c.foreground.copy(alpha = 0.66f), open, onPick) } }
     }
 }
+
+/** The tabs the bar has: Updates only while it is shown (Settings > Chats > Show Updates). */
+private fun tabsNow(): List<Tab> = if (app.parley.android.ParleyApp.instance.repo.settings.value.optBoolean("showUpdates", true)) Tab.entries else Tab.entries - Tab.Updates
+@Composable
+private fun shownTabs(): List<Tab> { val s by app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle(); return remember(s) { tabsNow() } }
 
 /** The five tabs side by side, plain (each in its outline, grey) or in their open look (solid, dark), for the lens's ink. */
 @Composable
 private fun TabRow(unread: Int, tint: Color, open: Boolean, onPick: (Tab) -> Unit = {}) {
     val c = P.colors
     Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
-        for (t in Tab.entries) {
+        for (t in shownTabs()) {
             Column(
                 Modifier.weight(1f).height(54.dp)
                     .then(if (open) Modifier.clearAndSetSemantics { } else Modifier.semantics { role = androidx.compose.ui.semantics.Role.Tab; onClick { onPick(t); true }; contentDescription = if (t == Tab.Chats && unread > 0) app.parley.android.data.t("chats.nav.unread", "label" to t.label, "count" to unread) else t.label }),

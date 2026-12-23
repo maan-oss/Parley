@@ -89,7 +89,7 @@ fun SettingsScreen(nav: Navigator) {
                 if (singles.first) SettingRow(Lucide.gem, t("settings.section.plus"), sub = t("settings.plus.rowActive")) { nav.push(Route.Plus) }
                 SettingRow(Lucide.lock, t("settings.section.privacy")) { nav.push(Route.Privacy) }
                 SettingRow(Lucide.shieldCheck, t("settings.section.safety")) { nav.push(Route.Safety) }
-                SettingRow(Lucide.compass, t("meet.section.title")) { app.parley.android.ui.connect.meetSettingsSheet() }
+                SettingRow(Lucide.compass, t("meet.section.title")) { nav.push(Route.MeetSettings) }
                 SettingRow(Lucide.shieldHouse, t("settings.section.family"), sub = singles.second, last = true) { nav.push(Route.Family) }
             }
             // Business tools: free for every shop, so it sits with the account rows rather than behind a separate app.
@@ -111,7 +111,7 @@ fun SettingsScreen(nav: Navigator) {
         item(key = "help") {
             Group {
                 SettingRow(Lucide.circleHelp, t("settings.section.help")) { nav.push(Route.Help) }
-                SettingRow(Lucide.smartphone, t("settings.section.devices")) { nav.push(Route.Devices) }
+                SettingRow(Lucide.smartphone, t("settings.section.devices"), sub = newSignIn()?.let { t("chats.signIn.title", "device" to it.optString("device")) }) { nav.push(Route.Devices) }
                 SettingRow(Lucide.userPlus, t("settings.home.invite"), chevron = false, last = true) { app.parley.android.ui.chats.InviteSheet.open() }
             }
         }
@@ -127,9 +127,19 @@ fun SettingsScreen(nav: Navigator) {
 }
 
 
+/** new-sign-in.tsx useNewSignIn: a device that signed in to this account since, not looked at yet. */
+@Composable
+internal fun newSignIn(): org.json.JSONObject? {
+    val repo = ParleyApp.instance.repo
+    val seen by app.parley.android.ui.chats.SignInNotices.seenIds.collectAsStateWithLifecycle()
+    var list by remember { mutableStateOf(emptyList<org.json.JSONObject>()) }
+    LaunchedEffect(Unit) { list = repo.actionList("recentSignIns", "[]")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty() }
+    return list.firstOrNull { it.optString("id") !in seen }
+}
+
 private fun askSignOut(scope: kotlinx.coroutines.CoroutineScope) {
     val repo = ParleyApp.instance.repo
-    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t("settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) {
+    app.parley.android.ui.components.Confirm.show(t("settings.home.signOutTitle"), t(if (app.parley.android.data.Accounts.list(ParleyApp.instance).size > 1) "settings.home.signOutBodyOthers" else "settings.home.signOutBody"), t("settings.home.signOutAction"), danger = true) {
         scope.launch {
             repo.signOut()
             // With other accounts on this phone, the app goes on in the next one (accounts.tsx signOutHere).

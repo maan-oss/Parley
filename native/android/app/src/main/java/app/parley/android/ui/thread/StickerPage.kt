@@ -224,7 +224,7 @@ internal fun OwnStickerArtwork(id: String, modifier: Modifier) {
 /** The panel's one clock for every sticker playing on it: a frame each 83 ms, as the website steps them. Null under reduced motion. */
 @Composable
 internal fun stickerClock(playing: Boolean = true): State<Int>? {
-    val still = app.parley.android.ui.theme.LocalReduceMotion.current || !playing
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current || app.parley.android.ui.theme.PowerSave.loops || !playing
     val tick = produceState(0, still) { if (!still) while (true) { delay(83); value = value + 1 } }
     return if (still) null else tick
 }

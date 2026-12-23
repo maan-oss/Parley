@@ -73,6 +73,7 @@ fun AnimatedFile(key: String, modifier: Modifier = Modifier, load: suspend (Stri
         drawable = withContext(Dispatchers.Default) { decodeAnimated(bytes) }
     }
     val d = drawable
+    val rest = app.parley.android.ui.theme.PowerSave.loops
     if (d is android.graphics.drawable.BitmapDrawable) {
         androidx.compose.foundation.Image(d.bitmap.remembered(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier)
     } else if (d != null) {
@@ -80,7 +81,7 @@ fun AnimatedFile(key: String, modifier: Modifier = Modifier, load: suspend (Stri
             factory = { ImageView(it).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },
             update = { view ->
                 if (view.drawable !== d) view.setImageDrawable(d)
-                if (Build.VERSION.SDK_INT >= 28 && d is AnimatedImageDrawable && !d.isRunning) d.start()
+                if (Build.VERSION.SDK_INT >= 28 && d is AnimatedImageDrawable) { if (rest) d.stop() else if (!d.isRunning) d.start() }
             },
             modifier = modifier,
         )
@@ -113,7 +114,9 @@ fun GifBlock(m: uniffi.parley_core.MessageRow, maxWidth: androidx.compose.ui.uni
     Box(Modifier.width(maxWidth - 6.dp).aspectRatio(ratio).clip(app.parley.android.ui.thread.LocalMediaShape.current).background(P.colors.muted), contentAlignment = Alignment.Center) {
         if (m.kind == "video") {
             var file by remember(media.src) { mutableStateOf<java.io.File?>(null) }
-            LaunchedEffect(media.src) {
+            val gate = rememberGate(m, media.src, "videos")
+            LaunchedEffect(media.src, gate.waits) {
+                if (gate.waits) return@LaunchedEffect
                 file = withContext(Dispatchers.IO) {
                     val f = java.io.File(context.cacheDir, "gif/${m.id}.mp4")
                     if (!f.exists()) {
@@ -125,8 +128,10 @@ fun GifBlock(m: uniffi.parley_core.MessageRow, maxWidth: androidx.compose.ui.uni
                 }
             }
             file?.let { LoopingClip(it) }
+            if (gate.waits) TapToLoad(gate, media.thumb, media.size)
         } else {
-            AnimatedFile(media.src, Modifier.matchParentSize()) { src -> try { repo.engine.media(src) } catch (e: Exception) { null } }
+            val gate = rememberGate(m, media.src, "photos")
+            if (gate.waits) TapToLoad(gate, media.thumb, media.size) else AnimatedFile(media.src, Modifier.matchParentSize()) { src -> try { repo.engine.media(src) } catch (e: Exception) { null } }
         }
         if (m.mine && m.ticks == "sending") UploadRing(m.id)
         Txt(
@@ -149,10 +154,13 @@ private fun LoopingClip(f: java.io.File) {
         }
     }
     DisposableEffect(Unit) { onDispose { player.release() } }
+    // Saving power it rests on its first picture.
+    val rest = app.parley.android.ui.theme.PowerSave.loops
+    LaunchedEffect(rest) { player.playWhenReady = !rest }
     LaunchedEffect(f) {
         player.setMediaItem(androidx.media3.common.MediaItem.fromUri(android.net.Uri.fromFile(f)))
         player.prepare()
-        player.playWhenReady = true
+        player.playWhenReady = !rest
     }
     androidx.media3.ui.compose.PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
 }

@@ -108,6 +108,13 @@ class MainActivity : ComponentActivity() {
             // Block screenshots (Privacy): the window is secure, so nothing of Parley shows in a screenshot, a recording or
             // recent apps. A view once photo makes it secure for itself, and leaves it so when this is on.
             val secure = settings.optBoolean("blockScreenshots")
+            app.parley.android.ui.theme.PowerSave.Follow(settings)
+            // Remove old media (Your data): once Parley has settled after it opens, then once a day while it stays open.
+            val cleanup = settings.optString("mediaCleanup", "off")
+            LaunchedEffect(cleanup) {
+                if (cleanup == "off") return@LaunchedEffect
+                while (true) { kotlinx.coroutines.delay(20_000); runCatching { app.parley.android.data.DeviceMedia.cleanUpIfDue(applicationContext, cleanup) }; kotlinx.coroutines.delay(60 * 60_000L) }
+            }
             LaunchedEffect(secure) {
                 app.parley.android.ui.thread.ScreenSecurity.on = secure
                 if (secure) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
@@ -127,7 +134,7 @@ class MainActivity : ComponentActivity() {
                 val quiet = androidx.compose.runtime.remember { object : androidx.compose.ui.hapticfeedback.HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: androidx.compose.ui.hapticfeedback.HapticFeedbackType) {} } }
                 androidx.compose.runtime.CompositionLocalProvider(
                     androidx.compose.ui.platform.LocalHapticFeedback provides if (settings.optBoolean("haptics", true)) feel else quiet,
-                    app.parley.android.ui.theme.LocalReduceMotion provides settings.optBoolean("reduceMotion"),
+                    app.parley.android.ui.theme.LocalReduceMotion provides (settings.optBoolean("reduceMotion") || app.parley.android.ui.theme.PowerSave.motion),
                 ) {
                     // The keyboard put away with the phone's Back: the box it was typing into lets go too, so no cursor or lit
                     // outline is left behind waiting for a tap somewhere else.

@@ -1552,7 +1552,7 @@ object SignInNotices {
 
 /** chat-list.tsx NewSignInCard: a new device on the account, when, and a way to check the devices; closed, it doesn't come back. */
 @Composable
-private fun NewSignInCard(s: JSONObject, modifier: Modifier, onReview: () -> Unit, onClose: () -> Unit) {
+internal fun NewSignInCard(s: JSONObject, modifier: Modifier, onReview: (() -> Unit)?, onClose: () -> Unit) {
     val c = P.colors
     Row(
         modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card)
@@ -1565,7 +1565,7 @@ private fun NewSignInCard(s: JSONObject, modifier: Modifier, onReview: () -> Uni
         Column(Modifier.weight(1f).padding(start = 12.dp)) {
             Txt(t("chats.signIn.title", "device" to s.optString("device")), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 19.sp), weight = FontWeight.SemiBold, maxLines = 2)
             Txt(t("chats.signIn.body", "time" to app.parley.android.data.Fmt.listTime(s.optLong("at"))), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
-            Txt(t("chats.signIn.review"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp).clip(CircleShape).press(scaleTo = 0.96f, onClick = onReview).padding(vertical = 2.dp))
+            if (onReview != null) Txt(t("chats.signIn.review"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp).clip(CircleShape).press(scaleTo = 0.96f, onClick = onReview).padding(vertical = 2.dp))
         }
         Box(Modifier.size(36.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.9f, onClick = onClose), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, c.mutedForeground, size = 18.dp, stroke = 2f)

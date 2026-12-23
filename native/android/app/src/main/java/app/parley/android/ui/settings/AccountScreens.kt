@@ -743,25 +743,8 @@ object RingtoneSheet {
     }
 }
 
-/** tone-preview.ts: each message tone, drawn on this phone's tone generator (two bright taps, a blip, three notes, a drop). */
-object Tones {
-    fun play(tone: String) {
-        if (tone == "silent") return
-        Thread {
-            runCatching {
-                val g = android.media.ToneGenerator(android.media.AudioManager.STREAM_NOTIFICATION, 70)
-                val seq = when (tone) {
-                    "pop" -> listOf(android.media.ToneGenerator.TONE_PROP_BEEP to 90)
-                    "chime" -> listOf(android.media.ToneGenerator.TONE_DTMF_1 to 110, android.media.ToneGenerator.TONE_DTMF_5 to 110, android.media.ToneGenerator.TONE_DTMF_9 to 160)
-                    "drop" -> listOf(android.media.ToneGenerator.TONE_DTMF_9 to 70, android.media.ToneGenerator.TONE_DTMF_1 to 110)
-                    else -> listOf(android.media.ToneGenerator.TONE_DTMF_D to 70, android.media.ToneGenerator.TONE_DTMF_D to 90)
-                }
-                for ((k, ms) in seq) { g.startTone(k, ms); Thread.sleep(ms + 40L) }
-                g.release()
-            }
-        }.start()
-    }
-}
+/** tone-preview.ts: each message tone, as the website makes it (Sounds.kt). */
+object Tones { fun play(tone: String) { if (tone != "silent") app.parley.android.data.Sounds.tone(tone, preview = true) } }
 
 @Composable
 fun ChatSettingsScreen(nav: Navigator) {
@@ -786,9 +769,12 @@ fun ChatSettingsScreen(nav: Navigator) {
         ) { set(JSONObject().put("listFilter", it)) }
         QuickSwipePicker(s.optString("quickSwipe").ifEmpty { "forward" }) { set(JSONObject().put("quickSwipe", it)) }
         // Chat backup has a page of its own, near the top, where it is found (settings.tsx ChatsSection).
-        Group { ChatBackupRow(nav) }
-        // Parley AI has a page of its own (assistant-settings.tsx): the model, Wi-Fi only downloads, the chat in Chats.
-        app.parley.android.ai.AiSettingsRow(nav)
+        val channels = remember { mutableStateOf<List<JSONObject>>(emptyList()) }
+        LaunchedEffect(Unit) { channels.value = managedChannels() }
+        Group {
+            ChatBackupRow(nav, last = channels.value.isEmpty())
+            if (channels.value.isNotEmpty()) SettingRow(Lucide.radio, t("settings.chats.yourChannels"), t("settings.chats.yourChannelsCount", "count" to app.parley.android.data.Fmt.number(channels.value.size)), last = true) { channelsSheet(nav, channels) }
+        }
         app.parley.android.ui.components.GroupTitle(t("settings.chats.newChats"))
         Group {
             val v = s.optString("defaultDisappearing", "7d")
@@ -819,6 +805,8 @@ fun ChatSettingsScreen(nav: Navigator) {
         Group {
             ToggleRow(t("settings.chats.voiceTranscripts"), on = s.optBoolean("voiceTranscripts", true), icon = Lucide.mic, last = true) { set(JSONObject().put("voiceTranscripts", it)) }
         }
+        // Parley AI has a page of its own (assistant-settings.tsx): the model, Wi-Fi only downloads, the chat in Chats.
+        app.parley.android.ai.AiSettingsRow(nav)
         app.parley.android.ui.components.GroupTitle(t("settings.chats.links"))
         Group {
             val strict = s.optBoolean("strictMode")
@@ -1066,6 +1054,11 @@ private fun LanguageList(close: () -> Unit) {
     }
 }
 
+/** A line under a group (ui.tsx Group note). */
+@Composable
+private fun Note(text: String, top: androidx.compose.ui.unit.Dp = (-14).dp, bottom: androidx.compose.ui.unit.Dp = 14.dp) =
+    Txt(text, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = P.colors.mutedForeground, modifier = Modifier.offset(y = top).padding(start = 32.dp, end = 32.dp, bottom = bottom))
+
 /** Your data: what this phone keeps, and clearing the copies of media it can fetch again. */
 @Composable
 fun YourDataScreen(nav: Navigator) {
@@ -1073,9 +1066,9 @@ fun YourDataScreen(nav: Navigator) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val s by repo.settings.collectAsStateWithLifecycle()
     val set = { patch: JSONObject -> repo.changeSettings(patch) }
+    val media = app.parley.android.data.DeviceMedia
     var kept by remember { mutableStateOf<Long?>(null) }
-    var tick by remember { mutableStateOf(0) }
-    LaunchedEffect(tick) { kept = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { context.cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() } } }
+    LaunchedEffect(media.version) { kept = media.keptBytes(context) }
     val kinds = listOf("photos", "audio", "videos", "documents")
     val auto = s.optJSONObject("mediaAutoDownload") ?: JSONObject()
     val on = { kind: String, network: String ->
@@ -1090,25 +1083,37 @@ fun YourDataScreen(nav: Navigator) {
     SettingsPage(nav, t("settings.section.storage")) {
         app.parley.android.ui.components.GroupTitle(t("settings.storage.device"))
         Group {
-            SettingRow(Lucide.hardDrive, t("settings.storage.manage"), kept?.let { if (it > 0) t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(it)) else t("settings.storage.manageSubNone") } ?: "\u00a0") {
-                app.parley.android.ui.components.Confirm.show(t("settings.storage.manage"), t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(kept ?: 0)), t("common.delete"), danger = true) {
-                    context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
-                    tick++
-                }
-            }
+            SettingRow(Lucide.hardDrive, t("settings.storage.manage"), kept?.let { if (it > 0) t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(it)) else t("settings.storage.manageSubNone") } ?: "\u00a0") { nav.push(Route.ManageStorage()) }
             val cleanup = s.optString("mediaCleanup", "off")
             SettingRow(Lucide.history, t("settings.cleanup.title"), t("settings.cleanup.$cleanup"), last = true) {
                 app.parley.android.ui.components.Sheets.show(t("settings.cleanup.title")) { close ->
-                    app.parley.android.ui.components.RadioCard(listOf("off", "30d", "90d", "1y").map { Triple(it, t("settings.cleanup.$it"), null) }, cleanup) { v -> set(JSONObject().put("mediaCleanup", v)); close() }
+                    app.parley.android.ui.components.RadioCard(listOf("off", "30d", "90d", "1y").map { Triple(it, t("settings.cleanup.$it"), null) }, cleanup) { v ->
+                        close()
+                        if (v != cleanup) {
+                            set(JSONObject().put("mediaCleanup", v))
+                            // A new choice runs at once, so it is seen what it frees.
+                            if (v != "off") repo.scope.launch {
+                                val run = media.cleanUp(context.applicationContext, v)
+                                app.parley.android.ui.components.Toasts.show(if (run.files > 0) t("settings.cleanup.done", "count" to run.files, "size" to app.parley.android.data.Fmt.bytes(run.freed)) else t("settings.cleanup.doneNone"))
+                            }
+                        }
+                    }
                 }
             }
         }
+        val run = remember(s, media.version) { media.lastRun(context) }
+        if (s.optString("mediaCleanup", "off") != "off") Note(
+            if (run == null || run.choice != s.optString("mediaCleanup")) t("settings.cleanup.pending")
+            else if (run.files > 0) t("settings.cleanup.last", "when" to app.parley.android.data.Fmt.listTime(run.at), "count" to run.files, "size" to app.parley.android.data.Fmt.bytes(run.freed))
+            else t("settings.cleanup.lastNone", "when" to app.parley.android.data.Fmt.listTime(run.at)),
+        )
         app.parley.android.ui.components.GroupTitle(t("settings.autoDownload.title"))
         Group {
             for ((network, icon) in listOf("mobile" to Lucide.signal, "wifi" to Lucide.wifi, "roaming" to Lucide.globe)) {
                 SettingRow(icon, t("settings.autoDownload.$network"), listOf(network)) {
                     app.parley.android.ui.components.Sheets.show(t("settings.autoDownload.$network")) { _ ->
                         var picked by remember { mutableStateOf(kinds.filter { on(it, network) }) }
+                        val icons = mapOf("photos" to Lucide.image, "audio" to Lucide.headphones, "videos" to Lucide.video, "documents" to Lucide.fileText)
                         Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp).fillMaxWidth().glass(P.colors, RoundedCornerShape(22.dp))) {
                             kinds.forEachIndexed { i, k ->
                                 Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).press(scaleTo = 0.99f) {
@@ -1121,22 +1126,19 @@ fun YourDataScreen(nav: Navigator) {
                                         val choice = if (mob && wifi) "cellular" else if (wifi) "wifi" else if (mob) "mobileOnly" else "never"
                                         set(JSONObject().put("mediaAutoDownload", JSONObject(auto.toString()).put(k, choice)))
                                     }
-                                }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Column(Modifier.weight(1f)) {
-                                        Txt(t("settings.autoDownload.$k"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
-                                        if (k == "audio" || k == "documents") Txt(t("settings.autoDownload.${k}Sub"), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
-                                    }
+                                }.semantics { role = Role.Checkbox; selected = k in picked }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                    Icon(icons[k]!!, P.colors.foreground, size = 22.dp, stroke = 1.8f)
+                                    Txt(t("settings.autoDownload.$k"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
                                     app.parley.android.ui.components.PickMark(k in picked)
                                 }
-                                if (i < kinds.lastIndex) Divider(start = 16.dp)
+                                if (i < kinds.lastIndex) Divider(start = 52.dp)
                             }
                         }
-                        Txt(if (network == "roaming") t("settings.autoDownload.roamingNote") else t("settings.autoDownload.sheetNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 36.dp, end = 36.dp, bottom = 20.dp).offset(y = (-14).dp))
                     }
                 }
             }
             val strict = s.optBoolean("strictMode")
-            ToggleRow(t("settings.autoDownload.strangers"), if (strict) t("settings.strict.held") else null, s.optBoolean("mediaStrangersTap"), icon = Lucide.userX, enabled = !strict, last = true) { set(JSONObject().put("mediaStrangersTap", it)) }
+            ToggleRow(t("settings.autoDownload.strangers"), if (strict) t("settings.strict.held") else null, s.optBoolean("mediaStrangersTap", true), icon = Lucide.userX, enabled = !strict, last = true) { set(JSONObject().put("mediaStrangersTap", it)) }
         }
         app.parley.android.ui.components.GroupTitle(t("settings.quality.title"))
         Group {
@@ -1154,13 +1156,31 @@ fun YourDataScreen(nav: Navigator) {
         val power = s.optString("powerSaving", "off")
         app.parley.android.ui.components.Segmented(
             listOf("off" to t("settings.storage.powerOff"), "on" to t("settings.storage.powerOn"), "auto" to t("settings.storage.powerAuto")), power,
-            Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (power == "auto") 8.dp else 24.dp),
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (power == "off") 24.dp else 12.dp),
         ) { set(JSONObject().put("powerSaving", it)) }
-        if (power == "auto") {
-            val bm = context.getSystemService(android.os.BatteryManager::class.java)
-            val level = bm?.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
-            if (level in 0..20) Txt(t("settings.storage.powerAutoNow", "percent" to java.text.NumberFormat.getPercentInstance(app.parley.android.data.Fmt.javaLocale).format(level / 100.0)), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp))
-            else Spacer(Modifier.height(16.dp))
+        val save = app.parley.android.ui.theme.PowerSave
+        val percent = { n: Int -> java.text.NumberFormat.getPercentInstance(app.parley.android.data.Fmt.javaLocale).format(n / 100.0) }
+        if (power == "auto" && save.on) Note(t("settings.storage.powerAutoNow", "percent" to percent(save.level)), top = 0.dp, bottom = 12.dp)
+        // Below what charge it comes on, and what it may leave running.
+        androidx.compose.animation.AnimatedVisibility(power != "off") {
+            Group {
+                if (power == "auto") Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
+                    val stops = listOf(5, 10, 15, 20, 25, 30, 40, 50, 60)
+                    val saved = s.optInt("powerSavingAt", 20)
+                    var held by remember { mutableStateOf<Int?>(null) }
+                    val at = held ?: stops.indices.minBy { kotlin.math.abs(stops[it] - saved) }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Txt(t("settings.storage.powerBelow"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
+                        Txt(percent(stops[at]), P.type.bodyMedium.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+                    }
+                    app.parley.android.ui.components.GlassSlider(at.toFloat(), { held = Math.round(it) }, Modifier.fillMaxWidth().height(48.dp), 0f..stops.lastIndex.toFloat(), label = t("settings.storage.powerBelow"), onDone = { held?.let { set(JSONObject().put("powerSavingAt", stops[it])) }; held = null })
+                }
+                val keep = idList(s, "powerKeep")
+                val parts = listOf(Triple("motion", Lucide.zap, "powerMotion"), Triple("glass", Lucide.contrast, "powerGlass"), Triple("loops", Lucide.play, "powerLoops"))
+                parts.forEachIndexed { i, (k, icon, words) ->
+                    ToggleRow(t("settings.storage.$words"), on = k in keep, icon = icon, last = i == parts.lastIndex) { v -> set(JSONObject().put("powerKeep", org.json.JSONArray(if (v) keep + k else keep - k))) }
+                }
+            }
         }
         // What the network has carried for Parley on this phone (lib/usage.ts), from the day counting began or was reset.
         app.parley.android.ui.components.GroupTitle(t("settings.storage.usage"))

@@ -553,29 +553,66 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
 }
 
 /**
- * Settings → Meet people (settings.tsx MeetSection, MeetSettings): everything about being found, on one page in Settings
- * itself, each part a section with its own title: who can find you, the languages you speak, what you like and your area.
- * Each change is saved as it is made.
+ * Settings > Connect (meet-editors.tsx MeetSettings): four rows that say what is set, each opening its picker in a drawer, and one
+ * for what others see and what Parley keeps. Each change is saved as it is made.
  */
-fun meetSettingsSheet() {
-    Sheets.show(t("meet.section.title")) { _ ->
-        var meet by remember { mutableStateOf(meetOf()) }
-        fun save(patch: JSONObject) {
-            patch.keys().forEach { meet.put(it, patch.get(it)) }
-            meet = JSONObject(meet.toString())
-            saveMeet(patch) { }
-        }
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 28.dp)) {
-            @Composable
-            fun Section(title: String, content: @Composable () -> Unit) {
-                Txt(title, P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 18.dp, bottom = 12.dp))
-                content()
+@Composable
+fun MeetSettingsScreen(nav: Navigator) {
+    var meet by remember { mutableStateOf(meetOf()) }
+    fun save(patch: JSONObject) {
+        patch.keys().forEach { meet.put(it, patch.get(it)) }
+        meet = JSONObject(meet.toString())
+        saveMeet(patch) { }
+    }
+    val names = { l: List<String> -> if (l.isEmpty()) t("meet.section.none") else app.parley.android.ui.chats.nameList(l) }
+    val area = meet.optJSONObject("area")
+    val who = meet.optString("visibility", "everyone").ifEmpty { "everyone" }
+    // Off for a supervised teen unless their parent turned it on: the server refuses it, and this says so.
+    val sup = remember { app.parley.android.ui.settings.supervision() }
+    if (sup != null && sup.optJSONObject("rules")?.optBoolean("meet") != true) return app.parley.android.ui.settings.SettingsPage(nav, t("meet.section.title")) {
+        app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Family, t("settings.family.meetOff.title"), t("settings.family.meetOff.text", "name" to app.parley.android.ui.settings.firstName(sup.optJSONObject("parent")?.optString("name").orEmpty())))
+    }
+    app.parley.android.ui.settings.SettingsPage(nav, t("meet.section.title")) {
+        app.parley.android.ui.settings.Group {
+            app.parley.android.ui.settings.SettingRow(Lucide.languages, t("meet.section.languages"), names(meet.strings("languages").map { nativeName(it) })) {
+                editSheet(t("meet.section.languages")) { lifted, onLift -> LanguagesEditor(meet.strings("languages"), lifted, onLift) { save(JSONObject().put("languages", JSONArray(it))) } }
             }
-            Section(t("meet.visibility.label")) { VisibilityChoice(meet.optString("visibility", "everyone")) { save(JSONObject().put("visibility", it)) } }
-            Section(t("meet.section.languages")) { LanguagesEditor(meet.strings("languages"), false, {}) { save(JSONObject().put("languages", JSONArray(it))) } }
-            Section(t("meet.section.interests")) { InterestsEditor(meet.strings("interests"), false, {}) { save(JSONObject().put("interests", JSONArray(it))) } }
-            Section(t("meet.section.area")) { AreaEditor(meet.optJSONObject("area")) { save(JSONObject().put("area", it ?: JSONObject.NULL)) } }
+            app.parley.android.ui.settings.SettingRow(Lucide.heart, t("meet.section.interests"), names(meet.strings("interests").map { interestLabel(it) })) {
+                editSheet(t("meet.section.interests")) { lifted, onLift -> InterestsEditor(meet.strings("interests"), lifted, onLift) { save(JSONObject().put("interests", JSONArray(it))) } }
+            }
+            app.parley.android.ui.settings.SettingRow(Lucide.mapPin, t("meet.section.area"), area?.let { it.optString("label") + " \u00b7 " + t("meet.within", "km" to it.optInt("range")) } ?: t("meet.range.any")) {
+                editSheet(t("meet.section.area")) { _, _ -> AreaEditor(meet.optJSONObject("area")) { save(JSONObject().put("area", it ?: JSONObject.NULL)) } }
+            }
+            app.parley.android.ui.settings.SettingRow(Lucide.eye, t("meet.visibility.label"), t("meet.visibility.$who"), last = true) {
+                editSheet(t("meet.visibility.label")) { _, _ -> VisibilityChoice(meet.optString("visibility", "everyone")) { save(JSONObject().put("visibility", it)) } }
+            }
         }
+        app.parley.android.ui.settings.Group {
+            app.parley.android.ui.settings.SettingRow(Lucide.shieldCheck, t("meet.transparency.title"), last = true) { transparencySheet() }
+        }
+    }
+}
+
+private fun editSheet(title: String, editor: @Composable (Boolean, (Boolean) -> Unit) -> Unit) = Sheets.show(title) { close ->
+    var lifted by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 24.dp)) {
+        editor(lifted) { lifted = it }
+        if (!lifted) app.parley.android.ui.components.Button(t("common.done"), Modifier.fillMaxWidth().padding(top = 24.dp)) { close() }
+    }
+}
+
+/** meet-editors.tsx TransparencyPanel, and everything Parley keeps, to download. */
+private fun transparencySheet() = Sheets.show(t("meet.transparency.title")) { _ ->
+    val c = P.colors
+    Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        for ((icon, key) in listOf(Lucide.eye to "shows", Lucide.shieldCheck to "keeps", Lucide.info to "why")) Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(icon, c.foreground, Modifier.padding(top = 2.dp), size = 20.dp, stroke = 1.8f)
+            Column(Modifier.weight(1f)) {
+                Txt(t("meet.transparency.$key"), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 20.sp), weight = FontWeight.Medium)
+                Txt(t("meet.transparency.${key}Text"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+            }
+        }
+        Box(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) { app.parley.android.ui.settings.DownloadDataRow(last = true) }
     }
 }
 

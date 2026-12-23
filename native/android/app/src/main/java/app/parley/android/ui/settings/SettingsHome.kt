@@ -247,7 +247,7 @@ private fun openSection(nav: Navigator, section: String) {
         "plus" -> nav.push(Route.Plus)
         "privacy" -> nav.push(Route.Privacy)
         "safety" -> nav.push(Route.Safety)
-        "meet" -> app.parley.android.ui.connect.meetSettingsSheet()
+        "meet" -> nav.push(Route.MeetSettings)
         "family" -> nav.push(Route.Family)
         "business" -> nav.push(Route.Business)
         "chats" -> nav.push(Route.ChatSettings)

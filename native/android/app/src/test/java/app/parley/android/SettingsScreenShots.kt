@@ -404,6 +404,8 @@ class SettingsScreenShots {
 
     private fun scrollPage(up: Boolean = false) { compose.onRoot().performTouchInput { if (up) swipe(androidx.compose.ui.geometry.Offset(20f, 500f), androidx.compose.ui.geometry.Offset(20f, 2100f), 300) else swipe(androidx.compose.ui.geometry.Offset(20f, 1700f), androidx.compose.ui.geometry.Offset(20f, 900f), 500) }; settle(700) }
     private fun words(what: String) = compose.onAllNodesWithText(what).onLast()
+    /** A row of Settings' home that can lie under the tab bar: brought clear of it first. */
+    private fun low(what: String) { compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(what)); settle(300); compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(20f, 1400f), androidx.compose.ui.geometry.Offset(20f, 1050f), 500) }; settle(700); compose.onAllNodesWithText(what).onFirst().performClick() }
     private fun back() { compose.onAllNodesWithContentDescription("Back").onLast().performClick(); settle(900) }
 
     /** What only the website's Settings had: each row used, each choice checked in the settings it saves. */
@@ -472,5 +474,116 @@ class SettingsScreenShots {
         // The other way is still the reply.
         pull("reply", -260f)
         repo.changeSettings(org.json.JSONObject().put("quickSwipe", "forward")); settle(600); pull("forward", 260f)
+    }
+
+    private fun jpeg(seed: Int, w: Int = 900, h: Int = 600): Pair<ByteArray, android.graphics.Bitmap> {
+        val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val r = java.util.Random(seed.toLong()); val cv = android.graphics.Canvas(b); val p = android.graphics.Paint()
+        cv.drawColor(android.graphics.Color.HSVToColor(floatArrayOf((seed * 67f) % 360f, 0.4f, 0.8f)))
+        repeat(60) { p.color = android.graphics.Color.HSVToColor(180, floatArrayOf((seed * 67f + r.nextInt(80)) % 360f, 0.6f, 0.9f)); cv.drawCircle(r.nextInt(w).toFloat(), r.nextInt(h).toFloat(), 20f + r.nextInt(90), p) }
+        val out = java.io.ByteArrayOutputStream(); b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, out); return out.toByteArray() to b
+    }
+    private fun until(what: String, ms: Long = 20_000, ok: () -> Boolean) { val end = System.currentTimeMillis() + ms; while (!ok()) { check(System.currentTimeMillis() < end) { "timed out: $what" }; settle(200); Thread.sleep(100) } }
+
+    /** Photos held back until tapped, what this phone keeps, copies found and let go, old media removed, and power saving. */
+    @Test
+    fun settingsStore() {
+        val repo = ParleyApp.instance.repo
+        val media = app.parley.android.data.DeviceMedia
+        val ctx = ParleyApp.instance
+        signUp(photo = false); val me = repo.engine.me()!!.id
+        val f = friend("Ravi Kumar"); val chat = runBlocking { f.openDirect(me) }; f.sendText(chat, "Photos from Sunday", null); Thread.sleep(800)
+        runBlocking { repo.engine.openDirect(f.me()!!.id); repo.refresh() }
+        repo.changeSettings(org.json.JSONObject().put("mediaAutoDownload", org.json.JSONObject().put("photos", "never").put("audio", "never").put("videos", "never").put("documents", "never")))
+        app()
+        fun photo(seed: Int) = jpeg(seed).let { (b, bmp) -> runBlocking { f.sendPhoto(chat, b, "image/jpeg", 900, 600, app.parley.android.data.Photos.thumbOf(bmp), "", null) } }
+        photo(1); photo(2); photo(2); photo(3)
+        until("photos arrive") { repo.engine.shared(chat, "media").size == 4 }
+        repo.openRequest.value = chat; settle(3000); shot("t1-held")
+        check(runBlocking { media.list(ctx) }.none { it.chatId == chat }) { "a photo loaded by itself" }
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Tap to load", substring = true)).onLast().performTouchInput { down(center); up() }
+        until("the tapped photo loads") { runBlocking { media.list(ctx) }.count { it.chatId == chat } == 1 }
+        settle(900); shot("t1-one")
+        // Allowed again, the rest load as they are seen.
+        repo.changeSettings(org.json.JSONObject().put("mediaAutoDownload", org.json.JSONObject().put("photos", "cellular").put("audio", "wifi").put("videos", "wifi").put("documents", "wifi")))
+        runBlocking { for (m in repo.engine.shared(chat, "media")) repo.picture(m.media.first().src) }
+        until("all load") { runBlocking { media.list(ctx) }.count { it.chatId == chat } == 4 }
+        compose.onAllNodesWithContentDescription("Back to chats").onLast().performClick(); settle(1200)
+        app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Settings; settle(1200)
+        low("Your data"); settle(2500); shot("t2-data")
+        words("Manage storage").performClick(); settle(3500); shot("t3-manage"); scrollPage(); shot("t3-manage-2")
+        words("Duplicates").performClick(); settle(1800); shot("t4-dupes"); words("Keep one, delete the rest").performClick()
+        until("the copy goes") { runBlocking { media.list(ctx) }.count { it.chatId == chat } == 3 }
+        settle(1200); shot("t4-dupes-done"); back()
+        words("Biggest files").performClick(); settle(1800); shot("t5-biggest"); back()
+        words("Ravi Kumar").performClick(); settle(1500)
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Photo, ", substring = true)).onFirst().performClick(); settle(900); shot("t6-picked")
+        words("Delete").performClick(); settle(900); shot("t6-ask"); words("Delete from this device").performClick()
+        until("the picked one goes") { runBlocking { media.list(ctx) }.count { it.chatId == chat } == 2 }
+        settle(900); shot("t6-after"); back(); back()
+        // Old media: the two left are made forty days old.
+        runBlocking { media.list(ctx) }.forEach { it.files.forEach { x -> x.setLastModified(System.currentTimeMillis() - 40L * 86_400_000) } }
+        scrollPage(up = true)
+        compose.onAllNodesWithText("Remove old media", substring = true).onLast().performClick(); settle(900); words("After 30 days").performClick()
+        until("old media goes") { runBlocking { media.list(ctx) }.none { it.chatId == chat } }
+        settle(900); shot("t7-cleaned")
+        // Power saving, from the row to what it turns down.
+        scrollPage()
+        compose.onAllNodesWithText("Automatic").onLast().performClick(); settle(1200); shot("t8-power")
+        check(repo.settings.value.optString("powerSaving") == "auto") { "power saving wasn't saved" }
+        words("Keep movement").performClick(); settle(500); shot("t8-keep")
+        check(repo.settings.value.optJSONArray("powerKeep")?.toString()?.contains("motion") == true) { "what to keep wasn't saved" }
+        repo.changeSettings(org.json.JSONObject().put("powerSaving", "on")); settle(700); shot("t8-on")
+    }
+
+    /** The scam card for a stranger who asks for a code, a card number asked about before it goes, and a channel run from Settings. */
+    @Test
+    fun settingsGuard() {
+        val repo = ParleyApp.instance.repo
+        val rules = app.parley.android.data.SafetyRules
+        check(rules.reasons(listOf("Sir please tell the O T P you received")) == listOf("secret")) { "spelled out code" }
+        check(rules.reasons(listOf("This is your bank. Your account will be blocked within 24 hours")) == listOf("official")) { "bank threat" }
+        for (fine in listOf("Hey, are we still on for lunch on Saturday?", "I was at the bank and the queue was huge", "Can you pin the address in the group?", "Sorry, I'm at the bank right now, call you after", "You won the bet, I owe you a coffee")) check(rules.reasons(listOf(fine)).isEmpty()) { "warned about: $fine" }
+        check(rules.privateIn("4111 1111 1111 1111", false) == "card" && rules.privateIn("my password is hunter22", false) == "password" && rules.privateIn("482913", true) == "code" && rules.privateIn("482913", false) == null && rules.privateIn("Call me on 0412 345 678", false) == null) { "private numbers" }
+        check(rules.copiedName("x", "B\u0435n Carter", listOf("y" to "Ben Carter"))?.first == "y") { "copied name" }
+        signUp(photo = false); val me = repo.engine.me()!!.id
+        val f = friend("Dev Malik"); val chat = runBlocking { f.openDirect(me) }
+        f.sendText(chat, "Hello, this is your bank. Share the OTP or your account will be blocked", null)
+        app(); until("the request arrives") { runBlocking { repo.refresh() }; repo.chats.value.any { it.id == chat } && repo.engine.messages(chat, null, 5).any { it.body.startsWith("Hello, this") } }
+        repo.openRequest.value = chat; settle(3000); shot("u1-scam")
+        words("Trust this chat").performClick(); settle(900); shot("u1-trusted")
+        compose.onAllNodesWithContentDescription("Back to chats").onLast().performClick(); settle(1200)
+        val g = friend("Ana Silva"); val c2 = runBlocking { repo.engine.openDirect(g.me()!!.id) }
+        repo.openRequest.value = c2; settle(2500)
+        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("It is 4111 1111 1111 1111"); settle(500)
+        compose.onAllNodesWithContentDescription("Send").onLast().performClick(); settle(1500); shot("u2-guard")
+        check(repo.engine.messages(c2, null, 5).none { it.body.contains("4111") }) { "it went without asking" }
+        words("Don\u2019t send").performClick(); settle(900); shot("u2-kept")
+        compose.onAllNodesWithContentDescription("Send").onLast().performClick(); settle(1200); words("Send anyway").performClick(); settle(1500); shot("u2-sent")
+        check(repo.engine.messages(c2, null, 5).any { it.body.contains("4111") }) { "Send anyway didn't send" }
+        // Her number checked, then changed: the box gives way to the ask.
+        app.parley.android.ui.settings.Verified.set(g.me()!!.id, "0".repeat(60)); repo.changeSettings(org.json.JSONObject().put("verifiedHold", true)); settle(2500); shot("u3-held")
+        words("Send anyway").performClick(); settle(1500); shot("u3-released")
+    }
+
+    /** Your channels and its drawer, Connect as a page of rows, the devices, and the Updates tab put away. */
+    @Test
+    fun settingsRows() {
+        val repo = ParleyApp.instance.repo
+        signUp(photo = false)
+        val made = runBlocking { repo.action("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", "Harbour swimmers").put("description", "Sunday swims").put("visibility", "discoverable")).toString()) }
+        println("SHOW channel $made")
+        app(); openRow("Chats"); settle(2500); shot("v1-chats")
+        words("Your channels").performClick(); settle(1200); shot("v1-list"); words("Harbour swimmers").performClick(); settle(1200); shot("v1-channel")
+        words("Channel type").performClick(); settle(1800); shot("v1-type")
+        words("Create poll").performClick(); settle(1800); shot("v1-poll")
+        val box = compose.onAllNodes(hasSetTextAction())
+        box[0].performTextInput("Bondi or Bronte?"); box[1].performTextInput("Bondi"); box[2].performTextInput("Bronte"); settle(500); words("Send poll").performScrollTo().performClick(); settle(3000); shot("v1-polled")
+        back(); app.parley.android.ui.components.Sheets.clear(); settle(500); back()
+        low("Connect"); settle(1500); shot("v2-connect")
+        words("Interests").performClick(); settle(1200); shot("v2-interests"); app.parley.android.ui.components.Sheets.clear(); settle(700)
+        words("Languages").performClick(); settle(1200); shot("v2-languages"); app.parley.android.ui.components.Sheets.clear(); settle(700)
+        compose.onAllNodesWithText("What others see", substring = true).onLast().performClick(); settle(1200); shot("v2-about"); app.parley.android.ui.components.Sheets.clear(); settle(700); back()
+        repo.changeSettings(org.json.JSONObject().put("showUpdates", false)); settle(900); shot("v3-tabs")
     }
 }

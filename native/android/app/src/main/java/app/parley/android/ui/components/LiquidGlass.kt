@@ -49,7 +49,7 @@ fun rememberGlassSource(ground: Color = Color.Transparent): LayerBackdrop? {
         if (ground.alpha > 0f) drawRect(ground)
         drawContent()
     }
-    return if (able) source else null
+    return if (able && !app.parley.android.ui.theme.PowerSave.glass) source else null
 }
 
 /** Two pages one over the other (a chat's wallpaper, which keeps still, and its messages, which move), seen as one. */

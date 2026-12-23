@@ -232,6 +232,11 @@ fun DevicesScreen(nav: Navigator) {
     val clock = { at: Long -> app.parley.android.data.Fmt.clock(at) }
     val others = devices.count { !it.optBoolean("current") }
     SettingsPage(nav, t("settings.section.devices")) {
+        val fresh = newSignIn()
+        AnimatedVisibility(fresh != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            val s = fresh ?: return@AnimatedVisibility
+            app.parley.android.ui.chats.NewSignInCard(s, Modifier, null) { app.parley.android.ui.chats.SignInNotices.seen(s.optString("id")) }
+        }
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Icon(Lucide.qrCode, c.foreground, size = 30.dp, stroke = 1.6f)
             Txt(t("settings.devices.title"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold)
