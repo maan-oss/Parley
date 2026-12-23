@@ -1610,7 +1610,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" size="md" iconSize={22} className="crisp-face size-[44px] split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
+                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="bar" className="size-[44px] split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
                 <div className="flex min-w-0 flex-1">
                 <button
                   data-chat-header
@@ -1680,24 +1680,22 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {canCall && partner && (
                     // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
                     // The handset is drawn a little smaller than the camera, so the two weigh the same.
-                    <div className="crisp-face flex h-[44px] shrink-0 items-center rounded-full px-[2px] [&>button]:size-[40px]">
+                    <div className="crisp-face flex h-[44px] shrink-0 items-center rounded-full [&>button]:size-[44px]">
                       <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => callNow(partner, "video")} />
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => callNow(partner, "voice")} />
                     </div>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="md" iconSize={20} className="crisp-face size-11" onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" className="size-[44px]" onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
                   {!safety && !guest && (
                     <IconButton
                       label={t("thread.moreOptions")}
                       icon={Ellipsis}
-                      tone="ghost"
-                      size="md"
-                      iconSize={20}
+                      tone="bar"
                       tip="bottom"
-                      className="crisp-face size-[44px]"
+                      className="size-[44px]"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
@@ -2612,7 +2610,7 @@ function FocusLayer({
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.82, transition: { opacity: { duration: 0.14, ease: [0, 0, 0.2, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } } }}
                 transition={spring}
-                className="crisp-face fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
+                className="menu-glass fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
                 style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
                 {...scrubHandlers}
               >

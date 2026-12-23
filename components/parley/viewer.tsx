@@ -679,7 +679,8 @@ const ViewerTop = forwardRef<HTMLButtonElement, { closeLabel: string; onClose: (
           </p>
         )}
       </div>
-      {children}
+      {/* What can be done with it, side by side on one pill of clear glass (globals.css, .key-row). */}
+      {children && <div className="key-row glass-clear pointer-events-auto flex shrink-0 items-center rounded-full empty:hidden">{children}</div>}
     </div>
   );
 });

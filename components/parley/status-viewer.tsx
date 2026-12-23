@@ -1073,7 +1073,7 @@ function Story({
             transition={chromeSlide}
             className={chromeHidden ? "pointer-events-none" : "pointer-events-auto"}
           >
-            <div data-no-hold className={cn("flex items-center gap-1 ps-2 pe-1 pt-2.5 pb-2", ink)}>
+            <div data-no-hold className={cn("flex items-center gap-1 ps-2 pe-3 pt-2.5 pb-2", ink)}>
               <Avatar name={user?.name ?? ""} hue={user?.hue ?? 0} photo={user?.photo} size={36} className="ms-1" />
               <div className="ms-2 min-w-0 flex-1">
                 <p className={cn("truncate text-[15px] leading-tight font-semibold", !light && "drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]")}>{own ? t("status.mine.title") : user?.name}</p>
@@ -1103,6 +1103,8 @@ function Story({
                   </AnimatePresence>
                 </p>
               </div>
+              {/* What it does, on one pill; the way out on a key of its own beside it, as in the photo viewer. */}
+              <div data-light={light || undefined} className="key-row glass-clear me-2 flex shrink-0 items-center rounded-full">
               {(isVoice || !!music || (isVideo && started)) && (
                 <ViewerButton label={muted ? t("status.story.unmute") : t("status.story.mute")} pressed={muted} onClick={() => setMuted((v) => !v)}>
                   {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
@@ -1135,9 +1137,12 @@ function Story({
               >
                 <Ellipsis size={23} strokeWidth={2} />
               </ViewerButton>
-              <ViewerButton label={t("status.story.close")} onClick={requestClose}>
-                <X size={22} />
-              </ViewerButton>
+              </div>
+              <span data-light={light || undefined} className="contents">
+                <ViewerButton label={t("status.story.close")} onClick={requestClose}>
+                  <X size={22} strokeWidth={2} />
+                </ViewerButton>
+              </span>
             </div>
             {/* Shared with close friends, shared again from someone else's update, and an update that names you. */}
             {(current.audience === "close" || (!waiting && (current.meta?.reshare || mentionsMe))) && (

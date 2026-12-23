@@ -1829,6 +1829,14 @@ html[data-power-save="true"] {
 html[data-holding] [data-toasts] {
   opacity: 0;
 }
+/* With words at the foot, a notice stands at the top, under the status bar (ui.tsx, Toasts). */
+@media (width < 48rem) {
+  [data-toasts="high"] {
+    top: calc(env(safe-area-inset-top) + 8px);
+    bottom: auto !important;
+    flex-direction: column-reverse;
+  }
+}
 
 /* A text field: the glass surface with a lighter shadow. Focus changes the edge and nothing else: the edge darkens to
    the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
@@ -2050,6 +2058,31 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
   backdrop-filter: blur(3px) saturate(1.4) var(--lg-lens,);
   color: #fff;
   box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.5), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.36), inset 0 5px 6px -5px rgb(255 255 255 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.16);
+}
+
+/* Over a light picture or a pale card, clear glass is light with dark marks: white ones on it couldn't be read. */
+[data-light].glass-clear,
+[data-light] > .glass-clear {
+  background-color: rgb(255 255 255 / 0.5);
+  color: #1d1b18;
+}
+[data-light].key-row > button:active {
+  background-color: rgb(29 27 24 / 0.1);
+}
+/* Keys side by side on one pill: the glass is the pill's, and a key in it only lights under the finger. */
+.key-row > :is(button, a) {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.key-row > :is(button, a):active {
+  background-color: rgb(255 255 255 / 0.16);
+}
+@media (hover: hover) and (pointer: fine) {
+  .key-row > :is(button, a):hover {
+    background-color: rgb(255 255 255 / 0.1);
+  }
 }
 
 @utility glass-dark {
