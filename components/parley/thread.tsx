@@ -183,14 +183,9 @@ function scrollBy(el: HTMLElement, dy: number) {
   el.scrollTop += dy;
 }
 // Neither header has a bar behind it (the usual one's glass keys and name, or Plus's "Portrait", portrait-head.tsx): the
-// messages go up over the wallpaper and are gone by the time they reach the name, which stands on the wallpaper with nothing
-// behind it.
-const HEAD_FADE =
-  "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 44px), #000 calc(env(safe-area-inset-top, 0px) + 72px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
-// While the chat is searched, the field and its kinds float under the header with no band behind them: the messages fade
-// out as they go up under them too, so the field and the pills stand on the wallpaper alone.
-const SEARCH_FADE =
-  "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) + var(--search-h, 0px) - 26px), #000 calc(var(--head-h, 64px) + var(--search-h, 0px) + 8px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+// messages go on under them, whole, and under the composer at the foot, each of which is glass of its own. No band of the
+// page's colour at either end; only over a phone's own status bar do they thin out, so the clock is still read.
+export const TOP_FADE = "linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top, 0px), 14px))";
 // Stands for "before the first message" when counting what's new below the screen.
 const START = "\u0000start";
 
@@ -1052,9 +1047,36 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (!on) requestAnimationFrame(() => requestAnimationFrame(() => showMatch(matchNow)));
   };
   const listRoot = useCallback(() => scrollRef.current, []);
+  // Closing the search puts the chat back where it was before it, the whole of it fading up as the field draws in, rather than
+  // jumping in under it somewhere else.
+  const beforeFind = useRef<number | null>(null);
+  const finding = search !== null;
+  useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (finding) {
+      beforeFind.current = el.scrollHeight - el.scrollTop;
+      return;
+    }
+    const was = beforeFind.current;
+    beforeFind.current = null;
+    if (was === null) return;
+    const put = () => {
+      if (Math.abs(el.scrollHeight - was - el.scrollTop) > 1) el.scrollTop = el.scrollHeight - was;
+    };
+    put();
+    if (!motionReduced()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    let tries = 0;
+    let raf = requestAnimationFrame(function again() {
+      put();
+      if (tries++ < 4) raf = requestAnimationFrame(again);
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [finding]);
   // Closes the search, then jumps once the whole chat is drawn again.
   const jumpAfterSearch = useCallback(
     (id: Id) => {
+      beforeFind.current = null;
       setSearch(null);
       setSearchKind("all");
       requestAnimationFrame(() => requestAnimationFrame(() => jumpTo(id)));
@@ -1603,7 +1625,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                 exit={{ opacity: 0, transform: "translateY(-10px)" }}
                 transition={spring}
-                // No bar: glass keys and a glass name standing over the chat, the messages fading out as they go up behind them (Telegram's
+                // No bar: glass keys and a glass name standing over the chat, the messages passing under them (Telegram's
                 // on an iPhone).
                 // Its keys keep their size at a large text size, as a phone's own bars do: grown with it, they left the name no room.
                 className="relative flex items-center gap-[8px] px-[10px] pt-[calc(env(safe-area-inset-top)+8px)] pb-[8px] md:h-[69px] md:px-4 md:py-0"
@@ -1614,7 +1636,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 <div className="flex min-w-0 flex-1">
                 <button
                   data-chat-header
-                  data-on-wall={glassTone.name ?? undefined}
                   onClick={(e) => {
                     if (safety || guest) return;
                     // A tap on the picture of someone with an update opens their updates, as their ring says it would.
@@ -1622,13 +1643,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className={cn("flex h-[44px] max-w-full items-center gap-[10px] rounded-full ps-[2px] pe-[4px] text-start transition-transform duration-150 active:scale-[0.98] md:gap-2.5", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
+                  className={cn("crisp-face flex h-[44px] max-w-full items-center gap-[9px] rounded-full ps-[4px] pe-[14px] text-start transition-transform duration-150 active:scale-[0.98]", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
                         Someone with a live update has their story ring round it (StatusHalo). */}
                     <StatusHalo ring={storyRing} segments={[...storyPieces].map((c) => c === "1")}>
-                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={40} online={!!partner?.online && !blocked} mode={blocked ? undefined : partner?.mode} away={!!partner && !blocked && !selfChat && (partner.lastSeen !== null || partner.online)} />
+                      <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={36} online={!!partner?.online && !blocked} mode={blocked ? undefined : partner?.mode} away={!!partner && !blocked && !selfChat && (partner.lastSeen !== null || partner.online)} />
                     </StatusHalo>
                   </span>
                   <span className="min-w-0 flex-1">
@@ -1796,7 +1817,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+var(--search-h,0px)+8px)] [--search-h:inherit] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
-          style={{ maskImage: search !== null ? SEARCH_FADE : HEAD_FADE, WebkitMaskImage: search !== null ? SEARCH_FADE : HEAD_FADE } as CSSProperties}
+          style={{ maskImage: TOP_FADE, WebkitMaskImage: TOP_FADE }}
         >
           {/* Room for the header floating over the top. A spacer rather than padding, so the sticky banners and day
               labels below measure from the top of the scroll area in every browser. */}

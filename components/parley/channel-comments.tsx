@@ -37,13 +37,12 @@ export function CommentsPage({ at, post, channel, onClose, onCount }: { at: { id
       {at && (
         <GrowPage key={at.id} from={at.from} label={t("channels.comments.title")}>
           <header className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-5 md:pt-4">
-            <span aria-hidden className="edge-blur visible! opacity-100!"><i /><i /><i /></span>
             <button type="button" aria-label={t("common.back")} onClick={onClose} className="crisp-face grid size-11 shrink-0 place-items-center rounded-full active:scale-[0.92]">
               <BackChevron size={22} className="rtl:-scale-x-100" />
             </button>
-            <h2 className="min-w-0 flex-1 truncate pe-11 text-center text-[17px] font-semibold">
+            <div className="flex min-w-0 flex-1 justify-center pe-11"><h2 className="crisp-face max-w-full truncate rounded-full px-4 py-1.5 text-[16px] font-semibold">
               {post && post.comments > 0 ? t("channels.post.comments", { count: post.comments }) : t("channels.comments.title")}
-            </h2>
+            </h2></div>
           </header>
           <Thread postId={at.id} post={post} channel={channel} onCount={onCount} />
         </GrowPage>

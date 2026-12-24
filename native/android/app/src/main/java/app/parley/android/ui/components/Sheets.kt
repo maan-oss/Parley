@@ -92,6 +92,8 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
      * curve, and come back when it is put down.
      */
     var folded by mutableStateOf(false)
+    /** A few quiet words beside the close (how many are picked), or "". */
+    var note by mutableStateOf("")
     /** What's in it is changing size on a spring of its own: the drawer goes exactly with it, with none on top. */
     var selfSized by mutableStateOf(false)
     /** How much height folding the name away gives back (px), so a drawer of a set height can take it and keep its top still. */
@@ -454,6 +456,12 @@ object Sheets {
                     if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
                         MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
+                        androidx.compose.animation.AnimatedVisibility(entry.spec.note.isNotEmpty(), Modifier.align(Alignment.TopEnd).padding(end = 54.dp).height(44.dp), enter = androidx.compose.animation.fadeIn(tween(200)), exit = androidx.compose.animation.fadeOut(tween(140))) {
+                            // What it last said stays while it goes.
+                            val said = androidx.compose.runtime.remember { arrayOf("") }
+                            if (entry.spec.note.isNotEmpty()) said[0] = entry.spec.note
+                            Box(Modifier.height(44.dp), contentAlignment = Alignment.Center) { Txt(said[0], P.type.subhead.copy(fontSize = 13.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = androidx.compose.ui.text.font.FontWeight.Medium) }
+                        }
                     }
                 }
             }

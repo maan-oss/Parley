@@ -84,12 +84,15 @@ private class GlassRimNode(var dark: Boolean, var shape: Shape) : Modifier.Node(
     }
 }
 
+/** Glass with words or icons on it over a chat: a dark message under it tints it and never muddies it. */
+const val WORDS = 0.62f
+
 /**
  * A floating piece of glass. `solid` is what it is where nothing scrolls under it (or the phone can't show it); `deep` a piece
- * that floats over the page (a menu, a popover). `face` is kept for its callers: glass has one face.
+ * that floats over the page (a menu, a popover). `face`: how far its face keeps to its own white or dark over what is behind it
+ * (0 clear, 1 solid), for glass that carries words over a chat ([WORDS]).
  */
-@Suppress("UNUSED_PARAMETER")
-fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Color = c.glassFace(), lifted: Boolean = true, deep: Boolean = false, tint: Color = Color.Transparent): Modifier = composed {
+fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: Color = c.glassFace(), lifted: Boolean = true, deep: Boolean = false, tint: Color = Color.Transparent): Modifier = composed {
     @Suppress("NAME_SHADOWING") val shape = shape.continuous()
     val source = LocalGlassSource.current
     // In a bar that turns light or dark with what is behind it, how dark the glass is now (else it is as the page is).
@@ -137,7 +140,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = 0f, solid: Colo
                     setFloatUniform("tone", mid(0), mid(1), mid(2), mid(3))
                     setFloatUniform("lights", 0.198f + 0.077f * night, 0.099f - 0.0165f * night, lit)
                     setFloatUniform("paper", PAPER * (1f - night))
-                    veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else 0f) }
+                    veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else face) }
                     setFloatUniform("reach", reach)
                     setFloatUniform("tint", tint.red, tint.green, tint.blue, tint.alpha)
                     setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)

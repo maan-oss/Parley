@@ -226,11 +226,11 @@ internal object PlanTint {
 
 /**
  * A tile on a plan: clear glass over its picture (PlanStage). What is behind is softened and richer, bent in along the edge, under a
- * light that catches the top left and, less, the bottom right. Off a picture, or on a phone that can't, a quiet shade of the page.
+ * light that only just catches its top, never a line drawn round it. Off a picture, or on a phone that can't, a quiet shade of the page.
  */
 internal fun Modifier.tile(shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp)): Modifier = composed {
     val source = app.parley.android.ui.components.LocalGlassSource.current
-    val edge = remember { Brush.linearGradient(0f to Color.White.copy(alpha = 0.6f), 0.3f to Color.White.copy(alpha = 0.16f), 0.62f to Color.White.copy(alpha = 0.07f), 1f to Color.White.copy(alpha = 0.34f)) }
+    val edge = remember { Brush.verticalGradient(0f to Color.White.copy(alpha = 0.2f), 0.35f to Color.White.copy(alpha = 0.05f), 1f to Color.White.copy(alpha = 0.03f)) }
     // The picture behind is blurred once for every tile (GlassFrost.kt), not by each for itself.
     val frost = app.parley.android.ui.components.LocalGlassFrost.current
     val piece = remember { Any() }

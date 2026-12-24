@@ -300,15 +300,15 @@ internal class GlassEdge {
         }
         val rad = max(1f, radii.max())
         val f = (rad / max(1f, size.height)).coerceIn(0.001f, 0.5f)
-        // The hairline: 0.34 to 0.46 down the sides, 0.3 of that along the top and foot (none there on dark glass).
+        // The hairline: down the sides, less along the top and foot: a breath, so no line is seen drawn round a piece, light or dark.
         // (Its width is averaged over the pixels it crosses, which leaves about two thirds of it.) On the light page it is kept
         // to a breath: any more there and it reads as a drawn border, where the shape should come from the light and the shadow.
-        val side = if (dark) 0.42f else 0.13f
-        val cap = if (dark) 0.1f else 0.035f
+        val side = if (dark) 0.2f else 0.075f
+        val cap = if (dark) 0.05f else 0.03f
         val ink = Color.Black
         outBrush = Brush.verticalGradient(0f to ink.copy(alpha = cap), f to ink.copy(alpha = side), 1f - f to ink.copy(alpha = side), 1f to ink.copy(alpha = cap * 1.25f), startY = 0f, endY = size.height)
         // The bevel: the cube of how far the edge faces up or down.
-        val shine = if (dark) 0.34f else 0.95f
+        val shine = if (dark) 0.2f else 0.8f
         fun bevel(a: Float) = arrayOf(0f to a, f * 0.25f to a * 0.42f, f * 0.5f to a * 0.125f, f to 0f)
         val w = Color.White
         inBrush = Brush.verticalGradient(

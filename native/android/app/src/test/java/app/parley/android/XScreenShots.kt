@@ -511,4 +511,31 @@ class XScreenShots {
         compose.onAllNodes(hasText("First swim of the summer")).fetchSemanticsNodes().let { check(it.isNotEmpty()) { "the words didn't come with it" } }
         e.archiveClear(); check(e.archiveList().isEmpty()) { "not cleared" }
     }
+
+    /** Every menu starts from the very thing it belongs to: where that thing is now, not where it was when it was first laid out. */
+    @Test
+    fun xMenus() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val id = runBlocking { repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", "Bondi Swim Club").put("description", "").put("visibility", "discoverable")).toString()) }!!.getString("channelId")
+        runBlocking { for (w in listOf("Lap night: warm up at six, then sets of four with a minute between them.", "Bring fins.", "Kiosk is shut on Sunday.", "Tide is low at noon.", "Swim at 7am.")) repo.action("postToChannel", JSONArray().put(id).put(w).toString()) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(900)
+        app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Updates)
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Updates
+        waitFor("the channel") { has("Bondi Swim Club") }; settle(700)
+        tap(compose.onAllNodesWithText("Bondi Swim Club").onFirst())
+        waitFor("its posts") { has("Swim at 7am.") }; settle(1200)
+        val M = app.parley.android.ui.components.Menus
+        for (w in listOf("Swim at 7am.", "Bring fins.", "Kiosk is shut on Sunday.")) {
+            val post = compose.onNodeWithText(w).fetchSemanticsNode().boundsInRoot
+            tap(compose.onNodeWithText(w, useUnmergedTree = true)); val a = M.spec?.anchor
+            println("ANCHOR $w post=$post anchor=$a")
+            compose.mainClock.autoAdvance = false
+            for (i in 0 until 8) { compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame(); shot("x-menu-${w.take(4).trim()}-$i") }
+            settle(700); shot("x-menu-${w.take(4).trim()}-open")
+            compose.mainClock.autoAdvance = true
+            M.clear(); settle(300)
+        }
+    }
 }

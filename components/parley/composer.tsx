@@ -10,7 +10,7 @@ import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffec
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, Ellipsis, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -39,7 +39,7 @@ import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { Unfold, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
+import { Unfold, Avatar, BackChevron, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
 import { lazyPart, useLatch } from "./lazy";
 // Held Send's effects (message-effects.tsx), fetched when first held.
 const SendEffects = lazyPart(() => import("./message-effects").then((m) => m.SendEffects));
@@ -135,20 +135,23 @@ const ATTACH_TONES: Record<string, string> = {
   schedule: "#0f8577",
 };
 
+// What people send most, in the order it stands; the rest is one tap away behind More.
+const ATTACH_MAIN = ["gallery", "camera", "document", "location", "contact", "poll", "event"];
+
 // `fit`: in the phone's dock, no taller than its rows leave room for (each row a tile, a gap and two lines of its name).
 function AttachIcon({ item, large, fit = false }: { item: AttachItem; large: boolean; fit?: boolean }) {
   const tone = ATTACH_TONES[item.key] ?? "var(--foreground)";
   return (
     <span
       aria-hidden
-      className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-[0.92]", large ? "size-[54px]" : "size-8")}
+      className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-[0.92]", large ? "size-[64px]" : "size-8")}
       style={{
         background: `color-mix(in oklab, ${tone} 13%, transparent)`,
         color: `color-mix(in oklab, ${tone} 92%, var(--foreground))`,
-        ...(fit ? { width: "clamp(40px, calc((100cqh - 16px) / var(--attach-rows, 3) - 44px), 54px)", height: "clamp(40px, calc((100cqh - 16px) / var(--attach-rows, 3) - 44px), 54px)" } : null),
+        ...(fit ? { width: "clamp(48px, calc((100cqh - 24px) / 2 - 46px), 66px)", height: "clamp(48px, calc((100cqh - 24px) / 2 - 46px), 66px)" } : null),
       }}
     >
-      <item.icon size={large ? 23 : 16} strokeWidth={large ? 1.85 : 2} />
+      <item.icon size={large ? 28 : 16} strokeWidth={large ? 1.8 : 2} />
     </span>
   );
 }
@@ -1909,13 +1912,19 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // Events are for groups and one-to-one chats with someone else (not Message yourself, a community's announcements or a
   // broadcast). A broadcast list sends photos and videos.
   const payable = chat.kind === "group" || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
-  const attachItems = broadcast
-    ? allItems.filter((i) => i.key === "gallery" || i.key === "camera")
-    : allItems.filter((i) => i.key !== "event" || payable);
-  // On a phone the grid has four across when that fills its rows or leaves fewer gaps (ten, in a group or a one-to-one
-  // chat), else three (nine, in Message yourself).
-  const attachCols = attachItems.length <= 4 ? attachItems.length : attachItems.length % 3 === 0 ? 3 : 4;
+  const attachAll = broadcast ? allItems.filter((i) => i.key === "gallery" || i.key === "camera") : allItems.filter((i) => i.key !== "event" || payable);
+  // Two pages: the seven most used, and everything else behind More, whose own tile turns into the way back. With one missing
+  // (no event with yourself), Audio takes its place.
+  const attachMain = attachAll.length <= 8 ? attachAll : ATTACH_MAIN.flatMap((k) => attachAll.find((i) => i.key === k) ?? []);
+  if (attachAll.length > 8 && attachMain.length < ATTACH_MAIN.length) attachMain.push(...attachAll.filter((i) => i.key === "audio"));
+  const attachRest = attachAll.filter((i) => !attachMain.includes(i));
+  const [attachMore, setAttachMore] = useState(false);
+  if (attachMore && panel !== "attach") setAttachMore(false);
+  const attachTurn: AttachItem | null = attachRest.length === 0 ? null : attachMore ? { key: "back", label: t("common.back"), icon: BackChevron, run: () => setAttachMore(false) } : { key: "more", label: t("common.more"), icon: Ellipsis, run: () => setAttachMore(true) };
+  const attachItems = [...(attachMore ? attachRest : attachMain), ...(attachTurn ? [attachTurn] : [])];
+  const attachCols = Math.min(4, attachItems.length);
   const runAttach = (item: AttachItem) => {
+    if (item === attachTurn) return item.run();
     setPanel(null);
     item.run();
   };
@@ -2200,7 +2209,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.92]"
                     >
                       <AttachIcon item={item} large />
-                      <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
+                      <span className="line-clamp-2 max-w-full px-0.5 text-center text-[13px] leading-tight font-medium text-foreground/80">{item.label}</span>
                     </button>
                   ))}
                 </div>
@@ -2254,7 +2263,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                         className="group flex min-w-0 flex-col items-center gap-1.5 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.92]"
                       >
                         <AttachIcon item={item} large fit />
-                        <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
+                        <span className="line-clamp-2 max-w-full px-0.5 text-center text-[13px] leading-tight font-medium text-foreground/80">{item.label}</span>
                       </button>
                     ))}
                   </div>

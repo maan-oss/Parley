@@ -57,6 +57,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.animation.togetherWith
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -126,27 +127,48 @@ object DockSearch {
     }
 }
 
+/** What people send most, in the order it stands; the rest is one tap away behind More (composer.tsx ATTACH_MAIN). */
+private val ATTACH_MAIN = listOf("gallery", "camera", "document", "location", "contact", "poll", "event")
+
+/** The + menu's two pages: the seven most used, and everything else. With one missing (no event with yourself), Audio takes its place. */
+internal fun attachPages(items: List<AttachItem>): Pair<List<AttachItem>, List<AttachItem>> {
+    if (items.size <= 8) return items to emptyList()
+    val main = ATTACH_MAIN.mapNotNull { k -> items.firstOrNull { it.key == k } }.toMutableList()
+    if (main.size < ATTACH_MAIN.size) items.firstOrNull { it.key == "audio" }?.let { main += it }
+    return main to items.filter { it !in main }
+}
+
 /**
- * The + menu's tiles in the dock (composer.tsx, data-attach on a phone): a few across, their names under them, the rows spread
- * over the dock whatever its height and the tiles a little smaller in a short one, so it is a still panel as a keyboard is, never
- * a list to scroll. Four across when that fills the rows or leaves fewer gaps, else three.
+ * The + menu's tiles in the dock (composer.tsx, data-attach on a phone): two roomy rows of four, their names under them, a still
+ * panel as a keyboard is. More turns to the rest in the same place, and its own tile turns into the way back.
  */
 @Composable
 fun AttachGrid(items: List<AttachItem>, onRun: (AttachItem) -> Unit) {
-    val cols = when {
-        items.size <= 4 -> items.size.coerceAtLeast(1)
-        items.size % 3 == 0 -> 3
-        else -> 4
-    }
-    val rows = (items.size + cols - 1) / cols
+    val (main, rest) = remember(items) { attachPages(items) }
+    var more by remember { mutableStateOf(false) }
+    val t = { k: String -> app.parley.android.data.t(k) }
+    val toMore = remember { AttachItem("more", t("common.more"), app.parley.android.ui.icons.Lucide.ellipsis) { more = true } }
+    val back = remember { AttachItem("back", t("common.back"), app.parley.android.ui.icons.Lucide.chevronLeft) { more = false } }
+    androidx.activity.compose.BackHandler(more) { more = false }
     BoxWithConstraints(Modifier.fillMaxSize().semantics { contentDescription = app.parley.android.data.t("thread.composer.attach") }, contentAlignment = Alignment.TopCenter) {
-        // clamp(40px, (100cqh - 16px) / rows - 44px, 54px)
-        val tile = ((maxHeight - 16.dp) / rows - 44.dp).coerceIn(40.dp, 54.dp)
-        Column(Modifier.widthIn(max = 560.dp).fillMaxSize().padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.SpaceEvenly) {
-            items.chunked(cols).forEach { row ->
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    row.forEach { item -> AttachTile(item, tile, Modifier.weight(1f)) { onRun(item) } }
-                    repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+        val tile = ((maxHeight - 24.dp) / 2 - 46.dp).coerceIn(48.dp, 66.dp)
+        androidx.compose.animation.AnimatedContent(
+            more, Modifier.widthIn(max = 560.dp).fillMaxSize(),
+            transitionSpec = {
+                val s = if (targetState) 1 else -1
+                val move = androidx.compose.animation.core.tween<androidx.compose.ui.unit.IntOffset>(360, easing = KEYS_EASE)
+                (androidx.compose.animation.slideInHorizontally(move) { it * s } togetherWith androidx.compose.animation.slideOutHorizontally(move) { -it * s })
+            },
+            label = "attach",
+        ) { second ->
+            val shown = if (second) rest + back else if (rest.isEmpty()) main else main + toMore
+            val cols = if (shown.size <= 4) shown.size.coerceAtLeast(1) else 4
+            Column(Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.SpaceEvenly) {
+                shown.chunked(cols).forEach { row ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        row.forEach { item -> AttachTile(item, tile, Modifier.weight(1f)) { if (item === toMore || item === back) item.run() else onRun(item) } }
+                        repeat(cols - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
                 }
             }
         }
@@ -160,7 +182,7 @@ private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: 
     Column(
         modifier.semantics(mergeDescendants = true) { contentDescription = item.label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick).padding(vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         // color-mix(in oklab, tone 13%, transparent) on the dock's surface, and the icon in tone 92% with the ink.
         Box(
@@ -169,9 +191,9 @@ private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: 
                 .clip(CircleShape).background(lerp(c.surface, tone, 0.13f)),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(item.icon, lerp(c.foreground, tone, 0.92f), size = 23.dp, stroke = 1.85f)
+            Icon(item.icon, lerp(c.foreground, tone, 0.92f), size = tile * 0.44f, stroke = 1.8f)
         }
-        Txt(item.label, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 2, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 2.dp))
+        Txt(item.label, P.type.caption.copy(fontSize = 13.sp, lineHeight = 16.sp), color = c.foreground.copy(alpha = 0.8f), weight = FontWeight.Medium, maxLines = 2, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 2.dp))
     }
 }
 
@@ -186,6 +208,11 @@ private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: 
  * Its height is read where it is laid out, not where it is composed: the keys and the dock moving lay the foot out again, frame
  * by frame, and draw nothing else anew.
  */
+/** What stands under the composer's box: how high the dock is there, or the system bar, above the keys. Read as things are laid out. */
+@Stable
+internal class DockFloor { var below by mutableStateOf<() -> Int>({ 0 }) }
+internal val LocalDockFloor = androidx.compose.runtime.staticCompositionLocalOf<DockFloor?> { null }
+
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 internal fun ComposerDock(
@@ -285,6 +312,16 @@ internal fun ComposerDock(
     val searchH = minOf(base - nav, (252 * density.density).toInt())
     val showing by remember { androidx.compose.runtime.derivedStateOf { hold.value > 0.5f } }
     val live = showing || searching
+    val floor = LocalDockFloor.current
+    val below = remember(searching, searchH) {
+        {
+            val imeB = ime.getBottom(density)
+            if (searching) maxOf(kotlin.math.round(hold.value).toInt() - imeB, searchH)
+            else (maxOf(hold.value, navBars.getBottom(density).toFloat(), imeB.toFloat()) - imeB).let { kotlin.math.round(it).toInt() }.coerceAtLeast(0)
+        }
+    }
+    androidx.compose.runtime.SideEffect { floor?.below = below }
+    androidx.compose.runtime.DisposableEffect(floor) { onDispose { floor?.below = { 0 } } }
 
     // Make a GIF: a video from the phone, its first six seconds, silent (Repo.sendVideo, gif). Create: a photo, made a sticker.
     val makeGif = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->

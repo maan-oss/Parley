@@ -236,6 +236,21 @@ fun ChatsScreen(nav: Navigator) {
         repeat(2) { androidx.compose.runtime.withFrameNanos { } }
         swapping = false
     }
+    // Another filter's list comes in a short way from the side of the one picked as it fades up (sliding-pill.ts swapIn).
+    val swapX = remember { Animatable(0f) }
+    val swapA = remember { Animatable(1f) }
+    val order = listOf("all") + FILTERS.map { it.first }.filter { it != "all" } + folders.map { "folder:${it.id}" } + labels.map { "label:${it.optString("id")}" }
+    var swapFrom by remember { mutableStateOf(activeFilter) }
+    val swapped = remember { Modifier.graphicsLayer { translationX = swapX.value * density; alpha = swapA.value } }
+    LaunchedEffect(activeFilter) {
+        if (swapFrom == activeFilter) return@LaunchedEffect
+        val way = if (order.indexOf(activeFilter) > order.indexOf(swapFrom)) 1 else -1
+        swapFrom = activeFilter
+        if (still) return@LaunchedEffect
+        swapX.snapTo(22f * way); swapA.snapTo(0f)
+        launch { swapA.animateTo(1f, tween(220, easing = Motion.Ease)) }
+        swapX.animateTo(0f, Motion.springOf(0.34f))
+    }
     LaunchedEffect(Unit) { delay(1600); ChatsDrop.played = true }
     // Leaving the view, the filter or a search ends select mode.
     val selectKey = "$view|$liveFilter|$searching"
@@ -437,13 +452,13 @@ fun ChatsScreen(nav: Navigator) {
             // Choosing chats, the rows above them (Archived, Requests, Communities…) close up and go, the chats rising with them on the
             // circles' own clock, and open again as it ends: none of them can be chosen.
             if (shelfHere && activeFilter == "all" && tiles.isNotEmpty()) item(key = "rows", contentType = "rows") {
-                Box(Modifier.stepsAside(aside)) {
+                Box(Modifier.then(swapped).stepsAside(aside)) {
                     ListRows(tiles)
                     if (selecting) Box(Modifier.matchParentSize().pointerInput(Unit) { detectTapGestures { } })
                 }
             }
             if (shortcutChats.isNotEmpty() && view == "chats") item(key = "people", contentType = "people") {
-                LazyRow(Modifier.stepsAside(aside), contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                LazyRow(Modifier.then(swapped).stepsAside(aside), contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     items(shortcutChats, key = { it.id }) { chat ->
                         Column(
                             Modifier.width(64.dp).semantics { contentDescription = t("chats.shortcut.open", "name" to chat.name) }
@@ -496,7 +511,7 @@ fun ChatsScreen(nav: Navigator) {
                     onHold = { choose(chat) },
                     onOpen = { if (selection != null) choose(chat) else { repo.read(chat.id); nav.push(Route.Thread(chat.id)) } },
                     labels = labelsOf(chat.id),
-                    modifier = Modifier
+                    modifier = Modifier.then(swapped)
                         .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = if (swapping || folding || pickMoves) null else Motion.springOf(0.28f))
                         .then(if (drop != null) Modifier.graphicsLayer { val k = drop.value; alpha = k; translationY = (1f - k) * -14.dp.toPx() } else Modifier),
                 )
@@ -737,74 +752,21 @@ private fun CountChip(n: Int, loud: Boolean) {
 @Composable
 private fun FilterRow(tabs: List<Triple<String, String, Int>>, picked: String, colors: Map<String, Color> = emptyMap(), onPick: (String) -> Unit, onNewFolder: () -> Unit) {
     val c = P.colors
-    val density = LocalDensity.current
-    val state = rememberLazyListState()
-    // The pill is drawn under the picked chip from the row's own layout of this frame, so it stays on the chip however fast the
-    // row is flung. Picking another chip glides it across: the gap between where it was and where the new chip is closes on the
-    // spring, while the chip's place itself is always read live.
-    val pickedAt = tabs.indexOfFirst { it.first == picked }
-    val dx = remember { Animatable(0f) }
-    val dw = remember { Animatable(0f) }
-    var was by remember { mutableStateOf(picked) }
-    LaunchedEffect(picked) {
-        if (was == picked) return@LaunchedEffect
-        val items = state.layoutInfo.visibleItemsInfo
-        val from = items.firstOrNull { it.key == was }
-        val to = items.firstOrNull { it.index == pickedAt }
-        was = picked
-        if (from == null || to == null) { dx.snapTo(0f); dw.snapTo(0f); return@LaunchedEffect }
-        dx.snapTo(from.offset.toFloat() - to.offset + dx.value)
-        dw.snapTo(from.size.toFloat() - to.size + dw.value)
-        launch { dx.animateTo(0f, Motion.springOf(0.28f)) }
-        dw.animateTo(0f, Motion.springOf(0.28f))
-    }
-    LaunchedEffect(picked) {
-        if (pickedAt >= 0 && state.layoutInfo.visibleItemsInfo.none { it.index == pickedAt && it.offset >= 0 && it.offset + it.size <= state.layoutInfo.viewportEndOffset - with(density) { 16.dp.roundToPx() } }) state.animateScrollToItem(pickedAt)
-    }
-    // pt-3 pb-7 -mb-2: room above and under the chips for their shadows, inside the row's own clip, and the list under it 8 closer.
-    Box(Modifier.fillMaxWidth().layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height - 8.dp.roundToPx()) { p.place(0, 0) } }) {
-        LazyRow(state = state, contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 12.dp, bottom = 28.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            items(tabs, key = { it.first }) { (value, label, unread) ->
-                val on = value == picked
-                Row(
-                    Modifier.height(32.dp)
-                        .then(if (on) Modifier else Modifier.glass(c, CircleShape))
-                        .clip(CircleShape)
-                        .clickable(interactionSource = null, indication = null) { onPick(value) }
-                        .padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    colors[value]?.let { dot -> Box(Modifier.padding(end = 6.dp).size(8.dp).clip(CircleShape).background(dot)) }
-                    Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = if (on) c.metalText else c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
-                    if (unread > 0) {
-                        Spacer(Modifier.width(6.dp))
-                        Box(Modifier.widthIn(min = 17.6.dp).clip(CircleShape).background(if (on) c.metalText.copy(alpha = 0.15f) else c.badge).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                            Txt(Fmt.number(unread), P.type.caption.copy(fontSize = 11.sp, lineHeight = 16.8.sp), color = if (on) c.metalText else c.badgeText, weight = FontWeight.SemiBold)
-                        }
-                    }
-                }
-            }
-            item(key = "_new") {
-                Box(
-                    Modifier.size(30.dp).glass(c, CircleShape).clickable(interactionSource = null, indication = null, onClick = onNewFolder).semantics { contentDescription = t("chats.folders.new") },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2.2f) }
-            }
-        }
-        // Measured and placed after the row (so it reads this frame's layout), drawn under it.
-        Box(
-            Modifier.zIndex(-1f).padding(top = 12.dp)
-                .layout { m, _ ->
-                    val i = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == pickedAt }
-                    val width = if (i == null) 0 else (i.size + dw.value).roundToInt().coerceAtLeast(1)
-                    val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(width.coerceAtLeast(1), 32.dp.roundToPx()))
-                    layout(p.width, p.height) {
-                        if (i != null) p.place((i.offset + dx.value + state.layoutInfo.beforeContentPadding).roundToInt(), 0)
-                    }
-                }
-                .metal(c, CircleShape),
-        )
-    }
+    // Room above and under the chips for their shadows, inside the row's own clip, and the list under it 8 closer.
+    app.parley.android.ui.components.SlidingChips(
+        tabs.map { (value, label, unread) -> app.parley.android.ui.components.ChipChoice(value, label, badge = if (unread > 0) Fmt.number(unread) else null, colour = colors[value]) },
+        picked,
+        Modifier.layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height - 8.dp.roundToPx()) { p.place(0, 0) } },
+        height = 32.dp,
+        padding = PaddingValues(start = 16.dp, end = 32.dp, top = 12.dp, bottom = 28.dp),
+        after = {
+            Box(
+                Modifier.size(32.dp).glass(c, CircleShape).clip(CircleShape).clickable(interactionSource = null, indication = null, onClick = onNewFolder).semantics { contentDescription = t("chats.folders.new") },
+                contentAlignment = Alignment.Center,
+            ) { Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2.2f) }
+        },
+        onPick = onPick,
+    )
 }
 
 private fun androidx.compose.ui.layout.LayoutCoordinates.positionInParent(): Offset = parentLayoutCoordinates?.localPositionOf(this, Offset.Zero) ?: Offset.Zero

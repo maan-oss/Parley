@@ -36,7 +36,7 @@ import javax.crypto.spec.SecretKeySpec
  */
 object Alerts {
     private const val PREFS = "parley.push"
-    private const val CHANNEL = "messages"
+    internal const val CHANNEL = "messages"
 
     /** Whether Firebase is set up in this build (it needs the app's google-services.json). */
     fun available(context: Context): Boolean = FirebaseApp.getApps(context).isNotEmpty() || runCatching { FirebaseApp.initializeApp(context) != null }.getOrDefault(false)
@@ -79,8 +79,10 @@ object Alerts {
         }
     }
 
+    fun allowed(context: Context): Boolean = Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+
     fun show(context: Context, fields: JSONObject) {
-        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
+        if (!allowed(context)) return
         channel(context)
         val tag = fields.optString("tag", "parley")
         val url = fields.optString("url", "/chats")
@@ -90,7 +92,7 @@ object Alerts {
         }
         val tap = PendingIntent.getActivity(context, tag.hashCode(), intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val n = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.mipmap.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_alert)
             .setContentTitle(fields.optString("title", "Parley"))
             .setContentText(fields.optString("body", app.parley.android.data.t("chats.alert.newMessage")))
             .setAutoCancel(true)
@@ -159,7 +161,7 @@ object Ring {
         )
         val person = androidx.core.app.Person.Builder().setName(caller).setImportant(true).build()
         val n = NotificationCompat.Builder(context, CHANNEL)
-            .setSmallIcon(R.mipmap.ic_launcher_monochrome)
+            .setSmallIcon(R.drawable.ic_alert)
             .setContentTitle(caller)
             .setContentText(fields.optString("body", app.parley.android.data.t(if (video) "calls.push.incomingVideo" else "calls.push.incomingVoice")))
             .setCategory(NotificationCompat.CATEGORY_CALL)
@@ -231,6 +233,10 @@ class ParleyMessaging : FirebaseMessagingService() {
         // With the app open, the chat itself shows the message (and rings for a call); an alert is only for when it's away.
         if (ParleyApp.instance.foreground) return
         val ring = fields.opt("ring")
-        if (ring == true || ring == "1" || ring == "true") Ring.show(this, fields) else Alerts.show(this, fields)
+        if (ring == true || ring == "1" || ring == "true") return Ring.show(this, fields)
+        // A chat's message: opened here, then shown with its words and the face of who wrote it. What can't be is as the server said it.
+        val chat = ChatAlert.chatOf(fields)
+        val shown = chat != null && Alerts.allowed(this) && runCatching { kotlinx.coroutines.runBlocking { ChatAlert.show(this@ParleyMessaging, chat) } }.onFailure { android.util.Log.w("Alerts", "not opened: $it") }.getOrDefault(false)
+        if (!shown) Alerts.show(this, fields)
     }
 }

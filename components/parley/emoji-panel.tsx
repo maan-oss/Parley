@@ -8,7 +8,7 @@ import { Clock3, Delete, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smi
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
-import { Unfold, useReduceMotion } from "./ui";
+import { Segmented, Unfold, useReduceMotion } from "./ui";
 import { useSlidingPill } from "./sliding-pill";
 import { useTuck } from "./panel-tuck";
 import type { StickerPick } from "./sticker-panel";
@@ -207,7 +207,6 @@ export function EmojiPanel({
   // The highlights under the tabs and the categories slide on the compositor (sliding-pill.ts): the category one follows the
   // grid as it scrolls, where a measured, script-run glide would stutter.
   const still = useReduceMotion();
-  const { row: tabRowRef, pill: tabPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(tab, still);
   return (
     // Plain and solid (menu-surface), so nothing behind it shows through; no blur, which is what made it slow to open.
     <div
@@ -252,23 +251,16 @@ export function EmojiPanel({
       {/* Emoji, GIFs and stickers on a glass pill floating over the foot of the panel, as Telegram has them. */}
       {tabs.length > 1 && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] flex justify-center pb-2.5">
-          <div ref={tabRowRef} role="tablist" aria-label={t("thread.composer.emoji")} className="menu-glass pointer-events-auto relative flex rounded-full p-1">
-            <span ref={tabPillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.1] opacity-0" />
-            {tabs.map((k) => (
-              <button
-                key={k}
-                type="button"
-                role="tab"
-                aria-selected={tab === k}
-                data-pill-on={tab === k ? "" : undefined}
-                onMouseDown={keep}
-                onClick={() => setTab(k)}
-                className={cn("relative h-9 rounded-full px-4 text-[14px] font-semibold transition-colors", tab === k ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
-              >
-                {k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}
-              </button>
-            ))}
-          </div>
+          {/* The app's own bar of tabs: tapped, or its lens held and slid from one to another. */}
+          <Segmented
+            id="emoji-tabs"
+            label={t("thread.composer.emoji")}
+            keepFocus
+            className="pointer-events-auto h-11 w-auto"
+            options={tabs.map((k) => ({ value: k, label: k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers") }))}
+            value={tab}
+            onChange={setTab}
+          />
         </div>
       )}
       {onDelete && <DeleteKey shown={tab === "emoji"} onDelete={onDelete} />}

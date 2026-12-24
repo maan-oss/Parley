@@ -1356,10 +1356,16 @@ export function Segmented<T extends string>({
   value,
   onChange,
   label,
+  className,
+  keepFocus = false,
 }: {
+  // Its own height or width, where the bar isn't a page's.
+  className?: string;
+  // A press leaves the typing where it is (the emoji panel under the composer).
+  keepFocus?: boolean;
   // Kept for callers; the thumb no longer needs a shared name (it used to fly in from where the last one was).
   id: string;
-  options: { value: T; label: string }[];
+  options: { value: T; label: string; lead?: ReactNode }[];
   value: T;
   onChange: (v: T) => void;
   label: string;
@@ -1381,7 +1387,7 @@ export function Segmented<T extends string>({
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex h-10 w-full touch-pan-y rounded-full p-[3px] select-none" style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} onKeyDown={onKeyDown} {...slideHandlers}>
+    <div ref={slideRef} role="tablist" aria-label={label} className={cn("glass relative isolate flex h-10 w-full touch-pan-y rounded-full p-[3px] select-none", className)} onMouseDown={keepFocus ? (e) => e.preventDefault() : undefined} style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} onKeyDown={onKeyDown} {...slideHandlers}>
       {/* One thumb that slides between the options (useThumbSlide): held, it lifts and follows the finger. */}
       <SlideThumb style={thumbStyle} held={held} />
       {options.map((o, i) => {
@@ -1405,7 +1411,7 @@ export function Segmented<T extends string>({
               active && "touch-none",
             )}
           >
-            <FitText>{o.label}</FitText>
+            {o.lead ? <span className="flex items-center justify-center gap-1.5">{o.lead}{o.label}</span> : <FitText>{o.label}</FitText>}
           </button>
         );
       })}
@@ -3603,6 +3609,8 @@ function SheetPanel({
               <span ref={pill} aria-hidden data-sheet-pill data-morph="small" onPointerDown={grab} className={cn(SHEET_TITLE_PILL, !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
                 {title}
               </span>
+              {/* A few quiet words beside the close, put here by what is in the sheet (SheetNote). */}
+              <span data-sheet-note className="absolute end-12 top-0 flex h-9 items-center text-[13.5px] font-medium text-muted-foreground tabular-nums" />
               <span data-sheet-x className="pointer-events-auto absolute end-0 top-0 size-9"><CloseX round label={t("common.close")} onClick={onClose} className="absolute end-0 top-0" /></span>
             </div>
           </div>
@@ -3656,6 +3664,15 @@ export function safeBottom(): number {
     window.addEventListener("resize", () => (safeFoot = null), { once: true });
   }
   return safeFoot;
+}
+
+// A few quiet words beside the sheet's close (how many are picked), from anywhere in the sheet; in place where there is no sheet.
+export function SheetNote({ children }: { children: ReactNode }) {
+  const [slot, setSlot] = useState<Element | null>(null);
+  const at = useCallback((el: HTMLSpanElement | null) => {
+    if (el) setSlot(el.closest("[data-sheet-panel]")?.querySelector("[data-sheet-note]") ?? null);
+  }, []);
+  return <span ref={at} hidden>{slot && createPortal(<span className="meet-fold-note">{children}</span>, slot)}</span>;
 }
 
 export function SheetActions({ children, className }: { children: ReactNode; className?: string }) {
@@ -3730,7 +3747,7 @@ function ActionMenuView({
   onClose,
   items,
   title,
-  anchor,
+  anchor: given,
   layer = "z-50",
   preview,
   onPreview,
@@ -3774,7 +3791,7 @@ function ActionMenuView({
   useLayer(open, onClose);
   // Where a menu opened with no point goes, read once as it opens (focus moves into the menu after).
   const [wasOpen, setWasOpen] = useState(open);
-  const [fallback, setFallback] = useState<{ x: number; y: number } | null>(() => (open && !anchor && typeof document !== "undefined" ? focusedPoint() : null));
+  const [fallback, setFallback] = useState<{ x: number; y: number } | null>(() => (open && !given && typeof document !== "undefined" ? focusedPoint() : null));
   // Which row that opens in place is open (one at a time); every menu opens with them shut.
   const [expanded, setExpanded] = useState<string | null>(null);
   // The press that opened it, read once as it opens.
@@ -3782,9 +3799,11 @@ function ActionMenuView({
   if (open !== wasOpen) {
     setWasOpen(open);
     setExpanded(null);
-    if (open && !anchor && typeof document !== "undefined") setFallback(focusedPoint());
+    if (open && !given && typeof document !== "undefined") setFallback(focusedPoint());
     if (open && typeof window !== "undefined") setFrom(freshOpener());
   }
+  // With no place given it comes out of the control just pressed: a menu is a card that pops up, not a drawer.
+  const anchor = given ?? (!preview && from?.rect ? { x: Math.max(from.rect.right, Math.min(from.x + 132, window.innerWidth - 8)) - 264, y: from.rect.height > 120 ? from.y + 8 : from.rect.bottom + 6 } : null);
 
   // On a computer a menu (from a right-click or the keyboard) takes focus, so the arrow keys work in it, and
   // gives it back when it closes. On a phone it's a sheet for a finger, and nothing is shown as focused.
@@ -5285,7 +5304,7 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       outer.style.isolation = "isolate";
       box.style.paddingTop = `${basePad + h}px`;
       box.style.scrollPaddingTop = `${h}px`;
-      // What scrolls up beside the small title and the buttons at the top is gone by their middle (globals.css).
+      // What scrolls goes on under the small title and the buttons, each glass of its own (globals.css).
       box.setAttribute("data-over-page", "");
       for (const k of list) {
         if (lifted.includes(k)) continue;
@@ -5295,31 +5314,13 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       }
     };
     place();
-    // Telegram's scroll edge behind the title and the search (globals.css, .edge-blur): what scrolls up under them blurs and
-    // washes into the page's colour, once the list has moved.
-    const pocket = document.createElement("div");
-    pocket.className = "edge-blur";
-    pocket.setAttribute("aria-hidden", "true");
-    pocket.dataset.tabEdge = "";
-    pocket.innerHTML = "<i></i><i></i><i></i>";
-    if (getComputedStyle(col).position === "static") col.style.position = "relative";
-    col.prepend(pocket);
-    const edge = () => {
-      pocket.style.height = `${Math.max(0, room) + 18}px`;
-      pocket.toggleAttribute("data-on", phone.matches && box.scrollTop > 4);
-    };
-    edge();
-    const ro = new ResizeObserver(() => {
-      place();
-      edge();
-    });
+    const ro = new ResizeObserver(place);
     for (const k of above()) ro.observe(k);
     // A search lifting asks for the room at once, before it reads where things are to move them (search-fold.tsx).
     col.addEventListener("parley-room", place);
     // Shown again after being hidden, the title is as it was left.
     let was = miniEl.hasAttribute("data-morph-on");
     const look = () => {
-      edge();
       const now = phone.matches && (was ? box.scrollTop > 8 : box.scrollTop > 24);
       if (now === was) return;
       was = now;
@@ -5337,7 +5338,6 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       box.removeEventListener("scroll", look);
       phone.removeEventListener("change", media);
       afterGone(el, () => {
-        pocket.remove();
         ownPad.delete(box);
         outer.style.marginTop = "";
         outer.style.isolation = "";

@@ -135,7 +135,7 @@ fun MainScreen(nav: Navigator) {
                             layout(p.width, p.height) { if (on) p.place(0, 0) }
                         },
                 ) {
-                    holder.SaveableStateProvider(t.name) {
+                    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalTabShown provides on) { holder.SaveableStateProvider(t.name) {
                         when (t) {
                             Tab.Chats -> ChatsScreen(nav)
                             Tab.Updates -> UpdatesScreen(nav)
@@ -143,7 +143,7 @@ fun MainScreen(nav: Navigator) {
                             Tab.Calls -> CallsScreen(nav)
                             Tab.Settings -> SettingsScreen(nav)
                         }
-                    }
+                    } }
                 }
             }
         }

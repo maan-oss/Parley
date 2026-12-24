@@ -59,6 +59,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -118,12 +119,15 @@ fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = f
     val rule = c.foreground.copy(alpha = 0.07f)
     val start = if (icon != null) 54.dp else 16.dp
     Row(
-        Modifier.fillMaxWidth().semantics {
+        // Only the switch itself turns it: a press on the words, or a scroll begun on them, changes nothing. (A screen reader has the
+        // row as one switch.)
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             role = Role.Switch
             stateDescription = if (on) "On" else t("settings.chatBackup.rowOff")
+            if (enabled) this.onClick { onChange(!on); true }
         }.heightIn(min = 60.dp)
             .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(start.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
-            .press(scaleTo = 0.99f, enabled = enabled) { onChange(!on) }.padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 16.dp, vertical = 12.dp)
             .graphicsLayer { alpha = if (enabled) 1f else 0.5f },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -804,8 +808,6 @@ fun ChatSettingsScreen(nav: Navigator) {
         Group { ToggleRow(t("settings.chats.keepArchived"), on = s.optBoolean("keepArchived", true), icon = Lucide.archive, last = true) { set(JSONObject().put("keepArchived", it)) } }
         Group { ToggleRow(t("settings.chats.showUpdates"), on = s.optBoolean("showUpdates", true), icon = Lucide.circleDashed, last = true) { set(JSONObject().put("showUpdates", it)) } }
         // No row for voiceTranscripts: it writes words down while recording on the website; here a voice message is written down by a tap (VoiceWords.kt).
-        // Parley AI has a page of its own (assistant-settings.tsx): the model, Wi-Fi only downloads, the chat in Chats.
-        app.parley.android.ai.AiSettingsRow(nav)
         app.parley.android.ui.components.GroupTitle(t("settings.chats.links"))
         Group {
             val strict = s.optBoolean("strictMode")
@@ -831,21 +833,24 @@ fun ChatSettingsScreen(nav: Navigator) {
 private fun QuickSwipePicker(chosen: String, onPick: (String) -> Unit) {
     val c = P.colors
     app.parley.android.ui.components.GroupTitle(t("settings.chats.quickSwipe"))
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for ((q, icon) in listOf("forward" to Lucide.forward, "react" to Lucide.heart, "star" to Lucide.star, "copy" to Lucide.copy, "off" to Lucide.circleSlash)) {
+    Group {
+        val all = listOf("forward" to Lucide.forward, "react" to Lucide.heart, "star" to Lucide.star, "copy" to Lucide.copy, "off" to Lucide.circleSlash)
+        all.forEachIndexed { i, (q, icon) ->
             val on = q == chosen
-            Column(
-                Modifier.weight(1f).semantics { role = Role.RadioButton; selected = on }.press(scaleTo = 0.95f) { onPick(q) }
-                    .then(if (on) Modifier.border(2.dp, c.foreground, RoundedCornerShape(20.dp)) else Modifier)
-                    .glass(c, RoundedCornerShape(20.dp)).padding(top = 14.dp, bottom = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Icon(icon, c.foreground, size = 21.dp, stroke = 1.8f)
-                Txt(t("settings.chats.quick.$q"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), weight = androidx.compose.ui.text.font.FontWeight.Medium, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp))
+            Column {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 54.dp).semantics { role = Role.RadioButton; selected = on }.press(scaleTo = 0.99f) { onPick(q) }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) { Icon(icon, if (on) c.foreground else c.mutedForeground, size = 21.dp, stroke = 1.8f) }
+                    Txt(t("settings.chats.quick.$q"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
+                    androidx.compose.animation.AnimatedVisibility(on, enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.5f), exit = androidx.compose.animation.fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.5f)) { Icon(Lucide.check, c.foreground, size = 19.dp, stroke = 2.4f) }
+                }
+                if (i < all.size - 1) Box(Modifier.fillMaxWidth().padding(start = 54.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
             }
         }
     }
-    Txt(t("settings.chats.quickSwipeNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 10.dp, bottom = 24.dp))
+    Txt(t("settings.chats.quickSwipeNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 0.dp, bottom = 24.dp))
 }
 
 /** settings.tsx LockedChatsSettings: open them, show or hide their row in Chats, change the PIN, or turn chat lock off. */

@@ -1129,9 +1129,9 @@ html[data-carry]::before {
   --lg-tile: rgb(255 253 248 / 0.7);
   --lg-hover: rgb(255 255 255 / 0.24);
   --lens: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.8), inset 0 5px 6px -5px rgb(255 255 255 / 0.55), inset 0 10px 12px -8px rgb(31 29 26 / 0.075), inset 7px 0 10px -7px rgb(31 29 26 / 0.065), inset -7px 0 10px -7px rgb(31 29 26 / 0.065), inset 0 0 0 0.75px rgb(255 255 255 / 0.5);
-  --hair: 0 0 0 0.5px rgb(31 29 26 / 0.045), 0.3px 0 0 0.3px rgb(31 29 26 / 0.05), -0.3px 0 0 0.3px rgb(31 29 26 / 0.05);
+  --hair: 0 0 0 0.5px rgb(31 29 26 / 0.04);
   /* What is chosen in a bar of glass, a control's empty track, and the ground a lens shows. */
-  --glass-pill: rgb(31 29 26 / 0.085);
+  --glass-pill: rgb(31 29 26 / 0.135);
   --glass-track: rgb(31 29 26 / 0.13);
   --cast: 0 1px 3px rgb(0 0 0 / 0.05), 0 6px 18px rgb(0 0 0 / 0.08);
   --cast-card: 0 1px 2px rgb(31 29 26 / 0.035), 0 4px 14px rgb(31 29 26 / 0.05);
@@ -1147,10 +1147,10 @@ html[data-carry]::before {
   --lg-face: rgb(72 71 68 / 0.5);
   --lg-tile: rgb(255 255 255 / 0.105);
   --lg-hover: rgb(255 255 255 / 0.07);
-  --lens: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.32), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.26), inset 0 5px 6px -5px rgb(255 255 255 / 0.13), inset 0 -5px 6px -5px rgb(255 255 255 / 0.08);
-  --glass-pill: rgb(0 0 0 / 0.34);
+  --lens: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.18), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.1), inset 0 5px 6px -5px rgb(255 255 255 / 0.13), inset 0 -5px 6px -5px rgb(255 255 255 / 0.08);
+  --glass-pill: rgb(255 255 255 / 0.17);
   --glass-track: rgb(255 255 255 / 0.17);
-  --hair: 0 0 0 0.5px rgb(0 0 0 / 0.28), 0.4px 0 0 0.35px rgb(0 0 0 / 0.3), -0.4px 0 0 0.35px rgb(0 0 0 / 0.3);
+  --hair: 0 0 0 0.5px rgb(0 0 0 / 0.16);
   --cast: 0 1px 3px rgb(0 0 0 / 0.2), 0 6px 18px rgb(0 0 0 / 0.3);
   --cast-card: 0 1px 3px rgb(0 0 0 / 0.16), 0 4px 14px rgb(0 0 0 / 0.2);
   --cast-float: 0 8px 48px rgb(0 0 0 / 0.4);
@@ -1191,14 +1191,14 @@ html[data-contrast="high"] {
 .lens-rim {
   mask-image: radial-gradient(closest-side, transparent 62%, #000 94%);
 }
-/* Glass on a plan (plan-view.tsx), over its picture: clear enough to see it, dark enough for white words, the light catching its
-   top left and, less, its bottom right. The Android app's Modifier.tile. */
+/* Glass on a plan (plan-view.tsx), over its picture: clear enough to see it, dark enough for white words, the light only just
+   catching its top, never a line drawn round it. The Android app's Modifier.tile. */
 @utility plan-glass {
   background-color: rgb(16 16 20 / 0.3);
   background-image: linear-gradient(180deg, rgb(255 255 255 / 0.09), transparent 50%);
   -webkit-backdrop-filter: blur(10px) saturate(1.9) brightness(0.96) var(--lg-lens,);
   backdrop-filter: blur(10px) saturate(1.9) brightness(0.96) var(--lg-lens,);
-  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.42), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.3), inset 0 5px 6px -5px rgb(255 255 255 / 0.13), 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.2);
+  box-shadow: inset 0 1px 1px -0.5px rgb(255 255 255 / 0.2), 0 6px 18px rgb(0 0 0 / 0.16);
 }
 @utility glass-tile {
   /* On a card, a page or a sheet: the colour glass has over a flat ground. It never blurs: there is nothing under it to see. */
@@ -2590,11 +2590,13 @@ body {
     animation-timeline: scroll(self block);
     animation-range: 0 28px;
   }
-  /* A tab's list running up under its header (ui.tsx, PageTitle): once scrolled, what passes up beside the small title and
-     the buttons at the top is gone by their middle, and comes in over the rest of that row's height. */
+  /* A tab's list running up under its header (ui.tsx, PageTitle): it goes on under the small title and the buttons, each glass
+     of its own, and under the tab bar at the foot. No band of the page's colour at either end; only a phone's own status bar
+     keeps a little of it, so the clock is still read. */
   :is(.edge-top, .scroll-edge)[data-over-page]:not(:has(.sticky, .sheet-foot, [data-sheet-pinned])) {
-    -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + var(--scroll-edge)), #000 calc(env(safe-area-inset-top) + var(--scroll-edge) * 2.1), #000 calc(100% - var(--scroll-more)), transparent);
-    mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + var(--scroll-edge)), #000 calc(env(safe-area-inset-top) + var(--scroll-edge) * 2.1), #000 calc(100% - var(--scroll-more)), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top), 14px));
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top), 14px));
+    animation: none;
   }
   /* A sheet whose title and close float over its content: what scrolls up beside the title's pill is gone by the pill's
      middle, not still half there next to it, and comes in over the next few rows (iOS's scroll edge under floating
@@ -2653,24 +2655,13 @@ body {
   [data-float] > .sub-header > * {
     pointer-events: auto;
   }
-  /* What passes up beside the floating title and the back arrow is gone by their middle, not still half there beside them,
-     and comes in over the last of the header's height. */
   [data-float] > [data-scroll-page] {
     padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
     scroll-padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
-    /* Only the very top fades away: under the keys the page is blurred and tinted by the header's edge (.edge-blur), as
-       Telegram's bars are, rather than simply gone. */
-    -webkit-mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px));
-    mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px));
-  }
-  @supports (animation-timeline: scroll()) {
-    [data-float] > [data-scroll-page].edge-top {
-      -webkit-mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px), #000 calc(100% - var(--scroll-more)), transparent);
-      mask-image: linear-gradient(to bottom, transparent env(safe-area-inset-top), #000 calc(env(safe-area-inset-top) + 22px), #000 calc(100% - var(--scroll-more)), transparent);
-      animation: scroll-more-out linear both;
-      animation-timeline: scroll(self block);
-      animation-range: calc(100% - 28px) 100%;
-    }
+    /* No band behind the keys, nor at the foot: only a phone's own status bar keeps a little of the page's colour. */
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top), 14px)) !important;
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top), 14px)) !important;
+    animation: none !important;
   }
   /* Once the page has scrolled, the back arrow and the title take a solid face (as every button has), easing in. */
   [data-float] > .sub-header > button,
@@ -5840,64 +5831,6 @@ html[data-settings-search] [data-tab-bar] > div {
   }
 }
 
-/* Telegram's scroll edge: what passes up under a floating header is blurred more the higher it goes and washed toward the page's
-   colour, in three layers of blur, each masked to fade out lower down. Behind the header's keys (a child at z -1 of the header). */
-.edge-blur {
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: calc(100% + 26px);
-  z-index: -1;
-  pointer-events: none;
-  /* Only once the page has scrolled: at the top nothing is under the keys, and the first row isn't touched. */
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.25s ease-out, visibility 0s 0.25s;
-}
-/* A tab's own (ui.tsx, PageTitle): over the list, under its title and search. */
-.edge-blur[data-tab-edge] {
-  z-index: 1;
-  height: 0;
-}
-.edge-blur[data-tab-edge][data-on],
-[data-float][data-scrolled] .edge-blur {
-  visibility: visible;
-  opacity: 1;
-  transition: opacity 0.25s ease-out, visibility 0s;
-}
-.edge-blur > i {
-  position: absolute;
-  inset: 0;
-}
-.edge-blur > i:nth-child(1) {
-  -webkit-backdrop-filter: blur(1.5px);
-  backdrop-filter: blur(1.5px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
-.edge-blur > i:nth-child(2) {
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
-  mask-image: linear-gradient(to bottom, #000 40%, transparent 80%);
-}
-.edge-blur > i:nth-child(3) {
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 60%);
-  mask-image: linear-gradient(to bottom, #000 20%, transparent 60%);
-}
-.edge-blur::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, color-mix(in oklab, var(--background) 78%, transparent), color-mix(in oklab, var(--background) 40%, transparent) 60%, transparent);
-}
-[data-power-save="true"] .edge-blur > i {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
 /* The chat list's search on another tab than Chats (chat-list.tsx): only the tabs and that tab's pane show. */
 [data-search-tab]:not([data-search-tab="chats"]) > :not([data-search-keep]) {
   display: none !important;
@@ -6194,3 +6127,10 @@ html[data-keyboard] .story-typed { translate: 0 min(0px, calc((52px - var(--st) 
 /* The app's frame and the story keep the whole screen: the keys slide over them. */
 html[data-keyboard][data-story-open] [data-shell-ready] { height: 100dvh !important; transform: none !important; }
 html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-launch], [data-editor-typing], [data-sheet-layer]) { bottom: 0; }
+/* A voice being recorded takes the words' place in the composer's pill: in from the microphone's side as it fades up, the pill
+   and its keys staying where they are (the app's VoiceStrip). */
+@keyframes voice-in { from { opacity: 0; transform: translateX(18px); } }
+[dir="rtl"] .voice-in { animation-name: voice-in-rtl; }
+@keyframes voice-in-rtl { from { opacity: 0; transform: translateX(-18px); } }
+.voice-in { animation: voice-in 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+@media (prefers-reduced-motion: reduce) { .voice-in { animation: none; } }

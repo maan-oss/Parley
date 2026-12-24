@@ -1637,16 +1637,6 @@ export function ScrollPage({ children, className, edge = true, drop }: { childre
     size();
     const ro = new ResizeObserver(size);
     ro.observe(head);
-    // The scroll edge under the floating keys (globals.css, .edge-blur), where the page hasn't drawn its own: the rows blur and
-    // wash away as they go up behind the name and the keys, rather than being read through between them.
-    if (!head.querySelector(":scope > .edge-blur")) {
-      const blur = document.createElement("div");
-      blur.className = "edge-blur";
-      blur.setAttribute("aria-hidden", "true");
-      blur.innerHTML = "<i></i><i></i><i></i>";
-      head.style.isolation = "isolate";
-      head.prepend(blur);
-    }
     // The page's name big beside the back arrow at the top, morphing to the small one in the middle once scrolled
     // (useTitleMorph); the back arrow and the small name each take their glass at the same moment.
     const stop = titleMorph(head, el, (on) => box.toggleAttribute("data-scrolled", on));

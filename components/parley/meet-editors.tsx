@@ -23,7 +23,7 @@ import {
 } from "@/lib/meet";
 import type { Visibility } from "@/lib/types";
 import { findPlace, placeAtSpot } from "@/app/actions";
-import { AutoHeight, Button, Folding, Group, Row, Sheet, Spinner, Unfold, fadeFast, popSpring, spring, stagger, useDragScroll, useReduceMotion } from "./ui";
+import { SheetNote, AutoHeight, Button, Folding, Group, Row, Sheet, Spinner, Unfold, fadeFast, popSpring, spring, stagger, useDragScroll, useReduceMotion } from "./ui";
 import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
 import { useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
@@ -514,8 +514,9 @@ export function InterestsEditor({ value, onChange, lifted = false, onLift }: { v
     <div>
       <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={onLift ? undefined : t("meet.speak.clear")} lifted={lifted} onLift={onLift} />
       <Folding show={!searching} id="interest-themes">
-        <div className="-mx-1 flex items-center gap-2 pt-3">
-          <ChipRow chosen={String(theme)} label={t("meet.section.interests")} pill="glass" className="min-w-0 flex-1 gap-0.5 px-1">
+        {value.length > 0 && <SheetNote>{t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS })}</SheetNote>}
+        <div className="-mx-5 flex items-center gap-2 pt-3 md:-mx-6">
+          <ChipRow chosen={String(theme)} label={t("meet.section.interests")} pill="glass" className="min-w-0 flex-1 gap-0.5 px-5 md:px-6">
             {THEMES.map((x, i) => {
               const on = i === theme;
               const picked = x.items.filter((k) => value.includes(k)).length;

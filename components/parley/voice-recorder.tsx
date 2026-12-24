@@ -358,7 +358,7 @@ export function HoldBar({ elapsed, dragX, starting }: { elapsed: number; dragX: 
   const fade = useTransform(dragX, [-120, -20, 0], [0, 0.9, 1]);
   const shift = useTransform(dragX, (v) => v * 0.6 * sign);
   return (
-    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-3 ps-3 pe-1" role="status" aria-live="polite">
+    <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-3 ps-3 pe-1" role="status" aria-live="polite">
       <RedDot />
       <span className="w-11 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr">{starting ? clockOf(0, format.number) : clockOf(elapsed, format.number)}</span>
       <motion.span style={{ opacity: fade, x: shift }} className="flex min-w-0 flex-1 items-center justify-center gap-1 text-[14px] text-muted-foreground">
@@ -400,11 +400,11 @@ export function LockedBar({ elapsed, levels, onDelete, onStop }: { elapsed: numb
   return (
     // Delete close beside the recording, and the recording itself one long track (the time, then its sound filling the rest),
     // so the room goes to what is being recorded rather than to space between the buttons.
-    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1">
+    <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1">
       <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full glass-tile ps-3 pe-1">
+      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 ps-2 pe-1">
         <RedDot />
         <span className="w-10 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
         <LiveWave levels={levels} className="h-8 text-foreground/70" />
@@ -466,7 +466,7 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
   const shown = playing || progress > 0 ? Math.round(progress * duration) : duration;
   return (
     // As while recording: Delete close beside it, and the recording one long track to play it back from, its sound filling it.
-    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1" data-voice-review>
+    <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1" data-voice-review>
       <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>

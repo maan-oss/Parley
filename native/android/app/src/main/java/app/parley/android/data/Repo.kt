@@ -181,6 +181,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     suspend fun signOut() {
+        app.parley.android.push.ChatAlert.forget(app.parley.android.ParleyApp.instance)
         engine.signOut()
         _signedIn.value = false
         forgetLooks()
@@ -658,7 +659,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     fun react(messageId: String, emoji: String) = engine.react(messageId, emoji)
-    fun read(chatId: String) = engine.markRead(chatId)
+    fun read(chatId: String) {
+        engine.markRead(chatId)
+        app.parley.android.push.ChatAlert.clear(app.parley.android.ParleyApp.instance, chatId)
+    }
     fun typing(chatId: String, on: Boolean) = engine.typing(chatId, if (on) "typing" else null)
     fun delete(messageId: String, everyone: Boolean) = engine.deleteMessage(messageId, everyone)
     fun star(messageId: String, value: Boolean) = engine.star(messageId, value)

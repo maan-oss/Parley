@@ -89,6 +89,7 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.nav.Route
 import app.parley.android.ui.theme.P
+import app.parley.android.ui.thread.viewerSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -323,6 +324,11 @@ fun ProfileCard() {
         took.value = uri
         try { camera.launch(uri) } catch (e: Exception) { Toasts.show(t("errors.network")) }
     }
+    // The picture opened whole: from its own Preview, or a tap on it anywhere but the camera. With none there is only the menu.
+    val look = { field: String ->
+        val src = (if (field == "banner") me?.banner else me?.photo).orEmpty()
+        app.parley.android.ui.components.Overlays.show { app.parley.android.ui.thread.PhotoViewer(src) { app.parley.android.ui.components.Overlays.close() } }
+    }
     val menu = { field: String ->
         target = field
         val has = if (field == "banner") !me?.banner.isNullOrEmpty() else !me?.photo.isNullOrEmpty()
@@ -331,6 +337,7 @@ fun ProfileCard() {
                 listOfNotNull(
                     app.parley.android.ui.components.MenuItem("camera", t("media.photo.take"), Lucide.camera) { shoot() },
                     app.parley.android.ui.components.MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                    if (has) app.parley.android.ui.components.MenuItem("view", t("chats.plan.preview"), Lucide.eye) { look(field) } else null,
                     if (has) app.parley.android.ui.components.MenuItem("remove", t(if (field == "banner") "media.banner.remove" else "media.photo.remove"), Lucide.trash, danger = true) {
                         if (field == "banner") Confirm.show(t("media.banner.remove"), t("media.banner.removeBody"), t("media.banner.removeAction"), danger = true) { save("banner", ByteArray(0)) }
                         else Confirm.show(t("media.photo.removeProfile"), t("media.photo.removeBodyProfile"), t("media.photo.removeAction"), danger = true) { save("photo", ByteArray(0)) }
@@ -342,7 +349,7 @@ fun ProfileCard() {
     }
     Column(Modifier.fillMaxWidth()) {
         // The banner: three to one, rounded 22, its own picture or the person's colours; its camera key at the end corner.
-        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).press(scaleTo = 0.99f) { menu("banner") }) {
+        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(me?.banner.orEmpty(), 22.dp).press(scaleTo = 0.99f) { if (me?.banner.isNullOrEmpty()) menu("banner") else look("banner") }) {
             val banner = me?.banner ?: ""
             var bmp by remember(banner) { mutableStateOf<Bitmap?>(if (banner.isNotEmpty()) repo.cachedPicture(banner) else null) }
             LaunchedEffect(banner) { if (banner.isNotEmpty() && bmp == null) bmp = repo.picture(banner, maxSide = 1500) }
@@ -359,7 +366,7 @@ fun ProfileCard() {
         ) {
             // ring-[5px] ring-background: drawn outside the photo, taking no room.
             Box(Modifier.size(100.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
-                Box(Modifier.size(100.dp).press(scaleTo = 0.96f) { menu("photo") }) {
+                Box(Modifier.size(100.dp).viewerSource(me?.photo.orEmpty(), 50.dp).press(scaleTo = 0.96f) { if (me?.photo.isNullOrEmpty()) menu("photo") else look("photo") }) {
                     app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
                 }
                 Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) {

@@ -586,7 +586,7 @@ internal fun LensBar(
                 } else drawContent()
                 if (lift < 0.998f) {
                     val b = box(density, size.width, size.height)
-                    drawRoundRect(if (c.dark) Color.Black.copy(alpha = 0.34f) else c.foreground.copy(alpha = 0.085f), b.topLeft, b.size, CornerRadius(b.height / 2f), alpha = 1f - lift)
+                    drawRoundRect(if (c.dark) Color.White.copy(alpha = 0.17f) else c.foreground.copy(alpha = 0.135f), b.topLeft, b.size, CornerRadius(b.height / 2f), alpha = 1f - lift)
                 }
             }.then(face),
         )

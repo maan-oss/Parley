@@ -22,7 +22,7 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Button, FitText, SectionLabel, Spinner, Sheet, useIsDesktop, useMounted, usePrefersReducedMotion } from "./ui";
+import { Segmented, Button, FitText, SectionLabel, Spinner, Sheet, useIsDesktop, useMounted, usePrefersReducedMotion } from "./ui";
 import { useRouter } from "next/navigation";
 import { spring } from "./motion";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
@@ -531,21 +531,19 @@ function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.plus.row.stickers")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-stickers-sheet>
-        <div role="tablist" aria-label={t("settings.plus.row.stickers")} className="glass grid grid-cols-3 gap-1 rounded-full p-1">
-          {PLUS_SETS.map((s) => {
-            const on = s.id === at;
-            return (
-              <button key={s.id} type="button" role="tab" aria-selected={on} onClick={() => setAt(s.id)} data-plus-set={s.id} className="relative flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium">
-                {/* The chip under the names, the names always over it: gliding from one name to the next it passed over the
-                    one between, which vanished under it for a moment. */}
-                {on && <motion.span layoutId="plus-set" transition={reduce ? { duration: 0 } : spring} aria-hidden className="absolute inset-0 z-0 rounded-full bg-(--surface) shadow-[0_2px_8px_-3px_rgb(0_0_0/0.3)]" />}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={stickerSrc(s.icon, true)} alt="" draggable={false} className="relative z-[1] size-6" />
-                <span className={cn("relative z-[1] transition-colors duration-200", !on && "text-muted-foreground")}>{s.title}</span>
-              </button>
-            );
-          })}
-        </div>
+        <Segmented
+          id="plus-set"
+          label={t("settings.plus.row.stickers")}
+          className="h-12"
+          options={PLUS_SETS.map((s) => ({
+            value: s.id,
+            label: s.title,
+            // eslint-disable-next-line @next/next/no-img-element
+            lead: <img src={stickerSrc(s.icon, true)} alt="" draggable={false} className="size-6" />,
+          }))}
+          value={at}
+          onChange={setAt}
+        />
         {/* All three sets are drawn from the first open, one over the other, and a tap on a name only shows its own: switching
             never waits for a set's pictures (they flashed empty, then popped in), and the one going and the one coming cross
             over on the compositor. All three keep their frames; the sets out of sight are only held still (globals.css,

@@ -26,18 +26,24 @@ import app.parley.android.ui.theme.P
  * the bar. Taken, the pill lifts into a lens and is slid to another; a tap on another carries it there.
  */
 @Composable
-fun Segmented(options: List<Pair<String, String>>, chosen: String, modifier: Modifier = Modifier, onChoose: (String) -> Unit) {
+fun Segmented(options: List<Pair<String, String>>, chosen: String, modifier: Modifier = Modifier, tall: androidx.compose.ui.unit.Dp = 40.dp, lead: (@Composable (String) -> Unit)? = null, onChoose: (String) -> Unit) {
     val c = P.colors
     val at = options.indexOfFirst { it.first == chosen }.coerceAtLeast(0)
-    LensBar(options.size, at, true, modifier.fillMaxWidth().height(40.dp), 3.dp, Modifier.liquidGlass(c, CircleShape), { options.getOrNull(it)?.let { o -> onChoose(o.first) } }) { on ->
+    LensBar(options.size, at, true, modifier.fillMaxWidth().height(tall), 3.dp, Modifier.liquidGlass(c, CircleShape), { options.getOrNull(it)?.let { o -> onChoose(o.first) } }) { on ->
         Row(Modifier.fillMaxSize().padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically) {
             options.forEach { (value, label) ->
                 Box(
                     Modifier.weight(1f).fillMaxHeight().padding(horizontal = 6.dp)
                         .then(if (on) Modifier.clearAndSetSemantics { } else Modifier.semantics(mergeDescendants = true) { role = Role.Tab; selected = value == chosen; onClick { onChoose(value); true } }),
                     contentAlignment = Alignment.Center,
-                ) { Txt(label, P.type.subhead, color = if (on) c.foreground else c.foreground.copy(alpha = 0.62f), weight = FontWeight.SemiBold, maxLines = 1) }
+                ) {
+                    if (lead == null) Words(label, on)
+                    else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) { lead(value); Words(label, on) }
+                }
             }
         }
     }
 }
+
+@Composable
+private fun Words(label: String, on: Boolean) { val c = P.colors; Txt(label, P.type.subhead, color = if (on) c.foreground else c.foreground.copy(alpha = 0.62f), weight = FontWeight.SemiBold, maxLines = 1) }

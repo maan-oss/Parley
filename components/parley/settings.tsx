@@ -68,7 +68,7 @@ import { StatusPrivacy, statusAudienceLabel } from "./status-privacy";
 import { ChatBackupPage, ChatBackupRow } from "./chat-backup";
 import { deviceName } from "./device-name";
 import { useI18n, useT } from "./i18n";
-import { AssistantRow, AssistantSettings } from "./assistant-settings";
+import { AssistantSettings } from "./assistant-settings";
 import type { MeetProfile } from "@/lib/meet";
 import { goBack } from "./app-nav";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
@@ -253,7 +253,7 @@ function SettingsHome({ selected }: { selected?: string }) {
     <>
       {/* You at the top, large and centred, under a bar with your QR code and Edit (settings-hero.tsx): scrolled, your photo is
           drawn up and away and your name docks in the bar as its title. Your other accounts on this device come next. */}
-      <ScrollPage className="relative" edge={false}>
+      <ScrollPage className="relative pb-[92px] md:pb-12" edge={false}>
         {/* The page's name, for a screen reader and the tab: on screen your own name heads the page, as Telegram's does. */}
         <h1 className="sr-only">{t("settings.title")}</h1>
         <SettingsHero onQr={() => setQr(true)} qrRef={qrButton} onSearch={openSearch} onSignOut={askSignOut} />
@@ -451,12 +451,6 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   const parentTitle = parent && Object.hasOwn(SECTION_TITLES, parent) ? t(SECTION_TITLES[parent]) : undefined;
   return (
     <header className={cn(SUB_HEADER, "isolate")}>
-      {/* The scroll edge under the floating keys (globals.css). */}
-      <div aria-hidden className="edge-blur">
-        <i />
-        <i />
-        <i />
-      </div>
       <IconButton label={backLabel ?? t("settings.back")} icon={BackChevron} mirror tone="ghost" className={back && !parentTitle ? undefined : "split:hidden"} onClick={onBack ?? (() => goBack(router, back ?? "/settings"))} />
       {parent && parentTitle && <Crumb href={`/settings/${parent}`} label={parentTitle} />}
       <h1 className={cn(SUB_TITLE, "max-md:overflow-visible md:text-[26px] md:leading-none md:tracking-[-0.02em]")}>
@@ -1637,20 +1631,22 @@ function ChatsSection() {
         <Segmented id="lists-default" label={t("settings.chats.listOpensOn")} options={filters} value={s.listFilter} onChange={(v) => set({ listFilter: v })} />
       </Group>
       {/* Pulling a message towards its reply side answers it; the other way does this. */}
-      <Group title={t("settings.chats.quickSwipe")} plain>
-        <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={t("settings.chats.quickSwipe")} data-quick-swipe>
+      <Group title={t("settings.chats.quickSwipe")} note={t("settings.chats.quickSwipeNote")}>
+        <div role="radiogroup" aria-label={t("settings.chats.quickSwipe")} data-quick-swipe>
           {QUICK_SWIPES.map((q) => {
             const on = (s.quickSwipe ?? "forward") === q;
             const Icon = QUICK_ICON[q];
             return (
-              <button key={q} type="button" role="radio" aria-checked={on} onClick={() => set({ quickSwipe: q })} className={cn("glass flex min-w-0 flex-col items-center gap-2 rounded-[20px] pt-3.5 pb-3 text-[13px] font-medium transition-transform active:scale-95", on && "ring-2 ring-foreground")}>
-                <Icon size={21} strokeWidth={1.8} aria-hidden />
-                <span className="max-w-full truncate px-1.5">{t(`settings.chats.quick.${q}`)}</span>
+              <button key={q} type="button" role="radio" aria-checked={on} onClick={() => set({ quickSwipe: q })} className="group/quick flex min-h-[54px] w-full items-center gap-3.5 ps-4 text-start">
+                <Icon size={21} strokeWidth={1.8} aria-hidden className={cn("w-6 shrink-0 transition-colors", !on && "text-muted-foreground")} />
+                <span className="flex min-h-[54px] min-w-0 flex-1 items-center gap-3 border-b border-foreground/[0.07] pe-4 text-[15.5px] font-medium group-last/quick:border-b-0">
+                  <span className="min-w-0 flex-1">{t(`settings.chats.quick.${q}`)}</span>
+                  <Check size={19} strokeWidth={2.4} aria-hidden className={cn("shrink-0 transition-[opacity,scale] duration-200", on ? "scale-100 opacity-100" : "scale-50 opacity-0")} />
+                </span>
               </button>
             );
           })}
         </div>
-        <p className="px-4 pt-2.5 text-[13px] leading-snug text-muted-foreground">{t("settings.chats.quickSwipeNote")}</p>
       </Group>
       {/* Chat backup has a page of its own (components/parley/chat-backup.tsx), near the top, where it is found. A group of
           one row whose title says it all has no label over it: the label would only say the row's title again. */}
@@ -1702,7 +1698,7 @@ function ChatsSection() {
       <Group note={speechNote}>
         <Row icon={Mic} title={t("settings.chats.voiceTranscripts")} chevron={false} trailing={<Switch checked={s.voiceTranscripts} onChange={(v) => set({ voiceTranscripts: v })} label={t("settings.chats.voiceTranscripts")} />} />
       </Group>
-      <AssistantRow />
+
       <Group title={t("settings.chats.links")}>
         <Row icon={Link2} title={t("settings.chats.linkPreviews")} subtitle={s.strictMode ? t("settings.strict.heldShort") : undefined} chevron={false} trailing={<Switch checked={s.linkPreviews} disabled={s.strictMode === true} onChange={(v) => set({ linkPreviews: v })} label={t("settings.chats.linkPreviews")} />} />
       </Group>

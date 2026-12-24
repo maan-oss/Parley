@@ -219,40 +219,16 @@ fun EmojiPanel(
             }
         }
         if (tabs.size > 1) app.parley.android.ui.components.GlassOver(source) {
-            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp).height(44.dp).liquidGlass(c, CircleShape).padding(4.dp)) {
-                // Each as wide as its words; the light behind the one showing slides and stretches from one to the next.
-                val at = remember { androidx.compose.runtime.mutableStateMapOf<Int, androidx.compose.ui.geometry.Rect>() }
-                Box(Modifier.matchParentSize().drawBehind {
-                    val i = slide.value.coerceIn(0f, (tabs.size - 1).toFloat())
-                    val from = at[i.toInt()] ?: return@drawBehind
-                    val to = at[(i.toInt() + 1).coerceAtMost(tabs.size - 1)] ?: from
-                    val f = i - i.toInt()
-                    val l = from.left + (to.left - from.left) * f; val w = from.width + (to.width - from.width) * f
-                    drawRoundRect(c.foreground.copy(alpha = 0.1f), androidx.compose.ui.geometry.Offset(l, 0f), androidx.compose.ui.geometry.Size(w, size.height), androidx.compose.ui.geometry.CornerRadius(size.height / 2))
-                })
-                Row {
-                    for ((i, k) in tabs.withIndex()) {
-                        val on = k == tab
-                        Box(
-                            Modifier.height(36.dp).onPlaced { p -> at[i] = androidx.compose.ui.geometry.Rect(p.positionInParent(), androidx.compose.ui.geometry.Size(p.size.width.toFloat(), p.size.height.toFloat())) }.clip(CircleShape)
-                                .semantics { role = androidx.compose.ui.semantics.Role.Tab; selected = on }
-                                .press(scaleTo = 0.97f) {
-                                    if (k != tab) {
-                                        leaving = tab
-                                        tab = k
-                                        EmojiSet.tab = k
-                                        opened = opened + k
-                                    }
-                                }.padding(horizontal = 16.dp),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            val ink by androidx.compose.animation.animateColorAsState(if (on) c.foreground else c.mutedForeground, androidx.compose.animation.core.tween(180), label = "tabInk")
-                            Txt(
-                                when (k) { "emoji" -> t("thread.emoji.tab"); "gif" -> t("thread.emoji.gifs"); else -> t("thread.emoji.stickers") },
-                                P.type.subhead.copy(fontSize = 14.sp, lineHeight = 18.sp), color = ink, weight = FontWeight.SemiBold,
-                            )
-                        }
-                    }
+            // The app's own bar of tabs: tapped, or its lens held and slid from one to another.
+            app.parley.android.ui.components.Segmented(
+                tabs.map { k -> k to when (k) { "emoji" -> t("thread.emoji.tab"); "gif" -> t("thread.emoji.gifs"); else -> t("thread.emoji.stickers") } },
+                tab, Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp).width((92 * tabs.size).dp), tall = 44.dp,
+            ) { k ->
+                if (k != tab) {
+                    leaving = tab
+                    tab = k
+                    EmojiSet.tab = k
+                    opened = opened + k
                 }
             }
         }

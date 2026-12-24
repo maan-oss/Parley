@@ -46,10 +46,10 @@ import kotlinx.coroutines.launch
 /**
  * A search that was a key in a bar (search-morph.tsx): the field stretches out of the ⋯ key across the bar, its glass one piece,
  * while the ⋯ blurs into a cross; closed, the field draws back into the key. `onStep` follows it, 0 to 1, for what steps aside;
- * `onClose` comes once it is back.
+ * `onLeave` comes as it starts back (what it found goes with it), `onClose` once it is there.
  */
 @Composable
-fun MorphSearch(value: String, onChange: (String) -> Unit, placeholder: String, closeLabel: String, modifier: Modifier = Modifier, onStep: (Float) -> Unit = {}, onClose: () -> Unit, extra: @Composable RowScope.() -> Unit = {}) {
+fun MorphSearch(value: String, onChange: (String) -> Unit, placeholder: String, closeLabel: String, modifier: Modifier = Modifier, onStep: (Float) -> Unit = {}, onLeave: () -> Unit = {}, onClose: () -> Unit, extra: @Composable RowScope.() -> Unit = {}) {
     val c = P.colors
     val still = LocalReduceMotion.current
     val p = remember { Animatable(0f) }
@@ -64,6 +64,7 @@ fun MorphSearch(value: String, onChange: (String) -> Unit, placeholder: String, 
     }
     val leave = {
         keys?.hide()
+        onLeave()
         scope.launch { if (still) p.animateTo(0f, tween(120)) else p.animateTo(0f, Motion.springOf(0.3f, 0f)); onStep(0f); onClose() }
         Unit
     }

@@ -102,10 +102,11 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
           >
             <div data-meet-page>
               <div className="meet-fold">
-                {/* The step's own name is the sheet's, at the top start, with where you are in the four beside it. */}
-                <div className="flex items-start gap-3 pt-4 pb-4 pe-12">
-                  <h3 className="min-w-0 flex-1 text-[26px] leading-[1.15] font-bold tracking-[-0.02em]">{steps[step].title}</h3>
-                  <StepDots count={steps.length} at={step} label={t("setup.progress", { step: step + 1, total: steps.length })} name={t("meet.people.setupButton")} className="mt-[13px] shrink-0" />
+                {/* Where you are in the four at the top start, level with the close (and how many are picked, beside it), and the
+                    step's own name under them. */}
+                <div className="flex flex-col items-start gap-4 pt-[26px] pb-4">
+                  <h3 className="order-2 text-[26px] leading-[1.15] font-bold tracking-[-0.02em]">{steps[step].title}</h3>
+                  <StepDots count={steps.length} at={step} label={t("setup.progress", { step: step + 1, total: steps.length })} name={t("meet.people.setupButton")} className="shrink-0" />
                 </div>
               </div>
               {steps[step].body}

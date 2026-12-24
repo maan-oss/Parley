@@ -358,7 +358,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                 posts.isEmpty() -> ChannelNote(ch!!, following, Modifier.align(Alignment.Center))
                 else -> Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - asList }) {
                     androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.thread.LocalFind provides (find?.trim().orEmpty())) {
-                        LazyColumn(Modifier.fillMaxSize().edgeTop(top).fadesAtFoot { foot.toFloat() }, state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 66.dp, bottom = with(density) { foot.toDp() } + 6.dp)) {
+                        LazyColumn(Modifier.fillMaxSize().edgeTop(top), state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 66.dp, bottom = with(density) { foot.toDp() } + 6.dp)) {
                             itemsIndexed(newest, key = { _, it -> it.optString("id") }) { i, p ->
                                 val before = newest.getOrNull(i + 1)
                                 val day = app.parley.android.data.Fmt.dayLabel(p.optLong("at"))
@@ -438,13 +438,6 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             onClose = { infoOpen = false }, onGone = { infoUp = false },
         )
     }
-}
-
-/** The feed is gone by the middle of the bar at its foot, so nothing shows between its keys. */
-private fun Modifier.fadesAtFoot(foot: () -> Float): Modifier = graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent {
-    drawContent()
-    val f = foot()
-    if (f > 0f) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to androidx.compose.ui.graphics.Color.Black, 1f to androidx.compose.ui.graphics.Color.Transparent, startY = size.height - f, endY = size.height - f * 0.45f), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
 }
 
 /** A channel with nothing to read here yet: what it is about, and why there is nothing. */

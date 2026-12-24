@@ -45,7 +45,7 @@ fun AppRoot() {
     // A menu's glass looks through to the whole app; kept only while one is up, so nothing is drawn twice otherwise.
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
     val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up || app.parley.android.ui.components.Dialogs.open || app.parley.android.ui.components.Toasts.list.isNotEmpty()
-    Box(Modifier.fillMaxSize().background(P.colors.background).then(app.parley.android.ui.components.Popovers.guard)) {
+    Box(Modifier.fillMaxSize().background(P.colors.background).then(app.parley.android.ui.components.Popovers.guard).then(app.parley.android.ui.components.Menus.touches)) {
         // While a call is folded into its bar, the app moves down under it to make room (call-mini.tsx).
         val barShown = signedIn && app.parley.android.calls.callBarShown()
         val barRoom by androidx.compose.animation.core.animateDpAsState(if (barShown) app.parley.android.calls.CallBarRoom else 0.dp, androidx.compose.animation.core.tween(260), label = "callBar")

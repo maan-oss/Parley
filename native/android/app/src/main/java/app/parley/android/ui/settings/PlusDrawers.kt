@@ -128,20 +128,8 @@ object PlusDrawers {
         val c = P.colors
         var at by remember { mutableStateOf("ziggy") }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            // The three sets as tabs, a chip gliding under the one chosen.
-            BoxWithConstraints(Modifier.fillMaxWidth().glass(c, CircleShape).padding(4.dp)) {
-                val w = (maxWidth - 8.dp) / 3
-                val x = animateDpAsState((w + 4.dp) * SETS.indexOfFirst { it.first == at }, spring(dampingRatio = 0.8f, stiffness = 500f), label = "chip")
-                Box(Modifier.offset { IntOffset(x.value.roundToPx(), 0) }.width(w).height(40.dp).softShadow(CircleShape, Shadow(radius = 8.dp, spread = (-3).dp, color = Color.Black.copy(alpha = 0.3f), offset = DpOffset(0.dp, 2.dp))).clip(CircleShape).background(c.surface))
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    SETS.forEach { (id, title) ->
-                        Row(Modifier.width(w).height(40.dp).clip(CircleShape).press(scaleTo = 0.96f) { at = id }, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                            SiteArt("/stickers/still/${if (id == "ziggy") "plus-hi" else "plus-$id-hi"}.webp?r=17", Modifier.size(24.dp))
-                            Txt(title, P.type.subhead.copy(fontSize = 14.sp), color = if (id == at) c.foreground else c.mutedForeground, weight = FontWeight.Medium)
-                        }
-                    }
-                }
-            }
+            // The three sets on the app's bar of tabs: tapped, or the lens held and slid to another.
+            app.parley.android.ui.components.Segmented(SETS, at, tall = 48.dp, lead = { id -> SiteArt("/stickers/still/${if (id == "ziggy") "plus-hi" else "plus-$id-hi"}.webp?r=17", Modifier.size(24.dp)) }) { at = it }
             Crossfade(at, animationSpec = tween(300), label = "set") { set ->
                 val ids = app.parley.android.ui.thread.Stickers.packs.firstOrNull { it.id == set }?.ids.orEmpty()
                 Column(

@@ -3,6 +3,7 @@ package app.parley.android.ui.connect
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
+import app.parley.android.ui.components.bleed
 import app.parley.android.ui.components.foldAway
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -691,15 +692,17 @@ private fun InterestsEditor(value: List<String>, lifted: Boolean, onLift: (Boole
     val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "intFold")
     app.parley.android.ui.chats.SearchBar(query, { query = it }, t("meet.speak.interests.search"), lifted = lifted, onLift = { onLift(true) }, onDrop = { onLift(false) })
     androidx.compose.runtime.LaunchedEffect(lifted) { if (!lifted) query = "" }
-    if (found.isNullOrEmpty()) Box(Modifier.foldAway(fold).padding(top = 12.dp)) {
-        ThemeRow(theme, picked = { false }, count = { i -> INTEREST_THEMES[i].second.count { it in value } }) { theme = it }
-    }
-    Row(Modifier.fillMaxWidth().foldAway(fold).padding(start = 4.dp, end = 4.dp, top = 8.dp), horizontalArrangement = Arrangement.End) {
-        Txt(if (value.isNotEmpty()) t("meet.speak.interests.count", "count" to value.size, "max" to MAX_INTERESTS) else " ", P.type.footnote.copy(fontSize = 12.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium)
+    // How many are picked stands beside the drawer's close, out of the chips' way.
+    val sheet = app.parley.android.ui.components.LocalSheet.current
+    androidx.compose.runtime.SideEffect { sheet?.note = if (value.isNotEmpty()) t("meet.speak.interests.count", "count" to value.size, "max" to MAX_INTERESTS) else "" }
+    androidx.compose.runtime.DisposableEffect(sheet) { onDispose { sheet?.note = "" } }
+    if (found.isNullOrEmpty()) Box(Modifier.bleed(20.dp).foldAway(fold).padding(top = 14.dp)) {
+        ThemeRow(theme, picked = { false }, count = { i -> INTEREST_THEMES[i].second.count { it in value } }, edge = 20.dp) { theme = it }
     }
     if (found != null && found.isEmpty()) Txt(t("meet.speak.interests.noMatch", "query" to query.trim()), P.type.body.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
-    androidx.compose.animation.AnimatedContent(lifted, transitionSpec = { fadeIn(tween(220, 80)) togetherWith fadeOut(tween(120)) }, label = "intView") { asRows ->
-        if (asRows) Column(Modifier.padding(top = 12.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
+    // Wide enough for the chips' shadows, which a fade in a layer of their own size cut off at the sides.
+    androidx.compose.animation.AnimatedContent(lifted, Modifier.bleed(20.dp), transitionSpec = { (fadeIn(tween(220, 80)) togetherWith fadeOut(tween(120))) using androidx.compose.animation.SizeTransform(clip = false) }, label = "intView") { asRows ->
+        if (asRows) Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 18.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
             shown.forEachIndexed { i, k ->
                 val on = k in value
                 if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
@@ -709,7 +712,7 @@ private fun InterestsEditor(value: List<String>, lifted: Boolean, onLift: (Boole
                     PickedMark(on)
                 }
             }
-        } else FlowRow(Modifier.padding(top = 4.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        } else FlowRow(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 22.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             shown.forEach { k ->
                 val on = k in value
                 MeetChip(interestLabel(k), on, enabled = on || !full, lead = interestIcon(k)) { onChange(if (on) value - k else value + k) }

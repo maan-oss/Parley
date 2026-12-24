@@ -46,6 +46,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
@@ -119,14 +120,30 @@ object Menus {
     internal fun from(icon: LineIcon, size: androidx.compose.ui.unit.Dp, at: Rect) { last = Face(icon, size, at) }
     internal fun took(at: Rect): Boolean = spec != null && face?.at == at && at != Rect.Zero
 
+    /** Where a finger last came down and when: a menu asked for by anything else (a photo, a row, a chip) comes out of there. */
+    private var touch = Offset.Zero
+    private var touchAt = 0L
+    val touches: Modifier = Modifier.pointerInput(Unit) {
+        awaitPointerEventScope {
+            while (true) {
+                val e = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
+                e.changes.firstOrNull { it.pressed && !it.previousPressed }?.let { touch = it.position; touchAt = android.os.SystemClock.uptimeMillis() }
+            }
+        }
+    }
+
     private var seq = 0
     var shownSeq by mutableStateOf(0)
         private set
 
     fun show(spec: MenuSpec) {
-        // With nothing to open from (no button, nothing held), it's one of the app's drawers, drawn as every other is.
+        // With no place given it comes out of the key just pressed, or of where the finger was: a menu is a card that pops up, not a
+        // drawer. Only with neither (asked for by no touch at all) is it one of the app's drawers.
         if (spec.anchor == null) {
-            menuDrawer(spec.title, spec.items, spec.note)
+            val recent = android.os.SystemClock.uptimeMillis() - touchAt < 1500
+            val at = if (!recent) null else last?.at?.takeIf { it.inflate(40f).contains(touch) } ?: Rect(touch.x - 24f, touch.y - 24f, touch.x + 24f, touch.y + 24f)
+            if (at == null) menuDrawer(spec.title, spec.items, spec.note)
+            else show(MenuSpec(spec.items, spec.title, at, spec.note, spec.top, spec.fromStart))
             return
         }
         face = last?.takeIf { lensAble && (it.at.center - spec.anchor.center).getDistance() < 6f && spec.top == null }

@@ -44,6 +44,8 @@ const SCROLLERS = ".edge-top, [data-scroll-page], [data-thread-scroll]";
 const AT_END = -1;
 const scrolled = new WeakMap<HTMLElement, { path: string; tops: number[] }>();
 function keepScroll(screen: HTMLElement, path: string) {
+  // On a phone a tab is always opened from its start.
+  if (window.innerWidth < 768) return void scrolled.delete(screen);
   const tops = Array.from(screen.querySelectorAll<HTMLElement>(SCROLLERS), (el) =>
     el.matches("[data-thread-scroll]") && el.scrollTop > 0 && el.scrollHeight - el.scrollTop - el.clientHeight < 24 ? AT_END : el.scrollTop,
   );

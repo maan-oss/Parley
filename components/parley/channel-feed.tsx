@@ -61,7 +61,7 @@ const CHANNEL_VIDEO_BYTES = 12 * 1024 * 1024;
 type Confirm = "unfollow" | "report" | "clear" | "delete" | { remove: ChannelPost } | null;
 // The header's row, over the posts.
 // The posts are gone by the time they reach the name, which stands on the wallpaper with nothing behind it, as in a chat.
-const FEED_FADE = "linear-gradient(to bottom, transparent calc(env(safe-area-inset-top, 0px) + 44px), #000 calc(env(safe-area-inset-top, 0px) + 72px))";
+const FEED_FADE = "linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top, 0px), 14px))";
 const HEADER = "absolute inset-x-0 top-0 z-20 flex items-center gap-2 px-4 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:pt-4";
 
 type Refusal = Pick<Failure, "error" | "code" | "vars">;

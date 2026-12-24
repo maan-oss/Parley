@@ -69,6 +69,7 @@ import androidx.compose.ui.unit.sp
 import app.parley.android.data.Accounts
 import app.parley.android.data.t
 import app.parley.android.ui.TabBarClearance
+import app.parley.android.ui.components.StartsOver
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.GlassOver
 import app.parley.android.ui.components.MenuItem
@@ -104,6 +105,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
     val context = LocalContext.current
     val density = LocalDensity.current
     val state = rememberLazyListState()
+    state.StartsOver()
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
     val behind = rememberGlassSource(c.background)
@@ -153,7 +155,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
             LazyColumn(
                 state = state,
                 modifier = Modifier.fillMaxSize().nestedScroll(pull).edgeTop(top),
-                contentPadding = PaddingValues(top = top + 58.dp, bottom = TabBarClearance + foot + 16.dp),
+                contentPadding = PaddingValues(top = top + 58.dp, bottom = foot + 88.dp),
             ) {
                 item(key = "me") {
                     Column(Modifier.fillMaxWidth().padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
