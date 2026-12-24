@@ -6123,6 +6123,9 @@ span.mode-paper:not(.mode-name) { transition: width 460ms cubic-bezier(0.34, 1.2
 .thumb-glow::before { content: ""; position: absolute; inset: 14% 13%; border-radius: 12px; filter: blur(8px); }
 .thumb-half[data-thumb="up"] .thumb-glow::before { background: color-mix(in oklab, var(--live) 46%, transparent); }
 .thumb-half[data-thumb="down"] .thumb-glow::before { background: color-mix(in oklab, var(--destructive) 36%, transparent); }
+/* Any other reaction on a post stands on the same face; this person's own is lit as the thumb up is. */
+.thumb-half[data-post-reaction] .thumb-glow::before { background: color-mix(in oklab, var(--live) 46%, transparent); }
+.thumb-on[data-post-reaction] { color: var(--live-ink); }
 .thumb-on .thumb-glow { opacity: 1; transition: opacity 170ms 90ms ease-out; }
 .thumb-on[data-thumb="up"] { color: var(--live-ink); }
 .thumb-on[data-thumb="down"] { color: var(--destructive); }

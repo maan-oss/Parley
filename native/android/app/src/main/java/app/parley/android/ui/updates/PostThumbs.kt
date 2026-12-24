@@ -177,9 +177,7 @@ internal fun PostThumbs(reactions: List<JSONObject>, onPress: (String) -> Unit) 
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                Box(Modifier.matchParentSize().clip(shape).background(c.card).glassRim(c, shape).drawBehind {
-                    drawRect(Brush.radialGradient(listOf(hue.copy(alpha = 0.42f * lit), hue.copy(alpha = 0.16f * lit), Color.Transparent), center, size.width * 0.62f))
-                })
+                Box(Modifier.matchParentSize().reactionFace(c, shape, hue) { lit })
                 Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Canvas(Modifier.size(23.dp).graphicsLayer {
                         val f = hand.pose()
@@ -207,6 +205,43 @@ internal fun PostThumbs(reactions: List<JSONObject>, onPress: (String) -> Unit) 
                 }
             }
         }
+    }
+}
+
+/** What every reaction under a post stands on, the thumbs, the others and the plus: one glass face, lit from inside in [hue] by [lit]. */
+private fun Modifier.reactionFace(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape, hue: Color, lit: () -> Float): Modifier =
+    this.clip(shape).background(c.card).glassRim(c, shape).drawBehind {
+        val k = lit()
+        if (k > 0f) drawRect(Brush.radialGradient(listOf(hue.copy(alpha = 0.42f * k), hue.copy(alpha = 0.16f * k), Color.Transparent), center, size.width * 0.62f))
+    }
+
+/** Any other reaction on a post: its emoji and how many, on the thumbs' own glass, lit while it is this person's. */
+@Composable
+internal fun PostReaction(emoji: String, count: Int, mine: Boolean, onPress: () -> Unit) {
+    val c = P.colors
+    val feel = LocalHapticFeedback.current
+    val lit by animateFloatAsState(if (mine) 1f else 0f, tween(170), label = "lit")
+    Box(
+        Modifier.height(40.dp).semantics { contentDescription = "$emoji $count"; role = Role.Button; selected = mine }
+            .press(scaleTo = 0.9f) { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); onPress() },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.matchParentSize().reactionFace(c, androidx.compose.foundation.shape.CircleShape, c.live) { lit })
+        Row(Modifier.padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Txt(emoji, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp))
+            Txt(app.parley.android.data.Fmt.number(count), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = if (mine) c.liveInk else c.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+        }
+    }
+}
+
+/** The plus after a post's reactions, on the same glass: every emoji to react with. */
+@Composable
+internal fun PostReactionAdd(onPress: () -> Unit) {
+    val c = P.colors
+    val label = app.parley.android.data.t("channels.post.addReaction")
+    Box(Modifier.size(40.dp).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.9f, onClick = onPress), contentAlignment = Alignment.Center) {
+        Box(Modifier.matchParentSize().reactionFace(c, androidx.compose.foundation.shape.CircleShape, c.foreground) { 0f })
+        app.parley.android.ui.icons.Icon(app.parley.android.ui.icons.Lucide.plus, c.foreground, size = 20.dp, stroke = 2f)
     }
 }
 

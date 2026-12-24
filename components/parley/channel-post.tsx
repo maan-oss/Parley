@@ -90,7 +90,7 @@ export function PostCard({
   const openMenu = (x: number, y: number) => {
     if (items.length) setMenu({ x: Math.max(12, x - 120), y });
   };
-  // 👍 and 👎 have their own pill under every post (post-thumbs.tsx); any other reaction is a chip beside it.
+  // 👍 and 👎 have their own pill under every post (post-thumbs.tsx); any other reaction stands beside it on the same glass, and a plus after them all.
   const reactions = post.reactions.filter((r) => r.count > 0 && r.emoji !== "👍" && r.emoji !== "👎");
   const stamp = (
     <span className="inline-flex items-center gap-1 text-[11.5px] leading-none whitespace-nowrap tabular-nums">
@@ -176,7 +176,7 @@ export function PostCard({
             </div>
           )}
           {(
-            <div className={cn("flex min-h-9 flex-wrap items-center gap-1.5 pt-2", staff ? "pe-[112px]" : post.editedAt ? "pe-[112px]" : "pe-[64px]")}>
+            <div className={"flex min-h-9 flex-wrap items-center gap-1.5 pt-2"}>
               <PostThumbs reactions={post.reactions} onReact={onReact} />
               {reactions.map((r) => (
                 <button
@@ -184,12 +184,22 @@ export function PostCard({
                   type="button"
                   aria-pressed={r.mine}
                   onClick={() => onReact(r.emoji)}
-                  className={cn("emoji-pop inline-flex h-[30px] items-center gap-1 rounded-full px-2.5 text-[13.5px] font-medium transition-[background-color,color,transform] duration-fast active:scale-[0.9]", r.mine ? "bg-foreground text-background" : "bg-foreground/[0.07]")}
+                  aria-label={`${r.emoji} ${format.number(r.count)}`}
+                  data-post-reaction={r.emoji}
+                  className={cn("thumb-half press-quiet emoji-pop relative inline-flex h-10 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-semibold", r.mine && "thumb-on")}
                 >
-                  <span className="emoji-text text-[15px] leading-none">{r.emoji}</span>
-                  <Count n={r.count} />
+                  <span aria-hidden className="thumb-glow absolute inset-0 overflow-hidden rounded-[inherit]" />
+                  <span className="emoji-text relative text-[17px] leading-none">{r.emoji}</span>
+                  <span className="relative">
+                    <Count n={r.count} />
+                  </span>
                 </button>
               ))}
+              <button type="button" aria-label={t("channels.post.addReaction")} title={t("channels.post.addReaction")} data-post-reaction-add onClick={onAdd} className="thumb-half press-quiet inline-grid size-10 shrink-0 place-items-center rounded-full">
+                <Plus size={19} strokeWidth={2.1} aria-hidden />
+              </button>
+              {/* Room for the time, which stands in the corner: beside the last of them, or on a low line of its own. */}
+              <span aria-hidden className={cn("h-3.5 flex-1", staff || post.editedAt ? "min-w-[104px]" : "min-w-[56px]")} />
             </div>
           )}
           <span className={cn("pointer-events-none absolute end-3 inline-flex", bare ? "bottom-2.5 rounded-full glass-clear px-2 py-1 text-white" : "text-muted-foreground", !bare && (commentsOn && onComments ? "bottom-[49px]" : "bottom-2"), bare && commentsOn && onComments && "bottom-[51px]")}>{stamp}</span>

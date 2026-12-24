@@ -518,7 +518,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 info = { nav.push(Route.MessageInfo(chatId, m.id)) },
                 privately = { scope.launch { try { nav.toThread(repo.engine.openDirect(m.senderId)) } catch (e: Exception) {} } },
                 pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
-                react = { reactSheet(m.id) },
+                react = { reactSheet { e -> repo.react(m.id, e) } },
                 select = { holdMessage(m) },
                 admin = iAmAdmin,
             )
@@ -534,7 +534,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     top = if (quiet) null else ({
                         val live = latest.value[m.id] ?: m
                         val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
-                        ReactionBar(mineNow, onMore = { app.parley.android.ui.components.Menus.close(); reactSheet(m.id) }) { e ->
+                        ReactionBar(mineNow, onMore = { app.parley.android.ui.components.Menus.close(); reactSheet { e -> repo.react(m.id, e) } }) { e ->
                             repo.react(m.id, if (mineNow == e) "" else e)
                             scope.launch { delay(160); app.parley.android.ui.components.Menus.close() }
                         }
@@ -2555,8 +2555,7 @@ private fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> 
 }
 
 /** Every emoji to react with (thread.tsx, More reactions): the emoji panel in a sheet; one tap reacts and closes it. */
-private fun reactSheet(messageId: String) {
-    val repo = ParleyApp.instance.repo
+internal fun reactSheet(onPick: (String) -> Unit) {
     // Its own title row: when the search is tapped, the title goes up out of sight, the field rises next to the close key and
     // the skin-tone hand leaves, all on one spring; they come back as the search is left.
     app.parley.android.ui.components.Sheets.show(null) { close ->
@@ -2573,7 +2572,7 @@ private fun reactSheet(messageId: String) {
                     Txt(t("thread.react.more"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 0.dp, bottom = 4.dp))
                 }
                 androidx.compose.runtime.CompositionLocalProvider(LocalSearchSqueeze provides { k }) {
-                    EmojiPanel(onPick = { e -> repo.react(messageId, e); close() }, height = 340.dp)
+                    EmojiPanel(onPick = { e -> onPick(e); close() }, height = 340.dp)
                 }
             }
             app.parley.android.ui.components.CloseX(Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = (2 - 2 * k).dp)) { close() }

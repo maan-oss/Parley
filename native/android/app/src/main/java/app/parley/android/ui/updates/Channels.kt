@@ -99,7 +99,6 @@ import org.json.JSONObject
 
 // Channels (app/channel-actions.ts): public, so they are plain JSON both ways, through the app's action route.
 
-private val QUICK = listOf("👍", "❤️", "😂", "😮", "🙏")
 
 private fun JSONObject.list(name: String): List<JSONObject> = optJSONArray(name)?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList()
 
@@ -511,29 +510,24 @@ private fun PostCard(p: JSONObject, ch: JSONObject, nav: Navigator, role: String
                     if (res?.optBoolean("ok") == true) poll = res.optJSONObject("poll") else Toasts.show(t("thread.native.voteFailed"))
                 }
             } }
-            // Thumbs up and down in one pill (post-thumbs.tsx), any other reaction a chip beside it, and when it was posted at the far end.
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
+            // Thumbs up and down in one pill (post-thumbs.tsx), any other reaction beside it on the same glass, a plus for more, and when it was posted at the far end.
+            // They go on to another line when there are many; the time stands in the corner, beside the last of them or under it.
+            androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val press = { e: String -> ReactLines.press(repo.scope, id, reactions, e, { em, on -> sendReaction(id, em, on) }, { reactions = it }, { Toasts.show(t("errors.network")) }) }
                 PostThumbs(reactions, press)
-                reactions.filter { it.optString("emoji") != UP && it.optString("emoji") != DOWN && it.optInt("count") > 0 }.take(3).forEach { r ->
-                    val mine = r.optBoolean("mine")
-                    Row(
-                        Modifier.height(40.dp).clip(CircleShape).background(if (mine) c.foreground.copy(alpha = 0.12f) else c.foreground.copy(alpha = 0.06f))
-                            .press(scaleTo = 0.9f) { press(r.optString("emoji")) }.padding(horizontal = 11.dp),
-                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    ) {
-                        Txt(r.optString("emoji"), P.type.subhead)
-                        Txt(app.parley.android.data.Fmt.number(r.optInt("count")), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.foreground, weight = FontWeight.SemiBold)
+                reactions.filter { it.optString("emoji") != UP && it.optString("emoji") != DOWN && it.optInt("count") > 0 }.forEach { r ->
+                    androidx.compose.runtime.key(r.optString("emoji")) { PostReaction(r.optString("emoji"), r.optInt("count"), r.optBoolean("mine")) { press(r.optString("emoji")) } }
+                }
+                PostReactionAdd { app.parley.android.ui.thread.reactSheet { e -> if (reactions.none { it.optString("emoji") == e && it.optBoolean("mine") }) press(e) } }
+                Row(Modifier.weight(1f).align(Alignment.Bottom), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End), verticalAlignment = Alignment.CenterVertically) {
+                    val quiet = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum")
+                    if (staff && p.has("views")) Row(Modifier.semantics { contentDescription = t("channels.post.views", "count" to p.optInt("views")) }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Icon(Lucide.eye, c.mutedForeground, size = 13.dp, stroke = 2f)
+                        Txt(app.parley.android.data.Fmt.number(p.optInt("views")), quiet, color = c.mutedForeground)
                     }
+                    val time = app.parley.android.data.Fmt.clock(p.optLong("at"))
+                    Txt(if (p.has("editedAt")) t("channels.post.editedAt", "time" to time) else time, quiet, color = c.mutedForeground, maxLines = 1)
                 }
-                Spacer(Modifier.weight(1f).widthIn(min = 10.dp))
-                val quiet = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum")
-                if (staff && p.has("views")) Row(Modifier.semantics { contentDescription = t("channels.post.views", "count" to p.optInt("views")) }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Icon(Lucide.eye, c.mutedForeground, size = 13.dp, stroke = 2f)
-                    Txt(app.parley.android.data.Fmt.number(p.optInt("views")), quiet, color = c.mutedForeground)
-                }
-                val time = app.parley.android.data.Fmt.clock(p.optLong("at"))
-                Txt(if (p.has("editedAt")) t("channels.post.editedAt", "time" to time) else time, quiet, color = c.mutedForeground, maxLines = 1)
             }
             if (ch.optBoolean("comments", true)) {
                 val comments = p.optInt("comments")

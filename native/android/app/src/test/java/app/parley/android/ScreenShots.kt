@@ -2637,7 +2637,7 @@ class ScreenShots {
         val own = org.json.JSONObject(runBlocking { ana.callAction("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", "News " + UUID.randomUUID().toString().take(4)).put("description", "News and updates from the team that makes Parley").put("visibility", "discoverable")).toString()) }).getString("channelId")
         val db = System.getenv("PARLEY_TEST_DB") ?: "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e"
         check(ProcessBuilder("psql", db, "-qc", "UPDATE channels SET name = 'Parley', official = TRUE WHERE id = '$own'").inheritIO().start().waitFor() == 0) { "couldn't mark the channel" }
-        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.setContent { ParleyTheme(System.getenv("CHAN_DARK") == "1") { AppRoot() } }
         compose.onNodeWithText("Updates").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty() }
         shot("44-channels")
@@ -2652,6 +2652,25 @@ class ScreenShots {
         compose.onNodeWithContentDescription("👍").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("1").fetchSemanticsNodes().isNotEmpty() }
         shot("45-channel")
+        // Others' reactions stand on the thumbs' own glass, and the plus opens every emoji.
+        for ((who, e) in listOf("Ravi Kumar" to "🔥", "Priya Shah" to "❤️", "Theo Lind" to "🔥")) {
+            val post = org.json.JSONObject(runBlocking { repo.action("channelView", org.json.JSONArray().put(id).toString()) }.toString()).getJSONObject("view").getJSONArray("posts").getJSONObject(0).getString("id")
+            val f = friend(who)
+            runBlocking { f.callAction("followChannelAction", org.json.JSONArray().put(id).put(true).toString()); f.callAction("reactToPost", org.json.JSONArray().put(post).put(e).put(true).toString()) }
+        }
+        androidx.test.espresso.Espresso.pressBack()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithText(name).performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("🔥 2").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900)
+        shot("45r-channel-reactions")
+        compose.onNodeWithContentDescription("🔥 2").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("🔥 3").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(900)
+        shot("45s-channel-reacted")
+        compose.onNodeWithContentDescription("Add a reaction").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("45t-channel-pick")
     }
 
     @Test

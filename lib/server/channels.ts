@@ -256,7 +256,7 @@ async function reactionsFor(viewer: string, postIds: string[]): Promise<Map<stri
   if (postIds.length === 0) return by;
   const rows = await all<{ post_id: string; emoji: string; n: number; mine: boolean }>(
     `SELECT post_id, emoji, COUNT(*) AS n, BOOL_OR(user_id = ?) AS mine
-       FROM channel_reactions WHERE post_id = ANY(?::text[]) GROUP BY post_id, emoji`,
+       FROM channel_reactions WHERE post_id = ANY(?::text[]) GROUP BY post_id, emoji ORDER BY MIN(at), emoji`,
     [viewer, postIds],
   );
   for (const r of rows) {
