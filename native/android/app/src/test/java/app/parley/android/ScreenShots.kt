@@ -203,6 +203,31 @@ class ScreenShots {
         shot("236-signup-name-dark")
     }
 
+    /** A link that borrows a bank's name is stopped, with why; a shortened one says where it goes. */
+    @Test
+    fun linkWarnings() {
+        var night by mutableStateOf(false)
+        compose.setContent {
+            ParleyTheme(night) {
+                androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(app.parley.android.ui.theme.P.colors.background))
+                app.parley.android.ui.components.Sheets.Host()
+            }
+        }
+        fun settle() { repeat(16) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
+        compose.runOnUiThread { app.parley.android.ui.thread.LinkGuard.open("https://sbi-kyc-update.in/login", true) }
+        settle()
+        shot("238-link-danger")
+        night = true
+        settle()
+        shot("238-link-danger-dark")
+        night = false
+        compose.onNodeWithText("Go back").performClick()
+        settle()
+        compose.runOnUiThread { app.parley.android.ui.thread.LinkGuard.open("https://bit.ly/3xYz", true) }
+        settle()
+        shot("238-link-short")
+    }
+
     /** The phone number as sign-up and Settings ask for it: its country, the number spaced as it is written there, the code's boxes. */
     @Test
     fun phoneField() {
@@ -2707,6 +2732,47 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Add a reaction").performClick()
         repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("45t-channel-pick")
+    }
+
+    /** Writing in one's own channel: a post, one booked for later from the plus, the strip over the box, and its list. */
+    @Test
+    fun channelWriting() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val name = "Harbour Swims " + UUID.randomUUID().toString().take(4)
+        runBlocking { repo.action("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", name).put("description", "Swims, tides and coffee after").put("visibility", "discoverable")).toString()) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        fun settle() { repeat(16) { compose.mainClock.advanceTimeBy(50); Thread.sleep(15) } }
+        compose.onNodeWithText("Updates").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithText(name).onFirst().performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("Add a picture or a poll").fetchSemanticsNodes().isNotEmpty() }
+        val box = { compose.onNode(androidx.compose.ui.test.hasSetTextAction()) }
+        box().performTextInput("Saturday swim is at 7am from the north steps.")
+        compose.onNodeWithContentDescription("Post").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("north steps", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        settle()
+        box().performTextInput("Sunday coffee: the kiosk opens at 8.")
+        settle()
+        compose.onNodeWithContentDescription("Add a picture or a poll").performClick()
+        settle()
+        shot("239-channel-plus")
+        compose.onNodeWithText("Schedule post").performClick()
+        settle()
+        shot("239-channel-when")
+        compose.onNodeWithText("Schedule for", substring = true).performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Posts ", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        settle()
+        shot("239-channel-booked")
+        compose.onAllNodesWithText("Posts ", substring = true).onFirst().performClick()
+        settle()
+        shot("239-channel-booked-list")
+        compose.onNodeWithContentDescription("Scheduled post options").performClick()
+        settle()
+        compose.onNodeWithText("Post now").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Posts ", substring = true).fetchSemanticsNodes().isEmpty() && compose.onAllNodesWithText("Sunday coffee", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        settle()
+        shot("239-channel-posted")
     }
 
     @Test

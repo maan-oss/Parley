@@ -100,7 +100,7 @@ import org.json.JSONObject
 // Channels (app/channel-actions.ts): public, so they are plain JSON both ways, through the app's action route.
 
 
-private fun JSONObject.list(name: String): List<JSONObject> = optJSONArray(name)?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList()
+internal fun JSONObject.list(name: String): List<JSONObject> = optJSONArray(name)?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } } ?: emptyList()
 
 /** The Channels part of the Updates tab: the ones followed (newest post, unread), and a way to find more. */
 fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
@@ -404,13 +404,9 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             }
             if (ch != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(hush), contentAlignment = Alignment.BottomCenter) {
                 // Whoever writes here has the box; searched, it gives way to the same bar.
-                if (canPost && seek < 0.5f) Box(Modifier.onSizeChanged { foot = it.height }.graphicsLayer { alpha = (1f - seek * 2f).coerceIn(0f, 1f) }) {
-                    PostBox { text ->
-                        scope.launch {
-                            val res = repo.action("postToChannel", JSONArray().put(channelId).put(text).toString())
-                            if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
-                        }
-                    }
+                if (canPost && seek < 0.5f) Column(Modifier.onSizeChanged { foot = it.height }.graphicsLayer { alpha = (1f - seek * 2f).coerceIn(0f, 1f) }) {
+                    ChannelBooked(view?.list("scheduled").orEmpty(), role) { tick++ }
+                    ChannelComposer(nav, channelId) { tick++ }
                 }
                 if (!canPost || seek > 0.02f) Box(Modifier.onSizeChanged { if (!canPost || seek >= 0.5f) foot = it.height }.graphicsLayer { alpha = if (canPost) seek.coerceIn(0f, 1f) else 1f; clip = false }) {
                     ChannelFoot(
@@ -575,7 +571,7 @@ private fun PostBox(placeholder: String = t("channels.composer.placeholder"), on
         Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp), face = if (c.dark) 0.6f else 0.7f).padding(horizontal = 18.dp, vertical = 13.dp)) {
             val hint = app.parley.android.ui.components.rememberHint()
             if (text.isEmpty()) hint.Show { Txt(placeholder, P.type.body, color = c.mutedForeground) }
-            BasicTextField(text, { if (it.length <= 4000) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())
+            BasicTextField(text, { if (it.length <= 500) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())
         }
         Spacer(Modifier.width(8.dp))
         Box(Modifier.size(48.dp).clip(CircleShape).background(c.foreground).press(enabled = text.isNotBlank(), haptic = true) {

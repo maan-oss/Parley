@@ -794,7 +794,7 @@ private fun BoardCard(e: BoardEntry, wide: Boolean, index: Int, author: uniffi.p
     val title = { size: Float -> head.copy(fontSize = size.sp, lineHeight = (size * 1.3f).sp, letterSpacing = (-0.15).sp) }
     val tap: (() -> Unit)? = when (e.kind) {
         "note", "date" -> ({ onMenu(e, at) })
-        "link" -> ({ app.parley.android.ui.thread.openLink(context, e.item.optString("url")) })
+        "link" -> ({ app.parley.android.ui.thread.LinkGuard.open(e.item.optString("url"), true) })
         else -> null
     }
     Box(

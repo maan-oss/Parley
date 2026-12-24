@@ -718,7 +718,7 @@ internal fun PlanContent(
                     val shot = PlanPhotos.rememberSmall(ref?.first.orEmpty(), ref?.second, shotId.takeIf { it.isNotEmpty() })
                     val title = words.ifBlank { card?.optString("title")?.takeIf { it.isNotBlank() } ?: planLinkHost(url) }
                     val site = card?.optString("site")?.takeIf { it.isNotBlank() } ?: planLinkHost(url)
-                    Column(Modifier.fillMaxWidth().tile().enter(4).clip(RoundedCornerShape(28.dp)).press(enabled = act != null, scaleTo = 0.98f) { app.parley.android.ui.thread.openLink(context, url) }, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.fillMaxWidth().tile().enter(4).clip(RoundedCornerShape(28.dp)).press(enabled = act != null, scaleTo = 0.98f) { app.parley.android.ui.thread.LinkGuard.open(url, true) }, horizontalAlignment = Alignment.CenterHorizontally) {
                         if (shotId.isNotEmpty()) {
                             // The picture keeps the tile's shape while it is opened with the key, so nothing jumps when it arrives.
                             Box(Modifier.fillMaxWidth().aspectRatio(1.91f).background(Color.White.copy(alpha = 0.08f))) {

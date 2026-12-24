@@ -23,7 +23,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.unit.sp
@@ -35,6 +34,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import app.parley.android.ParleyApp
+import app.parley.android.data.LinkCheck
+import app.parley.android.data.t
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
 import app.parley.android.ui.theme.P
@@ -123,7 +124,6 @@ fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), to
  */
 @Composable
 fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = Modifier) {
-    val uri = LocalUriHandler.current
     val wide = card.image.isNotEmpty() && card.w >= 300 && card.w >= card.h
     val picture by produceState<Bitmap?>(null, card.image) { if (card.image.isNotEmpty()) value = ParleyApp.instance.repo.picture(card.image, 900) }
     val host = card.site.ifEmpty { card.url.substringAfter("://").substringBefore('/').removePrefix("www.") }
@@ -153,53 +153,63 @@ fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = M
 }
 
 
-/**
- * Opening a link from a message, as a careful messenger does (WhatsApp's "unusual characters" check): a link that looks like
- * one place but may go to another (a name made of mixed alphabets or written in xn-- form, a bare number address, a link
- * shortener, a sign-in page on a lookalike) or one from someone whose request hasn't been accepted, first shows where it goes,
- * the site's name large, with Open link and Cancel. Anything else opens at once.
- */
 /** Whether links in these messages open at once (an accepted chat) or say where they go first (a request). */
 val LocalTrustLinks = androidx.compose.runtime.staticCompositionLocalOf { true }
 
+/**
+ * Opening a link from a message. Its address is read first, on the phone (data/LinkCheck.kt, the website's own rules): one that borrows
+ * a bank's or an app's name, hides its letters or its site, or hands over an app file says so, with the reasons, before it opens
+ * (link-browser.tsx). A shortened link, or one from someone whose request hasn't been accepted, shows where it goes. Anything
+ * else opens at once.
+ */
 object LinkGuard {
-    private val SHORTENERS = setOf("bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "ow.ly", "buff.ly", "rb.gy", "cutt.ly", "shorturl.at", "tiny.cc", "s.id", "rebrand.ly")
-
     /** The site a link goes to, without "www.". */
     fun hostOf(url: String): String = runCatching { android.net.Uri.parse(if (url.contains("://")) url else "https://$url").host.orEmpty() }.getOrDefault("").removePrefix("www.").lowercase()
 
-    /** Why a link needs a second look, or null when it reads as what it is. */
-    fun unusual(url: String): Boolean {
-        val host = hostOf(url)
-        if (host.isEmpty()) return true
-        if (host.split('.').any { it.startsWith("xn--") }) return true
-        if (Regex("^\\d{1,3}(\\.\\d{1,3}){3}$").matches(host) || host.startsWith("[")) return true
-        if (host in SHORTENERS) return true
-        // Letters from more than one alphabet in one name (a Cyrillic "а" among Latin letters, say).
-        val scripts = host.filter { it.isLetter() }.map { Character.UnicodeScript.of(it.code) }.toSet()
-        if (scripts.size > 1) return true
-        if (url.contains('@') && url.substringBefore('@').contains("://")) return true
-        return false
+    private fun words(s: LinkCheck.Signal): String = when (s.code) {
+        "lookalike" -> t("thread.linkCheck.lookalike", "brand" to s.brand, "host" to s.host)
+        "userinfo" -> t("thread.linkCheck.userinfo", "host" to s.host)
+        else -> t("thread.linkCheck." + s.code)
     }
 
     fun open(url: String, trusted: Boolean) {
         val full = if (url.contains("://")) url else "https://$url"
-        if (trusted && !unusual(full)) return launch(full)
-        val host = hostOf(full)
-        app.parley.android.ui.components.Sheets.show(app.parley.android.data.t("thread.link.title")) { close ->
-            val c = app.parley.android.ui.theme.P.colors
-            androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
-                app.parley.android.ui.components.Txt(app.parley.android.data.t("thread.link.goesTo"), app.parley.android.ui.theme.P.type.footnote, color = c.mutedForeground)
-                app.parley.android.ui.components.Txt(host.ifEmpty { full }, app.parley.android.ui.theme.P.type.title.copy(fontSize = 22.sp, lineHeight = 27.sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = androidx.compose.ui.Modifier.padding(top = 2.dp))
-                app.parley.android.ui.components.Txt(full, app.parley.android.ui.theme.P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 4, modifier = androidx.compose.ui.Modifier.padding(top = 6.dp))
-                app.parley.android.ui.components.Txt(
-                    app.parley.android.data.t(if (unusual(full)) "thread.link.unusual" else "thread.link.stranger"),
-                    app.parley.android.ui.theme.P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 20.sp), modifier = androidx.compose.ui.Modifier.padding(top = 14.dp),
-                )
-                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(18.dp))
-                app.parley.android.ui.components.PrimaryButton(app.parley.android.data.t("thread.link.open"), androidx.compose.ui.Modifier.fillMaxWidth()) { close(); launch(full) }
-                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(8.dp))
-                app.parley.android.ui.components.SecondaryButton(app.parley.android.data.t("common.cancel"), androidx.compose.ui.Modifier.fillMaxWidth()) { close() }
+        val signs = LinkCheck.signals(full)
+        val level = LinkCheck.verdict(signs)
+        val short = signs.any { it.code == "short" }
+        if (trusted && level == "safe" && !short) return launch(full)
+        app.parley.android.ui.components.Sheets.show(null) { close -> Question(full, signs, level, short, close) }
+    }
+
+    @Composable
+    internal fun Question(full: String, signs: List<LinkCheck.Signal>, level: String, short: Boolean, close: () -> Unit) {
+        val c = P.colors
+        val danger = level == "danger"
+        val warns = level != "safe"
+        val amber = if (c.dark) Color(0xFFFCD34D) else Color(0xFFB45309)
+        val tone = if (danger) c.danger else if (warns) amber else c.foreground
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(62.dp).clip(androidx.compose.foundation.shape.CircleShape).background(tone.copy(alpha = if (warns) 0.14f else 0.07f)), contentAlignment = Alignment.Center) {
+                app.parley.android.ui.icons.Icon(if (warns) app.parley.android.ui.icons.Lucide.shieldAlert else app.parley.android.ui.icons.Lucide.link2, tone, size = 29.dp, stroke = 1.8f)
+            }
+            val centre = androidx.compose.ui.text.style.TextAlign.Center
+            Txt(t(if (danger) "thread.linkCheck.danger" else if (warns) "thread.linkCheck.caution" else "thread.link.title"), P.type.title.copy(fontSize = 20.sp, lineHeight = 26.sp), align = centre, modifier = Modifier.padding(top = 14.dp))
+            Txt(hostOf(full).ifEmpty { full }, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = centre, maxLines = 2, modifier = Modifier.padding(top = 3.dp))
+            Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 22.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                val why = signs.filter { it.weight >= 2 }.map(::words).ifEmpty { listOf(t(if (short) "thread.linkCheck.short" else "thread.link.stranger")) }
+                for (line in why) Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                    if (warns) Box(Modifier.padding(top = 7.dp).size(6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(tone))
+                    Txt(line, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), align = if (warns) null else centre, modifier = Modifier.weight(1f))
+                }
+            }
+            // Going back is the button; opening it anyway is there, but quiet.
+            if (warns) {
+                app.parley.android.ui.components.PrimaryButton(t("thread.linkCheck.goBack"), Modifier.fillMaxWidth()) { close() }
+                Box(Modifier.padding(top = 6.dp).fillMaxWidth().height(48.dp).press { close(); launch(full) }, contentAlignment = Alignment.Center) { Txt(t("thread.linkCheck.open"), P.type.body.copy(fontSize = 15.sp), color = if (danger) c.danger else c.mutedForeground, weight = FontWeight.Medium) }
+            } else {
+                app.parley.android.ui.components.PrimaryButton(t("thread.link.open"), Modifier.fillMaxWidth()) { close(); launch(full) }
+                Spacer(Modifier.height(8.dp))
+                app.parley.android.ui.components.SecondaryButton(t("common.cancel"), Modifier.fillMaxWidth()) { close() }
             }
         }
     }

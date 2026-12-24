@@ -442,6 +442,9 @@ fun squarePhotoOf(context: android.content.Context, uri: Uri): ByteArray? = crop
 /** A picked or taken picture as a banner: the middle three to one, at most 1500 wide (profile-photo.tsx BANNER_*). */
 fun widePhoto(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 3f, 1500)
 
+/** A picked picture whole, for a channel's post: at most 1600 wide. */
+fun wholePhoto(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 0f, 1600)
+
 private fun cropTo(context: android.content.Context, uri: Uri, aspect: Float, width: Int): ByteArray? = try {
     val src: Bitmap = if (android.os.Build.VERSION.SDK_INT >= 28) {
         android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(context.contentResolver, uri)) { d, info, _ ->
@@ -452,6 +455,7 @@ private fun cropTo(context: android.content.Context, uri: Uri, aspect: Float, wi
     } else context.contentResolver.openInputStream(uri)!!.use { android.graphics.BitmapFactory.decodeStream(it) }
     val w: Int
     val h: Int
+    @Suppress("NAME_SHADOWING") val aspect = if (aspect > 0f) aspect else src.width / src.height.toFloat()
     if (src.width / src.height.toFloat() > aspect) { h = src.height; w = (h * aspect).toInt() } else { w = src.width; h = (w / aspect).toInt() }
     val cut = Bitmap.createBitmap(src, (src.width - w) / 2, (src.height - h) / 2, w, h)
     val outW = minOf(width, w)

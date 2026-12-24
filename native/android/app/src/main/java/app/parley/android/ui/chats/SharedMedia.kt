@@ -50,7 +50,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -270,7 +269,6 @@ private fun IconSquare(icon: LineIcon, label: String? = null) {
 
 @Composable
 private fun LinkRow(m: MessageRow, onHold: () -> Unit) {
-    val uri = LocalUriHandler.current
     val card: LinkCardInfo? = remember(m.metaJson) { linkCardOf(m.metaJson) }
     val url = remember(m.body) { linkRanges(m.body).firstOrNull()?.let { m.body.substring(it) } ?: card?.url ?: "" }
     val host = card?.site?.ifEmpty { null } ?: url.substringAfter("://").substringBefore('/').removePrefix("www.")
@@ -283,7 +281,7 @@ private fun LinkRow(m: MessageRow, onHold: () -> Unit) {
         },
         title = card?.title?.ifEmpty { null } ?: url,
         sub = listOf(host, (if (m.mine) t("common.you") else m.senderName).ifEmpty { null }, When.short(m.createdAt)).filterNotNull().filter { it.isNotEmpty() }.joinToString(", "),
-        onClick = { try { uri.openUri(url) } catch (e: Exception) {} },
+        onClick = { app.parley.android.ui.thread.LinkGuard.open(url, true) },
         onHold = onHold,
     )
 }

@@ -1,0 +1,37 @@
+https://www.paypal.com/signin	safe	
+https://en.wikipedia.org/wiki/India	safe	
+https://onlinesbi.sbi/	safe	
+https://my-shop.myshopify.com	safe	
+https://www.incometax.gov.in/iec/foportal/	safe	
+https://paypal-login-verify.netlify.app/	danger	lookalike:6:PayPal,address:3:
+https://sbi-kyc-update.in/login	danger	lookalike:6:SBI,address:2:
+https://pаypal.com	danger	letters:8:PayPal,address:1:
+https://paypal.com@evil.xyz/	danger	userinfo:6:,address:1:
+http://192.168.1.5/login	caution	number:4:
+https://example.com/app.apk	danger	app:6:
+https://paypa1.com/signin	danger	lookalike:7:PayPal
+https://flipkrat.com/offer	danger	lookalike:7:Flipkart
+https://secure-help.top/paypal/signin	caution	address:3:
+https://ample.com/	safe	
+https://paypay.ne.jp/	safe	
+https://example.com/go?url=https%3A%2F%2Fevil.xyz	safe	
+https://secure-account-update.top/	caution	address:3:
+https://bit.ly/abc	safe	short:1:
+http://oldblog.example.com/post	safe	insecure:1:
+parleymessenger.com/add/abc	safe	
+https://parley-verify.com/login	danger	lookalike:6:Parley,address:2:
+https://arnazon.com/deal	danger	lookalike:7:Amazon
+https://a-b-c-d-e.example.co.in/	safe	
+https://x.y.z.w.example.com/	safe	
+https://example.com:8443/x	safe	
+https://xn--pypal-4ve.com/	danger	letters:6:,address:1:
+https://news.ycombinator.com/item?id=1	safe	
+https://hdfcbnak.com/	danger	lookalike:6:HDFC Bank,address:1:
+https://auspost.com.au/track	safe	
+https://auspost-track.site/claim	danger	lookalike:6:Australia Post,address:2:
+https://maps.app.goo.gl/abc	safe	
+https://t.co/xyz	safe	short:1:
+https://qwrtpsdf.com/	safe	
+https://4815162342.com/	safe	
+https://mygov.in/x	safe	
+https://www.youtube.com/watch?v=abc#t=1	safe	
