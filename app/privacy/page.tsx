@@ -83,15 +83,16 @@ export default function PrivacyRoute() {
             </section>
 
             <section id="sim">
-              <h2 className={heading}>Phone numbers and SIM</h2>
+              <h2 className={heading}>Phone numbers</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
-                An account with an Indian mobile number is tied to the SIM card in the phone it was set up on. In the Parley app
-                on Android, the app covers itself when that SIM has been missing from the phone for an hour, and uncovers when it is
-                back. A browser cannot read the SIM, so an account with an Indian number signs in to a browser only through a link
-                from the Parley app on its phone, and a browser session ends after six hours.
+                Parley asks for a phone number only where an account needs one, which today is India. Everyone else can add one in
+                Settings, where that is offered, or go without. Your number is never shown to anyone. People can find you by it only
+                when you have proved it is yours with a code sent by text message and turned on Find me by my number. When a code is
+                sent, Google sends the text and learns the number.
               </p>
               <p className="mt-4 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
-                On iPhone, Parley cannot read which SIM card is in the phone, so the SIM check does not run there.
+                An account with an Indian mobile number signs in to a browser only through a link from the Parley app on its phone,
+                and that browser session ends after six hours.
               </p>
             </section>
 

@@ -374,7 +374,7 @@ try {
   }).last();
   await leave.scrollIntoViewIfNeeded();
   await leave.click();
-  await B.getByRole("dialog", { name: "Exit this group?" })
+  await B.getByRole("dialog", { name: "Exit this group?" }).or(B.getByRole("alertdialog", { name: "Exit this group?" }))
     .getByRole("button", { name: "Exit group", exact: true })
     .click();
   const left = Date.now();

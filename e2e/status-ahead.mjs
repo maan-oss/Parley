@@ -442,7 +442,7 @@ try {
     await A.goto(`${BASE}/updates/archive`);
     await A.locator(`[data-archive-tile="${photo.id}"]`).click();
     await A.locator("[data-archive-viewer]").getByRole("button", { name: "Delete from archive" }).click();
-    const confirm = A.getByRole("dialog", { name: "Delete from the archive?" });
+    const confirm = A.getByRole("dialog", { name: "Delete from the archive?" }).or(A.getByRole("alertdialog", { name: "Delete from the archive?" }));
     await confirm.waitFor({ timeout: T });
     await confirm.getByRole("button", { name: "Delete", exact: true }).click();
     await check("Delete takes it out of the archive", A.locator(`[data-archive-tile="${photo.id}"]`).waitFor({ state: "detached", timeout: T }));
@@ -573,7 +573,7 @@ try {
     const secondRow = A.locator(`[data-scheduled-update="${second.status_id}"]`);
     await secondRow.waitFor({ timeout: T });
     await secondRow.getByRole("button", { name: "Cancel the scheduled update" }).click();
-    const cancel = A.getByRole("dialog", { name: "Cancel this scheduled update?" });
+    const cancel = A.getByRole("dialog", { name: "Cancel this scheduled update?" }).or(A.getByRole("alertdialog", { name: "Cancel this scheduled update?" }));
     await cancel.waitFor({ timeout: T });
     await shot(A, "17-ada-scheduled-cancel-desktop.png");
     await cancel.getByRole("button", { name: "Cancel update" }).click();

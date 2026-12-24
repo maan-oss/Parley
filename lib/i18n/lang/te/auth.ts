@@ -47,7 +47,6 @@ export const te: Translation<typeof en> = {
   "field.birthDatePick": "క్యాలెండర్ నుండి ఎంచుకోండి",
   "field.birthDateHint": "Parley 13 ఏళ్లు లేదా ఆ పైబడిన వారి కోసం. మీ వయసును మేము తనిఖీ చేస్తాము, పుట్టిన తేదీని ఉంచుకోము.",
   "field.phoneIndia": "ఫోన్ నంబర్",
-  "field.phoneHintIndia": "భారతీయ నంబర్ ఈ ఖాతాను ఒక సిమ్‌కు లింక్ చేస్తుంది.",
   "step.phoneProof": "మీ ఫోన్ నంబర్ ఏమిటి?",
   "field.phoneProofHint": "దాన్ని తనిఖీ చేయడానికి మీకు SMS ద్వారా కోడ్ పంపుతాం. మీ నంబర్ దాగి ఉంటుంది: ఇతరులు మిమ్మల్ని యూజర్‌నేమ్‌తో కనుగొంటారు.",
   "step.code": "కోడ్ నమోదు చేయండి",

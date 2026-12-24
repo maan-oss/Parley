@@ -47,7 +47,6 @@ export const af: Translation<typeof en> = {
   "field.birthDatePick": "Kies op ’n kalender",
   "field.birthDateHint": "Parley is vir mense van 13 jaar en ouer. Ons kontroleer jou ouderdom en bewaar nie jou geboortedatum nie.",
   "field.phoneIndia": "Foonnommer",
-  "field.phoneHintIndia": "’n Indiese nommer koppel hierdie rekening aan ’n SIM.",
   "step.phoneProof": "Wat is jou foonnommer?",
   "field.phoneProofHint": "Ons stuur vir jou 'n kode per SMS om dit na te gaan. Jou nommer bly versteek: mense vind jou volgens jou gebruikersnaam.",
   "step.code": "Voer die kode in",

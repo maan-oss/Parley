@@ -803,7 +803,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           ? sent
             ? t("auth.code.sentTo", { number: sent.to })
             : t("auth.field.phoneProofHint")
-          : t("auth.field.phoneHintIndia")
+          : t("errors.auth.phoneRequired")
         : null;
   const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
   // A recovery code belongs to one username, so the code can't be pasted or sent until the username is typed.

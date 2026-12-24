@@ -47,7 +47,6 @@ export const lv: Translation<typeof en> = {
   "field.birthDatePick": "Izvēlēties kalendārā",
   "field.birthDateHint": "Parley ir paredzēts cilvēkiem, kuri ir vismaz 13 gadus veci. Mēs pārbaudām jūsu vecumu un nesaglabājam jūsu dzimšanas datumu.",
   "field.phoneIndia": "Tālruņa numurs",
-  "field.phoneHintIndia": "Indijas numurs sasaista šo kontu ar SIM karti.",
   "step.phoneProof": "Kāds ir tavs tālruņa numurs?",
   "field.phoneProofHint": "Pārbaudei nosūtīsim tev kodu īsziņā. Numurs paliek slēpts: tevi atrod pēc lietotājvārda.",
   "step.code": "Ievadi kodu",

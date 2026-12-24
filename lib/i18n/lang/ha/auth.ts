@@ -47,7 +47,6 @@ export const ha: Translation<typeof en> = {
   "field.birthDatePick": "Zaɓa daga kalanda",
   "field.birthDateHint": "Parley na mutane masu shekaru 13 zuwa sama ne. Muna duba shekarunka, ba mu adana ranar haihuwarka ba.",
   "field.phoneIndia": "Lambar waya",
-  "field.phoneHintIndia": "Lambar Indiya tana haɗa wannan asusun da SIM.",
   "step.phoneProof": "Mene ne lambar wayarka?",
   "field.phoneProofHint": "Za mu tura maka lamba ta SMS don tabbatar da ita. Lambarka tana ɓoye: mutane suna samunka da sunan mai amfani.",
   "step.code": "Shigar da lambar",

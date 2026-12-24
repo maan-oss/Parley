@@ -47,7 +47,6 @@ export const ky: Translation<typeof en> = {
   "field.birthDatePick": "Календардан тандоо",
   "field.birthDateHint": "Parley 13 жаш жана андан улуу адамдар үчүн. Биз жашыңызды текшеребиз жана туулган күнүңүздү сактабайбыз.",
   "field.phoneIndia": "Телефон номери",
-  "field.phoneHintIndia": "Индиянын номери бул аккаунтту SIM-картага байлайт.",
   "step.phoneProof": "Телефон номериңиз кандай?",
   "field.phoneProofHint": "Текшерүү үчүн SMS аркылуу код жөнөтөбүз. Номериңиз жашыруун калат: сизди колдонуучу атыңыз менен табышат.",
   "step.code": "Кодду киргизиңиз",

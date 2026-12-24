@@ -336,7 +336,7 @@ try {
   await check("strict mode lists the hold and two-step verification before it turns on", (async () => {
     await A.goto(`${BASE}/settings/privacy`);
     await A.getByRole("switch", { name: "Strict mode", exact: true }).click();
-    const ask = A.getByRole("dialog", { name: "Turn on strict mode?", exact: true });
+    const ask = A.getByRole("dialog", { name: "Turn on strict mode?", exact: true }).or(A.getByRole("alertdialog", { name: "Turn on strict mode?", exact: true }));
     await ask.getByText("Messages to a verified contact wait if their safety number changes", { exact: true }).waitFor({ timeout: T });
     await ask.locator('[data-strict-two-step="off"]').waitFor({ timeout: T });
     await shot(A, "6-strict-ask.png");

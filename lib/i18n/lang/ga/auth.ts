@@ -47,7 +47,6 @@ export const ga: Translation<typeof en> = {
   "field.birthDatePick": "Roghnaigh ó fhéilire",
   "field.birthDateHint": "Tá Parley do dhaoine 13 bliana d’aois agus os a chionn. Seiceálaimid d’aois agus ní choinnímid do dháta breithe.",
   "field.phoneIndia": "Uimhir fóin",
-  "field.phoneHintIndia": "Ceanglaíonn uimhir Indiach an cuntas seo le SIM.",
   "step.phoneProof": "Cad é d'uimhir fóin?",
   "field.phoneProofHint": "Seolfaimid cód chugat i dteachtaireacht téacs chun í a sheiceáil. Fanann d'uimhir i bhfolach: aimsíonn daoine thú le d'ainm úsáideora.",
   "step.code": "Cuir isteach an cód",

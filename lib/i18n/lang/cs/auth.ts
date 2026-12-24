@@ -47,7 +47,6 @@ export const cs: Translation<typeof en> = {
   "field.birthDatePick": "Vybrat v kalendáři",
   "field.birthDateHint": "Parley je určen lidem od 13 let. Váš věk ověřujeme a datum narození neukládáme.",
   "field.phoneIndia": "Telefonní číslo",
-  "field.phoneHintIndia": "Indické číslo propojí tento účet s SIM kartou.",
   "step.phoneProof": "Jaké máte telefonní číslo?",
   "field.phoneProofHint": "Pošleme vám SMS s kódem, abychom ho ověřili. Číslo zůstane skryté: lidé vás najdou podle uživatelského jména.",
   "step.code": "Zadejte kód",

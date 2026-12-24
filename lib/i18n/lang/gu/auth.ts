@@ -48,7 +48,6 @@ export const gu: Translation<typeof en> = {
   "field.birthDatePick": "કૅલેન્ડરમાંથી પસંદ કરો",
   "field.birthDateHint": "Parley 13 વર્ષ કે તેથી વધુ વયના લોકો માટે છે. અમે તમારી ઉંમર ચકાસીએ છીએ અને જન્મ તારીખ રાખતા નથી.",
   "field.phoneIndia": "ફોન નંબર",
-  "field.phoneHintIndia": "ભારતીય નંબર આ ખાતાને SIM સાથે જોડે છે.",
   "step.phoneProof": "તમારો ફોન નંબર શું છે?",
   "field.phoneProofHint": "તેને ચકાસવા અમે તમને SMS માં કોડ મોકલીશું. તમારો નંબર છુપો રહે છે: લોકો તમને યુઝરનેમથી શોધે છે.",
   "step.code": "કોડ લખો",

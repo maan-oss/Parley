@@ -47,7 +47,6 @@ export const kk: Translation<typeof en> = {
   "field.birthDatePick": "Күнтізбеден таңдау",
   "field.birthDateHint": "Parley 13 жас және одан үлкен адамдарға арналған. Біз жасыңызды тексереміз және туған күніңізді сақтамаймыз.",
   "field.phoneIndia": "Телефон нөмірі",
-  "field.phoneHintIndia": "Үндістан нөмірі бұл аккаунтты SIM-картаға байлайды.",
   "step.phoneProof": "Телефон нөміріңіз қандай?",
   "field.phoneProofHint": "Тексеру үшін SMS арқылы код жібереміз. Нөміріңіз жасырын қалады: сізді пайдаланушы атыңыз арқылы табады.",
   "step.code": "Кодты енгізіңіз",

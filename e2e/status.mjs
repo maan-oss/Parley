@@ -304,7 +304,7 @@ try {
   // Delete is under the viewer's More options menu (redesign).
   await A.getByRole("button", { name: "More options", exact: true }).click();
   await A.getByRole("menuitem", { name: "Delete update", exact: true }).click();
-  const confirm = A.getByRole("dialog", { name: "Delete this update?" });
+  const confirm = A.getByRole("dialog", { name: "Delete this update?" }).or(A.getByRole("alertdialog", { name: "Delete this update?" }));
   await confirm.waitFor({ timeout: T });
   await A.waitForTimeout(400);
   await A.screenshot({ path: path.join(OUT, "11-ada-delete-confirm.png") });

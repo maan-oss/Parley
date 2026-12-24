@@ -47,7 +47,6 @@ export const ru: Translation<typeof en> = {
   "field.birthDatePick": "Выбрать в календаре",
   "field.birthDateHint": "Parley предназначен для людей от 13 лет. Мы проверяем ваш возраст и не храним дату рождения.",
   "field.phoneIndia": "Номер телефона",
-  "field.phoneHintIndia": "Индийский номер привязывает аккаунт к SIM-карте.",
   "step.phoneProof": "Какой у вас номер телефона?",
   "field.phoneProofHint": "Мы отправим код в SMS, чтобы проверить номер. Он останется скрытым: вас находят по имени пользователя.",
   "step.code": "Введите код",

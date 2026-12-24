@@ -337,7 +337,7 @@ try {
   }
   await badge.click();
   await A.getByRole("menuitem", { name: "Remove photo" }).click();
-  await A.getByRole("dialog", { name: "Remove profile photo?" }).getByRole("button", { name: "Remove", exact: true }).click();
+  await A.getByRole("dialog", { name: "Remove profile photo?" }).or(A.getByRole("alertdialog", { name: "Remove profile photo?" })).getByRole("button", { name: "Remove", exact: true }).click();
   await check("Ada's own profile shows initials after removing the photo", waitAvatar(A, ownFace, "initials"));
   await check("Ben sees Ada's initials again in the header, live", waitAvatar(B, benHeader, "initials"));
   await check("and in the chat list", waitAvatar(B, benRow, "initials"));

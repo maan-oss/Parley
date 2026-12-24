@@ -220,7 +220,7 @@ try {
   // ----- 5. Ben leaves -----
   await B.goto(`${groupUrl}/info`);
   await B.getByText("Quitter le groupe", { exact: true }).click();
-  const exitSheet = B.getByRole("dialog", { name: "Quitter ce groupe\u00a0?" });
+  const exitSheet = B.getByRole("dialog", { name: "Quitter ce groupe\u00a0?" }).or(B.getByRole("alertdialog", { name: "Quitter ce groupe\u00a0?" }));
   // The leave is a server action on the info page. Wait for its answer before the page moves on: a navigation would cancel
   // the request, and Ben would never leave.
   const left = B.waitForResponse((r) => r.request().method() === "POST" && r.url().startsWith(`${groupUrl}/info`), { timeout: T });

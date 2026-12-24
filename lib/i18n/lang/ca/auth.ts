@@ -47,7 +47,6 @@ export const ca: Translation<typeof en> = {
   "field.birthDatePick": "Tria-la al calendari",
   "field.birthDateHint": "Parley és per a persones de 13 anys o més. Comprovem la teva edat i no guardem la data de naixement.",
   "field.phoneIndia": "Número de telèfon",
-  "field.phoneHintIndia": "Un número de l’Índia vincula aquest compte amb una SIM.",
   "step.phoneProof": "Quin és el teu número de telèfon?",
   "field.phoneProofHint": "T'enviarem un codi per SMS per comprovar-lo. El número queda amagat: la gent et troba pel nom d'usuari.",
   "step.code": "Introdueix el codi",

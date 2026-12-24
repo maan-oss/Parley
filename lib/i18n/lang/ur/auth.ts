@@ -47,7 +47,6 @@ export const ur: Translation<typeof en> = {
   "field.birthDatePick": "کیلنڈر سے منتخب کریں",
   "field.birthDateHint": "Parley 13 سال یا اس سے زیادہ عمر کے لوگوں کے لیے ہے۔ ہم آپ کی عمر چیک کرتے ہیں اور تاریخ پیدائش محفوظ نہیں کرتے۔",
   "field.phoneIndia": "فون نمبر",
-  "field.phoneHintIndia": "بھارتی نمبر اس اکاؤنٹ کو ایک سم سے جوڑ دیتا ہے۔",
   "step.phoneProof": "آپ کا فون نمبر کیا ہے؟",
   "field.phoneProofHint": "اسے جانچنے کے لیے ہم آپ کو SMS سے ایک کوڈ بھیجیں گے۔ آپ کا نمبر چھپا رہتا ہے: لوگ آپ کو یوزرنیم سے ڈھونڈتے ہیں۔",
   "step.code": "کوڈ درج کریں",

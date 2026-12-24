@@ -47,7 +47,6 @@ export const si: Translation<typeof en> = {
   "field.birthDatePick": "දින දර්ශනයෙන් තෝරන්න",
   "field.birthDateHint": "Parley වයස අවුරුදු 13 හෝ ඊට වැඩි පුද්ගලයින් සඳහායි. අපි ඔබේ වයස පරීක්ෂා කරන අතර උපන් දිනය තබා ගන්නේ නැත.",
   "field.phoneIndia": "දුරකථන අංකය",
-  "field.phoneHintIndia": "ඉන්දියානු අංකයක් මෙම ගිණුම SIM එකකට සම්බන්ධ කරයි.",
   "step.phoneProof": "ඔබගේ දුරකථන අංකය කුමක්ද?",
   "field.phoneProofHint": "එය තහවුරු කිරීමට අපි ඔබට SMS මගින් කේතයක් එවන්නෙමු. ඔබගේ අංකය සැඟවී පවතී: අය ඔබව පරිශීලක නාමයෙන් සොයා ගනී.",
   "step.code": "කේතය ඇතුළු කරන්න",

@@ -47,7 +47,6 @@ export const zhCN: Translation<typeof en> = {
   "field.birthDatePick": "从日历中选择",
   "field.birthDateHint": "Parley 面向 13 岁及以上的用户。我们会核实你的年龄，但不会保存你的出生日期。",
   "field.phoneIndia": "电话号码",
-  "field.phoneHintIndia": "印度号码会将此账号与 SIM 卡绑定。",
   "step.phoneProof": "你的手机号是多少？",
   "field.phoneProofHint": "我们会发送短信验证码来确认。你的号码会保持隐藏：别人通过用户名找到你。",
   "step.code": "输入验证码",

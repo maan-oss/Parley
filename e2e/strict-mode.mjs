@@ -77,7 +77,7 @@ try {
   })());
   await check("turning it on asks first, saying what changes", (async () => {
     await strictSwitch().click();
-    const ask = A.getByRole("dialog", { name: "Turn on strict mode?", exact: true });
+    const ask = A.getByRole("dialog", { name: "Turn on strict mode?", exact: true }).or(A.getByRole("alertdialog", { name: "Turn on strict mode?", exact: true }));
     await ask.waitFor({ timeout: T });
     await ask.getByText("Only contacts can message you", { exact: true }).waitFor({ timeout: T });
     // Beyond WhatsApp's list: the hold on a verified contact's new safety number, and two-step verification's state.

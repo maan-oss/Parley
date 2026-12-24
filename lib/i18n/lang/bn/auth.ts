@@ -47,7 +47,6 @@ export const bn: Translation<typeof en> = {
   "field.birthDatePick": "ক্যালেন্ডার থেকে বেছে নিন",
   "field.birthDateHint": "Parley ১৩ বছর বা তার বেশি বয়সীদের জন্য। আমরা আপনার বয়স যাচাই করি এবং জন্ম তারিখ রাখি না।",
   "field.phoneIndia": "ফোন নম্বর",
-  "field.phoneHintIndia": "ভারতীয় নম্বর দিলে এই অ্যাকাউন্ট একটি সিমের সঙ্গে যুক্ত হয়।",
   "step.phoneProof": "আপনার ফোন নম্বর কী?",
   "field.phoneProofHint": "যাচাই করতে আমরা আপনাকে একটি কোড টেক্সট করব। আপনার নম্বর লুকানো থাকে: লোকে আপনাকে ইউজারনেম দিয়ে খুঁজে পায়।",
   "step.code": "কোডটি লিখুন",

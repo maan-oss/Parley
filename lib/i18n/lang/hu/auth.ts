@@ -47,7 +47,6 @@ export const hu: Translation<typeof en> = {
   "field.birthDatePick": "Választás naptárból",
   "field.birthDateHint": "A Parley 13 éves és idősebb személyeknek készült. Ellenőrizzük a korodat, és nem tároljuk a születési dátumodat.",
   "field.phoneIndia": "Telefonszám",
-  "field.phoneHintIndia": "Egy indiai szám a fiókot egy SIM-kártyához köti.",
   "step.phoneProof": "Mi a telefonszámod?",
   "field.phoneProofHint": "Az ellenőrzéshez SMS-ben küldünk egy kódot. A számod rejtve marad: a felhasználóneved alapján találnak meg.",
   "step.code": "Írd be a kódot",

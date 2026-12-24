@@ -47,7 +47,6 @@ export const fi: Translation<typeof en> = {
   "field.birthDatePick": "Valitse kalenterista",
   "field.birthDateHint": "Parley on tarkoitettu vähintään 13-vuotiaille. Tarkistamme ikäsi emmekä tallenna syntymäaikaasi.",
   "field.phoneIndia": "Puhelinnumero",
-  "field.phoneHintIndia": "Intialainen numero yhdistää tämän tilin SIM-korttiin.",
   "step.phoneProof": "Mikä on puhelinnumerosi?",
   "field.phoneProofHint": "Lähetämme sinulle tekstiviestillä koodin numeron tarkistamiseksi. Numerosi pysyy piilossa: sinut löydetään käyttäjänimelläsi.",
   "step.code": "Anna koodi",

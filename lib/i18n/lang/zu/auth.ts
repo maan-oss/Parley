@@ -47,7 +47,6 @@ export const zu: Translation<typeof en> = {
   "field.birthDatePick": "Khetha kukhalenda",
   "field.birthDateHint": "I-Parley ngabantu abaneminyaka engu-13 nangaphezulu. Sihlola iminyaka yakho asigcini usuku lokuzalwa lwakho.",
   "field.phoneIndia": "Inombolo yefoni",
-  "field.phoneHintIndia": "Inombolo yase-India ixhumanisa le akhawunti ne-SIM.",
   "step.phoneProof": "Iyini inombolo yakho yocingo?",
   "field.phoneProofHint": "Sizokuthumelela ikhodi nge-SMS ukuze siyihlole. Inombolo yakho ihlala ifihliwe: abantu bakuthola ngegama lakho lomsebenzisi.",
   "step.code": "Faka ikhodi",

@@ -47,7 +47,6 @@ export const fa: Translation<typeof en> = {
   "field.birthDatePick": "انتخاب از تقویم",
   "field.birthDateHint": "Parley برای افراد ۱۳ سال به بالا است. سن شما را بررسی می‌کنیم و تاریخ تولد شما را نگه نمی‌داریم.",
   "field.phoneIndia": "شماره تلفن",
-  "field.phoneHintIndia": "شماره هندی این حساب را به یک سیم‌کارت پیوند می‌دهد.",
   "step.phoneProof": "شمارهٔ تلفنت چیه؟",
   "field.phoneProofHint": "برای بررسی، یک کد با پیامک برایت می‌فرستیم. شماره‌ات پنهان می‌ماند: دیگران تو را با نام کاربری پیدا می‌کنند.",
   "step.code": "کد را وارد کن",

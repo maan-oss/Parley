@@ -47,7 +47,6 @@ export const pa: Translation<typeof en> = {
   "field.birthDatePick": "ਕੈਲੰਡਰ ਤੋਂ ਚੁਣੋ",
   "field.birthDateHint": "Parley 13 ਸਾਲ ਅਤੇ ਇਸ ਤੋਂ ਵੱਧ ਉਮਰ ਦੇ ਲੋਕਾਂ ਲਈ ਹੈ। ਅਸੀਂ ਤੁਹਾਡੀ ਉਮਰ ਜਾਂਚਦੇ ਹਾਂ ਅਤੇ ਜਨਮ ਮਿਤੀ ਨਹੀਂ ਰੱਖਦੇ।",
   "field.phoneIndia": "ਫ਼ੋਨ ਨੰਬਰ",
-  "field.phoneHintIndia": "ਭਾਰਤੀ ਨੰਬਰ ਇਸ ਖਾਤੇ ਨੂੰ ਇੱਕ ਸਿਮ ਨਾਲ ਜੋੜਦਾ ਹੈ।",
   "step.phoneProof": "ਤੁਹਾਡਾ ਫ਼ੋਨ ਨੰਬਰ ਕੀ ਹੈ?",
   "field.phoneProofHint": "ਇਸਨੂੰ ਜਾਂਚਣ ਲਈ ਅਸੀਂ ਤੁਹਾਨੂੰ SMS ਰਾਹੀਂ ਕੋਡ ਭੇਜਾਂਗੇ। ਤੁਹਾਡਾ ਨੰਬਰ ਲੁਕਿਆ ਰਹਿੰਦਾ ਹੈ: ਲੋਕ ਤੁਹਾਨੂੰ ਯੂਜ਼ਰਨੇਮ ਨਾਲ ਲੱਭਦੇ ਹਨ।",
   "step.code": "ਕੋਡ ਪਾਓ",

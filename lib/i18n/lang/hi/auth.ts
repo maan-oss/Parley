@@ -47,7 +47,6 @@ export const hi: Translation<typeof en> = {
   "field.birthDatePick": "कैलेंडर से चुनें",
   "field.birthDateHint": "Parley 13 वर्ष या उससे अधिक आयु के लोगों के लिए है। हम आपकी आयु जाँचते हैं और आपकी जन्म तिथि सहेजकर नहीं रखते।",
   "field.phoneIndia": "फ़ोन नंबर",
-  "field.phoneHintIndia": "भारतीय नंबर इस खाते को एक SIM से जोड़ देता है।",
   "step.phoneProof": "आपका फ़ोन नंबर क्या है?",
   "field.phoneProofHint": "इसे जाँचने के लिए हम आपको SMS से एक कोड भेजेंगे। आपका नंबर छिपा रहता है: लोग आपको यूज़रनेम से ढूँढते हैं।",
   "step.code": "कोड डालें",

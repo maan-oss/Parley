@@ -47,7 +47,6 @@ export const sq: Translation<typeof en> = {
   "field.birthDatePick": "Zgjidh nga kalendari",
   "field.birthDateHint": "Parley është për persona 13 vjeç e lart. Ne e kontrollojmë moshën tuaj dhe nuk e ruajmë datën e lindjes.",
   "field.phoneIndia": "Numri i telefonit",
-  "field.phoneHintIndia": "Një numër indian e lidh këtë llogari me një SIM.",
   "step.phoneProof": "Cili është numri yt i telefonit?",
   "field.phoneProofHint": "Do të të dërgojmë një kod me SMS për ta kontrolluar. Numri yt mbetet i fshehur: të tjerët të gjejnë nga emri i përdoruesit.",
   "step.code": "Fut kodin",

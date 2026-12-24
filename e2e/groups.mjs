@@ -348,7 +348,7 @@ try {
   // 8. Ada leaves while she's the only admin. Ben, in the group longest after her, becomes its admin.
   await A.goto(`${groupUrl}/info`);
   await A.getByText("Exit group", { exact: true }).click();
-  const exitSheet = A.getByRole("dialog", { name: "Exit this group?" });
+  const exitSheet = A.getByRole("dialog", { name: "Exit this group?" }).or(A.getByRole("alertdialog", { name: "Exit this group?" }));
   await check("the exit confirmation says Ben will become an admin", exitSheet.getByText(/so Ben will become one/).waitFor({ timeout: T }));
   await exitSheet.getByRole("button", { name: "Exit group", exact: true }).click();
   await B.goto(groupUrl);

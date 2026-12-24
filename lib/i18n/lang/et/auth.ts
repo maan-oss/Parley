@@ -47,7 +47,6 @@ export const et: Translation<typeof en> = {
   "field.birthDatePick": "Vali kalendrist",
   "field.birthDateHint": "Parley on mõeldud 13-aastastele ja vanematele inimestele. Kontrollime teie vanust ega salvesta sünnikuupäeva.",
   "field.phoneIndia": "Telefoninumber",
-  "field.phoneHintIndia": "India number seob selle konto SIM-kaardiga.",
   "step.phoneProof": "Mis on sinu telefoninumber?",
   "field.phoneProofHint": "Saadame selle kontrollimiseks SMS-iga koodi. Number jääb peidetuks: sind leitakse kasutajanime järgi.",
   "step.code": "Sisesta kood",

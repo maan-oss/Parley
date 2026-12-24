@@ -47,7 +47,6 @@ export const hr: Translation<typeof en> = {
   "field.birthDatePick": "Odaberi u kalendaru",
   "field.birthDateHint": "Parley je namijenjen osobama od 13 godina i starijima. Provjeravamo vašu dob i ne pohranjujemo vaš datum rođenja.",
   "field.phoneIndia": "Broj telefona",
-  "field.phoneHintIndia": "Indijski broj povezuje ovaj račun sa SIM-om.",
   "step.phoneProof": "Koji je tvoj broj telefona?",
   "field.phoneProofHint": "Poslat ćemo ti kod SMS-om da ga provjerimo. Broj ostaje skriven: ljudi te pronalaze po korisničkom imenu.",
   "step.code": "Upiši kod",

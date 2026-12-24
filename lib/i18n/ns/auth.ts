@@ -22,7 +22,6 @@ export const en = {
   "field.username": "Username",
   "field.usernameHint": "3 to 24 letters and numbers",
   "field.phoneIndia": "Phone number",
-  "field.phoneHintIndia": "An Indian number ties this account to a SIM.",
   "step.phoneProof": "What's your phone number?",
   "field.phoneProofHint": "We'll text you a code to check it. Your number stays hidden: people find you by your username.",
   "step.code": "Enter the code",

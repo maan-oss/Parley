@@ -47,7 +47,6 @@ export const de: Translation<typeof en> = {
   "field.birthDatePick": "Im Kalender auswählen",
   "field.birthDateHint": "Parley richtet sich an Menschen ab 13 Jahren. Wir prüfen Ihr Alter und speichern Ihr Geburtsdatum nicht.",
   "field.phoneIndia": "Telefonnummer",
-  "field.phoneHintIndia": "Eine indische Nummer verknüpft dieses Konto mit einer SIM-Karte.",
   "step.phoneProof": "Wie lautet deine Telefonnummer?",
   "field.phoneProofHint": "Wir schicken dir zur Bestätigung einen Code per SMS. Deine Nummer bleibt verborgen: Man findet dich über deinen Benutzernamen.",
   "step.code": "Code eingeben",

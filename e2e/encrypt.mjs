@@ -409,7 +409,7 @@ await check("Ben signs out, and this browser's keys and read text are gone", (as
   await B.goto(`${BASE}/settings`);
   await B.getByRole("button", { name: "Sign out", exact: true }).click();
   // Signing out asks first (the confirm sheet), so the sheet's own button ends it.
-  await B.getByRole("dialog").getByRole("button", { name: "Sign out", exact: true }).click();
+  await B.locator('[role="dialog"], [role="alertdialog"]').getByRole("button", { name: "Sign out", exact: true }).click();
   await B.waitForURL("**/welcome", { timeout: T });
   // Sign-out ends by loading the sign-in page in full, after the wipe. The check reads that new page, and waits out a
   // load that is still settling (a read during a navigation finds no page to read from).

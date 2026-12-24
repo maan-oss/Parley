@@ -47,7 +47,6 @@ export const it: Translation<typeof en> = {
   "field.birthDatePick": "Scegli dal calendario",
   "field.birthDateHint": "Parley è per persone di 13 anni o più. Verifichiamo la tua età e non conserviamo la tua data di nascita.",
   "field.phoneIndia": "Numero di telefono",
-  "field.phoneHintIndia": "Un numero indiano collega questo account a una SIM.",
   "step.phoneProof": "Qual è il tuo numero di telefono?",
   "field.phoneProofHint": "Ti invieremo un codice via SMS per verificarlo. Il numero resta nascosto: ti trovano con il nome utente.",
   "step.code": "Inserisci il codice",

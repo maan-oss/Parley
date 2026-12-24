@@ -47,7 +47,6 @@ export const ja: Translation<typeof en> = {
   "field.birthDatePick": "カレンダーから選ぶ",
   "field.birthDateHint": "Parley は13歳以上の方を対象としています。年齢を確認しますが、生年月日は保存しません。",
   "field.phoneIndia": "電話番号",
-  "field.phoneHintIndia": "インドの電話番号は、このアカウントをSIMに紐づけます。",
   "step.phoneProof": "電話番号を入力してください",
   "field.phoneProofHint": "確認のため、SMSでコードを送ります。番号は表示されず、ほかの人はユーザー名であなたを見つけます。",
   "step.code": "コードを入力",

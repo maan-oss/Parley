@@ -214,7 +214,7 @@ function storeEntries(page, store) {
   }), store);
 }
 
-const backupDialog = (page, name) => page.getByRole("dialog", { name, exact: true });
+const backupDialog = (page, name) => page.getByRole("dialog", { name, exact: true }).or(page.getByRole("alertdialog", { name, exact: true }));
 
 // Settings → Chats → Chat backup. A click that lands before the page's scripts are running does nothing, so the page is
 // loaded and checked until its header shows.
@@ -537,7 +537,7 @@ try {
   await check("Cy's phone is replaced: signed out, its storage cleared, the passkey kept", (async () => {
     await P.goto(`${BASE}/settings`);
     await P.getByRole("button", { name: "Sign out", exact: true }).click();
-    await P.getByRole("dialog").getByRole("button", { name: "Sign out", exact: true }).click();
+    await P.locator('[role="dialog"], [role="alertdialog"]').getByRole("button", { name: "Sign out", exact: true }).click();
     await P.waitForURL("**/welcome", { timeout: T });
     // The page still holds its database connections, and a clear can stall while it does: leave the page first.
     await P.goto("about:blank");

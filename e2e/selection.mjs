@@ -163,7 +163,7 @@ try {
   await selectViaMenu(A, "Pick one");
   await rowWith(A, "Pick two").click();
   await A.getByRole("button", { name: "Delete", exact: true }).click();
-  const del = A.getByRole("dialog", { name: "Delete 2 messages?" });
+  const del = A.getByRole("dialog", { name: "Delete 2 messages?" }).or(A.getByRole("alertdialog", { name: "Delete 2 messages?" }));
   await del.waitFor({ timeout: T });
   await A.waitForTimeout(700);
   await A.screenshot({ path: path.join(OUT, "2-delete-sheet.png") });

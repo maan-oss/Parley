@@ -47,7 +47,6 @@ export const he: Translation<typeof en> = {
   "field.birthDatePick": "בחירה מלוח שנה",
   "field.birthDateHint": "Parley מיועד לאנשים בני 13 ומעלה. אנחנו בודקים את הגיל שלכם ולא שומרים את תאריך הלידה שלכם.",
   "field.phoneIndia": "מספר טלפון",
-  "field.phoneHintIndia": "מספר הודי קושר את החשבון הזה לכרטיס SIM.",
   "step.phoneProof": "מה מספר הטלפון שלך?",
   "field.phoneProofHint": "נשלח לך קוד ב-SMS כדי לאמת אותו. המספר נשאר מוסתר: מוצאים אותך לפי שם המשתמש.",
   "step.code": "הזנת הקוד",

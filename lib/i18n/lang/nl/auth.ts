@@ -47,7 +47,6 @@ export const nl: Translation<typeof en> = {
   "field.birthDatePick": "Kiezen in een kalender",
   "field.birthDateHint": "Parley is bedoeld voor mensen van 13 jaar en ouder. We controleren je leeftijd en bewaren je geboortedatum niet.",
   "field.phoneIndia": "Telefoonnummer",
-  "field.phoneHintIndia": "Een Indiaas nummer koppelt dit account aan een simkaart.",
   "step.phoneProof": "Wat is je telefoonnummer?",
   "field.phoneProofHint": "We sturen je een code per sms om het te controleren. Je nummer blijft verborgen: mensen vinden je via je gebruikersnaam.",
   "step.code": "Voer de code in",

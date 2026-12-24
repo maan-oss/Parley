@@ -47,7 +47,6 @@ export const zhTW: Translation<typeof en> = {
   "field.birthDatePick": "從日曆中選擇",
   "field.birthDateHint": "Parley 適用於 13 歲以上的使用者。我們會核實你的年齡，但不會保存你的出生日期。",
   "field.phoneIndia": "電話號碼",
-  "field.phoneHintIndia": "印度號碼會將此帳號與 SIM 卡綁定。",
   "step.phoneProof": "你的手機號碼是多少？",
   "field.phoneProofHint": "我們會傳送簡訊驗證碼來確認。你的號碼會保持隱藏：別人透過使用者名稱找到你。",
   "step.code": "輸入驗證碼",

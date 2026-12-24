@@ -47,7 +47,6 @@ export const lo: Translation<typeof en> = {
   "field.birthDatePick": "ເລືອກຈາກປະຕິທິນ",
   "field.birthDateHint": "Parley ສຳລັບຜູ້ທີ່ອາຍຸ 13 ປີຂຶ້ນໄປ. ພວກເຮົາກວດອາຍຸຂອງທ່ານ ແລະ ບໍ່ເກັບວັນເດືອນປີເກີດຂອງທ່ານ.",
   "field.phoneIndia": "ເບີໂທລະສັບ",
-  "field.phoneHintIndia": "ເບີອິນເດຍຈະຜູກບັນຊີນີ້ກັບ SIM.",
   "step.phoneProof": "ເບີໂທລະສັບຂອງທ່ານແມ່ນຫຍັງ?",
   "field.phoneProofHint": "ພວກເຮົາຈະສົ່ງລະຫັດທາງ SMS ເພື່ອກວດສອບ. ເບີຂອງທ່ານຈະຖືກເຊື່ອງໄວ້: ຄົນອື່ນຊອກຫາທ່ານດ້ວຍຊື່ຜູ້ໃຊ້.",
   "step.code": "ໃສ່ລະຫັດ",

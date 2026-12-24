@@ -47,7 +47,6 @@ export const lt: Translation<typeof en> = {
   "field.birthDatePick": "Pasirinkti kalendoriuje",
   "field.birthDateHint": "Parley skirta 13 metų ir vyresniems žmonėms. Patikriname jūsų amžių ir nesaugome gimimo datos.",
   "field.phoneIndia": "Telefono numeris",
-  "field.phoneHintIndia": "Indijos numeris susieja šią paskyrą su SIM kortele.",
   "step.phoneProof": "Koks jūsų telefono numeris?",
   "field.phoneProofHint": "Patikrinimui atsiųsime kodą SMS žinute. Numeris lieka paslėptas: jus randa pagal naudotojo vardą.",
   "step.code": "Įveskite kodą",

@@ -47,7 +47,6 @@ export const vi: Translation<typeof en> = {
   "field.birthDatePick": "Chọn trên lịch",
   "field.birthDateHint": "Parley dành cho người từ 13 tuổi trở lên. Chúng tôi kiểm tra tuổi của bạn và không lưu ngày sinh.",
   "field.phoneIndia": "Số điện thoại",
-  "field.phoneHintIndia": "Số điện thoại Ấn Độ sẽ gắn tài khoản này với một SIM.",
   "step.phoneProof": "Số điện thoại của bạn là gì?",
   "field.phoneProofHint": "Chúng tôi sẽ gửi mã qua SMS để xác minh. Số của bạn được ẩn: mọi người tìm bạn qua tên người dùng.",
   "step.code": "Nhập mã",

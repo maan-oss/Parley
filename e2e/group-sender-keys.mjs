@@ -492,7 +492,7 @@ try {
   await check("Cy exits the group", (async () => {
     await C.goto(`${groupUrl}/info`);
     await C.getByText("Exit group", { exact: true }).click();
-    await C.getByRole("dialog", { name: "Exit this group?" }).getByRole("button", { name: "Exit group", exact: true }).click();
+    await C.getByRole("dialog", { name: "Exit this group?" }).or(C.getByRole("alertdialog", { name: "Exit this group?" })).getByRole("button", { name: "Exit group", exact: true }).click();
     for (let i = 0; i < 50; i++) {
       if (!(await withDb((db) => db.one("SELECT 1 AS x FROM chat_members WHERE chat_id = ? AND user_id = ?", gid, cy)))) return;
       await new Promise((r) => setTimeout(r, 200));

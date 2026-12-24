@@ -47,7 +47,6 @@ export const th: Translation<typeof en> = {
   "field.birthDatePick": "เลือกจากปฏิทิน",
   "field.birthDateHint": "Parley สำหรับผู้ที่มีอายุ 13 ปีขึ้นไป เราตรวจสอบอายุของคุณและไม่เก็บวันเกิดของคุณไว้",
   "field.phoneIndia": "หมายเลขโทรศัพท์",
-  "field.phoneHintIndia": "หมายเลขอินเดียจะผูกบัญชีนี้กับซิม",
   "step.phoneProof": "เบอร์โทรศัพท์ของคุณคืออะไร",
   "field.phoneProofHint": "เราจะส่งรหัสทาง SMS เพื่อตรวจสอบ เบอร์ของคุณจะถูกซ่อนไว้ คนอื่นจะหาคุณจากชื่อผู้ใช้",
   "step.code": "ป้อนรหัส",

@@ -47,7 +47,6 @@ export const da: Translation<typeof en> = {
   "field.birthDatePick": "Vælg i en kalender",
   "field.birthDateHint": "Parley er for personer på 13 år og derover. Vi kontrollerer din alder og gemmer ikke din fødselsdato.",
   "field.phoneIndia": "Telefonnummer",
-  "field.phoneHintIndia": "Et indisk nummer knytter denne konto til et SIM-kort.",
   "step.phoneProof": "Hvad er dit telefonnummer?",
   "field.phoneProofHint": "Vi sender dig en kode på sms for at tjekke det. Dit nummer forbliver skjult: folk finder dig via dit brugernavn.",
   "step.code": "Indtast koden",

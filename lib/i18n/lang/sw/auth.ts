@@ -47,7 +47,6 @@ export const sw: Translation<typeof en> = {
   "field.birthDatePick": "Chagua kwenye kalenda",
   "field.birthDateHint": "Parley ni kwa watu wenye umri wa miaka 13 au zaidi. Tunakagua umri wako na hatuhifadhi tarehe yako ya kuzaliwa.",
   "field.phoneIndia": "Namba ya simu",
-  "field.phoneHintIndia": "Namba ya India huunganisha akaunti hii na SIM kadi.",
   "step.phoneProof": "Namba yako ya simu ni ipi?",
   "field.phoneProofHint": "Tutakutumia msimbo kwa SMS ili kuithibitisha. Namba yako inabaki imefichwa: watu wanakupata kwa jina lako la mtumiaji.",
   "step.code": "Weka msimbo",

@@ -47,7 +47,6 @@ export const ro: Translation<typeof en> = {
   "field.birthDatePick": "Alegeți din calendar",
   "field.birthDateHint": "Parley este pentru persoane de 13 ani și peste. Verificăm vârsta și nu păstrăm data nașterii.",
   "field.phoneIndia": "Număr de telefon",
-  "field.phoneHintIndia": "Un număr indian leagă acest cont de o cartelă SIM.",
   "step.phoneProof": "Care este numărul tău de telefon?",
   "field.phoneProofHint": "Îți trimitem un cod prin SMS ca să-l verificăm. Numărul rămâne ascuns: lumea te găsește după numele de utilizator.",
   "step.code": "Introdu codul",

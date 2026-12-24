@@ -47,7 +47,6 @@ export const uz: Translation<typeof en> = {
   "field.birthDatePick": "Taqvimdan tanlash",
   "field.birthDateHint": "Parley 13 yosh va undan katta odamlar uchun. Yoshingizni tekshiramiz va tug‘ilgan sanangizni saqlamaymiz.",
   "field.phoneIndia": "Telefon raqami",
-  "field.phoneHintIndia": "Hindiston raqami bu hisobni SIM-kartaga bog‘laydi.",
   "step.phoneProof": "Telefon raqamingiz qanday?",
   "field.phoneProofHint": "Tekshirish uchun sizga SMS orqali kod yuboramiz. Raqamingiz yashirin qoladi: sizni foydalanuvchi nomingiz orqali topishadi.",
   "step.code": "Kodni kiriting",

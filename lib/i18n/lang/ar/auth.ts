@@ -47,7 +47,6 @@ export const ar: Translation<typeof en> = {
   "field.birthDatePick": "اختر من التقويم",
   "field.birthDateHint": "Parley للأشخاص بعمر 13 عامًا فأكثر. نتحقق من عمرك ولا نحتفظ بتاريخ ميلادك.",
   "field.phoneIndia": "رقم الهاتف",
-  "field.phoneHintIndia": "الرقم الهندي يربط هذا الحساب بشريحة SIM.",
   "step.phoneProof": "ما رقم هاتفك؟",
   "field.phoneProofHint": "سنرسل إليك رمزًا في رسالة نصية للتحقق منه. يبقى رقمك مخفيًا: يجدك الناس باسم المستخدم.",
   "step.code": "أدخل الرمز",

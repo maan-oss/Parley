@@ -175,7 +175,7 @@ try {
     const sheet = await openPeople(A);
     await sheet.getByRole("button", { name: /^Ben Guest/ }).click();
     await A.getByRole("button", { name: "Remove Ben", exact: true }).click();
-    const confirm = A.getByRole("dialog", { name: "Remove Ben from the call?" });
+    const confirm = A.getByRole("dialog", { name: "Remove Ben from the call?" }).or(A.getByRole("alertdialog", { name: "Remove Ben from the call?" }));
     await confirm.waitFor({ timeout: T });
     await A.waitForTimeout(300);
     await shot(A, "7-ada-remove-confirm");
@@ -196,7 +196,7 @@ try {
   await check("Remove & block takes Cy out of the call and blocks him", async () => {
     await A.locator('[data-peer="Cy"]').click();
     await A.getByRole("button", { name: "Remove Cy", exact: true }).click();
-    await A.getByRole("dialog", { name: "Remove Cy from the call?" }).getByRole("button", { name: "Remove & block", exact: true }).click();
+    await A.getByRole("dialog", { name: "Remove Cy from the call?" }).or(A.getByRole("alertdialog", { name: "Remove Cy from the call?" })).getByRole("button", { name: "Remove & block", exact: true }).click();
     await C.getByText("You have been removed from the call by Ada Host", { exact: true }).waitFor({ timeout: T });
     await A.locator('[data-peer="Cy"]').waitFor({ state: "detached", timeout: T });
     // Ada's blocked list (Settings → Privacy) has Cy, in a second tab so her call goes on.

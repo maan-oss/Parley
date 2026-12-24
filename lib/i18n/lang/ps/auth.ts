@@ -47,7 +47,6 @@ export const ps: Translation<typeof en> = {
   "field.birthDatePick": "له جنتري څخه وټاکئ",
   "field.birthDateHint": "Parley د 13 کلنو او پورته خلکو لپاره دی. موږ ستاسو عمر چکوو او ستاسو د زیږون نیټه نه ساتو.",
   "field.phoneIndia": "د تلیفون شمېره",
-  "field.phoneHintIndia": "هندي شمېره دا حساب د سیم کارت سره تړي.",
   "step.phoneProof": "ستاسو د تلیفون شمېره څه ده؟",
   "field.phoneProofHint": "د تایید لپاره به تاسو ته په SMS کې کوډ ولېږو. ستاسو شمېره پټه پاتې کېږي: خلک مو د کارن نوم له لارې پیدا کوي.",
   "step.code": "کوډ دننه کړئ",

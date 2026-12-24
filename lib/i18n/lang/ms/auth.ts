@@ -47,7 +47,6 @@ export const ms: Translation<typeof en> = {
   "field.birthDatePick": "Pilih daripada kalendar",
   "field.birthDateHint": "Parley untuk orang berusia 13 tahun ke atas. Kami menyemak umur anda dan tidak menyimpan tarikh lahir anda.",
   "field.phoneIndia": "Nombor telefon",
-  "field.phoneHintIndia": "Nombor India mengaitkan akaun ini dengan SIM.",
   "step.phoneProof": "Apakah nombor telefon anda?",
   "field.phoneProofHint": "Kami akan hantar kod melalui SMS untuk menyemaknya. Nombor anda kekal tersembunyi: orang mencari anda melalui nama pengguna.",
   "step.code": "Masukkan kod",

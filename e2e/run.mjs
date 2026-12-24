@@ -393,7 +393,7 @@ try {
   step = "sign out";
   await E.goto(`${BASE}/settings`);
   await E.getByRole("button", { name: "Sign out", exact: true }).click();
-  await E.getByRole("dialog").getByRole("button", { name: "Sign out", exact: true }).click();
+  await E.locator('[role="dialog"], [role="alertdialog"]').getByRole("button", { name: "Sign out", exact: true }).click();
   await E.waitForURL("**/welcome", { timeout: T });
   ok("sign out returns to the welcome screen");
 } catch (err) {

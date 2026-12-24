@@ -457,14 +457,14 @@ try {
     await B.getByText(/^1 selected · /).waitFor({ timeout: T });
     await shot(B, "11-chat-files-picked");
     await B.getByRole("button", { name: "Delete", exact: true }).click();
-    const sheet = B.getByRole("dialog", { name: "Delete 1 file from this device?" });
+    const sheet = B.getByRole("dialog", { name: "Delete 1 file from this device?" }).or(B.getByRole("alertdialog", { name: "Delete 1 file from this device?" }));
     await sheet.waitFor({ timeout: T });
     await sheet.getByRole("button", { name: "Delete from this device", exact: true }).click();
     await B.getByText(/^Freed /).first().waitFor({ timeout: T });
   });
   await check("Free up space takes the chat's media off this device, and its messages stay", async () => {
     await B.getByRole("button", { name: "Free up space", exact: true }).click();
-    const sheet = B.getByRole("dialog", { name: /^Free up / });
+    const sheet = B.getByRole("dialog", { name: /^Free up / }).or(B.getByRole("alertdialog", { name: /^Free up / }));
     await sheet.waitFor({ timeout: T });
     await shot(B, "12-free-up-confirm");
     await sheet.getByRole("button", { name: "Free up space", exact: true }).click();

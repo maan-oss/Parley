@@ -513,7 +513,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                         P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp),
                     )
                     val why = when (screen) {
-                        "phone" -> if (coding) t("auth.code.sentTo", "number" to sentTo) else t(if (offer.required) "auth.field.phoneProofHint" else "auth.field.phoneHintIndia")
+                        "phone" -> if (coding) t("auth.code.sentTo", "number" to sentTo) else t(if (offer.required) "auth.field.phoneProofHint" else "errors.auth.phoneRequired")
                         "birth" -> t("auth.field.birthDateHint")
                         else -> null
                     }

@@ -283,7 +283,7 @@ try {
   // Search the web asks first, then opens the search in a new tab.
   await ctxs[CY.handle].route("https://www.google.com/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<title>search</title>" }));
   await searchButton.click();
-  const ask = C.getByRole("dialog", { name: "Search the web?" });
+  const ask = C.getByRole("dialog", { name: "Search the web?" }).or(C.getByRole("alertdialog", { name: "Search the web?" }));
   await check("Search the web asks first", ask.waitFor({ timeout: T }));
   log((await ask.getByText(/outside Parley/).count()) === 1, "and says the words leave Parley");
   await shot(C, "5-cy-search-ask.png");

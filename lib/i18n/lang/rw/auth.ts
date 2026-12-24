@@ -47,7 +47,6 @@ export const rw: Translation<typeof en> = {
   "field.birthDatePick": "Hitamo kuri kalendari",
   "field.birthDateHint": "Parley ni iy'abantu bafite imyaka 13 cyangwa irenga. Turareba imyaka yawe ntitubika itariki y'amavuko yawe.",
   "field.phoneIndia": "Nimero ya telefoni",
-  "field.phoneHintIndia": "Nimero y’u Buhinde ihuza iyi konti na SIM.",
   "step.phoneProof": "Nimero yawe ya telefone ni iyihe?",
   "field.phoneProofHint": "Tuzakoherereza kode kuri SMS kugira ngo tuyigenzure. Nimero yawe ikomeza guhishwa: abantu bakubona bakoresheje izina ukoresha.",
   "step.code": "Andika kode",

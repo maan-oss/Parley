@@ -138,7 +138,7 @@ try {
   await check("Chat info → Delete contact asks, then takes him off the list and the server's", (async () => {
     await A.goto(`${BASE}${chatPath}/info`);
     await A.getByRole("button", { name: "Delete contact", exact: true }).click();
-    await A.getByRole("dialog").getByRole("button", { name: "Delete contact", exact: true }).click();
+    await A.locator('[role="dialog"], [role="alertdialog"]').getByRole("button", { name: "Delete contact", exact: true }).click();
     await A.getByText(`Ben removed from your contacts`).waitFor({ timeout: T });
     await until(async () => ((await withDb((db) => db.one("SELECT 1 AS x FROM contact_removals WHERE user_id = ? AND contact_id = ?", adaId, benId))) ? true : "no removal row"));
     if (await contactsListed(A, BEN, false)) throw new Error("Ben is still listed");

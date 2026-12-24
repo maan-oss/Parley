@@ -130,6 +130,10 @@ try {
 
   // The wrong passphrase is refused on the sheet.
   await openBackup(N);
+  // A new device offers to bring the earlier chats from the phone: this one restores them from its file instead.
+  await N.addLocatorHandler(N.locator("[data-earlier-offer]"), async () => {
+    await N.getByRole("button", { name: "Not now", exact: true }).click();
+  });
   await restoreForm(N).locator('input[type="file"]').setInputFiles(file);
   await restoreForm(N).getByLabel("Passphrase", { exact: true }).fill("not the passphrase at all");
   await restoreForm(N).getByRole("button", { name: "Restore", exact: true }).click();

@@ -47,7 +47,6 @@ export const tr: Translation<typeof en> = {
   "field.birthDatePick": "Takvimden seçin",
   "field.birthDateHint": "Parley 13 yaş ve üzeri kişiler içindir. Yaşınızı kontrol ediyoruz ve doğum tarihinizi saklamıyoruz.",
   "field.phoneIndia": "Telefon numarası",
-  "field.phoneHintIndia": "Hint numarası, bu hesabı bir SIM karta bağlar.",
   "step.phoneProof": "Telefon numaran nedir?",
   "field.phoneProofHint": "Doğrulamak için sana SMS ile bir kod göndereceğiz. Numaran gizli kalır: insanlar seni kullanıcı adınla bulur.",
   "step.code": "Kodu gir",

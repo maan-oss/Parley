@@ -47,7 +47,6 @@ export const fil: Translation<typeof en> = {
   "field.birthDatePick": "Pumili sa kalendaryo",
   "field.birthDateHint": "Para sa mga taong 13 taong gulang pataas ang Parley. Sinusuri namin ang edad mo at hindi namin itinatago ang petsa ng kapanganakan mo.",
   "field.phoneIndia": "Numero ng telepono",
-  "field.phoneHintIndia": "Ang numerong Indian ang nag-uugnay sa account na ito sa isang SIM.",
   "step.phoneProof": "Ano ang phone number mo?",
   "field.phoneProofHint": "Ite-text namin sa iyo ang isang code para i-check ito. Nakatago ang number mo: hinahanap ka ng iba gamit ang username mo.",
   "step.code": "Ilagay ang code",

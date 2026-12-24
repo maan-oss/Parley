@@ -47,7 +47,6 @@ export const ko: Translation<typeof en> = {
   "field.birthDatePick": "달력에서 선택",
   "field.birthDateHint": "Parley는 만 13세 이상을 위한 서비스입니다. 나이를 확인하지만 생년월일은 저장하지 않습니다.",
   "field.phoneIndia": "전화번호",
-  "field.phoneHintIndia": "인도 번호는 이 계정을 SIM에 묶어 줘요.",
   "step.phoneProof": "전화번호가 무엇인가요?",
   "field.phoneProofHint": "확인을 위해 문자로 코드를 보내 드려요. 번호는 공개되지 않으며, 다른 사람은 사용자 이름으로 회원님을 찾아요.",
   "step.code": "코드 입력",

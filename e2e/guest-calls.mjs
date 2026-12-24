@@ -134,7 +134,7 @@ try {
     await A.getByRole("button", { name: "Remove Gina (Guest)", exact: true }).waitFor({ timeout: T });
     if ((await A.getByRole("button", { name: /^Message Gina/ }).count()) > 0) throw new Error("Message offered for a guest");
     await A.getByRole("button", { name: "Remove Gina (Guest)", exact: true }).click();
-    const confirm = A.getByRole("dialog", { name: "Remove Gina (Guest) from the call?" });
+    const confirm = A.getByRole("dialog", { name: "Remove Gina (Guest) from the call?" }).or(A.getByRole("alertdialog", { name: "Remove Gina (Guest) from the call?" }));
     await confirm.waitFor({ timeout: T });
     if ((await confirm.getByRole("button", { name: "Remove & block", exact: true }).count()) > 0) throw new Error("Remove & block offered for a guest");
     await confirm.getByRole("button", { name: "Cancel", exact: true }).click();
@@ -171,7 +171,7 @@ try {
     await G.locator('[data-peer="Ada"]').waitFor({ timeout: T });
     await A.locator('[data-peer="Gina (Guest)"]').click();
     await A.getByRole("button", { name: "Remove Gina (Guest)", exact: true }).click();
-    await A.getByRole("dialog", { name: "Remove Gina (Guest) from the call?" }).getByRole("button", { name: "Remove", exact: true }).click();
+    await A.getByRole("dialog", { name: "Remove Gina (Guest) from the call?" }).or(A.getByRole("alertdialog", { name: "Remove Gina (Guest) from the call?" })).getByRole("button", { name: "Remove", exact: true }).click();
     await G.getByText("You have been removed from the call by Ada Host", { exact: true }).waitFor({ timeout: T });
     await shot(G, "7-guest-removed");
     await G.getByRole("button", { name: "Done", exact: true }).click();

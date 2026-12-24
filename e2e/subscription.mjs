@@ -150,7 +150,7 @@ try {
 
   // Cancelling, from the end of the page: it asks, then the subscription runs to the end of its period and says so.
   await page.getByRole("button", { name: "Cancel subscription", exact: true }).click();
-  const ask = page.getByRole("dialog", { name: "Cancel Parley Plus?" });
+  const ask = page.getByRole("dialog", { name: "Cancel Parley Plus?" }).or(page.getByRole("alertdialog", { name: "Cancel Parley Plus?" }));
   await ask.waitFor({ timeout: T });
   log(await ask.getByText(/stays on until/).isVisible(), "cancelling asks first, saying Plus stays on until the period ends");
   await ask.getByRole("button", { name: "Cancel subscription", exact: true }).click();
