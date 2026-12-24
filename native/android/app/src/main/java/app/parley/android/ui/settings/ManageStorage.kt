@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -96,7 +98,8 @@ import kotlinx.coroutines.launch
 private const val LARGE = 5L * 1024 * 1024
 private const val PAGE = 90
 private val KINDS = listOf("photo", "video", "voice", "document", "other")
-private val COLOURS = mapOf("photo" to Color(0xFF2F8CFF), "video" to Color(0xFF8B5CF6), "voice" to Color(0xFFF5A524), "document" to Color(0xFF12B886), "other" to Color(0xFF8A8F98))
+// In the order they stand round the ring, each a step on from the last (blue, violet, pink, orange, gold), so it reads as one piece.
+private val COLOURS = mapOf("photo" to Color(0xFF3E8BFF), "video" to Color(0xFF7D6BF2), "voice" to Color(0xFFD766C4), "document" to Color(0xFFF2894B), "other" to Color(0xFFF0B73E))
 
 @Composable
 private fun items(): List<Item>? {
@@ -146,27 +149,37 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
     val rest = (u.first - media).coerceAtLeast(0L)
     val label = mapOf("photo" to "settings.manage.legendPhotos", "video" to "settings.manage.legendVideos", "voice" to "settings.manage.legendAudio", "document" to "settings.manage.legendDocuments", "other" to "settings.manage.legendOtherMedia")
     Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(168.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(188.dp), contentAlignment = Alignment.Center) {
             Ring(byKind.map { COLOURS[it.key]!! to it.value } + if (rest > 0) listOf(c.foreground.copy(alpha = 0.22f) to rest) else emptyList())
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Txt(Fmt.bytes(media), P.type.title.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = (-0.48).sp, fontFeatureSettings = "tnum"), weight = FontWeight.Bold)
+                Txt(Fmt.bytes(media), P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, fontFeatureSettings = "tnum"), weight = FontWeight.Bold)
                 Txt(t("settings.manage.onDevice"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 104.dp).padding(top = 2.dp))
             }
         }
         Spacer(Modifier.height(20.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            byKind.forEach { (k, n) -> Legend(COLOURS[k]!!, t(label[k]!!), n) }
-            Legend(c.foreground.copy(alpha = 0.22f), t("settings.manage.legendOther"), rest)
-            Legend(c.foreground.copy(alpha = 0.09f), t("settings.manage.legendFree"), u.second)
+        val whole = (media + rest).coerceAtLeast(1L)
+        Column {
+            byKind.forEach { (k, n) -> Legend(COLOURS[k]!!, t(label[k]!!), n, n * 100f / whole) }
+            Legend(c.foreground.copy(alpha = 0.22f), t("settings.manage.legendOther"), rest, rest * 100f / whole)
+            Legend(null, t("settings.manage.legendFree"), u.second, null, last = true)
         }
     }
     if (list.isEmpty()) return EmptyState(Art.Storage, t("settings.manage.emptyTitle"), t("settings.manage.emptyText"), tight = true)
     val large = list.filter { it.bytes > LARGE }
     val dupes by produceState<List<List<Item>>?>(null, list) { value = DeviceMedia.duplicates(list) }
+    // The biggest, as they look, side by side; a tap on any of them (or their title) opens the whole list, biggest first.
+    val biggest = remember(list) { list.sortedByDescending { it.bytes }.take(12) }
+    val open = { nav.push(Route.ManageStorage("biggest")) }
+    Row(Modifier.fillMaxWidth().press(scaleTo = 1f, onClick = open).padding(start = 20.dp, end = 20.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Txt(t("settings.manage.biggest"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+        Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 18.dp)
+    }
+    androidx.compose.foundation.lazy.LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 26.dp)) {
+        items(biggest.size, key = { biggest[it].key }) { i -> Tile(biggest[i], false, Modifier.width(108.dp), mark = false, onTap = open) }
+    }
     GroupTitle(t("settings.manage.review"))
     Group {
         SettingRow(Lucide.files, t("settings.manage.large"), if (large.isEmpty()) t("settings.storage.none") else t("settings.manage.count", "count" to large.size, "size" to Fmt.bytes(large.sumOf { it.bytes })), chevron = large.isNotEmpty()) { if (large.isNotEmpty()) nav.push(Route.ManageStorage("large")) }
-        SettingRow(Lucide.arrowDownWideNarrow, t("settings.manage.biggest")) { nav.push(Route.ManageStorage("biggest")) }
         val d = dupes
         val copies = d?.sumOf { it.size - 1 } ?: 0
         SettingRow(
@@ -190,35 +203,50 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
     }
 }
 
-/** What is kept, each kind its own colour with the app's own data after them; each part at least a small arc, a thin gap between. */
+/** What is kept, each kind its own colour with the app's own data after them: round-ended pieces, evenly apart, each as long as its share. */
 @Composable
 private fun Ring(parts: List<Pair<Color, Long>>) {
     val c = P.colors
     val still = LocalReduceMotion.current
     val grow = remember { Animatable(if (still) 1f else 0f) }
-    LaunchedEffect(Unit) { grow.animateTo(1f, app.parley.android.ui.theme.Motion.springOf(0.7f, 0.08f)) }
-    Canvas(Modifier.size(168.dp)) {
-        val w = 20.dp.toPx()
-        val at = Offset(w / 2 + 4.dp.toPx(), w / 2 + 4.dp.toPx()); val box = Size(size.width - at.x * 2, size.height - at.y * 2)
-        drawArc(c.foreground.copy(alpha = 0.07f), 0f, 360f, false, at, box, style = Stroke(w))
+    LaunchedEffect(Unit) { grow.animateTo(1f, app.parley.android.ui.theme.Motion.springOf(0.8f)) }
+    Canvas(Modifier.size(188.dp)) {
+        val w = 17.dp.toPx()
+        val r = (size.minDimension - w) / 2f
+        val at = Offset(center.x - r, center.y - r); val box = Size(r * 2, r * 2)
+        if (parts.size < 2) {
+            drawArc(c.foreground.copy(alpha = 0.07f), 0f, 360f, false, at, box, style = Stroke(w))
+            parts.firstOrNull()?.let { drawArc(it.first, -90f, 360f * grow.value, false, at, box, style = Stroke(w, cap = StrokeCap.Round)) }
+            return@Canvas
+        }
+        // A round end reaches past where its line stops: every piece has that at both ends and the same space after it, and the rest
+        // of the circle is shared out by size.
+        val cap = Math.toDegrees((w / 2f / r).toDouble()).toFloat()
+        val own = 2 * cap + 3.2f
         val sum = parts.sumOf { it.second }.coerceAtLeast(1L).toFloat()
-        val sizes = parts.map { maxOf(3f, it.second / sum * 100f) }
-        val all = sizes.sum().coerceAtLeast(1f)
-        val gap = if (parts.size > 1) 7.9f else 0f
-        var from = -90f
-        parts.forEachIndexed { i, (colour, _) ->
-            val sweep = sizes[i] / all * 360f
-            drawArc(colour, from + gap / 2, ((sweep - gap) * grow.value).coerceAtLeast(2f), false, at, box, style = Stroke(w, cap = if (parts.size > 1) StrokeCap.Butt else StrokeCap.Round))
-            from += sweep
+        val spare = 360f - own * parts.size
+        var from = -90f + 1.6f
+        parts.forEach { (colour, n) ->
+            val sweep = spare * (n / sum)
+            drawArc(colour, from + cap, (sweep * grow.value).coerceAtLeast(0.1f), false, at, box, style = Stroke(w, cap = StrokeCap.Round), alpha = grow.value.coerceIn(0f, 1f))
+            from += sweep + own
         }
     }
 }
 
 @Composable
-private fun Legend(colour: Color, label: String, bytes: Long) = Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-    Box(Modifier.size(12.dp).clip(CircleShape).background(colour))
-    Txt(label, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = P.colors.foreground.copy(alpha = 0.85f), maxLines = 1, modifier = Modifier.weight(1f))
-    Txt(Fmt.bytes(bytes), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold)
+private fun Legend(colour: Color?, label: String, bytes: Long, share: Float?, last: Boolean = false) {
+    val c = P.colors
+    val rule = c.foreground.copy(alpha = 0.07f)
+    Row(
+        Modifier.fillMaxWidth().height(42.dp).drawBehind { if (!last) drawLine(rule, Offset(24.dp.toPx(), size.height), Offset(size.width, size.height), 1.dp.toPx()) },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(Modifier.size(12.dp).clip(CircleShape).then(if (colour != null) Modifier.background(colour) else Modifier.border(2.dp, c.foreground.copy(alpha = 0.18f), CircleShape)))
+        Txt(label, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 21.sp), maxLines = 1, modifier = Modifier.weight(1f))
+        if (share != null) Txt(if (share in 0.0001f..0.999f) "<1%" else "${Math.round(share)}%", P.type.subhead.copy(fontSize = 13.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
+        Txt(Fmt.bytes(bytes), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 21.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, align = TextAlign.End, modifier = Modifier.widthIn(min = 64.dp))
+    }
 }
 
 @Composable
@@ -259,7 +287,7 @@ private fun Face(it: Item, compact: Boolean) {
 }
 
 @Composable
-private fun Tile(it: Item, on: Boolean, modifier: Modifier, keeping: Boolean = false, label: String = nameOf(it) + ", " + Fmt.bytes(it.bytes), onTap: () -> Unit) {
+private fun Tile(it: Item, on: Boolean, modifier: Modifier, keeping: Boolean = false, mark: Boolean = true, label: String = nameOf(it) + ", " + Fmt.bytes(it.bytes), onTap: () -> Unit) {
     val c = P.colors
     val dark = it.thumb.isNotEmpty() || it.kind == "photo"
     Box(
@@ -272,7 +300,7 @@ private fun Tile(it: Item, on: Boolean, modifier: Modifier, keeping: Boolean = f
         Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).clip(CircleShape).background(if (dark) Color.Black.copy(alpha = 0.5f) else c.foreground.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp)) {
             Txt(if (keeping && on) t("settings.manage.keep") else Fmt.bytes(it.bytes), P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 14.sp, fontFeatureSettings = "tnum"), color = if (dark) Color.White else c.foreground, weight = FontWeight.SemiBold)
         }
-        Box(Modifier.align(Alignment.TopEnd).padding(6.dp).clip(CircleShape).background(if (dark && !on) Color.Black.copy(alpha = 0.25f) else Color.Transparent)) { PickMark(on) }
+        if (mark) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).clip(CircleShape).background(if (dark && !on) Color.Black.copy(alpha = 0.25f) else Color.Transparent)) { PickMark(on) }
     }
 }
 

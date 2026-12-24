@@ -453,7 +453,7 @@ function PlusFrame() {
         <button type="button" aria-label={t("settings.back")} onClick={() => goBack(router, "/settings")} className="metal hit-area absolute start-3 grid size-11 place-items-center rounded-full active:scale-[0.94] split:hidden">
           <BackChevron size={27} strokeWidth={2} className="rtl:-scale-x-100" aria-hidden />
         </button>
-        <Logo size={30} />
+        <Logo size={30} className="[&_path]:fill-current" />
       </div>
       <div className="mx-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[34px] bg-background">
         <ScrollPage edge={false} className="pb-5">

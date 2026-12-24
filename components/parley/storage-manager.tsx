@@ -11,8 +11,9 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { ArrowDownWideNarrow, CircleDashed, CopyCheck, Copy, FileText, Files, HardDrive, Mic, Trash2, type LucideIcon } from "lucide-react";
+import { ChevronRight, CircleDashed, CopyCheck, Copy, FileText, Files, HardDrive, Mic, Trash2, type LucideIcon } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
+import Link from "next/link";
 import { cn } from "@/lib/cn";
 import type { Chat, Id, Message, State, Status } from "@/lib/types";
 import { isVideoNote } from "@/lib/message-meta";
@@ -289,7 +290,7 @@ function chatName(chat: Chat | undefined, me: string, myName: string, fallback: 
 
 // The bar's colours, one per kind, in the app's own ink: the metal for photos, then steps of the text colour, so the bar
 // reads in light and dark alike. Other data is hatched, since it isn't media at all.
-const COLOUR: Record<Kind, string> = { photo: "#2f8cff", video: "#8b5cf6", voice: "#f5a524", document: "#12b886", other: "#8a8f98" };
+const COLOUR: Record<Kind, string> = { photo: "#3e8bff", video: "#7d6bf2", voice: "#d766c4", document: "#f2894b", other: "#f0b73e" };
 
 function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: { usage: number; quota: number } | null; dupes: Dupes }) {
   const { state } = useApp();
@@ -331,46 +332,51 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
   // a small one still reads, and a thin gap between them.
   const parts = [...shownKinds.map((k) => ({ key: k as string, n: byKind[k], colour: COLOUR[k] })), ...(estimate && otherData > 0 ? [{ key: "app", n: otherData, colour: "color-mix(in oklab, var(--foreground) 22%, transparent)" }] : [])];
   const sum = parts.reduce((n, p) => n + p.n, 0) || 1;
-  const least = 3;
-  const sizes = parts.map((p) => Math.max(least, (p.n / sum) * 100));
-  const all = sizes.reduce((n, x) => n + x, 0) || 1;
-  const gap = parts.length > 1 ? 2.2 : 0;
-  const arcs = parts.map((p, i) => ({ ...p, from: (sizes.slice(0, i).reduce((n, x) => n + x, 0) / all) * 100, size: (sizes[i] / all) * 100 }));
+  // Round-ended pieces, evenly apart, each as long as its share: a round end reaches past where its line stops, so every piece has
+  // that at both ends and the same space after it, and the rest of the circle is shared out by size.
+  const R = 85.5;
+  const W = 17;
+  const cap = (W / 2 / (2 * Math.PI * R)) * 100;
+  const own = parts.length > 1 ? 2 * cap + 0.9 : 0;
+  const spare = 100 - own * parts.length;
+  const arcs = parts.map((p, i) => ({ ...p, from: parts.slice(0, i).reduce((n, x) => n + (x.n / sum) * spare + own, 0) + (parts.length > 1 ? cap + 0.45 : 0), size: (p.n / sum) * spare }));
+  const whole = media + otherData || 1;
+  const biggest = [...items].sort((a, b) => b.bytes - a.bytes).slice(0, 12);
   return (
     <div className="px-4 pb-10 md:px-8">
       <section className="glass scroll-rise mb-3 overflow-hidden rounded-[24px] p-5" aria-labelledby="storage-media">
         <div className="flex flex-col items-center gap-5 min-[420px]:flex-row min-[420px]:gap-7">
-          <div role="img" data-storage-bar aria-label={t("settings.manage.barKinds", { kinds: kindsText || f.bytes(0), other: f.bytes(otherData), free: f.bytes(free) })} className="relative size-[168px] shrink-0">
-            <svg viewBox="0 0 168 168" className="size-full -rotate-90" aria-hidden>
-              <circle cx="84" cy="84" r="70" fill="none" stroke="currentColor" strokeOpacity="0.07" strokeWidth="20" />
+          <div role="img" data-storage-bar aria-label={t("settings.manage.barKinds", { kinds: kindsText || f.bytes(0), other: f.bytes(otherData), free: f.bytes(free) })} className="relative size-[188px] shrink-0">
+            <svg viewBox="0 0 188 188" className="size-full -rotate-90" aria-hidden>
+              {parts.length < 2 && <circle cx="94" cy="94" r={R} fill="none" stroke="currentColor" strokeOpacity="0.07" strokeWidth={W} />}
               {arcs.map((x, i) => (
                 <motion.circle
                   key={x.key}
                   {...(x.key === "app" ? {} : { "data-bar-kind": x.key })}
-                  cx="84"
-                  cy="84"
-                  r="70"
+                  cx="94"
+                  cy="94"
+                  r={R}
                   fill="none"
-                  strokeWidth="20"
-                  strokeLinecap={parts.length > 1 ? "butt" : "round"}
+                  strokeWidth={W}
+                  strokeLinecap="round"
                   style={{ stroke: x.colour }}
                   pathLength={100}
-                  strokeDashoffset={-(x.from + gap / 2)}
+                  strokeDashoffset={-x.from}
                   initial={reduce ? false : { strokeDasharray: "0 100" }}
-                  animate={{ strokeDasharray: `${Math.max(0.6, x.size - gap)} 100` }}
-                  transition={reduce ? { duration: 0 } : { type: "spring", visualDuration: 0.7, bounce: 0.08, delay: 0.06 * i }}
+                  animate={{ strokeDasharray: `${Math.max(0.05, x.size)} 100` }}
+                  transition={reduce ? { duration: 0 } : { type: "spring", visualDuration: 0.8, bounce: 0, delay: 0.06 * i }}
                 />
               ))}
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <p className="text-[24px] leading-tight font-bold tracking-[-0.02em] tabular-nums" data-device-bytes={media}>{f.bytes(media)}</p>
+              <p className="text-[28px] leading-tight font-bold tracking-[-0.02em] tabular-nums" data-device-bytes={media}>{f.bytes(media)}</p>
               <p id="storage-media" className="mt-0.5 max-w-[104px] text-[12px] leading-tight text-muted-foreground">{t("settings.manage.onDevice")}</p>
             </div>
           </div>
-          <dl className="flex w-full min-w-0 flex-1 flex-col gap-2.5 text-[14px]">
-            {shownKinds.map((k) => <Legend key={k} colour={COLOUR[k]} label={kindLabel[k]} value={f.bytes(byKind[k])} />)}
-            {estimate && <Legend colour="color-mix(in oklab, var(--foreground) 22%, transparent)" label={t("settings.manage.legendOther")} value={f.bytes(otherData)} />}
-            {estimate && <Legend colour="color-mix(in oklab, var(--foreground) 9%, transparent)" label={t("settings.manage.legendFree")} value={f.bytes(free)} />}
+          <dl className="w-full min-w-0 flex-1 divide-y divide-foreground/[0.07] text-[15px]">
+            {shownKinds.map((k) => <Legend key={k} colour={COLOUR[k]} label={kindLabel[k]} value={f.bytes(byKind[k])} share={byKind[k] / whole} />)}
+            {estimate && <Legend colour="color-mix(in oklab, var(--foreground) 22%, transparent)" label={t("settings.manage.legendOther")} value={f.bytes(otherData)} share={otherData / whole} />}
+            {estimate && <Legend label={t("settings.manage.legendFree")} value={f.bytes(free)} />}
           </dl>
         </div>
       </section>
@@ -379,6 +385,21 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
         <Empty icon={HardDrive} art="storage" title={t("settings.manage.emptyTitle")} text={t("settings.manage.emptyText")} />
       ) : (
         <>
+          {/* The biggest, as they look, side by side; a tap on any of them, or their title, opens the whole list. */}
+          <section className="mb-6">
+            <Link scroll={false} href="/settings/manage-storage?view=biggest" className="flex items-center px-1 pt-3 pb-2.5 text-[17px] font-semibold">
+              <span className="flex-1">{t("settings.manage.biggest")}</span>
+              <ChevronRight size={18} aria-hidden className="text-muted-foreground/60 rtl:-scale-x-100" />
+            </Link>
+            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:-mx-8 md:px-8" data-storage-biggest>
+              {biggest.map((it) => (
+                <Link key={it.key} scroll={false} href="/settings/manage-storage?view=biggest" aria-label={f.bytes(it.bytes)} className="relative block size-[108px] shrink-0 overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-transform active:scale-[0.96]">
+                  <Face item={it} />
+                  <span className="absolute end-1.5 bottom-1.5 rounded-full bg-black/50 px-1.5 py-0.5 text-[10.5px] leading-[1.35] text-white tabular-nums">{f.bytes(it.bytes)}</span>
+                </Link>
+              ))}
+            </div>
+          </section>
           <Group title={t("settings.manage.review")}>
             <Row
               icon={Files}
@@ -387,7 +408,6 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
               href={large.length ? "/settings/manage-storage?view=large" : undefined}
               chevron={large.length > 0}
             />
-            <Row icon={ArrowDownWideNarrow} title={t("settings.manage.biggest")} href="/settings/manage-storage?view=biggest" />
             <Row
               icon={Copy}
               title={t("settings.manage.dupes")}
@@ -449,12 +469,13 @@ function PlaceRow({ icon: Icon, title, sub, bytes, href }: { icon: LucideIcon; t
   );
 }
 
-function Legend({ colour, label, value }: { colour: string; label: string; value: string }) {
+function Legend({ colour, label, value, share }: { colour?: string; label: string; value: string; share?: number }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <span aria-hidden className="size-3 shrink-0 rounded-full" style={{ background: colour }} />
-      <dt className="min-w-0 flex-1 truncate text-foreground/85">{label}</dt>
-      <dd className="font-semibold tabular-nums">{value}</dd>
+    <div className="flex h-[42px] items-center gap-3">
+      <span aria-hidden className={cn("size-3 shrink-0 rounded-full", !colour && "border-2 border-foreground/18")} style={{ background: colour }} />
+      <dt className="min-w-0 flex-1 truncate">{label}</dt>
+      {share !== undefined && <span className="text-[13.5px] text-muted-foreground tabular-nums">{share > 0 && share < 0.01 ? "<1%" : `${Math.round(share * 100)}%`}</span>}
+      <dd className="min-w-16 text-end text-[14.5px] font-semibold tabular-nums">{value}</dd>
     </div>
   );
 }

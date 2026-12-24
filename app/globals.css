@@ -6147,3 +6147,16 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
    empty. A search, and the box a message is written in, keep theirs until something is typed. */
 :is(input, textarea)::placeholder { transition: opacity 140ms ease-out; }
 :is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root]) *):focus::placeholder { opacity: 0; }
+/* The terms, the privacy notes and the grievance page (legal-shell.tsx): the title and its lead on the page, then each part on a
+   card of its own. */
+.legal-parts { display: flex; flex-direction: column; gap: 14px; }
+.legal-parts > h1 { margin: 0; padding: 14px 6px 0; }
+.legal-parts > p { margin: 0 0 10px; padding: 0 6px; }
+.legal-parts > p.inline-flex { align-self: flex-start; margin: 14px 6px 0; padding: 0 12px; }
+.legal-parts > section { border-radius: 26px; padding: 22px 20px; background: var(--lg-tile); box-shadow: var(--rim), var(--cast-card); }
+.legal-parts > section :is(p, ul, dl):where(h2 + *) { margin-top: 12px; }
+.legal-parts > section ul.list-disc { list-style: none; padding: 0; gap: 0; }
+.legal-parts > section ul.list-disc > li { padding: 11px 0; border-top: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent); }
+.legal-parts > section ul.list-disc > li:first-child { border-top: 0; padding-top: 0; }
+.legal-parts > section ul.list-disc > li:last-child { padding-bottom: 0; }
+@media (min-width: 768px) { .legal-parts > section { padding: 28px 30px; } }

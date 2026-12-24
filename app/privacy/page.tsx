@@ -8,39 +8,14 @@ export const metadata: Metadata = {
   description: "What Parley encrypts, what the server can see, the controls you have, and every cookie the site sets.",
 };
 
-const sections = [
-  { id: "encryption", label: "Encryption" },
-  { id: "server", label: "What the server sees" },
-  { id: "controls", label: "Your controls" },
-  { id: "sim", label: "Phone numbers and SIM" },
-  { id: "cookies", label: "Cookies and storage" },
-  { id: "data", label: "Your data" },
-  { id: "delete", label: "Deleting your account" },
-];
-
 const heading = "text-[22px] leading-[1.2] font-bold tracking-[-0.015em] text-balance";
 
 export default function PrivacyRoute() {
   return (
     <LegalShell>
-      <section className="px-5 pt-2 pb-16 md:pt-6">
-        <div className="mx-auto grid max-w-[1000px] grid-cols-1 gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
-          <nav aria-label="On this page" className="-mx-5 lg:mx-0 lg:sticky lg:top-20 lg:self-start">
-            <ul className="flex flex-wrap gap-1.5 px-5 lg:flex-col lg:gap-1 lg:px-0">
-              {sections.map((s) => (
-                <li key={s.id} className="shrink-0">
-                  <a
-                    href={`#${s.id}`}
-                    className="inline-flex h-9 items-center rounded-full bg-foreground/[0.05] px-3.5 text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.09] hover:text-foreground lg:bg-transparent"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="min-w-0">
+      <section className="legal-wrap">
+        <div className="contents">
+          <div className="legal-parts">
             <h1 className="max-w-[20ch] text-[32px] leading-[1.08] font-bold tracking-[-0.025em] md:text-[38px] text-balance">
               What stays private, and what the server keeps readable.
             </h1>
@@ -48,14 +23,14 @@ export default function PrivacyRoute() {
               What Parley seals, what its server can see, and the controls you have, each with its limits written next to it.
             </p>
 
-            <section id="encryption" className="mt-12 scroll-mt-20">
+            <section id="encryption">
               <h2 className={heading}>Encryption</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Each message is sealed separately for every device in the chat, your own devices included. Here is what that covers, and what stays readable, and why.
               </p>
-              <div className="mt-8 grid gap-3 md:grid-cols-2">
+              <div className="mt-5 grid gap-3 md:grid-cols-2">
                 <div className="h-full">
-                  <div className="glass h-full rounded-[22px] p-5 md:p-6">
+                  <div className="h-full rounded-[20px] bg-foreground/[0.04] p-5">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
                       <ShieldCheck className="size-5" aria-hidden /> Encrypted end to end
                     </p>
@@ -70,7 +45,7 @@ export default function PrivacyRoute() {
                   </div>
                 </div>
                 <div className="h-full">
-                  <div className="h-full rounded-[22px] border border-[var(--glass-line)] bg-[var(--muted)] p-5 md:p-6">
+                  <div className="h-full rounded-[20px] bg-foreground/[0.04] p-5">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
                       <Minus className="size-5" aria-hidden /> Kept readable, and why
                     </p>
@@ -87,19 +62,19 @@ export default function PrivacyRoute() {
               </div>
             </section>
 
-            <section id="server" className="mt-12 scroll-mt-20">
+            <section id="server">
               <h2 className={heading}>What the server sees</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">{PRIVACY_SERVER_KNOWS}</p>
             </section>
 
-            <section id="controls" className="mt-12 scroll-mt-20">
+            <section id="controls">
               <h2 className={heading}>Your controls</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Settings, then Privacy, holds these. The server enforces each choice, not only the app.
               </p>
-              <div className="mt-8 grid gap-3 md:grid-cols-2">
+              <div className="mt-5 grid gap-3 md:grid-cols-2">
                 {PRIVACY_CONTROLS.map((control) => (
-                  <div key={control.label} className="rounded-[24px] border border-[var(--glass-line)] p-6">
+                  <div key={control.label} className="rounded-[20px] bg-foreground/[0.04] p-5">
                     <p className="text-[16.5px] font-semibold tracking-[-0.01em]">{control.label}</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{control.detail}</p>
                   </div>
@@ -107,7 +82,7 @@ export default function PrivacyRoute() {
               </div>
             </section>
 
-            <section id="sim" className="mt-12 scroll-mt-20">
+            <section id="sim">
               <h2 className={heading}>Phone numbers and SIM</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 An account with an Indian mobile number is tied to the SIM card in the phone it was set up on. In the Parley app
@@ -120,12 +95,12 @@ export default function PrivacyRoute() {
               </p>
             </section>
 
-            <section id="cookies" className="mt-12 scroll-mt-20">
+            <section id="cookies">
               <h2 className={heading}>Cookies and storage</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Parley sets these cookies and no others. None of them is for advertising or analytics.
               </p>
-              <dl className="mt-8 divide-y divide-[var(--glass-line)] border-y border-[var(--glass-line)]">
+              <dl className="mt-5 divide-y divide-[var(--glass-line)] border-t border-[var(--glass-line)]">
                 <div className="grid gap-2 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
                   <dt className="font-semibold">
                     <code className="text-[15px]">parley_session</code>
@@ -166,7 +141,7 @@ export default function PrivacyRoute() {
               </p>
             </section>
 
-            <section id="data" className="mt-12 scroll-mt-20">
+            <section id="data">
               <h2 className={heading}>Your data</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Settings, then Account, then Download my data gives you a ZIP of your profile, chats, media and settings. Encrypted text comes without its words,
@@ -174,7 +149,7 @@ export default function PrivacyRoute() {
               </p>
             </section>
 
-            <section id="delete" className="mt-12 scroll-mt-20">
+            <section id="delete">
               <h2 className={heading}>Deleting your account</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 In Parley, on the web or in the Android app: Settings, then Account, then Delete account, and your password to confirm. It happens at once and
