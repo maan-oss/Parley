@@ -1,0 +1,10 @@
+{
+  "package": "app.parley.messenger",
+  "track": "alpha",
+  "name": "2.18.0",
+  "code": 40,
+  "keep": [9],
+  "notes": {
+    "en-GB": "• 16 new hand-drawn chat wallpapers\n• Plans: link previews, clearer date and place menus, flags beside currencies, and photos you can swipe through\n• Rename your linked devices and see their details\n• Booked calls show up straight away\n• A cleaner QR code page\n• Tidier settings and clearer wording in 68 languages\n• Lots of small fixes"
+  }
+}
