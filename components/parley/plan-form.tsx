@@ -529,9 +529,9 @@ export function PlanForm({
         </div>
 
         {/* Things to bring: people say which they'll bring on the plan's page. */}
-        <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">
-          <p className="flex items-center gap-2 text-[15px]">
-            <ShoppingBasket size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+        <div className="glass flex flex-col gap-3 rounded-[28px] px-3.5 pt-4 pb-3.5">
+          <p className="flex items-center gap-2.5 px-1.5 text-[17px] leading-[22px] font-semibold">
+            <ShoppingBasket size={19} strokeWidth={1.9} aria-hidden className="shrink-0 opacity-85" />
             {t("chats.plan.bring")}
           </p>
           {bring.length > 0 && (
@@ -551,34 +551,14 @@ export function PlanForm({
             </ul>
           )}
           {bring.length < PLAN_BRING_MAX && (
-            <div className="flex items-center gap-2">
-              <input
-                value={item}
-                onChange={(e) => setItem(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-                    e.preventDefault();
-                    addItem();
-                  }
-                }}
-                placeholder={t("chats.plan.bringItem")}
-                aria-label={t("chats.plan.bringItem")}
-                maxLength={60}
-                enterKeyHint="done"
-                dir="auto"
-                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
-              />
-              <button type="button" aria-label={t("chats.plan.bringItem")} disabled={!item.trim()} onClick={addItem} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
-                <Plus size={18} strokeWidth={2} aria-hidden />
-              </button>
-            </div>
+            <AddField value={item} onValue={setItem} onAdd={addItem} hint={t("chats.plan.bringItem")} label={t("chats.plan.bringItem")} max={60} />
           )}
         </div>
 
         {/* Links for everyone going: a playlist, tickets, a registry, where to park. */}
-        <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">
-          <p className="flex items-center gap-2 text-[15px]">
-            <Link2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+        <div className="glass flex flex-col gap-3 rounded-[28px] px-3.5 pt-4 pb-3.5">
+          <p className="flex items-center gap-2.5 px-1.5 text-[17px] leading-[22px] font-semibold">
+            <Link2 size={19} strokeWidth={1.9} aria-hidden className="shrink-0 opacity-85" />
             {t("chats.plan.links")}
           </p>
           {links.map((l, i) => (
@@ -596,7 +576,7 @@ export function PlanForm({
                 autoCorrect="off"
                 spellCheck={false}
                 maxLength={600}
-                className="h-10 min-w-0 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
+                className="h-[50px] min-w-0 rounded-full bg-foreground/[0.08] px-[18px] text-[16px] outline-none placeholder:text-muted-foreground"
               />
               {typedUrl && cards[typedUrl] && <LinkPreviewCard link={typedLink(typedUrl)} card={cards[typedUrl]} shot={linkShots[typedUrl]?.url} />}
               {!!linkUrl.trim() && (
@@ -615,10 +595,10 @@ export function PlanForm({
                     maxLength={60}
                     enterKeyHint="done"
                     dir="auto"
-                    className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
+                    className="h-[50px] min-w-0 flex-1 rounded-full bg-foreground/[0.08] px-[18px] text-[16px] outline-none placeholder:text-muted-foreground"
                   />
-                  <button type="button" aria-label={t("chats.plan.addLink")} disabled={!linkOf(linkUrl)} onClick={addLink} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
-                    <Plus size={18} strokeWidth={2} aria-hidden />
+                  <button type="button" aria-label={t("chats.plan.addLink")} disabled={!linkOf(linkUrl)} onClick={addLink} className="grid size-[50px] shrink-0 place-items-center rounded-full bg-foreground text-background transition-[opacity,scale] active:scale-95 disabled:opacity-35">
+                    <Plus size={20} strokeWidth={2.4} aria-hidden />
                   </button>
                 </div>
               )}
@@ -654,21 +634,23 @@ export function PlanForm({
           </AnimatePresence>
         </div>
 
-        <div className="glass flex flex-col gap-2.5 rounded-[24px] px-4 pt-3 pb-3.5">
-          <p className="flex items-center gap-2 text-[15px]">
-            <MessageCircleQuestion size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+        <div className="glass flex flex-col gap-3 rounded-[28px] px-3.5 pt-4 pb-3.5">
+          <p className="flex items-center gap-2.5 px-1.5 text-[17px] leading-[22px] font-semibold">
+            <MessageCircleQuestion size={19} strokeWidth={1.9} aria-hidden className="shrink-0 opacity-85" />
             {t("chats.plan.ask")}
           </p>
           {asks.length > 0 && (
-            <ul className="flex flex-col gap-1.5">
+            <ul className="flex flex-col gap-2">
               <AnimatePresence initial={false}>
                 {asks.map((a, i) => (
                   <Unfold as="li" key={`${i}:${a}`}>
-                    <span className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[15px]">
-                      <span className="min-w-0 flex-1 py-2 leading-snug break-words" dir="auto">{a}</span>
+                    {/* As each guest will meet it, with the place for their answer under it. */}
+                    <span className="relative flex flex-col gap-[9px] rounded-[20px] bg-foreground/[0.08] ps-4 pe-3 pt-[13px] pb-3">
+                      <span className="pe-9 text-[16px] leading-[21px] font-semibold break-words" dir="auto">{a}</span>
+                      <span aria-hidden className="flex h-[38px] items-center rounded-[13px] bg-foreground/[0.06] px-[13px] text-[15px] text-muted-foreground/60">{t("chats.plan.yourReply")}</span>
                       {i >= kept.asks ? (
-                        <button type="button" aria-label={`${t("common.delete")}: ${a}`} onClick={() => setAsks((all) => all.filter((_, j) => j !== i))} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
-                          <X size={14} strokeWidth={2.2} aria-hidden />
+                        <button type="button" aria-label={`${t("common.delete")}: ${a}`} onClick={() => setAsks((all) => all.filter((_, j) => j !== i))} className="absolute end-1.5 top-1.5 grid size-[34px] place-items-center rounded-full text-muted-foreground transition-transform active:scale-90">
+                          <X size={15} strokeWidth={2.2} aria-hidden />
                         </button>
                       ) : null}
                     </span>
@@ -678,27 +660,7 @@ export function PlanForm({
             </ul>
           )}
           {asks.length < PLAN_ASKS_MAX && (
-            <div className="flex items-center gap-2">
-              <input
-                value={ask}
-                onChange={(e) => setAsk(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-                    e.preventDefault();
-                    addAsk();
-                  }
-                }}
-                placeholder={t("chats.plan.askHint")}
-                aria-label={t("chats.plan.ask")}
-                maxLength={PLAN_ASK_CHARS}
-                enterKeyHint="done"
-                dir="auto"
-                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
-              />
-              <button type="button" aria-label={t("chats.plan.ask")} disabled={!ask.trim()} onClick={addAsk} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
-                <Plus size={18} strokeWidth={2} aria-hidden />
-              </button>
-            </div>
+            <AddField value={ask} onValue={setAsk} onAdd={addAsk} hint={t("chats.plan.askHint")} label={t("chats.plan.ask")} max={PLAN_ASK_CHARS} />
           )}
         </div>
       </div>
@@ -743,6 +705,34 @@ function LinkPreviewCard({ link, card, shot, onRemove }: { link: PlanLink; card?
           <X size={16} strokeWidth={2.2} aria-hidden />
         </button>
       )}
+    </div>
+  );
+}
+
+// The field at the foot of a list, to add one more: its plus comes in as there is something to add.
+function AddField({ value, onValue, onAdd, hint, label, max }: { value: string; onValue: (v: string) => void; onAdd: () => void; hint: string; label: string; max: number }) {
+  const ready = !!value.trim();
+  return (
+    <div className="flex h-[50px] items-center gap-2 rounded-full bg-foreground/[0.08] ps-[18px] pe-1.5">
+      <input
+        value={value}
+        onChange={(e) => onValue(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+            e.preventDefault();
+            onAdd();
+          }
+        }}
+        placeholder={hint}
+        aria-label={label}
+        maxLength={max}
+        enterKeyHint="done"
+        dir="auto"
+        className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground"
+      />
+      <button type="button" aria-label={hint} disabled={!ready} onClick={onAdd} className={cn("grid size-[38px] shrink-0 place-items-center rounded-full bg-foreground text-background transition-[opacity,scale] duration-200", ready ? "scale-100 opacity-100 active:scale-90" : "scale-[0.6] opacity-0")}>
+        <Plus size={19} strokeWidth={2.4} aria-hidden />
+      </button>
     </div>
   );
 }

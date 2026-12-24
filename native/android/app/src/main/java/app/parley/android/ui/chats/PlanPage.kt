@@ -748,7 +748,9 @@ internal fun PlanContent(
                                 Txt(thing, P.type.body.copy(fontSize = 15.sp), weight = FontWeight.Medium, maxLines = 1)
                                 if (others.isNotEmpty()) Txt(others.joinToString(", ") { first(it.name) }, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                             }
-                            if (!off && act != null && me.isNotEmpty()) BringButton(on) { act.answer(JSONObject().put("bring", toggled(mine?.bring ?: emptyList(), i))) }
+                            // A preview shows what its guests will press, with nothing on it live.
+                            if (act == null) AsShown { BringButton(false) {} }
+                            else if (me.isNotEmpty()) BringButton(on) { act.answer(JSONObject().put("bring", toggled(mine?.bring ?: emptyList(), i))) }
                         }
                     }
                 }
@@ -759,7 +761,8 @@ internal fun PlanContent(
                     asks.forEachIndexed { i, q ->
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                             Txt(q, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), weight = FontWeight.Medium)
-                            if (!off && act != null && me.isNotEmpty()) ReplyField(mine?.reply(i).orEmpty()) { text ->
+                            if (act == null) AsShown { ReplyField("") {} }
+                            else if (me.isNotEmpty()) ReplyField(mine?.reply(i).orEmpty()) { text ->
                                 act.answer(JSONObject().put("replies", JSONArray(asks.indices.map { j -> if (j == i) text else mine?.reply(j).orEmpty() })))
                             }
                             people.filter { it.who != me && it.reply(i).isNotBlank() }.forEach { p ->
@@ -1143,6 +1146,13 @@ private fun BringButton(on: Boolean, onClick: () -> Unit) {
             Txt(t("common.you"), P.type.subhead.copy(fontSize = 13.sp), color = c.metalText, weight = FontWeight.SemiBold)
         }
     }
+}
+
+/** A thing to press shown in a preview: as it will look, answering no touch. */
+@Composable
+private fun AsShown(content: @Composable () -> Unit) = Box {
+    content()
+    Box(Modifier.matchParentSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial).changes.forEach { if (it.pressed != it.previousPressed) it.consume() } } })
 }
 
 /** One answer to a plan's question: kept as typed, sent when Done is pressed or the field is left (only if it changed). */

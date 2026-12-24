@@ -439,9 +439,9 @@ export const onPage = (css: string, under = "var(--background)"): string => (/(^
 
 // ----- Doodle wallpapers -----
 // Telegram's best-loved backgrounds: a pattern of small line drawings over a soft three-colour wash. Each set's tile is a
-// file (public/wallpapers/doodles, drawn by scripts/doodle-wallpapers.mjs from lucide's icons), so no pattern weighs on the
-// app's code; the wash is CSS from the theme's doodle tokens (app/globals.css: --doodle-l, --doodle-c), light by day and deep
-// at night, and the warm grey lines sit just off it in both.
+// file (public/wallpapers/doodles, drawn by scripts/doodle-wallpapers.py from the sheets in design/doodles), so no pattern weighs on
+// the app's code; the wash is CSS from the theme's doodle tokens (app/globals.css: --doodle-l, --doodle-c), and it shows in full
+// through the lines and only faintly between them, by day and at night alike.
 export const DOODLE_SETS = ["travel", "food", "music", "space", "nature", "pets", "love", "games", "sport", "school", "tech", "weather", "party", "sea", "cosy", "city"] as const;
 export const DOODLE_HUES: Record<(typeof DOODLE_SETS)[number], [number, number, number]> = {
   travel: [185, 165, 140], food: [40, 25, 10], music: [310, 290, 270], space: [280, 300, 255], nature: [140, 120, 100], pets: [60, 45, 30],
@@ -454,7 +454,7 @@ const wash = ([a, b, c]: [number, number, number]) => {
   return `${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(var(--doodle-l) var(--doodle-c) ${b})`;
 };
 const doodles = (set: string, size: string, px: number) =>
-  `url("/wallpapers/doodles/${set}${size}.svg?v=3") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.svg?v=3") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
+  `url("/wallpapers/doodles/${set}${size}.webp?v=4") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.webp?v=4") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
 export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
   id: `doodle-${set}`,
   label: set,

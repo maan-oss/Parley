@@ -348,7 +348,33 @@ internal fun Stepper(value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
     }
 }
 
-/** A list the plan asks of everyone (things to bring, questions): its title, what's on it, and a field to add one more. */
+/** The field at the foot of a list, to add one more: its plus comes in white as there is something to add. */
+@Composable
+private fun AddField(value: String, onValue: (String) -> Unit, hint: String, chars: Int, onAdd: () -> Unit) {
+    val c = P.colors
+    val ready = value.isNotBlank()
+    val k by androidx.compose.animation.core.animateFloatAsState(if (ready) 1f else 0f, app.parley.android.ui.theme.Motion.springOf(0.28f, 0.2f), label = "add")
+    val away = app.parley.android.ui.components.rememberHint()
+    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(25.dp)).background(c.foreground.copy(alpha = 0.08f)).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.weight(1f).padding(vertical = 13.dp), contentAlignment = Alignment.CenterStart) {
+            val style = P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, color = c.foreground)
+            if (value.isEmpty()) away.Show { Txt(hint, style, color = c.mutedForeground, maxLines = 1) }
+            BasicTextField(
+                value, { onValue(it.replace('\n', ' ').take(chars)) }, textStyle = style, cursorBrush = SolidColor(c.foreground),
+                keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onAdd() }),
+                modifier = Modifier.hinted(away).fillMaxWidth().semantics { contentDescription = hint },
+            )
+        }
+        Box(
+            Modifier.size(38.dp).graphicsLayer { alpha = k.coerceIn(0f, 1f); val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }.clip(CircleShape).background(c.foreground).semantics { contentDescription = hint }.press(enabled = ready, scaleTo = 0.92f, haptic = true) { onAdd() },
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.plus, Color(0xFF111111), size = 19.dp, stroke = 2.4f) }
+    }
+}
+
+/** A list the plan asks of everyone (things to bring, questions): its title, what's on it, and a field to add one more. A question
+ * is shown as each guest will meet it, with the place for their answer under it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableList<String>, max: Int, chars: Int, chips: Boolean) {
@@ -358,36 +384,40 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
         val words = item.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(chars)
         if (words.isNotEmpty() && items.size < max) { items.add(words); item = "" }
     }
-    Column(Modifier.fillMaxWidth().tile(RoundedCornerShape(24.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(icon, c.mutedForeground, size = 17.dp, stroke = 1.8f)
-            Txt(title, P.type.body.copy(fontSize = 15.sp))
+    Column(
+        Modifier.fillMaxWidth().tile(RoundedCornerShape(28.dp)).animateContentSize(tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f))).padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(icon, c.foreground.copy(alpha = 0.85f), size = 19.dp, stroke = 1.9f)
+            Txt(title, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (items.isNotEmpty()) Txt(app.parley.android.data.Fmt.number(items.size), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
         }
         if (items.isNotEmpty()) {
-            if (chips) FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (chips) FlowRow(Modifier.padding(horizontal = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items.forEachIndexed { i, b ->
-                    Row(Modifier.height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Txt(b, P.type.subhead.copy(fontSize = 13.sp), weight = FontWeight.Medium, maxLines = 1)
-                        Box(Modifier.size(24.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") + ": " + b }.press(scaleTo = 0.9f) { items.removeAt(i) }, contentAlignment = Alignment.Center) {
-                            Icon(Lucide.x, c.mutedForeground, size = 13.dp, stroke = 2.2f)
+                    Row(Modifier.height(38.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.12f)).padding(start = 15.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Txt(b, P.type.subhead.copy(fontSize = 15.sp), weight = FontWeight.Medium, maxLines = 1)
+                        Box(Modifier.size(28.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") + ": " + b }.press(scaleTo = 0.9f) { items.removeAt(i) }, contentAlignment = Alignment.Center) {
+                            Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f)
                         }
                     }
                 }
-            } else Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items.forEachIndexed { i, a ->
-                    Row(Modifier.fillMaxWidth().heightIn(min = 40.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Txt(a, P.type.body.copy(fontSize = 15.sp, lineHeight = 19.sp), modifier = Modifier.weight(1f).padding(vertical = 8.dp))
-                        Box(Modifier.size(32.dp).clip(CircleShape).press(scaleTo = 0.9f) { items.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f) }
+                    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.08f))) {
+                        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 13.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                            Txt(a, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(end = 34.dp))
+                            Box(Modifier.fillMaxWidth().padding(end = 4.dp).height(38.dp).clip(RoundedCornerShape(13.dp)).background(c.foreground.copy(alpha = 0.06f)).padding(horizontal = 13.dp), contentAlignment = Alignment.CenterStart) {
+                                Txt(t("chats.plan.yourReply"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground.copy(alpha = 0.5f), maxLines = 1)
+                            }
+                        }
+                        Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(34.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") + ": " + a }.press(scaleTo = 0.9f) { items.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 15.dp, stroke = 2.2f) }
                     }
                 }
             }
         }
-        if (items.size < max) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Box(Modifier.weight(1f)) { PlanField(item, { item = it }, hint, chars, height = 40, onDone = add, flat = true) }
-            Box(Modifier.size(40.dp).graphicsLayer { alpha = if (item.isNotBlank()) 1f else 0.4f }.clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.07f)).semantics { contentDescription = hint }.press(enabled = item.isNotBlank(), scaleTo = 0.95f, onClick = add), contentAlignment = Alignment.Center) {
-                Icon(Lucide.plus, c.foreground, size = 18.dp, stroke = 2f)
-            }
-        }
+        if (items.size < max) AddField(item, { item = it }, hint, chars, add)
     }
 }
 
@@ -454,21 +484,21 @@ private fun LinksCard(d: PlanDraft) {
     val typed = planLinkOf(d.linkTyped)
     LaunchedEffect(typed) { if (typed != null) { delay(450); readLink(d, typed) } }
     d.links.forEach { (u, _) -> LaunchedEffect(u) { readLink(d, u) } }
-    Column(Modifier.fillMaxWidth().tile(RoundedCornerShape(24.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Lucide.link2, c.mutedForeground, size = 17.dp, stroke = 1.8f)
-            Txt(t("chats.plan.links"), P.type.body.copy(fontSize = 15.sp))
+    Column(Modifier.fillMaxWidth().tile(RoundedCornerShape(28.dp)).padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Icon(Lucide.link2, c.foreground.copy(alpha = 0.85f), size = 19.dp, stroke = 1.9f)
+            Txt(t("chats.plan.links"), P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold)
         }
         d.links.forEachIndexed { i, (u, l) -> LinkPreview(d, u, l) { d.links.removeAt(i) } }
         if (d.links.size < PLAN_LINKS_MAX) {
-            PlanField(d.linkTyped, { d.linkTyped = it }, t("chats.plan.linkUrl"), 600, height = 44, onDone = add, flat = true)
+            PlanField(d.linkTyped, { d.linkTyped = it }, t("chats.plan.linkUrl"), 600, height = 50, onDone = add, flat = true)
             AnimatedVisibility(d.linkTyped.isNotBlank(), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (typed != null && (typed in d.linkCards || typed in d.linkReading)) LinkPreview(d, typed, d.linkName, null)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(Modifier.weight(1f)) { PlanField(d.linkName, { d.linkName = it }, t("chats.plan.linkLabel"), 60, height = 44, onDone = add, flat = true) }
-                        Box(Modifier.size(44.dp).graphicsLayer { alpha = if (typed != null) 1f else 0.4f }.clip(CircleShape).background(c.foreground.copy(alpha = 0.12f)).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
-                            Icon(Lucide.plus, c.foreground, size = 19.dp, stroke = 2f)
+                        Box(Modifier.weight(1f)) { PlanField(d.linkName, { d.linkName = it }, t("chats.plan.linkLabel"), 60, height = 50, onDone = add, flat = true) }
+                        Box(Modifier.size(50.dp).graphicsLayer { alpha = if (typed != null) 1f else 0.35f }.clip(CircleShape).background(c.foreground).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
+                            Icon(Lucide.plus, Color(0xFF111111), size = 20.dp, stroke = 2.4f)
                         }
                     }
                 }
@@ -1475,7 +1505,7 @@ object PlanComposer {
             ) {
                 Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = top + 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     RoundOnCover(Lucide.chevronLeft, t("common.back")) { d.previewing = false }
-                    Spacer(Modifier.weight(1f))
+                    Txt(t("chats.plan.preview"), P.type.headline.copy(fontSize = 17.sp, shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 10f)), color = Color.White, weight = FontWeight.SemiBold, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f))
                     PillOnCover(t("common.next"), !d.busy, d.busy) { if (!d.busy) create(d, scope) }
                 }
             }

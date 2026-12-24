@@ -464,8 +464,8 @@ html[data-theme-switch] *::after {
    the page is black and only the doodles carry the colours: the night tile is black with the doodles cut out of it, over the
    same pools turned bright. Of the two tiles one has no size, so it isn't drawn. */
 :root {
-  --doodle-l: 0.915;
-  --doodle-c: 0.048;
+  --doodle-l: 0.74;
+  --doodle-c: 0.135;
   --doodle-day: 1;
   --doodle-night: 0;
 }
