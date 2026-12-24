@@ -2156,6 +2156,12 @@ class ScreenShots {
         shot("25-profile")
     }
 
+    /** Turns a row's switch: the finger comes down on the switch, at the row's end. */
+    private fun turn(label: String) {
+        val row = compose.onAllNodesWithText(label).onLast().fetchSemanticsNode().boundsInRoot
+        compose.onAllNodes(androidx.compose.ui.test.isRoot()).onFirst().performTouchInput { val at = androidx.compose.ui.geometry.Offset(width - 130f, row.center.y); down(at); up() }
+    }
+
     @Test
     fun businessAndFamily() {
         val repo = ParleyApp.instance.repo
@@ -2184,7 +2190,8 @@ class ScreenShots {
         compose.onNodeWithText("Business tools").performClick()
         compose.waitUntil(8_000) { compose.onAllNodesWithText("Business account").fetchSemanticsNodes().isNotEmpty() }
         shot("52-business-off")
-        compose.onNodeWithText("Business account").performClick()
+        // A row with a switch is turned by the switch at its end, not by its words.
+        turn("Business account")
         compose.waitUntil(8_000) { compose.onAllNodesWithText("Hours").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(800)
         shot("53-business-on")

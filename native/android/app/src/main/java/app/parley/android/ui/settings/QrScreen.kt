@@ -515,7 +515,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
 
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = safeTop + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             CircleButton(Lucide.x, t("common.close")) { onClose() }
-            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { alpha = 1f - smooth(ramp(scanK(), 0f, 0.12f)) }, onClick = { onScan(pillAt) }) {
+            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { alpha = if (kotlin.math.abs(scanK()) > 0.0005f) 0f else 1f }, onClick = { onScan(pillAt) }) {
                 Icon(Lucide.scanQrCode, P.colors.foreground, size = 19.dp, stroke = 2f)
                 Txt(t("settings.qr.scanShort"), P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp))
             }
@@ -678,14 +678,15 @@ private fun Dust(shape: QrShape, ink: Color, done: () -> Unit) {
 @Composable
 private fun DayNight(night: Boolean, still: Boolean) {
     val v by animateFloatAsState(if (night) 1f else 0f, if (still) androidx.compose.animation.core.snap() else Motion.springOf(0.45f, 0.25f), label = "sun")
+    val ink = P.colors.foreground
     Canvas(Modifier.size(24.dp).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         val u = size.width / 24f
-        drawCircle(Color.White, mix(7.8f, 4.5f, v) * u, Offset(12 * u, 12 * u))
+        drawCircle(ink, mix(7.8f, 4.5f, v) * u, Offset(12 * u, 12 * u))
         drawCircle(Color.Black, 6.4f * u, Offset(mix(16.8f, 27f, v) * u, mix(7.2f, -3f, v) * u), blendMode = BlendMode.DstOut)
         val a = v.coerceIn(0f, 1f)
         if (a > 0.01f) rotate((1f - v) * -90f, Offset(12 * u, 12 * u)) {
             repeat(8) { i ->
-                rotate(i * 45f, Offset(12 * u, 12 * u)) { val k = mix(0.4f, 1f, v); drawLine(Color.White.copy(alpha = a), Offset(12 * u, (12 - 7.4f * k) * u), Offset(12 * u, (12 - 9.6f * k) * u), 1.9f * u, StrokeCap.Round) }
+                rotate(i * 45f, Offset(12 * u, 12 * u)) { val k = mix(0.4f, 1f, v); drawLine(ink.copy(alpha = a), Offset(12 * u, (12 - 7.4f * k) * u), Offset(12 * u, (12 - 9.6f * k) * u), 1.9f * u, StrokeCap.Round) }
             }
         }
     }

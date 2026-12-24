@@ -136,7 +136,7 @@ class RoundScreenShots {
         begin(Tab.Settings)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle(); settle(1200)
-        compose.onAllNodesWithText(t("settings.section.chats")).onLast().performClick()
+        compose.onAllNodesWithText(t("settings.section.chats")).fetchSemanticsNodes().let { all -> val i = all.indices.maxBy { all[it].boundsInRoot.width }; compose.onAllNodesWithText(t("settings.section.chats"))[i].performClick() }
         settle(1500); shot("set-chats")
         up(0.6f); shot("set-chats2")
     }

@@ -309,14 +309,14 @@ private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: Str
     val c = P.colors
     val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
-    val shape = RoundedCornerShape(if (flat) 12.dp else 16.dp)
+    val shape = if (flat) CircleShape else RoundedCornerShape(16.dp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = height.dp).then(if (flat) Modifier.clip(shape).background(c.foreground.copy(alpha = 0.05f)) else Modifier.glass(c, shape)).padding(horizontal = if (flat) 12.dp else 16.dp, vertical = if (multi) 12.dp else 0.dp),
+        Modifier.fillMaxWidth().heightIn(min = height.dp).then(if (flat) Modifier.clip(shape).background(c.foreground.copy(alpha = 0.08f)) else Modifier.glass(c, shape)).padding(horizontal = if (flat) 18.dp else 16.dp, vertical = if (multi) 12.dp else 0.dp),
         verticalAlignment = if (multi) Alignment.Top else Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         icon?.let { Icon(it, c.mutedForeground, size = 18.dp, stroke = 1.8f) }
         Box(Modifier.weight(1f), contentAlignment = if (multi) Alignment.TopStart else Alignment.CenterStart) {
-            val size = if (flat) 14.5.sp else 15.5.sp
+            val size = if (flat) 16.sp else 15.5.sp
             val hint = app.parley.android.ui.components.rememberHint()
             if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = size), color = c.mutedForeground, maxLines = 1) }
             BasicTextField(
