@@ -84,7 +84,7 @@ class XScreenShots {
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
         runBlocking {
-            e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(5), "correct horse battery", "", "1992-03-04", "AU", "en", null)
+            e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null)
             e.start()
         }
         return e

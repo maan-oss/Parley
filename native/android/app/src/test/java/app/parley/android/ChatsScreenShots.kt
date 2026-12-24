@@ -63,7 +63,7 @@ class ChatsScreenShots {
         val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(5), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
         return e
     }
     private fun signUp() = runBlocking { ParleyApp.instance.repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }

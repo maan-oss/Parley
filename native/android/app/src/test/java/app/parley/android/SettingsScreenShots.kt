@@ -398,7 +398,7 @@ class SettingsScreenShots {
         val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
         val e = uniffi.parley_core.Engine(dir.absolutePath, System.getProperty("parley.server") ?: "http://localhost:3100")
         e.setListener(object : uniffi.parley_core.EngineListener { override fun onEvent(event: uniffi.parley_core.EngineEvent) {} })
-        runBlocking { e.signUp(name, name.lowercase().filter { it.isLetter() } + UUID.randomUUID().toString().take(5), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        runBlocking { e.signUp(name, name.lowercase().filter { it.isLetter() } + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
         return e
     }
 
@@ -445,6 +445,38 @@ class SettingsScreenShots {
         compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(700); shot("p8-menu-reset")
         words("Reset text size, style and corners").performClick(); settle(900); check(s().optInt("messageSize") == app.parley.android.ui.theme.MESSAGE_SIZE) { "the look wasn't reset" }
         repo.changeSettings(org.json.JSONObject().put("theme", "light")); settle(500); back()
+    }
+
+    /** Power saving: what it turns down, what the person keeps on, and Automatic by this phone's battery. And every sound the app makes is a sound. */
+    @Test
+    fun settingsPower() {
+        val save = app.parley.android.ui.theme.PowerSave
+        val settings = androidx.compose.runtime.mutableStateOf(org.json.JSONObject())
+        val context = ParleyApp.instance
+        fun battery(at: Int, plugged: Int) { context.sendStickyBroadcast(android.content.Intent(android.content.Intent.ACTION_BATTERY_CHANGED).putExtra("level", at).putExtra("scale", 100).putExtra("plugged", plugged)); org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.waitForIdle() }
+        fun now(json: String): String { settings.value = org.json.JSONObject(json); compose.waitForIdle(); return listOf(save.on, save.motion, save.glass, save.loops).joinToString("") { if (it) "1" else "0" } }
+        fun same(what: String, got: String, want: String) = check(got == want) { "$what: $got, not $want" }
+        compose.setContent { save.Follow(settings.value) }
+        battery(80, 0)
+        same("off", now("{}"), "0000")
+        same("on", now("""{"powerSaving":"on"}"""), "1111")
+        same("on, glass kept", now("""{"powerSaving":"on","powerKeep":["glass"]}"""), "1101")
+        same("automatic at 80", now("""{"powerSaving":"auto","powerSavingAt":20}"""), "0000")
+        battery(15, 0); same("automatic at 15", now("""{"powerSaving":"auto","powerSavingAt":20 }"""), "1111")
+        battery(15, 1); same("automatic at 15, charging", now("""{"powerSaving":"auto", "powerSavingAt":20}"""), "0000")
+        now("{}")
+        val sounds = app.parley.android.data.Sounds
+        val notes = sounds.javaClass.declaredMethods
+        val render = notes.first { it.name == "render" }.apply { isAccessible = true }
+        for ((kind, names) in listOf("tone" to listOf("glass", "pop", "chime", "drop"), "app" to listOf("send", "success", "error", "record", "delete"))) {
+            val make = notes.first { it.name == kind && it.parameterTypes.size == 1 }.apply { isAccessible = true }
+            for (n in names) {
+                val pcm = render.invoke(sounds, make.invoke(sounds, n), 0.9) as ShortArray
+                val top = pcm.maxOf { kotlin.math.abs(it.toInt()) } / 32767.0
+                println("SHOW sound $n ${pcm.size / 44} ms, loudest %.2f".format(top))
+                check(pcm.size > 2_000 && top in 0.05..0.95) { "$n: ${pcm.size} samples, loudest $top" }
+            }
+        }
     }
 
     /** Quick action: chosen in Settings, then a message pulled the other way in a chat, once for each choice. */

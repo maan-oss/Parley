@@ -97,7 +97,7 @@ class StoreShots {
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
         runBlocking {
-            e.signUp(name, name.lowercase().filter { it.isLetter() }.take(8) + UUID.randomUUID().toString().take(5), "correct horse battery", "", "1992-03-04", "AU", "en", null)
+            e.signUp(name, name.lowercase().filter { it.isLetter() }.take(8) + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null)
             e.start()
             e.setPhoto(bytes("people/$face.jpg"), "image/jpeg")
             // Their photo and when they were last here, seen by Sofia (a demo cast shows its faces).
