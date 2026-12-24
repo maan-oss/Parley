@@ -1151,6 +1151,8 @@ html[data-carry]::before {
   --glass-pill: rgb(255 255 255 / 0.17);
   --glass-track: rgb(255 255 255 / 0.17);
   --hair: 0 0 0 0.5px rgb(0 0 0 / 0.16);
+  /* Said again here: the page's own was worked out from the light theme's lens, and came down as a white outline. */
+  --rim: var(--lens), var(--hair);
   --cast: 0 1px 3px rgb(0 0 0 / 0.2), 0 6px 18px rgb(0 0 0 / 0.3);
   --cast-card: 0 1px 3px rgb(0 0 0 / 0.16), 0 4px 14px rgb(0 0 0 / 0.2);
   --cast-float: 0 8px 48px rgb(0 0 0 / 0.4);

@@ -518,7 +518,7 @@ function Viewer({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.18 }}
-      className="fixed inset-0 z-[70] flex flex-col bg-black/95 text-white outline-none"
+      className="fixed inset-0 z-[70] flex flex-col bg-black text-white outline-none"
       onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
       onTouchEnd={end}
       data-plan-viewer
@@ -591,7 +591,7 @@ function UploadPill({ total, done, shots }: { total: number; done: number; shots
       <AnimatePresence initial={false}>
         {all ? (
           <motion.div key="there" {...swap} transition={{ ...swap.transition, delay: 0.22 }} className="absolute inset-0 flex items-center gap-3.5 ps-3 pe-5">
-            <span className="flex shrink-0 -space-x-3.5 rtl:space-x-reverse">
+            <span className="flex shrink-0 -space-x-2.5 rtl:space-x-reverse">
               {shots.map((s, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={s} src={s} alt="" className="size-10 rounded-[13px] object-cover" style={{ rotate: `${(i - 1) * 3}deg`, zIndex: 3 - i }} />
