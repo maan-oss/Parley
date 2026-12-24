@@ -434,18 +434,22 @@ export async function searchDirectory(viewerId: string, query: string): Promise<
   if (q.length < 2) return [];
   const digits = q.replace(/\D/g, "");
   const phone = digits.length >= 6 && digits.length <= 15 ? digits : "";
+  // Two letters are matched from the start of a name only: anywhere in it, they'd match too many, and no index holds them
+  // (users_name_find, db.ts). The username typed whole comes first, then those that start with it, so a long list never hides it.
+  const named = q.length < 3 ? `${likeText(q)}%` : `%${likeText(q)}%`;
+  const starts = `${likeText(q)}%`;
   const rows = await all<{ id: string; by_name: boolean }>(
-      `SELECT id, (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\') AS by_name FROM users
-       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone_proved = 1 AND phone IN (?, ?)))
-       ORDER BY name LIMIT 30`,
-    [`%${likeText(q)}%`, `${likeText(q)}%`, viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone ? markOf(phone, "phone") : "", phone],
+    `SELECT id, (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\') AS by_name FROM users
+       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\'${phone ? " OR (phone_proved = 1 AND phone IN (?, ?))" : ""})
+       ORDER BY (lower(handle) = ?) DESC, (handle ILIKE ? ESCAPE '\\') DESC, name LIMIT 30`,
+    [named, starts, viewerId, named, starts, ...(phone ? [markOf(phone, "phone"), phone] : []), q, starts],
   );
   // Found by the number alone: only someone who lets people find them by it (findableByNumber).
   const byNumber = rows.filter((r) => !r.by_name).map((r) => r.id);
   const open = byNumber.length ? await findableByNumber(byNumber) : new Set<string>();
   const shown = rows.filter((r) => r.by_name || open.has(r.id));
-  const users = await Promise.all(shown.map((r) => userFor(viewerId, r.id)));
-  return users.filter((u): u is User => !!u);
+  const users = new Map((await usersFor(viewerId, shown.map((r) => r.id))).map((u) => [u.id, u]));
+  return shown.map((r) => users.get(r.id)).filter((u): u is User => !!u);
 }
 
 export function cookieOptions(secure: boolean, maxAge: number) {

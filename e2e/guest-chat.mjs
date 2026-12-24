@@ -106,7 +106,7 @@ try {
   // Making an account keeps the chat: it comes along as the history at the top of the chat with Olu.
   await G.locator("[data-guest-join]").click();
   await G.waitForURL(/\/welcome/, { timeout: T });
-  await G.getByLabel("First name", { exact: true }).waitFor({ timeout: T }).catch(async () => {
+  await G.locator("#auth-birthDate").waitFor({ timeout: T }).catch(async () => {
     await G.getByRole("button", { name: "Create account", exact: true }).click();
   });
   G.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text().slice(0, 300)}`));

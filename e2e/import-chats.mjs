@@ -111,6 +111,8 @@ const errors = [];
 try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 820 } });
   const A = await ctx.newPage();
+  // A contacts file is offered only where numbers are proved by a text message (components/parley/numbers.ts).
+  await A.route("**/api/phone-proof", (r) => r.fulfill({ json: { required: true, web: null, providers: [] } }));
   page = A;
   A.on("pageerror", (e) => errors.push(e.message));
 
@@ -128,10 +130,9 @@ try {
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");
   await A.waitForURL("**/setup", { timeout: T });
-  // Name (kept), your people (skipped), then the chats screen.
-  await A.getByRole("button", { name: "Next", exact: true }).click();
+  // Your people first, then the chats screen.
   await A.getByRole("heading", { name: "Bring your people over", exact: true }).waitFor({ timeout: T });
-  await A.getByRole("button", { name: "Skip", exact: true }).click();
+  await A.getByRole("button", { name: "Next", exact: true }).click();
   await check("the setup has a chats screen", A.getByRole("heading", { name: "Bring in your chats?", exact: true }).waitFor({ timeout: T }));
 
   // Pick the export. Its chats are read and imported at once, and the done screen says so.

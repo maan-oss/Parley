@@ -359,6 +359,8 @@ try {
   })());
   // ===== 6. Dan signed up with no phone number. A number can be added, and removed again after sign-up =====
   await check("Dan signed up with no phone, adds one, then removes it", (async () => {
+    // Settings has a place for a number only where one does something (components/parley/numbers.ts).
+    await D.route("**/api/phone-proof", (r) => r.fulfill({ json: { required: true, web: null, providers: [] } }));
     await D.goto(`${BASE}/settings/account`);
     const field = D.getByLabel("Phone number", { exact: true });
     await field.waitFor({ timeout: T });

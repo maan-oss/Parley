@@ -1,8 +1,7 @@
 // Who can message you, and finding people in a phone's contacts. Ben keeps new chats to nobody, so Ann, who shares no
 // chat with him, is refused by name when she opens one from New chat (a search still finds him). Cat chatted with Ben before
-// he changed the choice, so she still opens her chat. Ben allows everyone again and Ann opens one. Ann's phone lists Ben's
-// number and Dan's: "From your phone's contacts" finds Ben, not Dan (he has blocked Ann), and a number nobody has finds no
-// one. The headless browser has no Contact Picker, so the test gives Ann's page one that returns the numbers it is given.
+// he changed the choice, so she still opens her chat. Ben allows everyone again and Ann opens one. New contact
+// finds Ben by his number once it is proved, not Dan (he has blocked Ann), and a number nobody has finds no one.
 // Needs PARLEY_URL and DATABASE_URL to read and change the stored documents.
 import { chromium } from "playwright-core";
 import { DB_URL, withDb } from "./support/db.mjs";
@@ -26,15 +25,6 @@ const CAT = { name: "Cat Earlier", handle: `cat${R}`, pw: "message-pass-3" };
 const DAN = { name: "Dan Blocker", handle: `dan${R}`, pw: "message-pass-4", phone: `9177${NUM}` };
 const NOBODY_PHONE = `1${NUM}9`;
 const T = 30000;
-
-// Stands in for the browser's Contact Picker. It returns the numbers the test has set on window.__picks.
-const CONTACT_PICKER = () => {
-  window.ContactsManager = function ContactsManager() {};
-  Object.defineProperty(navigator, "contacts", {
-    configurable: true,
-    value: { select: async () => (window.__picks ?? []).map((tel) => ({ tel: [tel] })) },
-  });
-};
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;
@@ -63,6 +53,17 @@ async function signUp(page, who) {
 
 async function userIdOf(handle) {
   return withDb(async (db) => (await db.one("SELECT id FROM users WHERE handle = ?", handle))?.id);
+}
+
+// Turns on "Find me by my number" for each of these accounts.
+async function setFindable(ids) {
+  await withDb(async (db) => {
+    for (const id of ids) {
+      const doc = JSON.parse((await db.one("SELECT json FROM docs WHERE user_id = ?", id)).json);
+      doc.settings.findByNumber = true;
+      await db.run("UPDATE docs SET json = ? WHERE user_id = ?", JSON.stringify(doc), id);
+    }
+  });
 }
 
 // The browser shows a choice at once and sends it after, so wait until the server holds the value.
@@ -104,7 +105,6 @@ const C = await catCtx.newPage();
 const D = await danCtx.newPage();
 
 try {
-  await A.addInitScript(CONTACT_PICKER);
   await signUp(A, ANN);
   await signUp(B, BEN);
   await signUp(C, CAT);
@@ -145,24 +145,32 @@ try {
   await C.waitForURL("**/chats/**", { timeout: T });
   log(true, "Cat still opens her chat with Ben");
 
-  // From your phone's contacts: Ben is found, Dan isn't (he has blocked Ann). Ben's number is saved without his country
-  // code, as phones often hold it; Ann's own number supplies the code.
-  await A.goto(`${BASE}/new/chat`);
-  await A.evaluate((picks) => {
-    window.__picks = picks;
-  }, [BEN.phone.slice(2), `+${DAN.phone}`]);
-  await A.getByRole("button", { name: /From your phone/ }).click();
-  await A.getByText(BEN.name, { exact: true }).waitFor({ timeout: T });
-  log(true, "the phone's contacts find Ben from a number saved without his country code (finding someone is separate from opening a chat)");
-  log((await A.getByText(DAN.name, { exact: true }).count()) === 0, "Dan, who has blocked Ann, isn't listed");
-  await shot(A, "3-ann-import.png");
-
-  // A number nobody has on Parley finds no one.
-  await A.evaluate((picks) => {
-    window.__picks = picks;
-  }, [`+${NOBODY_PHONE}`]);
-  await A.getByRole("button", { name: /From your phone/ }).click();
-  await A.getByText("None of these numbers are on Parley.").waitFor({ timeout: T });
+  // Finding someone by number, on New contact. A number that was only typed finds nobody, since it could be anyone's; proved by
+  // a text message (users.phone_proved) and with "Find me by my number" on, it finds its owner. Ben's is typed without his
+  // country code, as phones often hold it; Ann's own number supplies the code.
+  await A.route("**/api/phone-proof", (r) => r.fulfill({ json: { required: true, web: null, providers: [] } }));
+  const lookFor = async (number) => {
+    await A.goto(`${BASE}/new/contact`);
+    const reach = A.locator("#new-contact-reach");
+    await reach.waitFor({ timeout: T });
+    await A.getByLabel("Username or phone number", { exact: true }).waitFor({ timeout: T });
+    await reach.fill(number);
+  };
+  const nobody = () => A.getByText("None of these numbers are on Parley.").waitFor({ timeout: T });
+  await setFindable([benId, await userIdOf(DAN.handle)]);
+  await lookFor(BEN.phone.slice(2));
+  await nobody();
+  log(true, "a number that was only typed, never proved, finds nobody");
+  await withDb((db) => db.run("UPDATE users SET phone_proved = 1 WHERE phone IN (?, ?)", BEN.phone, DAN.phone));
+  await lookFor(BEN.phone.slice(2));
+  await A.locator("[data-new-contact]").getByText(BEN.name, { exact: true }).first().waitFor({ timeout: T });
+  log(true, "a proved number finds Ben, typed without his country code");
+  await shot(A, "3-ann-found.png");
+  await lookFor(`+${DAN.phone}`);
+  await nobody();
+  log(true, "Dan, who has blocked Ann, isn't found");
+  await lookFor(`+${NOBODY_PHONE}`);
+  await nobody();
   log(true, "a number nobody has on Parley finds no one");
 
   // Ben allows everyone again, and Ann can open a chat with him.

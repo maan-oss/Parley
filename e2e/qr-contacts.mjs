@@ -249,7 +249,7 @@ try {
   await shot(D, "5-d-card-signed-out-phone.png");
   await card(D).getByRole("button", { name: "Create account", exact: true }).click();
   await D.waitForURL(/\/welcome\?new=1/, { timeout: T });
-  await D.getByLabel("First name", { exact: true }).waitFor({ timeout: T });
+  await D.locator("#auth-birthDate").waitFor({ timeout: T });
   await fillSignUp(D, DEE);
   await D.waitForURL("**/setup**", { timeout: T });
   await D.getByRole("button", { name: "Skip setup", exact: true }).click();
