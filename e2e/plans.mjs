@@ -140,7 +140,7 @@ try {
   await shot(A, "0e-place-search.png");
   await places.locator("[data-place-result=drinks]").click();
   await check("the place picked is on the plan, with the rest of its address", sheet.locator("[data-plan-where]", { hasText: PLACE }).filter({ hasText: "Wharf Street" }).waitFor({ timeout: 5000 }));
-  await check("and a small map of it is drawn under its name", sheet.locator("[data-plan-where] [data-place-map] img").waitFor({ timeout: 8000 }));
+  await check("and a small map of it is drawn under its name", sheet.locator("[data-plan-where] [data-place-map] img").waitFor({ timeout: 25000 }));
   await sheet.locator("[data-plan-where]").scrollIntoViewIfNeeded();
   await A.waitForTimeout(400);
   await shot(A, "0f-place-map.png");

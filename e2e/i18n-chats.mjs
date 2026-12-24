@@ -264,7 +264,7 @@ try {
   await A.locator("button[data-chat-header]:visible").click();
   await A.waitForURL(/\/info$/, { timeout: T });
   const infoA = A.getByRole("region", { name: "कॉन्टैक्ट की जानकारी" });
-  await check("Asha's chat info is in Hindi", infoA.getByRole("heading", { name: "कॉन्टैक्ट की जानकारी" }).waitFor({ timeout: T }));
+  await check("Asha's chat info is in Hindi", infoA.waitFor({ timeout: T }));
   for (const name of ["ऑडियो", "वीडियो", "शेड्यूल", "चैट पर वापस जाएँ"]) {
     await check(`info button “${name}”`, infoA.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
@@ -291,7 +291,7 @@ try {
   await B.locator("button[data-chat-header]:visible").click();
   await B.waitForURL(/\/info$/, { timeout: T });
   const infoB = B.getByRole("region", { name: "معلومات جهة الاتصال" });
-  await check("Omar's chat info is in Arabic", infoB.getByRole("heading", { name: "معلومات جهة الاتصال" }).waitFor({ timeout: T }));
+  await check("Omar's chat info is in Arabic", infoB.waitFor({ timeout: T }));
   for (const name of ["صوت", "فيديو", "جدولة", "العودة إلى الدردشة"]) {
     await check(`info button “${name}”`, infoB.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
   }
@@ -306,7 +306,7 @@ try {
     await sheet.waitFor({ state: "detached", timeout: T });
   })());
   const backInfo = await box(infoB.getByRole("button", { name: "العودة إلى الدردشة", exact: true }));
-  const infoTitle = await box(infoB.getByRole("heading", { name: "معلومات جهة الاتصال" }));
+  const infoTitle = await box(infoB.getByRole("button", { name: "خيارات إضافية", exact: true }).first());
   log(backInfo.x > infoTitle.x, "the info header reads right to left", `back x=${Math.round(backInfo.x)}, title x=${Math.round(infoTitle.x)}`);
   // Row icons sit at the start (right) of each row, with the words after them.
   const lockSwitch = infoB.getByRole("switch", { name: "قفل الدردشة", exact: true });

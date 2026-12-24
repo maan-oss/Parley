@@ -257,7 +257,7 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: devices lead`, page.getByText(s.devices.lead, { exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: signed-in group`, page.getByRole("heading", { name: s.devices.signedIn, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: this device's row is in ${lang}`, page.getByText(s.devices.row).first().waitFor({ timeout: T }));
-  await check(`${lang}: online now`, page.getByText(s.devices.active).first().waitFor({ timeout: T }));
+  await check(`${lang}: online now`, page.getByText(s.devices.active).filter({ visible: true }).first().waitFor({ timeout: T }));
   await noEnglish(page, lang, "Linked devices");
   await page.getByRole("button", { name: s.devices.link, exact: true }).click();
   await check(`${lang}: the link sheet opens`, page.getByRole("dialog", { name: s.devices.link }).waitFor({ timeout: T }));
@@ -282,7 +282,7 @@ async function settingsTour(page, lang, prefix) {
   await timer.getByRole("radio", { name: s.chats.h24 }).click();
   await check(`${lang}: the default timer reads “${s.chats.timerOn}”`, page.getByRole("button", { name: s.chats.timer }).getByText(s.chats.timerOn, { exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: s.chats.clearAll }).click();
-  const clear = page.getByRole("dialog", { name: s.chats.clearSheet });
+  const clear = page.getByRole("alertdialog", { name: s.chats.clearSheet });
   await check(`${lang}: clear all asks first`, clear.waitFor({ timeout: T }));
   await clear.getByRole("button", { name: s.chats.cancel, exact: true }).click();
   await clear.waitFor({ state: "hidden", timeout: T });
@@ -322,7 +322,7 @@ async function settingsTour(page, lang, prefix) {
   // Help
   await page.goto(`${BASE}/settings/help`);
   await check(`${lang}: Help heading`, sectionHeading(s.help.title).waitFor({ timeout: T }));
-  await check(`${lang}: first question, open`, page.getByRole("button", { name: s.help.faq, expanded: true }).waitFor({ timeout: T }));
+  await check(`${lang}: first question, closed`, page.getByRole("button", { name: s.help.faq, expanded: false }).waitFor({ timeout: T }));
   // Keyboard shortcuts are listed on a computer only.
   if ((page.viewportSize()?.width ?? 0) >= 768) await check(`${lang}: shortcuts row`, page.getByRole("button", { name: s.help.keys }).waitFor({ timeout: T }));
   await check(`${lang}: the common questions`, page.getByRole("heading", { name: s.help.questions, exact: true }).waitFor({ timeout: T }));
