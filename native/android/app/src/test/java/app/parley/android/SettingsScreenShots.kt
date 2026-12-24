@@ -406,6 +406,11 @@ class SettingsScreenShots {
     private fun words(what: String) = compose.onAllNodesWithText(what).onLast()
     /** A row of Settings' home that can lie under the tab bar: brought clear of it first. */
     private fun low(what: String) { compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(what)); settle(300); compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(20f, 1400f), androidx.compose.ui.geometry.Offset(20f, 1050f), 500) }; settle(700); compose.onAllNodesWithText(what).onFirst().performClick() }
+    /** Turns a row's switch: the finger comes down on the switch, at the row's end. */
+    private fun turn(what: String) {
+        val row = words(what).fetchSemanticsNode().boundsInRoot
+        compose.onAllNodes(androidx.compose.ui.test.isRoot()).onFirst().performTouchInput { val at = androidx.compose.ui.geometry.Offset(width - 130f, row.center.y); down(at); up() }
+    }
     private fun back() { compose.onAllNodesWithContentDescription("Back").onLast().performClick(); settle(900) }
 
     /** What only the website's Settings had: each row used, each choice checked in the settings it saves. */
@@ -423,8 +428,8 @@ class SettingsScreenShots {
         words("Never show I\u2019m online to").performClick(); settle(1200); shot("p2-hidden")
         words("Ravi Kumar").performClick(); settle(500); shot("p2-hidden-picked"); words("Done").performClick(); settle(1200); shot("p2-hidden-done")
         check(s().optJSONArray("hiddenFrom")?.length() == 1) { "hidden from wasn't saved" }
-        words("Count views of my photo").performClick(); settle(2500); shot("p3-views"); check(s().optBoolean("photoViews")) { "photo views is off" }
-        words("Updates").performClick(); settle(1200); shot("p4-updates")
+        turn("Count views of my photo"); settle(2500); shot("p3-views"); check(s().optBoolean("photoViews")) { "photo views is off" }
+        turn("Updates"); settle(1200); shot("p4-updates")
         compose.onAllNodesWithText("My contacts except", substring = true).onLast().performClick(); settle(900); words("Ana Silva").performClick(); settle(300); words("Done").performClick(); settle(1200); shot("p4-updates-except")
         check(s().optString("statusAudience") == "except") { "updates' privacy wasn't saved" }
         app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.components.Toasts.clear(); settle(900)
@@ -434,7 +439,7 @@ class SettingsScreenShots {
         scrollPage(); scrollPage(); shot("p6-lock"); settle(1500); shot("p6-lock-later"); scrollPage(); shot("p6-end")
         app.parley.android.data.AppLock.turnOff(ParleyApp.instance); settle(600); back()
         // Notifications.
-        openRow("Notifications"); settle(1200); scrollPage(); words("Groups: mentions and replies only").performClick(); settle(700); shot("p7-notify")
+        openRow("Notifications"); settle(1200); scrollPage(); turn("Groups: mentions and replies only"); settle(700); shot("p7-notify")
         check(s().optBoolean("groupsMentionsOnly")) { "mentions only is off" }; back()
         // Appearance's menu.
         openRow("Appearance"); settle(1200)
@@ -563,7 +568,7 @@ class SettingsScreenShots {
         scrollPage()
         compose.onAllNodesWithText("Automatic").onLast().performClick(); settle(1200); shot("t8-power")
         check(repo.settings.value.optString("powerSaving") == "auto") { "power saving wasn't saved" }
-        words("Keep movement").performClick(); settle(500); shot("t8-keep")
+        turn("Keep movement"); settle(500); shot("t8-keep")
         check(repo.settings.value.optJSONArray("powerKeep")?.toString()?.contains("motion") == true) { "what to keep wasn't saved" }
         repo.changeSettings(org.json.JSONObject().put("powerSaving", "on")); settle(700); shot("t8-on")
     }

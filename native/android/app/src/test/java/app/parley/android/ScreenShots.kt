@@ -2490,7 +2490,7 @@ class ScreenShots {
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
         compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).filterToOne(androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Starred messages"))).performScrollToNode(androidx.compose.ui.test.hasText("Chat lock"))
-        compose.onNodeWithText("Chat lock").performClick()
+        turn("Chat lock")
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Choose a PIN").fetchSemanticsNodes().isNotEmpty() }
         for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
         shot("39-pin")
@@ -2571,6 +2571,8 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Message").performTextInput("Happy birthday! Hope the day is a good one")
         compose.onNodeWithContentDescription("Attach").performClick()
         compose.mainClock.advanceTimeBy(700)
+        // The less used ones are behind More.
+        compose.onAllNodesWithText("More").onLast().performClick(); compose.mainClock.advanceTimeBy(700)
         compose.onNodeWithText("Schedule").performClick()
         repeat(14) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
         shot("120-schedule-sheet")
