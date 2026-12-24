@@ -959,7 +959,13 @@ export function morphTitle(big: HTMLElement, small: HTMLElement, toSmall: boolea
   const was = small.hasAttribute("data-morph-on");
   big.toggleAttribute("data-morph-off", toSmall);
   small.toggleAttribute("data-morph-on", toSmall);
-  small.closest("header, .sub-header, [data-title-head]")?.toggleAttribute("data-veiled", toSmall);
+  const head = small.closest("header, .sub-header, [data-title-head]");
+  if (head && !head.hasAttribute("data-veil")) {
+    head.setAttribute("data-veil", "");
+    // Its strip is there, unseen, a frame before it first comes in, so it fades in the first time too.
+    if (toSmall && animate) void getComputedStyle(head, "::before").opacity;
+  }
+  head?.toggleAttribute("data-veiled", toSmall);
   if (!animate || was === toSmall || motionReduced()) return;
   for (const el of [big, small]) for (const a of el.getAnimations()) if (a.id === "morph") a.cancel();
   const leave: Keyframe[] = [{ transform: "none", opacity: 1 }, { opacity: 0, offset: 0.55 }, { transform: "translateY(-6px)", opacity: 0 }];

@@ -509,7 +509,7 @@ private fun Stack3(a: AlbumOf, tiles: List<AlbumPhoto>) {
     val c = P.colors
     Box(Modifier.size(36.dp, 20.dp)) {
         tiles.take(3).forEachIndexed { i, p ->
-            Box(Modifier.offset((i * 8).dp).size(20.dp).graphicsLayer { rotationZ = (i - 1) * 11f }.clip(RoundedCornerShape(6.dp)).filled(PlanPhotos.rememberSmall(a.id, a.key, p.id), c.muted).border(1.5.dp, c.field, RoundedCornerShape(6.dp)))
+            Box(Modifier.offset((i * 8).dp).size(20.dp).graphicsLayer { rotationZ = (i - 1) * 11f }.clip(RoundedCornerShape(6.dp)).filled(PlanPhotos.rememberSmall(a.id, a.key, p.id), c.muted))
         }
     }
 }
@@ -558,7 +558,7 @@ private fun People(a: AlbumOf, fans: HashMap<String, Rect>, onBack: () -> Unit, 
                                 Modifier.then(if (front) Modifier.onGloballyPositioned { fans[w] = it.boundsInRoot() } else Modifier)
                                     .graphicsLayer { val k = open.value; translationY = 150.dp.toPx() + ((if (off == 0f) 6 else 24).dp.toPx() - 150.dp.toPx()) * k; translationX = off * 98.dp.toPx() * k; rotationZ = off * 9 * k }
                                     .layout { m, _ -> val q = m.measure(Constraints.fixed(112.dp.roundToPx(), 176.dp.roundToPx())); layout(q.width, 156.dp.roundToPx()) { q.place(0, 0) } }
-                                    .clip(RoundedCornerShape(17.dp)).filled(PlanPhotos.rememberSmall(a.id, a.key, p.id), c.muted).border(3.dp, if (c.dark) Color(0xFFE9E9EE) else Color.White, RoundedCornerShape(17.dp)),
+                                    .clip(RoundedCornerShape(17.dp)).filled(PlanPhotos.rememberSmall(a.id, a.key, p.id), c.muted),
                             )
                         }
                     }

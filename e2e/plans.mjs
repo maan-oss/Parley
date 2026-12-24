@@ -488,7 +488,7 @@ try {
   await A.getByRole("menuitem", { name: "Duplicate" }).or(A.getByRole("button", { name: "Duplicate", exact: true })).first().click();
   const copy = A.getByRole("dialog", { name: "New plan" });
   await check("Duplicate opens a new plan with this one's name", copy.getByLabel("What’s the plan?", { exact: true }).waitFor({ timeout: 5000 }));
-  log((await copy.getByLabel("What’s the plan?", { exact: true }).inputValue()) === TITLE && (await copy.locator("[data-plan-submit]").isDisabled()), "the name is kept, and it waits for a time");
+  log((await copy.getByLabel("What’s the plan?", { exact: true }).inputValue()) === TITLE && (await copy.locator("[data-plan-when]").getAttribute("aria-expanded")) !== null, "the name is kept, its time still to set");
   // Its own photo comes with it (a copy, made ready as a chosen photo is).
   await check("the copy wears the same photo", copy.locator('[style*="blob:"]').first().waitFor({ timeout: 8000 }));
   await A.waitForTimeout(600);

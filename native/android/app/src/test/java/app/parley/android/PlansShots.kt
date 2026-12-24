@@ -214,8 +214,8 @@ class PlansShots {
         var gone = 0
         compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.then(androidx.compose.ui.Modifier)) {
             androidx.compose.foundation.layout.Column {
-                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.then(androidx.compose.foundation.layout.PaddingValues(top = androidx.compose.ui.unit.Dp(430f)).let { p -> androidx.compose.ui.Modifier.padding(p) }))
-                app.parley.android.ui.thread.EmojiPanel(onPick = {}, onSticker = {}, onCreateSticker = {}, onGif = {}, onMakeGif = {}, onDelete = { gone++ }, height = androidx.compose.ui.unit.Dp(340f))
+                androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.then(androidx.compose.foundation.layout.PaddingValues(top = androidx.compose.ui.unit.Dp(330f)).let { p -> androidx.compose.ui.Modifier.padding(p) }))
+                app.parley.android.ui.thread.EmojiPanel(onPick = {}, onSticker = {}, onCreateSticker = {}, onGif = {}, onMakeGif = {}, onDelete = { gone++ }, height = androidx.compose.ui.unit.Dp(440f))
             }
             app.parley.android.ui.thread.StickerPeek.Host()
         } } }

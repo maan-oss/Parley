@@ -8,7 +8,7 @@ import { useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, Clock3, Contrast, Ellipsis, LayoutGrid, MessageSquareText, MoonStar, Palette, PanelTop, RotateCcw, Smartphone, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
+import { ChevronLeft, Clock3, Contrast, Ellipsis, LayoutGrid, MessageCircle, MessageSquareText, MoonStar, Palette, PanelTop, RotateCcw, Smartphone, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
 import { ACCENTS, CornerGlyph, NightKey, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
 import type { MessageStyle } from "@/lib/message-style";
@@ -174,7 +174,7 @@ export function AppearanceSection() {
         </div>
         <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
         <Row
-          icon={Palette}
+          icon={MessageCircle}
           title={t("settings.appearance.chatColour")}
           onClick={() => setChatColour(true)}
           trailing={<span aria-hidden className="size-6 rounded-full ring-1 ring-foreground/[0.1]" style={{ background: accent ?? SURFACE_INK[mode] }} />}

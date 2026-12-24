@@ -4738,7 +4738,7 @@ label.glass:has(> input, > textarea) {
 }
 /* Scrolled, a page's or a drawer's name stands small over a strip of clear frosted glass (ui.tsx, morphTitle): no colour of its own
    and no edge, melting away at its foot. What goes by under it is only a blur. */
-:is(header, .sub-header, [data-title-head]):has([data-morph="small"])::before {
+[data-veil]::before {
   content: "";
   position: absolute;
   inset: 0 0 -20px;
@@ -4753,15 +4753,15 @@ label.glass:has(> input, > textarea) {
   mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), rgb(0 0 0 / 0.55) calc(100% - 14px), transparent);
   transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 280ms;
 }
-:is(header, .sub-header, [data-title-head])[data-veiled]::before {
+[data-veil][data-veiled]::before {
   opacity: 1;
   visibility: visible;
   transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
-:is(header, .sub-header, [data-title-head])[data-veiled] { isolation: isolate; }
+[data-veil][data-veiled] { isolation: isolate; }
 [data-title-head]::before { border-radius: inherit; }
 @media (width >= 48rem) {
-  :is(header, .sub-header):has([data-morph="small"])::before { display: none; }
+  :is(header, .sub-header)[data-veil]::before { display: none; }
 }
 
 /* Buttons and the pills a title sits on have a solid face in every state, as fields do: at rest, under the pointer and held,

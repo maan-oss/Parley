@@ -353,9 +353,9 @@ try {
       const sliders = await colours.getByRole("slider").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
       if (sliders.join() !== "Colour,Darkness") throw new Error(sliders.join());
       const hue = Number(await colours.getByRole("slider", { name: "Colour" }).getAttribute("aria-valuenow"));
-      if (hue < 45 || hue > 52) throw new Error(`starts at ${hue}`);
+      if (hue < 58 || hue > 64) throw new Error(`starts at ${hue}`);
     })(),
-    "a text update's colour is made on two sliders, Colour and Darkness, starting from Teal",
+    "a text update's colour is made on two sliders, Colour and Darkness, starting from Midnight",
   );
   await check(
     (async () => {

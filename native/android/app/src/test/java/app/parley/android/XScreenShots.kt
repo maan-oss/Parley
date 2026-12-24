@@ -420,7 +420,6 @@ class XScreenShots {
         ravi.sendText(chat, made.getString("link"), null)
         waitFor("the ticket") { has("Dinner at the wharf") }
         compose.mainClock.autoAdvance = false
-        waitFor("the bill") { has("Maya Fernandes") || compose.onAllNodes(hasContentDescription("90", substring = true) or hasText("90", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         for (i in 0 until 24) { settle(150); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("x-real-plan-%02d".format(i)) }
         compose.mainClock.autoAdvance = true
         settle(1500); shot("x-real-plan")

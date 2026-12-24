@@ -249,7 +249,7 @@ class SettingsScreenShots {
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
         for (k in listOf("bubbles", "colours", "ringtones", "lists", "stickers", "portrait")) {
             compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; settle(1500); Thread.sleep(3500); settle(1500); shot("s11-$k")
-            if (k == "bubbles") for (b in listOf("Soft", "Glass", "Pill", "Sticker", "Pop")) {
+            if (k == "bubbles") for (b in listOf("Plain", "Outline", "Edge", "Compact")) {
                 compose.mainClock.autoAdvance = false
                 compose.onAllNodesWithText(b).onLast().performClick(); film("s9-$b", 4, 130); settle(700); shot("s9-$b-end")
             }

@@ -118,7 +118,7 @@ await step("language", async () => { await page.goto(`${BASE}/settings/appearanc
 await step("dock", async () => {
   await page.goto(`${BASE}/settings`); await w(2500);
   await page.evaluate(() => { document.querySelector("[data-settings-hero]").closest("[data-scroll-page]").scrollTop = 400; }); await w(500);
-  console.log(await page.evaluate(() => { const p = document.querySelector("[data-hero-pill]"); const n = p.nextElementSibling; const r = (e) => { const b = e.getBoundingClientRect(); return [b.top, b.height, b.top + b.height / 2].join(" "); }; return `bar ${r(p.parentElement)} | pill ${r(p)} | name ${r(n)} | ${n.style.transform} | words ${r(n.firstElementChild)}`; }));
+  console.log(await page.evaluate(() => { const p = document.querySelector("[data-hero-veil]"); const n = p.parentElement.querySelector(":scope > span[dir=auto]"); const r = (e) => { const b = e.getBoundingClientRect(); return [b.top, b.height, b.top + b.height / 2].join(" "); }; return `bar ${r(p.parentElement)} | veil ${r(p)} ${getComputedStyle(p).opacity} | name ${r(n)} | ${n.style.transform} | words ${r(n.firstElementChild)}`; }));
   await page.goto(`${BASE}/settings/parley-ai`); await w(2000); await shot("k9-ai");
 });
 // A message sent in each bubble style, as it comes down (the style put on the chat by hand, so no Plus account is needed).
