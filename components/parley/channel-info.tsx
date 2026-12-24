@@ -1,6 +1,6 @@
 "use client";
 
-import { RangeWithPreview } from "./slide-preview";
+import { GlassRange } from "./glass-controls";
 import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import { Archive, BarChart3, Bell, BellOff, CalendarDays, Check, ChevronDown, CirclePlus, Ellipsis, Eraser, Flag, Globe2, Link2, Lock, LogOut, MessageCircle, MessageSquareWarning, Minus, Pencil, PenLine, Plus, QrCode, Search, Share, ShieldCheck, Timer, TimerReset, Trash2, UserMinus, UserPlus, Users, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
@@ -393,7 +393,7 @@ function KeepSheet({ open, days, onClose, onSave }: { open: boolean; days: numbe
             <Plus size={20} aria-hidden />
           </button>
         </div>
-        <RangeWithPreview wrap="w-full" preview={new Intl.NumberFormat(locale).format(n)} min={1} max={CHANNEL_KEEP_MAX_DAYS} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label={t("channels.info.days")} className="h-8 w-full accent-(--foreground)" />
+        <GlassRange wrap="w-full" min={1} max={CHANNEL_KEEP_MAX_DAYS} value={n} onChange={(e) => setN(Number(e.target.value))} aria-label={t("channels.info.days")} className="h-8 w-full accent-(--foreground)" />
         <Button
           className="w-full"
           onClick={() => {
@@ -817,8 +817,8 @@ function ChannelQr({ open, onClose, channel }: { open: boolean; onClose: () => v
   return (
     <Sheet open={open} onClose={onClose} title={t("channels.info.qr")} layer="z-[60]">
       <div className="flex flex-col items-center gap-4 px-5 pb-6" data-channel-qr>
-        <div className="relative w-full max-w-[320px] overflow-hidden rounded-[32px] p-6 shadow-[0_24px_50px_-26px_rgb(0_0_0/0.55)]" style={{ background: `radial-gradient(120% 90% at 20% 10%, oklch(0.78 0.13 ${h}), oklch(0.52 0.16 ${(h + 40) % 360}))` }}>
-          <div className="relative aspect-square w-full rounded-[22px] bg-white p-4">
+        <div className="relative w-full max-w-[320px] overflow-hidden rounded-[32px] p-[22px] shadow-[0_24px_50px_-26px_rgb(0_0_0/0.55)]" style={{ background: `radial-gradient(120% 90% at 20% 10%, oklch(0.78 0.13 ${h}), oklch(0.52 0.16 ${(h + 40) % 360}))` }}>
+          <div className="relative aspect-square w-full rounded-[22px] bg-white p-3">
             {shape && (
               <svg viewBox={`0 0 ${shape.size} ${shape.size}`} className="size-full" aria-label={url}>
                 <defs>

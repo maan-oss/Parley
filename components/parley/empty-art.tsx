@@ -16,9 +16,8 @@ const FOCUS_FROM = { opacity: 0, scale: 0.95 };
 const FOCUS_TO = { opacity: 1, scale: 1 };
 const FOCUS_IN = { duration: 0.5, ease: EASE };
 
-// Every empty screen has one hand-inked picture, in public/empty. Each is black ink on a transparent ground, so it sits
-// on the page as it is. There is no accent colour: the art is ink only, like the rest of the app. At night the ink turns
-// over with the accent, to light warm strokes on the dark page.
+// Every empty screen has one picture, in public/empty: solid shapes in the app's ink with a sand tone beside it, on nothing, so it
+// sits on the page as it is. Each has one of its own for the night (name-dark), in light ink, drawn for it and not turned over.
 export type EmptyArtVariant =
   | "chats"
   | "calls"
@@ -52,7 +51,7 @@ export type EmptyArtVariant =
   | "offline";
 
 // The set the pictures belong to: a new set gets a new number, so no browser or cache keeps showing an old picture.
-const ART_SET = 5;
+const ART_SET = 6;
 
 const PICTURES: Record<EmptyArtVariant, string> = {
   chats: `/empty/chats.webp?v=${ART_SET}`,
@@ -87,8 +86,12 @@ const PICTURES: Record<EmptyArtVariant, string> = {
   offline: `/empty/offline.webp?v=${ART_SET}`,
 };
 
-// The one wide scene beside the list on a computer, the same in every tab (pane-rest.tsx), 720 by 332.
+// The same picture for the night.
+const atNight = (src: string) => src.replace(".webp", "-dark.webp");
+
+// The one wide scene beside the list on a computer, the same in every tab (pane-rest.tsx), 1080 by 742.
 export const DESK_PICTURE = `/empty/desk.webp?v=${ART_SET}`;
+export const DESK_PICTURE_NIGHT = atNight(DESK_PICTURE);
 export function deskSeen(): boolean {
   return seen.has(DESK_PICTURE);
 }
@@ -97,10 +100,10 @@ export function markSeen(src: string) {
 }
 
 // The picture for an empty screen: centred, on the same frame everywhere, with one soft fade and then still. The frame is
-// square (every picture is 480 by 480) and holds its place before the picture arrives, so the words under it never move.
+// square (every picture is 720 by 720) and holds its place before the picture arrives, so the words under it never move.
 // The picture comes into focus once it has loaded, not on mount: a slow connection would otherwise spend the fade on an
 // empty frame and then pop the picture in. If it cannot load, its frame stays empty and the words still read.
-const SIDE = 480;
+const SIDE = 720;
 // The pictures already shown since the app opened: one of them is drawn at once, whole, with the words under it, rather than
 // fading up after them each time its screen opens.
 const seen = new Set<string>();
@@ -121,7 +124,7 @@ export function warmTabArt(): void {
     warming.add(src);
     const img = new Image();
     img.decoding = "async";
-    img.src = src;
+    img.src = document.documentElement.classList.contains("dark") ? atNight(src) : src;
     void img
       .decode()
       .then(() => seen.add(src))
@@ -144,7 +147,7 @@ export function EmptyArt({ variant, className, onReady, quiet = false, late = fa
   // A picture already in the cache can finish before React listens for its load, so it is checked when it mounts too.
   const ready = useCallback(
     (img: HTMLImageElement | null) => {
-      if (!img?.complete || img.naturalWidth === 0) return;
+      if (!img?.complete || img.naturalWidth === 0 || getComputedStyle(img).display === "none") return;
       seen.add(PICTURES[variant]);
       setLoaded(true);
       onReady?.();
@@ -163,10 +166,13 @@ export function EmptyArt({ variant, className, onReady, quiet = false, late = fa
       {broken ? (
         <span aria-hidden="true" className="block aspect-square w-full" />
       ) : (
+        // The day's and the night's, one of them hidden: whichever theme the page turns to, its own is there.
+        [PICTURES[variant], atNight(PICTURES[variant])].map((src, night) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          key={src}
           ref={ready}
-          src={PICTURES[variant]}
+          src={src}
           alt=""
           width={SIDE}
           height={SIDE}
@@ -177,6 +183,7 @@ export function EmptyArt({ variant, className, onReady, quiet = false, late = fa
           // Told ready once it is decoded too, so it is drawn in the same frame as the words that waited for it.
           onLoad={(e) => {
             const img = e.currentTarget;
+            if (!img.offsetParent && document.documentElement.classList.contains("dark") !== !!night) return;
             const done = () => {
               seen.add(PICTURES[variant]);
               setLoaded(true);
@@ -189,8 +196,9 @@ export function EmptyArt({ variant, className, onReady, quiet = false, late = fa
             setBroken(true);
             onReady?.();
           }}
-          className="block aspect-square h-auto w-full select-none dark:[filter:invert(0.93)_sepia(0.12)]"
+          className={cn("aspect-square h-auto w-full select-none", night ? "hidden dark:block" : "block dark:hidden")}
         />
+        ))
       )}
     </motion.span>
   );

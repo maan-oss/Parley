@@ -58,10 +58,10 @@ internal fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette, l
     val flat = Finish(f.radius, f.corner, f.fill)
     return when (look.style) {
         // Messages in sit on the page with no bubble; your own keep theirs.
-        "plain" -> if (mine) cornered(f, style, look) else flat.copy(fill = Color.Transparent, ring = Color.Transparent)
+        "plain" -> if (mine) cornered(f, style, look) else cornered(flat, "plain", look)
         "outline" -> cornered(flat, "plain", look).copy(ring = line, ringW = 1.5.dp)
-        "compact" -> f.copy(radius = 10.dp, corner = if (tail) 3.dp else 10.dp, dots = 0f, point = 0f, peel = 0f)
-        "edge" -> flat.copy(radius = 7.dp, corner = 7.dp, bar = 1f, barInk = if (mine) line else c.foreground.copy(alpha = 0.42f))
+        "compact" -> minOf(look.corners.dp, 14.dp).let { r -> f.copy(radius = r, corner = r, dots = 0f, point = 0f, peel = 0f) }
+        "edge" -> minOf(look.corners.dp, 14.dp).let { r -> flat.copy(radius = r, corner = r, bar = 1f, barInk = if (mine) line else c.foreground.copy(alpha = 0.42f)) }
         else -> cornered(f, style, look)
     }
 }
@@ -141,7 +141,8 @@ private fun DrawScope.face(f: Finish, mine: Boolean, dark: Boolean) {
         else if (f.peel > 0.01f || f.point > 0.01f || w > 1.6.dp.toPx()) drawPath(path, f.ring, style = Stroke(w, join = StrokeJoin.Round))
         else clipPath(path) { drawPath(path, f.ring, style = Stroke(w * 2)) }
     }
-    if (f.bar > 0.01f) clipPath(path) { val w = 3.dp.toPx() * f.bar; drawRect(f.barInk, Offset(if (mine) size.width - w else 0f, 0f), Size(w, size.height)) }
+    // A bar of the side's colour, standing clear of the edge with ends of its own: cut by the round corners, it came to a hook.
+    if (f.bar > 0.01f) { val w = 3.dp.toPx() * f.bar; val x = 4.dp.toPx(); val y = 7.dp.toPx(); drawRoundRect(f.barInk, Offset(if (mine) size.width - x - w else x, y), Size(w, size.height - 2 * y), CornerRadius(w / 2f)) }
     if (f.cushion > 0.01f || f.gloss > 0.01f || f.pane > 0.01f) clipPath(path) {
         val h = size.height
         if (f.cushion > 0.01f) {

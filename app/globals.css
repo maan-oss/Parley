@@ -1184,14 +1184,17 @@ html[data-contrast="high"] {
     0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
   background-color: color-mix(in srgb, var(--lens-ground, transparent) calc(var(--lift, 0) * 100%), transparent);
 }
-/* Over a field of colour a lens has nothing to bend that shows: its edge carries it, brighter. */
+/* Over a field of colour: one fine clean line, white inside a hair of shade, with no glow and no light of its own round it. */
+.glass-lens.lens-bright {
+  box-shadow: 0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
+}
 .lens-bright::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   opacity: var(--lift, 0);
-  box-shadow: inset 0 0 0 1.25px rgb(255 255 255 / 0.62), inset 0 3px 5px -2px rgb(255 255 255 / 0.55), inset 0 -3px 5px -2px rgb(255 255 255 / 0.4), 0 6px 14px -5px rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.92), 0 0 0 0.75px rgb(0 0 0 / 0.16);
 }
 /* The rim of a held lens (glass-knob.tsx): only the outer band, where what is under it is drawn in. */
 .lens-rim {
@@ -1715,12 +1718,45 @@ html[data-power-save="true"] *::after {
   backdrop-filter: none !important;
 }
 
+/* High contrast (Settings, Appearance): words in full black or white and the quieter ones far darker, cards and bubbles set off
+   from the page, and every edge a line one can see. */
 html[data-contrast="high"] {
-  --glass-line: rgb(31 29 26 / 0.45);
+  --glass-line: rgb(0 0 0 / 0.55);
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --surface: #ffffff;
+  --field: #ffffff;
+  --muted: #e4ddcc;
+  --muted-foreground: #3a362f;
+  --border: #7d7668;
+  --lg-face: rgb(255 255 255 / 0.95);
+  --lg-tile: #ffffff;
 }
 html[data-contrast="high"].dark {
-  --glass-line: rgb(255 255 255 / 0.4);
+  --glass-line: rgb(255 255 255 / 0.5);
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #171614;
+  --card-foreground: #ffffff;
+  --surface: #1d1b18;
+  --field: #1d1b18;
+  --muted: #33302b;
+  --muted-foreground: #d9d4ca;
+  --border: #8c867b;
+  --lg-face: rgb(23 22 20 / 0.95);
+  --lg-tile: #171614;
 }
+html[data-contrast="high"] [data-chat-bubble] {
+  --bubble-in: #e9e4d9;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45);
+}
+html[data-contrast="high"].dark [data-chat-bubble] {
+  --bubble-in: #33302b;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+html[data-contrast="high"] .inset-rows > * + *::before { opacity: 1; background-color: var(--border); }
 
 /* Stronger surface for sheets, toasts, and the composer. Blur is the same on every platform. */
 @utility glass-strong {
@@ -2092,9 +2128,10 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
 }
 
 @utility glass-dark {
-  background-color: rgb(40 40 39 / 0.5);
-  -webkit-backdrop-filter: blur(10px) saturate(1.9) var(--lg-lens,);
-  backdrop-filter: blur(10px) saturate(1.9) var(--lg-lens,);
+  /* What floats over someone's picture: always as dark, with white on it, whatever the picture is. */
+  background-color: rgb(25 24 22 / 0.66);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
   border: 1px solid transparent;
   background-origin: border-box;
   box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.36), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.28), inset 0 5px 6px -5px rgb(255 255 255 / 0.13), 0 0 0 0.5px rgb(0 0 0 / 0.36), 0 6px 18px rgb(0 0 0 / 0.24);
@@ -2645,8 +2682,8 @@ body {
 
 /* A step-in page's floating header on a phone (shell.tsx, ScrollPage): the header sits over the top of the page instead of
    in a bar above it, and the page runs up under it, fading out towards the top of the screen. At the top of the page
-   nothing is under the header and it reads as before. Once the page has scrolled, the back arrow (and any other button in
-   the header) takes a glass circle and the title a glass capsule, easing in around them; back at the top they ease away. */
+   nothing is under the header. Once the page has scrolled, its name stands small over a strip of clear frosted glass
+   ([data-veiled], ui.tsx morphTitle). */
 @media not all and (width >= 48rem) {
   [data-float] {
     position: relative;
@@ -2669,16 +2706,11 @@ body {
     mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top), 14px)) !important;
     animation: none !important;
   }
-  /* Once the page has scrolled, the back arrow and the title take a solid face (as every button has), easing in. */
-  [data-float] > .sub-header > button,
-  [data-float] > .sub-header .float-title {
+  [data-float] > .sub-header > button {
     border: 1px solid transparent;
     transition-property: transform, background-color, border-color, box-shadow, color;
     transition-duration: 320ms;
     transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  [data-float] > .sub-header .float-title {
-    border-radius: 9999px;
   }
   /* The back arrow stands on its own glass from the start, as a chat's does. */
   .sub-header > button {
@@ -2687,13 +2719,6 @@ body {
   }
   .sub-header > button:first-of-type:not(h1 ~ button) {
     margin-inline: 4px 14px;
-  }
-  [data-float][data-scrolled] > .sub-header .float-title {
-    background-color: var(--field);
-    border-color: var(--glass-line);
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.06),
-      0 10px 26px -14px var(--glass-shadow);
   }
 }
 
@@ -4711,24 +4736,32 @@ label.glass:has(> input, > textarea) {
 .sub-header:has(> h1 + .big-title:last-child) > .big-title {
   inset-inline-end: 1rem;
 }
-/* A small title without a capsule of its own (a page whose title isn't the tap-to-top button) takes one once it is shown
-   over the page, so it reads over the rows passing under it. */
-@media not all and (width >= 48rem) {
-  [data-float] > .sub-header h1[data-morph="small"]:not(:has(.float-title)) {
-    padding: 6px 14px;
-    border-radius: 9999px;
-    border: 1px solid transparent;
-    transition-property: background-color, border-color, box-shadow;
-    transition-duration: 320ms;
-    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  [data-float][data-scrolled] > .sub-header h1[data-morph="small"]:not(:has(.float-title)) {
-    background-color: var(--field);
-    border-color: var(--glass-line);
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 0.06),
-      0 10px 26px -14px var(--glass-shadow);
-  }
+/* Scrolled, a page's or a drawer's name stands small over a strip of clear frosted glass (ui.tsx, morphTitle): no colour of its own
+   and no edge, melting away at its foot. What goes by under it is only a blur. */
+:is(header, .sub-header, [data-title-head]):has([data-morph="small"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -20px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  background-color: color-mix(in srgb, var(--background) 64%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), rgb(0 0 0 / 0.55) calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), rgb(0 0 0 / 0.55) calc(100% - 14px), transparent);
+  transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 280ms;
+}
+:is(header, .sub-header, [data-title-head])[data-veiled]::before {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+}
+:is(header, .sub-header, [data-title-head])[data-veiled] { isolation: isolate; }
+[data-title-head]::before { border-radius: inherit; }
+@media (width >= 48rem) {
+  :is(header, .sub-header):has([data-morph="small"])::before { display: none; }
 }
 
 /* Buttons and the pills a title sits on have a solid face in every state, as fields do: at rest, under the pointer and held,
@@ -5846,6 +5879,14 @@ html[data-settings-search] [data-tab-bar] > div {
   display: none;
 }
 
+/* The name under a portrait header (portrait-head.tsx), over a chat that scrolls: the page's own colour as frosted glass, so what
+   goes by is seen through it only as a blur. */
+.name-tile {
+  background-color: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
 /* The words a chat is searched for, lit where they stand (components/parley/search-foot.tsx). */
 ::highlight(parley-search) {
   background-color: #ffd60a;
@@ -5862,21 +5903,20 @@ html[data-settings-search] [data-tab-bar] > div {
   background: oklch(0.75 0.13 calc(var(--nh, 0) + 25));
 }
 
-/* Message styles (Settings, Appearance; lib/message-style.ts). Plain: messages in sit on the page with no bubble, as an AI chat
-   draws them; your own keep theirs. Outline: a line round each, barely filled. Compact: small corners and tight rows. Edge: a
-   quiet card with a bar down the side it came from. */
+/* Message styles (Settings, Appearance; lib/message-style.ts). Plain: messages in have no bubble, only a veil of the page that
+   keeps them read over a picture; your own keep theirs. Outline: paper with a clean line round each. Compact: even corners and
+   tight rows. Edge: a light wash with a bar of its colour standing down the side it came from. */
 html[data-message-style="plain"] [data-bubble-face]:not([data-mine]) {
-  background: transparent !important;
+  background: color-mix(in oklab, var(--background) 80%, transparent) !important;
   box-shadow: none !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  padding-inline: 2px !important;
 }
 html:is([data-message-style="outline"], [data-message-style="compact"], [data-message-style="edge"]) [data-bubble-face] {
   --bubble-tail: none;
 }
 html[data-message-style="outline"] [data-bubble-face] {
-  background: color-mix(in oklab, var(--bubble-in) 72%, var(--background)) !important;
+  background: var(--background) !important;
   box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 24%, transparent) !important;
 }
 html:is([data-message-style="outline"], [data-message-style="edge"]) [data-bubble-face][data-mine] {
@@ -5885,25 +5925,26 @@ html:is([data-message-style="outline"], [data-message-style="edge"]) [data-bubbl
   --read-on-out: #2f7bf6;
 }
 html[data-message-style="outline"] [data-bubble-face][data-mine] {
-  background: color-mix(in oklab, var(--bubble-out) 14%, var(--background)) !important;
+  background: color-mix(in oklab, var(--bubble-out) 5%, var(--background)) !important;
   box-shadow: inset 0 0 0 1.5px var(--bubble-out) !important;
 }
+html:is([data-message-style="compact"], [data-message-style="edge"]) [data-bubble-face] {
+  --bubble-radius: min(var(--corners, 22px), 14px) !important;
+  --bubble-corner: min(var(--corners, 22px), 14px) !important;
+  --bubble-inner-radius: min(calc(var(--corners, 22px) - 3px), 11px) !important;
+}
 html[data-message-style="compact"] [data-bubble-face] {
-  --bubble-radius: 10px !important;
-  --bubble-corner: 3px !important;
-  --bubble-inner-radius: 8px !important;
   line-height: 1.3;
+  padding-block: 3px;
 }
 html[data-message-style="edge"] [data-bubble-face] {
-  --bubble-radius: 7px !important;
-  --bubble-corner: 7px !important;
-  --bubble-inner-radius: 5px !important;
-  background: color-mix(in oklab, var(--bubble-in) 84%, var(--background)) !important;
-  box-shadow: inset 3px 0 0 color-mix(in oklab, var(--foreground) 42%, transparent) !important;
+  --edge-bar: color-mix(in oklab, var(--foreground) 42%, transparent);
+  background: linear-gradient(var(--edge-bar), var(--edge-bar)) left 4px center / 3px calc(100% - 14px) no-repeat, color-mix(in oklab, var(--foreground) 5%, var(--background)) !important;
+  box-shadow: none !important;
 }
 html[data-message-style="edge"] [data-bubble-face][data-mine] {
-  background: color-mix(in oklab, var(--bubble-out) 16%, var(--background)) !important;
-  box-shadow: inset -3px 0 0 var(--bubble-out) !important;
+  --edge-bar: var(--bubble-out);
+  background: linear-gradient(var(--edge-bar), var(--edge-bar)) right 4px center / 3px calc(100% - 14px) no-repeat, color-mix(in oklab, var(--bubble-out) 15%, var(--background)) !important;
 }
 
 /* The iridescent sweep (components/parley/iris.tsx): a soft band of lilac, sky, peach and mint, skewed, that blurs what it
@@ -6093,9 +6134,6 @@ span.mode-paper:not(.mode-name) { transition: width 460ms cubic-bezier(0.34, 1.2
 .thumb-count > span { min-width: 0; overflow: hidden; white-space: nowrap; padding-inline-start: 6px; }
 .thumb-count[data-none] { grid-template-columns: 0fr; opacity: 0; }
 .thumb-count[data-none] > span { padding-inline-start: 0; }
-/* ----- What a slider is set to, over its knob (slide-preview.tsx) ----- */
-.slide-bubble { translate: -50% -80%; scale: 0.5; opacity: 0; filter: blur(6px); transform-origin: 50% 100%; transition: translate 300ms cubic-bezier(0.32, 0.72, 0, 1), scale 360ms cubic-bezier(0.34, 1.45, 0.5, 1), opacity 180ms ease-out, filter 220ms ease-out; }
-.slide-bubble-on { translate: -50% -100%; scale: 1; opacity: 1; filter: none; }
 
 /* ----- The search that opens out of a key (search-morph.tsx): --m is how far open it is, --words how far its words are in ----- */
 .search-morph-words { opacity: var(--words, 0); filter: blur(calc((1 - var(--words, 0)) * 6px)); }
@@ -6109,7 +6147,7 @@ html[data-search-morphing] [data-morph-key], html[data-search-morphing] [data-mo
 .stamp-inline[data-own-line] { top: 1px; margin-top: 0; }
 
 html:is([data-reduce-motion="true"]) :is(.morph-in, .morph-out, .presence-dot) { animation-duration: 1ms; }
-html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .mode-tray, .mode-paper, .slide-bubble) { transition-duration: 1ms; }
+html:is([data-reduce-motion="true"]) :is(.mode-key, .mode-name, .mode-tray, .mode-paper) { transition-duration: 1ms; }
 
 /* ----- Story screens (story-frame.tsx) ----- */
 .story { container-type: size; background: #0b0b0a; --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); --room: calc(100cqh - var(--st) - var(--sb) - 112px); --ch: min(calc(100cqw * 16 / 9), var(--room)); --over: calc((var(--room) - var(--ch)) / 2); --span: max(calc(var(--ch) * 9 / 16), min(100cqw, 376px)); }

@@ -478,7 +478,7 @@ export function AccountsCardRow() {
       {count > 1 ? (
         <span className="flex shrink-0 -space-x-2" aria-hidden>
           {others.slice(0, 3).map((a) => (
-            <span key={a.id} className="rounded-full ring-2 ring-(--glass)">
+            <span key={a.id} className="rounded-full">
               <Avatar name={a.name} hue={a.hue} photo={a.photo} size={26} />
             </span>
           ))}

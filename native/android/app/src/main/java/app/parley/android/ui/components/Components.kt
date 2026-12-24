@@ -230,7 +230,7 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
         }
     }
     // As the website's Avatar (ui.tsx): the photo, or the initials on the hue's two colours at 135°, with a soft white sheen
-    // over the top half (stronger on the colour than on a photo) and a hairline ring round a photo. With a photo, a quiet circle
+    // over the top half of the colour; a photo is the photo alone, with no line round it. With a photo, a quiet circle
     // holds its place until it arrives, not the initials on a colour that the photo would then replace; only a photo that
     // can't be shown falls back to them. Whether someone is there is a dot at its corner (Presence.kt).
     val waiting = photo.isNotEmpty() && !failed
@@ -255,8 +255,7 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
                 )
             }
         }
-        Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (waiting) 0.12f else 0.35f), Color.Transparent))))
-        if (waiting) Box(Modifier.matchParentSize().border(1.dp, Color.Black.copy(alpha = 0.08f), shape))
+        if (!waiting) Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.35f), Color.Transparent))))
     }
     if (online || mode.isNotEmpty()) PresenceDot(mode, size)
     }

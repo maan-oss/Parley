@@ -148,8 +148,8 @@ export const HERO_FADE = "[mask-image:linear-gradient(to_bottom,#000_40%,transpa
 // under floating glass keys (`start` and `end`).
 //
 // Scrolled up, the photo is drawn into the camera as a drop is: it blurs, darkens from the camera's side, a neck of ink joins the
-// two, and it is gone. The name goes up with the page, grows small as it nears the keys and stays between them in a small glass
-// pill: one piece of text all the way. Pulled down, a real photo (`cover`) opens: the circle grows into a picture as wide as
+// two, and it is gone; the camera itself never grows. The name goes up with the page, grows small as it nears the keys and stays between them over a
+// strip of clear frosted glass: one piece of text all the way. Pulled down, a real photo (`cover`) opens: the circle grows into a picture as wide as
 // the screen, running up behind the keys and melting into the page at its foot, and stays open until the page is scrolled.
 // `backdrop`: a banner, behind the keys and the photo's top half, fading into the page.
 type HeroProps = {
@@ -175,12 +175,10 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
   const reduce = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const pill = useRef<HTMLSpanElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   const drop = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
-  const rim = useRef<HTMLSpanElement>(null);
   const soft = useRef<HTMLSpanElement>(null);
   const [swollen, setSwollen] = useState(false);
   const shade = useRef<HTMLDivElement>(null);
@@ -238,7 +236,8 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
         const cx = restR;
         const cy = restR + y - (avatarY - s);
         const held = smooth(ramp(p, 0.25, 0.7));
-        const swell = hole.real ? 1 + 0.12 * smooth(ramp(p, 0.45, 0.8)) * (1 - smooth(ramp(p, 0.86, 1))) : 0.01 + smooth(ramp(p, 0.2, 0.6)) * (1 - smooth(ramp(p, 0.88, 1)));
+        // The camera itself never grows: the photo alone gives way to it. Where there is none to see, it goes in at a point.
+        const swell = hole.real ? 1 : 0.01;
         const ink = ramp(p, 0.3, 0.94);
         d.style.opacity = open > 0.004 || p >= 1 ? "0" : reduce ? String(1 - ramp(s, 20, 110)) : "1";
         d.style.clipPath = p > 0 ? liquid(w / 2, y, r, r * mix(corner * 2, 1, smooth(ramp(p, 0, 0.45))), { ...hole, w: hole.w * swell, h: hole.h * swell }, Math.max(1, held * 34 * (1 - 0.75 * smooth(ramp(p, 0.82, 1)))), w / 2 - restR, avatarY - s - restR) : "";
@@ -255,8 +254,6 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
         }
       }
       const on = open > 0.004 ? 0 : 1 - ramp(s, 0, 24);
-      // The ring round it over a banner is the resting photo's, never the drop's.
-      if (rim.current) rim.current.style.opacity = on.toFixed(3);
       if (mark.current) {
         mark.current.style.opacity = on.toFixed(3);
         mark.current.style.visibility = on < 0.05 ? "hidden" : "";
@@ -275,11 +272,6 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
         const k = mix(1, least, reduce ? 1 : near);
         small.current.style.opacity = moving ? "1" : reduce ? docked.toFixed(3) : "0";
         small.current.style.transform = `translate3d(-50%, ${((reduce ? dock : at) - barH / 2).toFixed(1)}px, 0) translateY(-50%) scale(${k.toFixed(4)})`;
-      }
-      if (pill.current) {
-        pill.current.style.width = `${(nameW * least + 36).toFixed(1)}px`;
-        pill.current.style.opacity = docked.toFixed(3);
-        pill.current.style.transform = `translate3d(-50%, 0, 0) scale(${mix(0.86, 1, docked).toFixed(3)})`;
       }
       if (soft.current) soft.current.style.opacity = docked.toFixed(3);
       if (under.current) under.current.style.opacity = (1 - ramp(dock + 34 - mid, 0, 34)).toFixed(3);
@@ -408,10 +400,9 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
       {/* The keys: floating glass, sticky at the top of the page (a sibling of the rest, so they stay for the whole list). The
           page softens under them once the name has gone up, and the small name stands between them. */}
       <div ref={bar} className="pointer-events-none sticky top-0 z-40 -mb-px flex h-[calc(env(safe-area-inset-top)+58px)] w-full shrink-0 items-end justify-between px-4 pb-1.5 md:px-4">
-        {/* What passes under the keys goes soft, thinning out to nothing below them: no colour of its own, so no band. */}
-        <span ref={soft} aria-hidden className="absolute inset-x-0 top-0 -bottom-4 -z-10 opacity-0 [-webkit-backdrop-filter:blur(12px)] [backdrop-filter:blur(12px)] [-webkit-mask-image:linear-gradient(to_bottom,#000_55%,transparent)] [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]" />
+        {/* What passes under the keys is only a blur, through a strip of clear frosted glass that melts away at its foot. */}
+        <span ref={soft} aria-hidden data-hero-veil className="absolute inset-x-0 top-0 -bottom-5 -z-10 bg-[color-mix(in_srgb,var(--background)_64%,transparent)] opacity-0 [-webkit-backdrop-filter:blur(16px)_saturate(1.6)] [backdrop-filter:blur(16px)_saturate(1.6)] [-webkit-mask-image:linear-gradient(to_bottom,#000_calc(100%-28px),rgb(0_0_0/0.55)_calc(100%-14px),transparent)] [mask-image:linear-gradient(to_bottom,#000_calc(100%-28px),rgb(0_0_0/0.55)_calc(100%-14px),transparent)]" />
         {start}
-        <span ref={pill} aria-hidden data-hero-pill className="crisp-face absolute bottom-1.5 left-1/2 h-11 rounded-full opacity-0" />
         <span ref={small} aria-hidden dir="auto" className="absolute top-1/2 left-1/2 !my-0 max-w-[88%] truncate px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] whitespace-nowrap opacity-0 will-change-transform">
           <bdi>{who}</bdi>
         </span>
@@ -425,7 +416,6 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
         )}
         {cover && <div ref={picture} aria-hidden data-hero-picture className="pointer-events-none invisible absolute z-10 bg-cover bg-center" style={{ backgroundImage: `url("${cover}")` }} />}
         <div ref={photo} data-hero-photo data-info-avatar={photoMark} data-photo-above={photoMark ? "" : undefined} className={cn("relative z-30 mt-[18px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]")} style={{ width: size, height: size, borderRadius: size * corner, scale: swollen ? "1.07" : undefined }}>
-          {banded && <span ref={rim} aria-hidden className="absolute inset-0 ring-4 ring-background" style={{ borderRadius: size * corner }} />}
           {/* The drop: the photo over ink, cut to the liquid's outline; the shade falls from the camera's side. */}
           <div ref={drop} className="absolute inset-0 will-change-[clip-path]">
             <div aria-hidden className="absolute inset-[-150%] bg-black" style={{ opacity: "var(--ink, 0)" }} />

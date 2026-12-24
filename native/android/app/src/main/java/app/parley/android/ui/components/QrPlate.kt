@@ -32,18 +32,17 @@ import com.google.zxing.qrcode.encoder.Encoder
 val LocalQrHole = androidx.compose.runtime.staticCompositionLocalOf { 40.dp }
 
 @Composable
-fun QrPlate(value: String, modifier: Modifier = Modifier, center: (@Composable () -> Unit)? = null) {
+fun QrPlate(value: String, modifier: Modifier = Modifier, ink: Color = Color(0xFF1F1D1A), center: (@Composable () -> Unit)? = null) {
     val matrix = remember(value) {
         try { Encoder.encode(value, ErrorCorrectionLevel.Q, mapOf(EncodeHintType.CHARACTER_SET to "UTF-8")).matrix } catch (e: Exception) { null }
     } ?: return
     val size = matrix.width
-    val quiet = 3
+    val quiet = 2
     val dim = size + quiet * 2
     val hole = if (center != null && size < 45) (Math.max(5, Math.round(size * 0.22f)) or 1) else 0
     val h0 = (size - hole) / 2
     val h1 = h0 + hole
-    val ink = Color(0xFF1F1D1A)
-    val plate = Color(0xFFFBF8F2)
+    val plate = Color.White
     fun inFinder(x: Int, y: Int) = listOf(0 to 0, 1 to 0, 0 to 1).any { (fx, fy) ->
         val ox = if (fx == 1) size - 7 else 0
         val oy = if (fy == 1) size - 7 else 0

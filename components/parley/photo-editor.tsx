@@ -1,6 +1,6 @@
 "use client";
 
-import { RangeWithPreview } from "./slide-preview";
+import { GlassRange } from "./glass-controls";
 import { stripPhotoMetadata } from "@/lib/media/strip-metadata";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -2459,10 +2459,9 @@ export function PhotoEditor({
                 {tones && (
                   <motion.div key="tones" initial={{ opacity: 0, y: reduce ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduce ? 0 : 14 }} transition={spring} className="mb-3" data-editor-filters>
                     {tone && (
-                      <RangeWithPreview
+                      <GlassRange
                         dark
                         wrap="mx-auto mb-3.5 w-full max-w-[300px]"
-                        preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(tone.amount)}
                         min={0.1}
                         max={1}
                         step={0.01}
@@ -2608,10 +2607,9 @@ export function PhotoEditor({
               <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
                 <RotateCw size={20} strokeWidth={2} />
               </button>
-              <RangeWithPreview
+              <GlassRange
                 dark
                 wrap="flex-1"
-                preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(zoom)}
                 min={1}
                 max={MAX_ZOOM}
                 step={0.01}
@@ -2684,7 +2682,6 @@ export function PhotoEditor({
               </div>
               {/* The stroke size sits under the tools for every ink and for the eraser: thin at the start, thick at the end. */}
               <SizeSlider
-                dot
                 label={brush === "eraser" ? t("media.editor.eraserSize") : t("media.editor.penSize")}
                 value={pen.size}
                 min={PEN_MIN}

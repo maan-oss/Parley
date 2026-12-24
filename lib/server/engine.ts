@@ -71,7 +71,7 @@ import { isMessageSize } from "../text-scale";
 import { bubbleCornersOk, isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
 import { findWallpaper, isPhotoWallpaper } from "../look";
-import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, pinnedChatLimit } from "../billing-rules";
+import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, isPremiumMessageStyle, pinnedChatLimit } from "../billing-rules";
 import { isPremiumRingtone, isRingtoneChoice } from "../ringtones";
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
@@ -2189,7 +2189,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
       // An app from before whole looks went still sends one; it is dropped.
       delete (op.patch as { plusLook?: unknown }).plusLook;
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumRingtone(op.patch.ringtone)) && !(await plusFor(actor)) ? "plus.required" : null);
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumMessageStyle(op.patch.messageStyle) || isPremiumRingtone(op.patch.ringtone)) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).

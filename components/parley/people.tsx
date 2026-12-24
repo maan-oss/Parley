@@ -824,7 +824,7 @@ function InterestRows({ label, picked, onPick, t }: { label: string; picked: Int
               className={cn("relative h-8 shrink-0 rounded-full px-3 text-[13.5px] font-semibold transition-[color,scale] duration-base active:scale-[0.95]", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
             >
               {t(g.label)}
-              {has && !on && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-full bg-foreground/70" />}
+              {has && !on && <span aria-hidden className="absolute top-1/2 end-1 size-[5px] -translate-y-1/2 rounded-full bg-foreground/70" />}
             </button>
           );
         })}

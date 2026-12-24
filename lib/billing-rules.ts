@@ -71,6 +71,11 @@ export function isPremiumChatStyle(id: unknown): boolean {
   return isChatStyle(id) && id !== DEFAULT_CHAT_STYLE;
 }
 
+// How messages are drawn (Appearance, Message style): Parley's own bubbles for everyone, the other styles with Plus.
+export function isPremiumMessageStyle(id: unknown): boolean {
+  return typeof id === "string" && id !== "bubbles";
+}
+
 // Pinned chats, as WhatsApp has them: three at the top of the list for everyone, twenty with Plus. An account that already had
 // more pinned keeps them; only a new pin past the limit is refused (lib/server/engine.ts, "chat").
 export const FREE_PINNED_CHATS = 3;

@@ -121,7 +121,7 @@ function InCallFaces({ people, size }: { people: { id: Id; name: string; hue: nu
     <div className="flex items-center justify-center gap-2.5">
       <span className="flex -space-x-2 rtl:space-x-reverse">
         {shown.map((p) => (
-          <span key={p.id} className="rounded-full ring-2 ring-(--call-stage)">
+          <span key={p.id} className="rounded-full">
             <Avatar name={p.name} hue={p.hue} photo={p.photo} size={size} />
           </span>
         ))}

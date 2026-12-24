@@ -319,13 +319,13 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
     val prefs = LocalContext.current.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE)
     var colour by remember { mutableStateOf(prefs.getInt("qrColour", DEFAULT_COLOUR).takeIf { it in COLOURS } ?: DEFAULT_COLOUR) }
     val appDark = P.colors.dark
-    var night by remember { mutableStateOf(prefs.getBoolean("qrNight", appDark)) }
+    var night by remember { mutableStateOf(appDark) }
     // The colours on the screen: the settled one, and any still flooding in over it, in the order they were asked for.
     var ground by remember { mutableStateOf(qrLook(colour, night)) }
     val floods = remember { mutableStateListOf<Flood>() }
     fun turn(at: Offset) {
         val look = qrLook(colour, night)
-        prefs.edit().putInt("qrColour", colour).putBoolean("qrNight", night).apply()
+        prefs.edit().putInt("qrColour", colour).apply()
         if (still) { ground = look; return }
         val f = Flood(look, at)
         floods += f
@@ -366,7 +366,12 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
                 if (mine) Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown(); val s = mix(0.94f, 1f, shown()); scaleX = s; scaleY = s }) {
                     MyCode(
                         qrLook(colour, night), colour, night, still,
-                        onColour = { hex, at -> if (hex != colour) { colour = hex; turn(at) } }, onNight = { at -> night = !night; turn(at) },
+                        onColour = { hex, at -> if (hex != colour) { colour = hex; turn(at) } }, onNight = { at ->
+                            // The whole app goes with it, once the colours here have covered the screen.
+                            night = !night; turn(at)
+                            val to = if (night) "dark" else "light"
+                            scope.launch { if (!still) delay(420); ParleyApp.instance.repo.changeSettings(org.json.JSONObject().put("theme", to)) }
+                        },
                         onScan = { scan = it }, scanK = { scanK.floatValue }, onClose = ::close,
                     )
                 }
@@ -515,7 +520,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
 
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = safeTop + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             CircleButton(Lucide.x, t("common.close")) { onClose() }
-            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { alpha = if (kotlin.math.abs(scanK()) > 0.0005f) 0f else 1f }, onClick = { onScan(pillAt) }) {
+            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { alpha = 1f - smooth(ramp(scanK(), 0.02f, 0.2f)) }, onClick = { onScan(pillAt) }) {
                 Icon(Lucide.scanQrCode, P.colors.foreground, size = 19.dp, stroke = 2f)
                 Txt(t("settings.qr.scanShort"), P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp))
             }
@@ -531,7 +536,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
             contentAlignment = Alignment.Center,
         ) {
             Box(Modifier.fillMaxSize().graphicsLayer { this.shape = RoundedCornerShape(side * 0.11f); shadowElevation = 22.dp.toPx(); ambientShadowColor = Color.Black.copy(alpha = 0.35f); spotShadowColor = Color.Black.copy(alpha = 0.35f) }.background(Color.White, RoundedCornerShape(side * 0.11f)))
-            val img = side * 0.7f
+            val img = side * 0.82f
             val s = shape
             val ink by androidx.compose.animation.animateColorAsState(look.ink, tween(380), label = "qrInk")
             Box(Modifier.size(img), contentAlignment = Alignment.Center) {
@@ -706,7 +711,7 @@ internal fun drawPicture(shape: QrShape, look: QrLook, caption: String = ""): By
         val at = Offset((w - side) / 2, (h - side) / 2)
         val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE; setShadowLayer(80f, 0f, 36f, 0x40000000) }
         drawContext.canvas.nativeCanvas.drawRoundRect(at.x, at.y, at.x + side, at.y + side, 92f, 92f, paint)
-        val img = side * 0.7f
+        val img = side * 0.82f
         val q = at + Offset((side - img) / 2, (side - img) / 2)
         drawQr(shape, look.ink, img, q)
         val lw = ((shape.hole - 1.4f) / shape.size) * img * 0.5f

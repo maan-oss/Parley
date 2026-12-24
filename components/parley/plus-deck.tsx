@@ -5,18 +5,16 @@
 // sets taking turns on their own grounds, a phone going through the looks, a chat turning through the bubble styles (in the
 // reader's language), the icons, the colours, the ringtones' covers. Under reduced motion nothing moves by itself.
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { animate } from "motion/react";
-import { CheckCheck } from "lucide-react";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, plusSetOf } from "@/lib/stickers";
 import { THEME_DOTS } from "@/lib/plus-colours";
 import { cn } from "@/lib/cn";
-import { bubbleColourStyle } from "@/lib/bubbles";
+import { MESSAGE_STYLES, messageFace } from "@/lib/message-style";
 import type { RingtoneName } from "@/lib/ringtones";
 import { useI18n, useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
-import { Tail } from "./bubble-tail";
 import { useCycle, useInView } from "./plus-showcase";
 import { PERKS, iconSrc, type PerkKey } from "./plus-perks";
 import { PlusStickerArt } from "./plus-sticker-art";
@@ -228,54 +226,22 @@ function StickersCard({ on }: { on: boolean }) {
   );
 }
 
-// Two messages in a bubble style, as they look in a chat: one received, one sent, each with its time, the sent one with its
-// ticks, on whatever ground is under them (the chat's style comes from the nearest data-chat-bubble). The words are the app's
-// own sample lines (Appearance's), without their emoji. `big`: the deck's card, a little larger.
-export function BubbleChat({ big = false }: { big?: boolean }) {
-  const { t, format } = useI18n();
-  const plain = (s: string) => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
-  const [early, late] = useMemo(() => {
-    const d = new Date();
-    d.setHours(9, 41, 0, 0);
-    return [d.getTime(), d.getTime() + 60_000];
-  }, []);
-  const text = big ? "text-[15px] leading-[1.32] px-3.5 pt-2 pb-[7px]" : "text-[14px] leading-[1.3] px-3 pt-[7px] pb-[6px]";
-  return (
-    <span className="flex w-full flex-col gap-2">
-      {/* The time sits at the end of the words' last line, or under them at the far end when the line is full, as a chat's
-          own bubbles keep it. */}
-      <span data-bubble-face className={cn("deck-bubble relative flex max-w-[88%] flex-wrap items-end gap-x-2 self-start rounded-(--bubble-radius) rounded-ss-(--bubble-corner) bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
-        <Tail mine={false} />
-        <span className="min-w-0">{plain(t("settings.appearance.previewIn"))}</span>
-        <span suppressHydrationWarning className="ms-auto translate-y-[1px] text-[10.5px] leading-[1.6] text-muted-foreground tabular-nums">
-          {format.clock(early)}
-        </span>
-      </span>
-      <span data-bubble-face data-mine className={cn("deck-bubble relative flex max-w-[88%] flex-wrap items-end gap-x-2 self-end rounded-(--bubble-radius) rounded-se-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
-        <Tail mine />
-        <span className="min-w-0">{plain(t("settings.appearance.previewOut"))}</span>
-        <span className="ms-auto inline-flex translate-y-[1px] items-center gap-[3px] text-[10.5px] leading-[1.6] tabular-nums">
-          <span suppressHydrationWarning className="opacity-65">{format.clock(late)}</span>
-          <CheckCheck size={14} strokeWidth={2.2} aria-hidden className="text-(--read-on-out)" />
-        </span>
-      </span>
-    </span>
-  );
-}
-
-// A chat turning through the bubble styles on a Plus wallpaper, each style's shape and finish easing into the next.
-const BUBBLE_TURNS = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
+// A chat turning through the message styles on a Plus wallpaper, each easing into the next.
 function BubbleCard({ on }: { on: boolean }) {
-  const at = useCycle(BUBBLE_TURNS.length, 1400, on);
-  const style = BUBBLE_TURNS[at];
+  const { t } = useI18n();
+  const at = useCycle(MESSAGE_STYLES.length, 1400, on);
   const wall = findWallpaper("plus-dawn");
+  const c = { bg: "#f4efe5", in: "#ffffff", inText: "#1d1b18", out: "#6a5cf0", outText: "#ffffff" };
+  const plain = (s: string) => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
+  const face = (mine: boolean) => ({ borderRadius: "18px", paddingInline: "14px", paddingBlock: "8px", boxShadow: "none", transition: "all 500ms cubic-bezier(0.22,1,0.36,1)", ...messageFace(MESSAGE_STYLES[at], mine, c) });
   return (
-    <span className="absolute inset-0" style={{ background: wall?.css, ...bubbleColourStyle(`${style}@#6a5cf0`) }} data-chat-bubble={style}>
-      <span className="absolute inset-x-[7%] top-[26%] flex">
-        <BubbleChat big />
+    <span className="absolute inset-0" style={{ background: wall?.css }}>
+      <span className="absolute inset-x-[7%] top-[26%] flex flex-col gap-2 text-[15px] leading-[1.32]">
+        <span className="max-w-[88%] self-start" style={face(false)}>{plain(t("settings.appearance.previewIn"))}</span>
+        <span className="max-w-[88%] self-end" style={face(true)}>{plain(t("settings.appearance.previewOut"))}</span>
       </span>
       <span className="absolute inset-x-0 bottom-[9%] flex justify-center gap-1.5">
-        {BUBBLE_TURNS.map((b, i) => (
+        {MESSAGE_STYLES.map((b, i) => (
           <span key={b} className={cn("size-2 rounded-full bg-white transition-all duration-500", i === at ? "w-6 opacity-95" : "opacity-45")} />
         ))}
       </span>

@@ -48,6 +48,8 @@ internal val STATUS_COLOURS: Map<String, Long> = linkedMapOf(
 )
 internal val STATUS_BGS = STATUS_COLOURS.keys.toList()
 internal const val DEFAULT_STATUS_BACKGROUND = "teal"
+/** The colour a new text update starts on: a quiet one, so opening it never lights up the room (lib/look.ts START_STATUS_BACKGROUND). */
+internal const val START_STATUS_BACKGROUND = "midnight"
 private val OWN = Regex("^#[0-9a-fA-F]{6}$")
 internal fun isOwnColour(id: String?) = id != null && OWN.matches(id)
 

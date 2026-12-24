@@ -72,7 +72,7 @@ export function SignupPictures({ value, onChange }: { value: SignupLook; onChang
         type="button"
         onClick={() => photo.current?.click()}
         aria-label={t(value.photo ? "media.photo.changeProfile" : "media.photo.addProfile")}
-        className="absolute start-4 bottom-0 grid size-[92px] place-items-center overflow-hidden rounded-full bg-card text-foreground/60 ring-4 ring-background transition-transform active:scale-95"
+        className="absolute start-4 bottom-0 grid size-[92px] place-items-center overflow-hidden rounded-full bg-card text-foreground/60 transition-transform active:scale-95"
       >
         {value.photo ? (
           // eslint-disable-next-line @next/next/no-img-element

@@ -361,6 +361,6 @@ internal fun StoryRing(tone: String, close: Boolean, pieces: List<Boolean>, cont
         }.padding(2.5.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Box(Modifier.clip(androidx.compose.foundation.shape.CircleShape).background(c.background).padding(2.5.dp)) { content() }
+        Box(Modifier.padding(2.5.dp)) { content() }
     }
 }

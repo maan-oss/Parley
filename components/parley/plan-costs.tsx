@@ -148,7 +148,7 @@ export function PlanCosts({
                         <span aria-hidden>·</span>
                         <span className="flex -space-x-1.5">
                           {c.with.slice(0, 4).map((w) => (
-                            <span key={w} className="rounded-full ring-[1.5px] ring-(--glass-face,var(--background))">
+                            <span key={w} className="rounded-full">
                               <Avatar name={people.find((p) => p.who === w)?.answer.name ?? "?"} hue={hue(w)} size={15} />
                             </span>
                           ))}

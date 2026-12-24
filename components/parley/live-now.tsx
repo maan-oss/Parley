@@ -50,7 +50,7 @@ export function LiveNowBand({ shares, onOpen }: { shares: Message[]; onOpen: () 
     <Band onClick={onOpen} label={line}>
       <span className="relative flex shrink-0 items-center" data-live-now-band={shares.length}>
         {shares.slice(0, 3).map((m, i) => (
-          <span key={m.id} className={cn("relative rounded-full ring-2 ring-background", i > 0 && "-ms-2.5")} style={{ zIndex: 3 - i }}>
+          <span key={m.id} className={cn("relative rounded-full", i > 0 && "-ms-2.5")} style={{ zIndex: 3 - i }}>
             <AvatarPin user={personOf(state, m.senderId)} size={26} ripple={false} />
           </span>
         ))}

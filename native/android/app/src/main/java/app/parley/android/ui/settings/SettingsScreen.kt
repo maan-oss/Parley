@@ -160,7 +160,7 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
     Column {
         // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
         // The line between rows takes no room (globals.css inset-rows: a 1 px rule at foreground 7%, from the words' start).
-        val rule = c.foreground.copy(alpha = 0.07f)
+        val rule = c.foreground.copy(alpha = if (c.contrasted) 0.4f else 0.07f)
         Row(
             Modifier.fillMaxWidth().heightIn(min = 60.dp)
                 .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(54.dp.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })

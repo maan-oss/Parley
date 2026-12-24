@@ -31,12 +31,6 @@
 .song-key:active { scale: 0.9; }
 [dir="rtl"] .song { direction: ltr; }
 
-/* A ticket: a bite out of each side at `--tear`, dashes between. */
-.ticket { mask: radial-gradient(circle 7px at 0 var(--tear), transparent 97%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(circle 7px at 100% var(--tear), transparent 97%, #000) 100% 0 / 51% 100% no-repeat; }
-.ticket-tear { height: 0; margin-inline: 13px; border-top: 1.5px dashed color-mix(in srgb, currentColor 30%, transparent); }
-.bill-row { display: grid; grid-template-rows: 0fr; opacity: 0; translate: 0 10px; transition: grid-template-rows 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms ease-out, translate 420ms cubic-bezier(0.32, 0.72, 0, 1); }
-.bill-row > * { min-height: 0; overflow: hidden; }
-.bill-row[data-in] { grid-template-rows: 1fr; opacity: 1; translate: 0 0; }
 
 /* One answer of a poll. */
 .poll-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 12px; transition: width 620ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.008, 1.016, 1.014, 1.008, 1.003, 1), background-color 220ms ease-out; }

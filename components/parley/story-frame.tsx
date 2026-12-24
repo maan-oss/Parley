@@ -37,7 +37,7 @@ export function StoryHead({ close, children, count, label, light = false, away =
     <div inert={away || undefined} className={cn("story-top z-20 flex flex-col gap-2 transition-[translate,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]", light ? "text-[#1d1b18]" : "text-white", away && "-translate-y-20 opacity-0", className)} style={{ "--tools": count } as CSSProperties}>
       <div className="flex items-center justify-between gap-2">
         {close}
-        <div role="toolbar" aria-label={label} data-story-tools className={cn("flex h-11 items-center rounded-full px-[3px]", light ? "bg-[#1d1b18]/[0.08]" : "glass-dark")}>
+        <div role="toolbar" aria-label={label} data-story-tools className={cn("flex h-11 items-center rounded-full px-[3px]", light ? "bg-[#fbf8f2] text-[#1d1b18] shadow-[0_2px_10px_rgb(0_0_0/0.18)]" : "glass-dark")}>
           {children}
         </div>
       </div>

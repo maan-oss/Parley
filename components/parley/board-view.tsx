@@ -219,7 +219,7 @@ export function BoardPage({
         {face.faces && face.faces.length > 0 && (
           <span className="flex shrink-0 -space-x-2 rtl:space-x-reverse" aria-hidden>
             {face.faces.slice(0, 4).map((u) => (
-              <Avatar key={u.id} name={u.name} hue={u.hue} photo={u.photo || undefined} size={24} className="shadow-[0_0_0_2px_var(--background)]" />
+              <Avatar key={u.id} name={u.name} hue={u.hue} photo={u.photo || undefined} size={24} />
             ))}
           </span>
         )}

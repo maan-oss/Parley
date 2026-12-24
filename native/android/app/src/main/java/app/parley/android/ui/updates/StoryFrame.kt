@@ -104,7 +104,7 @@ internal fun StoryHead(span: Float, count: Int, modifier: Modifier = Modifier, l
     Row(modifier.width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
         close()
         androidx.compose.runtime.CompositionLocalProvider(LocalToolWidth provides wide) {
-            Row(Modifier.height(44.dp).liquidGlass(if (light) app.parley.android.ui.theme.Light else Dark, CircleShape).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically, content = tools)
+            Row(Modifier.height(44.dp).then(if (light) Modifier.liquidGlass(app.parley.android.ui.theme.Light, CircleShape) else Modifier.glassDark(CircleShape)).padding(horizontal = 3.dp), verticalAlignment = Alignment.CenterVertically, content = tools)
         }
     }
 }

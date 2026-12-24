@@ -1,7 +1,6 @@
 package app.parley.android.ui.thread
 
 import app.parley.android.ui.components.hinted
-import app.parley.android.ui.components.SlideBubble
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas as ACanvas

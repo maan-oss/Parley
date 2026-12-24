@@ -403,7 +403,7 @@ function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "e
       onClick={onClick}
       className={cn(
         // A soft frosted circle that only brightens a little under the pointer: the same colour at rest and on hover.
-        "pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full glass-clear text-white transition-[opacity,transform,background-color] duration-200 ease-out hover:bg-white/[0.22] active:scale-[0.94] focus-light disabled:pointer-events-none disabled:opacity-0",
+        "pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full glass-dark text-white transition-[opacity,transform,background-color] duration-200 ease-out hover:bg-white/[0.22] active:scale-[0.94] focus-light disabled:pointer-events-none disabled:opacity-0",
         side === "start" ? "start-[max(24px,calc(50%-330px))]" : "end-[max(24px,calc(50%-330px))]",
       )}
     >
@@ -1104,7 +1104,7 @@ function Story({
                 </p>
               </div>
               {/* What it does, on one pill; the way out on a key of its own beside it, as in the photo viewer. */}
-              <div data-light={light || undefined} className="key-row glass-clear me-2 flex shrink-0 items-center rounded-full">
+              <div className="key-row glass-dark me-2 flex shrink-0 items-center rounded-full">
               {(isVoice || !!music || (isVideo && started)) && (
                 <ViewerButton label={muted ? t("status.story.unmute") : t("status.story.mute")} pressed={muted} onClick={() => setMuted((v) => !v)}>
                   {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
@@ -1138,11 +1138,9 @@ function Story({
                 <Ellipsis size={23} strokeWidth={2} />
               </ViewerButton>
               </div>
-              <span data-light={light || undefined} className="contents">
-                <ViewerButton label={t("status.story.close")} onClick={requestClose}>
-                  <X size={22} strokeWidth={2} />
-                </ViewerButton>
-              </span>
+              <ViewerButton label={t("status.story.close")} onClick={requestClose}>
+                <X size={22} strokeWidth={2} />
+              </ViewerButton>
             </div>
             {/* Shared with close friends, shared again from someone else's update, and an update that names you. */}
             {(current.audience === "close" || (!waiting && (current.meta?.reshare || mentionsMe))) && (
@@ -1472,7 +1470,7 @@ function ViewerButton({ label, pressed, haspopup, onClick, children }: { label: 
         e.stopPropagation();
         onClick(e);
       }}
-      className="glass-clear press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92] focus-light"
+      className="glass-dark press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92] focus-light"
     >
       {children}
     </button>

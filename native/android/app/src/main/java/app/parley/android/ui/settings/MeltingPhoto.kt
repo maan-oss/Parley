@@ -168,9 +168,9 @@ uniform float2 camHalf;
 uniform float join;
 uniform float ink;
 uniform float shadeTo;
-float hole(float2 p) {
-    float r = min(camHalf.x, camHalf.y);
-    float2 q = abs(p - cam) - camHalf + r;
+float hole(float2 p, float2 half0) {
+    float r = min(half0.x, half0.y);
+    float2 q = abs(p - cam) - half0 + r;
     return min(max(q.x, q.y), 0.0) + length(max(q, float2(0.0))) - r;
 }
 float face(float2 p) {
@@ -179,7 +179,9 @@ float face(float2 p) {
 }
 half4 main(float2 p) {
     float a = face(p);
-    float b = hole(p);
+    // Joined to a point inside the camera, never to its rim: the neck comes out from behind the hole, and the hole stays its own size.
+    float b = hole(p, camHalf * 0.42);
+    float rim = hole(p, camHalf);
     float h = clamp(0.5 + 0.5 * (b - a) / join, 0.0, 1.0);
     float d = mix(b, a, h) - join * h * (1.0 - h);
     float cover = 1.0 - smoothstep(-0.8, 0.8, d);
@@ -189,10 +191,10 @@ half4 main(float2 p) {
     half4 c = img.eval(photo + v * min(1.0, photoR * 0.94 / l));
     half3 rgb = c.rgb / max(c.a, 0.02);
     // Dark from the camera's side down, until all of it is ink.
-    float near = 1.0 - smoothstep(0.0, shadeTo, b);
+    float near = 1.0 - smoothstep(0.0, shadeTo, rim);
     float dark = clamp(near * min(1.0, ink * 2.2) + smoothstep(0.45, 0.95, ink), 0.0, 1.0);
     // The camera itself is always black.
-    dark = max(dark, 1.0 - smoothstep(-0.5, 1.0, b));
+    dark = max(dark, 1.0 - smoothstep(-0.5, 1.0, rim));
     if (a > 0.0) dark = max(dark, smoothstep(0.0, join * 0.35, a) * min(1.0, ink * 3.0));
     return half4(rgb * half(1.0 - dark), 1.0) * half(cover);
 }
@@ -246,10 +248,10 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
             compositingStrategy = CompositingStrategy.Offscreen
             renderEffect = melt.effect(
                 d, cam, blur = smooth(ramp(d.p, 0.28f, 0.8f)) * 9f * density,
-                join = held * 34f * density * (1f - 0.75f * smooth(ramp(d.p, 0.82f, 1f))),
+                join = held * 22f * density * (1f - 0.75f * smooth(ramp(d.p, 0.82f, 1f))),
                 ink = ramp(d.p, 0.3f, 0.94f), shadeTo = 46f * density,
-                // The camera swells a little as it drinks, and is itself again after. With no hole, the drop grows out of the edge.
-                grown = if (cam.real) 1f + 0.3f * smooth(ramp(d.p, 0.45f, 0.8f)) * (1f - smooth(ramp(d.p, 0.86f, 1f))) else smooth(ramp(d.p, 0.2f, 0.6f)) * (1f - smooth(ramp(d.p, 0.9f, 1f))) + 0.01f,
+                // The camera never changes size: the photo goes in behind it. With no hole, the drop grows out of the edge.
+                grown = if (cam.real) 1f else smooth(ramp(d.p, 0.2f, 0.6f)) * (1f - smooth(ramp(d.p, 0.9f, 1f))) + 0.01f,
                 corner = cornerAt(corner, d),
             ).asComposeRenderEffect()
         }.then(if (melt == null) Modifier.simpleMelt(restY, restR, corner, density, scrolled) { camera(it) } else Modifier),
@@ -303,7 +305,7 @@ private fun Modifier.simpleMelt(restY: Float, restR: Float, corner: Float, densi
     val hr = cam.round * (if (cam.real) 1f else held)
     val gap = d.y - cam.y
     if (held > 0f && gap > 1f) {
-        val a = d.r * 0.86f * held; val b = hr * 0.96f
+        val a = d.r * 0.86f * held; val b = hr * 0.6f
         val top = cam.y; val foot = d.y - d.r * 0.4f
         if (foot > top) circle.op(circle, Path().apply {
             moveTo(cam.x - b, top)

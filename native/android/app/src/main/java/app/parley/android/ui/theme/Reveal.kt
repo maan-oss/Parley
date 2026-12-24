@@ -103,12 +103,14 @@ fun RevealHost(content: @Composable () -> Unit) {
         val press = ThemeReveal.lastPress?.takeIf { System.currentTimeMillis() - it.second < 1200 }?.first
         if (still || drawn[0] <= 0f) { a.apply(); return null }
         // The app as it is now: a copy of what is already on the screen, made by the GPU off the main thread (PixelCopy), so the tap
-        // never waits on the whole app being drawn a second time. With a circle still opening, the app alone is drawn instead.
-        val pic = (if (openings.isEmpty()) copyWindow(view, drawn, atInWindow) else null) ?: drawOnce()
+        // never waits on the whole app being drawn a second time. A circle still opening is in the picture just as far as it had
+        // come, so the new one simply opens over it: tapped however fast, no step costs more than the first.
+        val pic = copyWindow(view, drawn, atInWindow) ?: drawOnce()
         if (pic == null) { a.apply(); return null }
         val o = Opening(pic, a.at ?: press ?: Offset(drawn[0] / 2f, drawn[1] / 2f))
         val before = palette.value
-        openings.add(0, o)
+        openings.clear()
+        openings.add(o)
         a.apply()
         // The new colours drawn under the picture before the circle opens. If they never come, there is nothing to open on.
         val turned = palette.value != before || withTimeoutOrNull(160) { snapshotFlow { palette.value }.first { it != before } } != null
@@ -122,6 +124,9 @@ fun RevealHost(content: @Composable () -> Unit) {
             val o = try { reveal(a, stillNow.value) } finally { capturing = false; a.apply() } ?: continue
             launch {
                 try {
+                    // The heavy frame the new colours are drawn in goes by before the circle's clock starts.
+                    androidx.compose.runtime.withFrameNanos { }
+                    androidx.compose.runtime.withFrameNanos { }
                     val end = max(hypot(max(o.center.x, drawn[0] - o.center.x), max(o.center.y, drawn[1] - o.center.y)), 1f)
                     // Never left up: should the frame clock stop, the picture still goes.
                     withTimeoutOrNull(2400) { o.radius.animateTo(end, tween(560, easing = EASE)) }

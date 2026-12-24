@@ -679,7 +679,7 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
             if (up != null && s != null && o != null && s.isAttached && o.isAttached) {
                 val size by animateFloatAsState(if (near) 0.76f else 1.08f, spring(0.55f, 420f), label = "held")
                 val base = o.localPositionOf(s, Offset.Zero)
-                Avatar(up.name, up.hue, up.photo, 60.dp, Modifier.zIndex(2f).offset { IntOffset((base.x + (hand.x - 30) * density.density).roundToInt(), (base.y + (hand.y - 30) * density.density).roundToInt()) }.graphicsLayer { scaleX = size; scaleY = size }.border(3.dp, Color.White, CircleShape))
+                Avatar(up.name, up.hue, up.photo, 60.dp, Modifier.zIndex(2f).offset { IntOffset((base.x + (hand.x - 30) * density.density).roundToInt(), (base.y + (hand.y - 30) * density.density).roundToInt()) }.graphicsLayer { scaleX = size; scaleY = size })
             }
         }
     }

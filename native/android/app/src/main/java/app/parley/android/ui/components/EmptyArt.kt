@@ -15,8 +15,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -26,16 +24,16 @@ import androidx.compose.ui.unit.sp
 import app.parley.android.R
 import app.parley.android.ui.theme.P
 
-/** The website's hand-inked pictures for empty screens (public/empty), black ink on nothing; at night the ink turns light. */
-enum class Art(val res: Int) {
-    Chats(R.drawable.empty_chats), Calls(R.drawable.empty_calls), Starred(R.drawable.empty_starred), Archived(R.drawable.empty_archived),
-    Favourites(R.drawable.empty_favourites), Requests(R.drawable.empty_requests), Communities(R.drawable.empty_communities),
-    Updates(R.drawable.empty_updates), Channels(R.drawable.empty_channels), People(R.drawable.empty_people), Contacts(R.drawable.empty_contacts),
-    Photos(R.drawable.empty_photos), Docs(R.drawable.empty_docs), Links(R.drawable.empty_links), Audio(R.drawable.empty_audio),
-    Search(R.drawable.empty_search), Filter(R.drawable.empty_filter), Locked(R.drawable.empty_locked), Devices(R.drawable.empty_devices),
-    Settings(R.drawable.empty_settings), Comments(R.drawable.empty_comments), Offline(R.drawable.empty_offline), Qr(R.drawable.empty_qr),
-    Business(R.drawable.empty_business), Family(R.drawable.empty_family), Broadcast(R.drawable.empty_broadcast), Storage(R.drawable.empty_storage),
-    Imports(R.drawable.empty_imports), Duplicates(R.drawable.empty_duplicates), Expired(R.drawable.empty_expired),
+/** The website's pictures for empty screens (public/empty): solid shapes in the app's ink with a sand tone, each with one drawn for the night. */
+enum class Art(val res: Int, val night: Int) {
+    Chats(R.drawable.empty_chats, R.drawable.empty_chats_night), Calls(R.drawable.empty_calls, R.drawable.empty_calls_night), Starred(R.drawable.empty_starred, R.drawable.empty_starred_night), Archived(R.drawable.empty_archived, R.drawable.empty_archived_night),
+    Favourites(R.drawable.empty_favourites, R.drawable.empty_favourites_night), Requests(R.drawable.empty_requests, R.drawable.empty_requests_night), Communities(R.drawable.empty_communities, R.drawable.empty_communities_night),
+    Updates(R.drawable.empty_updates, R.drawable.empty_updates_night), Channels(R.drawable.empty_channels, R.drawable.empty_channels_night), People(R.drawable.empty_people, R.drawable.empty_people_night), Contacts(R.drawable.empty_contacts, R.drawable.empty_contacts_night),
+    Photos(R.drawable.empty_photos, R.drawable.empty_photos_night), Docs(R.drawable.empty_docs, R.drawable.empty_docs_night), Links(R.drawable.empty_links, R.drawable.empty_links_night), Audio(R.drawable.empty_audio, R.drawable.empty_audio_night),
+    Search(R.drawable.empty_search, R.drawable.empty_search_night), Filter(R.drawable.empty_filter, R.drawable.empty_filter_night), Locked(R.drawable.empty_locked, R.drawable.empty_locked_night), Devices(R.drawable.empty_devices, R.drawable.empty_devices_night),
+    Settings(R.drawable.empty_settings, R.drawable.empty_settings_night), Comments(R.drawable.empty_comments, R.drawable.empty_comments_night), Offline(R.drawable.empty_offline, R.drawable.empty_offline_night), Qr(R.drawable.empty_qr, R.drawable.empty_qr_night),
+    Business(R.drawable.empty_business, R.drawable.empty_business_night), Family(R.drawable.empty_family, R.drawable.empty_family_night), Broadcast(R.drawable.empty_broadcast, R.drawable.empty_broadcast_night), Storage(R.drawable.empty_storage, R.drawable.empty_storage_night),
+    Imports(R.drawable.empty_imports, R.drawable.empty_imports_night), Duplicates(R.drawable.empty_duplicates, R.drawable.empty_duplicates_night), Expired(R.drawable.empty_expired, R.drawable.empty_expired_night),
 }
 
 /** The picture coming into focus as it appears (a little small and faint, then settled), as on the website. */
@@ -46,10 +44,9 @@ fun EmptyArt(art: Art, size: Dp = 216.dp, modifier: Modifier = Modifier, settled
     val shown = remember(art) { Animatable(if (settled) 1f else 0f) }
     LaunchedEffect(art) { shown.animateTo(1f, tween(500, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
     Image(
-        painterResource(art.res),
+        painterResource(if (c.dark) art.night else art.res),
         null,
         modifier.size(size).graphicsLayer { alpha = shown.value; val s = 0.95f + 0.05f * shown.value; scaleX = s; scaleY = s },
-        colorFilter = if (c.dark) ColorFilter.tint(c.foreground, BlendMode.SrcIn) else null,
     )
 }
 

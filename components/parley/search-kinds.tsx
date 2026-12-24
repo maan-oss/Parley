@@ -5,7 +5,6 @@
 // The same panes as a chat's own gallery (info.tsx, MediaBody), drawn into the list's page.
 
 import { useMemo, useState } from "react";
-import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
 import type { Id, Message } from "@/lib/types";
 import { fold } from "@/lib/search-fold";
@@ -42,29 +41,29 @@ export function SearchKinds({ kind, query, chatIds }: { kind: MediaTab; query: s
   );
 }
 
-const TABS = ["chats", "media", "links", "docs", "audio"] as const;
+const KINDS = ["media", "links", "docs", "audio"] as const;
+type SearchKind = "chats" | (typeof KINDS)[number];
 
-// The tabs under the search field: Chats (the chats and messages found, the list's own), then the rest, a pill gliding to the
-// one picked.
-export function SearchTabs({ tab, onTab }: { tab: string; onTab: (tab: (typeof TABS)[number]) => void }) {
+// The kinds under the search field, each a filter to tap: it lights where it stands, its colour growing out from its own middle,
+// and tapping it again puts it out, back to the chats and messages found ("chats"). The Android app's TapChips.
+export function SearchTabs({ tab, onTab }: { tab: string; onTab: (tab: SearchKind) => void }) {
   const { t } = useI18n();
-  const label = (k: (typeof TABS)[number]) => (k === "chats" ? t("chats.title") : k === "media" ? t("info.media.tabMedia") : k === "links" ? t("info.media.tabLinks") : k === "docs" ? t("info.media.tabDocs") : t("info.media.tabAudio"));
+  const label = (k: (typeof KINDS)[number]) => (k === "media" ? t("info.media.tabMedia") : k === "links" ? t("info.media.tabLinks") : k === "docs" ? t("info.media.tabDocs") : t("info.media.tabAudio"));
   return (
-    <div data-search-keep role="tablist" aria-label={t("info.media.title")} className="no-scrollbar flex gap-1.5 overflow-x-auto px-4 pt-1 pb-2 md:px-6">
-      {TABS.map((k) => {
+    <div data-search-keep role="group" aria-label={t("info.media.title")} className="no-scrollbar flex gap-2 overflow-x-auto px-4 pt-1 pb-2 md:px-6">
+      {KINDS.map((k) => {
         const on = tab === k;
         return (
           <button
             key={k}
             type="button"
-            role="tab"
-            aria-selected={on}
+            aria-pressed={on}
             data-search-kind={k}
-            onClick={() => onTab(k)}
-            className={cn("relative shrink-0 rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors duration-200", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
+            onClick={() => onTab(on ? "chats" : k)}
+            className="glass relative isolate h-9 shrink-0 overflow-hidden rounded-full px-4 text-[14px] font-medium transition-[scale] duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] active:scale-[0.93]"
           >
-            {on && <motion.span layoutId="search-tab-pill" aria-hidden className="metal absolute inset-0 rounded-full" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.18 }} />}
-            <span className="relative">{label(k)}</span>
+            <span aria-hidden className={cn("metal absolute inset-0 -z-10 rounded-full transition-[scale,opacity]", on ? "scale-100 opacity-100 duration-[320ms] ease-[cubic-bezier(0.34,1.3,0.64,1)]" : "scale-50 opacity-0 duration-200 ease-out")} />
+            <span className={cn("transition-colors duration-200", on ? "text-(--metal-text)" : "text-muted-foreground")}>{label(k)}</span>
           </button>
         );
       })}

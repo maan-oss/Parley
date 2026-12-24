@@ -78,6 +78,7 @@ uniform float2 offset;
 uniform float magnify;
 uniform float kind;
 uniform float reach;
+uniform float2 bar;
 $COMMON
 half4 at(float2 p) { return content.eval(p * px - offset); }
 half4 main(float2 coord) {
@@ -90,30 +91,15 @@ half4 main(float2 coord) {
   float size = 2.0 * f.y;
   float2 q;
   if (kind < 0.5) {
-    float inner = min(60.0, 0.15 * size) * lift * lens(within, max(min(0.1 * size, 20.0) * lift, 1e-3));
-    float below = 9.0 * expansion * lens(within + inner, 36.0);
-    q = p + n * (below * lift - inner);
+    // The bar's own glass, taken along its middle line: bent, its edge came through the lens several times over, as rings.
+    float end = min(bar.y * 0.5, bar.x * 0.5);
+    q = float2(clamp(p.x, end, bar.x - end), bar.y * 0.5);
   } else {
     float material = 0.2 * size * lift * lens(within, 0.16 * size);
     float inside = reach * lift * lens(within + material, 0.64 * reach);
     q = lensBox.xy + (p - n * (material + inside) - lensBox.xy) / max(magnify, 1e-3);
   }
   half4 base = at(q);
-  // The rim splits the light it lets through: seven images a hair apart, warm on one side and cool on the other.
-  float band = min(14.0, 0.5 * f.y);
-  if (kind > 0.5 && within < band && lift > 0.01) {
-    float2 axis = float2(-0.258819 * n.x + 0.965926 * n.y, 0.965926 * n.x + 0.258819 * n.y);
-    float2 st = axis * (size * lift / 57.0);
-    half4 w1 = at(q + st); half4 c1 = at(q - st);
-    half4 w2 = at(q + 2.0 * st); half4 c2 = at(q - 2.0 * st);
-    half4 w3 = at(q + 3.0 * st); half4 c3 = at(q - 3.0 * st);
-    half4 sum;
-    sum.r = (w1.r + 2.0 * w2.r + 3.0 * w3.r) / 6.0;
-    sum.g = (3.0 * base.g + 2.0 * (w1.g + c1.g) + (w2.g + c2.g)) / 9.0;
-    sum.b = (c1.b + 2.0 * c2.b + 3.0 * c3.b) / 6.0;
-    sum.a = max(max((w1.a + 2.0 * w2.a + 3.0 * w3.a) / 6.0, (c1.a + 2.0 * c2.a + 3.0 * c3.a) / 6.0), base.a * 0.34);
-    base = mix(base, half4(min(sum.rgb, half3(sum.a)), sum.a), half((1.0 - within / band) * lift));
-  }
   return base * half(c);
 }
 """
@@ -138,7 +124,7 @@ half4 main(float2 coord) {
   float shine = along * along * along;
   float white = milk * lift;
   white += (within < 6.0 ? mix(0.099, 0.0825, dark) * shine * (1.0 - within / 6.0) : 0.0) * lift;
-  white += mix(0.165, 0.22, dark) * shine * edgeBand(within, 1.02) * lift;
+  white += mix(0.165, 0.05, dark) * shine * edgeBand(within, 1.02) * lift;
   float ends = (1.0 - along) * (1.0 - smoothstep(0.16, 0.56, t));
   float black = mix(0.05, 0.1, dark) * ends * lift;
   black += edgeBand(within, 0.9 / px) * mix(0.16, 0.07 * (1.0 - along), dark) * lift;
@@ -245,6 +231,7 @@ internal class LensPainter {
         sh.setFloatUniform("magnify", magnify)
         sh.setFloatUniform("kind", if (words) 1f else 0f)
         sh.setFloatUniform("reach", reach)
+        sh.setFloatUniform("bar", size.width / density, size.height / density)
         into.renderEffect = RenderEffect.createRuntimeShaderEffect(sh, "content").asComposeRenderEffect()
         into.alpha = (4f * lift).coerceAtMost(1f)
         translate(-pad, -pad) { drawLayer(into) }

@@ -32,6 +32,8 @@ export const STATUS_BACKGROUNDS = Object.fromEntries(Object.entries(STATUS_COLOR
 export const STATUS_BACKGROUND_IDS = Object.keys(STATUS_COLORS) as StatusBackground[];
 // A new text update starts on this one.
 export const DEFAULT_STATUS_BACKGROUND: StatusBackground = "teal";
+// The colour a new text update starts on: a quiet one, so opening it never lights up the room.
+export const START_STATUS_BACKGROUND: StatusBackground = "midnight";
 
 // The backgrounds updates were shared on before (Dusk, Ember and the rest): no longer offered, still drawn, so an
 // update shared on one looks as it did. "dusk" is also what a photo or video update carries.

@@ -55,6 +55,7 @@ import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.max
@@ -169,7 +170,7 @@ fun GlassSwitch(on: Boolean, onChange: ((Boolean) -> Unit)? = null, modifier: Mo
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val painter = remember { if (lensAble) LensPainter() else null }
     val face = if (ground == Color.Unspecified) c.glassFace() else ground
-    val offTrack = if (c.dark) Color(0xFF59595E).copy(alpha = 0.9f).let { lerp(it, c.foreground, 0.08f) } else lerp(face, c.foreground, 0.14f)
+    val offTrack = if (c.contrasted) lerp(face, c.foreground, 0.5f) else if (c.dark) Color(0xFF59595E).copy(alpha = 0.9f).let { lerp(it, c.foreground, 0.08f) } else lerp(face, c.foreground, 0.14f)
     val onTrack = c.metalMid
     val knobOn = if (c.dark) c.metalText else Color.White
     var hit = modifier.size(63.dp, 28.dp)
@@ -198,8 +199,12 @@ fun GlassSwitch(on: Boolean, onChange: ((Boolean) -> Unit)? = null, modifier: Mo
                 }
                 val to = m.release(ok); clock.wake()
                 if (ok && to != now) act?.invoke(to)
-                // A choice that isn't taken (a question asked first) leaves it where it was.
-                scope.launch { withFrameNanos { }; withFrameNanos { }; m.set(now, true); clock.wake() }
+                // A choice that isn't taken (a question asked first) leaves it where it was. One that is taken may be a moment in coming
+                // back: put back and brought over again as it did, the knob swelled twice.
+                scope.launch {
+                    kotlinx.coroutines.withTimeoutOrNull(900) { androidx.compose.runtime.snapshotFlow { now }.first { it == to } }
+                    if (!m.held) { m.set(now, true); clock.wake() }
+                }
             }
         }
     Box(hit.graphicsLayer { alpha = if (enabled) 1f else 0.5f; clip = false }.drawBehind {
@@ -322,7 +327,7 @@ fun GlassSlider(
                     val x0 = x(down.position)
                     val knobAt = m.at + 18.5f
                     // On the knob, it is taken where it is held; on the track, the knob comes to the finger.
-                    val onKnob = abs(x0 - knobAt) <= 26f
+                    val onKnob = abs(x0 - knobAt) <= 34f
                     val grab = if (onKnob) x0 - knobAt else 0f
                     var taken = false
                     var given = was
@@ -334,7 +339,8 @@ fun GlassSlider(
                         clock.wake()
                         if (f != given) { given = f; send(range.start + f * span) }
                     }
-                    if (onKnob) { m.held = true; m.lift.press(); clock.wake() }
+                    // Taken by its knob, it is the slider's from the first touch: a finger that strays up or down doesn't lose it to the page.
+                    if (onKnob) { m.held = true; m.lift.press(); clock.wake(); down.consume() }
                     while (true) {
                         val e = awaitPointerEvent()
                         val ch = e.changes.firstOrNull { it.id == down.id } ?: break
@@ -343,8 +349,11 @@ fun GlassSlider(
                         val dx = abs(ch.position.x - down.position.x)
                         val dy = abs(ch.position.y - down.position.y)
                         if (!taken) {
-                            if (max(dx, dy) < viewConfiguration.touchSlop * 0.5f) continue
-                            if (dy > dx) break
+                            if (onKnob) { ch.consume(); if (dx < 1f) continue }
+                            else {
+                                if (max(dx, dy) < viewConfiguration.touchSlop * 0.5f) continue
+                                if (dy > dx) break
+                            }
                             taken = true
                             if (!m.held) { m.held = true; m.lift.press() }
                         }

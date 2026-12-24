@@ -55,6 +55,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.Color
@@ -652,10 +653,12 @@ private fun admins(ch: JSONObject): Unit = Sheets.show(t("channels.info.admins")
 /** The channel's own code: its link on a card of its colour, with its mark in the middle. */
 private fun channelQr(ch: JSONObject) = Sheets.show(t("channels.info.qr")) { _ ->
     val context = LocalContext.current
+    // Its own colour, as one's own code has the colour picked for it: the ground glows in it and the code is a deep ink of it.
     val (a, b) = hueColors(ch.optInt("hue"))
+    val look = remember(a, b) { app.parley.android.ui.settings.qrLook(androidx.compose.ui.graphics.lerp(a, b, 0.4f).toArgb() and 0xFFFFFF, false) }
     Column(SHEET, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(Modifier.widthIn(max = 320.dp).fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(Brush.linearGradient(listOf(a, b))).padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            QrPlate(channelUrl(ch), Modifier.fillMaxWidth().aspectRatio(1f)) { ChannelFace(ch, 46.dp) }
+        Column(Modifier.widthIn(max = 320.dp).fillMaxWidth().clip(RoundedCornerShape(32.dp)).background(Brush.radialGradient(0f to look.light, 0.45f to look.base, 1f to look.deep, radius = 1100f)).padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            QrPlate(channelUrl(ch), Modifier.fillMaxWidth().aspectRatio(1f), ink = look.ink) { ChannelFace(ch, 46.dp) }
             Txt(ch.optString("name"), P.type.headline.copy(fontSize = 19.sp, lineHeight = 25.sp), color = androidx.compose.ui.graphics.Color.White, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.padding(top = 14.dp))
         }
         PrimaryButton(t("channels.info.qrShare"), Modifier.widthIn(max = 320.dp).fillMaxWidth()) { shareLink(context, ch) }

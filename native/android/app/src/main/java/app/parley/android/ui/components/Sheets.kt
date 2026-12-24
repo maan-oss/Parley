@@ -453,6 +453,7 @@ object Sheets {
                 }
                 if (over) GlassOver(under) {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
+                    TopVeil(56.dp) { pillOn * (1f - gone) * seen.value }
                     if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
                         MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }

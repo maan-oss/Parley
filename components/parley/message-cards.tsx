@@ -2,18 +2,14 @@
 
 import "./x-motion.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Car, Check, Footprints, Pause, Play, Receipt, X } from "lucide-react";
+import { Car, Check, Footprints, Pause, Play, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { formatPrice } from "@/lib/money";
-import { splitCosts } from "@/lib/plan-costs";
 import type { LinkPreview, Message } from "@/lib/types";
 import { useI18n } from "./i18n";
-import { Avatar, useReduceMotion } from "./ui";
-import { useApp } from "./provider";
+import { useReduceMotion } from "./ui";
 import { RollText } from "./roll-text";
-import type { PlanPerson } from "./plan-live";
 
-// Messages that are more than words: a song with its record, a plan's bill, a poll's answers, and how long someone on the way
+// Messages that are more than words: a song with its record, a poll's answers, and how long someone on the way
 // still needs (native/android ui/thread/Cards.kt). Each moves only when something about it does.
 
 // ----- A song -----
@@ -253,50 +249,6 @@ export function PollBar({ share, count, on, multi, mine, tone, children }: { sha
       </span>
       <span className="relative min-w-0 flex-1">{children}</span>
       {count !== null && <RollText text={count} className="shrink-0 text-[13px] leading-[20px] font-semibold opacity-75" />}
-    </span>
-  );
-}
-
-// ----- A plan's bill -----
-
-// What a plan has cost so far: the whole, turning over to what each person's share is, then the ones who have paid their share
-// back, one after another. Nothing while nobody has paid for anything.
-export function PlanBill({ people, currency }: { people: PlanPerson[]; currency: string }) {
-  const { t, locale } = useI18n();
-  const { state } = useApp();
-  const reduce = useReduceMotion();
-  const split = splitCosts(people.filter((p) => !p.waiting));
-  const back = people.flatMap((p) => (p.answer.settled ?? []).map((s) => ({ who: p.who, name: p.answer.name, cents: s.cents }))).slice(-4);
-  const [step, setStep] = useState(0);
-  const has = split.total > 0;
-  useEffect(() => {
-    if (!has) return;
-    const waits = reduce ? [[0, 9]] : [[900, 1], ...[0, 1, 2, 3].map((i) => [1600 + i * 420, 2 + i]), [3400, 9]];
-    const timers = waits.map(([ms, to]) => window.setTimeout(() => setStep(to), ms));
-    return () => timers.forEach((x) => window.clearTimeout(x));
-  }, [has, reduce]);
-  if (!has) return null;
-  const money = (n: number) => formatPrice(n, currency, locale);
-  const share = split.heads > 1 && split.each > 0;
-  return (
-    <span className="block px-3.5 pt-3 pb-1" data-plan-bill>
-      <span className="flex items-center justify-between gap-2">
-        <RollText text={money(share && step >= 1 ? split.each : split.total)} className="text-[25px] leading-[31px] font-bold" />
-        <Receipt size={17} strokeWidth={1.8} aria-hidden className="shrink-0 opacity-60" />
-      </span>
-      {share && <span className="block truncate text-[12.5px] leading-[17px] opacity-70">{t("chats.plan.costsEach", { total: money(split.total), each: money(split.each) })}</span>}
-      {back.map((p, i) => (
-        <span key={i} className="bill-row" data-in={step >= 2 + i ? "" : undefined}>
-          <span className="block">
-            <span className="flex items-center gap-2.5 pt-[7px]">
-              <Avatar name={p.name} hue={state.users[p.who]?.hue ?? 30} photo={state.users[p.who]?.photo} size={26} />
-              <span dir="auto" className="min-w-0 flex-1 truncate text-[13.5px] font-medium">{p.name}</span>
-              <span className="text-[13.5px] font-semibold tabular-nums">{money(p.cents)}</span>
-              <Check size={14} strokeWidth={2.6} aria-hidden className="opacity-75" />
-            </span>
-          </span>
-        </span>
-      ))}
     </span>
   );
 }

@@ -15,7 +15,7 @@ import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
+import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
 
 import { nameList } from "./activity";
 import { GlassKnob, type KnobHandle } from "./glass-knob";
@@ -875,7 +875,7 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         <span data-under-lens className="absolute inset-0">
           {SQUARE}
         </span>
-        <GlassKnob solid ref={knob} copy={SQUARE} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]" style={{ background: "var(--pad-colour)" }} />} />
+        <GlassKnob tight ref={knob} copy={SQUARE} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]" style={{ background: "var(--pad-colour)" }} />} />
       </div>
       <HueStrip hue={hsv.h} label={t("thread.wallpaper.hue")} onChange={(h) => move({ ...latest.current, h })} onDone={commit} />
       <div className="flex items-center gap-3 pt-0.5">

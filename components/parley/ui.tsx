@@ -472,14 +472,8 @@ export function Avatar({
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={revealWhenLoaded} src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(attempt)} className="absolute inset-0 z-20 size-full object-cover" />
         )}
-        <span
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute inset-x-0 top-0 z-30 h-1/2 bg-gradient-to-b to-transparent",
-            shown ? "from-white/12" : "from-white/35",
-          )}
-        />
-        {shown && <span aria-hidden className="pointer-events-none absolute inset-0 z-30 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]" />}
+        {/* The initials' circle catches a little light. A photo stands as it is: no light over it and no line round it. */}
+        {!shown && <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-30 h-1/2 bg-gradient-to-b from-white/35 to-transparent" />}
       </div>
       {(online || mode || away) && (
         <span key={mode ?? (online ? "on" : "off")} aria-hidden data-presence={mode ?? (online ? "online" : "offline")} className="presence-dot" style={{ width: Math.max(11, Math.round(size * 0.29)), height: Math.max(11, Math.round(size * 0.29)) }}>
@@ -948,6 +942,8 @@ export function CloseX({ label, onClick, className, icon: Icon = X, round = fals
 // The room a titled sheet's floating title and close take at its top: 12 above, 44 for the keys, 10 under them. Content that
 // stays put as the sheet scrolls (a search field) sits below it: top-[var(--sheet-head)].
 export const SHEET_HEAD = 66;
+/** The name a scrolled page or drawer keeps at the middle of its top: words alone. */
+export const SMALL_TITLE = "max-w-full truncate px-2 py-1.5 text-center text-[17px] leading-[24px] font-semibold tracking-[-0.018em]";
 export const SHEET_TITLE_PILL = "crisp-face max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
 
 // A title that turns from big into small and back (a tab's name, a step-in page's, a sheet's), as one piece of type: the big
@@ -955,63 +951,22 @@ export const SHEET_TITLE_PILL = "crisp-face max-w-full truncate rounded-full px-
 // crossing over midway, so the eye sees one name travel and settle rather than one vanish and another appear. Which of the
 // two shows at rest is set here too: data-morph="big" fades out with data-morph-off, data-morph="small" shows with
 // data-morph-on (globals.css). `big` and `small` must both be laid out (hidden only by opacity).
-const MORPH_MS = 440;
+const MORPH_MS = 320;
 const MORPH_CURVE = "cubic-bezier(0.32, 0.72, 0, 1)";
-function wordsRect(el: HTMLElement) {
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  const r = range.getBoundingClientRect();
-  return r.width && r.height ? r : el.getBoundingClientRect();
-}
-// How fast the page was scrolling as a title turned: the morph then runs at the scroll's own pace, slow under a slow drag and
-// quick under a flick, either way. Read from every scroll on the page (a listener on the document, ahead of the page's own).
-let scrollPace = { el: null as Element | null, top: 0, at: 0, speed: 0 };
-if (typeof document !== "undefined") {
-  document.addEventListener(
-    "scroll",
-    (e) => {
-      const el = e.target instanceof Element ? e.target : document.scrollingElement;
-      if (!el) return;
-      const now = performance.now();
-      const top = el.scrollTop;
-      const p = scrollPace;
-      const v = p.el === el && now - p.at < 120 ? Math.abs(top - p.top) / Math.max(4, now - p.at) : 0;
-      scrollPace = { el, top, at: now, speed: p.el === el && now - p.at < 120 ? p.speed * 0.4 + v * 0.6 : v };
-    },
-    { capture: true, passive: true },
-  );
-}
-function morphMs(): number {
-  if (performance.now() - scrollPace.at > 160) return MORPH_MS;
-  return Math.round(200 + 360 * Math.exp(-scrollPace.speed / 0.6));
-}
-
+// The big name fades and the small one fades in where it stands, over a strip of clear frosted glass across the page's top
+// (globals.css, [data-veiled]), so what scrolls by under it never mixes with the name.
 export function morphTitle(big: HTMLElement, small: HTMLElement, toSmall: boolean, animate = true) {
   const was = small.hasAttribute("data-morph-on");
   big.toggleAttribute("data-morph-off", toSmall);
   small.toggleAttribute("data-morph-on", toSmall);
+  small.closest("header, .sub-header, [data-title-head]")?.toggleAttribute("data-veiled", toSmall);
   if (!animate || was === toSmall || motionReduced()) return;
   for (const el of [big, small]) for (const a of el.getAnimations()) if (a.id === "morph") a.cancel();
-  const a = wordsRect(big);
-  const b = wordsRect(small);
-  if (!a.height || !b.height) return;
-  const rtl = getComputedStyle(big).direction === "rtl";
-  const ax = rtl ? a.right : a.left;
-  const bx = rtl ? b.right : b.left;
-  const ay = a.top + a.height / 2;
-  const by = b.top + b.height / 2;
-  const s = b.height / a.height;
-  const bigBox = big.getBoundingClientRect();
-  const smallBox = small.getBoundingClientRect();
-  big.style.transformOrigin = `${ax - bigBox.left}px ${ay - bigBox.top}px`;
-  small.style.transformOrigin = `${bx - smallBox.left}px ${by - smallBox.top}px`;
-  const onto = `translate(${bx - ax}px, ${by - ay}px) scale(${s})`;
-  const from = `translate(${ax - bx}px, ${ay - by}px) scale(${1 / s})`;
-  const leave = (at: string): Keyframe[] => [{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.12 }, { opacity: 0, offset: 0.5 }, { transform: at, opacity: 0 }];
-  const come = (at: string): Keyframe[] => [{ transform: at, opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.68 }, { transform: "none", opacity: 1 }];
-  const opts: KeyframeAnimationOptions = { duration: morphMs(), easing: MORPH_CURVE, id: "morph" };
-  big.animate(toSmall ? leave(onto) : come(onto), opts);
-  small.animate(toSmall ? come(from) : leave(from), opts);
+  const leave: Keyframe[] = [{ transform: "none", opacity: 1 }, { opacity: 0, offset: 0.55 }, { transform: "translateY(-6px)", opacity: 0 }];
+  const come: Keyframe[] = [{ transform: "translateY(5px)", opacity: 0 }, { opacity: 0, offset: 0.2 }, { transform: "none", opacity: 1 }];
+  const opts: KeyframeAnimationOptions = { duration: MORPH_MS, easing: MORPH_CURVE, id: "morph" };
+  big.animate(toSmall ? leave : come, opts);
+  small.animate(toSmall ? come : leave, opts);
 }
 
 export function Button({
@@ -3604,9 +3559,9 @@ function SheetPanel({
           // its own pill, rising and growing into place; back at the top, the pill goes and the big name is there again. The
           // pill and the close float over the content with no band behind them, and the pill is where a finger takes the
           // sheet down.
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-3 pb-2.5">
+          <div data-title-head className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-3 pb-2.5">
             <div className="relative flex min-h-9 items-center justify-center px-12">
-              <span ref={pill} aria-hidden data-sheet-pill data-morph="small" onPointerDown={grab} className={cn(SHEET_TITLE_PILL, !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
+              <span ref={pill} aria-hidden data-sheet-pill data-morph="small" onPointerDown={grab} className={cn(SMALL_TITLE, !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
                 {title}
               </span>
               {/* A few quiet words beside the close, put here by what is in the sheet (SheetNote). */}
@@ -5317,7 +5272,7 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
   return (
     <header ref={head} className={cn("relative flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
       <h1 ref={big} data-morph="big" className="min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
-      <span ref={mini} aria-hidden data-morph="small" className={cn(SHEET_TITLE_PILL, "absolute inset-x-0 top-[calc(env(safe-area-inset-top)+16px)] mx-auto w-fit max-w-[calc(100%-13rem)] md:hidden")}>
+      <span ref={mini} aria-hidden data-morph="small" className={cn(SMALL_TITLE, "pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+16px)] mx-auto w-fit max-w-[calc(100%-13rem)] md:hidden")}>
         {title}
       </span>
       <div className="flex h-10 shrink-0 items-center gap-2">{trailing}</div>

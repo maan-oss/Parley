@@ -109,6 +109,8 @@ import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.frosted
+import androidx.compose.ui.composed
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.icons.Icon
@@ -195,7 +197,7 @@ fun TextStatusComposer(nav: Navigator) {
     val scope = rememberCoroutineScope()
     val kept = remember { TextDraft.read(context) }
     var body by remember { mutableStateOf(kept?.optString("body").orEmpty()) }
-    var bg by remember { mutableStateOf(kept?.optString("bg")?.takeIf { it.isNotEmpty() } ?: DEFAULT_STATUS_BACKGROUND) }
+    var bg by remember { mutableStateOf(kept?.optString("bg")?.takeIf { it.isNotEmpty() } ?: START_STATUS_BACKGROUND) }
     var font by remember { mutableStateOf(kept?.optString("font")?.takeIf { it.isNotEmpty() } ?: "sans") }
     var wordsInk by remember { mutableStateOf(kept?.optString("ink")?.takeIf { it.startsWith("#") }) }
     val choice = remember { ShareChoice() }
@@ -219,6 +221,8 @@ fun TextStatusComposer(nav: Navigator) {
     val face = faces.firstOrNull { it.id == font } ?: STATUS_FACES[0]
     val light = isLightStatus(bg)
     val ink = if (light) INK_DARK else Color.White
+    // The keys and the colour panel are the app's own, light or dark as it is; only what is on the card follows the card.
+    val keysLight = !P.colors.dark
     val shared = remember { booleanArrayOf(false) }
     LaunchedEffect(body, bg, font, wordsInk) { if (!shared[0]) TextDraft.keep(context, body, bg, font, wordsInk) }
     LaunchedEffect(flash) { if (flash > 0) { kotlinx.coroutines.delay(1100); flash = 0 } }
@@ -391,19 +395,19 @@ fun TextStatusComposer(nav: Navigator) {
         val barY = animateDpAsState(if (picked != null) (-90).dp else 0.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar")
         val span = card.span(maxWidth.value)
         StoryHead(
-            span, 3, Modifier.align(Alignment.TopCenter).offset { IntOffset(0, (card.top + StoryMeasure.EDGE).dp.roundToPx() + barY.value.roundToPx()) }, light,
-            close = { StageButton(t("status.compose.close"), light, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } },
+            span, 3, Modifier.align(Alignment.TopCenter).offset { IntOffset(0, (card.top + StoryMeasure.EDGE).dp.roundToPx() + barY.value.roundToPx()) }, keysLight,
+            close = { StageButton(t("status.compose.close"), keysLight, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } },
             tools = {
-                StoryTool(t("status.compose.font", "name" to t("status.font.${face.id}")), light = light, onClick = {
+                StoryTool(t("status.compose.font", "name" to t("status.font.${face.id}")), light = keysLight, onClick = {
                     font = faces[(faces.indexOf(face) + 1) % faces.size].id
                     flash++
                 }) { tint -> Txt("Aa", wordsStyle(statusLook("Aa", face.id), 19f, tint, false).copy(lineHeight = 20.sp), color = tint) }
-                StoryTool(t("status.compose.backgrounds"), on = colourOpen, light = light, onClick = {
+                StoryTool(t("status.compose.backgrounds"), on = colourOpen, light = keysLight, onClick = {
                     // The keys go down as the colours come up, the two on the same move, so the panel is never under them.
                     if (!colourOpen && keysUp) { focusManager.clearFocus(); keyboard?.hide() }
                     colourOpen = !colourOpen
                 }) { ColourButtonFace(statusColour(bg), colourOpen) }
-                StoryTool(t("thread.emoji.stickers"), light = light, onClick = {
+                StoryTool(t("thread.emoji.stickers"), light = keysLight, onClick = {
                         picked = null
                         colourOpen = false
                         stickerTray(bg, mentionOff = decor.count { it.kind == "mention" } >= 10) { pick ->
@@ -444,7 +448,7 @@ fun TextStatusComposer(nav: Navigator) {
         StoryFoot(span, choice, Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { alpha = footShown }) { ShareButton(t("status.compose.share"), ready, false, later = choice.at != null, onClick = send) }
 
         // The colour panel over the card's foot: the background or the words, the card changing behind it.
-        ColourPanel(colourOpen, light, onClose = { colourOpen = false }, onTop = { panelTop = it }, bg = bg, onBg = { bg = it }, ink = wordsInk, onInk = { wordsInk = it })
+        ColourPanel(colourOpen, keysLight, onClose = { colourOpen = false }, onTop = { panelTop = it }, bg = bg, onBg = { bg = it }, ink = wordsInk, onInk = { wordsInk = it })
     }
 }
 
@@ -536,8 +540,15 @@ internal fun NameTag(name: String, hue: Int, photo: String) {
     }
 }
 
-/** The app's glass (components/LiquidGlass.kt) in its dark face, for what floats over pictures and dark colours. */
-internal fun Modifier.glassDark(shape: androidx.compose.ui.graphics.Shape): Modifier = this.liquidGlass(app.parley.android.ui.theme.Dark, shape)
+/**
+ * What floats over someone's picture: one smoked glass, always as dark, with white on it, whatever the picture is. (Glass that took
+ * the picture's own tone went pale over a pale one and black over a dark one, and its signs were lost in both.)
+ */
+internal fun Modifier.glassDark(shape: androidx.compose.ui.graphics.Shape): Modifier = this.composed {
+    val source = app.parley.android.ui.components.LocalGlassSource.current
+    if (source != null) Modifier.frosted(source, SMOKE.copy(alpha = 0.66f), shape).clip(shape) else Modifier.clip(shape).background(SMOKE.copy(alpha = 0.74f))
+}
+private val SMOKE = Color(0xFF191816)
 
 /** A round key on a story: the app's one round key (CircleButton), in the glass that reads on what is behind it. Pressed, it is lit. */
 @Composable
@@ -545,7 +556,7 @@ internal fun StageButton(label: String, light: Boolean, pressed: Boolean = false
     val face = if (light) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark
     Box(
         Modifier.size(44.dp).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, onClick = onClick)
-            .then(if (pressed) Modifier.clip(CircleShape).background(if (light) INK_DARK else Color.White) else Modifier.liquidGlass(face, CircleShape)),
+            .then(if (pressed) Modifier.clip(CircleShape).background(if (light) INK_DARK else Color.White) else if (light) Modifier.liquidGlass(face, CircleShape) else Modifier.glassDark(CircleShape)),
         contentAlignment = Alignment.Center,
     ) { Box(Modifier.alpha(if (enabled) 1f else 0.4f)) { content(if (light != pressed) INK_DARK else Color.White) } }
 }
@@ -866,13 +877,10 @@ internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) ->
 internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = true, onPick: (String) -> Unit) {
     val repo = ParleyApp.instance.repo
     Sheets.show(t("thread.emoji.stickers")) { close ->
-        val onLight = isLightStatus(bg)
-        // status-place.tsx StickerTray: the five in one even row on a panel the update's colour, each a white tile with its own
-        // drawn sign and its name under it, the same width each so they sit evenly whatever the phone's width.
-        Row(
-            Modifier.padding(horizontal = 20.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(wash(bg))
-                .innerShadow(RoundedCornerShape(22.dp), Shadow(radius = 0.dp, spread = 1.dp, color = Color.Black.copy(alpha = 0.06f))).padding(start = 6.dp, end = 6.dp, top = 14.dp, bottom = 12.dp),
-        ) {
+        val c = P.colors
+        // status-place.tsx StickerTray: the five in one even row, each a tile of the app's own with its sign in the app's ink and
+        // its name under it, the same width each so they sit evenly whatever the phone's width.
+        Row(Modifier.padding(horizontal = 14.dp).fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)) {
             val me = repo.me.value
             @Composable
             fun Tile(label: String, enabled: Boolean, onClick: () -> Unit, sign: @Composable () -> Unit) {
@@ -880,15 +888,15 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
                     Modifier.weight(1f).alpha(if (enabled) 1f else 0.4f).press(enabled = enabled, scaleTo = 0.93f, onClick = onClick),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Box(Modifier.size(56.dp).softShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) { sign() }
-                    Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 2.dp))
+                    Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = if (c.dark) 0.09f else 0.055f)), contentAlignment = Alignment.Center) { sign() }
+                    Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = c.foreground, weight = FontWeight.Medium, maxLines = 1, align = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
             if (stickers) {
-                Tile(t("status.sticker.question"), true, { close(); onPick("?question") }) { QuestionSign() }
-                Tile(t("status.sticker.poll"), true, { close(); onPick("?poll") }) { PollSign() }
-                Tile(t("status.music.title"), true, { close(); onPick("?music") }) { TrayMusicSign() }
-                Tile(t("status.compose.mode.voice"), true, { close(); onPick("?voice") }) { TrayVoiceSign() }
+                Tile(t("status.sticker.question"), true, { close(); onPick("?question") }) { Icon(Lucide.messageCircleQuestion, c.foreground, size = 25.dp, stroke = 1.8f) }
+                Tile(t("status.sticker.poll"), true, { close(); onPick("?poll") }) { Icon(Lucide.chartColumn, c.foreground, size = 25.dp, stroke = 1.8f) }
+                Tile(t("status.music.title"), true, { close(); onPick("?music") }) { Icon(Lucide.music, c.foreground, size = 25.dp, stroke = 1.8f) }
+                Tile(t("status.compose.mode.voice"), true, { close(); onPick("?voice") }) { Icon(Lucide.mic, c.foreground, size = 25.dp, stroke = 1.8f) }
             }
             Tile(t("status.compose.addon.mention"), !mentionOff, { close(); PersonPicker.show(t("status.mention.add")) { p -> onPick("@${p.id}") } }) {
                 Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 34.dp)
@@ -1036,7 +1044,6 @@ internal fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, onMix: (S
 /** ColourSlider: a track a fingertip high drawn in what it changes, a round thumb filled with the colour being made. */
 @Composable
 private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color, light: Boolean, enabled: Boolean = true, onChange: (Float) -> Unit) {
-    var held by remember { mutableStateOf(false) }
     // The gesture outlives a composition: it calls whatever this slider is for now (the words or the background), never
     // the one it was first drawn for.
     val changeNow by androidx.compose.runtime.rememberUpdatedState(onChange)
@@ -1046,12 +1053,10 @@ private fun ColourSlider(label: String, value: Float, track: Brush, thumb: Color
         Txt(label, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = ink.copy(alpha = 0.85f), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 4.dp))
         BoxWithConstraints(Modifier.fillMaxWidth().height(32.dp)) {
             val f = value.coerceIn(0f, 1f)
-            // The colour itself, larger, over the knob while a finger is on it: the knob is clear glass then.
-            app.parley.android.ui.components.SlideBubble(held, Modifier.offset(x = 1.dp + (maxWidth - 32.dp) * f, y = 1.dp), 30.dp) { Box(Modifier.size(32.dp).clip(CircleShape).background(thumb)) }
             // See-through shows as see-through: a check under the track and the knob, as the colour thins over it live.
             app.parley.android.ui.components.GlassPad(
                 f, null, thumb, { v, _ -> changeNow(v) }, Modifier.matchParentSize(), knob = 30.dp, label = label, enabled = enabled,
-                under = if (clear) ({ checks(30.dp.toPx(), 30.dp.toPx()) }) else null, onHold = { held = it },
+                under = if (clear) ({ checks(30.dp.toPx(), 30.dp.toPx()) }) else null,
             ) {
                 val round = androidx.compose.ui.geometry.CornerRadius(size.height / 2f)
                 val pill = androidx.compose.ui.graphics.Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, round)) }

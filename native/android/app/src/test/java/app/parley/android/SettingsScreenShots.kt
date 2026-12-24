@@ -77,7 +77,7 @@ class SettingsScreenShots {
         compose.setContent {
             val s by repo.settings.collectAsState()
             val dark = s.optString("theme", "light") == "dark"
-            ParleyTheme(dark, dark && s.optBoolean("darkBlack"), false, PlusColours.live.value ?: s.optString("plusTheme").ifEmpty { null }) {
+            ParleyTheme(dark, dark && s.optBoolean("darkBlack"), s.optBoolean("highContrast"), PlusColours.live.value ?: s.optString("plusTheme").ifEmpty { null }) {
                 val lang by repo.language.collectAsState()
                 val way = if (app.parley.android.data.languageInfo(lang).rtl) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr
                 androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides way) { RevealHost { AppRoot() } }
@@ -292,7 +292,7 @@ class SettingsScreenShots {
     @Test
     fun settingsAppearance() {
         val repo = ParleyApp.instance.repo
-        signUp(photo = false); app()
+        signUp(photo = false, plus = true); app()
         openRow("Appearance"); settle(1500); shot("s12-page-0")
         // Brings what's asked for into the middle of the page: along its own row, then up or down the page.
         fun find(n: () -> SemanticsNodeInteraction): SemanticsNodeInteraction {
@@ -314,23 +314,27 @@ class SettingsScreenShots {
         }
         drag("Message text size", 0.5f)
         println("SIZE " + repo.settings.value.opt("messageSize"))
-        for (w in listOf("Bubbles", "Edge")) { text(w); settle(300); shot("s12-at-$w") }
+        shot("s12-size")
+        text("Message style").performClick(); settle(1500)
         for (st in listOf("Outline", "Compact", "Edge", "Plain", "Bubbles")) {
-            text(st).performClick(); settle(900)
+            compose.onAllNodesWithText(st).onLast().performScrollTo().performClick(); settle(900)
             check(repo.settings.value.optString("messageStyle") == st.lowercase()) { "$st: " + repo.settings.value.optString("messageStyle") }
-            text("Chat theme"); settle(300); shot("s12-style-$st")
+            shot("s12-style-$st")
         }
+        app.parley.android.ui.components.Sheets.clear(); settle(900)
         drag("Message corners", 0.1f)
         println("CORNERS " + repo.settings.value.opt("bubbleCorners"))
         text("Chat theme"); settle(300); shot("s12-corners")
-        text("Browse themes").performClick(); settle(1500); shot("s12-themes")
+        text("Colour theme").performClick(); settle(1500); shot("s12-themes")
         compose.mainClock.autoAdvance = false
         text("Sunset").performClick(); film("s12-flood", 8, 80); settle(900)
         compose.onAllNodesWithContentDescription("Switch to night mode").onLast().performClick(); settle(1500); shot("s12-night")
         text("Deep sea").performClick(); settle(1500)
         compose.onAllNodesWithText("Apply").onLast().performClick(); settle(1800); shot("s12-applied")
         check(repo.settings.value.optString("wallpaperDefault") == "doodle-sea") { repo.settings.value.toString() }
+        drag("Text size", 0.7f)
         text("English"); settle(300); shot("s12-foot")
+        for (k in listOf("dark", "light")) { compose.runOnUiThread { repo.changeSettings(org.json.JSONObject().put("textScale", 1.0).put("theme", k).put("highContrast", true)) }; settle(900); shot("s12-contrast-$k") }
         compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }; settle(1500); shot("s12-language")
     }
 
@@ -339,7 +343,7 @@ class SettingsScreenShots {
     fun settingsThemes() {
         signUp(photo = false); app()
         openRow("Appearance"); settle(1200)
-        compose.onAllNodesWithText("Browse themes").onLast().performScrollTo().performClick(); settle(1500)
+        compose.onAllNodesWithText("Colour theme").onLast().performScrollTo().performClick(); settle(1500)
         fun card(w: String) { val n = compose.onAllNodesWithText(w); println("CARD $w " + n.fetchSemanticsNodes().map { it.boundsInRoot }); n.onLast().performClick() }
         compose.mainClock.autoAdvance = false
         card("Classic"); film("s13-classic", 8, 64); settle(800)

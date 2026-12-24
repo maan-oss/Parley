@@ -50,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
+import app.parley.android.ui.calls.pickerField
 import app.parley.android.data.Fmt
 import app.parley.android.data.t
 import app.parley.android.ui.components.Avatar
@@ -659,7 +660,7 @@ private fun TeenControls(link: JSONObject) {
                             Txt(t(key), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp))
                             val minutes = quiet?.optInt(part) ?: 0
                             Box(Modifier.fillMaxWidth().semantics { contentDescription = "${t("settings.family.parent.quiet")}: ${t(key)}" }) {
-                                app.parley.android.ui.calls.Pill(minutesLabel(minutes), on = app.parley.android.ui.calls.OpenPicker.key == "quiet/$part") { app.parley.android.ui.calls.togglePicker("quiet/$part") }
+                                Box(Modifier.pickerField("quiet/$part")) { app.parley.android.ui.calls.Pill(minutesLabel(minutes), on = app.parley.android.ui.calls.OpenPicker.key == "quiet/$part") { app.parley.android.ui.calls.togglePicker("quiet/$part") } }
                             }
                         }
                     }

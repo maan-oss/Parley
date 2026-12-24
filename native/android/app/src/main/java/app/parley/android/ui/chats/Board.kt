@@ -619,7 +619,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
             Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (members.isNotEmpty()) Row {
                     members.take(4).forEachIndexed { i, m ->
-                        Box(Modifier.offset(x = (-8 * i).dp).clip(CircleShape).background(c.background).padding(2.dp)) { Avatar(m.person.name, m.person.hue, m.person.photo, 24.dp) }
+                        Avatar(m.person.name, m.person.hue, m.person.photo, 26.dp, Modifier.offset(x = (-6 * i).dp))
                     }
                 }
                 Txt(t("groups.join.members", "count" to (members.size.takeIf { it > 0 } ?: chat?.memberIds?.size ?: 0)), P.type.subhead.copy(fontSize = 13.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f).offset(x = (-8 * (minOf(4, members.size) - 1).coerceAtLeast(0)).dp))

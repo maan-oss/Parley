@@ -93,7 +93,7 @@ fun GlassPad(
     under: (DrawScope.() -> Unit)? = null,
     onHold: (Boolean) -> Unit = {},
     onDone: () -> Unit = {},
-    /** The knob keeps its colour under a finger and only grows, right where the finger is: for a square, where the colour it is on is the thing to see. */
+    /** It keeps right to the finger, with no glide of its own: for a square. */
     solid: Boolean = false,
     track: DrawScope.() -> Unit,
 ) {
@@ -169,11 +169,6 @@ fun GlassPad(
                 m.wide = (size.width - 2 * r) / density
                 val lift = m.lift.progress
                 val mid = Offset(r + (size.width - 2 * r) * m.x.value, if (flat) size.height / 2f else r + (size.height - 2 * r) * m.y.value)
-                if (solid) {
-                    drawTrack()
-                    knobAt(mid, r * (1f + 0.5f * m.lift.expansion), colour, 1f, under)
-                    return@drawBehind
-                }
                 if (lift <= 0.001f) {
                     drawTrack()
                     knobAt(mid, r, colour, 1f, under)
@@ -195,14 +190,12 @@ fun GlassPad(
                     } else drawLayer(ground)
                     with(painter) {
                         bent(ground, seen, lens, dark, lift, e, 1.18f, true)
-                        shell(lens, dark, lift, 0.08f)
                     }
-                    // Over a field of colour there is little to bend that shows: the lens's edge carries it, brighter.
-                    val t = 1.25.dp.toPx()
-                    drawRoundRect(
-                        androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.White.copy(alpha = 0.85f), 0.5f to Color.White.copy(alpha = 0.5f), 1f to Color.White.copy(alpha = 0.75f), startY = lens.top, endY = lens.bottom),
-                        Offset(lens.left + t / 2f, lens.top + t / 2f), Size(w - t, h - t), CornerRadius(minOf(w, h) / 2f), alpha = lift, style = androidx.compose.ui.graphics.drawscope.Stroke(t),
-                    )
+                    // Its edge is one fine clean line, white inside a hair of shade: no glow and no light of its own round it.
+                    val t = 1.5.dp.toPx()
+                    val round = CornerRadius(minOf(w, h) / 2f)
+                    drawRoundRect(Color.Black, lens.topLeft - Offset(t / 4f, t / 4f), Size(w + t / 2f, h + t / 2f), round, alpha = 0.16f * lift, style = androidx.compose.ui.graphics.drawscope.Stroke(t / 2f))
+                    drawRoundRect(Color.White, lens.topLeft + Offset(t / 2f, t / 2f), Size(w - t, h - t), CornerRadius(minOf(w, h) / 2f - t / 2f), alpha = 0.92f * lift, style = androidx.compose.ui.graphics.drawscope.Stroke(t))
                 }
                 if (lift < 0.999f) knobAt(lens.center, minOf(w, h) / 2f, colour, 1f - lift, under)
             },

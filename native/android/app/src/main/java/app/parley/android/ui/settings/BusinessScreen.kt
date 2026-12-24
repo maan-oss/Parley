@@ -62,6 +62,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
+import app.parley.android.ui.calls.pickerField
 import app.parley.android.data.Fmt
 import app.parley.android.data.t
 import app.parley.android.ui.components.Avatar
@@ -503,7 +504,7 @@ private fun TimeBox(key: String, label: String, a11y: String, minutes: Int, modi
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Txt(label, P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.padding(start = 4.dp))
         Box(
-            Modifier.fillMaxWidth().height(44.dp).field(c, RoundedCornerShape(12.dp)).then(if (open) Modifier.border(2.dp, c.foreground.copy(alpha = 0.2f), RoundedCornerShape(12.dp)) else Modifier)
+            Modifier.pickerField(key).fillMaxWidth().height(44.dp).field(c, RoundedCornerShape(12.dp)).then(if (open) Modifier.border(2.dp, c.foreground.copy(alpha = 0.2f), RoundedCornerShape(12.dp)) else Modifier)
                 .semantics { contentDescription = a11y }.press(scaleTo = 0.98f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 12.dp),
             contentAlignment = Alignment.CenterStart,
         ) { Txt(minuteText(minutes), P.type.body.copy(fontSize = 15.sp, fontFeatureSettings = "tnum")) }

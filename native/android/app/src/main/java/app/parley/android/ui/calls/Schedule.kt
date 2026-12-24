@@ -37,6 +37,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.runtime.DisposableEffect
@@ -400,12 +401,13 @@ fun MinutesCard(key: String, minutes: Int, label: String? = null, onChange: (Int
     val live = androidx.compose.runtime.rememberUpdatedState(minutes)
     val change = androidx.compose.runtime.rememberUpdatedState(onChange)
     var at by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-    Box(Modifier.fillMaxWidth().height(0.dp).boundsInto { at = it })
+    // It takes no room of its own. (Its bounds are asked for by hand: an empty box's come back as the screen's top left corner.)
+    Box(Modifier.fillMaxWidth().height(0.dp).onGloballyPositioned { if (it.isAttached) { val p = it.positionInWindow(); at = androidx.compose.ui.geometry.Rect(p.x, p.y, p.x + it.size.width, p.y) } })
     val open = OpenPicker.key == key
     LaunchedEffect(open) {
         if (!open) return@LaunchedEffect
         // The field sits just above where this stands: the card opens under it, at its end.
-        val under = androidx.compose.ui.geometry.Rect(at.left, at.top - 44f, at.right, at.top)
+        val under = PickerFields.at[key]?.takeIf { it.width > 0f } ?: androidx.compose.ui.geometry.Rect(at.left, at.top - 44f, at.right, at.top)
         app.parley.android.ui.components.Popovers.show(under, label ?: "", 292, if (label != null) 280 else 256, onClose = { if (OpenPicker.key == key) OpenPicker.key = null }) {
             val c = P.colors
             if (label != null) Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp, top = 2.dp, bottom = 8.dp))
@@ -415,6 +417,10 @@ fun MinutesCard(key: String, minutes: Int, label: String? = null, onChange: (Int
         }
     }
 }
+
+/** Where the field that opens a picker is, by the picker's key: its card grows out of it. */
+object PickerFields { val at = HashMap<String, androidx.compose.ui.geometry.Rect>() }
+fun Modifier.pickerField(key: String): Modifier = this.onGloballyPositioned { PickerFields.at[key] = it.boundsInWindow() }
 
 /** Opens [key]'s picker, or folds it when it is the open one. */
 fun togglePicker(key: String) { OpenPicker.key = if (OpenPicker.key == key) null else key }
@@ -457,7 +463,10 @@ fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
     val chosen = startOfDay(value)
     val minMonth = Calendar.getInstance().apply { timeInMillis = earliest; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
     val maxMonth = Calendar.getInstance().apply { timeInMillis = last; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
-    val shift = { n: Int -> month = Calendar.getInstance().apply { timeInMillis = month; add(Calendar.MONTH, n) }.timeInMillis }
+    val fresh = remember { androidx.compose.animation.core.Animatable(1f) }
+    var way by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    LaunchedEffect(month) { if (way != 0) { fresh.snapTo(0f); fresh.animateTo(1f, tween(240, easing = app.parley.android.ui.theme.Motion.Ease)) } }
+    val shift = { n: Int -> way = n; month = Calendar.getInstance().apply { timeInMillis = month; add(Calendar.MONTH, n) }.timeInMillis }
     val narrow = android.icu.text.DateFormat.getInstanceForSkeleton("EEEEE", Fmt.javaLocale)
     Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp).padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -472,8 +481,9 @@ fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
             }
         }
         val cells = List(lead) { null } + List(daysIn) { i -> Calendar.getInstance().apply { timeInMillis = month; set(Calendar.DAY_OF_MONTH, i + 1) }.timeInMillis }
+        // The next month comes in a short way from its side.
         for (row in cells.chunked(7)) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).graphicsLayer { alpha = fresh.value; translationX = way * (1f - fresh.value) * 14.dp.toPx() }) {
                 for (k in 0 until 7) {
                     val d = row.getOrNull(k)
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {

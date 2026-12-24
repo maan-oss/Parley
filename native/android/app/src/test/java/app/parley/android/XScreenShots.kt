@@ -268,7 +268,6 @@ class XScreenShots {
                             listOf("Friday", "Saturday", "Sunday").forEachIndexed { i, d -> app.parley.android.ui.components.FillBar(d, on = i == 1 && vote > 0, share = counts[i].toFloat() / counts.sum(), value = "${counts[i]}") {} }
                         }
                     }
-                    app.parley.android.ui.thread.BubbleFace(false, true) { Box(Modifier.padding(3.dp).width(270.dp)) { app.parley.android.ui.thread.Bill(12800, 3200, 4, "AUD", emptyList(), listOf(app.parley.android.ui.thread.Paid("Ava Lin", "a", 3200), app.parley.android.ui.thread.Paid("Leo Park", "b", 3200), app.parley.android.ui.thread.Paid("Mia Costa", "c", 3200)), c.foreground) } }
                     app.parley.android.ui.components.StateButton(say) {}
                 }
             }

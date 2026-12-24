@@ -16,7 +16,7 @@ import { matchesQuery } from "@/lib/search-fold";
 import { newGroup, openDirect } from "@/app/actions";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, morphTitle, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE, PickMark } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SMALL_TITLE, morphTitle, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE, PickMark } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { motionReduced } from "./spring-css";
@@ -473,7 +473,7 @@ function NewChat() {
             <h1 ref={bigName} data-morph="big" className="min-w-0 truncate text-[26px] leading-8 font-bold tracking-[-0.02em]">
               {t("chats.newChat")}
             </h1>
-            <span ref={pillName} aria-hidden data-morph="small" className={cn(SHEET_TITLE_PILL, "pointer-events-none absolute inset-x-0 top-2 mx-auto w-fit")}>
+            <span ref={pillName} aria-hidden data-morph="small" className={cn(SMALL_TITLE, "pointer-events-none absolute inset-x-0 top-2 mx-auto w-fit")}>
               {t("chats.newChat")}
             </span>
           </header>

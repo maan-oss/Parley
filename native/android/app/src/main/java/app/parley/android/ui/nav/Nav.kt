@@ -377,10 +377,9 @@ private fun PaneRest() {
     ) {
         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
         androidx.compose.foundation.Image(
-            androidx.compose.ui.res.painterResource(app.parley.android.R.drawable.empty_desk),
+            androidx.compose.ui.res.painterResource(if (c.dark) app.parley.android.R.drawable.empty_desk_night else app.parley.android.R.drawable.empty_desk),
             null,
-            Modifier.fillMaxWidth(0.78f).widthIn(max = 440.dp).aspectRatio(720f / 332f),
-            colorFilter = if (c.dark) androidx.compose.ui.graphics.ColorFilter.tint(c.foreground, androidx.compose.ui.graphics.BlendMode.SrcIn) else null,
+            Modifier.fillMaxWidth(0.78f).widthIn(max = 440.dp).aspectRatio(1080f / 742f),
         )
         app.parley.android.ui.components.Txt("Parley", P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, letterSpacing = (-0.5).sp), modifier = Modifier.padding(top = 32.dp))
         app.parley.android.ui.components.Txt(app.parley.android.data.t("auth.welcome.tagline"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 10.dp).widthIn(max = 360.dp))

@@ -4,25 +4,24 @@
 // wallpaper and chat colour, the colour themes, the message styles and corners, then night mode and the rest. Switching to day
 // or night is under the header's ⋯. Loaded when the page opens (settings.tsx).
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { CheckCheck, ChevronLeft, Clock3, Contrast, Ellipsis, Gem, LayoutGrid, MoonStar, Palette, RotateCcw, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
-import { ACCENTS, CornerGlyph, MessageStyleCards, NightKey, QuoteFace, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useChosenInSight, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
+import { ChevronLeft, Clock3, Contrast, Ellipsis, LayoutGrid, MessageSquareText, MoonStar, Palette, PanelTop, RotateCcw, Smartphone, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
+import { ACCENTS, CornerGlyph, NightKey, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
 import type { MessageStyle } from "@/lib/message-style";
-import { DEFAULT_DARK_HOURS, chooseTheme, revealInwardNext } from "@/lib/theme";
-import { AUTO_BUBBLE, BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
-import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
+import { DEFAULT_DARK_HOURS, chooseTheme, revealInwardNext, setPageTextScale } from "@/lib/theme";
+import { BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour } from "@/lib/bubbles";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
-import { usePlusPlace } from "./plus";
-import { useApp } from "./provider";
+import { HeaderSheet, usePlusPlace } from "./plus";
+import { PlusColourSheet } from "./plus-pages";
+import { AppearancePreview, MessageStyleSheet, presetFor, usePreviewWords, useStyleNames } from "./message-style-sheet";
 import { useI18n, useT } from "./i18n";
-import { usePhotoAccent } from "./photo-accent";
 import { WallpaperSheet, wallpaperName } from "./pickers";
 import { LanguageSetting } from "./language-picker";
 import { ActionMenu, Group, Row, SectionLabel, Segmented, Switch, Unfold, useLayer, useMounted, useReduceMotion, type MenuItem } from "./ui";
@@ -32,7 +31,13 @@ const SIZES = Array.from({ length: MESSAGE_SIZE_MAX - MESSAGE_SIZE_MIN + 1 }, (_
 const CORNERS = Array.from({ length: BUBBLE_CORNERS_MAX - BUBBLE_CORNERS_MIN + 1 }, (_, i) => BUBBLE_CORNERS_MIN + i);
 const themeKey = (id: string) => `settings.appearance.theme${id[0].toUpperCase()}${id.slice(1)}` as Key;
 
-// The header's ⋯ (Telegram's): night or day now, whatever Automatic would say, and the themes' page. Night floods out of where it
+// The page a part of it scrolls in.
+function scrollerOf(el: HTMLElement | null): Element | null {
+  for (let p = el?.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p;
+  return document.scrollingElement;
+}
+
+// The header's ⋯ (Telegram's): night or day now, whatever Automatic would say. Night floods out of where it
 // was tapped; day closes the night back into it.
 export function AppearanceNightKey() {
   const { s, set } = useSettings();
@@ -51,7 +56,6 @@ export function AppearanceNightKey() {
           set({ theme: dark ? "light" : "dark" });
         }, 220),
     },
-    { key: "themes", label: t("settings.appearance.browseThemes"), icon: Palette, onSelect: () => window.dispatchEvent(new Event(OPEN_THEMES)) },
     ...(s.messageSize || s.bubbleCorners !== undefined || (s.messageStyle ?? "bubbles") !== "bubbles"
       ? [{ key: "reset", label: t("settings.appearance.resetLook"), icon: RotateCcw, divider: true, onSelect: () => set({ messageSize: MESSAGE_SIZE, bubbleCorners: BUBBLE_CORNERS_DEFAULT, messageStyle: "bubbles" }) }]
       : []),
@@ -75,7 +79,6 @@ export function AppearanceNightKey() {
     </>
   );
 }
-const OPEN_THEMES = "parley:themes";
 
 export function AppearanceSection() {
   const { s, set } = useSettings();
@@ -89,17 +92,17 @@ export function AppearanceSection() {
   const plus = usePlusPlace();
   const dark = useIsDark();
   const [themes, setThemes] = useState(false);
-  useLayoutEffect(() => {
-    const open = () => setThemes(true);
-    window.addEventListener(OPEN_THEMES, open);
-    return () => window.removeEventListener(OPEN_THEMES, open);
-  }, []);
   const mode: ThemeMode = dark ? (s.darkBlack ? "black" : "night") : "day";
   const preset = presetFor(s.wallpaperDefault, mode);
-  const themeRow = useChosenInSight(preset.id);
   const accent = bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null;
-  const style: MessageStyle = s.messageStyle ?? "bubbles";
+  const style: MessageStyle = (plus.has && s.messageStyle) || "bubbles";
   const words = usePreviewWords();
+  const names = useStyleNames();
+  const textRow = useRef<HTMLDivElement>(null);
+  const [sheet, setSheet] = useState<"style" | "colour" | "header" | null>(null);
+  // Parley Plus's own: open to an account that has it; otherwise the row says so, and goes to Plus where it is sold.
+  const plusRow = (key: "style" | "colour" | "header", value?: string) =>
+    plus.has ? { subtitle: value, onClick: () => setSheet(key) } : { subtitle: t("settings.plus.makeYoursLocked").replace(/[.\u3002\u0964]$/, ""), ...(plus.offered ? { href: "/settings/plus" } : { chevron: false }) };
   // The sliders: the preview follows the finger; the setting is saved where it is let go.
   const card = useRef<HTMLDivElement>(null);
   const [liveSize, setLiveSize] = useState<number | null>(null);
@@ -107,8 +110,6 @@ export function AppearanceSection() {
   const size = s.messageSize ?? MESSAGE_SIZE;
   const corners = s.bubbleCorners ?? BUBBLE_CORNERS_DEFAULT;
   const number = "min-w-[2ch] text-end text-[16px] font-semibold tabular-nums";
-  // Taken on at once: the page itself opens out into the theme from the swatch tapped.
-  const wear = (p: ThemePreset) => set(themePatch(p, p.accent, s.bubbleDefault));
   return (
     <Pad>
       {/* Light, dark or with the phone (or on hours of its own), first, as in the app. */}
@@ -180,29 +181,6 @@ export function AppearanceSection() {
         />
       </Group>
 
-      <Group title={t("settings.appearance.colourTheme")}>
-        <div ref={themeRow} role="radiogroup" aria-label={t("settings.appearance.colourTheme")} className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pt-3 pb-3.5">
-          {THEME_PRESETS.map((p) => (
-            <ThemeCard key={p.id} preset={p} accent={p.id === preset.id ? accent : p.accent} style={style} on={p.id === preset.id} ring="theme-now" name={t(themeKey(p.id))} onPick={() => p.id !== preset.id && wear(p)} />
-          ))}
-        </div>
-        <Row icon={Palette} data-colour-theme-open title={t("settings.appearance.browseThemes")} subtitle={t("settings.appearance.colourThemeSub")} onClick={() => setThemes(true)} />
-      </Group>
-      <ThemePage open={themes} onClose={() => setThemes(false)} current={preset} words={words} style={style} />
-
-      <Group title={t("settings.appearance.messageStyle")}>
-        <MessageStyleCards
-          value={style}
-          onPick={(v) => set({ messageStyle: v })}
-          label={t("settings.appearance.messageStyle")}
-          labels={{ bubbles: t("settings.appearance.styleBubbles"), plain: t("settings.appearance.stylePlain"), outline: t("settings.appearance.styleOutline"), compact: t("settings.appearance.styleCompact"), edge: t("settings.appearance.styleEdge") }}
-          preset={preset}
-          accent={accent}
-        />
-        {/* Parley Plus's finishes for the bubbles, its looks and app colours live on its own page. */}
-        {plus.shown && <Row icon={Gem} title={t("settings.appearance.moreStyles")} subtitle={plus.has ? t("settings.plus.rowActive") : t("settings.section.plus")} href="/settings/plus" />}
-      </Group>
-
       <Group title={t("settings.appearance.corners")}>
         <div className="px-4 py-1.5">
           <StopSlider
@@ -224,28 +202,29 @@ export function AppearanceSection() {
           />
         </div>
       </Group>
+
+      {/* Everything else about the look, a plain row each; what they look like is inside them. */}
+      <Group>
+        <Row icon={Palette} data-colour-theme-open title={t("settings.appearance.colourTheme")} subtitle={t(themeKey(preset.id))} onClick={() => setThemes(true)} />
+        <Row icon={MessageSquareText} title={t("settings.appearance.messageStyle")} {...plusRow("style", names[style])} />
+        <Row icon={Smartphone} title={t("settings.section.plusColour")} {...plusRow("colour")} />
+        <Row icon={PanelTop} title={t("settings.plus.chatStyle")} {...plusRow("header")} />
+      </Group>
+      <ThemePage open={themes} onClose={() => setThemes(false)} current={preset} words={words} style={style} />
+      {plus.has && (
+        <>
+          <MessageStyleSheet open={sheet === "style"} onClose={() => setSheet(null)} />
+          <PlusColourSheet open={sheet === "colour"} onClose={() => setSheet(null)} />
+          <HeaderSheet open={sheet === "header"} onClose={() => setSheet(null)} style={s.chatStyle} />
+        </>
+      )}
       <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
       <WallpaperSheet open={chatColour} onClose={() => setChatColour(false)} only="colours" />
-      <Group title={t("settings.a11y.textSize")}>
-        <div className="px-4 py-1.5">
-          <StopSlider
-            label={t("settings.a11y.textSize")}
-            values={[...TEXT_STEPS]}
-            dots={false}
-            value={s.textScale}
-            valueText={(v) => `${format.number(Math.round(v * 100))}%`}
-            onChange={(v) => set({ textScale: v })}
-            start={<span className="text-[13px] font-semibold">A</span>}
-            end={<span className="text-[21px] font-semibold">A</span>}
-          />
-        </div>
-      </Group>
       <Group title={t("settings.a11y.motion")}>
         <Row icon={Zap} title={t("settings.a11y.reduceMotion")} chevron={false} trailing={<Switch checked={s.reduceMotion} onChange={(v) => set({ reduceMotion: v })} label={t("settings.a11y.reduceMotion")} />} />
         <Row
           icon={LayoutGrid}
           title={t("settings.appearance.pictureList")}
-          subtitle={t("settings.appearance.pictureListSub")}
           chevron={false}
           trailing={<Switch checked={!!s.pictureList} onChange={(v) => set({ pictureList: v })} label={t("settings.appearance.pictureList")} />}
         />
@@ -269,52 +248,38 @@ export function AppearanceSection() {
           }
         />
       </Group>
-      <Group className="mb-0">
+      <Group>
         <LanguageSetting />
+      </Group>
+      <Group className="mb-0" title={t("settings.a11y.textSize")}>
+        {/* The whole app is drawn at the size under the finger, as it moves; the page is moved with it, so the slider stays where
+            it is being held. */}
+        <div ref={textRow} className="px-4 py-1.5">
+          <StopSlider
+            label={t("settings.a11y.textSize")}
+            values={[...TEXT_STEPS]}
+            dots={false}
+            value={s.textScale}
+            valueText={(v) => `${format.number(Math.round(v * 100))}%`}
+            onSlide={(v) => {
+              const at = textRow.current?.getBoundingClientRect().top;
+              setPageTextScale(v);
+              const now = textRow.current?.getBoundingClientRect().top;
+              if (at !== undefined && now !== undefined) scrollerOf(textRow.current)?.scrollBy({ top: now - at, behavior: "instant" });
+            }}
+            onChange={(v) => set({ textScale: v })}
+            start={<span className="text-[13px] font-semibold">A</span>}
+            end={<span className="text-[21px] font-semibold">A</span>}
+          />
+        </div>
       </Group>
     </Pad>
   );
 }
 
-// The chat the sliders and styles change, in real words on the wallpaper in use: a message in, your reply to it, and one more.
-function AppearancePreview({ words }: { words: ReturnType<typeof usePreviewWords> }) {
-  const { state } = useApp();
-  const wall = usePhotoAccent(findWallpaper(state.settings.wallpaperDefault));
-  const choice = chatBubble(undefined, state.settings.bubbleDefault);
-  const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
-  // The page's own message style and corners draw these too (app/globals.css), so they are exactly what a chat shows.
-  const face = "relative max-w-[82%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1.5 text-(length:--msg-text,0.9375rem) leading-[1.42] [backdrop-filter:var(--bubble-backdrop)]";
-  const theirs = (text: string, at: number) => (
-    <p data-bubble-face className={cn(face, "self-start bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]")}>
-      {text}
-      <span suppressHydrationWarning className="relative top-1 float-end ms-2 mt-1.5 -me-0.5 flex h-[14px] items-center text-[0.6875rem] leading-none text-muted-foreground tabular-nums">
-        {words.time(at)}
-      </span>
-    </p>
-  );
-  return (
-    <div aria-hidden data-appearance-preview data-chat-bubble={bubbleShape(choice)} className="relative overflow-hidden border-y border-foreground/[0.07] bg-background" style={look}>
-      {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}
-      <div className="relative flex flex-col gap-1.5 px-3 py-4">
-        {theirs(words.a, 120_000)}
-        <div data-bubble-face data-mine="" className={cn(face, "self-end bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]")}>
-          <QuoteFace name={words.who} text={words.a} />
-          {words.b}
-          <span suppressHydrationWarning className="relative top-1 float-end ms-2 mt-1.5 -me-0.5 flex h-[14px] items-center gap-0.5 text-[0.6875rem] leading-none tabular-nums opacity-80">
-            {words.time(60_000)}
-            <CheckCheck size={14} strokeWidth={2.2} className="text-(--read-on-out)" />
-          </span>
-        </div>
-        {theirs(words.c, 0)}
-      </div>
-    </div>
-  );
-}
-
-// What wearing a theme changes: day or night, its wallpaper and its sent colour (the Plus finish on the bubbles stays).
-function themePatch(p: ThemePreset, accent: string | null, bubble: string | undefined) {
-  const shape = (bubble || DEFAULT_BUBBLE).split("@")[0];
-  const base = !shape || shape === AUTO_BUBBLE ? DEFAULT_BUBBLE : shape;
+// What wearing a theme changes: day or night, its wallpaper and its sent colour.
+function themePatch(p: ThemePreset, accent: string | null) {
+  const base = DEFAULT_BUBBLE;
   return { theme: p.mode === "day" ? ("light" as const) : ("dark" as const), darkBlack: p.mode === "black", wallpaperDefault: p.wallpaper, bubbleDefault: (accent ? `${base}@${accent}` : base) as Settings["bubbleDefault"] };
 }
 
@@ -330,23 +295,6 @@ function ThemeCard({ preset, accent, style, on, ring, name, onPick }: { preset: 
       <span className={cn("w-full truncate text-center text-[14px]", on ? "font-semibold" : "text-muted-foreground")}>{name}</span>
     </button>
   );
-}
-
-// The theme in use: the one whose wallpaper and side of the day match, or the plain one of that side.
-function presetFor(wallpaper: string, mode: ThemeMode): ThemePreset {
-  return THEME_PRESETS.find((p) => p.mode === mode && p.wallpaper === wallpaper) ?? THEME_PRESETS.find((p) => p.mode === mode && p.wallpaper === "default") ?? THEME_PRESETS[0];
-}
-
-function usePreviewWords() {
-  const { t, format } = useI18n();
-  const [now] = useState(() => Date.now());
-  return {
-    a: t("settings.appearance.previewIn"),
-    b: t("settings.appearance.previewOut").replace(/\p{So}/gu, "").trim(),
-    c: t("settings.appearance.previewMore"),
-    who: t("settings.appearance.previewWho"),
-    time: (offset: number) => format.clock(now - offset),
-  };
 }
 
 // The colour themes' own page: the theme drawn large in real words, a sun or moon at the top to see the day's themes or the night's,
@@ -384,7 +332,7 @@ function ThemePage({ open, onClose, current, words, style }: { open: boolean; on
     setAccent(p.accent);
   };
   const apply = () => {
-    set(themePatch(preset, accent, s.bubbleDefault));
+    set(themePatch(preset, accent));
     onClose();
   };
   const at = from === "key" ? "calc(100% - 30px) -20px" : "50% 100%";

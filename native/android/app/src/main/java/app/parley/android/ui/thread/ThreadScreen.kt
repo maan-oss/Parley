@@ -109,6 +109,7 @@ import app.parley.android.ui.components.When
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.components.frosted
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -556,7 +557,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
-        val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && !searching
+        // Coming back out of a search it is already the header that fades in: it was the ordinary one until the search had gone.
+        val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && (!searching || findLeaving)
         val headH = status + if (searching) 112.dp else if (portrait) 154.dp else 63.dp
         // The list's own room at the top goes with the search as it opens and shuts, frame by frame.
         val portraitOn = themeSettings.optString("chatStyle") == "portrait" && !listMode
@@ -765,7 +767,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             val heldBy = heldNumber(other.takeIf { !listMode && chat?.kind == "direct" && it != meId }, settingsNow.optBoolean("verifiedHold"), keyChanges.size)
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height - dockFloor.below() }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()
-                .graphicsLayer { val k = selK(); alpha = (1f - k * 1.7f).coerceIn(0f, 1f); translationY = k * 28.dp.toPx() }) {
+                // Searching, there is nothing to write: the box goes down out of sight, and is back as the search goes.
+                .layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height) { if (!searching || seek.floatValue < 0.96f) p.place(0, 0) } }
+                .graphicsLayer { val k = selK(); val s = if (searching) (seek.floatValue * 1.15f).coerceIn(0f, 1f) else 0f; alpha = ((1f - k * 1.7f).coerceIn(0f, 1f)) * (1f - s); translationY = k * 28.dp.toPx() + s * size.height }) {
                 if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
                 else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else if (heldBy != null && other != null) KeyHoldPanel(chat?.name.orEmpty().substringBefore(' '), other, heldBy) { nav.push(Route.SafetyNumber(other)) } else Column {
                 if (!listMode) ScheduledBar(chatId)
@@ -832,7 +836,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 // The header steps aside as the search comes out of its ⋯ key, and is back as it goes in again.
                 Box(Modifier.graphicsLayer { alpha = (1f - seek.floatValue * 2.4f).coerceIn(0f, 1f) }) {
                     if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
-                    else if (portrait) PortraitHeader(nav, chat, typing, group)
+                    else if (portraitOn) PortraitHeader(nav, chat, typing, group)
                     else app.parley.android.ui.components.AdaptiveGlass { here -> Box(here) { ThreadHeader(nav, chat, typing, group, wallTone) } }
                 }
                 if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onStep = { seek.floatValue = it }, onLeave = { findLeaving = true }, onClose = { searching = false; findLeaving = false; query = ""; searchKind = "all" })
@@ -1606,10 +1610,10 @@ private fun SearchHeader(query: String, onQuery: (String) -> Unit, kind: String,
                 }
             }
         }
-        // What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go.
-        app.parley.android.ui.components.SlidingChips(
+        // What kind of message to look for: each a key of its own, lit where it is tapped; the lit one tapped again lets go.
+        app.parley.android.ui.components.TapChips(
             listOf("media" to (Lucide.image to "info.media.tabMedia"), "links" to (Lucide.link2 to "info.media.tabLinks"), "docs" to (Lucide.fileText to "info.media.tabDocs"), "audio" to (Lucide.mic to "info.media.tabAudio")).map { (k, look) -> app.parley.android.ui.components.ChipChoice(k, t(look.second), icon = look.first) },
-            kind.takeIf { it != "all" }, Modifier.graphicsLayer { alpha = ((come - 0.3f) / 0.7f).coerceIn(0f, 1f); translationY = (1f - come) * -8.dp.toPx() }.semantics { contentDescription = t("thread.search.filters") }, height = 36.dp, padding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 18.dp),
+            kind.takeIf { it != "all" }, Modifier.graphicsLayer { alpha = ((come - 0.3f) / 0.7f).coerceIn(0f, 1f); translationY = (1f - come) * -8.dp.toPx() }.semantics { contentDescription = t("thread.search.filters") }, padding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 18.dp),
         ) { k -> onKind(if (kind == k) "all" else k) }
     }
 }
@@ -1690,10 +1694,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
         }
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = 300.dp).press(scaleTo = 0.97f) { openInfo() }, horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
-                Box(
-                    Modifier.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 34.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 14.dp)))
-                        .clip(CircleShape).background(c.background.copy(alpha = 0.78f)).padding(3.dp),
-                ) { Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 64.dp) }
+                Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 68.dp, Modifier.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 30.dp, spread = (-14).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 12.dp))))
                 if (online) {
                     val pop = remember { Animatable(0f) }
                     LaunchedEffect(Unit) { pop.animateTo(1f, Motion.springOf(0.3f)) }
@@ -1703,14 +1704,14 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             Column(
                 Modifier.padding(top = 8.dp)
                     .softShadow(RoundedCornerShape(18.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
-                    // Glass rather than a solid banner: the wallpaper shows through it, a thin light edge holds its shape.
-                    .clip(RoundedCornerShape(16.dp)).background(c.field.copy(alpha = if (c.dark) 0.5f else 0.58f)).border(0.75.dp, Color.White.copy(alpha = if (c.dark) 0.14f else 0.5f), RoundedCornerShape(16.dp))
+                    // Frosted clear glass: what goes by under it is only a blur, so the name is always read.
+                    .then(Modifier.tileGlass(c, RoundedCornerShape(16.dp)))
                     .then(Modifier.animateContentSize())
-                    .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 5.dp),
+                    .padding(start = 13.dp, end = 13.dp, top = 5.dp, bottom = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.sp, lineHeight = 19.sp, letterSpacing = (-0.15).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.sp, lineHeight = 17.sp, letterSpacing = (-0.15).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                     if (chat?.kind == "announcement") Icon(Lucide.megaphone, c.mutedForeground, size = 14.dp, stroke = 1.8f)
                 }
                 if (line.isNotEmpty()) androidx.compose.animation.AnimatedContent(
@@ -1718,8 +1719,8 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                     transitionSpec = { (fadeIn(Motion.webSpring) + androidx.compose.animation.slideInVertically(Motion.springOf(0.28f)) { it / 2 }) togetherWith (fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.28f)) { -it / 2 }) },
                     label = "portraitLine",
                 ) { (kind, on, words) ->
-                    val quiet = P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp)
-                    Row(Modifier.padding(top = 1.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    val quiet = P.type.caption.copy(fontSize = 12.sp, lineHeight = 14.sp)
+                    Row( verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         when {
                             kind != null -> {
                                 if (kind == "typing") app.parley.android.ui.chats.TypingDots(c.live) else app.parley.android.ui.chats.ActivityMark(kind)
@@ -1746,6 +1747,14 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             }
         }
     }
+}
+
+/** The page's own colour as frosted glass, for words over a moving chat: seen through as a blur, never as other words. */
+@Composable
+private fun Modifier.tileGlass(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier {
+    val source = app.parley.android.ui.components.LocalGlassSource.current
+    val wash = c.surface.copy(alpha = if (c.dark) 0.8f else 0.82f)
+    return if (source != null) this.frosted(source, wash, shape).clip(shape) else this.clip(shape).background(c.surface.copy(alpha = 0.94f))
 }
 
 /** portrait-head.tsx CallUnfold: the call key opens downward into a voice call (where the key was) and a video call under it. */

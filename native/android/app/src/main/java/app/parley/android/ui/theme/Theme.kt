@@ -71,6 +71,8 @@ data class Palette(
     /** The sent colour itself, for a message style that draws it as a line (MessageLook.kt); unset in the others. */
     val bubbleLine: Color = Color.Unspecified,
 ) {
+    /** High contrast is on (Appearance). */
+    val contrasted: Boolean get() = glassLine.alpha > 0.49f
     /** The dark look as it comes (not high contrast): its fields and keys are told apart by their face alone, with no line round them. */
     val plainDark: Boolean get() = dark && glassLine.alpha < 0.3f
 }
@@ -262,12 +264,19 @@ fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), black: Boolean = false, c
     val base = (if (black) Black else if (dark) Dark else Light).let { b ->
         if (plusTheme.isNullOrEmpty()) b else androidx.compose.runtime.remember(b, plusTheme) { PlusColours.apply(b, plusTheme) }
     }
-    // globals.css html[data-contrast="high"]: glass edges at 45% ink (40% white in dark), and Apple's higher-contrast red.
-    val palette = if (!contrast) base else base.copy(
-        glassLine = if (dark) Color(0x66FFFFFF) else Color(0x731F1D1A),
-        danger = if (dark) Color(0xFFFF6961) else Color(0xFFC00012),
+    // globals.css html[data-contrast="high"]: words in full black or white, the quieter ones far darker, cards and bubbles set off
+    // from the page, every edge a line one can see, and Apple's higher-contrast red.
+    val own = !plusTheme.isNullOrEmpty()
+    val palette = if (!contrast) base else if (dark) base.copy(
+        background = Color.Black, foreground = Color.White, mutedForeground = Color(0xFFD9D4CA), card = Color(0xFF171614), surface = Color(0xFF1D1B18), field = Color(0xFF1D1B18), muted = Color(0xFF33302B),
+        border = Color(0xFF8C867B), glass = Color(0xF2171614), glassLine = Color(0x80FFFFFF), bubbleIn = Color(0xFF33302B),
+        bubbleOut = if (own) base.bubbleOut else Color.White, bubbleOutText = if (own) base.bubbleOutText else Color.Black, danger = Color(0xFFFF6961),
+    ) else base.copy(
+        background = Color.White, foreground = Color.Black, mutedForeground = Color(0xFF3A362F), card = Color.White, surface = Color.White, field = Color.White, muted = Color(0xFFE4DDCC),
+        border = Color(0xFF7D7668), glass = Color(0xF2FFFFFF), glassLine = Color(0x8C000000), bubbleIn = Color(0xFFE9E4D9),
+        bubbleOut = if (own) base.bubbleOut else Color.Black, bubbleOutText = if (own) base.bubbleOutText else Color.White, danger = Color(0xFFC00012),
     )
-    CompositionLocalProvider(LocalPalette provides palette, LocalType provides ParleyType) { app.parley.android.ui.components.SlideStage(content) }
+    CompositionLocalProvider(LocalPalette provides palette, LocalType provides ParleyType) { content() }
 }
 
 /** The avatar gradient for a hue, as lib/hues.ts draws it: hsl(h 70% 62%) to hsl(h+40 65% 42%). */

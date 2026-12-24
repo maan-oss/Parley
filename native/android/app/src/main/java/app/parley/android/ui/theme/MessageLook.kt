@@ -28,13 +28,15 @@ internal data class MessageLook(val size: Int = MESSAGE_SIZE, val corners: Int =
 internal fun messageLookOf(s: JSONObject) = MessageLook(
     s.optInt("messageSize", MESSAGE_SIZE).takeIf { it in MESSAGE_SIZES } ?: MESSAGE_SIZE,
     s.optInt("bubbleCorners", BUBBLE_CORNERS).takeIf { it in CORNER_SIZES } ?: BUBBLE_CORNERS,
-    s.optString("messageStyle").takeIf { it in MESSAGE_STYLES } ?: "bubbles",
+    s.optString("messageStyle").takeIf { it in MESSAGE_STYLES && (it == "bubbles" || app.parley.android.ui.settings.hasPlus()) } ?: "bubbles",
 )
 
 /** What a slider under a finger says, before it is let go and saved. */
 internal object MessageLive {
     var size by mutableStateOf<Int?>(null)
     var corners by mutableStateOf<Int?>(null)
+    /** The app's own text size, while its slider is held (MainActivity). */
+    var scale by mutableStateOf<Double?>(null)
 }
 
 /** A preview's own look, where it isn't the one in use (a style's card). */
@@ -50,7 +52,11 @@ internal fun messageLook(): MessageLook {
 
 /** The palette in a message style (globals.css [data-message-style]): outline and edge keep the sent colour for their line. */
 internal fun inStyleOf(p: Palette, style: String): Palette = when (style) {
-    "outline" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = lerp(p.background, p.bubbleIn, 0.72f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.14f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
-    "edge" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = lerp(p.background, p.bubbleIn, 0.84f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.16f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
+    // A theirs with no bubble still has to be read over a picture: a veil of the page itself, unseen on a plain page.
+    "plain" -> p.copy(bubbleIn = p.background.copy(alpha = 0.8f))
+    // Paper, and a clean line in the sent colour.
+    "outline" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = p.background, bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.05f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
+    // A light wash of each side's colour with a bar of it down the side.
+    "edge" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = lerp(p.background, p.foreground, 0.05f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.15f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
     else -> p
 }

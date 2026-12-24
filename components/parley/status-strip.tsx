@@ -146,6 +146,8 @@ const FILL_MS = 420;
 // With `orbit`, a live ring has its comet run round once as it appears (the caller leaves it off for reduced motion).
 // `close`: the newest update is for close friends, so a live ring is green. `segments`: one entry for each live update,
 // oldest first, true where it has been seen: the ring is drawn in that many pieces.
+// Only the ring itself: what is between it and the picture is whatever the row stands on, never a line of its own colour.
+const RING_BAND = "radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2.5px))";
 export function StoryRing({ tone, progress = 0, orbit = false, close = false, segments, grow = false, children }: { tone: RingTone; progress?: number; orbit?: boolean; close?: boolean; segments?: readonly boolean[]; grow?: boolean; children: ReactNode }) {
   // The fill drawn over the ring for a moment (0 to 1), or null: just sent, the ring completes its fill before it turns to the
   // update's colour; and with `grow` (your own ring), one shared too quickly to be seen going up still fills round once.
@@ -180,7 +182,7 @@ export function StoryRing({ tone, progress = 0, orbit = false, close = false, se
   const easeFill = shownTone === "sending" && prevShown === "sending" && fillAt !== 0;
   const fill = shownTone === "sending" ? (fillAt ?? Math.max(0.04, Math.min(1, progress))) : 1;
   const pieces = split(segments);
-  const layer = (on: boolean, style: CSSProperties) => <span aria-hidden className="absolute inset-0 rounded-full transition-opacity duration-500" style={{ ...style, opacity: on ? 1 : 0 }} />;
+  const layer = (on: boolean, style: CSSProperties) => <span aria-hidden className="absolute inset-0 rounded-full transition-opacity duration-500" style={{ ...style, WebkitMaskImage: RING_BAND, maskImage: RING_BAND, opacity: on ? 1 : 0 }} />;
   const whole = !pieces || shownTone === "sending" || shownTone === "failed";
   return (
     <span className="relative grid shrink-0 place-items-center rounded-full p-[2.5px]" data-ring-close={close && tone === "live" ? "" : undefined} data-ring-pieces={pieces ? segments.length : undefined}>
@@ -200,7 +202,7 @@ export function StoryRing({ tone, progress = 0, orbit = false, close = false, se
           transition={{ rotate: { duration: 1.1, ease: EASE }, opacity: { duration: 1.1, times: [0, 0.6, 1], ease: "linear" } }}
         />
       )}
-      <span className="relative grid place-items-center rounded-full bg-background p-[2.5px]">{children}</span>
+      <span className="relative grid place-items-center rounded-full p-[2.5px]">{children}</span>
     </span>
   );
 }

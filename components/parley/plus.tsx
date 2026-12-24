@@ -13,9 +13,7 @@ import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/b
 import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, stickerSrc, type PlusSetId } from "@/lib/stickers";
-import { bubbleName } from "./theme-bubbles";
-import { Tail } from "./bubble-tail";
-import { AUTO_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape } from "@/lib/bubbles";
+import { MessageStyleSheet } from "./message-style-sheet";
 import { cn } from "@/lib/cn";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -27,7 +25,7 @@ import { useRouter } from "next/navigation";
 import { spring } from "./motion";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
-import { BubbleChat, DECK, PlusDeck } from "./plus-deck";
+import { DECK, PlusDeck } from "./plus-deck";
 import { stickerName } from "./sticker-art";
 import { PlusStickerArt } from "./plus-sticker-art";
 import { PlusWelcome } from "./plus-welcome";
@@ -467,7 +465,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <RingtoneSheet open={open === "ringtones"} onClose={closeOpen} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
           <FoldersSheet open={open === "lists"} onClose={closeOpen} />
           <WallpaperSheet open={open === "wallpapers"} onClose={closeOpen} current={state.settings.wallpaperDefault} onPick={(id) => act({ type: "settings", patch: { wallpaperDefault: id } })} />
-          <BubbleSheet open={open === "bubbles"} onClose={closeOpen} choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
+          <MessageStyleSheet open={open === "bubbles"} onClose={closeOpen} />
           <HeaderSheet open={open === "portrait"} onClose={closeOpen} style={state.settings.chatStyle} />
           <PerkSheet perk={open === "pins" || open === "moving" ? open : null} onClose={closeOpen} member onOpen={() => {}} />
         </>
@@ -592,70 +590,12 @@ function later(change: () => void) {
   startTransition(change);
 }
 
-// Bubble styles, in their drawer: the chat as it will look, one bubble each way large on the member's wallpaper, easing from
-// one style to the next as a name is tapped. Plain keeps "match theme" where that was the choice; a colour picked for the
-// bubbles stays with the shape.
-const PLUS_BUBBLES = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
-function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolean; onClose: () => void; choice: string; wallpaper: string }) {
-  const t = useT();
-  const { act } = useApp();
-  const reduce = usePrefersReducedMotion();
-  const [choice, show] = useQuickPick(saved);
-  const shape = choice === AUTO_BUBBLE ? "plain" : bubbleShape(choice);
-  const colour = bubbleColour(choice);
-  const wall = findWallpaper(wallpaper.startsWith("plus-") ? wallpaper : "plus-dawn");
-  return (
-    <Sheet open={open} onClose={onClose} title={t("settings.plus.row.bubbles")}>
-      <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-sheet="bubbles">
-        {/* A chat in the style chosen, as it will look: the bubbles ease from one style's shape and finish into the next. */}
-        <div aria-hidden data-chat-bubble={shape} className="relative flex h-[176px] flex-col justify-center overflow-hidden rounded-[26px] px-4" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${shape}@${colour}`) : {}) }}>
-          <BubbleChat big />
-        </div>
-        {/* Each style as a small swatch of itself (a received bubble and a sent one, in that style), its name under it; the
-            chosen one ringed, the ring gliding to the next. */}
-        <div role="radiogroup" aria-label={t("thread.wallpaper.bubbleGroup")} className="grid grid-cols-2 gap-2">
-          {PLUS_BUBBLES.map((id) => {
-            const on = shape === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                data-plus-bubble={id}
-                onClick={() => {
-                  const next = id === "plain" && saved === AUTO_BUBBLE ? AUTO_BUBBLE : colour ? `${id}@${colour}` : id;
-                  show(next);
-                  later(() => act({ type: "settings", patch: { bubbleDefault: next } }));
-                }}
-                className="relative flex flex-col items-stretch gap-1.5 rounded-[20px] p-1.5 pb-2 transition-transform duration-150 active:scale-[0.97]"
-              >
-                {on && <motion.span layoutId="plus-bubble-on" transition={reduce ? { duration: 0 } : spring} aria-hidden className="absolute inset-0 rounded-[20px] bg-foreground/[0.05] shadow-[inset_0_0_0_2px_var(--metal-mid)]" />}
-                <span
-                  aria-hidden
-                  data-chat-bubble={id}
-                  className="relative flex h-[96px] flex-col justify-center gap-2.5 overflow-hidden rounded-[15px] px-4"
-                  style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}
-                >
-                  <span data-bubble-face className="deck-bubble relative self-start rounded-(--bubble-radius) rounded-ss-(--bubble-corner) bg-(--bubble-in) px-3 py-[5px] text-[12px] leading-[1.3] whitespace-nowrap text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]"><Tail mine={false} />{t("settings.plus.previewIn")}</span>
-                  <span data-bubble-face data-mine className="deck-bubble relative self-end rounded-(--bubble-radius) rounded-se-(--bubble-corner) bg-(--bubble-out) px-3 py-[5px] text-[12px] leading-[1.3] whitespace-nowrap text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]"><Tail mine />{t("settings.plus.previewOut")}</span>
-                </span>
-                <span className={cn("relative text-center text-[13.5px] transition-colors duration-200", on ? "font-semibold text-foreground" : "font-medium text-foreground/70")}>{bubbleName(id, t)}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </Sheet>
-  );
-}
-
 // The chat header, in its drawer: the two styles side by side, each the top of a chat as it will look, with Parley itself as
 // the person (its icon as the picture, "Parley" and online). The bar is the classic header; the portrait one has the picture
 // large, the name tile under it, and its round keys, the call key opening into voice and video and folding back by itself.
 // The one in use is ringed; a tap takes the other.
 const STYLE_NAME = { classic: "settings.plus.chatStyle.classic", portrait: "settings.plus.chatStyle.portrait" } as const satisfies Record<ChatStyle, Key>;
-function HeaderSheet({ open, onClose, style: saved }: { open: boolean; onClose: () => void; style: string }) {
+export function HeaderSheet({ open, onClose, style: saved }: { open: boolean; onClose: () => void; style: string }) {
   const t = useT();
   const { act, state } = useApp();
   const [style, show] = useQuickPick(saved);

@@ -110,7 +110,7 @@ object PlusDrawers {
             "lists" -> Sheets.show(null) { close -> FoldersBody(close) }
             // "Use premium chat themes": the chat themes themselves, for every chat.
             "wallpapers" -> app.parley.android.ui.thread.Wallpapers.open()
-            "bubbles" -> Sheets.show(t("settings.plus.row.bubbles")) { _ -> BubblesBody() }
+            "bubbles" -> Sheets.show(t("settings.appearance.messageStyle")) { _ -> MessageStyleBody() }
             "portrait" -> Sheets.show(t("settings.plus.chatStyle")) { _ -> HeaderBody() }
             else -> return false
         }
@@ -297,53 +297,6 @@ object PlusDrawers {
             }
             Button(t("chats.folders.new"), Modifier.fillMaxWidth(), kind = ButtonKind.Glass, icon = Lucide.plus) {
                 app.parley.android.ui.chats.FolderEditor.open(null, "", emptySet(), null, over = true)
-            }
-        }
-    }
-
-    // ----- Bubbles -----
-
-    @Composable
-    private fun BubblesBody() {
-        val c = P.colors
-        val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
-        val saved = settings.optString("bubbleDefault", "plain")
-        var choice by remember { mutableStateOf(saved) }
-        val shape = bubbleShapeOf(choice)
-        val colour = choice.substringAfter('@', "").takeIf { it.isNotEmpty() }
-        val wallDefault = settings.optString("wallpaperDefault")
-        val wall = if (wallDefault.startsWith("plus-")) wallDefault else "plus-dawn"
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            // The chat in the style chosen, as it will look. One style eases into the next: corners, colours and shadows move
-            // together (BubbleFace, easedBubbles).
-            Box(Modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(26.dp))) {
-                Wallpapers.Layer(wall, maxSide = 900)
-                StyledChat(shape, colour, big = true, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
-            }
-            PLUS_BUBBLES.chunked(2).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    row.forEach { id ->
-                        val on = shape == id
-                        val ring by androidx.compose.animation.animateColorAsState(if (on) c.metalMid else c.metalMid.copy(alpha = 0f), tween(260), label = "bubbleRing")
-                        val wash by androidx.compose.animation.animateColorAsState(if (on) c.foreground.copy(alpha = 0.05f) else c.foreground.copy(alpha = 0f), tween(260), label = "bubbleWash")
-                        Column(
-                            Modifier.weight(1f).clip(RoundedCornerShape(20.dp))
-                                .background(wash).border(2.dp, ring, RoundedCornerShape(20.dp))
-                                .press(scaleTo = 0.97f) {
-                                    val next = if (id == "plain" && saved == "auto") "auto" else if (colour != null) "$id@$colour" else id
-                                    choice = next
-                                    save(JSONObject().put("bubbleDefault", next))
-                                }.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
-                        ) {
-                            Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(15.dp))) {
-                                Wallpapers.Layer(wall, maxSide = 900)
-                                StyledChat(id, colour, big = false, Modifier.align(Alignment.Center).padding(horizontal = 16.dp))
-                            }
-                            Txt(t("thread.wallpaper.bubble.$id"), P.type.subhead.copy(fontSize = 13.5.sp), color = if (on) c.foreground else c.foreground.copy(alpha = 0.7f), weight = if (on) FontWeight.SemiBold else FontWeight.Medium)
-                        }
-                    }
-                }
             }
         }
     }

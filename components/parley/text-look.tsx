@@ -5,7 +5,6 @@
 // words are written large in the middle, and their size, look, face and colour sit above the keyboard.
 
 import { GlassRange } from "./glass-controls";
-import { RangeWithPreview } from "./slide-preview";
 import { useEffect, useLayoutEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref, type RefObject } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -385,14 +384,12 @@ export function Dock({ children, onPointerDown }: { children: ReactNode; onPoint
 }
 
 // A size, as a slide: the small and the large end drawn either side of the track, and the thumb where the size is.
-export function SizeSlider({ label, value, min, max, rtl, onChange, ends, dot }: { dot?: boolean; label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; ends: [ReactNode, ReactNode] }) {
-  const pct = ((value - min) / (max - min)) * 100;
+export function SizeSlider({ label, value, min, max, onChange, ends }: { label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; ends: [ReactNode, ReactNode] }) {
   return (
     <div className="flex w-full items-center gap-3 text-white">
       <span aria-hidden className="grid size-7 shrink-0 place-items-center text-white/60">
         {ends[0]}
       </span>
-      {/* A pen's size is shown over the thumb, as nothing else shows it; writing is seen at its size as it changes. */}
       {(() => {
         const slide = {
           dark: true,
@@ -404,7 +401,7 @@ export function SizeSlider({ label, value, min, max, rtl, onChange, ends, dot }:
           "aria-label": label,
           onChange: (e: React.ChangeEvent<HTMLInputElement>) => onChange(Number(e.target.value)),
         };
-        return dot ? <RangeWithPreview {...slide} preview={<span className="block rounded-full bg-current" style={{ width: 5 + pct * 0.23, height: 5 + pct * 0.23 }} />} /> : <GlassRange {...slide} />;
+        return <GlassRange {...slide} />;
       })()}
       <span aria-hidden className="grid size-8 shrink-0 place-items-center text-white/85">
         {ends[1]}

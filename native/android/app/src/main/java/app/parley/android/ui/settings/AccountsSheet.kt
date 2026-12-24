@@ -78,7 +78,7 @@ fun AccountsCardRow() {
     ) {
         if (others.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
-                others.take(3).forEach { a -> Box(Modifier.clip(CircleShape).background(c.glass).padding(2.dp)) { Avatar(a.name, a.hue, a.photo, 26.dp) } }
+                others.take(3).forEach { a -> Avatar(a.name, a.hue, a.photo, 28.dp) }
             }
         } else DashedCircle(26.dp) { Icon(Lucide.userPlus, c.foreground, size = 14.dp, stroke = 2f) }
         Txt(if (others.isNotEmpty()) t("settings.accounts.switch") else t("settings.accounts.add"), P.type.bodyMedium.copy(fontSize = 14.5.sp, lineHeight = 20.sp), maxLines = 1, modifier = Modifier.weight(1f))

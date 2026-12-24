@@ -297,7 +297,7 @@ internal fun RealMap(lat: Double, lng: Double, dest: Spot?, again: Int, modifier
             camera, Modifier.fillMaxSize(),
             pins = listOfNotNull(
                 dest?.let { d -> MapPin(d.lat, d.lng, 20f) { Box(Modifier.size(34.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.flag, c.metalText, size = 16.dp, stroke = 2f) } } },
-                MapPin(lat, lng, 26f) { Avatar(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty(), 38.dp, Modifier.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 10.dp, color = Color.Black.copy(alpha = 0.3f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 3.dp))).border(3.dp, Color.White, CircleShape)) },
+                MapPin(lat, lng, 26f) { Avatar(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty(), 38.dp, Modifier.softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 10.dp, color = Color.Black.copy(alpha = 0.3f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 3.dp)))) },
             ),
             under = if (dest == null) null else { at -> val a = at(lat, lng); val b = at(dest.lat, dest.lng); drawLine(a.first, a.second, b.first, b.second, dotted(ink, density())) },
         )

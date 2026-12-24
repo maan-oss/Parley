@@ -10,12 +10,12 @@ import { qrShape } from "@/lib/qr-shape";
 export function QrPlate({ value, label, center }: { value: string; label: string; center?: ReactNode }) {
   const shape = useMemo(() => qrShape(value, { hole: !!center }), [value, center]);
   if (!shape) return null;
-  const quiet = 3;
+  const quiet = 2;
   const dim = shape.size + quiet * 2;
   return (
     <div className="relative">
       <svg viewBox={`${-quiet} ${-quiet} ${dim} ${dim}`} role="img" aria-label={label} className="block size-full" shapeRendering="geometricPrecision">
-        <rect x={-quiet} y={-quiet} width={dim} height={dim} rx={2.6} fill="#fbf8f2" />
+        <rect x={-quiet} y={-quiet} width={dim} height={dim} rx={2.6} fill="#ffffff" />
         <path d={shape.path} fill="#1f1d1a" />
       </svg>
       {shape.hole > 0 && (

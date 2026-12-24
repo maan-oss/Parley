@@ -204,6 +204,16 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
     shadow = null,
 )
 
+/** The page behind, frosted and washed with [wash], with no edge, light or shadow: a strip across a page's top (Header.kt TopVeil). */
+fun Modifier.frosted(source: Backdrop, wash: Color, shape: Shape = androidx.compose.ui.graphics.RectangleShape): Modifier = this.drawBackdrop(
+    backdrop = source,
+    shape = { shape },
+    effects = { if (size.isSpecified && size.width > 0f && size.height > 0f) blur(blurRadius(FROST_WORDS * density)) },
+    highlight = null,
+    shadow = null,
+    onDrawSurface = { drawRect(wash) },
+)
+
 /** globals.css glass-clear: clear glass over a picture or a video (a play key, a photo's time): a breath of shade and the same rim. */
 fun Modifier.clearGlass(shape: Shape): Modifier = this
     .clip(shape)

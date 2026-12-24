@@ -173,14 +173,17 @@ private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
     val scope = rememberCoroutineScope()
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val up = remember { Animatable(0f) }
-    val cards = remember { Animatable(0f) }
-    var cardsOn by remember { mutableStateOf(false) }
+    // The photos are held together only the first time this album is ever opened here; after that it opens on them, new ones or not.
+    val prefs = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences("albums-opened", android.content.Context.MODE_PRIVATE)
+    val before = remember { prefs.getBoolean(a.id, false).also { if (!it) prefs.edit().putBoolean(a.id, true).apply() } }
+    val cards = remember { Animatable(if (before) 1f else 0f) }
+    var cardsOn by remember { mutableStateOf(before) }
     var person by remember { mutableStateOf<String?>(null) }
     var closing by remember { mutableStateOf<Closing?>(null) }
     val fans = remember { HashMap<String, Rect>() }
     LaunchedEffect(Unit) { up.animateTo(1f, spring(0.92f, 210f)) }
     val leave: () -> Unit = { scope.launch { up.animateTo(0f, spring(1f, 380f)); onGone() } }
-    val leaveCards: () -> Unit = { scope.launch { cards.animateTo(0f, spring(1f, 340f)); cardsOn = false } }
+    val leaveCards: () -> Unit = if (before) leave else ({ scope.launch { cards.animateTo(0f, spring(1f, 340f)); cardsOn = false } })
     val leavePerson: () -> Unit = { person?.let { if (closing == null) closing = Closing(it) } }
     BackHandler { if (person != null) leavePerson() else if (cardsOn) leaveCards() else leave() }
     val shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)
@@ -191,7 +194,7 @@ private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
                 Modifier.fillMaxSize().graphicsLayer { val k = cards.value; scaleX = 1f - 0.05f * k; scaleY = scaleX; translationY = 6.dp.toPx() * k }
                     .clip(shape).background(c.background).pointerInput(Unit) { detectTapGestures { } },
             ) {
-                Gather(a, leave) { cardsOn = true; scope.launch { cards.animateTo(1f, spring(0.9f, 230f)) } }
+                if (!before) Gather(a, leave) { cardsOn = true; scope.launch { cards.animateTo(1f, spring(0.9f, 230f)) } }
                 Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.22f * cards.value.coerceIn(0f, 1f)) })
             }
             if (cardsOn) Box(
@@ -300,15 +303,17 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
     val flights = remember { mutableStateListOf<Flight>() }
     val cells = remember { mutableStateMapOf<Int, AlbumPhoto>() }
     var giving by remember { mutableStateOf<String?>(null) }
-    val steps = max(1, total - start)
-    val pace = (3000 / steps).coerceIn(55, 190)
-    val by = max(1, (steps / (3000f / pace)).roundToInt())
     LaunchedEffect(held) {
         if (held) {
             delay(520)
             var n = 0
+            var by = 1f
+            var pace = 190f
             while (count < total) {
-                count = min(total, count + by)
+                // Faster and faster: the wait shrinks to a flutter, then more come at a time, so hundreds are in within a few seconds.
+                pace = max(34f, pace * 0.88f)
+                if (n > 14) by *= 1.16f
+                count = min(total, count + by.toInt())
                 feel.performHapticFeedback(if (count == total) HapticFeedbackType.LongPress else HapticFeedbackType.TextHandleMove)
                 rest.getOrNull(count - start - 1)?.let { p ->
                     n++
@@ -321,7 +326,7 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
         } else if (count < total) {
             giving = null
             cells.clear()
-            while (count > start) { count = max(start, count - max(1, by * 2)); delay(26) }
+            while (count > start) { count = max(start, count - max(1, (count - start) / 8)); delay(26) }
         }
     }
     val hold = Modifier.pointerInput(Unit) {
@@ -438,11 +443,11 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
                             },
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Box(Modifier.graphicsLayer { val k = lean.value; scaleX = 1f - 0.12f * k; scaleY = scaleX; translationX = (mx - g.x) * 0.06f * k * density.density; translationY = (my - g.y) * 0.06f * k * density.density }.border(3.dp, c.background, CircleShape)) {
+                            Box(Modifier.graphicsLayer { val k = lean.value; scaleX = 1f - 0.12f * k; scaleY = scaleX; translationX = (mx - g.x) * 0.06f * k * density.density; translationY = (my - g.y) * 0.06f * k * density.density }) {
                                 if (id == "+") Box(Modifier.size(48.dp).clip(CircleShape).background(c.foreground), contentAlignment = Alignment.Center) { Txt("+" + Fmt.number(counts.size - 7), P.type.subhead.copy(fontSize = 15.sp), color = c.background, weight = FontWeight.SemiBold) }
                                 else a.face(id).let { Avatar(it.full, it.hue, it.photo, 48.dp) }
                             }
-                            if (id != "+") Txt(a.face(id).name, P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(top = 4.dp).clip(CircleShape).background(c.field).padding(horizontal = 8.dp, vertical = 2.dp))
+                            if (id != "+") Txt(a.face(id).name, P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 12.sp), color = c.foreground.copy(alpha = 0.72f), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
                         }
                     }
                 }
@@ -464,7 +469,7 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
                             counts.firstOrNull()?.let { (w, n) -> Sentence("chats.plan.albumLine4", listOf("name" to { Chip { a.face(w).let { Avatar(it.full, it.hue, it.photo, 20.dp); ChipWord(it.name) } } }, "count" to { Chip { ChipWord(Fmt.number(n)) } })) }
                         } else {
                             Sentence("chats.plan.albumLine1", listOf(
-                                "friends" to { Chip { Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { counts.take(4).forEach { (w, _) -> a.face(w).let { Avatar(it.full, it.hue, it.photo, 20.dp, Modifier.border(1.5.dp, c.field, CircleShape)) } } }; ChipWord(if (counts.size > 1) t("chats.plan.albumFriends", "count" to Fmt.number(counts.size)) else a.face(counts.firstOrNull()?.first.orEmpty()).name) } },
+                                "friends" to { Chip { Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { counts.take(4).forEach { (w, _) -> a.face(w).let { Avatar(it.full, it.hue, it.photo, 20.dp) } } }; ChipWord(if (counts.size > 1) t("chats.plan.albumFriends", "count" to Fmt.number(counts.size)) else a.face(counts.firstOrNull()?.first.orEmpty()).name) } },
                                 "photos" to { Chip { Stack3(a, tiles); ChipWord(Fmt.number(total)) } },
                             ))
                             // Only while they gather: before that, the line above already says how many there are.

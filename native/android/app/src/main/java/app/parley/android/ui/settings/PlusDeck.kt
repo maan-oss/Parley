@@ -420,21 +420,23 @@ private fun BubbleChat(big: Boolean, glass: Boolean = false) {
 
 @Composable
 private fun BubbleCard(on: Boolean) {
-    // plus-deck.tsx BubbleCard: a chat turning through the bubble styles on a Plus wallpaper, each style's shape and finish
-    // easing into the next (BubbleFace), and a dot for each style at the foot, the one showing drawn out long.
-    val at = cycle(app.parley.android.ui.thread.PLUS_BUBBLES.size, 880, on)
-    val style = app.parley.android.ui.thread.PLUS_BUBBLES[at]
+    // plus-deck.tsx BubbleCard: a chat turning through the message styles on a Plus wallpaper, each easing into the next, and a
+    // dot for each at the foot, the one showing drawn out long.
+    val styles = app.parley.android.ui.theme.MESSAGE_STYLES
+    val at = cycle(styles.size, 880, on)
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalMessageLook provides app.parley.android.ui.theme.MessageLook(style = styles[at])) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         Wallpapers.Layer("plus-dawn", Modifier.fillMaxSize(), maxSide = 720)
         Box(Modifier.fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, top = maxHeight * 0.26f)) {
-            PlusDrawers.StyledChat(style, "#6a5cf0", big = true, Modifier)
+            PlusDrawers.StyledChat("plain", "#6a5cf0", big = true, Modifier)
         }
         Row(Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.09f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            app.parley.android.ui.thread.PLUS_BUBBLES.indices.forEach { i ->
+            styles.indices.forEach { i ->
                 val k by animateFloatAsState(if (i == at) 1f else 0f, tween(500, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "b")
                 Box(Modifier.width(8.dp + 16.dp * k).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.45f + 0.5f * k)))
             }
         }
+    }
     }
 }
 

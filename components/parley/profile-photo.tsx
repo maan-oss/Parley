@@ -1,7 +1,7 @@
 "use client";
 
+import { GlassRange } from "./glass-controls";
 import type { PresenceMode } from "@/lib/types";
-import { RangeWithPreview } from "./slide-preview";
 import { retrySealedImage } from "./sealed-retry";
 import { bannerTone } from "./banner-tone";
 import { AnimatePresence } from "motion/react";
@@ -889,9 +889,8 @@ export function PhotoCropper({
               >
                 <ZoomOut size={18} strokeWidth={1.8} />
               </button>
-              <RangeWithPreview
+              <GlassRange
                 wrap="flex-1"
-                preview={new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(view.zoom)}
                 min={1}
                 max={MAX_ZOOM}
                 step={0.01}

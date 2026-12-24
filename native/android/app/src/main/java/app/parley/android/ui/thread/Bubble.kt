@@ -154,8 +154,9 @@ val LocalBubbleStyle = androidx.compose.runtime.staticCompositionLocalOf { "plai
 /** The Plus bubble styles, in the order the drawer shows them (plus.tsx PLUS_BUBBLES). */
 val PLUS_BUBBLES = listOf("plain", "soft", "glass", "pill", "sticker", "pop")
 
-/** bubbleShape: a choice's style ("pill@#2563eb" is the pill), plain when it names none of them. */
-fun bubbleShapeOf(choice: String): String = choice.substringBefore('@').takeIf { it in PLUS_BUBBLES } ?: "plain"
+/** Bubbles are only coloured now: a style once picked for them ("pill@#2563eb") is drawn as Parley's own, in its colour. */
+@Suppress("UNUSED_PARAMETER")
+fun bubbleShapeOf(choice: String): String = "plain"
 
 private fun mixIn(a: Color, b: Color, amountOfB: Float): Color = androidx.compose.ui.graphics.lerp(a, b, amountOfB)
 
@@ -247,8 +248,9 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
         BubbleFace(mine, tail, modifier.widthIn(max = maxWidth).landing(LocalBubbleStyle.current, mine && SendFlight.landed == m.id) { SendFlight.landed = null }.padding(0.dp)) {
             if (planOnly) {
                 val p = remember(m.body) { planIn(m.body)!! }
-                Column(Modifier.padding(3.dp)) {
-                    if (header != null) Box(Modifier.padding(start = 9.dp, end = 9.dp, top = 3.dp, bottom = 4.dp)) { header() }
+                // The card is the bubble itself, edge to edge and cut by its corners: a frame round it showed uneven at every corner.
+                Column {
+                    if (header != null) Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 5.dp)) { header() }
                     PlanCardBlock(p.first, p.second, p.third, mine, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }
                 return@BubbleFace
@@ -256,7 +258,8 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             if (isLocationAsk(m)) return@BubbleFace LocationAskBlock(m, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
-                WideFoot(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)) {
+                val snug = app.parley.android.ui.theme.messageLook().style == "compact"
+                WideFoot(Modifier.padding(horizontal = if (snug) 10.dp else 12.dp, vertical = if (snug) 3.dp else 6.dp)) {
                     header?.invoke()
                     when {
                         m.waiting -> BodyWithMeta(t("thread.waiting"), c.mutedForeground, meta, time, if (mine) m.ticks else null, false, Modifier, italic = true)
@@ -1141,9 +1144,11 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
     // Where the card is, for the plan to grow out of it (plan-view.tsx PlanOverlay).
     var at by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     Column(
-        Modifier.padding(bottom = if (stamp != null) 0.dp else 6.dp).width(300.dp).onGloballyPositioned { at = it.boundsInRoot() }.clip(TicketShape(15.dp, 156.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f))
+        (if (stamp != null) Modifier.width(300.dp) else Modifier.padding(bottom = 6.dp).width(300.dp).clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = if (mine) 0.09f else 0.05f)))
+            .onGloballyPositioned { at = it.boundsInRoot() }
             .press(enabled = !lost, scaleTo = 0.985f) { app.parley.android.ui.chats.PlanOverlay.show(id, key, at) },
     ) {
+        Box {
         if (plan != null) {
             val times = plan.optJSONArray("times")
             val fixed = if (plan.isNull("fixed")) -1 else plan.optInt("fixed", -1)
@@ -1159,18 +1164,21 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
         } else Box(Modifier.fillMaxWidth().height(156.dp).background(fg.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
             if (lost) Icon(Lucide.calendarOff, fg.copy(alpha = 0.5f), size = 26.dp, stroke = 1.6f)
         }
-        Box(Modifier.fillMaxWidth().tearLine(fg.copy(alpha = 0.28f), 0.dp))
-        if (plan != null && !off) PlanBill(id, key, fg)
-        Row(Modifier.fillMaxWidth().height(40.dp).padding(start = 12.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            val news = plan?.optJSONArray("news")?.let { a -> a.optJSONObject(a.length() - 1) }?.takeIf { System.currentTimeMillis() - it.optLong("at") < 3 * 86_400_000L }?.optString("text")
-            Txt(
-                when { lost -> t("chats.plan.goneTitle"); plan == null -> " "; off -> t("chats.plan.off"); news != null -> news; else -> t("chats.plan.going", "count" to (ready?.optInt("going") ?: 0)) },
-                P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), color = fg.copy(alpha = if (news != null && !off) 0.9f else 0.7f), weight = if (news != null && !off) FontWeight.Medium else null, maxLines = 1, modifier = Modifier.weight(1f),
-            )
-            if (!lost) Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(t("chats.plan.open"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 14.sp), color = fg.copy(alpha = 0.85f), weight = FontWeight.SemiBold)
-                Icon(Lucide.chevronRight, fg.copy(alpha = 0.85f), size = 13.dp, stroke = 2.4f)
+            // Open plan, at the cover's top right.
+            if (!lost && plan != null) Row(
+                Modifier.align(Alignment.TopEnd).padding(9.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.34f)).padding(start = 11.dp, end = 7.dp, top = 5.dp, bottom = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Txt(t("chats.plan.open"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
+                Icon(Lucide.chevronRight, Color.White, size = 14.dp, stroke = 2.4f)
             }
+        }
+        // Who is going, and the time: what it costs and what was last said about it are inside the plan.
+        Row(Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Txt(
+                when { lost -> t("chats.plan.goneTitle"); plan == null -> " "; off -> t("chats.plan.off"); else -> t("chats.plan.going", "count" to (ready?.optInt("going") ?: 0)) },
+                P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = fg.copy(alpha = 0.75f), maxLines = 1, modifier = Modifier.weight(1f),
+            )
             stamp?.invoke()
         }
     }

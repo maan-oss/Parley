@@ -822,7 +822,7 @@ export function VideoEditor({
         </div>
       )}
 
-      <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg="dusk" me={state.me} onPick={fromTray} mentionOff={mentionOff} only={["mention"]} />
+      <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} me={state.me} onPick={fromTray} mentionOff={mentionOff} only={["mention"]} />
       <MentionSheet
         open={tagOpen}
         onClose={() => setTagOpen(false)}

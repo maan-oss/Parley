@@ -83,19 +83,23 @@ export function PlanAlbum({
   const mounted = useMounted();
   const reduce = useReduceMotion();
   // The page by person over the drawer, and the person open over that.
+  // The photos are held together only the first time this album is ever opened here; after that it opens on them, new ones or not.
+  const [before, setBefore] = useState(false);
   const [cards, setCards] = useState(false);
   const [person, setPerson] = useState<{ who: string; closing: boolean } | null>(null);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) {
-      setCards(false);
+      const known = albumOpened(planId);
+      setBefore(known);
+      setCards(known);
       setPerson(null);
     }
   }
   const back = () => {
     if (person) setPerson((p) => p && { ...p, closing: true });
-    else if (cards) setCards(false);
+    else if (cards && !before) setCards(false);
     else onClose();
   };
   useLayer(open, back);
@@ -120,13 +124,13 @@ export function PlanAlbum({
           transition={UP}
         >
           <motion.div className={cn(sheet, "bg-background")} initial={false} animate={cards && !reduce ? { scale: 0.95, y: 6 } : { scale: 1, y: 0 }} transition={UP}>
-            <Gather planId={planId} planKey={planKey} title={title} photos={photos} who={who} onClose={onClose} onDone={() => setCards(true)} />
+            {!before && <Gather planId={planId} planKey={planKey} title={title} photos={photos} who={who} onClose={onClose} onDone={() => setCards(true)} />}
             <motion.span aria-hidden className="pointer-events-none absolute inset-0 bg-black" initial={false} animate={{ opacity: cards ? 0.22 : 0 }} />
           </motion.div>
           <AnimatePresence>
             {cards && (
               <motion.div key="cards" className={cn(sheet, "top-2.5 bg-background dark:bg-card")} initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }} transition={UP}>
-                <People planId={planId} planKey={planKey} title={title} photos={photos} who={who} away={!!person && !person.closing} onBack={() => setCards(false)} onOpen={(w) => setPerson({ who: w, closing: false })} />
+                <People planId={planId} planKey={planKey} title={title} photos={photos} who={who} away={!!person && !person.closing} onBack={() => (before ? onClose() : setCards(false))} onOpen={(w) => setPerson({ who: w, closing: false })} />
                 {person && (
                   <Person
                     key={person.who}
@@ -170,7 +174,7 @@ function Faces({ ids, who, size = 20 }: { ids: string[]; who: Who; size?: number
   return (
     <span className="flex -space-x-2">
       {ids.slice(0, 4).map((w) => (
-        <span key={w} className="rounded-full ring-[1.5px] ring-white dark:ring-[#2a2a2e]">
+        <span key={w} className="rounded-full">
           <Avatar name={who.fullOf(w)} hue={who.hueOf(w)} photo={who.photoOf(w)} size={size} />
         </span>
       ))}
@@ -183,7 +187,7 @@ function MiniStack({ urls }: { urls: (string | undefined)[] }) {
   return (
     <span aria-hidden className="relative block h-[20px] w-[36px]" data-album-stack>
       {urls.slice(0, 3).map((u, i) => (
-        <span key={i} className="absolute top-0 size-[20px] overflow-hidden rounded-[6px] bg-black/10 ring-[1.5px] ring-white dark:ring-[#2a2a2e]" style={{ left: i * 8, rotate: `${(i - 1) * 11}deg`, zIndex: i === 1 ? 2 : 1 }}>
+        <span key={i} className="absolute top-0 size-[20px] overflow-hidden rounded-[6px] bg-black/10" style={{ left: i * 8, rotate: `${(i - 1) * 11}deg`, zIndex: i === 1 ? 2 : 1 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {u && <img src={u} alt="" className="size-full object-cover" />}
         </span>
@@ -199,6 +203,17 @@ function dayCount(locale: string, n: number): string {
   } catch {
     return String(n);
   }
+}
+
+// Whether this album has been opened here before; asking marks it opened.
+function albumOpened(id: string): boolean {
+  try {
+    const key = "parley-album-opened";
+    const seen = (localStorage.getItem(key) ?? "").split(" ").filter(Boolean);
+    if (seen.includes(id)) return true;
+    localStorage.setItem(key, [...seen.slice(-199), id].join(" "));
+  } catch {}
+  return false;
 }
 
 // ---------- 1. Gathering ----------
@@ -333,14 +348,16 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
   // The photo each cell shows once one has landed on it.
   const [cells, setCells] = useState<Record<number, AlbumPhoto>>({});
   const seq = useRef(0);
-  const total2 = Math.max(1, total - start);
-  const pace = Math.max(55, Math.min(190, 3000 / total2));
-  const by = Math.max(1, Math.round(total2 / (3000 / pace)));
+  // How many have been handed in since the hold began: they come faster and faster, the wait shrinking to a flutter and then more
+  // at a time, so hundreds are in within a few seconds.
+  const beat = useRef(0);
   useEffect(() => {
     if (all || (!held && count <= start)) return;
     const id = window.setTimeout(
       () => {
-        const next = held ? Math.min(total, count + by) : Math.max(start, count - Math.max(1, by * 2));
+        if (held) beat.current += 1;
+        else beat.current = 0;
+        const next = held ? Math.min(total, count + Math.floor(1.16 ** Math.max(0, beat.current - 14))) : Math.max(start, count - Math.max(1, Math.round((count - start) / 8)));
         setCount(next);
         if (!held) return;
         haptic(next === total ? "success" : "light");
@@ -352,10 +369,10 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
           setFlights((f) => [...f.slice(-10), { key: n, photo, cell: n <= CELLS - tiles.length ? tiles.length + n - 1 : (n * 4) % CELLS }]);
         }
       },
-      held ? (count === start ? 520 : pace) : 26,
+      held ? (count === start ? 520 : Math.max(34, 190 * 0.88 ** beat.current)) : 26,
     );
     return () => window.clearTimeout(id);
-  }, [held, count, all, by, pace, rest, start, tiles.length, total]);
+  }, [held, count, all, rest, start, tiles.length, total]);
   const together = held || all;
   const press = () => (all ? undefined : (haptic("rigid"), setHeld(true)));
   const release = () => {
@@ -499,7 +516,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                 transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 120, damping: 17, scale: { type: "spring", stiffness: 260, damping: 17, delay: together ? 0 : 1.05 + i * 0.08 }, opacity: { duration: 0.2, delay: together ? 0 : 1.05 + i * 0.08 } }}
                 data-album-face={id}
               >
-                <motion.span className="rounded-full ring-[3px] ring-white dark:ring-[#2a2a2e]" animate={{ scale: lean ? 0.88 : 1, x: lean ? (mid.x - at.x) * 0.06 : 0, y: lean ? (mid.y - at.y) * 0.06 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
+                <motion.span className="rounded-full" animate={{ scale: lean ? 0.88 : 1, x: lean ? (mid.x - at.x) * 0.06 : 0, y: lean ? (mid.y - at.y) * 0.06 : 0 }} transition={{ type: "spring", stiffness: 500, damping: 18 }}>
                   {id === "+" ? (
                     <span className="grid place-items-center rounded-full bg-[#111114] text-[15px] font-semibold text-white dark:bg-white dark:text-[#111]" style={{ width: FACE, height: FACE }}>
                       +{format.number(people.length - 7)}
@@ -508,7 +525,7 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
                     <Avatar name={who.fullOf(id)} hue={who.hueOf(id)} photo={who.photoOf(id)} size={FACE} />
                   )}
                 </motion.span>
-                {id !== "+" && <span className="mt-1 max-w-full truncate rounded-full bg-white px-2 py-[2px] text-[11.5px] leading-tight font-semibold text-[#111] dark:bg-[#2a2a2e] dark:text-white">{who.nameOf(id)}</span>}
+                {id !== "+" && <span className="mt-0.5 max-w-full truncate text-[10.5px] leading-[12px] font-medium opacity-70">{who.nameOf(id)}</span>}
               </motion.div>
             );
           })}
@@ -692,7 +709,7 @@ function Fan({ list, urls, delay }: { list: AlbumPhoto[]; urls: Record<string, s
           <motion.span
             key={p.id}
             data-album-fan={front || order.length < 3 ? "front" : undefined}
-            className="absolute top-0 left-1/2 block h-[176px] w-[112px] overflow-hidden rounded-[17px] bg-black/10 ring-[3px] ring-white dark:ring-[#e9e9ee]"
+            className="absolute top-0 left-1/2 block h-[176px] w-[112px] overflow-hidden rounded-[17px] bg-black/10"
             style={{ zIndex: front ? 3 : 1, marginLeft: -56 }}
             initial={{ y: 150, x: 0, rotate: 0 }}
             animate={{ y: front ? 6 : 24, x: off * 98, rotate: off * 9 }}

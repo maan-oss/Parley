@@ -47,10 +47,10 @@ export function isBubbleChoice(id: unknown): id is BubbleChoice {
   return style === AUTO_BUBBLE || isBubbleStyle(style);
 }
 
-// The style a choice draws: "match theme" is the plain shape with the theme's colours laid over it.
+// The shape a choice draws. Bubbles are only coloured now: a style once picked ("pill@#2563eb") is Parley's own, in its colour.
 export function bubbleShape(choice: BubbleChoice | string): BubbleStyle {
-  const { style } = splitBubble(choice);
-  return isBubbleStyle(style) ? style : DEFAULT_BUBBLE;
+  void choice;
+  return DEFAULT_BUBBLE;
 }
 
 // The sent colour a choice picked, if it picked one.

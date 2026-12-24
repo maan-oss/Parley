@@ -30,7 +30,7 @@ const KEY = 44;
 // A round glass key over the wallpaper.
 // `relative`: the 44 px touch area (hit-area) is sized to the key itself; unpositioned, it took the whole header, so a tap meant
 // for the picture or the name (or between them) could land on the last key.
-const GLASS_KEY =
+export const GLASS_KEY =
   "crisp-face press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-[transform,box-shadow] duration-base active:scale-[0.92]";
 
 // `lead`: what goes before it, quieter (a business's category, before its online).
@@ -104,9 +104,9 @@ export function PortraitHead({
           className="group flex min-w-0 max-w-[min(64vw,340px)] flex-col items-center rounded-[22px] outline-offset-4"
         >
           <span ref={avatarRef} data-portrait-avatar={chatId} data-chat-open-avatar={chatId} className="relative block rounded-full transition-transform duration-base group-active:scale-[0.96]">
-            <span className="block rounded-full shadow-[0_14px_34px_-14px_rgb(0_0_0/0.55)] ring-[3px] ring-[color-mix(in_oklab,var(--background)_78%,transparent)]">
+            <span className="block rounded-full shadow-[0_14px_34px_-14px_rgb(0_0_0/0.55)]">
               <StatusHalo ring={ring} segments={[...ringPieces].map((c) => c === "1")}>
-                <Avatar name={avatar.name} hue={avatar.hue} photo={avatar.photo} size={64} />
+                <Avatar name={avatar.name} hue={avatar.hue} photo={avatar.photo} size={68} />
               </StatusHalo>
             </span>
             {avatar.online && (
@@ -127,17 +127,17 @@ export function PortraitHead({
             layout={!still}
             transition={spring}
             style={{ borderRadius: 18 }}
-            className="crisp-face relative mt-2 flex max-w-full min-w-0 flex-col items-center px-3.5 pt-[6px] pb-[7px] shadow-[0_10px_24px_-16px_rgb(0_0_0/0.55)]"
+            className="name-tile relative mt-2 flex max-w-full min-w-0 flex-col items-center px-3.5 py-[5px] shadow-[0_10px_24px_-16px_rgb(0_0_0/0.55)]"
           >
             <motion.span layout={still ? false : "position"} transition={spring} className="flex max-w-full min-w-0 items-center gap-1.5">
-              <span data-portrait-title className="min-w-0 truncate text-[15px] leading-[19px] font-semibold tracking-[-0.01em]" dir="auto">{title}</span>
+              <span data-portrait-title className="min-w-0 truncate text-[15px] leading-[17px] font-semibold tracking-[-0.01em]" dir="auto">{title}</span>
               {badge}
             </motion.span>
             {/* How they are: online with its dot, last seen, or the dots and "typing" sliding in over it. The clip that keeps the
                 slide inside reaches a little past the words (padding, taken back by margins), so the online dot's pulse has
                 room: it was cut off at its edge. */}
             {hasLine && (
-              <motion.span layout={still ? false : "position"} transition={spring} className="relative -mx-2 -mt-[3px] -mb-1 flex h-6 max-w-[calc(100%+1rem)] min-w-0 items-center justify-center overflow-hidden px-2 py-1 text-[12px] leading-4">
+              <motion.span layout={still ? false : "position"} transition={spring} className="relative -mx-2 -mt-[5px] -mb-[5px] flex h-6 max-w-[calc(100%+1rem)] min-w-0 items-center justify-center overflow-hidden px-2 py-1 text-[12px] leading-4">
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.span
                     key={line}

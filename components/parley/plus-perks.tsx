@@ -35,7 +35,7 @@ export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> =
   lists: { icon: Folders, row: "settings.plus.row.lists", text: "settings.plus.perkText.lists" },
   pins: { icon: Pin, row: "settings.plus.row.pins", text: "settings.plus.perkText.pins" },
   wallpapers: { icon: Wallpaper, row: "settings.plus.row.wallpapers", text: "settings.plus.perkText.wallpapers" },
-  bubbles: { icon: MessageCircle, row: "settings.plus.row.bubbles", text: "thread.wallpaper.bubbleHint" },
+  bubbles: { icon: MessageCircle, row: "settings.appearance.messageStyle", text: "thread.wallpaper.bubbleHint" },
   portrait: { icon: PanelTop, row: "settings.plus.row.portrait", text: "settings.plus.perkText.portrait" },
   moving: { icon: Film, row: "settings.plus.row.moving", text: "settings.plus.perkText.moving" },
 };

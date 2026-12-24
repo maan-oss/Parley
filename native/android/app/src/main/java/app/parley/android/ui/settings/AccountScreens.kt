@@ -68,6 +68,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.parley.android.ParleyApp
+import app.parley.android.ui.calls.pickerField
 import app.parley.android.ui.components.ActionSheet
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.BackHeader
@@ -99,8 +100,7 @@ import java.io.ByteArrayOutputStream
 
 /** A page of settings: a back arrow with the title beside it, then the groups, scrolling under it. */
 @Composable
-fun SettingsPage(nav: Navigator, title: String, actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {}, content: @Composable () -> Unit) {
-    val scroll = rememberScrollState()
+fun SettingsPage(nav: Navigator, title: String, scroll: androidx.compose.foundation.ScrollState = rememberScrollState(), actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {}, content: @Composable () -> Unit) {
     // Scrolled, the page's name goes over onto a small pill in the middle of its row (morphTitle), as every tab's does.
     val morph = app.parley.android.ui.components.rememberTitleMorph(scroll)
     app.parley.android.ui.components.PillPage(header = { BackHeader(title, onBack = { nav.pop() }, morph = { morph.value }, actions = actions) }) { top, fade ->
@@ -116,7 +116,7 @@ fun Toggle(on: Boolean, modifier: Modifier = Modifier, onChange: ((Boolean) -> U
 @Composable
 fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = false, icon: app.parley.android.ui.icons.LineIcon? = null, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     val c = P.colors
-    val rule = c.foreground.copy(alpha = 0.07f)
+    val rule = c.foreground.copy(alpha = if (c.contrasted) 0.4f else 0.07f)
     val start = if (icon != null) 54.dp else 16.dp
     Row(
         // Only the switch itself turns it: a press on the words, or a scroll begun on them, changes nothing. (A screen reader has the
@@ -976,13 +976,12 @@ internal fun TimeRow(label: String, minutes: Int, last: Boolean, onChange: (Int)
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(label, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
             Box(
-                Modifier.height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.card).border(if (open) 2.dp else 1.dp, c.foreground.copy(alpha = if (open) 0.2f else 0.1f), RoundedCornerShape(12.dp))
+                Modifier.pickerField(key).height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = if (open) 0.14f else 0.065f))
                     .press(scaleTo = 0.96f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) { Txt(clock, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum")) }
         }
         Box(Modifier.padding(start = 12.dp, end = 12.dp)) { app.parley.android.ui.calls.MinutesCard(key, minutes, label, onChange) }
-        if (open) Spacer(Modifier.height(12.dp))
     }
 }
 

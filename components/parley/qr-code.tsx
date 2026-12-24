@@ -11,6 +11,7 @@ import { useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { qrShape, type QrShape } from "@/lib/qr-shape";
+import { quietThemeNext } from "@/lib/theme";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { cn } from "@/lib/cn";
@@ -81,7 +82,6 @@ const COLOURS = [
 ];
 const DEFAULT_COLOUR = "#4f72c9";
 const COLOUR_KEY = "parley.qrColour";
-const NIGHT_KEY = "parley.qrNight";
 
 function toHsl(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
@@ -299,13 +299,13 @@ function QrOverlay({ onClose, from, label, children }: { onClose: () => void; fr
 // The two views. My code is underneath; Scan grows out of its Scan QR pill over it, and goes back into the pill. Opened on
 // Scan (New chat), the scanner is the screen and My code comes in over it.
 function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
+  const { act } = useApp();
   const [colour, setColour] = useState(() => {
     const kept = readStored(COLOUR_KEY);
     return kept && COLOURS.includes(kept) ? kept : DEFAULT_COLOUR;
   });
   const [night, setNight] = useState(() => {
-    const kept = readStored(NIGHT_KEY);
-    return kept ? kept === "1" : typeof document !== "undefined" && document.documentElement.classList.contains("dark");
+    return typeof document !== "undefined" && document.documentElement.classList.contains("dark");
   });
   const look = useMemo(() => lookFor(colour, night), [colour, night]);
   const [scan, setScan] = useState<null | { from: DOMRect | null }>(first === "scan" ? { from: null } : null);
@@ -321,7 +321,6 @@ function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
     setColour(hex);
     setNight(dark);
     store(COLOUR_KEY, hex);
-    store(NIGHT_KEY, dark ? "1" : "0");
     setFloods((f) => [...f, { id: ++ids.current, look: lookFor(hex, dark), at }]);
   };
   const flooded = (id: number) =>
@@ -345,7 +344,14 @@ function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
           colour={colour}
           night={night}
           onColour={(hex, at) => hex !== colour && turn(hex, night, at)}
-          onNight={(at) => turn(colour, !night, at)}
+          onNight={(at) => {
+            // The whole app goes with it, once the colours here have covered the screen.
+            turn(colour, !night, at);
+            window.setTimeout(() => {
+              quietThemeNext();
+              act({ type: "settings", patch: { theme: night ? "light" : "dark" } });
+            }, 420);
+          }}
           onScan={(from) => {
             setScan({ from });
             setScanning(true);
@@ -514,7 +520,7 @@ function layout(w: number, h: number, top: number, bottom: number): Lay {
   const openRoom = panelTop - 12 - top;
   const openSide = Math.min(side, Math.max(120, openRoom - 8));
   const openY = Math.floor(top + Math.max(4, (openRoom - openSide) / 2));
-  return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side, pillTop: top + 4 };
+  return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.8), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side, pillTop: top + 4 };
 }
 
 function MyCode({ look, colour, night, onColour, onNight, onScan, scanning, onClose }: { look: Look; colour: string; night: boolean; onColour: (hex: string, at: { x: number; y: number } | null) => void; onNight: (at: { x: number; y: number } | null) => void; onScan: (from: DOMRect | null) => void; scanning: boolean; onClose: () => void }) {
@@ -1061,7 +1067,7 @@ async function drawCard(shape: QrShape, look: Look, caption: string): Promise<Bl
   x.roundRect(cx, cy, side, side, 92);
   x.fill();
   x.restore();
-  const img = Math.round(side * 0.673);
+  const img = Math.round(side * 0.8);
   const ix = cx + (side - img) / 2;
   const iy = cy + (side - img) / 2;
   const k = img / shape.size;

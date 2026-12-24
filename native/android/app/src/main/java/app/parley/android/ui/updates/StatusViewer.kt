@@ -437,19 +437,22 @@ fun StatusViewer(nav: Navigator, userId: String) {
                             }
                         }
                     }
-                    if (!waiting) ViewerButton(if (pausedLook) t("status.story.play") else t("status.story.pause"), ink) {
+                    // Its keys in one piece of the same smoked glass, white on it: seen over any picture.
+                    app.parley.android.ui.components.GlassOver(if (isVideo) null else behind) { Row(Modifier.padding(end = 6.dp).glassDark(CircleShape), verticalAlignment = Alignment.CenterVertically) {
+                    if (!waiting) ViewerButton(if (pausedLook) t("status.story.play") else t("status.story.pause"), Color.White) {
                         when {
                             isVideo && !started -> started = true
                             pausedLook && !stopped -> { reactOpen = false; moreOpen = false }
                             else -> stopped = !stopped
                         }
                     }.let { _ -> }
-                    if (!waiting && (isVoice || music != null || (isVideo && started))) ViewerButton(if (muted) t("status.story.unmute") else t("status.story.mute"), ink, icon = if (muted) Lucide.volumeX else Lucide.volume2) { muted = !muted }
+                    if (!waiting && (isVoice || music != null || (isVideo && started))) ViewerButton(if (muted) t("status.story.unmute") else t("status.story.mute"), Color.White, icon = if (muted) Lucide.volumeX else Lucide.volume2) { muted = !muted }
                     var anchor by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
                     Box(Modifier.onGloballyPositioned { anchor = it.boundsInWindow() }) {
-                        ViewerButton(t("status.story.more"), ink, icon = Lucide.ellipsis) { openMenu(anchor) }
+                        ViewerButton(t("status.story.more"), Color.White, icon = Lucide.ellipsis) { openMenu(anchor) }
                     }
-                    ViewerButton(t("status.story.close"), ink, icon = Lucide.x, iconSize = 22.dp) { close() }
+                    ViewerButton(t("status.story.close"), Color.White, icon = Lucide.x, iconSize = 22.dp) { close() }
+                    } }
                 }
                 // Shared with close friends only, and an update that names you.
                 val mentionsMe = !own && meta.optJSONArray("mentions")?.let { a -> (0 until a.length()).any { a.optJSONObject(it)?.optString("id") == repo.me.value?.id } } == true
@@ -495,7 +498,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             if (seenBy.isNotEmpty()) Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) {
-                                seenBy.forEach { u -> Box(Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.5f)).padding(2.dp)) { Avatar(u.name, u.hue, u.photo, 28.dp) } }
+                                seenBy.forEach { u -> Avatar(u.name, u.hue, u.photo, 28.dp) }
                             }
                             Txt(if (viewers.isEmpty()) t("status.story.noViews") else t("status.story.seenBy"), P.type.subhead.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.Medium, maxLines = 1)
                             if (viewers.isNotEmpty()) Txt(app.parley.android.data.Fmt.number(viewers.size), P.type.subhead.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.85f), weight = FontWeight.Medium)
@@ -522,11 +525,9 @@ fun StatusViewer(nav: Navigator, userId: String) {
                             }
                         }
                     }
-                    // The story screens' own round key (StageButton), 44 as every key, light over a light card and dark over the rest.
-                    val pale = light && !replying && !typing && !answering
-                    val face = if (pale) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark
+                    // The story screens' own round key (StageButton), 44 as every key, in the one smoked glass whatever is behind it.
                     app.parley.android.ui.components.GlassOver(if (isVideo) null else behind) { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        StageButton(myReaction?.let { t("status.story.reactToMine", "emoji" to it) } ?: t("status.story.reactTo"), pale, onClick = { moreOpen = false; reactOpen = !reactOpen }) { k ->
+                        StageButton(myReaction?.let { t("status.story.reactToMine", "emoji" to it) } ?: t("status.story.reactTo"), false, onClick = { moreOpen = false; reactOpen = !reactOpen }) { k ->
                             if (myReaction != null) Txt(myReaction, P.type.title.copy(fontSize = 20.sp, lineHeight = 22.sp)) else Icon(Lucide.smile, k, size = 20.dp, stroke = 2f)
                         }
                         if (replying) {
@@ -540,7 +541,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                     scope.launch { sendReply(text, null) }
                                 }
                             }
-                            Row(Modifier.weight(1f).height(44.dp).liquidGlass(face, CircleShape).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.weight(1f).height(44.dp).glassDark(CircleShape).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                                     val hint = app.parley.android.ui.components.rememberHint()
                                     if (reply.isEmpty()) hint.Show { Txt(t("status.story.replyTo", "name" to first), P.type.body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 1) }
@@ -559,15 +560,15 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                 }
                             }
                         } else Row(
-                            Modifier.weight(1f).height(44.dp).semantics { contentDescription = t("status.story.replyTo", "name" to first) }.press(scaleTo = 0.98f) { replying = true }.liquidGlass(face, CircleShape).padding(horizontal = 18.dp),
+                            Modifier.weight(1f).height(44.dp).semantics { contentDescription = t("status.story.replyTo", "name" to first) }.press(scaleTo = 0.98f) { replying = true }.glassDark(CircleShape).padding(horizontal = 18.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            val words = if (pale) INK_DARK else Color.White
+                            val words = Color.White
                             Icon(Lucide.messageCircle, words, size = 17.dp, stroke = 2f)
                             Txt(t("status.story.replyPill"), P.type.body.copy(fontSize = 15.sp), color = words, maxLines = 1)
                         }
                         val heart by animateFloatAsState(if (hearted) 1f else 0f, tween(200), label = "heart")
-                        StageButton(t("status.story.reactWith", "emoji" to "❤️"), pale, onClick = { if (hearted) react("") else react("❤️") }) { k ->
+                        StageButton(t("status.story.reactWith", "emoji" to "❤️"), false, onClick = { if (hearted) react("") else react("❤️") }) { k ->
                             Icon(Lucide.heart, androidx.compose.ui.graphics.lerp(k, Color(0xFFFF4D6D), heart), size = 20.dp, stroke = 2f, filled = hearted)
                         }
                     } }

@@ -130,6 +130,8 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
         if (o.face != Face.None) face()
         drawContent()
         if (o.face != Face.None) with(edge) { bevel(if (o.face == Face.Ink && !o.c.dark) 0.8f else 1f) }
+        // High contrast: every piece has an edge one can see.
+        if (o.c.contrasted && o.face != Face.Ink) drawOutline(o.shape.createOutline(size, layoutDirection, this), o.c.border, style = androidx.compose.ui.graphics.drawscope.Stroke(1.25f * density))
     }
 
     private fun DrawScope.face() {

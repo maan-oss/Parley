@@ -190,7 +190,7 @@ function Listening({ me, knocks }: { me: User; knocks: number }) {
         <span ref={ring} aria-hidden className="pointer-events-none absolute inset-0 rounded-full border-2 border-foreground/40 opacity-0" />
         <div ref={photo}>
           <motion.div
-            className="rounded-full ring-[6px] ring-background"
+            className="rounded-full"
             animate={reduce ? undefined : { transform: ["scale(1)", "scale(1.035)", "scale(1)"] }}
             transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -223,7 +223,7 @@ function ContactCard({ person, badge, still = false }: { person: User; badge?: R
     <div className={cn("bump-card-stage relative flex min-h-0 flex-1", still && "bump-still")}>
       <RainbowEdge kind="bump" />
       <div className="bump-card relative isolate flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden rounded-[44px] px-6 text-center text-white" style={{ background: ground }}>
-        <div className="bump-in relative rounded-full shadow-[0_22px_46px_-18px_rgb(0_0_0/0.5)] ring-[5px] ring-white/35" style={{ animationDelay: "330ms" }}>
+        <div className="bump-in relative rounded-full shadow-[0_22px_46px_-18px_rgb(0_0_0/0.5)]" style={{ animationDelay: "330ms" }}>
           <Avatar name={person.name} hue={person.hue} photo={person.photo} size={148} />
           {badge}
         </div>
@@ -263,7 +263,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
     <div className={cn("relative flex min-h-0 flex-1 flex-col overflow-hidden px-3 pt-3 pb-4 [container-type:size]", reduce && "bump-still")}>
       {/* This phone's own picture, where it waited: it sinks back out of focus under the light. */}
       <div aria-hidden className="bump-behind pointer-events-none absolute inset-0 grid place-items-center">
-        <div className="rounded-full ring-[6px] ring-background">
+        <div className="rounded-full">
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={112} />
         </div>
       </div>

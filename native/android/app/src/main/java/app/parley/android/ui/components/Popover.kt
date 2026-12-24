@@ -3,6 +3,8 @@ package app.parley.android.ui.components
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -141,7 +143,11 @@ object Popovers {
             // Placed by the height it really has (a month of five weeks is shorter than one of six), so a card above its button
             // sits right on it rather than its planned height above it.
             var measured by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-            val ch = if (measured > 0) measured.toFloat() else s.height * d
+            // What is in it changes height (a month of five weeks after one of six): the card and its glass go there together, on one
+            // spring, with what is in it cut to the card as it goes.
+            val tall = remember { androidx.compose.animation.core.Animatable(0f) }
+            LaunchedEffect(measured) { if (measured > 0) { if (tall.value == 0f || still) tall.snapTo(measured.toFloat()) else tall.animateTo(measured.toFloat(), app.parley.android.ui.theme.Motion.springOf(0.34f, 0f)) } }
+            val ch = if (tall.value > 0f) tall.value else if (measured > 0) measured.toFloat() else s.height * d
             val gap = 12f * d
             val edge = 12f * d
             val r = s.anchor
@@ -177,7 +183,7 @@ object Popovers {
                     .drawWithContent {
                         clock.tick
                         val v = grow.value.coerceAtLeast(0f)
-                        if (!melts || v >= 0.998f) { drawContent(); return@drawWithContent }
+                        if (!melts || (v >= 0.998f && !tall.isRunning)) { drawContent(); return@drawWithContent }
                         val q = from(panel, scale(v))
                         path.reset()
                         path.addRoundRect(androidx.compose.ui.geometry.RoundRect(q.translate(-left, -top), androidx.compose.ui.geometry.CornerRadius(26f * d * scale(v))))
@@ -197,10 +203,11 @@ object Popovers {
                             transformOrigin = TransformOrigin((r.center.x - left) / cw, (r.center.y - top) / ch)
                         }
                     }
-                    .onSizeChanged { measured = it.height },
+                    .then(if (melts) Modifier else Modifier.menuGlass(c, shape))
+                    .then(if (measured > 0) Modifier.height(with(density) { ch.toDp() }) else Modifier),
             ) {
                 Column(
-                    Modifier.then(if (melts) Modifier else Modifier.menuGlass(c, shape))
+                    Modifier.wrapContentHeight(androidx.compose.ui.Alignment.Top, unbounded = true).onSizeChanged { measured = it.height }
                         .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }
                         .padding(12.dp),
                 ) { s.content(this) }

@@ -94,6 +94,12 @@ function turn(mode: ThemeMode, black: boolean, hours: { from: number; to: number
   const at = lastPress && performance.now() - lastPress.t < 1200 ? lastPress : null;
   const inward = nextInward;
   nextInward = false;
+  // The page asking for it has drawn the change itself (the QR code's own sun and moon).
+  if (quiet) {
+    quiet = false;
+    run?.();
+    return apply();
+  }
   const want = lookFor(mode, black, hours);
   const go = (m: typeof import("./theme-reveal")) => {
     const on = document.documentElement.classList;
@@ -132,6 +138,12 @@ let lastApplied: string | null = null;
 let nextInward = false;
 export function revealInwardNext(): void {
   nextInward = true;
+}
+// The next change just lands, with no circle: what is on the screen has turned by itself already.
+let quiet = false;
+export function quietThemeNext(): void {
+  quiet = true;
+  setTimeout(() => (quiet = false), 600);
 }
 // Where the last tap was, for the circle to open from. The circle's own code (theme-reveal.ts) is off the first load, and is
 // fetched at the first tap, well before any choice of theme.

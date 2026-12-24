@@ -286,9 +286,13 @@ internal fun ComposerDock(
             // never come, it falls as it would on its own.
             !open && toKeys[0] -> {
                 toKeys[0] = false
+                // It starts down to where the keys stood last at once, before the phone has said how high they'll be: waiting for that,
+                // a tall panel stood still a moment and then dropped.
+                val ahead = launch { if (hold.value > base) hold.animateTo(base.toFloat(), tween(KEYS_MS, easing = KEYS_CURVE)) }
                 val keys = kotlinx.coroutines.withTimeoutOrNull(450) {
                     androidx.compose.runtime.snapshotFlow { imeTarget.getBottom(density) }.first { it > 150 * density.density }
                 }
+                if (keys != null && kotlin.math.abs(keys - base) < 6 * density.density) ahead.join() else ahead.cancel()
                 if (keys == null) hold.animateTo(0f, tween(320, easing = KEYS_EASE))
                 else {
                     hold.animateTo(keys.toFloat(), tween(KEYS_MS, easing = KEYS_CURVE))
@@ -368,8 +372,8 @@ internal fun ComposerDock(
                 val emojiOn = shown == "emoji"
                 // From one to the other only what is in it changes: the one leaving goes at once, the new one comes in.
                 val fade = remember { Animatable(if (emojiOn) 1f else 0f) }
-                androidx.compose.runtime.LaunchedEffect(emojiOn) { if (emojiOn) { fade.snapTo(0.001f); fade.animateTo(1f, tween(140)) } else fade.snapTo(0f) }
-                if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (emojiOn) fade.value else 0f }) {
+                androidx.compose.runtime.LaunchedEffect(emojiOn) { fade.animateTo(if (emojiOn) 1f else 0f, tween(170)) }
+                if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }) {
                     app.parley.android.ui.thread.EmojiPanel(
                         onPick = onEmoji,
                         onDelete = onDelete,
@@ -405,7 +409,8 @@ internal fun ComposerDock(
                     val galleryItem = attachItems.firstOrNull { it.key == "gallery" }
                     // The + menu's tiles; Gallery opens the phone's own photo picker as a drawer that grows out of its tile.
                     if (attachItems.isNotEmpty()) Box(
-                        Modifier.fillMaxSize().graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
+                        // At the height it comes to rest at, from the first: laid out as tall as the panel it takes over from, its tiles jumped as that one had gone.
+                        Modifier.fillMaxWidth().height(with(density) { (base - nav).toDp() }).graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
                     ) {
                         AttachGrid(attachItems) { item ->
                             if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; gallery = true }

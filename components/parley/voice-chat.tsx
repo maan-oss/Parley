@@ -263,7 +263,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
             {members.length > 0 && (
               <span className="hidden shrink-0 -space-x-2 sm:flex rtl:space-x-reverse" aria-hidden>
                 {members.slice(0, 3).map((id) => (
-                  <span key={id} className="rounded-full ring-2 ring-(--glass-strong)">
+                  <span key={id} className="rounded-full">
                     <Avatar name={state.users[id]?.name ?? "?"} hue={state.users[id]?.hue ?? 200} photo={state.users[id]?.photo} size={26} />
                   </span>
                 ))}

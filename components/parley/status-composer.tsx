@@ -9,7 +9,8 @@ import { Send } from "./glyphs";
 import { allowTyping } from "@/lib/focus-gate";
 import { cn } from "@/lib/cn";
 import { StoryFoot, StoryHead, StoryTool, useStoryOpen } from "./story-frame";
-import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusEdges, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
+import { useIsDark } from "./appearance";
+import { START_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure } from "@/lib/i18n/errors";
 import { postingChannels } from "@/app/channel-actions";
@@ -541,7 +542,7 @@ export function StageButton({ label, onClick, pressed, light = false, children, 
       }}
       className={cn(
         "grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40",
-        light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.14] [--ring:rgb(29_27_24/0.6)]" : "glass-dark hover:bg-black/55 focus-light",
+        light ? "bg-[#fbf8f2] text-[#1d1b18] shadow-[0_2px_10px_rgb(0_0_0/0.18)] hover:bg-white [--ring:rgb(29_27_24/0.6)]" : "glass-dark hover:bg-black/55 focus-light",
         // Pressed (its panel open) it stays lit under the pointer too: the plain hover was the unpressed look, so pointing at the
         // open colour button made it seem to close.
         pressed && (light ? "bg-[#1d1b18]/[0.18] hover:bg-[#1d1b18]/[0.22]" : "bg-white/25 hover:bg-white/30"),
@@ -727,7 +728,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   // What was typed last time and closed without sharing (status-draft.ts).
   const [kept] = useState(() => (start ? null : keptTextDraft()));
   const [body, setBody] = useState(start?.body ?? kept?.body ?? "");
-  const [bg, setBg] = useState<string>(start?.bg ?? kept?.bg ?? DEFAULT_STATUS_BACKGROUND);
+  const [bg, setBg] = useState<string>(start?.bg ?? kept?.bg ?? START_STATUS_BACKGROUND);
   const startFont = start?.font ?? kept?.font;
   const [font, setFont] = useState<StatusFont>(STATUS_FONT_IDS.includes(startFont as StatusFont) ? (startFont as StatusFont) : "sans");
   // Words in an Indian script don't take the typewriter face, which has none of their letters: they cycle through the others.
@@ -761,6 +762,8 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const fontsTick = useFontsTick();
   const people = useMentionable(state.settings);
   const light = isLightStatus(bg);
+  // The keys and the colour panel are the app's own, light or dark as it is; only what is on the card follows the card.
+  const keysLight = !useIsDark();
   const shown = body || t("status.compose.placeholder");
   const look = statusTextStyle(shown, face);
   // The words are fitted on a card 360 wide (textBox) and drawn at that size, grown with the card as everything put on it is
@@ -1211,32 +1214,32 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       background={statusBackground(bg)}
       onClose={onClose}
       stageRef={stageRef}
-      over={<StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={light} />}
+      over={<StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={keysLight} />}
       bar={
         <>
           <StoryHead
             count={3}
             label={t("status.compose.tools")}
-            light={light}
+            light={keysLight}
             away={arranging}
             close={
-              <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
+              <StageButton label={t("status.compose.close")} onClick={onClose} light={keysLight}>
                 <X size={20} />
               </StageButton>
             }
           >
-            <StoryTool light={light} label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont}>
+            <StoryTool light={keysLight} label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont}>
               <span aria-hidden className="text-[19px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
                 Aa
               </span>
             </StoryTool>
             <span className="contents" data-colour-toggle>
-              <StoryTool light={light} label={t("status.compose.backgrounds")} on={colourOpen} onClick={() => setColourOpen((v) => !v)}>
-                <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
+              <StoryTool light={keysLight} label={t("status.compose.backgrounds")} on={colourOpen} onClick={() => setColourOpen((v) => !v)}>
+                <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={keysLight} />
               </StoryTool>
             </span>
             <StoryTool
-              light={light}
+              light={keysLight}
               label={t("thread.emoji.stickers")}
               on={trayOpen}
               onClick={() => {
@@ -1324,7 +1327,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
         )}
       </motion.div>
 
-      <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />
+      <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} me={state.me} onPick={fromTray} mentionOff={mentionOff} />
       <MentionSheet
         open={tagOpen}
         onClose={() => setTagOpen(false)}

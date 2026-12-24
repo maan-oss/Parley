@@ -53,10 +53,9 @@ import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
 import { openInfoWithFlight } from "./chat-morph";
-import { PortraitHead } from "./portrait-head";
+import { GLASS_KEY, PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { useSlidingPill } from "./sliding-pill";
 import { SelectFoot, SelectTop } from "./select-foot";
 import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
 import { SUMMARY_FROM } from "./summary-from";
@@ -123,33 +122,29 @@ const SEARCH_KINDS: { kind: Exclude<SearchKind, "all">; label: "info.media.tabMe
   { kind: "audio", label: "info.media.tabAudio", icon: Mic },
 ];
 
-// The kinds as a row of chips, one metal face gliding from the picked one to the next as the chat list's filters do (rather
-// than one chip going dark as another lights), and leaving when a second tap lets go.
+// The kinds as filters to tap: each lights where it stands, its colour growing out from its own middle, and a second tap puts
+// it out (search-kinds.tsx, the Android app's TapChips).
 function SearchKindRow({ kind, onKind }: { kind: SearchKind; onKind: (kind: SearchKind) => void }) {
   const { t } = useI18n();
-  const still = usePrefersReducedMotion();
-  const { row, pill } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(kind, still);
   return (
-    <div ref={row} role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar relative -mx-3 mt-1 flex gap-1.5 overflow-x-auto px-3 pt-1 pb-2.5 md:-mx-5 md:px-5">
-      <span ref={pill} aria-hidden className="metal pointer-events-none absolute top-0 left-0 rounded-full opacity-0" />
+    <div role="group" aria-label={t("thread.search.filters")} className="no-scrollbar relative -mx-3 mt-1 flex gap-1.5 overflow-x-auto px-3 pt-1 pb-2.5 md:-mx-5 md:px-5">
       {SEARCH_KINDS.map((k, i) => {
         const on = kind === k.kind;
         return (
           <motion.button
             key={k.kind}
             type="button"
-            role="radio"
-            aria-checked={on}
-            data-pill-on={on ? "" : undefined}
+            aria-pressed={on}
             onClick={() => onKind(on ? "all" : k.kind)}
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...spring, delay: 0.05 + i * 0.03 }}
             className={cn(
-              "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
-              on ? "bg-transparent text-(--metal-text)" : "crisp-face text-foreground/85",
+              "crisp-face relative isolate inline-flex h-9 shrink-0 items-center gap-1.5 overflow-hidden rounded-full px-3.5 text-[13.5px] font-medium transition-[color,scale] duration-200 active:scale-[0.93]",
+              on ? "text-(--metal-text)" : "text-foreground/85",
             )}
           >
+            <span aria-hidden className={cn("metal absolute inset-0 -z-10 rounded-full transition-[scale,opacity]", on ? "scale-100 opacity-100 duration-[320ms] ease-[cubic-bezier(0.34,1.3,0.64,1)]" : "scale-50 opacity-0 duration-200 ease-out")} />
             <k.icon size={15} strokeWidth={1.9} aria-hidden />
             {t(k.label)}
           </motion.button>
@@ -1573,7 +1568,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               />
             )}
           </AnimatePresence>
-          <div inert={!!picked || undefined} className={cn("transition-opacity duration-200", picked && "opacity-0")}>
+          <div inert={!!picked || search !== null || undefined} className={cn("transition-opacity duration-200", (picked || search !== null) && "opacity-0")}>
           <AnimatePresence initial={false} mode="popLayout">
             {portrait ? (
               <motion.header
@@ -1610,7 +1605,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   }}
                   call={canCall && partner ? { voice: () => callNow(partner, "voice"), video: () => callNow(partner, "video") } : null}
                   groupCall={canGroupCall ? <GroupCallMenu chat={chat} portrait /> : null}
-                  extra={selfChat ? <IconButton label={t("media.files.title")} icon={FolderOpen} tone="glass" size="md" iconSize={20} className="solid-face size-11" onClick={() => setFilesOpen(true)} /> : null}
+                  extra={selfChat ? <button type="button" aria-label={t("media.files.title")} title={t("media.files.title")} onClick={() => setFilesOpen(true)} className={GLASS_KEY}><FolderOpen size={20} strokeWidth={1.9} aria-hidden /></button> : null}
                   onMore={
                     safety
                       ? undefined

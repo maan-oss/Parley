@@ -84,7 +84,7 @@ import { StateButton } from "./state-button";
 import { EtaChip, PollBar, SongFile, SongLink, isSong, songIn } from "./message-cards";
 const PlanCard = dynamic(() => import("./plan-card").then((m) => m.PlanCard), {
   ssr: false,
-  loading: () => <span className="skeleton-bar block h-[188px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
+  loading: () => <span className="skeleton-bar block h-[194px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
 });
 
 // A plan's link in a message's words, on this site (or Parley's own): its id and key, and the link as written.
@@ -1232,20 +1232,17 @@ function Content({
       // then keeps the card's width, and the words follow under it.
       // A plan's link is drawn as the plan itself, made here from the plan (no card is fetched for it: lib/e2e/flow.ts).
       const plan = planIn(m.body);
+      const planAlone = !!plan && m.body.trim() === plan.link;
       const preview = !plan && m.meta.preview && state.settings.linkPreviews ? m.meta.preview : null;
       const translated = null;
       return (
-        <Bubble mine={mine} tail={tail} className={cn("px-3 pt-1.5 pb-1.5", (preview || plan) && "w-[316px] max-w-full px-[3px] pt-[3px]")}>
+        <Bubble mine={mine} tail={tail} className={cn("px-3 pt-1.5 pb-1.5", (preview || plan) && "w-[316px] max-w-full px-[3px] pt-[3px]", planAlone && "overflow-hidden p-0 pt-0 pb-0")}>
           {plan ? (
             <>
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
-              <PlanCard id={plan.id} planKey={plan.key} mine={mine} chatId={m.chatId} className={!hasHeader ? tailCorner(mine) : undefined} />
-              {/* The link alone needs no words under the card: only the time and ticks. */}
-              {m.body.trim() === plan.link ? (
-                <div className="flex justify-end px-[9px] pt-1">
-                  <Stamp m={m} mine={mine} />
-                </div>
-              ) : (
+              {/* The link alone is the plan itself: the card is the bubble, edge to edge and cut by its corners, the time in its foot. */}
+              <PlanCard id={plan.id} planKey={plan.key} mine={mine} chatId={m.chatId} className={planAlone ? cn("rounded-[inherit]", hasHeader && "rounded-t-none") : !hasHeader ? tailCorner(mine) : undefined} stamp={planAlone ? <Stamp m={m} mine={mine} /> : undefined} />
+              {planAlone ? null : (
                 <div className="px-[9px] pt-1.5">
                   <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
                   {translated}

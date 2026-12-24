@@ -44,6 +44,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -138,7 +140,7 @@ fun SlidingChips(
                     contentAlignment = Alignment.Center,
                 ) {
                     ChipWords(ch, quiet, if (quiet && on) c.foreground else c.mutedForeground, false)
-                    if (!on && ch.dot) Box(Modifier.align(Alignment.TopEnd).padding(top = 4.dp).size(6.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.7f)))
+                    if (!on && ch.dot) Box(Modifier.align(Alignment.CenterEnd).padding(end = 4.dp).size(5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.7f)))
                 }
             }
             after?.invoke()
@@ -156,6 +158,31 @@ fun SlidingChips(
                 },
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) { choices.forEach { ch -> Box(Modifier.height(height), contentAlignment = Alignment.Center) { ChipWords(ch, false, c.metalText, true) } } }
+        }
+    }
+}
+
+/**
+ * A row of filters that are tapped, not slid between: each lights where it stands, growing out from its own middle as it takes the
+ * tap, and goes out the same way when it is tapped again or another is.
+ */
+@Composable
+fun TapChips(choices: List<ChipChoice>, picked: String?, modifier: Modifier = Modifier, height: Dp = 36.dp, padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp), onPick: (String) -> Unit) {
+    val c = P.colors
+    val tap by androidx.compose.runtime.rememberUpdatedState(onPick)
+    Row(modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(padding), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        choices.forEach { ch ->
+            androidx.compose.runtime.key(ch.key) {
+                val on = ch.key == picked
+                val k by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, Motion.springOf(if (on) 0.3f else 0.22f, if (on) 0.18f else 0f), label = "lit")
+                Box(
+                    Modifier.height(height).glass(c, CircleShape).clip(CircleShape).semantics { role = Role.Checkbox; toggleableState = androidx.compose.ui.state.ToggleableState(on) }.press(scaleTo = 0.93f) { tap(ch.key) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (k > 0.004f) Box(Modifier.matchParentSize().graphicsLayer { val s = 0.72f + 0.28f * k; scaleX = s; scaleY = s; alpha = k.coerceIn(0f, 1f) }.metal(c, CircleShape))
+                    ChipWords(ch, false, androidx.compose.ui.graphics.lerp(c.foreground.copy(alpha = 0.8f), c.metalText, k.coerceIn(0f, 1f)), on)
+                }
+            }
         }
     }
 }
