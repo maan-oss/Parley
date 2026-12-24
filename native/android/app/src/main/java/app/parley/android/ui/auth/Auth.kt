@@ -43,6 +43,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -162,11 +165,11 @@ private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Con
             Modifier.graphicsLayer { alpha = rise.value; translationY = (1f - rise.value) * 24f * density },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            LogoMark(IVORY, 120.dp)
-            Spacer(Modifier.height(28.dp))
-            Txt(t("settings.plus.iconDefault"), P.type.largeTitle.copy(fontSize = 52.sp, lineHeight = 52.sp, letterSpacing = (-1.82).sp), color = IVORY)
-            Spacer(Modifier.height(16.dp))
-            Txt(t("auth.welcome.tagline"), P.type.body.copy(fontSize = 16.sp, lineHeight = 23.2.sp), color = IVORY.copy(alpha = 0.55f), align = TextAlign.Center, modifier = Modifier.width(273.dp))
+            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(app.parley.android.R.drawable.onb_welcome_night), null, Modifier.fillMaxWidth(0.86f).widthIn(max = 360.dp).aspectRatio(800f / 700f))
+            Spacer(Modifier.height(24.dp))
+            Txt(t("settings.plus.iconDefault"), P.type.largeTitle.copy(fontSize = 44.sp, lineHeight = 48.sp, letterSpacing = (-1.4).sp), color = IVORY)
+            Spacer(Modifier.height(10.dp))
+            Txt(t("auth.welcome.tagline"), P.type.body.copy(fontSize = 17.sp, lineHeight = 25.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = IVORY.copy(alpha = 0.6f), align = TextAlign.Center, modifier = Modifier.width(273.dp))
         }
         Spacer(Modifier.weight(1f))
         Box(
@@ -355,51 +358,56 @@ private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Conf
             }
         }
     }
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+    // On the same layout as creating an account: a picture, what this is, the fields, and Sign in at the foot over the keyboard.
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp)) {
+        StepTop(0, 0, onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-            Spacer(Modifier.height(112.dp))
-            LogoMark(c.foreground, 96.dp)
-            Spacer(Modifier.height(24.dp))
-            Txt(t("settings.plus.iconDefault"), P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 34.sp, letterSpacing = (-1.02).sp))
-            Spacer(Modifier.height(34.dp))
-            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, t("auth.field.username"))
-            Spacer(Modifier.height(6.dp))
-            FloatField(password, { password = it }, t("auth.field.password"), password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
+            StepArt(StepPicture.SignIn, away = keysUp())
+            Txt(t("auth.welcomeBack"), TITLE, align = TextAlign.Center)
+            Spacer(Modifier.height(16.dp))
+            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT); error = null }, t("auth.field.username"), height = 64.dp, big = true)
+            Spacer(Modifier.height(5.dp))
+            FloatField(password, { password = it; error = null }, t("auth.field.password"), height = 64.dp, big = true, password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
             if (needsCode) {
-                Spacer(Modifier.height(6.dp))
-                FloatField(code, { code = it.filter(Char::isDigit).take(6) }, t("auth.field.twoStep"), keyboard = KeyboardType.Number, ime = ImeAction.Go, onDone = go)
+                Spacer(Modifier.height(5.dp))
+                FloatField(code, { code = it.filter(Char::isDigit).take(6); error = null }, t("auth.field.twoStep"), height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Go, onDone = go)
             }
-            Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.CenterEnd) {
-                Txt(t("auth.link.forgot"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.press(onClick = onForgot).padding(vertical = 4.dp))
-            }
-            ErrorLine(error)
-            Spacer(Modifier.height(6.dp))
-            // Always metal, as on the website; pressed before it's filled in, it says what's missing.
-            Box(
-                Modifier.fillMaxWidth().height(48.dp).press(enabled = !busy, scaleTo = 0.97f) {
-                    when {
-                        handle.length < 3 -> error = t("auth.check.username")
-                        password.isEmpty() -> error = t("auth.check.password")
-                        needsCode && code.length < 6 -> error = t("auth.check.twoStep")
-                        else -> go()
-                    }
-                }.metal(c, CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-                else Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp), color = c.metalText)
-            }
+            error?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.destructive, modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 8.dp)) }
+            Txt(t("auth.link.forgot"), P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, modifier = Modifier.padding(top = 8.dp).press(onClick = onForgot).padding(horizontal = 12.dp, vertical = 8.dp))
             if (offer.providers.isNotEmpty()) {
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(10.dp))
                 SocialButtons(bot, offer, onSocial, night = false)
             }
+            Spacer(Modifier.height(16.dp))
         }
+        // Always metal; pressed before it's filled in, it says what's missing.
         Box(
-            Modifier.fillMaxWidth().padding(bottom = 16.dp).height(48.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(c.foreground.copy(alpha = 0.055f)),
+            Modifier.fillMaxWidth().padding(top = 8.dp).height(56.dp).press(enabled = !busy, scaleTo = 0.97f) {
+                when {
+                    handle.length < 3 -> error = t("auth.check.username")
+                    password.isEmpty() -> error = t("auth.check.password")
+                    needsCode && code.length < 6 -> error = t("auth.check.twoStep")
+                    else -> go()
+                }
+            }.metal(c, CircleShape),
             contentAlignment = Alignment.Center,
-        ) { Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 23.sp)) }
+        ) {
+            if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
+            else Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = c.metalText)
+        }
+        if (!keysUp()) Box(
+            Modifier.fillMaxWidth().padding(top = 12.dp).height(56.dp).press(scaleTo = 0.97f, onClick = onCreate).clip(CircleShape).background(c.foreground.copy(alpha = 0.055f)),
+            contentAlignment = Alignment.Center,
+        ) { Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp)) }
+        Spacer(Modifier.height(if (keysUp()) 12.dp else 20.dp))
     }
 }
+
+/** A question's words, on every screen here. */
+private val TITLE @Composable get() = P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
+
+@Composable
+private fun keysUp(): Boolean = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
 
 /** How far along a few pages are (ui.tsx StepDots): a short bar for each, inked up to this one. */
 @Composable
@@ -428,16 +436,12 @@ private fun Recover(bot: BotCheck, onBack: () -> Unit) {
     androidx.activity.compose.BackHandler(onBack = onBack)
     fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
     val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         // The same layout as creating an account (SignUpFlow.kt): Back and the mark, the question, the fields, the button at the foot.
-        Box(Modifier.fillMaxWidth().padding(top = 12.dp).height(66.dp)) {
-            app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.TopStart)) { onBack() }
-            Box(Modifier.align(Alignment.TopCenter).height(44.dp), contentAlignment = Alignment.Center) { LogoMark(c.foreground, 38.dp) }
-        }
-        Spacer(Modifier.height(32.dp))
-        Txt(t("auth.recover.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp))
-        Spacer(Modifier.height(8.dp))
-        Txt(t("auth.recover.nameFirst"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground)
+        StepTop(0, 0, onBack)
+        StepArt(StepPicture.Password, away = keysUp())
+        Txt(t("auth.recover.title"), TITLE, align = TextAlign.Center)
+        Txt(t("auth.recover.nameFirst"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 330.dp))
         Spacer(Modifier.height(20.dp))
         FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, t("auth.field.username"))
         Spacer(Modifier.height(6.dp))
@@ -479,12 +483,11 @@ private fun formatDate(typed: String): String {
 internal fun RecoveryCode(code: String, onDone: () -> Unit) {
     val c = P.colors
     val clip = LocalClipboardManager.current
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp)) {
-        Box(Modifier.fillMaxWidth().height(66.dp), contentAlignment = Alignment.TopCenter) { Box(Modifier.height(44.dp), contentAlignment = Alignment.Center) { LogoMark(c.foreground, 38.dp) } }
-        Spacer(Modifier.height(32.dp))
-        Txt(t("auth.recovery.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp))
-        Spacer(Modifier.height(8.dp))
-        Txt(t("auth.recovery.body"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground)
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(20.dp))
+        StepArt(StepPicture.Recovery)
+        Txt(t("auth.recovery.title"), TITLE, align = TextAlign.Center)
+        Txt(t("auth.recovery.body"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 330.dp))
         Spacer(Modifier.height(28.dp))
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(20.dp)).padding(vertical = 26.dp), contentAlignment = Alignment.Center) {
             Txt(code, P.type.title.copy(fontFamily = FontFamily.Monospace, fontSize = 24.sp, letterSpacing = 1.sp), weight = FontWeight.SemiBold)

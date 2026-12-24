@@ -37,6 +37,7 @@ async function createAccount(page, who) {
   await page.getByLabel("First name", { exact: true }).fill(who.name);
   await next();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await next();
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
@@ -115,6 +116,7 @@ try {
   await ip.getByLabel("First name", { exact: true }).fill("India Test");
   await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Username", { exact: true }).fill(`in${R}`);
+  await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Password", { exact: true }).fill("india-pass-1");
   await ip.locator("form button[type=submit]").click();
   await ip.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });

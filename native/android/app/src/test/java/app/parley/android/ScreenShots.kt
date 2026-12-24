@@ -185,6 +185,7 @@ class ScreenShots {
         fields()[0].performTextInput("Maya")
         fields()[1].performTextInput("Fernandes")
         settle()
+        shot("236-signup-name-typed")
         compose.onNodeWithText("Next").performClick()
         // The username's screen: free ones made from the name, offered before anything's typed.
         run { var n = 0; while (compose.onAllNodesWithText("@mayafernandes", substring = true).fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
@@ -192,15 +193,81 @@ class ScreenShots {
         shot("230-signup-username-ideas")
         compose.onAllNodesWithText("@", substring = true).fetchSemanticsNodes().size.let { check(it >= 2) { "ideas shown" } }
         fields()[0].performTextInput("Maya.F_" + UUID.randomUUID().toString().take(5))
-        fields()[1].performTextInput("correct horse battery")
         settle(900)
         shot("231-signup-username-typed")
+        compose.onNodeWithText("Next").performClick()
+        settle()
+        fields()[0].performTextInput("correct horse battery")
+        settle()
+        shot("231-signup-password")
         night = true
         settle()
-        shot("231-signup-username-typed-dark")
+        shot("231-signup-password-dark")
+        compose.onNodeWithContentDescription("Back").performClick()
+        settle()
+        shot("231-signup-username-dark")
         compose.onNodeWithContentDescription("Back").performClick()
         settle()
         shot("236-signup-name-dark")
+    }
+
+    /** The number and its code, each on a screen of its own (the text message is a stand-in), then the recovery code and signing in. */
+    @Test
+    fun signUpPhone() {
+        var night by mutableStateOf(false)
+        var page by mutableStateOf("up")
+        app.parley.android.data.PhoneProof.standIn = { app.parley.android.data.PhoneProof.Sent.Code("stand-in", null) }
+        try {
+            compose.setContent {
+                ParleyTheme(night) {
+                    if (page == "up") app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = true), null) {}
+                    else app.parley.android.ui.auth.RecoveryCode("K7QM-4XPA-9RTD-2HWE") {}
+                }
+            }
+            fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
+            settle()
+            compose.onNodeWithContentDescription("Phone number").performTextInput("+61412345678")
+            settle()
+            shot("240-signup-phone")
+            compose.onNodeWithText("Next").performClick()
+            settle()
+            compose.onNodeWithText("Enter the code").assertExists()
+            compose.onNodeWithContentDescription("6-digit code").performTextInput("4821")
+            settle()
+            shot("240-signup-code")
+            night = true
+            settle()
+            shot("240-signup-code-dark")
+            // Change number goes back to it, as it was typed.
+            compose.onNodeWithText("Change number").performClick()
+            settle()
+            compose.onNodeWithText("412 345 678").assertExists()
+            shot("240-signup-phone-dark")
+            night = false; page = "code"
+            settle()
+            shot("240-signup-recovery")
+        } finally { app.parley.android.data.PhoneProof.standIn = null }
+    }
+
+    /** Sign-up on a small phone (360 by 640): the tallest questions still show their button. */
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-xhdpi")
+    fun signUpSmall() {
+        app.parley.android.data.PhoneProof.standIn = { app.parley.android.data.PhoneProof.Sent.Code("stand-in", null) }
+        try {
+            compose.setContent { ParleyTheme(false) { app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = false), null) {} } }
+            fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
+            settle()
+            shot("241-small-birth")
+            compose.onNodeWithContentDescription("Date of birth: MM").performTextInput("03")
+            compose.onNodeWithContentDescription("Date of birth: DD").performTextInput("14")
+            compose.onNodeWithContentDescription("Date of birth: YYYY").performTextInput("1994")
+            settle()
+            compose.onNodeWithText("Next").performClick()
+            settle()
+            compose.onNodeWithText("Next").assertExists()
+            shot("241-small-name")
+        } finally { app.parley.android.data.PhoneProof.standIn = null }
     }
 
     /** A link that borrows a bank's name is stopped, with why; a shortened one says where it goes. */

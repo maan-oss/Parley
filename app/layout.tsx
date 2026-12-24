@@ -55,7 +55,6 @@ import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
 import { BOOT_AGAIN_SCRIPT } from "@/lib/boot-again";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard-viewport";
 import { FOCUS_GATE_SCRIPT } from "@/lib/focus-gate";
-import { CARRY_SCRIPT } from "@/lib/first-run";
 import { SwitchArrival } from "@/components/parley/switch-arrival";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
 import { INSTALL_SCRIPT } from "@/lib/install";
@@ -294,7 +293,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* A page loading in from an account switch keeps the switch's veil up from its first paint (lib/switch-veil.ts). */}
         <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: CARRY_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WIDTH_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />

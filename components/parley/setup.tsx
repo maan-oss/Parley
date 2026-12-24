@@ -4,7 +4,7 @@ import { InvitePanel } from "./invite";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
 import { Bell, BellOff, CalendarClock, Camera, Check, ChevronLeft, CircleAlert, ImagePlus, MessageCircle, Minus, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { PhoneGlyph as Phone } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -14,14 +14,12 @@ import { dataUrlToBlob, uploadBlob } from "./upload";
 import { photoPath } from "@/lib/photo-path";
 import { takeSignupLook } from "@/lib/signup-look";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
-import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
+import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake, StepDots } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
 import { RibbonMark, RIBBON_PIECES } from "./ribbon-mark";
-import { LANDED_EVENT, markOnItsWay, startHandoff, Words } from "./first-run";
-import { HANDOFF_TARGET } from "@/lib/first-run";
-import { EASE_CSS } from "./motion";
+import { startHandoff, Words } from "./first-run";
 
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
 // Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
@@ -78,8 +76,6 @@ export function Setup({ next }: { next: string | null }) {
   const [leaving, setLeaving] = useState(false);
   // After the last screen of a first run: the "all set" beat is up, and the page is due to go on to Chats.
   const [finished, setFinished] = useState(false);
-  // Where the progress mark was when the last screen was finished: the all-set beat's mark grows from there.
-  const [progressAt, setProgressAt] = useState<DOMRect | null>(null);
   // Set once the page starts to leave, so the beat's timer and the button can't both leave.
   const left = useRef(false);
   // The photo chosen while making the account goes up now that there is an account to hold it.
@@ -167,7 +163,6 @@ export function Setup({ next }: { next: string | null }) {
     if (!last) return go(step + 1);
     if (!firstRun) return void leave();
     // The first run's last screen ends on the "all set" beat, then goes on to Chats; the button there goes at once.
-    setProgressAt(document.querySelector("[data-first-run-mark]")?.getBoundingClientRect() ?? null);
     setFinished(true);
     window.setTimeout(() => {
       if (mounted.current) void leave();
@@ -227,15 +222,13 @@ export function Setup({ next }: { next: string | null }) {
   return (
     // Motion follows the device's reduced-motion setting, and the app's own Reduce motion switch.
     <MotionConfig reducedMotion={calm ? "always" : "user"}>
-      {/* The same frame as the create-account questions before it (auth-screen.tsx), at every width: one column, the mark small at
-          the top with Back on one side and the way out on the other, the question under it, and one button at the foot. The
-          mark is in the same place as on those screens, so going on from the recovery code it doesn't move. */}
+      {/* The same frame as the create-account questions before it (auth-screen.tsx), at every width: one column, the progress
+          bars at the top with Back on one side and the way out on the other, the question centred under them, and one button at
+          the foot. */}
       <section
         aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}
-        // On a first run the mark's first piece is laid as the screen opens (Progress); a replay rises in once.
         className="mx-auto flex min-h-0 w-full max-w-[440px] flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:px-10 md:pt-[11vh]"
       >
-        {/* On a first run the mark arrives carried from the recovery code and stays put; a replay's top rises in with the rest. */}
         <header className={cn("relative flex h-[46px] shrink-0 items-center justify-center", !firstRun && "[animation:enter-rise_480ms_var(--ease-out)_both]")}>
           {step > 0 && !finished && (
             <button
@@ -248,7 +241,7 @@ export function Setup({ next }: { next: string | null }) {
               <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
           )}
-          {finished ? null : <Progress step={step} total={STEPS.length} still={reduce} />}
+          {finished ? null : <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("setup.label")} />}
           <div className="absolute end-0 top-1/2 flex -translate-y-1/2 justify-end">
             {finished ? null : asking ? (
               <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
@@ -272,10 +265,10 @@ export function Setup({ next }: { next: string | null }) {
             focused field's halo. */}
         <div
           ref={scroller}
-          className="relative -mx-5 min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-12 pb-8 [animation:enter-rise_480ms_var(--ease-out)_both] [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:-mx-10 md:px-10 md:pt-20"
+          className="relative -mx-5 min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-9 pb-8 [animation:enter-rise_480ms_var(--ease-out)_both] [mask-image:linear-gradient(to_bottom,transparent,#000_14px,#000_calc(100%-32px),transparent)] md:-mx-10 md:px-10 md:pt-14"
         >
           {finished ? (
-            <DoneStep name={name.trim().split(/\s+/)[0] ?? ""} reduce={reduce} from={progressAt} />
+            <DoneStep name={name.trim().split(/\s+/)[0] ?? ""} reduce={reduce} />
           ) : (
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div key={key} variants={SCREEN} initial="enter" animate="center" exit="exit">
@@ -291,37 +284,26 @@ export function Setup({ next }: { next: string | null }) {
   );
 }
 
-// The first run's last beat: the finished mark, grown from the progress at the top, and the name. It is a moment, not a screen to act on,
+// The first run's last beat: the finished mark, laid piece by piece in the middle, and the name. It is a moment, not a screen to act on,
 // so the footer's button is its only control. The heading takes focus, so a screen reader reads the news first.
-function DoneStep({ name, reduce, from }: { name: string; reduce: boolean; from: DOMRect | null }) {
+function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
   const t = useT();
   const ref = useRef<HTMLHeadingElement>(null);
-  const mark = useRef<HTMLDivElement>(null);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
   }, []);
-  // Finishing lays the last piece: the mark arrives with two and is whole a moment later.
+  // The mark is laid whole a moment after the screen opens.
   const [whole, setWhole] = useState(reduce);
   useEffect(() => {
     const id = window.setTimeout(() => setWhole(true), 60);
     return () => window.clearTimeout(id);
   }, []);
-  // The mark starts where the progress mark was, at its size, and grows into its place here.
-  useLayoutEffect(() => {
-    const el = mark.current;
-    if (!el || !from || reduce) return;
-    const to = el.getBoundingClientRect();
-    if (to.width === 0) return;
-    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
-    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
-    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }], { duration: 520, easing: EASE_CSS });
-  }, [from, reduce]);
   const instant = { duration: 0 };
   return (
     <div className="flex h-full min-h-[280px] flex-col items-center justify-center pb-6 text-center">
-      {/* The mark from the top of the screen, whole now, grown into the middle. It is the tick. */}
-      <div ref={mark} data-first-run-mark className="w-24">
-        <RibbonMark ghost progress={whole ? RIBBON_PIECES : RIBBON_PIECES - 1} instant={reduce} className="block w-full overflow-visible" />
+      {/* The mark, laid whole. It is the tick. */}
+      <div data-first-run-mark className="w-24">
+        <RibbonMark ghost progress={whole ? RIBBON_PIECES : 0} instant={reduce} className="block w-full overflow-visible" />
       </div>
       <motion.h1
         ref={ref}
@@ -329,7 +311,7 @@ function DoneStep({ name, reduce, from }: { name: string; reduce: boolean; from:
         initial={reduce ? false : { opacity: 0, transform: "translateY(10px)" }}
         animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
         transition={reduce ? instant : { ...fade, delay: 0.32 }}
-        className="mt-8 text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance outline-none md:text-[44px]"
+        className="mt-8 text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance outline-none md:text-[34px] md:leading-[40px]"
       >
         <Words text={t("setup.done.title", { name })} delay={reduce ? 0 : 260} />
       </motion.h1>
@@ -338,50 +320,6 @@ function DoneStep({ name, reduce, from }: { name: string; reduce: boolean; from:
 }
 
 // ----- Steps -----
-
-// Progress through the setup, with no words: Parley's mark, laid down a piece for each screen done (the stem, the band,
-// the wedge), over an outline of the whole. The first run opens by laying the same ribbon (first-run.tsx), so the mark
-// a person saw drawn is the one they finish. The all-set beat's mark grows out of this one.
-function Progress({ step, total, still }: { step: number; total: number; still: boolean }) {
-  const t = useT();
-  const position = t("setup.progress", { step: step + 1, total });
-  // How the mark opens. Arriving from the recovery code, the whole mark is carried here (first-run.tsx): it lands whole, and
-  // at once the ribbon lifts off, leaving the outline to be laid again, a piece for each screen done. Otherwise it is the
-  // outline from the start.
-  const [open, setOpen] = useState<"whole" | "empty" | "shown">(still ? "shown" : "empty");
-  useEffect(() => {
-    if (still) return;
-    if (!markOnItsWay()) {
-      const id = window.setTimeout(() => setOpen("shown"), 120);
-      return () => window.clearTimeout(id);
-    }
-    // Whichever comes first wins: if the mark has already landed, the whole mark is never put up after it.
-    let landed = false;
-    const whole = window.setTimeout(() => {
-      if (!landed) setOpen("whole");
-    }, 0);
-    const show = () => {
-      landed = true;
-      setOpen("shown");
-    };
-    window.addEventListener(LANDED_EVENT, show, { once: true });
-    const late = window.setTimeout(show, 4000);
-    return () => {
-      window.removeEventListener(LANDED_EVENT, show);
-      window.clearTimeout(whole);
-      window.clearTimeout(late);
-    };
-  }, [still]);
-  // A piece for each screen done: nothing on the first screen, and the last piece is laid by finishing (the all-set mark).
-  const laid = open === "whole" ? RIBBON_PIECES : open === "empty" ? 0 : (step * RIBBON_PIECES) / total;
-  return (
-    <div role="progressbar" aria-label={t("setup.label")} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step + 1} aria-valuetext={position} className="flex min-w-0 flex-1 items-center justify-center">
-      <div data-first-run-mark {...{ [HANDOFF_TARGET]: "mark" }} className="w-10">
-        <RibbonMark ghost progress={laid} instant={still || open === "whole"} className="block w-full overflow-visible" />
-      </div>
-    </div>
-  );
-}
 
 // A screen's heading: the question, set as the create-account questions are (auth-screen.tsx), with its reason under it when
 // it has one.
@@ -393,11 +331,11 @@ function StepHead({ title, reason, focus }: { title: string; reason?: string; fo
   }, [focus]);
   return (
     // On a short window (a phone turned sideways) the heading takes less room, so the question still fits above the fold.
-    <div className="mb-7 md:mb-9 [@media(max-height:560px)]:mb-3">
-      <h1 ref={ref} tabIndex={-1} className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance outline-none md:text-[44px]">
+    <div className="mb-7 flex flex-col items-center text-center md:mb-9 [@media(max-height:560px)]:mb-3">
+      <h1 ref={ref} tabIndex={-1} className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance outline-none md:text-[34px] md:leading-[40px]">
         {title}
       </h1>
-      {reason && <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{reason}</p>}
+      {reason && <p className="mt-2 max-w-[34ch] text-[16px] leading-6 text-balance text-muted-foreground">{reason}</p>}
     </div>
   );
 }

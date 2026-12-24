@@ -69,6 +69,7 @@ async function createAccount(page, who, pictures) {
   if (pictures) await pictures();
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
   // The recovery code, drawn as its plate (auth-screen.tsx, RecoveryPlate).

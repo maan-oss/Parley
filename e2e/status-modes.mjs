@@ -20,6 +20,7 @@ async function signup(ctx, first, last, h) {
   await page.getByLabel("First name", { exact: true }).fill(first); await page.getByLabel("Last name", { exact: true }).fill(last);
   await next(page);
   await page.getByLabel("Username", { exact: true }).fill(h);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill("st-pass-9"); await next(page);
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: 20000 }); await page.waitForTimeout(1800);

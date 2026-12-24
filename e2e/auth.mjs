@@ -38,7 +38,7 @@ try {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
-  // Creating an account asks one thing a screen (date of birth, name, username and password; the phone number only in India).
+  // Creating an account asks one thing a screen (birthday, name, username, password; the phone number only in India).
   const next = () => page.locator("form button[type=submit]").click();
   const onStep = (n) => page.locator(`[role="progressbar"][aria-valuenow="${n}"]`).waitFor({ timeout: T });
   // The answers asked for (the date's calendar has a hidden date field of its own behind its button, left out).
@@ -47,8 +47,8 @@ try {
   const settled = (id) => page.waitForFunction((x) => !!document.querySelector(`#auth-${x}`) && !document.querySelector(`#auth-${x}-hint`) && !document.querySelector(`#auth-${x}-error`), id, { timeout: T });
 
   await check("the date of birth is asked first, with why", page.getByText("Parley is for people aged 13 and over.", { exact: false }).waitFor({ timeout: T }));
-  await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "When were you born?", exact: true }).waitFor({ timeout: T }));
-  await check("the progress says this is the first of three", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="3"]').waitFor({ timeout: T }));
+  await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "When’s your birthday?", exact: true }).waitFor({ timeout: T }));
+  await check("the progress says this is the first of four", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="4"]').waitFor({ timeout: T }));
   await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-birthDate", null, { timeout: T }));
   log(/^auth-birthDate(,auth-birthDate-(day|month|year)){2}$/.test(await inputs()), "the first screen asks for the date of birth alone, in three parts", await inputs());
   // The date is typed part by part with the number pad, each part going on to the next when it is full (this browser is
@@ -108,10 +108,10 @@ try {
   await nameField.fill(firstName);
   await page.getByLabel("Last name", { exact: true }).fill(others.join(" "));
   await nameField.press("Enter");
-  await check("Enter goes on to the username and password", onStep(3));
+  await check("Enter goes on to the username", onStep(3));
 
   // 5. The username's rule is shown before anything is wrong, and checked once the field is left.
-  log((await inputs()) === "auth-handle,auth-password", "the last screen asks for the username and password", await inputs());
+  log((await inputs()) === "auth-handle", "the third screen asks for the username alone", await inputs());
   const hint = page.locator("#auth-handle-hint");
   log((await hint.count()) === 1 && (await hint.innerText()).includes("3"), "the username's rule is shown under the answer");
   await page.getByLabel("Username", { exact: true }).fill("a");
@@ -119,14 +119,17 @@ try {
   await page.getByLabel("Username", { exact: true }).fill("ab");
   await page.getByLabel("Username", { exact: true }).blur();
   await check("a username that breaks the rule is flagged when the field is left", errorUnder(page, "handle").waitFor({ timeout: T }));
-  await page.getByLabel("Password", { exact: true }).fill("short");
-  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
   await next();
-  log((await inputs()) === "auth-handle,auth-password", "and Next does not go on past it");
+  log((await inputs()) === "auth-handle", "and Next does not go on past it");
   await page.getByLabel("Username", { exact: true }).fill("abc");
   await check("the message goes as soon as the username is right", errorUnder(page, "handle").waitFor({ state: "detached", timeout: T }));
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
   await check("a valid username shows no hint and no message", settled("handle"));
+  await next();
+  await check("then the password", onStep(4));
+  log((await inputs()) === "auth-password", "the last screen asks for the password alone", await inputs());
+  await page.getByLabel("Password", { exact: true }).fill("short");
+  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
 
   // 5b. A password under the minimum is flagged when it's left, and that clears once it's long enough.
   await page.getByLabel("Password", { exact: true }).blur();
@@ -138,10 +141,10 @@ try {
   await shot(page, "1-signup-fixed.png");
   // Outside India there is no phone screen. This is the last, and its button makes the account.
   const last = ((await page.locator("form button[type=submit]").innerText()) ?? "").trim();
-  log(last === "Create account", "the username and password are the last screen, and its button makes the account", last);
+  log(last === "Create account", "the password is the last screen, and its button makes the account", last);
   await page.getByRole("button", { name: "Back", exact: true }).click();
-  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => (document.querySelector("#auth-name")?.value ?? "").length > 0, null, { timeout: T }));
-  for (let i = 0; i < 2; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
+  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => (document.querySelector("#auth-handle")?.value ?? "").length > 0, null, { timeout: T }));
+  for (let i = 0; i < 3; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
   await check("Back from the first screen is sign in", page.getByRole("button", { name: "Sign in", exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
@@ -151,6 +154,7 @@ try {
   await page.getByLabel("First name", { exact: true }).fill(ANA.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(ANA.pw);
   await page.locator("form button[type=submit]").click();
   // The code is drawn as four groups in a plate whose label is the code with spaces for its dashes.
@@ -181,8 +185,8 @@ try {
   await check("holding it goes on to setup", page.waitForURL("**/setup", { timeout: T }));
   await page.mouse.up().catch(() => {});
 
-  // 7. Sign-in: Forgot your password? sits under the password; the other ways in (a code from another device) are round
-  // buttons beside Sign in, named for what they do.
+  // 7. Sign-in: Forgot your password? sits under the password; the other ways in (a passkey, a code from another
+  // device) are buttons under Sign in, as wide as it, with their names on them.
   const fresh = await newPage();
   await fresh.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await fresh.goto(`${BASE}/welcome`);
@@ -190,10 +194,10 @@ try {
     const forgot = [...document.querySelectorAll("main button")].find((b) => /forgot/i.test(b.textContent ?? ""));
     const pw = document.getElementById("auth-password")?.getBoundingClientRect();
     const submit = document.querySelector("main form button[type=submit]")?.getBoundingClientRect();
-    const code = document.querySelector('main button[aria-label="Link with a code"]')?.getBoundingClientRect();
-    return { forgotUnder: !!forgot && !!pw && forgot.getBoundingClientRect().top >= pw.bottom - 1, codeBeside: !!code && !!submit && Math.abs(code.top + code.height / 2 - (submit.top + submit.height / 2)) < 2 && code.left > submit.left };
+    const code = [...document.querySelectorAll("main button")].find((b) => b.textContent?.trim() === "Link with a code")?.getBoundingClientRect();
+    return { forgotUnder: !!forgot && !!pw && forgot.getBoundingClientRect().top >= pw.bottom - 1, codeUnder: !!code && !!submit && code.top >= submit.bottom && Math.abs(code.width - submit.width) < 2 };
   });
-  log(ways.forgotUnder && ways.codeBeside, "Forgot sits under the password, and Link with a code beside Sign in", JSON.stringify(ways));
+  log(ways.forgotUnder && ways.codeUnder, "Forgot sits under the password, and Link with a code under Sign in", JSON.stringify(ways));
   await shot(fresh, "4-signin.png");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);

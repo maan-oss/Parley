@@ -1,7 +1,7 @@
 "use client";
 
 import type { PhoneProofConfig } from "@/lib/server/phone-proof";
-import { e164Of, providerProof, sendCode, smsTrouble, type SentCode } from "@/lib/phone-sms";
+import { e164Of, shownNumber, providerProof, sendCode, smsTrouble, type SentCode } from "@/lib/phone-sms";
 import { noteSignedIn } from "@/lib/app-lock";
 import { LOOK_COOKIE } from "@/lib/plus-look-script";
 import { AnimatePresence, MotionConfig } from "motion/react";
@@ -27,7 +27,7 @@ import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
 import { useI18n } from "./i18n";
-import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, startCarry, type Way } from "./first-run";
+import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, type Way } from "./first-run";
 import { EASE_CSS } from "./motion";
 import { LanguageButton } from "./language-picker";
 import { InstallChip } from "./install";
@@ -58,22 +58,22 @@ const HANDLE_RULE = /^[a-z0-9]{3,24}$/;
 // The order the fields appear in, so the first one with a problem is the one that takes focus.
 const FIELD_ORDER: FieldName[] = ["phone", "birthDate", "name", "handle", "recovery", "password", "code"];
 // Creating an account, a screen at a time: the number (and the code texted to it), the date of birth, so someone too young has
-// given nothing else, who you are (name and photo), and how you sign in (username and password), which makes the account.
+// given nothing else, the name and photo, the username, and the password, which makes the account.
 // The phone number is asked for only where an account needs one (India, problemOf); Parley is found by name and username,
 // so everywhere else sign-up doesn't ask for a number at all (it can still be added later in Settings).
-const ALL_STEPS = ["phone", "birthDate", "name", "account"] as const;
+const ALL_STEPS = ["phone", "birthDate", "name", "handle", "password"] as const satisfies readonly FieldName[];
 type Step = (typeof ALL_STEPS)[number];
 const NO_PHONE_STEPS: readonly Step[] = ALL_STEPS.filter((s) => s !== "phone");
-// The screen a field is asked on.
-const stepOf = (f: string) => (f === "handle" || f === "password" ? "account" : f) as Step;
-const STEP_TITLE = { name: "auth.step.name", account: "auth.step.account", birthDate: "auth.step.birthDate", phone: "auth.step.phoneProof" } as const;
+// Each question's picture; the name's is the person's own photo.
+const STEP_ART: Record<Exclude<Step, "name">, string> = { phone: "phone", birthDate: "birthday", handle: "username", password: "password" };
+const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phoneProof" } as const;
 
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 metal-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
-// The other ways in, round beside Sign in: a passkey, a code from another device.
+// The other ways in, under Sign in: a passkey, a code from another device.
 const otherWay =
-  "glass grid size-12 shrink-0 place-items-center rounded-full text-foreground/85 transition-[transform,background-color,color] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.94] disabled:opacity-50";
+  "glass-tile flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full text-[15.5px] font-semibold transition-[transform,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.98] disabled:opacity-50";
 
 // The field a refusal from the server is about, so it shows under that field rather than at the bottom.
 const FIELD_OF: Partial<Record<string, FieldName>> = {
@@ -181,7 +181,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     void phoneProof().then(setProving, () => {});
   }, [mode, proving]);
   const proveOn = !!proving?.required && !!proving.web;
-  const STEPS: readonly Step[] = inBrowser || proveOn ? ALL_STEPS : NO_PHONE_STEPS;
+  const STEPS: readonly Step[] = (inBrowser || proveOn ? ALL_STEPS : NO_PHONE_STEPS).filter((s) => !(oauth && s === "password"));
   const stepping = mode === "up";
   const asked: Step | null = stepping ? (STEPS[step] ?? null) : null;
   // A browser that has never opened Parley is shown the opening film first (HelloFilm, components/parley/first-run.tsx), which
@@ -219,7 +219,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     }
     if (!asked) return;
     if (coarsePointer() && !typing.current) return;
-    const id = window.setTimeout(() => document.getElementById(`auth-${asked === "account" ? "handle" : asked}`)?.focus({ preventScroll: true }), 40);
+    const id = window.setTimeout(() => document.getElementById(`auth-${asked}`)?.focus({ preventScroll: true }), 40);
     return () => window.clearTimeout(id);
   }, [asked]);
   // The bot check, when the server has it on (bot-check.ts). Nobody sees it unless Cloudflare asks them to tick it.
@@ -305,7 +305,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // keys.
   // Nothing typed yet on the username step: a few free ones made from the name, to take with a tap.
   useEffect(() => {
-    if (mode !== "up" || asked !== "account" || handle !== "" || !name.trim()) return;
+    if (mode !== "up" || asked !== "handle" || handle !== "" || !name.trim()) return;
     let live = true;
     void suggestHandles(name, "").then((list) => { if (live) setIdeas(list); }).catch(() => {});
     return () => {
@@ -373,6 +373,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     setProblems({});
     // From the code, back to the number (to change it).
     if (sent) {
+      setMoved(-1);
       setSent(null);
       return;
     }
@@ -391,8 +392,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const done = () => {
     if (created) keepSignupLook(handle, look);
     if (adding) return adding.onAdded(created);
-    // A new account goes on to setup, a page loaded afresh: the mark is carried across the load (first-run.tsx).
-    if (created) startCarry(document.querySelector("[data-intro-mark]"), "/setup");
     void arrive(created ? afterSignUp() : afterSignIn());
   };
 
@@ -553,7 +552,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     bump(bad);
     if (bad[0]) {
       // Creating an account: the screen that asks for it comes back (its field takes the cursor when it does).
-      const at = stepping ? STEPS.indexOf(stepOf(bad[0])) : -1;
+      const at = stepping ? STEPS.indexOf(bad[0] as Step) : -1;
       if (at >= 0 && at !== step) {
         setMoved(at > step ? 1 : -1);
         setStep(at);
@@ -573,7 +572,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     setProblems({ [field ?? "form"]: { failure } });
     if (field) {
       bump([field]);
-      const at = stepping ? STEPS.indexOf(stepOf(field)) : -1;
+      const at = stepping ? STEPS.indexOf(field as Step) : -1;
       if (at >= 0 && at !== step) setStep(at);
       else formRef.current?.querySelector<HTMLInputElement>(`#auth-${field}`)?.focus();
     }
@@ -606,6 +605,25 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     }
   };
 
+  // Texts a code to the number, the first time or again: the page for the code opens once it has gone.
+  const textCode = async (to: string) => {
+    if (!proving?.web) return;
+    const at: FieldName = sent ? "code" : "phone";
+    setBusy(true);
+    try {
+      const code = await sendCode(proving.web, to, "auth-sms-anchor", lang);
+      setMoved(1);
+      setSent({ to, at: clock(), code });
+      setSmsCode("");
+      setProblems({});
+    } catch {
+      setProblems({ [at]: { check: "auth.code.sendFailed" } });
+      bump([at]);
+    } finally {
+      setBusy(false);
+    }
+  };
+
   // Proving the number: the first press of Next texts the code; the next one (or the sixth digit, by itself) checks it. True
   // once the number is proved, here or before.
   const provePhone = async (): Promise<boolean> => {
@@ -615,15 +633,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     setBusy(true);
     try {
       if (!sent || sent.to !== to) {
-        try {
-          const code = await sendCode(proving.web, to, "auth-sms-anchor", lang);
-          setSent({ to, at: clock(), code });
-          setSmsCode("");
-          setProblems({});
-        } catch {
-          setProblems({ phone: { check: "auth.code.sendFailed" } });
-          bump(["phone"]);
-        }
+        await textCode(to);
         return false;
       }
       // Read from the field: the sixth digit sends the form in the same moment it is typed.
@@ -654,8 +664,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     const vals = filled();
     typing.current = !!document.activeElement?.matches("input");
     // Creating an account, before its last screen: this screen's answer is checked, and the next one asked.
-    if (asked && asked !== "account") {
-      const problem: Problem | undefined = problemOf(asked, vals[asked]);
+    if (asked && step < STEPS.length - 1) {
+      const problem: Problem | undefined = problemOf(asked, vals[asked]) ?? (asked === "handle" && handleTakenNow ? { failure: failure("auth.handleTaken") } : undefined);
       if (problem) {
         setProblems({ [asked]: problem });
         bump([asked]);
@@ -773,16 +783,17 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </div>
           </div>
         ) : (
-          // A new account's first run: the same screen as the questions before it, the mark staying small at the top.
-          <div className="mb-2 text-start">
-            <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t("auth.recovery.title")}</h1>
-            <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground md:mt-4 md:text-[17px]">{t("auth.recovery.body")}</p>
+          // A new account's first run: the same layout as the questions before it.
+          <div className="mb-2 flex flex-col items-center text-center">
+            <StepArt name="recovery" />
+            <h1 className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]">{t("auth.recovery.title")}</h1>
+            <p className="mt-2 max-w-[36ch] text-[16px] leading-6 text-balance text-muted-foreground">{t("auth.recovery.body")}</p>
           </div>
         )}
         <RecoveryPlate code={recoveryCode} />
-        <div className="grid grid-cols-2 gap-2.5">
-          <CopyButton text={recoveryCode} onCopied={(ok) => { if (!ok) refuse({ error: t("common.copyFailed") }); }} className="w-full" />
-          <ActionButton icon={Download} label={t("auth.recovery.download")} doneLabel={t("auth.recovery.downloaded")} onRun={download} className="w-full" />
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2.5">
+          <CopyButton text={recoveryCode} onCopied={(ok) => { if (!ok) refuse({ error: t("common.copyFailed") }); }} className="w-full min-w-0 px-2" />
+          <ActionButton icon={Download} label={t("auth.recovery.download")} doneLabel={t("auth.recovery.downloaded")} onRun={download} className="w-full min-w-0 px-2" />
         </div>
         {problems.form && (
           <p role="alert" className="-mt-2 flex items-start gap-2 rounded-2xl bg-destructive/10 px-4 py-3 text-[14px] leading-snug text-destructive">
@@ -801,10 +812,16 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       : asked === "phone"
         ? proveOn
           ? sent
-            ? t("auth.code.sentTo", { number: sent.to })
+            ? t("auth.code.sentTo", { number: shownNumber(sent.to) })
             : t("auth.field.phoneProofHint")
           : t("errors.auth.phoneRequired")
-        : null;
+        : asked === "name"
+          ? t("auth.step.nameWhy")
+          : asked === "handle"
+            ? t("auth.step.usernameWhy")
+            : asked === "password"
+              ? t("auth.field.passwordRule", { min: MIN_PASSWORD })
+              : null;
   const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
   // A recovery code belongs to one username, so the code can't be pasted or sent until the username is typed.
   const needsName = mode === "recover" && !handle.trim();
@@ -819,7 +836,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       : undefined;
   const passwordOk = mode !== "in" && password.length >= MIN_PASSWORD;
   const passwordHint =
-    mode === "in" || passwordOk
+    mode === "in" || passwordOk || (asked === "password" && !password)
       ? undefined
       : password.length > 0
         ? t("auth.field.addMore", { count: MIN_PASSWORD - password.length })
@@ -827,7 +844,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
 
   // Whether this create-account screen's answer is ready to go on with. Next is quiet until it is (it can still be pressed:
   // that is how an answer that isn't right gets told what is wrong with it).
-  const stepReady = asked === "name" ? !!name.trim() : asked === "account" ? handleOk && !handleTakenNow && (!!oauth || passwordOk) : asked === "birthDate" ? ageGate(birthDate) === "ok" : sent ? smsCode.length === 6 : !!e164Of(phone, country);
+  const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : sent ? smsCode.length === 6 : !!e164Of(phone, country);
   // How a screen's own parts come in after a move: all together (data-step-in takes the stagger's wait off them).
   const stepIn = moved === 1 ? "[animation:step-in-end_420ms_var(--ease-out)_both]" : moved === -1 ? "[animation:step-in-start_420ms_var(--ease-out)_both]" : undefined;
   // Sign in opened straight (not out of the first-run film, which carries the mark in itself): the mark settles from above,
@@ -865,7 +882,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
             {/* How far along this is (StepDots, shared with every set-up of a few pages). */}
-            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute inset-x-0 -bottom-5 md:-bottom-7" />
+            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute inset-x-14 top-1/2 -translate-y-1/2" />
           </>
         ) : null
       }
@@ -875,9 +892,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           jump with it. It comes in together with the form, as one screen. */}
       {mode === "recover" ? (
         <div key="recover" data-step-in={moved ? "" : undefined} className={cn("flex flex-col items-center gap-4 text-center", stepIn)}>
-          <Logo size={56} className="drop-shadow-[0_16px_22px_rgb(0_0_0/0.22)]" />
-          <div>
-            <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
+          <StepArt name="password" />
+          <div className="-mt-3">
+            <h1 className="text-[28px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
           </div>
         </div>
       ) : intro || asked ? null : (
@@ -905,10 +922,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         </p>
       )}
 
+      {/* Firebase's invisible check that a person is asking for the code sits here, outside the pages that come and go. */}
+      {proveOn && stepping && <div id="auth-sms-anchor" className="absolute" />}
+
       {/* Creating an account, the form is one screen a question: keyed by the screen, so each rises in whole. */}
       <form
         ref={formRef}
-        key={asked ? `step-${asked}` : `form-${mode}`}
+        key={asked ? `step-${asked}${asked === "phone" && sent ? "-code" : ""}` : `form-${mode}`}
         onSubmit={onSubmit}
         onMouseDown={keepFieldFocus}
         // The first press or key on the page lets the page read a password the browser filled as it opened: the form takes it
@@ -920,16 +940,16 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         className={cn("flex flex-col", asked ? "flex-1" : "-mb-2", stepIn, !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]", entering && "[animation:auth-rise_480ms_var(--ease-out)_80ms_both]")}
       >
         {asked && (
-          <div className="mb-7 text-start md:mb-9">
-            <h1 className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[40px] md:leading-[46px]">{t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])}</h1>
-            {stepReason && <p className="mt-2 text-[16px] leading-6 text-muted-foreground md:mt-3 md:text-[17px]">{stepReason}</p>}
+          <div className="mb-7 flex flex-col items-center text-center">
+            {asked === "name" ? <SignupPhoto value={look} onChange={setLook} /> : <StepArt name={asked === "phone" && sent ? "code" : STEP_ART[asked]} />}
+            <h1 className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]">{t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])}</h1>
+            {stepReason && <p className="mt-2 max-w-[34ch] text-[16px] leading-6 text-balance text-muted-foreground">{stepReason}</p>}
           </div>
         )}
         <AnimatePresence initial={false}>
           {asked === "name" && (
             <Reveal eased key="name">
-              <SignupPhoto value={look} onChange={setLook} />
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="flex flex-col">
                 <TextField
                   id="auth-name"
                   big
@@ -948,10 +968,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
         </AnimatePresence>
-        {(!asked || asked === "account") && (
+        {(!asked || asked === "handle") && (
         <TextField
           id="auth-handle"
-          big={stepping}
+          big
           label={t("auth.field.username")}
           value={handle}
           onChange={edit("handle", setHandle, (v) => (mode === "up" ? v.toLowerCase().replace(/[^a-z0-9]/g, "") : v.toLowerCase()))}
@@ -969,7 +989,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         )}
         {/* Taken: a few free ones made from the name, to pick with a tap. */}
         <AnimatePresence initial={false}>
-          {asked === "account" && (handleTakenNow || handle === "") && ideas.length > 0 && !(handleFocused && coarsePointer()) && (
+          {asked === "handle" && (handleTakenNow || handle === "") && ideas.length > 0 && !(handleFocused && coarsePointer()) && (
             <Reveal eased key="ideas">
               <div className="-mt-1 mb-2 flex flex-col gap-2 px-1" data-handle-ideas>
                 <p className="text-[13px] font-semibold text-muted-foreground">{t("auth.username.suggest")}</p>
@@ -1004,10 +1024,15 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
         </AnimatePresence>
-        {(!asked || (asked === "account" && !oauth)) && (
+        {asked === "password" && (
+          // The username chosen on the screen before, for the browser's password manager: it saves the new password under the
+          // username. Out of sight, and out of the tab order.
+          <input type="text" name="username" autoComplete="username" value={handle} readOnly tabIndex={-1} aria-hidden className="sr-only" />
+        )}
+        {(!asked || asked === "password") && (
         <TextField
           id="auth-password"
-          big={stepping}
+          big
           label={passwordLabel}
           type={showPassword ? "text" : "password"}
           value={password}
@@ -1040,8 +1065,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         )}
         {/* Forgot the password: small, under the password, where it is looked for (an iPhone's own sign-ins put it there). */}
         {mode === "in" && !needsCode && (
-          <div className="-mt-1.5 mb-1 flex justify-end">
-            <button type="button" onClick={() => switchMode("recover")} className="rounded-full px-2.5 py-1 text-[13.5px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <div className="-mt-0.5 mb-3 flex justify-center">
+            <button type="button" onClick={() => switchMode("recover")} className="rounded-full px-3 py-1.5 text-[14.5px] font-semibold transition-opacity hover:opacity-70">
               {t("auth.link.forgot")}
             </button>
           </div>
@@ -1081,15 +1106,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                     error={words(problems.code)}
                     shake={tries.code}
                   />
-                  <div className="-ms-3 mt-3 flex flex-wrap gap-x-1 gap-y-1 text-[15px]">
+                  <div className="mt-3 flex flex-wrap justify-center gap-x-1 gap-y-1 text-[15px]">
                     <button type="button" className={textLink} disabled={busy} onClick={stepBack}>
                       {t("auth.code.change")}
                     </button>
-                    <button type="button" className={textLink} disabled={busy || resendIn > 0} onClick={() => {
-                        // A new code to the same number: back to sending, and sent again at once.
-                        setSent(null);
-                        window.setTimeout(() => formRef.current?.requestSubmit(), 30);
-                      }}>
+                    <button type="button" className={textLink} disabled={busy || resendIn > 0} onClick={() => void textCode(sent.to)}>
                       {resendIn > 0 ? `${t("auth.code.resend")} (0:${String(resendIn).padStart(2, "0")})` : t("auth.code.resend")}
                     </button>
                   </div>
@@ -1107,8 +1128,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                   shake={tries.phone}
                 />
               )}
-              {/* Firebase's invisible check that a person is asking for the code sits here. */}
-              {proveOn && <div id="auth-sms-anchor" />}
               {simAsked && simRead && (
                 <div className="mt-3 rounded-2xl border border-border p-4">
                   {simRead.permission !== "granted" ? (
@@ -1167,7 +1186,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         {botOn && <div ref={setBotBox} data-bot-box={botAsking ? "asking" : "quiet"} className={botAsking ? "mb-3" : "h-0 overflow-hidden"} />}
         {/* A create-account screen's button is at the foot of the screen, above the keyboard on a phone. */}
         {asked && <div className="min-h-8 flex-1" />}
-        {asked === "account" && (
+        {asked && step === STEPS.length - 1 && (
           // To read before the account is made.
           <p data-legal className="mb-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[13px] text-muted-foreground">
             <a href="/terms" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-foreground">{t("settings.help.terms")}</a>
@@ -1175,7 +1194,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           </p>
         )}
         <div className={cn("flex items-center gap-2.5", !asked && "mt-1 mb-2")}>
-          <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, "min-w-0 flex-1", asked && "h-14 text-[17px]")}>
+          <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, "h-14 min-w-0 flex-1 text-[17px]")}>
             {busy && <Spinner size={17} />}
             {busy
               ? t("common.working")
@@ -1189,19 +1208,22 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                     : t("auth.submit.signUp")
                   : t("auth.submit.reset")}
           </button>
-          {/* The other ways in, beside the button rather than as rows of their own under it: a passkey, and a code from the
-              app on another device. */}
-          {mode === "in" && !needsCode && canPasskey && (
-            <button type="button" onClick={() => void signInWithPasskey()} disabled={busy} aria-label={t("auth.passkey.signIn")} title={t("auth.passkey.signIn")} className={otherWay}>
-              <KeyRound size={19} strokeWidth={1.9} aria-hidden />
-            </button>
-          )}
-          {mode === "in" && !needsCode && (
-            <button type="button" onClick={() => switchMode("link")} disabled={busy} aria-label={t("auth.link.withCode")} title={t("auth.link.withCode")} className={otherWay}>
-              <QrCode size={19} strokeWidth={1.9} aria-hidden />
-            </button>
-          )}
         </div>
+        {/* The other ways in, each by its name: a passkey, and a code from the app on another device. */}
+        {mode === "in" && !needsCode && (
+          <div className="mt-1 mb-2 flex flex-col gap-2.5">
+            {canPasskey && (
+              <button type="button" onClick={() => void signInWithPasskey()} disabled={busy} className={otherWay}>
+                <KeyRound size={18} strokeWidth={1.9} aria-hidden />
+                {t("auth.passkey.signIn")}
+              </button>
+            )}
+            <button type="button" onClick={() => switchMode("link")} disabled={busy} className={otherWay}>
+              <QrCode size={18} strokeWidth={1.9} aria-hidden />
+              {t("auth.link.withCode")}
+            </button>
+          </div>
+        )}
         {/* Nobody sees this field or tabs to it; a script that fills in every field fills it in too (signUp refuses it). */}
         {mode === "up" && <input name="website" tabIndex={-1} autoComplete="off" aria-hidden value={trap} onChange={(e) => setTrap(e.target.value)} className="pointer-events-none absolute h-0 w-0 opacity-0" />}
         {providers.length > 0 && ((mode === "in" && !needsCode) || (mode === "up" && step === 0 && !oauth)) && (
@@ -1279,6 +1301,19 @@ function RecoveryPlate({ code }: { code: string }) {
   );
 }
 
+// The picture over a question (public/onboarding), in the empty pages' own style, with one drawn for the night. While a phone's
+// keyboard is up it steps aside (globals.css), so the question and its field have the room.
+function StepArt({ name }: { name: string }) {
+  return (
+    <span aria-hidden data-step-art className="mb-4 block size-[148px] md:size-[168px]">
+      {["", "-dark"].map((night) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={night} src={`/onboarding/${name}${night}.webp`} alt="" width={720} height={720} draggable={false} fetchPriority="high" className={cn("size-full select-none", night ? "hidden dark:block" : "block dark:hidden")} />
+      ))}
+    </span>
+  );
+}
+
 // The code from a text message: six boxes, drawn over one real field, so the keyboard's own offer of the code, a paste and a
 // screen reader all have the one field to deal with.
 function CodeBoxes({ id, label, value, onChange, error, shake }: { id: string; label: string; value: string; onChange: (raw: string) => void; error?: string | null; shake?: number }) {
@@ -1287,7 +1322,7 @@ function CodeBoxes({ id, label, value, onChange, error, shake }: { id: string; l
   const at = Math.min(value.length, 5);
   return (
     <div className="pb-3">
-      <div ref={shaker} dir="ltr" className="relative flex max-w-[340px] gap-2">
+      <div ref={shaker} dir="ltr" className="relative mx-auto flex max-w-[360px] gap-2">
         {Array.from({ length: 6 }, (_, i) => (
           <span key={i} aria-hidden data-on={(on && i === at) || undefined} className={cn("grid h-14 min-w-0 flex-1 place-items-center rounded-[16px] border bg-(--field) text-[24px] font-semibold tabular-nums transition-colors duration-150", error ? "border-destructive" : on && i === at ? "border-foreground/70" : "border-foreground/18")}>
             {value[i] ?? (on && i === at ? <span className="h-6 w-[2px] rounded-full bg-foreground [animation:caret-blink_1.1s_steps(1)_infinite]" /> : null)}
@@ -1310,7 +1345,7 @@ function CodeBoxes({ id, label, value, onChange, error, shake }: { id: string; l
         />
       </div>
       {error && (
-        <p id={`${id}-error`} role="alert" className="flex items-start gap-1.5 px-1 pt-2 text-[13px] leading-snug text-destructive">
+        <p id={`${id}-error`} role="alert" className="flex items-start justify-center gap-1.5 px-1 pt-2.5 text-[13px] leading-snug text-destructive">
           <CircleAlert size={14} className="mt-[2px] shrink-0" />
           {error}
         </p>
@@ -1725,7 +1760,7 @@ let flown: DOMRect | null = null;
 // held it, at `from`) to its place at the top, and the name rises in after it. The form sits below them, centred, at every
 // width. The move, the shadow and the name's rise are all left to the browser's own animator (no script runs per frame), so
 // the hand-over stays smooth on a slow phone.
-function Intro({ settled, from, quiet, compact = false }: { settled: boolean; from: DOMRect | null; quiet: boolean; compact?: boolean }) {
+function Intro({ settled, from }: { settled: boolean; from: DOMRect | null }) {
   const mark = useRef<HTMLDivElement>(null);
   const lit = useRef<HTMLDivElement>(null);
   const shown = useRef(false);
@@ -1752,44 +1787,20 @@ function Intro({ settled, from, quiet, compact = false }: { settled: boolean; fr
     // larger size and read as a haze.
     lit.current?.animate([{ filter: MARK_SHADOW_OFF }, { filter: MARK_SHADOW }], { duration: 360, delay: SETTLE_MS - 120, easing: EASE_CSS, fill: "backwards" });
   }, [settled, from]);
-  // Between sign in (the mark large, the name under it) and the create-account screens (the mark small, alone at the top),
-  // the mark moves and changes size as one thing, from where it was drawn last.
-  const last = useRef<DOMRect | null>(null);
-  useLayoutEffect(() => {
-    const el = mark.current;
-    const was = last.current;
-    if (!el || !was || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const to = el.getBoundingClientRect();
-    if (to.width === 0 || Math.abs(to.width - was.width) < 1) return;
-    const dx = was.left + was.width / 2 - (to.left + to.width / 2);
-    const dy = was.top + was.height / 2 - (to.top + to.height / 2);
-    el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${was.width / to.width})` }, { transform: "none" }], { duration: 380, easing: EASE_CSS });
-  }, [compact]);
-  useLayoutEffect(() => {
-    last.current = mark.current?.getBoundingClientRect() ?? null;
-  });
   return (
-    <div className={cn("flex flex-col items-center text-center", compact ? "gap-0" : "gap-6")}>
-      <div className={cn("grid place-items-center", compact ? "h-[46px] w-[40px]" : "h-[109px] w-[96px]")}>
+    <div className="flex flex-col items-center gap-6 text-center [@media(max-height:700px)]:gap-3">
+      <div className="grid h-[109px] w-[96px] place-items-center [@media(max-height:700px)]:h-[72px] [@media(max-height:700px)]:[&_svg]:h-[72px] [@media(max-height:700px)]:[&_svg]:w-auto">
         {settled && (
           <div ref={mark} data-intro-mark>
-            <div ref={lit} style={{ filter: compact ? "none" : MARK_SHADOW }}>
-              <Logo size={compact ? 40 : LAUNCH_SIZE} />
+            <div ref={lit} style={{ filter: MARK_SHADOW }}>
+              <Logo size={LAUNCH_SIZE} />
             </div>
           </div>
         )}
       </div>
-      {/* The screen's heading on the form; on a screen with a heading of its own (the recovery code) it is the name only. One
-          element either way, so the name stays put when the screen under it changes. A create-account screen's question is
-          its heading, and the mark stands alone. */}
-      {!compact && (
-        <div
-          {...(quiet ? null : { role: "heading", "aria-level": 1 })}
-          className={cn("text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]", settled ? "[animation:enter-rise_420ms_var(--ease-out)_300ms_both]" : "opacity-0")}
-        >
-          Parley
-        </div>
-      )}
+      <div role="heading" aria-level={1} className={cn("text-[34px] leading-none font-bold tracking-[-0.03em] md:text-[46px]", settled ? "[animation:enter-rise_420ms_var(--ease-out)_300ms_both]" : "opacity-0")}>
+        Parley
+      </div>
     </div>
   );
 }
@@ -1881,12 +1892,12 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
         <main ref={page} inert={hello && launching} onPointerDown={awayFromField} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
           {/* One column, the full height of the screen: the screen's own content, then the foot. Sign in sits in the middle of
               what is left; a create-account screen starts at the top and its form reaches down to the foot. */}
-          <div className={cn("mx-auto flex w-full flex-1 shrink-0 flex-col items-center px-5 md:px-10", steps ? "max-w-[440px] pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:pt-[11vh]" : "max-w-[400px]")}>
-            <div className={cn("flex w-full flex-col items-center", steps ? "flex-1 gap-12 md:gap-20" : "my-auto gap-10 py-10 md:py-14")}>
+          <div className={cn("mx-auto flex w-full flex-1 shrink-0 flex-col items-center px-5 md:px-10", steps ? "max-w-[440px] pt-[calc(env(safe-area-inset-top)+0.75rem)] md:max-w-[520px] md:pt-[8vh]" : "max-w-[400px]")}>
+            <div className={cn("flex w-full flex-col items-center", steps ? "flex-1 gap-5 md:gap-8" : "my-auto gap-10 py-10 md:py-14 [@media(max-height:700px)]:gap-5 [@media(max-height:700px)]:py-4")}>
               <div className="relative flex w-full justify-center">
                 {/* Back and the progress wait with the form: nothing of the screen shows before the mark has landed. */}
                 {bar && <div className={cn("absolute inset-0", risen ? "[animation:enter-rise_640ms_var(--ease-out)_both]" : "opacity-0")}>{bar}</div>}
-                <Intro settled={settled} from={from} quiet={stage !== "form"} compact={steps} />
+                {steps ? <div className="h-11" /> : <Intro settled={settled} from={from} />}
               </div>
               {/* During the launch the form waits, hidden, so it rises after the mark has landed, not under the cover. */}
               {/* Keyed by what the screen is showing, so a new one rises in under the mark, which stays. (Sign in and the
@@ -1903,9 +1914,9 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
           {/* Sign in is centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. The
               create-account questions sit as they do on the first screen: one column from near the top, the question under
               Back and the progress, Next at the foot. */}
-          <div className={cn("enter-stagger flex w-full shrink-0 flex-col gap-5", steps ? "mx-auto max-w-[440px] flex-1 md:max-w-[620px] md:pt-[7vh]" : "m-auto max-w-[400px] py-6")}>
+          <div className={cn("enter-stagger flex w-full shrink-0 flex-col gap-5", steps ? "mx-auto max-w-[440px] flex-1 md:max-w-[520px] md:pt-[5vh]" : "m-auto max-w-[400px] py-6")}>
             {/* Over the app (adding an account) there is no mark: Back and the progress have a row of their own. */}
-            {bar && <div className="relative mb-6 h-10 w-full md:mb-10">{bar}</div>}
+            {bar && <div className="relative h-11 w-full">{bar}</div>}
             {children}
             {foot && <div className="flex flex-col items-center gap-1.5">{foot}</div>}
           </div>

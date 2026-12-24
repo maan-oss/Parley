@@ -125,6 +125,7 @@ try {
   await A.getByLabel("First name", { exact: true }).fill(ANA.name);
   await A.locator("form button[type=submit]").click();
   await A.getByLabel("Username", { exact: true }).fill(ANA.handle);
+  await A.locator("form button[type=submit]").click();
   await A.getByLabel("Password", { exact: true }).fill(ANA.pw);
   await A.locator("form button[type=submit]").click();
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });

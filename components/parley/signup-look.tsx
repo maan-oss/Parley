@@ -38,17 +38,17 @@ export function SignupPhoto({ value, onChange }: { value: SignupLook; onChange: 
     });
   }, []);
   return (
-    <div className="mb-6" data-signup-pictures>
-      <button type="button" onClick={() => input.current?.click()} className="group flex items-center gap-4 rounded-full pe-4 text-start transition-transform active:scale-[0.98]">
-        <span className="relative grid size-[88px] shrink-0 place-items-center overflow-hidden rounded-full bg-foreground/[0.07] text-foreground/60 transition-colors group-hover:bg-foreground/[0.1]">
+    <div className="mb-4 flex flex-col items-center" data-signup-pictures>
+      <button type="button" onClick={() => input.current?.click()} className="group flex flex-col items-center gap-2.5 rounded-[24px] px-3 transition-transform active:scale-[0.97]">
+        <span className="relative grid size-[116px] [@media(max-height:700px)]:size-[92px] shrink-0 place-items-center overflow-hidden rounded-full bg-foreground/[0.07] text-foreground/60 transition-colors group-hover:bg-foreground/[0.1]">
           {value.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value.photo} alt="" className="size-full object-cover [animation:fade-in_260ms_ease-out_both]" />
           ) : (
-            <Camera size={28} strokeWidth={1.7} aria-hidden />
+            <Camera size={34} strokeWidth={1.6} aria-hidden />
           )}
         </span>
-        <span className="text-[16px] font-semibold">{t(value.photo ? "media.photo.changeProfile" : "media.photo.addProfile")}</span>
+        <span className="text-[15px] font-semibold">{t(value.photo ? "media.photo.changeProfile" : "media.photo.addProfile")}</span>
       </button>
       <input
         ref={input}

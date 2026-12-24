@@ -31,6 +31,7 @@ async function signUp(page, who) {
   await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
@@ -136,6 +137,7 @@ try {
   await E.getByLabel("First name", { exact: true }).fill(EVE.name);
   await E.locator("form button[type=submit]").click();
   await E.getByLabel("Username", { exact: true }).fill(EVE.handle);
+  await E.locator("form button[type=submit]").click();
   await E.getByLabel("Password", { exact: true }).fill(EVE.pw);
   await E.locator("form button[type=submit]").click();
   await E.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");

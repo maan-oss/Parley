@@ -79,6 +79,7 @@ async function signUp(page, who) {
   await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
   const code = await recoveryCodeOf(page);

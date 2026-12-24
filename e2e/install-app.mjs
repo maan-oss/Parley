@@ -137,6 +137,7 @@ try {
     await p.getByLabel("First name", { exact: true }).fill(ADA.name);
     await p.locator("form button[type=submit]").click();
     await p.getByLabel("Username", { exact: true }).fill(ADA.handle);
+    await p.locator("form button[type=submit]").click();
     await p.getByLabel("Password", { exact: true }).fill(ADA.pw);
     await p.locator("form button[type=submit]").click();
     await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");

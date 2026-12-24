@@ -1,6 +1,7 @@
 "use server";
 
 import { notePhotoView, photoViewCount } from "@/lib/server/photo-views";
+import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import { reservedName } from "@/lib/reserved-names";
 import { randomBytes, randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
@@ -430,7 +431,9 @@ export async function signUp(input: { name: string; handle: string; password: st
     );
     if (via) await run("INSERT INTO sign_in_links (provider, subject, user_id, created_at) VALUES (?, ?, ?, ?)", [via.provider, via.subject, id, Date.now()]);
     const me: User = { id, name, handle, phone: phone ?? "", hue, about: "", photo: "", banner: "", online: true, lastSeen: null, isMe: true };
-    await writeDoc(id, emptyState(me, { ...defaultSettings(), language }));
+    // The look this browser already has (dark, say) stays as it is; the Android app sends no cookie and gets the default.
+    const theme = parseTheme((await cookies()).get(THEME_COOKIE)?.value);
+    await writeDoc(id, emptyState(me, { ...defaultSettings(), language, theme }));
     return true;
   });
   if (made !== true) return made;

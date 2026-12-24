@@ -63,10 +63,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
+import app.parley.android.R
 import app.parley.android.data.PhoneProof
 import app.parley.android.data.SocialSignIn
 import app.parley.android.data.t
-import app.parley.android.ui.components.LogoMark
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
@@ -193,15 +193,15 @@ private fun PhotoPick(photo: ByteArray?, onPhoto: (ByteArray) -> Unit) {
         }
     }
     val shown = remember(photo) { photo?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size)?.let { b -> b.asImageBitmap() } } }
-    Row(
-        Modifier.clip(CircleShape).press(scaleTo = 0.98f) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }.padding(end = 16.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
+    Column(
+        Modifier.clip(RoundedCornerShape(24.dp)).press(scaleTo = 0.97f) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }.padding(horizontal = 12.dp, vertical = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(Modifier.size(88.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(116.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
             if (shown != null) androidx.compose.foundation.Image(shown, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
-            else Icon(Lucide.camera, c.foreground.copy(alpha = 0.6f), size = 28.dp, stroke = 1.7f)
+            else Icon(Lucide.camera, c.foreground.copy(alpha = 0.6f), size = 34.dp, stroke = 1.6f)
         }
-        Txt(t(if (photo != null) "media.photo.changeProfile" else "media.photo.addProfile"), P.type.body.copy(fontSize = 16.sp), weight = FontWeight.SemiBold)
+        Txt(t(if (photo != null) "media.photo.changeProfile" else "media.photo.addProfile"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold)
     }
 }
 
@@ -329,18 +329,43 @@ private fun CountryList(value: String?, onPick: (String) -> Unit) {
     }
 }
 
+/** The pictures over the questions (public/onboarding on the website), in the empty pages' own style, each with one drawn for the night. */
+internal enum class StepPicture(val day: Int, val night: Int) {
+    Phone(R.drawable.onb_phone, R.drawable.onb_phone_night), Code(R.drawable.onb_code, R.drawable.onb_code_night), Birthday(R.drawable.onb_birthday, R.drawable.onb_birthday_night),
+    Username(R.drawable.onb_username, R.drawable.onb_username_night), Password(R.drawable.onb_password, R.drawable.onb_password_night), Recovery(R.drawable.onb_recovery, R.drawable.onb_recovery_night),
+    SignIn(R.drawable.onb_signin, R.drawable.onb_signin_night),
+}
+
+/** A question's picture. While the keyboard is up it steps aside, so the question and its field have the room. */
+@Composable
+internal fun StepArt(picture: StepPicture, away: Boolean = false) {
+    AnimatedVisibility(!away, enter = fadeIn(tween(240)) + expandVertically(tween(320)), exit = fadeOut(tween(140)) + shrinkVertically(tween(300))) {
+        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(if (P.colors.dark) picture.night else picture.day), null, Modifier.padding(top = 12.dp, bottom = 14.dp).size(156.dp))
+    }
+    if (away) Spacer(Modifier.height(18.dp))
+}
+
+/** The top of every screen here: Back, and how far along this is in the middle of the same row. */
+@Composable
+internal fun StepTop(at: Int, count: Int, onBack: (() -> Unit)?) {
+    Box(Modifier.fillMaxWidth().padding(top = 12.dp).height(44.dp), contentAlignment = Alignment.Center) {
+        if (onBack != null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.CenterStart)) { onBack() }
+        if (count > 0) StepDots(at, count)
+    }
+}
+
 /** What is wrong with a field, or what it is for, on the line under it. */
 @Composable
 private fun Under(hint: String?, problem: String? = null) {
     val c = P.colors
-    if (problem ?: hint != null) Txt(problem ?: hint!!, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = if (problem != null) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 6.dp))
+    if (problem ?: hint != null) Txt(problem ?: hint!!, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = if (problem != null) c.destructive else c.mutedForeground, modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp))
 }
 
 /**
  * Creating an account as the website does it (auth-screen.tsx), a screen at a time: the phone number where one is needed (and the code
- * texted to it), the date of birth, so someone too young has given nothing else, who you are (name and photo), and how you sign in
- * (username and password), which makes the account; then the recovery code. Every screen stands on one layout: Back, the mark and how
- * far along this is at the top, the question, its field, and one button at the foot that rides over the keyboard. Only what is
+ * texted to it, on a screen of its own), the date of birth, so someone too young has given nothing else, the name and photo, the
+ * username, and the password, which makes the account; then the recovery code. Every screen stands on one layout: Back and how far
+ * along this is at the top, a picture, the question, its field, and one button at the foot that rides over the keyboard. Only what is
  * between them moves. What has been answered is kept if Android closes the app half way (not the password).
  */
 @Composable
@@ -353,7 +378,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     val region = remember { Locale.getDefault().country.ifEmpty { null } }
     // An account made from India needs its number (app/actions.ts signUp), proved by a text message or not.
     val numbered = offer.required || region == "IN"
-    val steps = remember(numbered) { listOfNotNull(if (numbered) "phone" else null, "birth", "name", "account") }
+    val steps = remember(numbered, social) { listOfNotNull(if (numbered) "phone" else null, "birth", "name", "handle", if (social == null) "password" else null) }
     var step by rememberSaveable { mutableStateOf("") }
     if (step !in steps) step = steps.first()
     val at = steps.indexOf(step)
@@ -389,7 +414,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     // As it's typed: taken or not, and a few free ones to pick from when it is.
     LaunchedEffect(handle, step) {
         taken = false
-        if (step != "account") return@LaunchedEffect
+        if (step != "handle") return@LaunchedEffect
         suspend fun free(typed: String) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.actionList("suggestHandles", JSONArray().put(name).put(typed).toString()) }?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
         // Nothing typed yet: a few free ones made from the name, to take with a tap.
         if (handle.isEmpty() && name.isNotBlank()) { delay(150); ideas = free("") }
@@ -412,7 +437,8 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         // Always pressable: pressed with a problem, it says what's wrong (under 13, or no date yet).
         "birth" -> true
         "name" -> first.isNotBlank()
-        else -> handle.length >= 3 && !taken && (social != null || password.length >= 8)
+        "handle" -> handle.length >= 3 && !taken
+        else -> password.length >= 8
     }
     suspend fun create() {
         val input = JSONObject().put("name", name.take(40)).put("handle", handle).put("password", if (social != null) "" else password)
@@ -429,7 +455,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                 error = say(code)
                 // Said on the screen it is about.
                 if (code.startsWith("auth.phone") && numbered) { proved = null; step = "phone" }
-                if (code == "auth.handleTaken") taken = true
+                if (code == "auth.handleTaken") { step = "handle"; taken = true }
             }
         bot.reset()
     }
@@ -441,12 +467,13 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     fun on() { error = null; keep = keysUp; if (at < last) step = steps[at + 1] }
     fun sendCode() {
         val to = number ?: return
-        val activity = app.parley.android.MainActivity.current ?: return
-        if (busy) return
+        val standIn = PhoneProof.standIn
+        val activity = app.parley.android.MainActivity.current
+        if (busy || (activity == null && standIn == null)) return
         busy = true
         error = null
         scope.launch {
-            when (val res = PhoneProof.send(activity, to, sent?.resend?.takeIf { sentTo == to })) {
+            when (val res = standIn?.invoke(to) ?: PhoneProof.send(activity!!, to, sent?.resend?.takeIf { sentTo == to })) {
                 is PhoneProof.Sent.Code -> { sent = res; sentTo = to; sentAt = System.currentTimeMillis(); smsCode = "" }
                 is PhoneProof.Sent.Done -> { proved = to to res.token; sent = null; on() }
                 is PhoneProof.Sent.Failed -> error = t(if (res.wrongNumber) "errors.auth.phoneInvalid" else "auth.code.sendFailed")
@@ -485,11 +512,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 460.dp).fillMaxSize().padding(horizontal = 20.dp)) {
-            Box(Modifier.fillMaxWidth().padding(top = 12.dp).height(66.dp)) {
-                app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.TopStart)) { back() }
-                Box(Modifier.align(Alignment.TopCenter).height(44.dp), contentAlignment = Alignment.Center) { LogoMark(c.foreground, 38.dp) }
-                Box(Modifier.align(Alignment.BottomCenter)) { StepDots(at, steps.size) }
-            }
+            StepTop(at, steps.size, back)
             androidx.compose.animation.AnimatedContent(
                 step to (sent != null),
                 Modifier.weight(1f),
@@ -501,30 +524,35 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                 },
                 label = "step",
             ) { (screen, coding) ->
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                    Spacer(Modifier.height(32.dp))
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                    // The name's picture is the person's own.
+                    if (screen == "name") { Spacer(Modifier.height(20.dp)); PhotoPick(photo) { photo = it }; Spacer(Modifier.height(16.dp)) }
+                    else StepArt(when (screen) { "phone" -> if (coding) StepPicture.Code else StepPicture.Phone; "birth" -> StepPicture.Birthday; "handle" -> StepPicture.Username; else -> StepPicture.Password }, away = keysUp)
                     Txt(
                         when (screen) {
                             "phone" -> t(if (coding) "auth.step.code" else "auth.step.phoneProof")
                             "birth" -> t("auth.step.birthDate")
                             "name" -> t("auth.step.name")
-                            else -> t("auth.step.account")
+                            "handle" -> t("auth.step.username")
+                            else -> t("auth.step.password")
                         },
-                        P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp),
+                        P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), align = TextAlign.Center,
                     )
                     val why = when (screen) {
-                        "phone" -> if (coding) t("auth.code.sentTo", "number" to sentTo) else t(if (offer.required) "auth.field.phoneProofHint" else "errors.auth.phoneRequired")
+                        "phone" -> if (coding) t("auth.code.sentTo", "number" to app.parley.android.data.Dial.shown(sentTo)) else t(if (offer.required) "auth.field.phoneProofHint" else "errors.auth.phoneRequired")
                         "birth" -> t("auth.field.birthDateHint")
-                        else -> null
+                        "name" -> t("auth.step.nameWhy")
+                        "handle" -> t("auth.step.usernameWhy")
+                        else -> t("auth.field.passwordRule", "min" to 8)
                     }
-                    if (why != null) Txt(why, P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 8.dp))
-                    Spacer(Modifier.height(if (screen == "name") 24.dp else 19.dp))
+                    Txt(why, P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 330.dp))
+                    Spacer(Modifier.height(19.dp))
                     when (screen) {
                         "phone" -> if (coding) {
                             Spacer(Modifier.height(9.dp))
                             CodeBoxes(smsCode, { smsCode = it; error = null; if (it.length == 6) checkCode() }, t("auth.field.smsCode"), wrong = error != null, enabled = !busy)
                             Under(null, error)
-                            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                            Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                                 Txt(t("auth.code.change"), P.type.subhead.copy(fontSize = 15.sp), weight = FontWeight.Medium, modifier = Modifier.press(enabled = !busy) { back() }.padding(vertical = 8.dp))
                                 Txt(
                                     if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"),
@@ -542,20 +570,17 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                             Under(null, if (!birthShown || age == "ok") null else t(if (age == "tooYoung") "errors.auth.tooYoung" else "errors.auth.birthDateNeeded"))
                         }
                         "name" -> {
-                            PhotoPick(photo) { photo = it }
-                            Spacer(Modifier.height(15.dp))
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                FloatField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.weight(1f).focusRequester(opening), height = 64.dp, big = true, capitalize = true)
-                                FloatField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), Modifier.weight(1f), height = 64.dp, big = true, ime = ImeAction.Done, onDone = next, capitalize = true)
-                            }
+                                FloatField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.focusRequester(opening), height = 64.dp, big = true, capitalize = true)
+                            Spacer(Modifier.height(5.dp))
+                                FloatField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), height = 64.dp, big = true, ime = ImeAction.Done, onDone = next, capitalize = true)
                         }
-                        else -> {
+                        "handle" -> {
                             // Letters and numbers only (capitals are taken as small letters), with its "@" in front.
-                            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), height = 64.dp, big = true, onDone = next, prefix = "@", ime = if (social == null) ImeAction.Next else ImeAction.Done)
+                            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), height = 64.dp, big = true, onDone = next, prefix = "@", ime = ImeAction.Done)
                             Under(if (handle.length >= 3) null else t("auth.field.usernameHint"), if (taken) t("errors.auth.handleTaken") else null)
                             // Offered once the keyboard is down, so they never jump about under a thumb that's still typing.
                             AnimatedVisibility((taken || handle.isEmpty()) && ideas.isNotEmpty() && !keysUp, enter = fadeIn(tween(200)) + expandVertically(tween(260)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
-                                Row(Modifier.padding(top = 10.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     for (idea in ideas) {
                                         Box(Modifier.height(38.dp).clip(CircleShape).background(c.field).border(1.dp, c.foreground.copy(alpha = 0.1f), CircleShape).press(scaleTo = 0.95f) { handle = idea }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
                                             Txt("@$idea", P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium, maxLines = 1)
@@ -563,11 +588,10 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                                     }
                                 }
                             }
-                            if (social == null) {
-                                Spacer(Modifier.height(9.dp))
-                                FloatField(password, { password = it; error = null }, t("auth.field.password"), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
-                                Under(if (password.length >= 8) null else t("auth.field.passwordRule", "min" to 8))
-                            }
+                        }
+                        else -> {
+                                FloatField(password, { password = it; error = null }, t("auth.field.password"), Modifier.focusRequester(opening), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
+                                Under(if (password.isEmpty() || password.length >= 8) null else t("auth.field.addMore", "count" to 8 - password.length))
                         }
                     }
                     if (screen != "phone" && error != null) { Spacer(Modifier.height(10.dp)); ErrorLine(error) }
@@ -638,11 +662,12 @@ internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Bo
         Box(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, line, RoundedCornerShape(18.dp))) {
             Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 for ((i, part) in order.withIndex()) {
-                    if (i > 0) Txt(sep, P.type.body.copy(fontSize = 20.sp), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
+                    if (i > 0) Txt(sep, P.type.body.copy(fontSize = 20.sp), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 7.dp))
                     val len = if (part == 'y') 4 else 2
                     val value = parts[part].orEmpty()
-                    Box(Modifier.width(if (part == 'y') 64.dp else 40.dp)) {
-                        if (value.isEmpty()) Txt(holders[part].orEmpty(), P.type.body.copy(fontSize = 20.sp, fontFeatureSettings = "tnum"), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, maxLines = 1)
+                    // As wide as what it shows, so the marks between stand evenly.
+                    Box(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
+                        if (value.length < len) Txt(holders[part].orEmpty(), P.type.body.copy(fontSize = 20.sp, fontFeatureSettings = "tnum"), color = c.foreground.copy(alpha = if (value.isEmpty()) 0.25f else 0f), weight = FontWeight.Medium, maxLines = 1)
                         BasicTextField(
                             value = value,
                             onValueChange = { raw ->

@@ -1,23 +1,22 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from "react";
-import { CARRY_ID, CARRY_KEY, HANDOFF_TARGET, type Carry } from "@/lib/first-run";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { HANDOFF_TARGET } from "@/lib/first-run";
 import { Logo } from "./logo";
 
 // The hand-off kept apart from the opening film (first-run.tsx), so every signed-in page can mount it without downloading
 // the film: the app's layout mounts FirstRunHandoff, and only the welcome screen needs the rest.
 // ----- The hand-off: the mark carried across a change of page -----
 //
-// The first run never cuts. Where one screen gives way to another page, the mark is carried across: from the recovery code to
-// setup (a full page load, so the mark is put back by the next page's head script, startCarry and lib/first-run.ts), and from
+// The first run never cuts. Where one screen gives way to another page, the mark is carried across: from
 // the last setup screen to Chats. The screen being left says where its mark is (startHandoff) and then moves on. A sheet of the app's canvas
 // comes up under the mark, the page changes beneath it, and the mark travels to the thing that is already on the first Chats
 // screen: the mark in the start pane on a computer, the drawing of a speech bubble on a phone. The sheet lifts as it goes, so
 // Chats appears around the moving mark. With reduced motion, or if Chats has no such thing to land on, the sheet simply lifts.
 
 type Box = { x: number; y: number; w: number; h: number };
-// `to`: the start of the path the mark is going to. `arrived`: the mark and its sheet are already drawn (by the head script).
-type Handoff = { from: Box; still: boolean; to: string; arrived: boolean };
+// `to`: the start of the path the mark is going to.
+type Handoff = { from: Box; still: boolean; to: string };
 
 let handoff: Handoff | null = null;
 const watchers = new Set<() => void>();
@@ -35,28 +34,9 @@ const isStill = (still: boolean) => still || document.documentElement.dataset.po
 export function startHandoff(mark: Element | null, still: boolean, to = "/chats") {
   const r = mark?.getBoundingClientRect();
   if (!r || r.width === 0) return;
-  handoff = { from: { x: r.left, y: r.top, w: r.width, h: r.height }, still: isStill(still), to, arrived: false };
+  handoff = { from: { x: r.left, y: r.top, w: r.width, h: r.height }, still: isStill(still), to };
   tell();
 }
-
-// The same, for a page that is about to be loaded afresh: the next page's head script draws the mark where this one had it.
-export function startCarry(mark: Element | null, to: string) {
-  try {
-    const r = mark?.getBoundingClientRect();
-    const svg = mark?.querySelector("svg")?.outerHTML;
-    if (!r || r.width === 0 || !svg || isStill(false)) return;
-    const carry: Carry = { x: r.left, y: r.top, w: r.width, h: r.height, to, at: Date.now(), svg };
-    sessionStorage.setItem(CARRY_KEY, JSON.stringify(carry));
-  } catch {
-    // No storage: the next page simply opens.
-  }
-}
-
-// Whether a mark is on its way to this page: a screen that is its landing place waits for it (LANDED_EVENT).
-export function markOnItsWay(): boolean {
-  return handoff !== null || document.documentElement.hasAttribute("data-carry");
-}
-export const LANDED_EVENT = "parley:mark-landed";
 
 // How long the hand-off waits for the page, and then for the thing to land on, before it simply lifts.
 const PAGE_WAIT_MS = 20000;
@@ -85,40 +65,19 @@ export function FirstRunHandoff() {
   const sheet = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLDivElement>(null);
 
-  // A page that was loaded carrying the mark: take the job over from the head script's picture.
-  useLayoutEffect(() => {
-    if (handoff || !document.getElementById(CARRY_ID)) return;
-    try {
-      const c = JSON.parse(sessionStorage.getItem(CARRY_KEY) ?? "null") as Carry | null;
-      sessionStorage.removeItem(CARRY_KEY);
-      if (c) handoff = { from: { x: c.x, y: c.y, w: c.w, h: c.h }, still: isStill(false), to: c.to, arrived: true };
-    } catch {
-      // Falls through: the head script's picture is taken down below.
-    }
-    if (!handoff) {
-      document.getElementById(CARRY_ID)?.remove();
-      document.documentElement.removeAttribute("data-carry");
-    }
-    tell();
-  }, []);
-
   useEffect(() => {
     if (!job) return;
     let live = true;
     let raf = 0;
-    // This layer is drawn now, in the same place: the head script's picture can go.
-    document.getElementById(CARRY_ID)?.remove();
-    document.documentElement.removeAttribute("data-carry");
     const end = () => {
       if (!live) return;
       live = false;
       handoff = null;
       tell();
-      window.dispatchEvent(new Event(LANDED_EVENT));
     };
     const lift = (ms: number) => sheet.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: "ease-out", fill: "forwards" });
     // The sheet comes up under the mark, quickly, so the page can change behind it.
-    if (!job.arrived) sheet.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out", fill: "forwards" });
+    sheet.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out", fill: "forwards" });
 
     const t0 = performance.now();
     let onPage = 0;
@@ -161,9 +120,8 @@ export function FirstRunHandoff() {
       // The same mark is hidden while this one is on its way, so the two are never both on screen. A drawing stays: the mark
       // goes into it.
       if (same) place.el.style.visibility = "hidden";
-      // Within the app the new screen appears around the moving mark. After a page load the mark goes to its place first, over
-      // the plain canvas, and the screen is shown once it is there, so it never crosses the new screen's words.
-      if (!job.arrived) lift(LIFT_MS);
+      // The new screen appears around the moving mark.
+      lift(LIFT_MS);
       const from = job.from;
       const started = now;
       // The mark still homes in frame by frame, in case the place moves after all. It keeps its own proportions and lands
@@ -191,14 +149,7 @@ export function FirstRunHandoff() {
           return;
         }
         place.el.style.visibility = "";
-        if (!job.arrived) {
-          end();
-          return;
-        }
-        window.dispatchEvent(new Event(LANDED_EVENT));
-        const up = lift(260);
-        if (up) up.onfinish = end;
-        else end();
+        end();
       };
       raf = requestAnimationFrame(travel);
     };
@@ -214,7 +165,7 @@ export function FirstRunHandoff() {
     // The layer takes taps while the mark is on its way, so a late tap meant for the screen being left can't land on the
     // screen arriving under it.
     <div aria-hidden data-first-run-handoff className="fixed inset-0 z-[92]">
-      <div ref={sheet} className={job.arrived ? "app-canvas absolute inset-0" : "app-canvas absolute inset-0 opacity-0"} />
+      <div ref={sheet} className="app-canvas absolute inset-0 opacity-0" />
       <div ref={mark} className="absolute origin-center" style={{ left: job.from.x, top: job.from.y, width: job.from.w, height: job.from.h }}>
         <Logo size={job.from.w} className="block size-full" />
       </div>

@@ -401,4 +401,4 @@ function barsDark(on: boolean) {
 const still = () => document.documentElement.dataset.powerSave === "true" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // The hand-off lives in its own module, so the app's pages don't load the film for it (first-run-handoff.tsx).
-export { FirstRunHandoff, LANDED_EVENT, markOnItsWay, startCarry, startHandoff } from "./first-run-handoff";
+export { FirstRunHandoff, startHandoff } from "./first-run-handoff";

@@ -37,6 +37,7 @@ try {
   await page.getByLabel("First name", { exact: true }).fill(ANN.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(ANN.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(ANN.pw);
   await page.locator("form button[type=submit]").click();
   await page.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });

@@ -20,6 +20,7 @@ await next();
 await page.getByLabel("First name", { exact: true }).fill("Tyler"); await page.getByLabel("Last name", { exact: true }).fill("Brooks");
 await next();
 await page.getByLabel("Username", { exact: true }).fill(`tyler${R}`);
+await page.locator("form button[type=submit]").click();
 await page.getByLabel("Password", { exact: true }).fill("st-pass-9"); await next();
 // A tap doesn't go on: it shows it wants a hold.
 if (!only.length || only.includes("hold")) {

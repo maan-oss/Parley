@@ -45,6 +45,7 @@ async function signUp(p, who) {
   await p.getByLabel("First name", { exact: true }).fill(who.name);
   await p.locator("form button[type=submit]").click();
   await p.getByLabel("Username", { exact: true }).fill(who.handle);
+  await p.locator("form button[type=submit]").click();
   await p.getByLabel("Password", { exact: true }).fill(who.pw);
   await p.locator("form button[type=submit]").click();
   await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
@@ -87,7 +88,7 @@ try {
   await A.getByText(KEY_NAME, { exact: true }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Remove", exact: true }).first().click();
   // The confirmation opens over the Passkeys sheet, which has its own Remove: the one asked is in the dialog on top.
-  await A.getByRole("dialog").nth(1).getByRole("button", { name: "Remove", exact: true }).click();
+  await A.getByRole("alertdialog").getByRole("button", { name: "Remove", exact: true }).click();
   await A.getByText(KEY_NAME, { exact: true }).waitFor({ state: "detached", timeout: T }).then(
     () => log(true, "removing the passkey takes it off the list"),
     () => log(false, "removing the passkey takes it off the list"),

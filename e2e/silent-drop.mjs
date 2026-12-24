@@ -81,6 +81,7 @@ try {
     await B.getByLabel("First name", { exact: true }).fill(BEN.name);
     await B.locator("form button[type=submit]").click();
     await B.getByLabel("Username", { exact: true }).fill(BEN.handle);
+    await B.locator("form button[type=submit]").click();
     await B.getByLabel("Password", { exact: true }).fill(BEN.pw);
     await B.locator("form button[type=submit]").click();
     await B.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");

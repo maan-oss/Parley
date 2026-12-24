@@ -111,12 +111,13 @@ try {
   // Creating an account asks one thing a screen; each screen's button goes on to the next.
   const nextA = () => A.locator("form button[type=submit]").click();
   await A.getByRole("button", { name: "खाता बनाएँ", exact: true }).click();
-  await check("the first question is in Hindi", A.getByRole("heading", { level: 1, name: "आपका जन्म कब हुआ था?", exact: true }).waitFor({ timeout: T }));
+  await check("the first question is in Hindi", A.getByRole("heading", { level: 1, name: "आपका जन्मदिन कब है?", exact: true }).waitFor({ timeout: T }));
   await A.locator("#auth-birthDate").fill("2000-01-01");
   await nextA();
   await A.getByLabel("पहला नाम", { exact: true }).fill(ASHA.name);
   await nextA();
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(ASHA.handle);
+  await nextA();
   log((await A.getByLabel("पासवर्ड", { exact: true }).getAttribute("placeholder")) === "पासवर्ड (कम से कम 8 अक्षर)", "the password hint is Hindi, with its number filled in");
   await A.getByLabel("पासवर्ड", { exact: true }).fill(ASHA.pw);
   await nextA();
@@ -173,7 +174,7 @@ try {
 
   const nextB = () => B.locator("form button[type=submit]").click();
   await B.getByRole("button", { name: "إنشاء حساب", exact: true }).click();
-  await check("the first question is in Arabic", B.getByRole("heading", { level: 1, name: "متى وُلدت؟", exact: true }).waitFor({ timeout: T }));
+  await check("the first question is in Arabic", B.getByRole("heading", { level: 1, name: "متى عيد ميلادك؟", exact: true }).waitFor({ timeout: T }));
   // Mirrored: Back is on the right, where a right-to-left screen starts.
   const backBox = await box(B.locator('main button:has(+ [role="progressbar"])').first());
   const barBox = await box(B.locator('[role="progressbar"]'));
@@ -183,6 +184,7 @@ try {
   await B.getByLabel("الاسم الأول", { exact: true }).fill(OMAR.name);
   await nextB();
   await B.getByLabel("اسم المستخدم", { exact: true }).fill(OMAR.handle);
+  await nextB();
   await B.getByLabel("كلمة المرور", { exact: true }).fill("short");
   await B.waitForTimeout(200);
   await shot(B, "06-arabic-sign-up.png");

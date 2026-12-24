@@ -41,8 +41,8 @@ const helloCookie = async (ctx) => (await ctx.cookies(BASE)).some((c) => c.name 
 const TITLE = "[data-film-title]";
 const stageOpacity = (page) => page.locator("[data-film-stage]").evaluate((el) => Number(getComputedStyle(el).opacity)).catch(() => NaN);
 // Which screen the lights came up on: the first create-account question, or sign in.
-const onCreate = async (page) => (await page.getByRole("heading", { level: 1, name: "What’s your name?", exact: true }).isVisible()) && (await page.locator("#auth-name").isVisible());
-const onSignIn = async (page) => (await page.getByRole("button", { name: "Sign in", exact: true }).isVisible()) && (await page.locator("#auth-name").count()) === 0;
+const onCreate = async (page) => (await page.getByRole("heading", { level: 1, name: "When’s your birthday?", exact: true }).isVisible()) && (await page.locator("#auth-birthDate").isVisible());
+const onSignIn = async (page) => (await page.getByRole("button", { name: "Sign in", exact: true }).isVisible()) && (await page.locator("#auth-birthDate").count()) === 0;
 
 try {
   // ----- The film, on a phone -----
@@ -98,10 +98,10 @@ try {
   log(flooded, "the light reaches every edge before the layer clears");
   await cover.waitFor({ state: "detached", timeout: 2500 });
   log(await onCreate(first.page), "Create account brings the lights up on the first create-account question");
-  const small = await first.page.locator("[data-intro-mark]").boundingBox();
-  log(!!small && Math.round(small.width) === 40 && small.y < 60 && Math.abs(small.x + small.width / 2 - 195) < 2, "the mark is small at the top of the screen, in the middle", JSON.stringify(small));
+  const art = await first.page.locator("[data-step-art]").boundingBox();
+  log((await first.page.locator("[data-intro-mark]").count()) === 0 && !!art && (art.height === 0 || Math.abs(art.x + art.width / 2 - 195) < 2), "the question has its own picture in the middle, and no mark", JSON.stringify(art));
   log(await first.page.locator("main").evaluate((el) => !el.inert), "and the form can be used");
-  log(await first.page.evaluate(() => document.activeElement?.id === "auth-name"), "the tap on Create account put the cursor in the first question, so a phone's keyboard comes up with the screen");
+  log(await first.page.evaluate(() => document.activeElement?.id !== "auth-birthDate"), "a phone's keyboard stays down until the field is tapped, so the whole screen is seen first");
   const pageBars = await bars();
   log(!pageBars.includes("#141311"), "and the phone's bars have the page's colour again", pageBars);
 
@@ -144,9 +144,9 @@ try {
   log(!!db && !!sb && Math.abs(db.y - sb.y) < 2 && db.y < 820 * 0.75, "the two ways in sit side by side under the line, not at the foot", JSON.stringify([db, sb]));
   await desk.page.keyboard.press("Enter");
   await desk.page.locator(COVER).waitFor({ state: "detached", timeout: 2500 });
-  await desk.page.waitForFunction(() => document.activeElement?.id === "auth-name", null, { timeout: 2000 }).catch(() => {});
-  await desk.page.keyboard.type("ada");
-  log((await desk.page.locator("#auth-name").inputValue()) === "ada", "Enter goes on by Create account, and typing lands in the form's first field", await desk.page.locator("#auth-name").inputValue());
+  await desk.page.waitForFunction(() => document.activeElement?.id === "auth-birthDate", null, { timeout: 2000 }).catch(() => {});
+  await desk.page.keyboard.type("03");
+  log((await desk.page.locator("#auth-birthDate").inputValue()) === "03", "Enter goes on by Create account, and typing lands in the form's first field", await desk.page.locator("#auth-birthDate").inputValue());
   await desk.ctx.close();
 
   // ----- The app on a phone plays the film too, starting from its launch screen's mark -----
@@ -175,7 +175,7 @@ try {
   log(await onCreate(calm.page), "and the first create-account question follows");
   await calm.ctx.close();
 
-  // ----- Setup's progress is the mark, and the mark is carried into Chats -----
+  // ----- Setup follows, with the same bars, and goes on to Chats -----
   for (const [where, options, place] of [["a phone", PHONE, "art"], ["a computer", DESK, "art"]]) {
     const run = await open(options);
     const p = run.page;
@@ -186,31 +186,19 @@ try {
     await p.getByLabel("First name", { exact: true }).fill("First Run");
     await p.locator("form button[type=submit]").click();
     await p.getByLabel("Username", { exact: true }).fill(`fr${where.length}${R}`);
+    await p.locator("form button[type=submit]").click();
     await p.getByLabel("Password", { exact: true }).fill("first-run-pass-1");
     await p.locator("form button[type=submit]").click();
     const saved = p.getByRole("button", { name: "I’ve saved it", exact: true });
     await saved.waitFor({ timeout: T });
-    log(await p.locator("[data-intro-mark]").isVisible(), `on ${where}, the mark stays on screen over the recovery code`);
-    await p.waitForTimeout(600);
-    const onCode = await p.locator("[data-intro-mark]").boundingBox();
-    log(!!onCode && Math.round(onCode.width) === 40, `on ${where}, the recovery code keeps the questions' small mark at the top`, JSON.stringify(onCode));
     log(await p.getByText("Hold to continue", { exact: true }).isVisible(), `and its button is at the foot, held to go on`);
     await saved.press("Enter");
     await p.waitForURL("**/setup", { timeout: T });
     const bar = p.locator('[role="progressbar"][aria-valuetext="Step 1 of 3"]');
     await bar.waitFor({ timeout: T });
-    // The mark is carried here whole, lands, and the pieces still to come lift off, leaving the first.
-    await bar.locator('svg[data-laid="0.00"]').waitFor({ timeout: 15000 }).catch(() => {});
-    log((await bar.locator("svg[data-laid]").getAttribute("data-laid")) === "0.00", "the mark is carried to setup, where the ribbon lifts off and leaves the outline to be laid again");
-    log((await p.evaluate(() => !document.getElementById("parley-carry") && !document.documentElement.hasAttribute("data-carry") && sessionStorage.getItem("parley-carry") === null)), "and nothing of the carry is left behind");
-    const onSetup = await bar.locator("[data-first-run-mark]").boundingBox();
-    const moved = onCode && onSetup ? [onCode.x + onCode.width / 2 - (onSetup.x + onSetup.width / 2), onCode.y + onCode.height / 2 - (onSetup.y + onSetup.height / 2), onCode.width - onSetup.width].map((v) => Math.round(Math.abs(v))) : null;
-    log(!!moved && moved.every((v) => v <= 3), `on ${where}, setup's mark is where the recovery code's was, so it doesn't move`, JSON.stringify(moved));
+    log((await bar.locator("span").count()) === 3, `on ${where}, setup shows its three screens as the same bars sign-up has`);
     await p.getByRole("button", { name: "Next", exact: true }).click();
     await p.locator('[role="progressbar"][aria-valuetext="Step 2 of 3"]').waitFor({ timeout: T });
-    await p.waitForTimeout(700);
-    // A piece for each of the three screens: a share of them for each screen done, the last laid by finishing.
-    log((await p.locator('[role="progressbar"] svg[data-laid]').getAttribute("data-laid")) === (3 / 3).toFixed(2), "finishing the first screen lays its share of the mark");
     // Bringing in chats is skipped.
     await p.getByRole("button", { name: "Skip", exact: true }).click();
     await p.locator('[role="progressbar"][aria-valuetext="Step 3 of 3"]').waitFor({ timeout: T });
@@ -218,13 +206,11 @@ try {
     const notNow = p.getByRole("button", { name: "Not now", exact: true });
     if (await notNow.count()) await notNow.click();
     else await p.getByRole("button", { name: "Finish", exact: true }).click();
-    const layer = p.locator("[data-first-run-handoff]");
-    await layer.waitFor({ state: "attached", timeout: T });
-    log(true, "leaving setup raises the hand-off, with the mark on it");
     await p.waitForURL("**/chats", { timeout: T });
-    await layer.waitFor({ state: "detached", timeout: 8000 });
+    await p.locator("[data-first-run-handoff]").waitFor({ state: "detached", timeout: 8000 });
     const target = p.locator(`[data-first-run-target="${place}"]`).first();
-    log((await target.isVisible()) && (await target.evaluate((el) => el.style.visibility !== "hidden")), `the mark lands on the first Chats screen's ${place === "mark" ? "own mark" : "drawing"}, which is shown again once it has`);
+    await target.waitFor({ timeout: T });
+    log(await target.evaluate((el) => el.style.visibility !== "hidden"), "leaving setup goes to Chats, with its drawing shown");
     log(await p.getByText("No chats yet", { exact: true }).first().isVisible(), "and Chats is there around it");
     await run.ctx.close();
   }

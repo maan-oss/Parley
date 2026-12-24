@@ -43,6 +43,12 @@ object Dial {
         return null
     }
 
+    /** A whole number as it is read out (+61 412 345 678), kept on one line and left to right in any language. */
+    fun shown(e164: String): String {
+        val s = runCatching { android.telephony.PhoneNumberUtils.formatNumber(e164, "US") }.getOrNull() ?: e164
+        return "\u2066" + s.replace(' ', '\u00a0') + "\u2069"
+    }
+
     /** The digits as their country writes them, as far as they are typed. */
     fun spaced(country: String?, digits: String): String =
         (if (country == null) null else runCatching { android.telephony.PhoneNumberUtils.formatNumber(digits, country) }.getOrNull()) ?: digits

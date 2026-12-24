@@ -16,6 +16,12 @@ export function e164Of(typed: string, region: string | null | undefined): string
   return parsed?.isValid() ? parsed.number : null;
 }
 
+// A whole number as it is read out (+61 412 345 678), kept on one line and left to right in any language.
+export function shownNumber(e164: string): string {
+  const spaced = parsePhoneNumberFromString(e164)?.formatInternational() ?? e164;
+  return `\u2066${spaced.replace(/ /g, "\u00a0")}\u2069`;
+}
+
 export type SmsTrouble = "wrong" | "send";
 
 // Firebase's reasons, as the two things a person can do about them: type the code again, or send a new one later.

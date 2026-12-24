@@ -106,6 +106,7 @@ async function signUp(page, who = ADA) {
   await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
   await page.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });

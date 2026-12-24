@@ -59,6 +59,9 @@ object PhoneProof {
         class Failed(val wrongNumber: Boolean) : Sent
     }
 
+    /** The screen tests' stand-in for the text message; null in the app. */
+    @androidx.annotation.VisibleForTesting internal var standIn: ((String) -> Sent)? = null
+
     /** Sends the code to `e164` (again, with `resend`). */
     suspend fun send(activity: Activity, e164: String, resend: PhoneAuthProvider.ForceResendingToken? = null): Sent {
         val auth = FirebaseAuth.getInstance()
