@@ -20,6 +20,7 @@ import * as motion from "motion/react-m";
 import { ChevronLeft, ChevronRight, Clock, Images, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
+import { PhotoRow } from "./photo-row";
 import { useI18n } from "./i18n";
 import { Avatar, IconButton, useLayer, useMounted, useReduceMotion } from "./ui";
 import { keptPhotoUrl, photoUrl } from "./plan-api";
@@ -708,8 +709,6 @@ function Fan({ list, urls, delay }: { list: AlbumPhoto[]; urls: Record<string, s
 
 // ---------- 3. One person's, one at a time ----------
 
-const SLIVER = 15;
-const BETWEEN = 9;
 const TICK = 9;
 // Ticks between one photo and the next on the ruler.
 const PER = 5;
@@ -731,6 +730,8 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
   // Where the row stands, as a photo number with a fraction, moved by a spring to the photo picked and by a finger on the ruler
   // or the row. Everything (the row, the ruler) is drawn from it.
   const pos = useRef(0);
+  // How far the row moves for one photo.
+  const stepPx = useRef(300);
   const speed = useRef(0);
   const goal = useRef(0);
   const finger = useRef(false);
@@ -739,23 +740,18 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
   const draw = () => {
     const el = row.current;
     if (!el) return;
-    const W = Math.min(el.clientWidth - 2 * (SLIVER + BETWEEN + 8), (el.clientHeight - 4) * 0.79, 380);
+    const W = Math.min(el.clientWidth - 2 * 32, (el.clientHeight - 4) * 0.79, 380);
     const H = Math.min(el.clientHeight, W / 0.79);
     const rtl = document.dir === "rtl" ? -1 : 1;
-    const soft = Math.min(14, Math.abs(speed.current) * 1.1);
+    stepPx.current = W + 12;
     for (const [i, c] of cards.current) {
       const off = i - pos.current;
-      const d = Math.min(1, Math.abs(off));
-      const past = Math.max(0, Math.abs(off) - 1);
-      const w = W + (SLIVER - W) * d;
-      const x = Math.sign(off) * (d * (W / 2 + BETWEEN + SLIVER / 2) + past * (SLIVER + BETWEEN));
-      c.style.width = `${w.toFixed(1)}px`;
-      c.style.height = `${(H * (1 - 0.17 * d)).toFixed(1)}px`;
+      // Side by side, each its whole size: only the row moves, with the finger.
+      const x = off * (W + 12);
+      c.style.width = `${W.toFixed(1)}px`;
+      c.style.height = `${H.toFixed(1)}px`;
       c.style.transform = `translate(calc(-50% + ${(x * rtl).toFixed(1)}px), -50%)`;
-      c.style.borderRadius = `${(26 - 18 * d).toFixed(1)}px`;
-      c.style.opacity = past > 0 ? Math.max(0, 1 - past * 1.6).toFixed(2) : "1";
-      c.style.filter = soft > 0.4 ? `blur(${soft.toFixed(1)}px)` : "";
-      c.style.visibility = past > 0.7 ? "hidden" : "visible";
+      c.style.visibility = Math.abs(off) > 1.7 ? "hidden" : "visible";
     }
     const r = ticks.current;
     if (r) {
@@ -778,7 +774,7 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
       last = now;
       if (!finger.current) {
         // A long way to go is covered in the same time as a short one.
-        speed.current += ((goal.current - pos.current) * 130 - speed.current * 21) * dt;
+        speed.current += ((goal.current - pos.current) * 420 - speed.current * 41) * dt;
         pos.current += speed.current * dt;
         if (Math.abs(goal.current - pos.current) < 0.002 && Math.abs(speed.current) < 0.02) {
           pos.current = goal.current;
@@ -834,9 +830,12 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
     finger.current = false;
     if (!p) return;
     if (p.moved) {
-      // Thrown, it goes on to the next one.
-      const thrown = Math.abs(speed.current) > 1.2 ? Math.sign(speed.current) * 0.35 : 0;
-      return go(Math.round(pos.current + thrown));
+      // A light flick, or a fifth of the way across, is enough for the next one.
+      const gone = pos.current - p.from;
+      const way = Math.sign(gone);
+      if (Math.abs(speed.current) > 0.5 && Math.sign(speed.current) === way) return go(way > 0 ? Math.ceil(pos.current) : Math.floor(pos.current));
+      if (Math.abs(gone) < 1 && Math.abs(gone) > 0.2) return go(Math.round(p.from + way));
+      return go(Math.round(pos.current));
     }
     // A tap: a sliver brings its photo in, the photo itself fills the screen, the ruler goes to the tick.
     if (ruler.current?.contains(e.currentTarget)) {
@@ -864,11 +863,11 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
         c.animate(
           i === 0
             ? [
-                { translate: "-115% 0", filter: "blur(16px)", opacity: 0.2 },
-                { translate: "0 0", filter: "blur(0px)", opacity: 1 },
+                { translate: "-40% 0", opacity: 0 },
+                { translate: "0 0", opacity: 1 },
               ]
             : [{ translate: "46px 0", opacity: 0 }, { translate: "0 0", opacity: i === 1 ? 1 : 0 }],
-          { duration: i === 0 ? 560 : 420, delay: i === 0 ? 40 : 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+          { duration: 320, delay: i === 0 ? 0 : 90, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
         );
     return () => {
       ro.disconnect();
@@ -918,7 +917,7 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
         </p>
         <p className="mt-0.5 text-[14px] text-black/45 dark:text-white/50">{t("chats.plan.albumPersonSub", { count: format.number(n), days: dayCount(locale, days) })}</p>
       </motion.div>
-      <div ref={row} className="relative mt-4 min-h-0 flex-1 cursor-pointer touch-pan-y select-none" onPointerDown={(e) => down(e, Math.max(160, (row.current?.clientWidth ?? 300) * 0.7))} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop} data-album-row>
+      <div ref={row} className="relative mt-4 min-h-0 flex-1 cursor-pointer touch-pan-y select-none" onPointerDown={(e) => down(e, stepPx.current)} onPointerMove={drag} onPointerUp={drop} onPointerCancel={drop} data-album-row>
         {photos.map((p, i) =>
           Math.abs(i - at) > 4 ? null : (
             <div
@@ -938,7 +937,7 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
                 if (i === at) setBig(p.id);
                 else go(i);
               }}
-              className="absolute top-1/2 left-1/2 overflow-hidden bg-black/[0.07] dark:bg-white/[0.08]"
+              className="absolute top-1/2 left-1/2 overflow-hidden rounded-[26px] bg-black/[0.07] dark:bg-white/[0.08]"
               data-album-photo={p.id}
             >
               {(full[p.id] || small[p.id]) && (
@@ -999,9 +998,16 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
       <AnimatePresence>
         {big && (
           <motion.div key="big" className="fixed inset-0 z-[70] grid place-items-center bg-black" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setBig(null)} data-album-big>
-            {(full[big] || small[big]) && (
-              <motion.img src={full[big] || small[big]} alt="" draggable={false} className="max-h-full max-w-full object-contain" initial={{ scale: 0.8 }} animate={{ scale: 1 }} exit={{ scale: 0.86 }} transition={{ type: "spring", visualDuration: 0.34, bounce: 0.08 }} />
-            )}
+            <motion.div className="size-full" initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.92 }} transition={{ type: "spring", visualDuration: 0.3, bounce: 0 }}>
+              <PhotoRow ids={photos.map((p) => p.id)} at={at} onAt={go}>
+                {(id) =>
+                  (full[id] || small[id]) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={full[id] || small[id]} alt="" draggable={false} className="max-h-dvh max-w-full object-contain" />
+                  )
+                }
+              </PhotoRow>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

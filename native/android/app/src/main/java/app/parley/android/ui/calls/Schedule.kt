@@ -89,10 +89,34 @@ private const val LONGEST = DAY
 /** A booked call (lib/types.ts ScheduledCall), as the account's "scheduled" list keeps it. */
 data class Booked(val id: String, val userId: String, val media: String, val at: Long, val until: Long?, val note: String, val raw: JSONObject)
 
+/** What was just booked, moved or cancelled here, shown at once: kept over the account's own list until that has caught up. Null: taken away. */
+private val justNow = androidx.compose.runtime.mutableStateMapOf<String, JSONObject?>()
+
+/** Books, moves or cancels a call: the list shows it at once, and goes back to what it was if the server refuses. */
+internal suspend fun changeBooking(type: String, id: String, call: JSONObject? = null): Boolean {
+    justNow[id] = call
+    val engine = ParleyApp.instance.repo.engine
+    val op = JSONObject().put("type", type).apply { if (call != null) put("call", call) else put("id", id) }
+    if (runCatching { engine.act(op.toString()) }.isFailure) { justNow.remove(id); return false }
+    // The account's own list has it by now or in a moment; this copy is let go once it does.
+    repeat(20) {
+        val kept = accountBookings()[id]
+        if (if (call == null) kept == null else kept?.optLong("at") == call.optLong("at")) { justNow.remove(id); return true }
+        kotlinx.coroutines.delay(500)
+    }
+    justNow.remove(id)
+    return true
+}
+
+private fun accountBookings(): Map<String, JSONObject> {
+    val arr = runCatching { org.json.JSONArray(ParleyApp.instance.repo.engine.single("scheduled")) }.getOrNull() ?: return emptyMap()
+    return (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.associateBy { it.optString("id") }
+}
+
 fun bookedCalls(): List<Booked> {
-    val arr = runCatching { org.json.JSONArray(ParleyApp.instance.repo.engine.single("scheduled")) }.getOrNull() ?: return emptyList()
-    return (0 until arr.length()).mapNotNull { i ->
-        val o = arr.optJSONObject(i) ?: return@mapNotNull null
+    val all = LinkedHashMap(accountBookings())
+    justNow.forEach { (id, o) -> if (o == null) all.remove(id) else all[id] = o }
+    return all.values.map { o ->
         Booked(o.optString("id"), o.optString("userId"), o.optString("media", "voice"), o.optLong("at"), if (o.has("until")) o.optLong("until") else null, o.optString("note"), o)
     }.sortedBy { it.at }
 }
@@ -289,25 +313,24 @@ fun scheduleSheet(initial: Booked?, presetUserId: String? = null) {
                     val call = JSONObject().put("userId", userId).put("media", media).put("at", at).put("note", "")
                     if (withEnd) call.put("until", at + length)
                     repo.scope.launch {
-                        try {
-                            if (initial != null) {
-                                val merged = JSONObject(initial.raw.toString())
-                                for (k in call.keys()) merged.put(k, call.get(k))
-                                if (!withEnd) merged.remove("until")
-                                repo.engine.act(JSONObject().put("type", "reschedule").put("call", merged).toString())
-                                Toasts.show(t("calls.schedule.updated", "when" to summary, "name" to first))
-                            } else {
-                                call.put("id", java.util.UUID.randomUUID().toString().replace("-", "").take(16))
-                                repo.engine.act(JSONObject().put("type", "schedule").put("call", call).toString())
-                                Toasts.show(t("calls.schedule.scheduled", "when" to summary, "name" to first))
-                            }
-                        } catch (e: Exception) { Toasts.show(t("errors.network")) }
+                        val ok = if (initial != null) {
+                            val merged = JSONObject(initial.raw.toString())
+                            for (k in call.keys()) merged.put(k, call.get(k))
+                            if (!withEnd) merged.remove("until")
+                            Toasts.show(t("calls.schedule.updated", "when" to summary, "name" to first))
+                            changeBooking("reschedule", initial.id, merged)
+                        } else {
+                            val id = java.util.UUID.randomUUID().toString().replace("-", "").take(16)
+                            Toasts.show(t("calls.schedule.scheduled", "when" to summary, "name" to first))
+                            changeBooking("schedule", id, call.put("id", id))
+                        }
+                        if (!ok) Toasts.show(t("errors.network"))
                     }
                     close()
                 }
                 if (initial != null) Button(t("calls.schedule.delete"), Modifier.fillMaxWidth(), ButtonKind.Danger, icon = Lucide.trash2) {
                     Confirm.show(t("calls.schedule.deleteTitle"), t("calls.schedule.deleteBody", "name" to (repo.person(initial.userId)?.name?.substringBefore(' ') ?: t("common.someone"))), t("calls.schedule.delete"), danger = true) {
-                        repo.scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "unschedule").put("id", initial.id).toString()) } }
+                        repo.scope.launch { if (!changeBooking("unschedule", initial.id)) Toasts.show(t("errors.network")) }
                         Toasts.show(t("calls.schedule.cancelled"))
                         close()
                     }

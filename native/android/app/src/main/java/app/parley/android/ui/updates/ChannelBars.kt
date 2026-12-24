@@ -63,8 +63,8 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import org.json.JSONObject
 
-// A channel's two bars (channel-bars.tsx). The top: a round back key, one long glass pill (the name, the followers under it, the
-// picture at its end), and the ⋯ key. Searched, the pill runs on over the ⋯ key and is the field; the back key never moves, and
+// A channel's two bars (channel-bars.tsx). The top: a round back key, one long glass pill (the picture, the name, the
+// followers under it), and the ⋯ key. Searched, the pill runs on over the ⋯ key and is the field; the back key never moves, and
 // closes it. The foot: a round search key, a pill as high as a message box, a round share key. Searched, the search key and the
 // pill are one pill that says which match is showing, and the keys to the older and the newer one stand over its end.
 
@@ -97,9 +97,11 @@ internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpot
             // The glass on its own under the words, so what it does as it stretches never touches them.
             Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - away() * 3.2f).coerceIn(0f, 1f); clip = false }.liquidGlass(c, CircleShape))
             // Both are always there, one of them unseen: nothing comes or goes in the middle of the change.
-            Row(Modifier.fillMaxSize().soft(!on) { 1f - k * 1.8f }.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.fillMaxSize().soft(!on) { 1f - k * 1.8f }.padding(start = 4.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 // What travels into the page isn't here while it is up there; the glass it stood on stays.
                 val here = Modifier.graphicsLayer { alpha = if (away() > 0f) 0f else 1f }
+                // Drawn at the page's size and brought down, so it is sharp at both.
+                Box(Modifier.size(36.dp).onGloballyPositioned { spots.face = it.boundsInWindow() }.then(here)) { ChannelFace(ch, 36.dp) }
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Txt(ch.optString("name"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.sp, letterSpacing = (-0.16).sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false).onGloballyPositioned { spots.name = it.boundsInWindow() }.then(here))
@@ -107,8 +109,6 @@ internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpot
                     }
                     Txt(t("channels.followers", "count" to ch.optInt("followers")), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.onGloballyPositioned { spots.line = it.boundsInWindow() }.then(here))
                 }
-                // Drawn at the page's size and brought down, so it is sharp at both.
-                Box(Modifier.size(36.dp).onGloballyPositioned { spots.face = it.boundsInWindow() }.then(here)) { ChannelFace(ch, 36.dp) }
             }
             Row(Modifier.fillMaxSize().soft(on) { (k - 0.3f) / 0.6f }.padding(start = 15.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Lucide.search, c.mutedForeground, size = 18.dp, stroke = 2f)

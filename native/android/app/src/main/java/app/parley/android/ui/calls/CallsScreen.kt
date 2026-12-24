@@ -194,7 +194,7 @@ fun CallsScreen(nav: Navigator) {
             }
             item(key = "upcoming") {
                 Box(Modifier.fillMaxWidth().stepsAside(fold)) { UpcomingCalls(now, onEdit = { scheduleSheet(it) }, onStart = { s ->
-                    act(JSONObject().put("type", "unschedule").put("id", s.id))
+                    repo.scope.launch { changeBooking("unschedule", s.id) }
                     Toasts.show(t("calls.schedule.calling", "name" to (repo.person(s.userId)?.name?.substringBefore(' ') ?: "")))
                     dial(s.userId, s.media == "video")
                 }) }

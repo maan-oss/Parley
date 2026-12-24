@@ -974,17 +974,26 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     var failed by remember { mutableStateOf(false) }
     // How many more this person can add: their own thirty, and the room the plan has left.
     val room = minOf(PLAN_PHOTOS_EACH - photos.count { it.optString("who") == me }, PLAN_PHOTOS_MAX - photos.size) - sending
+    // What is going up now: how many, how many are there, and the pictures themselves for the pill (UploadPill).
+    var batch by remember { mutableIntStateOf(0) }
+    var landed by remember { mutableIntStateOf(0) }
+    val shots = remember { androidx.compose.runtime.mutableStateListOf<androidx.compose.ui.graphics.ImageBitmap>() }
     val add: (List<android.net.Uri>) -> Unit = { uris ->
         if (uris.isNotEmpty()) {
             failed = false
+            if (sending == 0) { batch = 0; landed = 0; shots.clear() }
             sending += uris.size
+            batch += uris.size
             scope.launch {
                 for (uri in uris) {
                     val pick = PlanPhotos.prepare(context, uri)
-                    if (pick == null || PlanPhotos.send(id, key, pick) == null) failed = true
+                    if (pick == null || PlanPhotos.send(id, key, pick) == null) { failed = true; batch -= 1 }
+                    else { landed += 1; if (shots.size < 3) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.bitmapOf(pick.thumb) }?.let { shots += it } }
                     sending -= 1
                     onChanged()
                 }
+                // The pill keeps the photos a moment, then gives its place back to Add photos.
+                if (sending == 0) { kotlinx.coroutines.delay(2600); if (sending == 0) batch = 0 }
             }
         }
     }
@@ -1007,7 +1016,7 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
                         val small = PlanPhotos.rememberSmall(id, key, p?.optString("id"))
                         Box(
                             Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.08f))
-                                .press(enabled = p != null, scaleTo = 0.97f) { p?.let { albumPhoto(id, key, it.optString("id"), it.optString("who") == me || isMaker, onChanged) } },
+                                .press(enabled = p != null, scaleTo = 0.97f) { p?.let { albumPhoto(id, key, ordered, i - sending, { q -> isMaker || q.optString("who") == me }, onChanged) } },
                             contentAlignment = Alignment.Center,
                         ) {
                             if (small != null) androidx.compose.foundation.Image(small, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
@@ -1019,7 +1028,8 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
             }
         }
         if (failed) Txt(t("chats.plan.photoFailed"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-        if (canAdd && room > 0) Row(
+        if (batch > 0) UploadPill(batch, landed, shots)
+        else if (canAdd && room > 0) Row(
             Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).press(scaleTo = 0.98f, haptic = true) { albumPicker(room, add) },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
@@ -1029,17 +1039,17 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     }
 }
 
-/** One of a plan's photos, large, on a sheet; whoever may take it out has the way to under it. */
-private fun albumPhoto(id: String, key: String, photoId: String, mayRemove: Boolean, onChanged: () -> Unit) {
+/** One of a plan's photos, large, on a sheet, swiped to the next; whoever may take it out has the way to under it. */
+private fun albumPhoto(id: String, key: String, photos: List<JSONObject>, start: Int, mayRemove: (JSONObject) -> Boolean, onChanged: () -> Unit) {
     InviteSheets.show(t("chats.plan.photos")) { closeSheet ->
         val scope = rememberCoroutineScope()
-        val whole = PlanPhotos.remember(id, key, photoId)
+        val ids = remember { photos.map { it.optString("id") } }
+        var at by remember { mutableIntStateOf(start) }
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.fillMaxWidth().heightIn(min = 260.dp, max = 520.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
-                if (whole != null) androidx.compose.foundation.Image(whole, null, Modifier.fillMaxWidth(), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
-            }
-            if (mayRemove) Box(
+            Box(Modifier.fillMaxWidth().height(480.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.06f))) { PhotoPager(id, key, ids, start, Modifier.fillMaxSize()) { at = it } }
+            if (photos.getOrNull(at)?.let(mayRemove) == true) Box(
                 Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f, haptic = true) {
+                    val photoId = ids[at]
                     scope.launch {
                         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.planPhotoRemove(id, photoId) } }
                         onChanged()

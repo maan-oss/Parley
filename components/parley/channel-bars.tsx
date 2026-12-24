@@ -13,8 +13,7 @@ import { BackChevron, useReduceMotion } from "./ui";
 import { Highlight } from "./search-results";
 import { useLitWords } from "./search-foot";
 
-// A channel's two bars. The top: a round back key, one long glass pill (the name, the followers under it, the picture at its
-// end), and the ⋯ key. Searched, the pill runs on over the ⋯ key and is the field; the back key never moves, and closes it. The
+// A channel's two bars. The top: a round back key, one long glass pill (the picture, the name, the followers under it), and the ⋯ key. Searched, the pill runs on over the ⋯ key and is the field; the back key never moves, and closes it. The
 // foot: a round search key, a pill as high as a message box, and a round share key. Searched, the search key and the pill are one
 // pill that says which match is showing, and the keys to the older and the newer one stand over its end.
 export const CHANNEL_KEY = "crisp-face hit-area relative grid shrink-0 place-items-center rounded-full text-foreground transition-[scale,opacity] duration-150 active:scale-[0.92] disabled:opacity-35";
@@ -100,8 +99,9 @@ export function ChannelTop({
               data-channel-head
               disabled={!onOpen}
               onClick={(e) => onOpen?.(e.currentTarget)}
-              className="absolute inset-0 flex items-center gap-2.5 ps-4 pe-1 text-start"
+              className="absolute inset-0 flex items-center gap-2.5 ps-1 pe-4 text-start"
             >
+              <ChannelAvatar name={channel.name} hue={channel.hue} photo={channel.photo} size={36} official={channel.official} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 text-[15.5px] leading-[19px] font-semibold tracking-[-0.01em]" dir="auto" role="heading" aria-level={1}>
                   <span data-head-name className="min-w-0 truncate">{channel.name}</span>
@@ -111,7 +111,6 @@ export function ChannelTop({
                   <span data-head-line className="truncate">{t("channels.followers", { count: channel.followers })}</span>
                 </span>
               </span>
-              <ChannelAvatar name={channel.name} hue={channel.hue} photo={channel.photo} size={36} official={channel.official} />
             </motion.button>
           )}
         </AnimatePresence>

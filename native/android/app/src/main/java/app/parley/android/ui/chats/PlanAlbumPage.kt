@@ -104,6 +104,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.floor
+import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.hypot
@@ -588,13 +590,13 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
     var row by remember { mutableStateOf<Rect?>(null) }
     var big by remember { mutableStateOf<AlbumPhoto?>(null) }
     LaunchedEffect(closing) {
-        if (!closing) show.animateTo(1f, spring(0.9f, 120f))
+        if (!closing) show.animateTo(1f, spring(1f, 260f))
         else { launch { show.animateTo(0f, tween(200)) }; fly.animateTo(1f, tween(430, easing = FastOutSlowInEasing)); onGone() }
     }
     fun settle(to: Int, v: Float = 0f) {
         val next = to.coerceIn(0, n - 1)
         if (next != at) { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); at = next }
-        scope.launch { pos.animateTo(next.toFloat(), spring(0.92f, 130f), initialVelocity = v) }
+        scope.launch { pos.animateTo(next.toFloat(), spring(1f, 380f), initialVelocity = v) }
     }
     // Follows a finger, `per` pixels a photo; thrown, it goes on to the next one.
     fun Modifier.pulls(per: () -> Float) = pointerInput(n) {
@@ -602,7 +604,12 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
         val speed = VelocityTracker()
         detectHorizontalDragGestures(
             onDragStart = { from = pos.value; moved = 0f; speed.resetTracking() },
-            onDragEnd = { val v = -speed.calculateVelocity().x * rtl / per(); settle((pos.value + if (abs(v) > 1.2f) sign(v) * 0.4f else 0f).roundToInt(), v) },
+            onDragEnd = {
+                // A light flick, or a fifth of the way across, is enough for the next one.
+                val v = -speed.calculateVelocity().x * rtl / per()
+                val gone = pos.value - from
+                settle(if (abs(v) > 0.45f && sign(v) == sign(gone)) (if (v > 0) ceil(pos.value) else floor(pos.value)).toInt() else if (abs(gone) < 1f && abs(gone) > 0.2f) (from + sign(gone)).roundToInt() else pos.value.roundToInt(), v)
+            },
             onDragCancel = { settle(pos.value.roundToInt()) },
         ) { ch, dx ->
             ch.consume(); speed.addPosition(ch.uptimeMillis, ch.position); moved += dx
@@ -613,6 +620,7 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
         }
     }
     val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    var stepPx by remember { mutableStateOf(900f) }
     val photoStep = with(LocalDensity.current) { (PER * 9).dp.toPx() }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -620,12 +628,13 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
             Box(Modifier.graphicsLayer { alpha = show.value.coerceIn(0f, 1f) }) { Heading(a.face(who).name, t("chats.plan.albumPersonSub", "count" to Fmt.number(n), "days" to dayCount(daysOver(photos)))) }
             BoxWithConstraints(
                 Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp).onGloballyPositioned { row = it.boundsInRoot() }
-                    .pulls { (row?.width ?: 900f) * 0.7f }
+                    .pulls { stepPx }
                     .pointerInput(n) { detectTapGestures { o -> val mid = size.width / 2f; val side = size.width * 0.38f; if (abs(o.x - mid) < side) big = photos[at] else settle(at + (sign(o.x - mid) * rtl).toInt()) } },
             ) {
                 val dens = LocalDensity.current.density
                 val fw = min(min(maxWidth.value - 64, (maxHeight.value - 4) * 0.79f), 380f)
                 val fh = min(maxHeight.value, fw / 0.79f)
+                androidx.compose.runtime.SideEffect { stepPx = (fw + 12) * dens }
                 photos.forEachIndexed { i, p ->
                     if (abs(i - at) <= 2) key(p.id) {
                         // The big copy for the one showing and its neighbours, the small one until it is there.
@@ -634,14 +643,13 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
                         Box(
                             Modifier.semantics { contentDescription = Fmt.dateTime(p.at) }.layout { m, box ->
                                 val off = i - pos.value
-                                val d = min(1f, abs(off)); val past = max(0f, abs(off) - 1)
-                                val w = fw + (15 - fw) * d
-                                val x = sign(off) * (d * (fw / 2 + 9 + 7.5f) + past * 24f) * rtl
-                                val q = m.measure(Constraints.fixed((w * dens).roundToInt(), (fh * (1 - 0.17f * d) * dens).roundToInt()))
+                                // Side by side, each its whole size: only the row moves, with the finger.
+                                val x = off * (fw + 12) * rtl
+                                val q = m.measure(Constraints.fixed((fw * dens).roundToInt(), (fh * dens).roundToInt()))
                                 layout(box.maxWidth, box.maxHeight) {
                                     q.placeWithLayer((box.maxWidth - q.width) / 2 + (x * dens).roundToInt(), (box.maxHeight - q.height) / 2) {
                                         val e = show.value
-                                        alpha = (if (past > 0) max(0f, 1 - past * 1.6f) else 1f) * (if (closing && i != at) e else if (i == at) (e * 3).coerceIn(0f, 1f) else e.coerceIn(0f, 1f))
+                                        alpha = (if (closing && i != at) e else if (i == at) (e * 3).coerceIn(0f, 1f) else e.coerceIn(0f, 1f))
                                         if (!closing) translationX = -(1f - e) * (if (i == 0 && at == 0) size.width * 0.6f else -40 * dens)
                                         val f = fly.value; val r = row; val b = fan
                                         if (f > 0f && i == at && r != null && b != null) {
@@ -649,7 +657,7 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
                                             val sc = 1f + (112 * dens / size.width - 1f) * f
                                             scaleX = sc; scaleY = sc
                                         }
-                                        shape = RoundedCornerShape((26 - 18 * d).dp); clip = true
+                                        shape = RoundedCornerShape(26.dp); clip = true
                                     }
                                 }
                             }.filled(full ?: small, c.foreground.copy(alpha = 0.08f)),
@@ -702,9 +710,8 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
             LaunchedEffect(Unit) { grow.animateTo(1f, spring(0.88f, 300f)) }
             val shut: () -> Unit = { scope.launch { grow.animateTo(0f, tween(180)); big = null } }
             BackHandler { shut() }
-            val img = PlanPhotos.remember(a.id, a.key, p.id)
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black).pointerInput(Unit) { detectTapGestures { shut() } }, contentAlignment = Alignment.Center) {
-                if (img != null) androidx.compose.foundation.Image(img, null, Modifier.fillMaxSize().graphicsLayer { val k = 0.82f + 0.18f * grow.value; scaleX = k; scaleY = k }, contentScale = androidx.compose.ui.layout.ContentScale.Fit)
+                        Box(Modifier.fillMaxSize().graphicsLayer { alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black).pointerInput(Unit) { detectTapGestures { shut() } }, contentAlignment = Alignment.Center) {
+                PhotoPager(a.id, a.key, remember(photos) { photos.map { it.id } }, photos.indexOf(p).coerceAtLeast(0), Modifier.fillMaxSize().graphicsLayer { val k = 0.9f + 0.1f * grow.value; scaleX = k; scaleY = k }) { i -> if (i != at) { at = i; scope.launch { pos.snapTo(i.toFloat()) } } }
             }
         }
     }

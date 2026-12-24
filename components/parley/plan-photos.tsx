@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, type TouchEvent as ReactTouchEvent } from 
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, ChevronRight, Download, ImagePlus, Images, Plus, Trash2, X } from "lucide-react";
+import { ArrowUp, Check, ChevronLeft, ChevronRight, Download, ImagePlus, Images, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_PHOTOS_PICK, PLAN_THUMB_BYTES } from "@/lib/plans";
 import { useI18n } from "./i18n";
-import { AutoHeight, Avatar, Button, Sheet, Spinner, useLayer } from "./ui";
+import { IrisSweep } from "./iris";
+import { PhotoRow } from "./photo-row";
+import { AutoHeight, Avatar, Button, Sheet, Spinner, Unfold, useLayer } from "./ui";
 import { addPhoto, keepPhotoUrl, keptPhotoUrl, photoUrl, removePhoto } from "./plan-api";
 import { TileHead, hueOf } from "./plan-parts";
 import { PlanAlbum } from "./plan-album";
@@ -205,6 +207,7 @@ export function PlanPhotos({
     if (files.length && !list.length) return;
     const items = list.map((f) => ({ file: f, tmp: `t${Math.random().toString(36).slice(2)}`, url: URL.createObjectURL(f) }));
     setPending((p) => [...p, ...items.map(({ tmp, url }) => ({ tmp, url }))]);
+    setBatch((b) => (b && b.done < b.total ? { ...b, total: b.total + items.length } : { total: items.length, done: 0, shots: [] }));
     // Two at a time: quick on a good line, and kind to a slow one.
     const queue = [...items];
     const work = async () => {
@@ -220,12 +223,15 @@ export function PlanPhotos({
         if (!prepared || !out?.ok) {
           setProblem(out && !out.ok && out.code === "full" ? t("chats.plan.photosFull") : t("chats.plan.photoFailed"));
           setPending((p) => p.filter((x) => x.tmp !== done.tmp));
+          setBatch((b) => (b && b.total > 1 ? { ...b, total: b.total - 1 } : null));
           URL.revokeObjectURL(done.url);
           continue;
         }
         // Shown from what this page already has, not fetched back; and in the same place in the grid, the tile it was being
         // sent from turning into it (the same key), rather than one tile going and another coming.
-        keepPhotoUrl(out.value.id, true, URL.createObjectURL(new Blob([prepared.thumb], { type: "image/jpeg" })));
+        const thumb = URL.createObjectURL(new Blob([prepared.thumb], { type: "image/jpeg" }));
+        keepPhotoUrl(out.value.id, true, thumb);
+        setBatch((b) => b && { ...b, done: b.done + 1, shots: b.shots.length < 3 ? [...b.shots, thumb] : b.shots });
         keepPhotoUrl(out.value.id, false, URL.createObjectURL(new Blob([prepared.full], { type: "image/jpeg" })));
         const sent = out.value.id;
         setKeys((k) => ({ ...k, [sent]: done.tmp }));
@@ -258,6 +264,15 @@ export function PlanPhotos({
     putAway();
     void add(files);
   };
+
+  // What is going up now, for the pill: how many of how many are there. It keeps the photos a moment once the last is, then goes.
+  const [batch, setBatch] = useState<{ total: number; done: number; shots: string[] } | null>(null);
+  const over = !!batch && batch.done >= batch.total;
+  useEffect(() => {
+    if (!over) return;
+    const id = window.setTimeout(() => setBatch(null), 2600);
+    return () => window.clearTimeout(id);
+  }, [over]);
 
   const adding = canAdd && room > 0;
   if (ordered.length === 0 && waiting.length === 0 && !adding) return null;
@@ -311,6 +326,13 @@ export function PlanPhotos({
           </AnimatePresence>
         </div>
       </AutoHeight>
+      <AnimatePresence initial={false}>
+        {batch && (
+          <Unfold key="up">
+            <UploadPill {...batch} />
+          </Unfold>
+        )}
+      </AnimatePresence>
       {problem && (
         <p role="alert" className="text-[13px] text-(--danger)">
           {problem}
@@ -450,13 +472,16 @@ function Viewer({
   useLayer(true, onClose, ref);
   useEffect(() => {
     let live = true;
-    const keep = (u: string | null, full: boolean) => {
-      if (live && u) setGot((g) => (g[photo.id]?.full ? g : { ...g, [photo.id]: { url: u, full } }));
+    const keep = (of: string, u: string | null, full: boolean) => {
+      if (live && u) setGot((g) => (g[of]?.full ? g : { ...g, [of]: { url: u, full } }));
     };
-    void photoUrl(id, planKey, photo.id, true).then((u) => keep(u, false));
-    void photoUrl(id, planKey, photo.id, false).then((u) => keep(u, true));
-    // The ones either side, ready for a swipe.
-    for (const n of [at - 1, at + 1]) if (photos[n]) void photoUrl(id, planKey, photos[n].id, false);
+    // The one showing, and the ones either side, ready for a swipe.
+    for (const n of [at, at - 1, at + 1]) {
+      const one = photos[n]?.id;
+      if (!one) continue;
+      void photoUrl(id, planKey, one, true).then((u) => keep(one, u, false));
+      void photoUrl(id, planKey, one, false).then((u) => keep(one, u, true));
+    }
     return () => {
       live = false;
     };
@@ -479,8 +504,7 @@ function Viewer({
     if (!s) return;
     const dx = e.changedTouches[0].clientX - s.x;
     const dy = e.changedTouches[0].clientY - s.y;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
-    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) onClose();
+    if (dy > 90 && Math.abs(dy) > Math.abs(dx)) onClose();
   };
   const round = "grid size-10 place-items-center rounded-full glass-clear text-white transition-[background-color,scale] hover:bg-white/20 active:scale-[0.92] disabled:opacity-30";
   return createPortal(
@@ -532,13 +556,17 @@ function Viewer({
           </button>
         )}
       </div>
-      <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 pb-[calc(env(safe-area-inset-bottom)+16px)]">
-        {url ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={photo.id} src={url} alt="" draggable={false} className="max-h-full max-w-full rounded-[6px] object-contain select-none" />
-        ) : (
-          <Spinner />
-        )}
+      <div className="relative flex min-h-0 flex-1 items-center justify-center pb-[calc(env(safe-area-inset-bottom)+16px)]">
+        <PhotoRow ids={photos.map((p) => p.id)} at={at} onAt={onAt}>
+          {(one) =>
+            got[one] ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={got[one].url} alt="" draggable={false} className="max-h-full max-w-full rounded-[6px] object-contain select-none" />
+            ) : (
+              <Spinner />
+            )
+          }
+        </PhotoRow>
         <button type="button" onClick={() => step(-1)} disabled={at === 0} aria-label={t("chats.plan.photoPrev")} className={cn(round, "absolute start-3 top-1/2 -translate-y-1/2 max-md:hidden rtl:-scale-x-100")}>
           <ChevronLeft size={22} strokeWidth={2} aria-hidden />
         </button>
@@ -548,5 +576,49 @@ function Viewer({
       </div>
     </motion.div>,
     document.body,
+  );
+}
+
+// Photos on their way up: a ring that fills as each lands, how many of how many, and once the last is there a light passes over and
+// the pill holds the photos themselves for a moment.
+function UploadPill({ total, done, shots }: { total: number; done: number; shots: string[] }) {
+  const { t, format } = useI18n();
+  const all = done >= total;
+  const share = Math.min(1, (done + (all ? 0 : 0.12)) / Math.max(1, total));
+  const swap = { initial: { opacity: 0, scale: 0.9, filter: "blur(8px)" }, animate: { opacity: 1, scale: 1, filter: "blur(0px)" }, exit: { opacity: 0, scale: 0.94, filter: "blur(8px)" }, transition: { duration: 0.36, ease: [0.45, 0.05, 0.25, 1] } } as const;
+  return (
+    <div className="relative h-16 overflow-hidden rounded-full bg-foreground/[0.12]" role="status" data-plan-uploading>
+      <AnimatePresence initial={false}>
+        {all ? (
+          <motion.div key="there" {...swap} transition={{ ...swap.transition, delay: 0.22 }} className="absolute inset-0 flex items-center gap-3.5 ps-3 pe-5">
+            <span className="flex shrink-0 -space-x-3.5 rtl:space-x-reverse">
+              {shots.map((s, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={s} src={s} alt="" className="size-10 rounded-[13px] object-cover" style={{ rotate: `${(i - 1) * 3}deg`, zIndex: 3 - i }} />
+              ))}
+            </span>
+            <span className="min-w-0 flex-1 truncate text-[16px] font-semibold">{t("thread.preview.photos", { count: total })}</span>
+            <Check size={20} strokeWidth={2.4} aria-hidden />
+          </motion.div>
+        ) : (
+          <motion.div key="up" {...swap} className="absolute inset-0 flex items-center gap-3.5 ps-3 pe-5">
+            <span className="relative grid size-10 shrink-0 place-items-center">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth={3} aria-hidden className="absolute inset-0 -rotate-90">
+                <circle cx={20} cy={20} r={17} opacity={0.2} />
+                <circle cx={20} cy={20} r={17} strokeLinecap="round" pathLength={1} strokeDasharray={1} style={{ strokeDashoffset: 1 - share, transition: "stroke-dashoffset 520ms cubic-bezier(0.45,0.05,0.25,1)" }} />
+              </svg>
+              <ArrowUp size={18} strokeWidth={2.2} aria-hidden />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[16px] leading-5 font-semibold">{t("media.sending.photos", { count: total })}</span>
+              <span className="block text-[13px] leading-[17px] text-muted-foreground tabular-nums">
+                {format.number(done)} / {format.number(total)}
+              </span>
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      <IrisSweep play={all} />
+    </div>
   );
 }
