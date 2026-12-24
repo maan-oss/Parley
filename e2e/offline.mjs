@@ -403,6 +403,8 @@ try {
     await row(A, BEN.name).waitFor({ timeout: T });
     const before = await A.evaluate(() => document.getElementById("parley-build")?.getAttribute("data-build"));
     // A page that has been used isn't restarted under the person's hands (lib/sw-client.ts updateCostsNothing).
+    // After the page listens for it: on a slow machine a key pressed sooner isn't heard, and the page counts as just opened.
+    await A.waitForTimeout(1500);
     await A.keyboard.press("Shift");
     await A.waitForTimeout(500);
     fs.writeFileSync(TAG_FILE, `t${R}`);
