@@ -1,6 +1,7 @@
 // Sends an app bundle to Google Play with Google's own publishing API, using nothing but Node.
 //   node play-upload.mjs <service account key.json> <folder with parley.aab and play.json>
-// play.json: { "package": "app.parley.messenger", "track": "alpha", "name": "2.18.0", "code": 40, "notes": { "en-GB": "..." } }
+// play.json: { "package": "app.parley.messenger", "track": "alpha", "name": "2.18.0", "code": 40, "keep": [9], "notes": { "en-GB": "..." } }
+// keep: earlier versions that stay in the release for phones the new one does not run on.
 // Only testing tracks are allowed here: a release to everyone is made by hand in Play Console.
 import { createSign } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -28,6 +29,6 @@ async function ask(method, url, body, type = "application/json") {
 const edit = (await ask("POST", `${app}/edits`, {})).id;
 const bundle = await ask("POST", `/upload${app}/edits/${edit}/bundles?uploadType=media`, readFileSync(path.join(dir, "parley.aab")), "application/octet-stream");
 if (bundle.versionCode !== plan.code) die(`the bundle is version ${bundle.versionCode}, not ${plan.code}`);
-await ask("PUT", `${app}/edits/${edit}/tracks/${plan.track}`, { track: plan.track, releases: [{ name: `${plan.code} (${plan.name})`, versionCodes: [String(plan.code)], status: "completed", releaseNotes: Object.entries(plan.notes ?? {}).map(([language, text]) => ({ language, text })) }] });
+await ask("PUT", `${app}/edits/${edit}/tracks/${plan.track}`, { track: plan.track, releases: [{ name: `${plan.code} (${plan.name})`, versionCodes: [...(plan.keep ?? []), plan.code].map(String), status: "completed", releaseNotes: Object.entries(plan.notes ?? {}).map(([language, text]) => ({ language, text })) }] });
 await ask("POST", `${app}/edits/${edit}:commit`);
 console.log(`sent ${plan.code} to ${plan.track}`);
