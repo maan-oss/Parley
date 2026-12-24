@@ -142,7 +142,7 @@ private fun parleyPath(text: String): String? {
 private enum class Phase { Starting, Live, Seen, Result, Off }
 
 @Composable
-internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onBack: () -> Unit, onMine: () -> Unit, onClose: () -> Unit) {
+internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Float) -> Unit = {}, onBack: () -> Unit, onMine: () -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val still = LocalReduceMotion.current
@@ -150,7 +150,9 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onBack: () ->
     val scope = rememberCoroutineScope()
     val clock = remember { Animatable(if (from == null) 1f else 0f) }
     LaunchedEffect(Unit) { if (still) clock.snapTo(1f) else clock.animateTo(1f, Motion.springOf(0.46f, 0.14f)) }
-    fun away(then: () -> Unit) { scope.launch { if (from != null && !still) clock.animateTo(0f, Motion.springOf(0.36f, 0.04f)) else if (!still) clock.animateTo(0f, tween(220)); then() } }
+    LaunchedEffect(Unit) { androidx.compose.runtime.snapshotFlow { clock.value }.collect { onStep(it) } }
+    var going by remember { mutableStateOf(false) }
+    fun away(then: () -> Unit) { going = true; scope.launch { if (from != null && !still) clock.animateTo(0f, Motion.springOf(0.36f, 0.04f)) else if (!still) clock.animateTo(0f, tween(220)); then() } }
 
     var phase by remember { mutableStateOf(Phase.Starting) }
     var hit by remember { mutableStateOf<Pair<String, JSONObject>?>(null) }
@@ -279,7 +281,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onBack: () ->
             }
         }
 
-        val inside = Modifier.graphicsLayer { alpha = smooth(ramp(clock.value, 0.35f, 0.9f)) }
+        val inside = Modifier.graphicsLayer { alpha = if (going) smooth(ramp(clock.value, 0.72f, 1f)) else smooth(ramp(clock.value, 0.35f, 0.9f)) }
         CompositionLocalProvider(LocalPalette provides Dark) {
             Row(inside.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 CircleButton(if (back) Lucide.chevronLeft else Lucide.x, t(if (back) "common.back" else "common.close")) { if (back) away(onBack) else onClose() }

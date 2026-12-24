@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.parley.android.ParleyApp
+import app.parley.android.data.PhoneProof
 import app.parley.android.data.t
 import app.parley.android.ui.components.Button
 import app.parley.android.ui.components.ButtonKind
@@ -511,31 +512,66 @@ private fun UsernameForm(handle: String) {
     }
 }
 
-/** settings.tsx PhoneForm: optional; saved or removed. */
+/**
+ * settings.tsx PhoneForm: saved or removed. Where numbers are proved by a text message (PhoneProof), a new one gets its code first and
+ * is saved once that is right, as at sign-up.
+ */
 @Composable
 private fun PhoneForm() {
     val repo = ParleyApp.instance.repo
     val scope = rememberCoroutineScope()
+    val c = P.colors
+    val activity = LocalContext.current as? android.app.Activity
     val settings by repo.settings.collectAsStateWithLifecycle()
     val phone = remember(settings) { repo.myPhone() }
     var value by remember(phone) { mutableStateOf(phone) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var sent by remember { mutableStateOf<PhoneProof.Sent.Code?>(null) }
+    var sentTo by remember { mutableStateOf("") }
+    var code by remember { mutableStateOf("") }
+    val region = remember { java.util.Locale.getDefault().country.ifBlank { null } }
+    suspend fun save(proof: String?) {
+        val res = repo.action("setPhone", JSONArray().put(value).put(region ?: JSONObject.NULL).apply { if (proof != null) put(proof) }.toString())
+        if (!ok(res)) { error = failText(res); return }
+        sent = null; code = ""
+        Toasts.show(t(if (value.isNotBlank()) "settings.phone.saved" else "settings.phone.removed"))
+    }
+    suspend fun send(again: Boolean) {
+        val to = PhoneProof.e164(value, region)
+        if (to == null) { error = t("errors.auth.phoneInvalid"); return }
+        if (activity == null) return
+        when (val res = PhoneProof.send(activity, to, sent?.resend?.takeIf { again && sentTo == to })) {
+            is PhoneProof.Sent.Code -> { sent = res; sentTo = to; code = "" }
+            is PhoneProof.Sent.Done -> save(res.token)
+            is PhoneProof.Sent.Failed -> error = t(if (res.wrongNumber) "errors.auth.phoneInvalid" else "auth.code.sendFailed")
+            is PhoneProof.Sent.Auto -> error = t("auth.code.sendFailed")
+        }
+    }
+    suspend fun check() {
+        val s = sent ?: return
+        val token = PhoneProof.confirm(s.verificationId, code)
+        if (token == null) { error = t("auth.code.wrong"); code = "" } else save(token)
+    }
+    fun run(what: suspend () -> Unit) { if (!busy) { busy = true; error = null; scope.launch { try { what() } finally { busy = false } } } }
     app.parley.android.ui.components.GroupTitle(t("settings.phone.title"))
     Group {
         Column {
-            CardField(value, { value = it.take(24); error = null }, t("settings.phone.placeholder"), keyboard = KeyboardType.Phone)
+            CardField(value, { value = it.take(24); error = null; sent = null }, "+61 400 000 000", keyboard = KeyboardType.Phone, enabled = !busy)
+            AnimatedVisibility(sent != null) {
+                Column {
+                    Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                    CardField(code, { code = it.filter(Char::isDigit).take(6); error = null; if (code.length == 6) run { check() } }, t("auth.field.smsCode"), keyboard = KeyboardType.Number, enabled = !busy)
+                    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Txt(t("auth.code.sentTo", "number" to sentTo), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.weight(1f))
+                        Txt(t("auth.code.resend"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, modifier = Modifier.press(enabled = !busy) { run { send(true) } }.padding(vertical = 6.dp))
+                    }
+                }
+            }
             error?.let { Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) { ErrorLine(it) } }
             SaveReveal(busy || value != phone) {
-                Button(if (busy) t("settings.account.saving") else t("settings.phone.save"), Modifier.fillMaxWidth(), enabled = !busy && value != phone) {
-                    busy = true
-                    scope.launch {
-                        val region = java.util.Locale.getDefault().country.ifBlank { null }
-                        val res = repo.action("setPhone", JSONArray().put(value).apply { if (region != null) put(region) }.toString())
-                        busy = false
-                        if (!ok(res)) { error = failText(res); return@launch }
-                        Toasts.show(t(if (value.isNotBlank()) "settings.phone.saved" else "settings.phone.removed"))
-                    }
+                Button(if (busy) t("settings.account.saving") else if (sent != null) t("common.next") else t("settings.phone.save"), Modifier.fillMaxWidth(), enabled = !busy && value != phone && (sent == null || code.length == 6)) {
+                    run { if (sent != null) check() else if (value.isNotBlank() && PhoneProof.config().required) send(false) else save(null) }
                 }
             }
         }

@@ -338,6 +338,8 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
     }
     var scan by remember { mutableStateOf(if (first == "scan") Rect.Zero else null) }
     var mine by remember { mutableStateOf(first != "scan") }
+    // How far the scanner has grown out of Scan: the pill's own words are away meanwhile, so they never stand there twice.
+    val scanK = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     BackHandler { close() }
     Box(
         Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.graphicsLayer { alpha = if (from == null) ramp(clock.value, 0f, 0.8f) else 1f }.drawWithContent {
@@ -357,22 +359,22 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
                 clipPath(Path().apply { addOval(Rect(f.at, far * f.open.value)) }) { glow(f.look) }
             }
         }
-        // Every key here is the app's own glass, in its dark dress: white symbols on the colour.
-        CompositionLocalProvider(LocalPalette provides Dark) {
+        // Every key here is the app's own glass, dressed for the day or the night with the colour behind it.
+        CompositionLocalProvider(LocalPalette provides if (night) Dark else app.parley.android.ui.theme.Light) {
             GlassOver(behind) {
                 val shown = { val t = clock.value; if (closing) 1f - smooth(ramp(1f - t, 0f, 0.3f)) else smooth(ramp(t, 0.4f, 0.9f)) }
                 if (mine) Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown(); val s = mix(0.94f, 1f, shown()); scaleX = s; scaleY = s }) {
                     MyCode(
                         qrLook(colour, night), colour, night, still,
                         onColour = { hex, at -> if (hex != colour) { colour = hex; turn(at) } }, onNight = { at -> night = !night; turn(at) },
-                        onScan = { scan = it }, onClose = ::close,
+                        onScan = { scan = it }, scanK = { scanK.floatValue }, onClose = ::close,
                     )
                 }
             }
             scan?.let { pill ->
                 QrScanner(
                     nav, pill.takeIf { it.width > 1f }, back = first != "scan",
-                    onBack = { scan = null }, onMine = { mine = true }, onClose = ::close,
+                    onStep = { scanK.floatValue = it }, onBack = { scan = null; scanK.floatValue = 0f }, onMine = { mine = true }, onClose = ::close,
                 )
             }
         }
@@ -428,7 +430,7 @@ private fun Shimmer(still: Boolean) {
 }
 
 @Composable
-private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, onColour: (Int, Offset) -> Unit, onNight: (Offset) -> Unit, onScan: (Rect) -> Unit, onClose: () -> Unit) {
+private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, onColour: (Int, Offset) -> Unit, onNight: (Offset) -> Unit, onScan: (Rect) -> Unit, scanK: () -> Float, onClose: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val repo = ParleyApp.instance.repo
@@ -478,7 +480,12 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
         return "${BuildConfig.SERVER}/add/$token"
     }
     fun work(run: suspend () -> Unit) { if (!busy) { busy = true; scope.launch { try { run() } finally { busy = false } } } }
-    suspend fun picture(): ByteArray? { val l = lasting() ?: return null; return withContext(Dispatchers.Default) { qrShape(l)?.let { drawPicture(it, look) } } }
+    // Under the code, here and in the picture: the name, or the number for someone who would rather give that (a tap goes between them).
+    val prefs = remember { context.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE) }
+    val number = remember { repo.myPhone() }
+    var byNumber by remember { mutableStateOf(prefs.getBoolean("qrNumber", false)) }
+    val caption = if (byNumber && number.isNotBlank()) number else name
+    suspend fun picture(): ByteArray? { val l = lasting() ?: return null; return withContext(Dispatchers.Default) { qrShape(l)?.let { drawPicture(it, look, caption) } } }
 
     var colours by remember { mutableStateOf(false) }
     val panel = remember { Animatable(0f) }
@@ -496,7 +503,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
         val footTop = maxHeight - safeFoot - 44.dp
         // The card, square, in the middle of the room between the keys, and with the colours open it rides up
         // and shrinks into the room over the panel.
-        val room = footTop - 18.dp - bar
+        val room = footTop - 18.dp - bar - 46.dp
         val side = minOf(minOf(maxWidth - 56.dp, 340.dp), room - 16.dp).coerceAtLeast(150.dp)
         val y = bar + ((room - side) / 2).coerceAtLeast(6.dp)
         val panelH = (maxHeight * 0.46f).coerceIn(250.dp, 420.dp)
@@ -508,7 +515,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
 
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = safeTop + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             CircleButton(Lucide.x, t("common.close")) { onClose() }
-            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }, onClick = { onScan(pillAt) }) {
+            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { alpha = 1f - smooth(ramp(scanK(), 0f, 0.12f)) }, onClick = { onScan(pillAt) }) {
                 Icon(Lucide.scanQrCode, P.colors.foreground, size = 19.dp, stroke = 2f)
                 Txt(t("settings.qr.scanShort"), P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp))
             }
@@ -539,6 +546,13 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
                     ?: Shimmer(still)
                 gone?.let { g -> Dust(g, ink) { gone = null } }
             }
+        }
+        val sayInk = if (androidx.core.graphics.ColorUtils.calculateLuminance(look.base.toArgb()) > 0.5) Color(0xFF1F1D1A) else Color.White
+        Box(
+            Modifier.align(Alignment.TopCenter).offset(y = y + side + 14.dp).graphicsLayer { alpha = 1f - smooth(ramp(panel.value, 0f, 0.3f)) }.clip(CircleShape)
+                .press(enabled = number.isNotBlank() && !colours) { byNumber = !byNumber; prefs.edit().putBoolean("qrNumber", byNumber).apply() }.padding(horizontal = 16.dp, vertical = 6.dp),
+        ) {
+            androidx.compose.animation.Crossfade(caption, animationSpec = tween(220), label = "caption") { Txt(it, P.type.title.copy(fontSize = 21.sp, lineHeight = 26.sp, letterSpacing = (-0.3).sp), color = sayInk, weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center) }
         }
         // The foot: Share, the colours with day and night, and Save picture.
         Row(
@@ -680,7 +694,7 @@ private fun DayNight(night: Boolean, still: Boolean) {
 // ----- The picture -----
 
 /** Save and Share: the card on its colour as the screen shows it, 1080 by 1920, holding the lasting link. */
-internal fun drawPicture(shape: QrShape, look: QrLook): ByteArray {
+internal fun drawPicture(shape: QrShape, look: QrLook, caption: String = ""): ByteArray {
     val w = 1080; val h = 1920
     val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
     val image = bmp.asImageBitmap()
@@ -700,6 +714,18 @@ internal fun drawPicture(shape: QrShape, look: QrLook): ByteArray {
         drawContext.canvas.translate(w / 2f - lw / 2, h / 2f - mark.second / 2)
         drawPath(mark.first, Color.White)
         drawContext.canvas.restore()
+        // Whose it is, under the card, as large as fits it.
+        if (caption.isNotBlank()) {
+            val words = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+                color = if (androidx.core.graphics.ColorUtils.calculateLuminance(look.base.toArgb()) > 0.5) 0xFF1F1D1A.toInt() else android.graphics.Color.WHITE
+                textAlign = android.graphics.Paint.Align.CENTER; textSize = 68f; letterSpacing = -0.015f
+                typeface = androidx.core.content.res.ResourcesCompat.getFont(ParleyApp.instance, app.parley.android.R.font.inter)?.let { if (android.os.Build.VERSION.SDK_INT >= 28) android.graphics.Typeface.create(it, 600, false) else it } ?: android.graphics.Typeface.DEFAULT_BOLD
+            }
+            val wide = words.measureText(caption)
+            if (wide > side) words.textSize *= maxOf(0.6f, side / wide)
+            val said = android.text.TextUtils.ellipsize(caption, android.text.TextPaint(words), side, android.text.TextUtils.TruncateAt.END).toString()
+            drawContext.canvas.nativeCanvas.drawText(said, w / 2f, at.y + side + 118f, words)
+        }
     }
     return java.io.ByteArrayOutputStream().also { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
 }

@@ -126,8 +126,9 @@ function lookFor(hex: string, night: boolean): Look {
     light,
     deep,
     ink,
-    glass: night ? "rgb(255 255 255 / 0.1)" : "rgb(255 255 255 / 0.2)",
-    glassText: "#ffffff",
+    // The keys go with the day or the night, as the backdrop does.
+    glass: night ? "rgb(18 18 20 / 0.46)" : "rgb(255 255 255 / 0.8)",
+    glassText: night ? "#fff" : "#1f1d1a",
     swatch: `linear-gradient(135deg, ${hsl(h, s, Math.min(80, l + 9))}, ${hsl(h, s, Math.max(8, l - 9))})`,
   };
 }
@@ -308,6 +309,8 @@ function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
   });
   const look = useMemo(() => lookFor(colour, night), [colour, night]);
   const [scan, setScan] = useState<null | { from: DOMRect | null }>(first === "scan" ? { from: null } : null);
+  // From the press on Scan until the scanner is back in it: the key's own words wait, so they never stand there twice.
+  const [scanning, setScanning] = useState(false);
   const [mine, setMine] = useState(first === "mine");
   // A new colour, or day and night, opens out in a circle from where it was asked for: the backdrop alone, each new one over the
   // last, so the card, the keys and the panel over it never redraw, and any number can be opening at once.
@@ -343,11 +346,15 @@ function QrScreen({ first, onClose }: { first: QrTab; onClose: () => void }) {
           night={night}
           onColour={(hex, at) => hex !== colour && turn(hex, night, at)}
           onNight={(at) => turn(colour, !night, at)}
-          onScan={(from) => setScan({ from })}
+          onScan={(from) => {
+            setScan({ from });
+            setScanning(true);
+          }}
+          scanning={scanning}
           onClose={onClose}
         />
       )}
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setScanning(false)}>
         {scan && (
           <ScanLayer
             key="scan"
@@ -498,7 +505,7 @@ type Lay = { side: number; x: number; y: number; img: number; radius: number; pa
 function layout(w: number, h: number, top: number, bottom: number): Lay {
   const pill = 46;
   const below = top + pill;
-  const room = bottom - 18 - below;
+  const room = bottom - 18 - below - 46;
   const side = Math.floor(Math.max(150, Math.min(340, w - 56, room - 8)));
   const y = Math.floor(below + Math.max(6, (room - side) / 2));
   const panelH = Math.floor(Math.min(440, Math.max(250, h * 0.48)));
@@ -510,7 +517,7 @@ function layout(w: number, h: number, top: number, bottom: number): Lay {
   return { side, x: Math.floor((w - side) / 2), y, img: Math.round(side * 0.673), radius: Math.round(side * 0.11), panelTop, panelH, openY, openK: openSide / side, pillTop: top + 4 };
 }
 
-function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { look: Look; colour: string; night: boolean; onColour: (hex: string, at: { x: number; y: number } | null) => void; onNight: (at: { x: number; y: number } | null) => void; onScan: (from: DOMRect | null) => void; onClose: () => void }) {
+function MyCode({ look, colour, night, onColour, onNight, onScan, scanning, onClose }: { look: Look; colour: string; night: boolean; onColour: (hex: string, at: { x: number; y: number } | null) => void; onNight: (at: { x: number; y: number } | null) => void; onScan: (from: DOMRect | null) => void; scanning: boolean; onClose: () => void }) {
   const { state, toast } = useApp();
   const { t, dir, errorText } = useI18n();
   const me = state.me;
@@ -520,6 +527,8 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
   const foot = useRef<HTMLDivElement>(null);
   const card = useRef<HTMLDivElement>(null);
   const capsule = useRef<HTMLDivElement>(null);
+  const [byNumber, setByNumber] = useState(() => readStored("parley-qr-number") === "1");
+  const caption = byNumber && state.me.phone ? state.me.phone : state.me.name;
   const [box, setBox] = useState<{ w: number; h: number; top: number; bottom: number } | null>(null);
   const [code, setCode] = useState<Code | null>(() => {
     const next = ready.get(me.id);
@@ -641,7 +650,7 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
     const l = await link();
     const s = l ? qrShape(l, { hole: true, disc: true }) : null;
     if (!s) return null;
-    const blob = await drawCard(s, look);
+    const blob = await drawCard(s, look, caption);
     return new File([blob], `parley-${me.handle}.png`, { type: "image/png" });
   };
   const save = async () => {
@@ -700,7 +709,7 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
         <button
           type="button"
           onClick={(e) => onScan(e.currentTarget.getBoundingClientRect())}
-          className={cn("flex h-12 items-center gap-2 rounded-full px-[18px] text-[16px] font-semibold", glassClass)}
+          className={cn("flex h-12 items-center gap-2 rounded-full px-[18px] text-[16px] font-semibold", glassClass, scanning && "invisible")}
           style={glass}
         >
           <ScanQrCode size={20} strokeWidth={1.9} aria-hidden /> {t("settings.qr.scanShort")}
@@ -749,6 +758,27 @@ function MyCode({ look, colour, night, onColour, onNight, onScan, onClose }: { l
             </div>
           </motion.div>
         </>
+      )}
+
+      {/* Whose it is, as it is in the picture too: the name, or the number for someone who would rather give that (a press goes
+          between them). */}
+      {lay && (
+        <motion.button
+          type="button"
+          disabled={!state.me.phone || !!open}
+          onClick={() => {
+            setByNumber(!byNumber);
+            store("parley-qr-number", byNumber ? "0" : "1");
+          }}
+          className="absolute inset-x-6 truncate text-center text-[21px] leading-tight font-semibold tracking-[-0.015em]"
+          style={{ top: lay.y + lay.side + 20, color: sayInk(look) }}
+          initial={false}
+          animate={{ opacity: open ? 0 : 1 }}
+          transition={{ duration: 0.2 }}
+          data-qr-caption
+        >
+          <bdi>{caption}</bdi>
+        </motion.button>
       )}
 
       {/* The foot: Share on one side, Save picture on the other, and in the middle the colours and day or night. */}
@@ -991,9 +1021,15 @@ function DayNight({ night }: { night: boolean }) {
   );
 }
 
+// What is written on the colour itself: white, or ink on a light one.
+function sayInk(look: Look): string {
+  const l = Number(/([\d.]+)%\s*\)$/.exec(look.base)?.[1] ?? 50);
+  return l > 62 ? "#1f1d1a" : "#fff";
+}
+
 // The picture (Save picture, Share picture): the card on its colour, as the screen shows it, 1080 by 1920, holding the
 // lasting link.
-async function drawCard(shape: QrShape, look: Look): Promise<Blob> {
+async function drawCard(shape: QrShape, look: Look, caption: string): Promise<Blob> {
   const W = 1080;
   const H = 1920;
   const c = document.createElement("canvas");
@@ -1041,6 +1077,16 @@ async function drawCard(shape: QrShape, look: Look): Promise<Blob> {
     const lw = ((shape.hole - 1.4) / shape.size) * img * 0.52;
     const lh = (lw * logo.naturalHeight) / logo.naturalWidth;
     x.drawImage(logo, W / 2 - lw / 2, iy + img / 2 - lh * 0.54, lw, lh);
+  }
+  // Whose it is, under the card, as large as fits it.
+  if (caption) {
+    x.fillStyle = sayInk(look);
+    x.textAlign = "center";
+    const font = (size: number) => `600 ${size}px ${getComputedStyle(document.body).fontFamily}`;
+    let size = 68;
+    x.font = font(size);
+    while (size > 40 && x.measureText(caption).width > side) x.font = font((size -= 2));
+    x.fillText(caption, W / 2, cy + side + 118, side);
   }
   return new Promise((done, fail) => c.toBlob((blob) => (blob ? done(blob) : fail(new Error("no picture"))), "image/png"));
 }

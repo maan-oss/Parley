@@ -37,6 +37,7 @@ import {
   removeDevice,
   securityStatus,
   setPhone,
+  phoneProof,
   sendTestAlert,
   signOut,
   signOutOtherDevices,
@@ -47,6 +48,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
+import { e164Of, sendCode, smsTrouble, type PhoneProofWeb, type SentCode } from "@/lib/phone-sms";
 import { Logo } from "./logo";
 import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
@@ -891,45 +893,125 @@ function UsernameForm() {
   );
 }
 
+// Saved or removed. Where numbers are proved by a text message (lib/server/phone-proof.ts), a new one gets its code first and is
+// saved once that is right, as at sign-up.
 function PhoneForm({ phone }: { phone: string }) {
   const { sync, toast } = useApp();
-  const { t, errorText } = useI18n();
+  const { t, errorText, lang } = useI18n();
   const [value, setValue] = useState(phone);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
-  const save = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const res = await answered(() => setPhone(value, browserRegion() ?? undefined));
-    setBusy(false);
-    if (!res.ok) return setError(res);
+  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState<{ to: string; code: SentCode } | null>(null);
+  const [code, setCode] = useState("");
+  const keep = async (proof?: string) => {
+    const res = await answered(() => setPhone(value, browserRegion() ?? undefined, proof));
+    if (!res.ok) return setError(errorText(res));
+    setSent(null);
+    setCode("");
     await sync();
     toast(value.trim() ? t("settings.phone.saved") : t("settings.phone.removed"));
+  };
+  const send = async (web: PhoneProofWeb | null) => {
+    const to = e164Of(value, browserRegion());
+    if (!to) return setError(t("errors.auth.phoneInvalid"));
+    if (!web) return setError(t("auth.code.sendFailed"));
+    try {
+      setSent({ to, code: await sendCode(web, to, "phone-sms-anchor", lang) });
+      setCode("");
+    } catch {
+      setError(t("auth.code.sendFailed"));
+    }
+  };
+  const check = async (typed: string) => {
+    if (!sent) return;
+    let token: string;
+    try {
+      token = await sent.code.confirm(typed);
+    } catch (e) {
+      setCode("");
+      return setError(t(smsTrouble(e) === "wrong" ? "auth.code.wrong" : "auth.code.sendFailed"));
+    }
+    await keep(token);
+  };
+  const run = async (what: () => Promise<void>) => {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await what();
+    } catch {
+      setError(t("errors.network"));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const save = (e: FormEvent) => {
+    e.preventDefault();
+    void run(async () => {
+      if (sent) return check(code);
+      const proving = value.trim() ? await phoneProof() : null;
+      if (proving?.required) return send(proving.web);
+      return keep();
+    });
   };
   return (
     <Group title={t("settings.phone.title")}>
       <form onSubmit={save} onMouseDown={keepFieldFocus}>
-        {/* A typed number keeps its left-to-right order and sits on the reading side in Arabic. Empty, the
-            field follows the page, so its hint reads in the page's direction. */}
+        {/* A typed number keeps its left-to-right order and sits on the reading side in Arabic. */}
         <input
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => {
+            setValue(e.target.value);
+            setSent(null);
+            setError(null);
+          }}
           inputMode="tel"
-          dir={value ? "ltr" : undefined}
-          placeholder={t("settings.phone.placeholder")}
+          autoComplete="tel"
+          dir="ltr"
+          placeholder="+61 400 000 000"
           maxLength={24}
+          disabled={busy}
           aria-label={t("settings.phone.title")}
-          className={cn(CARD_FIELD, "w-full", value && "rtl:text-end")}
+          className={cn(CARD_FIELD, "w-full rtl:text-end")}
         />
+        <AnimatePresence initial={false}>
+          {sent && (
+            <Unfold key="code">
+              <input
+                autoFocus
+                value={code}
+                onChange={(e) => {
+                  const typed = e.target.value.replace(/\D/g, "").slice(0, 6);
+                  setCode(typed);
+                  setError(null);
+                  if (typed.length === 6) void run(() => check(typed));
+                }}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                dir="ltr"
+                disabled={busy}
+                placeholder={t("auth.field.smsCode")}
+                aria-label={t("auth.field.smsCode")}
+                className={cn(CARD_FIELD, "w-full border-t border-foreground/[0.07] tabular-nums rtl:text-end")}
+              />
+              <p className="flex items-center gap-3 px-4 pb-3 text-[13px] leading-snug text-muted-foreground">
+                <span className="min-w-0 flex-1">{t("auth.code.sentTo", { number: sent.to })}</span>
+                <button type="button" disabled={busy} onClick={() => void run(async () => send((await phoneProof()).web))} className="shrink-0 font-semibold text-foreground disabled:opacity-50">
+                  {t("auth.code.resend")}
+                </button>
+              </p>
+            </Unfold>
+          )}
+        </AnimatePresence>
+        <div id="phone-sms-anchor" />
         {error && (
           <div className="px-3 pb-3">
-            <ErrorLine text={errorText(error)} />
+            <ErrorLine text={error} />
           </div>
         )}
         <SaveReveal show={busy || value !== phone}>
-          <Button type="submit" className="w-full" disabled={busy || value === phone}>
-            {busy ? t("settings.account.saving") : t("settings.phone.save")}
+          <Button type="submit" className="w-full" disabled={busy || value === phone || (!!sent && code.length < 6)}>
+            {busy ? t("settings.account.saving") : sent ? t("common.next") : t("settings.phone.save")}
           </Button>
         </SaveReveal>
       </form>
