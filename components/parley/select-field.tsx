@@ -16,6 +16,8 @@ export interface SelectOption {
   sub?: string;
   // Extra words a search finds it by.
   keywords?: string;
+  // A small round picture before it (a currency's flag).
+  image?: string;
 }
 
 export function SelectField({
@@ -55,7 +57,11 @@ export function SelectField({
           className,
         )}
       >
-        <span className="min-w-0 truncate">{display ?? picked?.label ?? value}</span>
+        <span className="min-w-0 truncate">{display === undefined && picked?.image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={picked.image} alt="" className="me-2 inline-block size-5 rounded-full object-cover align-[-4px] ring-1 ring-black/10" />
+          )}
+          {display ?? picked?.label ?? value}</span>
         <ChevronsUpDown size={15} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={title ?? label} layer="z-[60]" bodyClassName="px-3 pb-4">
@@ -107,6 +113,8 @@ function SelectList({ value, options, onPick }: { value: string; options: Select
               onClick={() => onPick(o.value)}
               className={cn("flex min-h-12 w-full shrink-0 items-center gap-3 rounded-2xl px-3 py-2 text-start transition-colors", on ? "bg-foreground/[0.07]" : "hover:bg-foreground/[0.065] active:bg-foreground/[0.1]")}
             >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {o.image && <img src={o.image} alt="" loading="lazy" className="size-8 shrink-0 rounded-full object-cover ring-1 ring-black/10" />}
               <span className="min-w-0 flex-1">
                 <span dir="auto" className="block truncate text-[15px] font-medium">{o.label}</span>
                 {o.sub && <span dir="auto" className="block truncate text-[12.5px] text-muted-foreground">{o.sub}</span>}

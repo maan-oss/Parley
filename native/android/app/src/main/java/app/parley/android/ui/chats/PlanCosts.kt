@@ -378,11 +378,12 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                 Row(
                     Modifier.height(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).semantics { contentDescription = t("chats.plan.currency") + " " + currency; role = Role.Button }.press(scaleTo = 0.95f) { listing = !listing }.padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) { Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
+                ) { app.parley.android.ui.components.CurrencyFlag(currency, 20.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
                 AnimatedVisibility(listing) {
                     Row(Modifier.padding(top = 10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         (listOf(currency) + CURRENCIES.filter { it != currency }).forEach { code ->
-                            Box(Modifier.height(40.dp).clip(CircleShape).background(if (code == currency) Color.White else Color.White.copy(alpha = 0.1f)).semantics { selected = code == currency }.press(scaleTo = 0.95f) { currency = code; typed = typed.substringBefore('.'); listing = false }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                            Row(Modifier.height(40.dp).clip(CircleShape).background(if (code == currency) Color.White else Color.White.copy(alpha = 0.1f)).semantics { selected = code == currency }.press(scaleTo = 0.95f) { currency = code; typed = typed.substringBefore('.'); listing = false }.padding(start = 9.dp, end = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                                app.parley.android.ui.components.CurrencyFlag(code, 22.dp)
                                 Txt(code, P.type.subhead.copy(fontSize = 13.5.sp), color = if (code == currency) Color(0xFF111111) else Color.White, weight = FontWeight.SemiBold)
                             }
                         }

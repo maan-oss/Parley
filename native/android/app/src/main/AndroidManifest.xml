@@ -26,6 +26,14 @@
     <!-- Google's document scanner (Scan) opens in portrait; that mustn't turn away a screen that is only landscape. -->
     <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
 
+    <!-- Which maps apps are on the phone (Open in Maps asks when there are several), and the calendar's own icon. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <package android:name="com.google.android.calendar" />
+    </queries>
     <application
         android:name=".ParleyApp"
         android:label="@string/app_name"

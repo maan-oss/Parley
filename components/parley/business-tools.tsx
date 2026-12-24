@@ -978,8 +978,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
             value={currency}
             onChange={setCurrency}
             label={t("settings.business.items.currency")}
-            display={currency}
-            options={CURRENCIES.map((c) => ({ value: c, label: c, sub: names(c) }))}
+            options={CURRENCIES.map((c) => ({ value: c, label: c, sub: names(c), image: `/flags/${c.toLowerCase()}.svg` }))}
           />
         </Labelled>
       </div>

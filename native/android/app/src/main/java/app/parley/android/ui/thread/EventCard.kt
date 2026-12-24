@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
 import app.parley.android.data.Fmt
 import app.parley.android.data.t
+import app.parley.android.ui.components.rememberAppIcon
 import app.parley.android.ui.chats.previewText
 import app.parley.android.ui.components.PickMark
 import app.parley.android.ui.components.Sheets
@@ -412,7 +413,7 @@ private fun calendarSheet(id: String, title: String, startsAt: Long, endsAt: Lon
         val note = listOf(details, callUrl, t("thread.event.calendar.from")).filter { it.isNotBlank() }.joinToString("\n\n")
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).border(1.dp, c.foreground.copy(alpha = 0.07f), RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))) {
-                CalendarRow(Lucide.calendarDays, t("thread.event.calendar.google"), true) {
+                CalendarRow(Lucide.calendarDays, t("thread.event.calendar.google"), true, app.parley.android.ui.components.GOOGLE_CALENDAR) {
                     openGoogleCalendar(context, name, startsAt, endsAt, repeat, place, note)
                     close()
                 }
@@ -458,13 +459,14 @@ internal fun saveCalendarFile(context: android.content.Context, id: String, name
 }
 
 @Composable
-private fun CalendarRow(icon: LineIcon, label: String, external: Boolean, onClick: () -> Unit) {
+private fun CalendarRow(icon: LineIcon, label: String, external: Boolean, app: String? = null, onClick: () -> Unit) {
     val c = P.colors
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).press(scaleTo = 0.99f, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Icon(icon, c.mutedForeground, size = 19.dp, stroke = 1.9f)
+        val own = rememberAppIcon(app)
+        if (own != null) androidx.compose.foundation.Image(own, null, Modifier.size(24.dp)) else Icon(icon, c.mutedForeground, size = 19.dp, stroke = 1.9f)
         Txt(label, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f), maxLines = 1)
         if (external) Icon(Lucide.externalLink, c.mutedForeground, size = 16.dp, stroke = 2f)
     }

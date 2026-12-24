@@ -4,12 +4,13 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { lazyPart } from "./lazy";
-import { ArrowUpRight, Ban, CalendarClock, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, MessageCircleQuestion, Navigation, Pencil, Share, ShoppingBasket, X } from "lucide-react";
+import { ArrowUpRight, Ban, CalendarClock, CalendarDays, CalendarOff, CalendarPlus, Check, CircleCheck, CircleHelp, CircleX, Copy, Download, Ellipsis, Link2, MapPin, Megaphone, MessageCircleQuestion, Pencil, Share, ShoppingBasket, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_NEWS_CHARS, PLAN_NEWS_MAX, PLAN_GOING_MAX, PLAN_NOTE_CHARS, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, newPlanKey, placeMapsUrl, planLink, planOwnPhotos, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanLink, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
+import { phoneMapsLink } from "@/lib/google-maps";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
@@ -80,7 +81,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   const [burst, setBurst] = useState(0);
   // The reply being given (the sheet it's given in), the menus at the top, and the host's and the guests' sheets.
   const [replying, setReplying] = useState<PlanChoice | null>(null);
-  const [menu, setMenu] = useState<null | { kind: "calendar" | "more"; x: number; y: number }>(null);
+  const [menu, setMenu] = useState<null | { kind: "calendar" | "more" | "maps"; x: number; y: number }>(null);
   const [noting, setNoting] = useState(false);
   const [inviting, setInviting] = useState(false);
   const [listing, setListing] = useState(false);
@@ -277,8 +278,27 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   const counts = groups.filter((g) => g.people.length > 0);
   const news = [...(plan.news ?? [])].slice(-3).reverse();
   const event: CalendarEvent | null = at ? { id: `plan-${id}`, title: plan.title, startsAt: at.start, endsAt: at.end ?? at.start + EVENT_LENGTH_MS, place: plan.place, details: plan.details, note: "" } : null;
+  // Open in Maps: an Android phone asks which of its maps apps itself; an iPhone or a Mac has Apple's as well as Google's, so the
+  // button asks there; anywhere else it is Google Maps.
+  const mapsUrl = placeMapsUrl(plan) ?? "#";
+  const spot = plan.where && plan.where.lat !== undefined && plan.where.lon !== undefined ? { lat: plan.where.lat, lng: plan.where.lon } : null;
+  const toMaps = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const phone = spot && phoneMapsLink(spot, plan.where?.name);
+    if (phone) {
+      e.preventDefault();
+      window.location.href = phone;
+    } else if (/iPhone|iPad|Macintosh/.test(navigator.userAgent)) {
+      e.preventDefault();
+      setMenu({ kind: "maps", x: Math.max(8, Math.min(e.clientX || innerWidth / 2, innerWidth - 8) - 120), y: e.clientY || e.currentTarget.getBoundingClientRect().bottom });
+    }
+  };
   const menuItems: MenuItem[] =
-    menu?.kind === "calendar" && event
+    menu?.kind === "maps"
+      ? [
+          { key: "apple", label: "Apple Maps", icon: MapPin, onSelect: () => void window.open(`https://maps.apple.com/?q=${encodeURIComponent(plan.where?.name ?? plan.place ?? "")}${spot ? `&ll=${spot.lat},${spot.lng}` : ""}`, "_blank", "noopener,noreferrer") },
+          { key: "google", label: "Google Maps", icon: MapPin, onSelect: () => void window.open(mapsUrl, "_blank", "noopener,noreferrer") },
+        ]
+    : menu?.kind === "calendar" && event
       ? [
           { key: "google", label: t("thread.event.calendar.google"), icon: CalendarDays, onSelect: () => window.open(googleCalendarUrl(event), "_blank", "noopener,noreferrer") },
           {
@@ -557,7 +577,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
           <motion.section {...enter(4)} className={cn(tile, "overflow-hidden")} aria-labelledby="plan-place" data-plan-place>
             {/* The map edge to edge across the top, the place's own picture as its pin; tapped, it opens Maps there. */}
             {placeMap.url && plan.where ? (
-              <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" aria-label={t("thread.location.openMaps")} className="block">
+              <a href={mapsUrl} onClick={toMaps} target="_blank" rel="noopener noreferrer" aria-label={t("thread.location.openMaps")} className="block">
                 <PlaceMap src={placeMap.url} kind={plan.where.kind} className="rounded-none shadow-none" />
               </a>
             ) : (
@@ -576,8 +596,8 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
               <PlanOnTheWay chatId={chatId} dest={{ lat: plan.where.lat, lng: plan.where.lon, name: plan.where.name }} />
             )}
             <div className="px-4 pt-3.5 pb-4">
-              <a href={placeMapsUrl(plan) ?? "#"} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/16 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.98]" data-plan-directions>
-                <Navigation size={16} strokeWidth={2} aria-hidden />
+              <a href={mapsUrl} onClick={toMaps} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/16 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.98]" data-plan-directions>
+                <MapPin size={17} strokeWidth={2} aria-hidden />
                 {t("thread.location.openMaps")}
               </a>
             </div>
@@ -692,7 +712,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         )}
       </main>
       {footer}
-      <ActionMenu className="invite-sheet" open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : undefined} note={menu?.kind === "calendar" ? t("thread.event.calendar.note") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
+      <ActionMenu className="invite-sheet" open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : menu?.kind === "maps" ? t("thread.location.openMaps") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ReplySheet
         open={replying !== null}
         start={replying ?? "yes"}

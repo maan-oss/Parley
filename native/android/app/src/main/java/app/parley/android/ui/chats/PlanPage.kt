@@ -417,8 +417,8 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
                             val start = at.optLong("start")
                             val end = if (at.has("end") && !at.isNull("end")) at.optLong("end") else start + 3_600_000L
-                            planMenu(t("thread.event.calendar.title"), t("thread.event.calendar.note"), listOf(
-                                PlanAct(Lucide.calendarDays, t("thread.event.calendar.google")) {
+                            planMenu(t("thread.event.calendar.title"), null, listOf(
+                                PlanAct(Lucide.calendarDays, t("thread.event.calendar.google"), app = app.parley.android.ui.components.GOOGLE_CALENDAR) {
                                     app.parley.android.ui.thread.openGoogleCalendar(context, plan.optString("title"), start, end, "", plan.optString("place"), plan.optString("details"))
                                 },
                                 PlanAct(Lucide.download, t("thread.event.calendar.file")) {
@@ -681,8 +681,7 @@ internal fun PlanContent(
                         // Its own point when it was found in a search, so Maps opens on the place and not on a guess at its name.
                         val q = android.net.Uri.encode(listOf(place, detail).filter { it.isNotBlank() }.joinToString(", "))
                         val at = if (where != null && where.has("lat") && where.has("lon")) "${where.optDouble("lat")},${where.optDouble("lon")}" else "0,0"
-                        val maps = android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse("geo:$at?q=$q")).setPackage("com.google.android.apps.maps").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                        try { context.startActivity(maps) } catch (e: Exception) { app.parley.android.ui.thread.openLink(context, "https://maps.google.com/?q=$q") }
+                        app.parley.android.ui.components.openInMaps(context, "geo:$at?q=$q", "https://maps.google.com/?q=$q")
                     }
                     // As on the website: the map edge to edge across the top (tapped, it opens Maps there), then the place at the
                     // start with its picture, then the way into Maps across the tile.
@@ -703,7 +702,7 @@ internal fun PlanContent(
                                 .press(enabled = act != null, scaleTo = 0.98f) { openMaps() },
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                         ) {
-                            Icon(Lucide.navigation, Color.White, size = 16.dp, stroke = 2f)
+                            Icon(Lucide.mapPin, Color.White, size = 17.dp, stroke = 2f)
                             Txt(t("thread.location.openMaps"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
                         }
                     }
@@ -908,28 +907,13 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
 }
 
 /** One thing a plan's menu does. */
-private class PlanAct(val icon: app.parley.android.ui.icons.LineIcon, val label: String, val danger: Boolean = false, val run: () -> Unit)
+private class PlanAct(val icon: app.parley.android.ui.icons.LineIcon, val label: String, val danger: Boolean = false, val app: String? = null, val run: () -> Unit)
 
-/**
- * A plan's menu (what "…" and the calendar button open): a sheet in the plan's own colour like every other on its page, one
- * group of rows, the one that can't be taken back in red and last.
- */
+/** A plan's menu (what "…" and the calendar button open): the app's own pop-up, out of the key that was pressed. */
 private fun planMenu(title: String, note: String?, acts: List<PlanAct>) {
-    InviteSheets.show(title) { close ->
-        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (note != null) Txt(note, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
-            Column(Modifier.fillMaxWidth().inviteGroup()) {
-                acts.forEachIndexed { i, a ->
-                    if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 52.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
-                    val ink = if (a.danger) Color(0xFFFF6B60) else Color.White
-                    Row(Modifier.fillMaxWidth().height(54.dp).press(scaleTo = 0.99f) { close(); a.run() }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Icon(a.icon, ink, size = 20.dp, stroke = 1.9f)
-                        Txt(a.label, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = ink, maxLines = 1)
-                    }
-                }
-            }
-        }
-    }
+    app.parley.android.ui.components.Menus.show(
+        app.parley.android.ui.components.MenuSpec(acts.map { a -> app.parley.android.ui.components.MenuItem(a.label, a.label, a.icon, a.danger, divider = a.danger, app = a.app) { a.run() } }, title = title, note = note),
+    )
 }
 
 /** A plan's "are you sure" (calling it off), on the same sheet: what happens, then Cancel beside the thing itself in red. */

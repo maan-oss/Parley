@@ -751,12 +751,6 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
             </div>
           ) : (
             <div className="space-y-3">
-              {want !== null && !value && (
-                <p className="flex items-center gap-1.5 px-1 text-[13px] text-muted-foreground">
-                  <MapPin size={14} strokeWidth={1.9} aria-hidden className="shrink-0" />
-                  {t("meet.nearby.needPlace")}
-                </p>
-              )}
               <Button variant="glass" onClick={locate} disabled={!!busy} className="h-12 w-full">
                 <LocateFixed size={17} strokeWidth={1.9} aria-hidden />
                 {busy === "locate" ? t("meet.nearby.locating") : t("meet.nearby.useLocation")}

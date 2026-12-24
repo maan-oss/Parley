@@ -813,10 +813,6 @@ private fun AreaEditor(value: JSONObject?, onChange: (JSONObject?) -> Unit) {
             Txt(value.optString("label"), P.type.body.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
             Button(t("meet.nearby.change"), kind = ButtonKind.Glass, small = true) { editing = true }
         } else Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (want != null && value == null) Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Icon(Lucide.mapPin, c.mutedForeground, size = 14.dp, stroke = 1.9f)
-                Txt(t("meet.nearby.needPlace"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
-            }
             Button(if (locating) t("meet.nearby.locating") else t("meet.nearby.useLocation"), Modifier.fillMaxWidth(), kind = ButtonKind.Glass, icon = Lucide.locateFixed, enabled = !locating) { locate() }
             Box {
                 SearchField(query, { query = it }, t("meet.nearby.placeholder"))

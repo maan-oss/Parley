@@ -11,6 +11,10 @@ import androidx.compose.ui.composed
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import kotlinx.coroutines.delay
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
@@ -387,62 +391,85 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
     }
 }
 
+/** Reads a link's card (title, site, picture) of the server once (linkPreviewFor): the picture is made ready as one of the plan's
+ * photos and goes up with the plan, sealed. A page with no card stays a plain link. */
+private suspend fun readLink(d: PlanDraft, u: String) {
+    if (u in d.linkCards || u in d.linkReading) return
+    d.linkReading[u] = true
+    try {
+        val repo = ParleyApp.instance.repo
+        val card = runCatching { repo.action("linkPreviewFor", JSONArray().put(u).toString()) }.getOrNull() ?: return
+        val title = card.optString("title").take(140)
+        if (title.isBlank()) return
+        val site = card.optString("site").take(60)
+        val image = card.optString("image")
+        val bmp = if (image.isEmpty()) null else runCatching { repo.picture(image, maxSide = 1280) }.getOrNull()
+        val pick = bmp?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.pickOf(it) } }
+        d.linkCards[u] = LinkCard(title, site, pick = pick, shown = bmp?.asImageBitmap())
+    } finally { d.linkReading.remove(u) }
+}
+
+/** Puts the link being typed among the plan's links (its plus, the keyboard's Done, or making the plan with it still typed). */
+private fun keepLink(d: PlanDraft) {
+    val u = planLinkOf(d.linkTyped) ?: return
+    if (d.links.size >= PLAN_LINKS_MAX) return
+    if (d.links.none { it.first == u }) d.links.add(u to d.linkName.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(60))
+    d.linkTyped = ""; d.linkName = ""
+}
+
+/** A link's card as the plan's page will show it: its picture across the top, what it is and where it goes. A grey band stands where
+ * the picture will be while the page is read. */
+@Composable
+private fun LinkPreview(d: PlanDraft, u: String, label: String, onRemove: (() -> Unit)?) {
+    val c = P.colors
+    val card = d.linkCards[u]
+    val shot = card?.shown
+    val reading = u in d.linkReading
+    val breathe by androidx.compose.animation.core.rememberInfiniteTransition(label = "link").animateFloat(0.05f, 0.12f, androidx.compose.animation.core.infiniteRepeatable(tween(760), androidx.compose.animation.core.RepeatMode.Reverse), label = "link")
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.07f)).animateContentSize(tween(260, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))) {
+        Column {
+            if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.fillMaxWidth().aspectRatio(1.91f), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+            else if (reading) Box(Modifier.fillMaxWidth().aspectRatio(1.91f).drawBehind { drawRect(c.foreground.copy(alpha = breathe)) })
+            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = if (shot == null && !reading && onRemove != null) 48.dp else 14.dp, top = 11.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (shot == null && !reading) Icon(Lucide.link2, c.foreground.copy(alpha = 0.8f), size = 19.dp, stroke = 1.9f)
+                Column(Modifier.weight(1f)) {
+                    Txt(label.ifBlank { card?.title ?: planLinkHost(u) }, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold, maxLines = 2)
+                    Txt(card?.site?.takeIf { it.isNotBlank() } ?: planLinkHost(u), P.type.body.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
+                }
+            }
+        }
+        if (onRemove != null) Box(
+            Modifier.align(Alignment.TopEnd).padding(8.dp).size(32.dp).clip(CircleShape).background(Color.Black.copy(alpha = if (shot != null || reading) 0.42f else 0f)).semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { onRemove() },
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.x, Color.White, size = 16.dp, stroke = 2.2f) }
+    }
+}
+
 /** Links for everyone going (a playlist, tickets, a registry): each with what it is, up to four. */
 @Composable
 private fun LinksCard(d: PlanDraft) {
     val c = P.colors
-    var url by remember { mutableStateOf("") }
-    var label by remember { mutableStateOf("") }
-    val scope = rememberCoroutineScope()
-    val add = {
-        planLinkOf(url)?.let { u ->
-            if (d.links.size < PLAN_LINKS_MAX) {
-                d.links.add(u to label.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.joinToString(" ").take(60)); url = ""; label = ""
-                // Its card (title, site, picture), asked of the server once (linkPreviewFor): the picture is made ready as one
-                // of the plan's photos and goes up with the plan, sealed. A page with no card stays a plain link.
-                scope.launch {
-                    val repo = ParleyApp.instance.repo
-                    val card = runCatching { repo.action("linkPreviewFor", JSONArray().put(u).toString()) }.getOrNull() ?: return@launch
-                    val title = card.optString("title").take(140)
-                    if (title.isBlank()) return@launch
-                    val site = card.optString("site").take(60)
-                    d.linkCards[u] = LinkCard(title, site)
-                    val image = card.optString("image")
-                    if (image.isEmpty()) return@launch
-                    val bmp = runCatching { repo.picture(image, maxSide = 1280) }.getOrNull() ?: return@launch
-                    val pick = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.pickOf(bmp) }
-                    d.linkCards[u] = LinkCard(title, site, pick = pick, shown = bmp.asImageBitmap())
-                }
-            }
-        }
-        Unit
-    }
+    val add = { keepLink(d) }
+    // The link's card comes up by itself, a moment after it is pasted or typed out.
+    val typed = planLinkOf(d.linkTyped)
+    LaunchedEffect(typed) { if (typed != null) { delay(450); readLink(d, typed) } }
+    d.links.forEach { (u, _) -> LaunchedEffect(u) { readLink(d, u) } }
     Column(Modifier.fillMaxWidth().tile(RoundedCornerShape(24.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Lucide.link2, c.mutedForeground, size = 17.dp, stroke = 1.8f)
             Txt(t("chats.plan.links"), P.type.body.copy(fontSize = 15.sp))
         }
-        d.links.forEachIndexed { i, (u, l) ->
-            val card = d.linkCards[u]
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                val shot = card?.shown
-                if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.size(36.dp).clip(RoundedCornerShape(9.dp)), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
-                else Box(Modifier.size(36.dp).clip(RoundedCornerShape(9.dp)).background(c.foreground.copy(alpha = 0.08f)), contentAlignment = Alignment.Center) { Icon(Lucide.link2, c.foreground, size = 16.dp, stroke = 2f) }
-                Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
-                    Txt(l.ifBlank { card?.title ?: planLinkHost(u) }, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, maxLines = 1)
-                    Txt(card?.site?.takeIf { it.isNotBlank() } ?: planLinkHost(u), P.type.body.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
-                }
-                Box(Modifier.size(32.dp).clip(CircleShape).semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { d.linkCards.remove(u); d.links.removeAt(i) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp, stroke = 2.2f) }
-            }
-        }
+        d.links.forEachIndexed { i, (u, l) -> LinkPreview(d, u, l) { d.links.removeAt(i) } }
         if (d.links.size < PLAN_LINKS_MAX) {
-            PlanField(url, { url = it }, t("chats.plan.linkUrl"), 600, height = 40, onDone = add, flat = true)
-            AnimatedVisibility(url.isNotBlank(), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.weight(1f)) { PlanField(label, { label = it }, t("chats.plan.linkLabel"), 60, height = 40, onDone = add, flat = true) }
-                    val ok = planLinkOf(url) != null
-                    Box(Modifier.size(40.dp).graphicsLayer { alpha = if (ok) 1f else 0.4f }.clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.07f)).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = ok, scaleTo = 0.95f, onClick = add), contentAlignment = Alignment.Center) {
-                        Icon(Lucide.plus, c.foreground, size = 18.dp, stroke = 2f)
+            PlanField(d.linkTyped, { d.linkTyped = it }, t("chats.plan.linkUrl"), 600, height = 44, onDone = add, flat = true)
+            AnimatedVisibility(d.linkTyped.isNotBlank(), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (typed != null && (typed in d.linkCards || typed in d.linkReading)) LinkPreview(d, typed, d.linkName, null)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.weight(1f)) { PlanField(d.linkName, { d.linkName = it }, t("chats.plan.linkLabel"), 60, height = 44, onDone = add, flat = true) }
+                        Box(Modifier.size(44.dp).graphicsLayer { alpha = if (typed != null) 1f else 0.4f }.clip(CircleShape).background(c.foreground.copy(alpha = 0.12f)).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
+                            Icon(Lucide.plus, c.foreground, size = 19.dp, stroke = 2f)
+                        }
                     }
                 }
             }
@@ -745,6 +772,10 @@ internal class PlanDraft {
     var mapJob: kotlinx.coroutines.Job? = null
     /** Its links' own cards, by address: the title and site read for one added here, the picture waiting to go, and the photo a card already has. */
     val linkCards = androidx.compose.runtime.mutableStateMapOf<String, LinkCard>()
+    /** The links whose pages are being read now, and the one still being typed (kept with the rest when the plan is made). */
+    val linkReading = androidx.compose.runtime.mutableStateMapOf<String, Boolean>()
+    var linkTyped by mutableStateOf("")
+    var linkName by mutableStateOf("")
     /** Its host's photo on the plan, when it has one already. */
     var hostPhoto: String? = null
     /** A new plan wears the first colour background until its maker chooses one (`chosen`). */
@@ -938,6 +969,7 @@ object PlanComposer {
 
     /** The name's style and the links, as the plan keeps them (lib/plans.ts planFrom). */
     private fun putLooks(plan: JSONObject, d: PlanDraft) {
+        keepLink(d)
         if (d.font > 0) plan.put("font", d.font) else plan.remove("font")
         if (d.links.isNotEmpty()) plan.put("links", JSONArray(d.links.map { (url, label) ->
             JSONObject().put("url", url).apply {
@@ -996,8 +1028,11 @@ object PlanComposer {
      */
     private suspend fun sendShots(id: String, key: String, plan: JSONObject, d: PlanDraft): Boolean {
         val repo = ParleyApp.instance.repo
-        var changed = false
+        // A page still being read is waited for, a few seconds at most.
+        var changed = d.links.any { it.first in d.linkReading }
+        kotlinx.coroutines.withTimeoutOrNull(4000) { while (d.links.any { it.first in d.linkReading }) delay(80) }
         for ((url, card) in d.linkCards.toMap()) {
+            if (d.links.none { it.first == url }) continue
             val pick = card.pick ?: continue
             if (card.photoId != null) continue
             val photoId = PlanPhotos.send(id, key, pick) ?: continue
@@ -1312,6 +1347,8 @@ object PlanComposer {
         }
         val choose = { photos.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
         var naming by remember { mutableStateOf(false) }
+        // Its styles come in as the name is first written, and stay: the keyboard going doesn't take them away.
+        val styling = naming || d.title.isNotBlank()
         val center = androidx.compose.ui.text.style.TextAlign.Center
         val pageScroll = rememberScrollState()
         PlanStage(d.cover, d.photo, { (pageScroll.value / 700f).coerceIn(0f, 0.7f) }) { Box(Modifier.fillMaxSize()) {
@@ -1340,7 +1377,7 @@ object PlanComposer {
                 Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 40.dp).navigationBarsPadding(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Its name, when and where: one tile, a fine line between each.
                     Column(Modifier.fillMaxWidth().tile()) {
-                        Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = if (naming) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
+                        Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = if (styling) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
                             val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp, color = Color.White, textAlign = center))
                             val hint = app.parley.android.ui.components.rememberHint()
                             if (d.title.isEmpty()) hint.Show { Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.4f)), align = center) }
@@ -1350,8 +1387,8 @@ object PlanComposer {
                                 modifier = Modifier.hinted(hint).fillMaxWidth().onFocusChanged { naming = it.isFocused }.semantics { contentDescription = t("chats.plan.name") },
                             )
                         }
-                        // The style the name is set in, there while it is being typed: each choice shows itself.
-                        AnimatedVisibility(naming, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                        // The style the name is set in: each choice shows itself.
+                        AnimatedVisibility(styling, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
                             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 for (i in 0 until PLAN_FONTS) {
                                     val on = d.font == i
@@ -1376,7 +1413,6 @@ object PlanComposer {
                     // Who's hosting, and what it's about.
                     Column(Modifier.fillMaxWidth().tile().padding(horizontal = 18.dp, vertical = 18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         app.parley.android.ui.components.Avatar(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty(), 38.dp)
-                        Txt(t("chats.plan.hostedBy", "name" to (me?.name.orEmpty())), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, align = center, modifier = Modifier.padding(top = 2.dp))
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                             val style = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = Color.White, textAlign = center)
                             val hint = app.parley.android.ui.components.rememberHint()

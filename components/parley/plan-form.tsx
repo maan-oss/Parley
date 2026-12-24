@@ -192,31 +192,61 @@ export function PlanForm({
       return null;
     }
   };
+  // The pictures of links added here, waiting to go up with the plan (by the link's address).
+  const [linkShots, setLinkShots] = useState<Record<string, { pick: PlanPhotoPick; url: string }>>({});
   const addLink = () => {
     const url = linkOf(linkUrl);
     if (!url || links.length >= PLAN_LINKS_MAX) return;
-    const label = linkLabel.trim().replace(/\s+/g, " ").slice(0, 60);
-    setLinks((l) => [...l, label ? { url, label } : { url }]);
+    if (!links.some((l) => l.url === url)) setLinks((l) => [...l, typedLink(url)]);
     setLinkUrl("");
     setLinkLabel("");
-    // Its card (title, site, picture), asked of the server once: the picture is made ready as one of the plan's photos and
-    // goes up with the plan, sealed. A page with no card stays a plain link.
-    void linkPreviewFor(url)
-      .then(async (card) => {
-        if (!card?.title) return;
-        setLinks((all) => all.map((x) => (x.url === url && !x.preview ? { ...x, preview: { title: card.title.slice(0, 140), ...(card.site ? { site: card.site.slice(0, 60) } : {}) } } : x)));
-        if (!card.image) return;
-        const res = await fetch(card.image, { credentials: "same-origin" });
-        if (!res.ok) return;
-        const blob = await res.blob();
-        const { prepare } = await import("./plan-photos");
-        const pick = await prepare(new File([blob], "card.jpg", { type: blob.type || "image/jpeg" }));
-        setLinkShots((all) => ({ ...all, [url]: { pick, url: URL.createObjectURL(new Blob([pick.thumb], { type: "image/jpeg" })) } }));
-      })
-      .catch(() => {});
   };
-  // The pictures of links added here, waiting to go up with the plan (by the link's address).
-  const [linkShots, setLinkShots] = useState<Record<string, { pick: PlanPhotoPick; url: string }>>({});
+  const typedLink = (url: string): PlanLink => {
+    const label = linkLabel.trim().replace(/\s+/g, " ").slice(0, 60);
+    return { url, ...(label ? { label } : {}) };
+  };
+  // Each link's own card (title, site, picture), read by the server once, a moment after the link is pasted or typed out. The
+  // picture is made ready as one of the plan's photos and goes up with the plan, sealed. A page with no card stays a plain link.
+  const [cards, setCards] = useState<Record<string, NonNullable<PlanLink["preview"]> | "reading" | null>>({});
+  const asked = useRef(new Set<string>());
+  const readLink = async (url: string) => {
+    if (asked.current.has(url)) return;
+    asked.current.add(url);
+    setCards((all) => ({ ...all, [url]: "reading" }));
+    let read: NonNullable<PlanLink["preview"]> | null = null;
+    try {
+      const card = await linkPreviewFor(url);
+      if (!card?.title) return;
+      read = { title: card.title.slice(0, 140), ...(card.site ? { site: card.site.slice(0, 60) } : {}) };
+      if (!card.image) return;
+      const res = await fetch(card.image, { credentials: "same-origin" });
+      if (!res.ok) return;
+      const blob = await res.blob();
+      const { prepare } = await import("./plan-photos");
+      const pick = await prepare(new File([blob], "card.jpg", { type: blob.type || "image/jpeg" }));
+      setLinkShots((all) => ({ ...all, [url]: { pick, url: URL.createObjectURL(new Blob([pick.full], { type: "image/jpeg" })) } }));
+    } catch {
+      // The link stays a plain one.
+    } finally {
+      setCards((all) => ({ ...all, [url]: read }));
+    }
+  };
+  const typedUrl = linkOf(linkUrl);
+  useEffect(() => {
+    if (!typedUrl) return;
+    const id = window.setTimeout(() => void readLink(typedUrl), 450);
+    return () => window.clearTimeout(id);
+    // Asked once for each address.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [typedUrl]);
+  // The links as the plan keeps them: with their cards, and the one still in the field.
+  const keptLinks = (): PlanLink[] => {
+    const all = typedUrl && links.length < PLAN_LINKS_MAX && !links.some((l) => l.url === typedUrl) ? [...links, typedLink(typedUrl)] : links;
+    return all.map((l) => {
+      const card = cards[l.url];
+      return l.preview || !card || card === "reading" ? l : { ...l, preview: card };
+    });
+  };
   const [item, setItem] = useState("");
   // Who's coming: others brought along (on for a new plan), a limit on spots, and questions for everyone.
   const [party, setParty] = useState(from ? !!from.party : true);
@@ -284,7 +314,7 @@ export function PlanForm({
       bring,
       cover,
       ...(font ? { font } : {}),
-      ...(links.length ? { links } : {}),
+      ...(keptLinks().length ? { links: keptLinks() } : {}),
       ...(party ? { party: true } : {}),
       ...(approve ? { approve: true } : {}),
       ...(spots ? { spots } : {}),
@@ -304,7 +334,7 @@ export function PlanForm({
     // Its map, if the place was picked a moment ago and is still being drawn: waited for, a few seconds at most.
     if (mapAt && mapDrawn.current?.at !== mapAt && mapWork.current) await Promise.race([mapWork.current, new Promise((r) => setTimeout(r, 5000))]);
     if (mapAt && mapDrawn.current?.at === mapAt) shots.map = mapDrawn.current.pick;
-    for (const l of links) if (linkShots[l.url] && !l.preview?.photo) (shots.links ??= {})[l.url] = linkShots[l.url].pick;
+    for (const l of keptLinks()) if (linkShots[l.url] && !l.preview?.photo) (shots.links ??= {})[l.url] = linkShots[l.url].pick;
     if (initial?.hostPhoto) plan.hostPhoto = initial.hostPhoto;
     else if (hostFace) {
       try {
@@ -383,7 +413,7 @@ export function PlanForm({
 
         {/* Its name, when and where: one tile, a fine line between each. */}
         <div className="glass flex flex-col rounded-[28px]">
-          <div className={cn("flex flex-col gap-3 px-[18px] pt-[22px]", naming ? "pb-3.5" : "pb-[22px]")}>
+          <div className={cn("flex flex-col gap-3 px-[18px] pt-[22px]", naming || title.trim() ? "pb-3.5" : "pb-[22px]")}>
             <textarea
               ref={nameField}
               value={title}
@@ -398,9 +428,9 @@ export function PlanForm({
               enterKeyHint="done"
               className={cn("w-full resize-none bg-transparent text-center text-[34px] leading-[1.12] outline-none [field-sizing:content] placeholder:text-foreground/50", planFontClass(font))}
             />
-            {/* The style the name is set in, there while it is being typed: each choice shows itself. */}
+            {/* The style the name is set in, there from the first of its letters on: each choice shows itself. */}
             <AnimatePresence initial={false}>
-              {naming && (
+              {(naming || !!title.trim()) && (
                 <Unfold key="fonts">
                   <div role="radiogroup" aria-label={t("chats.plan.titleStyle")} className="grid grid-cols-4 gap-2">
                     {Array.from({ length: PLAN_FONTS }, (_, i) => (
@@ -486,7 +516,6 @@ export function PlanForm({
         {/* Who's hosting, and what it's about. */}
         <div className="glass flex flex-col items-center gap-1.5 rounded-[28px] px-[18px] py-[18px] text-center">
           {host && <PlanFace name={host.name} hue={host.hue} photo={host.photo ?? hostFace ?? null} size={38} />}
-          {host && <p className="pt-0.5 text-[17px] leading-[22px] font-semibold" dir="auto">{t("chats.plan.hostedBy", { name: host.name })}</p>}
           <textarea
             value={details}
             onChange={(e) => setDetails(e.target.value)}
@@ -552,27 +581,9 @@ export function PlanForm({
             <Link2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("chats.plan.links")}
           </p>
-          {links.length > 0 && (
-            <ul className="flex flex-col gap-1.5">
-              {links.map((l, i) => (
-                <li key={`${i}:${l.url}`} className="flex min-h-12 items-center gap-2.5 rounded-xl bg-foreground/[0.05] ps-2 pe-1 text-[13px]" data-plan-link-row>
-                  {linkShots[l.url] ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={linkShots[l.url].url} alt="" className="size-9 shrink-0 rounded-[9px] object-cover" data-plan-link-shot />
-                  ) : (
-                    <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[9px] bg-foreground/[0.08]"><Link2 size={16} strokeWidth={2} /></span>
-                  )}
-                  <span className="min-w-0 flex-1" dir="auto">
-                    <span className="block truncate font-medium">{l.label ?? l.preview?.title ?? new URL(l.url).hostname.replace(/^www\./, "")}</span>
-                    <span className="block truncate text-muted-foreground">{l.preview?.site ?? new URL(l.url).hostname.replace(/^www\./, "")}</span>
-                  </span>
-                  <button type="button" aria-label={`${t("common.delete")}: ${l.label ?? l.url}`} onClick={() => setLinks((all) => all.filter((_, j) => j !== i))} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
-                    <X size={14} strokeWidth={2.2} aria-hidden />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          {links.map((l, i) => (
+            <LinkPreviewCard key={l.url} link={l} card={l.preview ?? cards[l.url]} shot={linkShots[l.url]?.url} onRemove={() => setLinks((all) => all.filter((_, j) => j !== i))} />
+          ))}
           {links.length < PLAN_LINKS_MAX && (
             <div className="flex flex-col gap-2">
               <input
@@ -587,6 +598,7 @@ export function PlanForm({
                 maxLength={600}
                 className="h-10 min-w-0 rounded-xl bg-foreground/[0.05] px-3 text-[15px] outline-none placeholder:text-muted-foreground"
               />
+              {typedUrl && cards[typedUrl] && <LinkPreviewCard link={typedLink(typedUrl)} card={cards[typedUrl]} shot={linkShots[typedUrl]?.url} />}
               {!!linkUrl.trim() && (
                 <div className="flex items-center gap-2">
                   <input
@@ -700,6 +712,37 @@ export function PlanForm({
           {busy ? <Spinner size={16} /> : submitLabel}
         </Button>
       </div>
+    </div>
+  );
+}
+
+// A link's card as the plan's page will show it: its picture across the top, what it is and where it goes. A grey band stands
+// where the picture will be while the page is read.
+function LinkPreviewCard({ link, card, shot, onRemove }: { link: PlanLink; card?: PlanLink["preview"] | "reading" | null; shot?: string; onRemove?: () => void }) {
+  const { t } = useI18n();
+  const reading = card === "reading";
+  const read = card && card !== "reading" ? card : null;
+  const site = new URL(link.url).hostname.replace(/^www\./, "");
+  return (
+    <div className="relative overflow-hidden rounded-[18px] bg-foreground/[0.07]" data-plan-link-row>
+      {shot ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={shot} alt="" className="aspect-[1.91] w-full object-cover" data-plan-link-shot />
+      ) : (
+        reading && <span aria-hidden className="block aspect-[1.91] w-full animate-pulse bg-foreground/[0.09]" />
+      )}
+      <div className={cn("flex items-center gap-3 px-3.5 pt-[11px] pb-3", !shot && !reading && onRemove && "pe-12")}>
+        {!shot && !reading && <Link2 size={19} strokeWidth={1.9} aria-hidden className="shrink-0 opacity-80" />}
+        <span className="min-w-0 flex-1" dir="auto">
+          <span className="line-clamp-2 text-[15.5px] leading-5 font-semibold">{link.label ?? read?.title ?? site}</span>
+          <span className="block truncate text-[13px] text-muted-foreground">{read?.site ?? site}</span>
+        </span>
+      </div>
+      {onRemove && (
+        <button type="button" aria-label={`${t("common.delete")}: ${link.label ?? link.url}`} onClick={onRemove} className={cn("absolute end-2 top-2 grid size-8 place-items-center rounded-full text-white transition-transform active:scale-90", (shot || reading) && "bg-black/45")}>
+          <X size={16} strokeWidth={2.2} aria-hidden />
+        </button>
+      )}
     </div>
   );
 }

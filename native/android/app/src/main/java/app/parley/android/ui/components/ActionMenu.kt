@@ -88,6 +88,8 @@ class MenuItem(
     val divider: Boolean = false,
     val strip: Boolean = false,
     val children: List<MenuItem> = emptyList(),
+    /** An app on the phone whose own icon stands in place of `icon` (a maps app, the calendar). */
+    val app: String? = null,
     val onSelect: () -> Unit,
 )
 
@@ -466,7 +468,8 @@ object Menus {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            item.icon?.let { Icon(it, color, size = 21.dp, stroke = 1.9f) }
+            val own = rememberAppIcon(item.app)
+            if (own != null) androidx.compose.foundation.Image(own, null, Modifier.size(26.dp)) else item.icon?.let { Icon(it, color, size = 21.dp, stroke = 1.9f) }
             val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.42).sp)
             if (item.detail != null) {
                 Column(Modifier.weight(1f)) {

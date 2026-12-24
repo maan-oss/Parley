@@ -259,8 +259,7 @@ export function PlanCosts({
               value={currency}
               onChange={onCurrency}
               label={t("chats.plan.currency")}
-              display={currency}
-              options={CURRENCIES.map((c) => ({ value: c, label: c, sub: currencyName(c, locale) }))}
+              options={CURRENCIES.map((c) => ({ value: c, label: c, sub: currencyName(c, locale), image: `/flags/${c.toLowerCase()}.svg` }))}
             />
           ) : (
             <span className="text-[13px] font-semibold text-muted-foreground">{currency}</span>

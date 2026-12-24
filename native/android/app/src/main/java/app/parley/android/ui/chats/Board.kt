@@ -541,7 +541,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
             val end = e.item.optLong("end").takeIf { it > start } ?: (start + 3_600_000L)
             val title = e.title.orEmpty()
             val place = e.item.optString("place")
-            items += MenuItem("google", t("thread.event.calendar.google"), Lucide.calendarDays) { app.parley.android.ui.thread.openGoogleCalendar(context, title, start, end, "", place, e.text.orEmpty()) }
+            items += MenuItem("google", t("thread.event.calendar.google"), Lucide.calendarDays, app = app.parley.android.ui.components.GOOGLE_CALENDAR) { app.parley.android.ui.thread.openGoogleCalendar(context, title, start, end, "", place, e.text.orEmpty()) }
             items += MenuItem("ics", t("thread.event.calendar.file"), Lucide.download) { app.parley.android.ui.thread.saveCalendarFile(context, "board-${e.id}", title, start, end, "", place, "", e.text.orEmpty(), null) }
         }
         if ((mine || rights.admin) && !rights.exited) items += MenuItem("edit", t("groups.board.edit"), Lucide.pencil, divider = items.isNotEmpty()) { composeSheet(chatId, e.kind, e) }

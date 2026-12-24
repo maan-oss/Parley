@@ -848,7 +848,8 @@ private fun currencySheet(current: String, onPick: (String) -> Unit) {
             Column {
                 CURRENCIES.forEachIndexed { i, code ->
                     if (i > 0) Divider(start = 16.dp)
-                    Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { onPick(code); close() }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { onPick(code); close() }.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        app.parley.android.ui.components.CurrencyFlag(code, 30.dp)
                         Column(Modifier.weight(1f)) {
                             Txt(code, P.type.body.copy(fontSize = 15.sp), weight = FontWeight.Medium)
                             Txt(runCatching { java.util.Currency.getInstance(code).getDisplayName(Fmt.javaLocale) }.getOrDefault(code), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground)

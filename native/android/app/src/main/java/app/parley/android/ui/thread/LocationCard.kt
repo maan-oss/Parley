@@ -380,15 +380,10 @@ internal fun metersBetween(aLat: Double, aLng: Double, bLat: Double, bLng: Doubl
     return 2 * 6_371_008.8 * asin(min(1.0, sqrt(h)))
 }
 
-/** Open in Maps: straight into Google Maps at the spot (no app to pick), the phone's own maps app without it, and Google Maps
- * on the web when there is neither. */
+/** Open in Maps at a spot, with its name (PhoneApps.kt). */
 private fun openMaps(context: android.content.Context, lat: Double, lng: Double, label: String?) {
     val name = android.net.Uri.encode(label ?: "")
-    val geo = android.net.Uri.parse("geo:$lat,$lng?q=$lat,$lng" + if (name.isNotEmpty()) "($name)" else "")
-    fun view(uri: android.net.Uri, pkg: String? = null) = android.content.Intent(android.content.Intent.ACTION_VIEW, uri).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK).apply { if (pkg != null) setPackage(pkg) }
-    for (intent in listOf(view(geo, "com.google.android.apps.maps"), view(geo), view(android.net.Uri.parse("https://www.google.com/maps/search/?api=1&query=$lat,$lng")))) {
-        try { context.startActivity(intent); return } catch (e: Exception) {}
-    }
+    app.parley.android.ui.components.openInMaps(context, "geo:$lat,$lng?q=$lat,$lng" + if (name.isNotEmpty()) "($name)" else "", "https://www.google.com/maps/search/?api=1&query=$lat,$lng")
 }
 
 @Composable

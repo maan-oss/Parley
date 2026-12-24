@@ -2372,7 +2372,7 @@ private fun messageItems(
     }
     val items = mutableListOf<app.parley.android.ui.components.MenuItem>()
     fun add(key: String, label: String, icon: app.parley.android.ui.icons.LineIcon, danger: Boolean = false, run: () -> Unit) {
-        items += app.parley.android.ui.components.MenuItem(key, label, icon, danger, null, null, false, false, emptyList(), run)
+        items += app.parley.android.ui.components.MenuItem(key, label, icon, danger, null, null, false, false, emptyList(), null, run)
     }
     if (!exited) add("reply", t("thread.msg.reply"), Lucide.reply, run = reply)
     if (group && !m.mine && chat?.exited != true) add("private", t("thread.msg.privately"), Lucide.messageCircle, run = privately)
@@ -2392,11 +2392,11 @@ private fun messageItems(
     add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m, admin) }
     val strip = listOf("reply", "copy", "forward", "star")
     val foldKeys = setOf("remind", "pin", "minfo")
-    val tiles = items.filter { it.key in strip }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, it.danger, null, null, false, true, emptyList(), it.onSelect) }
+    val tiles = items.filter { it.key in strip }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, it.danger, null, null, false, true, emptyList(), null, it.onSelect) }
     val folded = items.filter { it.key in foldKeys }
     val fold = folded.size > 1
     val main = items.filter { it.key !in strip && it.key != "delete" && (!fold || it.key !in foldKeys) }.sortedBy { if (it.key == "select") 0 else 1 }
-    val del = items.filter { it.key == "delete" }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, true, null, null, true, false, emptyList(), it.onSelect) }
+    val del = items.filter { it.key == "delete" }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, true, null, null, true, false, emptyList(), null, it.onSelect) }
     val more = if (fold) listOf(app.parley.android.ui.components.MenuItem("more", t("common.more"), Lucide.ellipsis, false, null, null, main.isNotEmpty(), false, folded) {}) else emptyList()
     return tiles + main + more + del
 }
