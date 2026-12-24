@@ -172,10 +172,10 @@ fun VoiceNoteArt(wave: List<Float>, seconds: Double, progress: () -> Float, play
  * `at`: where it has got to (seconds), `seconds`: how long it is.
  */
 @Composable
-fun VoiceStoryBody(wave: List<Float>, seconds: Double, light: Boolean, at: () -> Double) {
+fun VoiceStoryBody(wave: List<Float>, seconds: Double, light: Boolean, moving: Boolean = true, at: () -> Double) {
     val ink = if (light) RECORD_INK else Color.White
     var left by remember { mutableStateOf(Math.round(seconds)) }
-    LaunchedEffect(seconds) { while (true) { withFrameNanos { }; left = maxOf(0L, Math.round(seconds - at())) } }
+    LaunchedEffect(seconds, moving) { do { withFrameNanos { }; left = maxOf(0L, Math.round(seconds - at())) } while (moving) }
     val bars = wave.ifEmpty { List(36) { 0.3f } }
     Column(Modifier.fillMaxSize().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically)) {
         Box(Modifier.size(64.dp).clip(CircleShape).background(if (light) RECORD_INK.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.15f)), contentAlignment = Alignment.Center) {

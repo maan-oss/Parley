@@ -495,10 +495,12 @@ class XScreenShots {
         until("all three are kept") { kept() == "3" }
         check(e.archiveList().isEmpty()) { "in the archive while still up" }
         // Their day over: a day, two and forty ago.
-        ProcessBuilder("python3", "-c", "import sqlite3,sys,json;c=sqlite3.connect(sys.argv[1],timeout=9);\nfor n,(k,v) in enumerate(c.execute(\"select k,v from kv where ns='statusArchive'\").fetchall()):\n u=json.loads(v);u['createdAt']-=[1,2,40][n]*86400000+60000;c.execute(\"update kv set v=? where ns='statusArchive' and k=?\",(json.dumps(u),k))\nc.commit()", db.path).start().waitFor()
+        ProcessBuilder("python3", "-c", "import sqlite3,sys,json;c=sqlite3.connect(sys.argv[1],timeout=9);\nfor n,(k,v) in enumerate(c.execute(\"select k,v from kv where ns='statusArchive'\").fetchall()):\n u=json.loads(v);u['createdAt']-={'voice':1,'text':2,'photo':40}[u['kind']]*86400000+60000;c.execute(\"update kv set v=? where ns='statusArchive' and k=?\",(json.dumps(u),k))\nc.commit()", db.path).start().waitFor()
         check(e.archiveList().size == 3) { "${e.archiveList().size} in the archive" }
         compose.setContent { ParleyTheme(false) { AppRoot() } }; settle(1500); compose.onNodeWithText("Updates").performClick(); settle(2500); shot("x-archive-row")
         compose.onAllNodesWithText("Archive").onLast().performClick(); settle(2500); shot("x-archive")
+        compose.onAllNodes(hasContentDescription("Voice", substring = true)).onLast().performClick(); settle(1500); shot("x-archive-voice")
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick(); settle(1200)
         compose.onAllNodes(hasContentDescription("At the pool", substring = true)).onLast().performClick(); settle(2500); shot("x-archive-photo")
         compose.onAllNodesWithContentDescription("Delete from archive").onLast().performClick(); settle(900); shot("x-archive-ask")
         compose.onAllNodesWithText("Delete").onLast().performClick(); settle(1500); shot("x-archive-next")

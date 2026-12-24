@@ -191,7 +191,7 @@ fun ArchivedUpdateScreen(nav: Navigator, id: String) {
             BoxWithConstraints(Modifier.fillMaxSize().then(if (one.kind == "text" || one.kind == "voice") Modifier.background(wash(one.bg)) else Modifier)) {
                 val meta = remember(one.meta) { runCatching { JSONObject(one.meta) }.getOrNull() ?: JSONObject() }
                 val here = page == pager.settledPage
-                if (one.kind == "voice") VoiceStoryBody(waveOf(meta.optJSONArray("wave")), meta.optDouble("duration", 0.0), isLightStatus(one.bg)) { if (here) sound?.position() ?: 0.0 else 0.0 }
+                if (one.kind == "voice") VoiceStoryBody(waveOf(meta.optJSONArray("wave")), meta.optDouble("duration", 0.0), isLightStatus(one.bg), moving = here && playing) { if (here) sound?.position() ?: 0.0 else 0.0 }
                 else StatusBody(one, paused = !here, started = here, muted = muted, onStart = {})
                 if (one.kind == "text") DecorView(meta.optJSONArray("decor"), maxWidth.value, maxHeight.value)
             }
