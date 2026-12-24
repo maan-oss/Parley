@@ -20,6 +20,7 @@ import {
   currentUserId,
   deviceLabel,
   listDevices,
+  renameDevice,
   revokeDevice,
   revokeOtherDevices,
   searchDirectory,
@@ -788,12 +789,21 @@ export async function passkeySignIn(response: AuthenticationResponseJSON, langua
   return { ok: true };
 }
 
-export async function getDevices(): Promise<{ devices: { id: string; device: string; lastSeen: number; createdAt: number; current: boolean; ip: string | null }[] }> {
+export async function getDevices(): Promise<{ devices: { id: string; device: string; lastSeen: number; createdAt: number; current: boolean; ip: string | null; name: string | null }[] }> {
   const session = await currentSession();
   if (!session) return { devices: [] };
   return {
-    devices: (await listDevices(session.userId)).map((d) => ({ id: d.id, device: d.device, lastSeen: d.last_seen, createdAt: d.created_at, current: d.id === session.sessionId, ip: d.ip })),
+    devices: (await listDevices(session.userId)).map((d) => ({ id: d.id, device: d.device, lastSeen: d.last_seen, createdAt: d.created_at, current: d.id === session.sessionId, ip: d.ip, name: d.name })),
   };
+}
+
+// What a person calls one of their own devices, in Linked devices (forty characters at most; empty for its own name again).
+export async function nameDevice(sessionId: string, name: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof sessionId !== "string" || typeof name !== "string") return failure("session.signInAgain");
+  await renameDevice(userId, sessionId, name.trim().replace(/\s+/g, " ").slice(0, 40));
+  return { ok: true };
 }
 
 export async function removeDevice(sessionId: string): Promise<Result> {

@@ -338,12 +338,20 @@ interface DeviceRow {
   created_at: number;
   last_seen: number;
   ip: string | null;
+  // What its owner calls it (nameDevice); null until they do.
+  name: string | null;
 }
 
 export async function listDevices(userId: string): Promise<DeviceRow[]> {
-  const rows = await all<DeviceRow & { kind: SessionKind }>("SELECT id, device, created_at, last_seen, kind, ip FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
+  const rows = await all<DeviceRow & { kind: SessionKind }>("SELECT id, device, created_at, last_seen, kind, ip, name FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
   // A session that has run out is not a device signed in, even while its row waits for its browser (lookupSession).
-  return rows.filter((r) => !sessionEnded(r.kind, r.created_at, Date.now(), r.last_seen)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen, ip: openAtRest(r.ip, ipBind(r.id)) }));
+  return rows.filter((r) => !sessionEnded(r.kind, r.created_at, Date.now(), r.last_seen)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen, ip: openAtRest(r.ip, ipBind(r.id)), name: openAtRest(r.name, nameBind(r.id)) }));
+}
+
+// The name a person gives one of their own devices; an empty one goes back to what the device calls itself.
+const nameBind = (id: string) => `session-name:${id}`;
+export async function renameDevice(userId: string, sessionId: string, name: string): Promise<void> {
+  await run("UPDATE sessions SET name = ? WHERE id = ? AND user_id = ?", [name ? sealAtRest(name, nameBind(sessionId)) : null, sessionId, userId]);
 }
 
 // A signed-out device stops at once: its live stream is closed here, not at its next heartbeat.

@@ -282,6 +282,8 @@ await step("a poll grows out of the dots and its bars fill", async () => {
   const item = B.getByRole("button", { name: "Poll", exact: true });
   for (let i = 0; i < 6; i++) {
     await B.getByRole("button", { name: "Attach", exact: true }).click();
+    // The less used ones are behind More.
+    if (!(await item.waitFor({ timeout: 700 }).then(() => true, () => false))) await B.locator("[data-attach=more]").click({ timeout: 800 }).catch(() => {});
     if (await item.waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
   }
   await item.click();

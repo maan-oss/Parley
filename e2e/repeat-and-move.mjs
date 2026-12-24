@@ -149,6 +149,7 @@ try {
   await check("Ada books a message every day from tomorrow morning, and her bar shows it once with its rule", async () => {
     await composer(A).fill(WORDS);
     await A.getByRole("button", { name: "Attach", exact: true }).click();
+    await A.locator("[data-attach=more]").click();
     await A.getByRole("button", { name: "Schedule", exact: true }).first().click();
     const sheet = A.getByRole("dialog", { name: "Schedule message", exact: true });
     await sheet.locator("[data-quick=morning]").click();

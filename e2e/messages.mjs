@@ -185,6 +185,8 @@ async function attach(page, label) {
   const item = page.getByRole("button", { name: label, exact: true });
   for (let i = 0; i < 6; i++) {
     await page.getByRole("button", { name: "Attach", exact: true }).click();
+    // The less used ones are behind More.
+    if (!(await item.waitFor({ timeout: 700 }).then(() => true, () => false))) await page.locator("[data-attach=more]").click({ timeout: 800 }).catch(() => {});
     if (await item.waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
   }
   await item.click();
@@ -210,15 +212,19 @@ try {
   // As in WhatsApp, view once is the "1" on the photo before it goes: the attach menu's Gallery opens the editor, and the
   // "1" beside the caption turns it on. The menu has no View once item of its own.
   const voFile = await makePng(A, 480, 360, "view-once.png");
-  await check("the attach menu is WhatsApp's set, in its order, with no View once or Monospace", (async () => {
+  await check("the attach menu has the seven most used, the rest behind More, and no View once or Monospace", (async () => {
     const menu = A.getByRole("group", { name: "Attach" });
     for (let i = 0; i < 6; i++) {
       await A.getByRole("button", { name: "Attach", exact: true }).click();
       if (await menu.waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
     }
     const names = (await menu.getByRole("button").allInnerTexts()).map((s) => s.trim());
-    const want = ["Gallery", "Camera", "Location", "Ask where they are", "Contact", "Document", "Scan", "Audio", "Poll", "Event", "Schedule"];
+    const want = ["Gallery", "Camera", "Document", "Location", "Contact", "Poll", "Event", "More"];
     if (names.join("|") !== want.join("|")) throw new Error(names.join(", "));
+    await A.locator("[data-attach=more]").click();
+    await A.locator("[data-attach=back]").waitFor({ timeout: T });
+    const rest = (await menu.getByRole("button").allInnerTexts()).map((s) => s.trim());
+    if (rest.join("|") !== ["Ask where they are", "Scan", "Audio", "Schedule", "Back"].join("|")) throw new Error(rest.join(", "));
     await A.keyboard.press("Escape");
     await menu.waitFor({ state: "detached", timeout: T });
   })());

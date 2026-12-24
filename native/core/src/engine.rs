@@ -2039,6 +2039,7 @@ impl Engine {
             "cancelScheduledMessage",
             "getDevices",
             "removeDevice",
+            "nameDevice",
             "signOutOtherDevices",
             "usernameStatus",
             "changeUsername",

@@ -129,7 +129,7 @@ const L = {
     signOut: "Se déconnecter",
     account: { title: "Compte", buttons: ["Modifier le nom", "Configurer"], password: "Changer de mot de passe", recovery: "Code de récupération", createCode: "Créer un code", saveUsername: "Changer de nom d’utilisateur", username: "Nom d’utilisateur", current: "Mot de passe actuel", del: /^Supprimer le compte/, delSheet: `Supprimer votre compte${NB}?`, keep: "Garder le compte" },
     privacy: { title: "Confidentialité", photo: "Photo de profil", everyone: "Tout le monde", status: "Statut", except: "Mes contacts sauf…", contacts: "Mes contacts", hideSheet: "Masquer mon statut pour…", none: "Tous vos contacts verront vos statuts", one: "1 personne ne verra pas vos statuts", done: "Terminé", receipts: "Confirmations de lecture", blocked: "Bloqués", blockedTitle: "Bloqués", noneBlocked: "Personne n’est bloqué" },
-    devices: { title: "Appareils connectés", lead: "Utiliser Parley dans un autre navigateur", signedIn: "Connectés", row: /Chrome sur Linux · cet appareil/, active: /^Actif maintenant · depuis /, link: "Associer un nouvel appareil" },
+    devices: { title: "Appareils connectés", lead: "Utiliser Parley dans un autre navigateur", signedIn: "Connectés", row: /Chrome sur Linux/, active: /^en ligne$/, link: "Associer un nouvel appareil" },
     chats: { title: "Discussions", display: "Affichage", enter: "Entrée pour envoyer", opensOn: "La liste des discussions s’ouvre sur", unread: "Non lues", download: "Téléchargement auto des médias", wifi: "Wi-Fi uniquement", timer: /^Messages éphémères par défaut/, timerSheet: "Messages éphémères par défaut", h24: /^24 heures/, timerOn: `Nouvelles discussions${NB}: 24 heures`, lockedShow: "Afficher les discussions verrouillées dans la liste", clearAll: /^Vider toutes les discussions/, clearSheet: `Vider toutes les discussions${NB}?`, cancel: "Annuler" },
     notifications: { title: "Notifications", desktop: "Alertes sur ordinateur", phone: "Alertes sur ce téléphone", closed: "Alertes quand Parley est fermé", sounds: "Sons", tone: "Son des messages", glass: /^Cristal/, play: "Écouter Cristal" },
     appearance: { title: "Apparence", theme: "Thème" },
@@ -147,7 +147,7 @@ const L = {
     signOut: "साइन आउट करें",
     account: { title: "खाता", buttons: ["नाम बदलें", "सेट अप करें"], password: "पासवर्ड बदलें", recovery: "रिकवरी कोड", createCode: "नया कोड बनाएँ", saveUsername: "यूज़रनेम बदलें", username: "यूज़रनेम", current: "मौजूदा पासवर्ड", del: /^खाता डिलीट करें/, delSheet: "अपना खाता डिलीट करें?", keep: "खाता रखें" },
     privacy: { title: "प्राइवेसी", photo: "प्रोफ़ाइल फ़ोटो", everyone: "सभी", status: "स्टेटस", except: "मेरे कॉन्टैक्ट, इनको छोड़कर…", contacts: "मेरे कॉन्टैक्ट", hideSheet: "स्टेटस इनसे छिपाएँ…", none: "आपके सभी कॉन्टैक्ट आपके अपडेट देखेंगे", one: "1 व्यक्ति आपके अपडेट नहीं देखेगा", done: "हो गया", receipts: "पढ़ने की रसीद", blocked: "ब्लॉक किए गए", blockedTitle: "ब्लॉक किए गए", noneBlocked: "किसी को ब्लॉक नहीं किया गया है" },
-    devices: { title: "लिंक किए गए डिवाइस", lead: "किसी दूसरे ब्राउज़र पर Parley इस्तेमाल करें", signedIn: "साइन इन", row: /Linux पर Chrome · यह डिवाइस/, active: /^अभी सक्रिय · .+ से$/, link: "नया डिवाइस लिंक करें" },
+    devices: { title: "लिंक किए गए डिवाइस", lead: "किसी दूसरे ब्राउज़र पर Parley इस्तेमाल करें", signedIn: "साइन इन", row: /Linux पर Chrome/, active: /^ऑनलाइन$/, link: "नया डिवाइस लिंक करें" },
     chats: { title: "चैट", display: "डिस्प्ले", enter: "Enter से भेजें", opensOn: "चैट सूची इस पर खुले", unread: "अपठित", download: "मीडिया अपने-आप डाउनलोड", wifi: "सिर्फ़ Wi-Fi", timer: /^डिफ़ॉल्ट गायब होने वाले मैसेज/, timerSheet: "डिफ़ॉल्ट गायब होने वाले मैसेज", h24: /^24 घंटे/, timerOn: "नई चैट में टाइमर: 24 घंटे", lockedShow: "लॉक की गई चैट को चैट सूची में दिखाएँ", clearAll: /^सभी चैट खाली करें/, clearSheet: "सभी चैट खाली करें?", cancel: "रद्द करें" },
     notifications: { title: "नोटिफ़िकेशन", desktop: "डेस्कटॉप नोटिफ़िकेशन", phone: "इस फ़ोन पर सूचनाएँ", closed: "Parley बंद होने पर नोटिफ़िकेशन", sounds: "आवाज़", tone: "मैसेज टोन", glass: /^ग्लास/, play: "ग्लास चलाएँ" },
     appearance: { title: "दिखावट", theme: "थीम" },
@@ -257,7 +257,7 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: devices lead`, page.getByText(s.devices.lead, { exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: signed-in group`, page.getByRole("heading", { name: s.devices.signedIn, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: this device's row is in ${lang}`, page.getByText(s.devices.row).first().waitFor({ timeout: T }));
-  await check(`${lang}: active now, with its date`, page.getByText(s.devices.active).first().waitFor({ timeout: T }));
+  await check(`${lang}: online now`, page.getByText(s.devices.active).first().waitFor({ timeout: T }));
   await noEnglish(page, lang, "Linked devices");
   await page.getByRole("button", { name: s.devices.link, exact: true }).click();
   await check(`${lang}: the link sheet opens`, page.getByRole("dialog", { name: s.devices.link }).waitFor({ timeout: T }));

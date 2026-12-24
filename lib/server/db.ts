@@ -56,6 +56,8 @@ export const SCHEMA = `
   -- The address a session signed in from, kept while the device stays linked. Sign-in alerts use it to call out an address
   -- the account hasn't been seen on before. Sessions made before this have none.
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip TEXT;
+  -- What its owner calls the device in Settings, Linked devices (sealed at rest); null until they name it.
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS name TEXT;
   -- Once, at the update that introduced the six-hour rule, nobody is signed out. Every session that was already there starts
   -- its clock now. A session from a phone stays the phone app's (90 days), since a phone's app and a phone's browser can't be
   -- told apart in the old rows; one from a computer becomes a browser's (six hours). The mark stops a second run.

@@ -44,6 +44,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -214,6 +217,65 @@ private fun DeviceLogo(device: String) {
     }
 }
 
+/** What a device is called: the name its owner gave it, else its own ("Chrome on Windows"). */
+private fun calledOf(d: JSONObject): String = d.optString("name").takeIf { it.isNotBlank() && it != "null" } ?: deviceName(d.optString("device"))
+
+/** One linked device: its name, to change, what is known of it, and the way to sign it out (settings.tsx DeviceSheet). */
+private fun deviceSheet(d: JSONObject, last: String, onChanged: () -> Unit) = Sheets.show(t("settings.section.devices")) { close ->
+    val repo = ParleyApp.instance.repo
+    val c = P.colors
+    val own = deviceName(d.optString("device"))
+    var name by remember { mutableStateOf(calledOf(d)) }
+    var was by remember { mutableStateOf(name) }
+    val keys = androidx.compose.ui.platform.LocalFocusManager.current
+    val id = d.optString("id")
+    val save = {
+        val next = name.trim().ifEmpty { own }
+        name = next
+        if (next != was) {
+            was = next
+            repo.scope.launch {
+                val res = repo.action("nameDevice", JSONArray().put(id).put(if (next == own) "" else next).toString())
+                if (res?.optBoolean("ok") != true) Toasts.show(failText(res)) else onChanged()
+            }
+        }
+    }
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) { Box(Modifier.graphicsLayer { scaleX = 1.7f; scaleY = 1.7f }) { DeviceLogo(d.optString("device")) } }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            androidx.compose.foundation.text.BasicTextField(
+                name, { name = it.replace('\n', ' ').take(40) }, singleLine = true,
+                textStyle = P.type.title.copy(fontSize = 21.sp, lineHeight = 27.sp, letterSpacing = (-0.3).sp, fontWeight = FontWeight.SemiBold, color = c.foreground, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Words, imeAction = androidx.compose.ui.text.input.ImeAction.Done),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keys.clearFocus(); save() }),
+                modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Min).widthIn(min = 60.dp, max = 270.dp).onFocusChanged { if (!it.isFocused && name != was) save() }.semantics { contentDescription = t("settings.profile.editName") },
+            )
+            Icon(Lucide.pencil, c.mutedForeground, size = 16.dp, stroke = 2f)
+        }
+        Group {
+            val facts = listOfNotNull(
+                t("settings.devices.platform") to own, t("settings.devices.lastUsed") to last, t("settings.devices.signedIn") to app.parley.android.data.Fmt.dateTime(d.optLong("createdAt")),
+                d.optString("ip").takeIf { it.isNotEmpty() && it != "null" }?.let { t("settings.devices.address") to it },
+            )
+            facts.forEachIndexed { i, (label, value) ->
+                if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Txt(label, P.type.body.copy(fontSize = 15.5.sp))
+                    Txt(value, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(1f))
+                }
+            }
+        }
+        if (!d.optBoolean("current")) Button(t("settings.home.signOut"), Modifier.fillMaxWidth(), app.parley.android.ui.components.ButtonKind.Danger) {
+            close()
+            repo.scope.launch {
+                val res = repo.action("removeDevice", JSONArray().put(id).toString())
+                if (res?.optBoolean("ok") != true) Toasts.show(failText(res)) else { Toasts.show(t("settings.devices.signedOut")); onChanged() }
+            }
+        }
+    }
+}
+
 @Composable
 fun DevicesScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
@@ -246,35 +308,21 @@ fun DevicesScreen(nav: Navigator) {
         Group {
             if (!loaded) app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 2)
             devices.forEachIndexed { k, d ->
-                val name = deviceName(d.optString("device"))
-                val current = d.optBoolean("current")
-                val since = dateTime(d.optLong("createdAt"))
                 val seen = d.optLong("lastSeen")
-                val sameDay = android.text.format.DateUtils.isToday(seen)
+                val last = if (d.optBoolean("current")) t("settings.mode.online").replaceFirstChar { it.titlecase(app.parley.android.data.Fmt.javaLocale) } else if (android.text.format.DateUtils.isToday(seen)) clock(seen) else dateTime(seen)
                 val rule = c.foreground.copy(alpha = 0.07f)
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 60.dp)
+                    Modifier.fillMaxWidth().heightIn(min = 64.dp)
                         .then(if (k == devices.lastIndex) Modifier else Modifier.drawBehind { drawLine(rule, Offset(70.dp.toPx(), size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                        .press(scaleTo = 0.99f) { deviceSheet(d, last) { scope.launch { reload() } } }.padding(horizontal = 16.dp, vertical = 11.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     DeviceLogo(d.optString("device"))
                     Column(Modifier.weight(1f)) {
-                        Txt(if (current) t("settings.devices.thisDevice", "device" to name) else name, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), maxLines = 2)
-                        Txt(
-                            if (current) t("settings.devices.activeNow", "since" to since) else t("settings.devices.lastActive", "when" to (if (sameDay) clock(seen) else dateTime(seen)), "since" to since),
-                            P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp),
-                        )
-                        d.optString("ip").takeIf { it.isNotEmpty() && it != "null" }?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground) }
+                        Txt(calledOf(d), P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 21.sp), maxLines = 1)
+                        Txt(if (d.optBoolean("current")) last else t("settings.devices.lastUsed") + ": " + last, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1)
                     }
-                    if (!current) Box(Modifier.height(36.dp).clip(CircleShape).background(c.danger.copy(alpha = 0.1f)).press(scaleTo = 0.96f) {
-                        scope.launch {
-                            val res = repo.action("removeDevice", JSONArray().put(d.optString("id")).toString())
-                            if (res?.optBoolean("ok") != true) Toasts.show(failText(res)) else { Toasts.show(t("settings.devices.signedOut")); reload() }
-                        }
-                    }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-                        Txt(t("settings.home.signOut"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), color = c.danger, weight = FontWeight.SemiBold)
-                    }
+                    Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 18.dp, stroke = 2f)
                 }
             }
         }

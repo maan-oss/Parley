@@ -8,7 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Copy, Forward, Heart, Star, CircleSlash, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Zap, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Store, Mic, EyeOff, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, FileText, Bug, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
+import { Bell, Copy, Pencil, Forward, Heart, Star, CircleSlash, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Zap, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Store, Mic, EyeOff, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, FileText, Bug, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
@@ -32,6 +32,7 @@ import {
   chatLockStatus,
   deleteAccount,
   getDevices,
+  nameDevice,
   turnOffChatLock,
   usernameStatus,
   removeDevice,
@@ -1542,6 +1543,8 @@ interface DeviceRow {
   createdAt: number;
   current: boolean;
   ip: string | null;
+  // What its owner calls it; null until they name it.
+  name: string | null;
 }
 
 function DevicesSection() {
@@ -1574,6 +1577,13 @@ function DevicesSection() {
   };
 
   const others = devices?.filter((d) => !d.current).length ?? 0;
+  // When it was last used: the time, today; else the day and time.
+  const lastUsed = (d: DeviceRow) => (new Date(d.lastSeen).toDateString() === new Date().toDateString() ? f.clock(d.lastSeen) : f.dateTime(d.lastSeen));
+  // One device's own sheet: its name, to change, and what is known of it. It keeps showing the last one while it goes away.
+  const [shown, setShown] = useState<string | null>(null);
+  const [kept, setKept] = useState<DeviceRow | null>(null);
+  const open = devices?.find((d) => d.id === shown) ?? null;
+  if (open && open !== kept) setKept(open);
 
   return (
     <Pad>
@@ -1600,36 +1610,15 @@ function DevicesSection() {
             ))}
           </>
         )}
-        {devices?.map((d) => {
-          const name = deviceName(d.device, t);
-          // When it was linked, to the minute: it reads in the middle of the line ("since 31 Oct 2026, 7:53 pm"), where a list
-          // label ("Yesterday") would start with a capital. When it was last used: the time, today; else the day and time.
-          const since = f.dateTime(d.createdAt);
-          const when = new Date(d.lastSeen).toDateString() === new Date().toDateString() ? f.clock(d.lastSeen) : f.dateTime(d.lastSeen);
-          return (
-            <Row
-              key={d.id}
-              leading={<DeviceLogo device={d.device} />}
-              title={d.current ? t("settings.devices.thisDevice", { device: name }) : name}
-              // The address on a line of its own, so it is never the part cut off on a phone.
-              subtitle={
-                <>
-                  <span suppressHydrationWarning>{d.current ? t("settings.devices.activeNow", { since }) : t("settings.devices.lastActive", { when, since })}</span>
-                  {d.ip && <span className="block tabular-nums">{d.ip}</span>}
-                </>
-              }
-              subtitleLines={3}
-              chevron={false}
-              trailing={
-                d.current ? undefined : (
-                  <Button size="sm" variant="danger" className="bg-(--danger)/10 font-semibold hover:bg-(--danger)/16" aria-label={t("settings.devices.signOut", { device: name })} onClick={() => void remove(d.id)}>
-                    {t("settings.home.signOut")}
-                  </Button>
-                )
-              }
-            />
-          );
-        })}
+        {devices?.map((d) => (
+          <Row
+            key={d.id}
+            leading={<DeviceLogo device={d.device} />}
+            title={d.name ?? deviceName(d.device, t)}
+            subtitle={<span suppressHydrationWarning className="inline-block first-letter:uppercase">{d.current ? t("settings.mode.online") : `${t("settings.devices.lastUsed")}: ${lastUsed(d)}`}</span>}
+            onClick={() => setShown(d.id)}
+          />
+        ))}
       </Group>
       {others > 0 && (
         <Group className="mb-0">
@@ -1656,7 +1645,81 @@ function DevicesSection() {
       )}
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       <LinkDeviceSheet open={linking} onClose={() => setLinking(false)} onLinked={() => void reload()} />
+      <Sheet open={!!open} onClose={() => setShown(null)} title={t("settings.section.devices")}>
+        {kept && (
+          <DeviceSheet
+            key={kept.id}
+            row={kept}
+            seen={kept.current ? t("settings.mode.online") : lastUsed(kept)}
+            onName={async (name) => {
+              const res = await nameDevice(kept.id, name);
+              if (!res.ok) return toast(errorText(res));
+              await reload();
+            }}
+            onOut={() => {
+              setShown(null);
+              void remove(kept.id);
+            }}
+          />
+        )}
+      </Sheet>
     </Pad>
+  );
+}
+
+function DeviceSheet({ row, seen, onName, onOut }: { row: DeviceRow; seen: string; onName: (name: string) => Promise<unknown>; onOut: () => void }) {
+  const { t, format: f } = useI18n();
+  const own = deviceName(row.device, t);
+  const [name, setName] = useState(row.name ?? own);
+  const save = () => {
+    const next = name.trim();
+    if (!next) setName(own);
+    const to = next === own ? "" : next;
+    if (to !== (row.name ?? "")) void onName(to);
+  };
+  const facts: [string, string][] = [
+    [t("settings.devices.platform"), own],
+    [t("settings.devices.lastUsed"), seen],
+    [t("settings.devices.signedIn"), f.dateTime(row.createdAt)],
+    ...(row.ip ? [[t("settings.devices.address"), row.ip] as [string, string]] : []),
+  ];
+  return (
+    <div className="flex flex-col gap-4 px-4 pb-[calc(env(safe-area-inset-bottom)+20px)] md:px-5" data-device-sheet>
+      <div className="flex flex-col items-center gap-3 pt-1">
+        <span className="grid size-[72px] place-items-center [&>*]:scale-[1.7]">
+          <DeviceLogo device={row.device} />
+        </span>
+        <label className="flex w-full items-center justify-center gap-2">
+          <span className="sr-only">{t("settings.profile.editName")}</span>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value.slice(0, 40))}
+            onBlur={save}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur();
+            }}
+            maxLength={40}
+            enterKeyHint="done"
+            dir="auto"
+            className="max-w-[16rem] min-w-0 bg-transparent text-center text-[21px] leading-7 font-semibold tracking-[-0.01em] outline-none [field-sizing:content]"
+          />
+          <Pencil size={16} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
+        </label>
+      </div>
+      <dl className="glass rounded-[24px] px-4">
+        {facts.map(([label, value], i) => (
+          <div key={label} className={cn("flex min-h-[52px] items-center justify-between gap-4 py-2.5", i > 0 && "border-t border-foreground/[0.07]")}>
+            <dt className="shrink-0 text-[15.5px]">{label}</dt>
+            <dd className="min-w-0 first-letter:uppercase text-end text-[15px] break-words text-muted-foreground tabular-nums" suppressHydrationWarning>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {!row.current && (
+        <Button variant="danger" className="w-full" onClick={onOut}>
+          {t("settings.home.signOut")}
+        </Button>
+      )}
+    </div>
   );
 }
 

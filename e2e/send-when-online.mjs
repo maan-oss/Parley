@@ -95,6 +95,7 @@ const row = (page, text) => page.locator("[data-scheduled-row]").filter({ hasTex
 async function bookWhenOnline(page, text) {
   await composer(page).fill(text);
   await page.getByRole("button", { name: "Attach", exact: true }).click();
+  await page.locator("[data-attach=more]").click();
   await page.getByRole("button", { name: "Schedule", exact: true }).first().click();
   const sheet = page.getByRole("dialog", { name: "Schedule message", exact: true });
   await sheet.getByRole("button", { name: "When online", exact: true }).click();
