@@ -138,7 +138,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
                     val l = faceTone(false); val k = faceTone(true)
                     fun mid(i: Int) = l[i] + (k[i] - l[i]) * night
                     setFloatUniform("tone", mid(0), mid(1), mid(2), mid(3))
-                    setFloatUniform("lights", 0.198f + 0.077f * night, 0.099f - 0.0165f * night, lit)
+                    setFloatUniform("lights", 0.198f * (1f - night), 0.099f * (1f - night), lit)
                     setFloatUniform("paper", PAPER * (1f - night))
                     veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else face) }
                     setFloatUniform("reach", reach)
@@ -186,7 +186,7 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
             setFloatUniform("optics", minOf(20f, maxOf(short, 44f) * 0.25f), minOf(1f, 120f / maxOf(1f, short)), 0f, 0f)
             val t = faceTone(c.dark)
             setFloatUniform("tone", t[0], t[1], t[2], t[3])
-            setFloatUniform("lights", if (c.dark) 0.275f else 0.198f, if (c.dark) 0.0825f else 0.099f, 0f)
+            setFloatUniform("lights", if (c.dark) 0f else 0.198f, if (c.dark) 0f else 0.099f, 0f)
             setFloatUniform("paper", if (c.dark) 0f else PAPER)
             veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], v[1] * f.thick) }
             setFloatUniform("reach", 40f)

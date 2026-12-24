@@ -9,7 +9,7 @@ import { createPortal, flushSync } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { CheckCheck, ChevronLeft, Clock3, Contrast, Ellipsis, Gem, LayoutGrid, MoonStar, Palette, RotateCcw, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
-import { ACCENTS, CornerGlyph, MessageStyleCards, NightKey, QuoteFace, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
+import { ACCENTS, CornerGlyph, MessageStyleCards, NightKey, QuoteFace, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useChosenInSight, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
 import type { MessageStyle } from "@/lib/message-style";
 import { DEFAULT_DARK_HOURS, chooseTheme, revealInwardNext } from "@/lib/theme";
@@ -96,6 +96,7 @@ export function AppearanceSection() {
   }, []);
   const mode: ThemeMode = dark ? (s.darkBlack ? "black" : "night") : "day";
   const preset = presetFor(s.wallpaperDefault, mode);
+  const themeRow = useChosenInSight(preset.id);
   const accent = bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null;
   const style: MessageStyle = s.messageStyle ?? "bubbles";
   const words = usePreviewWords();
@@ -180,7 +181,7 @@ export function AppearanceSection() {
       </Group>
 
       <Group title={t("settings.appearance.colourTheme")}>
-        <div role="radiogroup" aria-label={t("settings.appearance.colourTheme")} className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pt-3 pb-3.5">
+        <div ref={themeRow} role="radiogroup" aria-label={t("settings.appearance.colourTheme")} className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pt-3 pb-3.5">
           {THEME_PRESETS.map((p) => (
             <ThemeCard key={p.id} preset={p} accent={p.id === preset.id ? accent : p.accent} style={style} on={p.id === preset.id} ring="theme-now" name={t(themeKey(p.id))} onPick={() => p.id !== preset.id && wear(p)} />
           ))}

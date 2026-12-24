@@ -115,12 +115,9 @@ object Menus {
         private set
     var leaving by mutableStateOf(false)
         private set
-    /** The key pressed last: its symbol and where it is. A menu hung from that very key comes out of it, and goes back into it. */
-    private class Face(val icon: LineIcon, val size: androidx.compose.ui.unit.Dp, val at: Rect)
-    private var last: Face? = null
-    private var face by mutableStateOf<Face?>(null)
-    internal fun from(icon: LineIcon, size: androidx.compose.ui.unit.Dp, at: Rect) { last = Face(icon, size, at) }
-    internal fun took(at: Rect): Boolean = spec != null && face?.at == at && at != Rect.Zero
+    /** The key pressed last. A menu asked for by it grows out of it and goes back to it; the key itself stays where it is. */
+    private var last: Rect? = null
+    internal fun from(at: Rect) { last = at }
 
     /** Where a finger last came down and when: a menu asked for by anything else (a photo, a row, a chip) comes out of there. */
     private var touch = Offset.Zero
@@ -143,12 +140,11 @@ object Menus {
         // drawer. Only with neither (asked for by no touch at all) is it one of the app's drawers.
         if (spec.anchor == null) {
             val recent = android.os.SystemClock.uptimeMillis() - touchAt < 1500
-            val at = if (!recent) null else last?.at?.takeIf { it.inflate(40f).contains(touch) } ?: Rect(touch.x - 24f, touch.y - 24f, touch.x + 24f, touch.y + 24f)
+            val at = if (!recent) null else last?.takeIf { it.inflate(40f).contains(touch) } ?: Rect(touch.x - 24f, touch.y - 24f, touch.x + 24f, touch.y + 24f)
             if (at == null) menuDrawer(spec.title, spec.items, spec.note)
             else show(MenuSpec(spec.items, spec.title, at, spec.note, spec.top, spec.fromStart))
             return
         }
-        face = last?.takeIf { lensAble && (it.at.center - spec.anchor.center).getDistance() < 6f && spec.top == null }
         last = null
         this.spec = spec
         leaving = false
@@ -200,14 +196,13 @@ object Menus {
         )
     }
 
-    /** A key's menu: the key's own glass swells into the panel, which covers it, and is drawn back into it on closing (MenuMorph). */
+    /** A key's menu, as an iPhone's: a drop of glass that swells out of the key into the panel under it, and shrinks back (MenuMorph). */
     @Composable
     private fun Melt(spec: MenuSpec, at: Int, source: com.kyant.backdrop.Backdrop) {
         val c = P.colors
         val density = LocalDensity.current
         val window = LocalWindowInfo.current.containerSize
-        val key = face
-        val anchor = key?.at ?: spec.anchor!!
+        val anchor = spec.anchor!!
         val still = app.parley.android.ui.theme.LocalReduceMotion.current
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         val m = remember { MenuMorph() }
@@ -218,7 +213,7 @@ object Menus {
             if (!leaving) return@LaunchedEffect
             m.go(false, still); clock.wake()
             var left = 90
-            while (left-- > 0 && !(if (key != null) m.gone else m.fadedOut) && !still) androidx.compose.runtime.withFrameNanos { }
+            while (left-- > 0 && !m.fadedOut && !still) androidx.compose.runtime.withFrameNanos { }
             gone(at)
         }
         with(density) {
@@ -227,13 +222,11 @@ object Menus {
             val gap = 8.dp.toPx()
             val x = (if (spec.fromStart) anchor.left else anchor.right - w).coerceIn(gap, max(gap, window.width - w - gap))
             val floor = window.height - 12.dp.toPx() - navBar()
-            // Out of a key, it lies over it from the same corner; from a point, beside it.
-            val from = if (key != null) anchor.top else anchor.bottom + 6.dp.toPx()
-            val up = tall > 0 && from + tall > floor && (if (key != null) anchor.bottom else anchor.top) - tall > 12.dp.toPx()
-            val y = when { up && key != null -> anchor.bottom - tall; up -> anchor.top - 6.dp.toPx() - tall; else -> from.coerceAtMost(max(12.dp.toPx(), floor - tall)) }
+            val from = anchor.bottom + 8.dp.toPx()
+            val up = tall > 0 && from + tall > floor && anchor.top - 8.dp.toPx() - tall > 12.dp.toPx()
+            val y = if (up) anchor.top - 8.dp.toPx() - tall else from.coerceAtMost(max(12.dp.toPx(), floor - tall))
             val panel = Rect(x, y, x + w, y + max(1, tall))
-            // Gone, it draws nothing from that very frame, the one the key shows again in: the two are never seen at once.
-            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, anchor, key != null, if (up) 1f else 0f, 32.dp.toPx(), d) }
+            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, anchor, 32.dp.toPx(), d) }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(52.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Transparent) { 1f }
@@ -266,17 +259,6 @@ object Menus {
                         .heightIn(max = (if (up) floor else floor - y).coerceAtLeast(160f).toDp())
                         .onSizeChanged { tall = it.height },
                 ) { CardBody(spec) }
-                if (key != null) Box(
-                    Modifier.offset { IntOffset(anchor.left.toInt(), anchor.top.toInt()) }.size(anchor.width.toDp(), anchor.height.toDp())
-                        .graphicsLayer {
-                            val f = now()
-                            alpha = f.iconAlpha
-                            val s = max(0.01f, f.keyScale)
-                            scaleX = s; scaleY = s
-                            translationX = f.key.center.x - anchor.center.x; translationY = f.key.center.y - anchor.center.y
-                        },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(key.icon, c.foreground, size = key.size, stroke = 2f) }
             }
         }
     }

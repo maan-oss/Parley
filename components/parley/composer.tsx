@@ -309,6 +309,10 @@ function dockHeight() {
   return Math.round(Math.min(Math.max(h, 220), ih * 0.6));
 }
 
+// How much of the screen the emoji panel stands on: as it opens, and once it is browsed on down (Dock.kt has the same).
+const EMOJI_OPEN = 0.52;
+const EMOJI_BROWSED = 0.66;
+
 // The look of the + menu's card and the emoji panel's: plain and solid (globals.css, menu-surface).
 const PANEL_CARD = "menu-surface";
 // The + turns into a × as its menu opens, on a spring with a little life.
@@ -507,17 +511,18 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // Whether its next going is at once, gone in the frame (the chat itself is being left).
   const goneNext = useRef(false);
   const dockTimer = useRef<number | undefined>(undefined);
-  // Browsed on down through the emoji, the dock grows to give them more room, about half the screen, the box riding up with it
-  // on the keys' curve; it is back at the keys' height the next time it opens.
-  const tallDock = useRef(false);
-  const growDock = useCallback(() => {
+  const growTimer = useRef<number | undefined>(undefined);
+  // The emoji panel has a height of its own, more than the keys': about half the screen as it opens ("open"), two thirds once
+  // it is browsed on down ("browse"), the box riding up with it on the keys' curve. The + menu keeps to the keys' height.
+  const tallDock = useRef<false | "open" | "browse">(false);
+  const growDock = useCallback((to: "open" | "browse" = "browse") => {
     const d = document.documentElement;
-    if (tallDock.current || !d.hasAttribute("data-emoji-kb") || d.hasAttribute("data-keyboard")) return;
+    if (tallDock.current === "browse" || tallDock.current === to || !d.hasAttribute("data-emoji-kb") || d.hasAttribute("data-keyboard")) return;
     const ih = window.innerHeight;
     const base = parseFloat(pageVar("--ekb")) || dockHeight();
-    const next = Math.round(Math.min(ih * 0.62, Math.max(base + 120, ih * 0.52)));
-    if (next - base < 40) return;
-    tallDock.current = true;
+    const next = Math.round(Math.max(dockHeight(), ih * (to === "open" ? EMOJI_OPEN : EMOJI_BROWSED)));
+    tallDock.current = to;
+    if (next - base < 4) return;
     window.clearTimeout(dockTimer.current);
     d.removeAttribute("data-emoji-swap");
     d.setAttribute("data-emoji-move", "");
@@ -571,18 +576,21 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   }, []);
   // Before the frame is drawn, so the + menu's first frame is already the one sliding down, not one spread over the tall dock.
   useLayoutEffect(() => {
-    shrinkDock();
-  }, [dockKind, shrinkDock]);
-  const placeDock = useCallback(() => {
+    if (dockKind === "emoji") growDock("open");
+    else shrinkDock();
+  }, [dockKind, shrinkDock, growDock]);
+  // `keys`: it takes the keys' place at their own height, and grows to its own once they have gone (below).
+  const placeDock = useCallback((keys = false) => {
     const r = rootRef.current?.getBoundingClientRect();
-    tallDock.current = false;
-    setPageVar("--ekb", `${dockHeight()}px`);
+    const own = dockKind === "emoji" && !keys;
+    tallDock.current = own ? "open" : false;
+    setPageVar("--ekb", `${own ? Math.round(Math.max(dockHeight(), window.innerHeight * EMOJI_OPEN)) : dockHeight()}px`);
     // Along the foot of the chat it is in: the whole width on a phone, the conversation's pane on a tablet.
     if (r) {
       setPageVar("--ekb-x", `${Math.round(r.left)}px`);
       setPageVar("--ekb-w", `${Math.round(r.width)}px`);
     }
-  }, []);
+  }, [dockKind]);
   // The dock as it stood after the last change was drawn (below).
   const drawnDock = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
@@ -607,8 +615,16 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     if (dock && drawnDock.current !== dock) void dock.offsetHeight;
     d.setAttribute(swap ? "data-emoji-swap" : "data-emoji-move", "");
     if (open) {
-      placeDock();
+      placeDock(swap);
       d.setAttribute("data-emoji-kb", "");
+      if (swap && dockKind === "emoji") {
+        const grow = (left: number) => {
+          if (d.hasAttribute("data-keyboard") && left > 0) growTimer.current = window.setTimeout(() => grow(left - 1), 50);
+          else growDock("open");
+        };
+        window.clearTimeout(growTimer.current);
+        growTimer.current = window.setTimeout(() => grow(16), 60);
+      }
     } else {
       // A search field in it with the keys up for it goes down with it.
       if (dock?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
@@ -620,15 +636,16 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       d.removeAttribute("data-emoji-move");
       emojiRef.current?.removeAttribute("data-leaving");
     }, 480);
-  }, [dockOpen, docked, placeDock]);
+  }, [dockOpen, docked, placeDock, growDock, dockKind]);
   useEffect(() => {
     drawnDock.current = emojiRef.current;
   });
   // Turned or resized while up, it keeps to the chat's foot; and it goes with the chat.
   useEffect(() => {
     if (!dockOpen) return;
-    window.addEventListener("resize", placeDock);
-    return () => window.removeEventListener("resize", placeDock);
+    const place = () => placeDock();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
   }, [dockOpen, placeDock]);
   // Back closes it first, as it does the keys (back-button.tsx, through the layer stack).
   useLayer(dockOpen, () => setPanel(null));
@@ -649,6 +666,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   useEffect(
     () => () => {
       window.clearTimeout(dockTimer.current);
+      window.clearTimeout(growTimer.current);
       const d = document.documentElement;
       for (const a of ["data-emoji-kb", "data-emoji-swap", "data-emoji-move"]) d.removeAttribute(a);
     },

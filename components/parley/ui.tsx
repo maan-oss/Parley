@@ -3878,10 +3878,10 @@ function ActionMenuView({
   // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.
   const hang = from?.rect && at && at.y >= from.rect.bottom - 2 && at.y <= from.rect.bottom + 20 ? from.rect : null;
   const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, floor) : 0;
-  // Opened by a small key (⋯, +), the card is the key itself opening out: it stands where the key is, corner on corner, and
-  // the key is gone while it is open. Anything larger (a row, a chip) keeps the card beside it.
+  // Opened by a small key (⋯, +), the card swells out of the key and hangs under it, its edge on the key's, as an iPhone's does:
+  // the key stays where it is. Anything larger (a row, a chip) keeps the card beside it.
   const key = from?.rect && from.el && at && mode !== "context" && mode !== "sheet" && Math.max(from.rect.width, from.rect.height) <= 60 && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
-  const y = at ? Math.max(12, key ? (up ? key.bottom - tall : key.top) : up ? foot - tall : at.y) : 0;
+  const y = at ? Math.max(12, key ? (up ? key.top - 8 - tall : key.bottom + 8) : up ? foot - tall : at.y) : 0;
   // Its edge on the key's: the nearer side of the window's.
   const x = at ? Math.max(8, Math.min(key ? (key.left + key.width / 2 > window.innerWidth / 2 ? key.right - width : key.left) : ax, window.innerWidth - width - 8)) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
@@ -4120,7 +4120,7 @@ function MenuLayer({
   mode: MenuMode;
   // The control it was opened from: a button's card grows out of it and goes back into it, as Telegram's do.
   from?: DOMRect | null;
-  // The key the card is the opened form of, out of sight while it is open.
+  // The key the card grew out of.
   opener?: HTMLElement | null;
   travel?: number;
   onClose: () => void;
@@ -4143,12 +4143,8 @@ function MenuLayer({
   });
   useLayoutEffect(() => {
     born.current = performance.now();
-    // Taken away without closing (its screen went): the key it opened from is never left out of sight.
-    return () => {
-      melt.current?.drop();
-      opener?.getAnimations().forEach((a) => a.id === "menu-key" && a.cancel());
-    };
-  }, [opener]);
+    return () => melt.current?.drop();
+  }, []);
   // A held thing's card: a notice at the foot waits under the frost with the rest of the screen (globals.css, data-holding).
   useEffect(() => {
     if (mode !== "context") return;
@@ -4184,25 +4180,16 @@ function MenuLayer({
     }
     const melts = menuMelt();
     if (button && opener && from && melts) {
-      // The key's own glass swells into the card, which it covers, and is drawn back into it on closing (lib/menu-melt.ts).
-      melt.current = melts(el, opener, from);
+      // A drop of glass swells out of the key into the card, and shrinks back into it on closing (lib/menu-melt.ts).
+      melt.current = melts(el, from);
       melt.current.open();
       return;
     }
-    if (button) {
-      // The card is the key's own glass swelling: its outline opens out of the key's, past its place and back, and the rows
-      // come up out of a blur just behind it (motion/menu.ts of @moerat/liquid-glass, MIT: a 0.35 s response at 0.75 damping).
-      const grow = springCss(0.29, 0.25);
-      el.animate([{ clipPath: button }, { clipPath: "inset(0px 0px 0px 0px round 32px)" }], { duration: grow.duration, easing: grow.easing });
-      el.animate([{ transform: "scale(0.86)" }, { transform: "none" }], { duration: grow.duration, easing: grow.easing });
-      for (const part of el.children) (part as HTMLElement).animate([{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)" }], { duration: 240, delay: 50, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
-      opener?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, easing: "ease-out", fill: "forwards", id: "menu-key" });
-      ride.current = rideFrom(el, travel);
-    } else if (mode === "pull" || mode === "context") {
+    if (mode === "pull" || mode === "context" || button) {
       // The card unfolds out of the corner it hangs from on a lively spring, and is solid almost at once. From half its size,
       // not a speck: grown from a speck, its words were seen tiny and squeezed for the first few frames.
       const pop = springCss(0.36, 0.14);
-      el.animate([{ transform: "scale(0.55)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
+      el.animate([{ transform: "scale(0.35)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
       // Riding along with what it hangs from, on that thing's own spring (`translate`, apart from the pop on `transform`).
       ride.current = rideFrom(el, travel);
@@ -4225,14 +4212,6 @@ function MenuLayer({
     const el = menu.current;
     if (!el) return void removed();
     const quiet = motionReduced();
-    // The key it opened from comes back as the card closes on it.
-    const showOpener = (delay: number) => {
-      const gone = opener?.getAnimations().filter((a) => a.id === "menu-key") ?? [];
-      if (!opener || !gone.length) return;
-      const show = opener.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 110, delay, easing: "ease-out", fill: "backwards" });
-      gone.forEach((a) => a.cancel());
-      void show.finished.catch(() => {});
-    };
     for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
     // Each part goes from where it is: a menu closed while it is still coming in (a second tap, Back, a tap on the shade) turns
     // round there and goes, rather than jumping to fully open first and then going.
@@ -4254,22 +4233,6 @@ function MenuLayer({
       return;
     }
     const was = now(el);
-    const back = !quiet && (mode === "pull" || (mode === "desktop" && opener)) && Math.abs(travelNow.current) < 1 ? morphFrom(el, from) : null;
-    if (back) {
-      // Back into the button it came from: the rows go first, then the outline closes on it.
-      for (const part of el.children) (part as HTMLElement).animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" });
-      const shut = el.animate(
-        [
-          { clipPath: "inset(0px 0px 0px 0px round 32px)", transform: was.transform, opacity: 1 },
-          { clipPath: back, transform: "scale(0.9)", opacity: 0.6 },
-        ],
-        { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
-      );
-      showOpener(150);
-      void shut.finished.catch(() => {}).then(() => removed());
-      return;
-    }
-    showOpener(0);
     const run = quiet || mode === "desktop"
       ? el.animate([was, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
       : mode === "sheet"
@@ -4286,7 +4249,7 @@ function MenuLayer({
             { duration: 240, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
           );
     void run.finished.catch(() => {}).then(() => removed());
-  }, [present, mode, from, opener]);
+  }, [present, mode]);
   // Moved while open (what it hangs from rose to make room for a row opening in it): it glides to its new place on the
   // same spring, through `translate`, which leaves its coming and going (on `transform`) alone.
   const atTop = typeof menuStyle?.top === "number" ? menuStyle.top : null;

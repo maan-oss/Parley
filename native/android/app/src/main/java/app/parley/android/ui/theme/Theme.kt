@@ -70,7 +70,10 @@ data class Palette(
     val readOnOut: Color,
     /** The sent colour itself, for a message style that draws it as a line (MessageLook.kt); unset in the others. */
     val bubbleLine: Color = Color.Unspecified,
-)
+) {
+    /** The dark look as it comes (not high contrast): its fields and keys are told apart by their face alone, with no line round them. */
+    val plainDark: Boolean get() = dark && glassLine.alpha < 0.3f
+}
 
 val Light = Palette(
     dark = false,

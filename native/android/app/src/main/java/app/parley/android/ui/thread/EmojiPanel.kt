@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -365,12 +366,13 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
                 val at = sections.indexOf(active).coerceAtLeast(0)
                 val slide = remember { Animatable(at.toFloat()) }
                 LaunchedEffect(at) { slide.animateTo(at.toFloat(), Motion.webSpring) }
-                Box(Modifier.offset { IntOffset(((w + 2.dp).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)))
+                // The chosen one stands in a true circle, in the middle of its place.
+                Box(Modifier.offset { IntOffset(((w + 2.dp).toPx() * slide.value + (w - 34.dp).toPx() / 2f).roundToInt(), 0) }.requiredSize(34.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)))
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     for (s in sections) {
                         val on = s == active
                         Box(
-                            Modifier.width(w).height(32.dp).clip(CircleShape)
+                            Modifier.width(w).height(34.dp).clip(CircleShape)
                                 .semantics { contentDescription = t("thread.emoji.$s") }
                                 .press(scaleTo = 0.94f) {
                                     // Straight there: a smooth scroll through a long grid of emoji reads as lag, and the pill still glides.

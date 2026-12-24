@@ -22,7 +22,7 @@ fun Modifier.glass(c: Palette, shape: Shape, floating: Boolean = false, shadow: 
     shape.continuous().let { s -> this.then(GlassPieceElement(c, s, Face.Flat, c.glassFace(), shadow, false, true, null)).clip(s) }
 
 /** A field (a search box, a text box): the glass's colour, solid, with its line and no shadow. */
-fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).background(c.field).border(1.dp, c.glassLine, shape)
+fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).background(c.field).then(if (c.plainDark) Modifier else Modifier.border(1.dp, c.glassLine, shape))
 
 /** Ink glass: the fill of the chosen and the main control, glass tinted with the app's own colour. */
 fun Modifier.metal(c: Palette, shape: Shape, lifted: Boolean = true): Modifier =

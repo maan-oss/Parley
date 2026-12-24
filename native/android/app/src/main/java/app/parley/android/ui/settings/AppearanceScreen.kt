@@ -228,7 +228,10 @@ fun AppearanceScreen(nav: Navigator) {
 
             GroupTitle(t("settings.appearance.colourTheme"))
             Group {
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                // The one in use is always in sight: with a night theme on, the row stood at Day with nothing marked.
+                val along = rememberScrollState()
+                BringChosen(along, PRESETS.indexOf(preset), 128.dp)
+                Row(Modifier.fillMaxWidth().horizontalScroll(along).padding(horizontal = 16.dp).padding(top = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (p in PRESETS) ThemeCard(p, if (p === preset) accent else p.accent, look.style, p === preset) {
                         if (p !== preset) ThemeReveal.run(turns = !p.day != dark || (p.mode == "black") != s.optBoolean("darkBlack")) { set(patchOf(p, p.accent, bubble)) }
                     }
@@ -239,7 +242,9 @@ fun AppearanceScreen(nav: Navigator) {
             GroupTitle(t("settings.appearance.messageStyle"))
             Group {
                 val plus = hasPlus()
-                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(top = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                val along = rememberScrollState()
+                BringChosen(along, MESSAGE_STYLES.indexOf(look.style), 116.dp)
+                Row(Modifier.fillMaxWidth().horizontalScroll(along).padding(horizontal = 16.dp).padding(top = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (o in MESSAGE_STYLES) StyleCard(o, preset, accent, o == look.style) { set(JSONObject().put("messageStyle", o)) }
                 }
                 // Parley Plus's own colour, bubbles and header, for an account that has it (the phone app never sells Plus).
@@ -283,6 +288,19 @@ fun AppearanceScreen(nav: Navigator) {
         AnimatedVisibility(themes, enter = slideInHorizontally(Motion.pushOffset) { it }, exit = slideOutHorizontally(androidx.compose.animation.core.tween(Motion.PopMs, easing = Motion.Push)) { it }) {
             ThemePage(preset, accent, look.style, bubble) { themes = false }
         }
+    }
+}
+
+/** Brings the card in use into the middle of its row: there as the page opens, and gliding when another is chosen. */
+@Composable
+private fun BringChosen(along: androidx.compose.foundation.ScrollState, index: Int, step: Dp) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var first by remember { mutableStateOf(true) }
+    LaunchedEffect(index, along.maxValue) {
+        if (index < 0 || along.maxValue == Int.MAX_VALUE) return@LaunchedEffect
+        val to = with(density) { (step * index + 16.dp + step / 2).roundToPx() } - along.viewportSize / 2
+        if (first) along.scrollTo(to.coerceIn(0, along.maxValue)) else along.animateScrollTo(to.coerceIn(0, along.maxValue), Motion.springOf(0.4f, 0f))
+        first = false
     }
 }
 

@@ -1127,8 +1127,8 @@ private fun SwipeButton(fill: Color?, ink: Color, icon: LineIcon, label: String,
 @Composable
 fun StatusHalo(ring: String?, pieces: List<Boolean>, content: @Composable () -> Unit) {
     val c = P.colors
+    // The ring first, so the online dot on the picture sits over it and isn't cut by it.
     Box(contentAlignment = Alignment.Center) {
-        content()
         if (ring != null) Canvas(Modifier.matchParentSize().graphicsLayer { scaleX = 1f; scaleY = 1f }) {
             val w = 2.dp.toPx()
             val r = size.minDimension / 2 + 4.dp.toPx() - w / 2
@@ -1148,6 +1148,7 @@ fun StatusHalo(ring: String?, pieces: List<Boolean>, content: @Composable () -> 
             } else if (ring == "seen") drawCircle(grey, r, style = Stroke(w))
             else drawCircle(live, r, style = Stroke(w))
         }
+        content()
     }
 }
 

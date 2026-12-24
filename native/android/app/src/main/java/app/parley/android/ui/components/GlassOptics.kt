@@ -124,7 +124,7 @@ half4 main(float2 coord) {
   // The outermost point sees both sides of the edge.
   if (tone.x > 0.0 && within < 1.0) {
     float outer = max(16.0, half0 * 0.5) * lens(within, max(16.0, half0 * 0.4));
-    seen = mix(seen, at(p + n * outer), 0.6 * (1.0 - within));
+    seen = mix(seen, at(p + n * outer), 0.6 * (1.0 - within) * (1.0 - 0.85 * dark));
   }
   if (tint.a > 0.0) {
     float l = dot(seen, LUMA);
@@ -160,7 +160,8 @@ half4 main(float2 coord) {
         float3 spill = delta * (gain * smoothstep(0.008, 0.075, chroma));
         float2 off = (edge - size * 0.5) / max(size * 0.5, float2(1.0));
         float glint = 1.0 - smoothstep(0.0, 0.75, abs(dot(off, float2(-n.y, n.x))));
-        float weight = 0.30 * wash * wash + (0.66 + 0.20 * glint) * rim(within, 1.2);
+        // In dark glass the colour comes in as a soft wash only: a lit rim there reads as a grey line drawn round the piece.
+        float weight = mix(0.30, 0.18, dark) * wash * wash + (0.66 + 0.20 * glint) * rim(within, 1.2) * (1.0 - dark);
         seen += (1.0 - seen) * clamp(spill * weight, 0.0, 1.0);
       }
     }
@@ -308,7 +309,8 @@ internal class GlassEdge {
         val ink = Color.Black
         outBrush = Brush.verticalGradient(0f to ink.copy(alpha = cap), f to ink.copy(alpha = side), 1f - f to ink.copy(alpha = side), 1f to ink.copy(alpha = cap * 1.25f), startY = 0f, endY = size.height)
         // The bevel: the cube of how far the edge faces up or down.
-        val shine = if (dark) 0.2f else 0.8f
+        // None on dark glass: any light there reads as a grey line round every key.
+        val shine = if (dark) 0f else 0.8f
         fun bevel(a: Float) = arrayOf(0f to a, f * 0.25f to a * 0.42f, f * 0.5f to a * 0.125f, f to 0f)
         val w = Color.White
         inBrush = Brush.verticalGradient(

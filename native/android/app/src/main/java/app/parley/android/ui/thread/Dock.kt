@@ -246,7 +246,9 @@ internal fun ComposerDock(
     // never grows or shrinks under them. Otherwise a grown dock goes back to the keys' height for the + menu (composer.tsx
     // shrinkDock), and the gallery grows it.
     if (kind == "attach" && tall && !gallery) tall = false
-    val tallH = maxOf(base, (win.height * 0.55f).toInt())
+    // The emoji panel has a height of its own, more than the keys': about half the screen as it opens, two thirds once browsed.
+    val emojiH = maxOf(base, (win.height * 0.52f).toInt())
+    val tallH = maxOf(base, (win.height * 0.66f).toInt())
     // The gallery's own height: a little over half the screen, as a drawer of photos opens, and pulled up by its bar, the whole of
     // it under the status bar. Its photos scroll at either.
     var galleryTall by remember { mutableStateOf(false) }
@@ -269,8 +271,8 @@ internal fun ComposerDock(
     val open = kind != null
     val imeTarget = WindowInsets.imeAnimationTarget
     // One sequence for every move, so two can never pull against each other.
-    androidx.compose.runtime.LaunchedEffect(open, tall, gallery, galleryH) {
-        val want = if (!open) 0 else if (gallery) galleryH else if (tall) tallH else base
+    androidx.compose.runtime.LaunchedEffect(open, kind == "emoji", tall, gallery, galleryH) {
+        val want = if (!open) 0 else if (gallery) galleryH else if (tall) tallH else if (kind == "emoji") emojiH else base
         if (open) laidOut = maxOf(laidOut, want)
         val keysNow = ime.getBottom(density)
         when {
@@ -361,7 +363,7 @@ internal fun ComposerDock(
         // keys cover the bar, and the room eases away with them rather than going at once.
         val navPad by androidx.compose.animation.core.animateDpAsState(if (searching) 0.dp else with(density) { nav.toDp() }, tween(KEYS_MS, easing = KEYS_CURVE), label = "navPad")
         Column(Modifier.fillMaxSize().then(if (showing || searching) Modifier else Modifier.clearAndSetSemantics { }).background(c.surface).padding(bottom = navPad)) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
+            if (!c.plainDark) Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 val emojiOn = shown == "emoji"
                 // From one to the other only what is in it changes: the one leaving goes at once, the new one comes in.

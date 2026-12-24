@@ -113,6 +113,8 @@ class StoreShots {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
         runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
+        // Robolectric's phone reads as roaming, where nothing loads by itself: the pictures are wanted here.
+        runBlocking { repo.engine.setSettings(JSONObject().put("mediaRoaming", org.json.JSONArray(listOf("photos", "audio", "videos", "documents"))).toString()) }
         val me = repo.engine.me()!!.id
         // Parley Plus, so her chat with Mum can wear a Plus painting.
         val now = System.currentTimeMillis()
@@ -313,6 +315,8 @@ class StoreShots {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
         runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
+        // Robolectric's phone reads as roaming, where nothing loads by itself: the pictures are wanted here.
+        runBlocking { repo.engine.setSettings(JSONObject().put("mediaRoaming", org.json.JSONArray(listOf("photos", "audio", "videos", "documents"))).toString()) }
         val me = repo.engine.me()!!.id
         val marcus = friend("Marcus Johnson", "marcus")
         val chat = runBlocking { repo.engine.openDirect(marcus.me()!!.id) }
@@ -347,6 +351,41 @@ class StoreShots {
         compose.onRoot().captureRoboImage("$out/$size-6b-status.png")
         compose.mainClock.autoAdvance = true
     }
+
+    /** A plan Marcus made, open on Sofia's phone, with the crew's answers in. */
+    private fun plan() {
+        val repo = ParleyApp.instance.repo
+        app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
+        val host = friend("Marcus Johnson", "marcus")
+        val start = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("Australia/Brisbane")).apply { set(2027, java.util.Calendar.JANUARY, 16, 18, 0, 0) }.timeInMillis
+        val plan = JSONObject().put("v", 1).put("title", "Campfire weekend").put("details", "Bring a warm jacket. I\u2019ve got the tents, the wood and far too many marshmallows.")
+            .put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(JSONObject().put("start", start))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 23).put("place", "Lakeside camp")
+        val made = JSONObject(runBlocking { host.makePlan(plan.toString(), "Marcus Johnson") })
+        val id = made.optString("id"); val key = made.optString("key")
+        fun face(e: Engine, f: String): String { val p = prep("people/$f.jpg"); return JSONObject(runBlocking { e.planPhotoAdd(id, key, p.bytes, p.bytes) }).optString("id") }
+        plan.put("hostPhoto", face(host, "marcus"))
+        runBlocking { host.planChange(id, key, plan.toString(), "", "") }
+        fun answer(e: Engine, name: String, f: String, choice: String = "yes") = runBlocking {
+            e.planAnswer(id, key, JSONObject().put("name", name).put("choice", choice).put("can", org.json.JSONArray(listOf(0))).put("bring", org.json.JSONArray()).put("plus", 0).put("replies", org.json.JSONArray()).put("note", "").put("photo", face(e, f)).toString())
+        }
+        listOf("Amara Okafor" to "amara", "Jack Wilson" to "jack", "Priya Nair" to "priya", "Mia Chen" to "mia").forEach { (n, f) -> answer(friend(n, f), n, f) }
+        answer(repo.engine, "Sofia Reyes", "sofia")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(1200)
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Campfire weekend").fetchSemanticsNodes().isNotEmpty() }
+        repeat(60) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
+        shot("10-plan")
+        app.parley.android.ui.chats.PlanOverlay.close()
+    }
+
+    @Test fun planPhone() { size = "phone"; plan() }
+    @Config(qualifiers = "w1280dp-h800dp-xhdpi")
+    @Test fun planTab10() { size = "tab10"; plan() }
+    @Config(qualifiers = "w960dp-h600dp-xhdpi")
+    @Test fun planTab7() { size = "tab7"; plan() }
 
     @Test fun momentPhone() { size = "phone"; moment() }
     @Config(qualifiers = "w1280dp-h800dp-xhdpi")

@@ -453,7 +453,7 @@ private fun OwnGifTile(o: GifShelf.Own, onPick: (GifSend) -> Unit) {
 internal fun PanelSearch(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier) {
     val c = P.colors
     Row(
-        modifier.fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(start = 14.dp, end = 8.dp),
+        modifier.fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).clip(CircleShape).background(c.field).then(if (c.plainDark) Modifier else Modifier.border(1.dp, c.glassLine, CircleShape)).padding(start = 14.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Lucide.search, c.mutedForeground, size = 16.dp, stroke = 2f)

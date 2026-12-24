@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.ime
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -441,12 +442,13 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
         val at = sections.indexOf(active).coerceAtLeast(0)
         val slide = remember { Animatable(at.toFloat()) }
         LaunchedEffect(at) { slide.animateTo(at.toFloat(), Motion.webSpring) }
-        Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)))
+        // The chosen one stands in a true circle, in the middle of its place.
+        Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value + (w - 34.dp).toPx() / 2f).roundToInt(), 0) }.requiredSize(34.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)))
         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
             for (s in sections) {
                 val on = s == active
                 Box(
-                    Modifier.width(w).height(32.dp).clip(CircleShape).semantics { contentDescription = sectionName(s) }.press(scaleTo = 0.94f) { onJump(s) },
+                    Modifier.width(w).height(34.dp).clip(CircleShape).semantics { contentDescription = sectionName(s) }.press(scaleTo = 0.94f) { onJump(s) },
                     contentAlignment = Alignment.Center,
                 ) {
                     when (s) {

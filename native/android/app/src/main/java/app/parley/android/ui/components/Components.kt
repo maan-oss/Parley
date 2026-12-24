@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -283,18 +284,18 @@ private fun keySymbol(icon: LineIcon): Dp = when (icon) {
 fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, size: Dp = KEY, iconSize: Dp = 0.dp, dark: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     val c = P.colors
     val small = size < 36.dp
-    // Where it is, so a menu it opens can come out of it, and it is hidden while its glass is the menu's.
+    // Where it is, so a menu it opens can come out of it.
     val at = remember { arrayOf(androidx.compose.ui.geometry.Rect.Zero) }
     Box(
         modifier
-            .size(if (small) size else KEY)
+            // Its own size whatever room is left: squeezed at the end of a full row it was an oval.
+            .requiredSize(if (small) size else KEY)
             .onGloballyPositioned { at[0] = it.boundsInWindow() }
-            .graphicsLayer { alpha = if (Menus.took(at[0])) 0f else 1f; clip = false }
             .semantics {
                 contentDescription = label
                 role = Role.Button
             }
-            .press(enabled = enabled) { if (!dark) Menus.from(icon, keySymbol(icon), at[0]); onClick() }
+            .press(enabled = enabled) { if (!dark) Menus.from(at[0]); onClick() }
             .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {

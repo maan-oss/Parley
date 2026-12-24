@@ -349,13 +349,33 @@ export function QuoteFace({ name, text }: { name: string; text: string }) {
   );
 }
 
+// A row of cards to swipe through keeps the one in use in sight: at once as the page opens, gliding when another is chosen. (With
+// a night theme on, the row stood at Day with nothing marked.)
+export function useChosenInSight<T>(chosen: T) {
+  const row = useRef<HTMLDivElement>(null);
+  const seen = useRef(false);
+  useEffect(() => {
+    const el = row.current;
+    const card = el?.querySelector<HTMLElement>('[aria-checked="true"]');
+    if (!el || !card) return;
+    const a = el.getBoundingClientRect();
+    const b = card.getBoundingClientRect();
+    const by = b.left + b.width / 2 - (a.left + a.width / 2);
+    const still = !seen.current || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true";
+    el.scrollBy({ left: by, behavior: still ? "instant" : "smooth" });
+    seen.current = true;
+  }, [chosen]);
+  return row;
+}
+
 // The message styles as cards to swipe through, each a received and a sent message drawn in that style.
 export function MessageStyleCards({ value, onPick, labels, label, preset, accent }: { value: MessageStyle; onPick: (v: MessageStyle) => void; labels: Record<MessageStyle, string>; label: string; preset: ThemePreset; accent: string | null }) {
+  const row = useChosenInSight(value);
   const s = SURFACE[preset.mode];
   const out = accent ?? preset.accent ?? s.ink;
   const c = { bg: s.bg, in: s.inBg, inText: s.inText, out, outText: textOn(out) };
   return (
-    <div role="radiogroup" aria-label={label} className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pt-3 pb-3.5">
+    <div ref={row} role="radiogroup" aria-label={label} className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pt-3 pb-3.5">
       {MESSAGE_STYLES.map((o) => {
         const on = value === o;
         const face = (mine: boolean) => ({ borderRadius: "13px", paddingInline: "10px", paddingBlock: "4px", ...messageFace(o, mine, c) });
