@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.morphBig
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -443,11 +444,12 @@ internal fun NameRow(picture: @Composable () -> Unit, value: String, onValue: (S
             Modifier.weight(1f).height(56.dp).glass(c, shape).then(if (ring && focused) Modifier.border(2.dp, if (c.dark) androidx.compose.ui.graphics.Color(0xFF958E80) else androidx.compose.ui.graphics.Color(0xFF8A8373), shape) else Modifier).padding(horizontal = 16.dp),
             contentAlignment = Alignment.CenterStart,
         ) {
-            if (value.isEmpty()) Txt(placeholder, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground, maxLines = 1)
+            val hint = app.parley.android.ui.components.rememberHint()
+            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground, maxLines = 1) }
             BasicTextField(
                 value, { if (it.length <= max) onValue(it) }, singleLine = true, textStyle = P.type.body.copy(fontSize = 16.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                modifier = Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { focused = it.isFocused },
+                modifier = Modifier.hinted(hint).fillMaxWidth().focusRequester(focus).onFocusChanged { focused = it.isFocused },
             )
         }
     }

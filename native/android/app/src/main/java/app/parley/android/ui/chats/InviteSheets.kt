@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.hinted
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -145,12 +146,13 @@ internal fun Modifier.inviteGroup(): Modifier = this.clip(RoundedCornerShape(18.
 internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String, lines: Int = 1, max: Int = 200, capitalize: Boolean = true, onDone: (() -> Unit)? = null, bare: Boolean = false) {
     val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, color = Color.White)
     Box(Modifier.fillMaxWidth().heightIn(min = if (lines > 1) (22 * lines + 28).dp else 52.dp).then(if (bare) Modifier else Modifier.inviteGroup()).padding(horizontal = 16.dp, vertical = 14.dp), contentAlignment = if (lines > 1) Alignment.TopStart else Alignment.CenterStart) {
-        if (value.isEmpty()) Txt(hint, style.copy(color = Color.White.copy(alpha = 0.5f)), maxLines = lines)
+        val away = app.parley.android.ui.components.rememberHint()
+        if (value.isEmpty()) away.Show { Txt(hint, style.copy(color = Color.White.copy(alpha = 0.5f)), maxLines = lines) }
         BasicTextField(
             value, { if (it.length <= max) onChange(if (lines > 1) it else it.replace('\n', ' ')) }, textStyle = style, cursorBrush = SolidColor(Color.White), singleLine = lines == 1,
             keyboardOptions = KeyboardOptions(capitalization = if (capitalize) KeyboardCapitalization.Sentences else KeyboardCapitalization.None, imeAction = if (lines > 1) ImeAction.Default else ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = hint },
+            modifier = Modifier.hinted(away).fillMaxWidth().semantics { contentDescription = hint },
         )
     }
 }

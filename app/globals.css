@@ -6134,3 +6134,16 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
 @keyframes voice-in-rtl { from { opacity: 0; transform: translateX(-18px); } }
 .voice-in { animation: voice-in 340ms cubic-bezier(0.22, 1, 0.36, 1); }
 @media (prefers-reduced-motion: reduce) { .voice-in { animation: none; } }
+/* The Plus page's frame in the app's colour, and its moving photo. */
+.plus-frame { --frame: var(--metal-mid); background: linear-gradient(color-mix(in oklab, var(--frame) 92%, white), var(--frame)); color: var(--metal-text); }
+.dark .plus-frame { --frame: color-mix(in oklab, var(--metal-mid) 38%, black); color: #fff; }
+.plus-frame > :last-child { color: var(--foreground); }
+@keyframes moving-drift { 0%, 100% { transform: translate(5%, 3%); } 50% { transform: translate(-5%, -3%); } }
+.moving-drift { animation: moving-drift 3.4s ease-in-out infinite; }
+@keyframes moving-ring { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.moving-ring { animation: moving-ring 3.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .moving-drift, .moving-ring { animation: none; } }
+/* What an empty field says of itself goes as the field is tapped, so nothing stands under the caret, and is back if it is left
+   empty. A search, and the box a message is written in, keep theirs until something is typed. */
+:is(input, textarea)::placeholder { transition: opacity 140ms ease-out; }
+:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root]) *):focus::placeholder { opacity: 0; }

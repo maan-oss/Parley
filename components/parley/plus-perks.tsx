@@ -40,9 +40,9 @@ export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> =
   moving: { icon: Film, row: "settings.plus.row.moving", text: "settings.plus.perkText.moving" },
 };
 
-// WhatsApp Plus's six, in its order, then Parley's own. The app icon is a browser tab's, so the phone app leaves it out.
-export const MAIN_PERKS: PerkKey[] = ["stickers", "icon", "colours", "ringtones", "lists", "pins"];
-export const MORE_PERKS: PerkKey[] = ["wallpapers", "bubbles", "portrait", "moving"];
+// WhatsApp Plus's six, with the moving photo among them, then Parley's own. The app icon is a browser tab's, so the phone app leaves it out.
+export const MAIN_PERKS: PerkKey[] = ["stickers", "moving", "icon", "colours", "ringtones", "lists", "pins"];
+export const MORE_PERKS: PerkKey[] = ["bubbles", "portrait"];
 export function shownPerks(keys: PerkKey[]): PerkKey[] {
   return inPhoneApp() ? keys.filter((k) => k !== "icon") : keys;
 }

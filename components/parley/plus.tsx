@@ -344,7 +344,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           a row each, each opening its drawer. A computer has room for two columns: the stack and the way in stay in view on
           the left while the list goes on at the right. */}
       <div className="grid grid-cols-1 gap-x-10 @[40rem]/plus:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @[40rem]/plus:items-start">
-        <div className="flex flex-col items-center pt-5 text-center @[40rem]/plus:sticky @[40rem]/plus:top-2 @[40rem]/plus:overflow-x-clip @[40rem]/plus:pt-8" data-plus-hero>
+        <div className="flex flex-col items-center overflow-x-clip pt-4 text-center max-md:-mx-4 max-md:px-4 @[40rem]/plus:sticky @[40rem]/plus:top-2 @[40rem]/plus:overflow-x-clip @[40rem]/plus:pt-8" data-plus-hero>
           <PlusDeck keys={deck} onOpen={openPerk} paused={open !== null || perk !== null || asking} />
           <h2 className="mt-6 text-[28px] leading-tight font-bold tracking-[-0.024em] text-balance">{plusNow ? t("settings.plus.activeTitle") : t("settings.plus.title")}</h2>
           {plusNow ? (

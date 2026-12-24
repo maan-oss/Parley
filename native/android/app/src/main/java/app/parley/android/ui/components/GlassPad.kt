@@ -51,13 +51,14 @@ private class PadMotion {
     var ready = false
     var still = false
     var wide = 1f
+    var solid = false
     var knob = 28f
 
     fun aim(px: Float, py: Float) {
         if (!ready || still) { x.set(px); y.set(py); ready = true }
         else {
             // Under the finger it keeps close; moved from outside it glides to its place.
-            val r = if (held) 0.14f else 0.36f
+            val r = if (held) (if (solid) 0.05f else 0.14f) else 0.36f
             if (x.target != px) x.to(px, r, 1f)
             if (y.target != py) y.to(py, r, 1f)
         }
@@ -92,12 +93,15 @@ fun GlassPad(
     under: (DrawScope.() -> Unit)? = null,
     onHold: (Boolean) -> Unit = {},
     onDone: () -> Unit = {},
+    /** The knob keeps its colour under a finger and only grows, right where the finger is: for a square, where the colour it is on is the thing to see. */
+    solid: Boolean = false,
     track: DrawScope.() -> Unit,
 ) {
     val dark = P.colors.dark
     val scope = rememberCoroutineScope()
     val m = remember { PadMotion() }
     m.still = LocalReduceMotion.current
+    m.solid = solid
     val clock = remember { Clock(scope) { m.step(it) } }
     val send by rememberUpdatedState(onChange)
     val hold by rememberUpdatedState(onHold)
@@ -165,6 +169,11 @@ fun GlassPad(
                 m.wide = (size.width - 2 * r) / density
                 val lift = m.lift.progress
                 val mid = Offset(r + (size.width - 2 * r) * m.x.value, if (flat) size.height / 2f else r + (size.height - 2 * r) * m.y.value)
+                if (solid) {
+                    drawTrack()
+                    knobAt(mid, r * (1f + 0.5f * m.lift.expansion), colour, 1f, under)
+                    return@drawBehind
+                }
                 if (lift <= 0.001f) {
                     drawTrack()
                     knobAt(mid, r, colour, 1f, under)

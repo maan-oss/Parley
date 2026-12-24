@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.hinted
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -139,12 +140,13 @@ fun QuestionSticker(prompt: String, mode: StickerMode, ownerName: String = "", o
                     Txt(t("status.sticker.answerSent", "name" to ownerName), P.type.subhead.copy(fontSize = 14.sp), color = STICKER_INK, weight = FontWeight.Medium, maxLines = 1)
                 } else Row(box.padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                        if (text.isEmpty()) Txt(t("status.sticker.answerPlaceholder"), P.type.body.copy(fontSize = 15.sp), color = STICKER_INK.copy(alpha = 0.45f), maxLines = 1)
+                        val hint = app.parley.android.ui.components.rememberHint()
+                        if (text.isEmpty()) hint.Show { Txt(t("status.sticker.answerPlaceholder"), P.type.body.copy(fontSize = 15.sp), color = STICKER_INK.copy(alpha = 0.45f), maxLines = 1) }
                         BasicTextField(
                             text, { if (it.length <= 1000) text = it }, singleLine = true,
                             textStyle = P.type.body.copy(fontSize = 15.sp, color = STICKER_INK), cursorBrush = SolidColor(STICKER_INK),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { submit() }),
-                            modifier = Modifier.fillMaxWidth().onFocusChanged { onTyping(it.isFocused) },
+                            modifier = Modifier.hinted(hint).fillMaxWidth().onFocusChanged { onTyping(it.isFocused) },
                         )
                     }
                     AnimatedVisibility(text.isNotBlank(), enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
@@ -303,22 +305,25 @@ fun stickerSheet(draft: StickerDraft?, start: String?, onDone: (StickerDraft) ->
                 (slideInHorizontally { if (toPoll) it / 14 else -it / 14 } + fadeIn()).togetherWith(slideOutHorizontally { if (toPoll) -it / 14 else it / 14 } + fadeOut())
             }, label = "kind") { k ->
                 if (k == "question") Box(field, contentAlignment = Alignment.CenterStart) {
-                    if (prompt.isEmpty()) Txt(t("status.sticker.questionDefault"), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground, maxLines = 1)
-                    BasicTextField(prompt, { if (it.length <= STICKER_PROMPT_MAX) prompt = it }, singleLine = true, textStyle = P.type.body.copy(fontSize = 15.5.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { done() }), modifier = Modifier.fillMaxWidth())
+                    val hint = app.parley.android.ui.components.rememberHint()
+                    if (prompt.isEmpty()) hint.Show { Txt(t("status.sticker.questionDefault"), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground, maxLines = 1) }
+                    BasicTextField(prompt, { if (it.length <= STICKER_PROMPT_MAX) prompt = it }, singleLine = true, textStyle = P.type.body.copy(fontSize = 15.5.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), keyboardActions = KeyboardActions(onDone = { done() }), modifier = Modifier.hinted(hint).fillMaxWidth())
                 } else Column {
                     Box(field, contentAlignment = Alignment.CenterStart) {
-                        if (question.isEmpty()) Txt(t("status.sticker.pollQuestion"), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground, maxLines = 1)
-                        BasicTextField(question, { if (it.length <= STICKER_PROMPT_MAX) question = it }, singleLine = true, textStyle = P.type.body.copy(fontSize = 15.5.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.fillMaxWidth())
+                        val hint = app.parley.android.ui.components.rememberHint()
+                        if (question.isEmpty()) hint.Show { Txt(t("status.sticker.pollQuestion"), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground, maxLines = 1) }
+                        BasicTextField(question, { if (it.length <= STICKER_PROMPT_MAX) question = it }, singleLine = true, textStyle = P.type.body.copy(fontSize = 15.5.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth())
                     }
                     Spacer(Modifier.height(10.dp))
                     options.forEachIndexed { i, o ->
                         Row(Modifier.padding(bottom = 10.dp).fillMaxWidth().height(48.dp).glass(c, RoundedCornerShape(16.dp)).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                                if (o.isEmpty()) Txt(t("thread.poll.option", "n" to i + 1), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, maxLines = 1)
+                                val hint = app.parley.android.ui.components.rememberHint()
+                                if (o.isEmpty()) hint.Show { Txt(t("thread.poll.option", "n" to i + 1), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, maxLines = 1) }
                                 BasicTextField(o, { if (it.length <= POLL_OPTION_MAX) options[i] = it }, singleLine = true, textStyle = P.type.body.copy(fontSize = 15.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground),
                                     keyboardOptions = KeyboardOptions(imeAction = if (i == options.lastIndex && options.size < POLL_OPTIONS_MAX) ImeAction.Next else ImeAction.Done),
                                     keyboardActions = KeyboardActions(onNext = { if (o.isNotBlank() && options.size < POLL_OPTIONS_MAX) options.add("") }),
-                                    modifier = Modifier.fillMaxWidth())
+                                    modifier = Modifier.hinted(hint).fillMaxWidth())
                             }
                             val canRemove = options.size > POLL_OPTIONS_MIN
                             Box(Modifier.size(28.dp).graphicsLayer { alpha = if (canRemove) 1f else 0f; scaleX = if (canRemove) 1f else 0.5f; scaleY = scaleX }.clip(CircleShape).press(enabled = canRemove, scaleTo = 0.9f) { options.removeAt(i) }, contentAlignment = Alignment.Center) {

@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.boundsInto
 import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.thread.TextArt
@@ -328,14 +329,15 @@ fun TextStatusComposer(nav: Navigator) {
                     contentAlignment = Alignment.Center,
                 ) {
                     val style = wordsStyle(look, size, inkOf(wordsInk) ?: ink, shadow = false)
-                    if (body.isEmpty()) Txt(shown, style, color = (inkOf(wordsInk) ?: ink).copy(alpha = 0.55f), maxLines = 1)
+                    val hint = app.parley.android.ui.components.rememberHint()
+                    if (body.isEmpty()) hint.Show { Txt(shown, style, color = (inkOf(wordsInk) ?: ink).copy(alpha = 0.55f), maxLines = 1) }
                     BasicTextField(
                         body,
                         { if (it.length <= 700) body = it },
                         textStyle = style.copy(color = inkOf(wordsInk) ?: ink),
                         cursorBrush = SolidColor(inkOf(wordsInk) ?: ink),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                        modifier = Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { editing = it.isFocused }
+                        modifier = Modifier.hinted(hint).fillMaxWidth().focusRequester(focus).onFocusChanged { editing = it.isFocused }
                             .semantics { contentDescription = t("status.compose.textLabel") },
                     )
                 }

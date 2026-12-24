@@ -593,12 +593,12 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
             e.preventDefault();
             void send();
           }}
-          className="flex flex-col gap-4 px-5 pt-0.5 pb-6"
+          className="flex flex-col gap-3.5 px-3 pt-0.5 pb-4 md:px-4"
         >
           <textarea
             ref={fieldRef}
             autoFocus
-            rows={6}
+            rows={8}
             value={text}
             maxLength={FEEDBACK_MAX}
             dir="auto"
@@ -616,10 +616,10 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
                 void send();
               }
             }}
-            className="field min-h-[152px] w-full resize-none rounded-[20px] px-4 py-3 text-[15.5px] leading-relaxed outline-none"
+            className="field min-h-[224px] w-full resize-none rounded-[24px] px-4 py-3.5 text-[15.5px] leading-relaxed outline-none"
           />
           {/* What goes with the report, under the box; what to write is the box's own placeholder. */}
-          <p className="-mt-1 px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.feedback.note")}</p>
+          <p className="flex items-center gap-1.5 px-2 text-[13px] leading-snug text-muted-foreground"><Lock size={14} strokeWidth={2} aria-hidden className="shrink-0" />{t("chats.feedback.note")}</p>
           {problem && (
             <p role="alert" className="-mt-2 px-1 text-[13px] leading-snug text-(--danger)">
               {t(problem)}

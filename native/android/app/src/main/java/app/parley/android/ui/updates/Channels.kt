@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.glassSource
@@ -578,8 +579,9 @@ private fun PostBox(placeholder: String = t("channels.composer.placeholder"), on
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom) {
         Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp), face = if (c.dark) 0.6f else 0.7f).padding(horizontal = 18.dp, vertical = 13.dp)) {
-            if (text.isEmpty()) Txt(placeholder, P.type.body, color = c.mutedForeground)
-            BasicTextField(text, { if (it.length <= 4000) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.fillMaxWidth())
+            val hint = app.parley.android.ui.components.rememberHint()
+            if (text.isEmpty()) hint.Show { Txt(placeholder, P.type.body, color = c.mutedForeground) }
+            BasicTextField(text, { if (it.length <= 4000) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())
         }
         Spacer(Modifier.width(8.dp))
         Box(Modifier.size(48.dp).clip(CircleShape).background(c.foreground).press(enabled = text.isNotBlank(), haptic = true) {

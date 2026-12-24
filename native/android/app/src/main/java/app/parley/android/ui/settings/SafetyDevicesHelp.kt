@@ -482,11 +482,11 @@ object LinkDevice {
 fun HelpScreen(nav: Navigator) {
     val c = P.colors
     val context = LocalContext.current
-    var open by remember { mutableStateOf<Int?>(0) }
+    var open by remember { mutableStateOf<Int?>(null) }
     val web = { path: String -> try { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://parleymessenger.com$path")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) {} }
     SettingsPage(nav, t("settings.section.help")) {
         // A phone has no keyboard to list, so the first group has the one row.
-        Group { SettingRow(Lucide.messageSquare, t("chats.feedback.title"), chevron = false, last = true) { app.parley.android.ui.chats.FeedbackSheet.open() } }
+        Group { SettingRow(Lucide.bug, t("chats.feedback.title"), chevron = false, last = true) { app.parley.android.ui.chats.FeedbackSheet.open() } }
         Group {
             SettingRow(Lucide.fileText, t("settings.help.privacy")) { web("/privacy") }
             SettingRow(Lucide.scrollText, t("settings.help.terms"), last = true) { web("/terms") }

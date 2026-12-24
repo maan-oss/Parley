@@ -15,6 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,14 +56,13 @@ import org.json.JSONObject
 
 private val PERKS: List<Triple<String, LineIcon, Pair<String, String>>> = listOf(
     Triple("stickers", Lucide.sticker, "settings.plus.row.stickers" to "settings.plus.perkText.stickers"),
+    Triple("moving", Lucide.circleUserRound, "settings.plus.row.moving" to "settings.plus.perkText.moving"),
     Triple("colours", Lucide.palette, "settings.plus.row.colours" to "settings.plus.perkText.appColour"),
     Triple("ringtones", Lucide.bellRing, "settings.plus.row.ringtones" to "settings.plus.perkText.ringtones"),
     Triple("lists", Lucide.folders, "settings.plus.row.lists" to "settings.plus.perkText.lists"),
     Triple("pins", Lucide.pin, "settings.plus.row.pins" to "settings.plus.perkText.pins"),
-    Triple("wallpapers", Lucide.wallpaper, "settings.plus.row.wallpapers" to "settings.plus.perkText.wallpapers"),
     Triple("bubbles", Lucide.messageCircle, "settings.plus.row.bubbles" to "thread.wallpaper.bubbleHint"),
     Triple("portrait", Lucide.panelTop, "settings.plus.row.portrait" to "settings.plus.perkText.portrait"),
-    Triple("moving", Lucide.circleUserRound, "settings.plus.row.moving" to "settings.plus.perkText.moving"),
 )
 
 private fun dateText(ms: Long): String = if (ms <= 0) "" else java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG, app.parley.android.data.Fmt.javaLocale).format(java.util.Date(ms))
@@ -94,16 +98,16 @@ fun PlusScreen(nav: Navigator) {
     }
     // What each benefit opens, where the app has it: themes and bubbles, the app's look, its sounds.
     fun openPerk(key: String) = PlusOffer.open(key, plusNow)
-    SettingsPage(nav, t("settings.section.plus")) {
+    PlusFrame(nav) {
         // As WhatsApp Plus opens: the stack of what Plus gives, its name, and how long it runs.
-        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().padding(top = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             PlusDeck(DECK, ::openPerk)
             Txt(if (plusNow) t("settings.plus.activeTitle") else t("settings.plus.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 33.sp, letterSpacing = (-0.67).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 24.dp))
             if (plusNow) Txt(if (pastDue) t("settings.plus.pastDue") else dates, P.type.body.copy(fontSize = if (pastDue) 13.5.sp else 14.sp, lineHeight = 19.sp), color = if (pastDue) c.danger else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
             else {
-                Txt(t("settings.plus.offerText"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).widthIn(max = 340.dp))
+                Txt(t("settings.plus.offerText"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp).widthIn(max = 340.dp))
                 // In the phone app Plus isn't sold: that it is coming, in its place.
-                Row(Modifier.padding(top = 24.dp).widthIn(max = 380.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp).widthIn(max = 380.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Icon(Lucide.sparkles, c.foreground, size = 24.dp, stroke = 1.8f)
                     Column {
                         Txt(t("settings.plus.soon"), P.type.bodyMedium.copy(fontSize = 16.sp), weight = FontWeight.SemiBold)
@@ -154,6 +158,37 @@ fun PlusScreen(nav: Navigator) {
                 }
             }
         }
+    }
+}
+
+/**
+ * The Plus page's own frame: the app's colour all round, with Parley's mark and the way back on it, and everything else on one
+ * rounded sheet set into it (the website's data-plus-frame).
+ */
+@Composable
+private fun PlusFrame(nav: Navigator, content: @Composable () -> Unit) {
+    val c = P.colors
+    val frame = if (c.dark) androidx.compose.ui.graphics.lerp(c.metalMid, androidx.compose.ui.graphics.Color.Black, 0.62f) else c.metalMid
+    val light = 0.2126f * frame.red + 0.7152f * frame.green + 0.0722f * frame.blue > 0.6f
+    val ink = if (light) androidx.compose.ui.graphics.Color(0xFF1F1D1A) else androidx.compose.ui.graphics.Color.White
+    // The status bar's own marks read on the frame, not on the page.
+    val view = androidx.compose.ui.platform.LocalView.current
+    androidx.compose.runtime.DisposableEffect(light, c.dark) {
+        val win = (view.context as? android.app.Activity)?.window
+        val bars = win?.let { androidx.core.view.WindowCompat.getInsetsController(it, view) }
+        bars?.isAppearanceLightStatusBars = light
+        onDispose { bars?.isAppearanceLightStatusBars = !c.dark }
+    }
+    val shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp, bottomStart = 34.dp, bottomEnd = 34.dp)
+    Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(frame, androidx.compose.ui.graphics.Color.White, 0.08f), frame))).statusBarsPadding().navigationBarsPadding()) {
+        Box(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
+            app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.CenterStart), dark = true) { nav.pop() }
+            app.parley.android.ui.components.LogoMark(ink, 30.dp)
+        }
+        Column(
+            Modifier.fillMaxWidth().weight(1f).padding(start = 8.dp, end = 8.dp, bottom = 8.dp).clip(shape).background(c.background)
+                .verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(bottom = 20.dp),
+        ) { content() }
     }
 }
 

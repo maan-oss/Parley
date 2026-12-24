@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.data.t
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
@@ -241,8 +242,9 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.Bottom) {
                 Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
-                        if (caption.isEmpty()) Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f))
-                        BasicTextField(caption, { caption = it }, textStyle = P.type.body.copy(color = Color.White), cursorBrush = SolidColor(Color.White), maxLines = 4, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.fillMaxWidth())
+                        val hint = app.parley.android.ui.components.rememberHint()
+                        if (caption.isEmpty()) hint.Show { Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f)) }
+                        BasicTextField(caption, { caption = it }, textStyle = P.type.body.copy(color = Color.White), cursorBrush = SolidColor(Color.White), maxLines = 4, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())
                     }
                 }
                 Spacer(Modifier.width(10.dp))

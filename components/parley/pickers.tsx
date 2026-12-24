@@ -837,7 +837,7 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         role="application"
         aria-label={t("thread.wallpaper.shade")}
         tabIndex={0}
-        className="relative aspect-[2/1] w-full cursor-crosshair touch-none rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="relative aspect-[1.6/1] w-full cursor-crosshair touch-none rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         style={{ "--pad-hue": hsv.h, "--pad-colour": current } as CSSProperties}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -875,7 +875,7 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         <span data-under-lens className="absolute inset-0">
           {SQUARE}
         </span>
-        <GlassKnob ref={knob} copy={SQUARE} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]" style={{ background: "var(--pad-colour)" }} />} />
+        <GlassKnob solid ref={knob} copy={SQUARE} face={<span className="block size-full rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]" style={{ background: "var(--pad-colour)" }} />} />
       </div>
       <HueStrip hue={hsv.h} label={t("thread.wallpaper.hue")} onChange={(h) => move({ ...latest.current, h })} onDone={commit} />
       <div className="flex items-center gap-3 pt-0.5">

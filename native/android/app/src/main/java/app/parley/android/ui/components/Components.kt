@@ -372,7 +372,8 @@ fun Field(
             Spacer(Modifier.width(10.dp))
         }
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (value.isEmpty()) Txt(placeholder, P.type.body, color = c.mutedForeground, maxLines = 1)
+            val hint = app.parley.android.ui.components.rememberHint()
+            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body, color = c.mutedForeground, maxLines = 1) }
             BasicTextField(
                 value = value,
                 onValueChange = onChange,
@@ -381,7 +382,7 @@ fun Field(
                 cursorBrush = SolidColor(c.foreground),
                 visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.hinted(hint).fillMaxWidth(),
             )
         }
     }

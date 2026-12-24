@@ -5,8 +5,8 @@
 // sets taking turns on their own grounds, a phone going through the looks, a chat turning through the bubble styles (in the
 // reader's language), the icons, the colours, the ringtones' covers. Under reduced motion nothing moves by itself.
 
-import { useMemo, useEffect, useRef, useState } from "react";
-import { lazyPart } from "./lazy";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { animate } from "motion/react";
 import { CheckCheck } from "lucide-react";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, plusSetOf } from "@/lib/stickers";
@@ -23,162 +23,158 @@ import { PlusStickerArt } from "./plus-sticker-art";
 import { ArtSprite } from "./sticker-sprite";
 import { PERK_ART } from "./plus-art";
 import { CoverTile } from "./cover-tile";
-import { livingSceneOf } from "./living-scene";
-
-const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingWallpaper));
 
 // The order of the stack: what Plus is best known for first. Only what can be shown working: the chat lists and the pins,
 // which were only a still picture each, are in the rows under it.
-export const DECK: PerkKey[] = ["stickers", "bubbles", "icon", "colours", "ringtones", "wallpapers"];
+export const DECK: PerkKey[] = ["stickers", "moving", "bubbles", "icon", "colours", "portrait", "ringtones"];
 
 // How long a card stays in front before the next one comes by itself.
 const DEAL_MS = 4200;
 // After a finger or the pointer has been on it, it waits this long before turning by itself again.
 const REST_MS = 6000;
 
-// The top of the Plus page: one card, with two more under it showing at its foot, so the stack reads as one piece. The cards
-// sit side by side inside it and turn by the browser's own scrolling (snapped one to a card), so a flick follows the finger
-// and settles the way every list on the phone does, on the compositor, whatever else the page is doing. Every few seconds the
-// next card comes by itself, never while a finger is on it, while one of its drawers is open (`paused`) or off the screen.
-// A tap opens the card's drawer at once. Only the card in front plays; the ones beside it are drawn ready, still.
+// The stack at the top of the Plus page: the front card one thing Plus gives, the next ones standing behind it, each a little
+// smaller and its top showing over the one before. One number runs it all, how far along the stack it is: a finger moves it, and
+// let go (or left alone) it goes on to the next whole card on one spring, painted straight onto the cards' transforms. The card in
+// front goes off to the side, turning a little; the rest come forward as it does. A tap opens the card's drawer. Only the card in
+// front plays; the ones behind it are drawn ready, still. The app's PlusDeck (PlusDeck.kt).
 export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { onOpen: (key: PerkKey) => void; keys?: PerkKey[]; className?: string; paused?: boolean }) {
   const t = useT();
   const { dir } = useI18n();
-  const rtl = dir === "rtl";
+  const sign = dir === "rtl" ? -1 : 1;
   const reduce = usePrefersReducedMotion();
   const [ref, seen] = useInView<HTMLDivElement>(0.35);
-  const track = useRef<HTMLDivElement>(null);
+  const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const n = keys.length;
   const [at, setAt] = useState(0);
-  // How far along the stack has been: every card up to one past it stays drawn, so a flick back or a run along the dots
-  // never passes a blank card whose picture is only then being built.
-  const [reach, setReach] = useState(1);
-  if (at + 1 > reach) setReach(at + 1);
-  const touched = useRef(0);
+  const p = useRef(0);
+  const run = useRef<{ stop: () => void } | null>(null);
   const [resting, setResting] = useState(false);
-  // Which card is in front, read from where the strip has scrolled to (once a frame at most).
-  const frame = useRef(0);
-  // A card dealt by itself is moved by this page, frame by frame, with the strip's snapping off until it lands: the browser's
-  // own smooth scroll, fighting the snap and the next card's picture being built as the front changed half way, stopped
-  // part way and then jumped. The front only changes once it has landed.
-  const deal = useRef(0);
-  const dealing = useRef(false);
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(frame.current);
-      cancelAnimationFrame(deal.current);
+  const mod = (x: number) => ((x % n) + n) % n;
+  const paint = useCallback(
+    (v: number) => {
+      p.current = v;
+      cards.current.forEach((el, i) => {
+        if (!el) return;
+        // How far behind the front this card stands: 0 in front, 1, 2 and 3 behind it, and under 0 as it goes off.
+        let d = (((i - v) % n) + n) % n;
+        if (d > n - 1) d -= n;
+        el.style.zIndex = String(Math.round(100 - d * 10));
+        const shade = el.lastElementChild as HTMLElement | null;
+        if (d < 0) {
+          const o = Math.min(1, -d);
+          el.style.transform = `translate3d(${(-sign * o * 122).toFixed(2)}%, ${(o * 10).toFixed(2)}px, 0) rotate(${(-sign * o * 8).toFixed(2)}deg)`;
+          el.style.opacity = o > 0.999 ? "0" : "1";
+        } else {
+          el.style.transform = `translate3d(0, ${(-13 * d).toFixed(2)}px, 0) scale(${(1 - 0.075 * d).toFixed(4)})`;
+          el.style.opacity = Math.max(0, Math.min(1, 3 - d)).toFixed(3);
+        }
+        el.style.visibility = d > 3 ? "hidden" : "visible";
+        if (shade) shade.style.opacity = Math.min(0.5, Math.max(0, d) * 0.2).toFixed(3);
+      });
     },
-    [],
+    [n, sign],
   );
-  const onScroll = () => {
-    if (dealing.current || frame.current) return;
-    frame.current = requestAnimationFrame(() => {
-      frame.current = 0;
-      const el = track.current;
-      if (!el || !el.clientWidth) return;
-      const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
-      setAt(Math.max(0, Math.min(n - 1, i)));
-    });
-  };
-  const stopDeal = () => {
-    if (!dealing.current) return;
-    cancelAnimationFrame(deal.current);
-    dealing.current = false;
-    if (track.current) track.current.style.scrollSnapType = "";
-  };
-  const go = (i: number, smooth = true) => {
-    const el = track.current;
-    if (!el) return;
-    stopDeal();
-    const to = (rtl ? -1 : 1) * i * el.clientWidth;
-    if (!smooth || reduce) {
-      el.scrollTo({ left: to, behavior: "auto" });
-      return;
-    }
-    const from = el.scrollLeft;
-    const span = to - from;
-    if (Math.abs(span) < 1) return;
-    // A card's width in about half a second; back from the last to the first a little longer, never long.
-    const ms = Math.min(900, 480 + (Math.abs(span) / el.clientWidth - 1) * 90);
-    dealing.current = true;
-    el.style.scrollSnapType = "none";
-    const start = performance.now();
-    const step = (now: number) => {
-      const p = Math.min(1, (now - start) / ms);
-      // Ease in and out, the way a card is slid by hand and set down.
-      const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      el.scrollLeft = from + span * e;
-      if (p < 1) {
-        deal.current = requestAnimationFrame(step);
-        return;
-      }
-      dealing.current = false;
-      el.style.scrollSnapType = "";
-      setAt(i);
-    };
-    deal.current = requestAnimationFrame(step);
-  };
+  useLayoutEffect(() => {
+    paint(p.current);
+    return () => run.current?.stop();
+  }, [paint]);
+  const go = useCallback(
+    (to: number, velocity = 0) => {
+      run.current?.stop();
+      setAt((((Math.round(to) % n) + n) % n));
+      if (reduce) return paint(to);
+      run.current = animate(p.current, to, { type: "spring", stiffness: 190, damping: 25, velocity, restDelta: 0.0005, onUpdate: paint });
+    },
+    [n, paint, reduce],
+  );
   // A finger or the pointer on the stack holds it still, and for a while after it lets go.
-  const hold = () => {
-    touched.current = Date.now();
-    stopDeal();
+  const drag = useRef<{ id: number; x: number; from: number; w: number; moved: boolean; last: number; when: number; v: number } | null>(null);
+  const swiped = useRef(false);
+  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return;
+    swiped.current = false;
+    run.current?.stop();
     setResting(true);
+    drag.current = { id: e.pointerId, x: e.clientX, from: p.current, w: e.currentTarget.clientWidth, moved: false, last: e.clientX, when: e.timeStamp, v: 0 };
+  };
+  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    if (!g || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x;
+    if (!g.moved) {
+      if (Math.abs(dx) < 6) return;
+      g.moved = true;
+      swiped.current = true;
+      e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    const dt = Math.max(1, e.timeStamp - g.when);
+    g.v = 0.6 * g.v + 0.4 * ((-sign * (e.clientX - g.last)) / g.w / dt) * 1000;
+    g.last = e.clientX;
+    g.when = e.timeStamp;
+    paint(g.from - (sign * dx) / g.w);
+  };
+  const up = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = drag.current;
+    if (!g || g.id !== e.pointerId) return;
+    drag.current = null;
+    const v = e.timeStamp - g.when > 90 ? 0 : g.v;
+    go(g.moved && Math.abs(v) > 0.9 ? (v > 0 ? Math.floor(p.current) + 1 : Math.ceil(p.current) - 1) : Math.round(p.current), v);
   };
   useEffect(() => {
     if (!resting) return;
     const id = window.setTimeout(() => setResting(false), REST_MS);
     return () => window.clearTimeout(id);
-  }, [resting]);
-  // By itself, while it can be seen and nothing else wants it still; from the last card it goes back to the first.
+  }, [resting, at]);
+  // By itself, while it can be seen and nothing else wants it still.
   useEffect(() => {
     if (!seen || reduce || paused || resting || n < 2) return;
-    const id = window.setTimeout(() => go(at + 1 >= n ? 0 : at + 1), DEAL_MS);
+    const id = window.setTimeout(() => !drag.current && go(Math.round(p.current) + 1), DEAL_MS);
     return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen, reduce, paused, resting, at, n]);
+  }, [seen, reduce, paused, resting, at, n, go]);
   return (
-    <div className={cn("flex flex-col items-center", className)} data-plus-deck>
-      <div ref={ref} className="relative w-[min(78vw,300px)] pb-3 @[40rem]/plus:w-[340px]">
-        {/* The two cards under the front one, showing a little at its foot: one stack, not loose cards. */}
-        <span aria-hidden className="absolute inset-x-[9%] top-6 bottom-0 rounded-[30px] bg-[color-mix(in_oklab,var(--foreground)_7%,var(--surface))] shadow-[0_14px_28px_-22px_rgb(15_12_30/0.5)]" />
-        <span aria-hidden className="absolute inset-x-[4.5%] top-3 bottom-1.5 rounded-[32px] bg-[color-mix(in_oklab,var(--foreground)_4%,var(--surface))] shadow-[0_14px_28px_-22px_rgb(15_12_30/0.5)]" />
-        <div
-          ref={track}
-          role="group"
-          aria-roledescription="carousel"
-          aria-label={t("settings.plus.title")}
-          onScroll={onScroll}
-          onPointerDown={hold}
-          onPointerEnter={(e) => e.pointerType === "mouse" && hold()}
-          onWheel={hold}
-          className="relative isolate flex aspect-[5/6] w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[34px] shadow-[0_26px_50px_-26px_rgb(15_12_30/0.6),0_0_0_1px_rgb(255_255_255/0.07)_inset] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden"
-          data-plus-deck-track
-        >
-          {keys.map((k, i) => {
-            const front = i === at;
-            return (
-              <button
-                key={k}
-                type="button"
-                tabIndex={front ? 0 : -1}
-                aria-label={t(PERKS[k].row)}
-                aria-current={front || undefined}
-                data-plus-deck-card={k}
-                data-front={front ? "" : undefined}
-                onClick={() => onOpen(k)}
-                onFocus={() => i !== at && go(i)}
-                className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden text-start outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset"
-              >
-                <DeckCard perk={k} on={front && seen && !reduce && !paused} near={i <= reach || i === n - 1} />
-              </button>
-            );
-          })}
-        </div>
+    <div className={cn("flex w-full flex-col items-center", className)} data-plus-deck>
+      <div
+        ref={ref}
+        role="group"
+        aria-roledescription="carousel"
+        aria-label={t("settings.plus.title")}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={up}
+        onPointerCancel={up}
+        className="relative isolate mt-[34px] aspect-[5/6] w-[min(74vw,300px)] touch-pan-y select-none @[40rem]/plus:w-[320px]"
+        data-plus-deck-track
+      >
+        {keys.map((k, i) => {
+          const front = i === at;
+          const behind = mod(i - at);
+          return (
+            <button
+              key={k}
+              ref={(el) => {
+                cards.current[i] = el;
+              }}
+              type="button"
+              tabIndex={front ? 0 : -1}
+              aria-label={t(PERKS[k].row)}
+              aria-current={front || undefined}
+              aria-hidden={!front || undefined}
+              data-plus-deck-card={k}
+              data-front={front ? "" : undefined}
+              onClick={() => !swiped.current && front && onOpen(k)}
+              className="absolute inset-0 origin-top overflow-hidden rounded-[34px] text-start shadow-[0_20px_40px_-20px_rgb(15_12_30/0.4)] outline-none will-change-transform focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset"
+            >
+              <DeckCard perk={k} on={front && seen && !reduce && !paused} near={behind <= 3 || behind === n - 1} />
+              <span aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-(--background) opacity-0 dark:bg-black" />
+            </button>
+          );
+        })}
       </div>
       {/* Where it is in the stack; a dot takes it there. */}
-      <div className="mt-3 flex items-center gap-1" role="tablist" aria-label={t("settings.plus.title")}>
+      <div className="mt-3.5 flex items-center gap-1" role="tablist" aria-label={t("settings.plus.title")}>
         {keys.map((k, i) => (
-          <button key={k} type="button" role="tab" aria-selected={i === at} aria-label={t(PERKS[k].row)} tabIndex={-1} onClick={() => { hold(); go(i); }} className="grid h-5 place-items-center px-[3px]">
+          <button key={k} type="button" role="tab" aria-selected={i === at} aria-label={t(PERKS[k].row)} tabIndex={-1} onClick={() => { setResting(true); go(Math.round(p.current) + (i - at)); }} className="grid h-5 place-items-center px-[3px]">
             <span className={cn("block h-[5px] rounded-full bg-foreground transition-[width,opacity] duration-300 ease-out", i === at ? "w-4 opacity-75" : "w-[5px] opacity-20")} />
           </button>
         ))}
@@ -197,7 +193,8 @@ export function DeckCard({ perk, on, near }: { perk: PerkKey; on: boolean; near:
   if (perk === "icon") return <IconCard on={on} />;
   if (perk === "colours") return <ColoursCard on={on} />;
   if (perk === "ringtones") return <RingtonesCard on={on} />;
-  if (perk === "wallpapers") return <WallpapersCard on={on} />;
+  if (perk === "moving") return <MovingCard on={on} />;
+  if (perk === "portrait") return <PortraitCard on={on} />;
   return <ArtCard perk={perk} on={on} />;
 }
 
@@ -397,22 +394,61 @@ function RingtonesCard({ on }: { on: boolean }) {
   );
 }
 
-// The living wallpapers, each moving in turn.
-const WALL_TURNS = ["plus-moss", "plus-dawn", "plus-lagoon", "plus-nocturne"];
-function WallpapersCard({ on }: { on: boolean }) {
-  const at = useCycle(WALL_TURNS.length, 2600, on);
-  const id = WALL_TURNS[at];
-  const scene = livingSceneOf(id);
+// A profile photo that moves: the picture alive in its ring, how far through its clip it is drawn round it.
+export function MovingFace({ on, className }: { on: boolean; className?: string }) {
   return (
-    <span className="absolute inset-0">
-      {WALL_TURNS.map((w, i) => (
-        <span key={w} className={cn("absolute inset-0 transition-opacity", i === at ? "z-[1] opacity-100 duration-700" : "z-0 opacity-0 delay-700 duration-0")} style={{ background: findWallpaper(w)?.css }} />
-      ))}
-      {scene && on && <LivingWallpaper key={id} scene={scene} still={false} className="deck-fade absolute inset-0 z-[2]" />}
-      {/* A chat over it, in glass bubbles, so the wallpaper moves behind real words. */}
-      <span data-chat-bubble="glass" className="absolute inset-x-[7%] bottom-[11%] z-[3] flex">
-        <BubbleChat />
+    <span className={cn("relative block overflow-hidden rounded-full", className)}>
+      <span aria-hidden className={cn("moving-drift absolute -inset-[15%] bg-[url(/plus-art/ground/kiko.webp)] bg-cover bg-center", !on && "[animation-play-state:paused]")} />
+      <span className="absolute inset-x-[7%] top-[14%] block aspect-square">
+        <PlusStickerArt id="plus-kiko-cool" playing={on} />
       </span>
+    </span>
+  );
+}
+function MovingCard({ on }: { on: boolean }) {
+  return (
+    <span className="absolute inset-0 bg-[#ffc9a3] bg-[url(/plus-art/ground/bao.webp)] bg-cover bg-center">
+      <span className="absolute top-[47%] left-1/2 block aspect-square w-[66%] -translate-x-1/2 -translate-y-1/2">
+        <svg aria-hidden viewBox="0 0 100 100" className="absolute -inset-[5%] size-[110%] -rotate-90">
+          <circle cx="50" cy="50" r="48.6" fill="none" stroke="#fff" strokeOpacity="0.4" strokeWidth="1.9" />
+          <circle cx="50" cy="50" r="48.6" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" pathLength={1} strokeDasharray="1 1" className={cn("moving-ring", !on && "opacity-0")} />
+        </svg>
+        <MovingFace on={on} className="size-full" />
+      </span>
+    </span>
+  );
+}
+
+// The portrait header: three chats' own, stacked, each coming to the front in its turn.
+const PORTRAITS = [
+  { wall: "plus-lagoon", face: "plus-hi" },
+  { wall: "plus-dawn", face: "plus-bao-laughing" },
+  { wall: "plus-moss", face: "plus-kiko-inLove" },
+] as const;
+function PortraitCard({ on }: { on: boolean }) {
+  const at = useCycle(PORTRAITS.length, 1400, on);
+  return (
+    <span className="absolute inset-0 bg-(--surface)">
+      <span aria-hidden className="absolute inset-0 bg-[url(/plus-art/ground/pearl.webp)] bg-cover bg-center dark:bg-[url(/plus-art/ground/ink.webp)]" />
+      {PORTRAITS.map(({ wall, face }, i) => {
+        const back = (i - at + PORTRAITS.length) % PORTRAITS.length;
+        const side = i % 2 === 0 ? 1 : -1;
+        const set = plusSetOf(face) ?? PLUS_SETS[0];
+        return (
+          <span
+            key={wall}
+            className="absolute top-1/2 left-1/2 flex h-[72%] w-[66%] flex-col items-center overflow-hidden rounded-[28px] pt-[8%] shadow-[0_14px_26px_-12px_rgb(0_0_0/0.4)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ background: findWallpaper(wall)?.css, zIndex: 3 - back, transform: `translate(-50%, -50%) translate(${back * 8 * side}%, ${-back * 4.5}%) rotate(${back * 6 * side}deg) scale(${1 - 0.09 * back})` }}
+          >
+            <span className="relative block aspect-square w-[45%] overflow-hidden rounded-full" style={{ background: `url(/plus-art/ground/${set.id}.webp) center / cover, ${set.bg}` }}>
+              <span className="absolute inset-[8%] block"><PlusStickerArt id={face} playing={on && back === 0} /></span>
+            </span>
+            <span className="mt-2 rounded-[14px] bg-white/85 px-3.5 py-1 text-[13.5px] font-semibold text-[#1f1d1a]">{set.title}</span>
+            <span className="absolute start-3 bottom-[38px] h-5 w-[56%] rounded-[10px] bg-white/85" />
+            <span className="absolute end-3 bottom-3 h-5 w-[46%] rounded-[10px] bg-[#1f1d1a]" />
+          </span>
+        );
+      })}
     </span>
   );
 }

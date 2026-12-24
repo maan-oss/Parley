@@ -209,7 +209,7 @@ export function BusinessSettings() {
       <AnimatePresence initial={false}>
         {on && profile && card && (
           <Reveal key="tools">
-            <Group title={t("settings.business.profileTitle")} note={t("settings.business.profileNote")}>
+            <Group title={t("settings.business.profileTitle")}>
               <Row icon={LayoutGrid} title={t("settings.business.category")} subtitle={categoryName(t, profile.category)} onClick={() => setSheet("category")} />
               <Row icon={AlignLeft} title={t("settings.business.description")} subtitle={line(profile.description)} onClick={() => setSheet("description")} />
               <Row icon={MapPin} title={t("settings.business.address")} subtitle={line(profile.address)} onClick={() => setSheet("address")} />
@@ -236,7 +236,8 @@ export function BusinessSettings() {
                   <Switch
                     checked={profile.greetingOn && !!profile.greeting}
                     label={t("settings.business.greeting")}
-                    onChange={(v) => (v && !profile.greeting ? setSheet("greeting") : void save({ greetingOn: v }))}
+                    // Turned on for the first time it starts with words to use as they are, or change with a tap on the row.
+                    onChange={(v) => void save({ greetingOn: v, ...(v && !profile.greeting ? { greeting: t("settings.business.greetingPlaceholder") } : {}) })}
                   />
                 }
               />
@@ -245,27 +246,17 @@ export function BusinessSettings() {
                 title={t("settings.business.away")}
                 subtitle={profile.awayOn && profile.away ? line(profile.away) : undefined}
                 onClick={() => setSheet("away")}
-                trailing={<Switch checked={profile.awayOn && !!profile.away} label={t("settings.business.away")} onChange={(v) => (v && !profile.away ? setSheet("away") : void save({ awayOn: v }))} />}
+                trailing={<Switch checked={profile.awayOn && !!profile.away} label={t("settings.business.away")} onChange={(v) => void save({ awayOn: v, ...(v && !profile.away ? { away: t("settings.business.awayPlaceholder") } : {}), ...(v ? {} : { awayNow: false }) })} />}
               />
-              <Row
-                icon={Timer}
-                title={t("settings.business.awayNow")}
-                chevron={false}
-                trailing={
-                  <Switch
-                    checked={profile.awayNow}
-                    label={t("settings.business.awayNow")}
-                    onChange={(v) => {
-                      // Away now shows the away note, so it needs one that is on.
-                      if (v && !(profile.awayOn && profile.away)) {
-                        toast(t("settings.business.awayNowNeedsNote"));
-                        return setSheet("away");
-                      }
-                      void save({ awayNow: v });
-                    }}
-                  />
-                }
-              />
+              {/* Away now is about the away note, so it is here only while that is on. */}
+              {profile.awayOn && !!profile.away && (
+                <Row
+                  icon={Timer}
+                  title={t("settings.business.awayNow")}
+                  chevron={false}
+                  trailing={<Switch checked={profile.awayNow} label={t("settings.business.awayNow")} onChange={(v) => void save({ awayNow: v })} />}
+                />
+              )}
             </Group>
 
             <Group title={t("settings.business.toolsTitle")}>
@@ -275,7 +266,7 @@ export function BusinessSettings() {
             </Group>
 
             <Group>
-              <Row icon={Eye} title={t("settings.business.preview")} onClick={() => setSheet("preview")} />
+              <Row icon={Eye} title={t("chats.plan.preview")} onClick={() => setSheet("preview")} />
             </Group>
           </Reveal>
         )}
@@ -467,7 +458,7 @@ function FieldForm({ label, hint, initial, max, multiline, type, placeholder, ch
       <div className="mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onCancel}>{t("common.cancel")}</Button>
         <Button disabled={!changed || saving} onClick={() => void save()}>
-          {saving ? <Spinner size={15} /> : <Check size={16} strokeWidth={2.2} aria-hidden />} {t("common.save")}
+          {saving ? <Spinner size={15} /> : null} {t("common.save")}
         </Button>
       </div>
     </div>
@@ -631,7 +622,7 @@ function HoursForm({ hours, onClose, onSave }: { hours: BusinessHours | null; on
       <div className="mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
         <Button disabled={saving} onClick={() => void save()}>
-          {saving ? <Spinner size={15} /> : <Check size={16} strokeWidth={2.2} aria-hidden />} {t("common.save")}
+          {saving ? <Spinner size={15} /> : null} {t("common.save")}
         </Button>
       </div>
       {hours && (
@@ -1002,7 +993,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
       <div className="mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
         <Button disabled={saving || uploading > 0 || !cleanName} onClick={() => void save()}>
-          {saving ? <Spinner size={15} /> : <Check size={16} strokeWidth={2.2} aria-hidden />} {t("common.save")}
+          {saving ? <Spinner size={15} /> : null} {t("common.save")}
         </Button>
       </div>
       {item && (

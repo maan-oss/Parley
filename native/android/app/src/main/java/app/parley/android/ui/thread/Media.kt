@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.data.t
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.offset
@@ -364,7 +365,8 @@ fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onT
         Box(Modifier.weight(1f).padding(vertical = 6.dp)) {
             if (once) Txt(t("media.editor.noCaption"), P.type.body, color = Color.White.copy(alpha = 0.6f), maxLines = 1)
             else {
-                if (caption.isEmpty()) Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f))
+                val hint = app.parley.android.ui.components.rememberHint()
+                if (caption.isEmpty()) hint.Show { Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f)) }
                 BasicTextField(
                     caption,
                     onCaption,
@@ -372,7 +374,7 @@ fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onT
                     cursorBrush = SolidColor(Color.White),
                     maxLines = 4,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.hinted(hint).fillMaxWidth(),
                 )
             }
         }

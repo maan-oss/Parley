@@ -52,7 +52,7 @@ export function LensCopies({ copy, big, rim, holder }: { copy: ReactNode; big: R
   );
 }
 
-export function GlassKnob({ ref, size = 28, copy, face, className, style }: { ref: Ref<KnobHandle>; size?: number; copy: ReactNode; face?: ReactNode; className?: string; style?: CSSProperties }) {
+export function GlassKnob({ ref, size = 28, copy, face, className, style, solid = false }: { /** It keeps its colour under a finger and only grows, right where the finger is (a colour's square). */ solid?: boolean; ref: Ref<KnobHandle>; size?: number; copy: ReactNode; face?: ReactNode; className?: string; style?: CSSProperties }) {
   const knob = useRef<HTMLSpanElement>(null);
   const rest = useRef<HTMLSpanElement>(null);
   const holder = useRef<HTMLSpanElement>(null);
@@ -64,20 +64,22 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style }: { re
   const draw = () => {
     const k = knob.current;
     const box = k?.parentElement;
-    if (!k || !box || !rest.current || !holder.current) return;
+    if (!k || !box || !rest.current || (!holder.current && !solid)) return;
     const s = get();
     const e = s.lift.expansion;
     const lift = s.lift.progress;
-    const w = size * (1 + 0.55 * e) * s.flex.sx;
-    const h = size * (1 + 0.55 * e) * s.flex.sy;
-    const x = s.x.value + s.flex.offset;
+    const w = size * (1 + 0.55 * e) * (solid ? 1 : s.flex.sx);
+    const h = size * (1 + 0.55 * e) * (solid ? 1 : s.flex.sy);
+    const x = s.x.value + (solid ? 0 : s.flex.offset);
     const y = s.y.value;
     k.style.width = `${w.toFixed(2)}px`;
     k.style.height = `${h.toFixed(2)}px`;
     k.style.transform = `translate(${(x - w / 2).toFixed(2)}px, ${(y - h / 2).toFixed(2)}px)`;
+    if (solid) return;
     k.style.setProperty("--lift", lift.toFixed(3));
     rest.current.style.opacity = String(1 - lift);
     const clear = lift > 0.01;
+    if (!holder.current) return;
     holder.current.style.display = clear ? "" : "none";
     if (clear) bendCopies(big.current, rim.current, { x, y, w, h, W: box.clientWidth, H: box.clientHeight });
     if (clear || s.cut) {
@@ -119,7 +121,7 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style }: { re
     },
     place: (x, y, glide = true) => {
       const s = get();
-      if (!s.ready || calm() || !glide) {
+      if (!s.ready || calm() || !glide || (solid && s.lift.raised)) {
         s.x.set(x);
         s.y.set(y);
         s.ready = true;
@@ -133,8 +135,8 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style }: { re
     },
   }));
   return (
-    <span ref={knob} aria-hidden data-keep-motion className={cn("glass-lens lens-bright pointer-events-none absolute top-0 left-0 z-[1] rounded-full", className)} style={{ width: size, height: size, ...style }}>
-      <LensCopies copy={copy} big={big} rim={rim} holder={holder} />
+    <span ref={knob} aria-hidden data-keep-motion className={cn(!solid && "glass-lens lens-bright", "pointer-events-none absolute top-0 left-0 z-[1] rounded-full", className)} style={{ width: size, height: size, ...style }}>
+      {!solid && <LensCopies copy={copy} big={big} rim={rim} holder={holder} />}
       <span ref={rest} className="absolute inset-0 rounded-full">
         {face}
       </span>

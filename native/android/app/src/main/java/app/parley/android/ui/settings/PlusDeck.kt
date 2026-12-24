@@ -14,6 +14,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -28,8 +29,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -72,6 +71,7 @@ import app.parley.android.ui.components.press
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.thread.Wallpapers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
@@ -130,7 +130,7 @@ internal fun Ground(id: String, modifier: Modifier = Modifier) {
     img?.let { Image(it, null, modifier.fillMaxSize().graphicsLayer { alpha = fade.value }, contentScale = ContentScale.Crop) }
 }
 
-internal val DECK = listOf("stickers", "bubbles", "colours", "ringtones", "wallpapers")
+internal val DECK = listOf("stickers", "moving", "bubbles", "colours", "portrait", "ringtones")
 private val SETS = listOf(
     Triple("ziggy", "Ziggy", "plus-"),
     Triple("bao", "Bao", "plus-bao-"),
@@ -159,66 +159,181 @@ private fun cycle(n: Int, ms: Long, on: Boolean): Int {
     return at
 }
 
-/** The stack: the front card a benefit, two more showing a little at its foot; it deals itself while it is left alone. */
 /** How long a card stays at the front: long enough for every card's own turns to go all the way round once. */
 private const val DWELL = 5600L
 
+/**
+ * The stack (plus-deck.tsx): the front card a benefit, the next ones standing behind it, each a little smaller and its top showing
+ * over the one before. One number runs it all, how far along the stack it is: a finger moves it, and let go (or left alone) it goes on
+ * to the next whole card on one spring. The card in front goes off to the side, turning a little; the rest come forward as it does.
+ */
 @Composable
 internal fun PlusDeck(keys: List<String>, onOpen: (String) -> Unit) {
     val n = keys.size
-    // Endless: the cards go round and round, so a deal always moves one card on (from the last to the first too) and never
-    // runs back past every card in between. It starts on a page that is the first card.
-    val laps = 2000
-    val pager = rememberPagerState(initialPage = if (n > 0) (laps / 2) * n else 0) { if (n > 1) n * laps else n }
+    if (n == 0) return
+    val c = P.colors
+    val at = remember { androidx.compose.animation.core.Animatable(1000f * n) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val shown = app.parley.android.ui.components.LocalTabShown.current
     var touched by remember { mutableLongStateOf(0L) }
-    // It deals itself: one loop for as long as the deck is on screen. Keyed on the page, the wait restarted when the page
-    // number changed half way through a deal and cancelled the deal there, leaving two cards half shown. A finger on the
-    // deck stops a deal where it is (the pager settles it) and the next waits a little longer.
-    LaunchedEffect(n) {
-        if (n < 2) return@LaunchedEffect
-        while (true) {
+    var held by remember { mutableStateOf(false) }
+    val glide = spring<Float>(dampingRatio = 0.9f, stiffness = 170f, visibilityThreshold = 0.0005f)
+    LaunchedEffect(n, still) {
+        while (n > 1 && !still) {
             delay(DWELL)
-            if (pager.isScrollInProgress || System.currentTimeMillis() - touched < 6000) continue
-            val to = pager.settledPage + 1
-            // plus-deck.tsx deal: one card on, an ease in and out.
-            try {
-                pager.animateScrollToPage(to, animationSpec = tween(520, easing = androidx.compose.animation.core.CubicBezierEasing(0.65f, 0f, 0.35f, 1f)))
-            } catch (e: kotlinx.coroutines.CancellationException) {
-                if (!kotlinx.coroutines.currentCoroutineContext().let { it[kotlinx.coroutines.Job]?.isActive ?: false }) throw e
-            }
+            if (held || at.isRunning || System.currentTimeMillis() - touched < 6000) continue
+            scope.launch { at.animateTo(kotlin.math.round(at.value) + 1f, glide) }
         }
     }
-    val c = P.colors
     // The grounds read ahead, so the first card and each one dealt after it show theirs at once.
     LaunchedEffect(c.dark) { listOf("ziggy", if (c.dark) "ink" else "pearl", "bao", "kiko").forEach { Grounds.get(it) } }
-    val width = min(LocalConfiguration.current.screenWidthDp * 0.78f, 300f).dp
+    val width = min(LocalConfiguration.current.screenWidthDp * 0.74f, 300f).dp
+    val base by remember { androidx.compose.runtime.derivedStateOf { kotlin.math.floor(at.value + 0.001f).toInt() } }
+    val front by remember { androidx.compose.runtime.derivedStateOf { kotlin.math.round(at.value).toInt() } }
+    val moving by remember { androidx.compose.runtime.derivedStateOf { abs(at.value - kotlin.math.round(at.value)) > 0.02f } }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.width(width).padding(bottom = 12.dp)) {
-            // The two cards under the front one, showing a little at its foot: one stack, not loose cards.
-            val under = Shadow(radius = 28.dp, spread = (-22).dp, color = Color(0x800F0C1E), offset = DpOffset(0.dp, 14.dp))
-            Box(Modifier.matchParentSize().padding(start = width * 0.09f, end = width * 0.09f, top = 24.dp).offset(y = 12.dp).softShadow(RoundedCornerShape(30.dp), under).clip(RoundedCornerShape(30.dp)).background(androidx.compose.ui.graphics.lerp(c.surface, c.foreground, 0.07f)))
-            Box(Modifier.matchParentSize().padding(start = width * 0.045f, end = width * 0.045f, top = 12.dp).offset(y = 6.dp).softShadow(RoundedCornerShape(32.dp), under).clip(RoundedCornerShape(32.dp)).background(androidx.compose.ui.graphics.lerp(c.surface, c.foreground, 0.04f)))
-            HorizontalPager(
-                pager,
-                Modifier.fillMaxWidth().aspectRatio(5f / 6f)
-                    .softShadow(RoundedCornerShape(34.dp), Shadow(radius = 50.dp, spread = (-26).dp, color = Color(0x990F0C1E), offset = DpOffset(0.dp, 26.dp)))
-                    .clip(RoundedCornerShape(34.dp))
-                    .pointerInput(Unit) { awaitPointerEventScope { while (true) { awaitPointerEvent(); touched = System.currentTimeMillis() } } }
-                    .semantics { contentDescription = t("settings.plus.title") },
-                key = { it },
-                beyondViewportPageCount = 1,
-            ) { i ->
-                val k = keys[i % n]
-                Box(Modifier.fillMaxSize().press(scaleTo = 0.99f) { onOpen(k) }) { DeckCard(k, on = pager.currentPage == i && !pager.isScrollInProgress) }
+        Box(
+            Modifier.fillMaxWidth().padding(top = 34.dp).height(width * 1.2f)
+                .semantics { contentDescription = t("settings.plus.title") }
+                .pointerInput(n, rtl) {
+                    val speed = androidx.compose.ui.input.pointer.util.VelocityTracker()
+                    val px = width.toPx()
+                    val sign = if (rtl) -1f else 1f
+                    fun land() {
+                        held = false; touched = System.currentTimeMillis()
+                        val v = -sign * speed.calculateVelocity().x / px
+                        val near = kotlin.math.round(at.value)
+                        val to = if (abs(v) > 0.9f) (if (v > 0) kotlin.math.floor(at.value) + 1f else kotlin.math.ceil(at.value) - 1f) else near
+                        scope.launch { at.animateTo(to, spring(dampingRatio = 0.9f, stiffness = 260f, visibilityThreshold = 0.0005f), initialVelocity = v) }
+                    }
+                    detectHorizontalDragGestures(
+                        onDragStart = { held = true; speed.resetTracking() },
+                        onDragEnd = { land() }, onDragCancel = { land() },
+                    ) { ch, dx -> ch.consume(); speed.addPosition(ch.uptimeMillis, ch.position); scope.launch { at.snapTo(at.value - sign * dx / px) } }
+                },
+            contentAlignment = Alignment.TopCenter,
+        ) {
+            for (i in base + 3 downTo base - 1) androidx.compose.runtime.key(i) {
+                val k = keys[((i % n) + n) % n]
+                val shape = RoundedCornerShape(34.dp)
+                Box(
+                    Modifier.width(width).fillMaxHeight()
+                        .graphicsLayer {
+                            val d = i - at.value
+                            transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f)
+                            if (d < 0f) {
+                                val o = (-d).coerceAtMost(1f)
+                                translationX = (if (rtl) 1f else -1f) * o * size.width * 1.22f
+                                translationY = o * 10.dp.toPx()
+                                rotationZ = (if (rtl) 1f else -1f) * o * 8f
+                                alpha = if (o >= 0.999f) 0f else 1f
+                            } else {
+                                val s = 1f - 0.075f * d
+                                scaleX = s; scaleY = s
+                                translationY = -13.dp.toPx() * d
+                                alpha = (3f - d).coerceIn(0f, 1f)
+                            }
+                        }
+                        .softShadow(shape, Shadow(radius = 40.dp, spread = (-20).dp, color = Color(0x660F0C1E), offset = DpOffset(0.dp, 20.dp)))
+                        .clip(shape)
+                        .press(scaleTo = 1f) { if (i == front) onOpen(k) }
+                        .drawWithContent {
+                            drawContent()
+                            val d = (i - at.value).coerceIn(0f, 3f)
+                            if (d > 0.01f) drawRect((if (c.dark) Color.Black else c.background).copy(alpha = (0.2f * d).coerceAtMost(0.5f)))
+                        },
+                ) { DeckCard(k, on = i == front && !moving && !still && shown) }
             }
         }
         // Where it is in the stack.
-        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(0.dp)) {
+        Row(Modifier.padding(top = 14.dp)) {
             keys.forEachIndexed { i, _ ->
-                val on = n > 0 && i == pager.currentPage % n
+                val on = i == ((front % n) + n) % n
                 val w by animateDpAsState(if (on) 16.dp else 5.dp, tween(300), label = "dot")
                 Box(Modifier.height(20.dp).padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
                     Box(Modifier.width(w).height(5.dp).clip(CircleShape).background(c.foreground.copy(alpha = if (on) 0.75f else 0.2f)))
+                }
+            }
+        }
+    }
+}
+
+/** A profile photo that moves: the picture alive in its ring, over a still one of the same (plus-deck.tsx MovingCard). */
+@Composable
+internal fun MovingFace(on: Boolean, modifier: Modifier = Modifier) {
+    val go = androidx.compose.animation.core.rememberInfiniteTransition(label = "moving")
+    val clock = go.animateFloat(0f, (Math.PI * 2).toFloat(), androidx.compose.animation.core.infiniteRepeatable(tween(3400, easing = androidx.compose.animation.core.LinearEasing)), label = "clock")
+    val live = animateFloatAsState(if (on) 1f else 0f, tween(500), label = "live")
+    Box(modifier.clip(CircleShape), contentAlignment = Alignment.Center) {
+        // The ground drifts slowly behind, and who is in it sways, breathes and turns a little.
+        Box(Modifier.fillMaxSize().graphicsLayer { val a = clock.value; val k = live.value; scaleX = 1.3f; scaleY = 1.3f; translationX = sin(a) * size.width * 0.06f * k; translationY = cos(a) * size.height * 0.04f * k }) { Ground("kiko") }
+        SiteArt("/stickers/still/plus-kiko-cool.webp?r=17", Modifier.fillMaxSize(0.86f).graphicsLayer {
+            val a = clock.value; val k = live.value
+            transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0.95f)
+            rotationZ = sin(a) * 7f * k; translationY = (size.height * 0.09f) - abs(sin(a * 2)) * size.height * 0.05f * k
+            val s = 1f + 0.03f * sin(a * 2) * k; scaleX = s; scaleY = s
+        })
+    }
+}
+
+@Composable
+private fun MovingCard(on: Boolean) {
+    val c = P.colors
+    val go = androidx.compose.animation.core.rememberInfiniteTransition(label = "ring")
+    val turn = go.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(tween(3400, easing = androidx.compose.animation.core.LinearEasing)), label = "turn")
+    BoxWithConstraints(Modifier.fillMaxSize().background(setGround("kiko")), contentAlignment = Alignment.Center) {
+        Ground("bao")
+        val d = maxWidth * 0.66f
+        // How far through the clip it is, drawn round it.
+        Canvas(Modifier.size(d + 20.dp).offset(y = -maxHeight * 0.03f)) {
+            val w = 4.dp.toPx()
+            drawArc(Color.White.copy(alpha = 0.4f), 0f, 360f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w))
+            if (on) drawArc(Color.White, -90f, 360f * turn.value, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round), topLeft = androidx.compose.ui.geometry.Offset(w / 2, w / 2), size = androidx.compose.ui.geometry.Size(size.width - w, size.height - w))
+        }
+        MovingFace(on, Modifier.offset(y = -maxHeight * 0.03f).size(d))
+    }
+}
+
+/** The portrait header: three chats' own, stacked, each coming to the front in its turn. */
+@Composable
+private fun PortraitCard(on: Boolean) {
+    val at = cycle(3, 1800, on)
+    val c = P.colors
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Ground(if (c.dark) "ink" else "pearl")
+        val w = maxWidth; val h = maxHeight
+        val walls = listOf("plus-lagoon", "plus-dawn", "plus-moss")
+        val faces = listOf("plus-hi", "plus-bao-laughing", "plus-kiko-inLove")
+        val order = (0 until 3).sortedByDescending { ((it - at) % 3 + 3) % 3 }
+        for (i in order) androidx.compose.runtime.key(i) {
+            val back by animateFloatAsState((((i - at) % 3 + 3) % 3).toFloat(), spring(dampingRatio = 0.86f, stiffness = 190f), label = "stack")
+            Box(
+                Modifier.align(Alignment.Center).width(w * 0.66f).height(h * 0.72f)
+                    .graphicsLayer {
+                        val s = 1f - 0.09f * back
+                        scaleX = s; scaleY = s
+                        rotationZ = back * (if (i % 2 == 0) 6f else -6f)
+                        translationX = back * size.width * 0.08f * (if (i % 2 == 0) 1f else -1f)
+                        translationY = -back * size.height * 0.045f
+                    }
+                    .softShadow(RoundedCornerShape(28.dp), Shadow(radius = 26.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.4f), offset = DpOffset(0.dp, 14.dp)))
+                    .clip(RoundedCornerShape(28.dp)),
+            ) {
+                Wallpapers.Layer(walls[i], Modifier.fillMaxSize(), maxSide = 720)
+                Column(Modifier.fillMaxWidth().padding(top = h * 0.06f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Box(Modifier.size(w * 0.3f).clip(CircleShape).background(setGround(SETS[i].first)), contentAlignment = Alignment.Center) {
+                        Ground(SETS[i].first)
+                        SiteArt("/stickers/still/${faces[i]}.webp?r=17", Modifier.fillMaxSize(0.84f))
+                    }
+                    Box(Modifier.clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.86f)).padding(horizontal = 14.dp, vertical = 5.dp)) {
+                        Txt(SETS[i].second, P.type.subhead.copy(fontSize = 13.5.sp), color = Color(0xFF1F1D1A), weight = FontWeight.SemiBold)
+                    }
+                }
+                Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(Modifier.fillMaxWidth(0.62f).height(20.dp).clip(RoundedCornerShape(10.dp)).background(Color.White.copy(alpha = 0.85f)))
+                    Box(Modifier.align(Alignment.End).fillMaxWidth(0.5f).height(20.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF1F1D1A)))
                 }
             }
         }
@@ -233,6 +348,8 @@ private fun DeckCard(perk: String, on: Boolean) {
         "colours" -> ColoursCard(on)
         "ringtones" -> RingtonesCard(on)
         "wallpapers" -> WallpapersCard(on)
+        "moving" -> MovingCard(on)
+        "portrait" -> PortraitCard(on)
         else -> ArtCard(perk)
     }
 }
@@ -439,7 +556,9 @@ internal fun PerkMini(perk: String, big: Boolean = false) {
 internal fun PerkArt(perk: String) {
     val c = P.colors
     Box(Modifier.fillMaxWidth().height(160.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(96.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) {
+        // A moving photo is shown moving.
+        if (perk == "moving") MovingFace(true, Modifier.size(140.dp))
+        else Box(Modifier.size(96.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) {
             app.parley.android.ui.icons.Icon(perkIcon(perk), c.foreground, size = 42.dp, stroke = 1.6f)
         }
     }

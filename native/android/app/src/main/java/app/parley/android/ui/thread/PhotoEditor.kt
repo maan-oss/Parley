@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.SlideBubble
 import android.content.Context
 import android.graphics.Bitmap
@@ -1743,7 +1744,8 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, barTop: Float? = null, onDo
                         .widthIn(min = (0.6f * px).dp, max = maxW.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (ty.value.text.isEmpty()) Txt(t("media.editor.textPlaceholder"), style.copy(shadow = null), color = ink.copy(alpha = 0.45f), maxLines = 3)
+                    val hint = app.parley.android.ui.components.rememberHint()
+                    if (ty.value.text.isEmpty()) hint.Show { Txt(t("media.editor.textPlaceholder"), style.copy(shadow = null), color = ink.copy(alpha = 0.45f), maxLines = 3) }
                     if (ty.style == "outline" && ty.value.text.isNotEmpty()) {
                         androidx.compose.foundation.text.BasicText(ty.value.text, style = style.copy(color = inkOf(contrastOf(ty.color)) ?: Color.Black, shadow = null, drawStyle = Stroke(px * OUTLINE_EM * density.density, join = androidx.compose.ui.graphics.StrokeJoin.Round)))
                     }
@@ -1754,7 +1756,7 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, barTop: Float? = null, onDo
                         cursorBrush = SolidColor(ink),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                         keyboardActions = KeyboardActions(onDone = { onDone() }),
-                        modifier = Modifier.focusRequester(focus).semantics { contentDescription = t("media.editor.textField") },
+                        modifier = Modifier.hinted(hint).focusRequester(focus).semantics { contentDescription = t("media.editor.textField") },
                     )
                 }
             }

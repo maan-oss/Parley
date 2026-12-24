@@ -165,4 +165,25 @@ class RoundScreenShots {
         settle(900); shot("find-off")
         compose.mainClock.autoAdvance = true
     }
+
+    private fun plus(dark: Boolean) {
+        val k = if (dark) "d" else "l"
+        begin(Tab.Settings)
+        compose.setContent { ParleyTheme(dark) {
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
+            val nav = androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) }
+            app.parley.android.ui.settings.PlusScreen(nav)
+        } }
+        compose.mainClock.autoAdvance = false
+        settle(2200); shot("$k-plus-page-0")
+        for (n in 1..5) {
+            compose.onRoot().performTouchInput { down(Offset(width * 0.75f, height * 0.35f)); repeat(8) { advanceEventTime(16); moveBy(Offset(-width * 0.06f, 0f)) }; if (n == 1) up() else up() }
+            if (n == 1) { compose.mainClock.advanceTimeBy(48); shot("$k-plus-page-swipe") }
+            settle(1500); shot("$k-plus-page-$n")
+        }
+        up(0.5f); shot("$k-plus-page-rows")
+        compose.mainClock.autoAdvance = true
+    }
+    @Test fun roundPlusLight() = plus(false)
+    @Test fun roundPlusDark() = plus(true)
 }

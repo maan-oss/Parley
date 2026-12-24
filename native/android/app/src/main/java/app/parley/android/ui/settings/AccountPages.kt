@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.remembered
 import android.content.Intent
 import android.graphics.Bitmap
@@ -185,7 +186,8 @@ fun SheetField(
             .border(1.dp, if (invalid) c.danger.copy(alpha = 0.6f) else c.foreground.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).padding(horizontal = 16.dp),
         contentAlignment = if (center) Alignment.Center else Alignment.CenterStart,
     ) {
-        if (value.isEmpty()) Txt(placeholder, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp), color = c.mutedForeground, maxLines = 1, align = if (center) TextAlign.Center else null, modifier = Modifier.fillMaxWidth())
+        val hint = app.parley.android.ui.components.rememberHint()
+        if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp), color = c.mutedForeground, maxLines = 1, align = if (center) TextAlign.Center else null, modifier = Modifier.fillMaxWidth()) }
         BasicTextField(
             value, onChange, singleLine = true,
             textStyle = style.copy(color = c.foreground, textAlign = if (center) TextAlign.Center else TextAlign.Start),
@@ -193,7 +195,7 @@ fun SheetField(
             visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
-            modifier = Modifier.fillMaxWidth().then(if (focus != null) Modifier.focusRequester(focus) else Modifier),
+            modifier = Modifier.hinted(hint).fillMaxWidth().then(if (focus != null) Modifier.focusRequester(focus) else Modifier),
         )
     }
 }
@@ -205,14 +207,15 @@ private fun CardField(value: String, onChange: (String) -> Unit, placeholder: St
     Row(modifier.fillMaxWidth().height(54.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         if (lead != null) Txt(lead, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground)
         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (value.isEmpty()) Txt(placeholder, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground.copy(alpha = 0.8f), maxLines = 1)
+            val hint = app.parley.android.ui.components.rememberHint()
+            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground.copy(alpha = 0.8f), maxLines = 1) }
             BasicTextField(
                 value, onChange, enabled = enabled, singleLine = true,
                 textStyle = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = c.foreground.copy(alpha = if (enabled) 1f else 0.6f)),
                 cursorBrush = SolidColor(c.foreground),
                 visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ImeAction.Done),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.hinted(hint).fillMaxWidth(),
             )
         }
     }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.hinted
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -352,13 +353,14 @@ private fun KeyPlate(key: String) {
 private fun DigitsField(value: String, hint: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val c = P.colors
     Box(modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(c.card).padding(horizontal = 16.dp, vertical = 14.dp)) {
-        if (value.isEmpty()) Txt(hint, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground)
+        val away = app.parley.android.ui.components.rememberHint()
+        if (value.isEmpty()) away.Show { Txt(hint, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground) }
         BasicTextField(
             value, onChange,
             textStyle = P.type.body.copy(fontSize = 16.sp, fontFamily = FontFamily.Monospace, color = c.foreground, letterSpacing = 1.sp),
             cursorBrush = SolidColor(c.foreground),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = hint },
+            modifier = Modifier.hinted(away).fillMaxWidth().semantics { contentDescription = hint },
         )
     }
 }

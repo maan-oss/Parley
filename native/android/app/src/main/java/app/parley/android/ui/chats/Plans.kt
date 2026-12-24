@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.glassSource
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.colorControls
@@ -312,7 +313,8 @@ private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: Str
         icon?.let { Icon(it, c.mutedForeground, size = 18.dp, stroke = 1.8f) }
         Box(Modifier.weight(1f), contentAlignment = if (multi) Alignment.TopStart else Alignment.CenterStart) {
             val size = if (flat) 14.5.sp else 15.5.sp
-            if (value.isEmpty()) Txt(placeholder, P.type.body.copy(fontSize = size), color = c.mutedForeground, maxLines = 1)
+            val hint = app.parley.android.ui.components.rememberHint()
+            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = size), color = c.mutedForeground, maxLines = 1) }
             BasicTextField(
                 value, { if (it.length <= max) onValue(it) }, singleLine = !multi,
                 textStyle = P.type.body.copy(fontSize = size, lineHeight = if (multi) 21.sp else P.type.body.lineHeight, color = c.foreground), cursorBrush = SolidColor(c.foreground),
@@ -320,7 +322,7 @@ private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: Str
                 keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
                 // Tapped, the field is brought into the drawer's view once the keys have come up (they shrink the drawer
                 // after the tap, so a field low down was left under them).
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder }.bringIntoViewRequester(seen).onFocusChanged { f ->
+                modifier = Modifier.hinted(hint).fillMaxWidth().semantics { contentDescription = placeholder }.bringIntoViewRequester(seen).onFocusChanged { f ->
                     if (f.isFocused) scope.launch { repeat(3) { kotlinx.coroutines.delay(160); runCatching { seen.bringIntoView() } } }
                 },
             )
@@ -1340,11 +1342,12 @@ object PlanComposer {
                     Column(Modifier.fillMaxWidth().tile()) {
                         Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = if (naming) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
                             val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp, color = Color.White, textAlign = center))
-                            if (d.title.isEmpty()) Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.4f)), align = center)
+                            val hint = app.parley.android.ui.components.rememberHint()
+                            if (d.title.isEmpty()) hint.Show { Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.4f)), align = center) }
                             BasicTextField(
                                 d.title, { if (it.length <= 120) d.title = it.replace('\n', ' ') }, textStyle = style, cursorBrush = SolidColor(Color.White),
                                 keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-                                modifier = Modifier.fillMaxWidth().onFocusChanged { naming = it.isFocused }.semantics { contentDescription = t("chats.plan.name") },
+                                modifier = Modifier.hinted(hint).fillMaxWidth().onFocusChanged { naming = it.isFocused }.semantics { contentDescription = t("chats.plan.name") },
                             )
                         }
                         // The style the name is set in, there while it is being typed: each choice shows itself.
@@ -1376,11 +1379,12 @@ object PlanComposer {
                         Txt(t("chats.plan.hostedBy", "name" to (me?.name.orEmpty())), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, align = center, modifier = Modifier.padding(top = 2.dp))
                         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                             val style = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = Color.White, textAlign = center)
-                            if (d.details.isEmpty()) Txt(t("chats.plan.addDescription"), style.copy(color = Color.White.copy(alpha = 0.6f)), align = center)
+                            val hint = app.parley.android.ui.components.rememberHint()
+                            if (d.details.isEmpty()) hint.Show { Txt(t("chats.plan.addDescription"), style.copy(color = Color.White.copy(alpha = 0.6f)), align = center) }
                             BasicTextField(
                                 d.details, { if (it.length <= 1000) d.details = it }, textStyle = style, cursorBrush = SolidColor(Color.White),
                                 keyboardOptions = KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Sentences),
-                                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.plan.addDescription") },
+                                modifier = Modifier.hinted(hint).fillMaxWidth().semantics { contentDescription = t("chats.plan.addDescription") },
                             )
                         }
                     }

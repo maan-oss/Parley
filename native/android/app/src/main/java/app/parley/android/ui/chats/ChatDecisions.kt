@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.hinted
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.heightIn
@@ -366,8 +367,9 @@ object ReportSheet {
                                 Txt("${note.length}/$NOTE_MAX", P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground)
                             }
                             Box(Modifier.fillMaxWidth().heightIn(min = 72.dp)) {
-                                if (note.isEmpty()) Txt(t("info.report.notePlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 24.sp), color = c.mutedForeground.copy(alpha = 0.75f))
-                                androidx.compose.foundation.text.BasicTextField(note, { note = it.take(NOTE_MAX) }, textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 24.sp, color = c.foreground), cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground), modifier = Modifier.fillMaxWidth())
+                                val hint = app.parley.android.ui.components.rememberHint()
+                                if (note.isEmpty()) hint.Show { Txt(t("info.report.notePlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 24.sp), color = c.mutedForeground.copy(alpha = 0.75f)) }
+                                androidx.compose.foundation.text.BasicTextField(note, { note = it.take(NOTE_MAX) }, textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 24.sp, color = c.foreground), cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth())
                             }
                         }
                         if (also != null) Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) { alsoOn = !alsoOn }.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

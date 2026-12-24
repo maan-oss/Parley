@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.hinted
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -258,7 +259,6 @@ fun BusinessScreen(nav: Navigator) {
                             check = { v -> if (cleanEmail(v) == null) t("errors.business.emailInvalid") else null }) { Biz.save(JSONObject().put("email", it), t("settings.business.saved")) }
                     }
                 } }
-                Txt(t("settings.business.profileNote"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp))
 
                 GroupTitle(t("settings.business.hoursTitle"), Modifier.fillMaxWidth())
                 Group {
@@ -279,13 +279,12 @@ fun BusinessScreen(nav: Navigator) {
                         }
                     }
                     SettingRow(Lucide.messageSquareText, t("settings.business.greeting"), sub = if (greetingOn) p.optString("greeting") else null,
-                        trailing = { SwitchKnob(greetingOn, t("settings.business.greeting")) { v -> if (v && p.optString("greeting").isEmpty()) greetingSheet() else scope.launch { Biz.save(JSONObject().put("greetingOn", v)) } } }) { greetingSheet() }
+                        trailing = { SwitchKnob(greetingOn, t("settings.business.greeting")) { v -> scope.launch { Biz.save(JSONObject().put("greetingOn", v).also { if (v && p.optString("greeting").isEmpty()) it.put("greeting", t("settings.business.greetingPlaceholder")) }) } } }) { greetingSheet() }
                     SettingRow(Lucide.moonStar, t("settings.business.away"), sub = if (awayOn) p.optString("away") else null,
-                        trailing = { SwitchKnob(awayOn, t("settings.business.away")) { v -> if (v && p.optString("away").isEmpty()) awaySheet() else scope.launch { Biz.save(JSONObject().put("awayOn", v)) } } }) { awaySheet() }
-                    ToggleRow(t("settings.business.awayNow"), on = p.optBoolean("awayNow"), icon = Lucide.timer, last = true) { v ->
-                        // Away now shows the away note, so it needs one that is on.
-                        if (v && !awayOn) { Toasts.show(t("settings.business.awayNowNeedsNote")); awaySheet() }
-                        else scope.launch { Biz.save(JSONObject().put("awayNow", v)) }
+                        trailing = { SwitchKnob(awayOn, t("settings.business.away")) { v -> scope.launch { Biz.save(JSONObject().put("awayOn", v).also { if (v && p.optString("away").isEmpty()) it.put("away", t("settings.business.awayPlaceholder")); if (!v) it.put("awayNow", false) }) } } }, last = !awayOn) { awaySheet() }
+                    // Away now is about the away note, so it is here only while that is on.
+                    AnimatedVisibility(awayOn, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                        ToggleRow(t("settings.business.awayNow"), on = p.optBoolean("awayNow"), icon = Lucide.timer, last = true) { v -> scope.launch { Biz.save(JSONObject().put("awayNow", v)) } }
                     }
                 }
 
@@ -296,7 +295,7 @@ fun BusinessScreen(nav: Navigator) {
                     SettingRow(Lucide.tags, t("settings.business.labels"), value = if (labels.isNotEmpty()) Fmt.number(labels.size) else null) { labelsSheet { labelsTick++ } }
                     SettingRow(Lucide.shoppingBag, t("settings.business.catalogue"), value = if (Biz.items.isNotEmpty()) Fmt.number(Biz.items.size) else null, last = true) { catalogueSheet() }
                 }
-                Group { SettingRow(Lucide.eye, t("settings.business.preview"), last = true) { card?.let { previewSheet(it) } } }
+                Group { SettingRow(Lucide.eye, t("chats.plan.preview"), last = true) { card?.let { previewSheet(it) } } }
             }
         }
     }
@@ -347,12 +346,13 @@ private fun Input(value: String, onChange: (String) -> Unit, placeholder: String
     val c = P.colors
     val style = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = c.foreground, fontFamily = if (mono) FontFamily.Monospace else P.type.body.fontFamily)
     Box(Modifier.fillMaxWidth().then(if (multiline) Modifier.heightIn(min = 88.dp) else Modifier)) {
-        if (value.isEmpty() && placeholder.isNotEmpty()) Txt(placeholder, style.copy(color = c.mutedForeground.copy(alpha = 0.7f)), maxLines = if (multiline) 4 else 1)
+        val hint = app.parley.android.ui.components.rememberHint()
+        if (value.isEmpty() && placeholder.isNotEmpty()) hint.Show { Txt(placeholder, style.copy(color = c.mutedForeground.copy(alpha = 0.7f)), maxLines = if (multiline) 4 else 1) }
         BasicTextField(
             value, onChange, singleLine = !multiline, minLines = if (multiline) 4 else 1,
             textStyle = style, cursorBrush = SolidColor(c.foreground),
             keyboardOptions = KeyboardOptions(keyboardType = keyboard, capitalization = if (keyboard == KeyboardType.Text && !mono) KeyboardCapitalization.Sentences else KeyboardCapitalization.None, autoCorrectEnabled = keyboard == KeyboardType.Text && !mono),
-            modifier = Modifier.fillMaxWidth().semantics { contentDescription = label },
+            modifier = Modifier.hinted(hint).fillMaxWidth().semantics { contentDescription = label },
         )
     }
 }
@@ -386,7 +386,7 @@ private fun fieldSheet(title: String, initial: String, max: Int, multiline: Bool
             shown?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp)) }
             Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(t("common.cancel"), Modifier.weight(1f), ButtonKind.Glass) { close() }
-                Button(t("common.save"), Modifier.weight(1f), icon = Lucide.check, enabled = changed && !saving, busy = saving) { save() }
+                Button(t("common.save"), Modifier.weight(1f), enabled = changed && !saving, busy = saving) { save() }
             }
         }
     }
@@ -489,7 +489,7 @@ private fun hoursSheet(hours: JSONObject?) {
             problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp)) }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(t("common.cancel"), Modifier.weight(1f), ButtonKind.Glass) { close() }
-                Button(t("common.save"), Modifier.weight(1f), icon = Lucide.check, enabled = !saving, busy = saving) { save() }
+                Button(t("common.save"), Modifier.weight(1f), enabled = !saving, busy = saving) { save() }
             }
             if (hours != null) Button(t("settings.business.hoursRemove"), Modifier.fillMaxWidth(), ButtonKind.Danger, icon = Lucide.trash2, enabled = !saving) { write(null) }
         }
@@ -824,7 +824,7 @@ private fun itemForm(item: JSONObject?) {
             problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp)) }
             Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(t("common.cancel"), Modifier.weight(1f), ButtonKind.Glass) { close() }
-                Button(t("common.save"), Modifier.weight(1f), icon = Lucide.check, enabled = !saving && uploading == 0 && cleanName.isNotEmpty(), busy = saving) { save() }
+                Button(t("common.save"), Modifier.weight(1f), enabled = !saving && uploading == 0 && cleanName.isNotEmpty(), busy = saving) { save() }
             }
             if (item != null) Button(t("settings.business.items.delete"), Modifier.fillMaxWidth(), ButtonKind.Danger, icon = Lucide.trash2) {
                 close()

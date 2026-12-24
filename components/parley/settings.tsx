@@ -8,7 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Copy, Forward, Heart, Star, CircleSlash, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Zap, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Store, Mic, EyeOff, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
+import { Bell, Copy, Forward, Heart, Star, CircleSlash, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Zap, Gem, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Store, Mic, EyeOff, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, FileText, Bug, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy, AtSign } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
@@ -47,6 +47,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
+import { Logo } from "./logo";
 import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
@@ -427,6 +428,7 @@ function SettingsSection({ section }: { section: string }) {
   if (section === "plus-colour") return <PlusColourPage />;
   if (section === "plus-icon") return <PlusIconPage />;
   if (section === "chat-backup") return <ChatBackupPage />;
+  if (section === "plus") return <PlusFrame />;
   return (
     <>
       <SubHeader
@@ -437,6 +439,28 @@ function SettingsSection({ section }: { section: string }) {
         <div ref={found}>{title ? <SectionBody section={section} /> : <BackToSettings />}</div>
       </ScrollPage>
     </>
+  );
+}
+
+// The Plus page's own frame, as WhatsApp Plus has: the app's colour all round, with Parley's mark and the way back on it, and
+// everything else on one rounded sheet set into it (the app's PlusFrame).
+function PlusFrame() {
+  const router = useRouter();
+  const t = useT();
+  return (
+    <div data-plus-frame className="plus-frame flex min-h-0 w-full flex-1 flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+      <div className="relative grid h-[60px] shrink-0 place-items-center px-3">
+        <button type="button" aria-label={t("settings.back")} onClick={() => goBack(router, "/settings")} className="metal hit-area absolute start-3 grid size-11 place-items-center rounded-full active:scale-[0.94] split:hidden">
+          <BackChevron size={27} strokeWidth={2} className="rtl:-scale-x-100" aria-hidden />
+        </button>
+        <Logo size={30} />
+      </div>
+      <div className="mx-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[34px] bg-background">
+        <ScrollPage edge={false} className="pb-5">
+          <SectionBody section="plus" />
+        </ScrollPage>
+      </div>
+    </div>
   );
 }
 
@@ -2344,7 +2368,7 @@ function HelpSection() {
   const t = useT();
   // Keyboard shortcuts are for a computer's keyboard; a phone or a tablet doesn't list them.
   const desktop = useIsComputer();
-  const [open, setOpen] = useState<number | null>(0);
+  const [open, setOpen] = useState<number | null>(null);
   const [keys, setKeys] = useState(false);
   const [feedback, setFeedback] = useState(false);
   return (
@@ -2353,7 +2377,7 @@ function HelpSection() {
           policy, and the terms). A phone has no keyboard to list, so its first group has the one row. */}
       <Group>
         {desktop && <Row icon={Keyboard} title={t("chats.menu.keyboard")} onClick={() => setKeys(true)} />}
-        <Row icon={MessageSquare} title={t("chats.feedback.title")} chevron={false} onClick={() => setFeedback(true)} />
+        <Row icon={Bug} title={t("chats.feedback.title")} chevron={false} onClick={() => setFeedback(true)} />
       </Group>
       <ShortcutsSheet open={keys} onClose={() => setKeys(false)} />
       <Group>

@@ -1,5 +1,6 @@
 package app.parley.android.ui.connect
 
+import app.parley.android.ui.components.hinted
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
@@ -442,8 +443,9 @@ private fun sayHiSheet(card: JSONObject, onSent: () -> Unit) {
             Column {
                 Txt(t("meet.sayHi.noteLabel"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.Medium, modifier = Modifier.padding(start = 2.dp, bottom = 8.dp))
                 Box(Modifier.fillMaxWidth().heightIn(min = 104.dp).clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
-                    if (note.isEmpty()) Txt(t("meet.sayHi.notePlaceholder"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground)
-                    BasicTextField(note, { if (it.length <= NOTE_MAX) note = it }, textStyle = P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("meet.sayHi.noteLabel") })
+                    val hint = app.parley.android.ui.components.rememberHint()
+                    if (note.isEmpty()) hint.Show { Txt(t("meet.sayHi.notePlaceholder"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground) }
+                    BasicTextField(note, { if (it.length <= NOTE_MAX) note = it }, textStyle = P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth().semantics { contentDescription = t("meet.sayHi.noteLabel") })
                 }
                 Txt(t("meet.sayHi.count", "count" to note.length, "max" to NOTE_MAX), P.type.caption.copy(fontSize = 12.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, align = TextAlign.End, modifier = Modifier.fillMaxWidth().padding(top = 6.dp, end = 2.dp))
             }

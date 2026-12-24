@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
 import androidx.compose.animation.core.Animatable
@@ -541,13 +542,14 @@ fun StatusViewer(nav: Navigator, userId: String) {
                             }
                             Row(Modifier.weight(1f).height(44.dp).liquidGlass(face, CircleShape).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                                    if (reply.isEmpty()) Txt(t("status.story.replyTo", "name" to first), P.type.body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 1)
+                                    val hint = app.parley.android.ui.components.rememberHint()
+                                    if (reply.isEmpty()) hint.Show { Txt(t("status.story.replyTo", "name" to first), P.type.body.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 1) }
                                     androidx.compose.foundation.text.BasicTextField(
                                         reply, { if (it.length <= 4000) reply = it }, singleLine = true,
                                         textStyle = P.type.body.copy(fontSize = 15.sp, color = Color.White), cursorBrush = androidx.compose.ui.graphics.SolidColor(Color.White),
                                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Send),
                                         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSend = { send() }),
-                                        modifier = Modifier.fillMaxWidth().focusRequester(focus).onFocusChanged { if (typing && !it.isFocused && reply.isBlank()) replying = false; typing = it.isFocused },
+                                        modifier = Modifier.hinted(hint).fillMaxWidth().focusRequester(focus).onFocusChanged { if (typing && !it.isFocused && reply.isBlank()) replying = false; typing = it.isFocused },
                                     )
                                 }
                                 val ready = reply.isNotBlank()

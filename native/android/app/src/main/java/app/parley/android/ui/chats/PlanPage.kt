@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.draw.drawBehind
@@ -1158,7 +1159,8 @@ private fun ReplyField(value: String, onSave: (String) -> Unit) {
     var focused by remember { mutableStateOf(false) }
     val save = { if (text.trim() != value.trim()) onSave(text.trim()) }
     Box(Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(horizontal = 12.dp, vertical = 11.dp)) {
-        if (text.isEmpty()) Txt(t("chats.plan.yourReply"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground)
+        val hint = app.parley.android.ui.components.rememberHint()
+        if (text.isEmpty()) hint.Show { Txt(t("chats.plan.yourReply"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground) }
         androidx.compose.foundation.text.BasicTextField(
             value = text,
             onValueChange = { text = it.take(200) },
@@ -1166,7 +1168,7 @@ private fun ReplyField(value: String, onSave: (String) -> Unit) {
             cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Done),
             keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { save() }),
-            modifier = Modifier.fillMaxWidth().onFocusChanged { f -> if (focused && !f.isFocused) save(); focused = f.isFocused },
+            modifier = Modifier.hinted(hint).fillMaxWidth().onFocusChanged { f -> if (focused && !f.isFocused) save(); focused = f.isFocused },
         )
     }
 }

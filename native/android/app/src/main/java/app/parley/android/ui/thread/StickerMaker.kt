@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.hinted
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas as ACanvas
@@ -322,13 +323,14 @@ private fun Maker(uri: Uri, onClose: () -> Unit, onMade: (String) -> Unit) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) {
-                                if (w.value.isEmpty()) Txt(t("thread.stickerMaker.textPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1)
+                                val hint = app.parley.android.ui.components.rememberHint()
+                                if (w.value.isEmpty()) hint.Show { Txt(t("thread.stickerMaker.textPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1) }
                                 BasicTextField(
                                     w.value, { v -> words = w.copy(value = v.take(40)) },
                                     textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, color = Color.White), cursorBrush = SolidColor(Color.White), singleLine = true,
                                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
                                     keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
-                                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("thread.stickerMaker.text") },
+                                    modifier = Modifier.hinted(hint).fillMaxWidth().semantics { contentDescription = t("thread.stickerMaker.text") },
                                 )
                             }
                             if (w.value.isNotEmpty()) Box(Modifier.size(34.dp).clip(CircleShape).semantics { contentDescription = t("thread.stickerMaker.removeText"); role = Role.Button }.press(scaleTo = 0.9f) { words = w.copy(value = "") }, contentAlignment = Alignment.Center) {

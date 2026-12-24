@@ -672,7 +672,7 @@ object Wallpapers {
             // The square and the hue strip under it, each with a knob that lifts into glass (GlassPad).
             val r = 14.dp
             app.parley.android.ui.components.GlassPad(
-                s, 1f - v, hex(current), { x, y -> s = x; v = 1f - y; live.value(now()) }, Modifier.fillMaxWidth().aspectRatio(2f), onDone = commit,
+                s, 1f - v, hex(current), { x, y -> s = x; v = 1f - y; live.value(now()) }, Modifier.fillMaxWidth().aspectRatio(1.6f), onDone = commit, solid = true,
             ) {
                 val round = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx())
                 drawRoundRect(Brush.horizontalGradient(listOf(Color.White, Color.hsv(h, 1f, 1f)), startX = r.toPx(), endX = size.width - r.toPx()), cornerRadius = round)
