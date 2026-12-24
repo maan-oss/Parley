@@ -36,7 +36,12 @@ for (const [size, opts] of [["phone", { viewport: { width: 393, height: 740 }, h
     if (size === "phone") {
       const cdp = await ctx.newCDPSession(page);
       for (let i = 0, last = null; i < 60; i++) {
-        await cdp.send("Input.synthesizeScrollGesture", { x: width / 2, y: height * 0.7, yDistance: -height * 0.55, speed: 6000, gestureSourceType: "touch" });
+        // A finger's own path up the screen (the browser's made-up scroll gesture moves nothing inside a page's own scroller).
+        const touch = (type, y) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x: width / 2, y }] });
+        await touch("touchStart", height * 0.75);
+        for (let k = 1; k <= 12; k++) await touch("touchMove", height * (0.75 - k * 0.05));
+        await touch("touchEnd");
+        await page.waitForTimeout(120);
         const now = (await page.evaluate(measure)).over;
         if (now === last) break;
         last = now;
