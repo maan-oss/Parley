@@ -327,7 +327,7 @@ export const zhTW: Translation<typeof en> = {
   "feedback.placeholder": "例如：我封存聊天後，列表就無法捲動了。",
   "feedback.tooShort": "請簡單說明發生了什麼事。",
   "feedback.limit": "你在過去一小時內已傳送多則回報。請稍後再試。",
-  "feedback.note": "會隨報告一併送出你所在的畫面和瀏覽器資訊，絕不包含你的訊息。",
+  "feedback.note": "傳送給我們的途中已加密，絕不包含你的訊息。",
   "feedback.send": "傳送回報",
   "feedback.sending": "傳送中…",
   "feedback.thanksTitle": "感謝你的回報",

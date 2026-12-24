@@ -327,7 +327,7 @@ export const af: Translation<typeof en> = {
   "feedback.placeholder": "Byvoorbeeld: nadat ek ’n klets geargiveer het, het die lys opgehou rol.",
   "feedback.tooShort": "Voeg ’n paar woorde oor wat gebeur het, by.",
   "feedback.limit": "U het die afgelope uur verskeie verslae gestuur. Probeer weer ’n bietjie later.",
-  "feedback.note": "Word saam met die skerm waarop u was en u blaaier gestuur, nooit u boodskappe nie.",
+  "feedback.note": "Geënkripteer op pad na ons. Jou boodskappe word nooit saamgestuur nie.",
   "feedback.send": "Stuur verslag",
   "feedback.sending": "Stuur…",
   "feedback.thanksTitle": "Dankie dat u ons laat weet het",

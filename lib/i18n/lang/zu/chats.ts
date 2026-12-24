@@ -327,7 +327,7 @@ export const zu: Translation<typeof en> = {
   "feedback.placeholder": "Isibonelo: ngemva kokugcina ingxoxo, uhlu lwayeka ukunyakaza.",
   "feedback.tooShort": "Engeza amagama ambalwa ngokwenzekile.",
   "feedback.limit": "Uthumele imibiko eminingi ngehora elidlule. Zama futhi ngemva kwesikhathi esincane.",
-  "feedback.note": "Ithunyelwa nesikrini obesikuso nesiphequluli sakho, hhayi imilayezo yakho.",
+  "feedback.note": "Kubethelwe endleleni eza kithi. Imilayezo yakho ayifakwa neze.",
   "feedback.send": "Thumela umbiko",
   "feedback.sending": "Iyathumela…",
   "feedback.thanksTitle": "Siyabonga ngokusitshela",

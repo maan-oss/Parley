@@ -338,7 +338,7 @@ export const cs: Translation<typeof en> = {
   "feedback.placeholder": "Například: po archivaci chatu se seznam přestal posouvat.",
   "feedback.tooShort": "Napište několik slov o tom, co se stalo.",
   "feedback.limit": "Za poslední hodinu jste odeslali několik hlášení. Zkuste to za chvíli znovu.",
-  "feedback.note": "Odešle se spolu s obrazovkou, na které jste byli, a vaším prohlížečem, nikdy vaše zprávy.",
+  "feedback.note": "Cestou k nám je to šifrované. Vaše zprávy se nikdy nepřikládají.",
   "feedback.send": "Odeslat hlášení",
   "feedback.sending": "Odesílání…",
   "feedback.thanksTitle": "Děkujeme, že jste nám napsali",

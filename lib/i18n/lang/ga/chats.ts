@@ -342,7 +342,7 @@ export const ga: Translation<typeof en> = {
   "feedback.placeholder": "Mar shampla: tar éis dom comhrá a chartlannú, stad an liosta de bheith ag scrolláil.",
   "feedback.tooShort": "Cuir cúpla focal leis faoi cad a tharla.",
   "feedback.limit": "Sheol tú tuairiscí go leor sa uair an chloig seo caite. Bain triail eile as beagán níos déanaí.",
-  "feedback.note": "Seoltar é leis an scáileán a raibh tú air, agus le do bhrabhsálaí, ní riamh le do theachtaireachtaí.",
+  "feedback.note": "Criptithe ar a bhealach chugainn. Ní chuirtear do theachtaireachtaí leis riamh.",
   "feedback.send": "Seol an tuairisc",
   "feedback.sending": "Ag seoladh…",
   "feedback.thanksTitle": "Go raibh maith agat as an bhfaisnéis",

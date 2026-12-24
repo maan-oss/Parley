@@ -327,7 +327,7 @@ export const sq: Translation<typeof en> = {
   "feedback.placeholder": "Për shembull: pasi arkivova një bisedë, lista pushoi së lëvizuri.",
   "feedback.tooShort": "Shtoni disa fjalë për atë që ndodhi.",
   "feedback.limit": "Keni dërguar disa raporte në orën e fundit. Provoni përsëri pak më vonë.",
-  "feedback.note": "Dërgohet me ekranin ku ndodheshit dhe shfletuesin tuaj, kurrë me mesazhet tuaja.",
+  "feedback.note": "I koduar rrugës për te ne. Mesazhet e tua nuk përfshihen kurrë.",
   "feedback.send": "Dërgo raportin",
   "feedback.sending": "Duke dërguar…",
   "feedback.thanksTitle": "Faleminderit që na tregoni",

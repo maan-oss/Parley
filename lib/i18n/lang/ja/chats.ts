@@ -327,7 +327,7 @@ export const ja: Translation<typeof en> = {
   "feedback.placeholder": "例：チャットをアーカイブしたら、一覧がスクロールできなくなりました。",
   "feedback.tooShort": "何が起きたかを、もう少し書いてください。",
   "feedback.limit": "この1時間に何度か報告が送信されています。少し時間をおいてから、もう一度お試しください。",
-  "feedback.note": "表示していた画面とブラウザーの情報とともに送信されます。メッセージの内容は送信されません。",
+  "feedback.note": "送信中は暗号化されます。メッセージが含まれることはありません。",
   "feedback.send": "報告を送信",
   "feedback.sending": "送信しています…",
   "feedback.thanksTitle": "ご報告ありがとうございます",

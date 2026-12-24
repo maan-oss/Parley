@@ -349,7 +349,7 @@ export const en = {
   "feedback.placeholder": "For example: after I archived a chat, the list stopped scrolling.",
   "feedback.tooShort": "Add a few words about what happened.",
   "feedback.limit": "You’ve sent several reports in the last hour. Try again a little later.",
-  "feedback.note": "Sent with the screen you were on and your browser, never your messages.",
+  "feedback.note": "Encrypted on its way to us. Your messages are never included.",
   "feedback.send": "Send report",
   "feedback.sending": "Sending…",
   "feedback.thanksTitle": "Thanks for telling us",

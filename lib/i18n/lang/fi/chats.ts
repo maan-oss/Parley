@@ -327,7 +327,7 @@ export const fi: Translation<typeof en> = {
   "feedback.placeholder": "Esimerkiksi: arkistoin keskustelun, ja luettelo lakkasi vierimästä.",
   "feedback.tooShort": "Kirjoita muutama sana siitä, mitä tapahtui.",
   "feedback.limit": "Olette lähettäneet useita ilmoituksia viimeisen tunnin aikana. Yritä hetken päästä uudelleen.",
-  "feedback.note": "Lähetetään mukana näkymä, jossa olitte, ja selaimenne tiedot. Viestejänne ei lähetetä koskaan.",
+  "feedback.note": "Salattu matkalla meille. Viestejäsi ei koskaan liitetä mukaan.",
   "feedback.send": "Lähetä ilmoitus",
   "feedback.sending": "Lähetetään…",
   "feedback.thanksTitle": "Kiitos, että kerroitte",

@@ -327,7 +327,7 @@ export const nb: Translation<typeof en> = {
   "feedback.placeholder": "For eksempel: etter at jeg arkiverte en chat, sluttet listen å scrolle.",
   "feedback.tooShort": "Skriv noen ord om hva som skjedde.",
   "feedback.limit": "Du har sendt flere rapporter den siste timen. Prøv igjen litt senere.",
-  "feedback.note": "Sendes sammen med skjermen du var på og nettleseren din, aldri meldingene dine.",
+  "feedback.note": "Kryptert på vei til oss. Meldingene dine blir aldri med.",
   "feedback.send": "Send rapport",
   "feedback.sending": "Sender…",
   "feedback.thanksTitle": "Takk for at du sier fra",

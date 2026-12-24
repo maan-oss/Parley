@@ -327,7 +327,7 @@ export const vi: Translation<typeof en> = {
   "feedback.placeholder": "Ví dụ: sau khi tôi lưu trữ một trò chuyện, danh sách không cuộn được nữa.",
   "feedback.tooShort": "Hãy thêm vài từ mô tả chuyện đã xảy ra.",
   "feedback.limit": "Bạn đã gửi nhiều báo lỗi trong giờ qua. Hãy thử lại sau một lát.",
-  "feedback.note": "Gửi kèm màn hình bạn đang xem và trình duyệt của bạn, không bao giờ gửi tin nhắn của bạn.",
+  "feedback.note": "Được mã hóa trên đường đến chúng tôi. Tin nhắn của bạn không bao giờ được gửi kèm.",
   "feedback.send": "Gửi báo lỗi",
   "feedback.sending": "Đang gửi…",
   "feedback.thanksTitle": "Cảm ơn bạn đã cho chúng tôi biết",

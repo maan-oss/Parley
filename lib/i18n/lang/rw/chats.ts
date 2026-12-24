@@ -327,7 +327,7 @@ export const rw: Translation<typeof en> = {
   "feedback.placeholder": "Urugero: nyuma yo gushyira ikiganiro mu bubiko, urutonde rwahagaritse kumanuka.",
   "feedback.tooShort": "Ongeramo amagambo make ku byabaye.",
   "feedback.limit": "Wohereje raporo nyinshi mu isaha ishize. Ongera ugerageze nyuma gato.",
-  "feedback.note": "Byoherezwa hamwe n’ecran wari uriho n’ibiranga browser yawe, ntabwo ari ubutumwa bwawe.",
+  "feedback.note": "Birahishwa mu nzira bitugeraho. Ubutumwa bwawe ntibwigera bwoherezwa.",
   "feedback.send": "Ohereza raporo",
   "feedback.sending": "Birimo koherezwa…",
   "feedback.thanksTitle": "Murakoze kutubwira",

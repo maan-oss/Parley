@@ -333,7 +333,7 @@ export const ro: Translation<typeof en> = {
   "feedback.placeholder": "De exemplu: după ce am arhivat o conversație, lista nu mai putea fi derulată.",
   "feedback.tooShort": "Adăugați câteva cuvinte despre ce s-a întâmplat.",
   "feedback.limit": "Ați trimis mai multe rapoarte în ultima oră. Încercați din nou puțin mai târziu.",
-  "feedback.note": "Se trimit împreună cu ecranul pe care vă aflați și cu browserul dumneavoastră, niciodată mesajele dumneavoastră.",
+  "feedback.note": "Criptat pe drum spre noi. Mesajele dvs. nu sunt incluse niciodată.",
   "feedback.send": "Trimiteți raportul",
   "feedback.sending": "Se trimite…",
   "feedback.thanksTitle": "Vă mulțumim că ne-ați spus",

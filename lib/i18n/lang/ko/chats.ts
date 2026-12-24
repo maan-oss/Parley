@@ -327,7 +327,7 @@ export const ko: Translation<typeof en> = {
   "feedback.placeholder": "예: 채팅을 보관한 뒤 목록이 스크롤되지 않았어요.",
   "feedback.tooShort": "무슨 일이 있었는지 몇 마디 적어 주세요.",
   "feedback.limit": "최근 한 시간 동안 여러 번 신고하셨어요. 조금 뒤에 다시 시도해 주세요.",
-  "feedback.note": "보고 계시던 화면과 브라우저 정보만 보내며, 메시지 내용은 보내지 않아요.",
+  "feedback.note": "전송되는 동안 암호화됩니다. 메시지는 절대 포함되지 않습니다.",
   "feedback.send": "신고 보내기",
   "feedback.sending": "보내는 중…",
   "feedback.thanksTitle": "알려 주셔서 감사해요",

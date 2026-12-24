@@ -327,7 +327,7 @@ export const id: Translation<typeof en> = {
   "feedback.placeholder": "Contoh: setelah saya mengarsipkan chat, daftarnya berhenti bisa digulir.",
   "feedback.tooShort": "Tambahkan beberapa kata tentang apa yang terjadi.",
   "feedback.limit": "Anda sudah mengirim beberapa laporan dalam satu jam terakhir. Coba lagi sebentar lagi.",
-  "feedback.note": "Dikirim beserta layar yang sedang Anda lihat dan browser Anda, tidak pernah pesan Anda.",
+  "feedback.note": "Dienkripsi dalam perjalanan ke kami. Pesan Anda tidak pernah disertakan.",
   "feedback.send": "Kirim laporan",
   "feedback.sending": "Mengirim…",
   "feedback.thanksTitle": "Terima kasih sudah memberi tahu kami",

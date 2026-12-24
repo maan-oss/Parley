@@ -327,7 +327,7 @@ export const ms: Translation<typeof en> = {
   "feedback.placeholder": "Contohnya: selepas saya mengarkibkan sembang, senarai itu berhenti tatal.",
   "feedback.tooShort": "Tambahkan beberapa perkataan tentang apa yang berlaku.",
   "feedback.limit": "Anda telah menghantar beberapa laporan dalam sejam terakhir. Cuba lagi sebentar nanti.",
-  "feedback.note": "Dihantar bersama skrin yang anda lihat dan pelayar anda, tidak sekali-kali mesej anda.",
+  "feedback.note": "Disulitkan dalam perjalanan kepada kami. Mesej anda tidak pernah disertakan.",
   "feedback.send": "Hantar laporan",
   "feedback.sending": "Sedang menghantar…",
   "feedback.thanksTitle": "Terima kasih kerana memberitahu kami",

@@ -327,7 +327,7 @@ export const fil: Translation<typeof en> = {
   "feedback.placeholder": "Halimbawa: pagkatapos kong i-archive ang isang chat, hindi na gumalaw ang listahan.",
   "feedback.tooShort": "Magdagdag ng ilang salita tungkol sa nangyari.",
   "feedback.limit": "Nakapagpadala ka na ng ilang ulat sa nakaraang oras. Subukan ulit mamaya.",
-  "feedback.note": "Ipinapadala kasama ng screen na nakabukas at ng iyong browser, hindi kailanman ang iyong mga mensahe.",
+  "feedback.note": "Naka-encrypt habang papunta sa amin. Hindi kailanman kasama ang mga mensahe mo.",
   "feedback.send": "Ipadala ang ulat",
   "feedback.sending": "Ipinapadala…",
   "feedback.thanksTitle": "Salamat sa pagsabi sa amin",

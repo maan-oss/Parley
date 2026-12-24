@@ -328,7 +328,7 @@ export const ptPT: Translation<typeof en> = {
   "feedback.placeholder": "Por exemplo: depois de arquivar uma conversa, a lista deixou de deslizar.",
   "feedback.tooShort": "Acrescente algumas palavras sobre o que aconteceu.",
   "feedback.limit": "Enviou vários relatos na última hora. Tente novamente daqui a pouco.",
-  "feedback.note": "Enviado com o ecrã em que estava e com o seu navegador, nunca com as suas mensagens.",
+  "feedback.note": "Encriptado no caminho até nós. As suas mensagens nunca são incluídas.",
   "feedback.send": "Enviar relato",
   "feedback.sending": "A enviar…",
   "feedback.thanksTitle": "Obrigado por nos informar",

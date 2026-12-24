@@ -327,7 +327,7 @@ export const et: Translation<typeof en> = {
   "feedback.placeholder": "Näiteks: pärast vestluse arhiveerimist lakkas loend kerimast.",
   "feedback.tooShort": "Lisage paar sõna, mis juhtus.",
   "feedback.limit": "Olete viimase tunni jooksul saatnud mitu teadet. Proovige natuke hiljem uuesti.",
-  "feedback.note": "Saadetakse koos ekraaniga, millel olite, ja teie brauseriga, mitte kunagi teie sõnumid.",
+  "feedback.note": "Teel meieni krüpteeritud. Sinu sõnumeid ei lisata kunagi.",
   "feedback.send": "Saada teade",
   "feedback.sending": "Saatmine…",
   "feedback.thanksTitle": "Aitäh, et teatasite",

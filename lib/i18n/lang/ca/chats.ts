@@ -328,7 +328,7 @@ export const ca: Translation<typeof en> = {
   "feedback.placeholder": "Per exemple: després d’arxivar un xat, la llista ha deixat de desplaçar-se.",
   "feedback.tooShort": "Escrigui unes quantes paraules sobre el que ha passat.",
   "feedback.limit": "Ha enviat diversos informes durant l’última hora. Torni-ho a provar una mica més tard.",
-  "feedback.note": "S’envia amb la pantalla on era i amb el seu navegador, mai amb els seus missatges.",
+  "feedback.note": "Xifrat de camí cap a nosaltres. Els teus missatges no s’hi inclouen mai.",
   "feedback.send": "Enviar l’informe",
   "feedback.sending": "Enviant…",
   "feedback.thanksTitle": "Gràcies per avisar-nos",

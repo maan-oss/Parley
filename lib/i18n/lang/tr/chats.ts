@@ -327,7 +327,7 @@ export const tr: Translation<typeof en> = {
   "feedback.placeholder": "Örneğin: bir sohbeti arşivledikten sonra liste kaydırılmaz oldu.",
   "feedback.tooShort": "Ne olduğunu birkaç kelimeyle yazın.",
   "feedback.limit": "Son bir saatte birkaç rapor gönderdiniz. Biraz sonra tekrar deneyin.",
-  "feedback.note": "Açık olan ekran ve tarayıcınızla birlikte gönderilir. Mesajlarınız hiçbir zaman gönderilmez.",
+  "feedback.note": "Bize gelirken şifrelenir. Mesajlarınız asla eklenmez.",
   "feedback.send": "Raporu gönder",
   "feedback.sending": "Gönderiliyor…",
   "feedback.thanksTitle": "Bize bildirdiğiniz için teşekkürler",

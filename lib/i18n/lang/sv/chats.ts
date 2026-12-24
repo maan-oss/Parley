@@ -327,7 +327,7 @@ export const sv: Translation<typeof en> = {
   "feedback.placeholder": "Till exempel: efter att jag arkiverade en chatt gick det inte att rulla i listan.",
   "feedback.tooShort": "Skriv några ord om vad som hände.",
   "feedback.limit": "Ni har skickat flera rapporter under den senaste timmen. Försök igen lite senare.",
-  "feedback.note": "Skickas tillsammans med skärmen ni var på och er webbläsare, aldrig era meddelanden.",
+  "feedback.note": "Krypterat på väg till oss. Dina meddelanden följer aldrig med.",
   "feedback.send": "Skicka rapport",
   "feedback.sending": "Skickar…",
   "feedback.thanksTitle": "Tack för att ni berättar",

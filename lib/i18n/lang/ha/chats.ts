@@ -327,7 +327,7 @@ export const ha: Translation<typeof en> = {
   "feedback.placeholder": "Misali: bayan na adana hira, jerin ya daina gungurawa.",
   "feedback.tooShort": "Ƙara ƴan kalmomi game da abin da ya faru.",
   "feedback.limit": "Kun aika rahotanni da yawa a cikin awa ɗaya da ta wuce. Sake gwadawa ɗan lokaci daga baya.",
-  "feedback.note": "Ana aika shi tare da allon da kuke ciki da burauzarku, ba saƙonninku ba.",
+  "feedback.note": "An ɓoye shi a hanyar zuwa gare mu. Ba a taɓa haɗa saƙonninka.",
   "feedback.send": "Aika rahoto",
   "feedback.sending": "Ana aikawa…",
   "feedback.thanksTitle": "Mun gode da faɗa mana",

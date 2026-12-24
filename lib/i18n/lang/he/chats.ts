@@ -328,7 +328,7 @@ export const he: Translation<typeof en> = {
   "feedback.placeholder": "למשל: אחרי שהעברתי צ'אט לארכיון, הרשימה הפסיקה להיגלל.",
   "feedback.tooShort": "הוסף כמה מילים על מה שקרה.",
   "feedback.limit": "שלחת כמה דיווחים בשעה האחרונה. נסה שוב מאוחר יותר.",
-  "feedback.note": "נשלח יחד עם המסך שבו היית והדפדפן שלך, אבל לעולם לא עם ההודעות שלך.",
+  "feedback.note": "מוצפן בדרך אלינו. ההודעות שלך אף פעם לא מצורפות.",
   "feedback.send": "שלח דיווח",
   "feedback.sending": "שולח…",
   "feedback.thanksTitle": "תודה שסיפרת לנו",

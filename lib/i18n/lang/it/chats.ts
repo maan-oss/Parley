@@ -334,7 +334,7 @@ export const it: Translation<typeof en> = {
   "feedback.placeholder": "Ad esempio: dopo aver archiviato una chat, l’elenco ha smesso di scorrere.",
   "feedback.tooShort": "Aggiunga qualche parola su cosa è successo.",
   "feedback.limit": "Ha inviato più segnalazioni nell’ultima ora. Riprovi tra poco.",
-  "feedback.note": "Inviata con la schermata che stava usando e il browser, mai con i suoi messaggi.",
+  "feedback.note": "Crittografato nel percorso verso di noi. I tuoi messaggi non sono mai inclusi.",
   "feedback.send": "Invia segnalazione",
   "feedback.sending": "Invio in corso…",
   "feedback.thanksTitle": "Grazie per la segnalazione",

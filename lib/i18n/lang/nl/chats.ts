@@ -327,7 +327,7 @@ export const nl: Translation<typeof en> = {
   "feedback.placeholder": "Bijvoorbeeld: nadat ik een chat had gearchiveerd, stopte de lijst met scrollen.",
   "feedback.tooShort": "Voeg een paar woorden toe over wat er is gebeurd.",
   "feedback.limit": "U heeft het afgelopen uur meerdere meldingen verstuurd. Probeer het later nog eens.",
-  "feedback.note": "Wordt verstuurd met het scherm waarop u was en uw browser, nooit met uw berichten.",
+  "feedback.note": "Versleuteld onderweg naar ons. Je berichten worden nooit meegestuurd.",
   "feedback.send": "Melding versturen",
   "feedback.sending": "Versturen…",
   "feedback.thanksTitle": "Bedankt voor uw melding",

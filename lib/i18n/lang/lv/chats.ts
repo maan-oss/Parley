@@ -334,7 +334,7 @@ export const lv: Translation<typeof en> = {
   "feedback.placeholder": "Piemēram: pēc tam, kad arhivēju tērzēšanu, saraksts pārstāja ritināties.",
   "feedback.tooShort": "Pievienojiet dažus vārdus par to, kas notika.",
   "feedback.limit": "Pēdējās stundas laikā nosūtītas vairākas atskaites. Mēģiniet vēlreiz nedaudz vēlāk.",
-  "feedback.note": "Tiek nosūtīts kopā ar ekrānu, kurā atradāties, un jūsu pārlūkprogrammu. Ziņas nekad netiek nosūtītas.",
+  "feedback.note": "Ceļā pie mums šifrēts. Jūsu ziņas nekad netiek pievienotas.",
   "feedback.send": "Sūtīt atskaiti",
   "feedback.sending": "Sūta…",
   "feedback.thanksTitle": "Paldies, ka pastāstījāt",

@@ -327,7 +327,7 @@ export const sw: Translation<typeof en> = {
   "feedback.placeholder": "Mfano: baada ya kuhifadhi mazungumzo, orodha iliacha kusogea.",
   "feedback.tooShort": "Ongeza maneno machache kuhusu kilichotokea.",
   "feedback.limit": "Umetuma ripoti kadhaa ndani ya saa iliyopita. Jaribu tena baadaye kidogo.",
-  "feedback.note": "Inatumwa pamoja na skrini uliyokuwa nayo na kivinjari chako, kamwe si ujumbe wako.",
+  "feedback.note": "Umesimbwa ukiwa njiani kutufikia. Ujumbe wako haujumuishwi kamwe.",
   "feedback.send": "Tuma ripoti",
   "feedback.sending": "Inatuma…",
   "feedback.thanksTitle": "Asante kwa kutuambia",

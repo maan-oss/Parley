@@ -327,7 +327,7 @@ export const hu: Translation<typeof en> = {
   "feedback.placeholder": "Például: miután archiváltam egy csevegést, a lista már nem görgethető.",
   "feedback.tooShort": "Írjon néhány szót arról, mi történt.",
   "feedback.limit": "Az elmúlt órában több jelentést is küldött. Próbálja újra kis idő múlva.",
-  "feedback.note": "A jelentés a képernyővel és a böngészővel együtt érkezik, üzenetei viszont soha.",
+  "feedback.note": "Hozzánk titkosítva érkezik. Az üzeneteid soha nincsenek benne.",
   "feedback.send": "Jelentés küldése",
   "feedback.sending": "Küldés…",
   "feedback.thanksTitle": "Köszönjük, hogy szólt",

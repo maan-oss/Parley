@@ -332,7 +332,7 @@ export const sr: Translation<typeof en> = {
   "feedback.placeholder": "Na primer: posle arhiviranja ćaskanja lista je prestala da se pomera.",
   "feedback.tooShort": "Dodajte nekoliko reči o tome šta se desilo.",
   "feedback.limit": "Poslali ste više prijava u poslednjih sat vremena. Pokušajte ponovo malo kasnije.",
-  "feedback.note": "Šalje se zajedno sa ekranom na kom ste bili i vašim pregledačem, nikada vaše poruke.",
+  "feedback.note": "Шифровано на путу до нас. Ваше поруке се никада не прилажу.",
   "feedback.send": "Pošaljite prijavu",
   "feedback.sending": "Šaljemo…",
   "feedback.thanksTitle": "Hvala što ste nam javili",

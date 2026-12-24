@@ -327,7 +327,7 @@ export const uz: Translation<typeof en> = {
   "feedback.placeholder": "Masalan: suhbatni arxivlaganimdan keyin ro‘yxat aylanishni to‘xtatdi.",
   "feedback.tooShort": "Nima bo‘lganini bir necha so‘z bilan yozing.",
   "feedback.limit": "Oxirgi soat ichida bir nechta xabar yubordingiz. Biroz keyinroq qayta urinib ko‘ring.",
-  "feedback.note": "Siz turgan ekran va brauzeringiz ma’lumoti bilan yuboriladi, xabarlaringiz hech qachon yuborilmaydi.",
+  "feedback.note": "Bizga yetguncha shifrlangan bo‘ladi. Xabarlaringiz hech qachon qo‘shilmaydi.",
   "feedback.send": "Xabarni yuborish",
   "feedback.sending": "Yuborilmoqda…",
   "feedback.thanksTitle": "Xabar berganingiz uchun rahmat",

@@ -328,7 +328,7 @@ export const fr: Translation<typeof en> = {
   "feedback.placeholder": "Par exemple : après avoir archivé une discussion, la liste ne défilait plus.",
   "feedback.tooShort": "Ajoutez quelques mots sur ce qui s’est passé.",
   "feedback.limit": "Vous avez envoyé plusieurs signalements dans l’heure. Réessayez un peu plus tard.",
-  "feedback.note": "Envoyé avec l’écran où vous étiez et votre navigateur, jamais vos messages.",
+  "feedback.note": "Chiffré en chemin vers nous. Vos messages ne sont jamais inclus.",
   "feedback.send": "Envoyer",
   "feedback.sending": "Envoi…",
   "feedback.thanksTitle": "Merci de nous l’avoir dit",

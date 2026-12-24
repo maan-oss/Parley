@@ -335,7 +335,7 @@ export const lt: Translation<typeof en> = {
   "feedback.placeholder": "Pavyzdžiui: po to, kai archyvavau pokalbį, sąrašas nebeslinko.",
   "feedback.tooShort": "Parašykite keletą žodžių apie tai, kas nutiko.",
   "feedback.limit": "Per paskutinę valandą išsiuntėte kelis pranešimus. Bandykite dar kartą šiek tiek vėliau.",
-  "feedback.note": "Siunčiama kartu su ekranu, kuriame buvote, ir jūsų naršykle, niekada ne jūsų žinutėmis.",
+  "feedback.note": "Pakeliui pas mus užšifruota. Jūsų žinutės niekada nepridedamos.",
   "feedback.send": "Siųsti pranešimą",
   "feedback.sending": "Siunčiama…",
   "feedback.thanksTitle": "Dėkojame, kad pranešėte",

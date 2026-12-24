@@ -327,7 +327,7 @@ export const de: Translation<typeof en> = {
   "feedback.placeholder": "Zum Beispiel: Nachdem ich einen Chat archiviert habe, lässt sich die Liste nicht mehr scrollen.",
   "feedback.tooShort": "Schreiben Sie ein paar Worte dazu, was passiert ist.",
   "feedback.limit": "Sie haben in der letzten Stunde mehrere Meldungen gesendet. Versuchen Sie es etwas später noch einmal.",
-  "feedback.note": "Wird zusammen mit dem Bildschirm, auf dem Sie waren, und Ihrem Browser gesendet, aber nie mit Ihren Nachrichten.",
+  "feedback.note": "Auf dem Weg zu uns verschlüsselt. Ihre Nachrichten sind nie dabei.",
   "feedback.send": "Meldung senden",
   "feedback.sending": "Wird gesendet…",
   "feedback.thanksTitle": "Danke für Ihre Rückmeldung",

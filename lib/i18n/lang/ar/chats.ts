@@ -355,7 +355,7 @@ export const ar: Translation<typeof en> = {
   "feedback.placeholder": "مثلًا: بعد أرشفة دردشة توقفت القائمة عن التمرير.",
   "feedback.tooShort": "أضف بضع كلمات عمّا حدث.",
   "feedback.limit": "أرسلت عدة بلاغات خلال الساعة الأخيرة. حاول مرة أخرى بعد قليل.",
-  "feedback.note": "يُرسل مع الشاشة التي كنت فيها ومتصفحك، ولا تُرسل رسائلك أبدًا.",
+  "feedback.note": "مشفّر في طريقه إلينا. لا تُرسل رسائلك معه أبدًا.",
   "feedback.send": "إرسال البلاغ",
   "feedback.sending": "جارٍ الإرسال…",
   "feedback.thanksTitle": "شكرًا لإخبارنا",

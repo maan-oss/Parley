@@ -327,7 +327,7 @@ export const da: Translation<typeof en> = {
   "feedback.placeholder": "For eksempel: Efter jeg arkiverede en chat, holdt listen op med at scrolle.",
   "feedback.tooShort": "Skriv et par ord om, hvad der skete.",
   "feedback.limit": "Du har sendt flere rapporter i løbet af den sidste time. Prøv igen om lidt.",
-  "feedback.note": "Sendes sammen med den skærm, du var på, og din browser, aldrig dine beskeder.",
+  "feedback.note": "Krypteret på vej til os. Dine beskeder sendes aldrig med.",
   "feedback.send": "Send rapport",
   "feedback.sending": "Sender…",
   "feedback.thanksTitle": "Tak, fordi du fortæller os det",

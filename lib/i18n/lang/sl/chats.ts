@@ -347,7 +347,7 @@ export const sl: Translation<typeof en> = {
   "feedback.placeholder": "Na primer: po arhiviranju klepeta se seznam ni več pomikal.",
   "feedback.tooShort": "Dodajte nekaj besed o tem, kaj se je zgodilo.",
   "feedback.limit": "V zadnji uri ste poslali več prijav. Poskusite znova malo pozneje.",
-  "feedback.note": "Pošljemo skupaj z zaslonom, na katerem ste bili, in vašim brskalnikom, nikoli pa ne vaših sporočil.",
+  "feedback.note": "Na poti do nas je šifrirano. Vaša sporočila niso nikoli priložena.",
   "feedback.send": "Pošlji prijavo",
   "feedback.sending": "Pošiljam…",
   "feedback.thanksTitle": "Hvala, da ste nam povedali",

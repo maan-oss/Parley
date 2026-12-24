@@ -347,7 +347,7 @@ export const pl: Translation<typeof en> = {
   "feedback.placeholder": "Na przykład: po zarchiwizowaniu czatu lista przestała się przewijać.",
   "feedback.tooShort": "Dopisz kilka słów o tym, co się stało.",
   "feedback.limit": "W ciągu ostatniej godziny wysłano już kilka zgłoszeń. Spróbuj ponownie trochę później.",
-  "feedback.note": "Wysyłane są ekran, na którym się znajdujesz, oraz przeglądarka, nigdy wiadomości.",
+  "feedback.note": "Szyfrowane w drodze do nas. Twoje wiadomości nigdy nie są dołączane.",
   "feedback.send": "Wyślij zgłoszenie",
   "feedback.sending": "Wysyłanie…",
   "feedback.thanksTitle": "Dziękujemy za informację",

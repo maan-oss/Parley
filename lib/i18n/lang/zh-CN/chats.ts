@@ -327,7 +327,7 @@ export const zhCN: Translation<typeof en> = {
   "feedback.placeholder": "例如：我归档了一个聊天后，列表就无法滚动了。",
   "feedback.tooShort": "请简单描述一下发生了什么。",
   "feedback.limit": "你在过去一小时内已提交多份报告。请稍后再试。",
-  "feedback.note": "将随你所在的页面和浏览器信息一同发送，绝不包含你的消息。",
+  "feedback.note": "传送给我们的途中已加密，绝不包含你的消息。",
   "feedback.send": "发送报告",
   "feedback.sending": "正在发送…",
   "feedback.thanksTitle": "感谢你告诉我们",
