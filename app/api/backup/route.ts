@@ -1,3 +1,4 @@
+import { jsonBody } from "@/lib/server/request";
 import { NextResponse } from "next/server";
 import { backupCaller, backupStatus, patchBackupSettings, removeBackups, startBackup } from "@/lib/server/cloud-backup";
 
@@ -7,12 +8,7 @@ const NO_STORE = { "cache-control": "no-store" };
 const unauthorised = () => NextResponse.json({ error: "session.signInAgain" }, { status: 401, headers: NO_STORE });
 
 async function bodyOf(req: Request): Promise<unknown> {
-  if (Number(req.headers.get("content-length") ?? "0") > 16_384) return null;
-  try {
-    return await req.json();
-  } catch {
-    return null;
-  }
+  return jsonBody(req, 16_384);
 }
 
 export async function GET() {

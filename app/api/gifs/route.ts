@@ -1,3 +1,4 @@
+import { readLimited } from "@/lib/server/request";
 import { currentSession } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
 import { takeTurn } from "@/lib/server/security";
@@ -19,8 +20,8 @@ export async function POST(request: Request) {
   if (!takeTurn(`giphy:${session.userId}`, 60, 60_000)) return new Response(null, { status: 429, headers: { "Retry-After": "20" } });
   let body: Partial<GifQuery> & { q?: unknown; offset?: unknown; lang?: unknown };
   try {
-    const text = await request.text();
-    if (text.length > 2_000) return new Response(null, { status: 413 });
+    const text = await readLimited(request, 2_000);
+    if (text === null) return new Response(null, { status: 413 });
     body = JSON.parse(text);
   } catch {
     return new Response(null, { status: 400 });

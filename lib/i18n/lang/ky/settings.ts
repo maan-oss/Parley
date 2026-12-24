@@ -101,7 +101,7 @@ export const ky: Translation<typeof en> = {
   "import.link.message": "{name} менен жазышуу",
   "import.link.pick": "Parley'де {name} ким?",
   "invite.title": "Адамдарыңды алып кел",
-  "invite.reason": "Parley телефон номерлерин колдонбойт. Шилтемеңди сүйлөшкөн адамдарыңа жибер: ал сен менен чат ачат.",
+  "invite.reason": "Шилтемеңди сүйлөшкөн адамдарыңа жибер: ал сен менен чат ачат.",
   "invite.text": "Parley'де сүйлөшөлү. Мага жазуу үчүн бас: {url}",
   "invite.pasteHint": "Билдирүү көчүрүлдү. Аны Instagram'га кой.",
   "invite.sms": "SMS",

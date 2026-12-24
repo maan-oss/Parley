@@ -101,7 +101,7 @@ export const et: Translation<typeof en> = {
   "import.link.message": "Kirjuta: {name}",
   "import.link.pick": "Kes on {name} Parleys?",
   "invite.title": "Too oma inimesed kaasa",
-  "invite.reason": "Parley ei kasuta telefoninumbreid. Saada oma link inimestele, kellega räägid: see avab sinuga vestluse.",
+  "invite.reason": "Saada oma link inimestele, kellega räägid: see avab sinuga vestluse.",
   "invite.text": "Räägime Parleys. Puuduta, et mulle kirjutada: {url}",
   "invite.pasteHint": "Sõnum kopeeritud. Kleebi see Instagrami.",
   "invite.sms": "SMS",

@@ -101,7 +101,7 @@ export const fil: Translation<typeof en> = {
   "import.link.message": "I-message si {name}",
   "import.link.pick": "Sino si {name} sa Parley?",
   "invite.title": "Isama ang mga kakilala mo",
-  "invite.reason": "Walang phone number sa Parley. Ipadala ang link mo sa mga kausap mo: magbubukas ito ng chat sa iyo.",
+  "invite.reason": "Ipadala ang link mo sa mga kausap mo: magbubukas ito ng chat sa iyo.",
   "invite.text": "Mag-usap tayo sa Parley. I-tap para i-message ako: {url}",
   "invite.pasteHint": "Nakopya ang mensahe. I-paste ito sa Instagram.",
   "invite.sms": "Text",

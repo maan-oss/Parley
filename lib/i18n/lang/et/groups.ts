@@ -201,7 +201,7 @@ export const et: Translation<typeof en> = {
   "slowMode.label": "Aeglane režiim",
   "slowMode.off": "Väljas",
   "invite.ogTitle": "Liitu Parleys grupiga",
-  "invite.ogText": "Sind on kutsutud. Puuduta, et näha gruppi ja liituda. Telefoninumbrit pole vaja.",
+  "invite.ogText": "Sind on kutsutud. Puuduta, et näha gruppi ja liituda.",
   "board.title": "Tahvel",
   "board.add": "Lisa tahvlile",
   "board.edit": "Muuda",

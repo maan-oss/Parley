@@ -214,7 +214,7 @@ export const sr: Translation<typeof en> = {
   "slowMode.label": "Spori režim",
   "slowMode.off": "Isključen",
   "invite.ogTitle": "Pridružite se grupi na Parleyju",
-  "invite.ogText": "Pozvani ste. Dodirnite da vidite grupu i pridružite se. Broj telefona nije potreban.",
+  "invite.ogText": "Pozvani ste. Dodirnite da vidite grupu i pridružite se.",
   "board.title": "Табла",
   "board.add": "Додај на таблу",
   "board.edit": "Измени",

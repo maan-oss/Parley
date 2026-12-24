@@ -201,7 +201,7 @@ export const de: Translation<typeof en> = {
   "slowMode.label": "Langsamer Modus",
   "slowMode.off": "Aus",
   "invite.ogTitle": "Tritt einer Gruppe auf Parley bei",
-  "invite.ogText": "Du bist eingeladen. Tippe, um die Gruppe zu sehen und beizutreten. Keine Telefonnummer nötig.",
+  "invite.ogText": "Du bist eingeladen. Tippe, um die Gruppe zu sehen und beizutreten.",
   "board.title": "Pinnwand",
   "board.add": "Zur Pinnwand hinzufügen",
   "board.edit": "Bearbeiten",

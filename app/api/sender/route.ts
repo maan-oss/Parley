@@ -1,3 +1,4 @@
+import { jsonBody } from "@/lib/server/request";
 import { currentUserId } from "@/lib/server/accounts";
 import { requestFlags } from "@/lib/server/outreach";
 import { takeTurn } from "@/lib/server/security";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   if (!takeTurn(`sender:${userId}`, 120, 60_000)) return Response.json(failure("billing.tooMany"), { status: 429 });
   let chatId = "";
   try {
-    const body = (await request.json()) as { chatId?: unknown };
+    const body = (await jsonBody(request)) as { chatId?: unknown };
     chatId = typeof body.chatId === "string" && body.chatId.length <= 200 ? body.chatId : "";
   } catch {
     return new Response(null, { status: 400 });

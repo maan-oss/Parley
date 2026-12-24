@@ -101,7 +101,7 @@ export const lo: Translation<typeof en> = {
   "import.link.message": "ສົ່ງຂໍ້ຄວາມຫາ {name}",
   "import.link.pick": "{name} ແມ່ນໃຜໃນ Parley?",
   "invite.title": "ພາຄົນຂອງເຈົ້າມາ",
-  "invite.reason": "Parley ບໍ່ໃຊ້ເບີໂທລະສັບ. ສົ່ງລິ້ງຂອງເຈົ້າໃຫ້ຄົນທີ່ເຈົ້າລົມນຳ: ມັນຈະເປີດແຊັດກັບເຈົ້າ.",
+  "invite.reason": "ສົ່ງລິ້ງຂອງເຈົ້າໃຫ້ຄົນທີ່ເຈົ້າລົມນຳ: ມັນຈະເປີດແຊັດກັບເຈົ້າ.",
   "invite.text": "ມາລົມກັນໃນ Parley. ແຕະເພື່ອສົ່ງຂໍ້ຄວາມຫາຂ້ອຍ: {url}",
   "invite.pasteHint": "ສຳເນົາຂໍ້ຄວາມແລ້ວ. ວາງມັນໃນ Instagram.",
   "invite.sms": "SMS",

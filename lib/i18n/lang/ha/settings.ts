@@ -101,7 +101,7 @@ export const ha: Translation<typeof en> = {
   "import.link.message": "Aika saƙo ga {name}",
   "import.link.pick": "Wanene {name} a Parley?",
   "invite.title": "Kawo mutanenka",
-  "invite.reason": "Parley ba ya amfani da lambobin waya. Aika mahaɗinka ga mutanen da kake magana da su: yana buɗe hira da kai.",
+  "invite.reason": "Aika mahaɗinka ga mutanen da kake magana da su: yana buɗe hira da kai.",
   "invite.text": "Mu yi magana a Parley. Taɓa don aiko min saƙo: {url}",
   "invite.pasteHint": "An kwafi saƙon. Liƙa shi a Instagram.",
   "invite.sms": "SMS",

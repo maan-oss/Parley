@@ -1910,6 +1910,7 @@ html[data-holding] [data-toasts] {
   --notch-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --notch-dur: 280ms;
   interpolate-size: allow-keywords;
+  isolation: isolate;
 }
 .notched[data-size="lg"] { --nf: 20px; }
 .notched > fieldset {
@@ -1919,8 +1920,8 @@ html[data-holding] [data-toasts] {
   padding: 0 11px;
   border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
   border-radius: 20px;
-  background-image: var(--tile-glass);
-  background-clip: padding-box;
+  background-color: var(--field);
+  z-index: -1;
   pointer-events: none;
   min-width: 0;
   text-align: start;
@@ -1940,7 +1941,13 @@ html[data-holding] [data-toasts] {
   visibility: hidden;
   width: 0;
   overflow: hidden;
+  white-space: nowrap;
+  transition: width var(--notch-dur) var(--notch-ease);
 }
+.notched > fieldset > legend > span { display: inline-block; padding-inline: 3px; }
+/* Risen, the name stands in the line itself, which opens a gap for it: nothing is drawn behind it. */
+.notched:focus-within > fieldset > legend,
+.notched[data-filled="true"] > fieldset > legend { width: auto; }
 /* The name is moved by one transform and nothing else, so its rise is one move on the compositor: it always stands at the
    field's top edge, lowered to the middle (--rest) while the field is empty. */
 .notched { --rest: 28px; }
@@ -1962,21 +1969,10 @@ html[data-holding] [data-toasts] {
   text-overflow: ellipsis;
   /* Room for the parts of letters past the line (a g's tail) within the box that cuts long names short. */
   padding: 0.1em 7px;
-  border-radius: 999px;
   transition:
     transform var(--notch-dur) var(--notch-ease),
-    color var(--notch-dur) ease,
-    background-color var(--notch-dur) ease,
-    box-shadow var(--notch-dur) ease;
+    color var(--notch-dur) ease;
 }
-/* Risen, the name sits on a little pill of the field's colour, ringed like the field: it reads the same over the field and
-   over whatever is behind it, a page or a drawer (as the app draws it). */
-.notched:focus-within > label,
-.notched[data-filled="true"] > label {
-  background-color: var(--field);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 22%, transparent);
-}
-.notched:focus-within > label { box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 70%, transparent); }
 [dir="rtl"] .notched > label { transform-origin: 100% 50%; }
 .notched:focus-within > fieldset { border-color: color-mix(in oklab, var(--foreground) 70%, transparent); }
 .notched:focus-within > label,
@@ -1998,6 +1994,7 @@ html[data-holding] [data-toasts] {
    yellow, with its own dark text) doesn't paint over the field: its background change is put off for good, and the words
    keep the field's colour. The empty animation is how the field hears that it was filled (FloatField, ui.tsx). Each
    browser's form is its own rule, since one it doesn't know would drop the whole rule. */
+@keyframes caret-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 @keyframes notched-autofill { from { opacity: 1; } to { opacity: 1; } }
 .notched input:-webkit-autofill {
   animation: notched-autofill 1ms;
@@ -2009,6 +2006,7 @@ html[data-holding] [data-toasts] {
   transition: background-color 600000s step-end, color 600000s step-end;
 }
 .notched input:autofill { filter: none; }
+.notched:has(input:-webkit-autofill) > fieldset > legend { width: auto; }
 .notched:has(input:-webkit-autofill) > label { transform: translateY(-50%) scale(0.75); }
 .notched:has(input:autofill) > label { transform: translateY(-50%) scale(0.75); }
 .notched:has(input:-webkit-autofill) > [data-date-parts] { opacity: 1; }
@@ -6193,7 +6191,7 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
 /* What an empty field says of itself goes as the field is tapped, so nothing stands under the caret, and is back if it is left
    empty. A search, and the box a message is written in, keep theirs until something is typed. */
 :is(input, textarea)::placeholder { transition: opacity 140ms ease-out; }
-:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root]) *):focus::placeholder { opacity: 0; }
+:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root], [data-date-parts]) *):focus::placeholder { opacity: 0; }
 /* The terms, the privacy notes and the grievance page (legal-shell.tsx): the title and its lead on the page, then each part on a
    card of its own. */
 .legal-parts { display: flex; flex-direction: column; gap: 14px; }

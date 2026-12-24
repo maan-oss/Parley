@@ -201,7 +201,7 @@ export const ml: Translation<typeof en> = {
   "slowMode.label": "സ്ലോ മോഡ്",
   "slowMode.off": "ഓഫ്",
   "invite.ogTitle": "Parley-ൽ ഒരു ഗ്രൂപ്പിൽ ചേരൂ",
-  "invite.ogText": "നിങ്ങൾക്ക് ക്ഷണമുണ്ട്. ഗ്രൂപ്പ് കാണാനും ചേരാനും ടാപ്പ് ചെയ്യൂ. ഫോൺ നമ്പർ വേണ്ട.",
+  "invite.ogText": "നിങ്ങൾക്ക് ക്ഷണമുണ്ട്. ഗ്രൂപ്പ് കാണാനും ചേരാനും ടാപ്പ് ചെയ്യൂ.",
   "board.title": "ബോർഡ്",
   "board.add": "ബോർഡിൽ ചേർക്കുക",
   "board.edit": "എഡിറ്റ് ചെയ്യുക",

@@ -201,7 +201,7 @@ export const sw: Translation<typeof en> = {
   "slowMode.label": "Hali ya polepole",
   "slowMode.off": "Imezimwa",
   "invite.ogTitle": "Jiunge na kikundi kwenye Parley",
-  "invite.ogText": "Umealikwa. Gusa ili kuona kikundi na kujiunga. Hakuna haja ya namba ya simu.",
+  "invite.ogText": "Umealikwa. Gusa ili kuona kikundi na kujiunga.",
   "board.title": "Ubao",
   "board.add": "Ongeza kwenye ubao",
   "board.edit": "Hariri",

@@ -201,7 +201,7 @@ export const tr: Translation<typeof en> = {
   "slowMode.label": "Yavaş mod",
   "slowMode.off": "Kapalı",
   "invite.ogTitle": "Parley'de bir gruba katıl",
-  "invite.ogText": "Davet edildin. Grubu görmek ve katılmak için dokun. Telefon numarası gerekmez.",
+  "invite.ogText": "Davet edildin. Grubu görmek ve katılmak için dokun.",
   "board.title": "Pano",
   "board.add": "Panoya ekle",
   "board.edit": "Düzenle",

@@ -101,7 +101,7 @@ export const af: Translation<typeof en> = {
   "import.link.message": "Stuur ’n boodskap aan {name}",
   "import.link.pick": "Wie is {name} op Parley?",
   "invite.title": "Bring jou mense oor",
-  "invite.reason": "Parley gebruik nie foonnommers nie. Stuur jou skakel aan die mense met wie jy praat: dit maak ’n klets met jou oop.",
+  "invite.reason": "Stuur jou skakel aan die mense met wie jy praat: dit maak ’n klets met jou oop.",
   "invite.text": "Kom ons praat op Parley. Tik om my ’n boodskap te stuur: {url}",
   "invite.pasteHint": "Boodskap gekopieer. Plak dit in Instagram.",
   "invite.sms": "SMS",

@@ -201,7 +201,7 @@ export const nl: Translation<typeof en> = {
   "slowMode.label": "Langzame modus",
   "slowMode.off": "Uit",
   "invite.ogTitle": "Word lid van een groep op Parley",
-  "invite.ogText": "Je bent uitgenodigd. Tik om de groep te zien en lid te worden. Geen telefoonnummer nodig.",
+  "invite.ogText": "Je bent uitgenodigd. Tik om de groep te zien en lid te worden.",
   "board.title": "Prikbord",
   "board.add": "Toevoegen aan prikbord",
   "board.edit": "Bewerken",

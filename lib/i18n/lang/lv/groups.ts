@@ -213,7 +213,7 @@ export const lv: Translation<typeof en> = {
   "slowMode.label": "Lēnais režīms",
   "slowMode.off": "Izslēgts",
   "invite.ogTitle": "Pievienojieties grupai Parley",
-  "invite.ogText": "Jūs esat uzaicināts. Pieskarieties, lai redzētu grupu un pievienotos. Tālruņa numurs nav vajadzīgs.",
+  "invite.ogText": "Jūs esat uzaicināts. Pieskarieties, lai redzētu grupu un pievienotos.",
   "board.title": "Dēlis",
   "board.add": "Pievienot dēlim",
   "board.edit": "Rediģēt",

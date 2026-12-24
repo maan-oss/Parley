@@ -201,7 +201,7 @@ export const vi: Translation<typeof en> = {
   "slowMode.label": "Chế độ chậm",
   "slowMode.off": "Tắt",
   "invite.ogTitle": "Tham gia một nhóm trên Parley",
-  "invite.ogText": "Bạn được mời. Nhấn để xem nhóm và tham gia. Không cần số điện thoại.",
+  "invite.ogText": "Bạn được mời. Nhấn để xem nhóm và tham gia.",
   "board.title": "Bảng",
   "board.add": "Thêm vào bảng",
   "board.edit": "Sửa",

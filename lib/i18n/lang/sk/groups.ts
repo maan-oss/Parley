@@ -219,7 +219,7 @@ export const sk: Translation<typeof en> = {
   "slowMode.label": "Pomalý režim",
   "slowMode.off": "Vyp.",
   "invite.ogTitle": "Pridajte sa do skupiny na Parley",
-  "invite.ogText": "Ste pozvaní. Ťuknutím uvidíte skupinu a pridáte sa. Telefónne číslo netreba.",
+  "invite.ogText": "Ste pozvaní. Ťuknutím uvidíte skupinu a pridáte sa.",
   "board.title": "Nástenka",
   "board.add": "Pridať na nástenku",
   "board.edit": "Upraviť",

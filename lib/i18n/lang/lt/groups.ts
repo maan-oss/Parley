@@ -218,7 +218,7 @@ export const lt: Translation<typeof en> = {
   "slowMode.label": "Lėtasis režimas",
   "slowMode.off": "Išjungta",
   "invite.ogTitle": "Prisijunkite prie grupės Parley",
-  "invite.ogText": "Esate pakviesti. Palieskite, kad pamatytumėte grupę ir prisijungtumėte. Telefono numerio nereikia.",
+  "invite.ogText": "Esate pakviesti. Palieskite, kad pamatytumėte grupę ir prisijungtumėte.",
   "board.title": "Lenta",
   "board.add": "Pridėti į lentą",
   "board.edit": "Redaguoti",

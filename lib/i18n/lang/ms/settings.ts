@@ -101,7 +101,7 @@ export const ms: Translation<typeof en> = {
   "import.link.message": "Hantar mesej kepada {name}",
   "import.link.pick": "Siapakah {name} di Parley?",
   "invite.title": "Bawa orang anda",
-  "invite.reason": "Parley tidak menggunakan nombor telefon. Hantar pautan anda kepada orang yang anda berbual: ia membuka sembang dengan anda.",
+  "invite.reason": "Hantar pautan anda kepada orang yang anda berbual: ia membuka sembang dengan anda.",
   "invite.text": "Jom bersembang di Parley. Ketik untuk menghantar mesej kepada saya: {url}",
   "invite.pasteHint": "Mesej disalin. Tampalkannya di Instagram.",
   "invite.sms": "SMS",

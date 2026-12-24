@@ -206,7 +206,7 @@ export const ca: Translation<typeof en> = {
   "slowMode.label": "Mode lent",
   "slowMode.off": "Desactivat",
   "invite.ogTitle": "Uneix-te a un grup a Parley",
-  "invite.ogText": "Estàs convidat. Toca per veure el grup i unir-t’hi. No cal número de telèfon.",
+  "invite.ogText": "Estàs convidat. Toca per veure el grup i unir-t’hi.",
   "board.title": "Tauler",
   "board.add": "Afegeix al tauler",
   "board.edit": "Edita",

@@ -106,7 +106,7 @@ export const ro: Translation<typeof en> = {
   "import.link.message": "Scrie-i lui {name}",
   "import.link.pick": "Cine este {name} pe Parley?",
   "invite.title": "Adu-ți oamenii",
-  "invite.reason": "Parley nu folosește numere de telefon. Trimite linkul tău oamenilor cu care vorbești: deschide un chat cu tine.",
+  "invite.reason": "Trimite linkul tău oamenilor cu care vorbești: deschide un chat cu tine.",
   "invite.text": "Hai să vorbim pe Parley. Atinge ca să-mi scrii: {url}",
   "invite.pasteHint": "Mesaj copiat. Lipește-l în Instagram.",
   "invite.sms": "SMS",

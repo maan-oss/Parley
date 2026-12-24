@@ -201,7 +201,7 @@ export const fa: Translation<typeof en> = {
   "slowMode.label": "حالت آهسته",
   "slowMode.off": "خاموش",
   "invite.ogTitle": "در Parley به یک گروه بپیوندید",
-  "invite.ogText": "دعوت شده‌اید. برای دیدن گروه و پیوستن بزنید. شماره تلفن لازم نیست.",
+  "invite.ogText": "دعوت شده‌اید. برای دیدن گروه و پیوستن بزنید.",
   "board.title": "تابلو",
   "board.add": "افزودن به تابلو",
   "board.edit": "ویرایش",

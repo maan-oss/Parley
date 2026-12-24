@@ -201,7 +201,7 @@ export const zhCN: Translation<typeof en> = {
   "slowMode.label": "慢速模式",
   "slowMode.off": "关闭",
   "invite.ogTitle": "加入 Parley 上的群组",
-  "invite.ogText": "你收到了邀请。点按即可查看群组并加入。无需手机号码。",
+  "invite.ogText": "你收到了邀请。点按即可查看群组并加入。",
   "board.title": "看板",
   "board.add": "添加到看板",
   "board.edit": "编辑",

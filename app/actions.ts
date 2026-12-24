@@ -28,6 +28,7 @@ import {
   userRowByHandle,
   usersByPhones,
   bindSimToSession,
+  freeNumber,
   simOfSession,
   profileFor as profileForAccount,
 } from "@/lib/server/accounts";
@@ -152,6 +153,7 @@ import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import { iceServersFor } from "@/lib/server/ice";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
+import { allow, allowChange } from "@/lib/server/limits";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { identityFromProof, looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
@@ -371,7 +373,7 @@ export async function oauthSignIn(input: { proof: string; botToken?: string; lan
 
 // The fewest seconds a person takes from the first sign-up screen to the last: a name, a username, a password and a birthday
 // filled in faster than this were filled in by a script.
-const SIGN_UP_MIN_MS = 2500;
+const SIGN_UP_MIN_MS = 1500;
 
 export async function signUp(input: { name: string; handle: string; password: string; phone: string; phoneProof?: string; oauth?: string; birthDate?: string; region?: string; language?: string; botToken?: string; sim?: string; took?: number; trap?: string }): Promise<Result<{ recoveryCode: string }>> {
   // Something that isn't a sign-up form at all is turned away before anything is counted or looked up.
@@ -406,8 +408,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   // An account made from India needs its number: it is tied to a SIM (lib/session-policy.ts), and that is checked by the number.
   if (phone === null && input.region === "IN") return failure("auth.phoneRequired");
   if (await userRowByHandle(handle)) return failure("auth.handleTaken");
-  // Numbers are kept as their marks and sealed copies (lib/server/at-rest.ts): a number is taken when its mark is.
-  if (phone && (await one("SELECT 1 FROM users WHERE phone IN (?, ?)", [markOf(phone, "phone"), phone]))) return failure("auth.phoneTaken");
+  const proved = !!phoneProofProject() && !!phone;
   // Made beside the accounts already signed in here: refused past the limit, or when family rules keep this device to one.
   const refused = await mayJoin(null);
   if (refused) return refused;
@@ -419,12 +420,13 @@ export async function signUp(input: { name: string; handle: string; password: st
   // The handle and the phone number are looked at again inside the write, so two sign-ups at once can't both take them.
   const made = await tx<Failure | true>(async () => {
     if (await userRowByHandle(handle)) return failure("auth.handleTaken");
-    if (phone && (await one("SELECT 1 FROM users WHERE phone IN (?, ?)", [markOf(phone, "phone"), phone]))) return failure("auth.phoneTaken");
+    // Numbers are kept as their marks and sealed copies (lib/server/at-rest.ts): a number is taken when its mark is.
+    if (phone && !(await freeNumber(phone, null, proved))) return failure("auth.phoneTaken");
     const kept = phoneColumns(id, phone);
     await run(
-      `INSERT INTO users (id, handle, phone, phone_cipher, name, about, hue, password_hash, recovery_hash, totp_enabled, created_at)
-         VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, 0, ?)`,
-      [id, handle, kept.phone, kept.phone_cipher, name, hue, passwordHash, sha256(normaliseCode(recoveryCode)), Date.now()],
+      `INSERT INTO users (id, handle, phone, phone_cipher, phone_proved, name, about, hue, password_hash, recovery_hash, totp_enabled, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, '', ?, ?, ?, 0, ?)`,
+      [id, handle, kept.phone, kept.phone_cipher, proved ? 1 : 0, name, hue, passwordHash, sha256(normaliseCode(recoveryCode)), Date.now()],
     );
     if (via) await run("INSERT INTO sign_in_links (provider, subject, user_id, created_at) VALUES (?, ?, ?, ?)", [via.provider, via.subject, id, Date.now()]);
     const me: User = { id, name, handle, phone: phone ?? "", hue, about: "", photo: "", banner: "", online: true, lastSeen: null, isMe: true };
@@ -582,6 +584,7 @@ export async function regenerateRecoveryCode(password: string): Promise<Result<{
 export async function sendTestAlert(): Promise<Result<{ devices: number }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("testAlert", userId)) return failure("channels.tooMany");
   const lang = await accountLanguage(userId);
   const devices = await sendTestPush(userId, { title: "Parley", body: t(lang, "settings.notify.testBody"), tag: "test-alert", url: "/settings" });
   return { ok: true, devices };
@@ -620,6 +623,7 @@ export async function disableTwoStep(password: string): Promise<Result> {
 export async function setPhone(raw: string, region?: string, proof?: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("number", userId)) return failure("auth.tooManyAttempts", { count: 60 });
   const currentRow = await one<{ id: string; phone: string | null; phone_cipher: string | null }>("SELECT id, phone, phone_cipher FROM users WHERE id = ?", [userId]);
   const current = currentRow ? phoneOf(currentRow) : null;
   // With proving on, a new number is proved by a text message like the first; an account keeps one once it has one.
@@ -632,9 +636,10 @@ export async function setPhone(raw: string, region?: string, proof?: string): Pr
   if (phone === null && region === "IN") return failure("auth.phoneRequired");
   // Checking that the number is free and saving it are one write, so two people can't take the same number at once.
   return tx<Result>(async () => {
-    if (phone && (await one("SELECT 1 FROM users WHERE phone IN (?, ?) AND id != ?", [markOf(phone, "phone"), phone, userId]))) return failure("auth.phoneTaken");
+    const proved = !!phoneProofProject() && !!phone;
+    if (phone && !(await freeNumber(phone, userId, proved))) return failure("auth.phoneTaken");
     const kept = phoneColumns(userId, phone);
-    await run("UPDATE users SET phone = ?, phone_cipher = ? WHERE id = ?", [kept.phone, kept.phone_cipher, userId]);
+    await run("UPDATE users SET phone = ?, phone_cipher = ?, phone_proved = ? WHERE id = ?", [kept.phone, kept.phone_cipher, proved ? 1 : 0, userId]);
     return { ok: true };
   });
 }
@@ -774,6 +779,8 @@ export async function passkeyRemove(id: string): Promise<Result> {
 
 // The options for signing in with any passkey: none names a person, the passkey does.
 export async function passkeySignInOptions(): Promise<Result<{ options: PublicKeyCredentialRequestOptionsJSON }>> {
+  // Each asks for a row of its own, and anyone can ask: limited per address.
+  if (!takeTurn(`passkey-ask:${clientAddress(await headers())}`, 60, 60_000)) return failure("auth.tooManyAttempts", { count: 1 });
   return { ok: true, options: await beginSignIn() };
 }
 
@@ -975,6 +982,7 @@ export async function linkPreviewFor(url: string): Promise<LinkPreview | null> {
 export async function commit(op: Op, clientId: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allowChange(userId, op)) return failure("channels.tooMany");
   return await commitOp(userId, op, clientId);
 }
 
@@ -1025,6 +1033,7 @@ export async function findByNumbers(numbers: string[], region?: string): Promise
 export async function openDirect(otherId: string): Promise<Result<{ chatId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("chat", userId)) return failure("channels.tooMany");
   // A guest in a call has no account to chat with.
   if (isGuestId(otherId)) return failure("contacts.notOnParley");
   const out = await createDirect(userId, otherId);
@@ -1088,6 +1097,7 @@ export async function newGroup(input: {
 }): Promise<Result<{ chatId: string } & RefusedAdds>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("group", userId)) return failure("channels.tooMany");
   const out = await createGroup(userId, input);
   if (!out.ok) return out;
   const refused = out.refused ?? [];
@@ -1229,6 +1239,7 @@ export async function newCommunity(input: {
 }): Promise<Result<{ communityId: string; announcementChatId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("community", userId)) return failure("channels.tooMany");
   if (!input || typeof input.name !== "string" || typeof input.description !== "string" || typeof input.hue !== "number") return failure("community.nameMissing");
   const s = input.sealed;
   if (s !== undefined && (typeof s !== "object" || s === null || typeof s.nameCipher !== "string" || typeof s.descriptionCipher !== "string" || typeof s.keyEnvelope !== "string" || typeof s.announcementId !== "string")) {
@@ -1393,6 +1404,7 @@ export async function iceServers(): Promise<RTCIceServer[]> {
 export async function bumpListen(): Promise<Result<{ channel: number }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("bump", userId)) return failure("channels.tooMany");
   return { ok: true, channel: await listenFor(userId) };
 }
 
@@ -1404,14 +1416,14 @@ export async function bumpStop(): Promise<void> {
 // What this phone hears right now, as channels. The server pairs two phones that hear each other.
 export async function bumpReport(heard: number[]): Promise<void> {
   const userId = await requireUser();
-  if (!userId || !Array.isArray(heard) || heard.length > CHANNELS) return;
+  if (!userId || !allow("bump", userId) || !Array.isArray(heard) || heard.length > CHANNELS) return;
   await reportFrom(userId, heard);
 }
 
 // This phone felt a knock: touched against another listening phone (components/parley/bump-motion.ts).
 export async function bumpKnock(): Promise<void> {
   const userId = await requireUser();
-  if (!userId) return;
+  if (!userId || !allow("bump", userId)) return;
   await knockFrom(userId);
 }
 
@@ -1967,6 +1979,7 @@ export async function statusAudienceDevices(circle: string = "rule"): Promise<Re
 export async function e2eClaim(deviceIds: string[], group: { chatId: string | null } | null = null): Promise<Result<{ claims: KeyClaim[] }>> {
   const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("keys", userId)) return failure("channels.tooMany");
   if (!Array.isArray(deviceIds) || deviceIds.length > 1000) return failure("e2e.badKeys");
   if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
   const out = await claimKeys(userId, deviceIds.filter((x) => typeof x === "string"), group);
@@ -1988,6 +2001,7 @@ export async function e2eKemKeys(deviceIds: string[], group: { chatId: string | 
 export async function e2eClaimAndKem(claimIds: string[], kemIds: string[], group: { chatId: string | null } | null = null): Promise<Result<{ claims: KeyClaim[]; keys: KemKey[] }>> {
   const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
+  if (!allow("keys", userId)) return failure("channels.tooMany");
   if (!Array.isArray(claimIds) || !Array.isArray(kemIds) || claimIds.length > 1000 || kemIds.length > 1000) return failure("e2e.badKeys");
   if (group !== null && !(group && (group.chatId === null || typeof group.chatId === "string"))) return failure("e2e.badKeys");
   const kem = kemIds.length ? await kemKeysOf(userId, kemIds.filter((x) => typeof x === "string"), group) : { ok: true as const, keys: [] as KemKey[] };

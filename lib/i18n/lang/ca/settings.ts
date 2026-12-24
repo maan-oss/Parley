@@ -101,7 +101,7 @@ export const ca: Translation<typeof en> = {
   "import.link.message": "Envia un missatge a {name}",
   "import.link.pick": "Qui és {name} a Parley?",
   "invite.title": "Porta la teva gent",
-  "invite.reason": "Parley no fa servir números de telèfon. Envia el teu enllaç a la gent amb qui parles: obre un xat amb tu.",
+  "invite.reason": "Envia el teu enllaç a la gent amb qui parles: obre un xat amb tu.",
   "invite.text": "Parlem per Parley. Toca per escriure’m: {url}",
   "invite.pasteHint": "Missatge copiat. Enganxa’l a Instagram.",
   "invite.sms": "SMS",

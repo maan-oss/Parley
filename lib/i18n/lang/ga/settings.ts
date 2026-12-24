@@ -104,7 +104,7 @@ export const ga: Translation<typeof en> = {
   "import.link.message": "Seol teachtaireacht chuig {name}",
   "import.link.pick": "Cé hé {name} ar Parley?",
   "invite.title": "Tabhair do dhaoine leat",
-  "invite.reason": "Ní úsáideann Parley uimhreacha gutháin. Seol do nasc chuig na daoine a labhraíonn tú leo: osclaíonn sé comhrá leat.",
+  "invite.reason": "Seol do nasc chuig na daoine a labhraíonn tú leo: osclaíonn sé comhrá leat.",
   "invite.text": "Bímis ag caint ar Parley. Tapáil chun teachtaireacht a sheoladh chugam: {url}",
   "invite.pasteHint": "Teachtaireacht cóipeáilte. Greamaigh in Instagram í.",
   "invite.sms": "Téacs",

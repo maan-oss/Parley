@@ -162,7 +162,13 @@ async function routeTo(pub: Redis, key: string, wire: Wire): Promise<void> {
 
 // ---- Tabs -----------------------------------------------------------------------------------------------------------
 
+// Most streams one person holds open at once: five devices with a few tabs each. Past it the oldest is let go, so a page that
+// keeps opening them can't fill the server.
+const MOST_STREAMS = 30;
+
 export function addConnection(c: Connection) {
+  const mine = byUser.get(c.userId);
+  if (mine && mine.size >= MOST_STREAMS) [...mine].sort((a, b) => a.seen - b.seen)[0]?.end();
   conns.set(c.id, c);
   link(byUser, c.userId, c);
   link(bySession, c.sessionId, c);

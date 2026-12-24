@@ -101,7 +101,7 @@ export const fi: Translation<typeof en> = {
   "import.link.message": "Lähetä viesti: {name}",
   "import.link.pick": "Kuka {name} on Parleyssa?",
   "invite.title": "Tuo ihmisesi mukaan",
-  "invite.reason": "Parley ei käytä puhelinnumeroita. Lähetä linkkisi ihmisille, joiden kanssa puhut: se avaa keskustelun kanssasi.",
+  "invite.reason": "Lähetä linkkisi ihmisille, joiden kanssa puhut: se avaa keskustelun kanssasi.",
   "invite.text": "Jutellaan Parleyssa. Napauta ja kirjoita minulle: {url}",
   "invite.pasteHint": "Viesti kopioitu. Liitä se Instagramiin.",
   "invite.sms": "Tekstiviesti",

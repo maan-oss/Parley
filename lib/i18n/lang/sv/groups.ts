@@ -201,7 +201,7 @@ export const sv: Translation<typeof en> = {
   "slowMode.label": "Långsamt läge",
   "slowMode.off": "Av",
   "invite.ogTitle": "Gå med i en grupp på Parley",
-  "invite.ogText": "Du är inbjuden. Tryck för att se gruppen och gå med. Inget telefonnummer behövs.",
+  "invite.ogText": "Du är inbjuden. Tryck för att se gruppen och gå med.",
   "board.title": "Anslagstavla",
   "board.add": "Lägg till på tavlan",
   "board.edit": "Redigera",

@@ -201,7 +201,7 @@ export const ms: Translation<typeof en> = {
   "slowMode.label": "Mod perlahan",
   "slowMode.off": "Mati",
   "invite.ogTitle": "Sertai kumpulan di Parley",
-  "invite.ogText": "Anda dijemput. Ketik untuk melihat kumpulan dan menyertainya. Tiada nombor telefon diperlukan.",
+  "invite.ogText": "Anda dijemput. Ketik untuk melihat kumpulan dan menyertainya.",
   "board.title": "Papan",
   "board.add": "Tambah ke papan",
   "board.edit": "Edit",

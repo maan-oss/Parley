@@ -106,7 +106,7 @@ export const sr: Translation<typeof en> = {
   "import.link.message": "Pošalji poruku: {name}",
   "import.link.pick": "Ko je {name} na Parleyju?",
   "invite.title": "Dovedi svoje ljude",
-  "invite.reason": "Parley ne koristi brojeve telefona. Pošalji svoj link ljudima sa kojima pričaš: otvara ćaskanje sa tobom.",
+  "invite.reason": "Pošalji svoj link ljudima sa kojima pričaš: otvara ćaskanje sa tobom.",
   "invite.text": "Hajde da pričamo na Parleyju. Dodirni da mi pišeš: {url}",
   "invite.pasteHint": "Poruka je kopirana. Nalepi je u Instagram.",
   "invite.sms": "SMS",

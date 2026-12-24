@@ -37,13 +37,12 @@ try {
   await A.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await A.goto(`${BASE}/welcome`);
   await A.getByRole("button", { name: "Create account", exact: true }).click();
+  await A.locator("#auth-birthDate").fill("2000-01-01");
+  await A.locator("form button[type=submit]").click();
   await A.getByLabel("First name", { exact: true }).fill(ANA.name);
   await A.locator("form button[type=submit]").click();
   await A.getByLabel("Username", { exact: true }).fill(ANA.handle);
-  await A.locator("form button[type=submit]").click();
   await A.getByLabel("Password", { exact: true }).fill(ANA.pw);
-  await A.locator("form button[type=submit]").click();
-  await A.locator("#auth-birthDate").fill("2000-01-01");
   await A.locator("form button[type=submit]").click();
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");

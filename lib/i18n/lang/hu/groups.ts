@@ -201,7 +201,7 @@ export const hu: Translation<typeof en> = {
   "slowMode.label": "Lassú mód",
   "slowMode.off": "Ki",
   "invite.ogTitle": "Csatlakozz egy csoporthoz a Parley-n",
-  "invite.ogText": "Meghívást kaptál. Koppints, hogy lásd a csoportot és csatlakozz. Telefonszám nem kell.",
+  "invite.ogText": "Meghívást kaptál. Koppints, hogy lásd a csoportot és csatlakozz.",
   "board.title": "Tábla",
   "board.add": "Hozzáadás a táblához",
   "board.edit": "Szerkesztés",

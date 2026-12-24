@@ -104,7 +104,7 @@ export const lv: Translation<typeof en> = {
   "import.link.message": "Rakstīt: {name}",
   "import.link.pick": "Kas ir {name} Parley?",
   "invite.title": "Atved savus cilvēkus",
-  "invite.reason": "Parley neizmanto tālruņa numurus. Nosūti savu saiti cilvēkiem, ar kuriem runā: tā atver tērzēšanu ar tevi.",
+  "invite.reason": "Nosūti savu saiti cilvēkiem, ar kuriem runā: tā atver tērzēšanu ar tevi.",
   "invite.text": "Runāsim Parley. Pieskaries, lai man uzrakstītu: {url}",
   "invite.pasteHint": "Ziņa nokopēta. Ielīmē to Instagram.",
   "invite.sms": "SMS",

@@ -31,13 +31,12 @@ try {
   // Ada signs up on the first server, then signs in on the second, where she stays with a tab open.
   await first.goto(`${A_BASE}/welcome`);
   await first.getByRole("button", { name: "Create account", exact: true }).click();
+  await first.locator("#auth-birthDate").fill("2000-01-01");
+  await first.locator("form button[type=submit]").click();
   await first.getByLabel("First name", { exact: true }).fill(ADA.name);
   await first.locator("form button[type=submit]").click();
   await first.getByLabel("Username", { exact: true }).fill(ADA.handle);
-  await first.locator("form button[type=submit]").click();
   await first.getByLabel("Password", { exact: true }).fill(ADA.pw);
-  await first.locator("form button[type=submit]").click();
-  await first.locator("#auth-birthDate").fill("2000-01-01");
   await first.locator("form button[type=submit]").click();
   await first.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await first.waitForURL("**/setup", { timeout: T });

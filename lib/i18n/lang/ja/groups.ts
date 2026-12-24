@@ -201,7 +201,7 @@ export const ja: Translation<typeof en> = {
   "slowMode.label": "スローモード",
   "slowMode.off": "オフ",
   "invite.ogTitle": "Parley のグループに参加",
-  "invite.ogText": "招待されています。タップしてグループを見て参加できます。電話番号は不要です。",
+  "invite.ogText": "招待されています。タップしてグループを見て参加できます。",
   "board.title": "ボード",
   "board.add": "ボードに追加",
   "board.edit": "編集",

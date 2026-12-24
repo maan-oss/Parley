@@ -101,7 +101,7 @@ export const nb: Translation<typeof en> = {
   "import.link.message": "Send melding til {name}",
   "import.link.pick": "Hvem er {name} på Parley?",
   "invite.title": "Ta med folkene dine",
-  "invite.reason": "Parley bruker ikke telefonnumre. Send lenken din til dem du snakker med: den åpner en chat med deg.",
+  "invite.reason": "Send lenken din til dem du snakker med: den åpner en chat med deg.",
   "invite.text": "La oss snakke på Parley. Trykk for å sende meg en melding: {url}",
   "invite.pasteHint": "Melding kopiert. Lim den inn i Instagram.",
   "invite.sms": "SMS",

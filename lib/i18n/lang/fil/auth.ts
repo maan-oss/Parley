@@ -4,17 +4,13 @@ import type { en } from "../../ns/auth";
 export const fil: Translation<typeof en> = {
   "welcome.tagline": "Mga mensahe, tawag at update, lahat sa iisang tahimik na lugar.",
   "step.name": "Ano ang pangalan mo?",
-  "step.username": "Pumili ng username",
-  "step.password": "Gumawa ng password",
   "step.birthDate": "Kailan ka ipinanganak?",
-  "step.phone": "Idagdag ang numero ng telepono mo?",
   "mode.label": "Uri ng account",
   "mode.signIn": "Mag-sign in",
   "mode.signUp": "Gumawa ng account",
   "field.name": "Ang iyong pangalan",
   "field.username": "Username", // en
   "field.usernameHint": "3 hanggang 24 na letra at numero",
-  "field.phone": "Numero ng telepono (opsyonal)",
   "field.recoveryCode": "Recovery code", // en
   "field.password": "Password", // en
   "field.newPassword": "Bagong password",
@@ -50,12 +46,13 @@ export const fil: Translation<typeof en> = {
   "field.birthDate": "Petsa ng kapanganakan",
   "field.birthDatePick": "Pumili sa kalendaryo",
   "field.birthDateHint": "Para sa mga taong 13 taong gulang pataas ang Parley. Sinusuri namin ang edad mo at hindi namin itinatago ang petsa ng kapanganakan mo.",
-  "field.phoneHint": "Opsyonal. Ang numerong Indian ang nag-uugnay sa account na ito sa isang SIM.",
   "field.phoneIndia": "Numero ng telepono",
   "field.phoneHintIndia": "Ang numerong Indian ang nag-uugnay sa account na ito sa isang SIM.",
   "step.phoneProof": "Ano ang phone number mo?",
   "field.phoneProofHint": "Ite-text namin sa iyo ang isang code para i-check ito. Nakatago ang number mo: hinahanap ka ng iba gamit ang username mo.",
   "step.code": "Ilagay ang code",
+  "step.account": "Paano ka magsa-sign in",
+  "code.change": "Palitan ang numero",
   "code.sentTo": "Nag-text kami ng 6-digit code sa {number}.",
   "field.smsCode": "6-digit code",
   "code.resend": "Magpadala ng bagong code",

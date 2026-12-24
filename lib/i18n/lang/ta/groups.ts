@@ -201,7 +201,7 @@ export const ta: Translation<typeof en> = {
   "slowMode.label": "மெதுவான பயன்முறை",
   "slowMode.off": "முடக்கு",
   "invite.ogTitle": "Parley-இல் ஒரு குழுவில் சேருங்கள்",
-  "invite.ogText": "உங்களுக்கு அழைப்பு உள்ளது. குழுவைப் பார்த்துச் சேரத் தட்டவும். ஃபோன் எண் தேவையில்லை.",
+  "invite.ogText": "உங்களுக்கு அழைப்பு உள்ளது. குழுவைப் பார்த்துச் சேரத் தட்டவும்.",
   "board.title": "பலகை",
   "board.add": "பலகையில் சேர்",
   "board.edit": "திருத்து",

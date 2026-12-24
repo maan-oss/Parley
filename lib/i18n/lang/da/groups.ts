@@ -201,7 +201,7 @@ export const da: Translation<typeof en> = {
   "slowMode.label": "Langsom tilstand",
   "slowMode.off": "Fra",
   "invite.ogTitle": "Bliv medlem af en gruppe på Parley",
-  "invite.ogText": "Du er inviteret. Tryk for at se gruppen og blive medlem. Intet telefonnummer nødvendigt.",
+  "invite.ogText": "Du er inviteret. Tryk for at se gruppen og blive medlem.",
   "board.title": "Opslagstavle",
   "board.add": "Føj til tavlen",
   "board.edit": "Rediger",

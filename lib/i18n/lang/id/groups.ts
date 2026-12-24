@@ -201,7 +201,7 @@ export const id: Translation<typeof en> = {
   "slowMode.label": "Mode lambat",
   "slowMode.off": "Mati",
   "invite.ogTitle": "Gabung ke grup di Parley",
-  "invite.ogText": "Anda diundang. Ketuk untuk melihat grup dan bergabung. Tidak perlu nomor telepon.",
+  "invite.ogText": "Anda diundang. Ketuk untuk melihat grup dan bergabung.",
   "board.title": "Papan",
   "board.add": "Tambahkan ke papan",
   "board.edit": "Edit",

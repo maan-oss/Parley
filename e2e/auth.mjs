@@ -38,7 +38,7 @@ try {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
-  // Creating an account asks one thing a screen (name, username, password, date of birth; the phone number only in India).
+  // Creating an account asks one thing a screen (date of birth, name, username and password; the phone number only in India).
   const next = () => page.locator("form button[type=submit]").click();
   const onStep = (n) => page.locator(`[role="progressbar"][aria-valuenow="${n}"]`).waitFor({ timeout: T });
   // The answers asked for (the date's calendar has a hidden date field of its own behind its button, left out).
@@ -46,11 +46,35 @@ try {
   // A right answer is shown by nothing being said about it: no hint and no message under it (the fields carry no ticks).
   const settled = (id) => page.waitForFunction((x) => !!document.querySelector(`#auth-${x}`) && !document.querySelector(`#auth-${x}-hint`) && !document.querySelector(`#auth-${x}-error`), id, { timeout: T });
 
-  // 1. The first screen asks for the name, and nothing else.
-  log((await inputs()) === "auth-name,auth-lastName", "creating an account asks one thing a screen, the name (with its pictures) first", await inputs());
-  await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "What’s your name?", exact: true }).waitFor({ timeout: T }));
-  await check("the progress says this is the first of four", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="4"]').waitFor({ timeout: T }));
-  await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-name", null, { timeout: T }));
+  await check("the date of birth is asked first, with why", page.getByText("Parley is for people aged 13 and over.", { exact: false }).waitFor({ timeout: T }));
+  await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "When were you born?", exact: true }).waitFor({ timeout: T }));
+  await check("the progress says this is the first of three", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="3"]').waitFor({ timeout: T }));
+  await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-birthDate", null, { timeout: T }));
+  log(/^auth-birthDate(,auth-birthDate-(day|month|year)){2}$/.test(await inputs()), "the first screen asks for the date of birth alone, in three parts", await inputs());
+  // The date is typed part by part with the number pad, each part going on to the next when it is full (this browser is
+  // American English, so month first). A month of 4 can only be one figure, so it is taken as 04 and goes on by itself.
+  const born = () => page.locator("[role=group][data-value]").getAttribute("data-value");
+  const order = await page.locator("[role=group][data-value] input:not([aria-hidden=true])").evaluateAll((els) => els.map((e) => e.getAttribute("autocomplete")).join(" "));
+  log(order === "bday-month bday-day bday-year", "the parts are in the browser's own order: month, day, year here", order);
+  await page.locator("#auth-birthDate").click();
+  await page.keyboard.type("4");
+  await check("a month of 4 is taken as 04 and goes on to the day", page.waitForFunction(() => document.activeElement?.getAttribute("autocomplete") === "bday-day" && document.querySelector("#auth-birthDate")?.value === "04", null, { timeout: T }));
+  await page.keyboard.type("142015");
+  await check("a whole date of someone under 13 is refused as it is typed", errorUnder(page, "birthDate").filter({ hasText: "13" }).waitFor({ timeout: T }));
+  log((await born()) === "2015-04-14", "the date is given whole once its three parts are in", await born());
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  await page.keyboard.press("Backspace");
+  log((await page.evaluate(() => document.activeElement?.getAttribute("autocomplete"))) === "bday-day", "Backspace in an empty part goes back to the part before");
+  log((await born()) === "", "a date with a part missing gives nothing", await born());
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  log((await born()) === "2000-01-01", "a whole date filled into one part (pasted, or by the browser) is taken whole", await born());
+  await next();
+  await check("then the name", onStep(2));
+  // 1. The second screen asks for the name.
+  log((await inputs()) === "auth-name,auth-lastName", "the second screen asks for the name (with a photo)", await inputs());
 
   // 2. Nothing is flagged for an answer that hasn't been sent.
   log(!(await hasError(page, "name")), "a field that only has the cursor isn't flagged");
@@ -84,10 +108,10 @@ try {
   await nameField.fill(firstName);
   await page.getByLabel("Last name", { exact: true }).fill(others.join(" "));
   await nameField.press("Enter");
-  await check("Enter goes on to the username", onStep(2));
+  await check("Enter goes on to the username and password", onStep(3));
 
   // 5. The username's rule is shown before anything is wrong, and checked once the field is left.
-  log((await inputs()) === "auth-handle", "the second screen asks for the username alone", await inputs());
+  log((await inputs()) === "auth-handle,auth-password", "the last screen asks for the username and password", await inputs());
   const hint = page.locator("#auth-handle-hint");
   log((await hint.count()) === 1 && (await hint.innerText()).includes("3"), "the username's rule is shown under the answer");
   await page.getByLabel("Username", { exact: true }).fill("a");
@@ -95,18 +119,16 @@ try {
   await page.getByLabel("Username", { exact: true }).fill("ab");
   await page.getByLabel("Username", { exact: true }).blur();
   await check("a username that breaks the rule is flagged when the field is left", errorUnder(page, "handle").waitFor({ timeout: T }));
+  await page.getByLabel("Password", { exact: true }).fill("short");
+  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
   await next();
-  log((await inputs()) === "auth-handle", "and Next does not go on past it");
+  log((await inputs()) === "auth-handle,auth-password", "and Next does not go on past it");
   await page.getByLabel("Username", { exact: true }).fill("abc");
   await check("the message goes as soon as the username is right", errorUnder(page, "handle").waitFor({ state: "detached", timeout: T }));
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
   await check("a valid username shows no hint and no message", settled("handle"));
-  await next();
-  await check("then the password is asked for", onStep(3));
 
   // 5b. A password under the minimum is flagged when it's left, and that clears once it's long enough.
-  await page.getByLabel("Password", { exact: true }).fill("short");
-  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
   await page.getByLabel("Password", { exact: true }).blur();
   await check("a short password is flagged when the field is left", errorUnder(page, "password").waitFor({ timeout: T }));
   await page.getByLabel("Password", { exact: true }).fill("long-enough-1");
@@ -114,46 +136,22 @@ try {
   // The password gets no tick (it would only say "long enough"); its rule line goes once it is met.
   await check("a password that's long enough has no hint left under it", page.waitForFunction(() => !document.querySelector("#auth-password-hint"), null, { timeout: T }));
   await shot(page, "1-signup-fixed.png");
-  await next();
-  await check("then the date of birth, with why it is asked", page.getByText("Parley is for people aged 13 and over.", { exact: false }).waitFor({ timeout: T }));
-  log(/^auth-birthDate(,auth-birthDate-(day|month|year)){2}$/.test(await inputs()), "the fourth screen asks for the date of birth alone, in three parts", await inputs());
-  // The date is typed part by part with the number pad, each part going on to the next when it is full (this browser is
-  // American English, so month first). A month of 4 can only be one figure, so it is taken as 04 and goes on by itself.
-  const born = () => page.locator("[role=group][data-value]").getAttribute("data-value");
-  const order = await page.locator("[role=group][data-value] input:not([aria-hidden=true])").evaluateAll((els) => els.map((e) => e.getAttribute("autocomplete")).join(" "));
-  log(order === "bday-month bday-day bday-year", "the parts are in the browser's own order: month, day, year here", order);
-  await page.locator("#auth-birthDate").click();
-  await page.keyboard.type("4");
-  await check("a month of 4 is taken as 04 and goes on to the day", page.waitForFunction(() => document.activeElement?.getAttribute("autocomplete") === "bday-day" && document.querySelector("#auth-birthDate")?.value === "04", null, { timeout: T }));
-  await page.keyboard.type("142015");
-  await check("a whole date of someone under 13 is refused as it is typed", errorUnder(page, "birthDate").filter({ hasText: "13" }).waitFor({ timeout: T }));
-  log((await born()) === "2015-04-14", "the date is given whole once its three parts are in", await born());
-  await page.keyboard.press("Backspace");
-  await page.keyboard.press("Backspace");
-  await page.keyboard.press("Backspace");
-  await page.keyboard.press("Backspace");
-  await page.keyboard.press("Backspace");
-  log((await page.evaluate(() => document.activeElement?.getAttribute("autocomplete"))) === "bday-day", "Backspace in an empty part goes back to the part before");
-  log((await born()) === "", "a date with a part missing gives nothing", await born());
-  await page.locator("#auth-birthDate").fill("2000-01-01");
-  log((await born()) === "2000-01-01", "a whole date filled into one part (pasted, or by the browser) is taken whole", await born());
-  // Outside India there is no phone screen: the date of birth is the last, and its button makes the account.
+  // Outside India there is no phone screen. This is the last, and its button makes the account.
   const last = ((await page.locator("form button[type=submit]").innerText()) ?? "").trim();
-  log(last === "Create account", "the date of birth is the last screen, and its button makes the account", last);
+  log(last === "Create account", "the username and password are the last screen, and its button makes the account", last);
   await page.getByRole("button", { name: "Back", exact: true }).click();
-  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => (document.querySelector("input[type=password]")?.value ?? "").length > 0, null, { timeout: T }));
-  for (let i = 0; i < 3; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
+  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => (document.querySelector("#auth-name")?.value ?? "").length > 0, null, { timeout: T }));
+  for (let i = 0; i < 2; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
   await check("Back from the first screen is sign in", page.getByRole("button", { name: "Sign in", exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
   // 6. A full account: the recovery code comes back, and can be downloaded as a text file that holds it.
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("First name", { exact: true }).fill(ANA.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(ANA.handle);
-  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(ANA.pw);
-  await page.locator("form button[type=submit]").click();
-  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   // The code is drawn as four groups in a plate whose label is the code with spaces for its dashes.
   const plate = page.locator('div[role="group"][dir="ltr"]').filter({ has: page.locator("li") }).first();

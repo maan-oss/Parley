@@ -111,7 +111,7 @@ export const be: Translation<typeof en> = {
   "import.link.message": "Напісаць {name}",
   "import.link.pick": "Хто {name} у Parley?",
   "invite.title": "Запрасі сваіх",
-  "invite.reason": "Parley не выкарыстоўвае нумары тэлефонаў. Дашлі сваю спасылку тым, з кім размаўляеш: яна адкрые чат з табой.",
+  "invite.reason": "Дашлі сваю спасылку тым, з кім размаўляеш: яна адкрые чат з табой.",
   "invite.text": "Давай размаўляць у Parley. Націсні, каб напісаць мне: {url}",
   "invite.pasteHint": "Паведамленне скапіявана. Устаў яго ў Instagram.",
   "invite.sms": "SMS",

@@ -206,7 +206,7 @@ export const he: Translation<typeof en> = {
   "slowMode.label": "מצב איטי",
   "slowMode.off": "כבוי",
   "invite.ogTitle": "הצטרפו לקבוצה ב-Parley",
-  "invite.ogText": "הוזמנתם. הקישו כדי לראות את הקבוצה ולהצטרף. אין צורך במספר טלפון.",
+  "invite.ogText": "הוזמנתם. הקישו כדי לראות את הקבוצה ולהצטרף.",
   "board.title": "לוח",
   "board.add": "הוספה ללוח",
   "board.edit": "עריכה",

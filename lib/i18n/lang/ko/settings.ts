@@ -101,7 +101,7 @@ export const ko: Translation<typeof en> = {
   "import.link.message": "{name}에게 메시지",
   "import.link.pick": "Parley에서 {name}님은 누구인가요?",
   "invite.title": "친구들을 데려오세요",
-  "invite.reason": "Parley는 전화번호를 쓰지 않아요. 대화하는 사람들에게 내 링크를 보내면 나와의 채팅이 열려요.",
+  "invite.reason": "대화하는 사람들에게 내 링크를 보내면 나와의 채팅이 열려요.",
   "invite.text": "Parley에서 얘기하자. 눌러서 메시지 보내줘: {url}",
   "invite.pasteHint": "메시지를 복사했어요. Instagram에 붙여 넣으세요.",
   "invite.sms": "문자",

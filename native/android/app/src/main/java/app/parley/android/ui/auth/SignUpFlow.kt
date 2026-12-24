@@ -7,6 +7,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.ime
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,9 +50,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -62,6 +66,7 @@ import app.parley.android.ParleyApp
 import app.parley.android.data.PhoneProof
 import app.parley.android.data.SocialSignIn
 import app.parley.android.data.t
+import app.parley.android.ui.components.LogoMark
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
@@ -175,10 +180,168 @@ internal fun ageGate(iso: String, now: Calendar = Calendar.getInstance()): Strin
     return if (years >= 13) "ok" else "tooYoung"
 }
 
+/** The website's SignupPhoto: a round place for a photo, with what it is for beside it. It can be left out. */
+@Composable
+private fun PhotoPick(photo: ByteArray?, onPhoto: (ByteArray) -> Unit) {
+    val c = P.colors
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) scope.launch {
+            val jpeg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { app.parley.android.ui.settings.squarePhotoOf(context, uri) }
+            if (jpeg == null) app.parley.android.ui.components.Toasts.show(t("errors.media.photoUnreadableTry")) else onPhoto(jpeg)
+        }
+    }
+    val shown = remember(photo) { photo?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size)?.let { b -> b.asImageBitmap() } } }
+    Row(
+        Modifier.clip(CircleShape).press(scaleTo = 0.98f) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }.padding(end = 16.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Box(Modifier.size(88.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
+            if (shown != null) androidx.compose.foundation.Image(shown, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+            else Icon(Lucide.camera, c.foreground.copy(alpha = 0.6f), size = 28.dp, stroke = 1.7f)
+        }
+        Txt(t(if (photo != null) "media.photo.changeProfile" else "media.photo.addProfile"), P.type.body.copy(fontSize = 16.sp), weight = FontWeight.SemiBold)
+    }
+}
+
 /**
- * Creating an account as the website does it: one question a screen (name, username, password, date of birth, and the phone
- * number when the server proves numbers), each with a big field and Next at the foot; then the recovery code. Made with Google
- * or Apple, there's no password to choose. The check that a person is doing it runs out of sight the whole time (BotCheckHost).
+ * The code from a text message (auth-screen.tsx CodeBoxes): six boxes drawn over one real field, so the keyboard's own offer of the
+ * code, a paste and a screen reader all have the one field to deal with.
+ */
+@Composable
+internal fun CodeBoxes(value: String, onChange: (String) -> Unit, label: String, wrong: Boolean, enabled: Boolean = true) {
+    val c = P.colors
+    var focused by remember { mutableStateOf(false) }
+    val here = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { here.requestFocus() } }
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+        BasicTextField(
+            value, { onChange(it.filter(Char::isDigit).take(6)) },
+            Modifier.fillMaxWidth().focusRequester(here).onFocusChanged { focused = it.isFocused }.semantics { contentDescription = label; contentType = androidx.compose.ui.autofill.ContentType.SmsOtpCode },
+            enabled = enabled, singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
+            cursorBrush = SolidColor(Color.Transparent), textStyle = P.type.body.copy(color = Color.Transparent),
+            decorationBox = { field ->
+                Box {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (i in 0 until 6) {
+                            val on = focused && i == value.length.coerceAtMost(5)
+                            Box(
+                                Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(16.dp)).background(c.field)
+                                    .border(1.dp, if (wrong) c.destructive else c.foreground.copy(alpha = if (on) 0.7f else 0.22f), RoundedCornerShape(16.dp)),
+                                contentAlignment = Alignment.Center,
+                            ) { value.getOrNull(i)?.let { Txt("$it", P.type.title.copy(fontSize = 24.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold) } }
+                        }
+                    }
+                    Box(Modifier.size(1.dp)) { field() }
+                }
+            },
+        )
+    }
+}
+
+/**
+ * phone-field.tsx: the country on a row of its own, and under it its calling code and the number. A number pasted or filled in whole
+ * ("+61 412 345 678") is taken apart into the two. `bare` leaves out the outline, for a card that has one (Settings).
+ */
+@Composable
+internal fun PhoneField(country: String?, digits: String, onChange: (country: String?, digits: String) -> Unit, invalid: Boolean = false, bare: Boolean = false, enabled: Boolean = true, onDone: () -> Unit = {}) {
+    val c = P.colors
+    var focused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(20.dp)
+    var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(app.parley.android.data.Dial.spaced(country, digits))) }
+    // The number changed from outside (another country picked, a whole one taken apart): written again as its country writes it.
+    val written = app.parley.android.data.Dial.spaced(country, digits)
+    if (field.text.filter(Char::isDigit) != digits) field = androidx.compose.ui.text.input.TextFieldValue(written, androidx.compose.ui.text.TextRange(written.length))
+    Column(
+        if (bare) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().clip(shape).background(c.field).border(1.dp, if (invalid) c.destructive else c.foreground.copy(alpha = if (focused) 0.7f else 0.22f), shape),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 1f, enabled = enabled) {
+                app.parley.android.ui.components.Sheets.show(t("auth.phone.country")) { close -> CountryList(country) { onChange(it, digits); close() } }
+            }.padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Txt(country?.let { app.parley.android.data.Dial.name(it) } ?: t("auth.phone.pickCountry"), P.type.body.copy(fontSize = if (bare) 16.sp else 18.sp), color = if (country == null) c.mutedForeground else c.foreground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+            Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 19.dp)
+        }
+        Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.09f)))
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+            Row(Modifier.fillMaxWidth().height(if (bare) 56.dp else 62.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                val style = P.type.body.copy(fontSize = if (bare) 17.sp else 20.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum", color = c.foreground)
+                Txt("+" + (app.parley.android.data.Dial.codes[country] ?: ""), style, maxLines = 1)
+                Box(Modifier.padding(horizontal = 14.dp).width(1.dp).height(26.dp).background(c.foreground.copy(alpha = 0.12f)))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (field.text.isEmpty()) Txt(t("auth.field.phoneIndia"), style, color = c.mutedForeground.copy(alpha = 0.7f), maxLines = 1)
+                    BasicTextField(
+                        field,
+                        { v ->
+                            val raw = v.text
+                            val whole = if (raw.trim().startsWith("+")) app.parley.android.data.Dial.split(raw, country) else null
+                            if (whole != null) onChange(whole.first, whole.second.take(15))
+                            else {
+                                val typed = raw.filter(Char::isDigit).take(15)
+                                // Spaced as its country writes it while typing goes on at the end; an edit in the middle is left as it is typed.
+                                val atEnd = v.selection.end >= raw.length && typed.length > digits.length
+                                field = if (atEnd) app.parley.android.data.Dial.spaced(country, typed).let { androidx.compose.ui.text.input.TextFieldValue(it, androidx.compose.ui.text.TextRange(it.length)) }
+                                else v.copy(text = raw.filter { it.isDigit() || it in " ()-" })
+                                onChange(country, typed)
+                            }
+                        },
+                        Modifier.fillMaxWidth().onFocusChanged { focused = it.isFocused }.semantics { contentDescription = t("auth.field.phoneIndia"); contentType = androidx.compose.ui.autofill.ContentType.PhoneNumber },
+                        enabled = enabled, singleLine = true, textStyle = style, cursorBrush = SolidColor(c.foreground),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
+                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** phone-field.tsx CountryList: every country by its name here, with its calling code; found by either. */
+@Composable
+private fun CountryList(value: String?, onPick: (String) -> Unit) {
+    val c = P.colors
+    fun fold(s: String) = java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replace(Regex("\\p{M}"), "").lowercase()
+    val all = remember {
+        val order = java.text.Collator.getInstance()
+        app.parley.android.data.Dial.codes.map { (iso, code) -> Triple(iso, app.parley.android.data.Dial.name(iso), code) }.sortedWith { a, b -> order.compare(a.second, b.second) }
+    }
+    var q by remember { mutableStateOf("") }
+    val needle = fold(q.trim())
+    val digits = needle.filter(Char::isDigit)
+    val shown = if (needle.isEmpty()) all else all.filter { fold(it.second).contains(needle) || (digits.isNotEmpty() && it.third.startsWith(digits)) || it.first.lowercase() == needle }
+    Column(Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.8f).dp)) {
+        app.parley.android.ui.components.SearchField(q, { q = it }, t("auth.phone.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
+        if (shown.isEmpty()) Txt(t("auth.phone.none"), P.type.subhead, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(32.dp))
+        androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = 28.dp)) {
+            items(shown.size, key = { shown[it].first }) { i ->
+                val (iso, name, code) = shown[i]
+                Row(Modifier.fillMaxWidth().height(52.dp).press(scaleTo = 0.99f) { onPick(iso) }.padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Txt(name, P.type.body.copy(fontSize = 16.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+                    Txt("+$code", P.type.body.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
+                    if (iso == value) app.parley.android.ui.components.PickMark(true)
+                }
+            }
+        }
+    }
+}
+
+/** What is wrong with a field, or what it is for, on the line under it. */
+@Composable
+private fun Under(hint: String?, problem: String? = null) {
+    val c = P.colors
+    if (problem ?: hint != null) Txt(problem ?: hint!!, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = if (problem != null) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 6.dp))
+}
+
+/**
+ * Creating an account as the website does it (auth-screen.tsx), a screen at a time: the phone number where one is needed (and the code
+ * texted to it), the date of birth, so someone too young has given nothing else, who you are (name and photo), and how you sign in
+ * (username and password), which makes the account; then the recovery code. Every screen stands on one layout: Back, the mark and how
+ * far along this is at the top, the question, its field, and one button at the foot that rides over the keyboard. Only what is
+ * between them moves. What has been answered is kept if Android closes the app half way (not the password).
  */
 @Composable
 internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart?, onBack: () -> Unit) {
@@ -186,11 +349,19 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     val c = P.colors
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
-    val steps = remember(offer.required, social) { listOfNotNull("name", "handle", if (social == null) "password" else null, "birth", if (offer.required) "phone" else null) }
-    var at by rememberSaveable { mutableStateOf(0) }
-    val step = steps[at.coerceIn(0, steps.lastIndex)]
+    val context = LocalContext.current
+    val region = remember { Locale.getDefault().country.ifEmpty { null } }
+    // An account made from India needs its number (app/actions.ts signUp), proved by a text message or not.
+    val numbered = offer.required || region == "IN"
+    val steps = remember(numbered) { listOfNotNull(if (numbered) "phone" else null, "birth", "name", "account") }
+    var step by rememberSaveable { mutableStateOf("") }
+    if (step !in steps) step = steps.first()
+    val at = steps.indexOf(step)
     val last = steps.lastIndex
-    var name by rememberSaveable { mutableStateOf(social?.name.orEmpty()) }
+    var first by rememberSaveable { mutableStateOf(social?.name.orEmpty().trim().substringBefore(' ')) }
+    var family by rememberSaveable { mutableStateOf(social?.name.orEmpty().trim().substringAfter(' ', "")) }
+    val name = listOf(first.trim(), family.trim()).filter { it.isNotEmpty() }.joinToString(" ")
+    var photo by remember { mutableStateOf<ByteArray?>(null) }
     var handle by rememberSaveable { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var birth by rememberSaveable { mutableStateOf("") }
@@ -202,8 +373,10 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     var recovery by remember { mutableStateOf<String?>(null) }
     // When the first screen opened: a form finished faster than anyone can type is a script's (app/actions.ts signUp).
     val began = remember { SystemClock.elapsedRealtime() }
-    // Proving the number by text message (PhoneProof): the number, then its code.
-    var phone by rememberSaveable { mutableStateOf("") }
+    // Proving the number by text message (PhoneProof): the number, then its code, then the proof kept for the account.
+    var country by rememberSaveable { mutableStateOf(app.parley.android.data.Dial.here(context)) }
+    var digits by rememberSaveable { mutableStateOf("") }
+    var proved by remember { mutableStateOf<Pair<String, String>?>(null) }
     var sent by remember { mutableStateOf<PhoneProof.Sent.Code?>(null) }
     var sentTo by remember { mutableStateOf("") }
     var sentAt by remember { mutableLongStateOf(0L) }
@@ -211,168 +384,217 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(sent) { while (sent != null) { now = System.currentTimeMillis(); delay(1000) } }
     val resendIn = if (sent == null) 0 else maxOf(0, 30 - ((now - sentAt) / 1000).toInt())
-    val region = Locale.getDefault().country.ifEmpty { null }
+    val number = app.parley.android.data.Dial.codes[country]?.let { PhoneProof.e164(digits, country) }
 
     // As it's typed: taken or not, and a few free ones to pick from when it is.
     LaunchedEffect(handle, step) {
         taken = false
-        ideas = emptyList()
+        if (step != "account") return@LaunchedEffect
+        suspend fun free(typed: String) = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.actionList("suggestHandles", JSONArray().put(name).put(typed).toString()) }?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
         // Nothing typed yet: a few free ones made from the name, to take with a tap.
-        if (handle.isEmpty() && name.isNotBlank() && step == "handle") {
-            delay(150)
-            ideas = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.actionList("suggestHandles", JSONArray().put(name).put("").toString()) }?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
-        }
+        if (handle.isEmpty() && name.isNotBlank()) { delay(150); ideas = free("") }
         if (handle.length >= 3) {
-            delay(350)
+            delay(400)
             taken = repo.handleTaken(handle)
-            if (taken) ideas = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.actionList("suggestHandles", JSONArray().put(name).put(handle).toString()) }?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
+            ideas = if (taken) free(handle) else emptyList()
         }
     }
     val r = recovery
     if (r != null) {
-        RecoveryCode(r) { repo.finishSignUp() }
+        RecoveryCode(r) { repo.finishSignUp(photo) }
         return
     }
-    val back = { error = null; if (sent != null) { sent = null; smsCode = "" } else if (at == 0) onBack() else at-- }
+    val back = { error = null; if (sent != null) { sent = null; smsCode = "" } else if (at == 0) onBack() else step = steps[at - 1] }
     androidx.activity.compose.BackHandler { back() }
     val age = ageGate(birth)
     val ok = when (step) {
-        "name" -> name.isNotBlank()
-        "handle" -> handle.length >= 3 && !taken
-        "password" -> password.length >= 8
+        "phone" -> if (sent == null) number != null else smsCode.length == 6
         // Always pressable: pressed with a problem, it says what's wrong (under 13, or no date yet).
         "birth" -> true
-        else -> if (sent == null) PhoneProof.e164(phone, region) != null else smsCode.length == 6
+        "name" -> first.isNotBlank()
+        else -> handle.length >= 3 && !taken && (social != null || password.length >= 8)
     }
-    suspend fun create(proof: String) {
-        val input = JSONObject().put("name", name.trim()).put("handle", handle).put("password", if (social != null) "" else password)
-            .put("phone", "").put("birthDate", birth).put("language", Locale.getDefault().language)
+    suspend fun create() {
+        val input = JSONObject().put("name", name.take(40)).put("handle", handle).put("password", if (social != null) "" else password)
+            .put("phone", if (numbered && !offer.required) number.orEmpty() else "").put("birthDate", birth).put("language", Locale.getDefault().language)
             .put("took", SystemClock.elapsedRealtime() - began)
         region?.let { input.put("region", it) }
-        if (proof.isNotEmpty()) input.put("phoneProof", proof)
+        proved?.let { input.put("phoneProof", it.second) }
         social?.let { input.put("oauth", it.proof) }
         bot.await()?.let { input.put("botToken", it) }
         repo.signInAction("signUp", JSONArray().put(input), hold = true)
             .onSuccess { recovery = it.optString("recoveryCode") }
-            .onFailure { e -> error = say((e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed") }
+            .onFailure { e ->
+                val code = (e as? uniffi.parley_core.EngineException.Failed)?.code ?: "failed"
+                error = say(code)
+                // Said on the screen it is about.
+                if (code.startsWith("auth.phone") && numbered) { proved = null; step = "phone" }
+                if (code == "auth.handleTaken") taken = true
+            }
         bot.reset()
     }
-    val sendCode: () -> Unit = {
-        val to = PhoneProof.e164(phone, region)
-        val activity = app.parley.android.MainActivity.current
-        if (to != null && activity != null && !busy) {
-            busy = true
-            error = null
-            scope.launch {
-                when (val res = PhoneProof.send(activity, to, sent?.resend?.takeIf { sentTo == to })) {
-                    is PhoneProof.Sent.Code -> { sent = res; sentTo = to; sentAt = System.currentTimeMillis(); smsCode = "" }
-                    is PhoneProof.Sent.Done -> create(res.token)
-                    is PhoneProof.Sent.Failed -> error = t(if (res.wrongNumber) "errors.auth.phoneInvalid" else "auth.code.sendFailed")
-                    is PhoneProof.Sent.Auto -> error = t("auth.code.sendFailed")
-                }
-                busy = false
+    // On to the next screen: with the keyboard up it stays up, for the next screen's first field; otherwise it isn't raised.
+    val keysUp = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    var keep by remember { mutableStateOf(false) }
+    val opening = remember { FocusRequester() }
+    LaunchedEffect(step) { if (keep) { delay(60); runCatching { opening.requestFocus() }; keep = false } }
+    fun on() { error = null; keep = keysUp; if (at < last) step = steps[at + 1] }
+    fun sendCode() {
+        val to = number ?: return
+        val activity = app.parley.android.MainActivity.current ?: return
+        if (busy) return
+        busy = true
+        error = null
+        scope.launch {
+            when (val res = PhoneProof.send(activity, to, sent?.resend?.takeIf { sentTo == to })) {
+                is PhoneProof.Sent.Code -> { sent = res; sentTo = to; sentAt = System.currentTimeMillis(); smsCode = "" }
+                is PhoneProof.Sent.Done -> { proved = to to res.token; sent = null; on() }
+                is PhoneProof.Sent.Failed -> error = t(if (res.wrongNumber) "errors.auth.phoneInvalid" else "auth.code.sendFailed")
+                is PhoneProof.Sent.Auto -> error = t("auth.code.sendFailed")
             }
+            busy = false
+        }
+    }
+    fun checkCode() {
+        val s = sent ?: return
+        if (busy || smsCode.length < 6) return
+        busy = true
+        error = null
+        scope.launch {
+            val token = PhoneProof.confirm(s.verificationId, smsCode)
+            if (token == null) { error = t("auth.code.wrong"); smsCode = "" } else { proved = sentTo to token; sent = null; smsCode = ""; on() }
+            busy = false
         }
     }
     val next: () -> Unit = next@{
         if (busy) return@next
-        if (step == "birth" && age != "ok") {
-            birthShown = true
-            return@next
-        }
+        if (step == "birth" && age != "ok") { birthShown = true; return@next }
         if (!ok) return@next
-        if (at < last) { error = null; at++; return@next }
-        if (step == "phone" && sent == null) { sendCode(); return@next }
-        focus.clearFocus()
-        busy = true
-        error = null
-        scope.launch {
-            val s = sent
-            if (step == "phone" && s != null) {
-                val token = PhoneProof.confirm(s.verificationId, smsCode)
-                if (token == null) error = t("auth.code.wrong") else create(token)
-            } else create("")
-            busy = false
-        }
-    }
-    val title = when (step) {
-        "name" -> t("auth.step.name")
-        "handle" -> t("auth.step.username")
-        "password" -> t("auth.step.password")
-        "birth" -> t("auth.step.birthDate")
-        else -> if (sent == null) t("auth.step.phoneProof") else t("auth.step.code")
-    }
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp)) {
-        Box(Modifier.fillMaxWidth().height(56.dp)) {
-            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press { back() }, contentAlignment = Alignment.Center) {
-                Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
+        when {
+            step == "phone" && offer.required && sent != null -> checkCode()
+            step == "phone" && offer.required && proved?.first != number -> sendCode()
+            at < last -> on()
+            else -> {
+                focus.clearFocus()
+                busy = true
+                error = null
+                scope.launch { create(); busy = false }
             }
-            Box(Modifier.align(Alignment.Center)) { StepDots(at, steps.size) }
         }
-        Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Spacer(Modifier.height(34.dp))
-            Txt(title, P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp))
-            Spacer(Modifier.height(20.dp))
-            when (step) {
-                "name" -> FloatField(name, { name = it.take(40) }, t("auth.field.name"), height = 64.dp, big = true, ime = ImeAction.Next, onDone = next, capitalize = true)
-                "handle" -> {
-                    // Letters and numbers only (capitals are taken as small letters), with its "@" in front.
-                    FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24) }, t("auth.field.username"), height = 64.dp, big = true, onDone = next, prefix = "@")
-                    Txt(if (taken) t("errors.auth.handleTaken") else t("auth.field.usernameHint"), P.type.footnote, color = if (taken) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                    // Offered once the keyboard is down, so they never jump about under a thumb that's still typing.
-                    val keysUp = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
-                    AnimatedVisibility((taken || handle.isEmpty()) && ideas.isNotEmpty() && !keysUp, enter = fadeIn(tween(200)) + expandVertically(tween(260)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
-                        Column(Modifier.padding(top = 14.dp)) {
-                            Txt(t("auth.username.suggest"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp, bottom = 8.dp))
-                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                for (idea in ideas) {
-                                    Box(Modifier.height(38.dp).clip(CircleShape).background(c.field).border(1.dp, c.foreground.copy(alpha = 0.1f), CircleShape).press(scaleTo = 0.95f) { handle = idea }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                                        Txt("@$idea", P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium, maxLines = 1)
+    }
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 460.dp).fillMaxSize().padding(horizontal = 20.dp)) {
+            Box(Modifier.fillMaxWidth().padding(top = 12.dp).height(66.dp)) {
+                app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.TopStart)) { back() }
+                Box(Modifier.align(Alignment.TopCenter).height(44.dp), contentAlignment = Alignment.Center) { LogoMark(c.foreground, 38.dp) }
+                Box(Modifier.align(Alignment.BottomCenter)) { StepDots(at, steps.size) }
+            }
+            androidx.compose.animation.AnimatedContent(
+                step to (sent != null),
+                Modifier.weight(1f),
+                transitionSpec = {
+                    val way = if (steps.indexOf(targetState.first) * 2 + (if (targetState.second) 1 else 0) >= steps.indexOf(initialState.first) * 2 + (if (initialState.second) 1 else 0)) 1 else -1
+                    val shift = if (still) 0 else 1
+                    (androidx.compose.animation.slideInHorizontally(tween(300, easing = androidx.compose.animation.core.CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f))) { it / 12 * way * shift } + fadeIn(tween(220, 60)))
+                        .togetherWith(androidx.compose.animation.slideOutHorizontally(tween(150)) { -it / 12 * way * shift } + fadeOut(tween(120)))
+                },
+                label = "step",
+            ) { (screen, coding) ->
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                    Spacer(Modifier.height(32.dp))
+                    Txt(
+                        when (screen) {
+                            "phone" -> t(if (coding) "auth.step.code" else "auth.step.phoneProof")
+                            "birth" -> t("auth.step.birthDate")
+                            "name" -> t("auth.step.name")
+                            else -> t("auth.step.account")
+                        },
+                        P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp),
+                    )
+                    val why = when (screen) {
+                        "phone" -> if (coding) t("auth.code.sentTo", "number" to sentTo) else t(if (offer.required) "auth.field.phoneProofHint" else "auth.field.phoneHintIndia")
+                        "birth" -> t("auth.field.birthDateHint")
+                        else -> null
+                    }
+                    if (why != null) Txt(why, P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 8.dp))
+                    Spacer(Modifier.height(if (screen == "name") 24.dp else 19.dp))
+                    when (screen) {
+                        "phone" -> if (coding) {
+                            Spacer(Modifier.height(9.dp))
+                            CodeBoxes(smsCode, { smsCode = it; error = null; if (it.length == 6) checkCode() }, t("auth.field.smsCode"), wrong = error != null, enabled = !busy)
+                            Under(null, error)
+                            Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                                Txt(t("auth.code.change"), P.type.subhead.copy(fontSize = 15.sp), weight = FontWeight.Medium, modifier = Modifier.press(enabled = !busy) { back() }.padding(vertical = 8.dp))
+                                Txt(
+                                    if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"),
+                                    P.type.subhead.copy(fontSize = 15.sp), weight = FontWeight.Medium, color = if (resendIn > 0 || busy) c.mutedForeground else c.foreground,
+                                    modifier = Modifier.press(enabled = resendIn == 0 && !busy) { sendCode() }.padding(vertical = 8.dp),
+                                )
+                            }
+                        } else {
+                            Spacer(Modifier.height(9.dp))
+                            PhoneField(country, digits, { a, b -> country = a; digits = b; error = null }, invalid = error != null, onDone = next)
+                            Under(null, error)
+                        }
+                        "birth" -> {
+                            BirthDateField(birth, { birth = it; birthShown = ageGate(it) == "tooYoung" }, invalid = birthShown && age != "ok", onDone = next, opening = opening)
+                            Under(null, if (!birthShown || age == "ok") null else t(if (age == "tooYoung") "errors.auth.tooYoung" else "errors.auth.birthDateNeeded"))
+                        }
+                        "name" -> {
+                            PhotoPick(photo) { photo = it }
+                            Spacer(Modifier.height(15.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                FloatField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.weight(1f).focusRequester(opening), height = 64.dp, big = true, capitalize = true)
+                                FloatField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), Modifier.weight(1f), height = 64.dp, big = true, ime = ImeAction.Done, onDone = next, capitalize = true)
+                            }
+                        }
+                        else -> {
+                            // Letters and numbers only (capitals are taken as small letters), with its "@" in front.
+                            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), height = 64.dp, big = true, onDone = next, prefix = "@", ime = if (social == null) ImeAction.Next else ImeAction.Done)
+                            Under(if (handle.length >= 3) null else t("auth.field.usernameHint"), if (taken) t("errors.auth.handleTaken") else null)
+                            // Offered once the keyboard is down, so they never jump about under a thumb that's still typing.
+                            AnimatedVisibility((taken || handle.isEmpty()) && ideas.isNotEmpty() && !keysUp, enter = fadeIn(tween(200)) + expandVertically(tween(260)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
+                                Row(Modifier.padding(top = 10.dp).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    for (idea in ideas) {
+                                        Box(Modifier.height(38.dp).clip(CircleShape).background(c.field).border(1.dp, c.foreground.copy(alpha = 0.1f), CircleShape).press(scaleTo = 0.95f) { handle = idea }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                                            Txt("@$idea", P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium, maxLines = 1)
+                                        }
                                     }
                                 }
                             }
+                            if (social == null) {
+                                Spacer(Modifier.height(9.dp))
+                                FloatField(password, { password = it; error = null }, t("auth.field.password"), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
+                                Under(if (password.length >= 8) null else t("auth.field.passwordRule", "min" to 8))
+                            }
                         }
                     }
-                }
-                "password" -> {
-                    FloatField(password, { password = it }, t("auth.field.password"), height = 64.dp, big = true, password = true, onDone = next)
-                    Txt(t("auth.field.passwordRule", "min" to 8), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                }
-                "birth" -> {
-                    BirthDateField(birth, { birth = it; if (birthShown && ageGate(it) == "ok") birthShown = false }, invalid = birthShown && age != "ok", onDone = next)
-                    val problem = when {
-                        !birthShown || age == "ok" -> null
-                        age == "tooYoung" -> t("errors.auth.tooYoung")
-                        else -> t("errors.auth.birthDateNeeded")
-                    }
-                    Txt(problem ?: t("auth.field.birthDateHint"), P.type.footnote, color = if (problem != null) c.destructive else c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                }
-                else -> {
-                    if (sent == null) {
-                        FloatField(phone, { phone = it.filter { ch -> ch.isDigit() || ch in "+ -()" }.take(24) }, t("auth.field.phoneIndia"), height = 64.dp, big = true, keyboard = KeyboardType.Phone, ime = ImeAction.Done, onDone = next)
-                        Txt(t("auth.field.phoneProofHint"), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                    } else {
-                        FloatField(smsCode, { smsCode = it.filter(Char::isDigit).take(6) }, t("auth.field.smsCode"), height = 64.dp, big = true, keyboard = KeyboardType.Number, ime = ImeAction.Done, onDone = next)
-                        Txt(t("auth.code.sentTo", "number" to sentTo), P.type.footnote, color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
-                        Txt(
-                            if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"),
-                            P.type.subhead, weight = FontWeight.Medium, color = if (resendIn > 0 || busy) c.mutedForeground else c.foreground,
-                            modifier = Modifier.padding(top = 10.dp).clip(CircleShape).press(enabled = resendIn == 0 && !busy) { sendCode() }.padding(horizontal = 4.dp, vertical = 6.dp),
-                        )
-                    }
+                    if (screen != "phone" && error != null) { Spacer(Modifier.height(10.dp)); ErrorLine(error) }
+                    Spacer(Modifier.height(16.dp))
                 }
             }
-            Spacer(Modifier.height(8.dp))
-            ErrorLine(error)
+            if (at == last && !keysUp) Legal(context)
+            Box(
+                Modifier.fillMaxWidth().padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp).height(56.dp).press(enabled = ok && !busy, scaleTo = 0.97f) { next() }
+                    .then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (busy) app.parley.android.ui.components.Spinner(if (ok) c.metalText else c.foreground, 20.dp)
+                else Txt(if (at < last) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
+            }
         }
-        Box(
-            Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 16.dp).height(56.dp).press(enabled = ok && !busy, scaleTo = 0.97f) { next() }
-                .then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (busy) app.parley.android.ui.components.Spinner(c.metalText, 20.dp)
-            else Txt(if (at < last || (step == "phone" && sent == null)) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
-        }
+    }
+}
+
+/** The terms and the privacy policy, to read before the account is made. */
+@Composable
+private fun Legal(context: android.content.Context) {
+    val c = P.colors
+    val style = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
+    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterHorizontally)) {
+        for ((key, page) in listOf("settings.help.terms" to "/terms", "settings.help.privacy" to "/privacy"))
+            Txt(t(key), style, color = c.mutedForeground, modifier = Modifier.press { app.parley.android.ui.thread.openLink(context, app.parley.android.BuildConfig.SERVER + page) }.padding(vertical = 6.dp))
     }
 }
 
@@ -384,7 +606,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
  * button at the end that opens wheels for the three, in the same order, and closes again when it's pressed again.
  */
 @Composable
-internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Boolean, onDone: () -> Unit) {
+internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Boolean, onDone: () -> Unit, opening: FocusRequester? = null) {
     val c = P.colors
     val context = LocalContext.current
     val order = remember { runCatching { android.text.format.DateFormat.getDateFormatOrder(context).map { it } }.getOrNull()?.takeIf { it.size == 3 } ?: listOf('d', 'M', 'y') }
@@ -407,7 +629,7 @@ internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Bo
     var year by remember { mutableStateOf(iso.takeIf { it.length == 10 }?.substring(0, 4).orEmpty()) }
     parts['d'] = day; parts['M'] = month; parts['y'] = year
     val give = { d: String, m: String, y: String -> onChange(if (d.length == 2 && m.length == 2 && y.length == 4) "$y-$m-$d" else "") }
-    val focusers = remember { mapOf('d' to FocusRequester(), 'M' to FocusRequester(), 'y' to FocusRequester()) }
+    val focusers = remember { order.withIndex().associate { (i, p) -> p to ((if (i == 0) opening else null) ?: FocusRequester()) } }
     var focused by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
@@ -416,11 +638,11 @@ internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Bo
         Box(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, line, RoundedCornerShape(18.dp))) {
             Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 for ((i, part) in order.withIndex()) {
-                    if (i > 0) Txt(sep, P.type.body.copy(fontSize = 20.sp), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 4.dp))
+                    if (i > 0) Txt(sep, P.type.body.copy(fontSize = 20.sp), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, modifier = Modifier.padding(end = 8.dp))
                     val len = if (part == 'y') 4 else 2
                     val value = parts[part].orEmpty()
-                    Box(Modifier.width(if (part == 'y') 62.dp else 32.dp)) {
-                        if (value.isEmpty()) Txt(holders[part].orEmpty(), P.type.body.copy(fontSize = 20.sp, fontFeatureSettings = "tnum"), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium)
+                    Box(Modifier.width(if (part == 'y') 64.dp else 40.dp)) {
+                        if (value.isEmpty()) Txt(holders[part].orEmpty(), P.type.body.copy(fontSize = 20.sp, fontFeatureSettings = "tnum"), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, maxLines = 1)
                         BasicTextField(
                             value = value,
                             onValueChange = { raw ->

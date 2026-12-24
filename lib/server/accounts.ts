@@ -398,7 +398,7 @@ export async function usersByPhones(viewerId: string, phones: string[]): Promise
   const marks = forms.map(() => "?").join(", ");
   const rows = await all<{ id: string }>(
     `SELECT id FROM users
-       WHERE id != ? AND phone IN (${marks})
+       WHERE id != ? AND phone_proved = 1 AND phone IN (${marks})
          AND id NOT IN (SELECT blocked_id FROM blocks WHERE user_id = ?)
          AND id NOT IN (SELECT user_id FROM blocks WHERE blocked_id = ?)`,
     [viewerId, ...forms, viewerId, viewerId],
@@ -409,6 +409,17 @@ export async function usersByPhones(viewerId: string, phones: string[]): Promise
     viewerId,
     rows.map((r) => r.id).filter((id) => open.has(id)),
   );
+}
+
+// Whether a number can be given to `userId` (null: an account being made), inside the write that gives it. One that is only typed
+// is taken by whoever has it. One proved by a text message is taken only from someone who proved it too: from anyone who had
+// only typed it, it goes.
+export async function freeNumber(phone: string, userId: string | null, proved: boolean): Promise<boolean> {
+  const holder = await one<{ id: string; phone_proved: number }>("SELECT id, phone_proved FROM users WHERE phone IN (?, ?) AND id != ?", [markOf(phone, "phone"), phone, userId ?? ""]);
+  if (!holder) return true;
+  if (!proved || holder.phone_proved === 1) return false;
+  await run("UPDATE users SET phone = NULL, phone_cipher = NULL WHERE id = ? AND phone_proved = 0", [holder.id]);
+  return true;
 }
 
 // LIKE patterns treat % and _ as wildcards; a person's search means them literally.
@@ -425,7 +436,7 @@ export async function searchDirectory(viewerId: string, query: string): Promise<
   const phone = digits.length >= 6 && digits.length <= 15 ? digits : "";
   const rows = await all<{ id: string; by_name: boolean }>(
       `SELECT id, (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\') AS by_name FROM users
-       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone IN (?, ?)))
+       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone_proved = 1 AND phone IN (?, ?)))
        ORDER BY name LIMIT 30`,
     [`%${likeText(q)}%`, `${likeText(q)}%`, viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone ? markOf(phone, "phone") : "", phone],
   );

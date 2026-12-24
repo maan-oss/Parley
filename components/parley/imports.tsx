@@ -22,6 +22,7 @@ import { useChatLook } from "./chat-look";
 import { ScrollPage } from "./shell";
 import { HowToExport, IMPORT_ACCEPT, ImportPanel, SOURCES, SourceMark, useChatImport } from "./import-chats";
 import { ContactsFilePanel } from "./contacts-file";
+import { useNumbersProved } from "./numbers";
 import { useI18n, useT } from "./i18n";
 import { goBack } from "./app-nav";
 
@@ -245,6 +246,7 @@ export function ImportsScreen() {
     });
   }, []);
 
+  const numbersProved = useNumbersProved();
   // The last line of each chat, read after the list is drawn, a chat at a time.
   const [lasts, setLasts] = useState<Record<string, Last | null>>(() => Object.fromEntries(lastLines));
   const refresh = () =>
@@ -306,7 +308,7 @@ export function ImportsScreen() {
         <section className="px-4 pt-4 md:px-6" aria-label={t("settings.import.row.title")}>
           <ImportPanel flow={flow} />
         </section>
-        <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>
+        {(numbersProved || sharedContacts || sharedBlob) && <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>
           <div className="glass rounded-[22px] p-4">
             <ContactsFilePanel
               incoming={sharedContacts}
@@ -318,7 +320,7 @@ export function ImportsScreen() {
               }}
             />
           </div>
-        </section>
+        </section>}
       </ScrollPage>
     </>
   );

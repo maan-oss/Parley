@@ -45,6 +45,7 @@ import {
   activeAccount,
   myPhotoViews,
 } from "@/app/actions";
+import { useNumberShown, useNumbersProved } from "./numbers";
 import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
@@ -769,6 +770,7 @@ function SafetySection() {
 
 function AccountSection() {
   const { state } = useApp();
+  const numberShown = useNumberShown(state.me.phone);
   const t = useT();
   return (
     <Pad>
@@ -781,7 +783,7 @@ function AccountSection() {
         </div>
       </div>
       <UsernameForm />
-      <PhoneForm phone={state.me.phone} />
+      {numberShown && <PhoneForm phone={state.me.phone} />}
       <Group title={t("settings.password.title")}>
         <PasswordForm />
       </Group>
@@ -1325,6 +1327,7 @@ function PhotoViewsRow({ on, onChange }: { on: boolean; onChange: (v: boolean) =
 }
 
 function PrivacySection() {
+  const numbersProved = useNumbersProved();
   const { state, act, toast } = useApp();
   const { s, set } = useSettings();
   const { t, locale } = useI18n();
@@ -1411,13 +1414,15 @@ function PrivacySection() {
         <Row icon={Info} title={t("settings.privacy.about")} subtitle={shown[s.aboutVisibility]} onClick={family(() => choose("about"))} trailing={lockEnd} />
         <PhotoViewsRow on={s.photoViews === true} onChange={(v) => set({ photoViews: v })} />
         {/* As Signal keeps it: the number proved at sign-up is never shown, and finds this account only when this is on. */}
-        <Row
-          icon={Smartphone}
-          title={t("settings.privacy.findByNumber")}
-          subtitle={t("settings.privacy.findByNumberSub")}
-          chevron={false}
-          trailing={<Switch checked={s.findByNumber === true} onChange={(v) => set({ findByNumber: v })} label={t("settings.privacy.findByNumber")} />}
-        />
+        {numbersProved && (
+          <Row
+            icon={Smartphone}
+            title={t("settings.privacy.findByNumber")}
+            subtitle={t("settings.privacy.findByNumberSub")}
+            chevron={false}
+            trailing={<Switch checked={s.findByNumber === true} onChange={(v) => set({ findByNumber: v })} label={t("settings.privacy.findByNumber")} />}
+          />
+        )}
         <div id="status" className="scroll-mt-4">
           {statusHeld ? (
             <Row icon={CircleDashed} title={t("status.privacy.title")} subtitle={t("settings.family.teen.profileNobody")} onClick={family(() => choose("status"))} trailing={lockEnd} />

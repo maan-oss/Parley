@@ -101,7 +101,7 @@ export const rw: Translation<typeof en> = {
   "import.link.message": "Andikira {name}",
   "import.link.pick": "{name} ni nde kuri Parley?",
   "invite.title": "Zana abantu bawe",
-  "invite.reason": "Parley ntikoresha nimero za telefone. Ohereza ihuza ryawe ku bantu muvugana: rifungura ikiganiro nawe.",
+  "invite.reason": "Ohereza ihuza ryawe ku bantu muvugana: rifungura ikiganiro nawe.",
   "invite.text": "Reka tuganire kuri Parley. Kanda unyandikire: {url}",
   "invite.pasteHint": "Ubutumwa bwakoporowe. Bushyire kuri Instagram.",
   "invite.sms": "SMS",

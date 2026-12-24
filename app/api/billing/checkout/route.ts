@@ -1,3 +1,4 @@
+import { allow } from "@/lib/server/limits";
 import { currentUserId } from "@/lib/server/accounts";
 import { startCheckout } from "@/lib/server/billing";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
@@ -10,6 +11,7 @@ export async function POST(req: Request) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   const userId = await currentUserId();
   if (!userId) return NextResponse.json({ error: "session.signInAgain" }, { status: 401 });
+  if (!allow("billing", userId)) return answer({ error: "billing.tooMany" }, 429);
   const body = await jsonBody(req);
   const plan = (body as { plan?: unknown } | null)?.plan;
   if (!isInterval(plan)) return answer({ error: "billing.badRequest" }, 400);

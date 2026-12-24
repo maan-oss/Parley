@@ -26,13 +26,12 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await page.locator("form button[type=submit]").click();
   await page.getByLabel("First name", { exact: true }).fill(who.name);
   await page.locator("form button[type=submit]").click();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
-  await page.locator("form button[type=submit]").click();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
-  await page.locator("form button[type=submit]").click();
-  await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
@@ -132,13 +131,12 @@ try {
   await E.waitForURL(/\/welcome\?next=/, { timeout: T });
   log(true, "a signed-out visitor is sent to sign in, with the invite kept");
   await E.getByRole("button", { name: "Create account", exact: true }).click();
+  await E.locator("#auth-birthDate").fill("2000-01-01");
+  await E.locator("form button[type=submit]").click();
   await E.getByLabel("First name", { exact: true }).fill(EVE.name);
   await E.locator("form button[type=submit]").click();
   await E.getByLabel("Username", { exact: true }).fill(EVE.handle);
-  await E.locator("form button[type=submit]").click();
   await E.getByLabel("Password", { exact: true }).fill(EVE.pw);
-  await E.locator("form button[type=submit]").click();
-  await E.locator("#auth-birthDate").fill("2000-01-01");
   await E.locator("form button[type=submit]").click();
   await E.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup, which keeps the invite to return to afterwards.

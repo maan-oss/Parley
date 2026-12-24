@@ -203,7 +203,7 @@ export const fr: Translation<typeof en> = {
   "slowMode.label": "Mode lent",
   "slowMode.off": "Désactivé",
   "invite.ogTitle": "Rejoignez un groupe sur Parley",
-  "invite.ogText": "Vous êtes invité. Touchez pour voir le groupe et le rejoindre. Aucun numéro de téléphone requis.",
+  "invite.ogText": "Vous êtes invité. Touchez pour voir le groupe et le rejoindre.",
   "board.title": "Tableau",
   "board.add": "Ajouter au tableau",
   "board.edit": "Modifier",

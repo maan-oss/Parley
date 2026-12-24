@@ -101,7 +101,7 @@ export const sv: Translation<typeof en> = {
   "import.link.message": "Skriv till {name}",
   "import.link.pick": "Vem är {name} på Parley?",
   "invite.title": "Ta med dina vänner",
-  "invite.reason": "Parley använder inte telefonnummer. Skicka din länk till dem du pratar med: den öppnar en chatt med dig.",
+  "invite.reason": "Skicka din länk till dem du pratar med: den öppnar en chatt med dig.",
   "invite.text": "Vi pratar på Parley. Tryck för att skriva till mig: {url}",
   "invite.pasteHint": "Meddelandet kopierat. Klistra in det i Instagram.",
   "invite.sms": "SMS",

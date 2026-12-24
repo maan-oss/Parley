@@ -201,7 +201,7 @@ export const fi: Translation<typeof en> = {
   "slowMode.label": "Hidas tila",
   "slowMode.off": "Ei päällä",
   "invite.ogTitle": "Liity ryhmään Parleyssa",
-  "invite.ogText": "Sinut on kutsuttu. Näet ryhmän ja voit liittyä napauttamalla. Puhelinnumeroa ei tarvita.",
+  "invite.ogText": "Sinut on kutsuttu. Näet ryhmän ja voit liittyä napauttamalla.",
   "board.title": "Taulu",
   "board.add": "Lisää tauluun",
   "board.edit": "Muokkaa",

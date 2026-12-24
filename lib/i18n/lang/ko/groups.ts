@@ -201,7 +201,7 @@ export const ko: Translation<typeof en> = {
   "slowMode.label": "저속 모드",
   "slowMode.off": "끔",
   "invite.ogTitle": "Parley 그룹에 참여하기",
-  "invite.ogText": "초대받았습니다. 탭하여 그룹을 보고 참여하세요. 전화번호가 필요 없습니다.",
+  "invite.ogText": "초대받았습니다. 탭하여 그룹을 보고 참여하세요.",
   "board.title": "보드",
   "board.add": "보드에 추가",
   "board.edit": "편집",

@@ -101,7 +101,7 @@ export const fa: Translation<typeof en> = {
   "import.link.message": "پیام به {name}",
   "import.link.pick": "{name} در Parley کیست؟",
   "invite.title": "آدم‌هایت را بیاور",
-  "invite.reason": "Parley از شماره تلفن استفاده نمی‌کند. پیوندت را برای کسانی که با آن‌ها حرف می‌زنی بفرست: یک گفتگو با تو باز می‌کند.",
+  "invite.reason": "پیوندت را برای کسانی که با آن‌ها حرف می‌زنی بفرست: یک گفتگو با تو باز می‌کند.",
   "invite.text": "بیا در Parley حرف بزنیم. برای پیام دادن به من بزن: {url}",
   "invite.pasteHint": "پیام کپی شد. آن را در Instagram جای‌گذاری کن.",
   "invite.sms": "پیامک",

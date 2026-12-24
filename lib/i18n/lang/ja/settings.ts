@@ -101,7 +101,7 @@ export const ja: Translation<typeof en> = {
   "import.link.message": "{name}にメッセージ",
   "import.link.pick": "Parleyでの{name}は誰ですか？",
   "invite.title": "知り合いを招待",
-  "invite.reason": "Parley は電話番号を使いません。話す相手にあなたのリンクを送ると、あなたとのチャットが開きます。",
+  "invite.reason": "話す相手にあなたのリンクを送ると、あなたとのチャットが開きます。",
   "invite.text": "Parley で話そう。タップしてメッセージしてね: {url}",
   "invite.pasteHint": "メッセージをコピーしました。Instagram に貼り付けてください。",
   "invite.sms": "SMS",

@@ -101,7 +101,7 @@ export const vi: Translation<typeof en> = {
   "import.link.message": "Nhắn tin cho {name}",
   "import.link.pick": "{name} là ai trên Parley?",
   "invite.title": "Mời mọi người sang",
-  "invite.reason": "Parley không dùng số điện thoại. Gửi đường liên kết của bạn cho những người bạn hay trò chuyện: nó mở một cuộc trò chuyện với bạn.",
+  "invite.reason": "Gửi đường liên kết của bạn cho những người bạn hay trò chuyện: nó mở một cuộc trò chuyện với bạn.",
   "invite.text": "Mình nói chuyện trên Parley nhé. Chạm để nhắn cho mình: {url}",
   "invite.pasteHint": "Đã sao chép tin nhắn. Dán vào Instagram.",
   "invite.sms": "SMS",

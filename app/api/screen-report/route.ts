@@ -1,3 +1,4 @@
+import { readLimited } from "@/lib/server/request";
 import { currentUserId } from "@/lib/server/accounts";
 import { takeTurn } from "@/lib/server/security";
 import { fromOwnPage } from "@/lib/server/uploads";
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   if (Number(request.headers.get("content-length") || 0) > MAX) return new Response(null, { status: 413 });
   let body = "";
   try {
-    body = (await request.text()).slice(0, MAX);
+    body = ((await readLimited(request, MAX * 4)) ?? "").slice(0, MAX);
   } catch {
     return new Response(null, { status: 400 });
   }

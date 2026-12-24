@@ -102,7 +102,7 @@ export const fr: Translation<typeof en> = {
   "import.link.message": "Écrire à {name}",
   "import.link.pick": "Qui est {name} sur Parley ?",
   "invite.title": "Fais venir tes proches",
-  "invite.reason": "Parley n’utilise pas de numéros de téléphone. Envoie ton lien aux personnes avec qui tu parles : il ouvre une discussion avec toi.",
+  "invite.reason": "Envoie ton lien aux personnes avec qui tu parles : il ouvre une discussion avec toi.",
   "invite.text": "Parlons sur Parley. Touche pour m’écrire : {url}",
   "invite.pasteHint": "Message copié. Colle-le dans Instagram.",
   "invite.sms": "SMS",

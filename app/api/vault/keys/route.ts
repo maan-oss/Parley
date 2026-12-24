@@ -1,3 +1,4 @@
+import { jsonBody } from "@/lib/server/request";
 import { NextResponse } from "next/server";
 import { grantVault, vaultCaller } from "@/lib/server/vault";
 
@@ -5,12 +6,7 @@ import { grantVault, vaultCaller } from "@/lib/server/vault";
 export async function PUT(req: Request) {
   const caller = await vaultCaller();
   if (!caller) return NextResponse.json({ error: "session.signInAgain" }, { status: 401 });
-  let body: { cipher?: unknown; to?: unknown };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "e2e.badKeys" }, { status: 400 });
-  }
+  const body = ((await jsonBody(req, 320 * 1024)) ?? {}) as { cipher?: unknown; to?: unknown };
   if (typeof body.cipher !== "string" || !Array.isArray(body.to) || body.to.some((x) => typeof x !== "string")) {
     return NextResponse.json({ error: "e2e.badKeys" }, { status: 400 });
   }

@@ -101,7 +101,7 @@ export const bg: Translation<typeof en> = {
   "import.link.message": "Съобщение до {name}",
   "import.link.pick": "Кой е {name} в Parley?",
   "invite.title": "Доведи хората си",
-  "invite.reason": "Parley не използва телефонни номера. Изпрати връзката си на хората, с които говориш: тя отваря чат с теб.",
+  "invite.reason": "Изпрати връзката си на хората, с които говориш: тя отваря чат с теб.",
   "invite.text": "Хайде да си пишем в Parley. Докосни, за да ми пишеш: {url}",
   "invite.pasteHint": "Съобщението е копирано. Постави го в Instagram.",
   "invite.sms": "SMS",

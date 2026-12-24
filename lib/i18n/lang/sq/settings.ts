@@ -101,7 +101,7 @@ export const sq: Translation<typeof en> = {
   "import.link.message": "Shkruaji {name}",
   "import.link.pick": "Kush është {name} në Parley?",
   "invite.title": "Sill njerëzit e tu",
-  "invite.reason": "Parley nuk përdor numra telefoni. Dërgoja lidhjen tënde njerëzve me të cilët flet: hap një bisedë me ty.",
+  "invite.reason": "Dërgoja lidhjen tënde njerëzve me të cilët flet: hap një bisedë me ty.",
   "invite.text": "Le të flasim në Parley. Prek për të më shkruar: {url}",
   "invite.pasteHint": "Mesazhi u kopjua. Ngjite në Instagram.",
   "invite.sms": "SMS",

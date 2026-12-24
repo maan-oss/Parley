@@ -102,7 +102,7 @@ export const gu: Translation<typeof en> = {
   "import.link.message": "{name}ને મેસેજ કરો",
   "import.link.pick": "Parley પર {name} કોણ છે?",
   "invite.title": "તમારા લોકોને લાવો",
-  "invite.reason": "Parley ફોન નંબર વાપરતું નથી. તમે જેની સાથે વાત કરો છો તેમને તમારી લિંક મોકલો: તે તમારી સાથે ચેટ ખોલે છે.",
+  "invite.reason": "તમે જેની સાથે વાત કરો છો તેમને તમારી લિંક મોકલો: તે તમારી સાથે ચેટ ખોલે છે.",
   "invite.text": "ચાલો Parley પર વાત કરીએ. મને મેસેજ કરવા ટેપ કરો: {url}",
   "invite.pasteHint": "મેસેજ કૉપિ થયો. તેને Instagram માં પેસ્ટ કરો.",
   "invite.sms": "SMS",

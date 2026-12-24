@@ -227,7 +227,7 @@ export const sl: Translation<typeof en> = {
   "slowMode.label": "Počasni način",
   "slowMode.off": "Izklopljen",
   "invite.ogTitle": "Pridružite se skupini v Parleyju",
-  "invite.ogText": "Povabljeni ste. Tapnite, da vidite skupino in se pridružite. Telefonska številka ni potrebna.",
+  "invite.ogText": "Povabljeni ste. Tapnite, da vidite skupino in se pridružite.",
   "board.title": "Oglasna deska",
   "board.add": "Dodaj na desko",
   "board.edit": "Uredi",

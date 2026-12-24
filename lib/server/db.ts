@@ -1453,6 +1453,9 @@ export const SCHEMA = `
   -- Secrets kept sealed under the server's data key (lib/server/at-rest.ts): a phone number's sealed copy (users.phone holds its
   -- mark, which is what lookups compare), and the mark of each session's address (sessions.ip holds the sealed address).
   ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_cipher TEXT;
+  -- Whether the number was proved by a text message (lib/server/phone-proof.ts). A number that was only typed could be anyone's:
+  -- nobody is found by one, and it gives way to the person who proves it (freeNumber in lib/server/accounts.ts).
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_proved INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_mark TEXT;
 
   -- How many people opened a profile photo in the last week, for people who turned that on (lib/server/photo-views.ts). The mark

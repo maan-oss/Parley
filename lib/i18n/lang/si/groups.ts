@@ -201,7 +201,7 @@ export const si: Translation<typeof en> = {
   "slowMode.label": "මන්දගාමී මාදිලිය",
   "slowMode.off": "ක්‍රියාවිරහිත",
   "invite.ogTitle": "Parley හි කණ්ඩායමකට එක්වන්න",
-  "invite.ogText": "ඔබට ආරාධනා කර ඇත. කණ්ඩායම බැලීමට සහ එක්වීමට තට්ටු කරන්න. දුරකථන අංකයක් අවශ්‍ය නැත.",
+  "invite.ogText": "ඔබට ආරාධනා කර ඇත. කණ්ඩායම බැලීමට සහ එක්වීමට තට්ටු කරන්න.",
   "board.title": "පුවරුව",
   "board.add": "පුවරුවට එක් කරන්න",
   "board.edit": "සංස්කරණය",

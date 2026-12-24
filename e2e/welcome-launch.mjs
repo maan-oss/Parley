@@ -32,13 +32,12 @@ async function createAccount(page, who) {
     await page.locator("#auth-phone").fill(who.phone);
     await next();
   }
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await next();
   await page.getByLabel("First name", { exact: true }).fill(who.name);
   await next();
   await page.getByLabel("Username", { exact: true }).fill(who.handle);
-  await next();
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
-  await next();
-  await page.locator("#auth-birthDate").fill("2000-01-01");
   await next();
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
@@ -111,13 +110,12 @@ try {
   await ip.screenshot({ path: path.join(OUT, "signup-india-phone-required.png") });
   await ip.locator("#auth-phone").fill(phone());
   await ip.locator("form button[type=submit]").click();
+  await ip.locator("#auth-birthDate").fill("2000-01-01");
+  await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("First name", { exact: true }).fill("India Test");
   await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Username", { exact: true }).fill(`in${R}`);
-  await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Password", { exact: true }).fill("india-pass-1");
-  await ip.locator("form button[type=submit]").click();
-  await ip.locator("#auth-birthDate").fill("2000-01-01");
   await ip.locator("form button[type=submit]").click();
   await ip.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   log(true, "with a number, the account from India is made");

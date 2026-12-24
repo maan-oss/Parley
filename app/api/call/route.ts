@@ -1,3 +1,4 @@
+import { readLimited } from "@/lib/server/request";
 import { currentUserId } from "@/lib/server/accounts";
 import { endCall, relaySignal, respondCall, startCall } from "@/lib/server/calls";
 import { isGuestId } from "@/lib/server/guests";
@@ -20,8 +21,8 @@ export async function POST(request: Request) {
   if (!takeTurn(`call:${userId}`, 900, 60_000)) return Response.json(failure("billing.tooMany"), { status: 429 });
   let body: Record<string, unknown>;
   try {
-    const text = await request.text();
-    if (text.length > MAX_SIGNAL_CHARS + 4096) return new Response(null, { status: 413 });
+    const text = await readLimited(request, MAX_SIGNAL_CHARS + 4096);
+    if (text === null) return new Response(null, { status: 413 });
     body = JSON.parse(text) as Record<string, unknown>;
   } catch {
     return new Response(null, { status: 400 });

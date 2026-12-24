@@ -201,7 +201,7 @@ export const ky: Translation<typeof en> = {
   "slowMode.label": "Жай режим",
   "slowMode.off": "Өчүк",
   "invite.ogTitle": "Parley'деги топко кошулуңуз",
-  "invite.ogText": "Сиз чакырылдыңыз. Топту көрүп, кошулуу үчүн басыңыз. Телефон номери керек эмес.",
+  "invite.ogText": "Сиз чакырылдыңыз. Топту көрүп, кошулуу үчүн басыңыз.",
   "board.title": "Такта",
   "board.add": "Тактага кошуу",
   "board.edit": "Түзөтүү",

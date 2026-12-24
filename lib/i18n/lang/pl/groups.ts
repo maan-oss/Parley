@@ -227,7 +227,7 @@ export const pl: Translation<typeof en> = {
   "slowMode.label": "Tryb powolny",
   "slowMode.off": "Wył.",
   "invite.ogTitle": "Dołącz do grupy w Parley",
-  "invite.ogText": "Masz zaproszenie. Dotknij, aby zobaczyć grupę i dołączyć. Numer telefonu nie jest potrzebny.",
+  "invite.ogText": "Masz zaproszenie. Dotknij, aby zobaczyć grupę i dołączyć.",
   "board.title": "Tablica",
   "board.add": "Dodaj do tablicy",
   "board.edit": "Edytuj",

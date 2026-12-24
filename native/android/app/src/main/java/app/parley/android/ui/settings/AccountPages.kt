@@ -524,7 +524,17 @@ private fun PhoneForm() {
     val activity = LocalContext.current as? android.app.Activity
     val settings by repo.settings.collectAsStateWithLifecycle()
     val phone = remember(settings) { repo.myPhone() }
-    var value by remember(phone) { mutableStateOf(phone) }
+    // Kept as its country and the digits after the calling code; `value` is the two as one number.
+    val context = LocalContext.current
+    val kept = remember(phone) { if (phone.isEmpty()) null else app.parley.android.data.Dial.split(phone, app.parley.android.data.Dial.here(context)) }
+    var country by remember(phone) { mutableStateOf(kept?.first ?: app.parley.android.data.Dial.here(context)) }
+    var digits by remember(phone) { mutableStateOf(kept?.second.orEmpty()) }
+    val value = if (digits.isEmpty()) "" else "+" + app.parley.android.data.Dial.codes[country].orEmpty() + digits
+    val changed = value.filter(Char::isDigit) != phone.filter(Char::isDigit)
+    val proving by PhoneProof.on.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { PhoneProof.config() }
+    // A place for a number only where it does something: where numbers are proved, where one is kept already, and in India.
+    if (!proving && phone.isEmpty() && java.util.Locale.getDefault().country != "IN") return
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var sent by remember { mutableStateOf<PhoneProof.Sent.Code?>(null) }
@@ -538,7 +548,7 @@ private fun PhoneForm() {
         Toasts.show(t(if (value.isNotBlank()) "settings.phone.saved" else "settings.phone.removed"))
     }
     suspend fun send(again: Boolean) {
-        val to = PhoneProof.e164(value, region)
+        val to = PhoneProof.e164(digits, country)
         if (to == null) { error = t("errors.auth.phoneInvalid"); return }
         if (activity == null) return
         when (val res = PhoneProof.send(activity, to, sent?.resend?.takeIf { again && sentTo == to })) {
@@ -557,11 +567,11 @@ private fun PhoneForm() {
     app.parley.android.ui.components.GroupTitle(t("settings.phone.title"))
     Group {
         Column {
-            CardField(value, { value = it.take(24); error = null; sent = null }, "+61 400 000 000", keyboard = KeyboardType.Phone, enabled = !busy)
+            app.parley.android.ui.auth.PhoneField(country, digits, { a, b -> country = a; digits = b; error = null; sent = null }, bare = true, enabled = !busy)
             AnimatedVisibility(sent != null) {
                 Column {
                     Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                    CardField(code, { code = it.filter(Char::isDigit).take(6); error = null; if (code.length == 6) run { check() } }, t("auth.field.smsCode"), keyboard = KeyboardType.Number, enabled = !busy)
+                    Box(Modifier.padding(16.dp)) { app.parley.android.ui.auth.CodeBoxes(code, { code = it; error = null; if (it.length == 6) run { check() } }, t("auth.field.smsCode"), wrong = error != null, enabled = !busy) }
                     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Txt(t("auth.code.sentTo", "number" to sentTo), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.weight(1f))
                         Txt(t("auth.code.resend"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, modifier = Modifier.press(enabled = !busy) { run { send(true) } }.padding(vertical = 6.dp))
@@ -569,8 +579,8 @@ private fun PhoneForm() {
                 }
             }
             error?.let { Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) { ErrorLine(it) } }
-            SaveReveal(busy || value != phone) {
-                Button(if (busy) t("settings.account.saving") else if (sent != null) t("common.next") else t("settings.phone.save"), Modifier.fillMaxWidth(), enabled = !busy && value != phone && (sent == null || code.length == 6)) {
+            SaveReveal(busy || changed) {
+                Button(if (busy) t("settings.account.saving") else if (sent != null) t("common.next") else t("settings.phone.save"), Modifier.fillMaxWidth(), enabled = !busy && changed && (sent == null || code.length == 6)) {
                     run { if (sent != null) check() else if (value.isNotBlank() && PhoneProof.config().required) send(false) else save(null) }
                 }
             }
@@ -791,14 +801,7 @@ object TwoStep {
         }
         val screenH = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp
         Column(Modifier.fillMaxWidth().height(minOf(screenH * 0.78f, 520f).dp - 72.dp)) {
-            // StepDots (ui.tsx): the step being done wide and dark, those done half ink, those to come faint.
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp).graphicsAlpha(if (step == 3) 0f else 1f), horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)) {
-                for (i in 0 until 3) {
-                    val at = minOf(step, 2)
-                    val w by androidx.compose.animation.core.animateDpAsState(if (i == at) 26.dp else 7.dp, androidx.compose.animation.core.tween(500), label = "dot")
-                    Box(Modifier.height(7.dp).width(w).clip(CircleShape).background(c.foreground.copy(alpha = if (i == at) 1f else if (i < at) 0.55f else 0.15f)))
-                }
-            }
+            Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp).graphicsAlpha(if (step == 3) 0f else 1f), contentAlignment = Alignment.Center) { app.parley.android.ui.auth.StepDots(minOf(step, 2), 3) }
             androidx.compose.animation.AnimatedContent(
                 step, Modifier.weight(1f).fillMaxWidth(),
                 transitionSpec = {

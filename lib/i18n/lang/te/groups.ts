@@ -201,7 +201,7 @@ export const te: Translation<typeof en> = {
   "slowMode.label": "నెమ్మది మోడ్",
   "slowMode.off": "ఆఫ్",
   "invite.ogTitle": "Parleyలో ఒక గ్రూప్‌లో చేరండి",
-  "invite.ogText": "మీకు ఆహ్వానం ఉంది. గ్రూప్ చూసి చేరడానికి నొక్కండి. ఫోన్ నంబర్ అవసరం లేదు.",
+  "invite.ogText": "మీకు ఆహ్వానం ఉంది. గ్రూప్ చూసి చేరడానికి నొక్కండి.",
   "board.title": "బోర్డ్",
   "board.add": "బోర్డ్‌కు జోడించండి",
   "board.edit": "సవరించండి",

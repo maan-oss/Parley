@@ -237,7 +237,7 @@ export const ga: Translation<typeof en> = {
   "slowMode.label": "Mód mall",
   "slowMode.off": "As",
   "invite.ogTitle": "Glac páirt i ngrúpa ar Parley",
-  "invite.ogText": "Tá cuireadh agat. Tapáil chun an grúpa a fheiceáil agus dul isteach. Níl uimhir ghutháin ag teastáil.",
+  "invite.ogText": "Tá cuireadh agat. Tapáil chun an grúpa a fheiceáil agus dul isteach.",
   "board.title": "Clár",
   "board.add": "Cuir leis an gclár",
   "board.edit": "Cuir in eagar",

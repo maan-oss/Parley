@@ -201,7 +201,7 @@ export const rw: Translation<typeof en> = {
   "slowMode.label": "Uburyo bwihuta buke",
   "slowMode.off": "Bifunze",
   "invite.ogTitle": "Injira mu itsinda kuri Parley",
-  "invite.ogText": "Watumiwe. Kanda kugira ngo ubone itsinda kandi winjiremo. Nta nimero ya telefoni ikenewe.",
+  "invite.ogText": "Watumiwe. Kanda kugira ngo ubone itsinda kandi winjiremo.",
   "board.title": "Ikibaho",
   "board.add": "Ongera ku kibaho",
   "board.edit": "Hindura",

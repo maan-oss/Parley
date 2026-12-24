@@ -101,7 +101,7 @@ export const uz: Translation<typeof en> = {
   "import.link.message": "{name}ga yozish",
   "import.link.pick": "Parley'da {name} kim?",
   "invite.title": "Odamlaringni olib kel",
-  "invite.reason": "Parley telefon raqamlaridan foydalanmaydi. Havolangni gaplashadigan odamlaringga yubor: u sen bilan chat ochadi.",
+  "invite.reason": "Havolangni gaplashadigan odamlaringga yubor: u sen bilan chat ochadi.",
   "invite.text": "Keling, Parley'da gaplashamiz. Menga yozish uchun bos: {url}",
   "invite.pasteHint": "Xabar nusxalandi. Uni Instagram'ga joylang.",
   "invite.sms": "SMS",

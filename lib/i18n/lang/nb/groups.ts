@@ -201,7 +201,7 @@ export const nb: Translation<typeof en> = {
   "slowMode.label": "Sakte modus",
   "slowMode.off": "Av",
   "invite.ogTitle": "Bli med i en gruppe på Parley",
-  "invite.ogText": "Du er invitert. Trykk for å se gruppen og bli med. Du trenger ikke telefonnummer.",
+  "invite.ogText": "Du er invitert. Trykk for å se gruppen og bli med.",
   "board.title": "Tavle",
   "board.add": "Legg til på tavla",
   "board.edit": "Rediger",

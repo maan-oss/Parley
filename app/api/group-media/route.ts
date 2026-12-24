@@ -1,3 +1,4 @@
+import { readLimited } from "@/lib/server/request";
 import { currentUserId } from "@/lib/server/accounts";
 import { groupKey, groupSignal, mediaConnect, mediaConsume, mediaLayer, mediaProduce, mediaRestartIce, mediaRoom, mediaTransport, screenShareRisk } from "@/lib/server/calls";
 import { iceServersFor } from "@/lib/server/ice";
@@ -20,8 +21,8 @@ export async function POST(request: Request) {
   if (!takeTurn(`group-media:${userId}`, 1200, 60_000)) return Response.json(failure("billing.tooMany"), { status: 429 });
   let body: Record<string, unknown>;
   try {
-    const text = await request.text();
-    if (text.length > MAX_BODY) return new Response(null, { status: 413 });
+    const text = await readLimited(request, MAX_BODY);
+    if (text === null) return new Response(null, { status: 413 });
     body = JSON.parse(text) as Record<string, unknown>;
   } catch {
     return new Response(null, { status: 400 });

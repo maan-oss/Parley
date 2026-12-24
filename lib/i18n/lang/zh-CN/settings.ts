@@ -101,7 +101,7 @@ export const zhCN: Translation<typeof en> = {
   "import.link.message": "给{name}发消息",
   "import.link.pick": "{name}在 Parley 上是谁？",
   "invite.title": "邀请你的朋友",
-  "invite.reason": "Parley 不使用电话号码。把你的链接发给常聊的人，打开就是和你的聊天。",
+  "invite.reason": "把你的链接发给常聊的人，打开就是和你的聊天。",
   "invite.text": "来 Parley 聊吧。点这里给我发消息：{url}",
   "invite.pasteHint": "消息已复制，粘贴到 Instagram 里吧。",
   "invite.sms": "短信",

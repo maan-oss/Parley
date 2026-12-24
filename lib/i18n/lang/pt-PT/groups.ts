@@ -206,7 +206,7 @@ export const ptPT: Translation<typeof en> = {
   "slowMode.label": "Modo lento",
   "slowMode.off": "Desativado",
   "invite.ogTitle": "Junte-se a um grupo no Parley",
-  "invite.ogText": "Foi convidado. Toque para ver o grupo e juntar-se. Não é preciso número de telefone.",
+  "invite.ogText": "Foi convidado. Toque para ver o grupo e juntar-se.",
   "board.title": "Mural",
   "board.add": "Adicionar ao mural",
   "board.edit": "Editar",

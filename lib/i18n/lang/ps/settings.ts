@@ -101,7 +101,7 @@ export const ps: Translation<typeof en> = {
   "import.link.message": "{name} ته پیغام",
   "import.link.pick": "{name} په Parley کې څوک دی؟",
   "invite.title": "خپل خلک راوله",
-  "invite.reason": "Parley د تلیفون شمېرې نه کاروي. خپل لینک هغو خلکو ته واستوه چې ورسره خبرې کوې: له تا سره یو چټ پرانیزي.",
+  "invite.reason": "خپل لینک هغو خلکو ته واستوه چې ورسره خبرې کوې: له تا سره یو چټ پرانیزي.",
   "invite.text": "راځه په Parley خبرې وکړو. ما ته د پیغام لپاره ټک وکړه: {url}",
   "invite.pasteHint": "پیغام کاپي شو. په Instagram کې یې ولګوه.",
   "invite.sms": "SMS",

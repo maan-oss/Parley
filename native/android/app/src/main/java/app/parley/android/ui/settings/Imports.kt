@@ -327,6 +327,8 @@ fun ImportsScreen(nav: Navigator) {
     // A file shared to Parley comes straight in, all of its chats; a contacts file goes to the contacts panel.
     val incoming by ImportFlow.shared.collectAsStateWithLifecycle()
     var sharedContacts by remember { mutableStateOf<Uri?>(null) }
+    val proving by app.parley.android.data.PhoneProof.on.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { app.parley.android.data.PhoneProof.config() }
     LaunchedEffect(incoming) {
         val uri = incoming ?: return@LaunchedEffect
         ImportFlow.shared.value = null
@@ -348,7 +350,7 @@ fun ImportsScreen(nav: Navigator) {
             GroupTitleInline(t("settings.import.row.title"))
             ImportPanel()
             Spacer(Modifier.height(28.dp))
-            ContactsFilePanel(nav, sharedContacts) { sharedContacts = null }
+            if (proving || sharedContacts != null) ContactsFilePanel(nav, sharedContacts) { sharedContacts = null }
         }
     }
 }

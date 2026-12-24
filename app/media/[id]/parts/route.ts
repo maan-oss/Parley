@@ -1,3 +1,4 @@
+import { readLimited } from "@/lib/server/request";
 import { currentUserId } from "@/lib/server/accounts";
 import { cancelChunked, fromOwnPage, listParts, startAndList, validUploadId, type Outcome } from "@/lib/server/uploads";
 import { isGuestId } from "@/lib/server/guests";
@@ -42,8 +43,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (!validUploadId(id)) return answer(failure("media.fileType"), 400);
   let body: { size?: unknown; purpose?: unknown; finish?: unknown };
   try {
-    const text = await request.text();
-    if (text.length > 1024) return answer(failure("media.fileType"), 413);
+    const text = await readLimited(request, 1024);
+    if (text === null) return answer(failure("media.fileType"), 413);
     body = JSON.parse(text) as typeof body;
   } catch {
     return answer(failure("media.fileType"), 400);

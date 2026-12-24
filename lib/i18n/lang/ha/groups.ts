@@ -201,7 +201,7 @@ export const ha: Translation<typeof en> = {
   "slowMode.label": "Yanayin jinkiri",
   "slowMode.off": "A kashe",
   "invite.ogTitle": "Shiga ƙungiya a Parley",
-  "invite.ogText": "An gayyace ka. Taɓa don ganin ƙungiyar ka shiga. Ba a buƙatar lambar waya.",
+  "invite.ogText": "An gayyace ka. Taɓa don ganin ƙungiyar ka shiga.",
   "board.title": "Allo",
   "board.add": "Ƙara a allo",
   "board.edit": "Gyara",

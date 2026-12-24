@@ -15,10 +15,12 @@ const next = () => page.locator("form button[type=submit]").click();
 await ctx.addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
 await page.goto(`${BASE}/welcome`);
 await page.getByRole("button", { name: "Create account", exact: true }).click(); await page.waitForTimeout(700);
+await page.locator("#auth-birthDate").fill("2000-01-01");
+await next();
 await page.getByLabel("First name", { exact: true }).fill("Tyler"); await page.getByLabel("Last name", { exact: true }).fill("Brooks");
-await next(); await page.getByLabel("Username", { exact: true }).fill(`tyler${R}`); await next();
+await next();
+await page.getByLabel("Username", { exact: true }).fill(`tyler${R}`);
 await page.getByLabel("Password", { exact: true }).fill("st-pass-9"); await next();
-await page.locator("#auth-birthDate").fill("2000-01-01"); await next();
 // A tap doesn't go on: it shows it wants a hold.
 if (!only.length || only.includes("hold")) {
   const b = await page.getByRole("button", { name: "I’ve saved it", exact: true }).boundingBox();

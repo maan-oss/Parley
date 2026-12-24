@@ -181,13 +181,12 @@ try {
     const p = run.page;
     await p.goto(`${BASE}/welcome`);
     await p.getByRole("button", { name: "Create account", exact: true }).click();
+    await p.locator("#auth-birthDate").fill("2000-01-01");
+    await p.locator("form button[type=submit]").click();
     await p.getByLabel("First name", { exact: true }).fill("First Run");
     await p.locator("form button[type=submit]").click();
     await p.getByLabel("Username", { exact: true }).fill(`fr${where.length}${R}`);
-    await p.locator("form button[type=submit]").click();
     await p.getByLabel("Password", { exact: true }).fill("first-run-pass-1");
-    await p.locator("form button[type=submit]").click();
-    await p.locator("#auth-birthDate").fill("2000-01-01");
     await p.locator("form button[type=submit]").click();
     const saved = p.getByRole("button", { name: "I’ve saved it", exact: true });
     await saved.waitFor({ timeout: T });

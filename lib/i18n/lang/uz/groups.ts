@@ -201,7 +201,7 @@ export const uz: Translation<typeof en> = {
   "slowMode.label": "Sekin rejim",
   "slowMode.off": "O‘chiq",
   "invite.ogTitle": "Parley’dagi guruhga qo‘shiling",
-  "invite.ogText": "Siz taklif qilindingiz. Guruhni ko‘rish va qo‘shilish uchun bosing. Telefon raqami kerak emas.",
+  "invite.ogText": "Siz taklif qilindingiz. Guruhni ko‘rish va qo‘shilish uchun bosing.",
   "board.title": "Doska",
   "board.add": "Doskaga qo‘shish",
   "board.edit": "Tahrirlash",

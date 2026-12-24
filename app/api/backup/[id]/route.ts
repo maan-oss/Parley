@@ -1,3 +1,4 @@
+import { jsonBody } from "@/lib/server/request";
 import { NextResponse } from "next/server";
 import { abortBackup, backupCaller, finishBackup } from "@/lib/server/cloud-backup";
 
@@ -7,12 +8,7 @@ const NO_STORE = { "cache-control": "no-store" };
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const caller = await backupCaller();
   if (!caller) return NextResponse.json({ error: "session.signInAgain" }, { status: 401, headers: NO_STORE });
-  let body: unknown = null;
-  try {
-    body = await req.json();
-  } catch {
-    // Refused below.
-  }
+  const body = await jsonBody(req, 1024 * 1024);
   const out = await finishBackup(caller, (await params).id, body);
   if (!out.ok) return NextResponse.json({ error: out.code }, { status: out.status, headers: NO_STORE });
   return NextResponse.json({ backup: out.backup }, { headers: NO_STORE });

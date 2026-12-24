@@ -202,7 +202,7 @@ export const es: Translation<typeof en> = {
   "slowMode.label": "Modo lento",
   "slowMode.off": "Desactivado",
   "invite.ogTitle": "Únete a un grupo en Parley",
-  "invite.ogText": "Te han invitado. Toca para ver el grupo y unirte. No hace falta número de teléfono.",
+  "invite.ogText": "Te han invitado. Toca para ver el grupo y unirte.",
   "board.title": "Tablón",
   "board.add": "Añadir al tablón",
   "board.edit": "Editar",

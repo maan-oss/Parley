@@ -101,7 +101,7 @@ export const mr: Translation<typeof en> = {
   "import.link.message": "{name} ला मेसेज करा",
   "import.link.pick": "Parley वर {name} कोण आहे?",
   "invite.title": "तुमच्या लोकांना आणा",
-  "invite.reason": "Parley फोन नंबर वापरत नाही. ज्यांच्याशी बोलता त्यांना तुमची लिंक पाठवा: ती तुमच्याशी चॅट उघडते.",
+  "invite.reason": "ज्यांच्याशी बोलता त्यांना तुमची लिंक पाठवा: ती तुमच्याशी चॅट उघडते.",
   "invite.text": "चल Parley वर बोलूया. मला मेसेज करण्यासाठी टॅप कर: {url}",
   "invite.pasteHint": "मेसेज कॉपी झाला. तो Instagram मध्ये पेस्ट करा.",
   "invite.sms": "SMS",

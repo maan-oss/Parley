@@ -28,6 +28,9 @@ import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
@@ -151,41 +154,22 @@ class ScreenShots {
         compose.onNodeWithText("Create account").performClick()
         compose.waitForIdle()
         shot("02b-sign-up")
-        // The field's name rises into a gap in the outline as it's typed in.
-        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya Fernandes")
-        repeat(10) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
-        shot("02c-sign-up-typed")
     }
 
     @Test
     fun signUpWalk() {
-        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        var night by mutableStateOf(false)
+        compose.setContent { ParleyTheme(night) { AppRoot() } }
         fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
-        settle()
-        compose.onNodeWithText("Sign in").performClick()
+        val fields = { compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()) }
         settle()
         compose.onNodeWithText("Create account").performClick()
-        settle()
-        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya Fernandes")
-        compose.onNodeWithText("Next").performClick()
-        // The username step: free ones made from the name, offered before anything's typed.
-        run { var n = 0; while (compose.onAllNodesWithText("@mayafernandes", substring = true).fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
-        settle()
-        shot("230-signup-username-ideas")
-        compose.onAllNodesWithText("@", substring = true).fetchSemanticsNodes().size.let { check(it >= 2) { "ideas shown" } }
-        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("Maya.F_" + UUID.randomUUID().toString().take(5))
-        settle(900)
-        shot("231-signup-username-typed")
-        compose.onNodeWithText("Next").performClick()
-        settle()
-        compose.onNode(androidx.compose.ui.test.hasSetTextAction()).performTextInput("correct horse battery")
-        compose.onNodeWithText("Next").performClick()
         settle()
         shot("232-signup-birth")
-        compose.onNodeWithText("Create account").performClick()
+        compose.onNodeWithText("Next").performClick()
         settle()
         shot("233-signup-birth-missing")
-        compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).let { runCatching { it.performClick() } }
+        compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).performClick()
         settle()
         shot("234-signup-birth-wheels")
         compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).performClick()
@@ -195,6 +179,58 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Date of birth: YYYY").performTextInput("1994")
         settle()
         shot("235-signup-birth-typed")
+        compose.onNodeWithText("Next").performClick()
+        settle()
+        shot("236-signup-name")
+        fields()[0].performTextInput("Maya")
+        fields()[1].performTextInput("Fernandes")
+        settle()
+        compose.onNodeWithText("Next").performClick()
+        // The username's screen: free ones made from the name, offered before anything's typed.
+        run { var n = 0; while (compose.onAllNodesWithText("@mayafernandes", substring = true).fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
+        settle()
+        shot("230-signup-username-ideas")
+        compose.onAllNodesWithText("@", substring = true).fetchSemanticsNodes().size.let { check(it >= 2) { "ideas shown" } }
+        fields()[0].performTextInput("Maya.F_" + UUID.randomUUID().toString().take(5))
+        fields()[1].performTextInput("correct horse battery")
+        settle(900)
+        shot("231-signup-username-typed")
+        night = true
+        settle()
+        shot("231-signup-username-typed-dark")
+        compose.onNodeWithContentDescription("Back").performClick()
+        settle()
+        shot("236-signup-name-dark")
+    }
+
+    /** The phone number as sign-up and Settings ask for it: its country, the number spaced as it is written there, the code's boxes. */
+    @Test
+    fun phoneField() {
+        var country by mutableStateOf<String?>("AU")
+        var digits by mutableStateOf("")
+        var code by mutableStateOf("")
+        compose.setContent {
+            ParleyTheme(false) {
+                androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.fillMaxSize().background(app.parley.android.ui.theme.P.colors.background).padding(20.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(20.dp)) {
+                    app.parley.android.ui.auth.PhoneField(country, digits, { a, b -> country = a; digits = b })
+                    app.parley.android.ui.auth.CodeBoxes(code, { code = it }, "Code", wrong = false)
+                }
+                app.parley.android.ui.components.Sheets.Host()
+            }
+        }
+        compose.onNodeWithContentDescription("Phone number").performTextInput("412345678")
+        compose.onNodeWithContentDescription("Code").performTextInput("4821")
+        compose.waitForIdle()
+        shot("237-phone-field")
+        check(digits == "412345678") { digits }
+        // A whole number pasted in is taken apart.
+        compose.onNodeWithContentDescription("Phone number").performTextReplacement("+91 98765 43210")
+        compose.waitForIdle()
+        check(country == "IN" && digits == "9876543210") { "$country $digits" }
+        shot("237-phone-field-india")
+        compose.onNodeWithText("India").performClick()
+        repeat(16) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        shot("237-phone-countries")
     }
 
     @Test

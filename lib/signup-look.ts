@@ -1,17 +1,16 @@
-// The photo and banner chosen while making an account, before there is an account to save them to: kept in this tab until the
-// new account opens (setup.tsx), which uploads them as its own. Data URLs, cropped already (profile-photo.tsx).
+// The photo chosen while making an account, before there is an account to save it to: kept in this tab until the
+// new account opens (setup.tsx), which uploads it as its own. A data URL, cropped already (profile-photo.tsx).
 const KEY = "parley-signup-look";
 
 export interface SignupLook {
   photo?: string;
-  banner?: string;
 }
 
 export function keepSignupLook(handle: string, look: SignupLook) {
   try {
-    if (look.photo || look.banner) sessionStorage.setItem(KEY, JSON.stringify({ handle, ...look }));
+    if (look.photo) sessionStorage.setItem(KEY, JSON.stringify({ handle, ...look }));
   } catch {
-    // No room, or storage is off: they can be added from Settings.
+    // No room, or storage is off: it can be added from Settings.
   }
 }
 
@@ -22,7 +21,7 @@ export function takeSignupLook(handle: string): SignupLook | null {
     if (!raw) return null;
     sessionStorage.removeItem(KEY);
     const v = JSON.parse(raw) as SignupLook & { handle: string };
-    return v.handle === handle ? { photo: v.photo, banner: v.banner } : null;
+    return v.handle === handle ? { photo: v.photo } : null;
   } catch {
     return null;
   }

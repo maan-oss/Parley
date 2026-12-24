@@ -178,10 +178,11 @@ private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Con
             Spacer(Modifier.height(10.dp))
             SocialButtons(bot, offer, onSocial, night = true)
         }
-        Box(Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn), contentAlignment = Alignment.Center) {
-            Txt(t("auth.mode.signIn"), P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY.copy(alpha = 0.7f))
+        Spacer(Modifier.height(12.dp))
+        Box(Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn).clip(CircleShape).background(IVORY.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+            Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY)
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(20.dp))
     }
 }
 
@@ -400,14 +401,14 @@ private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Conf
     }
 }
 
-/** The step dots at the top of creating an account: the current one long, the rest small. */
+/** How far along a few pages are (ui.tsx StepDots): a short bar for each, inked up to this one. */
 @Composable
 internal fun StepDots(at: Int, count: Int) {
     val c = P.colors
-    Row(horizontalArrangement = Arrangement.spacedBy(7.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         for (k in 0 until count) {
-            val w by androidx.compose.animation.core.animateDpAsState(if (k == at) 26.dp else 7.dp, label = "dot")
-            Box(Modifier.width(w).height(7.dp).clip(CircleShape).background(if (k <= at) c.foreground else c.foreground.copy(alpha = 0.15f)))
+            val ink by androidx.compose.animation.animateColorAsState(if (k <= at) c.foreground else c.foreground.copy(alpha = 0.15f), tween(300), label = "bar")
+            Box(Modifier.width(28.dp).height(4.dp).clip(CircleShape).background(ink))
         }
     }
 }
@@ -428,15 +429,15 @@ private fun Recover(bot: BotCheck, onBack: () -> Unit) {
     fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
     val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp)) {
-        Box(Modifier.fillMaxWidth().height(56.dp)) {
-            Box(Modifier.align(Alignment.CenterStart).size(40.dp).semantics { contentDescription = t("common.back") }.press(onClick = onBack), contentAlignment = Alignment.Center) {
-                app.parley.android.ui.icons.Icon(Lucide.chevronLeft, c.foreground.copy(alpha = 0.7f), size = 24.dp, stroke = 2f)
-            }
+        // The same layout as creating an account (SignUpFlow.kt): Back and the mark, the question, the fields, the button at the foot.
+        Box(Modifier.fillMaxWidth().padding(top = 12.dp).height(66.dp)) {
+            app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.TopStart)) { onBack() }
+            Box(Modifier.align(Alignment.TopCenter).height(44.dp), contentAlignment = Alignment.Center) { LogoMark(c.foreground, 38.dp) }
         }
-        Spacer(Modifier.height(20.dp))
-        Txt(t("auth.recover.title"), P.type.largeTitle.copy(fontSize = 30.sp, lineHeight = 33.sp, letterSpacing = (-0.75).sp))
+        Spacer(Modifier.height(32.dp))
+        Txt(t("auth.recover.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp))
         Spacer(Modifier.height(8.dp))
-        Txt(t("auth.recover.nameFirst"), P.type.subhead, color = c.mutedForeground)
+        Txt(t("auth.recover.nameFirst"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground)
         Spacer(Modifier.height(20.dp))
         FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, t("auth.field.username"))
         Spacer(Modifier.height(6.dp))
@@ -478,11 +479,12 @@ private fun formatDate(typed: String): String {
 internal fun RecoveryCode(code: String, onDone: () -> Unit) {
     val c = P.colors
     val clip = LocalClipboardManager.current
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(24.dp)) {
-        Spacer(Modifier.height(24.dp))
-        Txt(t("auth.recovery.title"), P.type.largeTitle.copy(fontSize = 30.sp))
-        Spacer(Modifier.height(10.dp))
-        Txt(t("auth.recovery.body"), P.type.callout, color = c.mutedForeground)
+    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp)) {
+        Box(Modifier.fillMaxWidth().height(66.dp), contentAlignment = Alignment.TopCenter) { Box(Modifier.height(44.dp), contentAlignment = Alignment.Center) { LogoMark(c.foreground, 38.dp) } }
+        Spacer(Modifier.height(32.dp))
+        Txt(t("auth.recovery.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp))
+        Spacer(Modifier.height(8.dp))
+        Txt(t("auth.recovery.body"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground)
         Spacer(Modifier.height(28.dp))
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(20.dp)).padding(vertical = 26.dp), contentAlignment = Alignment.Center) {
             Txt(code, P.type.title.copy(fontFamily = FontFamily.Monospace, fontSize = 24.sp, letterSpacing = 1.sp), weight = FontWeight.SemiBold)

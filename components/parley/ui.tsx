@@ -4773,13 +4773,13 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
 // `name` says what the steps are of (a screen reader reads it with the step: "Create account, step 1 of 4").
 export function StepDots({ count, at, label, name, className }: { count: number; at: number; label: string; name: string; className?: string }) {
   return (
-    <div role="progressbar" aria-label={name} aria-valuemin={1} aria-valuemax={count} aria-valuenow={at + 1} aria-valuetext={label} className={cn("pointer-events-none flex items-center justify-center gap-[7px]", className)}>
+    <div role="progressbar" aria-label={name} aria-valuemin={1} aria-valuemax={count} aria-valuenow={at + 1} aria-valuetext={label} className={cn("pointer-events-none flex items-center justify-center gap-1.5", className)}>
       {Array.from({ length: count }, (_, i) => (
         <span
           key={i}
           className={cn(
-            "h-[7px] rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
-            i === at ? "w-[26px] bg-foreground" : i < at ? "w-[7px] bg-foreground/55" : "w-[7px] bg-foreground/15",
+            "h-1 w-7 rounded-full transition-[background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
+            i <= at ? "bg-foreground" : "bg-foreground/15",
           )}
         />
       ))}

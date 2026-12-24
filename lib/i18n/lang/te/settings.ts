@@ -101,7 +101,7 @@ export const te: Translation<typeof en> = {
   "import.link.message": "{name}కి మెసేజ్ చేయండి",
   "import.link.pick": "Parleyలో {name} ఎవరు?",
   "invite.title": "మీ వాళ్లను తీసుకురండి",
-  "invite.reason": "Parley ఫోన్ నంబర్లను ఉపయోగించదు. మీరు మాట్లాడే వాళ్లకు మీ లింక్ పంపండి: అది మీతో చాట్ తెరుస్తుంది.",
+  "invite.reason": "మీరు మాట్లాడే వాళ్లకు మీ లింక్ పంపండి: అది మీతో చాట్ తెరుస్తుంది.",
   "invite.text": "Parleyలో మాట్లాడుకుందాం. నాకు మెసేజ్ చేయడానికి ట్యాప్ చేయి: {url}",
   "invite.pasteHint": "మెసేజ్ కాపీ అయింది. దాన్ని Instagramలో పేస్ట్ చేయండి.",
   "invite.sms": "SMS",

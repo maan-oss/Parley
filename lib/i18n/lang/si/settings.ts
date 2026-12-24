@@ -101,7 +101,7 @@ export const si: Translation<typeof en> = {
   "import.link.message": "{name} වෙත පණිවිඩයක්",
   "import.link.pick": "Parley හි {name} කවුද?",
   "invite.title": "ඔබේ අය ගෙනෙන්න",
-  "invite.reason": "Parley දුරකථන අංක භාවිත නොකරයි. ඔබ කතා කරන අයට ඔබේ සබැඳිය යවන්න: එය ඔබ සමඟ චැට් එකක් විවෘත කරයි.",
+  "invite.reason": "ඔබ කතා කරන අයට ඔබේ සබැඳිය යවන්න: එය ඔබ සමඟ චැට් එකක් විවෘත කරයි.",
   "invite.text": "Parley එකේ කතා කරමු. මට පණිවිඩයක් එවන්න තට්ටු කරන්න: {url}",
   "invite.pasteHint": "පණිවිඩය පිටපත් විය. එය Instagram හි අලවන්න.",
   "invite.sms": "SMS",

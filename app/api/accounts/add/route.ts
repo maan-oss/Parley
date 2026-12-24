@@ -1,3 +1,4 @@
+import { jsonBody } from "@/lib/server/request";
 import { NextResponse } from "next/server";
 import { recoverAccount, signIn, signUp } from "@/app/actions";
 import { failure } from "@/lib/i18n/errors";
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
   if (!origin || !host || new URL(origin).host !== host) return NextResponse.json(failure("network"), { status: 403, headers: NO_STORE });
-  const body = (await req.json().catch(() => null)) as { mode?: unknown; input?: unknown } | null;
+  const body = (await jsonBody(req, 32_768)) as { mode?: unknown; input?: unknown } | null;
   const input = body?.input && typeof body.input === "object" ? (body.input as Record<string, unknown>) : null;
   if (!input) return NextResponse.json(failure("network"), { status: 400, headers: NO_STORE });
   const text = (k: string) => (typeof input[k] === "string" ? (input[k] as string) : "");

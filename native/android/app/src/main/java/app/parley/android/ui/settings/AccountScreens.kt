@@ -322,6 +322,8 @@ fun PrivacyScreen(nav: Navigator) {
     val family = { go: () -> Unit -> if (sup != null) ({ app.parley.android.ui.components.Toasts.show(t("settings.family.held", "name" to parentOf(sup))) }) else held(go) }
     val set = { patch: JSONObject -> repo.changeSettings(patch) }
     // settings.tsx PrivacySection: strict mode, then what others see, messages, groups, calls, and who is blocked.
+    val proving by app.parley.android.data.PhoneProof.on.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { app.parley.android.data.PhoneProof.config() }
     SettingsPage(nav, t("settings.section.privacy")) {
         Column(Modifier.padding(horizontal = 16.dp)) {
             StrictCard(strict) { on -> if (on) askStrict(s, relay, sup != null) else { set(strictOff(s).let { if (sup != null) withoutLocked(it) else it }); app.parley.android.ui.components.Toasts.show(t("settings.strict.turnedOff")) } }
@@ -334,7 +336,7 @@ fun PrivacyScreen(nav: Navigator) {
             SettingRow(Lucide.info, t("settings.privacy.about"), shown[s.optString("aboutVisibility", "contacts")], trailing = lockEnd) { family { pickVisibility(t("settings.privacy.about"), "aboutVisibility", s) }() }
             PhotoViewsRow(s)
             // As Signal keeps it: the number proved at sign-up is never shown, and finds this account only when this is on.
-            ToggleRow(t("settings.privacy.findByNumber"), t("settings.privacy.findByNumberSub"), on = s.optBoolean("findByNumber"), icon = Lucide.smartphone) { set(JSONObject().put("findByNumber", it)) }
+            if (proving) ToggleRow(t("settings.privacy.findByNumber"), t("settings.privacy.findByNumberSub"), on = s.optBoolean("findByNumber"), icon = Lucide.smartphone) { set(JSONObject().put("findByNumber", it)) }
             if (rules?.optString("profile") == "nobody") SettingRow(Lucide.circleDashed, t("status.privacy.title"), t("settings.family.teen.profileNobody"), last = true, trailing = lockEnd) { family {}() }
             else SettingRow(Lucide.circleDashed, t("status.privacy.title"), statusAudienceLabel(s), last = true) { pickStatusAudience(s) }
         }

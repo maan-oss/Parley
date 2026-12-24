@@ -15,10 +15,12 @@ async function signup(ctx, first, last, h) {
   await ctx.addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click(); await page.waitForTimeout(700);
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await next(page);
   await page.getByLabel("First name", { exact: true }).fill(first); await page.getByLabel("Last name", { exact: true }).fill(last);
-  await next(page); await page.getByLabel("Username", { exact: true }).fill(h); await next(page);
+  await next(page);
+  await page.getByLabel("Username", { exact: true }).fill(h);
   await page.getByLabel("Password", { exact: true }).fill("st-pass-9"); await next(page);
-  await page.locator("#auth-birthDate").fill("2000-01-01"); await next(page);
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: 20000 }); await page.waitForTimeout(1800);
   await page.waitForTimeout(1500);

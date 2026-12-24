@@ -1,3 +1,4 @@
+import { allow } from "@/lib/server/limits";
 import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
 import { addBoardItem } from "@/lib/server/boards";
@@ -9,6 +10,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ chatId:
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   const me = await currentUserId();
   if (!me || isGuestId(me)) return answer({ error: "session.signInAgain" }, 401);
+  if (!allow("board", me)) return answer({ error: "billing.tooMany" }, 429);
   const { chatId } = await params;
   const body = (await jsonBody(req, BOARD_BODY_MAX + 256)) as { body?: unknown } | null;
   if (!body) return answer({ error: "network" }, 400);

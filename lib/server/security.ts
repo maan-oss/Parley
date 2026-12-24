@@ -149,22 +149,55 @@ export async function sweepAttempts(now = Date.now()): Promise<void> {
 
 // A sliding-window limit for everyday actions, per key (a person, an address): at most `max` in `windowMs`.
 // Returns false, and records nothing, when the key is over its limit.
-type Windows = Map<string, number[]>;
-const windowGlobal = globalThis as typeof globalThis & { __parleyWindows?: Windows };
-const windows: Windows = (windowGlobal.__parleyWindows ??= new Map());
+type Windows = Map<string, { times: number[]; until: number }>;
+const windowGlobal = globalThis as typeof globalThis & { __parleyTurns?: Windows; __parleySpent?: Map<string, { used: number; until: number }>; __parleySwept?: number };
+const windows: Windows = (windowGlobal.__parleyTurns ??= new Map());
+const spent = (windowGlobal.__parleySpent ??= new Map());
+
+// Keys whose time has passed are cleared once a minute, however many there are, so a flood of new keys (each from its own
+// address) costs one pass a minute and not one a request. Past the most kept, the oldest go first.
+const MOST_KEYS = 100_000;
+function sweepTurns(now: number): void {
+  if (now - (windowGlobal.__parleySwept ?? 0) >= 60_000) {
+    windowGlobal.__parleySwept = now;
+    for (const kept of [windows, spent]) for (const [k, v] of kept) if (v.until <= now) kept.delete(k);
+  }
+  for (const kept of [windows, spent]) {
+    while (kept.size > MOST_KEYS) {
+      const first = kept.keys().next().value;
+      if (first === undefined) break;
+      kept.delete(first);
+    }
+  }
+}
 
 export function takeTurn(key: string, max: number, windowMs: number): boolean {
   const now = Date.now();
-  if (windows.size > 20_000) {
-    for (const [k, times] of windows) if (!times.some((t) => now - t < windowMs)) windows.delete(k);
-  }
-  const recent = (windows.get(key) ?? []).filter((t) => now - t < windowMs);
-  if (recent.length >= max) {
-    windows.set(key, recent);
+  sweepTurns(now);
+  const kept = windows.get(key) ?? { times: [], until: 0 };
+  // Oldest first, so those that have passed are at the front.
+  let past = 0;
+  while (past < kept.times.length && now - kept.times[past] >= windowMs) past++;
+  if (past) kept.times.splice(0, past);
+  if (kept.times.length >= max) {
+    windows.set(key, kept);
     return false;
   }
-  recent.push(now);
-  windows.set(key, recent);
+  kept.times.push(now);
+  kept.until = now + windowMs;
+  windows.set(key, kept);
+  return true;
+}
+
+// The same for an amount (bytes) rather than a number of times, in windows that start with the first of them.
+export function spend(key: string, amount: number, max: number, windowMs: number): boolean {
+  const now = Date.now();
+  sweepTurns(now);
+  let kept = spent.get(key);
+  if (!kept || kept.until <= now) kept = { used: 0, until: now + windowMs };
+  if (kept.used + amount > max) return false;
+  kept.used += amount;
+  spent.set(key, kept);
   return true;
 }
 

@@ -107,7 +107,7 @@ export const en = {
   "import.link.message": "Message {name}",
   "import.link.pick": "Who is {name} on Parley?",
   "invite.title": "Bring your people over",
-  "invite.reason": "Parley doesn’t use phone numbers. Send your link to the people you talk to: it opens a chat with you.",
+  "invite.reason": "Send your link to the people you talk to: it opens a chat with you.",
   "invite.text": "Let’s talk on Parley. Tap to message me: {url}",
   "invite.pasteHint": "Message copied. Paste it in Instagram.",
   "invite.sms": "Text",

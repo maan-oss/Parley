@@ -108,7 +108,7 @@ export const ka: Translation<typeof en> = {
   "import.link.message": "მიწერე {name}-ს",
   "import.link.pick": "ვინ არის {name} Parley-ში?",
   "invite.title": "მოიყვანე შენი ხალხი",
-  "invite.reason": "Parley ტელეფონის ნომრებს არ იყენებს. გაუგზავნე შენი ბმული მათ, ვისაც ესაუბრები: ის შენთან ჩატს გახსნის.",
+  "invite.reason": "გაუგზავნე შენი ბმული მათ, ვისაც ესაუბრები: ის შენთან ჩატს გახსნის.",
   "invite.text": "მოდი Parley-ში ვისაუბროთ. შეეხე, რომ მომწერო: {url}",
   "invite.pasteHint": "შეტყობინება დაკოპირდა. ჩასვი Instagram-ში.",
   "invite.sms": "SMS",

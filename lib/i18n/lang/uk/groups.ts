@@ -227,7 +227,7 @@ export const uk: Translation<typeof en> = {
   "slowMode.label": "Повільний режим",
   "slowMode.off": "Вимк.",
   "invite.ogTitle": "Приєднайтеся до групи в Parley",
-  "invite.ogText": "Вас запросили. Торкніться, щоб побачити групу й приєднатися. Номер телефону не потрібен.",
+  "invite.ogText": "Вас запросили. Торкніться, щоб побачити групу й приєднатися.",
   "board.title": "Дошка",
   "board.add": "Додати на дошку",
   "board.edit": "Змінити",

@@ -7,7 +7,13 @@ import { commit } from "@/app/actions";
 import type { Op } from "@/lib/ops";
 
 export async function fastCommit(op: Op, clientId: string): ReturnType<typeof commit> {
-  const res = await fetch("/api/commit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op, clientId }), cache: "no-store", credentials: "same-origin" });
+  const send = () => fetch("/api/commit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ op, clientId }), cache: "no-store", credentials: "same-origin" });
+  let res = await send();
+  // Too many changes at once (lib/server/limits.ts): this one waits its turn rather than failing, for a minute at most.
+  for (let i = 0; res.status === 429 && i < 20; i++) {
+    await new Promise((r) => setTimeout(r, 3000));
+    res = await send();
+  }
   if (res.status === 404 || res.status === 405) return commit(op, clientId);
   // The server failed on it, as an action's error would: the message waits with a Retry.
   if (!res.ok) throw new Error(`commit ${res.status}`);

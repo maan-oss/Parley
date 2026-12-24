@@ -101,7 +101,7 @@ export const he: Translation<typeof en> = {
   "import.link.message": "הודעה ל{name}",
   "import.link.pick": "מי זה {name} ב-Parley?",
   "invite.title": "הביאו את האנשים שלכם",
-  "invite.reason": "Parley לא משתמש במספרי טלפון. שלחו את הקישור שלכם לאנשים שאתם מדברים איתם: הוא פותח צ'אט איתכם.",
+  "invite.reason": "שלחו את הקישור שלכם לאנשים שאתם מדברים איתם: הוא פותח צ'אט איתכם.",
   "invite.text": "בוא נדבר ב-Parley. הקש כדי לשלוח לי הודעה: {url}",
   "invite.pasteHint": "ההודעה הועתקה. הדביקו אותה ב-Instagram.",
   "invite.sms": "SMS",

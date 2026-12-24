@@ -223,7 +223,7 @@ export const ru: Translation<typeof en> = {
   "slowMode.label": "Медленный режим",
   "slowMode.off": "Выкл.",
   "invite.ogTitle": "Вступите в группу в Parley",
-  "invite.ogText": "Вас пригласили. Нажмите, чтобы увидеть группу и вступить. Номер телефона не нужен.",
+  "invite.ogText": "Вас пригласили. Нажмите, чтобы увидеть группу и вступить.",
   "board.title": "Доска",
   "board.add": "Добавить на доску",
   "board.edit": "Изменить",

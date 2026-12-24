@@ -10,6 +10,7 @@ import { browserRegion } from "@/lib/region";
 import type { User } from "@/lib/types";
 import { goBack } from "./app-nav";
 import { useDirectory } from "./pickers";
+import { useNumbersProved } from "./numbers";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { TitledPage } from "./shell";
@@ -39,7 +40,8 @@ export function NewContact() {
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const digits = reach.replace(/\D/g, "").length;
-  const isPhone = digits >= 4 && /^[+\d\s().-]+$/.test(reach);
+  const numbers = useNumbersProved();
+  const isPhone = numbers && digits >= 4 && /^[+\d\s().-]+$/.test(reach);
   const handle = isPhone ? "" : reach.trim().toLowerCase().replace(/^@/, "");
   const typed = handle.length >= 3;
   const { results, searching } = useDirectory(typed ? `@${handle}` : "");
@@ -70,7 +72,7 @@ export function NewContact() {
   const nobody = !who && !looking && (typed || checked);
   const badEmail = !emailOk(email);
   const valid = !!who && !badEmail;
-  const canPick = useMounted() && contactsApi() !== null;
+  const canPick = useMounted() && numbers && contactsApi() !== null;
 
   const back = () => goBack(router, "/new/chat");
 
@@ -111,7 +113,7 @@ export function NewContact() {
   };
   // "Username or phone number", put together by the language's own rule for "or".
   const phoneWord = t("settings.phone.title");
-  const reachLabel = new Intl.ListFormat(locale, { type: "disjunction" }).format([t("auth.field.username"), lang === "en" ? phoneWord.toLowerCase() : phoneWord]);
+  const reachLabel = !numbers ? t("auth.field.username") : new Intl.ListFormat(locale, { type: "disjunction" }).format([t("auth.field.username"), lang === "en" ? phoneWord.toLowerCase() : phoneWord]);
 
   const shown = name.trim() || who?.name || "";
   return (

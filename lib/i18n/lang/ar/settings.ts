@@ -116,7 +116,7 @@ export const ar: Translation<typeof en> = {
   "import.link.message": "راسِل {name}",
   "import.link.pick": "من هو {name} على Parley؟",
   "invite.title": "ادعُ أصدقاءك",
-  "invite.reason": "لا يستخدم Parley أرقام الهواتف. أرسل رابطك إلى من تتحدث معهم، فيفتح محادثة معك.",
+  "invite.reason": "أرسل رابطك إلى من تتحدث معهم، فيفتح محادثة معك.",
   "invite.text": "لنتحدث على Parley. اضغط لمراسلتي: {url}",
   "invite.pasteHint": "تم نسخ الرسالة. الصقها في Instagram.",
   "invite.sms": "رسالة نصية",

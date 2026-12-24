@@ -1,3 +1,4 @@
+import { allow } from "@/lib/server/limits";
 import { currentSession } from "@/lib/server/accounts";
 import { accountLanguage, requestLanguage } from "@/lib/server/language";
 import { t } from "@/lib/i18n";
@@ -13,6 +14,7 @@ export async function GET(request: Request) {
   const session = await currentSession();
   // Opened as a link, so a refusal is a page of its own, in the person's language.
   if (!session) return new Response(t(await requestLanguage(), "errors.session.signInAgain"), { status: 401, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  if (!allow("export", session.userId)) return new Response(t(await accountLanguage(session.userId), "errors.channels.tooMany"), { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   const built = await buildExport(session.userId);
   if (!built) return new Response(t(await accountLanguage(session.userId), "errors.export.unreadable"), { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   return new Response(zipStream(built.entries), {

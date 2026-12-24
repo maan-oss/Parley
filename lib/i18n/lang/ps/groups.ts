@@ -201,7 +201,7 @@ export const ps: Translation<typeof en> = {
   "slowMode.label": "ورو حالت",
   "slowMode.off": "بند",
   "invite.ogTitle": "په Parley کې له یوې ډلې سره یوځای شئ",
-  "invite.ogText": "تاسو رابلل شوي یاست. د ډلې لیدو او یوځای کېدو لپاره ټک کړئ. د تلیفون شمېرې ته اړتیا نشته.",
+  "invite.ogText": "تاسو رابلل شوي یاست. د ډلې لیدو او یوځای کېدو لپاره ټک کړئ.",
   "board.title": "تخته",
   "board.add": "تختې ته ورزیاتول",
   "board.edit": "سمول",

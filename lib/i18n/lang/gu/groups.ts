@@ -201,7 +201,7 @@ export const gu: Translation<typeof en> = {
   "slowMode.label": "ધીમો મોડ",
   "slowMode.off": "બંધ",
   "invite.ogTitle": "Parley પર ગ્રૂપમાં જોડાઓ",
-  "invite.ogText": "તમને આમંત્રણ છે. ગ્રૂપ જોવા અને જોડાવા ટૅપ કરો. ફોન નંબરની જરૂર નથી.",
+  "invite.ogText": "તમને આમંત્રણ છે. ગ્રૂપ જોવા અને જોડાવા ટૅપ કરો.",
   "board.title": "બોર્ડ",
   "board.add": "બોર્ડમાં ઉમેરો",
   "board.edit": "ફેરફાર કરો",

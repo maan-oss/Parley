@@ -101,7 +101,7 @@ export const zu: Translation<typeof en> = {
   "import.link.message": "Thumelela u-{name} umlayezo",
   "import.link.pick": "Ubani u-{name} ku-Parley?",
   "invite.title": "Letha abantu bakho",
-  "invite.reason": "I-Parley ayisebenzisi izinombolo zocingo. Thumela isixhumanisi sakho kubantu okhuluma nabo: sivula ingxoxo nawe.",
+  "invite.reason": "Thumela isixhumanisi sakho kubantu okhuluma nabo: sivula ingxoxo nawe.",
   "invite.text": "Ake sikhulume ku-Parley. Thepha ukuze ungithumelele umlayezo: {url}",
   "invite.pasteHint": "Umlayezo ukopishiwe. Wunamathisele ku-Instagram.",
   "invite.sms": "SMS",

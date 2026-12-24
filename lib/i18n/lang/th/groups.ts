@@ -201,7 +201,7 @@ export const th: Translation<typeof en> = {
   "slowMode.label": "โหมดช้า",
   "slowMode.off": "ปิด",
   "invite.ogTitle": "เข้าร่วมกลุ่มบน Parley",
-  "invite.ogText": "คุณได้รับคำเชิญ แตะเพื่อดูกลุ่มและเข้าร่วม ไม่ต้องใช้เบอร์โทรศัพท์",
+  "invite.ogText": "คุณได้รับคำเชิญ แตะเพื่อดูกลุ่มและเข้าร่วม",
   "board.title": "บอร์ด",
   "board.add": "เพิ่มลงบอร์ด",
   "board.edit": "แก้ไข",

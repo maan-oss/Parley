@@ -22,6 +22,9 @@ object PhoneProof {
     /** What the server asks for and offers at sign-up: a proved number, and the Google and Apple sign-ins it has on. */
     data class Config(val required: Boolean = false, val providers: List<String> = emptyList())
 
+    /** Whether numbers are proved here, once asked: only then does a number find anyone, so only then is finding by one offered. */
+    val on = kotlinx.coroutines.flow.MutableStateFlow(false)
+
     /** GET /api/phone-proof. Nothing asked or offered when it can't be reached. */
     suspend fun config(): Config = withContext(Dispatchers.IO) {
         runCatching {
@@ -33,7 +36,7 @@ object PhoneProof {
             // Google needs this app's sign-in id, which the Firebase settings carry once Google is turned on there.
             val google = SocialSignIn.googleClientId(app.parley.android.ParleyApp.instance) != null
             Config(o.optBoolean("required"), (0 until (list?.length() ?: 0)).map { list!!.optString(it) }.filter { it == "apple" || (it == "google" && google) })
-        }.getOrDefault(Config())
+        }.onSuccess { on.value = it.required }.getOrDefault(Config())
     }
 
     /** The number as Firebase wants it (+61412345678), read in this phone's country when typed without a country code. */

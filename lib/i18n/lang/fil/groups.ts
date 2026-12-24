@@ -201,7 +201,7 @@ export const fil: Translation<typeof en> = {
   "slowMode.label": "Mabagal na mode",
   "slowMode.off": "Naka-off",
   "invite.ogTitle": "Sumali sa isang grupo sa Parley",
-  "invite.ogText": "Inimbitahan ka. I-tap para makita ang grupo at sumali. Hindi kailangan ng numero ng telepono.",
+  "invite.ogText": "Inimbitahan ka. I-tap para makita ang grupo at sumali.",
   "board.title": "Board",
   "board.add": "Idagdag sa board",
   "board.edit": "I-edit",

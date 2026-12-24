@@ -226,7 +226,7 @@ export const ar: Translation<typeof en> = {
   "slowMode.label": "الوضع البطيء",
   "slowMode.off": "إيقاف",
   "invite.ogTitle": "انضم إلى مجموعة على Parley",
-  "invite.ogText": "أنت مدعو. اضغط لرؤية المجموعة والانضمام إليها. لا حاجة إلى رقم هاتف.",
+  "invite.ogText": "أنت مدعو. اضغط لرؤية المجموعة والانضمام إليها.",
   "board.title": "اللوحة",
   "board.add": "إضافة إلى اللوحة",
   "board.edit": "تعديل",

@@ -101,7 +101,7 @@ export const hu: Translation<typeof en> = {
   "import.link.message": "Üzenet neki: {name}",
   "import.link.pick": "Ki {name} a Parley-n?",
   "invite.title": "Hozd át az ismerőseidet",
-  "invite.reason": "A Parley nem használ telefonszámokat. Küldd el a linkedet azoknak, akikkel beszélsz: csevegést nyit veled.",
+  "invite.reason": "Küldd el a linkedet azoknak, akikkel beszélsz: csevegést nyit veled.",
   "invite.text": "Beszéljünk a Parley-n. Koppints, és írj nekem: {url}",
   "invite.pasteHint": "Üzenet kimásolva. Illeszd be az Instagramba.",
   "invite.sms": "SMS",

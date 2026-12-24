@@ -101,7 +101,7 @@ export const kn: Translation<typeof en> = {
   "import.link.message": "{name} ಅವರಿಗೆ ಸಂದೇಶ",
   "import.link.pick": "Parley ನಲ್ಲಿ {name} ಯಾರು?",
   "invite.title": "ನಿಮ್ಮ ಜನರನ್ನು ಕರೆತನ್ನಿ",
-  "invite.reason": "Parley ಫೋನ್ ಸಂಖ್ಯೆಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ. ನೀವು ಮಾತನಾಡುವವರಿಗೆ ನಿಮ್ಮ ಲಿಂಕ್ ಕಳುಹಿಸಿ: ಅದು ನಿಮ್ಮೊಂದಿಗೆ ಚಾಟ್ ತೆರೆಯುತ್ತದೆ.",
+  "invite.reason": "ನೀವು ಮಾತನಾಡುವವರಿಗೆ ನಿಮ್ಮ ಲಿಂಕ್ ಕಳುಹಿಸಿ: ಅದು ನಿಮ್ಮೊಂದಿಗೆ ಚಾಟ್ ತೆರೆಯುತ್ತದೆ.",
   "invite.text": "Parley ನಲ್ಲಿ ಮಾತನಾಡೋಣ. ನನಗೆ ಮೆಸೇಜ್ ಮಾಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ: {url}",
   "invite.pasteHint": "ಮೆಸೇಜ್ ಕಾಪಿ ಆಯಿತು. ಅದನ್ನು Instagram ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ.",
   "invite.sms": "SMS",

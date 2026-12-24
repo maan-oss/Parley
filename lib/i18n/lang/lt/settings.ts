@@ -106,7 +106,7 @@ export const lt: Translation<typeof en> = {
   "import.link.message": "Rašyti: {name}",
   "import.link.pick": "Kas yra {name} Parley?",
   "invite.title": "Pakviesk savo žmones",
-  "invite.reason": "Parley nenaudoja telefono numerių. Nusiųsk savo nuorodą žmonėms, su kuriais kalbiesi: ji atveria pokalbį su tavimi.",
+  "invite.reason": "Nusiųsk savo nuorodą žmonėms, su kuriais kalbiesi: ji atveria pokalbį su tavimi.",
   "invite.text": "Kalbėkimės Parley. Bakstelėk ir parašyk man: {url}",
   "invite.pasteHint": "Žinutė nukopijuota. Įklijuok ją į Instagram.",
   "invite.sms": "SMS",

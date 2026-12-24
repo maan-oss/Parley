@@ -101,7 +101,7 @@ export const sw: Translation<typeof en> = {
   "import.link.message": "Mtumie {name} ujumbe",
   "import.link.pick": "{name} ni nani kwenye Parley?",
   "invite.title": "Leta watu wako",
-  "invite.reason": "Parley haitumii namba za simu. Tuma kiungo chako kwa watu unaozungumza nao: kinafungua mazungumzo nawe.",
+  "invite.reason": "Tuma kiungo chako kwa watu unaozungumza nao: kinafungua mazungumzo nawe.",
   "invite.text": "Tuzungumze kwenye Parley. Gusa ili kunitumia ujumbe: {url}",
   "invite.pasteHint": "Ujumbe umenakiliwa. Ubandike kwenye Instagram.",
   "invite.sms": "SMS",

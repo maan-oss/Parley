@@ -1,3 +1,5 @@
+import { allow } from "@/lib/server/limits";
+import { jsonBody } from "@/lib/server/request";
 import { sessionForCheckIn } from "@/lib/server/accounts";
 import { setTyping } from "@/lib/server/engine";
 import { chatGuestOf, isGuestId } from "@/lib/server/guests";
@@ -19,7 +21,8 @@ export async function POST(request: Request) {
   if (isGuestId(session.userId) && !guestChat) return new Response(null, { status: 401 });
   let body: { chatId?: unknown; kind?: unknown; seq?: unknown };
   try {
-    body = await request.json();
+    body = ((await jsonBody(request)) ?? {}) as typeof body;
+    if (!allow("typing", session.userId)) return new Response(null, { status: 429 });
   } catch {
     return new Response(null, { status: 400 });
   }

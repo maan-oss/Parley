@@ -166,8 +166,12 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         Result.failure(e)
     }
 
-    fun finishSignUp() {
-        scope.launch { afterSignIn() }
+    /** The recovery code has been saved: into the app. `photo` is the one chosen while making the account, now there is one to hold it. */
+    fun finishSignUp(photo: ByteArray? = null) {
+        scope.launch {
+            afterSignIn()
+            if (photo != null) setPhoto(photo)
+        }
     }
 
     /** The site key of the check that a person is signing in, when the server asks for one. */

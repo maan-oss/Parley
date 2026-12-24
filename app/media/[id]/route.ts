@@ -1,3 +1,4 @@
+import { allowUpload } from "@/lib/server/limits";
 import { currentUserId } from "@/lib/server/accounts";
 import { visibleTo } from "@/lib/server/contacts";
 import { one } from "@/lib/server/pg";
@@ -167,6 +168,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   if (Number.isFinite(declared) && declared > SINGLE_UPLOAD_BYTES) return answer(tooBig(SINGLE_UPLOAD_BYTES), 413);
   const data = await readCapped(request.body, SINGLE_UPLOAD_BYTES);
   if (data === "too-big") return answer(tooBig(SINGLE_UPLOAD_BYTES), 413);
+  if (!allowUpload(viewer, data.byteLength)) return answer(failure("channels.tooMany"), 429);
   const out = await storeUpload(viewer, id, type, data);
   return answer(out, out.ok ? 201 : 400);
 }

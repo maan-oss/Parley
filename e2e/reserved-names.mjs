@@ -33,13 +33,12 @@ if (process.env.PARLEY_URL) {
     await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
     await p.goto(`${BASE}/welcome`);
     await p.getByRole("button", { name: "Create account", exact: true }).click();
+    await p.locator("#auth-birthDate").fill("2000-01-01");
+    await p.locator("form button[type=submit]").click();
     await p.getByLabel("First name", { exact: true }).fill(name);
     await p.locator("form button[type=submit]").click();
     await p.getByLabel("Username", { exact: true }).fill(handle);
-    await p.locator("form button[type=submit]").click();
     await p.getByLabel("Password", { exact: true }).fill("reserved-pass-1");
-    await p.locator("form button[type=submit]").click();
-    await p.locator("#auth-birthDate").fill("2000-01-01");
     await p.locator("form button[type=submit]").click();
   }
   try {

@@ -201,7 +201,7 @@ export const af: Translation<typeof en> = {
   "slowMode.label": "Stadige modus",
   "slowMode.off": "Af",
   "invite.ogTitle": "Sluit aan by ’n groep op Parley",
-  "invite.ogText": "Jy is genooi. Tik om die groep te sien en aan te sluit. Geen foonnommer nodig nie.",
+  "invite.ogText": "Jy is genooi. Tik om die groep te sien en aan te sluit.",
   "board.title": "Bord",
   "board.add": "Voeg by bord",
   "board.edit": "Wysig",

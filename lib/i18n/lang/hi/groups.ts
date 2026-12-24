@@ -201,7 +201,7 @@ export const hi: Translation<typeof en> = {
   "slowMode.label": "धीमा मोड",
   "slowMode.off": "बंद",
   "invite.ogTitle": "Parley पर एक ग्रुप में शामिल हों",
-  "invite.ogText": "आपको आमंत्रित किया गया है। ग्रुप देखने और शामिल होने के लिए टैप करें। फ़ोन नंबर की ज़रूरत नहीं।",
+  "invite.ogText": "आपको आमंत्रित किया गया है। ग्रुप देखने और शामिल होने के लिए टैप करें।",
   "board.title": "बोर्ड",
   "board.add": "बोर्ड में जोड़ें",
   "board.edit": "बदलें",

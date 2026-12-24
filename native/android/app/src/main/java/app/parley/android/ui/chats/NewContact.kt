@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.parley.android.ParleyApp
 import app.parley.android.data.ContactCards
 import app.parley.android.data.t
@@ -76,10 +77,11 @@ fun NewContactScreen(nav: Navigator) {
         reach = row.first.take(ContactCards.PHONE_MAX)
         if (name.isBlank()) name = row.second.take(ContactCards.NICKNAME_MAX)
     }
+    val proving by app.parley.android.data.PhoneProof.on.collectAsStateWithLifecycle()
     var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
         app.parley.android.ui.components.BackHeader(t("chats.newContact.title"), { nav.pop() }, morph = { tucked.value }) {
-            app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.boundsInto { moreAt = it }) {
+            if (proving) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.boundsInto { moreAt = it }) {
                 app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(
                     app.parley.android.ui.components.MenuItem("phone", t("chats.new.fromContacts"), Lucide.contactRound) {
                         runCatching { picker.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }
@@ -117,7 +119,9 @@ object NewContact {
         var busy by remember { mutableStateOf(false) }
         // A username, or a number: whichever it reads as.
         val digits = reach.count { it.isDigit() }
-        val isPhone = digits >= 4 && reach.all { it.isDigit() || it in "+ ().-" }
+        val proving by app.parley.android.data.PhoneProof.on.collectAsStateWithLifecycle()
+        LaunchedEffect(Unit) { app.parley.android.data.PhoneProof.config() }
+        val isPhone = proving && digits >= 4 && reach.all { it.isDigit() || it in "+ ().-" }
         // Looked up a moment after typing stops. A number is checked once and dropped.
         LaunchedEffect(reach) {
             val h = reach.trim().removePrefix("@").lowercase()
@@ -166,7 +170,7 @@ object NewContact {
                 else Avatar(shown, who?.hue ?: 210, who?.photo.orEmpty(), 92.dp)
             }
             FloatField(name, { onName(it.take(ContactCards.NICKNAME_MAX)) }, t("settings.account.name"), capitalize = true)
-            FloatField(reach, { onReach(it.take(ContactCards.PHONE_MAX)) }, reachLabel())
+            FloatField(reach, { onReach(it.take(ContactCards.PHONE_MAX)) }, if (proving) reachLabel() else t("auth.field.username"))
             // Who that is, or that there's nobody there; nothing until something has been typed.
             val found = who
             androidx.compose.animation.AnimatedVisibility(found != null || looking || nobody, enter = fadeIn(tween(180)) + androidx.compose.animation.expandVertically(tween(220)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically(tween(200))) {

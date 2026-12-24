@@ -201,7 +201,7 @@ export const kk: Translation<typeof en> = {
   "slowMode.label": "Баяу режим",
   "slowMode.off": "Өшірулі",
   "invite.ogTitle": "Parley-дегі топқа қосылыңыз",
-  "invite.ogText": "Сіз шақырылдыңыз. Топты көріп, қосылу үшін түртіңіз. Телефон нөмірі керек емес.",
+  "invite.ogText": "Сіз шақырылдыңыз. Топты көріп, қосылу үшін түртіңіз.",
   "board.title": "Тақта",
   "board.add": "Тақтаға қосу",
   "board.edit": "Өзгерту",

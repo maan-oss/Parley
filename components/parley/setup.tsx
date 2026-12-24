@@ -82,20 +82,16 @@ export function Setup({ next }: { next: string | null }) {
   const [progressAt, setProgressAt] = useState<DOMRect | null>(null);
   // Set once the page starts to leave, so the beat's timer and the button can't both leave.
   const left = useRef(false);
-  // The photo and banner chosen while making the account go up now that there is an account to hold them.
+  // The photo chosen while making the account goes up now that there is an account to hold it.
   const looked = useRef(false);
   const saveLook = useEffectEvent(async () => {
     const look = takeSignupLook(state.me.handle);
     if (!look) return;
-    const seal = !!state.me.sealed;
-    for (const what of ["photo", "banner"] as const) {
-      const data = look[what];
-      if (!data) continue;
-      const id = uid();
-      const res = await uploadBlob(id, await dataUrlToBlob(data), seal ? { encrypt: true, once: true } : {});
-      if (!res.ok) toast(errorText(res));
-      else act({ type: what, src: what === "photo" ? photoPath(id, false) : `/media/${id}` });
-    }
+    if (!look.photo) return;
+    const id = uid();
+    const res = await uploadBlob(id, await dataUrlToBlob(look.photo), state.me.sealed ? { encrypt: true, once: true } : {});
+    if (!res.ok) toast(errorText(res));
+    else act({ type: "photo", src: photoPath(id, false) });
   });
   useEffect(() => {
     if (!firstRun || looked.current) return;
@@ -247,9 +243,9 @@ export function Setup({ next }: { next: string | null }) {
               onClick={() => go(step - 1)}
               disabled={leaving || importBusy}
               aria-label={t("common.back")}
-              className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] disabled:opacity-40 rtl:-scale-x-100 [animation:enter-rise_320ms_var(--ease-out)_both]"
+              className="glass absolute start-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-foreground/85 transition-[background-color,color,scale] duration-150 hover:text-foreground active:scale-[0.94] disabled:opacity-40 rtl:-scale-x-100 [animation:enter-rise_320ms_var(--ease-out)_both]"
             >
-              <ChevronLeft size={24} strokeWidth={2} />
+              <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
           )}
           {finished ? null : <Progress step={step} total={STEPS.length} still={reduce} />}

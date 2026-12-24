@@ -201,7 +201,7 @@ export const az: Translation<typeof en> = {
   "slowMode.label": "Yavaş rejim",
   "slowMode.off": "Söndür",
   "invite.ogTitle": "Parley-də qrupa qoşulun",
-  "invite.ogText": "Siz dəvətlisiniz. Qrupu görmək və qoşulmaq üçün toxunun. Telefon nömrəsi lazım deyil.",
+  "invite.ogText": "Siz dəvətlisiniz. Qrupu görmək və qoşulmaq üçün toxunun.",
   "board.title": "Lövhə",
   "board.add": "Lövhəyə əlavə et",
   "board.edit": "Redaktə et",

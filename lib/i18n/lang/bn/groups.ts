@@ -201,7 +201,7 @@ export const bn: Translation<typeof en> = {
   "slowMode.label": "ধীর মোড",
   "slowMode.off": "বন্ধ",
   "invite.ogTitle": "Parley-তে একটি গ্রুপে যোগ দিন",
-  "invite.ogText": "আপনাকে আমন্ত্রণ জানানো হয়েছে। গ্রুপ দেখতে ও যোগ দিতে ট্যাপ করুন। ফোন নম্বর লাগবে না।",
+  "invite.ogText": "আপনাকে আমন্ত্রণ জানানো হয়েছে। গ্রুপ দেখতে ও যোগ দিতে ট্যাপ করুন।",
   "board.title": "বোর্ড",
   "board.add": "বোর্ডে যোগ করুন",
   "board.edit": "সম্পাদনা",

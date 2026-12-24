@@ -101,7 +101,7 @@ export const th: Translation<typeof en> = {
   "import.link.message": "ส่งข้อความถึง {name}",
   "import.link.pick": "{name} คือใครใน Parley",
   "invite.title": "ชวนคนของคุณมา",
-  "invite.reason": "Parley ไม่ใช้เบอร์โทรศัพท์ ส่งลิงก์ของคุณให้คนที่คุณคุยด้วย แล้วลิงก์จะเปิดแชทกับคุณ",
+  "invite.reason": "ส่งลิงก์ของคุณให้คนที่คุณคุยด้วย แล้วลิงก์จะเปิดแชทกับคุณ",
   "invite.text": "มาคุยกันใน Parley แตะเพื่อส่งข้อความหาฉัน: {url}",
   "invite.pasteHint": "คัดลอกข้อความแล้ว วางใน Instagram ได้เลย",
   "invite.sms": "SMS",

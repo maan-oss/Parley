@@ -131,16 +131,14 @@ async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);
   await tap(page.getByRole("button", { name: "Create account", exact: true }));
-  // One question a screen; each screen's button goes on to the next, and the last (the optional phone number) makes the account.
+  // A screen at a time; each screen's button goes on to the next, and the last (the username and password) makes the account.
   const next = () => page.locator("form button[type=submit]").click();
+  await page.locator("#auth-birthDate").fill("2000-01-01");
+  await next();
   await typeText(page.getByLabel("First name", { exact: true }), who.name);
   await next();
   await typeText(page.getByLabel("Username", { exact: true }), who.handle);
-  await next();
   await typeText(page.getByLabel("Password", { exact: true }), who.pw);
-  await next();
-  await page.locator("#auth-birthDate").fill("2000-01-01");
-  // The date of birth is the last screen outside India (the phone number is asked for only there).
   await next();
   // Going on from the recovery code is a hold for a mouse; the keyboard confirms it at once.
   await ready(page.getByRole("button", { name: "I’ve saved it", exact: true }));

@@ -118,7 +118,7 @@ export const sl: Translation<typeof en> = {
   "import.link.message": "Pošlji sporočilo: {name}",
   "import.link.pick": "Kdo je {name} v Parleyju?",
   "invite.title": "Pripelji svoje ljudi",
-  "invite.reason": "Parley ne uporablja telefonskih številk. Pošlji svojo povezavo ljudem, s katerimi govoriš: odpre klepet s tabo.",
+  "invite.reason": "Pošlji svojo povezavo ljudem, s katerimi govoriš: odpre klepet s tabo.",
   "invite.text": "Pogovarjajva se na Parleyju. Tapni, da mi pišeš: {url}",
   "invite.pasteHint": "Sporočilo kopirano. Prilepi ga v Instagram.",
   "invite.sms": "SMS",

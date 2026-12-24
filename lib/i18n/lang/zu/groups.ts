@@ -201,7 +201,7 @@ export const zu: Translation<typeof en> = {
   "slowMode.label": "Imodi yokuhamba kancane",
   "slowMode.off": "Valiwe",
   "invite.ogTitle": "Joyina iqembu ku-Parley",
-  "invite.ogText": "Umenyiwe. Thepha ukuze ubone iqembu bese ujoyina. Ayikho inombolo yocingo edingekayo.",
+  "invite.ogText": "Umenyiwe. Thepha ukuze ubone iqembu bese ujoyina.",
   "board.title": "Ibhodi",
   "board.add": "Engeza ebhodini",
   "board.edit": "Hlela",

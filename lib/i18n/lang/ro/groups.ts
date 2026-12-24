@@ -213,7 +213,7 @@ export const ro: Translation<typeof en> = {
   "slowMode.label": "Mod lent",
   "slowMode.off": "Dezactivat",
   "invite.ogTitle": "Alătură-te unui grup pe Parley",
-  "invite.ogText": "Ești invitat. Atinge ca să vezi grupul și să te alături. Nu e nevoie de număr de telefon.",
+  "invite.ogText": "Ești invitat. Atinge ca să vezi grupul și să te alături.",
   "board.title": "Panou",
   "board.add": "Adaugă pe panou",
   "board.edit": "Editează",

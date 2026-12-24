@@ -201,7 +201,7 @@ export const bg: Translation<typeof en> = {
   "slowMode.label": "Бавен режим",
   "slowMode.off": "Изкл.",
   "invite.ogTitle": "Присъединете се към група в Parley",
-  "invite.ogText": "Поканени сте. Докоснете, за да видите групата и да се присъедините. Не е нужен телефонен номер.",
+  "invite.ogText": "Поканени сте. Докоснете, за да видите групата и да се присъедините.",
   "board.title": "Табло",
   "board.add": "Добави в таблото",
   "board.edit": "Редактиране",
