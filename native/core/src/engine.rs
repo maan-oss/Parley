@@ -79,6 +79,12 @@ pub struct Inner {
     sync_lock: AsyncMutex<()>,
     sync_wanted: Notify,
     send_lock: AsyncMutex<()>,
+    /// Something is waiting in the outbox, or the connection is back: the outbox is tried again.
+    sends_wanted: Notify,
+    /// Changes to messages and chats still to reach the server (a reaction, an edit, a star), oldest first; kept on the
+    /// device too (meta "ops"), so one made with no signal goes when it returns, even after a restart.
+    ops: std::sync::Mutex<Vec<Value>>,
+    ops_wanted: Notify,
     live: AtomicBool,
     started: AtomicBool,
     away: AtomicBool,
@@ -98,6 +104,11 @@ pub struct Inner {
     /// On a device that has just signed in, while the offer to bring the earlier messages here waits for an answer: the other
     /// device's name (lib/e2e/history.ts earlierOffer).
     earlier_offer: std::sync::Mutex<Option<String>>,
+}
+
+/// Whether a send that failed this way is tried again later (no connection, or the server is busy) rather than given up.
+fn not_now(code: &str) -> bool {
+    code == "network" || code.starts_with("server.5") || code == "server.429" || code == "server.408"
 }
 
 /// The first web link in some words, as the website finds it (lib/message-meta.ts firstLink): http or https, up to a space or
@@ -214,6 +225,7 @@ impl Engine {
                 c
             }
         };
+        let waiting_ops = store.meta("ops").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
         let inner = Arc::new(Inner {
             dir: data_dir.clone(),
             store,
@@ -225,6 +237,9 @@ impl Engine {
             sync_lock: AsyncMutex::new(()),
             sync_wanted: Notify::new(),
             send_lock: AsyncMutex::new(()),
+            sends_wanted: Notify::new(),
+            ops: std::sync::Mutex::new(waiting_ops),
+            ops_wanted: Notify::new(),
             live: AtomicBool::new(false),
             started: AtomicBool::new(false),
             away: AtomicBool::new(false),
@@ -698,21 +713,17 @@ impl Engine {
 
     /// Pins, archives or mutes a chat (None leaves that as it is).
     pub fn set_chat(&self, chat_id: String, pinned: Option<bool>, archived: Option<bool>, muted: Option<bool>) {
-        let inner = self.inner.clone();
-        self.rt.spawn(async move {
-            let mut patch = Map::new();
-            if let Some(p) = pinned {
-                patch.insert("pinned".into(), json!(p));
-            }
-            if let Some(a) = archived {
-                patch.insert("archived".into(), json!(a));
-            }
-            if let Some(m) = muted {
-                patch.insert("mutedUntil".into(), if m { json!("always") } else { json!(0) });
-            }
-            let _ = inner.api.commit(&json!({ "type": "chat", "chatId": chat_id, "patch": Value::Object(patch) }), &inner.client_id).await;
-            inner.sync().await;
-        });
+        let mut patch = Map::new();
+        if let Some(p) = pinned {
+            patch.insert("pinned".into(), json!(p));
+        }
+        if let Some(a) = archived {
+            patch.insert("archived".into(), json!(a));
+        }
+        if let Some(m) = muted {
+            patch.insert("mutedUntil".into(), if m { json!("always") } else { json!(0) });
+        }
+        self.inner.queue_op(json!({ "type": "chat", "chatId": chat_id, "patch": Value::Object(patch) }), Value::Null);
     }
 
     /// One of the website's own changes, as act() sends it (lib/ops.ts), for those that carry nothing sealed: a chat's pin,
@@ -977,8 +988,7 @@ impl Engine {
 
     /// Changes the words of one of this person's messages. The edit is sealed like the message was.
     pub fn edit_message(&self, message_id: String, body: String) {
-        let inner = self.inner.clone();
-        self.rt.spawn(async move { inner.edit(&message_id, &body).await });
+        self.inner.edit(&message_id, &body);
     }
 
     /// Opens a view once photo or video, the one time: the server records the open (and tells the sender), serves the file
@@ -2822,6 +2832,11 @@ impl Engine {
                 raw["ticks"] = json!("sending");
                 let _ = inner.store.put_messages(&[(raw.clone(), Some(raw.clone()))]);
                 let _ = inner.store.set("kv", &format!("outbox:{message_id}"), &raw);
+                let mut list: Vec<String> = inner.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
+                if !list.contains(&message_id) {
+                    list.push(message_id.clone());
+                    let _ = inner.store.set_meta("outbox", &serde_json::to_string(&list).unwrap());
+                }
                 inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
             }
             inner.deliver_pending().await;
@@ -2830,8 +2845,7 @@ impl Engine {
 
     /// A reaction from this person, or "" to take theirs back.
     pub fn react(&self, message_id: String, emoji: String) {
-        let inner = self.inner.clone();
-        self.rt.spawn(async move { inner.react(&message_id, &emoji).await });
+        self.inner.react(&message_id, &emoji);
     }
 
     /// Everything in a chat has been seen.
@@ -2847,19 +2861,23 @@ impl Engine {
         });
     }
 
+    /// Gone here at once; the server's copy (and, for everyone, the others') follows, when there is a connection.
     pub fn delete_message(&self, message_id: String, for_everyone: bool) {
-        let inner = self.inner.clone();
-        self.rt.spawn(async move {
-            let chat = inner.store.message(&message_id).map(|(r, _)| s(&r, "chatId").to_string()).unwrap_or_default();
-            let res = inner.api.commit(&json!({ "type": "delete", "messageId": message_id, "forEveryone": for_everyone }), &inner.client_id).await;
-            if matches!(&res, Ok(v) if failure_code(v).is_none()) {
-                if !for_everyone {
-                    let _ = inner.store.delete_message(&message_id);
-                }
-                inner.notify(EngineEvent::MessagesChanged { chat_id: chat });
-            }
-            inner.want_sync();
-        });
+        let Some((raw, opened)) = self.inner.store.message(&message_id) else { return };
+        let was = json!({ "raw": raw, "opened": opened });
+        // One that never got through isn't tried again.
+        if ["sending", "failed"].contains(&s(&raw, "ticks")) {
+            self.inner.drop_outbox(&message_id);
+        }
+        if for_everyone {
+            let mut gone = raw.clone();
+            gone["deleted"] = json!(true);
+            let _ = self.inner.store.put_messages(&[(gone.clone(), Some(gone))]);
+        } else {
+            let _ = self.inner.store.delete_message(&message_id);
+        }
+        self.inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+        self.inner.queue_op(json!({ "type": "delete", "messageId": message_id, "forEveryone": for_everyone }), was);
     }
 
     pub fn star(&self, message_id: String, value: bool) {
@@ -2870,10 +2888,7 @@ impl Engine {
                 self.inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
             }
         }
-        self.rt.spawn(async move {
-            let _ = inner.api.commit(&json!({ "type": "star", "messageId": message_id, "value": value }), &inner.client_id).await;
-            inner.want_sync();
-        });
+        inner.queue_op(json!({ "type": "star", "messageId": message_id, "value": value }), Value::Null);
     }
 
     /// "Typing…" for the people in a chat; None when it stops.
@@ -3119,11 +3134,7 @@ impl Engine {
             }
         }
         self.inner.notify(EngineEvent::ChatsChanged);
-        let inner = self.inner.clone();
-        self.rt.spawn(async move {
-            let _ = inner.api.commit(&json!({ "type": "viewStatus", "id": id }), &inner.client_id).await;
-            inner.want_sync();
-        });
+        self.inner.queue_op(json!({ "type": "viewStatus", "id": id }), Value::Null);
     }
 
     /// The call history, newest first.
@@ -3332,7 +3343,11 @@ impl Inner {
         let this = self.clone();
         tokio::spawn(async move { this.live_loop().await });
         let this = self.clone();
-        tokio::spawn(async move { this.deliver_pending().await });
+        tokio::spawn(async move { this.sends_worker().await });
+        let this = self.clone();
+        tokio::spawn(async move { this.ops_worker().await });
+        self.sends_wanted.notify_one();
+        self.ops_wanted.notify_one();
         Ok(())
     }
 
@@ -3341,6 +3356,8 @@ impl Inner {
         let _ = std::fs::remove_dir_all(format!("{}/imports", self.dir.trim_end_matches('/')));
         let _ = std::fs::remove_dir_all(format!("{}/cache/media", self.dir.trim_end_matches('/')));
         self.api.cookies.clear();
+        self.ops.lock().unwrap().clear();
+        let _ = self.store.set_meta("ops", "[]");
         *self.copy.write().unwrap() = Copy::default();
         self.started.store(false, Ordering::SeqCst);
         self.notify(EngineEvent::SignedOut);
@@ -3668,6 +3685,7 @@ impl Inner {
     }
 
     fn with_reactions(&self, mut m: Value) -> Value {
+        self.with_waiting(&mut m);
         let reacts = m.get("meta").and_then(|x| x.get("reacts")).and_then(|x| x.as_object()).cloned().unwrap_or_default();
         if reacts.is_empty() {
             return m;
@@ -3849,8 +3867,10 @@ impl Inner {
     async fn handle_event(&self, ev: Value) {
         match s(&ev, "type") {
             "hello" => {
-                // Connected: whatever happened while away comes with one sync.
+                // Connected: whatever happened while away comes with one sync, and whatever was written meanwhile goes.
                 self.want_sync();
+                self.sends_wanted.notify_one();
+                self.ops_wanted.notify_one();
             }
             "ops" => {
                 // New messages open and show at once; everything else (and the cursor) comes with the sync that follows.
@@ -4166,8 +4186,8 @@ impl Inner {
                     self.drop_outbox(&id);
                     self.want_sync();
                 }
-                Err(code) if code == "network" || code.starts_with("server.5") => {
-                    // No connection: tried again when it comes back (the next sync or start).
+                Err(code) if not_now(&code) => {
+                    // No connection: tried again when it comes back, and every so often until then (sends_worker).
                     return;
                 }
                 Err(_) => {
@@ -4186,6 +4206,227 @@ impl Inner {
         list.retain(|x| x != id);
         let _ = self.store.set_meta("outbox", &serde_json::to_string(&list).unwrap());
         let _ = self.store.delete("kv", &format!("outbox:{id}"));
+        // A reaction to it, or an edit, may have been waiting for it to go.
+        self.ops_wanted.notify_one();
+    }
+
+    fn outbox(&self) -> Vec<String> {
+        self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default()
+    }
+
+    /// Tries the outbox again when something asks for it (the connection is back, the app starts), and while anything is still
+    /// in it: after 3 seconds, then less and less often, up to once a minute.
+    async fn sends_worker(self: Arc<Self>) {
+        let mut wait = 3;
+        loop {
+            if self.outbox().is_empty() {
+                self.sends_wanted.notified().await;
+                wait = 3;
+            } else {
+                tokio::select! {
+                    _ = self.sends_wanted.notified() => wait = 3,
+                    _ = tokio::time::sleep(Duration::from_secs(wait)) => wait = (wait * 2).min(60),
+                }
+            }
+            if !self.started.load(Ordering::SeqCst) {
+                return;
+            }
+            self.deliver_pending().await;
+        }
+    }
+
+    // ----- Changes still to reach the server -----
+
+    /// Puts a change on the list and asks for it to go. A later change to the same thing takes the place of an earlier one
+    /// (the last reaction, the last edit), except that a chat's changes are put together. `was`: what to put back if the
+    /// server says no.
+    fn queue_op(&self, mut op: Value, mut was: Value) {
+        {
+            let mut ops = self.ops.lock().unwrap();
+            let of = |o: &Value| (s(o, "type").to_string(), s(o, "messageId").to_string(), s(o, "chatId").to_string(), s(o, "id").to_string());
+            if let Some(at) = ops.iter().position(|e| of(&e["op"]) == of(&op)) {
+                let earlier = ops.remove(at);
+                if s(&op, "type") == "chat" {
+                    let mut patch = earlier["op"]["patch"].as_object().cloned().unwrap_or_default();
+                    patch.extend(op["patch"].as_object().cloned().unwrap_or_default());
+                    op["patch"] = Value::Object(patch);
+                }
+                // The oldest is what the server still has.
+                was = earlier["was"].clone();
+            }
+            ops.push(json!({ "n": uuid(), "op": op, "was": was }));
+            self.keep_ops(&ops);
+        }
+        self.ops_wanted.notify_one();
+    }
+
+    fn keep_ops(&self, ops: &[Value]) {
+        let _ = self.store.set_meta("ops", &Value::Array(ops.to_vec()).to_string());
+    }
+
+    async fn ops_worker(self: Arc<Self>) {
+        let mut wait = 3;
+        loop {
+            if self.ops.lock().unwrap().is_empty() {
+                self.ops_wanted.notified().await;
+                wait = 3;
+            } else {
+                tokio::select! {
+                    _ = self.ops_wanted.notified() => wait = 3,
+                    _ = tokio::time::sleep(Duration::from_secs(wait)) => wait = (wait * 2).min(60),
+                }
+            }
+            if !self.started.load(Ordering::SeqCst) {
+                return;
+            }
+            self.send_ops().await;
+        }
+    }
+
+    async fn send_ops(&self) {
+        let mut later: HashSet<String> = HashSet::new();
+        let mut any = false;
+        loop {
+            let next = self.ops.lock().unwrap().iter().find(|e| !later.contains(s(e, "n"))).cloned();
+            let Some(entry) = next else { break };
+            let (n, op) = (s(&entry, "n").to_string(), entry["op"].clone());
+            let id = s(&op, "messageId").to_string();
+            // The message itself first.
+            if !id.is_empty() && self.outbox().contains(&id) {
+                later.insert(n);
+                continue;
+            }
+            let answer = if s(&op, "type") == "edit" {
+                self.send_edit(&id, s(&op, "body")).await
+            } else {
+                match self.api.commit(&op, &self.client_id).await {
+                    Ok(v) => failure_code(&v).map_or(Ok(()), Err),
+                    Err(e) => Err(net_code(e)),
+                }
+            };
+            if let Err(code) = &answer {
+                if not_now(code) || code == "session.signInAgain" {
+                    break;
+                }
+                // The server may not have finished taking the message in: two more tries before it is believed.
+                let tries = i(&entry, "tries");
+                if code == "message.gone" && tries < 2 {
+                    let mut ops = self.ops.lock().unwrap();
+                    if let Some(e) = ops.iter_mut().find(|e| s(e, "n") == n) {
+                        e["tries"] = json!(tries + 1);
+                    }
+                    self.keep_ops(&ops);
+                    later.insert(n);
+                    continue;
+                }
+                log::warn!("a change was refused: {} {code}", s(&op, "type"));
+            }
+            // Off the list, unless a newer one has taken its place meanwhile.
+            let last = {
+                let mut ops = self.ops.lock().unwrap();
+                let before = ops.len();
+                ops.retain(|e| s(e, "n") != n);
+                self.keep_ops(&ops);
+                ops.len() < before
+            };
+            // A message that isn't there to delete is what was asked for.
+            let fine = matches!(&answer, Err(code) if code == "message.gone") && s(&op, "type") == "delete";
+            if answer.is_err() && last && !fine {
+                self.put_back(&op, &entry["was"]);
+            }
+            any = true;
+        }
+        if any {
+            self.want_sync();
+        }
+    }
+
+    /// The server said no: what was shown at once goes back to how it was.
+    fn put_back(&self, op: &Value, was: &Value) {
+        let id = s(op, "messageId");
+        match s(op, "type") {
+            "star" => {
+                let _ = self.store.set_flag(id, "starred", !b(op, "value"));
+            }
+            "react" | "edit" => {
+                let Some((raw, opened)) = self.store.message(id) else { return };
+                let mut m = opened.unwrap_or_else(|| raw.clone());
+                if s(op, "type") == "edit" {
+                    m["body"] = was["body"].clone();
+                    m["edited"] = was["edited"].clone();
+                }
+                let _ = self.store.set_opened(id, &self.reactions_afresh(&raw, m));
+            }
+            "delete" => {
+                let opened = Some(was["opened"].clone()).filter(|o| !o.is_null());
+                if was["raw"].is_object() {
+                    let _ = self.store.put_messages(&[(was["raw"].clone(), opened)]);
+                }
+            }
+            _ => return,
+        }
+        let chat_id = self.store.message(id).map(|(r, _)| s(&r, "chatId").to_string()).unwrap_or_default();
+        self.notify(EngineEvent::MessagesChanged { chat_id });
+    }
+
+    /// An opened message with its reactions worked out again from the server's copy and what is still on its way.
+    fn reactions_afresh(&self, raw: &Value, mut m: Value) -> Value {
+        m["reactions"] = raw.get("reactions").cloned().unwrap_or(json!({}));
+        if !m["meta"].is_object() {
+            m["meta"] = json!({});
+        }
+        m["meta"]["reacts"] = raw.get("meta").and_then(|x| x.get("reacts")).cloned().unwrap_or(json!({}));
+        self.with_reactions(m)
+    }
+
+    /// A message with this person's own changes that haven't reached the server yet: their reaction, their edit.
+    fn with_waiting(&self, m: &mut Value) {
+        let ops: Vec<Value> = self.ops.lock().unwrap().iter().map(|e| &e["op"]).filter(|o| s(o, "messageId") == s(m, "id")).cloned().collect();
+        for op in ops {
+            match s(&op, "type") {
+                "react" => {
+                    let me = s(&op, "userId").to_string();
+                    if let Some(Value::Object(all)) = m.get_mut("reactions") {
+                        for users in all.values_mut() {
+                            if let Value::Array(a) = users {
+                                a.retain(|u| u.as_str() != Some(me.as_str()));
+                            }
+                        }
+                        all.retain(|_, users| users.as_array().map(|a| !a.is_empty()).unwrap_or(false));
+                    }
+                    if let Some(cipher) = op.get("cipher").and_then(|c| c.as_str()) {
+                        if !m["meta"].is_object() {
+                            m["meta"] = json!({});
+                        }
+                        if !m["meta"]["reacts"].is_object() {
+                            m["meta"]["reacts"] = json!({});
+                        }
+                        if let Some(reacts) = m["meta"]["reacts"].as_object_mut() {
+                            reacts.remove(&me);
+                            if !cipher.is_empty() {
+                                reacts.insert(me, json!(cipher));
+                            }
+                        }
+                    } else if !s(&op, "emoji").is_empty() {
+                        if !m["reactions"].is_object() {
+                            m["reactions"] = json!({});
+                        }
+                        let emoji = s(&op, "emoji").to_string();
+                        if !m["reactions"][&emoji].is_array() {
+                            m["reactions"][&emoji] = json!([]);
+                        }
+                        if let Some(a) = m["reactions"][&emoji].as_array_mut() {
+                            a.push(json!(me));
+                        }
+                    }
+                }
+                "edit" => {
+                    m["body"] = op["body"].clone();
+                    m["edited"] = json!(true);
+                }
+                _ => {}
+            }
+        }
     }
 
     async fn deliver(&self, message: &Value) -> Result<(), String> {
@@ -5235,18 +5476,31 @@ impl Inner {
         res.get("more").and_then(|m| m.as_bool()).unwrap_or(false)
     }
 
-    async fn edit(&self, message_id: &str, body: &str) {
+    /// The new words show at once; sealing and sending follow (send_edit), when there is a connection.
+    fn edit(&self, message_id: &str, body: &str) {
         let Some((raw, opened)) = self.store.message(message_id) else { return };
+        let mut m = opened.unwrap_or_else(|| raw.clone());
+        if s(&m, "senderId") != self.copy.read().unwrap().me_id() {
+            return;
+        }
+        let was = json!({ "body": m["body"], "edited": m["edited"] });
+        self.queue_op(json!({ "type": "edit", "messageId": message_id, "body": body }), was);
+        m["body"] = json!(body);
+        m["edited"] = json!(true);
+        let _ = self.store.set_opened(message_id, &m);
+        self.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+    }
+
+    async fn send_edit(&self, message_id: &str, body: &str) -> Result<(), String> {
+        let gone = || "message.gone".to_string();
+        let Some((raw, opened)) = self.store.message(message_id) else { return Err(gone()) };
         let m = opened.clone().unwrap_or(raw.clone());
         let chat_id = s(&m, "chatId").to_string();
         let (chat, me, sender_keys) = {
             let c = self.copy.read().unwrap();
-            let Some(chat) = c.chat(&chat_id).cloned() else { return };
+            let Some(chat) = c.chat(&chat_id).cloned() else { return Err(gone()) };
             (chat, c.me_id(), c.singles.get("senderKeys").map(sync::truthy).unwrap_or(false))
         };
-        if s(&m, "senderId") != me {
-            return;
-        }
         let mut meta = m.get("meta").and_then(|x| x.as_object()).cloned().unwrap_or_default();
         if let Some(rk) = self.reaction_key(&m) {
             meta.insert("rk".into(), json!(rk));
@@ -5264,45 +5518,39 @@ impl Inner {
             } else {
                 self.e2e.seal_for(&payload, &members, alone).await
             };
-            let Ok(cipher) = cipher else { return };
+            let cipher = cipher.map_err(|e| e.code)?;
             let before = self.e2e.plain_for(message_id);
             self.e2e.remember_plain(message_id, &payload);
             let res = self.api.commit(&json!({ "type": "edit", "messageId": message_id, "body": "", "cipher": cipher }), &self.client_id).await;
-            match res.as_ref().ok().and_then(failure_code) {
-                None if res.is_ok() => break,
-                Some(code) if RESEAL.contains(&code.as_str()) => {
-                    if let Some(b) = before {
-                        self.e2e.remember_plain(message_id, &b);
-                    }
-                    continue;
-                }
-                _ => {
-                    if let Some(b) = before {
-                        self.e2e.remember_plain(message_id, &b);
-                    }
-                    break;
-                }
+            let answer = match res {
+                Ok(v) => failure_code(&v).map_or(Ok(()), Err),
+                Err(e) => Err(net_code(e)),
+            };
+            let Err(code) = answer else { return Ok(()) };
+            if let Some(b) = before {
+                self.e2e.remember_plain(message_id, &b);
+            }
+            if refresh || !RESEAL.contains(&code.as_str()) {
+                return Err(code);
             }
         }
-        // Shown at once with the new words; the server's copy follows with the next sync.
-        let mut shown = m.clone();
-        shown["body"] = json!(body);
-        shown["edited"] = json!(true);
-        let _ = self.store.set_opened(message_id, &shown);
-        self.notify(EngineEvent::MessagesChanged { chat_id: chat_id.clone() });
-        self.want_sync();
+        Err("failed".to_string())
     }
 
-    async fn react(&self, message_id: &str, emoji: &str) {
+    fn react(&self, message_id: &str, emoji: &str) {
         let me = self.copy.read().unwrap().me_id();
         let Some((raw, opened)) = self.store.message(message_id) else { return };
-        let m = opened.unwrap_or(raw);
+        let m = opened.unwrap_or_else(|| raw.clone());
         let op = match self.reaction_key(&m) {
             Some(key) => json!({ "type": "react", "messageId": message_id, "userId": me, "emoji": "", "set": true, "cipher": secret::seal_reaction(&key, emoji).unwrap_or_default() }),
-            None => json!({ "type": "react", "messageId": message_id, "userId": me, "emoji": emoji, "set": !emoji.is_empty() }),
+            // An encrypted message that can't be opened here has no key to seal with, and the emoji never goes in the clear.
+            None if self.e2e.plain_for(message_id).is_some() || !s(&raw, "cipher").is_empty() => return,
+            None => json!({ "type": "react", "messageId": message_id, "userId": me, "emoji": emoji, "set": true }),
         };
-        let _ = self.api.commit(&op, &self.client_id).await;
-        self.want_sync();
+        self.queue_op(op, Value::Null);
+        // Shown at once.
+        let _ = self.store.set_opened(message_id, &self.reactions_afresh(&raw, m));
+        self.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
     }
 
     async fn media(&self, src: &str) -> Result<Vec<u8>, EngineError> {

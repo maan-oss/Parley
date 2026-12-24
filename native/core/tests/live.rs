@@ -16,9 +16,13 @@ fn server() -> String {
 }
 
 fn fresh(rt: &tokio::runtime::Runtime, name: &str) -> (Arc<Engine>, String, String) {
+    fresh_at(rt, name, server())
+}
+
+fn fresh_at(rt: &tokio::runtime::Runtime, name: &str, server: String) -> (Arc<Engine>, String, String) {
     let dir = std::env::temp_dir().join(format!("parley-test-{}-{}", name, uuid::Uuid::new_v4()));
     std::fs::create_dir_all(&dir).unwrap();
-    let e = Engine::new(dir.to_string_lossy().to_string(), server());
+    let e = Engine::new(dir.to_string_lossy().to_string(), server);
     e.set_listener(Arc::new(Quiet));
     let handle = format!("{}{}", name, &uuid::Uuid::new_v4().simple().to_string()[..8]);
     let code = rt
@@ -430,8 +434,8 @@ fn live_location_natively() {
     let (a, _ha, _ida) = fresh(&rt, "ana");
     let (b, _hb, idb) = fresh(&rt, "ben");
     let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
-    assert!(a.share_live_location(chat.clone(), -27.47, 153.02, 20).is_err(), "only 15, 60 or 480 minutes");
-    let sent = a.share_live_location(chat.clone(), -27.4698, 153.0251, 15).unwrap();
+    assert!(a.share_live_location(chat.clone(), -27.47, 153.02, 20, None, None).is_err(), "only 15, 60 or 480 minutes");
+    let sent = a.share_live_location(chat.clone(), -27.4698, 153.0251, 15, None, None).unwrap();
     wait_for(&rt, "sent", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks != "sending" && m.ticks != "failed"));
     wait_for(&rt, "Ben has it", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && !m.waiting && m.meta_json.contains("\"live\"")));
     std::thread::sleep(Duration::from_millis(5200));
@@ -694,4 +698,149 @@ fn safety_number_changes_natively() {
         rt.block_on(a.check_devices(vec![idb.clone()]));
         a.key_notices(idb.clone()).len() == 1
     });
+}
+
+/// A connection that can be cut: passes everything on to the test server while it is up, and drops everything while it is down.
+struct Line {
+    port: u16,
+    up: Arc<std::sync::atomic::AtomicBool>,
+    open: Arc<std::sync::Mutex<Vec<std::net::TcpStream>>>,
+}
+
+impl Line {
+    fn new() -> Line {
+        use std::sync::atomic::{AtomicBool, Ordering};
+        let to = server().trim_start_matches("http://").trim_end_matches('/').to_string();
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let up = Arc::new(AtomicBool::new(true));
+        let open: Arc<std::sync::Mutex<Vec<std::net::TcpStream>>> = Default::default();
+        let (up2, open2) = (up.clone(), open.clone());
+        std::thread::spawn(move || {
+            for near in listener.incoming().flatten() {
+                if !up2.load(Ordering::SeqCst) {
+                    let _ = near.shutdown(std::net::Shutdown::Both);
+                    continue;
+                }
+                let Ok(far) = std::net::TcpStream::connect(&to) else { continue };
+                {
+                    let mut held = open2.lock().unwrap();
+                    held.push(near.try_clone().unwrap());
+                    held.push(far.try_clone().unwrap());
+                }
+                for (mut from, mut into) in [(near.try_clone().unwrap(), far.try_clone().unwrap()), (far, near)] {
+                    std::thread::spawn(move || {
+                        let _ = std::io::copy(&mut from, &mut into);
+                        let _ = into.shutdown(std::net::Shutdown::Both);
+                    });
+                }
+            }
+        });
+        Line { port, up, open }
+    }
+
+    fn cut(&self) {
+        self.up.store(false, std::sync::atomic::Ordering::SeqCst);
+        for c in self.open.lock().unwrap().drain(..) {
+            let _ = c.shutdown(std::net::Shutdown::Both);
+        }
+    }
+
+    fn mend(&self) {
+        self.up.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+
+/// Ben on a line that can be cut, and Ana on a good one, with a message from each already between them.
+fn on_a_bad_line(rt: &tokio::runtime::Runtime) -> (Line, Arc<Engine>, Arc<Engine>, String, String, String) {
+    let line = Line::new();
+    let (a, _, _) = fresh(rt, "ana");
+    let (b, _, idb) = fresh_at(rt, "ben", format!("http://localhost:{}", line.port));
+    let chat = rt.block_on(a.open_direct(idb)).expect("open direct");
+    let hers = a.send_text(chat.clone(), "From Ana".into(), None).unwrap();
+    wait_for(rt, "Ben reads it", || b.messages(chat.clone(), None, 50).iter().any(|m| m.body == "From Ana"));
+    let his = b.send_text(chat.clone(), "From Ben".into(), None).unwrap();
+    wait_for(rt, "Ana reads his", || a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "From Ben"));
+    (line, a, b, chat, hers, his)
+}
+
+#[test]
+fn a_message_written_with_no_signal_goes_when_it_returns() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (line, a, b, chat, _, _) = on_a_bad_line(&rt);
+    line.cut();
+    b.send_text(chat.clone(), "Written in a tunnel".into(), None).unwrap();
+    std::thread::sleep(Duration::from_secs(2));
+    line.mend();
+    wait_for(&rt, "it arrives by itself", || a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "Written in a tunnel"));
+}
+
+#[test]
+fn a_reaction_with_no_signal_shows_at_once_and_goes_when_it_returns() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (line, a, b, chat, hers, _) = on_a_bad_line(&rt);
+    let heart = "\u{2764}\u{FE0F}";
+    let has = |e: &Arc<Engine>| e.messages(chat.clone(), None, 50).iter().any(|m| m.id == hers && m.reactions.iter().any(|r| r.emoji == heart));
+    line.cut();
+    b.react(hers.clone(), heart.into());
+    std::thread::sleep(Duration::from_millis(300));
+    assert!(has(&b), "Ben sees his heart at once");
+    std::thread::sleep(Duration::from_secs(2));
+    line.mend();
+    wait_for(&rt, "Ana sees the heart", || has(&a));
+    std::thread::sleep(Duration::from_secs(1));
+    assert!(has(&b), "and Ben still does");
+    // Taken back with no signal, the same.
+    line.cut();
+    b.react(hers.clone(), "".into());
+    std::thread::sleep(Duration::from_millis(300));
+    assert!(!has(&b), "gone at once for Ben");
+    line.mend();
+    wait_for(&rt, "gone for Ana", || !has(&a));
+}
+
+#[test]
+fn edits_stars_pins_and_deletes_with_no_signal_go_when_it_returns() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (line, a, b, chat, hers, his) = on_a_bad_line(&rt);
+    let second = b.send_text(chat.clone(), "To be deleted".into(), None).unwrap();
+    wait_for(&rt, "Ana reads the second", || a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "To be deleted"));
+    line.cut();
+    b.edit_message(his.clone(), "From Ben, first try".into());
+    b.edit_message(his.clone(), "From Ben, corrected".into());
+    b.star(hers.clone(), true);
+    b.set_chat(chat.clone(), Some(true), None, None);
+    b.set_chat(chat.clone(), None, None, Some(true));
+    b.delete_message(second.clone(), true);
+    std::thread::sleep(Duration::from_secs(2));
+    assert!(b.messages(chat.clone(), None, 50).iter().any(|m| m.id == his && m.body == "From Ben, corrected"), "Ben sees his edit");
+    line.mend();
+    wait_for(&rt, "Ana sees the edit", || a.messages(chat.clone(), None, 50).iter().any(|m| m.id == his && m.body == "From Ben, corrected"));
+    wait_for(&rt, "the deleted one is gone for Ana", || !a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "To be deleted"));
+    wait_for(&rt, "pinned and muted", || b.chats().iter().any(|c| c.id == chat && c.pinned && c.muted));
+    assert!(b.starred(None).iter().any(|m| m.id == hers), "still starred");
+}
+
+#[test]
+fn a_failed_message_goes_with_try_again_after_no_signal() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (line, a, b, chat, _, _) = on_a_bad_line(&rt);
+    // Blocked: the server says no, so it fails for good, until the block is lifted and Try again is pressed.
+    let (me_b, them) = (b.me().unwrap().id, a.me().unwrap().id);
+    rt.block_on(b.block(them.clone(), true)).unwrap();
+    let id = b.send_text(chat.clone(), "Try me again".into(), None).unwrap();
+    wait_for(&rt, "it fails", || b.messages(chat.clone(), None, 50).iter().any(|m| m.id == id && m.ticks == "failed"));
+    rt.block_on(b.block(them, false)).unwrap();
+    b.retry(id.clone());
+    wait_for(&rt, "it goes", || a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "Try me again"));
+    // One written with no signal and deleted before it returns never goes.
+    line.cut();
+    let never = b.send_text(chat.clone(), "Never mind".into(), None).unwrap();
+    std::thread::sleep(Duration::from_millis(500));
+    b.delete_message(never, false);
+    line.mend();
+    let after = b.send_text(chat.clone(), "After".into(), None).unwrap();
+    wait_for(&rt, "the next one arrives", || a.messages(chat.clone(), None, 50).iter().any(|m| m.id == after));
+    assert!(!a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "Never mind"));
+    let _ = me_b;
 }
