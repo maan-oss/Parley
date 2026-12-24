@@ -2257,7 +2257,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
               data-emoji-dock
               aria-hidden={!dockOpen || undefined}
               inert={!dockOpen || undefined}
-              className="flex flex-col border-t border-(--glass-line) bg-surface pb-[env(safe-area-inset-bottom)]"
+              className="flex flex-col border-t border-(--glass-line) bg-surface dark:border-transparent pb-[env(safe-area-inset-bottom)]"
             >
               {emojiBuilt && <div className={cn("min-h-0 flex-1 flex-col", dockKind === "emoji" ? "flex" : "hidden")}>{emojiPanel}</div>}
               {dockKind === "attach" && (

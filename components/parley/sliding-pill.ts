@@ -11,8 +11,8 @@ import { motionReduced, springCss } from "./spring-css";
 const GLIDE = springCss(0.3, 0.1);
 
 // Returns the refs for the row and for the shape (an empty element first in the row, `absolute top-0 left-0`, with the
-// highlight's look). The row needs `relative`.
-export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(chosen: string | number, still: boolean) {
+// highlight's look). The row needs `relative`. `round`: a true circle in the middle of the chosen one, for a row of symbols.
+export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(chosen: string | number, still: boolean, round = false) {
   const row = useRef<R | null>(null);
   const pill = useRef<P | null>(null);
   useLayoutEffect(() => {
@@ -27,9 +27,10 @@ export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(cho
     const place = (glide: boolean) => {
       // Every read before any write, so setting the shape's style never makes the browser lay the row out again to answer
       // the next read.
-      const w = item.offsetWidth;
+      const wide = item.offsetWidth;
       const h = item.offsetHeight;
-      const x = item.offsetLeft;
+      const w = round && wide ? h : wide;
+      const x = item.offsetLeft + (wide - w) / 2;
       const y = item.offsetTop;
       // Not drawn just now (its screen is out of sight): nothing to measure, and the shape keeps where it was.
       if (!w && !h) return;
@@ -55,7 +56,7 @@ export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(cho
     });
     ro.observe(item);
     return () => ro.disconnect();
-  }, [chosen, still]);
+  }, [chosen, still, round]);
   return { row, pill };
 }
 

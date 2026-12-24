@@ -256,7 +256,7 @@ export function EmojiPanel({
             id="emoji-tabs"
             label={t("thread.composer.emoji")}
             keepFocus
-            className="pointer-events-auto h-11 w-auto"
+            className="pointer-events-auto h-11 w-[248px]"
             options={tabs.map((k) => ({ value: k, label: k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers") }))}
             value={tab}
             onChange={setTab}
@@ -338,7 +338,7 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
   const searchRef = useRef<HTMLInputElement>(null);
   const sections = useMemo<(EmojiCategory | "recent")[]>(() => [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES], [recent.length]);
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
-  const { row: catRowRef, pill: catPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(active, useReduceMotion());
+  const { row: catRowRef, pill: catPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(active, useReduceMotion(), true);
   const listRef = useRef<HTMLDivElement>(null);
   const heading = useSectionHeading(listRef);
   const results = useMemo(() => (q.trim() ? searchEmoji(q) : null), [q]);
@@ -469,7 +469,7 @@ function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBr
   return (
     <div className="flex h-full flex-col">
       {!results && (
-        <div ref={catRowRef} className="relative flex shrink-0 items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 py-1.5" role="toolbar" aria-label={t("thread.composer.emoji")}>
+        <div ref={catRowRef} className="relative flex shrink-0 items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 dark:border-transparent py-1.5" role="toolbar" aria-label={t("thread.composer.emoji")}>
           <span ref={catPillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.08] opacity-0" />
           {sections.map((c) => {
             const Icon = CATEGORY_ICONS[c];

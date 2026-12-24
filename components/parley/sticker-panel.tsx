@@ -303,7 +303,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                 title={sectionName(s)}
                 className={cn("relative grid h-8 min-w-[32px] flex-1 shrink-0 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
-                {on && <motion.span layoutId="sticker-section" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={spring} />}
+                {on && <motion.span layoutId="sticker-section" className="absolute inset-y-0 left-1/2 -ml-4 size-8 rounded-full bg-foreground/[0.08]" transition={spring} />}
                 {Icon ? (
                   <Icon size={17} strokeWidth={1.9} className="relative" />
                 ) : pack ? (
