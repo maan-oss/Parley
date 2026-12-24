@@ -476,4 +476,37 @@ class XScreenShots {
         compose.onNode(hasSetTextAction()).performImeAction(); settle(600); shot("x-story-replied")
         waitFor("Ravi has the reply") { ravi.messages(chat, null, 20).any { it.body == "Same here" } }
     }
+
+    /** The archive of updates: kept as they are shared, there once their day is over, opened, shared again, deleted, cleared. */
+    @Test
+    fun xArchive() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Tyler Brooks", "tyler" + java.util.UUID.randomUUID().toString().take(8), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val e = repo.engine
+        val photo = File("/home/claude/work/portrait.jpg").readBytes()
+        runBlocking {
+            e.postStatus("text", "First swim of the summer", "teal", ByteArray(0), "", """{"decor":[{"kind":"emoji","e":"\uD83C\uDF0A","x":0.5,"dy":0.35,"s":1.4,"r":0}]}""")
+            e.postStatus("photo", "", "", photo, "image/jpeg", """{"caption":"At the pool","w":900,"h":1200}""")
+            e.postStatus("voice", "", "violet", ByteArray(4000) { 3 }, "audio/mp4", """{"duration":7,"wave":[0.2,0.5,0.9,0.4,0.7,0.3,0.6,0.8,0.2,0.5]}""")
+        }
+        fun until(what: String, ok: () -> Boolean) { val end = System.currentTimeMillis() + 20_000; while (!ok()) { check(System.currentTimeMillis() < end) { "never: $what" }; Thread.sleep(100) } }
+        val db = ParleyApp.instance.filesDir.walkTopDown().first { it.name == "parley.db" }
+        fun kept() = ProcessBuilder("python3", "-c", "import sqlite3,sys;c=sqlite3.connect(sys.argv[1],timeout=9);print(c.execute(\"select count(*) from kv where ns='statusArchive'\").fetchone()[0])", db.path).start().inputStream.bufferedReader().readText().trim()
+        until("all three are kept") { kept() == "3" }
+        check(e.archiveList().isEmpty()) { "in the archive while still up" }
+        // Their day over: a day, two and forty ago.
+        ProcessBuilder("python3", "-c", "import sqlite3,sys,json;c=sqlite3.connect(sys.argv[1],timeout=9);\nfor n,(k,v) in enumerate(c.execute(\"select k,v from kv where ns='statusArchive'\").fetchall()):\n u=json.loads(v);u['createdAt']-=[1,2,40][n]*86400000+60000;c.execute(\"update kv set v=? where ns='statusArchive' and k=?\",(json.dumps(u),k))\nc.commit()", db.path).start().waitFor()
+        check(e.archiveList().size == 3) { "${e.archiveList().size} in the archive" }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }; settle(1500); compose.onNodeWithText("Updates").performClick(); settle(2500); shot("x-archive-row")
+        compose.onAllNodesWithText("Archive").onLast().performClick(); settle(2500); shot("x-archive")
+        compose.onAllNodes(hasContentDescription("At the pool", substring = true)).onLast().performClick(); settle(2500); shot("x-archive-photo")
+        compose.onAllNodesWithContentDescription("Delete from archive").onLast().performClick(); settle(900); shot("x-archive-ask")
+        compose.onAllNodesWithText("Delete").onLast().performClick(); settle(1500); shot("x-archive-next")
+        check(e.archiveList().size == 2) { "it wasn't deleted" }
+        compose.onAllNodesWithContentDescription("Close").onLast().performClick(); settle(1200)
+        compose.onAllNodes(hasContentDescription("First swim", substring = true)).onLast().performClick(); settle(1500); shot("x-archive-words")
+        compose.onAllNodesWithText("Share again").onLast().performClick(); settle(2000); shot("x-archive-again")
+        compose.onAllNodes(hasText("First swim of the summer")).fetchSemanticsNodes().let { check(it.isNotEmpty()) { "the words didn't come with it" } }
+        e.archiveClear(); check(e.archiveList().isEmpty()) { "not cleared" }
+    }
 }

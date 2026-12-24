@@ -89,6 +89,8 @@ sealed interface Route {
     data object DeleteAccount : Route { override val key = "delete-account" }
     data class Info(val title: String, val body: String) : Route { override val key = "info:$title" }
     data class Status(val userId: String) : Route { override val key = "status:$userId" }
+    data object StatusArchive : Route { override val key = "status-archive" }
+    data class ArchivedUpdate(val id: String) : Route { override val key = "archived-update:$id" }
     data object NewTextStatus : Route { override val key = "new-text-status" }
     data object NewGroup : Route { override val key = "new-group" }
     data object NewBroadcast : Route { override val key = "new-broadcast" }

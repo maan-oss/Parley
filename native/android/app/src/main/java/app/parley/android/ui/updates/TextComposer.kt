@@ -143,7 +143,7 @@ internal class ShareChoice {
 }
 
 /** The words kept from a text update closed without sharing (status-draft.ts), so closing loses none of it. */
-private object TextDraft {
+internal object TextDraft {
     private fun prefs(c: Context) = c.getSharedPreferences("status-draft", Context.MODE_PRIVATE)
     fun read(c: Context): JSONObject? = prefs(c).getString("text", null)?.let { runCatching { JSONObject(it) }.getOrNull() }
     fun keep(c: Context, body: String, bg: String, font: String, ink: String?) {

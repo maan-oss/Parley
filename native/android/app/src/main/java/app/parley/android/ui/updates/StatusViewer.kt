@@ -649,7 +649,7 @@ private fun viewersSheet(s: StatusView) {
 }
 
 @Composable
-private fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, muted: Boolean, onStart: () -> Unit) {
+internal fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, muted: Boolean, onStart: () -> Unit) {
     val repo = ParleyApp.instance.repo
     when {
         s.waiting -> Box(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 112.dp), contentAlignment = Alignment.Center) {

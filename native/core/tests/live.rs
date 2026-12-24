@@ -844,3 +844,39 @@ fn a_failed_message_goes_with_try_again_after_no_signal() {
     assert!(!a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "Never mind"));
     let _ = me_b;
 }
+
+/// An update kept in the archive reaches the account's other device, and one deleted on either goes from both.
+#[test]
+fn the_archive_of_updates_is_the_same_on_two_devices() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, handle, me) = fresh(&rt, "ana");
+    let photo = vec![7u8; 40_000];
+    rt.block_on(a.post_status("text".into(), "First swim".into(), "teal".into(), vec![], String::new(), "{\"decor\":[{\"kind\":\"emoji\",\"e\":\"\u{1F30A}\",\"x\":0.5}]}".into())).unwrap();
+    rt.block_on(a.post_status("photo".into(), String::new(), String::new(), photo.clone(), "image/jpeg".into(), "{\"w\":10,\"h\":10,\"caption\":\"The pool\"}".into())).unwrap();
+    wait_for(&rt, "both are up", || rt.block_on(a.statuses_of(me.clone())).len() == 2);
+    let up = rt.block_on(a.statuses_of(me.clone()));
+    let find = |kind: &str| up.iter().find(|v| v.kind == kind).unwrap().id.clone();
+    let (words, picture) = (find("text"), find("photo"));
+    wait_for(&rt, "its file is kept", || !a.archive_file(picture.clone()).is_empty());
+    assert!(a.archive_list().is_empty(), "still up, so not in the archive yet");
+    std::thread::sleep(Duration::from_secs(3));
+    let b = second_device(&rt, &handle);
+    wait_for(&rt, "the other device has the file", || !b.archive_file(picture.clone()).is_empty());
+    assert_eq!(std::fs::read(b.archive_file(picture.clone())).unwrap(), photo);
+    // Deleted from the archive there: gone here too, and not kept again though it is still up.
+    b.archive_remove(vec![picture.clone()]);
+    wait_for(&rt, "gone on the first device", || a.archive_file(picture.clone()).is_empty());
+    std::thread::sleep(Duration::from_secs(3));
+    assert!(a.archive_file(picture.clone()).is_empty() && b.archive_file(picture).is_empty(), "and it stays gone");
+    let _ = words;
+}
+
+fn second_device(rt: &tokio::runtime::Runtime, handle: &str) -> Arc<Engine> {
+    let dir = std::env::temp_dir().join(format!("parley-test-second-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let e = Engine::new(dir.to_string_lossy().to_string(), server());
+    e.set_listener(Arc::new(Quiet));
+    rt.block_on(e.sign_in(handle.to_string(), "correct horse battery".into(), None, None)).expect("the second device signs in");
+    rt.block_on(e.start()).expect("start");
+    e
+}

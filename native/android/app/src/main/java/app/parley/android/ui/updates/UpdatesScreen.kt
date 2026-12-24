@@ -90,6 +90,7 @@ fun UpdatesScreen(nav: Navigator) {
     val muted = remember(chats, mutedTick) { runCatching { org.json.JSONArray(repo.engine.single("mutedUpdates")) }.getOrNull()?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() } ?: emptySet() }
     MutedTick.bump = { mutedTick++ }
     val myLatest by androidx.compose.runtime.produceState<uniffi.parley_core.StatusView?>(null, mine?.latestAt) { value = mine?.let { m -> repo.engine.statusesOf(m.userId).maxByOrNull { it.at } } }
+    val archived = rememberArchive().size
     val context = androidx.compose.ui.platform.LocalContext.current
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
@@ -168,6 +169,7 @@ fun UpdatesScreen(nav: Navigator) {
                 app.parley.android.ui.components.CircleButton(Lucide.plus, t("status.mine.addMore"), Modifier.padding(end = 12.dp)) { nav.push(Route.NewTextStatus) }
             }
         }
+        if (archived > 0) item(key = "archive") { ArchiveRow(archived) { nav.push(Route.StatusArchive) } }
         // updates.tsx: Recent updates, then Viewed updates (folds away, open at first), then Muted updates (folded), each a card
         // of rows: the ring in pieces round the picture, the name, when, and the latest update small at the end.
         val recent = others.filter { it.userId !in muted && it.unseen > 0 }
@@ -299,12 +301,12 @@ internal fun statusTime(ts: Long): String {
 
 /** status-bits.tsx UpdateThumb: a text update's colour with its first words, a voice one's colour with a mic, else the picture. */
 @Composable
-private fun androidx.compose.foundation.layout.BoxScope.UpdateThumb(s: uniffi.parley_core.StatusView, maxSide: Int = 160) {
+internal fun androidx.compose.foundation.layout.BoxScope.UpdateThumb(s: uniffi.parley_core.StatusView, maxSide: Int = 160) {
     val repo = ParleyApp.instance.repo
     when (s.kind) {
         "text", "voice" -> Box(Modifier.matchParentSize().background(wash(s.bg)), contentAlignment = Alignment.Center) {
             val ink = if (isLightStatus(s.bg)) Color(0xFF1D1B18) else Color.White
-            if (s.kind == "voice") Icon(Lucide.mic, ink, size = 12.dp, stroke = 2f)
+            if (s.kind == "voice") Icon(Lucide.mic, ink, size = if (maxSide > 300) 30.dp else 12.dp, stroke = if (maxSide > 300) 1.8f else 2f)
             else androidx.compose.foundation.layout.BoxWithConstraints(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
                 // status-bits.tsx MiniWords: the words laid out as on the 360-wide card, then shrunk to the thumb.
                 val k = maxWidth.value / 360f

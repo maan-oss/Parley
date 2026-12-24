@@ -191,6 +191,8 @@ private fun SignedIn() {
             Route.Help -> app.parley.android.ui.settings.HelpScreen(nav)
             is Route.Info -> InfoScreen(nav, route.title, route.body)
             is Route.Status -> app.parley.android.ui.updates.StatusViewer(nav, route.userId)
+            Route.StatusArchive -> app.parley.android.ui.updates.ArchiveScreen(nav)
+            is Route.ArchivedUpdate -> app.parley.android.ui.updates.ArchivedUpdateScreen(nav, route.id)
             Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)
             Route.NewContact -> app.parley.android.ui.chats.NewContactScreen(nav)
             Route.NewGroup -> app.parley.android.ui.chats.NewGroupScreen(nav)

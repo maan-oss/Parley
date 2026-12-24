@@ -85,6 +85,9 @@ pub struct Inner {
     /// device too (meta "ops"), so one made with no signal goes when it returns, even after a restart.
     ops: std::sync::Mutex<Vec<Value>>,
     ops_wanted: Notify,
+    /// This person's updates changed, or the vault did: the archive of updates is looked at again (archive_worker).
+    archive_wanted: Notify,
+    archive_sync: AtomicBool,
     live: AtomicBool,
     started: AtomicBool,
     away: AtomicBool,
@@ -240,6 +243,8 @@ impl Engine {
             sends_wanted: Notify::new(),
             ops: std::sync::Mutex::new(waiting_ops),
             ops_wanted: Notify::new(),
+            archive_wanted: Notify::new(),
+            archive_sync: AtomicBool::new(true),
             live: AtomicBool::new(false),
             started: AtomicBool::new(false),
             away: AtomicBool::new(false),
@@ -3109,6 +3114,31 @@ impl Engine {
         rows.into_iter().map(|o| self.inner.row_of(&o, Some(&o), &copy, &me)).collect()
     }
 
+    /// The archive (archive.rs): this person's own updates whose day is over, newest first. Their files are read with `media`.
+    pub fn archive_list(&self) -> Vec<StatusView> {
+        let now = self.inner.server_now();
+        crate::archive::all(&self.inner.store).iter().filter(|u| now - i(u, "createdAt") >= crate::archive::LIVE_MS).map(|u| self.inner.archived_view(u)).collect()
+    }
+
+    /// Where a kept update's photo, clip or sound is on this device ("" when it has none here).
+    pub fn archive_file(&self, id: String) -> String {
+        let p = crate::archive::path(&self.inner.dir, &id, "file");
+        if p.exists() { p.to_string_lossy().to_string() } else { String::new() }
+    }
+
+    /// Deletes updates from the archive, on every device of the account.
+    pub fn archive_remove(&self, ids: Vec<String>) {
+        crate::archive::remove(&self.inner.store, &self.inner.dir, &ids);
+        self.inner.notify(EngineEvent::ChatsChanged);
+        self.inner.archive_sync.store(true, Ordering::SeqCst);
+        self.inner.archive_wanted.notify_one();
+    }
+
+    /// Everything in the archive deleted, those still up on the status too.
+    pub fn archive_clear(&self) {
+        self.archive_remove(crate::archive::all(&self.inner.store).iter().map(|u| s(u, "id").to_string()).collect());
+    }
+
     /// A file's bytes from the server, opened with the key the message carried. `src` is the message's "/media/<id>".
     pub async fn media(&self, src: String) -> Result<Vec<u8>, EngineError> {
         let inner = self.inner.clone();
@@ -3346,8 +3376,11 @@ impl Inner {
         tokio::spawn(async move { this.sends_worker().await });
         let this = self.clone();
         tokio::spawn(async move { this.ops_worker().await });
+        let this = self.clone();
+        tokio::spawn(async move { this.archive_worker().await });
         self.sends_wanted.notify_one();
         self.ops_wanted.notify_one();
+        self.archive_wanted.notify_one();
         Ok(())
     }
 
@@ -3355,6 +3388,7 @@ impl Inner {
         self.e2e.forget().await;
         let _ = std::fs::remove_dir_all(format!("{}/imports", self.dir.trim_end_matches('/')));
         let _ = std::fs::remove_dir_all(format!("{}/cache/media", self.dir.trim_end_matches('/')));
+        let _ = std::fs::remove_dir_all(format!("{}/archive", self.dir.trim_end_matches('/')));
         self.api.cookies.clear();
         self.ops.lock().unwrap().clear();
         let _ = self.store.set_meta("ops", "[]");
@@ -3383,6 +3417,7 @@ impl Inner {
             let mut c = self.copy.write().unwrap();
             c.chats = list("chats");
             c.statuses = list("statuses");
+            self.archive_wanted.notify_one();
             c.calls = list("calls");
             c.users = users;
             c.singles.clear();
@@ -3531,8 +3566,18 @@ impl Inner {
                 chats_changed = true;
                 let _ = self.store.replace_items("chats", &c.chats);
             }
+            let me = c.me_id();
+            let mine: Vec<(String, i64)> = c.statuses.iter().filter(|x| s(x, "userId") == me).map(|x| (s(x, "id").to_string(), i(x, "createdAt"))).collect();
             if apply_keyed(&mut c.statuses, delta.get("statuses")) {
                 let _ = self.store.replace_items("statuses", &c.statuses);
+                // One of this person's gone before its day is over was deleted: it leaves the archive too.
+                let now = self.server_now();
+                let gone: Vec<String> = mine.into_iter().filter(|(id, at)| now - at < crate::archive::LIVE_MS - 60_000 && !c.statuses.iter().any(|x| s(x, "id") == id)).map(|(id, _)| id).collect();
+                if !gone.is_empty() {
+                    crate::archive::remove(&self.store, &self.dir, &gone);
+                    self.archive_sync.store(true, Ordering::SeqCst);
+                }
+                self.archive_wanted.notify_one();
             }
             if apply_keyed(&mut c.calls, delta.get("calls")) {
                 let _ = self.store.replace_items("calls", &c.calls);
@@ -3871,6 +3916,8 @@ impl Inner {
                 self.want_sync();
                 self.sends_wanted.notify_one();
                 self.ops_wanted.notify_one();
+                self.archive_sync.store(true, Ordering::SeqCst);
+                self.archive_wanted.notify_one();
             }
             "ops" => {
                 // New messages open and show at once; everything else (and the cursor) comes with the sync that follows.
@@ -3928,6 +3975,9 @@ impl Inner {
                 let _ = self.imports_sync().await;
                 // A sound of the person's own made or deleted on another device.
                 let _ = self.sounds_sync().await;
+                // An update another device kept in the archive, or deleted from it.
+                self.archive_sync.store(true, Ordering::SeqCst);
+                self.archive_wanted.notify_one();
             }
             "call" => {
                 if let Some(event) = ev.get("event").cloned() {
@@ -5553,7 +5603,97 @@ impl Inner {
         self.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
     }
 
+    fn archived_view(&self, u: &Value) -> StatusView {
+        let id = s(u, "id").to_string();
+        let src = |part: &str| if crate::archive::path(&self.dir, &id, part).exists() { format!("/archive/{part}/{id}") } else { String::new() };
+        let meta = u.get("meta").cloned().unwrap_or(json!({}));
+        StatusView {
+            src: src("file"),
+            poster: src("poster"),
+            user_id: self.copy.read().unwrap().me_id(),
+            kind: s(u, "kind").to_string(),
+            text: s(u, "body").to_string(),
+            bg: s(u, "bg").to_string(),
+            caption: s(&meta, "caption").to_string(),
+            at: i(u, "createdAt"),
+            viewed: true,
+            mine: true,
+            waiting: false,
+            duration_ms: (meta.get("duration").and_then(|d| d.as_f64()).unwrap_or(0.0) * 1000.0) as i64,
+            meta: meta.to_string(),
+            audience: if b(u, "close") { "close".to_string() } else { String::new() },
+            id,
+        }
+    }
+
+    /// Keeps this person's updates as they come (status-archive-keeper.tsx) and the archive in step with the account's vault.
+    async fn archive_worker(self: Arc<Self>) {
+        loop {
+            self.archive_wanted.notified().await;
+            tokio::time::sleep(Duration::from_millis(400)).await;
+            if !self.started.load(Ordering::SeqCst) {
+                return;
+            }
+            let _one = crate::archive::RUN.lock().await;
+            if self.archive_keep().await {
+                self.archive_sync.store(true, Ordering::SeqCst);
+            }
+            if !self.archive_sync.swap(false, Ordering::SeqCst) {
+                continue;
+            }
+            // A vault is made only when there is something to put in it.
+            let any = !crate::archive::all(&self.store).is_empty();
+            let Some(key) = self.account_key(any).await else { continue };
+            if crate::archive::sync(&self.store, &self.api, &self.dir, &key).await.unwrap_or(false) {
+                self.notify(EngineEvent::ChatsChanged);
+            }
+        }
+    }
+
+    async fn archive_keep(&self) -> bool {
+        let (me, on, now) = {
+            let c = self.copy.read().unwrap();
+            (c.me_id(), c.singles.get("settings").and_then(|v| v.get("statusArchive")) != Some(&json!(false)), self.server_now())
+        };
+        if !on || me.is_empty() {
+            return false;
+        }
+        let mut added = false;
+        for v in self.statuses_of(&me).await {
+            if v.waiting || now - v.at >= crate::archive::LIVE_MS || !crate::archive::wants(&self.store, &v.id) {
+                continue;
+            }
+            let meta: Value = serde_json::from_str(&v.meta).unwrap_or(json!({}));
+            if v.kind == "text" && v.text.is_empty() && !meta["sticker"].is_object() {
+                continue;
+            }
+            let mime = |src: &str, or: &str| self.store.get("media", src.rsplit('/').next().unwrap_or_default()).map(|r| s(&r, "t").to_string()).filter(|m| !m.is_empty()).unwrap_or(or.to_string());
+            let mut file = None;
+            let mut poster = None;
+            if v.kind != "text" {
+                // Not to be had now (no connection): tried again at the next change, while it is still up.
+                let Ok(bytes) = self.media(&v.src).await else { continue };
+                if bytes.is_empty() {
+                    continue;
+                }
+                file = Some((bytes, mime(&v.src, match v.kind.as_str() { "video" => "video/mp4", "voice" => "audio/mp4", _ => "image/jpeg" })));
+                if v.kind == "video" && !v.poster.is_empty() {
+                    poster = self.media(&v.poster).await.ok().map(|p| (p, mime(&v.poster, "image/jpeg")));
+                }
+            }
+            let mut u = json!({ "id": v.id, "kind": v.kind, "body": if v.kind == "text" { v.text.clone() } else { String::new() }, "bg": v.bg, "meta": crate::archive::kept_meta(&meta), "createdAt": v.at });
+            if v.audience == "close" {
+                u["close"] = json!(true);
+            }
+            added |= crate::archive::keep(&self.store, &self.dir, &u, file, poster);
+        }
+        added
+    }
+
     async fn media(&self, src: &str) -> Result<Vec<u8>, EngineError> {
+        if let Some((part, id)) = src.strip_prefix("/archive/").and_then(|r| r.split_once('/')) {
+            return std::fs::read(crate::archive::path(&self.dir, id, part)).map_err(|_| fail("media.lost"));
+        }
         let id = src.rsplit('/').next().unwrap_or_default().to_string();
         // A file of this device's still on its way up opens from the copy kept for sending.
         if let Ok(plain) = std::fs::read(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'))) {

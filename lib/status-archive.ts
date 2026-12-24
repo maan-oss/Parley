@@ -206,13 +206,17 @@ async function fileOf(src: unknown): Promise<Blob | null> {
 // What is kept of an update's meta: how it looks and what it says. File paths, keys and the poll's results stay out (a poll
 // sticker's key is the poster's alone, and its votes are gone with the update).
 function keptMeta(meta: StatusMeta | undefined): StatusMeta {
-  const { caption, w, h, thumb, font, duration, wave, collage, mentions, reshare, preview, music, sticker } = meta ?? {};
+  const { caption, w, h, thumb, font, ink, words, decor, duration, wave, collage, mentions, reshare, preview, music, sticker } = meta ?? {};
   const out: StatusMeta = {};
   if (caption) out.caption = caption;
   if (w) out.w = w;
   if (h) out.h = h;
   if (thumb) out.thumb = thumb;
   if (font) out.font = font;
+  if (ink) out.ink = ink;
+  if (words) out.words = words;
+  // What was put on it: emoji, stickers, words and names, where they were put.
+  if (decor?.length) out.decor = decor;
   if (duration) out.duration = duration;
   if (wave) out.wave = wave;
   if (collage) out.collage = collage;

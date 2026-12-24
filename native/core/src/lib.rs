@@ -2,6 +2,7 @@
 uniffi::setup_scaffolding!();
 
 pub mod api;
+pub mod archive;
 pub mod b64;
 pub mod cloud_backup;
 pub mod imports;

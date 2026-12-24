@@ -499,6 +499,7 @@ internal fun pickStatusAudience(@Suppress("UNUSED_PARAMETER") from: JSONObject) 
             Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 18.dp)
         }
         Txt(t("status.close.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = note)
+        Group { SettingRow(Lucide.archive, t("status.archive.title"), last = true) { app.parley.android.ui.updates.archiveSettings() } }
     }
 }
 
