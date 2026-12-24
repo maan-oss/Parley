@@ -306,7 +306,7 @@ try {
     await sheet.waitFor({ state: "detached", timeout: T });
   })());
   const backInfo = await box(infoB.getByRole("button", { name: "العودة إلى الدردشة", exact: true }));
-  const infoTitle = await box(infoB.getByRole("button", { name: "خيارات إضافية", exact: true }).first());
+  const infoTitle = await box(infoB.getByRole("button", { name: "المزيد", exact: true }).first());
   log(backInfo.x > infoTitle.x, "the info header reads right to left", `back x=${Math.round(backInfo.x)}, title x=${Math.round(infoTitle.x)}`);
   // Row icons sit at the start (right) of each row, with the words after them.
   const lockSwitch = infoB.getByRole("switch", { name: "قفل الدردشة", exact: true });
