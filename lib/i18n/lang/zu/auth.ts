@@ -82,4 +82,5 @@ export const zu: Translation<typeof en> = {
   "phone.search": "Sesha amazwe",
   "phone.none": "Alikho izwe elitholakele",
   "phone.code": "Ikhodi yezwe",
+  "welcome.words": "Khuluma|ngokukhululeka ku-|Parley",
 };

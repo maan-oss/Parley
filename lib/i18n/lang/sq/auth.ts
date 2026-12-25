@@ -82,4 +82,5 @@ export const sq: Translation<typeof en> = {
   "phone.search": "Kërko shtete",
   "phone.none": "Nuk u gjet asnjë shtet",
   "phone.code": "Kodi i shtetit",
+  "welcome.words": "Fol|lirshëm në|Parley",
 };

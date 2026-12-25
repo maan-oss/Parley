@@ -82,4 +82,5 @@ export const lo: Translation<typeof en> = {
   "phone.search": "ຊອກຫາປະເທດ",
   "phone.none": "ບໍ່ພົບປະເທດ",
   "phone.code": "ລະຫັດປະເທດ",
+  "welcome.words": "ລົມກັນ|ຢ່າງອິດສະຫຼະໃນ|Parley",
 };

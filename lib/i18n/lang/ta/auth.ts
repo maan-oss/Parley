@@ -82,4 +82,5 @@ export const ta: Translation<typeof en> = {
   "phone.search": "நாடுகளைத் தேடவும்",
   "phone.none": "நாடு எதுவும் இல்லை",
   "phone.code": "நாட்டுக் குறியீடு",
+  "welcome.words": "Parley-இல்|மனம் திறந்து|பேசுங்கள்",
 };

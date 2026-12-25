@@ -86,4 +86,5 @@ export const en = {
   "oauth.google": "Continue with Google",
   "oauth.apple": "Continue with Apple",
   "oauth.or": "or",
+  "welcome.words": "Talk|freely on|Parley",
 } satisfies Messages;

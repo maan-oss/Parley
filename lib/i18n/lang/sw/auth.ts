@@ -82,4 +82,5 @@ export const sw: Translation<typeof en> = {
   "phone.search": "Tafuta nchi",
   "phone.none": "Hakuna nchi iliyopatikana",
   "phone.code": "Msimbo wa nchi",
+  "welcome.words": "Zungumza|kwa uhuru kwenye|Parley",
 };

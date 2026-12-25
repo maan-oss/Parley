@@ -82,4 +82,5 @@ export const et: Translation<typeof en> = {
   "phone.search": "Otsi riike",
   "phone.none": "Riiki ei leitud",
   "phone.code": "Riigikood",
+  "welcome.words": "Räägi|vabalt|Parleys",
 };

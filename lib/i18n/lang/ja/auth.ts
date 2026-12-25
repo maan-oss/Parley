@@ -82,4 +82,5 @@ export const ja: Translation<typeof en> = {
   "phone.search": "国を検索",
   "phone.none": "国が見つかりません",
   "phone.code": "国番号",
+  "welcome.words": "Parleyで|自由に|話そう",
 };

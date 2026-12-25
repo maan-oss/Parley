@@ -82,4 +82,5 @@ export const ps: Translation<typeof en> = {
   "phone.search": "هېوادونه ولټوئ",
   "phone.none": "هېڅ هېواد ونه موندل شو",
   "phone.code": "د هېواد کوډ",
+  "welcome.words": "په Parley کې|په آزاده توګه|خبرې وکړئ",
 };

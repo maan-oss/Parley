@@ -82,4 +82,5 @@ export const kk: Translation<typeof en> = {
   "phone.search": "Елдерді іздеу",
   "phone.none": "Ел табылмады",
   "phone.code": "Ел коды",
+  "welcome.words": "Parley-де|еркін|сөйлес",
 };

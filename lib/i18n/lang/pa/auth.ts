@@ -82,4 +82,5 @@ export const pa: Translation<typeof en> = {
   "phone.search": "ਦੇਸ਼ ਲੱਭੋ",
   "phone.none": "ਕੋਈ ਦੇਸ਼ ਨਹੀਂ ਮਿਲਿਆ",
   "phone.code": "ਦੇਸ਼ ਦਾ ਕੋਡ",
+  "welcome.words": "Parley ’ਤੇ|ਖੁੱਲ੍ਹ ਕੇ|ਗੱਲ ਕਰੋ",
 };

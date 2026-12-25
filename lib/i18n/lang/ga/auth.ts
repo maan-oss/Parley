@@ -82,4 +82,5 @@ export const ga: Translation<typeof en> = {
   "phone.search": "Cuardaigh tíortha",
   "phone.none": "Níor aimsíodh aon tír",
   "phone.code": "Cód tíre",
+  "welcome.words": "Labhair|go saor ar|Parley",
 };

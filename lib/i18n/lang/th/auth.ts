@@ -82,4 +82,5 @@ export const th: Translation<typeof en> = {
   "phone.search": "ค้นหาประเทศ",
   "phone.none": "ไม่พบประเทศ",
   "phone.code": "รหัสประเทศ",
+  "welcome.words": "คุยกัน|ได้อย่างอิสระบน|Parley",
 };

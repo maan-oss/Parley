@@ -82,4 +82,5 @@ export const te: Translation<typeof en> = {
   "phone.search": "దేశాలను వెతకండి",
   "phone.none": "ఏ దేశమూ దొరకలేదు",
   "phone.code": "దేశం కోడ్",
+  "welcome.words": "Parley లో|మనసు విప్పి|మాట్లాడండి",
 };

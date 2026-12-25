@@ -82,4 +82,5 @@ export const ko: Translation<typeof en> = {
   "phone.search": "국가 검색",
   "phone.none": "국가를 찾을 수 없음",
   "phone.code": "국가 번호",
+  "welcome.words": "Parley에서|자유롭게|대화하세요",
 };

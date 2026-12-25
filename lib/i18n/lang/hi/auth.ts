@@ -82,4 +82,5 @@ export const hi: Translation<typeof en> = {
   "phone.search": "देश खोजें",
   "phone.none": "कोई देश नहीं मिला",
   "phone.code": "देश कोड",
+  "welcome.words": "Parley पर|खुलकर|बात करें",
 };

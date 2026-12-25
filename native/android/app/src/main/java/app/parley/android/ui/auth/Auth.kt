@@ -109,19 +109,21 @@ fun AuthFlow() {
     var social by remember { mutableStateOf<SocialStart?>(null) }
     LaunchedEffect(step) { bot.use(if (step == Step.SignUp) "signup" else "signin") }
     val onSocial: (SocialStart) -> Unit = { social = it; step = Step.SignUp }
-    Box(Modifier.fillMaxSize()) {
+    var light by remember { mutableIntStateOf(4) }
+    LaunchedEffect(step) { if (step != Step.SignUp) light = 4 }
+    NightStage(light) {
     AnimatedContent(
         step,
         transitionSpec = {
-            val forward = targetState.ordinal > initialState.ordinal
-            (slideInHorizontally(tween(380)) { if (forward) it else -it / 3 } + fadeIn(tween(240))) togetherWith (slideOutHorizontally(tween(380)) { if (forward) -it / 3 else it } + fadeOut(tween(200)))
+            // One screen dims away and the next comes in on its own beats over the same black: nothing slides.
+            fadeIn(tween(260, 140)) togetherWith fadeOut(tween(260))
         },
         label = "auth",
     ) { s ->
         when (s) {
             Step.Welcome -> Welcome(bot, offer, onSocial, onSignIn = { step = Step.SignIn }, onCreate = { social = null; step = Step.SignUp })
             Step.SignIn -> SignIn(bot, offer, onSocial, onCreate = { social = null; step = Step.SignUp }, onForgot = { step = Step.Recover }, onBack = { step = Step.Welcome })
-            Step.SignUp -> SignUp(bot, offer, social, onBack = { social = null; step = Step.Welcome })
+            Step.SignUp -> SignUp(bot, offer, social, onLight = { light = it }, onBack = { social = null; step = Step.Welcome })
             Step.Recover -> Recover(bot, onBack = { step = Step.SignIn })
         }
     }
@@ -131,7 +133,7 @@ fun AuthFlow() {
 
 /** Light status bar icons while a dark screen shows (the welcome), put back after. */
 @Composable
-private fun LightBars() {
+internal fun LightBars() {
     val view = androidx.compose.ui.platform.LocalView.current
     val dark = P.colors.dark
     androidx.compose.runtime.DisposableEffect(Unit) {
@@ -143,52 +145,58 @@ private fun LightBars() {
     }
 }
 
-// The website's welcome (components/parley/auth-screen.tsx): the warm near-black page whatever the theme, the mark and the
-// name in ivory, the line under them, and Create account as an ivory pill with Sign in under it.
-private val NIGHT = androidx.compose.ui.graphics.Color(0xFF141311)
-private val IVORY = androidx.compose.ui.graphics.Color(0xFFF2EDE3)
-
+/**
+ * The opening (the website's first-run.tsx): the mark alone and large on black, which draws in and goes; light comes in from the
+ * top in rings and three lines of very large words stack up, each a beat after the last; the ways in spring up at the foot one
+ * after the other, and the mark comes back small over the words. Come back to later, it is simply there.
+ */
 @Composable
 private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Config, onSocial: (SocialStart) -> Unit, onSignIn: () -> Unit, onCreate: () -> Unit) {
-    LightBars()
-    val rise = remember { androidx.compose.animation.core.Animatable(0f) }
-    LaunchedEffect(Unit) { rise.animateTo(1f, tween(700, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
     // Adding another account (accounts.tsx AddAccountLayer): a close at the top goes back to the account it was added from.
     val context = androidx.compose.ui.platform.LocalContext.current
     val adding = remember { app.parley.android.data.Accounts.addingFrom(context) != null }
-    Column(Modifier.fillMaxSize().background(NIGHT).statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-12).dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.92f) { (context as? android.app.Activity)?.let { app.parley.android.data.Accounts.cancelAdd(it) } },
-                contentAlignment = Alignment.Center,
-            ) { app.parley.android.ui.icons.Icon(Lucide.x, IVORY, size = 22.dp, stroke = 2f) }
-            Txt(app.parley.android.data.t("settings.accounts.addTitle"), P.type.headline.copy(fontSize = 17.sp), color = IVORY, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    var opened by rememberSaveable { mutableStateOf(false) }
+    val lead = remember { if (opened || still) 0 else 560 }
+    val big = remember { androidx.compose.animation.core.Animatable(if (lead == 0) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        if (lead > 0) { delay(270); big.animateTo(1f, tween(340, easing = androidx.compose.animation.core.CubicBezierEasing(0.4f, 0f, 0.2f, 1f))) }
+        opened = true
+    }
+    val words = t("auth.welcome.words").split('|')
+    Box(Modifier.fillMaxSize().background(NIGHT)) {
+        LightRings(wait = (lead - 160).coerceAtLeast(0).toLong())
+        if (big.value < 1f) LogoMark(IVORY, 128.dp, Modifier.align(Alignment.Center).graphicsLayer { alpha = 1f - big.value; val k = 1f - 0.2f * big.value; scaleX = k; scaleY = k })
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-8).dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.92f) { (context as? android.app.Activity)?.let { app.parley.android.data.Accounts.cancelAdd(it) } },
+                    contentAlignment = Alignment.Center,
+                ) { app.parley.android.ui.icons.Icon(Lucide.x, IVORY, size = 22.dp, stroke = 2f) }
+                Txt(app.parley.android.data.t("settings.accounts.addTitle"), P.type.headline.copy(fontSize = 17.sp), color = IVORY, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
+            }
+            Spacer(Modifier.weight(1f))
+            LogoMark(IVORY, 58.dp, Modifier.nightIn(lead + 420, 18.dp, 0.6f))
+            Spacer(Modifier.height(34.dp))
+            // As large as the longest line has room for.
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                val size = minOf(58f, maxWidth.value / (words.maxOf { it.length } * 0.56f))
+                Column(Modifier.semantics(mergeDescendants = true) { contentDescription = words.joinToString(" ") }, horizontalAlignment = Alignment.CenterHorizontally) {
+                    for ((i, w) in words.withIndex())
+                        Txt(w, P.type.largeTitle.copy(fontSize = size.sp, lineHeight = (size * 1.06f).sp, letterSpacing = (-0.035f * size).sp), color = if ("Parley" in w) SKY else IVORY, weight = FontWeight.ExtraBold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.nightIn(lead + i * 105))
+                }
+            }
+            Spacer(Modifier.weight(1.15f))
+            Box(Modifier.nightIn(lead + 330, 90.dp, 0.94f, 0.68f).fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onCreate).metal(P.colors, CircleShape), contentAlignment = Alignment.Center) {
+                Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = P.colors.metalText)
+            }
+            // Google and Apple, when the server offers them.
+            if (offer.providers.isNotEmpty()) Box(Modifier.nightIn(lead + 410, 90.dp, 0.94f, 0.68f).padding(top = 10.dp)) { SocialButtons(bot, offer, onSocial, night = true) }
+            Box(Modifier.nightIn(lead + 490, 90.dp, 0.94f, 0.68f).padding(top = 10.dp).fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn).glass(P.colors, CircleShape), contentAlignment = Alignment.Center) {
+                Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY)
+            }
+            Spacer(Modifier.height(18.dp))
         }
-        Spacer(Modifier.weight(1.15f))
-        Column(
-            Modifier.graphicsLayer { alpha = rise.value; translationY = (1f - rise.value) * 24f * density },
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Scene("welcome", Modifier.fillMaxWidth(0.86f).widthIn(max = 360.dp).aspectRatio(800f / 700f), dark = true, wide = 800f, tall = 700f)
-            Spacer(Modifier.height(24.dp))
-            Txt(t("settings.plus.iconDefault"), P.type.largeTitle.copy(fontSize = 44.sp, lineHeight = 48.sp, letterSpacing = (-1.4).sp), color = IVORY)
-        }
-        Spacer(Modifier.weight(1f))
-        // The welcome is always dark, so its buttons are the dark theme's own metal and glass.
-        val night = app.parley.android.ui.theme.Dark
-        Box(Modifier.beat(4).fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onCreate).metal(night, CircleShape), contentAlignment = Alignment.Center) {
-            Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = night.metalText)
-        }
-        // Google and Apple (when the server offers them), as outlined pills under Create account, on the welcome's own night.
-        if (offer.providers.isNotEmpty()) {
-            Spacer(Modifier.height(10.dp))
-            SocialButtons(bot, offer, onSocial, night = true)
-        }
-        Spacer(Modifier.height(12.dp))
-        Box(Modifier.beat(5).fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn).glass(night, CircleShape), contentAlignment = Alignment.Center) {
-            Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY)
-        }
-        Spacer(Modifier.height(20.dp))
     }
 }
 
@@ -367,12 +375,14 @@ private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Conf
         }
     }
     // On the same layout as creating an account: a picture, what this is, the fields, and Sign in at the foot over the keyboard.
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp)) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp)) {
         StepTop(0, 0, onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-            StepArt("signin", away = keysUp())
-            Txt(t("auth.welcomeBack"), TITLE, align = TextAlign.Center, modifier = Modifier.beat(1))
-            Spacer(Modifier.height(16.dp))
+            // The mark, small, as the opening left it; it steps aside for the keyboard.
+            androidx.compose.animation.AnimatedVisibility(!keysUp()) { LogoMark(IVORY, 58.dp, Modifier.nightIn(40, 18.dp, 0.6f).padding(top = 26.dp)) }
+            Spacer(Modifier.height(22.dp))
+            WaveTitle(t("auth.welcomeBack"), TITLE)
+            Spacer(Modifier.height(18.dp))
             FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT); error = null }, t("auth.field.username"), height = 64.dp, big = true)
             Spacer(Modifier.height(5.dp))
             FloatField(password, { password = it; error = null }, t("auth.field.password"), height = 64.dp, big = true, password = true, ime = if (needsCode) ImeAction.Next else ImeAction.Go, onDone = go)
@@ -436,11 +446,11 @@ private fun Recover(bot: BotCheck, onBack: () -> Unit) {
     androidx.activity.compose.BackHandler(onBack = onBack)
     fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
     val ok = handle.length >= 3 && code.isNotBlank() && app.parley.android.data.PasswordRule.check(password, listOf(handle)).ok
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         // The same layout as creating an account (SignUpFlow.kt): Back and the mark, the question, the fields, the button at the foot.
         StepTop(0, 0, onBack)
-        StepArt("password", away = keysUp())
-        Txt(t("auth.recover.title"), TITLE, align = TextAlign.Center, modifier = Modifier.beat(1))
+        Spacer(Modifier.height(28.dp))
+        WaveTitle(t("auth.recover.title"), TITLE)
         Spacer(Modifier.height(20.dp))
         FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT) }, t("auth.field.username"))
         Spacer(Modifier.height(6.dp))
@@ -477,10 +487,9 @@ private fun formatDate(typed: String): String {
 internal fun RecoveryCode(code: String, onDone: () -> Unit) {
     val c = P.colors
     val clip = LocalClipboardManager.current
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(20.dp))
-        StepArt("recovery")
-        Txt(t("auth.recovery.title"), TITLE, align = TextAlign.Center, modifier = Modifier.beat(1))
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(64.dp))
+        WaveTitle(t("auth.recovery.title"), TITLE)
         Txt(t("auth.recovery.body"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 330.dp))
         Spacer(Modifier.height(28.dp))
         Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(20.dp)).padding(vertical = 26.dp), contentAlignment = Alignment.Center) {

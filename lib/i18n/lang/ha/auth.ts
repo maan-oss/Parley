@@ -82,4 +82,5 @@ export const ha: Translation<typeof en> = {
   "phone.search": "Nemo ƙasashe",
   "phone.none": "Ba a sami ƙasa ba",
   "phone.code": "Lambar ƙasa",
+  "welcome.words": "Yi magana|cikin ’yanci a|Parley",
 };

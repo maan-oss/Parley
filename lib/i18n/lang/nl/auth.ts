@@ -82,4 +82,5 @@ export const nl: Translation<typeof en> = {
   "phone.search": "Landen zoeken",
   "phone.none": "Geen land gevonden",
   "phone.code": "Landcode",
+  "welcome.words": "Praat|vrijuit op|Parley",
 };

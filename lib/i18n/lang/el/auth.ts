@@ -82,4 +82,5 @@ export const el: Translation<typeof en> = {
   "phone.search": "Αναζήτηση χωρών",
   "phone.none": "Δεν βρέθηκε χώρα",
   "phone.code": "Κωδικός χώρας",
+  "welcome.words": "Μίλα|ελεύθερα στο|Parley",
 };

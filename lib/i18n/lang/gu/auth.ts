@@ -83,4 +83,5 @@ export const gu: Translation<typeof en> = {
   "phone.search": "દેશ શોધો",
   "phone.none": "કોઈ દેશ મળ્યો નહીં",
   "phone.code": "દેશનો કોડ",
+  "welcome.words": "Parley પર|મન ખોલીને|વાત કરો",
 };

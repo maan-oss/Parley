@@ -330,20 +330,23 @@ private fun CountryList(value: String?, onPick: (String) -> Unit) {
     }
 }
 
-/** The top of every screen here: Back, and how far along this is in the middle of the same row. */
+/** The top of every screen here: Back, and a bar for each question, filled as it is reached. */
 @Composable
 internal fun StepTop(at: Int, count: Int, onBack: (() -> Unit)?) {
-    Box(Modifier.fillMaxWidth().padding(top = 12.dp).height(44.dp), contentAlignment = Alignment.Center) {
-        if (onBack != null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.CenterStart)) { onBack() }
-        if (count > 0) StepDots(at, count)
+    Row(Modifier.fillMaxWidth().padding(top = 12.dp, end = 4.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (onBack != null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
+        if (count > 0) StepBars(at, count)
     }
 }
+
+/** A question, small over its large answer. */
+private val QUESTION @Composable get() = P.type.title.copy(fontSize = 20.sp, lineHeight = 26.sp, letterSpacing = (-0.3).sp, fontWeight = FontWeight.Bold, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
 
 /** What is wrong with a field, or what it is for, on the line under it. */
 @Composable
 private fun Under(hint: String?, problem: String? = null) {
     val c = P.colors
-    if (problem ?: hint != null) Txt(problem ?: hint!!, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = if (problem != null) c.destructive else c.mutedForeground, modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp))
+    if (problem ?: hint != null) Txt(problem ?: hint!!, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = if (problem != null) c.destructive else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp))
 }
 
 /**
@@ -354,7 +357,7 @@ private fun Under(hint: String?, problem: String? = null) {
  * between them moves. What has been answered is kept if Android closes the app half way (not the password).
  */
 @Composable
-internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart?, onBack: () -> Unit) {
+internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart?, onLight: (Int) -> Unit = {}, onBack: () -> Unit) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val scope = rememberCoroutineScope()
@@ -409,6 +412,8 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
             ideas = if (taken) free(handle) else emptyList()
         }
     }
+    // The lights behind go on to their next place at each question.
+    LaunchedEffect(at, sent != null, recovery != null) { onLight(if (recovery != null) 3 else at + if (sent != null) 1 else 0) }
     val r = recovery
     if (r != null) {
         RecoveryCode(r) { repo.finishSignUp(photo) }
@@ -495,25 +500,23 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         }
     }
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 460.dp).fillMaxSize().padding(horizontal = 20.dp)) {
             StepTop(at, steps.size, back)
             androidx.compose.animation.AnimatedContent(
                 step to (sent != null),
                 Modifier.weight(1f),
                 transitionSpec = {
-                    val way = if (steps.indexOf(targetState.first) * 2 + (if (targetState.second) 1 else 0) >= steps.indexOf(initialState.first) * 2 + (if (initialState.second) 1 else 0)) 1 else -1
-                    val shift = if (still) 0 else 1
-                    (androidx.compose.animation.slideInHorizontally(tween(300, easing = androidx.compose.animation.core.CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f))) { it / 12 * way * shift } + fadeIn(tween(220, 60)))
-                        .togetherWith(androidx.compose.animation.slideOutHorizontally(tween(150)) { -it / 12 * way * shift } + fadeOut(tween(120)))
+                    // The last answer dims where it is and the next question comes in on its own beats: nothing slides.
+                    fadeIn(tween(if (still) 160 else 60, 120)).togetherWith(fadeOut(tween(if (still) 120 else 180)))
                 },
                 label = "step",
             ) { (screen, coding) ->
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     // The name's picture is the person's own.
-                    if (screen == "name") { Spacer(Modifier.height(20.dp)); Box(Modifier.beat(0)) { PhotoPick(photo) { photo = it } }; Spacer(Modifier.height(16.dp)) }
-                    else StepArt(when (screen) { "phone" -> if (coding) "code" else "phone"; "birth" -> "birthday"; "handle" -> "username"; else -> "password" }, away = keysUp)
-                    Txt(
+                    Spacer(Modifier.height(if (screen == "name" || keysUp) 14.dp else 30.dp))
+                    if (screen == "name") { Box(Modifier.nightIn(0, 14.dp, 0.8f)) { PhotoPick(photo) { photo = it } }; Spacer(Modifier.height(18.dp)) }
+                    WaveTitle(
                         when (screen) {
                             "phone" -> t(if (coding) "auth.step.code" else "auth.step.phoneProof")
                             "birth" -> t("auth.step.birthDate")
@@ -521,14 +524,14 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                             "handle" -> t("auth.step.username")
                             else -> t("auth.step.password")
                         },
-                        P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), align = TextAlign.Center, modifier = Modifier.beat(1),
+                        QUESTION,
                     )
                     // Only what the question can't be answered without: that a text is coming, and the number it went to.
                     if (screen == "phone" && (coding || offer.required)) Txt(
                         if (coding) app.parley.android.data.Dial.shown(sentTo) else t("auth.field.phoneProofHint"),
-                        P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.beat(2).padding(top = 8.dp).widthIn(max = 330.dp),
+                        P.type.body.copy(fontSize = 15.sp, lineHeight = 22.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.beat(2).padding(top = 6.dp).widthIn(max = 330.dp),
                     )
-                    Spacer(Modifier.height(19.dp))
+                    Spacer(Modifier.height(12.dp))
                     Column(Modifier.fillMaxWidth().beat(3), horizontalAlignment = Alignment.CenterHorizontally) {
                         when (screen) {
                             "phone" -> if (coding) {
@@ -545,17 +548,16 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                                 Under(null, error)
                             }
                             "birth" -> {
-                                BirthDateField(birth, { birth = it; birthShown = ageGate(it) == "tooYoung" }, invalid = birthShown && age != "ok", onDone = next, opening = opening)
+                                BirthWheels(birth) { birth = it; birthShown = false }
                                 Under(null, if (!birthShown || age == "ok") null else t(if (age == "tooYoung") "errors.auth.tooYoung" else "errors.auth.birthDateNeeded"))
                             }
                             "name" -> {
-                                    FloatField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.focusRequester(opening), height = 64.dp, big = true, capitalize = true)
-                                Spacer(Modifier.height(5.dp))
-                                    FloatField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), height = 64.dp, big = true, ime = ImeAction.Done, onDone = next, capitalize = true)
+                                HugeField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.focusRequester(opening), capitalize = true)
+                                HugeField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), ime = ImeAction.Done, onDone = next, capitalize = true)
                             }
                             "handle" -> {
                                 // Letters and numbers only (capitals are taken as small letters), with its "@" in front.
-                                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), height = 64.dp, big = true, onDone = next, prefix = "@", ime = ImeAction.Done)
+                                HugeField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), onDone = next, prefix = "@", ime = ImeAction.Done)
                                 Under(if (handle.isEmpty() || handle.length >= 3) null else t("auth.field.addMore", "count" to 3 - handle.length), if (taken) t("errors.auth.handleTaken") else null)
                                 // Offered once the keyboard is down, so they never jump about under a thumb that's still typing.
                                 AnimatedVisibility((taken || handle.isEmpty()) && ideas.isNotEmpty() && !keysUp, enter = fadeIn(tween(200)) + expandVertically(tween(260)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
@@ -567,7 +569,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                                 }
                             }
                             else -> {
-                                    FloatField(password, { password = it; error = null }, t("auth.field.password"), Modifier.focusRequester(opening), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
+                                    HugeField(password, { password = it; error = null }, t("auth.field.password"), Modifier.focusRequester(opening), password = true, ime = ImeAction.Done, onDone = next)
                                     PasswordChecks(password, listOf(handle, "$first $family"), Modifier.padding(top = 18.dp))
                             }
                         }
@@ -577,7 +579,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                 }
             }
             if (at == last && !keysUp) Legal(context)
-            MainButton(if (at < last) t("common.next") else t("auth.mode.signUp"), Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = if (step == "birth") age == "ok" else ok, can = ok, busy = busy) { next() }
+            MainButton(if (at < last) t("common.next") else t("auth.mode.signUp"), on = true, modifier = Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = if (step == "birth") age == "ok" else ok, can = ok, busy = busy) { next() }
         }
     }
 }
@@ -587,7 +589,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
  * from one to the other the metal comes up through the glass. [can]: it can be pressed before then too, to be told what is missing.
  */
 @Composable
-internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Boolean = true, busy: Boolean = false, can: Boolean = ready, onClick: () -> Unit) {
+internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Boolean = true, busy: Boolean = false, can: Boolean = ready, on: Boolean = false, onClick: () -> Unit) {
     val c = P.colors
     val lit by androidx.compose.animation.core.animateFloatAsState(if (ready) 1f else 0f, tween(260), label = "ready")
     Box(modifier.fillMaxWidth().height(56.dp).press(enabled = can && !busy, scaleTo = 0.97f, onClick = onClick), contentAlignment = Alignment.Center) {
@@ -596,7 +598,12 @@ internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Bool
         val ink = androidx.compose.ui.graphics.lerp(c.foreground.copy(alpha = 0.66f), c.metalText, lit)
         androidx.compose.animation.Crossfade(busy, animationSpec = tween(160), label = "busy") { b ->
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                if (b) app.parley.android.ui.components.Spinner(ink, 20.dp) else Txt(text, P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = ink)
+                if (b) app.parley.android.ui.components.Spinner(ink, 20.dp)
+                else Row(verticalAlignment = Alignment.CenterVertically) {
+                    Txt(text, P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = ink)
+                    // The way on, once the answer is in.
+                    if (on) AnimatedVisibility(ready, enter = fadeIn(tween(220)) + androidx.compose.animation.expandHorizontally(androidx.compose.animation.core.spring(0.7f, 500f)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkHorizontally(tween(200))) { Icon(Lucide.chevronRight, ink, Modifier.padding(start = 6.dp), size = 20.dp, stroke = 2.4f) }
+                }
             }
         }
     }
@@ -634,103 +641,27 @@ private fun Legal(context: android.content.Context) {
 // ----- Date of birth -----
 
 /**
- * auth-screen.tsx BirthDateField: the day, month and year typed in the order this phone writes dates (day first in Australia
- * and India, month first in the US, year first in Japan), each part moving on to the next once it's full; and a calendar
- * button at the end that opens wheels for the three, in the same order, and closes again when it's pressed again.
+ * Three wheels, the day, the month and the year, in the order this phone writes dates (day first in Australia and India, month first
+ * in the US, year first in Japan). They start on a year nobody old enough was born in, so the date is always one that was chosen.
  */
 @Composable
-internal fun BirthDateField(iso: String, onChange: (String) -> Unit, invalid: Boolean, onDone: () -> Unit, opening: FocusRequester? = null) {
-    val c = P.colors
+internal fun BirthWheels(iso: String, onChange: (String) -> Unit) {
     val context = LocalContext.current
     val order = remember { runCatching { android.text.format.DateFormat.getDateFormatOrder(context).map { it } }.getOrNull()?.takeIf { it.size == 3 } ?: listOf('d', 'M', 'y') }
-    val sep = remember {
-        val pattern = (java.text.DateFormat.getDateInstance(java.text.DateFormat.SHORT, Locale.getDefault()) as? java.text.SimpleDateFormat)?.toPattern().orEmpty()
-        pattern.firstOrNull { !it.isLetter() && it != '\'' && !it.isWhitespace() }?.toString() ?: "/"
-    }
-    val holders = remember {
-        val gen = android.icu.text.DateTimePatternGenerator.getInstance(Locale.getDefault())
-        fun first(field: Int) = gen.getAppendItemName(field).trim().firstOrNull()?.uppercaseChar()
-        val d = first(android.icu.text.DateTimePatternGenerator.DAY)
-        val m = first(android.icu.text.DateTimePatternGenerator.MONTH)
-        val y = first(android.icu.text.DateTimePatternGenerator.YEAR)
-        val latin = listOf(d, m, y).all { it != null && Character.UnicodeScript.of(it.code) in setOf(Character.UnicodeScript.LATIN, Character.UnicodeScript.CYRILLIC, Character.UnicodeScript.GREEK) }
-        if (latin) mapOf('d' to "$d$d", 'M' to "$m$m", 'y' to "$y$y$y$y") else mapOf('d' to "DD", 'M' to "MM", 'y' to "YYYY")
-    }
-    val parts = remember { mutableMapOf<Char, String>() }
-    var day by remember { mutableStateOf(iso.takeIf { it.length == 10 }?.substring(8, 10).orEmpty()) }
-    var month by remember { mutableStateOf(iso.takeIf { it.length == 10 }?.substring(5, 7).orEmpty()) }
-    var year by remember { mutableStateOf(iso.takeIf { it.length == 10 }?.substring(0, 4).orEmpty()) }
-    parts['d'] = day; parts['M'] = month; parts['y'] = year
-    val give = { d: String, m: String, y: String -> onChange(if (d.length == 2 && m.length == 2 && y.length == 4) "$y-$m-$d" else "") }
-    val focusers = remember { order.withIndex().associate { (i, p) -> p to ((if (i == 0) opening else null) ?: FocusRequester()) } }
-    var focused by remember { mutableStateOf(false) }
-    var picking by remember { mutableStateOf(false) }
-    val focus = LocalFocusManager.current
-    val line = if (invalid) c.destructive else c.foreground.copy(alpha = if (focused || picking) 0.7f else 0.22f)
-    Column(Modifier.fillMaxWidth().padding(top = 9.dp)) {
-        Box(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, line, RoundedCornerShape(18.dp))) {
-            Row(Modifier.fillMaxSize().padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                for ((i, part) in order.withIndex()) {
-                    if (i > 0) Txt(sep, P.type.body.copy(fontSize = 20.sp), color = c.foreground.copy(alpha = 0.25f), weight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 7.dp))
-                    val len = if (part == 'y') 4 else 2
-                    val value = parts[part].orEmpty()
-                    // As wide as what it shows, so the marks between stand evenly.
-                    Box(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
-                        if (value.length < len) Txt(holders[part].orEmpty(), P.type.body.copy(fontSize = 20.sp, fontFeatureSettings = "tnum"), color = c.foreground.copy(alpha = if (value.isEmpty()) 0.25f else 0f), weight = FontWeight.Medium, maxLines = 1)
-                        BasicTextField(
-                            value = value,
-                            onValueChange = { raw ->
-                                val v = raw.filter(Char::isDigit).take(len)
-                                when (part) { 'd' -> day = v; 'M' -> month = v; else -> year = v }
-                                give(if (part == 'd') v else day, if (part == 'M') v else month, if (part == 'y') v else year)
-                                // Full: on to the next part; the last one full, the keyboard goes.
-                                if (v.length == len) order.getOrNull(i + 1)?.let { focusers[it]?.requestFocus() } ?: focus.clearFocus()
-                            },
-                            singleLine = true,
-                            textStyle = P.type.body.copy(fontSize = 20.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum", color = c.foreground),
-                            cursorBrush = SolidColor(c.foreground),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = if (i == 2) ImeAction.Done else ImeAction.Next),
-                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }, onNext = { order.getOrNull(i + 1)?.let { focusers[it]?.requestFocus() } }),
-                            modifier = Modifier.fillMaxWidth().focusRequester(focusers.getValue(part)).onFocusChanged { if (it.isFocused) { focused = true; picking = false } else focused = false }
-                                .semantics { contentDescription = t("auth.field.birthDate") + ": " + holders[part] },
-                        )
-                    }
-                }
-                Spacer(Modifier.weight(1f))
-                // The calendar: pressed again, it closes (as every control that opens something does).
-                Box(
-                    Modifier.size(48.dp).clip(CircleShape).background(if (picking) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                        .semantics { contentDescription = t("auth.field.birthDatePick") }
-                        .press(scaleTo = 0.92f) { focus.clearFocus(); picking = !picking },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.calendarDays, c.foreground.copy(alpha = 0.75f), size = 21.dp, stroke = 1.8f) }
-            }
-        }
-        AnimatedVisibility(picking, enter = fadeIn(tween(200)) + expandVertically(tween(300)), exit = fadeOut(tween(140)) + shrinkVertically(tween(240))) {
-            val nowYear = Calendar.getInstance().get(Calendar.YEAR)
-            val y = year.toIntOrNull()?.takeIf { it in nowYear - 110..nowYear } ?: (nowYear - 18)
-            val mo = month.toIntOrNull()?.takeIf { it in 1..12 } ?: 1
-            val daysIn = Calendar.getInstance().apply { clear(); set(y, mo - 1, 1) }.getActualMaximum(Calendar.DAY_OF_MONTH)
-            val d = (day.toIntOrNull()?.takeIf { it in 1..31 } ?: 1).coerceAtMost(daysIn)
-            val months = java.text.DateFormatSymbols.getInstance(Locale.getDefault()).shortMonths
-            // Opening fills the date in, so what the wheels show is what is chosen.
-            LaunchedEffect(Unit) {
-                if (iso.isEmpty()) { day = "%02d".format(d); month = "%02d".format(mo); year = "$y"; give(day, month, year) }
-            }
-            val set = { nd: Int, nm: Int, ny: Int ->
-                val max = Calendar.getInstance().apply { clear(); set(ny, nm - 1, 1) }.getActualMaximum(Calendar.DAY_OF_MONTH)
-                day = "%02d".format(nd.coerceAtMost(max)); month = "%02d".format(nm); year = "$ny"
-                give(day, month, year)
-            }
-            Box(Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(20.dp)).padding(vertical = 12.dp), contentAlignment = Alignment.Center) {
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    for (part in order) when (part) {
-                        'd' -> app.parley.android.ui.calls.Wheel(t("calls.schedule.day"), (1..daysIn).toList(), d, { app.parley.android.data.Fmt.number(it) }, loop = true, width = 60.dp, figure = 34.dp) { set(it, mo, y) }
-                        'M' -> app.parley.android.ui.calls.Wheel(t("auth.field.birthDate"), (1..12).toList(), mo, { months[it - 1] }, loop = true, width = 86.dp, figure = 34.dp) { set(d, it, y) }
-                        else -> app.parley.android.ui.calls.Wheel(t("auth.field.birthDate"), (nowYear downTo nowYear - 110).toList(), y, { "$it" }, width = 96.dp, figure = 34.dp) { set(d, mo, it) }
-                    }
-                }
-            }
+    val nowYear = remember { Calendar.getInstance().get(Calendar.YEAR) }
+    // Read as each wheel lands, not as it was drawn: two wheels can be turning at once, and neither may put the other back.
+    var y by remember { mutableStateOf(iso.take(4).toIntOrNull() ?: (nowYear - 10)) }
+    var m by remember { mutableStateOf(iso.drop(5).take(2).toIntOrNull() ?: 6) }
+    var d by remember { mutableStateOf(iso.drop(8).toIntOrNull() ?: 15) }
+    fun daysIn(year: Int, month: Int) = Calendar.getInstance().apply { clear(); set(year, month - 1, 1) }.getActualMaximum(Calendar.DAY_OF_MONTH)
+    val give = { d = d.coerceAtMost(daysIn(y, m)); onChange("%04d-%02d-%02d".format(Locale.ROOT, y, m, d)) }
+    val months = remember { java.text.DateFormatSymbols.getInstance(Locale.getDefault()).shortMonths }
+    val label = t("auth.field.birthDate")
+    Row(Modifier.padding(top = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        for (part in order) when (part) {
+            'd' -> app.parley.android.ui.calls.Wheel("$label: DD", (1..daysIn(y, m)).toList(), d, { app.parley.android.data.Fmt.number(it) }, loop = true, width = 74.dp, figure = 32.dp, plain = true) { d = it; give() }
+            'M' -> app.parley.android.ui.calls.Wheel("$label: MM", (1..12).toList(), m, { months[it - 1] }, loop = true, width = 92.dp, figure = 32.dp, plain = true) { m = it; give() }
+            else -> app.parley.android.ui.calls.Wheel("$label: YYYY", (nowYear downTo nowYear - 110).toList(), y, { "$it" }, width = 112.dp, figure = 32.dp, plain = true) { y = it; give() }
         }
     }
 }

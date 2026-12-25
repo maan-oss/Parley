@@ -82,4 +82,5 @@ export const zhCN: Translation<typeof en> = {
   "phone.search": "搜索国家/地区",
   "phone.none": "未找到国家/地区",
   "phone.code": "国家/地区代码",
+  "welcome.words": "在 Parley|畅所|欲言",
 };

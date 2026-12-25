@@ -82,4 +82,5 @@ export const fa: Translation<typeof en> = {
   "phone.search": "جستجوی کشورها",
   "phone.none": "کشوری پیدا نشد",
   "phone.code": "کد کشور",
+  "welcome.words": "آزادانه|حرف بزن در|Parley",
 };

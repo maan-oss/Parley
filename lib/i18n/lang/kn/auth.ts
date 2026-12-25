@@ -82,4 +82,5 @@ export const kn: Translation<typeof en> = {
   "phone.search": "ದೇಶಗಳನ್ನು ಹುಡುಕಿ",
   "phone.none": "ಯಾವುದೇ ದೇಶ ಸಿಗಲಿಲ್ಲ",
   "phone.code": "ದೇಶದ ಕೋಡ್",
+  "welcome.words": "Parley ನಲ್ಲಿ|ಮುಕ್ತವಾಗಿ|ಮಾತನಾಡಿ",
 };

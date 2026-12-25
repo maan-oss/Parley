@@ -99,7 +99,9 @@ class MainActivity : ComponentActivity() {
             // On a schedule: dark between its two times (minutes into the day), on this phone's clock.
             val minuteState = androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
             LaunchedEffect(Unit) { while (true) { val c = java.util.Calendar.getInstance(); minuteState.intValue = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE); kotlinx.coroutines.delay(30_000) } }
-            val dark = when (settings.optString("theme", "light")) {
+            // Signed out, everything is the first run's black (ui/auth/Night.kt), drawers and the phone's bars too.
+            val inside by app.parley.android.ParleyApp.instance.repo.signedIn.collectAsStateWithLifecycle()
+            val dark = !inside || when (settings.optString("theme", "light")) {
                 "dark" -> true
                 "auto" -> system
                 "schedule" -> settings.optJSONObject("darkHours")?.let { h -> val minute = minuteState.intValue; val from = h.optInt("from", 21 * 60); val to = h.optInt("to", 7 * 60); if (from < to) minute in from until to else minute >= from || minute < to } ?: system

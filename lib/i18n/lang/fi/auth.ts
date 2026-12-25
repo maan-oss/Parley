@@ -82,4 +82,5 @@ export const fi: Translation<typeof en> = {
   "phone.search": "Hae maita",
   "phone.none": "Maata ei löytynyt",
   "phone.code": "Maakoodi",
+  "welcome.words": "Puhu|vapaasti|Parleyssä",
 };

@@ -82,4 +82,5 @@ export const lv: Translation<typeof en> = {
   "phone.search": "Meklēt valstis",
   "phone.none": "Neviena valsts nav atrasta",
   "phone.code": "Valsts kods",
+  "welcome.words": "Runā|brīvi|Parley",
 };

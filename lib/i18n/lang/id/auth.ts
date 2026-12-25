@@ -82,4 +82,5 @@ export const id: Translation<typeof en> = {
   "phone.search": "Cari negara",
   "phone.none": "Negara tidak ditemukan",
   "phone.code": "Kode negara",
+  "welcome.words": "Bicara|bebas di|Parley",
 };

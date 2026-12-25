@@ -75,14 +75,18 @@ private const val COAST = 0.35f
 
 /** The figures' face: Fredoka Bold with its digits on one width (components/parley/figures/OFL.txt), drawn a little heavier. */
 @Composable
-private fun rememberFigures(size: Dp): Paint {
+private fun rememberFigures(size: Dp, plain: Boolean = false): Paint {
     val context = LocalContext.current
     val px = with(androidx.compose.ui.platform.LocalDensity.current) { size.toPx() }
-    return remember(px) {
+    val page = app.parley.android.ui.theme.P.type.largeTitle.fontFamily
+    val own = androidx.compose.ui.platform.LocalFontFamilyResolver.current.resolve(page, androidx.compose.ui.text.font.FontWeight.Bold).value as? android.graphics.Typeface
+    return remember(px, plain, own) {
         Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
-            typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.parley_figures)
             textSize = px
             textAlign = Paint.Align.CENTER
+            // `plain`: the page's own bold letters, rather than the clock's rounded figures.
+            if (plain) { typeface = own; letterSpacing = -0.02f; return@apply }
+            typeface = androidx.core.content.res.ResourcesCompat.getFont(context, R.font.parley_figures)
             style = Paint.Style.FILL_AND_STROKE
             strokeWidth = px * 0.045f
             strokeJoin = Paint.Join.ROUND
@@ -124,14 +128,14 @@ private fun wrap(i: Int, n: Int) = ((i % n) + n) % n
 
 /** One wheel. `wide` is for words and years, set smaller; `loop` goes round with no ends. */
 @Composable
-internal fun Wheel(label: String, values: List<Int>, value: Int, show: (Int) -> String, wide: Boolean = false, loop: Boolean = false, width: Dp = if (wide) 58.dp else 84.dp, figure: Dp = if (wide) 27.dp else 60.dp, onChange: (Int) -> Unit) {
+internal fun Wheel(label: String, values: List<Int>, value: Int, show: (Int) -> String, wide: Boolean = false, loop: Boolean = false, width: Dp = if (wide) 58.dp else 84.dp, figure: Dp = if (wide) 27.dp else 60.dp, plain: Boolean = false, onChange: (Int) -> Unit) {
     val ink = P.colors.foreground
     val n = values.size
     val index = values.indexOf(value).coerceAtLeast(0)
     val scope = rememberCoroutineScope()
     val feel = LocalHapticFeedback.current
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
-    val paint = rememberFigures(figure)
+    val paint = rememberFigures(figure, plain)
     val row = with(androidx.compose.ui.platform.LocalDensity.current) { ROW.toPx() }
     val radius = with(androidx.compose.ui.platform.LocalDensity.current) { RADIUS.toPx() }
     // The row in the middle, in rows with its fraction; never wrapped on a wheel that goes round.

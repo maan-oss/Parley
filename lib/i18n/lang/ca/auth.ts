@@ -82,4 +82,5 @@ export const ca: Translation<typeof en> = {
   "phone.search": "Cerca països",
   "phone.none": "No s’ha trobat cap país",
   "phone.code": "Codi de país",
+  "welcome.words": "Parla|lliurement a|Parley",
 };

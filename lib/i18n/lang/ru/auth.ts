@@ -82,4 +82,5 @@ export const ru: Translation<typeof en> = {
   "phone.search": "Поиск стран",
   "phone.none": "Страна не найдена",
   "phone.code": "Код страны",
+  "welcome.words": "Общайтесь|свободно в|Parley",
 };

@@ -82,4 +82,5 @@ export const mk: Translation<typeof en> = {
   "phone.search": "Пребарај држави",
   "phone.none": "Нема пронајдена држава",
   "phone.code": "Код на држава",
+  "welcome.words": "Зборувај|слободно на|Parley",
 };

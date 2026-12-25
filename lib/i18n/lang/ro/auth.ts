@@ -82,4 +82,5 @@ export const ro: Translation<typeof en> = {
   "phone.search": "Caută țări",
   "phone.none": "Nicio țară găsită",
   "phone.code": "Prefixul țării",
+  "welcome.words": "Vorbește|liber pe|Parley",
 };

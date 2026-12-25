@@ -82,4 +82,5 @@ export const zhTW: Translation<typeof en> = {
   "phone.search": "搜尋國家/地區",
   "phone.none": "找不到國家/地區",
   "phone.code": "國家/地區代碼",
+  "welcome.words": "在 Parley|暢所|欲言",
 };

@@ -82,4 +82,5 @@ export const rw: Translation<typeof en> = {
   "phone.search": "Shakisha ibihugu",
   "phone.none": "Nta gihugu cyabonetse",
   "phone.code": "Kode y’igihugu",
+  "welcome.words": "Vuga|wisanzuye kuri|Parley",
 };

@@ -82,4 +82,5 @@ export const uz: Translation<typeof en> = {
   "phone.search": "Mamlakat qidirish",
   "phone.none": "Mamlakat topilmadi",
   "phone.code": "Mamlakat kodi",
+  "welcome.words": "Parley’da|erkin|gaplash",
 };

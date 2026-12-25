@@ -82,4 +82,5 @@ export const ka: Translation<typeof en> = {
   "phone.search": "ქვეყნების ძიება",
   "phone.none": "ქვეყანა ვერ მოიძებნა",
   "phone.code": "ქვეყნის კოდი",
+  "welcome.words": "ისაუბრე|თავისუფლად|Parley-ზე",
 };

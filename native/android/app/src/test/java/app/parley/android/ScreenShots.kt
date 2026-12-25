@@ -149,13 +149,29 @@ class ScreenShots {
 
     @Test
     fun signedOut() {
+        compose.mainClock.autoAdvance = false
         compose.setContent { ParleyTheme(false) { AppRoot() } }
+        fun go(ms: Long) = repeat((ms / 32).toInt()) { compose.mainClock.advanceTimeBy(32); Thread.sleep(4) }
+        go(96)
+        for (i in 1..12) { shot("01-opening-%02d".format(i)); go(96) }
+        go(2400)
         shot("01-welcome")
         compose.onNodeWithText("Sign in").performClick()
+        go(1600)
         shot("02-sign-in")
         compose.onNodeWithText("Create account").performClick()
-        compose.waitForIdle()
+        go(1600)
         shot("02b-sign-up")
+        compose.mainClock.autoAdvance = true
+    }
+
+    /** Turns the three wheels of the date of birth. */
+    private fun born(year: Int, month: Int, day: Int) {
+        fun turn(part: String, to: Int) = compose.onNodeWithContentDescription("Date of birth: $part").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(to.toFloat()) }
+        fun spin() { repeat(12) { compose.mainClock.advanceTimeBy(50); Thread.sleep(6) }; compose.waitForIdle() }
+        turn("YYYY", java.util.Calendar.getInstance().get(java.util.Calendar.YEAR) - year); spin()
+        turn("MM", month - 1); spin()
+        turn("DD", day - 1); spin()
     }
 
     @Test
@@ -171,15 +187,11 @@ class ScreenShots {
         compose.onNodeWithText("Next").performClick()
         settle()
         shot("233-signup-birth-missing")
-        compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).performClick()
-        settle()
-        shot("234-signup-birth-wheels")
-        compose.onNodeWithContentDescription("Pick from a calendar", substring = true, ignoreCase = true).performClick()
-        settle()
-        compose.onNodeWithContentDescription("Date of birth: MM").performTextInput("03")
-        compose.onNodeWithContentDescription("Date of birth: DD").performTextInput("14")
-        compose.onNodeWithContentDescription("Date of birth: YYYY").performTextInput("1994")
-        settle()
+        // The wheels turn on the app's own clock, which only runs in a test that steps it.
+        compose.mainClock.autoAdvance = false
+        born(1994, 3, 14)
+        settle(1500)
+        compose.mainClock.autoAdvance = true
         shot("235-signup-birth-typed")
         compose.onNodeWithText("Next").performClick()
         settle()
@@ -230,8 +242,10 @@ class ScreenShots {
         try {
             compose.setContent {
                 ParleyTheme(night) {
+                    app.parley.android.ui.auth.NightStage(if (page == "up") 0 else 3) {
                     if (page == "up") app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = true), null) {}
                     else app.parley.android.ui.auth.RecoveryCode("K7QM-4XPA-9RTD-2HWE") {}
+                    }
                 }
             }
             fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
@@ -314,13 +328,11 @@ class ScreenShots {
     fun signUpSmall() {
         app.parley.android.data.PhoneProof.standIn = { app.parley.android.data.PhoneProof.Sent.Code("stand-in", null) }
         try {
-            compose.setContent { ParleyTheme(false) { app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = false), null) {} } }
+            compose.setContent { ParleyTheme(false) { app.parley.android.ui.auth.NightStage(0) { app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = false), null) {} } } }
             fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
             settle()
             shot("241-small-birth")
-            compose.onNodeWithContentDescription("Date of birth: MM").performTextInput("03")
-            compose.onNodeWithContentDescription("Date of birth: DD").performTextInput("14")
-            compose.onNodeWithContentDescription("Date of birth: YYYY").performTextInput("1994")
+            born(1994, 3, 14)
             settle()
             compose.onNodeWithText("Next").performClick()
             settle()

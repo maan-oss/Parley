@@ -82,4 +82,5 @@ export const az: Translation<typeof en> = {
   "phone.search": "Ölkə axtar",
   "phone.none": "Ölkə tapılmadı",
   "phone.code": "Ölkə kodu",
+  "welcome.words": "Parley-də|sərbəst|danış",
 };

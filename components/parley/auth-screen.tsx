@@ -7,7 +7,7 @@ import { LOOK_COOKIE } from "@/lib/plus-look-script";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen, QrCode } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight, CircleAlert, Download, KeyRound, MailOpen, QrCode } from "lucide-react";
 import { oauthSignIn, phoneProof, recoverAccount, signIn, signUp, suggestHandles, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
@@ -21,7 +21,8 @@ import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, StepDots, useReduceMotion, useShake } from "./ui";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
+import { NightGlow, StepBars, WaveTitle } from "./night";
 import { InsecureBar } from "./insecure-bar";
 import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
@@ -29,8 +30,7 @@ const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ defaul
 import { useI18n } from "./i18n";
 import { PASSWORD_MIN, passwordProblem } from "@/lib/password-rule";
 import { PasswordChecks } from "./password-checks";
-import { StepScene, type SceneName } from "./step-scene";
-import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, type Way } from "./first-run";
+import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, type Way } from "./first-run";
 import { EASE_CSS } from "./motion";
 import { LanguageButton } from "./language-picker";
 import { InstallChip } from "./install";
@@ -67,9 +67,10 @@ const ALL_STEPS = ["phone", "birthDate", "name", "handle", "password"] as const 
 type Step = (typeof ALL_STEPS)[number];
 const NO_PHONE_STEPS: readonly Step[] = ALL_STEPS.filter((s) => s !== "phone");
 // Each question's picture; the name's is the person's own photo.
-const STEP_ART: Record<Exclude<Step, "name">, SceneName> = { phone: "phone", birthDate: "birthday", handle: "username", password: "password" };
 const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phoneProof" } as const;
 
+// A question, small over its large answer.
+const QUESTION = "text-[20px] leading-[26px] font-bold tracking-[-0.015em] text-balance md:text-[24px] md:leading-[31px]";
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 metal-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 // The small ones: a pill of the same glass.
@@ -201,6 +202,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // this device kept, or its cookie, could bring back) are taken off. Not while adding an account over the one signed in.
   useEffect(() => {
     if (adding) return;
+    // The phone's own bars take this screen's black (THEME_SCRIPT).
+    (window as Window & { __parleyTheme?: () => void }).__parleyTheme?.();
     const root = document.documentElement;
     root.removeAttribute("data-plus-theme");
     root.style.removeProperty("--text-scale");
@@ -773,6 +776,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       // changes. Adding an account over the app has no mark, so there the screen keeps its key.
       <Shell
         intro={!adding}
+        light={3}
         stage="recovery"
         // Held, not clicked: the code is the only way back in, so going on takes a deliberate press. It is at the foot, where
         // each question's Next was.
@@ -796,9 +800,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           </div>
         ) : (
           // A new account's first run: the same layout as the questions before it.
-          <div className="mb-2 flex flex-col items-center text-center">
-            <StepArt name="recovery" />
-            <h1 className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]">{t("auth.recovery.title")}</h1>
+          <div className="mt-8 mb-2 flex flex-col items-center text-center">
+            <WaveTitle text={t("auth.recovery.title")} className={cn(QUESTION, "text-[28px] leading-[34px] md:text-[34px] md:leading-[40px]")} />
             <p className="mt-2 max-w-[36ch] text-[16px] leading-6 text-balance text-muted-foreground">{t("auth.recovery.body")}</p>
           </div>
         )}
@@ -849,6 +852,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       splash={inApp}
       onWay={chooseWay}
       stage={stepping ? "steps" : "form"}
+      light={stepping ? step + (sent ? 1 : 0) : 4}
       // The foot of the screen, as on a phone's own sign-in and sign-ups: on sign in, the way out to making an account; and
       // the language, which over the app (adding an account) is the signed-in account's.
       foot={
@@ -873,8 +877,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             <button type="button" onClick={stepBack} aria-label={t("common.back")} className="glass absolute start-0 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-foreground/85 transition-[background-color,color,scale] duration-150 hover:text-foreground active:scale-[0.94] rtl:-scale-x-100">
               <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
-            {/* How far along this is (StepDots, shared with every set-up of a few pages). */}
-            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute inset-x-14 top-1/2 -translate-y-1/2" />
+            {/* How far along this is. */}
+            <StepBars count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute start-[60px] end-1 top-1/2 -translate-y-1/2" />
           </>
         ) : null
       }
@@ -884,10 +888,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           jump with it. It comes in together with the form, as one screen. */}
       {mode === "recover" ? (
         <div key="recover" data-step-in={moved ? "" : undefined} className={cn("flex flex-col items-center gap-4 text-center", stepIn)}>
-          <StepArt name="password" />
-          <div className="-mt-3">
-            <h1 className="text-[28px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
-          </div>
+          <WaveTitle text={t("auth.recover.title")} className={cn(QUESTION, "text-[28px] leading-tight")} />
         </div>
       ) : intro || asked ? null : (
         // Over the app (adding an account) the mark and the name head sign in only; a create-account question is its own
@@ -932,10 +933,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         className={cn("flex flex-col", asked ? "flex-1" : "-mb-2", stepIn, !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]", entering && "[animation:auth-rise_480ms_var(--ease-out)_80ms_both]")}
       >
         {asked && (
-          <div className="mb-7 flex flex-col items-center text-center">
-            {asked === "name" ? <SignupPhoto value={look} onChange={setLook} /> : <StepArt name={asked === "phone" && sent ? "code" : STEP_ART[asked]} />}
-            <h1 data-beat className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]">{t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])}</h1>
-            {stepReason && <p data-beat style={{ "--beat": 2 } as CSSProperties} className="mt-2 max-w-[34ch] text-[16px] leading-6 text-balance text-muted-foreground">{stepReason}</p>}
+          <div className={cn("flex flex-col items-center text-center", asked === "name" ? "mt-3 mb-4" : "mt-7 mb-4 md:mt-4", (asked === "phone" || asked === "birthDate") && "mb-6")}>
+            {asked === "name" && <SignupPhoto value={look} onChange={setLook} />}
+            <WaveTitle text={t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])} className={QUESTION} />
+            {stepReason && <p data-beat style={{ "--beat": 2 } as CSSProperties} className="mt-1.5 max-w-[34ch] text-[15px] leading-6 text-balance text-muted-foreground">{stepReason}</p>}
           </div>
         )}
         <AnimatePresence initial={false}>
@@ -944,7 +945,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               <div className="flex flex-col">
                 <TextField
                   id="auth-name"
-                  big
+                  huge
                   label={t("auth.field.firstName")}
                   value={first}
                   onChange={edit("name", setFirst)}
@@ -955,7 +956,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                   error={words(problems.name)}
                   shake={tries.name}
                 />
-                <TextField id="auth-lastName" big label={t("auth.field.lastName")} value={last} onChange={setLast} maxLength={Math.max(1, MAX_NAME - first.length - 1)} autoComplete="family-name" />
+                <TextField id="auth-lastName" huge label={t("auth.field.lastName")} value={last} onChange={setLast} maxLength={Math.max(1, MAX_NAME - first.length - 1)} autoComplete="family-name" />
               </div>
             </Reveal>
           )}
@@ -964,6 +965,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         <TextField
           id="auth-handle"
           big
+          huge={!!asked}
+          prefix="@"
           label={t("auth.field.username")}
           value={handle}
           onChange={edit("handle", setHandle, (v) => (mode === "up" ? v.toLowerCase().replace(/[^a-z0-9]/g, "") : v.toLowerCase()))}
@@ -1022,6 +1025,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         <TextField
           id="auth-password"
           big
+          huge={!!asked}
           label={passwordLabel}
           type={showPassword ? "text" : "password"}
           value={password}
@@ -1204,6 +1208,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                     ? t("common.next")
                     : t("auth.submit.signUp")
                   : t("auth.submit.reset")}
+            {/* The way on, once the answer is in. */}
+            {asked && !busy && <ChevronRight size={20} strokeWidth={2.4} aria-hidden className={cn("-me-1 transition-[opacity,margin,scale] duration-300 ease-[cubic-bezier(0.3,1.4,0.5,1)] rtl:-scale-x-100", stepReady ? "opacity-100" : "-ms-7 scale-50 opacity-0")} />}
           </button>
         </div>
         {/* The other ways in, each by its name: a passkey, and a code from the app on another device. */}
@@ -1298,16 +1304,6 @@ function RecoveryPlate({ code }: { code: string }) {
   );
 }
 
-// The picture over a question. While a phone's keyboard is up it steps aside (globals.css), so the question and its field have
-// the room.
-function StepArt({ name }: { name: SceneName }) {
-  return (
-    <span aria-hidden data-step-art className="mb-4 block size-[148px] md:size-[168px]">
-      <StepScene name={name} />
-    </span>
-  );
-}
-
 // The code from a text message: six boxes, drawn over one real field, so the keyboard's own offer of the code, a paste and a
 // screen reader all have the one field to deal with.
 function CodeBoxes({ id, label, value, onChange, error, shake }: { id: string; label: string; value: string; onChange: (raw: string) => void; error?: string | null; shake?: number }) {
@@ -1319,7 +1315,7 @@ function CodeBoxes({ id, label, value, onChange, error, shake }: { id: string; l
       <div ref={shaker} dir="ltr" className="relative mx-auto flex max-w-[360px] gap-2">
         {Array.from({ length: 6 }, (_, i) => (
           <span key={i} aria-hidden data-on={(on && i === at) || undefined} className={cn("grid h-14 min-w-0 flex-1 place-items-center rounded-[16px] border bg-(--field) text-[24px] font-semibold tabular-nums transition-colors duration-150", error ? "border-destructive" : on && i === at ? "border-foreground/70" : "border-foreground/18")}>
-            {value[i] ?? (on && i === at ? <span className="h-6 w-[2px] rounded-full bg-foreground [animation:caret-blink_1.1s_steps(1)_infinite]" /> : null)}
+            {value[i] ? <span className="digit-pop">{value[i]}</span> : (on && i === at ? <span className="h-6 w-[2px] rounded-full bg-foreground [animation:caret-blink_1.1s_steps(1)_infinite]" /> : null)}
           </span>
         ))}
         <input
@@ -1541,8 +1537,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
         onBlur={(e) => {
           if (!picking && !e.currentTarget.contains(e.relatedTarget as Node | null)) onBlur?.();
         }}
-        className="notched flex h-16 items-center gap-1 ps-4 pe-1.5"
-        data-size="lg"
+        className="relative flex h-16 items-center justify-center gap-1"
         data-filled={value || error || Object.values(parts).some(Boolean) ? "true" : undefined}
         data-invalid={error ? "true" : undefined}
       >
@@ -1552,7 +1547,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
           {order.map((part, i) => (
             <Fragment key={part}>
               {i > 0 && (
-                <span aria-hidden className="text-[20px] font-medium text-foreground/25">
+                <span aria-hidden className="mx-1 text-[30px] font-semibold text-foreground/22">
                   {sep}
                 </span>
               )}
@@ -1575,14 +1570,13 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
                 onFocus={(e) => e.currentTarget.select()}
                 style={sized ? undefined : { width: `${PART_LENGTH[part] * 0.68 + 0.2}em` }}
                 className={cn(
-                  "h-full min-w-0 bg-transparent p-0 text-start text-[20px] font-medium tracking-[-0.01em] tabular-nums outline-none placeholder:font-medium placeholder:text-foreground/25",
+                  "h-full min-w-0 bg-transparent p-0 text-center text-[34px] font-bold tracking-[-0.02em] tabular-nums caret-[#3fa9ff] outline-none placeholder:font-bold placeholder:text-foreground/20 [@media(max-width:350px)]:text-[27px]",
                   sized && "[field-sizing:content] min-w-[1.2em]",
                 )}
               />
             </Fragment>
           ))}
         </span>
-        <span className="flex-1" />
         {/* The calendar at the end: Parley's own (date-picker.tsx), a sheet on a phone and a card under the button on a
             computer, opening on the date typed so far or, with none, on the years. What is picked fills the three parts. */}
         <button
@@ -1593,16 +1587,11 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
           aria-haspopup="dialog"
           aria-expanded={picking}
           onClick={() => setPicking(true)}
-          className={cn("hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-150 hover:text-foreground active:scale-[0.92]", picking ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground")}
+          className={cn("hit-area absolute end-0 grid size-11 shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-150 hover:text-foreground active:scale-[0.92]", picking ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground")}
         >
           <CalendarDays size={22} strokeWidth={1.8} />
         </button>
-        <fieldset aria-hidden>
-          <legend>
-            <span>{label}</span>
-          </legend>
-        </fieldset>
-        <label htmlFor={id}>{label}</label>
+        <label htmlFor={id} className="sr-only">{label}</label>
       </div>
       <DatePicker
         open={picking}
@@ -1626,7 +1615,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
         }}
       />
       {error && (
-        <div className="px-1 pt-1.5">
+        <div className="flex justify-center px-1 pt-1.5 text-center">
           <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, transform: "translateY(-3px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
             <CircleAlert size={14} className="mt-[2px] shrink-0" />
             {error}
@@ -1653,10 +1642,15 @@ function TextField({
   disabled,
   lifted,
   big = false,
+  huge = false,
+  prefix,
   ...input
-}: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange"> & {
-  // The answer to a create-account question: no box, typed large on a line, with the field's name as its placeholder.
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "prefix"> & {
   big?: boolean;
+  // The answer to a create-account question: no box, typed very large in the middle, the field's name faint until it is typed.
+  huge?: boolean;
+  // Stands before a huge answer (a username's @).
+  prefix?: string;
   id: string;
   label: string;
   error?: string | null;
@@ -1693,26 +1687,30 @@ function TextField({
     <div className="pb-3">
       {/* An outline with the field's name inside, which glides up onto the line when the field is used (FloatField). */}
       <div ref={shaker}>
-        <FloatField
-          {...input}
-          id={id}
-          label={label}
-          onChange={onChange}
-          size={big ? "lg" : "md"}
-          invalid={!!error}
-          lifted={lifted}
-          disabled={disabled}
-          trailing={trailing}
-          aria-describedby={note}
-          inputClassName={inputClassName}
-          value={value}
-        />
+        {huge ? (
+          <HugeInput {...input} id={id} label={label} onChange={onChange} invalid={!!error} disabled={disabled} trailing={trailing} prefix={prefix} note={note} value={value} />
+        ) : (
+          <FloatField
+            {...input}
+            id={id}
+            label={label}
+            onChange={onChange}
+            size={big ? "lg" : "md"}
+            invalid={!!error}
+            lifted={lifted}
+            disabled={disabled}
+            trailing={trailing}
+            aria-describedby={note}
+            inputClassName={inputClassName}
+            value={value}
+          />
+        )}
       </div>
       {/* The line under the field opens and closes with a glide, so what's under the field (Sign in) moves down rather than
           jumping. Closing, it keeps the words it had until it's shut. */}
       <div aria-hidden={!showRow || undefined} className={cn("grid transition-[grid-template-rows,opacity] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)]", showRow ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <div className="min-h-0 overflow-hidden">
-          <div className="flex items-start justify-between gap-3 px-1 pt-1.5">
+          <div className={cn("flex items-start gap-3 px-1 pt-1.5", huge ? "justify-center text-center [&>div]:flex-none" : "justify-between")}>
             <div className="min-w-0 flex-1">
               <AnimatePresence initial={false} mode="wait">
                 {shownError ? (
@@ -1736,6 +1734,39 @@ function TextField({
   );
 }
 
+// A create-account answer: very large, in the middle, with no box round it. It gets smaller as it gets long, so a whole name or
+// username is always seen.
+function HugeInput({ id, label, value, onChange, invalid, disabled, trailing, prefix, note, type, ...input }: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "prefix" | "value"> & { id: string; label: string; value: string; onChange: (v: string) => void; invalid: boolean; trailing?: ReactNode; prefix?: string; note?: string }) {
+  const n = Math.max(value.length, value ? 0 : label.length) + (prefix ? 1 : 0);
+  const size = Math.max(19, Math.min(38, Math.round((trailing ? 440 : 560) / Math.max(1, n))));
+  return (
+    <div data-huge dir={prefix ? "ltr" : undefined} onClick={(e) => e.currentTarget.querySelector("input")?.focus()} className="relative flex min-h-[54px] cursor-text items-center justify-center">
+      {prefix && <span aria-hidden className={cn("font-bold tracking-[-0.02em] transition-[color,font-size] duration-200", value ? "text-foreground/55" : "text-foreground/20")} style={{ fontSize: size }}>{prefix}</span>}
+      <input
+        {...input}
+        id={id}
+        type={type}
+        value={value}
+        disabled={disabled}
+        aria-label={label}
+        aria-invalid={invalid || undefined}
+        aria-describedby={note}
+        placeholder={label}
+        onChange={(e) => onChange(e.target.value)}
+        dir={prefix ? "ltr" : "auto"}
+        style={{ fontSize: size, width: prefix ? `${Math.max(2, value ? value.length + 1 : label.length + 1) * 0.64}em` : undefined }}
+        className={cn(
+          "h-[54px] min-w-0 bg-transparent font-bold tracking-[-0.02em] outline-none transition-[font-size] duration-200 placeholder:text-foreground/20 [field-sizing:content]",
+          prefix ? "max-w-[85%] !w-auto text-start" : "w-full text-center [field-sizing:fixed]",
+          trailing && "px-11",
+          invalid ? "text-destructive caret-destructive" : "text-foreground caret-[#3fa9ff]",
+        )}
+      />
+      {trailing && <span className="absolute end-0 top-1/2 -translate-y-1/2 [&>button]:me-0">{trailing}</span>}
+    </div>
+  );
+}
+
 const LAUNCH_SIZE = LAUNCH_MARK;
 // How long the whole mark is alone in the middle of the screen before it settles into its place, for a browser that has been
 // here before. Short: a returning person is at the form in well under a second.
@@ -1744,8 +1775,6 @@ const LAUNCH_MS = 260;
 const FORM_AFTER_MS = 170;
 // How long the mark takes from the middle of the screen to its place.
 const SETTLE_MS = 420;
-const MARK_SHADOW = "drop-shadow(0 18px 26px rgb(0 0 0 / 0.24))";
-const MARK_SHADOW_OFF = "drop-shadow(0 18px 26px rgb(0 0 0 / 0))";
 
 // The launch position the mark last flew in from (Intro): each launch is flown once.
 let flown: DOMRect | null = null;
@@ -1756,7 +1785,6 @@ let flown: DOMRect | null = null;
 // the hand-over stays smooth on a slow phone.
 function Intro({ settled, from }: { settled: boolean; from: DOMRect | null }) {
   const mark = useRef<HTMLDivElement>(null);
-  const lit = useRef<HTMLDivElement>(null);
   const shown = useRef(false);
   useLayoutEffect(() => {
     const el = mark.current;
@@ -1775,20 +1803,13 @@ function Intro({ settled, from }: { settled: boolean; from: DOMRect | null }) {
     const dx = from.left + from.width / 2 - (to.left + to.width / 2);
     const dy = from.top + from.height / 2 - (to.top + to.height / 2);
     el.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }], { duration: SETTLE_MS, easing: EASE_CSS });
-    // After the opening film, its mark (in light, fading as the dark clears) makes the same move above this one.
-    markFollows(to, SETTLE_MS, EASE_CSS);
-    // The mark's shadow comes in once it has landed: while it is still shrinking into place, a shadow would be drawn at the
-    // larger size and read as a haze.
-    lit.current?.animate([{ filter: MARK_SHADOW_OFF }, { filter: MARK_SHADOW }], { duration: 360, delay: SETTLE_MS - 120, easing: EASE_CSS, fill: "backwards" });
   }, [settled, from]);
   return (
     <div className="flex flex-col items-center gap-6 text-center [@media(max-height:700px)]:gap-3">
       <div className="grid h-[109px] w-[96px] place-items-center [@media(max-height:700px)]:h-[72px] [@media(max-height:700px)]:[&_svg]:h-[72px] [@media(max-height:700px)]:[&_svg]:w-auto">
         {settled && (
           <div ref={mark} data-intro-mark>
-            <div ref={lit} style={{ filter: MARK_SHADOW }}>
-              <Logo size={LAUNCH_SIZE} />
-            </div>
+            <Logo size={LAUNCH_SIZE} />
           </div>
         )}
       </div>
@@ -1804,7 +1825,7 @@ let introPlayed = false;
 
 // The screen's frame. With an intro, the mark and the name sit at the top and the form goes below them, centred at every width;
 // without one, the form sits centred alone. `launching` holds the mark alone in the middle of the screen until the intro takes it.
-function Shell({ children, intro = false, hello = false, splash = false, stage = "form", bar = null, foot = null, onWay }: { children: ReactNode; intro?: boolean; hello?: boolean; splash?: boolean; stage?: "form" | "recovery" | "steps"; bar?: ReactNode; foot?: ReactNode; onWay?: (way: Way) => void }) {
+function Shell({ children, intro = false, hello = false, splash = false, stage = "form", bar = null, foot = null, onWay, light = 0 }: { light?: number; children: ReactNode; intro?: boolean; hello?: boolean; splash?: boolean; stage?: "form" | "recovery" | "steps"; bar?: ReactNode; foot?: ReactNode; onWay?: (way: Way) => void }) {
   // A phone's keyboard covers the foot of the page without the page being told. The space it takes is left under the foot,
   // so the foot (a create-account screen's Next) rides above it.
   const page = useRef<HTMLElement>(null);
@@ -1883,7 +1904,9 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
       {!launching && <InsecureBar />}
       {intro ? (
         // While the film plays, the form under it can't be reached by a key or a screen reader.
-        <main ref={page} inert={hello && launching} onPointerDown={awayFromField} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <main ref={page} inert={hello && launching} onPointerDown={awayFromField} className="relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto bg-background">
+          {/* The two lights behind it, which travel at each question (night.tsx). */}
+          <NightGlow at={light} className="fixed -z-10" />
           {/* One column, the full height of the screen: the screen's own content, then the foot. Sign in sits in the middle of
               what is left; a create-account screen starts at the top and its form reaches down to the foot. */}
           <div className={cn("mx-auto flex w-full flex-1 shrink-0 flex-col items-center px-5 md:px-10", steps ? "max-w-[440px] pt-[calc(env(safe-area-inset-top)+0.75rem)] md:max-w-[520px] md:pt-[8vh]" : "max-w-[400px]")}>

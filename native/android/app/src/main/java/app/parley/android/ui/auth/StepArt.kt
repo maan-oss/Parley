@@ -41,7 +41,7 @@ private const val TIMES = 6
 private const val LEAD = 100
 private val SPRING = CubicBezierEasing(0.34f, 1.42f, 0.5f, 1f)
 private val DAY = mapOf('I' to Color(0xFF1A1814), 'T' to Color(0xFFA49B8F), 'S' to Color(0xFFD9CFBF), 'P' to Color(0xFFFBF6EC))
-private val NIGHT = mapOf('I' to Color(0xFFF2EDE3), 'T' to Color(0xFF8D8579), 'S' to Color(0xFF575149), 'P' to Color(0xFF201E1A))
+private val NIGHT_INKS = mapOf('I' to Color(0xFFF2EDE3), 'T' to Color(0xFF8D8579), 'S' to Color(0xFF575149), 'P' to Color(0xFF201E1A))
 
 /**
  * The picture over a question, drawn as its own parts so it can move, as on the website (step-scene.tsx): each comes in on its beat
@@ -63,7 +63,7 @@ internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.da
         while (now < restBy) withInfiniteAnimationFrameMillis { now = (it - began).coerceAtMost(restBy.toLong()) }
     }
     // The gap round a part that stands over another is the colour of what the picture is on.
-    val inks = (if (dark) NIGHT else DAY).let { it + ('G' to (gap ?: it.getValue('P'))) }
+    val inks = (if (dark) NIGHT_INKS else DAY).let { it + ('G' to (gap ?: it.getValue('P'))) }
     Canvas(modifier) {
         val k = size.width / wide
         withTransform({ scale(k, k, Offset.Zero); translate(0f, (size.height / k - tall) / 2f) }) {

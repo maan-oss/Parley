@@ -82,4 +82,5 @@ export const bn: Translation<typeof en> = {
   "phone.search": "দেশ খুঁজুন",
   "phone.none": "কোনো দেশ পাওয়া যায়নি",
   "phone.code": "দেশের কোড",
+  "welcome.words": "Parley-তে|মন খুলে|কথা বলুন",
 };

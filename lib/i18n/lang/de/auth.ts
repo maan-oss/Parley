@@ -82,4 +82,5 @@ export const de: Translation<typeof en> = {
   "phone.search": "Länder suchen",
   "phone.none": "Kein Land gefunden",
   "phone.code": "Ländervorwahl",
+  "welcome.words": "Sprich|frei auf|Parley",
 };

@@ -82,4 +82,5 @@ export const ml: Translation<typeof en> = {
   "phone.search": "രാജ്യങ്ങൾ തിരയുക",
   "phone.none": "രാജ്യമൊന്നും കണ്ടെത്തിയില്ല",
   "phone.code": "രാജ്യ കോഡ്",
+  "welcome.words": "Parley-ൽ|മനസ്സു തുറന്ന്|സംസാരിക്കൂ",
 };

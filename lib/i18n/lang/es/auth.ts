@@ -82,4 +82,5 @@ export const es: Translation<typeof en> = {
   "phone.search": "Buscar países",
   "phone.none": "No se encontró ningún país",
   "phone.code": "Código de país",
+  "welcome.words": "Habla|libremente en|Parley",
 };

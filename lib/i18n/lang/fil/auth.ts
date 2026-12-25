@@ -82,4 +82,5 @@ export const fil: Translation<typeof en> = {
   "phone.search": "Maghanap ng bansa",
   "phone.none": "Walang nahanap na bansa",
   "phone.code": "Code ng bansa",
+  "welcome.words": "Malayang|mag-usap sa|Parley",
 };

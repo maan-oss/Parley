@@ -82,4 +82,5 @@ export const ar: Translation<typeof en> = {
   "phone.search": "ابحث عن بلد",
   "phone.none": "لم يُعثر على بلد",
   "phone.code": "رمز البلد",
+  "welcome.words": "تحدّث|بحرية على|Parley",
 };

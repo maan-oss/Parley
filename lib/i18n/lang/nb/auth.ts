@@ -82,4 +82,5 @@ export const nb: Translation<typeof en> = {
   "phone.search": "Søk etter land",
   "phone.none": "Fant ikke noe land",
   "phone.code": "Landskode",
+  "welcome.words": "Snakk|fritt på|Parley",
 };

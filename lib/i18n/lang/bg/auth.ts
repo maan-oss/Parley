@@ -82,4 +82,5 @@ export const bg: Translation<typeof en> = {
   "phone.search": "Търсене на държави",
   "phone.none": "Няма намерена държава",
   "phone.code": "Код на държавата",
+  "welcome.words": "Говори|свободно в|Parley",
 };

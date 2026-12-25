@@ -82,4 +82,5 @@ export const lt: Translation<typeof en> = {
   "phone.search": "Ieškoti šalių",
   "phone.none": "Šalių nerasta",
   "phone.code": "Šalies kodas",
+  "welcome.words": "Kalbėk|laisvai|Parley",
 };

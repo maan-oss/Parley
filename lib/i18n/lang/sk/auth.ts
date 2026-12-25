@@ -82,4 +82,5 @@ export const sk: Translation<typeof en> = {
   "phone.search": "Hľadať krajiny",
   "phone.none": "Nenašla sa žiadna krajina",
   "phone.code": "Predvoľba krajiny",
+  "welcome.words": "Hovor|slobodne na|Parley",
 };

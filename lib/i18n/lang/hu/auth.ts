@@ -82,4 +82,5 @@ export const hu: Translation<typeof en> = {
   "phone.search": "Országok keresése",
   "phone.none": "Nincs ilyen ország",
   "phone.code": "Országkód",
+  "welcome.words": "Beszélj|szabadon a|Parleyn",
 };

@@ -82,4 +82,5 @@ export const sv: Translation<typeof en> = {
   "phone.search": "Sök länder",
   "phone.none": "Inget land hittades",
   "phone.code": "Landskod",
+  "welcome.words": "Prata|fritt på|Parley",
 };

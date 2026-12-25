@@ -1,13 +1,13 @@
-// The first run, from the first frame to the first Chats frame (components/parley/first-run.tsx, ribbon-mark.tsx).
-// - A browser that has never opened Parley sees the opening film: the screen dims, a broad band of light rises out of the
-//   bottom edge and is laid into the mark as the view draws back, and the film rests on its title (the mark, the name, a line, Create account and Sign in)
-//   until one of the two is chosen. Then the lights come up on the form, on the tab that was chosen.
-// - Any tap or key during the film goes straight to the title. On a computer the first choice has the keys, and after it
-//   the form's first field has the cursor.
+// The first run, from the first frame to the first Chats frame (components/parley/first-run.tsx, night.tsx).
+// - A browser that has never opened Parley sees the opening: the mark alone on black, which goes as light comes in from the top in
+//   rings and three lines of large words stack up; then Create account and Sign in at the foot, and the mark small over the words.
+//   It rests there until one of the two is chosen, and the dark clears onto the form, on the way in that was chosen.
+// - Any tap or key during it goes straight to its end. On a computer the first choice has the keys, and after it the form's first
+//   field has the cursor.
 // - It plays once: the next visit opens on the whole mark and is at the form in under a second.
 // - The app on a phone plays it too, the first time it is opened.
-// - With reduced motion there is no film: the mark is whole from the first frame and the form follows.
-// - In setup the mark is the progress, a piece laid for each screen done.
+// - With reduced motion there is no opening: the form follows.
+// - All of it is black whatever the theme, set-up too, and Chats has the theme back.
 // - Leaving setup for Chats carries the mark across the page change and lands it on the first Chats screen, on a phone
 //   (the drawing) and on a computer (the mark in the start pane).
 // Every other suite opens a browser that has already seen the film (e2e/wait-for-hydration.mjs); `fresh` here takes that away.
@@ -35,11 +35,9 @@ const open = async (options, fresh = false) => {
 };
 const COVER = ".fixed.inset-0.z-50";
 const FILM = `${COVER} [data-film="on"]`;
-const laid = (page) => page.locator(`${COVER} svg[data-laid]`).getAttribute("data-laid").then(Number).catch(() => NaN);
 const helloCookie = async (ctx) => (await ctx.cookies(BASE)).some((c) => c.name === "parley-hello" && c.value === "1");
 
 const TITLE = "[data-film-title]";
-const stageOpacity = (page) => page.locator("[data-film-stage]").evaluate((el) => Number(getComputedStyle(el).opacity)).catch(() => NaN);
 // Which screen the lights came up on: the first create-account question, or sign in.
 const onCreate = async (page) => (await page.getByRole("heading", { level: 1, name: "When’s your birthday?", exact: true }).isVisible()) && (await page.locator("#auth-birthDate").isVisible());
 const onSignIn = async (page) => (await page.getByRole("button", { name: "Sign in", exact: true }).isVisible()) && (await page.locator("#auth-birthDate").count()) === 0;
@@ -50,26 +48,18 @@ try {
   await first.page.goto(`${BASE}/welcome`, { waitUntil: "domcontentloaded" });
   const cover = first.page.locator(COVER);
   await cover.waitFor({ state: "attached", timeout: T });
-  log((await laid(first.page)) === 0, "a new browser's first frame has no mark yet: the canvas alone");
   await first.page.locator(FILM).waitFor({ state: "attached", timeout: T });
   const started = Date.now();
-  const close = await first.page.locator(`${COVER} [data-launch-mark]`).boundingBox();
-  log(!!close && close.width > 600 && close.y + close.height > 840, "the film starts close up, the mark's speech tail at the bottom edge: the ribbon rises out of it", JSON.stringify(close));
-  log((await first.page.locator(TITLE).evaluate((el) => el.inert && !el.dataset.on)) === true, "its title is not there yet, and can't be reached");
-  await first.page.waitForTimeout(800);
-  const early = await laid(first.page);
-  log(early > 0 && early < 1.2 && (await stageOpacity(first.page)) > 0.9, "early on the lights are down and the stem is rising", String(early));
-  await first.page.waitForTimeout(900);
-  const mid = await laid(first.page);
-  const back = await first.page.locator(`${COVER} [data-launch-mark]`).boundingBox();
-  log(mid > early && mid < 3 && !!back && back.width < close.width, "then the rest is laid as the view draws back", `${mid} ${Math.round(back?.width ?? 0)}`);
+  const alone = await first.page.locator(FILM).boundingBox();
+  log(!!alone && Math.abs(alone.x + alone.width / 2 - 195) < 3 && Math.abs(alone.y + alone.height / 2 - 422) < 3, "it opens on the mark alone, in the middle", JSON.stringify(alone));
+  log((await first.page.locator(TITLE).evaluate((el) => el.inert && !el.dataset.on)) === true, "its words and buttons are not there yet, and can't be reached");
+  log((await first.page.locator("[data-light-rings]").count()) === 1, "with the rings of light behind it");
   await first.page.locator(`${TITLE}[data-on]`).waitFor({ timeout: 6000 });
   const create = first.page.locator(`${TITLE} [data-way="up"]`);
   await create.waitFor({ state: "visible", timeout: 3000 });
   const tookMs = Date.now() - started;
-  log(tookMs < 5200, "the title is up within about five seconds", `${tookMs} ms`);
-  log((await laid(first.page)) === 3, "with the mark whole above the name");
-  log((await first.page.getByRole("heading", { level: 1, name: "Parley", exact: true }).first().isVisible()) && (await first.page.getByText("Messages, calls and updates, in one calm place.", { exact: true }).count()) === 0, "the title is the mark and the name, with no line under it");
+  log(tookMs < 3200, "the ways in are up within about three seconds", `${tookMs} ms`);
+  log(await first.page.getByRole("heading", { level: 1, name: "Talk freely on Parley", exact: true }).first().isVisible(), "the large words are up");
   const ways = await first.page.locator(`${TITLE} button`).allTextContents();
   log(ways.join("|") === "Create account|Sign in", "and offers the two ways in", ways.join("|"));
   await first.page.waitForTimeout(1500);
@@ -77,33 +67,17 @@ try {
   log(await helloCookie(first.ctx), "the browser remembers that it has seen the film");
   const bars = () => first.page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content).join(" "));
   const filmBars = await bars();
-  log(filmBars.split(" ").every((c) => c === "#141311"), "while the film is up, the phone's own bars are its dark", filmBars);
+  log(filmBars.split(" ").every((c) => c === "#070605"), "while the opening is up, the phone's own bars are its dark", filmBars);
   const box = await create.boundingBox();
   log(!!box && box.y + box.height > 844 * 0.8 && box.width > 300, "on a phone the two ways in are at the foot, full width", JSON.stringify(box));
   await create.tap();
-  await first.page.waitForTimeout(200);
-  // A light first screen: the mark's light grows from where the mark stands until it is the whole screen (no grey half-way
-  // with two marks fading through each other), and the first screen's own mark is in its place under it.
-  const flood = await first.page.evaluate((c) => {
-    const d = document.querySelector(`${c} > .rounded-full.bg-background`);
-    if (!d) return null;
-    const r = d.getBoundingClientRect();
-    const moving = d.getAnimations().length;
-    const fading = document.querySelector(`${c} [data-launch-mark]`)?.parentElement?.getAnimations().length ?? 0;
-    return { covers: r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight, moving, follows: fading };
-  }, COVER);
-  log(!!flood && flood.moving === 1 && flood.follows === 0, "as a way in is chosen the mark's light fills the screen, and the film's mark stays where it is", JSON.stringify(flood));
-  await first.page.waitForTimeout(260);
-  const flooded = await first.page.evaluate((c) => { const r = document.querySelector(`${c} > .rounded-full.bg-background`)?.getBoundingClientRect(); return !!r && r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight; }, COVER);
-  log(flooded, "the light reaches every edge before the layer clears");
   await cover.waitFor({ state: "detached", timeout: 2500 });
   log(await onCreate(first.page), "Create account brings the lights up on the first create-account question");
-  const art = await first.page.locator("[data-step-art]").boundingBox();
-  log((await first.page.locator("[data-intro-mark]").count()) === 0 && !!art && (art.height === 0 || Math.abs(art.x + art.width / 2 - 195) < 2), "the question has its own picture in the middle, and no mark", JSON.stringify(art));
+  log((await first.page.locator("[data-intro-mark]").count()) === 0, "the question stands alone, with no mark");
   log(await first.page.locator("main").evaluate((el) => !el.inert), "and the form can be used");
   log(await first.page.evaluate(() => document.activeElement?.id !== "auth-birthDate"), "a phone's keyboard stays down until the field is tapped, so the whole screen is seen first");
   const pageBars = await bars();
-  log(!pageBars.includes("#141311"), "and the phone's bars have the page's colour again", pageBars);
+  log(pageBars.split(" ").every((c) => c === "#070605"), "and the phone's bars stay black with it", pageBars);
 
   // ----- The same browser again: no film -----
   const again = await first.ctx.newPage();
@@ -123,7 +97,7 @@ try {
   await tapped.page.waitForTimeout(500);
   await tapped.page.touchscreen.tap(195, 742);
   await tapped.page.locator(`${TITLE}[data-on="now"]`).waitFor({ timeout: 1000 }).catch(() => {});
-  log((await tapped.page.locator(`${TITLE}[data-on="now"]`).count()) === 1 && (await laid(tapped.page)) === 3, "a tap during the film goes straight to its title, the mark whole");
+  log((await tapped.page.locator(`${TITLE}[data-on="now"]`).count()) === 1, "a tap during the opening goes straight to its end");
   await tapped.page.waitForTimeout(1100);
   log((await tapped.page.locator(COVER).count()) === 1 && (await tapped.page.locator(TITLE).evaluate((el) => !el.inert)), "and that tap chooses nothing, even where a button now is");
   await tapped.page.locator(`${TITLE} [data-way="in"]`).tap();
@@ -153,8 +127,8 @@ try {
   const app = await open({ ...PHONE, userAgent: "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 ParleyApp/1" }, true);
   await app.page.goto(`${BASE}/welcome`, { waitUntil: "domcontentloaded" });
   await app.page.locator(COVER).waitFor({ state: "attached", timeout: T });
-  const splash = await app.page.locator(`${COVER} > svg`).first().boundingBox().catch(() => null);
-  log(!!splash && Math.abs(splash.x + splash.width / 2 - 195) < 2 && Math.abs(splash.y + splash.height / 2 - 422) < 2 && Math.round(splash.width) === 96, "in the app the first frame is the launch screen's mark, where the launch screen had it", JSON.stringify(splash));
+  const splash = await app.page.locator(FILM).first().boundingBox().catch(() => null);
+  log(!!splash && Math.abs(splash.x + splash.width / 2 - 195) < 2 && Math.abs(splash.y + splash.height / 2 - 422) < 3 && splash.width > 84 && splash.width < 97, "in the app the first frame is the launch screen's mark, where the launch screen had it", JSON.stringify(splash));
   await app.page.locator(`${TITLE}[data-on]`).waitFor({ timeout: 9000 }).catch(() => {});
   log((await app.page.locator(`${TITLE}[data-on]`).count()) === 1, "and the film plays from there to its title");
   await app.ctx.close();
@@ -162,15 +136,7 @@ try {
   // ----- Reduced motion: the mark is whole, with no film -----
   const calm = await open({ ...PHONE, reducedMotion: "reduce" }, true);
   await calm.page.goto(`${BASE}/welcome`);
-  // Once this part of the page has started (the server draws the canvas alone), the mark is whole with no line, or the
-  // screen has already gone on.
-  await calm.page.waitForFunction((c) => !document.querySelector(c) || document.querySelector(`${c} svg[data-laid]`)?.getAttribute("data-laid") === "3.00", COVER, { timeout: 5000 }).catch(() => {});
-  const still = await calm.page.evaluate(([c, th, ti]) => ({ cover: !!document.querySelector(c), laid: document.querySelector(`${c} svg[data-laid]`)?.getAttribute("data-laid") ?? null, thread: !!document.querySelector(th), title: !!document.querySelector(`${ti}[data-on]`), dark: Number(getComputedStyle(document.querySelector("[data-film-stage]") ?? document.body).opacity) }), [COVER, FILM, TITLE]);
-  log(!still.cover || (still.laid === "3.00" && !still.thread && !still.title), "with reduced motion the mark is whole, with no film and no title", JSON.stringify(still));
-  // It stays whole: nothing un-lays it while the screen waits to go on.
-  await calm.page.waitForTimeout(150);
-  const later = await calm.page.evaluate((c) => document.querySelector(`${c} svg[data-laid]`)?.getAttribute("data-laid") ?? "gone", COVER);
-  log(later === "3.00" || later === "gone", "and it stays whole until the screen goes on", later);
+  log((await calm.page.locator(`${TITLE}[data-on]`).count()) === 0, "with reduced motion nothing plays");
   await calm.page.locator(COVER).waitFor({ state: "detached", timeout: 2000 });
   log(await onCreate(calm.page), "and the first create-account question follows");
   await calm.ctx.close();
@@ -196,7 +162,7 @@ try {
     await p.waitForURL("**/setup", { timeout: T });
     const bar = p.locator('[role="progressbar"][aria-valuetext="Step 1 of 3"]');
     await bar.waitFor({ timeout: T });
-    log((await bar.locator("span").count()) === 3, `on ${where}, setup shows its three screens as the same bars sign-up has`);
+    log((await bar.locator("> span").count()) === 3, `on ${where}, setup shows its three screens as the same bars sign-up has`);
     await p.getByRole("button", { name: "Next", exact: true }).click();
     await p.locator('[role="progressbar"][aria-valuetext="Step 2 of 3"]').waitFor({ timeout: T });
     // Bringing in chats is skipped.

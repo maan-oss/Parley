@@ -82,4 +82,5 @@ export const he: Translation<typeof en> = {
   "phone.search": "חיפוש מדינות",
   "phone.none": "לא נמצאה מדינה",
   "phone.code": "קידומת מדינה",
+  "welcome.words": "לדבר|בחופשיות ב־|Parley",
 };

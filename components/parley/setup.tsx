@@ -14,12 +14,13 @@ import { dataUrlToBlob, uploadBlob } from "./upload";
 import { photoPath } from "@/lib/photo-path";
 import { takeSignupLook } from "@/lib/signup-look";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
-import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake, StepDots } from "./ui";
+import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
+import { Confetti, NightGlow, StepBars, WaveTitle } from "./night";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
 import { RibbonMark, RIBBON_PIECES } from "./ribbon-mark";
-import { startHandoff, Words } from "./first-run";
+import { startHandoff } from "./first-run";
 
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
 // Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
@@ -94,6 +95,12 @@ export function Setup({ next }: { next: string | null }) {
     looked.current = true;
     void saveLook();
   }, [firstRun]);
+  // Black, whatever the theme, as the screens before it (night.tsx): the theme is asked for again as this page comes and goes.
+  useEffect(() => {
+    const again = () => (window as Window & { __parleyTheme?: () => void }).__parleyTheme?.();
+    again();
+    return () => void window.setTimeout(again, 0);
+  }, []);
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;
@@ -222,12 +229,14 @@ export function Setup({ next }: { next: string | null }) {
   return (
     // Motion follows the device's reduced-motion setting, and the app's own Reduce motion switch.
     <MotionConfig reducedMotion={calm ? "always" : "user"}>
+      <NightGlow at={finished ? 4 : step + 1} className="fixed" />
+      {finished && <Confetti delay={260} />}
       {/* The same frame as the create-account questions before it (auth-screen.tsx), at every width: one column, the progress
           bars at the top with Back on one side and the way out on the other, the question centred under them, and one button at
           the foot. */}
       <section
         aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}
-        className="mx-auto flex min-h-0 w-full max-w-[440px] flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:px-10 md:pt-[11vh]"
+        className="relative mx-auto flex min-h-0 w-full max-w-[440px] flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:px-10 md:pt-[11vh]"
       >
         <header className={cn("relative flex h-[46px] shrink-0 items-center justify-center", !firstRun && "[animation:enter-rise_480ms_var(--ease-out)_both]")}>
           {step > 0 && !finished && (
@@ -241,8 +250,8 @@ export function Setup({ next }: { next: string | null }) {
               <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
           )}
-          {finished ? null : <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("setup.label")} />}
-          <div className="absolute end-0 top-1/2 flex -translate-y-1/2 justify-end">
+          {finished ? null : <StepBars count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("setup.label")} className={cn("min-w-0 flex-1", step > 0 && "ms-[60px]")} />}
+          <div className="ms-4 flex shrink-0 justify-end empty:hidden">
             {finished ? null : asking ? (
               <Button variant="glass" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
                 {t("setup.alerts.notNow")}
@@ -313,7 +322,7 @@ function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
         transition={reduce ? instant : { ...fade, delay: 0.32 }}
         className="mt-8 text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance outline-none md:text-[34px] md:leading-[40px]"
       >
-        <Words text={t("setup.done.title", { name })} delay={reduce ? 0 : 260} />
+        {t("setup.done.title", { name })}
       </motion.h1>
     </div>
   );
@@ -324,7 +333,7 @@ function DoneStep({ name, reduce }: { name: string; reduce: boolean }) {
 // A screen's heading: the question, set as the create-account questions are (auth-screen.tsx), with its reason under it when
 // it has one.
 function StepHead({ title, reason, focus }: { title: string; reason?: string; focus: boolean }) {
-  const ref = useRef<HTMLHeadingElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   // When the screen changes, focus moves to its heading so a screen reader starts there.
   useEffect(() => {
     if (focus) ref.current?.focus({ preventScroll: true });
@@ -332,9 +341,9 @@ function StepHead({ title, reason, focus }: { title: string; reason?: string; fo
   return (
     // On a short window (a phone turned sideways) the heading takes less room, so the question still fits above the fold.
     <div className="mb-7 flex flex-col items-center text-center md:mb-9 [@media(max-height:560px)]:mb-3">
-      <h1 ref={ref} tabIndex={-1} className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance outline-none md:text-[34px] md:leading-[40px]">
-        {title}
-      </h1>
+      <div ref={ref} tabIndex={-1} className="outline-none">
+        <WaveTitle text={title} className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]" />
+      </div>
       {reason && <p className="mt-2 max-w-[34ch] text-[16px] leading-6 text-balance text-muted-foreground">{reason}</p>}
     </div>
   );

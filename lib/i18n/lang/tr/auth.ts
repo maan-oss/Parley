@@ -82,4 +82,5 @@ export const tr: Translation<typeof en> = {
   "phone.search": "Ülke ara",
   "phone.none": "Ülke bulunamadı",
   "phone.code": "Ülke kodu",
+  "welcome.words": "Parley’de|özgürce|konuş",
 };

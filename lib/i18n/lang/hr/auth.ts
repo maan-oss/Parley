@@ -82,4 +82,5 @@ export const hr: Translation<typeof en> = {
   "phone.search": "Pretraži države",
   "phone.none": "Nema pronađenih država",
   "phone.code": "Pozivni broj države",
+  "welcome.words": "Pričaj|slobodno na|Parleyju",
 };

@@ -82,4 +82,5 @@ export const ur: Translation<typeof en> = {
   "phone.search": "ملک تلاش کریں",
   "phone.none": "کوئی ملک نہیں ملا",
   "phone.code": "ملک کا کوڈ",
+  "welcome.words": "Parley پر|کھل کر|بات کریں",
 };

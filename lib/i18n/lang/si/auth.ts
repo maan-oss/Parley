@@ -82,4 +82,5 @@ export const si: Translation<typeof en> = {
   "phone.search": "රටවල් සොයන්න",
   "phone.none": "රටක් හමු නොවීය",
   "phone.code": "රටේ කේතය",
+  "welcome.words": "Parley හි|නිදහසේ|කතා කරන්න",
 };

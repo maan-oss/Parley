@@ -82,4 +82,5 @@ export const da: Translation<typeof en> = {
   "phone.search": "Søg efter lande",
   "phone.none": "Intet land fundet",
   "phone.code": "Landekode",
+  "welcome.words": "Tal|frit på|Parley",
 };

@@ -82,4 +82,5 @@ export const ky: Translation<typeof en> = {
   "phone.search": "Өлкөлөрдү издөө",
   "phone.none": "Өлкө табылган жок",
   "phone.code": "Өлкө коду",
+  "welcome.words": "Parley’де|эркин|сүйлөш",
 };

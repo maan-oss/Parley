@@ -82,4 +82,5 @@ export const vi: Translation<typeof en> = {
   "phone.search": "Tìm quốc gia",
   "phone.none": "Không tìm thấy quốc gia nào",
   "phone.code": "Mã quốc gia",
+  "welcome.words": "Trò chuyện|thoải mái trên|Parley",
 };

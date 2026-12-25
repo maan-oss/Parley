@@ -2752,42 +2752,29 @@ html[data-reduce-motion="true"] .scroll-recede {
     transform: none;
   }
 }
-/* The opening film's title (components/parley/first-run.tsx): the letters of the name rise into place from under their own
-   baseline, then the line and the two ways in come up, in that order (--i is each one's delay in milliseconds). */
-[data-film-title] [data-in] {
-  opacity: 0;
-}
-[data-film-title][data-on="1"] [data-in] {
-  animation: film-in 620ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 1ms);
-}
-[data-film-title][data-on="1"] [data-in="letter"] {
-  animation: film-letter 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--i, 0) * 1ms);
-}
-[data-film-title][data-on="now"] [data-in] {
-  opacity: 1;
-}
-@keyframes film-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes film-letter {
-  from {
-    opacity: 1;
-    transform: translateY(108%);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* The opening (components/parley/first-run.tsx): the mark goes, the large words rise one after the other, the ways in spring up at
+   the foot and the mark comes back small (--i is each one's delay in milliseconds). */
+[data-going] .film-mark { animation: film-mark 620ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes film-mark { 0% { opacity: 1; transform: none; } 45% { opacity: 1; transform: scale(0.93); } 100% { opacity: 0; transform: scale(0.8); } }
+[data-film-title] [data-in] { opacity: 0; }
+[data-film-title][data-on] [data-in] { animation: film-word 760ms cubic-bezier(0.2, 0.9, 0.25, 1) both; animation-delay: calc(var(--i, 0) * 1ms); }
+[data-film-title][data-on] [data-in="way"] { animation: film-way 820ms cubic-bezier(0.25, 1.25, 0.4, 1) both; animation-delay: calc(var(--i, 0) * 1ms); }
+[data-film-title][data-on] [data-in="mark"] { animation-name: film-small; }
+[data-film-title][data-on="now"] [data-in] { animation: none; opacity: 1; }
+@keyframes film-word { from { opacity: 0; transform: translateY(46px); filter: blur(6px); } 60% { filter: none; } to { opacity: 1; transform: none; } }
+@keyframes film-way { from { opacity: 0; transform: translateY(72px) scale(0.94); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes film-small { from { opacity: 0; transform: translateY(18px) scale(0.6); } to { opacity: 1; transform: none; } }
+/* The first run's black screens (components/parley/night.tsx), whatever the theme (THEME_SCRIPT, lib/theme.ts). */
+:root[data-night].dark { --background: #070605; }
+.night-light { position: absolute; left: -62cqmin; top: -62cqmin; width: 124cqmin; height: 124cqmin; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--light) / 0.66), rgb(var(--light) / 0.36) 38%, rgb(var(--light) / 0.1) 70%, transparent); transition: transform 1100ms cubic-bezier(0.45, 0, 0.15, 1); }
+@media (width >= 48rem) { .night-light { left: -78cqmin; top: -78cqmin; width: 156cqmin; height: 156cqmin; opacity: 0.85; } }
+.wave-letter { display: inline-block; white-space: pre; animation: wave-letter 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both; animation-delay: var(--d, 0ms); }
+@keyframes wave-letter { from { opacity: 0; transform: translateY(-0.42em) rotate(-9deg) scale(0.8); filter: blur(5px); } to { opacity: 1; transform: none; } }
+.digit-pop { animation: digit-pop 260ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes digit-pop { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wave-letter, .digit-pop, .film-mark { animation: none; } .night-light { transition: none; } }
+html[data-reduce-motion="true"] :is(.wave-letter, .digit-pop) { animation: none; }
+html[data-reduce-motion="true"] .night-light { transition: none; }
 .enter-stagger > * {
   animation: enter-rise 640ms var(--ease-out) both;
 }
@@ -4266,24 +4253,6 @@ html[data-boot-again] [data-boot] > * {
   touch-action: none;
   overscroll-behavior: none;
 }
-/* The first visit's film in a browser (first-run.tsx): the lights go down the moment the film's layer is on the page, before
-   its script has run, so a page still loading neither sits blank nor jumps to black once it has. Where the film doesn't play
-   (reduced motion, power saving) the mark is simply there on the page's own ground. */
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-power-save="true"]) [data-film-stage][data-film-dark] {
-    opacity: 1;
-    animation: film-dark-in 380ms cubic-bezier(0.4, 0, 0.2, 1) both;
-  }
-}
-@keyframes film-dark-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 #parley-updating[hidden] {
   display: none;
 }
@@ -6211,7 +6180,7 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
 /* What an empty field says of itself goes as the field is tapped, so nothing stands under the caret, and is back if it is left
    empty. A search, and the box a message is written in, keep theirs until something is typed. */
 :is(input, textarea)::placeholder { transition: opacity 140ms ease-out; }
-:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root], [data-date-parts]) *):focus::placeholder { opacity: 0; }
+:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root], [data-date-parts], [data-huge]) *):focus::placeholder { opacity: 0; }
 /* The terms, the privacy notes and the grievance page (legal-shell.tsx): the title and its lead on the page, then each part on a
    card of its own. */
 .legal-parts { display: flex; flex-direction: column; gap: 14px; }
