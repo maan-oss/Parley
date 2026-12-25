@@ -121,7 +121,8 @@ try {
   await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming call" });
   await ring.waitFor({ timeout: T });

@@ -149,7 +149,8 @@ try {
   await A.goto(`${BASE}/chats/${chatId}`);
   let a0 = await mark(A);
   let b0 = await mark(B);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await A.waitForURL(/\/call\//, { timeout: T });
   check("the caller hears the ringing tone once the other phone rings", await hears(A, a0, [400, 450], 15000));
   const placed = await since(A, a0);
@@ -184,7 +185,8 @@ try {
   await B.goto(`${BASE}/chats`);
   await B.locator("body").click({ position: { x: 500, y: 350 } });
   a0 = await mark(A);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await A.waitForURL(/\/call\//, { timeout: T });
   const again = B.getByRole("dialog", { name: "Incoming call", exact: true });
   await again.waitFor({ timeout: T });
@@ -205,7 +207,8 @@ try {
     await A.waitForFunction(() => window.__audio.length > 0, null, { timeout: 8000 }).catch(() => {});
     const stuck = await stick(A, how);
     a0 = await mark(A);
-    await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+    await A.getByRole("button", { name: "Call", exact: true }).click();
+    await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
     await A.waitForURL(/\/call\//, { timeout: T });
     const ringing = B.getByRole("dialog", { name: "Incoming call", exact: true });
     await ringing.waitFor({ timeout: T });

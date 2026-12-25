@@ -160,7 +160,8 @@ try {
     await B.waitForTimeout(1500);
     const tap = Date.now();
     taps.push(tap);
-    await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+    await A.getByRole("button", { name: "Call", exact: true }).click();
+    await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
     const ring = B.getByRole("dialog", { name: "Incoming call", exact: true });
     await ring.waitFor({ timeout: T });
     rings.push(Date.now() - tap);

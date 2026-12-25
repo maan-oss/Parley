@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.nav.morphKey
 import app.parley.android.ui.remembered
 import androidx.compose.ui.graphics.graphicsLayer
 import android.graphics.Bitmap
@@ -260,6 +262,11 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             ),
         )
     }
+    val editName = {
+        TextEdit.open(t("info.editName"), t("info.editName"), info?.name ?: chat.name, 60, required = true, preview = Triple(chat.name, chat.hue, chat.photo)) { name ->
+            scope.launch { runCatching { repo.engine.editGroup(chat.id, name, info?.description ?: "") }.onFailure { Toasts.show(t("errors.network")) } }
+        }
+    }
     val menu = {
         val items = mutableListOf(
             MenuItem("pin", if (chat.pinned) t("chats.row.unpin") else t("chats.row.pin"), if (chat.pinned) Lucide.pinOff else Lucide.pin, strip = true) { act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("pinned", !chat.pinned))) },
@@ -268,8 +275,6 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             },
             MenuItem("shortcut", if (isShortcut) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut() },
         )
-        // A person's own details for someone they know (ContactEdit): their name for them, a number, an email, an address.
-        if (partner != null && !selfChat) items += MenuItem("edit", t("info.contact.edit"), Lucide.pencil) { ContactEdit.open(partner.id) }
         if (shareUser != null) items += MenuItem("share", t("info.share.contact"), Lucide.qrCode) { ShareContact.open(shareUser) }
         if (canInvite) items += MenuItem("invite", t("groups.invite.title"), Lucide.link2) { openInvite() }
         if (canExport) items += MenuItem("export", t("info.export"), Lucide.share) { ExportChat.open(chat) }
@@ -366,9 +371,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     Spacer(Modifier.size(32.dp))
                     Txt(chat.name, P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false).graphicsLayer { alpha = 0f }.clearAndSetSemantics { })
                     Box(Modifier.size(32.dp).clip(CircleShape).glass(c, CircleShape).press(scaleTo = 0.92f) {
-                        TextEdit.open(t("info.editName"), t("info.editName"), info?.name ?: chat.name, 60, required = true, preview = Triple(chat.name, chat.hue, chat.photo)) { name ->
-                            scope.launch { runCatching { repo.engine.editGroup(chat.id, name, info?.description ?: "") }.onFailure { Toasts.show(t("errors.network")) } }
-                        }
+                        editName()
                     }, contentAlignment = Alignment.Center) { Icon(Lucide.pencil, c.mutedForeground, size = 14.dp, stroke = 1.9f) }
                     }
                 }
@@ -526,8 +529,19 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         }
         app.parley.android.ui.components.GlassOver(behind) {
             app.parley.android.ui.settings.HeroName(chat.name, nameTop, top + 8.dp, pageW, ::scrolled, { pull.room * pull.open }) { 1f }
-            CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.padding(start = 16.dp, top = top + 8.dp)) { nav.pop() }
-            CircleButton(Lucide.ellipsis, t("common.more"), Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = top + 8.dp)) { menu() }
+            CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.padding(start = 16.dp, top = top + 8.dp).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 27.dp, stroke = 2f) }) { nav.pop() }
+            Row(Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = top + 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Where the chat had its call key: Edit, a person's own details or a group's name. The one key grows into the other (KeyMorph).
+                if ((partner != null && !selfChat) || canEditText) {
+                    val face: @Composable () -> Unit = { Txt(t("thread.msg.edit"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, maxLines = 1) }
+                    Box(
+                        Modifier.height(44.dp).morphKey("call", "edit", face).liquidGlass(c, CircleShape).semantics { contentDescription = t(if (isGroup) "thread.msg.edit" else "info.contact.edit") }
+                            .press(scaleTo = 0.94f) { if (isGroup) editName() else ContactEdit.open(partner!!.id) }.padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { face() }
+                }
+                CircleButton(Lucide.ellipsis, t("common.more"), Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }) { menu() }
+            }
         }
     }
 }

@@ -393,8 +393,11 @@ object PlusDrawers {
                 Txt(t("settings.plus.iconDefault"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), weight = FontWeight.SemiBold, maxLines = 1)
                 Txt(t("common.presence.online"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.5.sp), color = c.liveInk, weight = FontWeight.Medium, maxLines = 1)
             }
-            Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 14.dp, stroke = 1.8f)
-            Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 13.dp, stroke = 1.8f)
+            // The one call key, with the arrow of its picker.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 14.dp, stroke = 1.8f)
+                Icon(Lucide.chevronDown, c.foreground.copy(alpha = 0.6f), size = 9.dp, stroke = 2.4f)
+            }
         }
     }
 

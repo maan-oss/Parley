@@ -3658,6 +3658,8 @@ export interface MenuItem {
   bare?: boolean;
   // A row that opens in place to show these, for the choices used less often (More: export, clear, report, delete).
   children?: MenuItem[];
+  // It opens the call screen, which grows out of the tap (call-motion.ts).
+  opensCall?: boolean;
 }
 
 // Like a sheet, a closed menu isn't drawn again while it stays closed.
@@ -4007,6 +4009,7 @@ function ActionMenuView({
                   {sep}
                   <button
                     role="menuitem"
+                    data-opens-call={item.opensCall || undefined}
                     onClick={() => {
                       onClose();
                       item.onSelect();

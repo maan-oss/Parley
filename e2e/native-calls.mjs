@@ -181,7 +181,8 @@ try {
 
   // ----- A voice call -----
   await A.goto(`${BASE}/chats/${chatId}`);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await A.waitForURL(/\/call\//, { timeout: T });
   await check("Placing a voice call starts the call's service, ringing, with no clock and the notification's words", async () => {
     const start = await serviceCall(A, "start", (c) => c.method === "start");
@@ -323,7 +324,8 @@ try {
   // ----- The full-screen ring's Accept and Decline -----
   await B.evaluate(() => (window.__rings.length = 0));
   const fromRing = await mark(A);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await A.waitForURL(/\/call\//, { timeout: T });
   await check("Accept on the full-screen ring answers that call in Ben's app by itself and opens its screen", async () => {
     const tag = await B.waitForFunction(() => window.__rings.at(-1), null, { timeout: T }).then((h) => h.jsonValue());
@@ -337,7 +339,8 @@ try {
   await A.goto(`${BASE}/chats/${chatId}`);
   await B.goto(`${BASE}/chats`);
   await B.evaluate(() => (window.__rings.length = 0));
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await check("Decline on the full-screen ring turns the call down in Ben's app, and Ada's ends", async () => {
     const tag = await B.waitForFunction(() => window.__rings.at(-1), null, { timeout: T }).then((h) => h.jsonValue());
     const before = await mark(A);
@@ -353,7 +356,8 @@ try {
 
   // ----- A video call -----
   let fromVideo = await mark(A);
-  await A.getByRole("button", { name: "Video call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click({ timeout: T });
   await A.waitForURL(/\/call\//, { timeout: T });
   await check("a video call starts the service with the camera (so Android lets it keep the camera too)", async () => {
     const start = await serviceCall(A, "video start", (c) => c.method === "start" && c.options.video === true, fromVideo);
@@ -418,7 +422,7 @@ try {
   await B.goto(`${BASE}/chats`);
   let fromGroup = await mark(A);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   await check("a group call starts the service with the group's name, ringing until someone joins", async () => {
     const start = await serviceCall(A, "group start", (c) => c.method === "start", fromGroup);
@@ -467,7 +471,8 @@ try {
   const cyChat = await chatWith(C, ADA);
   await C.goto(`${BASE}/chats/${cyChat}`);
   const fromCy = await mark(A);
-  await C.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await C.getByRole("button", { name: "Call", exact: true }).click();
+  await C.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await C.waitForURL(/\/call\//, { timeout: T });
   const cring = A.getByRole("dialog", { name: "Incoming call", exact: true });
   await cring.waitFor({ timeout: T });

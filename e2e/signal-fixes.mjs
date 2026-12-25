@@ -242,7 +242,8 @@ try {
   const bensChat = await openChatWith(A, BEN);
   await B.close();
   await check("a call to someone with Parley closed rings for Ada, not 'unavailable'", (async () => {
-    await A.getByRole("button", { name: "Voice call", exact: true }).click();
+    await A.getByRole("button", { name: "Call", exact: true }).click();
+    await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
     await A.waitForURL(/\/call\//, { timeout: T });
     await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
   })());
@@ -415,7 +416,7 @@ try {
     try {
       await A.goto(`${BASE}/chats/${groupChat}`);
       await clickReady(A.getByRole("button", { name: "Call", exact: true }));
-      await A.getByRole("button", { name: "Video call", exact: true }).click();
+      await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
       await A.waitForURL(/\/group-call\//, { timeout: T });
       await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
       const D2 = await (await browser.newContext({ viewport: { width: 1280, height: 820 } })).newPage();

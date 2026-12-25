@@ -2760,6 +2760,61 @@ class ScreenShots {
         shot("34-starred")
     }
 
+    /** The classic header's one Call key and its picker, and the keys holding their place between a chat and its info, in both looks. */
+    @Test
+    fun keyMorph() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val lena = friend("Lena Brooks")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.engine.sendText(chat, "See you at the harbour", null)
+        val group = runBlocking { repo.engine.newGroup("Trail crew", "", listOf(ravi.me()!!.id, lena.me()!!.id)) }
+        runBlocking { repo.refresh() }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        fun go(n: Int) = repeat(n) { compose.mainClock.advanceTimeBy(32); Thread.sleep(6) }
+        fun until(what: String, ok: () -> Boolean) = waitFor(what) { compose.mainClock.advanceTimeBy(100); ok() }
+        fun seen(name: String) = compose.onAllNodesWithContentDescription(name).fetchSemanticsNodes().isNotEmpty()
+        compose.mainClock.autoAdvance = false
+        repo.openRequest.value = chat
+        until("the chat") { seen("Call") }
+        go(40)
+        compose.onNodeWithContentDescription("Call").performClick()
+        go(30)
+        for (x in listOf("Voice call", "Video call", "Send call link", "Schedule a call")) compose.onAllNodesWithText(x).onFirst().assertExists()
+        shot("270-call-picker")
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.clear() }
+        go(20)
+        for (look in listOf("classic", "portrait")) {
+            if (look == "portrait") {
+                repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("chatStyle", "portrait")
+                go(30)
+            }
+            shot("271-$look-chat")
+            compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+            for (i in 1..6) { compose.mainClock.advanceTimeBy(64); shot("272-$look-to-info-$i") }
+            go(40)
+            compose.onNodeWithContentDescription("Edit contact").assertExists()
+            shot("273-$look-info")
+            org.junit.Assert.assertNull("nothing left lifted", app.parley.android.ui.nav.KeyMorph.pair)
+            compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+            for (i in 1..3) { compose.mainClock.advanceTimeBy(80); shot("274-$look-back-$i") }
+            go(40)
+            org.junit.Assert.assertNull("nothing left lifted", app.parley.android.ui.nav.KeyMorph.pair)
+        }
+        repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("chatStyle", "classic")
+        repo.openRequest.value = group
+        until("the group") { compose.onAllNodesWithText("Trail crew").fetchSemanticsNodes().isNotEmpty() && seen("Call") }
+        go(40)
+        compose.onAllNodesWithContentDescription("Call").onLast().performClick()
+        go(30)
+        shot("275-group-picker")
+        compose.onNodeWithText("Select people").performClick()
+        go(40)
+        shot("276-select-people")
+        compose.mainClock.autoAdvance = true
+    }
+
     @Test
     fun viewOnce() {
         val repo = ParleyApp.instance.repo

@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import { appBackAt } from "./app-nav";
+import { keyMorph, type KeyMorph } from "./key-morph";
 
 // A phone's push, as iOS does it: a new screen slides in over the one it came from, which steps back a little and dims
 // under it, and going back slides it off again. Both screens are on the page for the move (the chat list stays mounted
@@ -159,7 +160,11 @@ export function usePush(
     // the picture as before.
     const morphed = zooming && kit && was === null ? kit.morph(layers, move === "in") : null;
     const zoomed = zooming && kit && !morphed ? kit.zoom(layers, move === "in", was) : null;
+    // The keys of the two screens are read where they rest, before anything moves them.
+    const keys = slidAlready ? null : keyMorph(layers.under, layers.over);
     const anims = morphed ?? (zoomed ? zoomed.anims : run(layers, sign, start, end, ms, EASE));
+    const pace = morphed || zoomed ? Math.max(ms, ...anims.map((a) => Number(a.effect?.getTiming().duration) || 0)) : ms;
+    const moving = keys?.run(start, end, Math.min(pace, 420), EASE) ?? [];
     // The screen being left takes no taps while it moves: going back, the top screen slides off to the side and the corner
     // it leaves last is where the screen beneath has its own buttons (Channels' + over Chats' +), so a tap meant for the
     // screen coming back landed on the one going. The screen arriving keeps its taps (back can be tapped mid-slide).
@@ -171,11 +176,14 @@ export function usePush(
       () => {
         done = true;
         if (live) setMove(null);
+        keys?.end();
       },
       () => {},
     );
     return () => {
       leaving?.style.removeProperty("pointer-events");
+      for (const a of moving) a.cancel();
+      keys?.end();
       live = false;
       // A zoom's screen is scaled, not slid: the next move starts from where the zoom was, not from an offset read off it.
       from.current = done || zoomed || morphed ? null : offsetOf(layers.over, sign);
@@ -200,11 +208,13 @@ export function usePush(
   // the screens have settled (or the address has moved back).
   const gesture = useRef<{ id: number; x: number; y: number; w: number; on: boolean; trail: { t: number; x: number }[] } | null>(null);
   const settle = useRef<Animation[]>([]);
+  const pulled = useRef<KeyMorph | null>(null);
   const paint = (p: number) => {
     const at = placeAt(sign, p);
     over.current?.style.setProperty("transform", at.over);
     under.current?.style.setProperty("transform", at.under);
     shade.current?.style.setProperty("opacity", at.shade);
+    pulled.current?.at(p);
   };
   const clearPaint = () => {
     over.current?.style.removeProperty("transform");
@@ -215,7 +225,10 @@ export function usePush(
     if (pull !== null) return;
     settle.current.forEach((a) => a.cancel());
     settle.current = [];
+    pulled.current?.end();
+    pulled.current = null;
   }, [pull]);
+  useEffect(() => () => pulled.current?.end(), []);
   // If the address never moves back after a pull went through, the screen comes back rather than staying off.
   useEffect(() => {
     if (pull !== "gone") return;
@@ -236,6 +249,7 @@ export function usePush(
     const to = go ? 1 : 0;
     const ms = Math.min(340, Math.max(150, ((Math.abs(to - p) * g.w) / Math.max(Math.abs(v), 1100)) * 1000));
     settle.current = run({ over: over.current, under: under.current, shade: shade.current }, sign, p, to, ms, RELEASE_EASE);
+    pulled.current?.run(p, to, ms, RELEASE_EASE);
     clearPaint();
     // Pulled off, the top screen takes no more taps on its way (as a move back, above).
     const leaving = go ? over.current : null;
@@ -274,6 +288,7 @@ export function usePush(
               e.currentTarget.setPointerCapture(e.pointerId);
               // The screen beneath goes on the page before the first frame of the pull.
               flushSync(() => setPull("on"));
+              pulled.current = keyMorph(under.current, over.current);
             }
             g.trail.push({ t: e.timeStamp, x: e.clientX });
             if (g.trail.length > 12) g.trail.shift();

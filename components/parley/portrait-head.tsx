@@ -86,6 +86,7 @@ export function PortraitHead({
         {back && (
           <button
             type="button"
+            data-key-morph="back"
             onClick={back}
             aria-label={t("chats.backToChats")}
             title={t("chats.backToChats")}
@@ -188,6 +189,7 @@ export function PortraitHead({
             type="button"
             aria-label={t("thread.moreOptions")}
             title={t("thread.moreOptions")}
+            data-key-morph="more"
             onClick={(e) => onMore(e.currentTarget.getBoundingClientRect())}
             className={GLASS_KEY}
           >
@@ -252,7 +254,7 @@ export function CallUnfold({ voice, video }: { voice: () => void; video: () => v
   // back), so the key never leaves the header and comes back. Before, the column was a second disc laid over the key and
   // swapped for it when it had folded, which showed as the key blinking (a "refresh") each time it closed.
   return (
-    <div ref={wrap} data-call-unfold data-open={open || undefined} className="relative size-11 shrink-0">
+    <div ref={wrap} data-key-morph="call" data-call-unfold data-open={open || undefined} className="relative size-11 shrink-0">
       <motion.div
         aria-hidden
         data-call-pill

@@ -230,7 +230,8 @@ try {
   await A.goto(chatUrl);
   await A.locator("[data-bubble]").last().waitFor({ timeout: T });
   await A.waitForTimeout(6000);
-  await step("call: tap Voice call to the call screen", () => A.getByRole("button", { name: "Voice call", exact: true }).click(), () => A.getByRole("button", { name: "End call", exact: true }).waitFor({ timeout: T }));
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await step("call: tap Voice call to the call screen", () => A.getByRole("menuitem", { name: "Voice call", exact: true }).click(), () => A.getByRole("button", { name: "End call", exact: true }).waitFor({ timeout: T }));
   await A.getByRole("button", { name: "End call", exact: true }).click().catch(() => {});
   await A.waitForTimeout(2000);
 } catch (e) {

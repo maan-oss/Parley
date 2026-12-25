@@ -329,7 +329,8 @@ try {
   // Ben counts as online until his last connection is stale (PARLEY_STREAM_STALE_MS), so wait that out: a closed app is
   // not connected, and only then does the server send the ring by push.
   await sleep(Number(process.env.PARLEY_STREAM_STALE_MS ?? 60000) + 5000);
-  await ada.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await ada.getByRole("button", { name: "Call", exact: true }).click();
+  await ada.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   const isRing = (s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && opened(s.body.message?.data?.s)?.ring === "1";
   await until("the ring for Ben's Android phone", () => seen.fcm.some(isRing));
   const rings = seen.fcm.filter(isRing);

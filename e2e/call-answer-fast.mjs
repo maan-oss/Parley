@@ -88,7 +88,8 @@ try {
 
   // 1. Answered from the offer sent while it rang.
   await reset([A, B]);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming call", exact: true });
   await ring.waitFor({ timeout: T });
   // The caller's offer goes once its addresses are found (a second or so) while it rings.
@@ -110,7 +111,8 @@ try {
   await A.goto(chatUrl);
   await B.goto(`${BASE}/chats`);
   await reset([A, B]);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await B.getByRole("dialog", { name: "Incoming call", exact: true }).waitFor({ timeout: T });
   await B.waitForTimeout(2500);
   const B2 = await ctxs[1].newPage();

@@ -205,7 +205,8 @@ try {
   await composer(A).waitFor({ timeout: T });
 
   await check("Ada calls Ben, he answers in one tab, and his other tab stops ringing and offers Join here", async () => {
-    await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+    await A.getByRole("button", { name: "Call", exact: true }).click();
+    await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
     await A.waitForURL(/\/call\//, { timeout: T });
     const ring = B.getByRole("dialog", { name: "Incoming call", exact: true });
     await ring.waitFor({ timeout: T });

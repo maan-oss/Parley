@@ -73,7 +73,8 @@ try {
   const chatId = A.url().match(/\/chats\/([^/?]+)/)[1];
   await A.goto(`${BASE}/chats/${chatId}`);
   bodies.length = 0;
-  await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click({ timeout: T });
   await A.waitForURL(/\/call\//, { timeout: T });
 
   const ring = B.getByRole("dialog", { name: "Incoming call", exact: true });

@@ -115,6 +115,7 @@ import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
+import app.parley.android.ui.nav.morphKey
 import app.parley.android.ui.nav.Route
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
@@ -1689,7 +1690,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     val call = headerCall(chat)
     val glassKey = Modifier.size(44.dp).liquidGlass(c, CircleShape)
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
-        Box(glassKey.align(Alignment.TopStart).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
+        Box(Modifier.align(Alignment.TopStart).morphKey("back", "arrow") { Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
             Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f)
         }
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = 300.dp).press(scaleTo = 0.97f) { openInfo() }, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1742,7 +1743,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 Icon(Lucide.folder, c.foreground, size = 19.dp, stroke = 1.8f)
             }
             var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-            Box(glassKey.onGloballyPositioned { moreAt = it.boundsInWindow() }.semantics { contentDescription = t("thread.moreOptions"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { chat?.let { threadMore(nav, it, moreAt) } }, contentAlignment = Alignment.Center) {
+            Box(Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.then(glassKey).onGloballyPositioned { moreAt = it.boundsInWindow() }.semantics { contentDescription = t("thread.moreOptions"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { chat?.let { threadMore(nav, it, moreAt) } }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f)
             }
         }
@@ -1767,7 +1768,7 @@ private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
     LaunchedEffect(open) { if (open) { delay(4000); open = false } }
     // The key's own box grows with its pill, so the video call under it is on a solid face and can be tapped (a key drawn
     // outside its box is neither).
-    Box(Modifier.width(44.dp).height(44.dp + 46.dp * k)) {
+    Box(Modifier.width(44.dp).height(44.dp + 46.dp * k).morphKey("call", "call") { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 19.dp, stroke = 1.8f) }) {
         Box(
             Modifier.fillMaxSize()
                 .liquidGlass(c, RoundedCornerShape(22.dp)),
@@ -1823,7 +1824,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
     Box(Modifier.fillMaxWidth().statusBarsPadding()) {
     Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // ui.tsx BackChevron: a chevron a size up from the icons beside it (29) and a little heavier (2.1).
-        Box(Modifier.size(44.dp).liquidGlass(c, CircleShape).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(44.dp).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f) }.liquidGlass(c, CircleShape).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
             Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f)
         }
         Row(
@@ -1885,16 +1886,12 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             Box(Modifier.size(44.dp).liquidGlass(c, CircleShape).semantics { contentDescription = t("info.media.title"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.folder, c.foreground, size = 20.dp, stroke = 1.8f)
             }
-        } else Row(
-            Modifier.height(44.dp).liquidGlass(c, CircleShape).padding(horizontal = 2.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // call-glyphs.tsx: the camera at 24 and the handset a little smaller (21), so the two weigh the same.
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.video"); role = androidx.compose.ui.semantics.Role.Button }.press { call(true) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 24.dp, stroke = 1.8f) }
-            Box(Modifier.size(40.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 21.dp, stroke = 1.8f) }
+        } else if (chat != null && !chat.blocked && !chat.exited && chat.kind != "announcement") {
+            val going by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
+            CallPicker(chat, chat.kind == "group" && going.containsKey(chat.id), call)
         }
         var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) { chat?.let { threadMore(nav, it, moreAt) } }
+        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) { chat?.let { threadMore(nav, it, moreAt) } }
     }
     }
 }

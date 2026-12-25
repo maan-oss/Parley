@@ -301,7 +301,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     },
     { key: "shortcut", label: isShortcut ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: toggleShortcut },
     // A person's own details for someone they know: their name for them, a number, an email, an address (contact-edit.tsx).
-    ...(chat.kind === "direct" && partner && !selfChat ? [{ key: "edit", label: t("info.contact.edit"), icon: Pencil, onSelect: () => setEditingContact(true) }] : []),
     ...(shareUser ? [{ key: "share", label: t("info.share.contact"), icon: QrCode, onSelect: () => setSharing(true) }] : []),
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
     ...(isGroup && chat.memberIds.length > 1 ? [{ key: "same", label: t("chats.group.same"), icon: Users, onSelect: () => router.push(`/new/group?from=${chat.id}`) }] : []),
@@ -480,6 +479,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             <button
               type="button"
               aria-label={t("info.backToChat")}
+              data-key-morph="back"
               className={cn(HERO_KEY, "trio:hidden")}
               onClick={() => morphToChat(chat.id, () => goBack(router, `/chats/${chat.id}`), matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true")}
             >
@@ -491,18 +491,28 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           </>
         }
         end={
-          <button
-            type="button"
-            aria-label={t("common.more")}
-            aria-haspopup="menu"
-            className={HERO_KEY}
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect();
-              setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-            }}
-          >
-            <Ellipsis size={23} strokeWidth={2} />
-          </button>
+          <div className="flex items-center gap-2">
+            {/* Where the chat had its call key: Edit, a person's own details or a group's name. Coming in from the chat, the one key
+                grows into the other (key-morph.ts). */}
+            {((partner && !selfChat) || canEditText) && (
+              <button type="button" data-key-morph="call" data-info-edit aria-label={isGroup ? t("thread.msg.edit") : t("info.contact.edit")} onClick={() => (isGroup ? setEditText("name") : setEditingContact(true))} className={cn(HERO_KEY, "w-auto px-4 text-[15px] font-semibold")}>
+                {t("thread.msg.edit")}
+              </button>
+            )}
+            <button
+              type="button"
+              data-key-morph="more"
+              aria-label={t("common.more")}
+              aria-haspopup="menu"
+              className={HERO_KEY}
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+              }}
+            >
+              <Ellipsis size={23} strokeWidth={2} />
+            </button>
+          </div>
         }
         backdrop={
           <div data-info-banner={banner ? "photo" : "tone"} className="size-full">

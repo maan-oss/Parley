@@ -89,7 +89,7 @@ try {
   await C.goto(`${BASE}/chats`);
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming group call" });
   await ring.waitFor({ timeout: T });

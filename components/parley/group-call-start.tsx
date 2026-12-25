@@ -1,28 +1,80 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useRef, useState, type ReactNode } from "react";
-import { AnimatePresence } from "motion/react";
-import * as motion from "motion/react-m";
-import { AudioLines, CalendarClock, Check, CircleCheck, Link2, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { AudioLines, CalendarClock, Check, ChevronDown, CircleCheck, Link2 } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import type { CallMedia, Chat, Id } from "@/lib/types";
+import type { CallMedia, Chat, Id, User } from "@/lib/types";
 import { groupCallHref } from "./call-href";
 import { CallUnfold } from "./portrait-head";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Avatar, Sheet, useLayer, useReduceMotion, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, Sheet, type MenuItem } from "./ui";
 
-// A group chat's call key: a phone that grows into Voice and Video (CallMorph). While a call is going on in the group, it
-// joins that call. The rest of a group's call choices (a voice chat, picking who to ring, a call link, a call for later)
-// are in the chat's own … menu (useGroupCallExtras), so the header has one … and not two.
+// The one call key of the classic header, as WhatsApp's: a camera with a small arrow, which opens a picker: a voice call, a
+// video call, and under a line the other ways to call (`more`).
+export function CallPicker({ voice, video, more }: { voice: () => void; video: () => void; more: MenuItem[] }) {
+  const { t, dir } = useI18n();
+  const [at, setAt] = useState<{ x: number; y: number } | null>(null);
+  const items: MenuItem[] = [
+    { key: "voice", label: t("thread.call.voice"), icon: Phone as MenuItem["icon"], opensCall: true, onSelect: voice },
+    { key: "video", label: t("thread.call.video"), icon: Video as MenuItem["icon"], opensCall: true, onSelect: video },
+    ...more.map((x, i) => ({ ...x, divider: i === 0 })),
+  ];
+  return (
+    <>
+      <button
+        type="button"
+        data-key-morph="call"
+        data-call-picker
+        aria-label={t("calls.start.call")}
+        aria-haspopup="menu"
+        aria-expanded={!!at}
+        title={t("calls.start.call")}
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setAt({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
+        }}
+        className="crisp-face hit-area relative flex h-11 shrink-0 items-center gap-1 rounded-full ps-3 pe-2.5 text-foreground transition-transform duration-base active:scale-[0.94]"
+      >
+        <Video size={24} aria-hidden />
+        <ChevronDown size={14} strokeWidth={2.4} aria-hidden className="opacity-60" />
+      </button>
+      <ActionMenu open={!!at} onClose={() => setAt(null)} items={items} anchor={at} />
+    </>
+  );
+}
+
+// The same for a chat with one person: a link anyone can join by, and a call with them booked for later.
+export function DirectCallPicker({ partner, voice, video }: { partner: User; voice: () => void; video: () => void }) {
+  const { t } = useI18n();
+  const [linking, setLinking] = useState(false);
+  const [scheduling, setScheduling] = useState(false);
+  return (
+    <>
+      <CallPicker
+        voice={voice}
+        video={video}
+        more={[
+          { key: "link", label: t("calls.start.sendLink"), icon: Link2, onSelect: () => setLinking(true) },
+          { key: "schedule", label: t("calls.header.schedule"), icon: CalendarClock, onSelect: () => setScheduling(true) },
+        ]}
+      />
+      <CallLinkSheet open={linking} onClose={() => setLinking(false)} linkId={null} />
+      <ScheduleSheet open={scheduling} onClose={() => setScheduling(false)} presetUserId={partner.id} />
+    </>
+  );
+}
+
+// A group chat's call key: the picker (CallPicker), with a voice chat, picking who to ring, a call link and a call for later
+// (`extras`, useGroupCallExtras). While a call is going on in the group, it joins that call.
 // `portrait`: in the Plus portrait header, where the call key is the same glass key as a person's chat has, growing down into
 // voice and video (portrait-head.tsx, CallUnfold), and a call to join sits on its own glass beside the other keys.
-export function GroupCallMenu({ chat, portrait = false }: { chat: Chat; portrait?: boolean }) {
+export function GroupCallMenu({ chat, portrait = false, extras = [] }: { chat: Chat; portrait?: boolean; extras?: MenuItem[] }) {
   const { groupController, state } = useApp();
   const group = useGroupView();
   const { t } = useI18n();
@@ -64,12 +116,12 @@ export function GroupCallMenu({ chat, portrait = false }: { chat: Chat; portrait
     );
   }
   if (portrait) return <CallUnfold voice={() => router.push(groupCallHref(chat.id, "voice"))} video={() => router.push(groupCallHref(chat.id, "video"))} />;
-  return <CallMorph onVoice={() => router.push(groupCallHref(chat.id, "voice"))} onVideo={() => router.push(groupCallHref(chat.id, "video"))} />;
+  return <CallPicker voice={() => router.push(groupCallHref(chat.id, "voice"))} video={() => router.push(groupCallHref(chat.id, "video"))} more={extras} />;
 }
 
-// A group's other call choices, for the chat's … menu, with the sheets they open: start a voice chat, select people to
+// A group's other call choices, for the call key's picker (or, in the portrait header, the chat's … menu), with the sheets they open: start a voice chat, select people to
 // ring, send a call link, schedule a call. Nothing while the chat can't call.
-export function useGroupCallExtras(chat: Chat | undefined, enabled: boolean): { items: MenuItem[]; sheets: ReactNode } {
+export function useGroupCallExtras(chat: Chat | undefined, enabled: boolean): { items: MenuItem[]; sheets: ReactNode; live: boolean } {
   const { groupController } = useApp();
   const group = useGroupView();
   const { t } = useI18n();
@@ -94,7 +146,7 @@ export function useGroupCallExtras(chat: Chat | undefined, enabled: boolean): { 
       <ScheduleSheet open={scheduling} onClose={() => setScheduling(false)} initial={null} />
     </>
   ) : null;
-  return { items, sheets };
+  return { items, sheets, live: !!live };
 }
 
 // "Select people", as WhatsApp's: the group at the top with how many are in it, its members each with a check, and Voice
@@ -173,72 +225,5 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
         </div>
       </div>
     </Sheet>
-  );
-}
-
-// The idle call key of a group: a phone in its round button. A tap grows the button sideways into a pill of Voice, Video
-// and a close key, the keys popping in one after another; the pill's ends are the keys' own circles, so each key's press
-// fills its end exactly. A tap outside, or the close key, folds it back into the phone.
-// The pill's grow and fold: a smooth spring with only a breath of overshoot, so it glides open rather than bouncing.
-const GROW = { type: "spring", visualDuration: 0.32, bounce: 0.08 } as const;
-
-function CallMorph({ onVoice, onVideo }: { onVoice: () => void; onVideo: () => void }) {
-  const { t } = useI18n();
-  const reduce = useReduceMotion();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-  useLayer(open, () => setOpen(false), ref);
-  // The same keys as a one-to-one chat's pill: a press fills the key's own circle, at the pill's ends exactly.
-  const key = "hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
-  const pop = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, transform: "scale(0.82)" },
-          animate: { opacity: 1, transform: "scale(1)" },
-          transition: { ...GROW, delay: 0.03 + i * 0.025 },
-        };
-  return (
-    <motion.div
-      ref={ref}
-      layout
-      transition={reduce ? { duration: 0 } : GROW}
-      // The radius is given to motion so the corners stay round while the pill stretches.
-      style={{ borderRadius: 22 }}
-      className="crisp-face relative flex h-11 shrink-0 items-center overflow-hidden px-0.5"
-    >
-      <AnimatePresence initial={false} mode="popLayout">
-        {open ? (
-          <motion.div key="open" layout="position" className="flex items-center" exit={{ opacity: 0, transition: { duration: 0.1 } }}>
-            <motion.button {...pop(0)} type="button" data-opens-call aria-label={t("thread.call.voice")} title={t("thread.call.voice")} onClick={() => { setOpen(false); onVoice(); }} className={key}>
-              <Phone size={19} strokeWidth={1.8} aria-hidden />
-            </motion.button>
-            <motion.button {...pop(1)} type="button" data-opens-call aria-label={t("thread.call.video")} title={t("thread.call.video")} onClick={() => { setOpen(false); onVideo(); }} className={key}>
-              <Video size={23} />
-            </motion.button>
-            <motion.button {...pop(2)} type="button" aria-label={t("common.close")} title={t("common.close")} onClick={() => setOpen(false)} className={cn(key, "text-muted-foreground")}>
-              <X size={18} strokeWidth={2} aria-hidden />
-            </motion.button>
-          </motion.div>
-        ) : (
-          <motion.button
-            key="idle"
-            layout="position"
-            type="button"
-            aria-label={t("calls.start.call")}
-            aria-expanded={false}
-            title={t("calls.start.call")}
-            onClick={() => setOpen(true)}
-            className={key}
-            initial={reduce ? false : { opacity: 0, transform: "scale(0.82)" }}
-            animate={{ opacity: 1, transform: "scale(1)" }}
-            exit={{ opacity: 0, transition: { duration: 0.08 } }}
-            transition={reduce ? { duration: 0 } : GROW}
-          >
-            <Phone size={19} strokeWidth={1.8} aria-hidden />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </motion.div>
   );
 }

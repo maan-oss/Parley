@@ -84,7 +84,7 @@ try {
   // Ada starts a video call from the group. It rings.
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   await A.getByText("Ringing…", { exact: true }).waitFor({ timeout: T });
   log(true, "Ada starts a group video call, and it rings");

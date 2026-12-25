@@ -82,7 +82,7 @@ import { localTranscript, showWords, useLocalTranscripts, wordsShown } from "./v
 import { MessageInfoSheet } from "./message-info";
 import { GroupCallBanner } from "./group-call-screen";
 import { VoiceChatDock, useVoiceChat } from "./voice-chat";
-import { GroupCallMenu, useGroupCallExtras } from "./group-call-start";
+import { DirectCallPicker, GroupCallMenu, useGroupCallExtras } from "./group-call-start";
 import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
 import { LiveNowBand, LiveNowSheet, useLiveSharesIn } from "./live-now";
@@ -1315,7 +1315,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       : []),
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
     ...(hasBoard(chat) ? [{ key: "board", label: t("groups.board.title"), icon: StickyNote, onSelect: () => setBoardOpen(true) }] : []),
-    ...(groupCallExtras.items.length
+    // In the classic header these are in the call key's own picker, unless that key is joining a call.
+    ...(groupCallExtras.items.length && (portrait || groupCallExtras.live)
       ? [{ key: "calls", label: t("calls.log.options"), icon: Phone, onSelect: () => {}, children: groupCallExtras.items.map((x) => ({ ...x, divider: false })) }]
       : []),
     {
@@ -1623,7 +1624,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               >
                 {/* On a phone the arrow sits near the edge and the picture and name close beside it, and the call keys sit out at
                     the other edge, so the name has the most room between them. */}
-                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="bar" className="size-[44px] split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
+                {!guest && <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="bar" data-key-morph="back" className="size-[44px] split:hidden" onClick={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")} />}
                 <div className="flex min-w-0 flex-1">
                 <button
                   data-chat-header
@@ -1690,14 +1691,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   {canCall && partner && (
-                    // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
-                    // The handset is drawn a little smaller than the camera, so the two weigh the same.
-                    <div className="crisp-face flex h-[44px] shrink-0 items-center rounded-full [&>button]:size-[44px]">
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => callNow(partner, "video")} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => callNow(partner, "voice")} />
-                    </div>
+                    <DirectCallPicker partner={partner} voice={() => callNow(partner, "voice")} video={() => callNow(partner, "video")} />
                   )}
-                  {canGroupCall && <GroupCallMenu chat={chat} />}
+                  {canGroupCall && <GroupCallMenu chat={chat} extras={groupCallExtras.items} />}
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" className="size-[44px]" onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
@@ -1705,6 +1701,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <IconButton
                       label={t("thread.moreOptions")}
                       icon={Ellipsis}
+                      data-key-morph="more"
                       tone="bar"
                       tip="bottom"
                       className="size-[44px]"

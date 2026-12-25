@@ -155,7 +155,8 @@ try {
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
 
   // A video call, answered.
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming call" });
   await ring.waitFor({ timeout: T });

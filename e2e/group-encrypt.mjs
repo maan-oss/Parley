@@ -146,7 +146,7 @@ try {
   // Ada starts a video call, Ben accepts, and Cy joins from the banner.
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/group-call\//, { timeout: T });
   const ring = B.getByRole("dialog", { name: "Incoming group call" });
   await ring.waitFor({ timeout: T });
@@ -265,7 +265,7 @@ try {
   await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await D.goto(`${BASE}/chats/${deeChat}`);
   await D.getByRole("button", { name: "Call", exact: true }).click();
-  await D.getByRole("button", { name: "Video call", exact: true }).click();
+  await D.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await D.waitForURL(/\/group-call\//, { timeout: T });
   const ringBen = B.getByRole("dialog", { name: "Incoming group call" });
   await ringBen.waitFor({ timeout: T });

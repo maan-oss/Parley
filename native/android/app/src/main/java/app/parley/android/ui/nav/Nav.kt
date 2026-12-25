@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import app.parley.android.ui.theme.Motion
@@ -491,13 +492,16 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                     Box(if (inSheet) inner.graphicsLayer { alpha = coverSeen } else inner) {
                         val idx = stack.indexOfFirst { it.key == r.key }
                         val sheetRoot = inSheet && (idx <= 0 || !stack[idx - 1].isSheet)
-                        androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot) {
+                        val root = remember { ScreenRoot(r.key) }
+                        Box(Modifier.fillMaxSize().onGloballyPositioned { root.at = it })
+                        androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot, LocalScreenRoot provides root) {
                             holder.SaveableStateProvider(r.key) { content(r) }
                         }
                     }
                 }
             }
         }
+        KeyMorphLayer(nav, top, below)
     }
 }
 

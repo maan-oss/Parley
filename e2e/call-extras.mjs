@@ -123,9 +123,8 @@ try {
 
   // Ada starts a voice call with Select people: everyone starts picked, she unpicks Dee. Ben and Cy are rung and join;
   // Dee isn't rung.
-  // The group's other ways to call are in the header's … menu, under Call options.
-  await A.locator("header").getByRole("button", { name: "More options", exact: true }).last().click();
-  await A.getByRole("menuitem", { name: "Call options", exact: true }).click();
+  // The group's ways to call are all in the header's Call key.
+  await A.getByRole("button", { name: "Call", exact: true }).click();
   await shot(A, "0-group-call-menu");
   await A.getByRole("menuitem", { name: "Select people", exact: true }).click();
   const select = A.getByRole("dialog", { name: "Select people" });
@@ -240,7 +239,8 @@ try {
 
   // Ada rings Ben, who turns it down with a quick message (a phone's Message key, or the computer card's link). It reaches
   // Ada's chat with him.
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   const incoming = B.getByRole("dialog", { name: "Incoming call" });
   await incoming.waitFor({ timeout: T });
@@ -257,7 +257,8 @@ try {
   await check("and Ben's quick reply is in Ada's chat with him", A.getByText("Can’t talk now. What’s up?").locator("visible=true").first().waitFor({ timeout: T }));
 
   // Ada rings again and Ben answers. He turns his camera on; Ada is asked whether to switch to video too, and does.
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   const again = B.getByRole("dialog", { name: "Incoming call" });
   await again.waitFor({ timeout: T });
@@ -290,7 +291,8 @@ try {
   // Call waiting: Cy calls Ben while he's on with Ada. Cy sees "In another call"; Ben gets a card and turns it down, and
   // his call with Ada goes on.
   await chatWith(C, BEN);
-  await C.getByRole("button", { name: "Voice call", exact: true }).click();
+  await C.getByRole("button", { name: "Call", exact: true }).click();
+  await C.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await C.waitForURL(/\/call\//, { timeout: T });
   await check("Cy's call says Ben is “In another call”", C.getByText("In another call", { exact: true }).waitFor({ timeout: T }));
   const waiting = B.getByRole("dialog", { name: "Incoming call" });
@@ -325,7 +327,8 @@ try {
   // Nobody answers: Ada calls Dee, who doesn't pick up. After the ring runs out, Ada sees WhatsApp's "No answer" with
   // Record voice message, which opens the chat with the microphone recording.
   await chatWith(A, DEE);
-  await A.getByRole("button", { name: "Voice call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Voice call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   await check("Dee's call rings out to “No answer”", A.getByText("No answer", { exact: true }).first().waitFor({ timeout: 70_000 }));
   await shot(A, "14-no-answer");
@@ -335,7 +338,8 @@ try {
   await A.getByRole("button", { name: "Cancel recording", exact: true }).click().catch(() => {});
 
   // After a video call nobody answers, it's Record video message: the chat opens recording a round video message.
-  await A.getByRole("button", { name: "Video call", exact: true }).click();
+  await A.getByRole("button", { name: "Call", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Video call", exact: true }).click();
   await A.waitForURL(/\/call\//, { timeout: T });
   // Waits for the call screen's own key: as the call screen opens, the chat it opened over (which has "No answer" calls in
   // it) is still drawn under it for a moment.

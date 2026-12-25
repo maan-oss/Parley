@@ -102,14 +102,14 @@ object GroupCalls {
 
     // ----- What the screens call -----
 
-    /** Starts a call in a group. The caller has the microphone (and camera) permission already. */
-    fun start(chatId: String, video: Boolean) {
+    /** Starts a call in a group. The caller has the microphone (and camera) permission already. `ring`: only these people; empty, everyone. */
+    fun start(chatId: String, video: Boolean, ring: List<String> = emptyList()) {
         if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
         val chat = ParleyApp.instance.repo.chat(chatId)
         _view.value = View("", chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, video, Phase.Joining, cameraOn = video, speaker = video, since = System.currentTimeMillis())
         scope.launch {
             open(video)
-            val res = try { JSONObject(engine.startGroupCall(chatId, if (video) "video" else "voice", emptyList(), tab)) } catch (e: Exception) { null }
+            val res = try { JSONObject(engine.startGroupCall(chatId, if (video) "video" else "voice", ring, tab)) } catch (e: Exception) { null }
             if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantStart"))
             val callId = res.optString("callId")
             update { it.copy(callId = callId, phase = Phase.Live) }

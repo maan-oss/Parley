@@ -7,7 +7,7 @@
 
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ChevronRight, Ellipsis, Gem, Sparkles } from "lucide-react";
+import { ChevronDown, ArrowLeft, ChevronRight, Ellipsis, Gem, Sparkles } from "lucide-react";
 import { PhoneGlyph, VideoGlyph } from "./call-glyphs";
 import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { lazyPart } from "./lazy";
@@ -655,8 +655,11 @@ function MiniClassic({ icon, online }: { icon: string; online: string }) {
         <span className="truncate text-[12px] font-semibold text-foreground">Parley</span>
         <span className="mt-[3px] truncate text-[9.5px] font-medium text-(--live-ink)">{online}</span>
       </span>
-      <VideoGlyph size={14} className="shrink-0 text-foreground" />
-      <PhoneGlyph size={13} className="shrink-0 text-foreground" />
+      {/* The one call key, with the arrow of its picker. */}
+      <span className="flex shrink-0 items-center gap-0.5 text-foreground">
+        <VideoGlyph size={14} />
+        <ChevronDown size={9} strokeWidth={2.4} className="opacity-60" />
+      </span>
     </span>
   );
 }
