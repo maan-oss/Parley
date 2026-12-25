@@ -24,4 +24,5 @@ export const da: Translation<typeof en> = {
   which: "Hvilke chats?",
   choose: "Vælg chats",
   syncing: "Vi synkroniserer dine beskeder i baggrunden.",
+  "canClose": "Du kan lukke dette.",
 };

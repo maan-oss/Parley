@@ -257,6 +257,10 @@ export interface Meta {
   silent?: boolean;
   // Who has opened a view once photo or video. A recipient's copy holds their own open; the sender's holds everyone's.
   openedBy?: Id[];
+  // Who has asked to see it again: their own copy holds their ask, the sender's everyone's. Sent again (as a new message, once),
+  // it can't be asked for from this one any more.
+  askedBy?: Id[];
+  resent?: boolean;
   // Mentions in a group: the people named with @, checked against the group by the server. Admins can mention everyone.
   mentions?: Id[];
   mentionAll?: boolean;

@@ -376,4 +376,7 @@ export const ro: Translation<typeof en> = {
   "viewOnce.textNoun": "Mesaj",
   "viewOnce.openText": "Deschide mesajul pentru o singură vizualizare",
   "viewOnce.tapToClose": "Atinge oriunde pentru a închide",
+  "viewOnce.asked": "Cerut",
+  "viewOnce.sendAgain": "Trimite din nou",
+  "viewOnce.sentAgain": "Trimis din nou",
 };

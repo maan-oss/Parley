@@ -973,7 +973,7 @@ export const fr: Translation<typeof en> = {
   "place.byCar": "En voiture",
   "send.silentSub": "Le téléphone de {name} ne sonnera pas",
   "send.silentLate": "Il est tard : {name} ne sera pas réveillé",
-  "send.viewOnceSub": "Disparaît de la discussion une fois vu",
+  "send.viewOnceSub": "Ne s’ouvre qu’une seule fois",
   "event.pin": "Épingler dans la discussion jusqu’à la fin",
   "intro.short": "Chiffré",
   "slowMode.on": "Le mode lent est activé, attendez {time}",

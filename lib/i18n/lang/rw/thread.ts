@@ -959,7 +959,7 @@ export const rw: Translation<typeof en> = {
   "place.byCar": "N’imodoka",
   "send.silentSub": "Telefone ya {name} ntizavuga",
   "send.silentLate": "Bwije: {name} ntazakangurwa",
-  "send.viewOnceSub": "Biva mu kiganiro bimaze kubonwa",
+  "send.viewOnceSub": "Bifungurwa inshuro imwe gusa",
   "event.pin": "Omeka mu kiganiro kugeza birangiye",
   "intro.short": "Birahishwe",
   "slowMode.on": "Uburyo butinda burakora, tegereza {time}",

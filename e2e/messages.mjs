@@ -257,9 +257,9 @@ try {
 
   await B.goto(benChat);
   const tileB = B.locator("[data-view-once]").last();
-  await check("the recipient sees a “Photo · View once” tile", tileB.getByText("Photo · View once", { exact: true }).waitFor({ timeout: T }));
+  await check("the recipient sees a “Photo · View once” tile", tileB.filter({ hasText: "Photo" }).filter({ hasText: "View once" }).waitFor({ timeout: T }));
   await B2.goto(benChat);
-  await check("Ben's phone shows the same tile", B2.locator("[data-view-once]").last().getByText("Photo · View once", { exact: true }).waitFor({ timeout: T }));
+  await check("Ben's phone shows the same tile", B2.locator("[data-view-once]").last().filter({ hasText: "View once" }).waitFor({ timeout: T }));
   await B.waitForTimeout(300);
   await shot(B, "2-b-view-once-tile.png");
 
@@ -277,13 +277,14 @@ try {
   await shot(B, "3-b-view-once-open.png");
   await B.keyboard.press("Escape");
   await onceViewer.waitFor({ state: "detached", timeout: T });
-  await check("after closing, the message leaves Ben's chat altogether", B.locator("[data-view-once]").waitFor({ state: "detached", timeout: T }));
-  await check("and his phone's, without a reload", B2.locator("[data-view-once]").waitFor({ state: "detached", timeout: T }));
-  await check("and the sender's, now that it has been opened", A.locator("[data-view-once-bubble]").waitFor({ state: "detached", timeout: T }));
+  await check("after closing, it stays in Ben's chat as Opened", B.locator("[data-view-once][data-opened=true]").getByText("Opened", { exact: true }).waitFor({ timeout: T }));
+  await check("and on his phone, without a reload", B2.locator("[data-view-once][data-opened=true]").waitFor({ timeout: T }));
+  await check("and the sender sees that it has been opened", A.locator("[data-view-once-bubble]").filter({ hasText: "Photo · Opened" }).waitFor({ timeout: T }));
+  await shot(B, "3b-b-view-once-opened.png");
   await B.reload();
   await ready(B);
-  const reopenButtons = await B.locator("[data-view-once]").count();
-  log(reopenButtons === 0, "after a reload it is still gone", `${reopenButtons} left`);
+  await B.locator("[data-view-once][data-opened=true]").waitFor({ timeout: T });
+  log((await B.locator("button[data-view-once]").count()) === 0, "after a reload it still can't be opened again");
   const served = mediaHits.filter((h) => h.status === 200);
   log(served.length === 1, "the file was served exactly once", JSON.stringify(mediaHits.map((h) => h.status)));
   const fileUrl = served[0]?.url;
@@ -295,6 +296,25 @@ try {
     log(sender === 200, "the sender can still fetch their own file", String(sender));
   }
   await shot(B2, "4-b2-view-once-opened-phone.png");
+  // Asked for again, sent once more, opened once more.
+  log((await A.locator("[data-once-again]").count()) === 0, "the sender has no Send again before being asked");
+  await B2.getByRole("button", { name: "Ask again", exact: true }).click();
+  await check("asked on the phone, it says Asked on both of Ben's devices", Promise.all([B, B2].map((p) => p.locator("[data-once-again=ask]").filter({ hasText: "Asked" }).waitFor({ timeout: T }))));
+  await check("the sender has Send again under it", A.getByRole("button", { name: "Send again", exact: true }).waitFor({ timeout: T }));
+  await A.waitForTimeout(400);
+  await shot(A, "4b-a-view-once-send-again.png");
+  await shot(B2, "4c-b2-view-once-asked.png");
+  await A.getByRole("button", { name: "Send again", exact: true }).click();
+  await check("Ben gets it once more", B.locator("button[data-view-once]").waitFor({ timeout: T }));
+  await check("the first can't be asked for again, on either side", Promise.all([A, B, B2].map((p) => p.locator("[data-once-again]").first().waitFor({ state: "detached", timeout: T }))));
+  await A.locator("[data-view-once-bubble]").filter({ hasText: "Photo · Sent again" }).waitFor({ timeout: T });
+  await shot(A, "4d-a-view-once-sent-again.png");
+  await B.locator("button[data-view-once]").click();
+  await onceViewer.waitFor({ timeout: T });
+  await check("and it opens that once", B.waitForFunction(() => document.querySelector('[role=dialog][aria-label="View once photo"] img')?.naturalWidth > 0, null, { timeout: T }));
+  await B.keyboard.press("Escape");
+  await onceViewer.waitFor({ state: "detached", timeout: T });
+  await check("then says Opened as well", B.waitForFunction(() => document.querySelectorAll("[data-view-once][data-opened=true]").length === 2, null, { timeout: T }));
 
   // ===== 2. The photo editor: rotate and crop =====
   const land = await makePng(A, 400, 200, "landscape.png");

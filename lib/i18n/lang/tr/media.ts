@@ -370,4 +370,7 @@ export const tr: Translation<typeof en> = {
   "viewOnce.textNoun": "Mesaj",
   "viewOnce.openText": "Bir kez görüntülenen mesajı aç",
   "viewOnce.tapToClose": "Kapatmak için herhangi bir yere dokun",
+  "viewOnce.asked": "İstendi",
+  "viewOnce.sendAgain": "Tekrar gönder",
+  "viewOnce.sentAgain": "Tekrar gönderildi",
 };

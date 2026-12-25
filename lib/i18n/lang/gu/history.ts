@@ -26,4 +26,5 @@ export const gu: Translation<typeof en> = {
   which: "કઈ ચેટ?",
   choose: "ચેટ પસંદ કરો",
   syncing: "અમે બેકગ્રાઉન્ડમાં તમારા મેસેજ સિંક કરી રહ્યા છીએ.",
+  "canClose": "તમે આ બંધ કરી શકો છો.",
 };

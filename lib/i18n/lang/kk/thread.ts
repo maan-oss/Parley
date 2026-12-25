@@ -959,7 +959,7 @@ export const kk: Translation<typeof en> = {
   "place.byCar": "Көлікпен",
   "send.silentSub": "{name} телефоны дыбыс шығармайды",
   "send.silentLate": "Кеш болды: {name} оянбайды",
-  "send.viewOnceSub": "Көрілген соң чаттан жоғалады",
+  "send.viewOnceSub": "Бір рет қана ашылады",
   "event.pin": "Аяқталғанша чатқа бекіту",
   "intro.short": "Шифрланған",
   "slowMode.on": "Баяу режим қосулы, {time} күтіңіз",

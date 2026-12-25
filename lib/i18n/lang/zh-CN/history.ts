@@ -24,4 +24,5 @@ export const zhCN: Translation<typeof en> = {
   which: "哪些聊天？",
   choose: "选择聊天",
   syncing: "我们正在后台同步你的消息。",
+  "canClose": "您可以关闭此页面。",
 };

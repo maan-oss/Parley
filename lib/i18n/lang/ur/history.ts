@@ -24,4 +24,5 @@ export const ur: Translation<typeof en> = {
   which: "کون سی چیٹس؟",
   choose: "چیٹس چنیں",
   syncing: "ہم پس منظر میں آپ کے پیغامات سنک کر رہے ہیں۔",
+  "canClose": "آپ اسے بند کر سکتے ہیں۔",
 };

@@ -24,4 +24,5 @@ export const az: Translation<typeof en> = {
   which: "Hansı söhbətlər?",
   choose: "Söhbətləri seçin",
   syncing: "Mesajlarınızı arxa fonda sinxronlaşdırırıq.",
+  "canClose": "Bunu bağlaya bilərsiniz.",
 };

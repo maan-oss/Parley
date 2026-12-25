@@ -371,4 +371,7 @@ export const fr: Translation<typeof en> = {
   "viewOnce.textNoun": "Message",
   "viewOnce.openText": "Ouvrir le message à vue unique",
   "viewOnce.tapToClose": "Touchez n’importe où pour fermer",
+  "viewOnce.asked": "Demandé",
+  "viewOnce.sendAgain": "Renvoyer",
+  "viewOnce.sentAgain": "Renvoyé",
 };

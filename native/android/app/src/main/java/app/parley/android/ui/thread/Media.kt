@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import app.parley.android.ui.components.hinted
 import app.parley.android.data.t
 import androidx.compose.foundation.layout.statusBars
@@ -403,7 +405,9 @@ fun OnceMark(color: Color, size: androidx.compose.ui.unit.TextUnit) {
  * close), with screenshots and screen recording blocked while it shows.
  */
 @Composable
-fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
+fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
+    val video = kind == "video"
+    var words by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val repo = ParleyApp.instance.repo
     var bmp by remember { mutableStateOf<Bitmap?>(null) }
@@ -422,7 +426,9 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
             onClose()
             return@LaunchedEffect
         }
-        if (video) {
+        if (kind == "text") {
+            words = String(bytes)
+        } else if (video) {
             file = withContext(Dispatchers.IO) {
                 java.io.File(context.cacheDir, "once").apply { mkdirs() }.let { dir -> java.io.File(dir, "$messageId.mp4").apply { writeBytes(bytes) } }
             }
@@ -441,6 +447,10 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
         when {
             bmp != null -> Image(bmp!!.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
             f != null -> OncePlayer(f)
+            // View once words (messages.tsx ViewOnceWords): large, in the middle; they can't be selected or copied.
+            words != null -> Box(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 96.dp).verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
+                Txt(words!!, P.type.headline.copy(fontSize = 24.sp, lineHeight = 32.sp), color = Color.White, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, align = androidx.compose.ui.text.style.TextAlign.Center)
+            }
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }
         Row(Modifier.statusBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -448,7 +458,7 @@ fun OnceViewer(messageId: String, video: Boolean, onClose: () -> Unit) {
                 Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
             }
             Spacer(Modifier.width(12.dp))
-            Txt(if (video) t("media.viewOnce.videoTitle") else t("media.viewOnce.photoTitle"), P.type.headline, color = Color.White)
+            Txt(t(if (kind == "text") "media.viewOnce.textTitle" else if (video) "media.viewOnce.videoTitle" else "media.viewOnce.photoTitle"), P.type.headline, color = Color.White)
         }
     }
 }

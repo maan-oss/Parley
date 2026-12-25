@@ -24,4 +24,5 @@ export const es: Translation<typeof en> = {
   which: "¿Qué chats?",
   choose: "Elegir chats",
   syncing: "Estamos sincronizando tus mensajes en segundo plano.",
+  "canClose": "Puedes cerrar esto.",
 };

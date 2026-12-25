@@ -569,4 +569,5 @@ export const ko: Translation<typeof en> = {
   "front.past": "지난 일정",
   "group.same": "이 사람들과 새 그룹",
   "plan.approve": "손님을 먼저 승인",
+  "alert.onceAsked": "다시 보고 싶어해요",
 };

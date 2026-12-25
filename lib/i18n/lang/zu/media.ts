@@ -370,4 +370,7 @@ export const zu: Translation<typeof en> = {
   "viewOnce.textNoun": "Umlayezo",
   "viewOnce.openText": "Vula umlayezo obukwa kanye",
   "viewOnce.tapToClose": "Thepha noma kuphi ukuze uvale",
+  "viewOnce.asked": "Kuceliwe",
+  "viewOnce.sendAgain": "Thumela futhi",
+  "viewOnce.sentAgain": "Kuthunyelwe futhi",
 };

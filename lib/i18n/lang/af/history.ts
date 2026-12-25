@@ -24,4 +24,5 @@ export const af: Translation<typeof en> = {
   which: "Watter kletse?",
   choose: "Kies kletse",
   syncing: "Ons sinkroniseer jou boodskappe in die agtergrond.",
+  "canClose": "Jy kan dit toemaak.",
 };

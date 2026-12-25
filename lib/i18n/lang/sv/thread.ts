@@ -959,7 +959,7 @@ export const sv: Translation<typeof en> = {
   "place.byCar": "Med bil",
   "send.silentSub": "{name}s telefon låter inte",
   "send.silentLate": "Det är sent: {name} väcks inte",
-  "send.viewOnceSub": "Borta ur chatten när det setts",
+  "send.viewOnceSub": "Kan bara öppnas en gång",
   "event.pin": "Fäst i chatten tills det är över",
   "intro.short": "Krypterad",
   "slowMode.on": "Långsamt läge är på, vänta {time}",

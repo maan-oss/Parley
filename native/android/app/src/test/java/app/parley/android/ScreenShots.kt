@@ -1747,6 +1747,8 @@ class ScreenShots {
         val chat = runBlocking { first.openDirect(ravi.me()!!.id) }
         first.sendText(chat, "The boat leaves at nine", null)
         val mina = friend("Mina Park")
+        // A long list to pick from.
+        for (n in listOf("Trail crew", "Book club", "Flat 12", "Sunday football", "Year 9 parents", "Coast road", "Film night", "Work lunch", "Garden swap", "Choir", "Climbing", "Cousins", "Bake sale", "Dog walkers", "Night shift", "Quiz team")) runBlocking { first.newGroup(n, "", listOf(ravi.me()!!.id)) }
         val other = runBlocking { first.openDirect(mina.me()!!.id) }
         first.sendText(other, "Not this one", null)
         waitFor("the other sent") { first.messages(other, null, 20).any { it.body == "Not this one" && it.ticks != "failed" && it.ticks != "pending" } }
@@ -1759,19 +1761,29 @@ class ScreenShots {
         shot("264-sync-offer")
         // Only Ravi's.
         compose.onNodeWithText("Choose chats").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        shot("264-sync-picker")
+        compose.onNodeWithText("Select all").performClick()
+        repeat(12) { compose.mainClock.advanceTimeBy(50) }
+        shot("264-sync-picker-all")
+        compose.onNodeWithText("Select all").performClick()
+        compose.onAllNodesWithText("Personal").onLast().performClick()
         repeat(12) { compose.mainClock.advanceTimeBy(50) }
         compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
         repeat(12) { compose.mainClock.advanceTimeBy(50) }
         shot("264-sync-choose")
+        compose.onNodeWithText("Done", substring = true).performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50) }
+        shot("264-sync-chosen")
         compose.onNodeWithText("Bring them here").performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
         compose.onAllNodesWithText("Enjoy your chats").onFirst().assertExists()
         shot("264-sync-enjoy")
         waitFor("quiet") { compose.mainClock.advanceTimeBy(100); e.coming.value == "away" }
         // The other device is off: the drawer goes on saying they sync in the background, and only the note, once it is closed, says more.
-        compose.onNodeWithText("We\u2019re syncing your messages in the background.").assertExists()
+        compose.onNodeWithText("We\u2019re syncing your messages in the background.\nYou can close this.").assertExists()
         shot("265-sync-away")
-        compose.onNodeWithText("Done").performClick()
+        compose.onNodeWithText("Close").performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) }
         compose.onNodeWithText("Open Parley on your other device").assertExists()
         shot("265-sync-note")
@@ -2780,7 +2792,32 @@ class ScreenShots {
         shot("36-view-once-open")
         compose.onNodeWithContentDescription("Close").performClick()
         compose.waitUntil(8_000) { compose.onAllNodesWithText("Opened").fetchSemanticsNodes().isNotEmpty() }
+        repeat(10) { compose.mainClock.advanceTimeBy(50) }
         shot("37-view-once-opened")
+        // Asked for again: Ravi is told, sends it once more, and it opens once more; the first can't be asked for again.
+        compose.onNodeWithText("Ask again").performClick()
+        waitFor("Ravi asked") { runBlocking { ravi.refresh() }; ravi.messages(chat, null, 20).any { it.id == once && it.metaJson.contains("askedBy") } }
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("Asked").fetchSemanticsNodes().isNotEmpty() }
+        shot("37-view-once-asked")
+        org.junit.Assert.assertEquals("", runBlocking { ravi.resendViewOnce(once) })
+        waitFor("sent again") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 50).count { it.viewOnce && !it.waiting } == 2 }
+        waitFor("no more asking") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 50).any { it.id == once && it.metaJson.contains("resent") } }
+        val second = repo.engine.messages(chat, null, 50).first { it.viewOnce && it.id != once }
+        org.junit.Assert.assertTrue("the same picture", runBlocking { repo.engine.openViewOnce(second.id) }.contentEquals(out.toByteArray()))
+        org.junit.Assert.assertTrue("not a second time", runCatching { runBlocking { repo.engine.openViewOnce(second.id) } }.isFailure)
+        // This person's own: opened there, asked for, sent again from under it. And words that open once.
+        val mine = repo.engine.sendMedia(chat, "image", out.toByteArray(), "image/jpeg", """{"w":600,"h":800,"viewOnce":true}""", "", null)
+        waitFor("Ravi has mine") { runBlocking { ravi.refresh() }; ravi.messages(chat, null, 50).any { it.id == mine && !it.waiting } }
+        runBlocking { ravi.openViewOnce(mine) }
+        org.junit.Assert.assertEquals("", runBlocking { ravi.askViewOnce(mine) })
+        compose.waitUntil(12_000) { runBlocking { repo.refresh() }; compose.onAllNodesWithText("Send again").fetchSemanticsNodes().isNotEmpty() }
+        repeat(10) { compose.mainClock.advanceTimeBy(50) }
+        shot("37-view-once-send-again")
+        compose.onNodeWithText("Send again").performClick()
+        waitFor("Ravi has it again") { runBlocking { ravi.refresh() }; ravi.messages(chat, null, 50).count { it.viewOnce && it.senderId == me && !it.waiting } == 2 }
+        compose.waitUntil(8_000) { runBlocking { repo.refresh() }; compose.onAllNodesWithText("Send again").fetchSemanticsNodes().isEmpty() }
+        repeat(20) { compose.mainClock.advanceTimeBy(50) }
+        shot("37-view-once-sent-again")
     }
 
     @Test

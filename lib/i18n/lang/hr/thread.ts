@@ -991,7 +991,7 @@ export const hr: Translation<typeof en> = {
   "place.byCar": "Autom",
   "send.silentSub": "Telefon osobe {name} neće zazvoniti",
   "send.silentLate": "Kasno je: {name} se neće probuditi",
-  "send.viewOnceSub": "Nestaje iz chata nakon gledanja",
+  "send.viewOnceSub": "Otvara se samo jednom",
   "event.pin": "Prikvači u chatu dok ne završi",
   "intro.short": "Šifrirano",
   "slowMode.on": "Spori način je uključen, pričekaj {time}",

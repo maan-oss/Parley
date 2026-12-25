@@ -370,4 +370,7 @@ export const mr: Translation<typeof en> = {
   "viewOnce.textNoun": "संदेश",
   "viewOnce.openText": "एकदाच पाहण्याचा संदेश उघडा",
   "viewOnce.tapToClose": "बंद करण्यासाठी कुठेही टॅप करा",
+  "viewOnce.asked": "विचारले",
+  "viewOnce.sendAgain": "पुन्हा पाठवा",
+  "viewOnce.sentAgain": "पुन्हा पाठवले",
 };

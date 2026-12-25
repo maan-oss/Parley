@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { CircleAlert, CircleCheck, X } from "lucide-react";
 import type { HistoryEvent } from "@/lib/protocol";
 import type { Chat } from "@/lib/types";
@@ -11,7 +11,8 @@ import { DeviceIcon } from "./device-name";
 import { useApp } from "./provider";
 import { SheetSteps, StepBar } from "./sheet-steps";
 import { StepScene } from "./step-scene";
-import { Avatar, Button, IconButton, PickMark, Sheet, Spinner, spring } from "./ui";
+import { Avatar, Button, IconButton, PickMark, Sheet, Spinner, Unfold, spring } from "./ui";
+import { SearchField } from "./pickers";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 
@@ -163,12 +164,12 @@ const sinceOf = (r: Range) => (r === "month" ? Date.now() - 31 * DAY : r === "ha
 // its picture goes on while they do, with how much has come. Closed, the small note over the chat list carries on saying so.
 export function EarlierOffer() {
   const { t } = useI18n();
-  const { state } = useApp();
   const offer = useSyncExternalStore(onEarlierOffer, earlierOffer, () => null);
   const [ready, setReady] = useState(false);
   const [coming, setComing] = useState(false);
   const [pick, setPick] = useState<Range>("year");
   const [some, setSome] = useState(false);
+  const [choosing, setChoosing] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   useEffect(() => {
     if (!offer) return;
@@ -192,10 +193,6 @@ export function EarlierOffer() {
     setComing(false);
     closeEarlierOffer();
   };
-  // Locked chats keep their names to themselves here too; they come with "All".
-  const at = (c: Chat) => state.messages[c.id]?.at(-1)?.createdAt ?? 0;
-  const chats = coming ? [] : state.chats.filter((c) => !c.locked).sort((a, b) => at(b) - at(a));
-  const nameOf = (c: Chat) => (c.kind === "direct" && c.memberIds.every((id) => id === state.me.id) ? state.me.name : c.name);
   return (
     <>
     <Follow />
@@ -207,24 +204,7 @@ export function EarlierOffer() {
           <div className="flex flex-col px-5 pb-6" data-earlier-offer>
             <Choices2 label={t("history.range.title")} value={pick} options={RANGES.map((r) => [r, t(RANGE_KEY[r])] as const)} onPick={setPick} />
             <div className="h-4" />
-            <Choices2 label={t("history.which")} value={some ? "some" : "all"} options={[["all", t("chats.filter.all")], ["some", t("history.choose")]] as const} onPick={(v) => setSome(v === "some")} />
-            {some && (
-              <ul className="glass mt-2.5 max-h-[248px] overflow-y-auto overscroll-contain rounded-[22px]" aria-label={t("history.choose")}>
-                {chats.map((c) => {
-                  const on = picked.includes(c.id);
-                  const name = nameOf(c);
-                  return (
-                    <li key={c.id}>
-                      <button type="button" role="checkbox" aria-checked={on} onClick={() => setPicked((l) => (on ? l.filter((x) => x !== c.id) : [...l, c.id]))} className="flex h-14 w-full items-center gap-3 px-3.5 text-start">
-                        <Avatar name={name} hue={c.hue} photo={c.photo} size={36} />
-                        <span className="min-w-0 flex-1 truncate text-[15.5px]" dir="auto">{name}</span>
-                        <PickMark on={on} />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+            <Choices2 label={t("history.which")} value={some ? "some" : "all"} options={[["all", t("chats.filter.all")], ["some", some && picked.length ? t("settings.business.labels.chats", { count: picked.length }) : t("history.choose")]] as const} onPick={(v) => (v === "some" ? setChoosing(true) : setSome(false))} />
             <div className="mt-5 grid gap-2">
               <Button onClick={bring} disabled={some && picked.length === 0}>{t("history.offerYes")}</Button>
               <Button variant="glass" onClick={close}>{t("history.notNow")}</Button>
@@ -233,9 +213,136 @@ export function EarlierOffer() {
         )}
       </SheetSteps>
     </Sheet>
+    {/* The chats have a drawer of their own, over the offer, which comes back as this one closes. */}
+    <Sheet open={showing && !coming && choosing} onClose={() => setChoosing(false)} title={t("history.choose")} className="h-[88dvh] md:h-[min(720px,82vh)]" bodyClassName="flex flex-col">
+      <ChatPicker
+        chosen={some ? picked : []}
+        onDone={(ids) => {
+          setPicked(ids);
+          setSome(ids.length > 0);
+          setChoosing(false);
+        }}
+      />
+    </Sheet>
     </>
   );
 }
+
+// Which chats to bring, made for a long list: a search, All or Groups, the ones chosen along the top (a tap takes one off again),
+// Select all for what is shown, and only the rows in view drawn. Locked chats aren't named here; they come with "All".
+const ROW = 62;
+function ChatPicker({ chosen, onDone }: { chosen: string[]; onDone: (ids: string[]) => void }) {
+  const { t } = useI18n();
+  const { state } = useApp();
+  const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set(chosen));
+  const [q, setQ] = useState("");
+  const [kind, setKind] = useState<"all" | "personal" | "groups">("all");
+  const [view, setView] = useState({ top: 0, height: 900 });
+  const list = useRef<HTMLDivElement>(null);
+  const me = state.me;
+  const rows = useMemo(() => {
+    const at = (c: Chat) => state.messages[c.id]?.at(-1)?.createdAt ?? 0;
+    // A group's name is sealed, and may not be open on this new device yet ("Group"): it is told apart by who is in it.
+    const nameOf = (c: Chat) => {
+      if (c.kind === "direct") return c.memberIds.every((id) => id === me.id) ? me.name : c.name;
+      const who = c.name === "Group" ? c.memberIds.filter((id) => id !== me.id).slice(0, 4).map((id) => state.users[id]?.name.split(" ")[0]).filter(Boolean).join(", ") : "";
+      return who || c.name;
+    };
+    return state.chats
+      .filter((c) => !c.locked)
+      .map((c) => ({ c, at: at(c), name: nameOf(c) }))
+      .sort((a, b) => b.at - a.at);
+  }, [state.chats, state.messages, state.users, me.id, me.name]);
+  const needle = q.trim().toLocaleLowerCase();
+  const shown = rows.filter(({ c, name }) => (kind === "all" || (kind === "groups") === (c.kind !== "direct")) && (!needle || name.toLocaleLowerCase().includes(needle)));
+  const every = shown.length > 0 && shown.every(({ c }) => picked.has(c.id));
+  const change = (ids: string[], on: boolean) =>
+    setPicked((before) => {
+      const next = new Set(before);
+      for (const id of ids) if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  // A new search or filter starts from the top of what it finds.
+  const from = (set: () => void) => {
+    set();
+    list.current?.scrollTo({ top: 0 });
+  };
+  const first = Math.max(0, Math.floor(view.top / ROW) - 6);
+  const last = Math.min(shown.length, Math.ceil((view.top + view.height) / ROW) + 6);
+  const top = rows.filter(({ c }) => picked.has(c.id));
+  return (
+    <>
+      <div className="flex min-h-0 flex-1 flex-col" data-chat-picker>
+        <div className="px-5">
+          <SearchField value={q} onChange={(v) => from(() => setQ(v))} placeholder={t("common.search")} />
+          <div className="mt-3 flex items-center gap-2" role="radiogroup" aria-label={t("chats.filter.label")}>
+            {(["all", "personal", "groups"] as const).map((k) => (
+              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => from(() => setKind(k))} className={"h-9 rounded-full px-4 text-[14px] font-medium transition-[scale] duration-150 active:scale-[0.96] " + (kind === k ? "metal" : "bg-foreground/[0.07]")}>
+                {t(k === "all" ? "chats.filter.all" : k === "groups" ? "chats.filter.groups" : "chats.filter.personal")}
+              </button>
+            ))}
+          </div>
+        </div>
+        <AnimatePresence initial={false}>
+          {top.length > 0 && (
+            <Unfold as="ul" key="chosen" className="no-scrollbar flex shrink-0 gap-3 overflow-x-auto px-5 pt-3.5">
+              {top.slice(0, 40).map(({ c, name }) => (
+                <li key={c.id} className="w-[52px] shrink-0">
+                  <button type="button" onClick={() => change([c.id], false)} aria-label={t("groups.broadcast.remove", { name })} className="flex w-full flex-col items-center gap-1 transition-[scale] duration-150 active:scale-[0.94]">
+                    <span className="relative">
+                      <Avatar name={name} hue={c.hue} photo={c.photo} size={44} />
+                      <span className="absolute -end-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-foreground text-background ring-2 ring-background">
+                        <X size={10} strokeWidth={3} />
+                      </span>
+                    </span>
+                    <span className="w-full truncate text-center text-[11.5px] font-medium" dir="auto">{name.split(" ")[0]}</span>
+                  </button>
+                </li>
+              ))}
+            </Unfold>
+          )}
+        </AnimatePresence>
+        {shown.length > 0 && (
+          <button type="button" role="checkbox" aria-checked={every} onClick={() => change(shown.map(({ c }) => c.id), !every)} className="mx-5 mt-2 flex h-12 shrink-0 items-center justify-between border-b border-foreground/[0.08] text-[15px] font-semibold">
+            {t("settings.manage.selectAll")}
+            <PickMark on={every} />
+          </button>
+        )}
+        <div
+          ref={(el) => {
+            list.current = el;
+            if (el && el.clientHeight && el.clientHeight !== view.height) setView({ top: el.scrollTop, height: el.clientHeight });
+          }}
+          onScroll={(e) => setView({ top: e.currentTarget.scrollTop, height: e.currentTarget.clientHeight })}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain"
+        >
+          <ul className="relative" style={{ height: shown.length * ROW }}>
+            {shown.slice(first, last).map(({ c, name }, i) => {
+              const on = picked.has(c.id);
+              return (
+                <li key={c.id} aria-setsize={shown.length} aria-posinset={first + i + 1} className="absolute inset-x-0" style={{ top: (first + i) * ROW, height: ROW }}>
+                  <button type="button" role="checkbox" aria-checked={on} onClick={() => change([c.id], !on)} className="flex size-full items-center gap-3.5 px-5 text-start transition-colors duration-150 active:bg-foreground/[0.05]">
+                    <Avatar name={name} hue={c.hue} photo={c.photo} size={44} />
+                    <span className="min-w-0 flex-1 truncate text-[16px] font-medium" dir="auto">{name}</span>
+                    <PickMark on={on} />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          {shown.length === 0 && <p className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("calls.pick.noMatch")}</p>}
+        </div>
+      </div>
+      <div className="border-t border-foreground/[0.08] px-5 pt-3 pb-5">
+        <Button className="w-full" disabled={picked.size === 0} onClick={() => onDone(top.map(({ c }) => c.id))}>
+          {picked.size ? `${t("common.done")} · ${t("settings.business.labels.chats", { count: picked.size })}` : t("common.done")}
+        </Button>
+      </div>
+    </>
+  );
+}
+
 // Two across: each with its mark, the picked one's words a little heavier.
 function Choices2<V extends string>({ label, value, options, onPick }: { label: string; value: V; options: readonly (readonly [V, string])[]; onPick: (v: V) => void }) {
   return (
@@ -265,11 +372,12 @@ function Coming({ onDone }: { onDone: () => void }) {
         <StepScene name="enjoy" loop />
       </span>
       <p role="status" className="mt-3 text-[13.5px] tracking-[-0.01em] text-muted-foreground">{t(here ? "history.arrived" : "history.syncing")}</p>
+      {!here && <p className="mt-0.5 text-[13.5px] tracking-[-0.01em] text-muted-foreground">{t("history.canClose")}</p>}
       <div className="mt-4">
         <StepBar fraction={here ? 1 : part > 0 ? Math.min(0.96, Math.max(0.08, part)) : null} />
       </div>
       <Button className="mt-5 w-full" onClick={onDone}>
-        {t("common.done")}
+        {t(here ? "common.done" : "common.close")}
       </Button>
     </div>
   );

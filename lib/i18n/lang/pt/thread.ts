@@ -970,7 +970,7 @@ export const pt: Translation<typeof en> = {
   "place.byCar": "De carro",
   "send.silentSub": "O celular de {name} não vai tocar",
   "send.silentLate": "Está tarde: {name} não será acordado",
-  "send.viewOnceSub": "Some da conversa depois de visto",
+  "send.viewOnceSub": "Só abre uma vez",
   "event.pin": "Fixar na conversa até acabar",
   "intro.short": "Criptografado",
   "slowMode.on": "O modo lento está ativado, aguarde {time}",

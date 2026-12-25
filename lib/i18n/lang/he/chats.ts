@@ -581,4 +581,5 @@ export const he: Translation<typeof en> = {
   "front.past": "קודמים",
   "group.same": "קבוצה חדשה עם האנשים האלה",
   "plan.approve": "אישור אורחים תחילה",
+  "alert.onceAsked": "רוצה לראות את זה שוב",
 };

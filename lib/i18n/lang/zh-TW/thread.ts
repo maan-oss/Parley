@@ -959,7 +959,7 @@ export const zhTW: Translation<typeof en> = {
   "place.byCar": "開車",
   "send.silentSub": "{name} 的手機不會發出聲音",
   "send.silentLate": "時間不早了：不會吵醒 {name}",
-  "send.viewOnceSub": "看過後從聊天中消失",
+  "send.viewOnceSub": "只能開啟一次",
   "event.pin": "在聊天中釘選直到結束",
   "intro.short": "已加密",
   "slowMode.on": "慢速模式已開啟，請等待 {time}",

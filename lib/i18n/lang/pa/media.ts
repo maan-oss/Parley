@@ -370,4 +370,7 @@ export const pa: Translation<typeof en> = {
   "viewOnce.textNoun": "ਸੁਨੇਹਾ",
   "viewOnce.openText": "ਇੱਕ ਵਾਰ ਦੇਖਣ ਵਾਲਾ ਸੁਨੇਹਾ ਖੋਲ੍ਹੋ",
   "viewOnce.tapToClose": "ਬੰਦ ਕਰਨ ਲਈ ਕਿਤੇ ਵੀ ਟੈਪ ਕਰੋ",
+  "viewOnce.asked": "ਪੁੱਛਿਆ ਗਿਆ",
+  "viewOnce.sendAgain": "ਦੁਬਾਰਾ ਭੇਜੋ",
+  "viewOnce.sentAgain": "ਦੁਬਾਰਾ ਭੇਜਿਆ",
 };

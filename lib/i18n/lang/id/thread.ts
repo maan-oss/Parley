@@ -959,7 +959,7 @@ export const id: Translation<typeof en> = {
   "place.byCar": "Naik mobil",
   "send.silentSub": "Ponsel {name} tidak akan berbunyi",
   "send.silentLate": "Sudah larut: {name} tidak akan terbangun",
-  "send.viewOnceSub": "Hilang dari chat setelah dilihat",
+  "send.viewOnceSub": "Hanya bisa dibuka sekali",
   "event.pin": "Sematkan di chat sampai selesai",
   "intro.short": "Terenkripsi",
   "slowMode.on": "Mode lambat aktif, tunggu {time}",

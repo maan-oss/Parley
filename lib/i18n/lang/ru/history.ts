@@ -24,4 +24,5 @@ export const ru: Translation<typeof en> = {
   which: "Какие чаты?",
   choose: "Выбрать чаты",
   syncing: "Мы синхронизируем ваши сообщения в фоне.",
+  "canClose": "Это окно можно закрыть.",
 };

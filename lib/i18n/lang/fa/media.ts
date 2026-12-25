@@ -370,4 +370,7 @@ export const fa: Translation<typeof en> = {
   "viewOnce.textNoun": "پیام",
   "viewOnce.openText": "باز کردن پیام یک‌بار دیدنی",
   "viewOnce.tapToClose": "برای بستن هر جا ضربه بزنید",
+  "viewOnce.asked": "درخواست شد",
+  "viewOnce.sendAgain": "ارسال دوباره",
+  "viewOnce.sentAgain": "دوباره ارسال شد",
 };

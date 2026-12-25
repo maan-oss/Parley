@@ -376,4 +376,7 @@ export const lv: Translation<typeof en> = {
   "viewOnce.textNoun": "Ziņa",
   "viewOnce.openText": "Atvērt vienreiz skatāmu ziņu",
   "viewOnce.tapToClose": "Pieskarieties jebkur, lai aizvērtu",
+  "viewOnce.asked": "Palūgts",
+  "viewOnce.sendAgain": "Sūtīt vēlreiz",
+  "viewOnce.sentAgain": "Nosūtīts vēlreiz",
 };

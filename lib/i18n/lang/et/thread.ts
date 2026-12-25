@@ -959,7 +959,7 @@ export const et: Translation<typeof en> = {
   "place.byCar": "Autoga",
   "send.silentSub": "{name} telefon ei tee häält",
   "send.silentLate": "On hilja: {name} ei ärka selle peale",
-  "send.viewOnceSub": "Kaob vestlusest pärast vaatamist",
+  "send.viewOnceSub": "Avaneb ainult ühe korra",
   "event.pin": "Kinnita vestlusse, kuni see on läbi",
   "intro.short": "Krüpteeritud",
   "slowMode.on": "Aeglane režiim on sees, oota {time}",

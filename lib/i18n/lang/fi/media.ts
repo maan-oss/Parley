@@ -370,4 +370,7 @@ export const fi: Translation<typeof en> = {
   "viewOnce.textNoun": "Viesti",
   "viewOnce.openText": "Avaa kertakatseltava viesti",
   "viewOnce.tapToClose": "Sulje napauttamalla mihin tahansa",
+  "viewOnce.asked": "Pyydetty",
+  "viewOnce.sendAgain": "Lähetä uudelleen",
+  "viewOnce.sentAgain": "Lähetetty uudelleen",
 };

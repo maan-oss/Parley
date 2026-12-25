@@ -1,5 +1,11 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import app.parley.android.ui.icons.Glyphs
+import androidx.compose.ui.semantics.role
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.graphics.drawOutline
@@ -1005,34 +1011,72 @@ fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Mod
 /** The text with every place the searched-for words appear marked, as a highlighter would. */
 
 /**
- * A view once photo or video: never drawn in the chat. The one it was sent to taps it to open it, once; after that, and on the
- * sender's side once it has been opened, it says Opened.
+ * A view once photo, video or message (messages.tsx ViewOnceBubble): never drawn in the chat. The one it was sent to taps it to
+ * open it, once; it then stays as Opened, with Ask again under it. Asked for, the sender's has Send again, which sends it one more
+ * time as a message of its own.
  */
 @Composable
 private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?, onOpenMedia: (String) -> Unit) {
-    val video = m.kind == "video"
-    val what = if (video) t("thread.preview.video") else t("thread.preview.photo")
+    val c = P.colors
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val details = remember(m.metaJson) { runCatching { org.json.JSONObject(m.metaJson) }.getOrDefault(org.json.JSONObject()) }
+    val asks = details.optJSONArray("askedBy")
+    val sentAgain = details.optBoolean("resent")
+    var busy by remember(m.id) { mutableStateOf(false) }
+    var asked by remember(m.id) { mutableStateOf(false) }
+    val asking = asked || (!m.mine && (asks?.length() ?: 0) > 0)
+    val wanted = m.mine && !sentAgain && (asks?.length() ?: 0) > 0
+    val noun = when {
+        m.kind == "text" -> t("media.viewOnce.textNoun")
+        m.kind != "video" -> t("thread.preview.photo")
+        details.optBoolean("videoNote") -> t("thread.preview.videoNote")
+        else -> t("thread.preview.video")
+    }
     val canOpen = !m.mine && !m.onceOpened
-    Row(
-        Modifier
-            .then(if (canOpen) Modifier.press(scaleTo = 0.97f) { onOpenMedia("once:${m.id}:${if (video) "video" else "image"}") } else Modifier)
-            .padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val ring = if (m.onceOpened) meta else fg
-        Box(
-            Modifier.size(26.dp).clip(CircleShape).then(if (m.onceOpened) Modifier.border(1.4.dp, ring.copy(alpha = 0.7f), CircleShape) else Modifier.background(ring)),
-            contentAlignment = Alignment.Center,
-        ) { OnceMark(if (m.onceOpened) ring else if (m.mine) P.colors.bubbleOut else P.colors.bubbleIn, 12.sp) }
-        Spacer(Modifier.width(8.dp))
-        Txt(
-            if (m.onceOpened) t("media.viewOnce.opened") else what,
-            P.type.callout,
-            color = if (m.onceOpened) meta else fg,
-            weight = if (m.onceOpened) null else FontWeight.SemiBold,
-        )
-        Spacer(Modifier.width(12.dp))
-        MetaRow(time, meta, ticks, false)
+    val label = t(when (m.kind) { "text" -> "media.viewOnce.openText"; "video" -> "media.viewOnce.openVideo"; else -> "media.viewOnce.openPhoto" })
+    val by = details.optJSONArray("openedBy")?.length() ?: 0
+    val under = when {
+        wanted -> t("chats.alert.onceAsked")
+        m.mine -> noun + " \u00b7 " + t(if (sentAgain) "media.viewOnce.sentAgain" else if (by > 0) "media.viewOnce.opened" else "media.viewOnce.notOpened")
+        else -> if (m.onceOpened) noun else t("media.viewOnce.title")
+    }
+    Column(Modifier.width(236.dp).padding(start = 9.dp, end = 9.dp, top = 8.dp, bottom = 7.dp)) {
+        Row(
+            if (canOpen) Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = label }.press(scaleTo = 0.97f) { onOpenMedia("once:${m.id}:${m.kind}") } else Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val shape = RoundedCornerShape(13.dp)
+            Box(Modifier.size(44.dp).then(if (canOpen) Modifier.metal(c, shape, lifted = false) else Modifier.clip(shape).background(fg.copy(alpha = 0.1f))), contentAlignment = Alignment.Center) {
+                androidx.compose.animation.AnimatedContent(m.onceOpened, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(140)) }, label = "once") { o ->
+                    Icon(if (o) Glyphs.viewOnceOpened else Glyphs.viewOnce, if (canOpen) c.metalText else fg, size = 22.dp, stroke = 1.8f)
+                }
+            }
+            Spacer(Modifier.width(11.dp))
+            Column(Modifier.weight(1f)) {
+                Txt(if (m.mine) t("media.viewOnce.title") else if (m.onceOpened) t("media.viewOnce.opened") else noun, P.type.callout.copy(fontSize = 15.sp, lineHeight = 19.sp), color = fg, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(under, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = meta, maxLines = 2)
+            }
+        }
+        if (wanted || (!m.mine && m.onceOpened && !sentAgain)) Row(
+            Modifier.padding(top = 9.dp).fillMaxWidth().height(40.dp).clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.1f))
+                .semantics { role = androidx.compose.ui.semantics.Role.Button }
+                .press(scaleTo = 0.98f, enabled = !busy && !(asking && !m.mine)) {
+                    if (m.mine) busy = true else asked = true
+                    repo.scope.launch {
+                        val code = if (m.mine) repo.engine.resendViewOnce(m.id) else repo.engine.askViewOnce(m.id)
+                        if (code.isNotEmpty()) {
+                            asked = false
+                            app.parley.android.ui.components.Toasts.show(t("errors.$code"))
+                        }
+                        busy = false
+                    }
+                },
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        ) {
+            if (busy) app.parley.android.ui.components.Spinner(fg, 15.dp) else Icon(if (asking && !m.mine) Lucide.check else Lucide.rotateCw, if (asking && !m.mine) meta else fg, size = 15.dp, stroke = 2.2f)
+            Txt(t(if (m.mine) "media.viewOnce.sendAgain" else if (asking) "media.viewOnce.asked" else "thread.askAgain"), P.type.callout.copy(fontSize = 14.sp, lineHeight = 18.sp), color = if (asking && !m.mine) meta else fg, weight = FontWeight.SemiBold, maxLines = 1)
+        }
+        Box(Modifier.align(Alignment.End).padding(top = 3.dp)) { MetaRow(time, meta, ticks, false) }
     }
 }
 

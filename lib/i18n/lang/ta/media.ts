@@ -370,4 +370,7 @@ export const ta: Translation<typeof en> = {
   "viewOnce.textNoun": "செய்தி",
   "viewOnce.openText": "ஒருமுறை பார்க்கும் செய்தியைத் திற",
   "viewOnce.tapToClose": "மூட எங்கும் தட்டவும்",
+  "viewOnce.asked": "கேட்கப்பட்டது",
+  "viewOnce.sendAgain": "மீண்டும் அனுப்பு",
+  "viewOnce.sentAgain": "மீண்டும் அனுப்பப்பட்டது",
 };

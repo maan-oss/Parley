@@ -370,4 +370,7 @@ export const de: Translation<typeof en> = {
   "viewOnce.textNoun": "Nachricht",
   "viewOnce.openText": "Nachricht zum einmaligen Ansehen öffnen",
   "viewOnce.tapToClose": "Zum Schließen irgendwo tippen",
+  "viewOnce.asked": "Angefragt",
+  "viewOnce.sendAgain": "Nochmal senden",
+  "viewOnce.sentAgain": "Nochmal gesendet",
 };

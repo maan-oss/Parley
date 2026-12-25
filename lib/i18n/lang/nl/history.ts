@@ -24,4 +24,5 @@ export const nl: Translation<typeof en> = {
   which: "Welke chats?",
   choose: "Chats kiezen",
   syncing: "We synchroniseren je berichten op de achtergrond.",
+  "canClose": "Je kunt dit sluiten.",
 };

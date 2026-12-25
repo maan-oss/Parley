@@ -569,4 +569,5 @@ export const gu: Translation<typeof en> = {
   "front.past": "વીતેલા",
   "group.same": "આ લોકો સાથે નવું ગ્રુપ",
   "plan.approve": "પહેલાં મહેમાનોને મંજૂર કરો",
+  "alert.onceAsked": "ફરી જોવા માંગે છે",
 };

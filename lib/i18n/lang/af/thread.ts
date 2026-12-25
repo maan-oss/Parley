@@ -959,7 +959,7 @@ export const af: Translation<typeof en> = {
   "place.byCar": "Met die motor",
   "send.silentSub": "{name} se foon sal nie ’n geluid maak nie",
   "send.silentLate": "Dis laat: {name} sal nie wakker gemaak word nie",
-  "send.viewOnceSub": "Weg uit die klets sodra dit gesien is",
+  "send.viewOnceSub": "Kan net een keer oopgemaak word",
   "event.pin": "Speld in die klets vas tot dit verby is",
   "intro.short": "Geënkripteer",
   "slowMode.on": "Stadige modus is aan, wag {time}",

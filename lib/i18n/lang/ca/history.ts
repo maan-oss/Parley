@@ -24,4 +24,5 @@ export const ca: Translation<typeof en> = {
   which: "Quins xats?",
   choose: "Tria els xats",
   syncing: "Estem sincronitzant els teus missatges en segon pla.",
+  "canClose": "Pots tancar això.",
 };

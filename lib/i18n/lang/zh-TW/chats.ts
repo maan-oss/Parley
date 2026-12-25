@@ -569,4 +569,5 @@ export const zhTW: Translation<typeof en> = {
   "front.past": "已結束",
   "group.same": "與這些人建立新群組",
   "plan.approve": "先核准賓客",
+  "alert.onceAsked": "想再看一次",
 };

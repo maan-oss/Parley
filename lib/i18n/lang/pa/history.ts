@@ -24,4 +24,5 @@ export const pa: Translation<typeof en> = {
   which: "ਕਿਹੜੀਆਂ ਚੈਟਾਂ?",
   choose: "ਚੈਟਾਂ ਚੁਣੋ",
   syncing: "ਅਸੀਂ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਸਿੰਕ ਕਰ ਰਹੇ ਹਾਂ।",
+  "canClose": "ਤੁਸੀਂ ਇਸਨੂੰ ਬੰਦ ਕਰ ਸਕਦੇ ਹੋ।",
 };

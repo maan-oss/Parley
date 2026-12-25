@@ -569,4 +569,5 @@ export const sv: Translation<typeof en> = {
   "front.past": "Tidigare",
   "group.same": "Ny grupp med de här personerna",
   "plan.approve": "Godkänn gäster först",
+  "alert.onceAsked": "Vill se det igen",
 };

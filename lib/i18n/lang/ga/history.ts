@@ -24,4 +24,5 @@ export const ga: Translation<typeof en> = {
   which: "Cé na comhráite?",
   choose: "Roghnaigh comhráite",
   syncing: "Táimid ag sioncronú do theachtaireachtaí sa chúlra.",
+  "canClose": "Is féidir leat é seo a dhúnadh.",
 };

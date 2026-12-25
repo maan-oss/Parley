@@ -959,7 +959,7 @@ export const zu: Translation<typeof en> = {
   "place.byCar": "Ngemoto",
   "send.silentSub": "Ifoni ka-{name} ngeke ikhale",
   "send.silentLate": "Sekuhlwile: u-{name} ngeke avuswe",
-  "send.viewOnceSub": "Iyanyamalala engxoxweni uma seyibonwe",
+  "send.viewOnceSub": "Kuvuleka kanye kuphela",
   "event.pin": "Phina engxoxweni kuze kuphele",
   "intro.short": "Kubetheliwe",
   "slowMode.on": "Imodi ehamba kancane ivuliwe, linda {time}",

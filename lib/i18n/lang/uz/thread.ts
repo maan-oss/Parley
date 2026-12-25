@@ -959,7 +959,7 @@ export const uz: Translation<typeof en> = {
   "place.byCar": "Mashinada",
   "send.silentSub": "{name} telefoni ovoz chiqarmaydi",
   "send.silentLate": "Kech bo‘ldi: {name} uyg‘onmaydi",
-  "send.viewOnceSub": "Ko‘rilgach chatdan yo‘qoladi",
+  "send.viewOnceSub": "Faqat bir marta ochiladi",
   "event.pin": "Tugaguncha chatda qadab qo‘yish",
   "intro.short": "Shifrlangan",
   "slowMode.on": "Sekin rejim yoqilgan, {time} kuting",

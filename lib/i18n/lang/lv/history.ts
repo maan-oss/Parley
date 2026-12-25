@@ -24,4 +24,5 @@ export const lv: Translation<typeof en> = {
   which: "Kuras sarunas?",
   choose: "Izvēlēties sarunas",
   syncing: "Mēs sinhronizējam jūsu ziņas fonā.",
+  "canClose": "Varat to aizvērt.",
 };

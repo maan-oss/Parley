@@ -370,4 +370,7 @@ export const ja: Translation<typeof en> = {
   "viewOnce.textNoun": "メッセージ",
   "viewOnce.openText": "1回だけ表示のメッセージを開く",
   "viewOnce.tapToClose": "どこかをタップして閉じる",
+  "viewOnce.asked": "依頼済み",
+  "viewOnce.sendAgain": "もう一度送信",
+  "viewOnce.sentAgain": "もう一度送信済み",
 };

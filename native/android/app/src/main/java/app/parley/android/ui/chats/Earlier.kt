@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -182,13 +183,9 @@ object Earlier {
         comingFrom = from
         Sheets.show(t("history.offerTitle")) { close ->
             val c = P.colors
-            val every by repo.chats.collectAsStateWithLifecycle()
-            // Locked chats keep their names to themselves here too; they come with "All".
-            val list = every.filter { !it.locked }
-            val me = repo.me.collectAsStateWithLifecycle().value
             var pick by remember { mutableStateOf("year") }
             var some by remember { mutableStateOf(false) }
-            val picked = remember { androidx.compose.runtime.mutableStateListOf<String>() }
+            var picked by remember { mutableStateOf(emptyList<String>()) }
             Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
                 Label(t("history.range.title"))
                 for (row in listOf(listOf("month", "half"), listOf("year", "all"))) Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -197,35 +194,110 @@ object Earlier {
                 Label(t("history.which"), top = 12.dp)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Choice(t("chats.filter.all"), !some, Modifier.weight(1f)) { some = false }
-                    Choice(t("history.choose"), some, Modifier.weight(1f)) { some = true }
-                }
-                androidx.compose.animation.AnimatedVisibility(some, enter = fadeIn(tween(220)) + androidx.compose.animation.expandVertically(tween(300)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically(tween(260))) {
-                    androidx.compose.foundation.lazy.LazyColumn(Modifier.padding(top = 10.dp).fillMaxWidth().heightIn(max = 248.dp).glass(c, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))) {
-                        items(list.size, key = { list[it].id }) { i ->
-                            val chat = list[i]
-                            val self = chat.kind == "direct" && chat.memberIds.all { it == me?.id }
-                            val name = if (self) me?.name ?: chat.name else chat.name
-                            val on = chat.id in picked
-                            Row(
-                                Modifier.fillMaxWidth().height(56.dp).semantics { role = androidx.compose.ui.semantics.Role.Checkbox; selected = on }.press(scaleTo = 0.99f) { if (on) picked -= chat.id else picked += chat.id }.padding(horizontal = 14.dp),
-                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            ) {
-                                app.parley.android.ui.components.Avatar(name, chat.hue, chat.photo, 36.dp)
-                                Txt(name, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
-                                app.parley.android.ui.components.PickMark(on)
-                            }
-                        }
-                    }
+                    Choice(if (some) t("settings.business.labels.chats", "count" to picked.size) else t("history.choose"), some, Modifier.weight(1f)) { pickChats(if (some) picked else emptyList()) { picked = it; some = it.isNotEmpty() } }
                 }
                 androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
                 Button(t("history.offerYes"), Modifier.fillMaxWidth(), enabled = !some || picked.isNotEmpty()) {
                     val day = 86_400_000L
                     since = when (pick) { "month" -> System.currentTimeMillis() - 31 * day; "half" -> System.currentTimeMillis() - 183 * day; "year" -> System.currentTimeMillis() - 366 * day; else -> 0L }
-                    chats = if (some) picked.toList() else emptyList()
+                    chats = if (some) picked else emptyList()
                     request(false)
                     enjoy()
                 }
                 Button(t("history.notNow"), Modifier.padding(top = 8.dp).fillMaxWidth(), ButtonKind.Glass) { close() }
+            }
+        }
+    }
+
+    /**
+     * Which chats to bring, in a drawer of its own made for a long list: a search, All, Personal or Groups, the ones chosen along the
+     * top (a tap takes one off again), Select all for what is shown, and a foot that stays. Locked chats aren't named here; they
+     * come with "All". Closed, the offer is under it as it was.
+     */
+    private fun pickChats(chosen: List<String>, onDone: (List<String>) -> Unit) {
+        val repo = ParleyApp.instance.repo
+        Sheets.push(t("history.choose")) { close ->
+            val c = P.colors
+            val every by repo.chats.collectAsStateWithLifecycle()
+            val me = repo.me.collectAsStateWithLifecycle().value
+            var picked by remember { mutableStateOf(chosen.toSet()) }
+            var q by remember { mutableStateOf("") }
+            var kind by remember { mutableStateOf("all") }
+            val rows = remember(every, me) { every.filter { !it.locked }.map { chat ->
+                // A group's name is sealed, and may not be open on this new device yet ("Group"): it is told apart by who is in it.
+                val who = if (chat.kind != "direct" && chat.name == "Group") chat.memberIds.filter { it != me?.id }.take(4).mapNotNull { repo.person(it)?.name?.substringBefore(' ') }.joinToString(", ") else ""
+                chat to (if (chat.kind == "direct" && chat.memberIds.all { it == me?.id }) me?.name ?: chat.name else who.ifEmpty { chat.name })
+            } }
+            val needle = q.trim().lowercase()
+            val shown = remember(rows, needle, kind) { rows.filter { (chat, name) -> (kind == "all" || (kind == "groups") == (chat.kind != "direct")) && (needle.isEmpty() || name.lowercase().contains(needle)) } }
+            val all = shown.isNotEmpty() && shown.all { it.first.id in picked }
+            val list = androidx.compose.foundation.lazy.rememberLazyListState()
+            LaunchedEffect(needle, kind) { list.scrollToItem(0) }
+            // As tall as a drawer can be, whatever it holds, so it doesn't change height as a search narrows it; the keys up, what they leave.
+            val density = androidx.compose.ui.platform.LocalDensity.current
+            val keys = with(density) { androidx.compose.foundation.layout.WindowInsets.ime.getBottom(density).toDp() }
+            Column(Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp.dp - 170.dp - keys).coerceAtLeast(300.dp))) {
+                app.parley.android.ui.components.SearchField(q, { q = it }, t("common.search"), Modifier.padding(horizontal = 20.dp))
+                Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (k in listOf("all", "personal", "groups")) {
+                        val on = kind == k
+                        Box(
+                            Modifier.height(36.dp).then(if (on) Modifier.metal(c, CircleShape, lifted = false) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)))
+                                .semantics { role = androidx.compose.ui.semantics.Role.RadioButton; selected = on }.press(scaleTo = 0.95f) { kind = k }.padding(horizontal = 16.dp),
+                            contentAlignment = Alignment.Center,
+                        ) { Txt(t("chats.filter.$k"), P.type.subhead.copy(fontSize = 14.sp), color = if (on) c.metalText else c.foreground, weight = FontWeight.Medium) }
+                    }
+                }
+                val top = rows.filter { it.first.id in picked }
+                androidx.compose.animation.AnimatedVisibility(top.isNotEmpty(), enter = fadeIn(tween(200)) + androidx.compose.animation.expandVertically(tween(280)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically(tween(240))) {
+                    androidx.compose.foundation.lazy.LazyRow(Modifier.fillMaxWidth().padding(top = 14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        items(top.size, key = { top[it].first.id }) { i ->
+                            val (chat, name) = top[i]
+                            Column(
+                                Modifier.animateItem().width(54.dp).semantics { contentDescription = t("groups.broadcast.remove", "name" to name) }.press(scaleTo = 0.93f) { picked = picked - chat.id },
+                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                Box {
+                                    app.parley.android.ui.components.Avatar(name, chat.hue, chat.photo, 44.dp)
+                                    Box(Modifier.align(Alignment.BottomEnd).offset(x = 2.dp, y = 2.dp).size(19.dp).clip(CircleShape).background(c.background).padding(2.dp).clip(CircleShape).background(c.foreground), contentAlignment = Alignment.Center) {
+                                        Icon(Lucide.x, c.background, size = 10.dp, stroke = 3f)
+                                    }
+                                }
+                                Txt(name.substringBefore(' '), P.type.caption.copy(fontSize = 11.5.sp), weight = FontWeight.Medium, maxLines = 1, align = TextAlign.Center)
+                            }
+                        }
+                    }
+                }
+                if (shown.isNotEmpty()) {
+                    Row(
+                        Modifier.padding(top = 6.dp).fillMaxWidth().height(50.dp).semantics { role = androidx.compose.ui.semantics.Role.Checkbox; selected = all }
+                            .press(scaleTo = 0.99f) { val ids = shown.map { it.first.id }.toSet(); picked = if (all) picked - ids else picked + ids }.padding(horizontal = 20.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Txt(t("settings.manage.selectAll"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+                        app.parley.android.ui.components.PickMark(all)
+                    }
+                    Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
+                }
+                androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
+                    items(shown.size, key = { shown[it].first.id }, contentType = { "chat" }) { i ->
+                        val (chat, name) = shown[i]
+                        val on = chat.id in picked
+                        Row(
+                            Modifier.fillMaxWidth().height(62.dp).semantics { role = androidx.compose.ui.semantics.Role.Checkbox; selected = on }.press(scaleTo = 0.99f) { picked = if (on) picked - chat.id else picked + chat.id }.padding(horizontal = 20.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            app.parley.android.ui.components.Avatar(name, chat.hue, chat.photo, 44.dp)
+                            Txt(name, P.type.body.copy(fontSize = 16.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+                            app.parley.android.ui.components.PickMark(on)
+                        }
+                    }
+                    if (shown.isEmpty()) item(key = "none") { Txt(t("calls.pick.noMatch"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp)) }
+                }
+                Button(t("common.done") + if (picked.isEmpty()) "" else " \u00b7 " + t("settings.business.labels.chats", "count" to picked.size), Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 20.dp).fillMaxWidth(), enabled = picked.isNotEmpty()) {
+                    onDone(rows.map { it.first.id }.filter { it in picked })
+                    close()
+                }
             }
         }
     }
@@ -262,10 +334,10 @@ object Earlier {
             // in the way (the other device is off, or stopped) is the small note's to say, once this is closed.
             val here = state == "arrived"
             AnimatedContent(here, Modifier.padding(top = 12.dp, bottom = 16.dp), transitionSpec = { fadeIn(tween(240)) togetherWith fadeOut(tween(120)) }, label = "earlierWords") { h ->
-                Txt(t(if (h) "history.arrived" else "history.syncing"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 19.sp, letterSpacing = (-0.1).sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Txt(if (h) t("history.arrived") else t("history.syncing") + "\n" + t("history.canClose"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 19.sp, letterSpacing = (-0.1).sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
             app.parley.android.ui.settings.StepBar(if (here) 1f else part.floatValue.takeIf { it > 0f }?.coerceIn(0.08f, 0.96f))
-            Button(t("common.done"), Modifier.padding(top = 20.dp).fillMaxWidth()) { close() }
+            Button(t(if (here) "common.done" else "common.close"), Modifier.padding(top = 20.dp).fillMaxWidth()) { close() }
         }
     }
 

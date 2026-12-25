@@ -370,4 +370,7 @@ export const bn: Translation<typeof en> = {
   "viewOnce.textNoun": "বার্তা",
   "viewOnce.openText": "একবার দেখার বার্তা খুলুন",
   "viewOnce.tapToClose": "বন্ধ করতে যেকোনো জায়গায় ট্যাপ করুন",
+  "viewOnce.asked": "চাওয়া হয়েছে",
+  "viewOnce.sendAgain": "আবার পাঠান",
+  "viewOnce.sentAgain": "আবার পাঠানো হয়েছে",
 };

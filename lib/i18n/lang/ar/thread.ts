@@ -1058,7 +1058,7 @@ export const ar: Translation<typeof en> = {
   "place.byCar": "بالسيارة",
   "send.silentSub": "لن يصدر هاتف {name} صوتًا",
   "send.silentLate": "الوقت متأخر: لن يستيقظ {name}",
-  "send.viewOnceSub": "يختفي من الدردشة بعد مشاهدته",
+  "send.viewOnceSub": "تُفتح مرة واحدة فقط",
   "event.pin": "تثبيت في الدردشة حتى ينتهي",
   "intro.short": "مشفّرة",
   "slowMode.on": "الوضع البطيء مفعّل، انتظر {time}",

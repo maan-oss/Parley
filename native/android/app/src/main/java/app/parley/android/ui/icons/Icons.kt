@@ -111,6 +111,8 @@ object Glyphs {
     )
     /** ui.tsx ViewOnceIcon (a ring with a 1 in it) and VideoNoteIcon (a ring round a small camera; its body is filled). */
     val viewOnce = LineIcon("view-once", "M3,12a9,9 0 1,0 18,0a9,9 0 1,0 -18,0", "M10.2 9.4 12.7 7.6v8.8")
+    /** The same once opened: its ring dashed, a tick for the 1. */
+    val viewOnceOpened = LineIcon("view-once-opened", "M12.00 3.00A9 9 0 0 1 14.34 3.31M16.87 4.43A9 9 0 0 1 18.67 5.95M20.19 8.26A9 9 0 0 1 20.88 10.52M20.91 13.28A9 9 0 0 1 20.27 15.55M18.80 17.89A9 9 0 0 1 17.04 19.46M14.54 20.64A9 9 0 0 1 12.21 21.00M9.46 20.64A9 9 0 0 1 7.31 19.68M5.20 17.89A9 9 0 0 1 3.90 15.92M3.09 13.28A9 9 0 0 1 3.06 10.92M3.81 8.26A9 9 0 0 1 5.07 6.26M7.13 4.43A9 9 0 0 1 9.27 3.42", "m8.6 12.3 2.4 2.4 4.5-5")
     val videoNote = LineIcon("video-note", "M2.75,12a9.25,9.25 0 1,0 18.5,0a9.25,9.25 0 1,0 -18.5,0", "M8.5,9.1h3.9a1.5,1.5 0 0 1 1.5,1.5v2.8a1.5,1.5 0 0 1 -1.5,1.5h-3.9a1.5,1.5 0 0 1 -1.5,-1.5v-2.8a1.5,1.5 0 0 1 1.5,-1.5Z", "M14.6 11.15 17 9.75v4.5l-2.4-1.4Z")
     /** invite.tsx: the apps a link is most often sent through, as their own marks. */
     val instagram = LineIcon("instagram", "M9,4h6a5,5 0 0 1 5,5v6a5,5 0 0 1 -5,5h-6a5,5 0 0 1 -5,-5v-6a5,5 0 0 1 5,-5Z", "M8.4,12a3.6,3.6 0 1,0 7.2,0a3.6,3.6 0 1,0 -7.2,0", "M16.3,7.1a0.6,0.6 0 1,0 1.2,0a0.6,0.6 0 1,0 -1.2,0")

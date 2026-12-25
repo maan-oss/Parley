@@ -1023,7 +1023,7 @@ export const sl: Translation<typeof en> = {
   "place.byCar": "Z avtom",
   "send.silentSub": "Telefon osebe {name} ne bo zazvonil",
   "send.silentLate": "Pozno je: {name} se ne bo zbudil",
-  "send.viewOnceSub": "Po ogledu izgine iz klepeta",
+  "send.viewOnceSub": "Odpre se samo enkrat",
   "event.pin": "Pripni v klepet, dokler ne mine",
   "intro.short": "Šifrirano",
   "slowMode.on": "Počasni način je vklopljen, počakaj {time}",

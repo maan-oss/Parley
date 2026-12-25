@@ -997,7 +997,7 @@ export const lt: Translation<typeof en> = {
   "place.byCar": "Automobiliu",
   "send.silentSub": "{name} telefonas neskambės",
   "send.silentLate": "Jau vėlu: {name} nebus pažadintas",
-  "send.viewOnceSub": "Dingsta iš pokalbio po peržiūros",
+  "send.viewOnceSub": "Atidaroma tik vieną kartą",
   "event.pin": "Prisegti pokalbyje, kol pasibaigs",
   "intro.short": "Šifruota",
   "slowMode.on": "Lėtasis režimas įjungtas, palauk {time}",

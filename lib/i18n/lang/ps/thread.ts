@@ -959,7 +959,7 @@ export const ps: Translation<typeof en> = {
   "place.byCar": "په موټر",
   "send.silentSub": "د {name} ټلیفون به غږ ونه کړي",
   "send.silentLate": "ناوخته ده: {name} به ویښ نشي",
-  "send.viewOnceSub": "له لیدو وروسته له چټ ورکېږي",
+  "send.viewOnceSub": "یوازې یو ځل خلاصېږي",
   "event.pin": "تر پای پورې یې په چټ کې ونښلوئ",
   "intro.short": "کوډ شوی",
   "slowMode.on": "ورو حالت فعال دی، {time} صبر وکړئ",

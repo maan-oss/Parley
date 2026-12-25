@@ -370,4 +370,7 @@ export const ms: Translation<typeof en> = {
   "viewOnce.textNoun": "Mesej",
   "viewOnce.openText": "Buka mesej lihat sekali",
   "viewOnce.tapToClose": "Ketik di mana-mana untuk tutup",
+  "viewOnce.asked": "Diminta",
+  "viewOnce.sendAgain": "Hantar lagi",
+  "viewOnce.sentAgain": "Dihantar lagi",
 };

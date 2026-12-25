@@ -370,4 +370,7 @@ export const te: Translation<typeof en> = {
   "viewOnce.textNoun": "సందేశం",
   "viewOnce.openText": "ఒక్కసారి చూసే సందేశాన్ని తెరవండి",
   "viewOnce.tapToClose": "మూసివేయడానికి ఎక్కడైనా ట్యాప్ చేయండి",
+  "viewOnce.asked": "అడిగారు",
+  "viewOnce.sendAgain": "మళ్లీ పంపండి",
+  "viewOnce.sentAgain": "మళ్లీ పంపారు",
 };

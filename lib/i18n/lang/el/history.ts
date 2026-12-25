@@ -24,4 +24,5 @@ export const el: Translation<typeof en> = {
   which: "Ποιες συνομιλίες;",
   choose: "Επιλογή συνομιλιών",
   syncing: "Συγχρονίζουμε τα μηνύματά σας στο παρασκήνιο.",
+  "canClose": "Μπορείτε να το κλείσετε.",
 };

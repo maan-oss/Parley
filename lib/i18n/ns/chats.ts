@@ -582,4 +582,5 @@ export const en = {
   "plan.albumLine3": "{photos} photos over {days}",
   "plan.albumLine4": "{name} shot the most, {count}",
   "plan.albumPersonSub": "Photos: {count} · {days}",
+  "alert.onceAsked": "Asked to see it again",
 } satisfies Messages;

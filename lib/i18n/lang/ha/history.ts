@@ -24,4 +24,5 @@ export const ha: Translation<typeof en> = {
   which: "Waɗanne hirarraki?",
   choose: "Zaɓi hirarraki",
   syncing: "Muna daidaita saƙonninka a bango.",
+  "canClose": "Za ka iya rufe wannan.",
 };

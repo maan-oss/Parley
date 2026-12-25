@@ -971,7 +971,7 @@ export const ptPT: Translation<typeof en> = {
   "place.byCar": "De carro",
   "send.silentSub": "O telemóvel de {name} não vai tocar",
   "send.silentLate": "É tarde: {name} não será acordado",
-  "send.viewOnceSub": "Desaparece da conversa depois de visto",
+  "send.viewOnceSub": "Só abre uma vez",
   "event.pin": "Fixar na conversa até terminar",
   "intro.short": "Encriptado",
   "slowMode.on": "O modo lento está ativo, aguarda {time}",

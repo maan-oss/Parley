@@ -370,4 +370,7 @@ export const hu: Translation<typeof en> = {
   "viewOnce.textNoun": "Üzenet",
   "viewOnce.openText": "Egyszer megtekinthető üzenet megnyitása",
   "viewOnce.tapToClose": "Koppints bárhová a bezáráshoz",
+  "viewOnce.asked": "Kérve",
+  "viewOnce.sendAgain": "Küldés újra",
+  "viewOnce.sentAgain": "Újra elküldve",
 };

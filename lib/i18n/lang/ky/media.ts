@@ -370,4 +370,7 @@ export const ky: Translation<typeof en> = {
   "viewOnce.textNoun": "Билдирүү",
   "viewOnce.openText": "Бир жолу көрүлүүчү билдирүүнү ачуу",
   "viewOnce.tapToClose": "Жабуу үчүн каалаган жерди басыңыз",
+  "viewOnce.asked": "Суралды",
+  "viewOnce.sendAgain": "Кайра жөнөтүү",
+  "viewOnce.sentAgain": "Кайра жөнөтүлдү",
 };

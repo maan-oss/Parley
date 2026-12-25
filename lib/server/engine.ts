@@ -537,6 +537,8 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   // So are link previews, who has opened a view once message, and a live location's timing.
   delete out.preview;
   delete out.openedBy;
+  delete out.askedBy;
+  delete out.resent;
   delete out.live;
   delete out.copies;
   // Where a live share is going, and the arrival note it leaves, travel sealed in the payload only. A copy sent in the clear
@@ -861,6 +863,18 @@ async function alertReaction(recipient: string, reactor: string, chatId: string,
   }
   const who = doc.users[reactor]?.name.split(" ")[0] ?? "Parley";
   void pushToUser(recipient, { title: who, body: emoji ? emoji.slice(0, 16) : t(lang, "chats.alert.reacted"), tag: `react-${chatId}`, url: `/chats/${chatId}` });
+}
+
+// Being asked for a view once message again: an answer is wanted, so it is alerted like a message (never saying what it was).
+async function alertAsked(recipient: string, asker: string, chatId: string) {
+  if (await screenKindOf(chatId, recipient)) return;
+  const doc = await readDoc(recipient);
+  const chat = doc?.chats.find((c) => c.id === chatId);
+  if (!doc || !chat || isMuted(chat) || modeQuiets(doc.settings, doc.favorites, asker, false)) return;
+  if (chat.kind === "group" ? !doc.settings.notifications.groups : !doc.settings.notifications.messages) return;
+  const lang = parseLang(doc.settings.language);
+  if (chat.locked) return void pushToUser(recipient, { title: "Parley", body: t(lang, "chats.alert.locked"), tag: "locked-chats", url: "/chats" });
+  void pushToUser(recipient, { title: doc.users[asker]?.name.split(" ")[0] ?? "Parley", body: t(lang, "chats.alert.onceAsked"), tag: `once-${chatId}`, url: `/chats/${chatId}` });
 }
 
 function findMessage(state: State, messageId: string): { chatId: string; message: Message } | null {
@@ -1304,6 +1318,42 @@ export async function openViewOnce(actor: string, messageId: string): Promise<Re
     console.error("view once", err);
     return failure("media.viewOnceFailed");
   }
+}
+
+// Someone who has opened a view once message asks its sender to send it again. Told to their own devices and to the sender, once
+// for each message: asking twice changes nothing.
+export async function askViewOnce(actor: string, messageId: string): Promise<Result> {
+  return await tx(async (): Promise<Result> => {
+    const own = await readDoc(actor);
+    const found = own ? findMessage(own, messageId) : null;
+    if (!found || found.message.deleted || !found.message.meta.viewOnce || found.message.meta.resent) return failure("media.viewOnceGone");
+    const m = found.message;
+    if (m.senderId === actor) return failure("media.viewOnceOwn");
+    if (!(await isMember(found.chatId, actor)) || !(await isMember(found.chatId, m.senderId))) return failure("chats.notMember");
+    if (await blockedInChat(found.chatId, actor)) return failure("chats.blocked");
+    if (!(await hasOpened(messageId, actor))) return failure("media.viewOnceFailed");
+    if (m.meta.askedBy?.includes(actor)) return { ok: true };
+    const op: Op = { type: "viewOnceAsked", messageId, userId: actor, at: Date.now() };
+    await send(actor, [op]);
+    await send(m.senderId, [op]);
+    void alertAsked(m.senderId, actor, found.chatId);
+    return { ok: true };
+  });
+}
+
+// The sender has sent it again, as a message of its own: this one can't be asked for any more, in anyone's copy.
+export async function resentViewOnce(actor: string, messageId: string): Promise<Result> {
+  return await tx(async (): Promise<Result> => {
+    const own = await readDoc(actor);
+    const found = own ? findMessage(own, messageId) : null;
+    if (!found || !found.message.meta.viewOnce || found.message.senderId !== actor) return failure("media.viewOnceGone");
+    if (found.message.meta.resent) return { ok: true };
+    if (!found.message.meta.askedBy?.length) return failure("media.viewOnceFailed");
+    const op: Op = { type: "viewOnceResent", messageId, at: Date.now() };
+    const members = own?.chats.find((c) => c.id === found.chatId)?.memberIds ?? [];
+    for (const id of new Set([actor, ...members])) if (await isMember(found.chatId, id)) await send(id, [op]);
+    return { ok: true };
+  });
 }
 
 // Read receipts: the other person's messages turn blue for them, if they allow it.

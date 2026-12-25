@@ -370,4 +370,7 @@ export const uz: Translation<typeof en> = {
   "viewOnce.textNoun": "Xabar",
   "viewOnce.openText": "Bir marta ko‘riladigan xabarni ochish",
   "viewOnce.tapToClose": "Yopish uchun istalgan joyga bosing",
+  "viewOnce.asked": "So‘raldi",
+  "viewOnce.sendAgain": "Yana yuborish",
+  "viewOnce.sentAgain": "Yana yuborildi",
 };

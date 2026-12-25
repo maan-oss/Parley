@@ -24,4 +24,5 @@ export const ro: Translation<typeof en> = {
   which: "Ce conversații?",
   choose: "Alege conversații",
   syncing: "Îți sincronizăm mesajele în fundal.",
+  "canClose": "Puteți închide asta.",
 };

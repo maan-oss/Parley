@@ -370,4 +370,7 @@ export const nb: Translation<typeof en> = {
   "viewOnce.textNoun": "Melding",
   "viewOnce.openText": "Åpne melding for visning én gang",
   "viewOnce.tapToClose": "Trykk hvor som helst for å lukke",
+  "viewOnce.asked": "Spurt",
+  "viewOnce.sendAgain": "Send på nytt",
+  "viewOnce.sentAgain": "Sendt på nytt",
 };

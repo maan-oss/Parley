@@ -24,4 +24,5 @@ export const si: Translation<typeof en> = {
   which: "කුමන කතාබස්ද?",
   choose: "කතාබස් තෝරන්න",
   syncing: "අපි පසුබිමින් ඔබේ පණිවිඩ සමමුහුර්ත කරමින් සිටිමු.",
+  "canClose": "ඔබට මෙය වැසිය හැක.",
 };

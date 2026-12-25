@@ -1019,7 +1019,7 @@ export const pl: Translation<typeof en> = {
   "place.byCar": "Samochodem",
   "send.silentSub": "Telefon {name} nie wyda dźwięku",
   "send.silentLate": "Jest późno: {name} się nie obudzi",
-  "send.viewOnceSub": "Znika z czatu po obejrzeniu",
+  "send.viewOnceSub": "Otwiera się tylko raz",
   "event.pin": "Przypnij w czacie do końca wydarzenia",
   "intro.short": "Zaszyfrowane",
   "slowMode.on": "Tryb powolny jest włączony, poczekaj {time}",

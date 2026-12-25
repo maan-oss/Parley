@@ -959,7 +959,7 @@ export const tr: Translation<typeof en> = {
   "place.byCar": "Arabayla",
   "send.silentSub": "{name} adlı kişinin telefonu ses çıkarmaz",
   "send.silentLate": "Geç oldu: {name} uyanmayacak",
-  "send.viewOnceSub": "Görülünce sohbetten kaybolur",
+  "send.viewOnceSub": "Yalnızca bir kez açılır",
   "event.pin": "Bitene kadar sohbette sabitle",
   "intro.short": "Şifreli",
   "slowMode.on": "Yavaş mod açık, {time} bekle",

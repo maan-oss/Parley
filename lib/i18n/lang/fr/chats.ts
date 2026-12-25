@@ -570,4 +570,5 @@ export const fr: Translation<typeof en> = {
   "front.past": "Passés",
   "group.same": "Nouveau groupe avec ces personnes",
   "plan.approve": "Approuver d’abord les invités",
+  "alert.onceAsked": "Souhaite le revoir",
 };

@@ -569,4 +569,5 @@ export const ml: Translation<typeof en> = {
   "front.past": "കഴിഞ്ഞവ",
   "group.same": "ഈ ആളുകളുമായി പുതിയ ഗ്രൂപ്പ്",
   "plan.approve": "ആദ്യം അതിഥികളെ അംഗീകരിക്കുക",
+  "alert.onceAsked": "വീണ്ടും കാണണമെന്ന് പറയുന്നു",
 };

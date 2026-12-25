@@ -32,6 +32,9 @@ export type Op =
   | { type: "ticks"; messageIds: Id[]; ticks: Ticks; at?: number }
   // Someone opened a view once photo or video. Sent by the server only, to the opener and the sender.
   | { type: "viewOnceOpened"; messageId: Id; userId: Id; at: number }
+  // Someone who opened it asks to see it again (the sender's copy and their own hold this), and the sender sending it again.
+  | { type: "viewOnceAsked"; messageId: Id; userId: Id; at: number }
+  | { type: "viewOnceResent"; messageId: Id; at: number }
   // The card for a message's web link, or null to drop it. Sent by the server only.
   | { type: "linkPreview"; messageId: Id; preview: LinkPreview | null }
   // A new position for a live location, and the sender stopping it early. An encrypted share's position travels sealed with
@@ -369,6 +372,17 @@ function reduceOp(state: State, op: Op): State {
         // View once words leave the opener's own copy once seen; the sender keeps theirs.
         const gone = m.kind === "text" && op.userId === state.me.id && m.senderId !== state.me.id;
         return { ...m, ...(gone ? { body: "" } : {}), meta: { ...m.meta, openedBy: [...(m.meta.openedBy ?? []), op.userId] } };
+      });
+
+    case "viewOnceAsked":
+      return mapMessage(state, op.messageId, (m) => (!m.meta.viewOnce || m.meta.resent || m.meta.askedBy?.includes(op.userId) ? m : { ...m, meta: { ...m.meta, askedBy: [...(m.meta.askedBy ?? []), op.userId] } }));
+
+    case "viewOnceResent":
+      return mapMessage(state, op.messageId, (m) => {
+        if (!m.meta.viewOnce || m.meta.resent) return m;
+        const meta: Message["meta"] = { ...m.meta, resent: true };
+        delete meta.askedBy;
+        return { ...m, meta };
       });
 
     case "linkPreview":

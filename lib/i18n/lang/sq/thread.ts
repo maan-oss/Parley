@@ -959,7 +959,7 @@ export const sq: Translation<typeof en> = {
   "place.byCar": "Me makinë",
   "send.silentSub": "Telefoni i {name} nuk do të bëjë zë",
   "send.silentLate": "Është vonë: {name} nuk do të zgjohet",
-  "send.viewOnceSub": "Zhduket nga biseda pasi shihet",
+  "send.viewOnceSub": "Hapet vetëm një herë",
   "event.pin": "Fiksoje në bisedë derisa të mbarojë",
   "intro.short": "E koduar",
   "slowMode.on": "Modaliteti i ngadaltë është aktiv, prit {time}",

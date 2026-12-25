@@ -1019,7 +1019,7 @@ export const ru: Translation<typeof en> = {
   "place.byCar": "На машине",
   "send.silentSub": "Телефон {name} не издаст звука",
   "send.silentLate": "Уже поздно: {name} не проснётся",
-  "send.viewOnceSub": "Исчезнет из чата после просмотра",
+  "send.viewOnceSub": "Открывается только один раз",
   "event.pin": "Закрепить в чате до окончания",
   "intro.short": "Зашифровано",
   "slowMode.on": "Медленный режим включён, подождите {time}",

@@ -24,4 +24,5 @@ export const be: Translation<typeof en> = {
   which: "Якія чаты?",
   choose: "Выбраць чаты",
   syncing: "Мы сінхранізуем вашы паведамленні ў фоне.",
+  "canClose": "Гэта можна закрыць.",
 };

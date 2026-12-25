@@ -370,4 +370,7 @@ export const ka: Translation<typeof en> = {
   "viewOnce.textNoun": "შეტყობინება",
   "viewOnce.openText": "ერთხელ სანახავი შეტყობინების გახსნა",
   "viewOnce.tapToClose": "დასახურად შეეხეთ ნებისმიერ ადგილს",
+  "viewOnce.asked": "მოთხოვნილია",
+  "viewOnce.sendAgain": "ხელახლა გაგზავნა",
+  "viewOnce.sentAgain": "ხელახლა გაიგზავნა",
 };

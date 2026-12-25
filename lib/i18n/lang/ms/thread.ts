@@ -959,7 +959,7 @@ export const ms: Translation<typeof en> = {
   "place.byCar": "Dengan kereta",
   "send.silentSub": "Telefon {name} tidak akan berbunyi",
   "send.silentLate": "Sudah lewat: {name} tidak akan terjaga",
-  "send.viewOnceSub": "Hilang daripada sembang selepas dilihat",
+  "send.viewOnceSub": "Hanya boleh dibuka sekali",
   "event.pin": "Semat dalam sembang hingga tamat",
   "intro.short": "Disulitkan",
   "slowMode.on": "Mod perlahan dihidupkan, tunggu {time}",

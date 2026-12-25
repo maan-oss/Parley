@@ -372,4 +372,7 @@ export const he: Translation<typeof en> = {
   "viewOnce.textNoun": "הודעה",
   "viewOnce.openText": "פתיחת הודעה לצפייה חד־פעמית",
   "viewOnce.tapToClose": "הקישו בכל מקום כדי לסגור",
+  "viewOnce.asked": "נשלחה בקשה",
+  "viewOnce.sendAgain": "שליחה שוב",
+  "viewOnce.sentAgain": "נשלח שוב",
 };

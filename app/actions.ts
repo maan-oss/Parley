@@ -64,6 +64,8 @@ import {
   inviteLinkFor,
   joinByInvite,
   openViewOnce,
+  askViewOnce,
+  resentViewOnce,
   HANDLE,
   NEW_HANDLE,
   changeHandle,
@@ -1002,6 +1004,21 @@ export async function openViewOnceMessage(messageId: string): Promise<Result<{ s
   const out = await openViewOnce(userId, messageId);
   if (!out.ok) return out;
   return { ok: true, src: out.src!, kind: out.kind! };
+}
+
+// Asks its sender for a view once message again, having opened it; and, on the sender's side, says it has been sent again.
+export async function askViewOnceAgain(messageId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof messageId !== "string" || messageId.length > 100 || !takeTurn(`once-ask:${userId}`, 30, 3_600_000)) return failure("media.viewOnceGone");
+  return await askViewOnce(userId, messageId);
+}
+
+export async function viewOnceSentAgain(messageId: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof messageId !== "string" || messageId.length > 100) return failure("media.viewOnceGone");
+  return await resentViewOnce(userId, messageId);
 }
 
 export async function findPeople(query: string): Promise<User[]> {

@@ -959,7 +959,7 @@ export const fi: Translation<typeof en> = {
   "place.byCar": "Autolla",
   "send.silentSub": "Käyttäjän {name} puhelin ei päästä ääntä",
   "send.silentLate": "On myöhä: {name} ei herää tähän",
-  "send.viewOnceSub": "Katoaa keskustelusta katsomisen jälkeen",
+  "send.viewOnceSub": "Avautuu vain kerran",
   "event.pin": "Kiinnitä keskusteluun, kunnes se on ohi",
   "intro.short": "Salattu",
   "slowMode.on": "Hidas tila on päällä, odota {time}",

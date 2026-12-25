@@ -569,4 +569,5 @@ export const el: Translation<typeof en> = {
   "front.past": "Παλαιότερα",
   "group.same": "Νέα ομάδα με αυτά τα άτομα",
   "plan.approve": "Πρώτα έγκριση καλεσμένων",
+  "alert.onceAsked": "Ζήτησε να το ξαναδεί",
 };

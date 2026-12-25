@@ -370,4 +370,7 @@ export const el: Translation<typeof en> = {
   "viewOnce.textNoun": "Μήνυμα",
   "viewOnce.openText": "Άνοιγμα μηνύματος μίας προβολής",
   "viewOnce.tapToClose": "Πατήστε οπουδήποτε για κλείσιμο",
+  "viewOnce.asked": "Ζητήθηκε",
+  "viewOnce.sendAgain": "Αποστολή ξανά",
+  "viewOnce.sentAgain": "Στάλθηκε ξανά",
 };

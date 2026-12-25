@@ -569,4 +569,5 @@ export const rw: Translation<typeof en> = {
   "front.past": "Byarangiye",
   "group.same": "Itsinda rishya n'aba bantu",
   "plan.approve": "Banza wemeze abashyitsi",
+  "alert.onceAsked": "Arashaka kongera kubibona",
 };

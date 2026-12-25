@@ -1019,7 +1019,7 @@ export const uk: Translation<typeof en> = {
   "place.byCar": "Автомобілем",
   "send.silentSub": "Телефон {name} не видасть звуку",
   "send.silentLate": "Уже пізно: {name} не прокинеться",
-  "send.viewOnceSub": "Зникне з чату після перегляду",
+  "send.viewOnceSub": "Відкривається лише один раз",
   "event.pin": "Закріпити в чаті до завершення",
   "intro.short": "Зашифровано",
   "slowMode.on": "Повільний режим увімкнено, зачекайте {time}",

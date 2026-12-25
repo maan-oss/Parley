@@ -382,4 +382,7 @@ export const pl: Translation<typeof en> = {
   "viewOnce.textNoun": "Wiadomość",
   "viewOnce.openText": "Otwórz wiadomość do jednorazowego obejrzenia",
   "viewOnce.tapToClose": "Dotknij gdziekolwiek, aby zamknąć",
+  "viewOnce.asked": "Poproszono",
+  "viewOnce.sendAgain": "Wyślij ponownie",
+  "viewOnce.sentAgain": "Wysłano ponownie",
 };

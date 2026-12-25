@@ -959,7 +959,7 @@ export const bn: Translation<typeof en> = {
   "place.byCar": "গাড়িতে",
   "send.silentSub": "{name}-এর ফোনে শব্দ হবে না",
   "send.silentLate": "রাত হয়েছে: {name}-এর ঘুম ভাঙবে না",
-  "send.viewOnceSub": "দেখার পর চ্যাট থেকে চলে যায়",
+  "send.viewOnceSub": "শুধু একবার খোলা যায়",
   "event.pin": "শেষ না হওয়া পর্যন্ত চ্যাটে পিন করুন",
   "intro.short": "এনক্রিপ্টেড",
   "slowMode.on": "স্লো মোড চালু, {time} অপেক্ষা করুন",

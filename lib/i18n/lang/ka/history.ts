@@ -24,4 +24,5 @@ export const ka: Translation<typeof en> = {
   which: "რომელი ჩატები?",
   choose: "აირჩიეთ ჩატები",
   syncing: "თქვენს შეტყობინებებს ფონურად ვასინქრონებთ.",
+  "canClose": "შეგიძლიათ დახუროთ.",
 };

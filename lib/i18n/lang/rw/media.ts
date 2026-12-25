@@ -370,4 +370,7 @@ export const rw: Translation<typeof en> = {
   "viewOnce.textNoun": "Ubutumwa",
   "viewOnce.openText": "Fungura ubutumwa burebwa rimwe",
   "viewOnce.tapToClose": "Kanda aho ari ho hose ngo ufunge",
+  "viewOnce.asked": "Byasabwe",
+  "viewOnce.sendAgain": "Ongera wohereze",
+  "viewOnce.sentAgain": "Byongeye koherezwa",
 };

@@ -370,4 +370,7 @@ export const nl: Translation<typeof en> = {
   "viewOnce.textNoun": "Bericht",
   "viewOnce.openText": "Bericht voor eenmalig bekijken openen",
   "viewOnce.tapToClose": "Tik ergens om te sluiten",
+  "viewOnce.asked": "Gevraagd",
+  "viewOnce.sendAgain": "Opnieuw sturen",
+  "viewOnce.sentAgain": "Opnieuw gestuurd",
 };

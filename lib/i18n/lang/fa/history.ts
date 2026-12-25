@@ -24,4 +24,5 @@ export const fa: Translation<typeof en> = {
   which: "کدام گفتگوها؟",
   choose: "انتخاب گفتگوها",
   syncing: "پیام‌هایتان را در پس‌زمینه همگام می‌کنیم.",
+  "canClose": "می‌توانید این را ببندید.",
 };

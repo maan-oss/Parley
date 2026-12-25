@@ -76,7 +76,7 @@ fun previewOf(kind: String, body: String, meta: JSONObject, mine: Boolean, sende
     if (meta.optBoolean("viewOnce")) {
         val opened = meta.optJSONArray("openedBy")?.let { a -> if (mine) a.length() > 0 else (0 until a.length()).any { a.optString(it) == meId } } ?: false
         val videoNote = kind == "video" && meta.optBoolean("videoNote")
-        return PreviewLine(Glyphs.viewOnce, if (opened) t("media.viewOnce.opened") else if (videoNote) t("thread.preview.videoNote") else if (kind == "video") t("thread.preview.video") else t("thread.preview.photo"))
+        return PreviewLine(if (opened) Glyphs.viewOnceOpened else Glyphs.viewOnce, if (opened) t("media.viewOnce.opened") else if (kind == "text") t("media.viewOnce.textNoun") else if (videoNote) t("thread.preview.videoNote") else if (kind == "video") t("thread.preview.video") else t("thread.preview.photo"))
     }
     val caption = meta.optString("caption")
     val gif = (kind == "video" || kind == "image") && meta.optBoolean("gif")

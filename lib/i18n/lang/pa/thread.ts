@@ -959,7 +959,7 @@ export const pa: Translation<typeof en> = {
   "place.byCar": "ਕਾਰ ਰਾਹੀਂ",
   "send.silentSub": "{name} ਦਾ ਫ਼ੋਨ ਆਵਾਜ਼ ਨਹੀਂ ਕਰੇਗਾ",
   "send.silentLate": "ਦੇਰ ਹੋ ਗਈ ਹੈ: {name} ਦੀ ਨੀਂਦ ਨਹੀਂ ਟੁੱਟੇਗੀ",
-  "send.viewOnceSub": "ਵੇਖਣ ਮਗਰੋਂ ਚੈਟ ਵਿੱਚੋਂ ਗਾਇਬ",
+  "send.viewOnceSub": "ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਖੁੱਲ੍ਹਦਾ ਹੈ",
   "event.pin": "ਖ਼ਤਮ ਹੋਣ ਤੱਕ ਚੈਟ ਵਿੱਚ ਪਿੰਨ ਕਰੋ",
   "intro.short": "ਇਨਕ੍ਰਿਪਟਡ",
   "slowMode.on": "ਸਲੋ ਮੋਡ ਚਾਲੂ ਹੈ, {time} ਉਡੀਕੋ",

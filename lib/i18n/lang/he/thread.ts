@@ -971,7 +971,7 @@ export const he: Translation<typeof en> = {
   "place.byCar": "ברכב",
   "send.silentSub": "הטלפון של {name} לא ישמיע צליל",
   "send.silentLate": "מאוחר: {name} לא יתעורר",
-  "send.viewOnceSub": "נעלם מהצ׳אט אחרי הצפייה",
+  "send.viewOnceSub": "נפתח פעם אחת בלבד",
   "event.pin": "הצמדה בצ׳אט עד שיסתיים",
   "intro.short": "מוצפן",
   "slowMode.on": "המצב האיטי פועל, יש להמתין {time}",

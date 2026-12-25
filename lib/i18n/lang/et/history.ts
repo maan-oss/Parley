@@ -24,4 +24,5 @@ export const et: Translation<typeof en> = {
   which: "Millised vestlused?",
   choose: "Vali vestlused",
   syncing: "Sünkroonime su sõnumeid taustal.",
+  "canClose": "Võid selle sulgeda.",
 };

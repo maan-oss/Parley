@@ -1,6 +1,5 @@
 "use client";
 
-import { viewOnceGone } from "@/lib/view-once";
 import { noteUnreadAtOpen } from "@/lib/unread-at-open";
 import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
@@ -95,6 +94,7 @@ const MENU = {
 };
 
 const ENGLISH = translator("en");
+const ViewOnceOpenedIcon: typeof ViewOnceIcon = (props) => <ViewOnceIcon {...props} opened />;
 
 // The last message, as the chat list shows it. Your own name in a mention reads "@you".
 // `t` and `lang` are the reader's language; callers not yet converted get English.
@@ -104,7 +104,7 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
   if (m.meta.undecryptable) return { icon: Clock3, text: t("thread.preview.message") };
   if (m.meta.viewOnce) {
     const opened = m.senderId === state.me.id ? (m.meta.openedBy?.length ?? 0) > 0 : !!m.meta.openedBy?.includes(state.me.id);
-    return { icon: ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : isVideoNote(m) ? t("thread.preview.videoNote") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
+    return { icon: opened ? ViewOnceOpenedIcon : ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : m.kind === "text" ? t("media.viewOnce.textNoun") : isVideoNote(m) ? t("thread.preview.videoNote") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
   }
   switch (m.kind) {
     case "text": {
@@ -1399,7 +1399,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const checks = useStrangerChecks();
   const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
   const messages = state.messages[chat.id];
-  const last = lastShown(messages, (m) => viewOnceGone(m, state.me.id, chat.memberIds.length - 1));
+  const last = lastShown(messages);
   const placed = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   const preview = { ...placed, text: usePlanWords(last, placed.text, t) };
   // Marked when their messages asked for something scams ask for (lib/scam.ts), or when several people they wrote to blocked
@@ -1747,7 +1747,7 @@ function ChatRowView({
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
   // chat's latest, with a clock or a red mark, until it's sent.
   const outgoing = pending;
-  const said = lastShown(messages, (m) => viewOnceGone(m, me.id, chat.memberIds.length - 1));
+  const said = lastShown(messages);
   const meId = me.id;
   const callLast = useMemo(() => (call && (!said || call.at > said.createdAt) ? callMessage(chat, call, meId) : undefined), [call, said, chat, meId]);
   const sentLast = callLast ?? said;

@@ -1031,7 +1031,7 @@ export const ga: Translation<typeof en> = {
   "place.byCar": "Sa charr",
   "send.silentSub": "Ní dhéanfaidh fón {name} fuaim",
   "send.silentLate": "Tá sé déanach: ní dhúiseofar {name}",
-  "send.viewOnceSub": "Imithe ón gcomhrá tar éis é a fheiceáil",
+  "send.viewOnceSub": "Ní osclaítear é ach uair amháin",
   "event.pin": "Pionnáil sa chomhrá go dtí go mbeidh sé thart",
   "intro.short": "Criptithe",
   "slowMode.on": "Tá an mód mall ar siúl, fan {time}",

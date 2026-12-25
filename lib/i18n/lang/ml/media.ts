@@ -370,4 +370,7 @@ export const ml: Translation<typeof en> = {
   "viewOnce.textNoun": "സന്ദേശം",
   "viewOnce.openText": "ഒരിക്കൽ കാണാവുന്ന സന്ദേശം തുറക്കുക",
   "viewOnce.tapToClose": "അടയ്ക്കാൻ എവിടെയെങ്കിലും ടാപ്പ് ചെയ്യുക",
+  "viewOnce.asked": "ചോദിച്ചു",
+  "viewOnce.sendAgain": "വീണ്ടും അയയ്ക്കുക",
+  "viewOnce.sentAgain": "വീണ്ടും അയച്ചു",
 };

@@ -24,4 +24,5 @@ export const tr: Translation<typeof en> = {
   which: "Hangi sohbetler?",
   choose: "Sohbet seç",
   syncing: "Mesajlarını arka planda eşitliyoruz.",
+  "canClose": "Bunu kapatabilirsiniz.",
 };

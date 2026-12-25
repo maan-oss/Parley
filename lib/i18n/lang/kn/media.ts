@@ -370,4 +370,7 @@ export const kn: Translation<typeof en> = {
   "viewOnce.textNoun": "ಸಂದೇಶ",
   "viewOnce.openText": "ಒಮ್ಮೆ ನೋಡುವ ಸಂದೇಶ ತೆರೆಯಿರಿ",
   "viewOnce.tapToClose": "ಮುಚ್ಚಲು ಎಲ್ಲಾದರೂ ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "viewOnce.asked": "ಕೇಳಲಾಗಿದೆ",
+  "viewOnce.sendAgain": "ಮತ್ತೆ ಕಳುಹಿಸಿ",
+  "viewOnce.sentAgain": "ಮತ್ತೆ ಕಳುಹಿಸಲಾಗಿದೆ",
 };

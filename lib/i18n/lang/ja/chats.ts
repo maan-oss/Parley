@@ -569,4 +569,5 @@ export const ja: Translation<typeof en> = {
   "front.past": "過去",
   "group.same": "このメンバーで新しいグループ",
   "plan.approve": "先にゲストを承認する",
+  "alert.onceAsked": "もう一度見たいそうです",
 };

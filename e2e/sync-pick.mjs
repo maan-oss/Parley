@@ -134,6 +134,7 @@ await B.goto("about:blank");
 await signIn(C, BEN);
 await waitRegistered(C, BEN);
 const ask = C.getByRole("dialog", { name: "Bring your earlier chats here?" });
+const picker = C.getByRole("dialog", { name: "Choose chats" });
 const coming = C.getByRole("dialog", { name: "Enjoy your chats" });
 let tall = 0;
 await check("the first step lists the chats to choose from, and waits for one", (async () => {
@@ -142,12 +143,25 @@ await check("the first step lists the chats to choose from, and waits for one", 
   await C.screenshot({ path: path.join(OUT, "1-ask.png") });
   await ask.getByRole("radio", { name: "Everything" }).click();
   await ask.getByRole("radio", { name: "Choose chats" }).click();
-  await ask.getByRole("checkbox", { name: /Cy Hist/ }).waitFor({ timeout: 5000 });
-  if (await ask.getByRole("button", { name: "Bring them here" }).isEnabled()) throw new Error("it can be asked with no chat picked");
-  await ask.getByRole("checkbox", { name: /Ada Hist/ }).click();
+  // A drawer of its own: search, filters, Select all, the ones chosen along the top.
+  await picker.getByRole("checkbox", { name: /Cy Hist/ }).waitFor({ timeout: 5000 });
+  if (await picker.getByRole("button", { name: "Done" }).isEnabled()) throw new Error("Done with no chat picked");
+  await picker.getByRole("checkbox", { name: "Select all" }).click();
+  await picker.getByRole("button", { name: "Done · 2 chats" }).waitFor({ timeout: 5000 });
   await C.waitForTimeout(700);
-  tall = (await ask.boundingBox()).height;
   await C.screenshot({ path: path.join(OUT, "2-choose.png") });
+  await picker.getByRole("checkbox", { name: "Select all" }).click();
+  await picker.getByRole("radio", { name: "Groups" }).click();
+  await picker.getByText("Cy Hist").waitFor({ state: "detached", timeout: 5000 });
+  await picker.getByRole("radio", { name: "All" }).click();
+  await picker.getByPlaceholder("Search").fill("ada");
+  await picker.getByText("Cy Hist").waitFor({ state: "detached", timeout: 5000 });
+  await picker.getByRole("checkbox", { name: /Ada Hist/ }).click();
+  await picker.getByRole("button", { name: "Done · 1 chat" }).click();
+  await ask.getByRole("radio", { name: "1 chat" }).waitFor({ timeout: 5000 });
+  await C.waitForTimeout(700);
+  await C.screenshot({ path: path.join(OUT, "2b-chosen.png") });
+  tall = (await ask.boundingBox()).height;
   await ask.getByRole("button", { name: "Bring them here" }).click();
 })());
 await check("the second step is a smaller drawer", (async () => {
@@ -159,6 +173,8 @@ await check("the second step is a smaller drawer", (async () => {
 })());
 await check("it says they sync in the background, and nothing of the other device", (async () => {
   await coming.getByText("We’re syncing your messages in the background.").waitFor({ timeout: 5000 });
+  await coming.getByText("You can close this.").waitFor({ timeout: 5000 });
+  await coming.getByRole("button", { name: "Close", exact: true }).last().waitFor({ timeout: 5000 });
   await C.waitForTimeout(42_000);
   if (await coming.getByText("Open Parley").count()) throw new Error("the drawer says to open the other device");
   await C.screenshot({ path: path.join(OUT, "4-away.png") });

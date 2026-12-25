@@ -959,7 +959,7 @@ export const nl: Translation<typeof en> = {
   "place.byCar": "Met de auto",
   "send.silentSub": "De telefoon van {name} maakt geen geluid",
   "send.silentLate": "Het is laat: {name} wordt niet gewekt",
-  "send.viewOnceSub": "Weg uit de chat zodra het gezien is",
+  "send.viewOnceSub": "Kan maar één keer worden geopend",
   "event.pin": "Vastzetten in de chat tot het voorbij is",
   "intro.short": "Versleuteld",
   "slowMode.on": "Langzame modus staat aan, wacht {time}",

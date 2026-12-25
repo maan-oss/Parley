@@ -391,8 +391,8 @@ try {
     await shot(A, "12b-phone-view-once-open");
     await A.keyboard.press("Escape");
     await viewer.waitFor({ state: "detached", timeout: 8000 });
-    // Opened, it leaves the chat altogether.
-    await A.locator("[data-view-once-bubble]").nth(onceBefore).waitFor({ state: "detached", timeout: 8000 });
+    // Opened, it stays in the chat as Opened, with Ask again under it.
+    await A.locator("[data-view-once-bubble]").nth(onceBefore).filter({ hasText: "Opened" }).filter({ hasText: "Ask again" }).waitFor({ timeout: 8000 });
     return `${shape.w}px`;
   });
 

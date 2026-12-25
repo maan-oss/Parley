@@ -385,4 +385,7 @@ export const be: Translation<typeof en> = {
   "viewOnce.textNoun": "Паведамленне",
   "viewOnce.openText": "Адкрыць паведамленне для аднаго прагляду",
   "viewOnce.tapToClose": "Націсніце дзе-небудзь, каб закрыць",
+  "viewOnce.asked": "Запытана",
+  "viewOnce.sendAgain": "Адправіць зноў",
+  "viewOnce.sentAgain": "Адпраўлена зноў",
 };

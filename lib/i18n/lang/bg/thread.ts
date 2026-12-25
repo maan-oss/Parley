@@ -959,7 +959,7 @@ export const bg: Translation<typeof en> = {
   "place.byCar": "С кола",
   "send.silentSub": "Телефонът на {name} няма да издаде звук",
   "send.silentLate": "Късно е: {name} няма да се събуди",
-  "send.viewOnceSub": "Изчезва от чата след преглед",
+  "send.viewOnceSub": "Отваря се само веднъж",
   "event.pin": "Закачи в чата, докато приключи",
   "intro.short": "Шифровано",
   "slowMode.on": "Бавният режим е включен, изчакай {time}",

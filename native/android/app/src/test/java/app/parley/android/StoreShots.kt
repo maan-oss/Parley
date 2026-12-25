@@ -381,6 +381,36 @@ class StoreShots {
         app.parley.android.ui.chats.PlanOverlay.close()
     }
 
+    /** View once: a photo still to open from Marcus, and one of Sofia's he has asked to see again. */
+    private fun once() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1997-04-12", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val marcus = friend("Marcus Johnson", "marcus")
+        val own = runBlocking { repo.engine.openDirect(marcus.me()!!.id) }
+        val wait = { what: String, ok: () -> Boolean -> val until = System.currentTimeMillis() + 30_000; while (System.currentTimeMillis() < until && !ok()) { runBlocking { repo.refresh(); marcus.refresh() }; Thread.sleep(250) }; println("ONCE $what=" + ok()) }
+        repo.send(own, "Found the ring. Do not tell her", null)
+        wait("said") { marcus.chats().any { it.kind == "direct" } }
+        val chat = runBlocking { marcus.openDirect(me) }
+        marcus.sendText(chat, "No way. Show me", null)
+        wait("asked") { repo.engine.messages(own, null, 20).any { it.body == "No way. Show me" } }
+        val p = prep("trip3.jpg")
+        val meta = JSONObject().put("w", p.width).put("h", p.height).put("viewOnce", true).toString()
+        val mine = repo.engine.sendMedia(own, "image", p.bytes, p.mime, meta, "", null)
+        wait("got") { marcus.messages(chat, null, 20).any { it.id == mine && !it.waiting } }
+        runBlocking { marcus.openViewOnce(mine) }
+        marcus.sendText(chat, "It\u2019s perfect. She\u2019ll cry", null)
+        runBlocking { marcus.askViewOnce(mine) }
+        val his = marcus.sendMedia(chat, "image", p.bytes, p.mime, meta, "", null)
+        marcus.sendText(chat, "And this is the place. Look before she\u2019s home", null)
+        wait("his") { repo.engine.messages(own, null, 20).any { it.id == his && !it.waiting } && repo.engine.messages(own, null, 20).any { it.id == mine && it.metaJson.contains("askedBy") } }
+        runBlocking { repo.engine.act(JSONObject().put("type", "chat").put("chatId", own).put("patch", JSONObject().put("wallpaper", "plus-dawn")).toString()) }
+        app()
+        open(own)
+        shot("11-once")
+    }
+    @Test fun oncePhone() { size = "phone"; once() }
+
     @Test fun planPhone() { size = "phone"; plan() }
     @Config(qualifiers = "w1280dp-h800dp-xhdpi")
     @Test fun planTab10() { size = "tab10"; plan() }

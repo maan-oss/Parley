@@ -28,7 +28,7 @@ const MEDIA = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 // (lib/ops.ts), each voter's sealed selection in its own copy, and so are the answers to
 // an event (sealed, or plain on an event from before events were sealed). A reply's status
 // quote is not one of these: the browser builds it and it travels sealed in the reply.
-export const SERVER_META = ["copies", "preview", "openedBy", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"] as const;
+export const SERVER_META = ["copies", "preview", "openedBy", "askedBy", "resent", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"] as const;
 
 // The most a status update's words may run to, as it is typed.
 const STATUS_TEXT_MAX = 700;

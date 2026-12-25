@@ -370,4 +370,7 @@ export const az: Translation<typeof en> = {
   "viewOnce.textNoun": "Mesaj",
   "viewOnce.openText": "Bir dəfəlik baxış mesajını aç",
   "viewOnce.tapToClose": "Bağlamaq üçün istənilən yerə toxun",
+  "viewOnce.asked": "Soruşuldu",
+  "viewOnce.sendAgain": "Yenidən göndər",
+  "viewOnce.sentAgain": "Yenidən göndərildi",
 };

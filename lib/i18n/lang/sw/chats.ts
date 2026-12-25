@@ -569,4 +569,5 @@ export const sw: Translation<typeof en> = {
   "front.past": "Yaliyopita",
   "group.same": "Kikundi kipya na watu hawa",
   "plan.approve": "Idhinisha wageni kwanza",
+  "alert.onceAsked": "Anataka kuiona tena",
 };

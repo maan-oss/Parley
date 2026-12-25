@@ -959,7 +959,7 @@ export const fil: Translation<typeof en> = {
   "place.byCar": "Sakay ng kotse",
   "send.silentSub": "Hindi tutunog ang phone ni {name}",
   "send.silentLate": "Gabi na: hindi magigising si {name}",
-  "send.viewOnceSub": "Mawawala sa chat kapag nakita na",
+  "send.viewOnceSub": "Isang beses lang mabubuksan",
   "event.pin": "I-pin sa chat hanggang matapos",
   "intro.short": "Naka-encrypt",
   "slowMode.on": "Naka-on ang slow mode, maghintay ng {time}",

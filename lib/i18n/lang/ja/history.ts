@@ -24,4 +24,5 @@ export const ja: Translation<typeof en> = {
   which: "どのチャット？",
   choose: "チャットを選択",
   syncing: "バックグラウンドでメッセージを同期しています。",
+  "canClose": "閉じても大丈夫です。",
 };

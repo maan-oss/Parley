@@ -370,4 +370,7 @@ export const ko: Translation<typeof en> = {
   "viewOnce.textNoun": "메시지",
   "viewOnce.openText": "한 번만 보는 메시지 열기",
   "viewOnce.tapToClose": "아무 곳이나 탭하면 닫혀요",
+  "viewOnce.asked": "요청함",
+  "viewOnce.sendAgain": "다시 보내기",
+  "viewOnce.sentAgain": "다시 보냄",
 };

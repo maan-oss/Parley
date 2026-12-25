@@ -24,4 +24,5 @@ export const cs: Translation<typeof en> = {
   which: "Které chaty?",
   choose: "Vybrat chaty",
   syncing: "Vaše zprávy synchronizujeme na pozadí.",
+  "canClose": "Tohle můžete zavřít.",
 };

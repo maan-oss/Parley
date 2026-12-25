@@ -370,4 +370,7 @@ export const lo: Translation<typeof en> = {
   "viewOnce.textNoun": "ຂໍ້ຄວາມ",
   "viewOnce.openText": "ເປີດຂໍ້ຄວາມເບິ່ງເທື່ອດຽວ",
   "viewOnce.tapToClose": "ແຕະບ່ອນໃດກໍໄດ້ເພື່ອປິດ",
+  "viewOnce.asked": "ຂໍແລ້ວ",
+  "viewOnce.sendAgain": "ສົ່ງອີກຄັ້ງ",
+  "viewOnce.sentAgain": "ສົ່ງອີກຄັ້ງແລ້ວ",
 };

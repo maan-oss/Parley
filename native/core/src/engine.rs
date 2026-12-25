@@ -17,7 +17,7 @@ use std::time::Duration;
 use tokio::sync::{Mutex as AsyncMutex, Notify};
 
 /// Meta the server writes itself, never sealed by the sender (lib/e2e/flow.ts SERVER_META).
-const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"];
+const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "askedBy", "resent", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"];
 /// Meta sent in the clear beside the envelope (lib/e2e/envelope.ts CLEAR_META_KEYS).
 const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote"];
 /// The server refused a message because its keys must reach more devices: sealed again, fresh, and sent again.
@@ -1007,6 +1007,17 @@ impl Engine {
                 if let Some(code) = failure_code(&res) {
                     return Err(fail(&code));
                 }
+                // View once words: read here before the open is recorded, and handed over as they are; the row says Opened from then on.
+                let field = |k: &str| res.get(k).or_else(|| res.get("data").and_then(|d| d.get(k))).and_then(|x| x.as_str()).unwrap_or_default().to_string();
+                if field("kind") == "text" {
+                    let words = inner.store.message(&message_id).and_then(|(_, o)| o).map(|o| s(&o, "body").to_string()).unwrap_or_default();
+                    let _ = inner.store.set("onceOpened", &message_id, &json!(true));
+                    if let Some((raw, _)) = inner.store.message(&message_id) {
+                        inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+                    }
+                    inner.want_sync();
+                    return Ok(words.into_bytes());
+                }
                 let src = res.get("src").and_then(|x| x.as_str()).or_else(|| res.get("data").and_then(|d| d.get("src")).and_then(|x| x.as_str())).unwrap_or_default().to_string();
                 let Some(id) = src.strip_prefix("/media/").map(|x| x.to_string()) else { return Err(fail("media.viewOnceGone")) };
                 let _ = inner.store.set("onceOpened", &message_id, &json!(true));
@@ -1022,6 +1033,66 @@ impl Engine {
             })
             .await
             .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Asks the sender of a view once message, opened here, to send it again. "" once asked, or why it couldn't be.
+    pub async fn ask_view_once(&self, message_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                match inner.api.call("askViewOnceAgain", json!([message_id])).await {
+                    Ok(res) => {
+                        inner.want_sync();
+                        failure_code(&res).unwrap_or_default()
+                    }
+                    Err(_) => "media.viewOnceFailed".to_string(),
+                }
+            })
+            .await
+            .unwrap_or_else(|_| "media.viewOnceFailed".into())
+    }
+
+    /// Sends a view once message of this person's once more, as a new message: its words, or its file opened here and sealed anew
+    /// under a key of its own. "" once it is on its way, or why it isn't.
+    pub async fn resend_view_once(&self, message_id: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let Some((_, Some(m))) = inner.store.message(&message_id) else { return "media.viewOnceGone".to_string() };
+                let (chat, kind, old) = (s(&m, "chatId").to_string(), s(&m, "kind").to_string(), m.get("meta").cloned().unwrap_or(json!({})));
+                let sent = if kind == "text" {
+                    inner.queue_message_with(&chat, "text", s(&m, "body").to_string(), json!({ "viewOnce": true }), None, vec![])
+                } else {
+                    let src = s(&old, "src").to_string();
+                    let record = src.strip_prefix("/media/").and_then(|id| inner.store.get("media", id));
+                    let (Some(record), Ok(bytes)) = (record, inner.api.get_bytes(&src).await) else { return "media.photoNotLoaded".to_string() };
+                    let Some(plain) = crate::media::open_file(&record, &bytes) else { return "media.photoNotLoaded".to_string() };
+                    let Some((sealed, record)) = crate::media::seal_file(&plain, s(&record, "t")) else { return "media.uploadFailed".to_string() };
+                    let media_id = crate::b64::random_id(16);
+                    let dir = format!("{}/outbox", inner.dir.trim_end_matches('/'));
+                    if std::fs::create_dir_all(&dir).is_err() || std::fs::write(format!("{dir}/{media_id}"), &sealed).is_err() || inner.store.set("media", &media_id, &record).is_err() {
+                        return "media.uploadFailed".to_string();
+                    }
+                    let mut meta = json!({ "viewOnce": true, "src": format!("/media/{media_id}") });
+                    for k in ["w", "h", "duration", "videoNote"] {
+                        if let Some(v) = old.get(k) {
+                            meta[k] = v.clone();
+                        }
+                    }
+                    inner.queue_message_with(&chat, &kind, String::new(), meta, None, vec![json!({ "id": media_id })])
+                };
+                if sent.is_err() {
+                    return "media.uploadFailed".to_string();
+                }
+                let going = inner.clone();
+                tokio::spawn(async move { going.deliver_pending().await });
+                // Said to everyone who asked: this one can't be asked for again.
+                let _ = inner.api.call("viewOnceSentAgain", json!([message_id])).await;
+                inner.want_sync();
+                String::new()
+            })
+            .await
+            .unwrap_or_else(|_| "media.uploadFailed".into())
     }
 
     /// Sends a file of any kind (a voice message, a video, a document): sealed here with a key of its own, put on the server, then
@@ -5975,7 +6046,10 @@ impl Inner {
             sender_id: sender,
             kind: s(m, "kind").to_string(),
             // A photo, album or video's caption is in its meta when the website sent it (the words are empty).
-            body: if opened.is_some() {
+            body: if view_once && s(m, "senderId") != me {
+                // Never drawn: they are shown when opened, that once.
+                String::new()
+            } else if opened.is_some() {
                 let body = s(m, "body");
                 let caption = m.get("meta").map(|x| s(x, "caption")).unwrap_or("");
                 if body.is_empty() && !caption.is_empty() && ["image", "album", "video", "document"].contains(&s(m, "kind")) { caption.to_string() } else { body.to_string() }

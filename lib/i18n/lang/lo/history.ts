@@ -24,4 +24,5 @@ export const lo: Translation<typeof en> = {
   which: "ແຊັດໃດ?",
   choose: "ເລືອກແຊັດ",
   syncing: "ພວກເຮົາກຳລັງຊິ້ງຂໍ້ຄວາມຂອງທ່ານໃນພື້ນຫຼັງ.",
+  "canClose": "ທ່ານສາມາດປິດສິ່ງນີ້ໄດ້.",
 };

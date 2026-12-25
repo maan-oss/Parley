@@ -609,4 +609,5 @@ export const be: Translation<typeof en> = {
   "front.past": "Мінулыя",
   "group.same": "Новая група з гэтымі людзьмі",
   "plan.approve": "Спачатку ўхваляць гасцей",
+  "alert.onceAsked": "Просіць паказаць яшчэ раз",
 };

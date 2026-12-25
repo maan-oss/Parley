@@ -370,4 +370,7 @@ export const vi: Translation<typeof en> = {
   "viewOnce.textNoun": "Tin nhắn",
   "viewOnce.openText": "Mở tin nhắn xem một lần",
   "viewOnce.tapToClose": "Chạm vào bất kỳ đâu để đóng",
+  "viewOnce.asked": "Đã hỏi",
+  "viewOnce.sendAgain": "Gửi lại",
+  "viewOnce.sentAgain": "Đã gửi lại",
 };

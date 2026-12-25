@@ -569,4 +569,5 @@ export const ms: Translation<typeof en> = {
   "front.past": "Lepas",
   "group.same": "Kumpulan baharu dengan orang ini",
   "plan.approve": "Luluskan tetamu dahulu",
+  "alert.onceAsked": "Mahu melihatnya lagi",
 };

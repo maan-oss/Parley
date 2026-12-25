@@ -959,7 +959,7 @@ export const gu: Translation<typeof en> = {
   "place.byCar": "કારથી",
   "send.silentSub": "{name} નો ફોન અવાજ નહીં કરે",
   "send.silentLate": "મોડું થયું છે: {name} ની ઊંઘ નહીં બગડે",
-  "send.viewOnceSub": "જોયા પછી ચૅટમાંથી ગાયબ",
+  "send.viewOnceSub": "ફક્ત એક વાર ખૂલે છે",
   "event.pin": "પૂરું થાય ત્યાં સુધી ચૅટમાં પિન કરો",
   "intro.short": "એન્ક્રિપ્ટેડ",
   "slowMode.on": "સ્લો મોડ ચાલુ છે, {time} રાહ જુઓ",

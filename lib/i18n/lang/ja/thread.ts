@@ -959,7 +959,7 @@ export const ja: Translation<typeof en> = {
   "place.byCar": "車で",
   "send.silentSub": "{name}さんのスマホは鳴りません",
   "send.silentLate": "夜遅いため、{name}さんを起こしません",
-  "send.viewOnceSub": "見たあとチャットから消えます",
+  "send.viewOnceSub": "開けるのは1回だけです",
   "event.pin": "終わるまでチャットにピン留め",
   "intro.short": "暗号化済み",
   "slowMode.on": "低速モードがオンです。{time}待ってください",

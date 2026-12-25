@@ -569,4 +569,5 @@ export const fi: Translation<typeof en> = {
   "front.past": "Menneet",
   "group.same": "Uusi ryhmä näiden ihmisten kanssa",
   "plan.approve": "Hyväksy vieraat ensin",
+  "alert.onceAsked": "Haluaa nähdä sen uudelleen",
 };

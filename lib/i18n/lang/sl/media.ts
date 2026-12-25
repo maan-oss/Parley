@@ -382,4 +382,7 @@ export const sl: Translation<typeof en> = {
   "viewOnce.textNoun": "Sporočilo",
   "viewOnce.openText": "Odpri sporočilo za enkraten ogled",
   "viewOnce.tapToClose": "Tapnite kjer koli za zapiranje",
+  "viewOnce.asked": "Zaprošeno",
+  "viewOnce.sendAgain": "Pošlji znova",
+  "viewOnce.sentAgain": "Znova poslano",
 };

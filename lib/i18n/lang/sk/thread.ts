@@ -998,7 +998,7 @@ export const sk: Translation<typeof en> = {
   "place.byCar": "Autom",
   "send.silentSub": "Telefón používateľa {name} nezazvoní",
   "send.silentLate": "Je neskoro: {name} sa nezobudí",
-  "send.viewOnceSub": "Po pozretí zmizne z četu",
+  "send.viewOnceSub": "Dá sa otvoriť iba raz",
   "event.pin": "Pripnúť v čete, kým sa neskončí",
   "intro.short": "Šifrované",
   "slowMode.on": "Pomalý režim je zapnutý, počkaj {time}",

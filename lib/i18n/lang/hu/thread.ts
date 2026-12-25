@@ -959,7 +959,7 @@ export const hu: Translation<typeof en> = {
   "place.byCar": "Autóval",
   "send.silentSub": "{name} telefonja nem ad hangot",
   "send.silentLate": "Késő van: {name} nem ébred fel rá",
-  "send.viewOnceSub": "Megnézés után eltűnik a csevegésből",
+  "send.viewOnceSub": "Csak egyszer nyitható meg",
   "event.pin": "Kitűzés a csevegésben, amíg véget ér",
   "intro.short": "Titkosítva",
   "slowMode.on": "A lassú mód be van kapcsolva, várj: {time}",

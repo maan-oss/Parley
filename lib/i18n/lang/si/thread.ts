@@ -959,7 +959,7 @@ export const si: Translation<typeof en> = {
   "place.byCar": "මෝටර් රථයෙන්",
   "send.silentSub": "{name} ගේ දුරකථනය හඬ නොනඟයි",
   "send.silentLate": "රෑ වෙලා: {name} අවදි නොවේ",
-  "send.viewOnceSub": "දුටු පසු චැට් එකෙන් නැති වේ",
+  "send.viewOnceSub": "එක් වරක් පමණක් විවෘත වේ",
   "event.pin": "අවසන් වන තුරු චැට් එකේ අමුණන්න",
   "intro.short": "සංකේතනය කළ",
   "slowMode.on": "මන්දගාමී ප්‍රකාරය සක්‍රීයයි, {time} රැඳෙන්න",

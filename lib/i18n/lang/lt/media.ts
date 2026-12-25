@@ -377,4 +377,7 @@ export const lt: Translation<typeof en> = {
   "viewOnce.textNoun": "Žinutė",
   "viewOnce.openText": "Atidaryti vienkartinės peržiūros žinutę",
   "viewOnce.tapToClose": "Bakstelėkite bet kur, kad uždarytumėte",
+  "viewOnce.asked": "Paprašyta",
+  "viewOnce.sendAgain": "Siųsti dar kartą",
+  "viewOnce.sentAgain": "Išsiųsta dar kartą",
 };

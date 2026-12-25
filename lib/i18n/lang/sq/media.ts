@@ -370,4 +370,7 @@ export const sq: Translation<typeof en> = {
   "viewOnce.textNoun": "Mesazh",
   "viewOnce.openText": "Hap mesazhin për t’u parë një herë",
   "viewOnce.tapToClose": "Prek kudo për ta mbyllur",
+  "viewOnce.asked": "U kërkua",
+  "viewOnce.sendAgain": "Dërgo përsëri",
+  "viewOnce.sentAgain": "U dërgua përsëri",
 };

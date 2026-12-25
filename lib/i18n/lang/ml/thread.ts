@@ -959,7 +959,7 @@ export const ml: Translation<typeof en> = {
   "place.byCar": "കാറിൽ",
   "send.silentSub": "{name}-ന്റെ ഫോൺ ശബ്ദിക്കില്ല",
   "send.silentLate": "വൈകി: {name} ഉണരില്ല",
-  "send.viewOnceSub": "കണ്ടുകഴിഞ്ഞാൽ ചാറ്റിൽ നിന്ന് മായും",
+  "send.viewOnceSub": "ഒരു തവണ മാത്രം തുറക്കാം",
   "event.pin": "കഴിയുന്നതുവരെ ചാറ്റിൽ പിൻ ചെയ്യുക",
   "intro.short": "എൻക്രിപ്റ്റഡ്",
   "slowMode.on": "സ്ലോ മോഡ് ഓണാണ്, {time} കാത്തിരിക്കുക",

@@ -372,4 +372,7 @@ export const ptPT: Translation<typeof en> = {
   "viewOnce.textNoun": "Mensagem",
   "viewOnce.openText": "Abrir mensagem de visualização única",
   "viewOnce.tapToClose": "Toque em qualquer lado para fechar",
+  "viewOnce.asked": "Pedido",
+  "viewOnce.sendAgain": "Enviar novamente",
+  "viewOnce.sentAgain": "Enviado novamente",
 };

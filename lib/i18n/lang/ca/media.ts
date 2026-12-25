@@ -372,4 +372,7 @@ export const ca: Translation<typeof en> = {
   "viewOnce.textNoun": "Missatge",
   "viewOnce.openText": "Obre el missatge per veure un cop",
   "viewOnce.tapToClose": "Toca a qualsevol lloc per tancar",
+  "viewOnce.asked": "Demanat",
+  "viewOnce.sendAgain": "Torna a enviar",
+  "viewOnce.sentAgain": "Enviat de nou",
 };

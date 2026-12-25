@@ -959,7 +959,7 @@ export const vi: Translation<typeof en> = {
   "place.byCar": "Bằng ô tô",
   "send.silentSub": "Điện thoại của {name} sẽ không kêu",
   "send.silentLate": "Đã khuya: {name} sẽ không bị đánh thức",
-  "send.viewOnceSub": "Biến mất khỏi cuộc trò chuyện sau khi xem",
+  "send.viewOnceSub": "Chỉ mở được một lần",
   "event.pin": "Ghim trong cuộc trò chuyện đến khi kết thúc",
   "intro.short": "Đã mã hóa",
   "slowMode.on": "Chế độ chậm đang bật, chờ {time}",

@@ -569,4 +569,5 @@ export const ha: Translation<typeof en> = {
   "front.past": "Na baya",
   "group.same": "Sabuwar ƙungiya da waɗannan mutane",
   "plan.approve": "Fara amincewa da baƙi",
+  "alert.onceAsked": "Yana son sake gani",
 };

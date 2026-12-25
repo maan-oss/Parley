@@ -370,4 +370,7 @@ export const bg: Translation<typeof en> = {
   "viewOnce.textNoun": "Съобщение",
   "viewOnce.openText": "Отвори съобщението за еднократен преглед",
   "viewOnce.tapToClose": "Докоснете където и да е, за да затворите",
+  "viewOnce.asked": "Поискано",
+  "viewOnce.sendAgain": "Изпрати пак",
+  "viewOnce.sentAgain": "Изпратено пак",
 };

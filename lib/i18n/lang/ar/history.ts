@@ -24,4 +24,5 @@ export const ar: Translation<typeof en> = {
   which: "أي محادثات؟",
   choose: "اختيار محادثات",
   syncing: "نزامن رسائلك في الخلفية.",
+  "canClose": "يمكنك إغلاق هذا.",
 };

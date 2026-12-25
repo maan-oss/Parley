@@ -376,4 +376,7 @@ export const ru: Translation<typeof en> = {
   "viewOnce.textNoun": "Сообщение",
   "viewOnce.openText": "Открыть сообщение для одного просмотра",
   "viewOnce.tapToClose": "Нажмите где угодно, чтобы закрыть",
+  "viewOnce.asked": "Запрошено",
+  "viewOnce.sendAgain": "Отправить ещё раз",
+  "viewOnce.sentAgain": "Отправлено ещё раз",
 };

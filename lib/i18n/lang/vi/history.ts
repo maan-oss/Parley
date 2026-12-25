@@ -24,4 +24,5 @@ export const vi: Translation<typeof en> = {
   which: "Trò chuyện nào?",
   choose: "Chọn trò chuyện",
   syncing: "Chúng tôi đang đồng bộ tin nhắn của bạn trong nền.",
+  "canClose": "Bạn có thể đóng mục này.",
 };

@@ -959,7 +959,7 @@ export const te: Translation<typeof en> = {
   "place.byCar": "కారులో",
   "send.silentSub": "{name} ఫోన్ శబ్దం చేయదు",
   "send.silentLate": "ఆలస్యమైంది: {name} నిద్ర లేవరు",
-  "send.viewOnceSub": "చూశాక చాట్ నుండి మాయమవుతుంది",
+  "send.viewOnceSub": "ఒక్కసారి మాత్రమే తెరుచుకుంటుంది",
   "event.pin": "ముగిసే వరకు చాట్‌లో పిన్ చేయి",
   "intro.short": "ఎన్‌క్రిప్ట్ అయింది",
   "slowMode.on": "స్లో మోడ్ ఆన్‌లో ఉంది, {time} ఆగండి",

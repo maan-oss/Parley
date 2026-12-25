@@ -24,4 +24,5 @@ export const pl: Translation<typeof en> = {
   which: "Które czaty?",
   choose: "Wybierz czaty",
   syncing: "Synchronizujemy Twoje wiadomości w tle.",
+  "canClose": "Możesz to zamknąć.",
 };

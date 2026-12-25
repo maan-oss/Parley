@@ -382,4 +382,7 @@ export const ar: Translation<typeof en> = {
   "viewOnce.textNoun": "رسالة",
   "viewOnce.openText": "فتح رسالة العرض مرة واحدة",
   "viewOnce.tapToClose": "اضغط في أي مكان للإغلاق",
+  "viewOnce.asked": "تم الطلب",
+  "viewOnce.sendAgain": "إرسال مجددًا",
+  "viewOnce.sentAgain": "أُرسلت مجددًا",
 };

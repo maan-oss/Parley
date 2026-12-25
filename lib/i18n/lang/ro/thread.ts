@@ -989,7 +989,7 @@ export const ro: Translation<typeof en> = {
   "place.byCar": "Cu mașina",
   "send.silentSub": "Telefonul lui {name} nu va suna",
   "send.silentLate": "E târziu: {name} nu va fi trezit",
-  "send.viewOnceSub": "Dispare din chat după ce e văzut",
+  "send.viewOnceSub": "Se deschide o singură dată",
   "event.pin": "Fixează în chat până se termină",
   "intro.short": "Criptat",
   "slowMode.on": "Modul lent este activ, așteaptă {time}",

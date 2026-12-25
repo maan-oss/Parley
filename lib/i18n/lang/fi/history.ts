@@ -24,4 +24,5 @@ export const fi: Translation<typeof en> = {
   which: "Mitkä keskustelut?",
   choose: "Valitse keskustelut",
   syncing: "Synkronoimme viestejäsi taustalla.",
+  "canClose": "Voit sulkea tämän.",
 };

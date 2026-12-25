@@ -24,4 +24,5 @@ export const hr: Translation<typeof en> = {
   which: "Koji razgovori?",
   choose: "Odaberi razgovore",
   syncing: "Sinkroniziramo vaše poruke u pozadini.",
+  "canClose": "Ovo možete zatvoriti.",
 };

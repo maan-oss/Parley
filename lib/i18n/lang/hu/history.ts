@@ -24,4 +24,5 @@ export const hu: Translation<typeof en> = {
   which: "Melyik csevegések?",
   choose: "Csevegések kiválasztása",
   syncing: "A háttérben szinkronizáljuk az üzeneteidet.",
+  "canClose": "Ezt bezárhatja.",
 };

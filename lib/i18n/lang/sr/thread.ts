@@ -989,7 +989,7 @@ export const sr: Translation<typeof en> = {
   "place.byCar": "Аутом",
   "send.silentSub": "Телефон особе {name} неће зазвонити",
   "send.silentLate": "Касно је: {name} се неће пробудити",
-  "send.viewOnceSub": "Нестаје из ћаскања после гледања",
+  "send.viewOnceSub": "Otvara se samo jednom",
   "event.pin": "Закачи у ћаскању док се не заврши",
   "intro.short": "Шифровано",
   "slowMode.on": "Спори режим је укључен, сачекај {time}",

@@ -959,7 +959,7 @@ export const ha: Translation<typeof en> = {
   "place.byCar": "Da mota",
   "send.silentSub": "Wayar {name} ba za ta yi sauti ba",
   "send.silentLate": "Dare ya yi: ba za a tashi {name} ba",
-  "send.viewOnceSub": "Zai ɓace daga hira bayan an gani",
+  "send.viewOnceSub": "Sau ɗaya kawai ake buɗewa",
   "event.pin": "Liƙa a hira har sai ya ƙare",
   "intro.short": "An ɓoye",
   "slowMode.on": "Yanayin a hankali yana kunne, jira {time}",

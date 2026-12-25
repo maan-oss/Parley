@@ -971,7 +971,7 @@ export const ca: Translation<typeof en> = {
   "place.byCar": "En cotxe",
   "send.silentSub": "El telèfon de {name} no sonarà",
   "send.silentLate": "És tard: {name} no es despertarà",
-  "send.viewOnceSub": "Desapareix del xat un cop vist",
+  "send.viewOnceSub": "Només s’obre una vegada",
   "event.pin": "Fixa al xat fins que acabi",
   "intro.short": "Xifrat",
   "slowMode.on": "El mode lent està activat, espera {time}",

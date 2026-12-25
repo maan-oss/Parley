@@ -370,4 +370,7 @@ export const sw: Translation<typeof en> = {
   "viewOnce.textNoun": "Ujumbe",
   "viewOnce.openText": "Fungua ujumbe wa kuonekana mara moja",
   "viewOnce.tapToClose": "Gusa popote kufunga",
+  "viewOnce.asked": "Imeombwa",
+  "viewOnce.sendAgain": "Tuma tena",
+  "viewOnce.sentAgain": "Imetumwa tena",
 };

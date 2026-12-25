@@ -24,4 +24,5 @@ export const kk: Translation<typeof en> = {
   which: "Қай чаттар?",
   choose: "Чаттарды таңдау",
   syncing: "Хабарларыңызды фонда синхрондап жатырмыз.",
+  "canClose": "Мұны жаба аласыз.",
 };

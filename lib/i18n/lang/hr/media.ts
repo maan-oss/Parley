@@ -376,4 +376,7 @@ export const hr: Translation<typeof en> = {
   "viewOnce.textNoun": "Poruka",
   "viewOnce.openText": "Otvori poruku za jednokratni pregled",
   "viewOnce.tapToClose": "Dodirnite bilo gdje za zatvaranje",
+  "viewOnce.asked": "Zatraženo",
+  "viewOnce.sendAgain": "Pošalji ponovno",
+  "viewOnce.sentAgain": "Ponovno poslano",
 };

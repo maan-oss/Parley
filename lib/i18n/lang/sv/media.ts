@@ -370,4 +370,7 @@ export const sv: Translation<typeof en> = {
   "viewOnce.textNoun": "Meddelande",
   "viewOnce.openText": "Öppna meddelande för visning en gång",
   "viewOnce.tapToClose": "Tryck var som helst för att stänga",
+  "viewOnce.asked": "Tillfrågad",
+  "viewOnce.sendAgain": "Skicka igen",
+  "viewOnce.sentAgain": "Skickat igen",
 };

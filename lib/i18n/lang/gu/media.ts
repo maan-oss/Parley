@@ -370,4 +370,7 @@ export const gu: Translation<typeof en> = {
   "viewOnce.textNoun": "સંદેશ",
   "viewOnce.openText": "એકવાર જોવાનો સંદેશ ખોલો",
   "viewOnce.tapToClose": "બંધ કરવા ક્યાંય પણ ટૅપ કરો",
+  "viewOnce.asked": "પૂછ્યું",
+  "viewOnce.sendAgain": "ફરી મોકલો",
+  "viewOnce.sentAgain": "ફરી મોકલ્યું",
 };

@@ -1001,7 +1001,7 @@ export const cs: Translation<typeof en> = {
   "place.byCar": "Autem",
   "send.silentSub": "Telefon uživatele {name} nezazvoní",
   "send.silentLate": "Je pozdě: {name} se nevzbudí",
-  "send.viewOnceSub": "Po zhlédnutí zmizí z chatu",
+  "send.viewOnceSub": "Dá se otevřít jen jednou",
   "event.pin": "Připnout v chatu, dokud neskončí",
   "intro.short": "Šifrováno",
   "slowMode.on": "Pomalý režim je zapnutý, počkej {time}",

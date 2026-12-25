@@ -611,4 +611,5 @@ export const pl: Translation<typeof en> = {
   "front.past": "Minione",
   "group.same": "Nowa grupa z tymi osobami",
   "plan.approve": "Najpierw zatwierdzaj gości",
+  "alert.onceAsked": "Chce zobaczyć to jeszcze raz",
 };

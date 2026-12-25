@@ -959,7 +959,7 @@ export const ko: Translation<typeof en> = {
   "place.byCar": "자동차로",
   "send.silentSub": "{name} 님의 휴대폰이 울리지 않아요",
   "send.silentLate": "늦은 시간이라 {name} 님을 깨우지 않아요",
-  "send.viewOnceSub": "보고 나면 채팅에서 사라져요",
+  "send.viewOnceSub": "한 번만 열 수 있어요",
   "event.pin": "끝날 때까지 채팅에 고정",
   "intro.short": "암호화됨",
   "slowMode.on": "느린 모드 켜짐, {time} 기다리세요",

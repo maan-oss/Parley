@@ -24,4 +24,5 @@ export const rw: Translation<typeof en> = {
   which: "Ibihe biganiro?",
   choose: "Hitamo ibiganiro",
   syncing: "Turimo guhuza ubutumwa bwawe inyuma.",
+  "canClose": "Ushobora gufunga ibi.",
 };

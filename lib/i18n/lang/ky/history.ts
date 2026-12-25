@@ -24,4 +24,5 @@ export const ky: Translation<typeof en> = {
   which: "Кайсы чаттар?",
   choose: "Чаттарды тандоо",
   syncing: "Билдирүүлөрүңүздү фондо шайкештирип жатабыз.",
+  "canClose": "Муну жапсаңыз болот.",
 };

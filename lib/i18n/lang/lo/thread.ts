@@ -959,7 +959,7 @@ export const lo: Translation<typeof en> = {
   "place.byCar": "ໂດຍລົດ",
   "send.silentSub": "ໂທລະສັບຂອງ {name} ຈະບໍ່ມີສຽງ",
   "send.silentLate": "ເດິກແລ້ວ: {name} ຈະບໍ່ຖືກປຸກ",
-  "send.viewOnceSub": "ຫາຍຈາກແຊັດເມື່ອເບິ່ງແລ້ວ",
+  "send.viewOnceSub": "ເປີດໄດ້ພຽງຄັ້ງດຽວ",
   "event.pin": "ປັກໝຸດໃນແຊັດຈົນກວ່າຈະຈົບ",
   "intro.short": "ເຂົ້າລະຫັດແລ້ວ",
   "slowMode.on": "ໂໝດຊ້າເປີດຢູ່, ລໍຖ້າ {time}",

@@ -986,7 +986,7 @@ export const lv: Translation<typeof en> = {
   "place.byCar": "Ar auto",
   "send.silentSub": "{name} telefons neradīs skaņu",
   "send.silentLate": "Ir vēls: {name} netiks pamodināts",
-  "send.viewOnceSub": "Pazūd no čata pēc apskates",
+  "send.viewOnceSub": "Atverams tikai vienreiz",
   "event.pin": "Piespraust čatā, līdz tas beidzas",
   "intro.short": "Šifrēta",
   "slowMode.on": "Lēnais režīms ir ieslēgts, gaidi {time}",

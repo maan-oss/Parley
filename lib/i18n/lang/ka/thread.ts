@@ -963,7 +963,7 @@ export const ka: Translation<typeof en> = {
   "place.byCar": "მანქანით",
   "send.silentSub": "{name}-ის ტელეფონი ხმას არ გამოსცემს",
   "send.silentLate": "გვიანია: {name} არ გაიღვიძებს",
-  "send.viewOnceSub": "ნახვის შემდეგ ჩატიდან ქრება",
+  "send.viewOnceSub": "იხსნება მხოლოდ ერთხელ",
   "event.pin": "ჩატში მიმაგრება დასრულებამდე",
   "intro.short": "დაშიფრულია",
   "slowMode.on": "ნელი რეჟიმი ჩართულია, დაელოდე {time}",

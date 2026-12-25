@@ -370,4 +370,7 @@ export const ps: Translation<typeof en> = {
   "viewOnce.textNoun": "پیغام",
   "viewOnce.openText": "د یو ځل لیدو پیغام پرانیزئ",
   "viewOnce.tapToClose": "د بندولو لپاره هر ځای ټک وکړئ",
+  "viewOnce.asked": "وغوښتل شو",
+  "viewOnce.sendAgain": "بیا ولېږئ",
+  "viewOnce.sentAgain": "بیا ولېږل شو",
 };

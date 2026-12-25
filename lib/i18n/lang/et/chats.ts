@@ -569,4 +569,5 @@ export const et: Translation<typeof en> = {
   "front.past": "Möödunud",
   "group.same": "Uus grupp nende inimestega",
   "plan.approve": "Kinnita külalised enne",
+  "alert.onceAsked": "Soovib seda uuesti näha",
 };

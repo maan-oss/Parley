@@ -569,4 +569,5 @@ export const vi: Translation<typeof en> = {
   "front.past": "Đã qua",
   "group.same": "Nhóm mới với những người này",
   "plan.approve": "Duyệt khách trước",
+  "alert.onceAsked": "Muốn xem lại",
 };

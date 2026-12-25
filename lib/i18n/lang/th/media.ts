@@ -370,4 +370,7 @@ export const th: Translation<typeof en> = {
   "viewOnce.textNoun": "ข้อความ",
   "viewOnce.openText": "เปิดข้อความดูครั้งเดียว",
   "viewOnce.tapToClose": "แตะที่ใดก็ได้เพื่อปิด",
+  "viewOnce.asked": "ขอแล้ว",
+  "viewOnce.sendAgain": "ส่งอีกครั้ง",
+  "viewOnce.sentAgain": "ส่งอีกครั้งแล้ว",
 };

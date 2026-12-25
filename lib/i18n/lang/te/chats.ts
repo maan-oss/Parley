@@ -569,4 +569,5 @@ export const te: Translation<typeof en> = {
   "front.past": "గడిచినవి",
   "group.same": "ఈ వ్యక్తులతో కొత్త గ్రూప్",
   "plan.approve": "ముందుగా అతిథులను ఆమోదించండి",
+  "alert.onceAsked": "మళ్లీ చూడాలనుకుంటున్నారు",
 };

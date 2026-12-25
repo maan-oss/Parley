@@ -605,4 +605,5 @@ export const ar: Translation<typeof en> = {
   "front.past": "سابقة",
   "group.same": "مجموعة جديدة بهؤلاء الأشخاص",
   "plan.approve": "الموافقة على الضيوف أولاً",
+  "alert.onceAsked": "يريد رؤيتها مجددًا",
 };

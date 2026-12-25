@@ -24,4 +24,5 @@ export const fil: Translation<typeof en> = {
   which: "Aling mga chat?",
   choose: "Pumili ng mga chat",
   syncing: "Sini-sync namin ang mga mensahe mo sa background.",
+  "canClose": "Puwede mo itong isara.",
 };

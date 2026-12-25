@@ -333,6 +333,8 @@ export function messageIdsOf(ops: readonly Op[]): string[] {
       case "vote":
       case "rsvp":
       case "viewOnceOpened":
+      case "viewOnceAsked":
+      case "viewOnceResent":
       case "linkPreview":
       case "liveLocation":
       case "liveStop":

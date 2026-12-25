@@ -370,4 +370,7 @@ export const ha: Translation<typeof en> = {
   "viewOnce.textNoun": "Saƙo",
   "viewOnce.openText": "Buɗe saƙon kallo sau ɗaya",
   "viewOnce.tapToClose": "Taɓa ko’ina don rufewa",
+  "viewOnce.asked": "An tambaya",
+  "viewOnce.sendAgain": "Sake aikawa",
+  "viewOnce.sentAgain": "An sake aikawa",
 };

@@ -973,7 +973,7 @@ export const en = {
   "send.silent": "Send without sound",
   "send.silentSub": "{name}’s phone won’t make a sound",
   "send.silentLate": "It’s late: {name} won’t be woken",
-  "send.viewOnceSub": "Gone from the chat once seen",
+  "send.viewOnceSub": "Opens only once",
   "send.viewOnce": "Send as view once",
   "pinned.reorder": "Drag to reorder",
 } satisfies Messages;

@@ -378,4 +378,7 @@ export const cs: Translation<typeof en> = {
   "viewOnce.textNoun": "Zpráva",
   "viewOnce.openText": "Otevřít zprávu k jednorázovému zobrazení",
   "viewOnce.tapToClose": "Klepnutím kamkoli zavřete",
+  "viewOnce.asked": "Vyžádáno",
+  "viewOnce.sendAgain": "Poslat znovu",
+  "viewOnce.sentAgain": "Posláno znovu",
 };

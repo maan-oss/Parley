@@ -24,4 +24,5 @@ export const zu: Translation<typeof en> = {
   which: "Yiziphi izingxoxo?",
   choose: "Khetha izingxoxo",
   syncing: "Sivumelanisa imilayezo yakho ngemuva.",
+  "canClose": "Ungakuvala lokhu.",
 };

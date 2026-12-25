@@ -388,4 +388,7 @@ export const ga: Translation<typeof en> = {
   "viewOnce.textNoun": "Teachtaireacht",
   "viewOnce.openText": "Oscail an teachtaireacht le féachaint uair amháin",
   "viewOnce.tapToClose": "Tapáil áit ar bith le dúnadh",
+  "viewOnce.asked": "Iarrtha",
+  "viewOnce.sendAgain": "Seol arís",
+  "viewOnce.sentAgain": "Seolta arís",
 };

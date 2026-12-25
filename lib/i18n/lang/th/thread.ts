@@ -959,7 +959,7 @@ export const th: Translation<typeof en> = {
   "place.byCar": "โดยรถยนต์",
   "send.silentSub": "โทรศัพท์ของ {name} จะไม่มีเสียง",
   "send.silentLate": "ดึกแล้ว: {name} จะไม่ถูกปลุก",
-  "send.viewOnceSub": "หายจากแชตเมื่อดูแล้ว",
+  "send.viewOnceSub": "เปิดได้ครั้งเดียวเท่านั้น",
   "event.pin": "ปักหมุดในแชตจนกว่าจะจบ",
   "intro.short": "เข้ารหัสแล้ว",
   "slowMode.on": "โหมดช้าเปิดอยู่ รอ {time}",

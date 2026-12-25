@@ -382,4 +382,7 @@ export const en = {
   "viewOnce.textNoun": "Message",
   "viewOnce.openText": "Open view once message",
   "viewOnce.tapToClose": "Tap anywhere to close",
+  "viewOnce.asked": "Asked",
+  "viewOnce.sendAgain": "Send again",
+  "viewOnce.sentAgain": "Sent again",
 } satisfies Messages;

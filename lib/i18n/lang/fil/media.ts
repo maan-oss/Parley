@@ -370,4 +370,7 @@ export const fil: Translation<typeof en> = {
   "viewOnce.textNoun": "Mensahe",
   "viewOnce.openText": "Buksan ang view once na mensahe",
   "viewOnce.tapToClose": "I-tap kahit saan para isara",
+  "viewOnce.asked": "Hiningi na",
+  "viewOnce.sendAgain": "Ipadala ulit",
+  "viewOnce.sentAgain": "Naipadala ulit",
 };

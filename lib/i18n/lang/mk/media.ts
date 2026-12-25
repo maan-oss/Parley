@@ -370,4 +370,7 @@ export const mk: Translation<typeof en> = {
   "viewOnce.textNoun": "Порака",
   "viewOnce.openText": "Отвори порака за еднократен преглед",
   "viewOnce.tapToClose": "Допрете каде било за затворање",
+  "viewOnce.asked": "Побарано",
+  "viewOnce.sendAgain": "Испрати пак",
+  "viewOnce.sentAgain": "Испратено пак",
 };

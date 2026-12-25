@@ -1003,7 +1003,7 @@ export const be: Translation<typeof en> = {
   "place.byCar": "На машыне",
   "send.silentSub": "Тэлефон {name} не выдасць гуку",
   "send.silentLate": "Ужо позна: {name} не прачнецца",
-  "send.viewOnceSub": "Знікне з чата пасля прагляду",
+  "send.viewOnceSub": "Адкрываецца толькі раз",
   "event.pin": "Замацаваць у чаце да заканчэння",
   "intro.short": "Зашыфравана",
   "slowMode.on": "Павольны рэжым уключаны, пачакайце {time}",

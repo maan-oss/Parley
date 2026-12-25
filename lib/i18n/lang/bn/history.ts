@@ -24,4 +24,5 @@ export const bn: Translation<typeof en> = {
   which: "কোন চ্যাটগুলো?",
   choose: "চ্যাট বেছে নিন",
   syncing: "আমরা ব্যাকগ্রাউন্ডে আপনার মেসেজ সিঙ্ক করছি।",
+  "canClose": "আপনি এটি বন্ধ করতে পারেন।",
 };

@@ -921,7 +921,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 album?.let { a -> if (a.isEmpty()) viewing = null else AlbumViewer(a, parts[2].toIntOrNull() ?: 0, who) { viewing = null } }
             } else if (src.startsWith("once:")) {
                 val parts = src.split(":", limit = 3)
-                OnceViewer(parts[1], parts[2] == "video") { viewing = null }
+                OnceViewer(parts[1], parts[2]) { viewing = null }
             } else if (src.startsWith("video:")) {
                 val parts = src.split(":", limit = 3)
                 VideoViewer(parts[1], parts[2]) { viewing = null }

@@ -959,7 +959,7 @@ export const fa: Translation<typeof en> = {
   "place.byCar": "با ماشین",
   "send.silentSub": "گوشی {name} صدا نمی‌دهد",
   "send.silentLate": "دیروقت است: {name} بیدار نمی‌شود",
-  "send.viewOnceSub": "پس از دیدن از گفتگو می‌رود",
+  "send.viewOnceSub": "فقط یک بار باز می‌شود",
   "event.pin": "سنجاق در گفتگو تا پایان",
   "intro.short": "رمزنگاری‌شده",
   "slowMode.on": "حالت آهسته روشن است، {time} صبر کن",

@@ -370,4 +370,7 @@ export const zhCN: Translation<typeof en> = {
   "viewOnce.textNoun": "消息",
   "viewOnce.openText": "打开阅后即焚消息",
   "viewOnce.tapToClose": "轻触任意处关闭",
+  "viewOnce.asked": "已请求",
+  "viewOnce.sendAgain": "再次发送",
+  "viewOnce.sentAgain": "已再次发送",
 };

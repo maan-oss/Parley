@@ -382,4 +382,7 @@ export const uk: Translation<typeof en> = {
   "viewOnce.textNoun": "Повідомлення",
   "viewOnce.openText": "Відкрити повідомлення для одного перегляду",
   "viewOnce.tapToClose": "Торкніться будь-де, щоб закрити",
+  "viewOnce.asked": "Запитано",
+  "viewOnce.sendAgain": "Надіслати ще раз",
+  "viewOnce.sentAgain": "Надіслано ще раз",
 };

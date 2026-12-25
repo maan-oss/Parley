@@ -370,4 +370,7 @@ export const et: Translation<typeof en> = {
   "viewOnce.textNoun": "Sõnum",
   "viewOnce.openText": "Ava ühekordse vaatamise sõnum",
   "viewOnce.tapToClose": "Sulgemiseks puuduta ükskõik kus",
+  "viewOnce.asked": "Küsitud",
+  "viewOnce.sendAgain": "Saada uuesti",
+  "viewOnce.sentAgain": "Uuesti saadetud",
 };

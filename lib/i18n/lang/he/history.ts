@@ -24,4 +24,5 @@ export const he: Translation<typeof en> = {
   which: "אילו צ׳אטים?",
   choose: "בחירת צ׳אטים",
   syncing: "אנחנו מסנכרנים את ההודעות שלך ברקע.",
+  "canClose": "אפשר לסגור את זה.",
 };

@@ -569,4 +569,5 @@ export const de: Translation<typeof en> = {
   "front.past": "Vergangen",
   "group.same": "Neue Gruppe mit diesen Personen",
   "plan.approve": "Gäste erst bestätigen",
+  "alert.onceAsked": "Möchte es noch einmal sehen",
 };

@@ -370,4 +370,7 @@ export const kk: Translation<typeof en> = {
   "viewOnce.textNoun": "Хабар",
   "viewOnce.openText": "Бір рет көрілетін хабарды ашу",
   "viewOnce.tapToClose": "Жабу үшін кез келген жерді түртіңіз",
+  "viewOnce.asked": "Сұралды",
+  "viewOnce.sendAgain": "Қайта жіберу",
+  "viewOnce.sentAgain": "Қайта жіберілді",
 };

@@ -370,4 +370,7 @@ export const zhTW: Translation<typeof en> = {
   "viewOnce.textNoun": "訊息",
   "viewOnce.openText": "打開閱後即焚訊息",
   "viewOnce.tapToClose": "輕觸任意處關閉",
+  "viewOnce.asked": "已請求",
+  "viewOnce.sendAgain": "再次傳送",
+  "viewOnce.sentAgain": "已再次傳送",
 };

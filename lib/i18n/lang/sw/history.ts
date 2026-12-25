@@ -24,4 +24,5 @@ export const sw: Translation<typeof en> = {
   which: "Gumzo zipi?",
   choose: "Chagua gumzo",
   syncing: "Tunasawazisha ujumbe wako chinichini.",
+  "canClose": "Unaweza kufunga hii.",
 };

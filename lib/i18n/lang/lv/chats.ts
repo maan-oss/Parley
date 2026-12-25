@@ -587,4 +587,5 @@ export const lv: Translation<typeof en> = {
   "front.past": "Pagājušie",
   "group.same": "Jauna grupa ar šiem cilvēkiem",
   "plan.approve": "Vispirms apstiprināt viesus",
+  "alert.onceAsked": "Vēlas to redzēt vēlreiz",
 };

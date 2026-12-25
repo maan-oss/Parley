@@ -586,4 +586,5 @@ export const ro: Translation<typeof en> = {
   "front.past": "Trecute",
   "group.same": "Grup nou cu aceste persoane",
   "plan.approve": "Aprobați mai întâi oaspeții",
+  "alert.onceAsked": "Vrea să vadă din nou",
 };

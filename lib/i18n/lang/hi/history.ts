@@ -24,4 +24,5 @@ export const hi: Translation<typeof en> = {
   which: "कौन-सी चैट?",
   choose: "चैट चुनें",
   syncing: "हम बैकग्राउंड में आपके मैसेज सिंक कर रहे हैं।",
+  "canClose": "आप इसे बंद कर सकते हैं।",
 };

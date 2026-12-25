@@ -959,7 +959,7 @@ export const el: Translation<typeof en> = {
   "place.byCar": "Με αυτοκίνητο",
   "send.silentSub": "Το τηλέφωνο του χρήστη {name} δεν θα ηχήσει",
   "send.silentLate": "Είναι αργά: δεν θα ξυπνήσει ο χρήστης {name}",
-  "send.viewOnceSub": "Φεύγει από τη συνομιλία μόλις το δουν",
+  "send.viewOnceSub": "Ανοίγει μόνο μία φορά",
   "event.pin": "Καρφίτσωμα στη συνομιλία μέχρι να τελειώσει",
   "intro.short": "Κρυπτογραφημένο",
   "slowMode.on": "Η αργή λειτουργία είναι ενεργή, περίμενε {time}",

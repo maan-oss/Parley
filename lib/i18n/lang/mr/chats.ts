@@ -569,4 +569,5 @@ export const mr: Translation<typeof en> = {
   "front.past": "झालेले",
   "group.same": "या लोकांसह नवीन ग्रुप",
   "plan.approve": "आधी पाहुण्यांना मंजूर करा",
+  "alert.onceAsked": "पुन्हा पाहायचे आहे",
 };

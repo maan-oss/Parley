@@ -20,7 +20,6 @@ import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type PointerEvent as ReactPointerEvent } from "react";
-import { onViewOnce, viewOnceGone, viewOnceHeld, viewOnceVersion } from "@/lib/view-once";
 import { onChatSearch, takeChatSearch } from "./chat-search";
 import { CircleX, ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play, StickyNote, GripVertical } from "lucide-react";
 import { messageText } from "./search-results";
@@ -496,14 +495,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   useReleaseHeld(chatId, held);
   // The chat's messages, with its calls among them where they rang (WhatsApp's "Missed voice call", "Voice call · 16 sec"),
   // and the safety number lines where they happened.
-  const onceVersion = useSyncExternalStore(onViewOnce, viewOnceVersion, () => 0);
   const messages = useMemo(() => {
     const raw = chat ? (state.messages[chat.id] ?? []) : [];
     // Pin messages (lib/pins.ts) show as a line where someone pinned, pointing at the message; an unpin shows nothing.
-    // A deleted message leaves nothing behind. A view once message that has been opened is gone from the chat (lib/view-once.ts), once it has folded away on screen.
-    const others = (chat?.memberIds.length ?? 1) - 1;
-    const there = raw.some((m) => m.deleted || m.meta.viewOnce) ? raw.filter((m) => !m.deleted && (!viewOnceGone(m, state.me.id, others) || viewOnceHeld(m.id))) : raw;
-    void onceVersion; // (what is held on screen changed)
+    // A deleted message leaves nothing behind.
+    const there = raw.some((m) => m.deleted) ? raw.filter((m) => !m.deleted) : raw;
     const list = there.some(isPinMessage)
       ? there.flatMap((m): Message[] => (!isPinMessage(m) ? [m] : m.meta.pin?.value && !m.deleted ? [{ ...m, kind: "system", body: "", meta: { pinNotice: m.meta.pin.target } }] : []))
       : there;
@@ -515,7 +511,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         : [];
     if (calls.length === 0 && keys.length === 0) return withPending;
     return [...withPending, ...calls, ...keys].sort((a, b) => a.createdAt - b.createdAt);
-  }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner, onceVersion]);
+  }, [chat, state.messages, pending, state.calls, state.me.id, keyNotices, keyPartner]);
   // A new message sent with an effect plays it once, as it lands (message-effects.tsx).
   useMessageEffects(messages, state.me.id);
   // The other person's devices, read as the chat opens, so a first message to them seals without waiting for the list.
@@ -2391,7 +2387,7 @@ function forwardable(m: Message): boolean {
 // the clear (an event) carries no count, so the server never has one.
 function forwardInput(m: Message): SendInput & { forwarded: true } {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "askedBy", "resent", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));

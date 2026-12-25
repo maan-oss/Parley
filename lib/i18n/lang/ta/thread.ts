@@ -959,7 +959,7 @@ export const ta: Translation<typeof en> = {
   "place.byCar": "காரில்",
   "send.silentSub": "{name} இன் ஃபோன் ஒலிக்காது",
   "send.silentLate": "நேரமாகிவிட்டது: {name} விழிக்க மாட்டார்",
-  "send.viewOnceSub": "பார்த்ததும் அரட்டையிலிருந்து மறையும்",
+  "send.viewOnceSub": "ஒரு முறை மட்டுமே திறக்கும்",
   "event.pin": "முடியும் வரை அரட்டையில் பின் செய்",
   "intro.short": "மறையாக்கப்பட்டது",
   "slowMode.on": "மெதுவான பயன்முறை இயங்குகிறது, {time} காத்திருக்கவும்",

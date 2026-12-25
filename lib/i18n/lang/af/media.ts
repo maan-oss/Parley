@@ -370,4 +370,7 @@ export const af: Translation<typeof en> = {
   "viewOnce.textNoun": "Boodskap",
   "viewOnce.openText": "Maak kyk-een-keer-boodskap oop",
   "viewOnce.tapToClose": "Tik enige plek om toe te maak",
+  "viewOnce.asked": "Gevra",
+  "viewOnce.sendAgain": "Stuur weer",
+  "viewOnce.sentAgain": "Weer gestuur",
 };

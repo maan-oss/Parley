@@ -370,4 +370,7 @@ export const ur: Translation<typeof en> = {
   "viewOnce.textNoun": "پیغام",
   "viewOnce.openText": "ایک بار دیکھنے والا پیغام کھولیں",
   "viewOnce.tapToClose": "بند کرنے کے لیے کہیں بھی ٹیپ کریں",
+  "viewOnce.asked": "پوچھا گیا",
+  "viewOnce.sendAgain": "دوبارہ بھیجیں",
+  "viewOnce.sentAgain": "دوبارہ بھیجا گیا",
 };

@@ -635,12 +635,12 @@ export function Skeleton({ kind = "rows", count, label, className }: { kind?: Sk
   );
 }
 
-// The view once mark: a "1" in a circle. Once opened, an empty dashed circle.
+// The view once mark: a "1" in a circle. Once opened, its ring is dashed and the "1" is a tick.
 export function ViewOnceIcon({ size = 20, opened = false, className, strokeWidth = 1.8 }: { size?: number; opened?: boolean; className?: string; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
       <circle cx="12" cy="12" r="9" strokeDasharray={opened ? "2.6 3.05" : undefined} />
-      {!opened && <path d="M10.2 9.4 12.7 7.6v8.8" />}
+      <path d={opened ? "m8.6 12.3 2.4 2.4 4.5-5" : "M10.2 9.4 12.7 7.6v8.8"} />
     </svg>
   );
 }

@@ -370,4 +370,7 @@ export const si: Translation<typeof en> = {
   "viewOnce.textNoun": "පණිවිඩය",
   "viewOnce.openText": "එක් වරක් බලන පණිවිඩය විවෘත කරන්න",
   "viewOnce.tapToClose": "වසා දැමීමට ඕනෑම තැනක තට්ටු කරන්න",
+  "viewOnce.asked": "ඉල්ලුවා",
+  "viewOnce.sendAgain": "නැවත යවන්න",
+  "viewOnce.sentAgain": "නැවත යැව්වා",
 };

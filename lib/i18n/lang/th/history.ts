@@ -24,4 +24,5 @@ export const th: Translation<typeof en> = {
   which: "แชตไหนบ้าง",
   choose: "เลือกแชต",
   syncing: "เรากำลังซิงค์ข้อความของคุณอยู่เบื้องหลัง",
+  "canClose": "คุณปิดหน้านี้ได้",
 };

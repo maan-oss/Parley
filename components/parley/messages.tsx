@@ -1,6 +1,5 @@
 "use client";
 
-import { holdViewOnce, letGoViewOnce, viewOnceGone } from "@/lib/view-once";
 import { isEffect } from "@/lib/effects";
 import { findPlaces } from "@/lib/place-names";
 import { IrisSweep } from "./iris";
@@ -41,7 +40,7 @@ import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { findChips, type Chip } from "@/lib/chips";
-import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
+import { askAgain, askViewOnceAgain, callableUser, openViewOnceMessage, viewOnceSentAgain } from "@/app/actions";
 import { useLayer, Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
 import { PickSlot, pickSlide } from "./select-foot";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
@@ -65,6 +64,7 @@ import { forgetLiveShare } from "./live-location";
 import { arrivalOf, useLivePoint } from "./live-points";
 import { AvatarPin, DrawnTrail } from "./live-map";
 import type { ViewerItem } from "./viewer";
+import { mediaIdFor, uploadBlob } from "./upload";
 import { ViewOnceViewer } from "./viewer-load";
 import { VoiceDots, VoiceMark } from "./voice-dots";
 import { HeardWords } from "./voice-transcribe";
@@ -4006,7 +4006,7 @@ async function fetchObjectUrl(src: string): Promise<string | null> {
 }
 
 function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Message; state: State; mine: boolean; tail: boolean; header: ReactNode; senderName: string }) {
-  const { toast } = useApp();
+  const { toast, send, sendWithUpload } = useApp();
   const { t, format, errorText } = useI18n();
   const mounted = useMounted();
   const [busy, setBusy] = useState(false);
@@ -4017,41 +4017,50 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const noun = isText ? t("media.viewOnce.textNoun") : isVideoNote(m) ? t("thread.preview.videoNote") : video ? t("thread.preview.video") : t("thread.preview.photo");
   const openedBy = m.meta.openedBy ?? [];
   const opened = mine ? openedBy.length > 0 : openedBy.includes(state.me.id);
-  const chat = state.chats.find((c) => c.id === m.chatId);
-  const group = chat?.kind !== "direct";
-  // Opened, it leaves the chat: held on screen while it is looked at, then it blurs and folds away and the chat closes over it.
-  const root = useRef<HTMLDivElement>(null);
-  const over = viewOnceGone(m, state.me.id, (chat?.memberIds.length ?? 2) - 1);
-  const looking = busy || shown !== null || words !== null;
-  useLayoutEffect(() => {
-    holdViewOnce(m.id);
-    return () => letGoViewOnce(m.id);
-  }, [m.id]);
-  useEffect(() => {
-    if (!over || looking) return;
-    const row = root.current?.closest<HTMLElement>("[data-message]");
-    if (!row || document.documentElement.dataset.reduceMotion === "true") return letGoViewOnce(m.id);
-    let fold: Animation | undefined;
-    // A moment for the viewer to close over it (and, for the sender, to see that it was opened).
-    const wait = window.setTimeout(() => {
-      const h = row.offsetHeight;
-      row.style.overflow = "hidden";
-      fold = row.animate(
-        [
-          { opacity: 1, filter: "blur(0px)", height: `${h}px` },
-          { opacity: 0, filter: "blur(10px)", height: `${h}px`, offset: 0.5 },
-          { opacity: 0, filter: "blur(10px)", height: "0px", marginTop: "0px", marginBottom: "0px", paddingTop: "0px", paddingBottom: "0px" },
-        ],
-        { duration: 520, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
+  const group = state.chats.find((c) => c.id === m.chatId)?.kind !== "direct";
+  // Opened, it stays in the chat as Opened. Whoever opened it can ask to see it again; the sender then has Send again under it,
+  // which sends it one more time as a message of its own. Asked for once, and sent again once, from each message.
+  const [asked, setAsked] = useState(false);
+  const asking = asked || !!m.meta.askedBy?.includes(state.me.id);
+  const wanted = mine && !m.meta.resent && !!m.meta.askedBy?.length;
+  const ask = () => {
+    if (asking) return;
+    setAsked(true);
+    void answered(() => askViewOnceAgain(m.id)).then((res) => {
+      if (res.ok) return;
+      setAsked(false);
+      toast(errorText(res));
+    });
+  };
+  const again = async () => {
+    if (busy) return;
+    setBusy(true);
+    if (isText) send(m.chatId, { kind: "text", body: m.body, meta: { viewOnce: true } });
+    else {
+      // The sender's own copy, opened on this device and sealed anew under a key of its own.
+      const blob = m.meta.src ? await fetch(m.meta.src, { credentials: "same-origin" }).then((r) => (r.ok ? r.blob() : null), () => null) : null;
+      if (!blob?.size) {
+        setBusy(false);
+        return toast(video ? t("errors.media.videoNotLoaded") : t("errors.media.photoNotLoaded"));
+      }
+      const { w, h, duration, videoNote } = m.meta;
+      const meta = { w, h, ...(duration ? { duration } : {}), ...(videoNote ? { videoNote } : {}), viewOnce: true };
+      const preview = URL.createObjectURL(blob);
+      sendWithUpload(
+        m.chatId,
+        { kind: video ? "video" : "image", body: "", meta: { src: preview, ...meta } },
+        async (report, signal) => {
+          const id = mediaIdFor(blob);
+          const res = await uploadBlob(id, blob, { encrypt: true, forMessage: true, once: true, signal, onProgress: report });
+          return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
+        },
+        () => URL.revokeObjectURL(preview),
       );
-      fold.onfinish = () => letGoViewOnce(m.id);
-    }, mine ? 1400 : 320);
-    return () => {
-      window.clearTimeout(wait);
-      fold?.cancel();
-      row.style.overflow = "";
-    };
-  }, [over, looking, mine, m.id]);
+    }
+    const res = await answered(() => viewOnceSentAgain(m.id));
+    setBusy(false);
+    if (!res.ok) toast(errorText(res));
+  };
 
   const open = async () => {
     if (busy || opened || mine) return;
@@ -4080,12 +4089,13 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   };
 
   let title: string;
-  let detail: string | null = null;
+  let detail: string;
   if (mine) {
     title = t("media.viewOnce.title");
-    detail = `${noun} · ${!opened ? t("media.viewOnce.notOpened") : group ? t("media.viewOnce.openedBy", { count: openedBy.length }) : t("media.viewOnce.opened")}`;
+    detail = wanted ? t("chats.alert.onceAsked") : `${noun} · ${m.meta.resent ? t("media.viewOnce.sentAgain") : !opened ? t("media.viewOnce.notOpened") : group ? t("media.viewOnce.openedBy", { count: openedBy.length }) : t("media.viewOnce.opened")}`;
   } else {
-    title = opened ? t("media.viewOnce.opened") : `${noun} · ${t("media.viewOnce.title")}`;
+    title = opened ? t("media.viewOnce.opened") : noun;
+    detail = opened ? noun : t("media.viewOnce.title");
   }
   const live = !mine && !opened;
 
@@ -4104,11 +4114,12 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
         <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-(--bubble-out-wash)/10" : "bg-foreground/[0.06]", opened ? "translate-x-0 rotate-0" : "-translate-x-1.5 -rotate-[9deg]")} />
         <span aria-hidden className={cn("absolute inset-0 rounded-[12px] transition-transform duration-300 ease-out", mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.09]", opened ? "translate-x-0 rotate-0" : "translate-x-1.5 rotate-[7deg]")} />
         <span className={cn("relative grid size-11 place-items-center rounded-[12px] transition-[background-color] duration-300", live ? "metal" : mine ? "bg-(--bubble-out-wash)/20" : "bg-background shadow-[0_1px_3px_var(--glass-shadow)] text-muted-foreground")}>
-          {busy ? <Loader2 size={18} className="animate-spin" /> : <ViewOnceIcon size={20} opened={opened && !mine} />}
+          {busy ? <Loader2 size={18} className="animate-spin" /> : <ViewOnceIcon size={20} opened={opened} />}
         </span>
       </span>
       <span className="min-w-0 flex-1 text-start">
-        <span className={cn("block text-[14.5px] leading-snug font-medium", !mine && opened && "text-muted-foreground")}>{title}</span>
+        <span className="block text-[15px] leading-tight font-semibold">{title}</span>
+        <span className="mt-0.5 block text-[13px] leading-snug opacity-70">{detail}</span>
       </span>
     </>
   );
@@ -4116,7 +4127,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   return (
     <Bubble mine={mine} tail={tail} className="px-2.5 pt-2 pb-1.5">
       {header && <div className="px-0.5">{header}</div>}
-      <div ref={root} data-view-once-bubble={m.id} className="flex w-[228px] max-w-full flex-col">
+      <div data-view-once-bubble={m.id} className="flex w-[236px] max-w-full flex-col">
         {live ? (
           <button type="button" data-view-once={m.id} onClick={() => void open()} disabled={busy} aria-label={isText ? t("media.viewOnce.openText") : video ? t("media.viewOnce.openVideo") : t("media.viewOnce.openPhoto")} className="group/once flex min-w-0 items-center gap-3 rounded-[12px] text-start">
             {face}
@@ -4126,7 +4137,19 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
             {face}
           </div>
         )}
-        <span className="flex items-center justify-between gap-2 ps-[52px] pt-0.5">{detail && <span className="line-clamp-2 min-w-0 text-[12.5px] leading-snug opacity-70">{detail}</span>}<Stamp m={m} mine={mine} /></span>
+        {((!mine && opened && !m.meta.resent) || wanted) && (
+          <button
+            type="button"
+            data-once-again={mine ? "send" : "ask"}
+            disabled={mine ? busy : asking}
+            onClick={mine ? () => void again() : ask}
+            className={cn("mt-2.5 mb-0.5 flex h-10 w-full items-center justify-center gap-2 rounded-[13px] text-[14px] font-semibold transition-[scale,opacity] duration-150 active:scale-[0.98]", mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.07]", asking && !mine && "opacity-60")}
+          >
+            {asking && !mine ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <RotateCw size={15} strokeWidth={2.2} aria-hidden />}
+            {mine ? t("media.viewOnce.sendAgain") : asking ? t("media.viewOnce.asked") : t("thread.askAgain")}
+          </button>
+        )}
+        <span className="flex justify-end pt-0.5"><Stamp m={m} mine={mine} /></span>
       </div>
       {mounted &&
         createPortal(

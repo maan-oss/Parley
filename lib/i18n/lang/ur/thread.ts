@@ -959,7 +959,7 @@ export const ur: Translation<typeof en> = {
   "place.byCar": "گاڑی سے",
   "send.silentSub": "{name} کا فون آواز نہیں کرے گا",
   "send.silentLate": "دیر ہو گئی: {name} کو نہیں جگائے گا",
-  "send.viewOnceSub": "دیکھنے کے بعد چیٹ سے غائب",
+  "send.viewOnceSub": "صرف ایک بار کھلتا ہے",
   "event.pin": "ختم ہونے تک چیٹ میں پن کریں",
   "intro.short": "انکرپٹڈ",
   "slowMode.on": "سلو موڈ آن ہے، {time} انتظار کریں",

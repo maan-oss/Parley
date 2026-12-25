@@ -379,4 +379,7 @@ export const sk: Translation<typeof en> = {
   "viewOnce.textNoun": "Správa",
   "viewOnce.openText": "Otvoriť správu na jednorazové zobrazenie",
   "viewOnce.tapToClose": "Ťuknite kamkoľvek na zatvorenie",
+  "viewOnce.asked": "Vyžiadané",
+  "viewOnce.sendAgain": "Poslať znova",
+  "viewOnce.sentAgain": "Poslané znova",
 };
