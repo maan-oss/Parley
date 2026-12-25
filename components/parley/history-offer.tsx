@@ -243,9 +243,9 @@ function Choices2<V extends string>({ label, value, options, onPick }: { label: 
       <p className="px-1 pb-2 text-[13px] font-semibold text-muted-foreground">{label}</p>
       <div className="grid grid-cols-2 gap-2">
         {options.map(([v, words]) => (
-          <button key={v} type="button" role="radio" aria-checked={v === value} onClick={() => onPick(v)} className={"glass flex h-[52px] items-center gap-1 rounded-[18px] ps-3 pe-2 text-start text-[14px] tracking-[-0.015em] leading-tight transition-[scale] duration-150 active:scale-[0.97] " + (v === value ? "font-semibold" : "font-medium")}>
+          <button key={v} type="button" role="radio" aria-checked={v === value} onClick={() => onPick(v)} className={"glass flex h-[52px] items-center gap-1 rounded-[18px] ps-3 pe-2 text-start text-[13.5px] tracking-[-0.015em] leading-tight transition-[scale] duration-150 active:scale-[0.97] " + (v === value ? "font-semibold" : "font-medium")}>
             <span className="min-w-0 flex-1">{words}</span>
-            <PickMark on={v === value} size={20} />
+            <PickMark on={v === value} size={18} />
           </button>
         ))}
       </div>
