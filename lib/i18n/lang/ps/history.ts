@@ -23,4 +23,5 @@ export const ps: Translation<typeof en> = {
   enjoy: "له خپلو چټونو خوند واخلئ",
   which: "کوم چټونه؟",
   choose: "چټونه وټاکئ",
+  syncing: "موږ ستاسو پیغامونه په شالید کې همغږي کوو.",
 };

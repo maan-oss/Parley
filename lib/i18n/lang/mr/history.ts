@@ -23,4 +23,5 @@ export const mr: Translation<typeof en> = {
   enjoy: "चॅटचा आनंद घ्या",
   which: "कोणते चॅट?",
   choose: "चॅट निवडा",
+  syncing: "आम्ही बॅकग्राउंडमध्ये तुमचे मेसेज सिंक करत आहोत.",
 };

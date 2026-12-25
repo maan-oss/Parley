@@ -23,4 +23,5 @@ export const kk: Translation<typeof en> = {
   enjoy: "Чаттарыңыз көңілді болсын",
   which: "Қай чаттар?",
   choose: "Чаттарды таңдау",
+  syncing: "Хабарларыңызды фонда синхрондап жатырмыз.",
 };

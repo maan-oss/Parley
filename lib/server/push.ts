@@ -25,6 +25,9 @@ interface PushPayload {
   // lib/types.ts Reminder). The server can't read it; the service worker opens it on the device and shows it instead of
   // title, body and url, which stay as the plain fallback.
   sealed?: string;
+  // A new device asks for the earlier messages (lib/server/history.ts): the device it is, so the app can send them without being
+  // opened. The request's id is in the tag ("history-<id>").
+  history?: string;
   // A chat set to Silent (Chat info → Notifications): the alert shows without sound or vibration.
   silent?: boolean;
   // A chat's own vibration, as a pattern of milliseconds, where the browser vibrates for alerts (Android).

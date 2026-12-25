@@ -23,4 +23,5 @@ export const sv: Translation<typeof en> = {
   enjoy: "Ha så kul med dina chattar",
   which: "Vilka chattar?",
   choose: "Välj chattar",
+  syncing: "Vi synkar dina meddelanden i bakgrunden.",
 };

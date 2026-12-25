@@ -23,4 +23,5 @@ export const hi: Translation<typeof en> = {
   enjoy: "अपनी चैट का मज़ा लें",
   which: "कौन-सी चैट?",
   choose: "चैट चुनें",
+  syncing: "हम बैकग्राउंड में आपके मैसेज सिंक कर रहे हैं।",
 };

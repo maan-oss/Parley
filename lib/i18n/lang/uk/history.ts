@@ -23,4 +23,5 @@ export const uk: Translation<typeof en> = {
   enjoy: "Приємного спілкування",
   which: "Які чати?",
   choose: "Вибрати чати",
+  syncing: "Ми синхронізуємо ваші повідомлення у фоні.",
 };

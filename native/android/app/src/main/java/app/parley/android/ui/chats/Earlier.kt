@@ -65,6 +65,7 @@ import app.parley.android.ui.settings.failText
 import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -77,7 +78,7 @@ import org.json.JSONObject
  */
 object Earlier {
     /** Requests put away here, so one that was turned down doesn't come back when the stream reconnects. */
-    private val dismissed = mutableSetOf<String>()
+    private val dismissed: MutableSet<String> = java.util.Collections.synchronizedSet(mutableSetOf())
     /** The request this phone's sheet is showing, so the same one isn't shown twice and its end closes it. */
     private var showing: String? = null
     private val sharing = mutableStateOf(false)
@@ -99,7 +100,7 @@ object Earlier {
     private val drawer = mutableStateOf(false)
     private val beat = androidx.compose.runtime.mutableLongStateOf(0L)
     /** How long the other device may be quiet: before anything has come, and part-way through. */
-    internal var quiet = 25_000L to 150_000L
+    internal var quiet = 40_000L to 150_000L
 
     /** Asks the other devices for the messages from before this one; `again` for the same ones once more. */
     private fun request(again: Boolean) {
@@ -257,15 +258,14 @@ object Earlier {
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             app.parley.android.ui.settings.SheetArt("enjoy", 196.dp, loop = true)
-            val far by androidx.compose.animation.core.animateFloatAsState(when (state) { "waiting", "away" -> 0.06f; "arriving", "missed" -> part.floatValue.coerceIn(0.12f, 0.96f); else -> 1f }, tween(500), label = "earlierBar")
-            Box(Modifier.padding(top = 14.dp).width(168.dp).height(5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f))) {
-                Box(Modifier.fillMaxWidth(far).height(5.dp).clip(CircleShape).background(c.foreground))
+            // Only ever one of two things: they are being brought over behind the chats, or they are here and the bar is full. What stands
+            // in the way (the other device is off, or stopped) is the small note's to say, once this is closed.
+            val here = state == "arrived"
+            AnimatedContent(here, Modifier.padding(top = 12.dp, bottom = 16.dp), transitionSpec = { fadeIn(tween(240)) togetherWith fadeOut(tween(120)) }, label = "earlierWords") { h ->
+                Txt(t(if (h) "history.arrived" else "history.syncing"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 19.sp, letterSpacing = (-0.1).sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             }
-            AnimatedContent(state, Modifier.padding(top = 10.dp, bottom = 18.dp), transitionSpec = { fadeIn(tween(240)) togetherWith fadeOut(tween(120)) }, label = "earlierWords") { s ->
-                Txt(words(s), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-            }
-            if (state == "missed") Button(t("thread.askAgain"), Modifier.fillMaxWidth()) { request(true) }
-            else Button(t("common.done"), Modifier.fillMaxWidth()) { close() }
+            app.parley.android.ui.settings.StepBar(if (here) 1f else part.floatValue.takeIf { it > 0f }?.coerceIn(0.08f, 0.96f))
+            Button(t("common.done"), Modifier.padding(top = 20.dp).fillMaxWidth()) { close() }
         }
     }
 
@@ -301,11 +301,28 @@ object Earlier {
         }
     }
 
+    /**
+     * The same from an alert, with the app closed: "" once they are sent or are nobody's to send (this is the device that asked, or
+     * another got there first), or why they weren't. An alert has about twenty seconds; what takes longer goes on while Android
+     * leaves the app running, newest messages first.
+     */
+    suspend fun sendBehind(id: String, requester: String): String {
+        val repo = ParleyApp.instance.repo
+        if (id.isEmpty() || id in dismissed || id == showing || requester == me()) return ""
+        dismissed += id
+        val going = repo.scope.async(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.earlierShare(id, requester) }.getOrDefault("e2e.historyFailed") }
+        val code = kotlinx.coroutines.withTimeoutOrNull(18_000) { going.await() } ?: return ""
+        if (code.isEmpty() || code == "e2e.historyGone" || code == "e2e.historyTaken") return ""
+        // Opened, Parley hears the request again and sends them then.
+        dismissed -= id
+        return code
+    }
+
     /** HistoryShare: which device asked and when, a word on only sharing with one you know, then Not now or Share. */
     internal fun ask(id: String, device: String, at: Long, requester: String) {
         // Another device of this account signed in: its earlier chats go to it by themselves, sealed for that device alone,
         // with only a note here saying so. A share that fails says why.
-        if (showing == id) return
+        if (showing == id || id in dismissed) return
         showing = id
         sharing.value = true
         val name = if (device.isNotEmpty()) deviceName(device) else t("history.newDevice")

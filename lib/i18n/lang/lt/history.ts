@@ -23,4 +23,5 @@ export const lt: Translation<typeof en> = {
   enjoy: "Smagių pokalbių",
   which: "Kurie pokalbiai?",
   choose: "Pasirinkti pokalbius",
+  syncing: "Sinchronizuojame jūsų žinutes fone.",
 };

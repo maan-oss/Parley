@@ -23,4 +23,5 @@ export const ko: Translation<typeof en> = {
   enjoy: "즐겁게 채팅하세요",
   which: "어떤 채팅?",
   choose: "채팅 선택",
+  syncing: "백그라운드에서 메시지를 동기화하고 있습니다.",
 };

@@ -32,11 +32,11 @@ export function SheetSteps({ step, children }: { step: string; children: ReactNo
   );
 }
 
-// How far something has got, under its picture.
-export function StepBar({ fraction }: { fraction: number }) {
+// How far something has got, under its picture. null: under way, with no telling how far yet, so a piece of it goes along the bar.
+export function StepBar({ fraction }: { fraction: number | null }) {
   return (
     <div className="h-[5px] w-[168px] overflow-hidden rounded-full bg-foreground/10" aria-hidden>
-      <div className="h-full rounded-full bg-foreground transition-[width] duration-500 ease-out" style={{ width: `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%` }} />
+      {fraction === null ? <div className="step-bar-going h-full w-[36%] rounded-full bg-foreground" /> : <div data-step-bar={Math.round(fraction * 100)} className="h-full rounded-full bg-foreground transition-[width] duration-500 ease-out" style={{ width: `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%` }} />}
     </div>
   );
 }

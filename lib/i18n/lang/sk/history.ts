@@ -23,4 +23,5 @@ export const sk: Translation<typeof en> = {
   enjoy: "Užite si svoje čety",
   which: "Ktoré čety?",
   choose: "Vybrať čety",
+  syncing: "Vaše správy synchronizujeme na pozadí.",
 };

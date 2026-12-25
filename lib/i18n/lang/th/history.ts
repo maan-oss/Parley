@@ -23,4 +23,5 @@ export const th: Translation<typeof en> = {
   enjoy: "สนุกกับแชตของคุณ",
   which: "แชตไหนบ้าง",
   choose: "เลือกแชต",
+  syncing: "เรากำลังซิงค์ข้อความของคุณอยู่เบื้องหลัง",
 };

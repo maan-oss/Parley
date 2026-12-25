@@ -23,4 +23,5 @@ export const ha: Translation<typeof en> = {
   enjoy: "Ji daɗin hirarrakinka",
   which: "Waɗanne hirarraki?",
   choose: "Zaɓi hirarraki",
+  syncing: "Muna daidaita saƙonninka a bango.",
 };

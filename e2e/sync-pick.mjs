@@ -1,6 +1,7 @@
 // Bringing earlier chats to a new device, some of them, with the other device off to begin with. Ben talks with Ada and with Cy on
 // his first device, then closes it and signs in on a phone. The offer's first step takes how far back and which chats; he picks Ada's
-// alone. The second step is a smaller drawer that says the other device has to be opened, then, once it is, that the chats are here.
+// alone. The second step is a smaller drawer that says they sync in the background, then, once the first device
+// is open, that the chats are here, with its bar full.
 // Ada's messages can then be read on the phone, and Cy's still wait.
 import fs from "node:fs";
 import os from "node:os";
@@ -156,16 +157,20 @@ await check("the second step is a smaller drawer", (async () => {
   await C.screenshot({ path: path.join(OUT, "3-coming.png") });
   if (!(now < tall - 40)) throw new Error(`${now} beside ${tall}`);
 })());
-await check("with the other device closed it says to open Parley there", coming.getByText("Open Parley on your other device").waitFor({ timeout: 32_000 }));
-await C.screenshot({ path: path.join(OUT, "4-away.png") });
-await coming.getByRole("button", { name: "Done", exact: true }).click();
-const note = C.locator("[data-earlier-notice]");
-await check("closed, a small note says so over the chats", note.getByText("Open Parley on your other device").waitFor({ timeout: 5000 }));
-await C.waitForTimeout(500);
-await C.screenshot({ path: path.join(OUT, "5-note.png") });
+await check("it says they sync in the background, and nothing of the other device", (async () => {
+  await coming.getByText("We’re syncing your messages in the background.").waitFor({ timeout: 5000 });
+  await C.waitForTimeout(42_000);
+  if (await coming.getByText("Open Parley").count()) throw new Error("the drawer says to open the other device");
+  await C.screenshot({ path: path.join(OUT, "4-away.png") });
+})());
 await B.goto(`${BASE}/chats`);
-await check("the first device opened, they come", note.getByText("Your chats are here").waitFor({ timeout: 40_000 }));
-await C.screenshot({ path: path.join(OUT, "6-here.png") });
+await check("once they are here the drawer says so, and its bar is full", (async () => {
+  await coming.getByText("Your chats are here").waitFor({ timeout: 40_000 });
+  await coming.locator('[data-step-bar="100"]').waitFor({ timeout: 5000 });
+  await C.waitForTimeout(900);
+  await C.screenshot({ path: path.join(OUT, "5-full.png") });
+})());
+await coming.getByRole("button", { name: "Done", exact: true }).click();
 await check("the chat picked can be read, both ways", (async () => {
   await C.goto(adaUrl);
   for (const w of [WORDS.ada, WORDS.toAda]) await thread(C).getByText(w, { exact: false }).first().waitFor({ timeout: T });

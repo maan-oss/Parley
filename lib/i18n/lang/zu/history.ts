@@ -23,4 +23,5 @@ export const zu: Translation<typeof en> = {
   enjoy: "Jabulela izingxoxo zakho",
   which: "Yiziphi izingxoxo?",
   choose: "Khetha izingxoxo",
+  syncing: "Sivumelanisa imilayezo yakho ngemuva.",
 };

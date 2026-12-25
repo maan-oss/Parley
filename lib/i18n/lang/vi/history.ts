@@ -23,4 +23,5 @@ export const vi: Translation<typeof en> = {
   enjoy: "Trò chuyện vui vẻ nhé",
   which: "Trò chuyện nào?",
   choose: "Chọn trò chuyện",
+  syncing: "Chúng tôi đang đồng bộ tin nhắn của bạn trong nền.",
 };

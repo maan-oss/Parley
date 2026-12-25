@@ -23,4 +23,5 @@ export const bg: Translation<typeof en> = {
   enjoy: "Приятни разговори",
   which: "Кои чатове?",
   choose: "Избор на чатове",
+  syncing: "Синхронизираме съобщенията ви във фонов режим.",
 };

@@ -23,4 +23,5 @@ export const nb: Translation<typeof en> = {
   enjoy: "Kos deg med chattene",
   which: "Hvilke chatter?",
   choose: "Velg chatter",
+  syncing: "Vi synkroniserer meldingene dine i bakgrunnen.",
 };

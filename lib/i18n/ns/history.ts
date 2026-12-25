@@ -28,4 +28,5 @@ export const en = {
   enjoy: "Enjoy your chats",
   which: "Which chats?",
   choose: "Choose chats",
+  syncing: "We’re syncing your messages in the background.",
 } satisfies Messages;

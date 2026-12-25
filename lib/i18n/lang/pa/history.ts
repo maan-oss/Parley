@@ -23,4 +23,5 @@ export const pa: Translation<typeof en> = {
   enjoy: "ਚੈਟਾਂ ਦਾ ਆਨੰਦ ਮਾਣੋ",
   which: "ਕਿਹੜੀਆਂ ਚੈਟਾਂ?",
   choose: "ਚੈਟਾਂ ਚੁਣੋ",
+  syncing: "ਅਸੀਂ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਤੁਹਾਡੇ ਸੁਨੇਹੇ ਸਿੰਕ ਕਰ ਰਹੇ ਹਾਂ।",
 };

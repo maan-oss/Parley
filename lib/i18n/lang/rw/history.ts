@@ -23,4 +23,5 @@ export const rw: Translation<typeof en> = {
   enjoy: "Ishimire ibiganiro byawe",
   which: "Ibihe biganiro?",
   choose: "Hitamo ibiganiro",
+  syncing: "Turimo guhuza ubutumwa bwawe inyuma.",
 };

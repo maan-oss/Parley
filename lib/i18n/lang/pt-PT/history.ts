@@ -23,4 +23,5 @@ export const ptPT: Translation<typeof en> = {
   enjoy: "Desfrute das suas conversas",
   which: "Que conversas?",
   choose: "Escolher conversas",
+  syncing: "Estamos a sincronizar as suas mensagens em segundo plano.",
 };

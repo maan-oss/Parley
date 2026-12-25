@@ -3,6 +3,7 @@ package app.parley.android.ui.settings
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -92,6 +93,18 @@ object StorageLow {
             Spacer(Modifier.height(8.dp))
             SecondaryButton(t("settings.storageLow.phone"), Modifier.fillMaxWidth()) { close(); phoneStorage(context) }
         }
+    }
+}
+
+/** How far something has got, under its picture (sheet-steps.tsx StepBar). null: under way, with no telling how far yet, so a piece goes along it. */
+@Composable
+internal fun StepBar(fraction: Float?) {
+    val c = P.colors
+    val far by androidx.compose.animation.core.animateFloatAsState(fraction ?: 0f, tween(500), label = "stepBar")
+    val along by androidx.compose.animation.core.rememberInfiniteTransition(label = "going").animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(tween(1500, easing = androidx.compose.animation.core.CubicBezierEasing(0.5f, 0f, 0.5f, 1f)), androidx.compose.animation.core.RepeatMode.Reverse), label = "along")
+    androidx.compose.foundation.Canvas(Modifier.size(168.dp, 5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f))) {
+        val wide = if (fraction == null) size.width * 0.36f else size.width * far
+        drawRoundRect(c.foreground, androidx.compose.ui.geometry.Offset(if (fraction == null) (size.width - wide) * along else 0f, 0f), androidx.compose.ui.geometry.Size(wide, size.height), androidx.compose.ui.geometry.CornerRadius(size.height / 2))
     }
 }
 

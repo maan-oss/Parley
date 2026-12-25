@@ -230,6 +230,15 @@ class ParleyMessaging : FirebaseMessagingService() {
             Alerts.show(this, fields)
             return
         }
+        // A new device of this account asks for the messages from before it: they go to it from here, with Parley closed. Only if they
+        // can't is it said, as opening Parley is then what helps. (With the app open its stream has heard, and it is sending them.)
+        val asker = fields.optString("history")
+        if (asker.isNotEmpty()) {
+            if (ParleyApp.instance.foreground) return
+            val code = runCatching { kotlinx.coroutines.runBlocking { app.parley.android.ui.chats.Earlier.sendBehind(fields.optString("tag").removePrefix("history-"), asker) } }.getOrDefault("e2e.historyFailed")
+            if (code.isNotEmpty()) Alerts.show(this, fields)
+            return
+        }
         // With the app open, the chat itself shows the message (and rings for a call); an alert is only for when it's away.
         if (ParleyApp.instance.foreground) return
         val ring = fields.opt("ring")

@@ -23,4 +23,5 @@ export const ar: Translation<typeof en> = {
   enjoy: "استمتع بمحادثاتك",
   which: "أي محادثات؟",
   choose: "اختيار محادثات",
+  syncing: "نزامن رسائلك في الخلفية.",
 };

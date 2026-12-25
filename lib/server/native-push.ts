@@ -24,6 +24,8 @@ interface NativePayload {
   body: string;
   tag: string;
   url: string;
+  // A new device asking for the earlier messages (push.ts): its device id.
+  history?: string;
   // An incoming call: sent at high priority and shown as time-sensitive, so it reaches the person while the app is closed.
   ring?: boolean;
   // The two buttons of an incoming call, in the person's language (the Android ring shows them).
@@ -258,7 +260,7 @@ function androidFields(payload: NativePayload): Record<string, string> {
         video: payload.video ? "1" : "0",
         telecom: androidTelecomOn() ? "1" : "0",
       }
-    : { url: payload.url, tag: payload.tag, title: payload.title, body: payload.body, ...(payload.sealed ? { sealed: payload.sealed } : {}), ...(payload.plan ? { plan: payload.plan } : {}), ...(payload.planNote ? { planNote: payload.planNote } : {}) };
+    : { url: payload.url, tag: payload.tag, title: payload.title, body: payload.body, ...(payload.sealed ? { sealed: payload.sealed } : {}), ...(payload.history ? { history: payload.history } : {}), ...(payload.plan ? { plan: payload.plan } : {}), ...(payload.planNote ? { planNote: payload.planNote } : {}) };
 }
 
 async function sendAndroid(token: string, payload: NativePayload, sealKey: string | null, retry = true): Promise<void> {

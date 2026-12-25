@@ -23,4 +23,5 @@ export const mk: Translation<typeof en> = {
   enjoy: "Уживајте во разговорите",
   which: "Кои разговори?",
   choose: "Избери разговори",
+  syncing: "Ги синхронизираме вашите пораки во заднина.",
 };

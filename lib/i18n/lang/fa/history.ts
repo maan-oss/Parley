@@ -23,4 +23,5 @@ export const fa: Translation<typeof en> = {
   enjoy: "از گفتگوهایتان لذت ببرید",
   which: "کدام گفتگوها؟",
   choose: "انتخاب گفتگوها",
+  syncing: "پیام‌هایتان را در پس‌زمینه همگام می‌کنیم.",
 };

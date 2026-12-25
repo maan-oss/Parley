@@ -23,4 +23,5 @@ export const sw: Translation<typeof en> = {
   enjoy: "Furahia gumzo zako",
   which: "Gumzo zipi?",
   choose: "Chagua gumzo",
+  syncing: "Tunasawazisha ujumbe wako chinichini.",
 };

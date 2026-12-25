@@ -1697,6 +1697,46 @@ class ScreenShots {
         compose.mainClock.autoAdvance = true
     }
 
+    /** The old phone, closed: the server's alert that a new device asks is enough for it to send the earlier chats. */
+    @Test
+    fun earlierBehind() {
+        val phone = ParleyApp.instance
+        val repo = phone.repo
+        val got = java.util.concurrent.LinkedBlockingQueue<String>()
+        // Google's part, here: a token for the server, and the alert as it was sent, still sealed.
+        val google = com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 3298), 0)
+        google.createContext("/") { x ->
+            val body = x.requestBody.readBytes().decodeToString()
+            if (x.requestURI.path.endsWith("messages:send")) got += body
+            val reply = (if (x.requestURI.path.endsWith("messages:send")) "{}" else "{\"access_token\":\"t\",\"expires_in\":3600}").toByteArray()
+            x.responseHeaders.add("content-type", "application/json"); x.sendResponseHeaders(200, reply.size.toLong()); x.responseBody.use { it.write(reply) }
+        }
+        google.start()
+        try {
+            val handle = "lena" + UUID.randomUUID().toString().take(6)
+            runBlocking { repo.signUp("Lena Brooks", handle, "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
+            val ravi = friend("Ravi Kumar")
+            val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+            repo.send(chat, "The boat leaves at nine", null)
+            waitFor("sent") { repo.engine.messages(chat, null, 20).any { it.mine && it.ticks != "failed" && it.ticks != "pending" } }
+            runBlocking { repo.engine.registerPush("android", "token-" + UUID.randomUUID(), app.parley.android.push.Alerts.sealKey(phone)) }
+            val dir = File.createTempFile("lena2", "").apply { delete(); mkdirs() }
+            val fresh = Engine(dir.absolutePath, server)
+            fresh.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
+            runBlocking { fresh.signIn(handle, "Correct horse 7 battery!", null, null); fresh.start() }
+            // No screen of the old phone is up to answer, as when it is closed: only its alert can.
+            got.clear()
+            val ask = org.json.JSONObject(runBlocking { fresh.earlierAsk(true, 0, emptyList()) })
+            var sealed: String? = null
+            waitFor("the alert") { sealed = got.poll()?.let { org.json.JSONObject(it).getJSONObject("message").getJSONObject("data").getString("s") }?.takeIf { app.parley.android.push.Alerts.open(phone, it)?.optString("history").orEmpty().isNotEmpty() } ?: sealed; sealed != null }
+            org.junit.Assert.assertEquals("history-" + ask.getString("id"), app.parley.android.push.Alerts.open(phone, sealed!!)!!.getString("tag"))
+            ParleyApp::class.java.getDeclaredField("foreground").apply { isAccessible = true }.setBoolean(phone, false)
+            org.robolectric.Robolectric.buildService(app.parley.android.push.ParleyMessaging::class.java).create().get()
+                .onMessageReceived(com.google.firebase.messaging.RemoteMessage.Builder("x@fcm").addData("s", sealed!!).build())
+            waitFor("the message, readable on the new device") { fresh.messages(chat, null, 20).any { it.body == "The boat leaves at nine" && !it.waiting } }
+        } finally { google.stop(0) }
+    }
+
     /** A second device of the same account, for real: quiet while the first is off, then its chats come over once it is on. */
     @Test
     fun earlierSync() {
@@ -1728,8 +1768,9 @@ class ScreenShots {
         compose.onAllNodesWithText("Enjoy your chats").onFirst().assertExists()
         shot("264-sync-enjoy")
         waitFor("quiet") { compose.mainClock.advanceTimeBy(100); e.coming.value == "away" }
+        // The other device is off: the drawer goes on saying they sync in the background, and only the note, once it is closed, says more.
+        compose.onNodeWithText("We\u2019re syncing your messages in the background.").assertExists()
         shot("265-sync-away")
-        compose.onNodeWithText("Open Parley on your other device").assertExists()
         compose.onNodeWithText("Done").performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) }
         compose.onNodeWithText("Open Parley on your other device").assertExists()
@@ -1740,7 +1781,16 @@ class ScreenShots {
         shot("266-sync-arrived")
         waitFor("the message, readable here") { repo.engine.messages(chat, null, 20).any { it.body == "The boat leaves at nine" && !it.waiting } }
         org.junit.Assert.assertTrue("the chat not picked did not come", repo.engine.messages(other, null, 20).none { it.body == "Not this one" })
-        e.quiet = 25_000L to 150_000L
+        // Seen in the drawer: here, and the bar full.
+        compose.runOnUiThread { e.offer("Parley on Android") }
+        repeat(20) { compose.mainClock.advanceTimeBy(50) }
+        compose.onNodeWithText("Bring them here").performClick()
+        val more = org.json.JSONObject(runBlocking { repo.engine.earlierAsk(false, 0, emptyList()) })
+        org.junit.Assert.assertEquals("", runBlocking { first.earlierShare(more.getString("id"), repo.engine.deviceId()!!) })
+        waitFor("here, in the drawer") { compose.mainClock.advanceTimeBy(50); compose.onAllNodesWithText("Your chats are here").fetchSemanticsNodes().isNotEmpty() }
+        repeat(24) { compose.mainClock.advanceTimeBy(50) }
+        shot("266-sync-full")
+        e.quiet = 40_000L to 150_000L
     }
 
     @Test

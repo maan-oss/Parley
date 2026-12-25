@@ -23,4 +23,5 @@ export const id: Translation<typeof en> = {
   enjoy: "Nikmati chat Anda",
   which: "Chat yang mana?",
   choose: "Pilih chat",
+  syncing: "Kami menyinkronkan pesan Anda di latar belakang.",
 };

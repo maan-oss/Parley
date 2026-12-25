@@ -23,4 +23,5 @@ export const tr: Translation<typeof en> = {
   enjoy: "Sohbetlerinin tadını çıkar",
   which: "Hangi sohbetler?",
   choose: "Sohbet seç",
+  syncing: "Mesajlarını arka planda eşitliyoruz.",
 };

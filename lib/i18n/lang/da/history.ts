@@ -23,4 +23,5 @@ export const da: Translation<typeof en> = {
   enjoy: "God fornøjelse med dine chats",
   which: "Hvilke chats?",
   choose: "Vælg chats",
+  syncing: "Vi synkroniserer dine beskeder i baggrunden.",
 };

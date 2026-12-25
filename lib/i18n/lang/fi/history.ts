@@ -23,4 +23,5 @@ export const fi: Translation<typeof en> = {
   enjoy: "Mukavia keskusteluja",
   which: "Mitkä keskustelut?",
   choose: "Valitse keskustelut",
+  syncing: "Synkronoimme viestejäsi taustalla.",
 };

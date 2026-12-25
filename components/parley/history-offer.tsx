@@ -85,7 +85,7 @@ function Follow() {
       return () => window.clearTimeout(id);
     }
     if (wait !== "waiting" && wait !== "arriving") return;
-    const id = window.setTimeout(() => setLive({ wait: wait === "waiting" ? "away" : "missed" }), wait === "waiting" ? 25_000 : 150_000);
+    const id = window.setTimeout(() => setLive({ wait: wait === "waiting" ? "away" : "missed" }), wait === "waiting" ? 40_000 : 150_000);
     return () => window.clearTimeout(id);
   }, [following, wait, beat, drawer]);
   return null;
@@ -253,21 +253,23 @@ function Choices2<V extends string>({ label, value, options, onPick }: { label: 
   );
 }
 
+// Only ever one of two things: they are being brought over behind the chats, or they are here and the bar is full. What stands in
+// the way (the other device is off, or stopped) is the small note's to say, once this is closed.
 function Coming({ onDone }: { onDone: () => void }) {
   const { t } = useI18n();
   const { wait, part } = useLive();
-  const missed = wait === "missed";
+  const here = wait === "arrived";
   return (
     <div className="flex flex-col items-center px-5 pb-6 text-center" data-earlier-coming={wait}>
       <span className="size-[196px]">
         <StepScene name="enjoy" loop />
       </span>
-      <div className="mt-3.5">
-        <StepBar fraction={wait === "arrived" ? 1 : wait === "waiting" || wait === "away" ? 0.06 : Math.min(0.96, Math.max(0.12, part))} />
+      <p role="status" className="mt-3 text-[13.5px] tracking-[-0.01em] text-muted-foreground">{t(here ? "history.arrived" : "history.syncing")}</p>
+      <div className="mt-4">
+        <StepBar fraction={here ? 1 : part > 0 ? Math.min(0.96, Math.max(0.08, part)) : null} />
       </div>
-      <p role="status" className="mt-2.5 text-[14px] text-muted-foreground">{earlierWords(wait, t)}</p>
-      <Button className="mt-4 w-full" onClick={missed ? () => void askForEarlier(true).catch(() => false) : onDone}>
-        {t(missed ? "thread.askAgain" : "common.done")}
+      <Button className="mt-5 w-full" onClick={onDone}>
+        {t("common.done")}
       </Button>
     </div>
   );

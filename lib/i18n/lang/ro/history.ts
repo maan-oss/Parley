@@ -23,4 +23,5 @@ export const ro: Translation<typeof en> = {
   enjoy: "Bucură-te de conversații",
   which: "Ce conversații?",
   choose: "Alege conversații",
+  syncing: "Îți sincronizăm mesajele în fundal.",
 };

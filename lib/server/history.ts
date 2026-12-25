@@ -120,12 +120,13 @@ export async function requestEarlier(userId: string, sessionId: string, again = 
     // The request ends at its time even if no device is listening; the checks above catch anything this misses.
     setTimeout(() => void expireDue(Date.now()), HISTORY_MS + 1000).unref();
     tell(userId, { kind: "request", id, device: label, at: now, requester: device });
+    // The Android app sends them from this alert by itself, without being opened (Alerts.kt, ParleyMessaging).
     // The person's other devices are alerted too: a phone with Parley put away hears nothing on the stream, and the new device
     // waited for an answer that only came once the phone happened to be opened. Opening the alert opens Parley, where the
     // request is waiting (openRequestsFor).
     afterCommit(() => {
       void accountLanguage(userId).then((lang) =>
-        pushToUser(userId, { title: t(lang, "history.title"), body: label || t(lang, "history.newDevice"), tag: `history-${id}`, url: "/chats" }),
+        pushToUser(userId, { title: t(lang, "history.arriving"), body: label || t(lang, "history.newDevice"), tag: `history-${id}`, url: "/chats", history: device }),
       ).catch(() => {});
     });
     return { ok: true, requested: true, id, from };

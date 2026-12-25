@@ -23,4 +23,5 @@ export const af: Translation<typeof en> = {
   enjoy: "Geniet jou kletse",
   which: "Watter kletse?",
   choose: "Kies kletse",
+  syncing: "Ons sinkroniseer jou boodskappe in die agtergrond.",
 };

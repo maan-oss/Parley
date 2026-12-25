@@ -23,4 +23,5 @@ export const ms: Translation<typeof en> = {
   enjoy: "Nikmati sembang anda",
   which: "Sembang yang mana?",
   choose: "Pilih sembang",
+  syncing: "Kami menyegerakkan mesej anda di latar belakang.",
 };

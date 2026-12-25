@@ -23,4 +23,5 @@ export const lo: Translation<typeof en> = {
   enjoy: "ມ່ວນກັບແຊັດຂອງທ່ານ",
   which: "ແຊັດໃດ?",
   choose: "ເລືອກແຊັດ",
+  syncing: "ພວກເຮົາກຳລັງຊິ້ງຂໍ້ຄວາມຂອງທ່ານໃນພື້ນຫຼັງ.",
 };

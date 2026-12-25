@@ -23,4 +23,5 @@ export const et: Translation<typeof en> = {
   enjoy: "Head vestlemist",
   which: "Millised vestlused?",
   choose: "Vali vestlused",
+  syncing: "Sünkroonime su sõnumeid taustal.",
 };

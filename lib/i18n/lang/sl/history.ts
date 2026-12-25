@@ -23,4 +23,5 @@ export const sl: Translation<typeof en> = {
   enjoy: "Prijetno klepetanje",
   which: "Kateri klepeti?",
   choose: "Izberi klepete",
+  syncing: "Vaša sporočila sinhroniziramo v ozadju.",
 };

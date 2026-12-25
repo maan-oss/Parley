@@ -23,4 +23,5 @@ export const sq: Translation<typeof en> = {
   enjoy: "Shijo bisedat e tua",
   which: "Cilat biseda?",
   choose: "Zgjidh bisedat",
+  syncing: "Po sinkronizojmë mesazhet e tua në sfond.",
 };

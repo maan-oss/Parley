@@ -23,4 +23,5 @@ export const ga: Translation<typeof en> = {
   enjoy: "Bain sult as do chomhráite",
   which: "Cé na comhráite?",
   choose: "Roghnaigh comhráite",
+  syncing: "Táimid ag sioncronú do theachtaireachtaí sa chúlra.",
 };
