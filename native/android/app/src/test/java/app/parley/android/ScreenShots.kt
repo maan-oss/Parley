@@ -1669,6 +1669,7 @@ class ScreenShots {
         prefs.edit().clear().commit()
         again()
         compose.onNodeWithText("Storage is almost full").assertExists()
+        compose.onNodeWithText("This device has 610 MB left.", substring = true).assertExists()
         shot("260-tip-storage")
         compose.onNodeWithContentDescription("Dismiss").performClick()
         settle(); again()

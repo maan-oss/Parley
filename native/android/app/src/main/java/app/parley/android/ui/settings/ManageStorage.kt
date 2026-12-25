@@ -222,7 +222,7 @@ private fun PhoneBar(parley: Long, phone: Pair<Long, Long>?) {
                 Txt("Parley", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Txt(Fmt.bytes(free), P.type.title.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.4).sp, fontFeatureSettings = "tnum"), weight = FontWeight.Bold, color = if (low) c.danger else c.foreground)
+                Txt(if (low) StorageLow.whole(free) else Fmt.bytes(free), P.type.title.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.4).sp, fontFeatureSettings = "tnum"), weight = FontWeight.Bold, color = if (low) c.danger else c.foreground)
                 Txt(t("settings.manage.legendFree"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground)
             }
         }

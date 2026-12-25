@@ -68,7 +68,8 @@ object StorageLow {
     var free by mutableStateOf<Long?>(null)
         private set
     /** What is left, in words: whole megabytes. */
-    internal val left get() = Fmt.bytes((free ?: 0L) / 1_048_576L * 1_048_576L)
+    internal val left get() = whole(free ?: 0L)
+    internal fun whole(bytes: Long): String = android.icu.text.MeasureFormat.getInstance(Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.SHORT, android.icu.text.NumberFormat.getIntegerInstance(Fmt.javaLocale)).format(android.icu.util.Measure(bytes / 1_048_576L, android.icu.util.MeasureUnit.MEGABYTE))
     val low get() = (free ?: Long.MAX_VALUE) < 1_000_000_000L
     val full get() = (free ?: Long.MAX_VALUE) < 150_000_000L
 
