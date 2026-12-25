@@ -226,9 +226,17 @@ function setOffer(next: EarlierOffer | null) {
   }
   for (const l of offerListeners) l();
 }
-// Answered (or put away, or a chat backup is offered instead, backup-boot.tsx): it doesn't come back.
+// Answered or put away: it doesn't come back.
 export function closeEarlierOffer() {
   if (earlierOffer()) setOffer(null);
+}
+
+// A chat backup is offered on this new device instead. Whichever of the two is ready first, only the backup's sheet shows: this
+// offer used to come up over it when it was found a moment later.
+let backupInstead = false;
+export function offerBackupInstead() {
+  backupInstead = true;
+  closeEarlierOffer();
 }
 
 // On start: offers to bring the earlier messages here if this browser has just registered its keys and another device of the
@@ -236,7 +244,7 @@ export function closeEarlierOffer() {
 export async function earlierOnStart(userId: string): Promise<number> {
   if (takeNewRegistration()) {
     const source = await earlierSource().catch(() => null);
-    if (source?.ok && source.other) setOffer({ from: source.from });
+    if (source?.ok && source.other && !backupInstead) setOffer({ from: source.from });
   }
   const stored = await takeEarlier(userId);
   // Batches that came while the page was loading again: the note hears that they're here.

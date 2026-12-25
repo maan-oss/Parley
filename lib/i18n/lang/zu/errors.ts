@@ -73,6 +73,8 @@ export const zu: Translation<typeof en> = {
   "auth.linkFromApp": "I-akhawunti le ingena kusiphequluli ngesixhumanisi esivela ku-app ye-Parley ocingweni lwakho kuphela. Vula i-Parley lapho, bese uxhumanisa lo msebenzi wesiphequluli.",
   "auth.handleInvalid": "Amagama omsebenzisi anezinhlamvu nezinombolo ezi-3 kuya kwezingama-24.",
   "auth.passwordShort": "Sebenzisa okungenani izinhlamvu ezingu-{min} ephasiwedini lakho.",
+  "auth.passwordMix": "Sebenzisa izinhlamvu nezinombolo",
+  "auth.passwordGuess": "Yenza kube nzima ukuqagela",
   "auth.phoneInvalid": "Leyo nombolo yefoni ayibonakali ilungile.",
   "auth.handleTaken": "Leli gama lomsebenzisi selithathiwe.",
   "auth.phoneTaken": "Le nombolo sekunembe i-akhawunti.",

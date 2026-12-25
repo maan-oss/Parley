@@ -73,6 +73,8 @@ export const rw: Translation<typeof en> = {
   "auth.linkFromApp": "Iyi konti yinjira muri mushakisha gusa binyuze ku buhuza buva muri porogaramu ya Parley kuri telefoni yawe. Fungura Parley aho, hanyuma uhuze iyi mushakisha.",
   "auth.handleInvalid": "Amazina y'ukoresha agira inyuguti n'imibare 3 kugeza kuri 24.",
   "auth.passwordShort": "Koresha byibura inyuguti {min} mu ijambobanga ryawe.",
+  "auth.passwordMix": "Koresha inyuguti n’imibare",
+  "auth.passwordGuess": "Hitamo ibigoye gukeka",
   "auth.phoneInvalid": "Iyo nimero ya telefoni ntisa n’iyemewe.",
   "auth.handleTaken": "Iryo zina ry’ukoresha risanzwe rikoreshwa.",
   "auth.phoneTaken": "Iyo nimero isanzwe ifite konti.",

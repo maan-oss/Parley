@@ -73,6 +73,8 @@ export const hu: Translation<typeof en> = {
   "auth.linkFromApp": "Ez a fiók böngészőben csak a telefonodon lévő Parley-alkalmazásból kapott hivatkozással jelentkezik be. Nyisd meg ott a Parley-t, majd kapcsold össze ezt a böngészőt.",
   "auth.handleInvalid": "A felhasználónév 3–24 betűből és számból áll.",
   "auth.passwordShort": "A jelszava legalább {min} karakterből álljon.",
+  "auth.passwordMix": "Használjon betűket és számokat",
+  "auth.passwordGuess": "Legyen nehezebb kitalálni",
   "auth.phoneInvalid": "Ez a telefonszám nem tűnik helyesnek.",
   "auth.handleTaken": "Ez a felhasználónév foglalt.",
   "auth.phoneTaken": "Ehhez a számhoz már tartozik fiók.",

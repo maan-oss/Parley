@@ -73,6 +73,8 @@ export const ja: Translation<typeof en> = {
   "auth.linkFromApp": "このアカウントは、お使いの電話の Parley アプリからのリンクでのみブラウザにサインインできます。そちらで Parley を開き、このブラウザをリンクしてください。",
   "auth.handleInvalid": "ユーザー名は3〜24文字の英数字です。",
   "auth.passwordShort": "パスワードは {min} 文字以上にしてください。",
+  "auth.passwordMix": "文字と数字の両方を使ってください",
+  "auth.passwordGuess": "推測されにくいものにしてください",
   "auth.phoneInvalid": "この電話番号は正しくないようです。",
   "auth.handleTaken": "そのユーザー名はすでに使われています。",
   "auth.phoneTaken": "この番号のアカウントはすでにあります。",

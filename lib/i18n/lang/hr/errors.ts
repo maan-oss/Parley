@@ -73,6 +73,8 @@ export const hr: Translation<typeof en> = {
   "auth.linkFromApp": "Ovaj račun se u pregledniku prijavljuje samo poveznicom iz aplikacije Parley na vašem telefonu. Otvorite tamo Parley, a zatim povežite ovaj preglednik.",
   "auth.handleInvalid": "Korisnička imena imaju 3 do 24 slova i brojke.",
   "auth.passwordShort": "Lozinka mora imati najmanje {min} znakova.",
+  "auth.passwordMix": "Upotrijebite slova i brojke",
+  "auth.passwordGuess": "Neka bude teže pogoditi",
   "auth.phoneInvalid": "Taj telefonski broj ne izgleda ispravno.",
   "auth.handleTaken": "To korisničko ime je zauzeto.",
   "auth.phoneTaken": "Za taj broj već postoji račun.",

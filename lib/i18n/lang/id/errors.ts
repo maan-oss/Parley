@@ -73,6 +73,8 @@ export const id: Translation<typeof en> = {
   "auth.linkFromApp": "Akun ini hanya masuk ke browser dengan tautan dari aplikasi Parley di ponsel kamu. Buka Parley di sana, lalu tautkan browser ini.",
   "auth.handleInvalid": "Nama pengguna terdiri dari 3 sampai 24 huruf dan angka.",
   "auth.passwordShort": "Gunakan minimal {min} karakter untuk kata sandi Anda.",
+  "auth.passwordMix": "Gunakan huruf dan angka",
+  "auth.passwordGuess": "Buat lebih sulit ditebak",
   "auth.phoneInvalid": "Nomor telepon itu sepertinya tidak benar.",
   "auth.handleTaken": "Nama pengguna itu sudah dipakai.",
   "auth.phoneTaken": "Nomor itu sudah punya akun.",

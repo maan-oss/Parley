@@ -73,6 +73,8 @@ export const ha: Translation<typeof en> = {
   "auth.linkFromApp": "Wannan asusun yana shiga cikin burauza ta hanyar hanyar haɗi daga app ɗin Parley a wayarka kawai. Buɗe Parley a can, sannan ka haɗa wannan burauzar.",
   "auth.handleInvalid": "Sunayen masu amfani suna da haruffa da lambobi 3 zuwa 24.",
   "auth.passwordShort": "Yi amfani da aƙalla haruffa {min} don kalmar sirrinku.",
+  "auth.passwordMix": "Yi amfani da haruffa da lambobi",
+  "auth.passwordGuess": "Sa ya fi wuyar hasashe",
   "auth.phoneInvalid": "Wannan lambar waya ba ta yi kama da daidai ba.",
   "auth.handleTaken": "An riga an ɗauki wannan sunan mai amfani.",
   "auth.phoneTaken": "Wannan lambar tana da asusu.",

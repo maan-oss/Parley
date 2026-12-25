@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
+import { easyPin } from "@/lib/password-rule";
 import { MUTE_CHOICES, isMuted, muteChoiceLabel, muteSummary, muteUntil } from "@/lib/mute";
 import { systemText } from "@/lib/notices";
 import type { Chat, Message, State } from "@/lib/types";
@@ -123,9 +124,12 @@ interface PinStep {
   hint?: string;
   // This step repeats an earlier one; a mismatch sends the person back to it.
   confirms?: string;
+  // How many digits it has, where that is known: a new PIN has six, and the lock remembers how many its own has. A PIN from
+  // before six were asked for can have four or five, and then any of them may be right.
+  digits?: number;
 }
 
-// The six cells a PIN is typed into, all six alike (four are needed, two more allowed); where the next digit goes, a caret
+// The six cells a PIN is typed into, all six alike; where the next digit goes, a caret
 // blinks, as in a phone's own code fields. The real field sits on top,
 // invisible, so typing, pasting and the phone's number pad all work, and screen readers hear a normal password
 // field. Each digit shows for a moment as it is typed, then turns into a dot, as a phone's passcode does. A step
@@ -251,6 +255,7 @@ export function PinFlow({
   // turn as the screen opens (app-lock-rise, globals.css).
   big?: boolean;
 }) {
+  const form = useRef<HTMLFormElement>(null);
   const [index, setIndex] = useState(0);
   const [values, setValues] = useState<Record<string, string>>({});
   const [pin, setPin] = useState("");
@@ -264,6 +269,8 @@ export function PinFlow({
   const step = steps[index];
   const waiting = retryAt !== null && now !== null && retryAt > now;
   const last = index === steps.length - 1;
+  const sends = steps.length === 1 && !!step.digits;
+  const ready = step.digits ? pin.length === step.digits : PIN.test(pin);
 
   const wrong = (why: PinError, back = 0) => {
     setError(why);
@@ -275,7 +282,9 @@ export function PinFlow({
   const next = async (e: FormEvent) => {
     e.preventDefault();
     if (busy || waiting) return;
-    if (!PIN.test(pin)) return wrong({ key: "errors.pin.digits" }, index);
+    if (!ready) return;
+    // The PINs tried first (123456, 000000) are turned down as they are chosen, not after they are typed again.
+    if (last ? false : steps.some((s) => s.confirms === step.key) && easyPin(pin)) return wrong({ key: "errors.auth.passwordGuess" }, index);
     if (step.confirms && values[step.confirms] !== pin) {
       return wrong({ key: "errors.pin.mismatch" }, steps.findIndex((s) => s.key === step.confirms));
     }
@@ -297,7 +306,7 @@ export function PinFlow({
 
   const seconds = waiting && now !== null ? Math.ceil((retryAt - now) / 1000) : 0;
   return (
-    <form onSubmit={next} className={cn("flex flex-col items-center text-center", big ? "gap-4 md:gap-5" : "gap-4")}>
+    <form ref={form} onSubmit={next} className={cn("flex flex-col items-center text-center", big ? "gap-4 md:gap-5" : "gap-4")}>
       {/* The lock screen has its own mark over its heading already. */}
       {!keypad && !big && (
         <span className="metal grid size-14 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
@@ -338,6 +347,8 @@ export function PinFlow({
             onChange={(v) => {
               setPin(v);
               if (error && !waiting) setError(null);
+              // Only opening something, with its length known: the last digit sends it.
+              if (sends && step.digits === v.length && !busy && !waiting) window.setTimeout(() => form.current?.requestSubmit(), 90);
             }}
             label={step.title}
             disabled={busy || waiting}
@@ -359,9 +370,18 @@ export function PinFlow({
               : errorText(error.failure)
             : ""}
       </p>
-      <Button type="submit" className={cn("w-full", big ? "app-lock-rise max-w-[398px] [--i:3] md:h-12 md:text-[16px]" : "max-w-[320px]")} disabled={busy || waiting || pin.length < 4}>
+      {/* The button comes with the last digit: until then there is nothing to press. Its room is kept, so nothing moves. Where
+          the last digit sends the PIN by itself, there is no button at all. */}
+      {!sends && (
+      <Button
+        type="submit"
+        data-pin-go={ready || busy ? "on" : "off"}
+        className={cn("w-full transition-[opacity,scale,translate] duration-[260ms] ease-(--ease-out)", big ? "max-w-[398px] md:h-12 md:text-[16px]" : "max-w-[320px]", ready || busy ? "" : "invisible translate-y-2 scale-95 opacity-0")}
+        disabled={busy || waiting || !ready}
+      >
         {busy ? t("info.pin.checking") : last ? submitLabel : t("common.next")}
       </Button>
+      )}
     </form>
   );
 }

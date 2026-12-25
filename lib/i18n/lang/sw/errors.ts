@@ -73,6 +73,8 @@ export const sw: Translation<typeof en> = {
   "auth.linkFromApp": "Akaunti hii huingia kwenye kivinjari kwa kiungo kutoka kwenye programu ya Parley kwenye simu yako pekee. Fungua Parley hapo, kisha unganisha kivinjari hiki.",
   "auth.handleInvalid": "Majina ya mtumiaji yana herufi na nambari 3 hadi 24.",
   "auth.passwordShort": "Tumia angalau herufi {min} kwa nenosiri lako.",
+  "auth.passwordMix": "Tumia herufi na namba",
+  "auth.passwordGuess": "Fanya iwe vigumu zaidi kukisia",
   "auth.phoneInvalid": "Namba hiyo ya simu haionekani sahihi.",
   "auth.handleTaken": "Jina hilo la mtumiaji tayari limechukuliwa.",
   "auth.phoneTaken": "Namba hiyo tayari ina akaunti.",

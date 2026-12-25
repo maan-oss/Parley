@@ -73,6 +73,8 @@ export const nb: Translation<typeof en> = {
   "auth.linkFromApp": "Denne kontoen logger bare inn i en nettleser med en lenke fra Parley-appen på telefonen din. Åpne Parley der, og koble deretter til denne nettleseren.",
   "auth.handleInvalid": "Brukernavn har 3 til 24 bokstaver og tall.",
   "auth.passwordShort": "Bruk minst {min} tegn i passordet ditt.",
+  "auth.passwordMix": "Bruk bokstaver og tall",
+  "auth.passwordGuess": "Gjør det vanskeligere å gjette",
   "auth.phoneInvalid": "Det telefonnummeret ser ikke riktig ut.",
   "auth.handleTaken": "Det brukernavnet er tatt.",
   "auth.phoneTaken": "Det nummeret har allerede en konto.",

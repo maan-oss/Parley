@@ -73,6 +73,8 @@ export const kk: Translation<typeof en> = {
   "auth.linkFromApp": "Бұл тіркелгі браузерге тек телефоныңыздағы Parley қолданбасынан сілтеме арқылы кіреді. Ондағы Parley-ді ашып, осы браузерді байланыстырыңыз.",
   "auth.handleInvalid": "Пайдаланушы аты 3–24 әріп пен саннан тұрады.",
   "auth.passwordShort": "Құпия сөзіңіз үшін кемінде {min} таңба қолданыңыз.",
+  "auth.passwordMix": "Әріптер мен сандарды қолданыңыз",
+  "auth.passwordGuess": "Табуы қиынырақ етіңіз",
   "auth.phoneInvalid": "Бұл телефон нөмірі дұрыс емес сияқты.",
   "auth.handleTaken": "Бұл пайдаланушы аты бос емес.",
   "auth.phoneTaken": "Бұл нөмірдің аккаунты бар.",

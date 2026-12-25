@@ -73,6 +73,8 @@ export const fil: Translation<typeof en> = {
   "auth.linkFromApp": "Sa browser lang nag-si-sign in ang account na ito gamit ang link mula sa Parley app sa telepono mo. Buksan ang Parley doon, pagkatapos i-link ang browser na ito.",
   "auth.handleInvalid": "Ang username ay 3 hanggang 24 na letra at numero.",
   "auth.passwordShort": "Gumamit ng hindi bababa sa {min} na karakter para sa iyong password.",
+  "auth.passwordMix": "Gumamit ng mga letra at numero",
+  "auth.passwordGuess": "Gawing mas mahirap hulaan",
   "auth.phoneInvalid": "Mukhang mali ang numero ng telepono na iyan.",
   "auth.handleTaken": "Kinuha na ang username na iyon.",
   "auth.phoneTaken": "May account na ang numerong iyon.",

@@ -73,6 +73,8 @@ export const tr: Translation<typeof en> = {
   "auth.linkFromApp": "Bu hesap bir tarayıcıda yalnızca telefonundaki Parley uygulamasından gelen bir bağlantıyla oturum açar. Orada Parley'i aç, sonra bu tarayıcıyı bağla.",
   "auth.handleInvalid": "Kullanıcı adları 3 ila 24 harf ve rakamdan oluşur.",
   "auth.passwordShort": "Parolanız için en az {min} karakter kullanın.",
+  "auth.passwordMix": "Harf ve rakam kullanın",
+  "auth.passwordGuess": "Tahmin edilmesi daha zor olsun",
   "auth.phoneInvalid": "Bu telefon numarası doğru görünmüyor.",
   "auth.handleTaken": "Bu kullanıcı adı alınmış.",
   "auth.phoneTaken": "Bu numaraya ait bir hesap zaten var.",

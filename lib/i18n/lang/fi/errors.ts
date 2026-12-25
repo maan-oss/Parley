@@ -73,6 +73,8 @@ export const fi: Translation<typeof en> = {
   "auth.linkFromApp": "Tämä tili kirjautuu selaimeen vain linkillä puhelimesi Parley-sovelluksesta. Avaa Parley siellä ja yhdistä sitten tämä selain.",
   "auth.handleInvalid": "Käyttäjänimessä on 3–24 kirjainta ja numeroa.",
   "auth.passwordShort": "Käytä salasanassa vähintään {min} merkkiä.",
+  "auth.passwordMix": "Käytä kirjaimia ja numeroita",
+  "auth.passwordGuess": "Tee siitä vaikeampi arvata",
   "auth.phoneInvalid": "Puhelinnumero ei näytä oikealta.",
   "auth.handleTaken": "Tämä käyttäjätunnus on jo käytössä.",
   "auth.phoneTaken": "Tällä numerolla on jo tili.",

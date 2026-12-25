@@ -73,6 +73,8 @@ export const zhTW: Translation<typeof en> = {
   "auth.linkFromApp": "此帳號只能透過你手機上 Parley 應用程式的連結登入瀏覽器。請在手機上開啟 Parley，然後連結此瀏覽器。",
   "auth.handleInvalid": "使用者名稱由 3 到 24 個字母和數字組成。",
   "auth.passwordShort": "密碼請至少使用 {min} 個字元。",
+  "auth.passwordMix": "同時使用字母和數字",
+  "auth.passwordGuess": "換一個更難猜的",
   "auth.phoneInvalid": "這個電話號碼看起來不正確。",
   "auth.handleTaken": "此使用者名稱已被使用。",
   "auth.phoneTaken": "此號碼已經有帳號。",

@@ -73,6 +73,8 @@ export const lv: Translation<typeof en> = {
   "auth.linkFromApp": "Šis konts pārlūkprogrammā piesakās tikai ar saiti no Parley lietotnes jūsu tālrunī. Tur atveriet Parley un pēc tam savienojiet šo pārlūkprogrammu.",
   "auth.handleInvalid": "Lietotājvārdā ir 3 līdz 24 burti un cipari.",
   "auth.passwordShort": "Parolē izmantojiet vismaz {min} rakstzīmes.",
+  "auth.passwordMix": "Izmantojiet burtus un ciparus",
+  "auth.passwordGuess": "Izvēlieties grūtāk uzminamu",
   "auth.phoneInvalid": "Šis tālruņa numurs izskatās nepareizs.",
   "auth.handleTaken": "Šis lietotājvārds jau ir aizņemts.",
   "auth.phoneTaken": "Ar šo numuru jau ir konts.",

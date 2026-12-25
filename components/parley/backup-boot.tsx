@@ -25,8 +25,8 @@ export function BackupBoot({ userId }: { userId: string }) {
       const status = await backup.backupStatus().catch(() => null);
       if (alive && status?.backup) {
         // The backup brings everything back: it is offered instead of asking the other device.
-        const { closeEarlierOffer } = await import("@/lib/e2e/history");
-        closeEarlierOffer();
+        const { offerBackupInstead } = await import("@/lib/e2e/history");
+        offerBackupInstead();
         setOffer(status.backup);
       }
     });

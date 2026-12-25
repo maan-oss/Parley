@@ -598,18 +598,21 @@ private fun PasswordForm() {
     val repo = ParleyApp.instance.repo
     val scope = rememberCoroutineScope()
     val c = P.colors
+    val me by repo.me.collectAsStateWithLifecycle()
+    val own = listOf(me?.handle ?: "", me?.name ?: "")
     var current by remember { mutableStateOf("") }
     var next by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    val valid = current.isNotEmpty() && next.length >= 8 && next == again
+    val valid = current.isNotEmpty() && app.parley.android.data.PasswordRule.check(next, own).ok && next == again
     val rule = c.foreground.copy(alpha = 0.07f)
     val line = Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 1.dp.toPx()) }
     Column {
         CardField(current, { current = it; error = null }, t("settings.password.current"), line, password = true)
-        CardField(next, { next = it; error = null }, t("settings.password.newPlaceholder", "min" to 8), line, password = true)
+        CardField(next, { next = it; error = null }, t("settings.password.newPlaceholder", "min" to app.parley.android.data.PasswordRule.MIN), line, password = true)
         CardField(again, { again = it; error = null }, t("settings.password.confirm"), password = true)
+        SaveReveal(next.isNotEmpty()) { app.parley.android.ui.auth.PasswordChecks(next, own) }
         error?.let { Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) { ErrorLine(it) } }
         SaveReveal(busy || current.isNotEmpty() || next.isNotEmpty() || again.isNotEmpty()) {
             Button(if (busy) t("settings.password.changing") else t("settings.password.change"), Modifier.fillMaxWidth(), enabled = valid && !busy) {

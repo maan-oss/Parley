@@ -73,6 +73,8 @@ export const ro: Translation<typeof en> = {
   "auth.linkFromApp": "Acest cont se conectează într-un browser doar printr-un link din aplicația Parley de pe telefonul dvs. Deschideți Parley acolo, apoi conectați acest browser.",
   "auth.handleInvalid": "Numele de utilizator au între 3 și 24 de litere și cifre.",
   "auth.passwordShort": "Folosiți cel puțin {min} caractere pentru parolă.",
+  "auth.passwordMix": "Folosiți litere și cifre",
+  "auth.passwordGuess": "Alegeți ceva mai greu de ghicit",
   "auth.phoneInvalid": "Acest număr de telefon nu pare corect.",
   "auth.handleTaken": "Acest nume de utilizator este deja folosit.",
   "auth.phoneTaken": "Acest număr are deja un cont.",

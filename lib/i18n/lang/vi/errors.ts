@@ -73,6 +73,8 @@ export const vi: Translation<typeof en> = {
   "auth.linkFromApp": "Tài khoản này chỉ đăng nhập trên trình duyệt bằng liên kết từ ứng dụng Parley trên điện thoại của bạn. Hãy mở Parley trên đó, rồi liên kết trình duyệt này.",
   "auth.handleInvalid": "Tên người dùng có 3 đến 24 chữ cái và số.",
   "auth.passwordShort": "Mật khẩu cần có ít nhất {min} ký tự.",
+  "auth.passwordMix": "Dùng cả chữ và số",
+  "auth.passwordGuess": "Chọn thứ khó đoán hơn",
   "auth.phoneInvalid": "Số điện thoại đó có vẻ không đúng.",
   "auth.handleTaken": "Tên người dùng này đã có người sử dụng.",
   "auth.phoneTaken": "Số điện thoại này đã có tài khoản.",

@@ -73,6 +73,8 @@ export const mr: Translation<typeof en> = {
   "auth.linkFromApp": "हे खाते ब्राउझरमध्ये फक्त तुमच्या फोनमधील Parley ॲपवरील लिंकद्वारे साइन इन होते. तिथे Parley उघडा, मग हा ब्राउझर लिंक करा.",
   "auth.handleInvalid": "युजरनेममध्ये 3 ते 24 अक्षरे आणि अंक असतात.",
   "auth.passwordShort": "तुमच्या पासवर्डसाठी किमान {min} अक्षरे वापरा.",
+  "auth.passwordMix": "अक्षरे आणि अंक दोन्ही वापरा",
+  "auth.passwordGuess": "ओळखणे आणखी कठीण करा",
   "auth.phoneInvalid": "तो फोन नंबर बरोबर दिसत नाही.",
   "auth.handleTaken": "तो यूजरनेम आधीच घेतलेला आहे.",
   "auth.phoneTaken": "त्या नंबरचे आधीच खाते आहे.",

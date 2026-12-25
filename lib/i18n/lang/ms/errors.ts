@@ -73,6 +73,8 @@ export const ms: Translation<typeof en> = {
   "auth.linkFromApp": "Akaun ini hanya log masuk ke pelayar web dengan pautan daripada apl Parley pada telefon anda. Buka Parley di sana, kemudian pautkan pelayar web ini.",
   "auth.handleInvalid": "Nama pengguna mengandungi 3 hingga 24 huruf dan nombor.",
   "auth.passwordShort": "Gunakan sekurang-kurangnya {min} aksara untuk kata laluan anda.",
+  "auth.passwordMix": "Gunakan huruf dan nombor",
+  "auth.passwordGuess": "Jadikannya lebih sukar diteka",
   "auth.phoneInvalid": "Nombor telefon itu nampaknya tidak betul.",
   "auth.handleTaken": "Nama pengguna itu sudah diambil.",
   "auth.phoneTaken": "Nombor itu sudah mempunyai akaun.",

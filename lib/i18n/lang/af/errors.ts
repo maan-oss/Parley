@@ -73,6 +73,8 @@ export const af: Translation<typeof en> = {
   "auth.linkFromApp": "Hierdie rekening meld slegs by 'n blaaier aan met 'n skakel vanaf die Parley-program op jou foon. Maak Parley daar oop en skakel dan hierdie blaaier.",
   "auth.handleInvalid": "Gebruikersname gebruik 3 tot 24 letters en syfers.",
   "auth.passwordShort": "Gebruik ten minste {min} karakters vir u wagwoord.",
+  "auth.passwordMix": "Gebruik letters en syfers",
+  "auth.passwordGuess": "Maak dit moeiliker om te raai",
   "auth.phoneInvalid": "Daardie foonnommer lyk nie reg nie.",
   "auth.handleTaken": "Daardie gebruikersnaam is reeds in gebruik.",
   "auth.phoneTaken": "Daardie nommer het reeds ’n rekening.",

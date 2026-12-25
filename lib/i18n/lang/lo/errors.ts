@@ -73,6 +73,8 @@ export const lo: Translation<typeof en> = {
   "auth.linkFromApp": "ບັນຊີນີ້ເຂົ້າສູ່ລະບົບໃນບຣາວເຊີໄດ້ດ້ວຍລິ້ງຈາກແອັບ Parley ໃນໂທລະສັບຂອງທ່ານເທົ່ານັ້ນ. ເປີດ Parley ຢູ່ບ່ອນນັ້ນ ແລ້ວເຊື່ອມຕໍ່ບຣາວເຊີນີ້.",
   "auth.handleInvalid": "ຊື່ຜູ້ໃຊ້ມີຕົວອັກສອນ ແລະ ຕົວເລກ 3 ຫາ 24 ຕົວ.",
   "auth.passwordShort": "ກະລຸນາໃຊ້ລະຫັດຜ່ານຢ່າງໜ້ອຍ {min} ຕົວອັກສອນ.",
+  "auth.passwordMix": "ໃຊ້ຕົວອັກສອນ ແລະ ຕົວເລກ",
+  "auth.passwordGuess": "ເຮັດໃຫ້ເດົາຍາກຂຶ້ນ",
   "auth.phoneInvalid": "ເບີໂທລະສັບນັ້ນເບິ່ງຄືບໍ່ຖືກຕ້ອງ.",
   "auth.handleTaken": "ຊື່ຜູ້ໃຊ້ນັ້ນຖືກໃຊ້ແລ້ວ.",
   "auth.phoneTaken": "ເບີນັ້ນມີບັນຊີແລ້ວ.",

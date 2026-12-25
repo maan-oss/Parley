@@ -176,8 +176,8 @@ export function ChatSelectMore({ chats, onExit, onSelectAll, onFolder, onShortcu
         onClose={() => setPinFor(null)}
         title={t("info.lock.createTitle")}
         steps={[
-          { key: "pin", title: t("info.lock.choose") },
-          { key: "again", title: t("info.lock.again"), confirms: "pin" },
+          { key: "pin", title: t("info.lock.choose"), digits: 6 },
+          { key: "again", title: t("info.lock.again"), confirms: "pin", digits: 6 },
         ]}
         submitLabel={t("info.lock.lockAction")}
         onSubmit={async ({ pin }) => {

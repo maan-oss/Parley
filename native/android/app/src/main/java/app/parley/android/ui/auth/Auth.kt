@@ -11,6 +11,7 @@ import app.parley.android.data.t
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
@@ -198,7 +199,9 @@ internal val ERRORS get() = mapOf(
     "auth.linkFromApp" to t("auth.native.linkFromApp"),
     "auth.handleTaken" to t("errors.auth.handleTaken"),
     "auth.handleInvalid" to t("errors.auth.handleInvalid"),
-    "auth.passwordShort" to t("errors.auth.passwordShort", "min" to 8),
+    "auth.passwordShort" to t("errors.auth.passwordShort", "min" to app.parley.android.data.PasswordRule.MIN),
+    "auth.passwordMix" to t("errors.auth.passwordMix"),
+    "auth.passwordGuess" to t("errors.auth.passwordGuess"),
     "auth.nameMissing" to t("errors.auth.nameMissing"),
     "auth.birthDateNeeded" to t("errors.auth.birthDateNeeded"),
     "auth.tooYoung" to t("errors.auth.tooYoung"),
@@ -401,14 +404,15 @@ private val TITLE @Composable get() = P.type.largeTitle.copy(fontSize = 28.sp, l
 @Composable
 private fun keysUp(): Boolean = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
 
-/** How far along a few pages are (ui.tsx StepDots): a short bar for each, inked up to this one. */
+/** How far along a few pages are (ui.tsx StepDots): a circle for each, the one being answered drawn out into a small pill. */
 @Composable
 internal fun StepDots(at: Int, count: Int) {
     val c = P.colors
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
         for (k in 0 until count) {
-            val full by androidx.compose.animation.core.animateFloatAsState(if (k <= at) 1f else 0f, tween(500, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f)), label = "bar")
-            Box(Modifier.width(28.dp).height(4.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.15f))) { Box(Modifier.fillMaxHeight().fillMaxWidth(full).clip(CircleShape).background(c.foreground)) }
+            val wide by androidx.compose.animation.core.animateDpAsState(if (k == at) 24.dp else 8.dp, tween(420, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "wide")
+            val ink by androidx.compose.animation.animateColorAsState(if (k <= at) c.foreground else c.foreground.copy(alpha = 0.2f), tween(420), label = "ink")
+            Box(Modifier.width(wide).height(8.dp).clip(CircleShape).background(ink))
         }
     }
 }
@@ -427,7 +431,7 @@ private fun Recover(bot: BotCheck, onBack: () -> Unit) {
     var fresh by remember { mutableStateOf<String?>(null) }
     androidx.activity.compose.BackHandler(onBack = onBack)
     fresh?.let { RecoveryCode(it) { repo.finishSignUp() }; return }
-    val ok = handle.length >= 3 && code.isNotBlank() && password.length >= 8
+    val ok = handle.length >= 3 && code.isNotBlank() && app.parley.android.data.PasswordRule.check(password, listOf(handle)).ok
     Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         // The same layout as creating an account (SignUpFlow.kt): Back and the mark, the question, the fields, the button at the foot.
         StepTop(0, 0, onBack)
@@ -438,7 +442,8 @@ private fun Recover(bot: BotCheck, onBack: () -> Unit) {
         Spacer(Modifier.height(6.dp))
         FloatField(code, { code = it.trim() }, t("auth.field.recoveryCode"))
         Spacer(Modifier.height(6.dp))
-        FloatField(password, { password = it }, t("auth.field.newPasswordHint", "min" to 8), password = true, ime = ImeAction.Done)
+        FloatField(password, { password = it }, t("auth.field.newPassword"), password = true, ime = ImeAction.Done)
+        if (password.isNotEmpty()) PasswordChecks(password, listOf(handle), Modifier.padding(top = 14.dp))
         Spacer(Modifier.height(8.dp))
         ErrorLine(error)
         Spacer(Modifier.weight(1f))
@@ -621,6 +626,26 @@ internal fun BotCheckHost(check: BotCheck) {
                 },
                 modifier = if (check.asking) Modifier.fillMaxWidth().height(70.dp) else Modifier.size(1.dp),
             )
+        }
+    }
+}
+
+/** password-checks.tsx: what a new password still needs, each with a round mark that ticks itself as it is met. */
+@Composable
+internal fun PasswordChecks(password: String, own: List<String>, modifier: Modifier = Modifier) {
+    val c = P.colors
+    val k = remember(password, own) { app.parley.android.data.PasswordRule.check(password, own) }
+    Column(modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        for ((met, words) in listOf(k.long to t("auth.field.passwordRule", "min" to app.parley.android.data.PasswordRule.MIN), k.mixed to t("errors.auth.passwordMix"), (k.hard && password.length >= 6) to t("errors.auth.passwordGuess"))) {
+            val full by androidx.compose.animation.core.animateFloatAsState(if (met) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 500f), label = "met")
+            Row(Modifier.semantics(mergeDescendants = true) { selected = met }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Box(Modifier.size(20.dp).border(1.5.dp, c.foreground.copy(alpha = 0.3f * (1f - full.coerceIn(0f, 1f))), CircleShape), contentAlignment = Alignment.Center) {
+                    if (full > 0.02f) Box(Modifier.size(20.dp).graphicsLayer { scaleX = full; scaleY = full; alpha = full.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
+                        app.parley.android.ui.icons.Icon(Lucide.check, c.metalText, size = 13.dp, stroke = 3f)
+                    }
+                }
+                Txt(words, P.type.subhead.copy(fontSize = 14.5.sp), weight = FontWeight.Medium, color = androidx.compose.ui.graphics.lerp(c.mutedForeground, c.foreground, full.coerceIn(0f, 1f)))
+            }
         }
     }
 }

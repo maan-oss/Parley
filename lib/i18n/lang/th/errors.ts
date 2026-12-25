@@ -73,6 +73,8 @@ export const th: Translation<typeof en> = {
   "auth.linkFromApp": "บัญชีนี้จะลงชื่อเข้าใช้บนเบราว์เซอร์ได้ด้วยลิงก์จากแอป Parley ในโทรศัพท์ของคุณเท่านั้น เปิด Parley ในโทรศัพท์ แล้วเชื่อมเบราว์เซอร์นี้",
   "auth.handleInvalid": "ชื่อผู้ใช้มีตัวอักษรและตัวเลข 3 ถึง 24 ตัว",
   "auth.passwordShort": "รหัสผ่านต้องมีอย่างน้อย {min} ตัวอักษร",
+  "auth.passwordMix": "ใช้ทั้งตัวอักษรและตัวเลข",
+  "auth.passwordGuess": "ทำให้เดายากขึ้น",
   "auth.phoneInvalid": "หมายเลขโทรศัพท์นี้ดูไม่ถูกต้อง",
   "auth.handleTaken": "ชื่อผู้ใช้นี้ถูกใช้ไปแล้ว",
   "auth.phoneTaken": "หมายเลขนี้มีบัญชีอยู่แล้ว",

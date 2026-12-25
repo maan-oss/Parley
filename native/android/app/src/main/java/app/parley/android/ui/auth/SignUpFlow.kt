@@ -423,7 +423,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         "birth" -> true
         "name" -> first.isNotBlank()
         "handle" -> handle.length >= 3 && !taken
-        else -> password.length >= 8
+        else -> app.parley.android.data.PasswordRule.check(password, listOf(handle, "$first $family")).ok
     }
     suspend fun create() {
         val input = JSONObject().put("name", name.take(40)).put("handle", handle).put("password", if (social != null) "" else password)
@@ -568,7 +568,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                             }
                             else -> {
                                     FloatField(password, { password = it; error = null }, t("auth.field.password"), Modifier.focusRequester(opening), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
-                                    Under(if (password.isEmpty() || password.length >= 8) null else t("auth.field.addMore", "count" to 8 - password.length))
+                                    PasswordChecks(password, listOf(handle, "$first $family"), Modifier.padding(top = 18.dp))
                             }
                         }
                     }
@@ -577,20 +577,20 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                 }
             }
             if (at == last && !keysUp) Legal(context)
-            MainButton(if (at < last) t("common.next") else t("auth.mode.signUp"), Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = ok, busy = busy) { next() }
+            MainButton(if (at < last) t("common.next") else t("auth.mode.signUp"), Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = if (step == "birth") age == "ok" else ok, can = ok, busy = busy) { next() }
         }
     }
 }
 
 /**
  * The one main button of a screen here: ink metal once the answer is in, and until then the same glass every other button has. Going
- * from one to the other the metal comes up through the glass.
+ * from one to the other the metal comes up through the glass. [can]: it can be pressed before then too, to be told what is missing.
  */
 @Composable
-internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Boolean = true, busy: Boolean = false, onClick: () -> Unit) {
+internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Boolean = true, busy: Boolean = false, can: Boolean = ready, onClick: () -> Unit) {
     val c = P.colors
     val lit by androidx.compose.animation.core.animateFloatAsState(if (ready) 1f else 0f, tween(260), label = "ready")
-    Box(modifier.fillMaxWidth().height(56.dp).press(enabled = ready && !busy, scaleTo = 0.97f, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(modifier.fillMaxWidth().height(56.dp).press(enabled = can && !busy, scaleTo = 0.97f, onClick = onClick), contentAlignment = Alignment.Center) {
         if (lit < 1f) Box(Modifier.fillMaxSize().glass(c, CircleShape))
         if (lit > 0f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = lit }.metal(c, CircleShape))
         val ink = androidx.compose.ui.graphics.lerp(c.foreground.copy(alpha = 0.66f), c.metalText, lit)

@@ -6,6 +6,7 @@
 // (lib/account-space.ts): switching to a locked account asks for it.
 import { failure, type Failure } from "./i18n/errors";
 import { spaced } from "./account-space";
+import { easyPin } from "./password-rule";
 import type { PasskeyLock } from "./face/device-lock";
 
 const APP_LOCK_KEY = "parley.appLock";
@@ -13,7 +14,9 @@ const APP_LOCK_KEY = "parley.appLock";
 export const LOCK_AFTER = [0, 60_000, 300_000] as const;
 export type LockAfter = (typeof LOCK_AFTER)[number];
 
+// A new PIN has six digits. One from before that was asked for may have four or five, and goes on opening the lock.
 const PIN = /^\d{4,6}$/;
+const NEW_PIN = /^\d{6}$/;
 const ITERATIONS = 210_000;
 const FREE_TRIES = 5;
 const FIRST_WAIT = 30_000;
@@ -23,6 +26,8 @@ export interface AppLock {
   // The PIN's salt and hash: "" for a face lock whose way in is the device's own lock.
   salt: string;
   hash: string;
+  // How many digits the PIN has, once it is known: set with the PIN, or learnt the first time an older one opens the lock.
+  digits?: number;
   // What opens it: the face, or the PIN. Locks from before the face are the PIN's.
   method: "pin" | "face";
   // A face lock's way in when the face can't be seen: the device's own lock, or the PIN.
@@ -76,6 +81,7 @@ export function readAppLock(): AppLock | null {
     return {
       salt,
       hash,
+      digits: v.digits === 4 || v.digits === 5 || v.digits === 6 ? v.digits : undefined,
       method,
       backup,
       passkey,
@@ -112,7 +118,7 @@ export async function checkAppPin(pin: string): Promise<AppLockResult> {
   if (lock.retryAt && lock.retryAt > now) return { ...failure("pin.wait", { count: secs(lock.retryAt - now) }), retryAt: lock.retryAt };
   if (!PIN.test(pin)) return failure("pin.digitsPin");
   if ((await derive(pin, fromBase64(lock.salt))) === lock.hash) {
-    writeAppLock({ ...lock, fails: 0, retryAt: null, faceFails: 0 });
+    writeAppLock({ ...lock, digits: pin.length, fails: 0, retryAt: null, faceFails: 0 });
     return { ok: true };
   }
   const fails = lock.fails + 1;
@@ -123,13 +129,14 @@ export async function checkAppPin(pin: string): Promise<AppLockResult> {
   return failure("pin.wrong", { count: FREE_TRIES - fails });
 }
 
-// Turns the lock on with a new PIN (4 to 6 digits), or replaces the PIN when it is already on.
+// Turns the lock on with a new PIN (six digits), or replaces the PIN when it is already on.
 export async function setAppPin(pin: string, lockAfter: LockAfter): Promise<AppLockResult> {
-  if (!PIN.test(pin)) return failure("pin.digitsPin");
+  if (!NEW_PIN.test(pin)) return failure("pin.digitsPin");
+  if (easyPin(pin)) return failure("auth.passwordGuess");
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(pin, salt);
   // A new PIN keeps the choice of fingerprint that was already made. It makes the lock the PIN's.
-  if (!writeAppLock({ salt: toBase64(salt), hash, method: "pin", backup: "pin", faceFails: 0, lockAfter, fails: 0, retryAt: null, biometric: readAppLock()?.biometric ?? false })) return failure("appLock.storage");
+  if (!writeAppLock({ salt: toBase64(salt), hash, digits: pin.length, method: "pin", backup: "pin", faceFails: 0, lockAfter, fails: 0, retryAt: null, biometric: readAppLock()?.biometric ?? false })) return failure("appLock.storage");
   return { ok: true };
 }
 
@@ -141,12 +148,13 @@ export async function setFaceLock(way: { kind: "device"; passkey?: PasskeyLock }
   let salt = "";
   let hash = "";
   if (way.kind === "pin") {
-    if (!PIN.test(way.pin)) return failure("pin.digitsPin");
+    if (!NEW_PIN.test(way.pin)) return failure("pin.digitsPin");
+    if (easyPin(way.pin)) return failure("auth.passwordGuess");
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     salt = toBase64(bytes);
     hash = await derive(way.pin, bytes);
   }
-  const lock: AppLock = { salt, hash, method: "face", backup: way.kind, passkey: way.kind === "device" ? way.passkey : undefined, faceFails: 0, lockAfter, fails: 0, retryAt: null, biometric: false };
+  const lock: AppLock = { salt, hash, digits: way.kind === "pin" ? way.pin.length : undefined, method: "face", backup: way.kind, passkey: way.kind === "device" ? way.passkey : undefined, faceFails: 0, lockAfter, fails: 0, retryAt: null, biometric: false };
   if (!writeAppLock(lock)) return failure("appLock.storage");
   return { ok: true };
 }

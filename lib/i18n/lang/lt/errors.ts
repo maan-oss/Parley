@@ -73,6 +73,8 @@ export const lt: Translation<typeof en> = {
   "auth.linkFromApp": "Ši paskyra naršyklėje prisijungia tik per nuorodą iš Parley programos jūsų telefone. Ten atidarykite Parley, tada susiekite šią naršyklę.",
   "auth.handleInvalid": "Naudotojo vardą sudaro nuo 3 iki 24 raidžių ir skaičių.",
   "auth.passwordShort": "Slaptažodyje naudokite bent {min} simbolių.",
+  "auth.passwordMix": "Naudokite raides ir skaičius",
+  "auth.passwordGuess": "Tegul bus sunkiau atspėti",
   "auth.phoneInvalid": "Atrodo, kad šis telefono numeris neteisingas.",
   "auth.handleTaken": "Šis naudotojo vardas jau užimtas.",
   "auth.phoneTaken": "Su šiuo numeriu jau yra paskyra.",

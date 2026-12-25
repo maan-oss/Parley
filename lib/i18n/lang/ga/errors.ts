@@ -73,6 +73,8 @@ export const ga: Translation<typeof en> = {
   "auth.linkFromApp": "Ní logálann an cuntas seo isteach i mbrabhsálaí ach le nasc ó aip Parley ar do ghuthán. Oscail Parley ansin, ansin nasc an brabhsálaí seo.",
   "auth.handleInvalid": "Bíonn 3 go 24 litir agus uimhir in ainmneacha úsáideora.",
   "auth.passwordShort": "Úsáid {min} gcarachtar ar a laghad don phasfhocal.",
+  "auth.passwordMix": "Úsáid litreacha agus uimhreacha",
+  "auth.passwordGuess": "Déan níos deacra é a thomhas",
   "auth.phoneInvalid": "Ní cosúil go bhfuil an uimhir fóin sin ceart.",
   "auth.handleTaken": "Tá an t-ainm úsáideora sin in úsáid cheana.",
   "auth.phoneTaken": "Tá cuntas ag an uimhir sin cheana.",

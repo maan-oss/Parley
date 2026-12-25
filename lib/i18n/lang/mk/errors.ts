@@ -73,6 +73,8 @@ export const mk: Translation<typeof en> = {
   "auth.linkFromApp": "Оваа сметка се најавува во прелистувач само со врска од апликацијата Parley на вашиот телефон. Отворете го Parley таму, потоа поврзете го овој прелистувач.",
   "auth.handleInvalid": "Корисничките имиња имаат 3 до 24 букви и бројки.",
   "auth.passwordShort": "Користете најмалку {min} знаци за лозинката.",
+  "auth.passwordMix": "Користете букви и бројки",
+  "auth.passwordGuess": "Нека биде потешко да се погоди",
   "auth.phoneInvalid": "Тој телефонски број не изгледа исправно.",
   "auth.handleTaken": "Тоа корисничко име е зафатено.",
   "auth.phoneTaken": "Тој број веќе има сметка.",

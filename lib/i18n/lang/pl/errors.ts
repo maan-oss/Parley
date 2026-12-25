@@ -73,6 +73,8 @@ export const pl: Translation<typeof en> = {
   "auth.linkFromApp": "To konto loguje się w przeglądarce tylko linkiem z aplikacji Parley w twoim telefonie. Otwórz tam Parley, a potem połącz tę przeglądarkę.",
   "auth.handleInvalid": "Nazwy użytkownika mają od 3 do 24 liter i cyfr.",
   "auth.passwordShort": "Hasło musi mieć co najmniej {min} znaków.",
+  "auth.passwordMix": "Użyj liter i cyfr",
+  "auth.passwordGuess": "Wybierz coś trudniejszego do odgadnięcia",
   "auth.phoneInvalid": "Ten numer telefonu wygląda nieprawidłowo.",
   "auth.handleTaken": "Ta nazwa użytkownika jest zajęta.",
   "auth.phoneTaken": "Ten numer ma już konto.",

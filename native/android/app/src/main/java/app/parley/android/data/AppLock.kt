@@ -34,6 +34,9 @@ object AppLock {
     var biometric by mutableStateOf(false)
         private set
     val hasPin: Boolean get() = pinHash.isNotEmpty()
+    /** How many digits the PIN has, once known: set with it, or learnt the first time an older one opens the lock. 0 is not known. */
+    var digits by mutableStateOf(0)
+        private set
     private var pinSalt = ""
     private var pinHash = ""
     private var fails = 0
@@ -60,6 +63,7 @@ object AppLock {
         biometric = p.getBoolean("biometric", false)
         pinSalt = p.getString("salt", "") ?: ""
         pinHash = p.getString("hash", "") ?: ""
+        digits = p.getInt("digits", 0)
         fails = p.getInt("fails", 0)
         retryAt = p.getLong("retryAt", 0L)
         if (enabled) locked = true
@@ -67,7 +71,7 @@ object AppLock {
 
     private fun save(context: Context) {
         prefs(context).edit().putBoolean("enabled", enabled).putLong("after", after).putString("method", method).putBoolean("biometric", biometric)
-            .putString("salt", pinSalt).putString("hash", pinHash).putInt("fails", fails).putLong("retryAt", retryAt).apply()
+            .putString("salt", pinSalt).putString("hash", pinHash).putInt("digits", digits).putInt("fails", fails).putLong("retryAt", retryAt).apply()
         // While it is on, recent apps shows no picture of what was open.
         if (Build.VERSION.SDK_INT >= 33) (context as? Activity)?.setRecentsScreenshotEnabled(!enabled)
     }
@@ -78,7 +82,9 @@ object AppLock {
     private const val FREE_TRIES = 5
     private const val FIRST_WAIT = 30_000L
     private const val LONGEST_WAIT = 5 * 60_000L
+    // A new PIN has six digits. One from before that was asked for may have four or five, and goes on opening the lock.
     private val PIN = Regex("^\\d{4,6}$")
+    private val NEW_PIN = Regex("^\\d{6}$")
 
     private fun derive(pin: String, salt: ByteArray): String {
         val spec = javax.crypto.spec.PBEKeySpec(pin.toCharArray(), salt, ITERATIONS, 256)
@@ -88,10 +94,12 @@ object AppLock {
 
     /** Turns the lock on with a new PIN, or replaces the PIN. Null when done, else the refusal's words. */
     fun setPin(context: Context, pin: String): String? {
-        if (!PIN.matches(pin)) return t("errors.pin.digitsPin")
+        if (!NEW_PIN.matches(pin)) return t("errors.pin.digitsPin")
+        if (PasswordRule.easyPin(pin)) return t("errors.auth.passwordGuess")
         val salt = ByteArray(16).also { java.security.SecureRandom().nextBytes(it) }
         pinSalt = android.util.Base64.encodeToString(salt, android.util.Base64.NO_WRAP)
         pinHash = derive(pin, salt)
+        digits = pin.length
         method = "pin"; enabled = true; fails = 0; retryAt = 0L
         save(context)
         return null
@@ -104,7 +112,7 @@ object AppLock {
         if (retryAt > now) return t("errors.pin.wait", "count" to ((retryAt - now + 999) / 1000).toInt())
         if (!PIN.matches(pin)) return t("errors.pin.digitsPin")
         if (derive(pin, android.util.Base64.decode(pinSalt, android.util.Base64.NO_WRAP)) == pinHash) {
-            fails = 0; retryAt = 0L; save(context)
+            fails = 0; retryAt = 0L; digits = pin.length; save(context)
             return null
         }
         fails += 1
@@ -116,7 +124,7 @@ object AppLock {
 
     /** The lock's way in is the phone's own lock (Face unlock). Any PIN is let go. */
     fun setFace(context: Context) {
-        method = "face"; enabled = true; pinSalt = ""; pinHash = ""; fails = 0; retryAt = 0L
+        method = "face"; enabled = true; pinSalt = ""; pinHash = ""; digits = 0; fails = 0; retryAt = 0L
         save(context)
     }
 
@@ -126,7 +134,7 @@ object AppLock {
 
     /** Turned off: the PIN goes with it. */
     fun turnOff(context: Context) {
-        enabled = false; locked = false; method = "face"; biometric = false; pinSalt = ""; pinHash = ""; fails = 0; retryAt = 0L
+        enabled = false; locked = false; method = "face"; biometric = false; pinSalt = ""; pinHash = ""; digits = 0; fails = 0; retryAt = 0L
         save(context)
     }
 

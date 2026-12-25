@@ -73,6 +73,8 @@ export const sl: Translation<typeof en> = {
   "auth.linkFromApp": "Ta račun se v brskalnik prijavi samo s povezavo iz aplikacije Parley v vašem telefonu. Tam odprite Parley in nato povežite ta brskalnik.",
   "auth.handleInvalid": "Uporabniška imena imajo 3 do 24 črk in številk.",
   "auth.passwordShort": "Geslo mora imeti vsaj {min} znakov.",
+  "auth.passwordMix": "Uporabite črke in številke",
+  "auth.passwordGuess": "Naj bo težje uganiti",
   "auth.phoneInvalid": "Ta telefonska številka ni videti pravilna.",
   "auth.handleTaken": "To uporabniško ime je zasedeno.",
   "auth.phoneTaken": "Ta številka že ima račun.",

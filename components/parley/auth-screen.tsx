@@ -27,6 +27,8 @@ import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
 import { useI18n } from "./i18n";
+import { PASSWORD_MIN, passwordProblem } from "@/lib/password-rule";
+import { PasswordChecks } from "./password-checks";
 import { StepScene, type SceneName } from "./step-scene";
 import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, type Way } from "./first-run";
 import { EASE_CSS } from "./motion";
@@ -49,7 +51,6 @@ type FieldName = "name" | "handle" | "phone" | "recovery" | "password" | "code" 
 type Problem = { check: Key; vars?: Vars } | { failure: Pick<Failure, "error" | "code" | "vars"> };
 
 // Passwords need this many characters, and usernames follow the server's rule (both are checked again there).
-const MIN_PASSWORD = 8;
 const MIN_HANDLE = 3;
 const MAX_HANDLE = 24;
 const MAX_NAME = 40;
@@ -87,6 +88,8 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.phoneRequired": "phone",
   "auth.phoneUnproved": "phone",
   "auth.passwordShort": "password",
+  "auth.passwordMix": "password",
+  "auth.passwordGuess": "password",
   "auth.birthDateNeeded": "birthDate",
   "auth.tooYoung": "birthDate",
   "auth.mismatch": "password",
@@ -451,7 +454,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       case "password":
         if (mode === "up" && oauth) return undefined;
         if (!value) return { check: "auth.check.password" };
-        return mode !== "in" && value.length < MIN_PASSWORD ? { check: "errors.auth.passwordShort", vars: { min: MIN_PASSWORD } } : undefined;
+        if (mode === "in") return undefined;
+        {
+          const weak = passwordProblem(value, [handle, name]);
+          return weak ? { check: `errors.${weak}`, vars: { min: PASSWORD_MIN } } : undefined;
+        }
       case "code":
         return mode === "in" && needsCode && !value.trim() ? { check: "auth.check.twoStep" } : undefined;
       case "birthDate": {
@@ -822,14 +829,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         ? t("auth.field.addMore", { count: MIN_HANDLE - handle.length })
         : undefined
       : undefined;
-  const passwordOk = mode !== "in" && password.length >= MIN_PASSWORD;
-  const passwordHint =
-    mode === "in" || passwordOk || !password
-      ? undefined
-      : password.length > 0
-        ? t("auth.field.addMore", { count: MIN_PASSWORD - password.length })
-        : t("auth.field.passwordRule", { min: MIN_PASSWORD });
-
+  const passwordOk = mode !== "in" && !passwordProblem(password, [handle, name]);
   // Whether this create-account screen's answer is ready to go on with. Next is quiet until it is (it can still be pressed:
   // that is how an answer that isn't right gets told what is wrong with it).
   const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : sent ? smsCode.length === 6 : !!e164Of(phone, country);
@@ -1024,9 +1024,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           onChange={edit("password", setPassword)}
           onBlur={left("password")}
           autoComplete={mode === "in" ? "current-password" : "new-password"}
-          placeholder={mode === "recover" ? t("auth.field.newPasswordHint", { min: MIN_PASSWORD }) : mode === "up" ? t("auth.field.passwordHint", { min: MIN_PASSWORD }) : undefined}
+          placeholder={mode === "recover" ? t("auth.field.newPasswordHint", { min: PASSWORD_MIN }) : mode === "up" ? t("auth.field.passwordHint", { min: PASSWORD_MIN }) : undefined}
           error={words(problems.password)}
-          hint={passwordHint}
           shake={tries.password}
           // Hidden, the password is dots: they're spaced out and a touch larger so each one reads as its own mark.
           // The field stays a real password input, so password managers and autofill still work with it.
@@ -1048,6 +1047,14 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           }
         />
         )}
+        {/* What a new password needs, ticked off as it is typed: always there while making an account, and on a reset once one is typed. */}
+        <AnimatePresence initial={false}>
+          {(asked === "password" || (mode === "recover" && password)) && (
+            <Reveal eased key="password-checks">
+              <PasswordChecks password={password} own={[handle, name]} className="px-1 pt-1 pb-3" />
+            </Reveal>
+          )}
+        </AnimatePresence>
         {/* Forgot the password: small, under the password, where it is looked for (an iPhone's own sign-ins put it there). */}
         {mode === "in" && !needsCode && (
           <div className="-mt-0.5 mb-3 flex justify-center">

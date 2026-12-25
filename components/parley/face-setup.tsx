@@ -347,8 +347,8 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
             <div className="w-full">
               <PinFlow
                 steps={[
-                  { key: "pin", title: t("settings.appLock.newPin") },
-                  { key: "again", title: t("settings.appLock.again"), confirms: "pin" },
+                  { key: "pin", title: t("settings.appLock.newPin"), digits: 6 },
+                  { key: "again", title: t("settings.appLock.again"), confirms: "pin", digits: 6 },
                 ]}
                 submitLabel={t("settings.appLock.faceContinue")}
                 onSubmit={async ({ pin }) => {

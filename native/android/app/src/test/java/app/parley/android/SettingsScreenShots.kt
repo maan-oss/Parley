@@ -439,7 +439,7 @@ class SettingsScreenShots {
         app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.components.Toasts.clear(); settle(900)
         compose.onAllNodesWithText("Strict mode").onFirst().performClick(); settle(1500); shot("p5-strict"); words("Turn on").performClick(); settle(1800); shot("p5-strict-on"); check(s().optBoolean("strictMode")) { "strict mode is off" }
         compose.onAllNodesWithText("Strict mode").onFirst().performClick(); settle(1200)
-        app.parley.android.data.AppLock.setPin(ParleyApp.instance, "1234")
+        app.parley.android.data.AppLock.setPin(ParleyApp.instance, "482163")
         scrollPage(); scrollPage(); shot("p6-lock"); settle(1500); shot("p6-lock-later"); scrollPage(); shot("p6-end")
         app.parley.android.data.AppLock.turnOff(ParleyApp.instance); settle(600); back()
         // Notifications.

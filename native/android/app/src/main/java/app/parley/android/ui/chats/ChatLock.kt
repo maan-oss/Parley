@@ -1,5 +1,8 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.metal
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import app.parley.android.data.t
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -64,74 +67,18 @@ private fun pinError(res: JSONObject?): String? = when {
     else -> app.parley.android.ui.settings.failText(res)
 }
 
-/**
- * A PIN pad as the phone's own lock screen has it: dots for the digits typed, big round keys, and no keyboard. 4 to 6 digits;
- * OK sends them. A wrong PIN shakes the dots and says why.
- */
+/** A PIN on a page of its own: the lock's mark, then the app lock's own keys (AppLockPin.kt). [digits]: six for a new one. */
 @Composable
-fun PinPad(title: String, sub: String, error: String?, busy: Boolean, onSubmit: (String) -> Unit) {
+fun PinPad(title: String, error: String?, busy: Boolean, digits: Int = 0, submitLabel: String = t("common.next"), onSubmit: (String) -> Unit) {
     val c = P.colors
-    var pin by remember { mutableStateOf("") }
-    val shake = remember { Animatable(0f) }
-    val feel = LocalHapticFeedback.current
-    LaunchedEffect(error) {
-        if (error != null) {
-            pin = ""
-            feel.performHapticFeedback(HapticFeedbackType.LongPress)
-            for (x in listOf(18f, -14f, 10f, -6f, 0f)) shake.animateTo(x, spring(stiffness = 3000f))
-        }
-    }
-    Column(Modifier.fillMaxSize().navigationBarsPadding().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(28.dp))
-        Box(Modifier.size(56.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) { Icon(Lucide.lockKeyhole, c.foreground, size = 26.dp) }
-        Spacer(Modifier.height(16.dp))
-        Txt(title, P.type.title, align = TextAlign.Center)
-        Spacer(Modifier.height(6.dp))
-        Txt(error ?: sub, P.type.subhead, color = if (error != null) c.destructive else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.height(44.dp))
-        Spacer(Modifier.height(10.dp))
-        Row(Modifier.offset { IntOffset(shake.value.roundToInt(), 0) }.semantics { contentDescription = t("info.native.digits", "count" to pin.length) }, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            repeat(maxOf(4, pin.length)) { k ->
-                Box(Modifier.size(14.dp).clip(CircleShape).then(if (k < pin.length) Modifier.background(c.foreground) else Modifier.border(1.5.dp, c.mutedForeground, CircleShape)))
-            }
-        }
-        Spacer(Modifier.weight(1f))
-        val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "ok", "0", "del")
-        Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            keys.chunked(3).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(26.dp)) {
-                    row.forEach { k ->
-                        when (k) {
-                            "ok" -> Key(enabled = pin.length >= 4 && !busy, label = "OK", busy = busy) { onSubmit(pin) }
-                            "del" -> Key(enabled = pin.isNotEmpty() && !busy, icon = true, label = "Delete") { pin = pin.dropLast(1) }
-                            else -> Key(enabled = pin.length < 6 && !busy, label = k) { pin += k }
-                        }
-                    }
-                }
-            }
+    Column(Modifier.fillMaxSize().navigationBarsPadding().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Spacer(Modifier.height(20.dp))
+        Box(Modifier.size(56.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.lockKeyhole, c.metalText, size = 25.dp) }
+        Spacer(Modifier.height(18.dp))
+        app.parley.android.ui.settings.PinKeys(title, error, busy, submitLabel, big = true, digits = digits) { pin ->
+            onSubmit(pin)
         }
         Spacer(Modifier.height(24.dp))
-    }
-}
-
-@Composable
-private fun Key(enabled: Boolean, label: String, icon: Boolean = false, busy: Boolean = false, onClick: () -> Unit) {
-    val c = P.colors
-    val digit = label.length == 1
-    Box(
-        Modifier
-            .size(76.dp)
-            .clip(CircleShape)
-            .background(if (digit) c.card else c.background)
-            .semantics { contentDescription = label }
-            .press(enabled = enabled, scaleTo = 0.9f, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        when {
-            busy && label == "OK" -> Spinner(c.foreground)
-            icon -> Icon(Lucide.delete, if (enabled) c.foreground else c.mutedForeground.copy(alpha = 0.4f), size = 26.dp)
-            digit -> Txt(label, P.type.title.copy(fontSize = 30.sp), color = c.foreground)
-            else -> Txt(label, P.type.headline, color = if (enabled) c.foreground else c.mutedForeground.copy(alpha = 0.4f))
-        }
     }
 }
 
@@ -148,7 +95,7 @@ fun LockedChatsScreen(nav: Navigator) {
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
         BackHeader(if (open) t("chats.locked") else "", onBack = { nav.pop() })
         if (!open) {
-            PinPad(t("chats.locked"), t("info.pin.enter"), error, busy) { pin ->
+            PinPad(t("info.pin.enter"), error, busy, submitLabel = t("info.lock.unlock")) { pin ->
                 busy = true
                 error = null
                 scope.launch {
@@ -208,11 +155,11 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
             hasPin == null || (lock && hasPin == true) -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (error != null) Txt(error!!, P.type.callout, color = P.colors.destructive, align = TextAlign.Center, modifier = Modifier.padding(32.dp)) else Spinner(P.colors.foreground)
             }
-            lock && first == null -> PinPad(t("info.lock.choose"), "4 to 6 digits. One PIN opens every locked chat.", error, busy) { pin ->
+            lock && first == null -> PinPad(t("info.lock.choose"), error, busy, digits = 6) { pin ->
                 error = null
-                first = pin
+                if (app.parley.android.data.PasswordRule.easyPin(pin)) error = t("errors.auth.passwordGuess") else first = pin
             }
-            lock -> PinPad(t("settings.appLock.again"), t("info.lock.chooseHint"), error, busy) { pin ->
+            lock -> PinPad(t("settings.appLock.again"), error, busy, digits = 6, submitLabel = t("info.lock.lockAction")) { pin ->
                 if (pin != first) {
                     first = null
                     error = t("errors.pin.mismatch")
@@ -225,7 +172,7 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
                     if (res?.optBoolean("ok") == true) done(t("info.lock.done")) else error = pinError(res)
                 }
             }
-            else -> PinPad(t("info.lock.unlockAction"), t("info.pin.enter"), error, busy) { pin ->
+            else -> PinPad(t("info.pin.enter"), error, busy, submitLabel = t("info.lock.unlockAction")) { pin ->
                 busy = true
                 error = null
                 scope.launch {

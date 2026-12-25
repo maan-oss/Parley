@@ -1,6 +1,7 @@
 "use server";
 
 import { notePhotoView, photoViewCount } from "@/lib/server/photo-views";
+import { PASSWORD_MIN, passwordProblem } from "@/lib/password-rule";
 import { THEME_COOKIE, parseTheme } from "@/lib/theme";
 import { reservedName } from "@/lib/reserved-names";
 import { randomBytes, randomInt } from "node:crypto";
@@ -403,7 +404,8 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (age === "missing") return failure("auth.birthDateNeeded");
   if (age === "tooYoung") return failure("auth.tooYoung");
   if (!NEW_HANDLE.test(handle)) return failure("auth.handleInvalid");
-  if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
+  const weak = passwordProblem(input.password, [handle, name]);
+  if (weak) return failure(weak, { min: PASSWORD_MIN });
   if (phone === "invalid") return failure("auth.phoneInvalid");
   if (phone === "unproved") return failure("auth.phoneUnproved");
   // An account made from India needs its number: it is tied to a SIM (lib/session-policy.ts), and that is checked by the number.
@@ -474,7 +476,8 @@ export async function recoverAccount(input: { handle: string; recoveryCode: stri
   const row = await userRowByHandle(handle);
   if (!row || row.recovery_hash !== sha256(normaliseCode(input.recoveryCode))) return failure("auth.recoveryMismatch");
   if (await browserSignInRefused(phoneOf(row))) return failure("auth.linkFromApp");
-  if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
+  const weak = passwordProblem(input.password, [row.handle, row.name]);
+  if (weak) return failure(weak, { min: PASSWORD_MIN });
   const refused = await mayJoin(row.id);
   if (refused) return refused;
   const passwordHash = await hashPassword(input.password);
@@ -555,7 +558,8 @@ export async function changePassword(input: { current: string; next: string }): 
   if (!checkAgainAllowed(session.userId)) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
   const row = await userRow(session.userId);
   if (!row || !(await verifyPassword(input.current, row.password_hash))) return failure("settings.passwordWrong");
-  if (input.next.length < 8) return failure("auth.passwordShort", { min: 8 });
+  const weak = passwordProblem(input.next, [row.handle, row.name]);
+  if (weak) return failure(weak, { min: PASSWORD_MIN });
   const hash = await hashPassword(input.next);
   await run("UPDATE users SET password_hash = ? WHERE id = ?", [hash, row.id]);
   await revokeOtherDevices(row.id, session.sessionId);

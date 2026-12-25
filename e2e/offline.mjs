@@ -351,9 +351,9 @@ try {
     await pinInstead.or(sheet).first().waitFor({ timeout: T });
     if (await pinInstead.isVisible().catch(() => false)) await pinInstead.click();
     await sheet.waitFor({ timeout: T });
-    await sheet.getByLabel("New PIN", { exact: true }).fill("1234");
+    await sheet.getByLabel("New PIN", { exact: true }).fill("482163");
     await sheet.getByRole("button", { name: "Next", exact: true }).click();
-    await sheet.getByLabel("Enter it again", { exact: true }).fill("1234");
+    await sheet.getByLabel("Enter it again", { exact: true }).fill("482163");
     await sheet.getByRole("button", { name: "Turn on", exact: true }).click();
     await A.getByText("App lock is on", { exact: true }).waitFor({ timeout: T });
     await A.goto(`${BASE}/chats`);
@@ -375,8 +375,7 @@ try {
     const seen = await A.evaluate(() => window.__seen);
     if (seen.length) throw new Error(seen[0]);
     await shot(A, "offline-locked-desktop");
-    await dialog.getByLabel("Enter your PIN", { exact: true }).fill("1234");
-    await dialog.getByRole("button", { name: "Unlock", exact: true }).click();
+    await dialog.getByLabel("Enter your PIN", { exact: true }).fill("482163");
     await dialog.waitFor({ state: "detached", timeout: T });
     await row(A, BEN.name).waitFor({ timeout: T });
     await ctxA.setOffline(false);
@@ -386,14 +385,12 @@ try {
     const lockSwitch = A.getByRole("switch", { name: "App lock", exact: true });
     await unlock.or(lockSwitch).first().waitFor({ timeout: T });
     if (await unlock.isVisible().catch(() => false)) {
-      await unlock.getByLabel("Enter your PIN", { exact: true }).fill("1234");
-      await unlock.getByRole("button", { name: "Unlock", exact: true }).click();
+      await unlock.getByLabel("Enter your PIN", { exact: true }).fill("482163");
       await unlock.waitFor({ state: "detached", timeout: T });
     }
     await lockSwitch.click();
     const off = A.getByRole("dialog", { name: "Turn off app lock", exact: true });
-    await off.getByLabel("Enter your PIN", { exact: true }).fill("1234");
-    await off.getByRole("button", { name: "Turn off app lock", exact: true }).click();
+    await off.getByLabel("Enter your PIN", { exact: true }).fill("482163");
     await A.getByText("App lock is off", { exact: true }).waitFor({ timeout: T });
   })());
 

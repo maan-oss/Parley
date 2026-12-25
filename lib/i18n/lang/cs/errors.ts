@@ -73,6 +73,8 @@ export const cs: Translation<typeof en> = {
   "auth.linkFromApp": "Tento účet se v prohlížeči přihlašuje jen odkazem z aplikace Parley ve vašem telefonu. Otevřete tam Parley a propojte tento prohlížeč.",
   "auth.handleInvalid": "Uživatelská jména mají 3 až 24 písmen a číslic.",
   "auth.passwordShort": "Heslo musí mít alespoň {min} znaků.",
+  "auth.passwordMix": "Použijte písmena a číslice",
+  "auth.passwordGuess": "Zvolte něco, co se hůř uhodne",
   "auth.phoneInvalid": "Toto telefonní číslo nevypadá správně.",
   "auth.handleTaken": "Toto uživatelské jméno je obsazené.",
   "auth.phoneTaken": "K tomuto číslu už existuje účet.",

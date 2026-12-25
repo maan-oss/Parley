@@ -73,6 +73,8 @@ export const ru: Translation<typeof en> = {
   "auth.linkFromApp": "Этот аккаунт входит в браузер только по ссылке из приложения Parley на вашем телефоне. Откройте там Parley и привяжите этот браузер.",
   "auth.handleInvalid": "Имя пользователя — от 3 до 24 букв и цифр.",
   "auth.passwordShort": "Пароль должен содержать не менее {min} символов.",
+  "auth.passwordMix": "Используйте буквы и цифры",
+  "auth.passwordGuess": "Придумайте то, что труднее угадать",
   "auth.phoneInvalid": "Этот номер телефона выглядит неправильно.",
   "auth.handleTaken": "Это имя пользователя уже занято.",
   "auth.phoneTaken": "У этого номера уже есть аккаунт.",

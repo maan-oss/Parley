@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -57,6 +58,7 @@ import app.parley.android.ui.components.ButtonKind
 import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
@@ -66,16 +68,21 @@ import kotlin.math.roundToInt
 
 // The app lock (app-lock.tsx): its settings, the PIN typed in steps on keys of its own, and the cover while it is locked.
 
-/** One step of a PIN: its key, what it asks, and the earlier step it must match. */
-internal class PinStep(val key: String, val title: String, val confirms: String? = null)
+/** One step of a PIN: its key, what it asks, the earlier step it must match, and how many digits it has (0: an older PIN, four to six). */
+internal class PinStep(val key: String, val title: String, val confirms: String? = null, val digits: Int = 0)
 
-/** chat-sheets.tsx PinFlow: the dots for the digits typed, the error under them, and big round keys; no keyboard comes up. */
+/**
+ * chat-sheets.tsx PinFlow: the dots for the digits typed, the error under them, and big round keys; no keyboard comes up. The button
+ * comes with the last digit ([digits]: six for a new PIN; 0 when it isn't known, and then from the fourth). [send]: the last digit
+ * sends it by itself, for a PIN that only opens something.
+ */
 @Composable
-internal fun PinKeys(title: String, error: String?, busy: Boolean, submitLabel: String, big: Boolean = false, onSubmit: (String) -> Unit) {
+internal fun PinKeys(title: String, error: String?, busy: Boolean, submitLabel: String, big: Boolean = false, digits: Int = 0, send: Boolean = false, onSubmit: (String) -> Unit) {
     val c = P.colors
     var pin by remember(title) { mutableStateOf("") }
     val shake = remember { Animatable(0f) }
     val feel = LocalHapticFeedback.current
+    val ready = if (digits > 0) pin.length == digits else pin.length >= 4
     LaunchedEffect(error) {
         if (error != null) {
             pin = ""
@@ -84,37 +91,48 @@ internal fun PinKeys(title: String, error: String?, busy: Boolean, submitLabel: 
         }
     }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Txt(title, if (big) P.type.largeTitle.copy(fontSize = 24.sp, lineHeight = 30.sp) else P.type.headline.copy(fontSize = 18.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
-        Box(Modifier.height(44.dp).padding(top = 6.dp).semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
-            Txt(error ?: t("settings.appLock.newPinHint"), P.type.subhead.copy(fontSize = 13.5.sp), color = if (error != null) c.danger else c.mutedForeground, align = TextAlign.Center)
-        }
-        Row(Modifier.offset { IntOffset(shake.value.roundToInt(), 0) }.semantics { contentDescription = "${pin.length}" }, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            repeat(maxOf(4, pin.length)) { k ->
-                Box(Modifier.size(14.dp).clip(CircleShape).then(if (k < pin.length) Modifier.background(c.foreground) else Modifier.border(1.5.dp, c.mutedForeground, CircleShape)))
+        Txt(title, if (big) P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp) else P.type.headline.copy(fontSize = 18.sp), weight = if (big) null else FontWeight.SemiBold, align = TextAlign.Center)
+        Spacer(Modifier.height(18.dp))
+        Row(Modifier.offset { IntOffset(shake.value.roundToInt(), 0) }.semantics { contentDescription = t("info.native.digits", "count" to pin.length) }, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            repeat(if (digits > 0) digits else maxOf(4, pin.length)) { k ->
+                val full by androidx.compose.animation.core.animateFloatAsState(if (k < pin.length) 1f else 0f, spring(dampingRatio = 0.55f, stiffness = 700f), label = "dot")
+                Box(Modifier.size(14.dp).border(1.5.dp, c.mutedForeground.copy(alpha = 0.6f), CircleShape), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(14.dp).graphicsLayer { scaleX = full; scaleY = full }.clip(CircleShape).background(c.foreground))
+                }
             }
         }
-        Spacer(Modifier.height(24.dp))
-        val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "ok", "0", "del")
+        Box(Modifier.height(40.dp).semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
+            if (error != null) Txt(error, P.type.subhead.copy(fontSize = 13.5.sp), color = c.danger, align = TextAlign.Center)
+        }
+        val keys = listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del")
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             keys.chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     row.forEach { k ->
-                        val enabled = when (k) { "ok" -> pin.length >= 4 && !busy; "del" -> pin.isNotEmpty() && !busy; else -> pin.length < 6 && !busy }
-                        val digit = k.length == 1
+                        if (k.isEmpty()) { Spacer(Modifier.size(72.dp)); return@forEach }
+                        val most = if (digits > 0) digits else 6
+                        val enabled = !busy && if (k == "del") pin.isNotEmpty() else (most > pin.length)
                         Box(
-                            Modifier.size(72.dp).clip(CircleShape).background(if (digit) c.card else c.background)
-                                .semantics { contentDescription = when (k) { "ok" -> submitLabel; "del" -> t("common.delete"); else -> k } }
-                                .press(enabled = enabled, scaleTo = 0.9f) { when (k) { "ok" -> onSubmit(pin); "del" -> pin = pin.dropLast(1); else -> pin += k } },
+                            Modifier.size(72.dp)
+                                .semantics { contentDescription = if (k == "del") t("common.delete") else k }
+                                .press(enabled = enabled, scaleTo = 0.9f) {
+                                    if (k == "del") pin = pin.dropLast(1)
+                                    else { pin += k; if (send && digits > 0 && pin.length == digits) onSubmit(pin) }
+                                }
+                                .then(if (k == "del") Modifier else Modifier.glass(c, CircleShape)),
                             contentAlignment = Alignment.Center,
                         ) {
-                            when (k) {
-                                "del" -> Icon(Lucide.delete, if (enabled) c.foreground else c.mutedForeground.copy(alpha = 0.4f), size = 26.dp)
-                                "ok" -> Icon(Lucide.check, if (enabled) c.foreground else c.mutedForeground.copy(alpha = 0.4f), size = 26.dp, stroke = 2.2f)
-                                else -> Txt(k, P.type.title.copy(fontSize = 30.sp), color = c.foreground)
-                            }
+                            if (k == "del") Icon(Lucide.delete, if (enabled) c.foreground else c.mutedForeground.copy(alpha = 0.4f), size = 26.dp)
+                            else Txt(k, P.type.title.copy(fontSize = 30.sp), color = c.foreground)
                         }
                     }
                 }
+            }
+        }
+        // Its room is kept while it isn't there, so the keys never move.
+        if (!(send && digits > 0)) Box(Modifier.padding(top = 20.dp).widthIn(max = 320.dp).fillMaxWidth().height(56.dp)) {
+            androidx.compose.animation.AnimatedVisibility(ready || busy, enter = fadeIn(androidx.compose.animation.core.tween(200)) + androidx.compose.animation.scaleIn(spring(dampingRatio = 0.7f, stiffness = 500f), 0.9f), exit = fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.scaleOut(targetScale = 0.95f)) {
+                app.parley.android.ui.auth.MainButton(submitLabel, busy = busy) { if (ready) onSubmit(pin) }
             }
         }
     }
@@ -129,8 +147,10 @@ internal fun pinSheet(title: String, steps: List<PinStep>, submitLabel: String, 
         var busy by remember { mutableStateOf(false) }
         Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp), contentAlignment = Alignment.Center) {
             val step = steps[at]
-            PinKeys(step.title, error, busy, if (at == steps.lastIndex) submitLabel else t("common.next")) { pin ->
+            PinKeys(step.title, error, busy, if (at == steps.lastIndex) submitLabel else t("common.next"), digits = step.digits, send = steps.size == 1) { pin ->
                 error = null
+                // The PINs tried first (123456, 000000) are turned down as they are chosen, not after they are typed again.
+                if (steps.any { it.confirms == step.key } && app.parley.android.data.PasswordRule.easyPin(pin)) { error = t("errors.auth.passwordGuess"); return@PinKeys }
                 val confirms = step.confirms
                 if (confirms != null && got[confirms] != pin) {
                     // A mismatch starts the choice again.
@@ -164,14 +184,14 @@ internal fun lockDoes(): LockDoes {
     val setPin = { toPin: Boolean ->
         pinSheet(
             if (toPin) t("settings.appLock.change") else t("settings.appLock.setTitle"),
-            listOf(PinStep("pin", t("settings.appLock.newPin")), PinStep("again", t("settings.appLock.again"), confirms = "pin")),
+            listOf(PinStep("pin", t("settings.appLock.newPin"), digits = 6), PinStep("again", t("settings.appLock.again"), confirms = "pin", digits = 6)),
             if (toPin) t("common.done") else t("settings.appLock.turnOn"),
             onSubmit = { v -> lock.setPin(context, v["pin"] ?: "") },
             onDone = { Toasts.show(t("settings.appLock.on")) },
         )
     }
     val turnOff = {
-        if (lock.hasPin) pinSheet(t("settings.appLock.turnOff"), listOf(PinStep("pin", t("info.pin.enter"))), t("settings.appLock.turnOff"),
+        if (lock.hasPin) pinSheet(t("settings.appLock.turnOff"), listOf(PinStep("pin", t("info.pin.enter"), digits = lock.digits)), t("settings.appLock.turnOff"),
             onSubmit = { v -> lock.checkPin(context, v["pin"] ?: "") ?: run { lock.turnOff(context); null } },
             onDone = { Toasts.show(t("settings.appLock.off")) })
         // A face lock: the phone's own lock says it is them.
@@ -182,7 +202,7 @@ internal fun lockDoes(): LockDoes {
         turn = { v -> if (v) { if (canBiometric) faceOnDevice() else setPin(false) } else turnOff() },
         face = { v -> if (v) { if (canBiometric) faceOnDevice() } else setPin(true) },
         changePin = {
-            pinSheet(t("settings.appLock.change"), listOf(PinStep("current", t("settings.appLock.currentPin")), PinStep("next", t("settings.appLock.newPin")), PinStep("again", t("settings.appLock.again"), confirms = "next")),
+            pinSheet(t("settings.appLock.change"), listOf(PinStep("current", t("settings.appLock.currentPin"), digits = lock.digits), PinStep("next", t("settings.appLock.newPin"), digits = 6), PinStep("again", t("settings.appLock.again"), confirms = "next", digits = 6)),
                 t("settings.appLock.change"),
                 onSubmit = { v -> lock.checkPin(context, v["current"] ?: "") ?: lock.setPin(context, v["next"] ?: "") },
                 onDone = { Toasts.show(t("settings.appLock.changed")) })
@@ -250,7 +270,7 @@ fun AppLockCover() {
         Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 76.dp)
         Spacer(Modifier.height(24.dp))
         if (AppLock.method == "pin") {
-            PinKeys(t("settings.appLock.enter"), error, false, t("settings.appLock.unlock"), big = true) { pin ->
+            PinKeys(t("settings.appLock.enter"), error, false, t("settings.appLock.unlock"), big = true, digits = AppLock.digits, send = true) { pin ->
                 error = AppLock.checkPin(context, pin)
                 if (error == null) AppLock.unlock()
             }

@@ -73,6 +73,8 @@ export const et: Translation<typeof en> = {
   "auth.linkFromApp": "See konto logib brauseris sisse ainult lingiga oma telefoni Parley rakendusest. Ava seal Parley ja seejärel seo see brauser.",
   "auth.handleInvalid": "Kasutajanimes on 3 kuni 24 tähte ja numbrit.",
   "auth.passwordShort": "Parool peab olema vähemalt {min} tähemärki.",
+  "auth.passwordMix": "Kasutage tähti ja numbreid",
+  "auth.passwordGuess": "Tehke see raskemini äraarvatavaks",
   "auth.phoneInvalid": "See telefoninumber ei tundu õige.",
   "auth.handleTaken": "See kasutajanimi on juba võetud.",
   "auth.phoneTaken": "Sellel numbril on juba konto.",

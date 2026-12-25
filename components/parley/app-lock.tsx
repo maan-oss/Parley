@@ -69,6 +69,7 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
   // The PIN's own keypad on any touch screen (a tablet too); a computer types it.
   const desktop = useIsComputer();
   const [biometric, setBiometric] = useState(false);
+  const [lock] = useState(() => readAppLock());
   const reason = t("settings.appLock.biometricReason");
   // In the apps the phone is asked; in a browser, the passkey that stands for Face ID or Touch ID here.
   const tryBiometric = async () => {
@@ -99,7 +100,7 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
       <div className="mt-6 w-full md:mt-8">
         <PinFlow
           big
-          steps={[{ key: "pin", title: t("settings.appLock.enter") }]}
+          steps={[{ key: "pin", title: t("settings.appLock.enter"), digits: lock?.digits }]}
           submitLabel={t("settings.appLock.unlock")}
           onSubmit={({ pin }) => checkAppPin(pin)}
           onDone={onUnlock}
@@ -165,7 +166,7 @@ function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: (tick: boolean)
       {!pin && <h1 className="mt-5 text-[22px] font-bold tracking-[-0.01em]">{t("settings.appLock.lockedTitle")}</h1>}
       {pin ? (
         <div className="w-full">
-          <PinFlow big steps={[{ key: "pin", title: t("settings.appLock.enter") }]} submitLabel={t("settings.appLock.unlock")} onSubmit={({ pin: p }) => checkAppPin(p)} onDone={() => onUnlock(true)} keypad={!desktop} autoFocus={desktop} />
+          <PinFlow big steps={[{ key: "pin", title: t("settings.appLock.enter"), digits: lock?.digits }]} submitLabel={t("settings.appLock.unlock")} onSubmit={({ pin: p }) => checkAppPin(p)} onDone={() => onUnlock(true)} keypad={!desktop} autoFocus={desktop} />
         </div>
       ) : (
         <div className="face-step-in mt-7 flex w-full flex-col gap-2">
@@ -334,8 +335,8 @@ export function AppLockSettings({ onChange, offAsk = 0, optionsOnly = false }: {
         onClose={() => setAsk(null)}
         title={ask === "toPin" ? t("settings.appLock.change") : t("settings.appLock.setTitle")}
         steps={[
-          { key: "pin", title: t("settings.appLock.newPin") },
-          { key: "again", title: t("settings.appLock.again"), confirms: "pin" },
+          { key: "pin", title: t("settings.appLock.newPin"), digits: 6 },
+          { key: "again", title: t("settings.appLock.again"), confirms: "pin", digits: 6 },
         ]}
         submitLabel={ask === "toPin" ? t("common.done") : t("settings.appLock.turnOn")}
         onSubmit={async ({ pin }) => {
@@ -353,9 +354,9 @@ export function AppLockSettings({ onChange, offAsk = 0, optionsOnly = false }: {
         onClose={() => setAsk(null)}
         title={t("settings.appLock.change")}
         steps={[
-          { key: "current", title: t("settings.appLock.currentPin") },
-          { key: "next", title: t("settings.appLock.newPin") },
-          { key: "again", title: t("settings.appLock.again"), confirms: "next" },
+          { key: "current", title: t("settings.appLock.currentPin"), digits: lock?.digits },
+          { key: "next", title: t("settings.appLock.newPin"), digits: 6 },
+          { key: "again", title: t("settings.appLock.again"), confirms: "next", digits: 6 },
         ]}
         submitLabel={t("settings.appLock.change")}
         onSubmit={({ current, next }) => changeAppPin(current, next)}
@@ -376,7 +377,7 @@ export function AppLockSettings({ onChange, offAsk = 0, optionsOnly = false }: {
         open={ask === "off"}
         onClose={() => setAsk(null)}
         title={t("settings.appLock.turnOff")}
-        steps={[{ key: "pin", title: t("info.pin.enter") }]}
+        steps={[{ key: "pin", title: t("info.pin.enter"), digits: lock?.digits }]}
         submitLabel={t("settings.appLock.turnOff")}
         onSubmit={async ({ pin }) => {
           const done = await turnOffAppLock(pin);
@@ -427,8 +428,8 @@ export function AppLockSetup({ open, onClose, onDone }: { open: boolean; onClose
         onClose={close}
         title={t("settings.appLock.setTitle")}
         steps={[
-          { key: "pin", title: t("settings.appLock.newPin") },
-          { key: "again", title: t("settings.appLock.again"), confirms: "pin" },
+          { key: "pin", title: t("settings.appLock.newPin"), digits: 6 },
+          { key: "again", title: t("settings.appLock.again"), confirms: "pin", digits: 6 },
         ]}
         submitLabel={t("settings.appLock.turnOn")}
         onSubmit={async ({ pin }) => {

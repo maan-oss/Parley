@@ -73,6 +73,8 @@ export const ko: Translation<typeof en> = {
   "auth.linkFromApp": "이 계정은 휴대폰의 Parley 앱에서 보낸 링크로만 브라우저에 로그인할 수 있습니다. 휴대폰에서 Parley를 열고 이 브라우저를 연결하세요.",
   "auth.handleInvalid": "사용자 이름은 영문자와 숫자 3~24자예요.",
   "auth.passwordShort": "비밀번호는 {min}자 이상으로 입력하세요.",
+  "auth.passwordMix": "문자와 숫자를 함께 써 주세요",
+  "auth.passwordGuess": "추측하기 더 어렵게 만들어 주세요",
   "auth.phoneInvalid": "전화번호가 올바르지 않아요.",
   "auth.handleTaken": "이미 사용 중인 사용자 이름이에요.",
   "auth.phoneTaken": "이 번호로 이미 가입된 계정이 있어요.",

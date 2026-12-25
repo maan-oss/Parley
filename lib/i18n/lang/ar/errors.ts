@@ -73,6 +73,8 @@ export const ar: Translation<typeof en> = {
   "auth.linkFromApp": "يسجّل هذا الحساب الدخول إلى المتصفح بالربط من تطبيق Parley على هاتفك فقط. افتح Parley هناك، ثم اربط هذا المتصفح.",
   "auth.handleInvalid": "تتكوّن أسماء المستخدمين من 3 إلى 24 حرفًا ورقمًا.",
   "auth.passwordShort": "استخدم {min} أحرف على الأقل في كلمة المرور.",
+  "auth.passwordMix": "استخدم أحرفًا وأرقامًا",
+  "auth.passwordGuess": "اجعلها أصعب في التخمين",
   "auth.phoneInvalid": "يبدو أن رقم الهاتف هذا غير صحيح.",
   "auth.handleTaken": "اسم المستخدم هذا مستخدَم بالفعل.",
   "auth.phoneTaken": "يوجد حساب بهذا الرقم بالفعل.",

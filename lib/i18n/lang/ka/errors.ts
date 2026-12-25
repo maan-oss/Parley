@@ -77,6 +77,8 @@ export const ka: Translation<typeof en> = {
   "auth.linkFromApp": "ეს ანგარიში ბრაუზერში მხოლოდ შენი ტელეფონის Parley აპიდან ბმულით შედის. იქ გახსენი Parley, შემდეგ დააკავშირე ეს ბრაუზერი.",
   "auth.handleInvalid": "მომხმარებლის სახელი შედგება 3-დან 24-მდე ასოსა და ციფრისგან.",
   "auth.passwordShort": "პაროლისთვის გამოიყენეთ მინიმუმ {min} სიმბოლო.",
+  "auth.passwordMix": "გამოიყენეთ ასოები და ციფრები",
+  "auth.passwordGuess": "აირჩიეთ უფრო ძნელად გამოსაცნობი",
   "auth.phoneInvalid": "ეს ტელეფონის ნომერი სწორი არ ჩანს.",
   "auth.handleTaken": "ეს მომხმარებლის სახელი დაკავებულია.",
   "auth.phoneTaken": "ამ ნომერზე უკვე არის ანგარიში.",

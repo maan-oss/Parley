@@ -73,6 +73,8 @@ export const ps: Translation<typeof en> = {
   "auth.linkFromApp": "دا حساب یوازې ستاسو په تلیفون کې د Parley اپلیکېشن له لینک څخه براوزر ته ننوځي. هلته Parley خلاص کړئ، بیا دا براوزر وصل کړئ.",
   "auth.handleInvalid": "کارن نومونه له ۳ تر ۲۴ پورې توري او شمېرې لري.",
   "auth.passwordShort": "د پټنوم لپاره لږ تر لږه {min} نښې وکاروئ.",
+  "auth.passwordMix": "توري او شمېرې وکاروئ",
+  "auth.passwordGuess": "داسې یې کړئ چې اټکل یې سخت وي",
   "auth.phoneInvalid": "دا تلیفون شمېره سمه نه بریښي.",
   "auth.handleTaken": "دا کارن نوم نیول شوی دی.",
   "auth.phoneTaken": "دې شمېرې لپاره دمخه حساب شتون لري.",

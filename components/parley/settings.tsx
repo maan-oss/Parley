@@ -52,6 +52,8 @@ import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
 import { e164Of, sendCode, smsTrouble, type PhoneProofWeb, type SentCode } from "@/lib/phone-sms";
 import { Logo } from "./logo";
+import { PASSWORD_MIN, passwordProblem } from "@/lib/password-rule";
+import { PasswordChecks } from "./password-checks";
 import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
@@ -1036,10 +1038,9 @@ function SaveReveal({ show, children }: { show: boolean; children: ReactNode }) 
   );
 }
 
-const MIN_PASSWORD = 8;
-
 function PasswordForm() {
-  const { toast } = useApp();
+  const { toast, state } = useApp();
+  const own = [state.me.handle, state.me.name];
   const { t, errorText } = useI18n();
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
@@ -1047,7 +1048,7 @@ function PasswordForm() {
   const [busy, setBusy] = useState(false);
   // The refusal itself is kept, not its words, so it follows a change of language.
   const [error, setError] = useState<Parameters<typeof errorText>[0] | "mismatch" | null>(null);
-  const valid = current.length > 0 && next.length >= MIN_PASSWORD && next === confirm;
+  const valid = current.length > 0 && !passwordProblem(next, own) && next === confirm;
   const save = async (e: FormEvent) => {
     e.preventDefault();
     if (next !== confirm) return setError("mismatch");
@@ -1067,9 +1068,12 @@ function PasswordForm() {
           them once something is typed. */}
       <div className="divide-y divide-foreground/[0.07]">
         <input id="password-current" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={cn(CARD_FIELD, "w-full")} />
-        <input id="password-new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
+        <input id="password-new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: PASSWORD_MIN })} aria-label={t("settings.password.new")} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
         <input id="password-again" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.confirm")} aria-label={t("settings.password.confirm")} aria-invalid={error === "mismatch" || undefined} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
       </div>
+      <SaveReveal show={!!next}>
+        <PasswordChecks password={next} own={own} className="px-1 pt-1" />
+      </SaveReveal>
       {error && (
         <div className="px-3 pb-3">
           <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : errorText(error)} />
@@ -1981,8 +1985,8 @@ function LockedChatsSettings() {
         title={t("settings.locked.changePin")}
         steps={[
           { key: "current", title: t("settings.locked.currentPin") },
-          { key: "next", title: t("settings.locked.newPin") },
-          { key: "again", title: t("settings.locked.newPinAgain"), confirms: "next" },
+          { key: "next", title: t("settings.locked.newPin"), digits: 6 },
+          { key: "again", title: t("settings.locked.newPinAgain"), confirms: "next", digits: 6 },
         ]}
         submitLabel={t("settings.locked.changePin")}
         onSubmit={({ current, next }) => changeChatLockPin(current, next)}

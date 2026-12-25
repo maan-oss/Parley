@@ -73,6 +73,8 @@ export const pa: Translation<typeof en> = {
   "auth.linkFromApp": "ਇਹ ਖਾਤਾ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ Parley ਐਪ ਦੇ ਲਿੰਕ ਰਾਹੀਂ ਸਾਈਨ ਇਨ ਹੁੰਦਾ ਹੈ। ਉੱਥੇ Parley ਖੋਲ੍ਹੋ, ਫਿਰ ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਲਿੰਕ ਕਰੋ।",
   "auth.handleInvalid": "ਯੂਜ਼ਰਨੇਮ ਵਿੱਚ 3 ਤੋਂ 24 ਅੱਖਰ ਅਤੇ ਅੰਕ ਹੁੰਦੇ ਹਨ।",
   "auth.passwordShort": "ਆਪਣੇ ਪਾਸਵਰਡ ਲਈ ਘੱਟੋ-ਘੱਟ {min} ਅੱਖਰ ਵਰਤੋ।",
+  "auth.passwordMix": "ਅੱਖਰ ਅਤੇ ਅੰਕ ਦੋਵੇਂ ਵਰਤੋ",
+  "auth.passwordGuess": "ਅੰਦਾਜ਼ਾ ਲਗਾਉਣਾ ਹੋਰ ਔਖਾ ਬਣਾਓ",
   "auth.phoneInvalid": "ਇਹ ਫ਼ੋਨ ਨੰਬਰ ਠੀਕ ਨਹੀਂ ਲੱਗਦਾ।",
   "auth.handleTaken": "ਇਹ ਯੂਜ਼ਰਨੇਮ ਪਹਿਲਾਂ ਹੀ ਵਰਤਿਆ ਜਾ ਰਿਹਾ ਹੈ।",
   "auth.phoneTaken": "ਇਸ ਨੰਬਰ ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ।",

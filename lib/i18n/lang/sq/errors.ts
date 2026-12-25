@@ -73,6 +73,8 @@ export const sq: Translation<typeof en> = {
   "auth.linkFromApp": "Kjo llogari hyn në një shfletues vetëm me një lidhje nga aplikacioni Parley në telefonin tuaj. Hapni Parley aty, më pas lidhni këtë shfletues.",
   "auth.handleInvalid": "Emrat e përdoruesit kanë 3 deri në 24 shkronja dhe numra.",
   "auth.passwordShort": "Përdorni të paktën {min} karaktere për fjalëkalimin tuaj.",
+  "auth.passwordMix": "Përdorni shkronja dhe numra",
+  "auth.passwordGuess": "Bëjeni më të vështirë për t’u gjetur",
   "auth.phoneInvalid": "Ky numër telefoni nuk duket i saktë.",
   "auth.handleTaken": "Ky emër përdoruesi është i zënë.",
   "auth.phoneTaken": "Ky numër ka tashmë një llogari.",

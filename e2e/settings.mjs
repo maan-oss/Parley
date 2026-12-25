@@ -21,7 +21,7 @@ const BEN = { name: "Ben Settings", handle: `bens${R}`, pw: "settings-pass-2" };
 // Cy signs up with the username Ada gives up.
 const CY = { name: "Cy Settings", handle: ADA.handle, pw: "settings-pass-3" };
 const NEW_HANDLE = `adanew${R}`;
-const PIN = "2468";
+const PIN = "246813";
 const T = 20000;
 
 // Autoplay is allowed so the tone can be counted without a real speaker.
@@ -278,7 +278,7 @@ try {
 
   await lockedRow(A).click();
   const openSheet = A.getByRole("dialog", { name: "Locked chats" });
-  await openSheet.getByLabel("Enter your PIN").fill("1111");
+  await openSheet.getByLabel("Enter your PIN").fill("111111");
   await openSheet.getByRole("button", { name: "Open locked chats", exact: true }).click();
   await check("a wrong PIN is refused with a clear message", openSheet.getByRole("alert").filter({ hasText: "Wrong PIN" }).waitFor({ timeout: T }));
   await A.waitForTimeout(500);
@@ -296,13 +296,13 @@ try {
   await A.goto(`${BASE}/chats`);
   await lockedRow(A).click();
   for (let i = 0; i < 5; i++) {
-    await openSheet.getByLabel("Enter your PIN").fill("0000");
+    await openSheet.getByLabel("Enter your PIN").fill("000000");
     await openSheet.getByRole("button", { name: "Open locked chats", exact: true }).click();
     await openSheet.getByRole("alert").filter({ hasText: /Wrong PIN|Too many/ }).waitFor({ timeout: T });
     await A.waitForTimeout(250);
   }
   await check("after five wrong PINs the next try has to wait, with a countdown", openSheet.getByText(/Try again in \d+ s/).waitFor({ timeout: T }));
-  log(await openSheet.getByRole("button", { name: "Open locked chats", exact: true }).isDisabled(), "the unlock button stays off during the wait");
+  log((await openSheet.getByRole("button", { name: "Open locked chats", exact: true }).count()) === 0, "there is no unlock button to press during the wait");
   await shot(A, "7-pin-wait.png");
   await A.keyboard.press("Escape");
 

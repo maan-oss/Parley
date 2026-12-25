@@ -73,6 +73,8 @@ export const bg: Translation<typeof en> = {
   "auth.linkFromApp": "Този профил влиза в браузър само чрез връзка от приложението Parley на телефона ви. Отворете Parley там, после свържете този браузър.",
   "auth.handleInvalid": "Потребителските имена са от 3 до 24 букви и цифри.",
   "auth.passwordShort": "Използвайте поне {min} символа за паролата си.",
+  "auth.passwordMix": "Използвайте букви и цифри",
+  "auth.passwordGuess": "Направете я по-трудна за отгатване",
   "auth.phoneInvalid": "Този телефонен номер не изглежда правилно.",
   "auth.handleTaken": "Това потребителско име е заето.",
   "auth.phoneTaken": "Този номер вече има акаунт.",

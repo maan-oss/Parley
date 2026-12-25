@@ -73,6 +73,8 @@ export const zhCN: Translation<typeof en> = {
   "auth.linkFromApp": "此账号只能通过你手机上的 Parley 应用中的链接登录浏览器。请在手机上打开 Parley，然后关联此浏览器。",
   "auth.handleInvalid": "用户名由 3 到 24 个字母和数字组成。",
   "auth.passwordShort": "密码请至少使用 {min} 个字符。",
+  "auth.passwordMix": "同时使用字母和数字",
+  "auth.passwordGuess": "换一个更难猜的",
   "auth.phoneInvalid": "这个电话号码似乎不正确。",
   "auth.handleTaken": "该用户名已被使用。",
   "auth.phoneTaken": "该号码已注册过账户。",

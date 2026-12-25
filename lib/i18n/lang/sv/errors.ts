@@ -73,6 +73,8 @@ export const sv: Translation<typeof en> = {
   "auth.linkFromApp": "Det här kontot loggar bara in i en webbläsare med en länk från Parley-appen i din telefon. Öppna Parley där och länka sedan den här webbläsaren.",
   "auth.handleInvalid": "Användarnamn har 3 till 24 bokstäver och siffror.",
   "auth.passwordShort": "Använd minst {min} tecken i ert lösenord.",
+  "auth.passwordMix": "Använd bokstäver och siffror",
+  "auth.passwordGuess": "Gör det svårare att gissa",
   "auth.phoneInvalid": "Det telefonnumret ser inte rätt ut.",
   "auth.handleTaken": "Det användarnamnet är upptaget.",
   "auth.phoneTaken": "Det numret har redan ett konto.",

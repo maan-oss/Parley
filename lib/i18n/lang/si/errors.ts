@@ -73,6 +73,8 @@ export const si: Translation<typeof en> = {
   "auth.linkFromApp": "මෙම ගිණුම බ්‍රව්සරයට ඇතුල් වන්නේ ඔබේ දුරකථනයේ Parley යෙදුමෙන් සබැඳියක් මගින් පමණි. එහි Parley විවෘත කර, මෙම බ්‍රව්සරය සම්බන්ධ කරන්න.",
   "auth.handleInvalid": "පරිශීලක නාමවල අකුරු සහ අංක 3 සිට 24 දක්වා ඇත.",
   "auth.passwordShort": "ඔබේ මුරපදය සඳහා අවම වශයෙන් අක්ෂර {min} භාවිත කරන්න.",
+  "auth.passwordMix": "අකුරු සහ ඉලක්කම් භාවිත කරන්න",
+  "auth.passwordGuess": "අනුමාන කිරීම වඩා අපහසු කරන්න",
   "auth.phoneInvalid": "එම දුරකථන අංකය නිවැරදි නොපෙනේ.",
   "auth.handleTaken": "එම පරිශීලක නාමය දැනටමත් ගෙන ඇත.",
   "auth.phoneTaken": "එම අංකයට දැනටමත් ගිණුමක් ඇත.",

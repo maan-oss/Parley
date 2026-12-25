@@ -885,9 +885,9 @@ private fun changePin() {
         var busy by remember { mutableStateOf(false) }
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         when (step) {
-            0 -> app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), "", error, busy) { pin -> current = pin; error = null; step = 1 }
-            1 -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPin"), t("settings.locked.newPinHint"), error, busy) { pin -> next = pin; error = null; step = 2 }
-            else -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPinAgain"), "", error, busy) { pin ->
+            0 -> app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), error, busy) { pin -> current = pin; error = null; step = 1 }
+            1 -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPin"), error, busy, digits = 6) { pin -> error = null; if (app.parley.android.data.PasswordRule.easyPin(pin)) error = t("errors.auth.passwordGuess") else { next = pin; step = 2 } }
+            else -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPinAgain"), error, busy, digits = 6, submitLabel = t("settings.locked.changePin")) { pin ->
                 if (pin != next) { error = t("settings.locked.newPinAgain"); step = 1; return@PinPad }
                 busy = true
                 scope.launch {
@@ -908,7 +908,7 @@ private fun turnOffLock(done: () -> Unit) {
         var error by remember { mutableStateOf<String?>(null) }
         var busy by remember { mutableStateOf(false) }
         val scope = androidx.compose.runtime.rememberCoroutineScope()
-        app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), t("settings.locked.turnOffHint"), error, busy) { pin ->
+        app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), error, busy, submitLabel = t("settings.locked.turnOff")) { pin ->
             busy = true
             scope.launch {
                 val res = repo.action("turnOffChatLock", org.json.JSONArray().put(pin).toString())

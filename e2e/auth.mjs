@@ -128,7 +128,13 @@ try {
   await check("then the password", onStep(4));
   log((await inputs()) === "auth-password", "the last screen asks for the password alone", await inputs());
   await page.getByLabel("Password", { exact: true }).fill("short");
-  await check("a password under the minimum says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-password-hint")?.textContent?.includes("3 more"), null, { timeout: T }));
+  const ticks = () => page.locator("[data-password-checks] li").evaluateAll((els) => els.map((e) => (e.dataset.met === "true" ? "1" : "0")).join(""));
+  log((await ticks()) === "000", "a new password's three rules are listed, none met by a short word", await ticks());
+  await page.getByLabel("Password", { exact: true }).fill("password2024");
+  log((await ticks()) === "110", "a long one with letters and numbers that is guessed first meets two of them", await ticks());
+  await next();
+  await check("and Next refuses it, saying why", errorUnder(page, "password").filter({ hasText: "hard to guess" }).waitFor({ timeout: T }));
+  await page.getByLabel("Password", { exact: true }).fill("short");
 
   // 5b. A password under the minimum is flagged when it's left, and that clears once it's long enough.
   await page.getByLabel("Password", { exact: true }).blur();
@@ -136,7 +142,8 @@ try {
   await page.getByLabel("Password", { exact: true }).fill("long-enough-1");
   await check("the password message clears once it's long enough", errorUnder(page, "password").waitFor({ state: "detached", timeout: T }));
   // The password gets no tick (it would only say "long enough"); its rule line goes once it is met.
-  await check("a password that's long enough has no hint left under it", page.waitForFunction(() => !document.querySelector("#auth-password-hint"), null, { timeout: T }));
+  await page.waitForTimeout(150);
+  log((await ticks()) === "111", "a good password ticks all three", await ticks());
   await shot(page, "1-signup-fixed.png");
   // Outside India there is no phone screen. This is the last, and its button makes the account.
   const last = ((await page.locator("form button[type=submit]").innerText()) ?? "").trim();

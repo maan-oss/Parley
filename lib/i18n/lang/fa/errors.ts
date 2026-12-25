@@ -73,6 +73,8 @@ export const fa: Translation<typeof en> = {
   "auth.linkFromApp": "این حساب فقط با پیوندی از برنامه Parley روی تلفنتان وارد مرورگر می‌شود. Parley را همان‌جا باز کنید، سپس این مرورگر را پیوند دهید.",
   "auth.handleInvalid": "نام کاربری ۳ تا ۲۴ حرف و عدد دارد.",
   "auth.passwordShort": "برای رمز عبور خود حداقل {min} کاراکتر به کار ببرید.",
+  "auth.passwordMix": "از حروف و عدد استفاده کنید",
+  "auth.passwordGuess": "حدس زدنش را سخت‌تر کنید",
   "auth.phoneInvalid": "این شماره تلفن درست به نظر نمی‌رسد.",
   "auth.handleTaken": "این نام کاربری قبلاً گرفته شده است.",
   "auth.phoneTaken": "برای این شماره قبلاً حساب ساخته شده است.",

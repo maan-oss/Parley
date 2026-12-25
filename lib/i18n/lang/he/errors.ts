@@ -73,6 +73,8 @@ export const he: Translation<typeof en> = {
   "auth.linkFromApp": "החשבון הזה נכנס לדפדפן רק באמצעות קישור מאפליקציית Parley בטלפון שלכם. פתחו שם את Parley, ואז קשרו את הדפדפן הזה.",
   "auth.handleInvalid": "שם משתמש כולל 3 עד 24 אותיות ומספרים.",
   "auth.passwordShort": "השתמש בלפחות {min} תווים לסיסמה שלך.",
+  "auth.passwordMix": "השתמשו באותיות ובמספרים",
+  "auth.passwordGuess": "בחרו משהו שקשה יותר לנחש",
   "auth.phoneInvalid": "מספר הטלפון הזה לא נראה תקין.",
   "auth.handleTaken": "שם המשתמש הזה תפוס.",
   "auth.phoneTaken": "למספר הזה כבר יש חשבון.",

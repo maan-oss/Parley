@@ -80,6 +80,8 @@ export const en = {
   "auth.linkFromApp": "This account signs in to a browser only by a link from the Parley app on your phone. Open Parley there, then link this browser.",
   "auth.handleInvalid": "Usernames use 3 to 24 letters and numbers.",
   "auth.passwordShort": "Use at least {min} characters for your password.",
+  "auth.passwordMix": "Use letters and numbers",
+  "auth.passwordGuess": "Must be hard to guess",
   "auth.phoneInvalid": "That phone number doesn't look right.",
   "auth.handleTaken": "That username is taken.",
   "auth.phoneTaken": "That number already has an account.",

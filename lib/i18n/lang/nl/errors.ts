@@ -73,6 +73,8 @@ export const nl: Translation<typeof en> = {
   "auth.linkFromApp": "Dit account logt alleen in een browser in met een link uit de Parley-app op je telefoon. Open Parley daar en koppel daarna deze browser.",
   "auth.handleInvalid": "Gebruikersnamen hebben 3 tot 24 letters en cijfers.",
   "auth.passwordShort": "Gebruik minstens {min} tekens voor uw wachtwoord.",
+  "auth.passwordMix": "Gebruik letters en cijfers",
+  "auth.passwordGuess": "Maak het moeilijker te raden",
   "auth.phoneInvalid": "Dat telefoonnummer lijkt niet te kloppen.",
   "auth.handleTaken": "Die gebruikersnaam is al in gebruik.",
   "auth.phoneTaken": "Voor dat nummer bestaat al een account.",
