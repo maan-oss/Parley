@@ -1,6 +1,7 @@
 // A menu coming out of its key and going back into it, as the Android app's (MenuMorph.kt): the springs and moments of
-// motion/menu.ts in @moerat/liquid-glass (MIT, unzoid). The panel leaves the key's middle as a drop of glass and swells into its
-// place under it; the key stays where it is. One outline cuts a pane of glass, written once a frame.
+// motion/menu.ts in @moerat/liquid-glass (MIT, unzoid). The glass starts as the key itself, its very shape and place, and flows out
+// of it: across first, then down past its size and back, the words coming into focus inside it. Closing, it flows back into the
+// key, which gives a little as it lands. The key stays where it is. One outline cuts a pane of glass, written once a frame.
 
 import { Spring, runner } from "./glass-motion";
 
@@ -15,48 +16,57 @@ const smooth = (x: number) => {
 const mid = (b: Box) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
 
 class Morph {
+  // How far each way it has flowed: down (or up), and across.
   open = new Spring(0);
+  private wide = new Spring(0);
   private label = new Spring(0);
   private opening = true;
   go(on: boolean) {
     this.opening = on;
-    if (on) this.open.to(1, 0.36, 0.76);
-    else this.open.to(0, 0.3, 1);
-    this.label.to(on ? 1 : 0, on ? 0.2 : 0.16, 1);
+    if (on) {
+      this.wide.to(1, 0.34, 0.8);
+      this.open.to(1, 0.43, 0.72);
+      this.label.to(1, 0.3, 1);
+    } else {
+      this.open.to(0, 0.3, 0.92);
+      this.wide.to(0, 0.36, 0.92);
+      this.label.to(0, 0.15, 1);
+    }
   }
   step(dt: number): boolean {
     const a = this.open.step(dt);
-    return this.label.step(dt) || a;
+    const b = this.wide.step(dt);
+    return this.label.step(dt) || a || b;
   }
   get gone() {
-    return !this.opening && this.open.value < 0.02;
+    return !this.opening && this.open.value < 0.02 && this.wide.value < 0.03;
   }
-  // The whole card, words and all, at one scale from first to last, as an iPhone's menu: a little past its size and back.
-  frame(p: Box, b: Box, radius: number): Frame {
-    const pm = mid(p);
-    const bm = mid(b);
-    const h = Math.max(0, this.open.value);
-    const scale = FROM + (1 - FROM) * h;
-    const w = p.w * scale;
-    const hh = p.h * scale;
-    const cx = bm.x + (pm.x - bm.x) * h;
-    const cy = bm.y + (pm.y - bm.y) * h;
-    const seen = smooth(h / 0.34);
+  frame(p: Box, b: Box, radius: number, rtl: boolean): Frame {
+    const h = this.open.value;
+    const across = this.wide.value;
+    const left = mix(b.x, p.x, across);
+    const right = mix(b.x + b.w, p.x + p.w, across);
+    const top = mix(b.y, p.y, h);
+    const foot = mix(b.y + b.h, p.y + p.h, h);
+    const w = Math.max(1, right - left);
+    const hh = Math.max(1, foot - top);
+    const grown = clamp(h);
+    // The words keep to the edge the symbols are on, so none is cut by the glass on its way out, and to the end by the key.
+    const farY = mid(b).y > mid(p).y;
     return {
-      panel: { x: cx - w / 2, y: cy - hh / 2, w, h: hh },
-      corner: Math.min(w / 2, hh / 2, radius * Math.max(scale, 0.5)),
-      seen,
-      words: clamp(this.label.value) * seen,
-      scale,
-      blur: 3 * clamp(1 - h),
-      dx: cx - pm.x,
-      dy: cy - pm.y,
-      thick: smooth((h - 0.1) / 0.5),
+      panel: { x: left, y: top, w, h: hh },
+      corner: Math.min(w / 2, hh / 2, mix(Math.min(b.w, b.h) / 2, radius, smooth(grown / 0.6))),
+      seen: smooth(Math.max(h, across) / 0.12),
+      words: clamp(this.label.value) * smooth((h - 0.12) / 0.5),
+      scale: mix(0.84, 1, h),
+      blur: 7 * (1 - smooth(grown / 0.85)),
+      dx: rtl ? right - (p.x + p.w) : left - p.x,
+      dy: farY ? foot - (p.y + p.h) : top - p.y,
+      thick: smooth((h - 0.05) / 0.5),
     };
   }
 }
-// How big the card is as it leaves the key (MenuMorph.kt has the same).
-const FROM = 0.16;
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const n = (v: number) => v.toFixed(1);
 function rounded(b: Box, r0: number): string {
@@ -72,7 +82,7 @@ export type Melt = { open: () => void; close: () => Promise<void>; drop: () => v
  * Runs `menu` (the panel, laid out where it opens) out of the key at `from`. Its own glass is put away while the two are apart from
  * how they rest (globals.css [data-melting]) and a pane cut to their one outline stands in for it.
  */
-export function meltMenu(menu: HTMLElement, from: DOMRect): Melt {
+export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement | null): Melt {
   const ROOM = 48;
   const m = new Morph();
   const at = menu.getBoundingClientRect();
@@ -98,8 +108,13 @@ export function meltMenu(menu: HTMLElement, from: DOMRect): Melt {
   let up = false;
   let done: (() => void) | null = null;
   const words = [...menu.children] as HTMLElement[];
-  // Every part turns about the card's own middle, so the parts keep their places in it at any scale.
-  const pivot = words.map((w) => `${box.w / 2 - w.offsetLeft}px ${box.h / 2 - w.offsetTop}px`);
+  // Every part turns about that corner of the card, so the parts keep their places in it at any scale.
+  const rtl = getComputedStyle(menu).direction === "rtl";
+  const cornerX = rtl ? box.w : 0;
+  const cornerY = mid(key).y > mid(panel).y ? box.h : 0;
+  const pivot = words.map((w) => `${cornerX - w.offsetLeft}px ${cornerY - w.offsetTop}px`);
+  // The key gives a little as the glass lands back in it (`scale`, apart from its own press on `transform`).
+  const land = () => opener?.isConnected && opener.animate([1, 1.07, 0.985, 1].map((v) => ({ scale: String(v) })), { duration: 320, easing: "ease-in-out" });
   const show = (on: boolean) => {
     if (on === up) return;
     up = on;
@@ -114,7 +129,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect): Melt {
     }
   };
   const draw = () => {
-    const f = m.frame(panel, key, radius);
+    const f = m.frame(panel, key, radius, rtl);
     const d = rounded(f.panel, f.corner);
     shade.setAttribute("d", d);
     line.setAttribute("d", d);
@@ -134,6 +149,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect): Melt {
     const more = m.step(dt);
     if (done && m.gone) {
       show(false);
+      land();
       done();
       done = null;
       return false;

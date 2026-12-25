@@ -2780,11 +2780,14 @@ class ScreenShots {
         until("the chat") { seen("Call") }
         go(40)
         compose.onNodeWithContentDescription("Call").performClick()
+        for (i in 1..9) { compose.mainClock.advanceTimeBy(32); shot("269-picker-open-$i") }
         go(30)
         for (x in listOf("Voice call", "Video call", "Send call link", "Schedule a call")) compose.onAllNodesWithText(x).onFirst().assertExists()
         shot("270-call-picker")
-        compose.runOnUiThread { app.parley.android.ui.components.Menus.clear() }
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }
+        for (i in 1..7) { compose.mainClock.advanceTimeBy(32); shot("269-picker-shut-$i") }
         go(20)
+        org.junit.Assert.assertFalse("the picker is gone", app.parley.android.ui.components.Menus.up)
         for (look in listOf("classic", "portrait")) {
             if (look == "portrait") {
                 repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("chatStyle", "portrait")

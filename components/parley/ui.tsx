@@ -3841,9 +3841,9 @@ function ActionMenuView({
   // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.
   const hang = from?.rect && at && at.y >= from.rect.bottom - 2 && at.y <= from.rect.bottom + 20 ? from.rect : null;
   const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, floor) : 0;
-  // Opened by a small key (⋯, +), the card swells out of the key and hangs under it, its edge on the key's, as an iPhone's does:
+  // Opened by a small key (⋯, +, or a wider one marked data-menu-key), the card swells out of the key and hangs under it, its edge on the key's, as an iPhone's does:
   // the key stays where it is. Anything larger (a row, a chip) keeps the card beside it.
-  const key = from?.rect && from.el && at && mode !== "context" && mode !== "sheet" && Math.max(from.rect.width, from.rect.height) <= 60 && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
+  const key = from?.rect && from.el && at && mode !== "context" && mode !== "sheet" && (Math.max(from.rect.width, from.rect.height) <= 60 || from.el.hasAttribute("data-menu-key")) && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
   const y = at ? Math.max(12, key ? (up ? key.top - 8 - tall : key.bottom + 8) : up ? foot - tall : at.y) : 0;
   // Its edge on the key's: the nearer side of the window's.
   const x = at ? Math.max(8, Math.min(key ? (key.left + key.width / 2 > window.innerWidth / 2 ? key.right - width : key.left) : ax, window.innerWidth - width - 8)) : 0;
@@ -4145,7 +4145,7 @@ function MenuLayer({
     const melts = menuMelt();
     if (button && opener && from && melts) {
       // A drop of glass swells out of the key into the card, and shrinks back into it on closing (lib/menu-melt.ts).
-      melt.current = melts(el, from);
+      melt.current = melts(el, from, opener);
       melt.current.open();
       return;
     }

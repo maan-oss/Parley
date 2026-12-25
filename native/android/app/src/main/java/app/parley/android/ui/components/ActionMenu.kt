@@ -196,7 +196,7 @@ object Menus {
         )
     }
 
-    /** A key's menu, as an iPhone's: a drop of glass that swells out of the key into the panel under it, and shrinks back (MenuMorph). */
+    /** A key's menu, as an iPhone's: glass that starts as the key, flows out of it into the panel under it, and flows back (MenuMorph). */
     @Composable
     private fun Melt(spec: MenuSpec, at: Int, source: com.kyant.backdrop.Backdrop) {
         val c = P.colors
@@ -206,6 +206,7 @@ object Menus {
         val still = app.parley.android.ui.theme.LocalReduceMotion.current
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         val m = remember { MenuMorph() }
+        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
         val clock = remember { Clock(scope) { m.step(it) } }
         var tall by remember { mutableStateOf(0) }
         LaunchedEffect(tall > 0) { if (tall > 0 && !leaving) { m.go(true, still); clock.wake() } }
@@ -226,7 +227,9 @@ object Menus {
             val up = tall > 0 && from + tall > floor && anchor.top - 8.dp.toPx() - tall > 12.dp.toPx()
             val y = if (up) anchor.top - 8.dp.toPx() - tall else from.coerceAtMost(max(12.dp.toPx(), floor - tall))
             val panel = Rect(x, y, x + w, y + max(1, tall))
-            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, anchor, 32.dp.toPx(), d) }
+            val seed = MenuMorph.seed(anchor, panel, d)
+            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, seed, 32.dp.toPx(), d, rtl) }
+            val near = m.corner(panel, seed, rtl)
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(52.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Transparent) { 1f }
@@ -252,6 +255,7 @@ object Menus {
                         .graphicsLayer {
                             val f = now()
                             alpha = f.words
+                            transformOrigin = TransformOrigin(near.x, near.y)
                             scaleX = f.wordsScale; scaleY = f.wordsScale
                             translationX = f.shift.x; translationY = f.shift.y
                             renderEffect = if (f.blur > 0.5f) androidx.compose.ui.graphics.BlurEffect(f.blur, f.blur, androidx.compose.ui.graphics.TileMode.Decal) else null

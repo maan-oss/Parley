@@ -79,6 +79,63 @@ const menu = async (want, label, name) => {
   await A.keyboard.press("Escape");
   await A.getByRole("menuitem").first().waitFor({ state: "detached", timeout: T });
 };
+// The picker frame by frame, on a clock of its own: the glass starts as the key, flows past the card's size and back, and closing
+// ends as the key again, with nothing left over.
+const film = async () => {
+  await A.evaluate(() => {
+    const real = window.requestAnimationFrame;
+    const stop = window.cancelAnimationFrame;
+    let queue = [];
+    let id = 1e6;
+    let now = performance.now();
+    window.requestAnimationFrame = (f) => (queue.push([++id, f]), id);
+    window.cancelAnimationFrame = (n) => (n > 1e6 ? (queue = queue.filter((q) => q[0] !== n)) : stop(n));
+    window.__step = (ms) => {
+      for (const end = now + ms; now < end; ) {
+        now += 8;
+        const run = queue;
+        queue = [];
+        for (const [, f] of run) f(now);
+      }
+      const pane = document.querySelector(".menu-melt-glass");
+      const host = pane?.parentElement.getBoundingClientRect();
+      const box = document.querySelector(".menu-melt-shade")?.getBBox();
+      return box && { x: Math.round(host.x + box.x), y: Math.round(host.y + box.y), w: Math.round(box.width), h: Math.round(box.height) };
+    };
+    window.__real = () => {
+      window.requestAnimationFrame = real;
+      window.cancelAnimationFrame = stop;
+      for (const [, f] of queue) real(f);
+    };
+  });
+  const key = await A.locator("[data-call-picker]").boundingBox();
+  await A.locator("[data-call-picker]").click();
+  await A.getByRole("menu").waitFor({ state: "attached", timeout: T });
+  const open = [];
+  for (let i = 0; i < 24; i += 1) {
+    open.push(await A.evaluate(() => window.__step(24)));
+    if (i < 10) await shot(`film-open-${String(i).padStart(2, "0")}`);
+  }
+  const first = open[0];
+  log(!!first && Math.abs(first.x - key.x) < 40 && Math.abs(first.y - key.y) < 10 && first.h < 80, "the picker's glass starts as the Call key", JSON.stringify({ key, first }));
+  const rest = await A.getByRole("menu").boundingBox();
+  const most = Math.max(...open.filter(Boolean).map((b) => b.h));
+  log(most > rest.height + 3 && most < rest.height * 1.15, "it flows a little past its size and settles", `${most} then ${Math.round(rest.height)}`);
+  await A.evaluate(() => window.__step(1200));
+  await A.keyboard.press("Escape");
+  await A.waitForTimeout(150);
+  let last = null;
+  for (let i = 0; i < 40; i += 1) {
+    const b = await A.evaluate(() => window.__step(24));
+    if (i < 8) await shot(`film-shut-${i}`);
+    if (!b) break;
+    last = b;
+  }
+  log(!!last && Math.abs(last.w - key.width) < 30 && Math.abs(last.h - key.height) < 20, "closing, it flows back into the key", JSON.stringify(last));
+  await A.evaluate(() => window.__real());
+  await A.waitForFunction(() => !document.querySelector("[data-menu-melt]") && !document.querySelector("[role=menu]"), null, { timeout: 8000 });
+  log(true, "nothing of the picker is left over");
+};
 const openInfo = () => A.locator("[data-chat-header]").first().click();
 const editKey = A.locator("[data-info-edit]:visible");
 
@@ -133,6 +190,7 @@ try {
   const chat = `${BASE}/chats/${A.url().match(/\/chats\/([^/?]+)/)[1]}`;
   await A.goto(chat);
   await menu(["Voice call", "Video call", "Send call link", "Schedule a call"], "the Call key opens a picker", "classic-0-picker");
+  await film();
   await round("classic", chat);
   await pull("classic");
   await openInfo();

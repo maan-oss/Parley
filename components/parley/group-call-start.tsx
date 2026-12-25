@@ -31,6 +31,7 @@ export function CallPicker({ voice, video, more }: { voice: () => void; video: (
         type="button"
         data-key-morph="call"
         data-call-picker
+        data-menu-key
         aria-label={t("calls.start.call")}
         aria-haspopup="menu"
         aria-expanded={!!at}
