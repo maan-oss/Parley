@@ -968,6 +968,14 @@ export const en = {
   "place.byCar": "By car",
   "place.directions": "Directions",
   "place.shareEta": "Share ETA",
+  // Over the card with your way there before it is sent: nobody else sees it yet.
+  "eta.onlyYou": "Only you",
+  // A bill split in a chat: the + menu's name for it, the words under its amount, and the message a paid share sends.
+  "bill.menu": "Split a bill",
+  "bill.total": "Total",
+  "bill.each": "Per person",
+  "bill.settled": "All settled",
+  "bill.paid": "{name} paid {amount} for {what}",
   "place.eta": "On my way to {place}, about {min} min",
   "place.etaSent": "ETA sent",
   "send.silent": "Send without sound",

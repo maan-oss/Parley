@@ -965,4 +965,10 @@ export const kk: Translation<typeof en> = {
   "slowMode.on": "Баяу режим қосулы, {time} күтіңіз",
   "search.asList": "Тізім ретінде көрсету",
   "search.asChat": "Чат ретінде көрсету",
+  "eta.onlyYou": "Тек сіз",
+  "bill.menu": "Шотты бөлу",
+  "bill.total": "Барлығы",
+  "bill.each": "Бір адамға",
+  "bill.settled": "Бәрі төленді",
+  "bill.paid": "{name} {what} үшін {amount} төледі",
 };

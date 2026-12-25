@@ -965,4 +965,10 @@ export const si: Translation<typeof en> = {
   "slowMode.on": "මන්දගාමී ප්‍රකාරය සක්‍රීයයි, {time} රැඳෙන්න",
   "search.asList": "ලැයිස්තුවක් ලෙස පෙන්වන්න",
   "search.asChat": "කතාබස් ලෙස පෙන්වන්න",
+  "eta.onlyYou": "ඔබට පමණයි",
+  "bill.menu": "බිල බෙදන්න",
+  "bill.total": "එකතුව",
+  "bill.each": "එක් අයෙකුට",
+  "bill.settled": "සියල්ල ගෙවා ඇත",
+  "bill.paid": "{name} {what} සඳහා {amount} ගෙව්වා",
 };

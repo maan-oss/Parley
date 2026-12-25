@@ -965,4 +965,10 @@ export const kn: Translation<typeof en> = {
   "slowMode.on": "ಸ್ಲೋ ಮೋಡ್ ಆನ್ ಆಗಿದೆ, {time} ಕಾಯಿರಿ",
   "search.asList": "ಪಟ್ಟಿಯಾಗಿ ತೋರಿಸಿ",
   "search.asChat": "ಚಾಟ್ ಆಗಿ ತೋರಿಸಿ",
+  "eta.onlyYou": "ನೀವು ಮಾತ್ರ",
+  "bill.menu": "ಬಿಲ್ ಹಂಚಿ",
+  "bill.total": "ಒಟ್ಟು",
+  "bill.each": "ಪ್ರತಿ ವ್ಯಕ್ತಿಗೆ",
+  "bill.settled": "ಎಲ್ಲಾ ಪಾವತಿಯಾಗಿದೆ",
+  "bill.paid": "{name} {what}ಗಾಗಿ {amount} ಪಾವತಿಸಿದ್ದಾರೆ",
 };

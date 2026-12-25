@@ -261,6 +261,11 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 }
                 return@BubbleFace
             }
+            val bill = remember(m.metaJson, m.deleted) { billOf(m) }
+            if (bill != null) return@BubbleFace Column {
+                if (header != null) DarkTop(Color.Black, 270.dp, header)
+                BillCard(m, bill) { MetaRow(time, Color.White.copy(alpha = 0.7f), if (mine) m.ticks else null, m.edited) }
+            }
             if (isLocationAsk(m)) return@BubbleFace LocationAskBlock(m, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
@@ -297,7 +302,8 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 }
                 return@BubbleFace
             }
-            if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
+            if (header != null && isLocation && m.metaJson.contains("\"live\"")) DarkTop(Color(0xFF1C1E22), 262.dp, header)
+            else if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
             // The photo's corners follow the bubble's, less the 3 round it: an even frame, the tail corner included. Where words
             // sit over or under it, those corners are its own small ones.
             val outer = LocalBubbleCorners.current
@@ -357,6 +363,12 @@ private fun WideFoot(modifier: Modifier, fit: Boolean = false, content: @Composa
 }
 
 /** A group's sender name in their colour, and "Forwarded" (or "Forwarded many times") over a message's body. */
+/** Whose it is, over a card that is dark whatever the app is: one with the card. */
+@Composable
+private fun DarkTop(ground: Color, width: Dp, header: @Composable () -> Unit) = androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark.copy(bubbleOutText = Color.White)) {
+    Column(Modifier.width(width).background(ground).padding(start = 12.dp, end = 12.dp, top = 7.dp, bottom = 4.dp)) { header() }
+}
+
 @Composable
 private fun BubbleHeader(m: MessageRow, showName: Boolean, mine: Boolean) {
     val c = P.colors

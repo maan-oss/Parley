@@ -1009,4 +1009,10 @@ export const be: Translation<typeof en> = {
   "slowMode.on": "Павольны рэжым уключаны, пачакайце {time}",
   "search.asList": "Паказаць спісам",
   "search.asChat": "Паказаць як чат",
+  "eta.onlyYou": "Толькі вы",
+  "bill.menu": "Падзяліць рахунак",
+  "bill.total": "Разам",
+  "bill.each": "З чалавека",
+  "bill.settled": "Усё аплачана",
+  "bill.paid": "{name}: аплачана {amount} за {what}",
 };

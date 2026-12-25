@@ -965,4 +965,10 @@ export const ur: Translation<typeof en> = {
   "slowMode.on": "سلو موڈ آن ہے، {time} انتظار کریں",
   "search.asList": "فہرست کی طرح دکھائیں",
   "search.asChat": "چیٹ کی طرح دکھائیں",
+  "eta.onlyYou": "صرف آپ",
+  "bill.menu": "بل تقسیم کریں",
+  "bill.total": "کل",
+  "bill.each": "فی کس",
+  "bill.settled": "سب ادا ہو گیا",
+  "bill.paid": "{name} نے {what} کے لیے {amount} ادا کیے",
 };

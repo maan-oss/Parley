@@ -190,6 +190,7 @@ internal fun SongCard(cover: Bitmap?, title: String, by: String, open: Boolean, 
             Txt(title, P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
             Txt(by, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.72f), maxLines = 1)
         }
+        SongBars(turning, { ((k - 0.6f) * 2.6f).coerceIn(0f, 1f) }, Modifier.align(Alignment.TopEnd).offset { IntOffset(-54.dp.roundToPx(), lerp(23.dp, 114.dp, k).roundToPx()) }.height(36.dp))
         Box(
             Modifier.align(Alignment.TopEnd).offset { IntOffset(-10.dp.roundToPx(), lerp(23.dp, 114.dp, k).roundToPx()) }.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f))
                 .semantics { contentDescription = label }.press(scaleTo = 0.9f, haptic = true, onClick = onKey)
@@ -198,6 +199,29 @@ internal fun SongCard(cover: Bitmap?, title: String, by: String, open: Boolean, 
         ) {
             if (loading) app.parley.android.ui.components.Spinner(Color.White, 16.dp)
             else androidx.compose.animation.Crossfade(turning, animationSpec = tween(140), label = "key") { on -> Icon(if (on) PAUSE else PLAY, Color.White, size = 17.dp, filled = true, stroke = 1f) }
+        }
+    }
+}
+
+/** The bars beside a song's key, moving while it plays and lying down when it stops. */
+@Composable
+private fun SongBars(on: Boolean, show: () -> Float, modifier: Modifier) {
+    val still = LocalReduceMotion.current
+    val up by animateFloatAsState(if (on) 1f else 0f, tween(300), label = "up")
+    var clock by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(on, still) {
+        if (!on || still) return@LaunchedEffect
+        val from = androidx.compose.runtime.withFrameNanos { it } - (clock * 1e9f).toLong()
+        while (true) androidx.compose.runtime.withFrameNanos { clock = (it - from) / 1e9f }
+    }
+    Canvas(modifier.width(22.5.dp)) {
+        val a = show()
+        if (a <= 0f) return@Canvas
+        val w = 2.5.dp.toPx()
+        for (i in 0 until 5) {
+            val wave = 0.5f + 0.5f * kotlin.math.sin(clock * (5.2f + i * 1.17f % 2.3f) * 2f + i * 1.9f) * kotlin.math.cos(clock * 1.7f + i)
+            val h = 17.dp.toPx() * (0.2f + (if (still) 0.4f else 0.8f * wave) * up)
+            drawRoundRect(Color.White, Offset(i * 5.dp.toPx(), (size.height - h) / 2), Size(w, h), androidx.compose.ui.geometry.CornerRadius(w / 2), alpha = a)
         }
     }
 }
@@ -278,17 +302,6 @@ internal object OnTheWay {
     /** Fast enough to be in something. */
     fun riding(id: String): Boolean = seen[id]?.let { (it.left - it.last) / ((it.lastAt - it.at) / 1000.0).coerceAtLeast(1.0) > 3.5 } == true
     internal fun forget() = seen.clear()
-}
-
-/** The minutes left, on a small dark chip over the map, turning over as they fall. */
-@Composable
-internal fun EtaChip(id: String, tick: Long, modifier: Modifier = Modifier) {
-    val left = remember(id, tick) { OnTheWay.minutes(id) } ?: return
-    val words = android.icu.text.MeasureFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.SHORT).format(android.icu.util.Measure(left, android.icu.util.MeasureUnit.MINUTE))
-    Row(modifier.padding(8.dp).height(24.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.62f)).padding(horizontal = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-        Icon(if (OnTheWay.riding(id)) Lucide.carFront else Lucide.footprints, Color.White, size = 13.dp, stroke = 2f)
-        RollText(words, P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
-    }
 }
 
 /** A place that moves: it goes from where it was to where it is now over a second or so, rather than being there at once. */

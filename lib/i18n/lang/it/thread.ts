@@ -976,4 +976,10 @@ export const it: Translation<typeof en> = {
   "slowMode.on": "La modalità lenta è attiva, attendi {time}",
   "search.asList": "Mostra come elenco",
   "search.asChat": "Mostra come chat",
+  "eta.onlyYou": "Solo tu",
+  "bill.menu": "Dividi un conto",
+  "bill.total": "Totale",
+  "bill.each": "A persona",
+  "bill.settled": "Tutto saldato",
+  "bill.paid": "{name} ha pagato {amount} per {what}",
 };

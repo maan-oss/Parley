@@ -1003,4 +1003,10 @@ export const lt: Translation<typeof en> = {
   "slowMode.on": "Lėtasis režimas įjungtas, palauk {time}",
   "search.asList": "Rodyti kaip sąrašą",
   "search.asChat": "Rodyti kaip pokalbį",
+  "eta.onlyYou": "Tik jūs",
+  "bill.menu": "Padalyti sąskaitą",
+  "bill.total": "Iš viso",
+  "bill.each": "Asmeniui",
+  "bill.settled": "Viskas apmokėta",
+  "bill.paid": "{name}: sumokėta {amount} už {what}",
 };

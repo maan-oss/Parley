@@ -83,6 +83,7 @@ private val TONES = mapOf(
     "document" to Color(0xFF6E52E0),
     "scan" to Color(0xFF3F5BD8),
     "audio" to Color(0xFFE5602A),
+    "bill" to Color(0xFF2A9D74),
     "poll" to Color(0xFFB98300),
     "event" to Color(0xFFE0434A),
     "catalogue" to Color(0xFFC2541D),

@@ -965,4 +965,10 @@ export const ml: Translation<typeof en> = {
   "slowMode.on": "സ്ലോ മോഡ് ഓണാണ്, {time} കാത്തിരിക്കുക",
   "search.asList": "പട്ടികയായി കാണിക്കുക",
   "search.asChat": "ചാറ്റായി കാണിക്കുക",
+  "eta.onlyYou": "നിങ്ങൾ മാത്രം",
+  "bill.menu": "ബിൽ പങ്കിടുക",
+  "bill.total": "ആകെ",
+  "bill.each": "ഒരാൾക്ക്",
+  "bill.settled": "എല്ലാം അടച്ചു",
+  "bill.paid": "{name} {what} എന്നതിന് {amount} നൽകി",
 };

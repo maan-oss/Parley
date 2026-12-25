@@ -965,4 +965,10 @@ export const fa: Translation<typeof en> = {
   "slowMode.on": "حالت آهسته روشن است، {time} صبر کن",
   "search.asList": "نمایش به شکل فهرست",
   "search.asChat": "نمایش به شکل گفتگو",
+  "eta.onlyYou": "فقط شما",
+  "bill.menu": "تقسیم صورت‌حساب",
+  "bill.total": "مجموع",
+  "bill.each": "هر نفر",
+  "bill.settled": "همه پرداخت شد",
+  "bill.paid": "{name} مبلغ {amount} را برای {what} پرداخت کرد",
 };

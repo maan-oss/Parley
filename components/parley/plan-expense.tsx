@@ -106,7 +106,8 @@ export interface NewExpense {
 
 const MAX_DIGITS = 8;
 
-export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButton }: { open: boolean; onClose: () => void; currency: string; onSave: (cost: NewExpense) => void; currencyButton?: ReactNode }) {
+// Also a bill split in a chat (bill-card.tsx), with its own title and key, `people` to pick between, and no notes.
+export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButton, title, saveLabel, people, ready = true }: { open: boolean; onClose: () => void; currency: string; onSave: (cost: NewExpense) => void; currencyButton?: ReactNode; title?: string; saveLabel?: string; people?: ReactNode; ready?: boolean }) {
   const { t, locale } = useI18n();
   const mounted = useMounted();
   const reduce = useReduceMotion();
@@ -155,12 +156,17 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
   };
   const named = what.trim().replace(/\s+/g, " ");
   const said = note.trim().replace(/\s+/g, " ");
-  const canSave = cents > 0 && !!named && !saved;
+  const canSave = cents > 0 && !!named && !saved && ready;
   const save = () => {
     if (!canSave) return;
     haptic("success");
-    setSaved(Date.now());
     const cost = { what: named, cents, ...(said ? { note: said } : {}) };
+    // Sent, it goes at once.
+    if (saveLabel) {
+      onSave(cost);
+      return onClose();
+    }
+    setSaved(Date.now());
     window.setTimeout(() => {
       onSave(cost);
       onClose();
@@ -189,7 +195,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
           <motion.div
             key="sheet"
             role="dialog"
-            aria-label={t("chats.plan.addExpense")}
+            aria-label={title ?? t("chats.plan.addExpense")}
             data-add-expense
             className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
@@ -202,7 +208,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
               <span className="w-[5.5rem]"><button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 place-items-center rounded-full bg-white/[0.12] transition-transform active:scale-90">
                 <X size={18} strokeWidth={2.2} aria-hidden />
               </button></span>
-              <h2 className="text-[16px] font-semibold">{t("chats.plan.addExpense")}</h2>
+              <h2 className="text-[16px] font-semibold">{title ?? t("chats.plan.addExpense")}</h2>
               <span className="flex h-10 w-[5.5rem] items-center justify-end">{currencyButton}</span>
             </div>
             <div className="flex flex-col items-center pt-4 pb-2">
@@ -218,7 +224,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
                   ["what", what, setWhat, t("settings.account.name"), PLAN_COST_CHARS],
                   ["note", note, setNote, t("groups.board.notes"), PLAN_COST_NOTE_CHARS],
                 ] as const
-              ).map(([id, value, set, label, max], i) => (
+              ).slice(0, title ? 1 : 2).map(([id, value, set, label, max], i) => (
                 <div key={id} className={cn("flex h-[52px] items-center ps-4 pe-2", i > 0 && "shadow-[inset_0_0.5px_0_rgb(255_255_255/0.16)]")}>
                   <input
                     value={value}
@@ -239,6 +245,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
                 </div>
               ))}
             </div>
+            {people}
             <div className="mt-2.5 grid grid-cols-3 gap-1.5">
               {keys.map((k, i) =>
                 k ? (
@@ -259,7 +266,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
             </div>
             <button
               type="button"
-              disabled={!cents || !named}
+              disabled={!cents || !named || !ready}
               onClick={save}
               data-expense-save
               className={cn("relative mt-3 flex h-14 items-center justify-center gap-2 overflow-hidden rounded-full text-[16px] font-semibold transition-[opacity,scale,background-color] active:scale-[0.98] disabled:opacity-40", saved ? "bg-[#2fb457] text-white" : "metal")}
@@ -271,7 +278,7 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
                       <Check size={19} strokeWidth={2.6} aria-hidden /> {t("chats.plan.saved")}
                     </>
                   ) : (
-                    t("chats.plan.saveExpense")
+                    (saveLabel ?? t("chats.plan.saveExpense"))
                   )}
                 </motion.span>
               </AnimatePresence>

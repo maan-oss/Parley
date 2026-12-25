@@ -965,4 +965,10 @@ export const te: Translation<typeof en> = {
   "slowMode.on": "స్లో మోడ్ ఆన్‌లో ఉంది, {time} ఆగండి",
   "search.asList": "జాబితాగా చూపు",
   "search.asChat": "చాట్‌గా చూపు",
+  "eta.onlyYou": "మీరు మాత్రమే",
+  "bill.menu": "బిల్లును పంచుకోండి",
+  "bill.total": "మొత్తం",
+  "bill.each": "ఒక్కొక్కరికి",
+  "bill.settled": "అన్నీ చెల్లించారు",
+  "bill.paid": "{name} {what} కోసం {amount} చెల్లించారు",
 };

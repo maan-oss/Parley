@@ -280,6 +280,9 @@ export interface Meta {
   arrived?: Arrival;
   // A text that asks the people in the chat where they are (location-ask.tsx): drawn as a card with a way to answer.
   locAsk?: 1;
+  // A bill split in the chat, and a share of one that has been paid (bill-card.tsx). Inside the sealed payload only.
+  bill?: Bill;
+  billPaid?: BillPaid;
   // The content key of a message's sealed parts, as its payload carries it (base64). Set in the browser only: the server
   // never keeps it.
   key?: string;
@@ -340,6 +343,19 @@ interface LiveShare {
   at: number;
   // Set when the sender stopped sharing early.
   ended?: number;
+}
+
+// What it was, how much in the currency's smallest unit, and who it is split between (whoever sent it paid, and is one of them).
+export interface Bill {
+  what: string;
+  cents: number;
+  cur: string;
+  ids: Id[];
+}
+// The bill, and whose share: the sender's own, or, from whoever sent the bill, somebody else's.
+export interface BillPaid {
+  bill: Id;
+  who: Id;
 }
 
 export interface LiveDest {

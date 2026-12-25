@@ -1029,4 +1029,10 @@ export const sl: Translation<typeof en> = {
   "slowMode.on": "Počasni način je vklopljen, počakaj {time}",
   "search.asList": "Prikaži kot seznam",
   "search.asChat": "Prikaži kot klepet",
+  "eta.onlyYou": "Samo vi",
+  "bill.menu": "Razdeli račun",
+  "bill.total": "Skupaj",
+  "bill.each": "Na osebo",
+  "bill.settled": "Vse je plačano",
+  "bill.paid": "{name}: plačano {amount} za {what}",
 };

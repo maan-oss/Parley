@@ -965,4 +965,10 @@ export const sw: Translation<typeof en> = {
   "slowMode.on": "Hali ya polepole imewashwa, subiri {time}",
   "search.asList": "Onyesha kama orodha",
   "search.asChat": "Onyesha kama gumzo",
+  "eta.onlyYou": "Wewe tu",
+  "bill.menu": "Gawana bili",
+  "bill.total": "Jumla",
+  "bill.each": "Kwa kila mtu",
+  "bill.settled": "Yote yamelipwa",
+  "bill.paid": "{name} amelipa {amount} kwa {what}",
 };

@@ -1037,4 +1037,10 @@ export const ga: Translation<typeof en> = {
   "slowMode.on": "Tá an mód mall ar siúl, fan {time}",
   "search.asList": "Taispeáin mar liosta",
   "search.asChat": "Taispeáin mar chomhrá",
+  "eta.onlyYou": "Tusa amháin",
+  "bill.menu": "Roinn bille",
+  "bill.total": "Iomlán",
+  "bill.each": "An duine",
+  "bill.settled": "Gach rud íoctha",
+  "bill.paid": "D’íoc {name} {amount} ar {what}",
 };

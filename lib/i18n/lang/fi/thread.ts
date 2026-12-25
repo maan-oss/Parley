@@ -965,4 +965,10 @@ export const fi: Translation<typeof en> = {
   "slowMode.on": "Hidas tila on päällä, odota {time}",
   "search.asList": "Näytä luettelona",
   "search.asChat": "Näytä keskusteluna",
+  "eta.onlyYou": "Vain sinä",
+  "bill.menu": "Jaa lasku",
+  "bill.total": "Yhteensä",
+  "bill.each": "Henkilöä kohti",
+  "bill.settled": "Kaikki maksettu",
+  "bill.paid": "{name} maksoi {amount}: {what}",
 };

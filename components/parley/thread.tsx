@@ -65,6 +65,7 @@ import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
 import { Composer } from "./composer";
+import { EtaShare, askedJustNow } from "./eta-share";
 import { PhoneGlyph as Phone, VideoGlyph } from "./call-glyphs";
 import { DisappearingSheet, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
@@ -819,6 +820,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const line = activityLine(active.map((x) => ({ name: x.user.name.split(" ")[0], kind: x.kind })), false, "header", t, locale);
     return line ? active.filter((x) => x.kind === line.kind).map((x) => ({ ...x.user, kind: line.kind, line: line.text })) : [];
   }, [active, t, locale]);
+  // Someone has just asked how far away you are: Share ETA under their message (eta-share.tsx).
+  const etaAsk = useMemo(() => (!chat || chat.exited || listing ? null : askedJustNow(messages, state.me.id, Date.now())), [chat, listing, messages, state.me.id]);
   const lastTypers = useRef(0);
   useEffect(() => {
     const el = scrollRef.current;
@@ -1462,7 +1465,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
-    const editable = (m.kind === "text" && !m.meta.statusMention && !m.meta.locAsk) || m.kind === "poll" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
+    const editable = (m.kind === "text" && !m.meta.statusMention && !m.meta.locAsk && !m.meta.bill && !m.meta.billPaid) || m.kind === "poll" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
     if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
@@ -2059,6 +2062,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               </div>
             ))}
 
+            {etaAsk && typers.length === 0 && <EtaShare key={etaAsk.id} ask={etaAsk} messages={messages} indent={isGroup} />}
             <AnimatePresence initial={false}>
               {typers.length > 0 && (
                 <TypingBubble key="typing" id={typers[0].id} kind={typers[0].kind} line={typers[0].line} name={typers[0].name} hue={typers[0].hue} photo={typers[0].photo} isGroup={isGroup} />
@@ -2384,7 +2388,7 @@ function forwardable(m: Message): boolean {
 // the clear (an event) carries no count, so the server never has one.
 function forwardInput(m: Message): SendInput & { forwarded: true } {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "askedBy", "resent", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "askedBy", "resent", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived", "locAsk", "bill", "billPaid"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));

@@ -194,8 +194,8 @@ internal fun mapSeed(lat: Double, lng: Double) = String.format(java.util.Locale.
  * leaves the phone to draw it.
  */
 @Composable
-internal fun MapArt(seed: String, dim: Boolean, modifier: Modifier, content: @Composable BoxScope.() -> Unit = {}) {
-    val dark = P.colors.dark
+internal fun MapArt(seed: String, dim: Boolean, modifier: Modifier, night: Boolean = false, content: @Composable BoxScope.() -> Unit = {}) {
+    val dark = night || P.colors.dark
     val plan = remember(seed) { mapPlan(seedOf(seed)) }
     val shown = remember(seed) { Animatable(0f) }
     LaunchedEffect(seed) { shown.animateTo(1f, tween(350)) }
@@ -269,7 +269,7 @@ private fun DrawScope.drawPlan(plan: MapPlan, k: Float, dark: Boolean, dim: Bool
  */
 @Composable
 private fun CardMap(lat: Double, lng: Double, dest: Pair<Double, Double>?, seed: String, dim: Boolean, modifier: Modifier, pin: @Composable BoxScope.() -> Unit) {
-    if (lat.isNaN() || lng.isNaN()) return MapArt(seed, dim, modifier, pin)
+    if (lat.isNaN() || lng.isNaN()) return MapArt(seed, dim, modifier, content = pin)
     // It moves to its next place rather than being there at once.
     @Suppress("NAME_SHADOWING") val (lat, lng) = glide(lat, lng)
     val c = P.colors
@@ -472,30 +472,24 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
         destName.isNotEmpty() -> t("thread.location.heading", "place" to destName)
         else -> t("thread.location.headingPin")
     }
-    val subline = if (running) t("thread.location.updated", "time" to Fmt.clock(updated)) else t("thread.location.lastUpdated", "time" to Fmt.clock(updated))
-    Column(Modifier.width(240.dp)) {
-        Box { CardMap(lat, lng, dest?.let { it.optDouble("lat") to it.optDouble("lng") }?.takeIf { running }, m.id, !running, Modifier.padding(3.dp).fillMaxWidth().height(132.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
-            AvatarPin(who.first, who.second, who.third, running, 30.dp)
-        }
-        if (running) EtaChip(m.id, updated, Modifier.align(Alignment.TopStart).padding(3.dp)) }
-        // Two lines and no more: where it stands (live until, or how far to go) with its live dot, then when it last moved beside
-        // the time; the map itself opens Maps. The sharer's own has a small Stop pill.
-        Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 7.dp, bottom = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (running) Box(Modifier.size(12.dp).background(Color(0xFF30C35A).copy(alpha = 0.25f), CircleShape).padding(2.5.dp).background(Color(0xFF30C35A), CircleShape))
-                Txt(headline, title, color = fg, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-            }
-            Row(Modifier.fillMaxWidth().padding(top = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                Txt(if (running && dest != null) t("thread.location.stopsAtOrUntil", "time" to Fmt.clock(until)) else subline, small, color = fg.copy(alpha = 0.65f), maxLines = 2, modifier = Modifier.weight(1f).padding(end = 8.dp))
-                MetaRow(time, meta, ticks, m.edited)
-            }
-            if (m.mine && running) {
-                Box(
-                    Modifier.padding(top = 8.dp).height(30.dp).clip(CircleShape).background(fg.copy(alpha = 0.1f))
-                        .press(scaleTo = 0.96f) { app.parley.android.data.LiveLocationService.stop(context, m.id) }.padding(horizontal = 14.dp),
-                    contentAlignment = Alignment.Center,
-                ) { Txt(t("thread.location.stop"), P.type.subhead.copy(fontSize = 13.sp), color = if (fg.luminance() > 0.5f) Color(0xFFFF8A75) else c.destructive, weight = FontWeight.SemiBold) }
-            }
-        }
-    }
+    // Quiet for a while, it says when it was last heard from rather than that it is live.
+    val quiet = running && now - updated > 4 * 60_000L
+    // Its line draws itself once, as it comes.
+    val fresh = remember { System.currentTimeMillis() - m.createdAt < 12_000L }
+    WayCard(
+        m.id, if (point) lat to lng else null, dest?.let { it.optDouble("lat") to it.optDouble("lng") }?.takeIf { running || !point }, WayPerson(who.first, who.second, who.third), running, fresh,
+        name = who.first.trim().substringBefore(' '),
+        state = if (!running) null else if (quiet) WayState(false, t("thread.location.updated", "time" to Fmt.clock(updated))) else WayState(true, t("thread.location.mode.live")),
+        line = headline,
+        modifier = Modifier.width(262.dp).press(enabled = point, scaleTo = 0.985f, onClick = open),
+        chip = { if (running && left != null) EtaChip(m.id, updated, left, Modifier.align(Alignment.TopStart)) },
+        action = {
+            if (m.mine && running) Box(
+                Modifier.align(Alignment.TopEnd).padding(10.dp).height(27.dp).background(Color.Black.copy(alpha = 0.62f), CircleShape)
+                    .press(scaleTo = 0.95f) { app.parley.android.data.LiveLocationService.stop(context, m.id) }.padding(horizontal = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) { Txt(t("thread.location.stop"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color(0xFFFF8A75), weight = FontWeight.SemiBold) }
+        },
+        stamp = { MetaRow(time, Color.White.copy(alpha = 0.7f), ticks, m.edited) },
+    )
 }

@@ -965,4 +965,10 @@ export const vi: Translation<typeof en> = {
   "slowMode.on": "Chế độ chậm đang bật, chờ {time}",
   "search.asList": "Hiện dạng danh sách",
   "search.asChat": "Hiện dạng đoạn chat",
+  "eta.onlyYou": "Chỉ mình bạn",
+  "bill.menu": "Chia hóa đơn",
+  "bill.total": "Tổng cộng",
+  "bill.each": "Mỗi người",
+  "bill.settled": "Đã trả đủ",
+  "bill.paid": "{name} đã trả {amount} cho {what}",
 };

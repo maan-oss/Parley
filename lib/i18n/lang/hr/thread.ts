@@ -997,4 +997,10 @@ export const hr: Translation<typeof en> = {
   "slowMode.on": "Spori način je uključen, pričekaj {time}",
   "search.asList": "Prikaži kao popis",
   "search.asChat": "Prikaži kao razgovor",
+  "eta.onlyYou": "Samo vi",
+  "bill.menu": "Podijeli račun",
+  "bill.total": "Ukupno",
+  "bill.each": "Po osobi",
+  "bill.settled": "Sve je plaćeno",
+  "bill.paid": "{name}: plaćeno {amount} za {what}",
 };

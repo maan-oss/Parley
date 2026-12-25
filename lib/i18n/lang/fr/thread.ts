@@ -979,4 +979,10 @@ export const fr: Translation<typeof en> = {
   "slowMode.on": "Le mode lent est activé, attendez {time}",
   "search.asList": "Afficher en liste",
   "search.asChat": "Afficher en discussion",
+  "eta.onlyYou": "Vous seul",
+  "bill.menu": "Partager une addition",
+  "bill.total": "Total",
+  "bill.each": "Par personne",
+  "bill.settled": "Tout est réglé",
+  "bill.paid": "{name} a payé {amount} pour {what}",
 };

@@ -995,4 +995,10 @@ export const sr: Translation<typeof en> = {
   "slowMode.on": "Спори режим је укључен, сачекај {time}",
   "search.asList": "Прикажи као листу",
   "search.asChat": "Прикажи као ћаскање",
+  "eta.onlyYou": "Само ви",
+  "bill.menu": "Подели рачун",
+  "bill.total": "Укупно",
+  "bill.each": "По особи",
+  "bill.settled": "Све је плаћено",
+  "bill.paid": "{name}: плаћено {amount} за {what}",
 };

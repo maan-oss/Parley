@@ -995,4 +995,10 @@ export const ro: Translation<typeof en> = {
   "slowMode.on": "Modul lent este activ, așteaptă {time}",
   "search.asList": "Arată ca o listă",
   "search.asChat": "Arată ca o conversație",
+  "eta.onlyYou": "Doar tu",
+  "bill.menu": "Împarte nota",
+  "bill.total": "Total",
+  "bill.each": "De persoană",
+  "bill.settled": "Totul e plătit",
+  "bill.paid": "{name} a plătit {amount} pentru {what}",
 };

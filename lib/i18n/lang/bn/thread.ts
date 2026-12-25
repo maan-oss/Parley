@@ -965,4 +965,10 @@ export const bn: Translation<typeof en> = {
   "slowMode.on": "স্লো মোড চালু, {time} অপেক্ষা করুন",
   "search.asList": "তালিকা হিসেবে দেখান",
   "search.asChat": "চ্যাট হিসেবে দেখান",
+  "eta.onlyYou": "শুধু আপনি",
+  "bill.menu": "বিল ভাগ করুন",
+  "bill.total": "মোট",
+  "bill.each": "জনপ্রতি",
+  "bill.settled": "সব মিটে গেছে",
+  "bill.paid": "{name} {what}-এর জন্য {amount} দিয়েছেন",
 };

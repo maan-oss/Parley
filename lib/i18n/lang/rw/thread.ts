@@ -965,4 +965,10 @@ export const rw: Translation<typeof en> = {
   "slowMode.on": "Uburyo butinda burakora, tegereza {time}",
   "search.asList": "Erekana nk’urutonde",
   "search.asChat": "Erekana nk’ikiganiro",
+  "eta.onlyYou": "Wowe gusa",
+  "bill.menu": "Gabanya fagitire",
+  "bill.total": "Byose hamwe",
+  "bill.each": "Kuri buri muntu",
+  "bill.settled": "Byose byishyuwe",
+  "bill.paid": "{name} yishyuye {amount} kuri {what}",
 };

@@ -965,4 +965,10 @@ export const sq: Translation<typeof en> = {
   "slowMode.on": "Modaliteti i ngadaltë është aktiv, prit {time}",
   "search.asList": "Shfaq si listë",
   "search.asChat": "Shfaq si bisedë",
+  "eta.onlyYou": "Vetëm ju",
+  "bill.menu": "Ndaj një faturë",
+  "bill.total": "Gjithsej",
+  "bill.each": "Për person",
+  "bill.settled": "Gjithçka e paguar",
+  "bill.paid": "{name} pagoi {amount} për {what}",
 };

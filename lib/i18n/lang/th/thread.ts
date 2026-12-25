@@ -965,4 +965,10 @@ export const th: Translation<typeof en> = {
   "slowMode.on": "โหมดช้าเปิดอยู่ รอ {time}",
   "search.asList": "แสดงเป็นรายการ",
   "search.asChat": "แสดงเป็นแชท",
+  "eta.onlyYou": "เห็นเฉพาะคุณ",
+  "bill.menu": "หารบิล",
+  "bill.total": "รวม",
+  "bill.each": "ต่อคน",
+  "bill.settled": "จ่ายครบแล้ว",
+  "bill.paid": "{name} จ่าย {amount} ค่า {what}",
 };

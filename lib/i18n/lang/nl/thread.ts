@@ -965,4 +965,10 @@ export const nl: Translation<typeof en> = {
   "slowMode.on": "Langzame modus staat aan, wacht {time}",
   "search.asList": "Als lijst tonen",
   "search.asChat": "Als chat tonen",
+  "eta.onlyYou": "Alleen jij",
+  "bill.menu": "Rekening splitsen",
+  "bill.total": "Totaal",
+  "bill.each": "Per persoon",
+  "bill.settled": "Alles betaald",
+  "bill.paid": "{name} heeft {amount} betaald voor {what}",
 };

@@ -92,6 +92,7 @@ export function LocationSheet({
   onSendPin,
   onShareLive,
   preset,
+  way = false,
 }: {
   open: boolean;
   onClose: () => void;
@@ -99,11 +100,13 @@ export function LocationSheet({
   onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest, checkIn?: number) => void;
   // Opened to share the way to somewhere already known (a plan's place, plan-way.tsx): live, until arriving there.
   preset?: LiveDest | null;
+  // The same, with the place still to be picked.
+  way?: boolean;
 }) {
   const { t } = useI18n();
   return (
     <PickerSheet open={open} onClose={onClose} title={t("thread.location.share")} layer={preset ? "z-[60]" : undefined}>
-      <LocationBody key={preset ? `${preset.lat},${preset.lng}` : "free"} onSendPin={onSendPin} onShareLive={onShareLive} preset={preset ?? null} />
+      <LocationBody key={preset ? `${preset.lat},${preset.lng}` : way ? "way" : "free"} onSendPin={onSendPin} onShareLive={onShareLive} preset={preset ?? null} way={way} />
     </PickerSheet>
   );
 }
@@ -171,7 +174,7 @@ function noteAsked() {
   }
 }
 
-function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | null; onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest, checkIn?: number) => void }) {
+function LocationBody({ onSendPin, onShareLive, preset, way }: { preset: LiveDest | null; way: boolean; onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest, checkIn?: number) => void }) {
   const { t, locale, lang, format } = useI18n();
   const { state } = useApp();
   const still = useReduceMotion();
@@ -181,7 +184,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
     return known ? { status: "ok", lat: known.lat, lng: known.lng, accuracy: known.accuracy } : { status: "locating" };
   });
   const [attempt, setAttempt] = useState(0);
-  const [length, setLength] = useState<LiveChoice>(preset ? "arrive" : LIVE_DURATIONS[0].ms);
+  const [length, setLength] = useState<LiveChoice>(preset || way ? "arrive" : LIVE_DURATIONS[0].ms);
   // "Until I arrive": the destination, the search for one, and a pin being dropped for one on the map (Google only).
   const [dest, setDest] = useState<LiveDest | null>(preset ?? null);
   // Check in: when they're told if you haven't arrived (ms), or off.
@@ -196,7 +199,7 @@ function LocationBody({ onSendPin, onShareLive, preset }: { preset: LiveDest | n
   const [step, setStep] = useState<"pick" | "background">("pick");
   const [checking, setChecking] = useState(false);
   const native = hasNativePlugin("ParleyLocation", "android");
-  const [mode, setMode] = useState<LocationMode>(preset ? "live" : "current");
+  const [mode, setMode] = useState<LocationMode>(preset || way ? "live" : "current");
   // The name found by the server for a square, by its key (no Maps key). A key that doesn't match the current spot's means it's being looked up.
   const [place, setPlace] = useState<{ key: string; label: string | null } | null>(null);
   // Where the pin is in pinned-spot mode: wherever the map was last left. Until the map is moved, it is where you are.

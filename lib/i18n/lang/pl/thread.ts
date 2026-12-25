@@ -1025,4 +1025,10 @@ export const pl: Translation<typeof en> = {
   "slowMode.on": "Tryb powolny jest włączony, poczekaj {time}",
   "search.asList": "Pokaż jako listę",
   "search.asChat": "Pokaż jako czat",
+  "eta.onlyYou": "Tylko Ty",
+  "bill.menu": "Podziel rachunek",
+  "bill.total": "Razem",
+  "bill.each": "Na osobę",
+  "bill.settled": "Wszystko zapłacone",
+  "bill.paid": "{name}: zapłacono {amount} za {what}",
 };

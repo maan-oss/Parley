@@ -965,4 +965,10 @@ export const pa: Translation<typeof en> = {
   "slowMode.on": "ਸਲੋ ਮੋਡ ਚਾਲੂ ਹੈ, {time} ਉਡੀਕੋ",
   "search.asList": "ਸੂਚੀ ਵਜੋਂ ਦਿਖਾਓ",
   "search.asChat": "ਚੈਟ ਵਜੋਂ ਦਿਖਾਓ",
+  "eta.onlyYou": "ਸਿਰਫ਼ ਤੁਸੀਂ",
+  "bill.menu": "ਬਿੱਲ ਵੰਡੋ",
+  "bill.total": "ਕੁੱਲ",
+  "bill.each": "ਪ੍ਰਤੀ ਵਿਅਕਤੀ",
+  "bill.settled": "ਸਭ ਚੁਕਾ ਦਿੱਤਾ",
+  "bill.paid": "{name} ਨੇ {what} ਲਈ {amount} ਦਿੱਤੇ",
 };

@@ -977,4 +977,10 @@ export const he: Translation<typeof en> = {
   "slowMode.on": "המצב האיטי פועל, יש להמתין {time}",
   "search.asList": "הצגה כרשימה",
   "search.asChat": "הצגה כצ׳אט",
+  "eta.onlyYou": "רק לך",
+  "bill.menu": "פיצול חשבון",
+  "bill.total": "סך הכול",
+  "bill.each": "לאדם",
+  "bill.settled": "הכול שולם",
+  "bill.paid": "{name}: שולמו {amount} עבור {what}",
 };

@@ -224,7 +224,7 @@ try {
     await A.locator("[data-attach=more]").click();
     await A.locator("[data-attach=back]").waitFor({ timeout: T });
     const rest = (await menu.getByRole("button").allInnerTexts()).map((s) => s.trim());
-    if (rest.join("|") !== ["Ask where they are", "Scan", "Audio", "Schedule", "Back"].join("|")) throw new Error(rest.join(", "));
+    if (rest.join("|") !== ["Ask where they are", "Scan", "Audio", "Split a bill", "Schedule", "Back"].join("|")) throw new Error(rest.join(", "));
     await A.keyboard.press("Escape");
     await menu.waitFor({ state: "detached", timeout: T });
   })());

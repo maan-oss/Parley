@@ -2652,8 +2652,8 @@ impl Engine {
         }
         let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
         let has = |k: &str| meta.get(k).map(|p| p.is_object()).unwrap_or(false);
-        // A text with meta asks where someone is (location-ask.tsx), or carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
-        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention") && meta.get("locAsk").is_none()) {
+        // A text with meta asks where someone is (location-ask.tsx), splits a bill or pays a share of one (bill-card.tsx), or carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
+        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention") && meta.get("locAsk").is_none() && !has("bill") && !has("billPaid")) {
             return Err(fail("failed"));
         }
         let id = self.inner.queue_message_with(&chat_id, &kind, body, meta, reply_to, vec![])?;
@@ -2898,7 +2898,7 @@ impl Engine {
         }
         let mut meta = m.get("meta").cloned().unwrap_or(json!({}));
         if let Value::Object(o) = &mut meta {
-            for k in SERVER_META.iter().chain(["rk", "forwards", "viewOnce", "edited", "pinned"].iter()) {
+            for k in SERVER_META.iter().chain(["rk", "forwards", "viewOnce", "edited", "pinned", "locAsk", "bill", "billPaid"].iter()) {
                 o.remove(*k);
             }
         }

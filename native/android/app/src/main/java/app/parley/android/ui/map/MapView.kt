@@ -104,7 +104,8 @@ class MapCamera(lat: Double, lng: Double, zoom: Double) {
 }
 
 /** The map's pen: everything it draws with, kept between frames. */
-internal class MapPen(private val ink: MapInk, private val density: Float) {
+/** `named`: with the names of places and roads on it. */
+internal class MapPen(private val ink: MapInk, private val density: Float, private val named: Boolean = true) {
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
     private val words = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { strokeJoin = Paint.Join.ROUND }
@@ -168,7 +169,7 @@ internal class MapPen(private val ink: MapInk, private val density: Float) {
             }
         }
         line.pathEffect = null
-        names(canvas, w, h, zoom, tiles, clear)
+        if (named) names(canvas, w, h, zoom, tiles, clear)
     }
 
     private fun names(canvas: Canvas, w: Float, h: Float, zoom: Double, tiles: List<Placed>, clear: List<RectF>) {
@@ -301,16 +302,16 @@ internal fun MapCamera.at(lat: Double, lng: Double, w: Float, h: Float, density:
 
 /**
  * The map. `still`: a small one in a chat, which a finger scrolls past. `pins` stand on it by their place, a name's room kept clear
- * round each; `under` is drawn on the map beneath them (a line on the way somewhere).
+ * round each; `night`: dark whatever the app is, and with no names, for a card whose own words stand over it; `under` is drawn on the map beneath them (a line on the way somewhere).
  */
 @Composable
 fun MapView(
     camera: MapCamera, modifier: Modifier = Modifier, still: Boolean = false, pins: List<MapPin> = emptyList(),
-    under: (Canvas.(at: (Double, Double) -> Pair<Float, Float>) -> Unit)? = null, onReady: () -> Unit = {},
+    under: (Canvas.(at: (Double, Double) -> Pair<Float, Float>) -> Unit)? = null, night: Boolean = false, onReady: () -> Unit = {},
 ) {
-    val dark = P.colors.dark
+    val dark = night || P.colors.dark
     val density = LocalDensity.current.density
-    val pen = remember(dark, density) { MapPen(if (dark) MapInk.NIGHT else MapInk.DAY, density) }
+    val pen = remember(dark, density) { MapPen(if (dark) MapInk.NIGHT else MapInk.DAY, density, named = !night) }
     BoxWithConstraints(modifier.clipToBounds().semantics { contentDescription = "© OpenStreetMap" }) {
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         var came by remember { mutableIntStateOf(0) }

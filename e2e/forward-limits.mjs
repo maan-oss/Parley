@@ -248,9 +248,7 @@ try {
   await sheet(B).waitFor({ state: "detached", timeout: T });
 
   // A broadcast list is never offered as a place to forward to.
-  await B.goto(`${BASE}/new/chat`);
-  await B.getByText("New broadcast list", { exact: true }).click();
-  await B.waitForURL("**/new/broadcast", { timeout: T });
+  await B.goto(`${BASE}/new/broadcast`);
   for (const who of [CY, DEE]) await B.getByRole("checkbox", { name: new RegExp(who.name) }).click();
   await B.getByRole("button", { name: "Next", exact: true }).click();
   await B.getByLabel("List name").fill(LIST);

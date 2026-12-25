@@ -965,4 +965,10 @@ export const ky: Translation<typeof en> = {
   "slowMode.on": "Жай режим күйүк, {time} күтүңүз",
   "search.asList": "Тизме катары көрсөтүү",
   "search.asChat": "Чат катары көрсөтүү",
+  "eta.onlyYou": "Сиз гана",
+  "bill.menu": "Эсепти бөлүшүү",
+  "bill.total": "Жалпы",
+  "bill.each": "Бир кишиге",
+  "bill.settled": "Баары төлөндү",
+  "bill.paid": "{name} {what} үчүн {amount} төлөдү",
 };

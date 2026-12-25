@@ -965,4 +965,10 @@ export const ja: Translation<typeof en> = {
   "slowMode.on": "低速モードがオンです。{time}待ってください",
   "search.asList": "リストで表示",
   "search.asChat": "チャットで表示",
+  "eta.onlyYou": "自分だけに表示",
+  "bill.menu": "割り勘する",
+  "bill.total": "合計",
+  "bill.each": "1人あたり",
+  "bill.settled": "全員支払い済み",
+  "bill.paid": "{name}さんが{what}の{amount}を支払いました",
 };

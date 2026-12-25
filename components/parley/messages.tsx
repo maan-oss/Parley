@@ -62,7 +62,6 @@ import { cancelDownload, cancelPrefetch, downloadFile, isOnDevice, pauseDownload
 import { Swap, TransferLine, TransferRing, transferText, type TransferState } from "./transfer";
 import { forgetLiveShare } from "./live-location";
 import { arrivalOf, useLivePoint } from "./live-points";
-import { AvatarPin, DrawnTrail } from "./live-map";
 import type { ViewerItem } from "./viewer";
 import { mediaIdFor, uploadBlob } from "./upload";
 import { ViewOnceViewer } from "./viewer-load";
@@ -81,7 +80,9 @@ import dynamic from "next/dynamic";
 
 // A plan's link drawn as the plan (plan-card.tsx), loaded only for a chat that has one. It keeps its height while it loads.
 import { StateButton } from "./state-button";
-import { EtaChip, PollBar, SongFile, SongLink, isSong, songIn } from "./message-cards";
+import { PollBar, SongFile, SongLink, isSong, songIn } from "./message-cards";
+import { BillCard, billOf } from "./bill-card";
+import { EtaChip, WayCard } from "./way-card";
 const PlanCard = dynamic(() => import("./plan-card").then((m) => m.PlanCard), {
   ssr: false,
   loading: () => <span className="skeleton-bar block h-[194px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
@@ -1215,6 +1216,14 @@ function Content({
           </Bubble>
         );
       }
+      const bill = billOf(m);
+      if (bill)
+        return (
+          <Bubble mine={mine} tail={tail} className="w-[270px] max-w-full overflow-hidden p-0">
+            {hasHeader && <div className="dark bg-black px-3 pt-1.5 pb-0.5 text-white">{header}</div>}
+            <BillCard m={m} bill={bill} mine={mine} stamp={<Stamp m={m} mine={mine} />} />
+          </Bubble>
+        );
       // One to three emoji: large, with no bubble. The time and ticks sit at their bottom-end corner on the same small pill
       // as a sticker's, for the sender and the receiver alike (BareStamp).
       if (jumbo) {
@@ -4237,6 +4246,8 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   const point = useLivePoint(m.meta);
   // A pin without a name of its own shows the spot's name from Google (when there is a key); a live share has none here.
   const named = usePlaceName(live || m.meta.arrived ? null : point);
+  // A live share's line draws itself once, as it comes.
+  const [fresh] = useState(() => Date.now() - m.createdAt < 12_000);
   const sender = state.users[m.senderId];
   // The pin carries the sender's photo.
   const who = sender ? { name: sender.name, hue: sender.hue, photo: sender.photo } : null;
@@ -4343,7 +4354,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
   // A live share moves, so its map is drawn from the message rather than from where the person is right now.
   return (
     <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
-      {header && <div className="px-3 pt-2">{header}</div>}
+      {header && <div className="dark bg-[#1c1e22] px-3 pt-2 pb-1 text-white">{header}</div>}
       <div
         className="flex w-full min-w-0 flex-col"
         data-live-location={m.id}
@@ -4354,40 +4365,44 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
         data-live-arrived={arrival ? "true" : undefined}
       >
         {(() => {
-          const map = mapsEnabled && point ? (
-            <GoogleMap center={point} to={dest ?? null} dim={!running} className="h-[132px] w-full rounded-none" />
-          ) : dest ? (
-            <DrawnTrail id={m.id} from={point} to={dest} user={sender} running={running} className="rounded-none" />
-          ) : (
-            <MapArt id={m.id} dim={!running} className="rounded-none">
-              {point && <StillMap look={{ lat: point.lat, lng: point.lng, zoom: 15.2 }} dim={!running} />}
-              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                <AvatarPin user={sender} running={running} size={38} />
-              </span>
-            </MapArt>
+          const chip = running && left !== null && dest ? <EtaChip id={m.id} left={left} at={live.at} /> : null;
+          // Quiet for a while, it says when it was last heard from rather than that it is live.
+          const quiet = running && (now ?? live.at) - live.at > 4 * 60_000;
+          const card = (
+            <WayCard
+              id={m.id}
+              from={point}
+              to={dest && (running || !point) ? dest : null}
+              user={sender}
+              running={running}
+              fresh={fresh}
+              chip={chip}
+              name={(sender?.name ?? "?").split(" ")[0]}
+              live={running ? (quiet ? { dot: false, text: t("thread.location.updated", { time: format.clock(live.at) }) } : { dot: true, text: t("thread.location.mode.live") }) : null}
+              line={
+                running || !arrival ? (
+                  headline
+                ) : (
+                  <>
+                    <span>{headline}</span> <span className="opacity-70">{subline}</span>
+                  </>
+                )
+              }
+              stamp={<Stamp m={m} mine={mine} />}
+            />
           );
           // The map is the way into Maps.
-          const on = running && left !== null ? <EtaChip id={m.id} left={left} at={live.at} /> : null;
-          return point ? <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} label={t("thread.location.openMaps")} className="relative block overflow-hidden">{map}{on}</MapsAnchor> : map;
+          return (
+            <div className="relative">
+              {point ? <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} label={t("thread.location.openMaps")} className="block">{card}</MapsAnchor> : card}
+              {mine && running && (
+                <button type="button" onClick={stop} className="absolute end-2.5 top-2.5 z-[3] h-[27px] rounded-full bg-black/62 px-3 text-[12.5px] font-semibold text-[#ff8a75] transition-transform focus-light active:scale-95">
+                  {t("thread.location.stop")}
+                </button>
+              )}
+            </div>
+          );
         })()}
-        {/* Two lines and no more: where it stands (live until, how far to go) with its live dot, then when it last moved beside
-            the time. The map opens Maps (on a phone the map is the way in); the sharer's own has a small Stop pill. */}
-        <div className="px-3 pt-2 pb-2">
-          <p className="flex items-center gap-1.5 text-[14.5px] font-medium">
-            {running && <span aria-hidden className="size-2 shrink-0 rounded-full bg-[#30c35a] shadow-[0_0_0_3px_rgb(48_195_90/0.25)]" />}
-            {!running && arrival && <MapPinCheck aria-hidden size={15} strokeWidth={2} className="shrink-0" />}
-            <span dir="auto" suppressHydrationWarning className="min-w-0 truncate">{headline}</span>
-          </p>
-          <div className="mt-0.5 flex items-center gap-2">
-            <p suppressHydrationWarning className="min-w-0 flex-1 truncate text-[12.5px] opacity-65">{running && dest ? t("thread.location.stopsAtOrUntil", { time: format.clock(live.until) }) : subline}</p>
-            <Stamp m={m} mine={mine} />
-          </div>
-          {mine && running && (
-            <button type="button" onClick={stop} className="mt-2 h-[30px] rounded-full bg-current/10 px-3.5 text-[13px] font-semibold text-[#ff8a75] transition-colors hover:bg-current/[0.16] focus-light">
-              {t("thread.location.stop")}
-            </button>
-          )}
-        </div>
       </div>
     </Bubble>
   );

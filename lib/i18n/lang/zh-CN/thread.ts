@@ -965,4 +965,10 @@ export const zhCN: Translation<typeof en> = {
   "slowMode.on": "慢速模式已开启，请等待 {time}",
   "search.asList": "以列表显示",
   "search.asChat": "以聊天显示",
+  "eta.onlyYou": "仅自己可见",
+  "bill.menu": "分摊账单",
+  "bill.total": "总计",
+  "bill.each": "每人",
+  "bill.settled": "已全部结清",
+  "bill.paid": "{name}已支付{what}的{amount}",
 };

@@ -965,4 +965,10 @@ export const mk: Translation<typeof en> = {
   "slowMode.on": "Бавниот режим е вклучен, почекај {time}",
   "search.asList": "Прикажи како список",
   "search.asChat": "Прикажи како разговор",
+  "eta.onlyYou": "Само вие",
+  "bill.menu": "Подели сметка",
+  "bill.total": "Вкупно",
+  "bill.each": "По лице",
+  "bill.settled": "Сѐ е платено",
+  "bill.paid": "{name} плати {amount} за {what}",
 };

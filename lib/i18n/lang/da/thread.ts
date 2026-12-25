@@ -965,4 +965,10 @@ export const da: Translation<typeof en> = {
   "slowMode.on": "Langsom tilstand er slået til, vent {time}",
   "search.asList": "Vis som liste",
   "search.asChat": "Vis som chat",
+  "eta.onlyYou": "Kun dig",
+  "bill.menu": "Del en regning",
+  "bill.total": "I alt",
+  "bill.each": "Pr. person",
+  "bill.settled": "Alt er betalt",
+  "bill.paid": "{name} har betalt {amount} for {what}",
 };

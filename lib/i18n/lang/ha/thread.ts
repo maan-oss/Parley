@@ -965,4 +965,10 @@ export const ha: Translation<typeof en> = {
   "slowMode.on": "Yanayin a hankali yana kunne, jira {time}",
   "search.asList": "Nuna a matsayin jeri",
   "search.asChat": "Nuna a matsayin hira",
+  "eta.onlyYou": "Kai kaɗai",
+  "bill.menu": "Raba kuɗin",
+  "bill.total": "Jimla",
+  "bill.each": "Kowane mutum",
+  "bill.settled": "An biya duka",
+  "bill.paid": "{name}: an biya {amount} don {what}",
 };

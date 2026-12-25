@@ -137,7 +137,7 @@ try {
   const composerA = A.getByRole("textbox", { name: "मैसेज", exact: true });
   await check("the composer is labelled in Hindi", composerA.waitFor({ timeout: T }));
   await check("the thread is named “Omar Lugha के साथ चैट”", A.getByRole("region", { name: `${OMAR.name} के साथ चैट` }).waitFor({ timeout: T }));
-  for (const name of ["वीडियो कॉल", "वॉइस कॉल", "चैट के विकल्प", "अटैच करें", "इमोजी और स्टिकर", "वॉइस मैसेज रिकॉर्ड करें"]) {
+  for (const name of ["कॉल करें", "चैट के विकल्प", "अटैच करें", "इमोजी और स्टिकर", "वॉइस मैसेज रिकॉर्ड करें"]) {
     await check(`thread button “${name}”`, A.getByRole("button", { name, exact: true }).first().waitFor({ timeout: T }));
   }
   // Search is in the chat's More menu on every size (commit b15ade3a), not a header key.
@@ -197,7 +197,8 @@ try {
   left = await englishLeft(menuB, omarWords);
   log(left.length === 0, "no English in the chat list menu", left.join(", "));
   await shot(B, "04-arabic-list-menu.png");
-  await B.mouse.click(195, 120);
+  await B.keyboard.press("Escape");
+  await menuB.waitFor({ state: "detached", timeout: T });
   await menuB.waitFor({ state: "detached", timeout: T });
 
   // ----- 3. Omar opens the chat and answers -----
@@ -205,7 +206,7 @@ try {
   await B.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   const composerB = B.getByRole("textbox", { name: "رسالة", exact: true });
   await check("Omar's composer is labelled in Arabic", composerB.waitFor({ timeout: T }));
-  for (const name of ["العودة إلى الدردشات", "مكالمة فيديو", "مكالمة صوتية", "خيارات إضافية", "إرفاق", "الرموز التعبيرية والملصقات", "تسجيل رسالة صوتية"]) {
+  for (const name of ["العودة إلى الدردشات", "اتصال", "خيارات إضافية", "إرفاق", "الرموز التعبيرية والملصقات", "تسجيل رسالة صوتية"]) {
     await check(`thread button “${name}”`, B.getByRole("button", { name, exact: true }).first().waitFor({ timeout: T }));
   }
   await check("the day divider says اليوم (today)", B.getByText("اليوم", { exact: true }).first().waitFor({ timeout: T }));

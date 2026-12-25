@@ -977,4 +977,10 @@ export const ptPT: Translation<typeof en> = {
   "slowMode.on": "O modo lento está ativo, aguarda {time}",
   "search.asList": "Ver como lista",
   "search.asChat": "Ver como conversa",
+  "eta.onlyYou": "Só tu",
+  "bill.menu": "Dividir uma conta",
+  "bill.total": "Total",
+  "bill.each": "Por pessoa",
+  "bill.settled": "Tudo pago",
+  "bill.paid": "{name} pagou {amount} por {what}",
 };

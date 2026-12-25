@@ -965,4 +965,10 @@ export const uz: Translation<typeof en> = {
   "slowMode.on": "Sekin rejim yoqilgan, {time} kuting",
   "search.asList": "Ro‘yxat sifatida ko‘rsatish",
   "search.asChat": "Suhbat sifatida ko‘rsatish",
+  "eta.onlyYou": "Faqat siz",
+  "bill.menu": "Hisobni bo‘lish",
+  "bill.total": "Jami",
+  "bill.each": "Kishi boshiga",
+  "bill.settled": "Hammasi to‘landi",
+  "bill.paid": "{name} {what} uchun {amount} to‘ladi",
 };

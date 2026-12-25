@@ -965,4 +965,10 @@ export const hi: Translation<typeof en> = {
   "slowMode.on": "स्लो मोड चालू है, {time} रुकें",
   "search.asList": "सूची की तरह दिखाएँ",
   "search.asChat": "चैट की तरह दिखाएँ",
+  "eta.onlyYou": "सिर्फ़ आप",
+  "bill.menu": "बिल बाँटें",
+  "bill.total": "कुल",
+  "bill.each": "प्रति व्यक्ति",
+  "bill.settled": "सब चुका दिया गया",
+  "bill.paid": "{name} ने {what} के लिए {amount} दिए",
 };

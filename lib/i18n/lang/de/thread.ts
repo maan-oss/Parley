@@ -965,4 +965,10 @@ export const de: Translation<typeof en> = {
   "slowMode.on": "Langsamer Modus ist an, warte {time}",
   "search.asList": "Als Liste anzeigen",
   "search.asChat": "Als Chat anzeigen",
+  "eta.onlyYou": "Nur du",
+  "bill.menu": "Rechnung teilen",
+  "bill.total": "Gesamt",
+  "bill.each": "Pro Person",
+  "bill.settled": "Alles beglichen",
+  "bill.paid": "{name} hat {amount} für {what} bezahlt",
 };

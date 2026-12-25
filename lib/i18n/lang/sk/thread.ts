@@ -1004,4 +1004,10 @@ export const sk: Translation<typeof en> = {
   "slowMode.on": "Pomalý režim je zapnutý, počkaj {time}",
   "search.asList": "Zobraziť ako zoznam",
   "search.asChat": "Zobraziť ako chat",
+  "eta.onlyYou": "Len vy",
+  "bill.menu": "Rozdeliť účet",
+  "bill.total": "Spolu",
+  "bill.each": "Na osobu",
+  "bill.settled": "Všetko vyrovnané",
+  "bill.paid": "{name}: zaplatené {amount} za {what}",
 };

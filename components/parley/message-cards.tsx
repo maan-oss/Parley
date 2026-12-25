@@ -2,15 +2,15 @@
 
 import "./x-motion.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Car, Check, Footprints, Pause, Play, X } from "lucide-react";
+import { Check, Pause, Play, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { LinkPreview, Message } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useReduceMotion } from "./ui";
 import { RollText } from "./roll-text";
 
-// Messages that are more than words: a song with its record, a poll's answers, and how long someone on the way
-// still needs (native/android ui/thread/Cards.kt). Each moves only when something about it does.
+// Messages that are more than words: a song with its record, and a poll's answers
+// (native/android ui/thread/Cards.kt). Each moves only when something about it does.
 
 // ----- A song -----
 
@@ -97,7 +97,7 @@ export function SongCard({ cover, title, by, open, turning, progress, label, onK
     return () => cancelAnimationFrame(raf);
   }, [turning, reduce]);
   return (
-    <div className={cn("song w-[258px] max-w-full", className)} data-open={open ? "" : undefined} data-song style={{ background: `linear-gradient(135deg, ${deep[0]}, ${deep[1]})` }}>
+    <div className={cn("song w-[258px] max-w-full", className)} data-open={open ? "" : undefined} data-turning={turning ? "" : undefined} data-song style={{ background: `linear-gradient(135deg, ${deep[0]}, ${deep[1]})` }}>
       <span aria-hidden className="song-disc">
         <span ref={face} className="song-label">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -120,6 +120,11 @@ export function SongCard({ cover, title, by, open, turning, progress, label, onK
       <span className="song-words">
         <span dir="auto" className="block truncate text-[14.5px] leading-[19px] font-semibold">{title}</span>
         <span dir="auto" className="block truncate text-[12.5px] leading-[17px] text-white/72">{by}</span>
+      </span>
+      <span aria-hidden className="song-bars">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <i key={i} />
+        ))}
       </span>
       <button
         type="button"
@@ -249,33 +254,6 @@ export function PollBar({ share, count, on, multi, mine, tone, children }: { sha
       </span>
       <span className="relative min-w-0 flex-1">{children}</span>
       {count !== null && <RollText text={count} className="shrink-0 text-[13px] leading-[20px] font-semibold opacity-75" />}
-    </span>
-  );
-}
-
-// ----- Someone on the way -----
-
-// How long someone sharing their way still needs, from how fast they have really come closer since this page began watching.
-// There is no road map to ask, so it says nothing until they have moved enough to tell.
-const seen = new Map<string, { at: number; left: number; lastAt: number; last: number }>();
-export function EtaChip({ id, left, at }: { id: string; left: number; at: number }) {
-  const { locale } = useI18n();
-  let s = seen.get(id);
-  if (!s) seen.set(id, (s = { at, left, lastAt: at, last: left }));
-  if (at >= s.lastAt) {
-    s.lastAt = at;
-    s.last = left;
-  }
-  const took = (s.lastAt - s.at) / 1000;
-  const gone = s.left - s.last;
-  if (took < 45 || gone < 60) return null;
-  const minutes = Math.ceil(s.last / (gone / took) / 60);
-  if (minutes < 1 || minutes > 600) return null;
-  const Mark = gone / took > 3.5 ? Car : Footprints;
-  return (
-    <span className="absolute start-2 top-2 z-[2] flex h-6 items-center gap-[5px] rounded-full bg-black/60 px-[9px] text-[12px] font-semibold text-white" data-eta={minutes}>
-      <Mark size={13} strokeWidth={2} aria-hidden />
-      <RollText text={new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short" }).format(minutes)} />
     </span>
   );
 }

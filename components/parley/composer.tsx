@@ -10,7 +10,7 @@ import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffec
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, Ellipsis, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, Ellipsis, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ReceiptText, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -20,10 +20,10 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
 import { warmLinkCard } from "@/lib/e2e/flow";
 import { pinChange } from "@/lib/pins";
-import type { AlbumItem, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
+import type { AlbumItem, Bill, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
-import { EVERYONE, findMentions, isVideoNote } from "@/lib/message-meta";
+import { EVERYONE, UNTIL_ARRIVAL_MS, findMentions, isVideoNote } from "@/lib/message-meta";
 import { loadNamePinyin, namePinyinReady, rankNames } from "@/lib/name-match";
 import { slowStep } from "@/lib/slow-mode";
 import { useApp, type SendInput, type UploadJob } from "./provider";
@@ -46,7 +46,8 @@ const SendEffects = lazyPart(() => import("./message-effects").then((m) => m.Sen
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberCheckIn, rememberLiveShare } from "./live-location";
-import { LOCATION_ANSWER, LOCATION_GO } from "./location-ask";
+import { LOCATION_ANSWER, LOCATION_GO, LOCATION_WAY } from "./location-ask";
+import { BillSheet } from "./bill-card";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadAhead, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
 import { planVideo } from "@/lib/media/video-plan";
@@ -128,6 +129,7 @@ const ATTACH_TONES: Record<string, string> = {
   document: "#6e52e0",
   scan: "#3f5bd8",
   audio: "#e5602a",
+  bill: "#2a9d74",
   poll: "#b98300",
   event: "#e0434a",
   payment: "#0e8a62",
@@ -398,18 +400,21 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !keys ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
-  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue" | "bill">(null);
   // An event begun from a time in a message (a chip, thread.tsx): its name and time filled in.
   const [eventDraft, setEventDraft] = useState<{ title: string; at: number } | null>(null);
   // The ask for where they are being answered (location-ask.tsx): the answer goes as a reply to it.
   const [askFor, setAskFor] = useState<string | null>(null);
   // A plan's place to share the way to (plan-way.tsx): the sheet opens on "Until I arrive" there.
   const [goTo, setGoTo] = useState<LiveDest | null>(null);
+  // Opened to share the way somewhere, with where still to be said (eta-share.tsx).
+  const [onWay, setOnWay] = useState(false);
   useEffect(() => {
     const go = (e: Event) => {
-      const d = (e as CustomEvent<{ chatId: string; dest: LiveDest }>).detail;
+      const d = (e as CustomEvent<{ chatId: string; dest: LiveDest | null }>).detail;
       if (d.chatId !== chat.id) return;
       setGoTo(d.dest);
+      setOnWay(!d.dest);
       setSheet("location");
     };
     window.addEventListener(LOCATION_GO, go);
@@ -1894,6 +1899,23 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     onCancelReply();
   };
 
+  // Share ETA, from the card under someone's "How far away are you?" (eta-share.tsx): its position is already known.
+  const shareWay = useRef(shareLive);
+  useEffect(() => {
+    shareWay.current = shareLive;
+  });
+  useEffect(() => {
+    const go = (e: Event) => {
+      const d = (e as CustomEvent<{ chatId: string; from: { lat: number; lng: number }; dest: LiveDest }>).detail;
+      if (d.chatId === chat.id) shareWay.current(d.from, UNTIL_ARRIVAL_MS, d.dest);
+    };
+    window.addEventListener(LOCATION_WAY, go);
+    return () => window.removeEventListener(LOCATION_WAY, go);
+  }, [chat.id]);
+  const sendBill = (bill: Bill, body: string) => {
+    sendTo({ kind: "text", body, meta: { bill } });
+  };
+
   // WhatsApp's set and order: the gallery (photos and videos) and the camera, then location, contact, document (with Scan, the
   // document scanner, beside it) and audio,
   // then a poll and (in a group) an event; scheduling the words in the box comes last. View once is the "1" on a photo or
@@ -1923,6 +1945,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     { key: "audio", label: t("media.attach.audio"), icon: Headphones, run: () => audio.open() },
     { key: "poll", label: t("thread.preview.poll"), icon: BarChart3, run: () => setSheet("poll") },
     { key: "event", label: t("media.attach.event"), icon: CalendarDays, run: () => setSheet("event") },
+    { key: "bill", label: t("thread.bill.menu"), icon: ReceiptText, run: () => setSheet("bill") },
     // A business sends an item from its catalogue as a card (business-view.tsx).
     ...(state.me.business ? [{ key: "catalogue", label: t("thread.business.attach"), icon: ShoppingBag, run: () => setSheet("catalogue") }] : []),
     { key: "schedule", label: t("thread.schedule.menu"), icon: Clock3, run: () => (text.trim() ? setSheet("schedule") : toast(t("thread.schedule.typeFirst"))) },
@@ -1930,7 +1953,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // Events are for groups and one-to-one chats with someone else (not Message yourself, a community's announcements or a
   // broadcast). A broadcast list sends photos and videos.
   const payable = chat.kind === "group" || (chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id));
-  const attachAll = broadcast ? allItems.filter((i) => i.key === "gallery" || i.key === "camera") : allItems.filter((i) => i.key !== "event" || payable);
+  const attachAll = broadcast ? allItems.filter((i) => i.key === "gallery" || i.key === "camera") : allItems.filter((i) => (i.key !== "event" && i.key !== "bill") || payable);
   // Two pages: the seven most used, and everything else behind More, whose own tile turns into the way back. With one missing
   // (no event with yourself), Audio takes its place.
   const attachMain = attachAll.length <= 8 ? attachAll : ATTACH_MAIN.flatMap((k) => attachAll.find((i) => i.key === k) ?? []);
@@ -2733,19 +2756,23 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       />
       )}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
+      <BillSheet open={sheet === "bill"} chat={chat} onClose={() => setSheet(null)} onSend={sendBill} />
       <LocationSheet
         open={sheet === "location"}
         onClose={() => {
           setSheet(null);
           setAskFor(null);
           setGoTo(null);
+          setOnWay(false);
         }}
         onSendPin={sendPin}
         onShareLive={(...args) => {
           setGoTo(null);
+          setOnWay(false);
           shareLive(...args);
         }}
         preset={goTo}
+        way={onWay}
       />
       {sheetsUsed.maker && <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(made) => void sendMadeSticker(made)} />}
       {sheetsUsed.gif && <GifMaker file={gifVideo} onClose={() => setGifVideo(null)} onDone={sendMadeGif} />}

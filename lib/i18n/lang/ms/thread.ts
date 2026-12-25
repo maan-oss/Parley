@@ -965,4 +965,10 @@ export const ms: Translation<typeof en> = {
   "slowMode.on": "Mod perlahan dihidupkan, tunggu {time}",
   "search.asList": "Tunjuk sebagai senarai",
   "search.asChat": "Tunjuk sebagai sembang",
+  "eta.onlyYou": "Anda sahaja",
+  "bill.menu": "Bahagi bil",
+  "bill.total": "Jumlah",
+  "bill.each": "Setiap orang",
+  "bill.settled": "Semua selesai dibayar",
+  "bill.paid": "{name} membayar {amount} untuk {what}",
 };

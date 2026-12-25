@@ -263,14 +263,20 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     var locationNext by remember { mutableStateOf(false) }
     // The ask it answers (LocationAsk.kt): what is shared goes as a reply to it.
     var answering by remember { mutableStateOf<String?>(null) }
+    // Share ETA (EtaShare.kt) waiting for the phone's location to be allowed, and the sheet opened to say where.
+    var etaNext by remember { mutableStateOf<(() -> Unit)?>(null) }
+    var onWay by remember { mutableStateOf(false) }
     val askWhere = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()) { got ->
-        if (got.values.any { it }) locationNext = true else app.parley.android.ui.components.Toasts.show(t("thread.native.needLocation"))
+        val eta = etaNext
+        etaNext = null
+        if (got.values.any { it }) { if (eta != null) eta() else locationNext = true } else app.parley.android.ui.components.Toasts.show(t("thread.native.needLocation"))
     }
     LaunchedEffect(locationNext) {
         if (!locationNext) return@LaunchedEffect
         locationNext = false
-        locationSheet(context, chatId, answering)
+        locationSheet(context, chatId, answering, onWay)
         answering = null
+        onWay = false
     }
     // When the other person's safety number changed (their devices' keys), looked at again as the chat opens. Off with
     // Security notifications off, as on the website.
@@ -350,7 +356,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             target = id
         }
     }
-    val lead = (if (typing.isNotEmpty()) 1 else 0) + (if (preparingHere > 0) 1 else 0)
+    // Someone has just asked how far away you are: Share ETA under their message.
+    val etaAsk = remember(messages, typing.isNotEmpty()) { if (typing.isEmpty() && chat != null && !chat.exited && !listMode) askedJustNow(messages, System.currentTimeMillis()) else null }
+    val lead = (if (typing.isNotEmpty()) 1 else 0) + (if (etaAsk != null) 1 else 0) + (if (preparingHere > 0) 1 else 0)
     LaunchedEffect(target, items) {
         val t = target ?: return@LaunchedEffect
         val at = items.indexOfFirst { it is Item.Msg && it.m.id == t }
@@ -449,6 +457,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
         }
     }
+    val bills = remember(messages) { paymentsIn(messages) }
     // Days, from the newest item to the oldest: which day each row of the list belongs to (for the label that floats at the top).
     val dayOf = remember(items) {
         val out = arrayOfNulls<Item.Day>(items.size)
@@ -576,7 +585,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     is Chip.Money -> moneySheet(chip, if (m.mine) myId.orEmpty() else m.senderId, if (m.mine) "" else m.senderName)
                 }
             }
-            androidx.compose.runtime.CompositionLocalProvider(LocalLocationAsks provides asks, LocalFind provides if (searching && !findLeaving) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalLocationAsks provides asks, LocalBills provides bills, LocalFind provides if (searching && !findLeaving) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
                 // What the glass looks through to is never drawn as that glass.
                 app.parley.android.ui.components.GlassOver(null) { Box(Modifier.fillMaxSize().glassSource(listBehind)) {
                 LazyColumn(
@@ -588,13 +597,25 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     contentPadding = remember(status, portraitOn, pins.isNotEmpty(), density) { FootPadding({ val k = seek.floatValue; val rest = if (portraitOn) 154f else 63f; status + (rest + (112f - rest) * k + (if (pins.isNotEmpty()) 58f * (1f - k) else 0f)).dp + with(density) { riskPx.intValue.toDp() } }, dockH, density, 12.dp) { keysPx() + dockFloor.below() } },
                 ) {
                     typer?.let { ty -> item(key = "typing", contentType = "typing") { TypingBubble(chatId, typing.isNotEmpty(), ty, typingLine, group) { if (typing.isEmpty()) typer = null } } }
+                    if (etaAsk != null) item(key = "eta", contentType = "eta") {
+                        EtaShareRow(etaAsk, messages, group, allow = { go ->
+                            if (app.parley.android.data.Where.allowed(context)) go()
+                            else { etaNext = go; askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)) }
+                        }) {
+                            answering = null; onWay = true
+                            locationNext = true
+                        }
+                    }
                     if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                     items(items, key = { it.key }, contentType = { it::class }) { item ->
                         // A message going (deleted for me) fades as the ones round it close the gap, rather than the chat
                         // jumping; what comes in keeps its own entrance (no fade here).
+                        // A card that grows where it stands (a song played, a bill paid) isn't slid as it does: in a list built from its
+                        // foot its own growth reads as a move, and it went over the message above it.
+                        val grows = item is Item.Msg && (item.m.metaJson.contains("\"song\"") || item.m.metaJson.contains("\"bill\""))
                         Box(Modifier.animateItem(
                             fadeInSpec = null,
-                            placementSpec = if (searching) null else androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
+                            placementSpec = if (searching || grows) null else androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
                             fadeOutSpec = androidx.compose.animation.core.tween(180),
                         )) {
                         when (item) {
@@ -758,6 +779,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 })
                 add(AttachItem("audio", t("media.attach.audio"), Lucide.headphones) { pickAudio.launch(arrayOf("audio/*")) })
                 add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
+                if (payable) add(AttachItem("bill", t("thread.bill.menu"), Lucide.receipt) { billSheet(chatId, chat?.memberIds.orEmpty()) })
                 if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { nav.push(Route.NewEvent(chatId)) })
                 if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
                 add(AttachItem("schedule", t("thread.schedule.menu"), Lucide.clock3) {
@@ -880,6 +902,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         risk?.let { r -> if (chat != null && !searching && choosing == null) ScamWarning(nav, chat, r, { riskPx.intValue = it }, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp)) }
         // Someone new to a group is pointed to where its board says to start.
         val isNew = remember(messages, chat?.kind) { chat?.kind == "group" && hasBoard(chat) && app.parley.android.ui.chats.newHere(messages) }
+        // The sheet a bill is split on (BillCard.kt).
+        androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
         if (isNew && !searching && !chat!!.exited && chat.screen.isEmpty()) app.parley.android.ui.chats.StartHere(chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp))
         AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             val l = liveHere ?: return@AnimatedVisibility
@@ -2392,7 +2416,7 @@ private fun messageItems(
     if (m.kind != "event" && chat != null && !m.metaJson.contains("\"undecryptable\":true")) add("remind", reminderMenuLabel(m.id), Lucide.alarmClock) { remindSheet(m, chat) }
     if (!exited) add("pin", if (pinned) t("thread.msg.unpin") else t("thread.msg.pin"), Lucide.pin, run = pin)
     add("select", t("thread.msg.select"), Lucide.listChecks, run = select)
-    val editable = m.kind == "text" || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
+    val editable = (m.kind == "text" && !m.metaJson.contains("\"bill\"") && !m.metaJson.contains("\"billPaid\"") && !isLocationAsk(m)) || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
     if (m.mine && editable && System.currentTimeMillis() - m.createdAt < 15 * 60_000 && !exited) add("edit", t("thread.msg.edit"), Lucide.pencil, run = edit)
     if (m.mine) add("minfo", t("thread.msg.info"), Lucide.info, run = info)
     add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m, admin) }

@@ -969,4 +969,10 @@ export const ka: Translation<typeof en> = {
   "slowMode.on": "ნელი რეჟიმი ჩართულია, დაელოდე {time}",
   "search.asList": "სიად ჩვენება",
   "search.asChat": "ჩატად ჩვენება",
+  "eta.onlyYou": "მხოლოდ თქვენ",
+  "bill.menu": "ანგარიშის გაყოფა",
+  "bill.total": "სულ",
+  "bill.each": "ერთ ადამიანზე",
+  "bill.settled": "ყველაფერი გადახდილია",
+  "bill.paid": "{name}: გადახდილია {amount}, {what}",
 };

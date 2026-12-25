@@ -965,4 +965,10 @@ export const el: Translation<typeof en> = {
   "slowMode.on": "Η αργή λειτουργία είναι ενεργή, περίμενε {time}",
   "search.asList": "Εμφάνιση ως λίστα",
   "search.asChat": "Εμφάνιση ως συνομιλία",
+  "eta.onlyYou": "Μόνο εσείς",
+  "bill.menu": "Μοίρασμα λογαριασμού",
+  "bill.total": "Σύνολο",
+  "bill.each": "Ανά άτομο",
+  "bill.settled": "Όλα εξοφλήθηκαν",
+  "bill.paid": "{name}: πληρώθηκαν {amount} για {what}",
 };

@@ -965,4 +965,10 @@ export const et: Translation<typeof en> = {
   "slowMode.on": "Aeglane režiim on sees, oota {time}",
   "search.asList": "Näita loendina",
   "search.asChat": "Näita vestlusena",
+  "eta.onlyYou": "Ainult sina",
+  "bill.menu": "Jaga arve",
+  "bill.total": "Kokku",
+  "bill.each": "Inimese kohta",
+  "bill.settled": "Kõik makstud",
+  "bill.paid": "{name} maksis {amount}: {what}",
 };

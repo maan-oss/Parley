@@ -992,4 +992,10 @@ export const lv: Translation<typeof en> = {
   "slowMode.on": "Lēnais režīms ir ieslēgts, gaidi {time}",
   "search.asList": "Rādīt kā sarakstu",
   "search.asChat": "Rādīt kā sarunu",
+  "eta.onlyYou": "Tikai jūs",
+  "bill.menu": "Sadalīt rēķinu",
+  "bill.total": "Kopā",
+  "bill.each": "No cilvēka",
+  "bill.settled": "Viss samaksāts",
+  "bill.paid": "{name}: samaksāts {amount} par {what}",
 };

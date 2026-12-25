@@ -965,4 +965,10 @@ export const bg: Translation<typeof en> = {
   "slowMode.on": "Бавният режим е включен, изчакай {time}",
   "search.asList": "Показване като списък",
   "search.asChat": "Показване като чат",
+  "eta.onlyYou": "Само вие",
+  "bill.menu": "Раздели сметка",
+  "bill.total": "Общо",
+  "bill.each": "На човек",
+  "bill.settled": "Всичко е платено",
+  "bill.paid": "{name} плати {amount} за {what}",
 };

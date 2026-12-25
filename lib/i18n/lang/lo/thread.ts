@@ -965,4 +965,10 @@ export const lo: Translation<typeof en> = {
   "slowMode.on": "ໂໝດຊ້າເປີດຢູ່, ລໍຖ້າ {time}",
   "search.asList": "ສະແດງເປັນລາຍການ",
   "search.asChat": "ສະແດງເປັນແຊັດ",
+  "eta.onlyYou": "ສະເພາະທ່ານ",
+  "bill.menu": "ແບ່ງບິນ",
+  "bill.total": "ລວມ",
+  "bill.each": "ຕໍ່ຄົນ",
+  "bill.settled": "ຈ່າຍຄົບແລ້ວ",
+  "bill.paid": "{name} ຈ່າຍ {amount} ຄ່າ {what}",
 };

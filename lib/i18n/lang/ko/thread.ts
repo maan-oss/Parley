@@ -965,4 +965,10 @@ export const ko: Translation<typeof en> = {
   "slowMode.on": "느린 모드 켜짐, {time} 기다리세요",
   "search.asList": "목록으로 보기",
   "search.asChat": "채팅으로 보기",
+  "eta.onlyYou": "나에게만 표시",
+  "bill.menu": "비용 나누기",
+  "bill.total": "합계",
+  "bill.each": "1인당",
+  "bill.settled": "모두 정산됨",
+  "bill.paid": "{name}님이 {what} 비용 {amount}을(를) 냈습니다",
 };

@@ -965,4 +965,10 @@ export const gu: Translation<typeof en> = {
   "slowMode.on": "સ્લો મોડ ચાલુ છે, {time} રાહ જુઓ",
   "search.asList": "યાદી તરીકે બતાવો",
   "search.asChat": "ચેટ તરીકે બતાવો",
+  "eta.onlyYou": "ફક્ત તમે",
+  "bill.menu": "બિલ વહેંચો",
+  "bill.total": "કુલ",
+  "bill.each": "વ્યક્તિ દીઠ",
+  "bill.settled": "બધું ચૂકવાઈ ગયું",
+  "bill.paid": "{name}એ {what} માટે {amount} ચૂકવ્યા",
 };

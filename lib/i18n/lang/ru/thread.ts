@@ -1025,4 +1025,10 @@ export const ru: Translation<typeof en> = {
   "slowMode.on": "Медленный режим включён, подождите {time}",
   "search.asList": "Показать списком",
   "search.asChat": "Показать как чат",
+  "eta.onlyYou": "Только вы",
+  "bill.menu": "Разделить счёт",
+  "bill.total": "Всего",
+  "bill.each": "С человека",
+  "bill.settled": "Всё оплачено",
+  "bill.paid": "{name}: оплачено {amount} за {what}",
 };

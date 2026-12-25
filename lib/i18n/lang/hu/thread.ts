@@ -965,4 +965,10 @@ export const hu: Translation<typeof en> = {
   "slowMode.on": "A lassú mód be van kapcsolva, várj: {time}",
   "search.asList": "Megjelenítés listaként",
   "search.asChat": "Megjelenítés csevegésként",
+  "eta.onlyYou": "Csak te",
+  "bill.menu": "Számla megosztása",
+  "bill.total": "Összesen",
+  "bill.each": "Személyenként",
+  "bill.settled": "Minden rendezve",
+  "bill.paid": "{name} kifizetett {amount} összeget: {what}",
 };

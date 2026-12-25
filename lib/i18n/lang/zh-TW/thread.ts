@@ -965,4 +965,10 @@ export const zhTW: Translation<typeof en> = {
   "slowMode.on": "慢速模式已開啟，請等待 {time}",
   "search.asList": "以清單顯示",
   "search.asChat": "以聊天顯示",
+  "eta.onlyYou": "僅自己可見",
+  "bill.menu": "分攤帳單",
+  "bill.total": "總計",
+  "bill.each": "每人",
+  "bill.settled": "已全部結清",
+  "bill.paid": "{name}已支付{what}的{amount}",
 };

@@ -339,13 +339,17 @@ private val CURRENCIES = listOf(
     "GHS", "ZAR", "EGP", "MAD", "TRY", "ILS", "RUB", "UAH", "PLN", "CZK", "HUF", "RON", "SEK", "NOK", "DKK", "CHF",
 )
 
-private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?, onSave: (JSONObject) -> Unit) {
+/** Also a bill split in a chat (thread/BillCard.kt), with its own title and key, `people` to pick between, and no notes. */
+internal fun expenseSheet(
+    startCurrency: String, onCurrency: ((String) -> Unit)?, title: String? = null, saveLabel: String? = null, ready: () -> Boolean = { true }, people: (@Composable () -> Unit)? = null,
+    onSave: (JSONObject) -> Unit,
+) {
     var typed by mutableStateOf("")
     var what by mutableStateOf("")
     var note by mutableStateOf("")
     var saved by mutableStateOf(false)
     var currency by mutableStateOf(startCurrency)
-    InviteSheets.show(t("chats.plan.addExpense")) { close ->
+    InviteSheets.show(title ?: t("chats.plan.addExpense")) { close ->
         val digits = minor(currency)
         val feel = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()
@@ -390,12 +394,13 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                     }
                 }
             } else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
+            people?.invoke()
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 // What it was, and anything to say about it: one group, a fine line between.
                 Column(Modifier.fillMaxWidth().inviteGroup()) {
                     InviteField(what, { what = it }, t("settings.account.name"), max = COST_CHARS, bare = true)
-                    Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
-                    InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS, bare = true)
+                    if (title == null) Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
+                    if (title == null) InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS, bare = true)
                 }
                 Box(Modifier.height(4.dp))
                 listOf("123", "456", "789", (if (digits > 0) "." else " ") + "0<").forEach { line ->
@@ -414,14 +419,14 @@ private fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?,
                     }
                 }
                 Box(Modifier.height(4.dp))
-                InviteButton(if (saved) t("chats.plan.saved") else t("chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank()) {
+                InviteButton(if (saved && saveLabel == null) t("chats.plan.saved") else saveLabel ?: t("chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank() && ready()) {
                     if (saved) return@InviteButton
                     saved = true
                     feel.performHapticFeedback(HapticFeedbackType.LongPress)
                     val cost = JSONObject().put("what", what.trim().replace(Regex("\\s+"), " ").take(COST_CHARS)).put("cents", cents).apply { note.trim().replace(Regex("\\s+"), " ").takeIf { it.isNotEmpty() }?.let { put("note", it) } }
                     if (currency != startCurrency) onCurrency?.invoke(currency)
                     onSave(cost)
-                    scope.launch { delay(420); close() }
+                    scope.launch { if (saveLabel == null) delay(420); close() }
                 }
             }
         }

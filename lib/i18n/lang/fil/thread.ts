@@ -965,4 +965,10 @@ export const fil: Translation<typeof en> = {
   "slowMode.on": "Naka-on ang slow mode, maghintay ng {time}",
   "search.asList": "Ipakita bilang listahan",
   "search.asChat": "Ipakita bilang chat",
+  "eta.onlyYou": "Ikaw lang",
+  "bill.menu": "Maghati sa bayarin",
+  "bill.total": "Kabuuan",
+  "bill.each": "Bawat tao",
+  "bill.settled": "Bayad na lahat",
+  "bill.paid": "Nagbayad si {name} ng {amount} para sa {what}",
 };

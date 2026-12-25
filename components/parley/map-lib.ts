@@ -13,12 +13,17 @@ export function maplibre(): Promise<Ml> {
 }
 
 const styles = new Map<string, Promise<unknown>>();
-export function styleFor(theme: "light" | "dark"): Promise<unknown> {
+// "night": the dark map with no names on it, for a small card whose own words stand over it.
+export type MapTheme = "light" | "dark" | "night";
+export function styleFor(theme: MapTheme): Promise<unknown> {
   let got = styles.get(theme);
   if (!got) {
-    got = fetch(`/api/map/style/${theme}`)
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error("style"))))
-      .then((text) => JSON.parse(text.replaceAll("{origin}", window.location.origin)));
+    got =
+      theme === "night"
+        ? styleFor("dark").then((s) => ({ ...(s as object), layers: (s as { layers: { type: string }[] }).layers.filter((l) => l.type !== "symbol") }))
+        : fetch(`/api/map/style/${theme}`)
+            .then((r) => (r.ok ? r.text() : Promise.reject(new Error("style"))))
+            .then((text) => JSON.parse(text.replaceAll("{origin}", window.location.origin)));
     got.catch(() => styles.delete(theme));
     styles.set(theme, got);
   }

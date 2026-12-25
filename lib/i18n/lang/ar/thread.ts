@@ -1064,4 +1064,10 @@ export const ar: Translation<typeof en> = {
   "slowMode.on": "الوضع البطيء مفعّل، انتظر {time}",
   "search.asList": "عرض كقائمة",
   "search.asChat": "عرض كدردشة",
+  "eta.onlyYou": "أنت فقط",
+  "bill.menu": "تقسيم فاتورة",
+  "bill.total": "الإجمالي",
+  "bill.each": "للشخص الواحد",
+  "bill.settled": "تمت التسوية",
+  "bill.paid": "{name}: دُفع {amount} مقابل {what}",
 };

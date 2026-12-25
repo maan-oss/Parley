@@ -13,6 +13,8 @@ import { useI18n } from "./i18n";
 export const LOCATION_ANSWER = "parley:location-answer";
 // Share the way to a known place (a plan's): the chat's location sheet opens on "Until I arrive" there.
 export const LOCATION_GO = "parley:location-go";
+// Share the way there now, from the card already looked at (eta-share.tsx).
+export const LOCATION_WAY = "parley:location-way";
 
 export function LocationAsk({ m, mine, stamp }: { m: Message; mine: boolean; stamp: React.ReactNode }) {
   const { t } = useI18n();

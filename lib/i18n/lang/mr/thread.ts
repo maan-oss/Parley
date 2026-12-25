@@ -965,4 +965,10 @@ export const mr: Translation<typeof en> = {
   "slowMode.on": "स्लो मोड चालू आहे, {time} थांबा",
   "search.asList": "यादीप्रमाणे दाखवा",
   "search.asChat": "चॅटप्रमाणे दाखवा",
+  "eta.onlyYou": "फक्त तुम्ही",
+  "bill.menu": "बिल वाटून घ्या",
+  "bill.total": "एकूण",
+  "bill.each": "प्रति व्यक्ती",
+  "bill.settled": "सर्व चुकते",
+  "bill.paid": "{name} यांनी {what} साठी {amount} दिले",
 };

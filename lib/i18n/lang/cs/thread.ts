@@ -1007,4 +1007,10 @@ export const cs: Translation<typeof en> = {
   "slowMode.on": "Pomalý režim je zapnutý, počkej {time}",
   "search.asList": "Zobrazit jako seznam",
   "search.asChat": "Zobrazit jako chat",
+  "eta.onlyYou": "Jen vy",
+  "bill.menu": "Rozdělit účet",
+  "bill.total": "Celkem",
+  "bill.each": "Na osobu",
+  "bill.settled": "Vše vyrovnáno",
+  "bill.paid": "{name}: zaplaceno {amount} za {what}",
 };

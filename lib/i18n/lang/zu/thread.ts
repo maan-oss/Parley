@@ -965,4 +965,10 @@ export const zu: Translation<typeof en> = {
   "slowMode.on": "Imodi ehamba kancane ivuliwe, linda {time}",
   "search.asList": "Bonisa njengohlu",
   "search.asChat": "Bonisa njengengxoxo",
+  "eta.onlyYou": "Wena kuphela",
+  "bill.menu": "Hlukanisa isikweletu",
+  "bill.total": "Isamba",
+  "bill.each": "Umuntu ngamunye",
+  "bill.settled": "Konke kukhokhiwe",
+  "bill.paid": "{name} ukhokhe {amount} nge-{what}",
 };

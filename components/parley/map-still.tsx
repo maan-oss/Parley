@@ -6,9 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import type { Map as MlMap } from "maplibre-gl";
 import { cn } from "@/lib/cn";
 import type { MapLook } from "@/lib/map-look";
-import { hasWebGl, maplibre, styleFor } from "./map-lib";
+import { hasWebGl, maplibre, styleFor, type MapTheme } from "./map-lib";
 
-type Theme = "light" | "dark";
+type Theme = MapTheme;
 interface Job extends MapLook {
   w: number;
   h: number;
@@ -84,7 +84,8 @@ function picture(job: Job): Promise<string | null> {
   return got;
 }
 
-export function StillMap({ look, dim = false, className }: { look: MapLook; dim?: boolean; className?: string }) {
+// `night`: drawn as at night, with no names, whatever the page is (the card of someone on the way).
+export function StillMap({ look, dim = false, night: dark = false, className }: { look: MapLook; dim?: boolean; night?: boolean; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [url, setUrl] = useState<string | null>(null);
   const { lat, lng, zoom } = look;
@@ -93,7 +94,7 @@ export function StillMap({ look, dim = false, className }: { look: MapLook; dim?
     if (!el) return;
     let alive = true;
     const ask = () => {
-      const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+      const theme = dark ? "night" : document.documentElement.classList.contains("dark") ? "dark" : "light";
       const w = Math.round(el.clientWidth);
       const h = Math.round(el.clientHeight);
       if (w && h) void picture({ lat, lng, zoom, w, h, theme, scale: 2 }).then((got) => alive && got && setUrl(got));
@@ -113,7 +114,7 @@ export function StillMap({ look, dim = false, className }: { look: MapLook; dim?
       eye.disconnect();
       night.disconnect();
     };
-  }, [lat, lng, zoom]);
+  }, [lat, lng, zoom, dark]);
   return (
     <div ref={ref} aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-300", url ? "opacity-100" : "opacity-0", className)} data-still-map={url ? "ready" : "waiting"}>
       {url && (
@@ -121,7 +122,7 @@ export function StillMap({ look, dim = false, className }: { look: MapLook; dim?
           {/* A picture drawn here, which next/image has nothing to do for. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={url} alt="" draggable={false} className={cn("size-full object-cover", dim && "opacity-55")} />
-          <span className="absolute end-1.5 bottom-1 text-[9px] leading-none font-medium text-foreground/55">© OpenStreetMap</span>
+          <span data-map-credit className="absolute end-1.5 bottom-1 text-[9px] leading-none font-medium text-foreground/55">© OpenStreetMap</span>
         </>
       )}
     </div>

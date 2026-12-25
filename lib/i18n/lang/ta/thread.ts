@@ -965,4 +965,10 @@ export const ta: Translation<typeof en> = {
   "slowMode.on": "மெதுவான பயன்முறை இயங்குகிறது, {time} காத்திருக்கவும்",
   "search.asList": "பட்டியலாகக் காட்டு",
   "search.asChat": "அரட்டையாகக் காட்டு",
+  "eta.onlyYou": "நீங்கள் மட்டும்",
+  "bill.menu": "பில்லைப் பிரிக்கவும்",
+  "bill.total": "மொத்தம்",
+  "bill.each": "ஒருவருக்கு",
+  "bill.settled": "அனைத்தும் செலுத்தப்பட்டது",
+  "bill.paid": "{name} {what}க்கு {amount} செலுத்தினார்",
 };

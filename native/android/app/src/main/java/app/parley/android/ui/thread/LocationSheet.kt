@@ -85,7 +85,7 @@ internal class Spot(val lat: Double, val lng: Double, val name: String = "", val
 
 private const val HOUR = 3_600_000L
 private const val UNTIL_ARRIVAL = 480
-private const val ARRIVE_WITHIN = 150.0
+internal const val ARRIVE_WITHIN = 150.0
 
 /** "15 minutes", "1 hour", "8 hours", in the app's language. */
 private fun lengthWords(minutes: Int): String {
@@ -99,16 +99,16 @@ private fun suggestedBy(meters: Double): Long {
     return ceil((System.currentTimeMillis() + minutes * 60_000.0) / 300_000).toLong() * 300_000
 }
 
-internal fun locationSheet(context: Context, chatId: String, answers: String? = null) {
+internal fun locationSheet(context: Context, chatId: String, answers: String? = null, way: Boolean = false) {
     val repo = ParleyApp.instance.repo
     Sheets.show(t("thread.location.share")) { close ->
         val c = P.colors
         var spot by remember { mutableStateOf<android.location.Location?>(null) }
         var lost by remember { mutableStateOf(false) }
         var ask by remember { mutableIntStateOf(0) }
-        var live by remember { mutableStateOf(false) }
+        var live by remember { mutableStateOf(way) }
         var minutes by remember { mutableIntStateOf(15) }
-        var arrive by remember { mutableStateOf(false) }
+        var arrive by remember { mutableStateOf(way) }
         var dest by remember { mutableStateOf<Spot?>(null) }
         var query by remember { mutableStateOf("") }
         var found by remember { mutableStateOf<List<Spot>?>(null) }
@@ -226,6 +226,9 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
         }
     }
 }
+
+/** Share ETA, from the card already looked at (EtaShare.kt): live, until arriving there. */
+internal fun shareWay(context: Context, chatId: String, at: android.location.Location, dest: Spot) = shareLive(context, chatId, at, UNTIL_ARRIVAL, dest, null, null)
 
 /** Starts the share, and with a check in books the message that goes only if they haven't arrived (composer.tsx shareLive). */
 private fun shareLive(context: Context, chatId: String, at: android.location.Location, minutes: Int, dest: Spot?, checkIn: Long?, answers: String?) {

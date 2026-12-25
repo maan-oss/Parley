@@ -965,4 +965,10 @@ export const ps: Translation<typeof en> = {
   "slowMode.on": "ورو حالت فعال دی، {time} صبر وکړئ",
   "search.asList": "د لېست په بڼه ښودل",
   "search.asChat": "د خبرو اترو په بڼه ښودل",
+  "eta.onlyYou": "یوازې تاسو",
+  "bill.menu": "بېل ووېشئ",
+  "bill.total": "ټول",
+  "bill.each": "د هر کس",
+  "bill.settled": "ټول ورکړل شول",
+  "bill.paid": "{name} د {what} لپاره {amount} ورکړل",
 };

@@ -965,4 +965,10 @@ export const af: Translation<typeof en> = {
   "slowMode.on": "Stadige modus is aan, wag {time}",
   "search.asList": "Wys as lys",
   "search.asChat": "Wys as klets",
+  "eta.onlyYou": "Net jy",
+  "bill.menu": "Verdeel ’n rekening",
+  "bill.total": "Totaal",
+  "bill.each": "Per persoon",
+  "bill.settled": "Alles betaal",
+  "bill.paid": "{name} het {amount} vir {what} betaal",
 };

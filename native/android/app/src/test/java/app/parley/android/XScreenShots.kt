@@ -36,6 +36,9 @@ import uniffi.parley_core.EngineListener
 import java.io.File
 import java.util.UUID
 
+private fun clearBillSheet() = app.parley.android.ui.chats.InviteSheets.clear()
+private fun openBillSheet(group: String, ids: List<String>) = app.parley.android.ui.thread.billSheet(group, ids)
+
 /** His bookmarked videos and the channels, watched as they move, frame by frame. */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,6 +54,7 @@ class XScreenShots {
         app.parley.android.ui.Tabs.opened.clear()
         app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats)
         app.parley.android.ui.components.Sheets.clear()
+        clearBillSheet()
         app.parley.android.ui.components.Menus.clear()
         app.parley.android.ui.components.Toasts.clear()
         app.parley.android.ui.components.Overlays.close()
@@ -423,6 +427,79 @@ class XScreenShots {
         for (i in 0 until 24) { settle(150); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("x-real-plan-%02d".format(i)) }
         compose.mainClock.autoAdvance = true
         settle(1500); shot("x-real-plan")
+    }
+
+    /** "How far away are you?" answered from the card under it, a friend's live card coming closer, and a bill split, paid and settled in a group. */
+    @Test
+    fun wayAndBill() {
+        for (w in listOf("How far away are you?", "where r u", "ETA?", "kitni der", "kya cho", "wo bist du", "你在哪")) assertTrue(w, app.parley.android.ui.thread.asksHowFar(w))
+        for (w in listOf("Where are you from?", "I know where he is", "The beta is out", "Where are you going for lunch")) assertTrue(w, !app.parley.android.ui.thread.asksHowFar(w))
+        assertEquals("Ferry Building", app.parley.android.ui.thread.placeNamedIn("Meet at the Ferry Building?"))
+        val repo = ParleyApp.instance.repo
+        val app: android.app.Application = ParleyApp.instance
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val lena = friend("Lena Brooks")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Meet at the Indiranagar?", null)
+        waitFor("the chat") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20L).any { !it.waiting } }
+        repo.send(chat, "On my way!", null)
+        org.robolectric.Shadows.shadowOf(app).grantPermissions(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION)
+        val lm = org.robolectric.Shadows.shadowOf(app.getSystemService(android.location.LocationManager::class.java))
+        lm.setProviderEnabled(android.location.LocationManager.GPS_PROVIDER, true)
+        fun fix(lat: Double, lng: Double) = android.location.Location(android.location.LocationManager.GPS_PROVIDER).apply { latitude = lat; longitude = lng; accuracy = 12f; time = System.currentTimeMillis(); elapsedRealtimeNanos = android.os.SystemClock.elapsedRealtimeNanos() }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        waitFor("the list") { has("Ravi Kumar") }; settle(900)
+        tap(compose.onAllNodesWithText("Ravi Kumar").onFirst()); waitFor("open") { has("On my way!") }; settle(900)
+        assertTrue("nothing offered yet", !has("Share ETA"))
+        ravi.sendText(chat, "How far away are you?", null)
+        waitFor("the offer") { has("Share ETA") }; settle(700); shot("way-01-offer")
+        tap(compose.onNodeWithText("Share ETA")); settle(300)
+        repeat(6) { lm.simulateLocation(fix(12.9352, 77.6245)); org.robolectric.shadows.ShadowLooper.idleMainLooper(); settle(100) }
+        waitFor("only you") { has("Only you") }
+        compose.mainClock.autoAdvance = false
+        for (i in 0 until 8) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("way-02-draw-$i") }
+        compose.mainClock.autoAdvance = true
+        for (i in 0 until 40) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(20) }
+        shot("way-03-only-you")
+        assertTrue("nothing sent yet", repo.engine.messages(chat, null, 20L).none { it.kind == "location" })
+        tap(compose.onNodeWithText("Share until I arrive"))
+        waitFor("sent") { repo.engine.messages(chat, null, 20L).any { it.kind == "location" && "\"dest\"" in it.metaJson } }
+        for (i in 0 until 40) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(20) }
+        assertTrue("the offer is gone", !has("Share ETA")); assertTrue(has("Stop sharing")); assertTrue(has("km to Indiranagar"))
+        shot("way-04-own")
+        val dest = JSONObject().put("lat", 12.9719).put("lng", 77.6412).put("name", "Indiranagar").toString()
+        ravi.shareLiveLocation(chat, 12.9612, 77.6290, 60u, null, dest)
+        waitFor("his") { repo.engine.messages(chat, null, 20L).count { it.kind == "location" && !it.waiting } == 2 }
+        for (i in 0 until 40) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(20) }
+        shot("way-05-his")
+
+        val group = runBlocking { ravi.newGroup("Dinner crew", "", listOf(me, lena.me()!!.id)) }
+        waitFor("the group") { runBlocking { repo.refresh(); lena.refresh() }; repo.engine.chats().any { it.id == group } && lena.chats().any { it.id == group } }
+        val raviId = ravi.me()!!.id; val lenaId = lena.me()!!.id
+        ravi.sendKind(group, "text", "Dinner: A\$129 · A\$43 each", JSONObject().put("bill", JSONObject().put("what", "Dinner").put("cents", 12900).put("cur", "AUD").put("ids", JSONArray(listOf(raviId, me, lenaId)))).toString(), null)
+        waitFor("the bill") { repo.engine.messages(group, null, 20L).any { "\"bill\"" in it.metaJson && !it.waiting } }
+        val bill = repo.engine.messages(group, null, 20L).first { "\"bill\"" in it.metaJson }.id
+        androidx.test.espresso.Espresso.pressBack()
+        settle(900)
+        waitFor("back") { has("Dinner crew") }
+        tap(compose.onAllNodesWithText("Dinner crew").onFirst())
+        waitFor("the card") { has("Mark as paid") }; settle(300); shot("bill-01-total")
+        settle(2600); shot("bill-02-each")
+        tap(compose.onNodeWithText("Mark as paid"))
+        waitFor("mine counted") { repo.engine.messages(group, null, 20L).any { "\"billPaid\"" in it.metaJson } }; settle(1200); shot("bill-03-mine")
+        waitFor("no key left") { !has("Mark as paid") }
+        // Somebody else's word for it doesn't count; whoever sent the bill can say so.
+        lena.sendKind(group, "text", "Thanks Ravi", JSONObject().put("billPaid", JSONObject().put("bill", bill).put("who", raviId)).toString(), null)
+        settle(900); assertTrue("not settled", !has("All settled"))
+        ravi.sendKind(group, "text", "Lena paid \$43 for Dinner", JSONObject().put("billPaid", JSONObject().put("bill", bill).put("who", lenaId)).toString(), null)
+        waitFor("settled") { has("All settled") }; settle(1200); shot("bill-04-settled")
+        // The sheet a bill is made on.
+        openBillSheet(group, listOf(me, raviId, lenaId))
+        settle(900)
+        for (k in listOf("1", "2", "9")) tap(compose.onAllNodes(hasContentDescription(k) and hasClickAction()).onLast())
+        settle(900); shot("bill-05-sheet")
     }
 
     /** A friend's story: its keys over a photo, a dark card and a light one; the reaction, the heart and the reply used. */

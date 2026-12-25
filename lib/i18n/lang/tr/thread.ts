@@ -965,4 +965,10 @@ export const tr: Translation<typeof en> = {
   "slowMode.on": "Yavaş mod açık, {time} bekle",
   "search.asList": "Liste olarak göster",
   "search.asChat": "Sohbet olarak göster",
+  "eta.onlyYou": "Yalnızca sen",
+  "bill.menu": "Hesabı böl",
+  "bill.total": "Toplam",
+  "bill.each": "Kişi başı",
+  "bill.settled": "Hepsi ödendi",
+  "bill.paid": "{name}, {what} için {amount} ödedi",
 };
