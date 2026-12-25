@@ -7,7 +7,7 @@
 import { StepScene } from "./step-scene";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArchiveRestore, Check, Clock, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Wifi, type LucideIcon } from "lucide-react";
+import { ArchiveRestore, Clock, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Wifi, type LucideIcon } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Failure } from "@/lib/i18n/errors";
@@ -288,14 +288,14 @@ export function ChatBackupPage() {
           ) : !on && !running ? (
             <section aria-labelledby="backup-off" className="glass mb-6 flex flex-col gap-5 rounded-[24px] p-5 md:p-6">
               <div className="flex flex-col items-center gap-4 text-center">
-                <span className="size-[148px]">
+                <span className="size-[132px]">
                   <StepScene name="backup" />
                 </span>
                 <div className="max-w-[400px] min-w-0">
                   <h2 id="backup-off" className="text-[18px] leading-snug font-semibold tracking-tight">
                     {t("settings.chatBackup.offTitle")}
                   </h2>
-                  <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.offText")}</p>
+                  <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{t("settings.tips.backup")}</p>
                 </div>
               </div>
               <Button className="w-full md:w-auto md:self-center" onClick={() => setProtect({ purpose: "on", start: "choose" })}>
@@ -305,40 +305,25 @@ export function ChatBackupPage() {
             </section>
           ) : (
             <section aria-labelledby="backup-on" className="glass mb-6 flex flex-col gap-5 rounded-[24px] p-5 md:p-6">
-              <div className="flex items-start gap-4">
-                <Tile icon={CloudUpload} />
-                <div className="min-w-0 flex-1 pt-0.5">
-                  <h2 id="backup-on" className="text-[17px] leading-snug font-semibold tracking-tight">
+              <div className="flex flex-col items-center gap-4 text-center">
+                <span className="size-[132px]">
+                  <StepScene name="backup" loop={running} />
+                </span>
+                <div className="min-w-0">
+                  <h2 id="backup-on" className="text-[18px] leading-snug font-semibold tracking-tight">
                     {backup ? t("settings.chatBackup.onTitle") : t("settings.chatBackup.noneYetTitle")}
                   </h2>
-                  <p className="mt-0.5 text-[13.5px] text-muted-foreground">
-                    {backup
-                      ? backup.deviceId && backup.deviceId === status.device
-                        ? t("settings.chatBackup.madeHere")
-                        : t("settings.chatBackup.madeOn", { device: deviceName(backup.device, t) })
-                      : t("settings.chatBackup.noneYet")}
+                  <p className="mt-1 text-[14px] text-muted-foreground tabular-nums" suppressHydrationWarning data-backup-last>
+                    {backup ? `${when(backup.madeAt)} · ${f.bytes(backup.size)}` : t("settings.chatBackup.noneYet")}
                   </p>
+                  {backup && !(backup.deviceId && backup.deviceId === status.device) && <p className="text-[13px] text-muted-foreground">{t("settings.chatBackup.madeOn", { device: deviceName(backup.device, t) })}</p>}
                 </div>
               </div>
-              {backup && (
-                <dl className="grid grid-cols-2 gap-2.5">
-                  <div className="rounded-[18px] glass-tile px-4 py-3">
-                    <dt className="text-[12.5px] text-muted-foreground">{t("settings.chatBackup.lastBackup")}</dt>
-                    <dd className="mt-0.5 text-[15px] leading-snug font-semibold tabular-nums" suppressHydrationWarning>
-                      {when(backup.madeAt)}
-                    </dd>
-                  </div>
-                  <div className="rounded-[18px] glass-tile px-4 py-3">
-                    <dt className="text-[12.5px] text-muted-foreground">{t("settings.chatBackup.size")}</dt>
-                    <dd className="mt-0.5 text-[15px] leading-snug font-semibold tabular-nums">{f.bytes(backup.size)}</dd>
-                  </div>
-                </dl>
-              )}
-              {note && <p className="text-[13.5px] leading-relaxed text-muted-foreground">{note}</p>}
+              {note && <p className="text-center text-[13.5px] leading-normal text-muted-foreground">{note}</p>}
               {running && progress ? (
                 <ProgressBlock progress={progress} />
               ) : (
-                <Button className="w-full md:w-auto md:self-start" onClick={backUpNow} disabled={progress?.kind === "restore"}>
+                <Button className="w-full md:w-auto md:self-center" onClick={backUpNow} disabled={progress?.kind === "restore"}>
                   <CloudUpload size={17} aria-hidden /> {t("settings.chatBackup.backUpNow")}
                 </Button>
               )}
@@ -848,8 +833,8 @@ function UnlockSheet({
     body = (
       <>
         <div className="flex flex-col items-center gap-4 pt-1 text-center">
-          <span className="grid size-14 place-items-center text-foreground" aria-hidden>
-            <Check size={26} strokeWidth={2.2} />
+          <span className="size-[176px]">
+            <StepScene name="enjoy" />
           </span>
           <p className="text-[15.5px] leading-relaxed font-medium">
             {result.messages > 0 ? t("settings.chatBackup.restored", { count: result.messages }) : t("settings.chatBackup.restoredNone")}

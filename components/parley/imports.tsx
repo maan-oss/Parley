@@ -1,5 +1,6 @@
 "use client";
 
+import { StepScene } from "./step-scene";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import * as motion from "motion/react-m";
 import { FileText, FileUp, FileX, ImageOff, Lock, MessageCircle, MoreHorizontal, Trash2, UserPlus, Users } from "lucide-react";
@@ -142,11 +143,8 @@ export function ImportGuidePane() {
             {t("settings.import.choose")}
           </Button>
         </div>
-        <section aria-labelledby="import-how">
-          <h3 id="import-how" className="px-4 pb-2 text-[13px] font-semibold text-muted-foreground">
-            {t("settings.import.how.title")}
-          </h3>
-          <HowToExport open />
+        <section>
+          <HowToExport />
         </section>
       </div>
     </div>
@@ -281,15 +279,18 @@ export function ImportsScreen() {
         {/* Opened from Settings' storage or from the chats' menu: back goes to whichever it was, and to the chats otherwise. */}
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => back(router, ["/settings/storage", "/settings", "/chats"])} />
         <div className="min-w-0 flex-1">
-          <h1 className={SUB_TITLE}>{t("settings.import.title")}</h1>
+          <h1 className={SUB_TITLE}>{t(chats?.length === 0 ? "settings.import.row.title" : "settings.import.title")}</h1>
         </div>
       </header>
       <ScrollPage>
         {chats === null ? (
           <Skeleton kind="rows" count={4} className="py-4" />
         ) : chats.length === 0 ? (
-          // Small, so what the page is for (bringing chats in, just below) is in view without scrolling.
-          <Empty icon={FileUp} art="imports" title={t("settings.import.empty.title")} compact />
+          <div className="grid justify-items-center pt-1 pb-3" data-imports-empty>
+            <span className="size-[196px]">
+              <StepScene name="import" />
+            </span>
+          </div>
         ) : (
           <>
             {chats.some((c) => c.pending) && (
@@ -306,7 +307,7 @@ export function ImportsScreen() {
         )}
         {/* The sources are cards of their own, so they sit on the page rather than in a card around them. */}
         <section className="px-4 pt-4 md:px-6" aria-label={t("settings.import.row.title")}>
-          <ImportPanel flow={flow} />
+          <ImportPanel flow={flow} heading={!!chats?.length} />
         </section>
         {(numbersProved || sharedContacts || sharedBlob) && <section className="px-4 pt-6 pb-2 md:px-6" aria-label={t("settings.import.contacts.title")}>
           <div className="glass rounded-[22px] p-4">

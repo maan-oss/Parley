@@ -3,7 +3,7 @@
 // on one of them, that device seals the messages it can read to the new device alone, in batches (shareEarlier). The new
 // device opens each batch, keeps the text in its own store, and deletes the batch from the server (takeEarlier). Nothing is
 // shared without that approval.
-import { ackHistoryBatch, earlierSource, fetchHistoryBatches, historyRequestSince, requestHistory, sendHistoryBatch } from "@/app/actions";
+import { ackHistoryBatch, earlierSource, fetchHistoryBatches, historyRequestScope, requestHistory, sendHistoryBatch } from "@/app/actions";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import type { State } from "../types";
 import { ENVELOPE_VERSION, type HistoryBatch } from "./envelope";
@@ -20,21 +20,22 @@ const BATCH_BYTES = 512 * 1024;
 
 // The messages this browser can read, with their text and details as it shows them now (an edit has changed the text).
 // Deleted messages, and those this browser has no text for, are left out.
-// `since`: only messages from then on (how far back the new device asked for); 0 for all.
-async function readableHistory(state: State, since = 0): Promise<Item[]> {
+// `since`: only messages from then on (how far back the new device asked for); 0 for all. `chats`: only these; none for all.
+// Newest first, so the chats at the top of the new device's list fill in before old ones do.
+async function readableHistory(state: State, since = 0, chats: string[] = []): Promise<Item[]> {
   const out: Item[] = [];
-  for (const list of Object.values(state.messages)) {
-    for (const m of list) {
-      if (m.deleted || m.createdAt < since) continue;
-      const kept = await plainFor(m.id);
-      if (!kept) continue;
-      // What the server keeps for each person is not part of the text, so it is left out.
-      const meta: Record<string, unknown> = { ...kept.meta };
-      for (const [key, value] of Object.entries(m.meta)) {
-        if (key !== "undecryptable" && !(SERVER_META as readonly string[]).includes(key)) meta[key] = value;
-      }
-      out.push({ id: m.id, p: { v: ENVELOPE_VERSION, body: m.body, meta, media: kept.media } });
+  const only = chats.length ? new Set(chats) : null;
+  const lists = Object.entries(state.messages).filter(([id]) => !only || only.has(id)).map(([, list]) => list);
+  for (const m of lists.flat().sort((a, b) => b.createdAt - a.createdAt)) {
+    if (m.deleted || m.createdAt < since) continue;
+    const kept = await plainFor(m.id);
+    if (!kept) continue;
+    // What the server keeps for each person is not part of the text, so it is left out.
+    const meta: Record<string, unknown> = { ...kept.meta };
+    for (const [key, value] of Object.entries(m.meta)) {
+      if (key !== "undecryptable" && !(SERVER_META as readonly string[]).includes(key)) meta[key] = value;
     }
+    out.push({ id: m.id, p: { v: ENVELOPE_VERSION, body: m.body, meta, media: kept.media } });
   }
   return out;
 }
@@ -75,13 +76,14 @@ async function groupKeysOf(state: State): Promise<{ chatId: string; key: string 
 // Returns null when every batch went, or the refusal when the share was stopped.
 export async function shareEarlier(state: State, requestId: string, requester: string): Promise<Failure | null> {
   try {
-    const batches = batchesOf(await readableHistory(state, await historyRequestSince(requestId).catch(() => 0)));
+    const scope = await historyRequestScope(requestId);
+    const batches = batchesOf(await readableHistory(state, scope.since, scope.chats));
     // The first batch also carries the groups' keys (sealed to the device like the rest of it).
     const keys = await groupKeysOf(state);
     for (let seq = 0; seq < batches.length; seq++) {
       const batch: HistoryBatch = { v: ENVELOPE_VERSION, messages: batches[seq], ...(seq === 0 && keys.length ? { keys } : {}) };
       const cipher = await sealHistoryBatch(batch, state.me.id, requester);
-      const res = await sendHistoryBatch(requestId, cipher, seq, seq === batches.length - 1);
+      const res = await sendHistoryBatch(requestId, cipher, seq, seq === batches.length - 1, batches.length);
       if (!res.ok) return res;
     }
     return null;
@@ -168,9 +170,11 @@ export function forgetEarlierAsk() {
   }
 }
 // Asks the other devices (again, with `again`), and says so to the note.
-// `since`: how far back (ms since 1970); 0 for everything.
-export async function askForEarlier(again = false, since = 0): Promise<boolean> {
-  const res = await requestHistory(again, since);
+// `since`: how far back (ms since 1970); 0 for everything. `chats`: only these; none for all of them. Asked again, the same ones.
+let lastPick: { since: number; chats: string[] } = { since: 0, chats: [] };
+export async function askForEarlier(again = false, pick = lastPick): Promise<boolean> {
+  lastPick = pick;
+  const res = await requestHistory(again, pick.since, pick.chats);
   if (!res.ok) {
     console.error("[e2e] earlier messages could not be asked for:", res.error);
     return false;

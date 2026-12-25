@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.text.style.TextAlign
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.zIndex
 import app.parley.android.ui.remembered
@@ -252,7 +253,7 @@ private val MARKS = mapOf(
 fun SourceMark(source: String, size: Dp = 56.dp, pulse: Boolean = false) {
     val reduce = LocalReduceMotion.current
     val c = P.colors
-    val corner = if (size <= 36.dp) 11.dp else 20.dp
+    val corner = if (size <= 40.dp) 13.dp else 20.dp
     val enter = remember { Animatable(if (reduce) 1f else 0f) }
     LaunchedEffect(Unit) { if (!reduce) enter.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 420f)) }
     Box(contentAlignment = Alignment.Center) {
@@ -321,32 +322,40 @@ fun ImportsScreen(nav: Navigator) {
     LaunchedEffect(incoming) {
         val uri = incoming ?: return@LaunchedEffect
         ImportFlow.shared.value = null
-        if (ImportReader.nameOf(context, uri).lowercase().endsWith(".vcf")) sharedContacts = uri else ImportFlow.pick(context, uri, null)
+        if (ImportReader.nameOf(context, uri).lowercase().endsWith(".vcf")) sharedContacts = uri else { ImportFlow.pick(context, uri, null); importSheet(null) }
     }
-    SettingsPage(nav, t("settings.import.title")) {
-        val list = Imported.list
+    val list = Imported.list
+    SettingsPage(nav, t(if (list?.isEmpty() == true) "settings.import.row.title" else "settings.import.title")) {
         when {
             list == null -> Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp)) { Skeleton(SkeletonKind.Rows, 4) }
-            list.isEmpty() -> EmptyState(Art.Imports, t("settings.import.empty.title"), null, compact = true)
+            list.isEmpty() -> Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 20.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.auth.Scene("import", Modifier.size(196.dp)) }
             else -> {
                 if (list.any { it.optBoolean("pending") }) {
                     Txt(t("settings.import.syncing"), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 12.dp))
                 }
                 Group { list.forEachIndexed { i, c -> ImportedRow(c, last = i == list.lastIndex) { nav.push(Route.ImportedChat(c.optString("id"))) } } }
+                app.parley.android.ui.components.GroupTitle(t("settings.import.row.title"))
             }
         }
+        // The apps a chat can come from; each opens its own drawer, with how to get the file and the picker.
+        Group { Imported.ORDER.forEachIndexed { i, which -> SourceRow(which, last = i == Imported.ORDER.lastIndex) { ImportFlow.reset(); importSheet(which) } } }
         Column(Modifier.padding(horizontal = 16.dp)) {
-            GroupTitleInline(t("settings.import.row.title"))
-            ImportPanel()
-            Spacer(Modifier.height(28.dp))
             if (proving || sharedContacts != null) ContactsFilePanel(nav, sharedContacts) { sharedContacts = null }
         }
     }
 }
 
 @Composable
-private fun GroupTitleInline(text: String) {
-    Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, bottom = 8.dp))
+private fun SourceRow(which: String, last: Boolean, onOpen: () -> Unit) {
+    val c = P.colors
+    Row(
+        Modifier.fillMaxWidth().then(if (last) Modifier else Modifier.drawBehindRule(c.foreground.copy(alpha = 0.07f), 72.dp)).height(64.dp).press(scaleTo = 0.985f, onClick = onOpen).padding(start = 16.dp, end = 14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        SourceMark(which, 40.dp)
+        Txt(Imported.SOURCE[which].orEmpty(), P.type.bodyMedium.copy(fontSize = 16.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f))
+        Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 18.dp)
+    }
 }
 
 /** A chat in the list, as a chat row: its initials, its name with where it came from, its last line and when that was. */
@@ -388,106 +397,63 @@ private fun ImportedRow(chat: JSONObject, last: Boolean, onOpen: () -> Unit) {
 private fun Modifier.drawBehindRule(color: Color, start: Dp): Modifier =
     this.drawBehind { drawLine(color, Offset(start.toPx(), size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) }
 
-/** ImportPanel: a tile for each app, then each step as it happens, reading, storing, done. */
-@Composable
-private fun ImportPanel() {
-    val c = P.colors
-    val context = LocalContext.current
-    val reduce = LocalReduceMotion.current
-    var picked by remember { mutableStateOf<String?>(null) }
-    val chooser = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) ImportFlow.pick(context, uri, picked) }
-    val open = { which: String? -> picked = which; runCatching { chooser.launch(arrayOf("*/*")) } }
-    val phase = ImportFlow.phase
-    val from = ImportFlow.source ?: picked
-    AnimatedContent(
-        if (phase == "reading" || phase == "saving") "work" else phase,
-        transitionSpec = { (fadeIn(tween(220, delayMillis = 60)) togetherWith fadeOut(tween(120))) },
-        label = "import",
-    ) { step ->
-        Column {
-            when (step) {
-                "idle" -> {
-                    val tiles = Imported.ORDER
-                    tiles.chunked(2).forEachIndexed { row, pair ->
-                        Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            pair.forEachIndexed { k, which ->
-                                val i = row * 2 + k
-                                val wide = pair.size == 1
-                                SourceTile(which, wide, i, reduce, Modifier.weight(1f)) { open(which) }
-                            }
+/**
+ * Bringing chats in from one app (import-chats.tsx ImportSheet): how to get the file and the picker, then the chats going in, then
+ * what came. One drawer all the way, its name and size going with each step. `which` is null for a file shared to Parley.
+ */
+fun importSheet(which: String?) {
+    lateinit var spec: app.parley.android.ui.components.SheetSpec
+    spec = app.parley.android.ui.components.SheetSpec(which?.let { Imported.SOURCE[it] } ?: t("settings.import.row.title")) { close ->
+        val c = P.colors
+        val context = LocalContext.current
+        val chooser = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) ImportFlow.pick(context, uri, which) }
+        val open = { runCatching { chooser.launch(arrayOf("*/*")) }; Unit }
+        val phase = ImportFlow.phase
+        val step = if (phase == "reading" || phase == "saving") "work" else phase
+        val from = ImportFlow.source ?: which
+        LaunchedEffect(step, from) { spec.title = if (step == "done") t("settings.import.done.title") else from?.let { Imported.SOURCE[it] } ?: t("settings.import.row.title") }
+        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { ImportFlow.reset() } }
+        AnimatedContent(step, transitionSpec = { (fadeIn(tween(220, delayMillis = 60)) togetherWith fadeOut(tween(120))) }, label = "import") { at ->
+            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                when (at) {
+                    "work" -> {
+                        SheetArt("import", 172.dp, loop = true)
+                        val pct = if (phase == "reading") 0.12f else if (ImportFlow.total > 0) (ImportFlow.done.toFloat() / ImportFlow.total).coerceIn(0.12f, 1f) else 0.12f
+                        val far by animateFloatAsState(pct, spring(dampingRatio = 0.9f, stiffness = 180f), label = "bar")
+                        Box(Modifier.padding(top = 14.dp).size(168.dp, 5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f))) { Box(Modifier.fillMaxWidth(far).height(5.dp).clip(CircleShape).background(c.foreground)) }
+                        Txt(
+                            if (phase == "reading") t("settings.import.reading") else t("settings.import.saving", "done" to Fmt.number(ImportFlow.done), "total" to Fmt.number(ImportFlow.total)),
+                            P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 10.dp, bottom = 8.dp),
+                        )
+                    }
+                    "done" -> {
+                        val r = ImportFlow.result
+                        SheetArt("enjoy", 184.dp)
+                        if (r != null) {
+                            Txt(listOfNotNull(t("settings.import.count", "count" to r.messages), if (r.media > 0) t("settings.import.files", "count" to r.media) else null).joinToString(" · "), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 12.dp))
+                            if (r.missing > 0) Txt(t("settings.import.missing", "count" to r.missing), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                         }
+                        Button(t("common.done"), Modifier.padding(top = 18.dp).fillMaxWidth()) { close() }
                     }
-                    HowToExport(always = false)
-                    ImportFlow.problem?.let { ProblemLine(t(if (it == "notExport") "settings.import.error.notExport" else "settings.import.error.read")) }
-                }
-                "work" -> Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        if (from != null) SourceMark(from, pulse = true) else Box(Modifier.size(56.dp), contentAlignment = Alignment.Center) { Spinner(c.mutedForeground, 24.dp) }
-                        Column(Modifier.weight(1f)) {
-                            Txt(
-                                if (ImportFlow.phase == "reading") t("settings.import.reading") else t("settings.import.saving", "done" to Fmt.number(ImportFlow.done), "total" to Fmt.number(ImportFlow.total)),
-                                P.type.bodyMedium.copy(fontSize = 15.sp), weight = FontWeight.SemiBold,
-                            )
-                            if (from != null) Txt(Imported.SOURCE[from].orEmpty(), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
-                        }
+                    "failed" -> {
+                        if (from != null) SourceMark(from, 72.dp)
+                        ProblemLine(t("settings.import.error.read"))
+                        Button(t("common.tryAgain"), Modifier.padding(top = 18.dp).fillMaxWidth()) { ImportFlow.retry() }
+                        Button(t("settings.import.another"), Modifier.padding(top = 8.dp).fillMaxWidth(), ButtonKind.Glass) { ImportFlow.reset(); open() }
                     }
-                    val pct = if (ImportFlow.phase == "reading") 0.35f else if (ImportFlow.total > 0) (ImportFlow.done.toFloat() / ImportFlow.total).coerceIn(0f, 1f) else 0f
-                    val shown by animateFloatAsState(pct, spring(dampingRatio = 0.85f, stiffness = 180f), label = "bar")
-                    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f))) {
-                        Box(Modifier.fillMaxWidth(shown).height(6.dp).metal(c, CircleShape, lifted = false))
+                    else -> {
+                        if (which != null) {
+                            SourceMark(which, 72.dp)
+                            Txt(t("settings.import.how.$which"), P.type.body.copy(fontSize = 15.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 16.dp).widthIn(max = 330.dp))
+                        } else SheetArt("import", 148.dp)
+                        ImportFlow.problem?.let { ProblemLine(t(if (it == "notExport") "settings.import.error.notExport" else "settings.import.error.read")) }
+                        Button(t("settings.import.choose"), Modifier.padding(top = 20.dp).fillMaxWidth()) { open() }
                     }
-                }
-                "done" -> {
-                    val r = ImportFlow.result
-                    Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        val pop = remember { Animatable(if (reduce) 1f else 0.3f) }
-                        LaunchedEffect(Unit) { if (!reduce) pop.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = 500f)) }
-                        Box(Modifier.size(48.dp).graphicsLayer { scaleX = pop.value; scaleY = pop.value; alpha = pop.value.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
-                            Icon(Lucide.check, c.metalText, size = 21.dp, stroke = 2.4f)
-                        }
-                        Column(Modifier.weight(1f)) {
-                            Txt(t("settings.import.done.title"), P.type.bodyMedium.copy(fontSize = 15.sp), weight = FontWeight.SemiBold)
-                            if (r != null) {
-                                Txt(listOfNotNull(t("settings.import.count", "count" to r.messages), if (r.media > 0) t("settings.import.files", "count" to r.media) else null).joinToString(" · "), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 8.dp))
-                                if (r.missing > 0) Txt(t("settings.import.missing", "count" to r.missing), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 6.dp))
-                            }
-                        }
-                    }
-                    Box(Modifier.padding(top = 12.dp)) { Button(t("settings.import.another"), kind = ButtonKind.Ghost, small = true) { ImportFlow.reset() } }
-                }
-                "failed" -> Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    ProblemLine(t("settings.import.error.read"))
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Button(t("settings.import.another"), Modifier.weight(1f), kind = ButtonKind.Glass) { ImportFlow.reset(); open(from) }
-                        Button(t("common.tryAgain"), Modifier.weight(1f)) { ImportFlow.retry() }
-                    }
-                    Button(t("common.cancel"), kind = ButtonKind.Ghost, small = true) { ImportFlow.reset() }
                 }
             }
         }
     }
-}
-
-@Composable
-private fun SourceTile(which: String, wide: Boolean, index: Int, reduce: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val c = P.colors
-    val enter = remember { Animatable(if (reduce) 1f else 0f) }
-    LaunchedEffect(Unit) { if (!reduce) { delay(80L + index * 70L); enter.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = 380f)) } }
-    val shape = RoundedCornerShape(22.dp)
-    val body: @Composable () -> Unit = {
-        SourceMark(which)
-        Column {
-            Txt(Imported.SOURCE[which].orEmpty(), P.type.bodyMedium.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
-        }
-    }
-    val m = modifier.graphicsLayer {
-        alpha = enter.value
-        translationY = (1f - enter.value) * 14.dp.toPx()
-        val s = 0.96f + 0.04f * enter.value
-        scaleX = s; scaleY = s
-    }.glass(c, shape).press(scaleTo = 0.97f, onClick = onClick).semantics { contentDescription = "${Imported.SOURCE[which]}. ${t("settings.import.source.$which")}" }.padding(16.dp)
-    if (wide) Row(m, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { body() }
-    else Column(m, verticalArrangement = Arrangement.spacedBy(12.dp)) { body() }
+    app.parley.android.ui.components.Sheets.show(spec)
 }
 
 @Composable
@@ -495,39 +461,6 @@ private fun ProblemLine(text: String) {
     Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Icon(Lucide.circleAlert, P.colors.danger, Modifier.padding(top = 2.dp), size = 14.dp)
         Txt(text, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = P.colors.danger)
-    }
-}
-
-/** How to get each app's export, under a line that opens it in place. */
-@Composable
-private fun HowToExport(always: Boolean) {
-    val c = P.colors
-    var open by remember { mutableStateOf(always) }
-    val turn by animateFloatAsState(if (open) 180f else 0f, spring(dampingRatio = 0.8f, stiffness = 500f), label = "turn")
-    Column(Modifier.padding(top = 6.dp)) {
-        Row(
-            Modifier.align(Alignment.CenterHorizontally).height(42.dp).press(scaleTo = 0.95f) { open = !open }.glass(c, CircleShape).padding(horizontal = 16.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Txt(t("settings.import.how.title"), P.type.subhead.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold)
-            Icon(Lucide.chevronDown, c.foreground, Modifier.graphicsLayer { rotationZ = turn }, size = 15.dp, stroke = 2f)
-        }
-        AnimatedVisibility(open, enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 380f)) + fadeIn(), exit = shrinkVertically(tween(220)) + fadeOut(tween(160))) {
-            Column(Modifier.padding(top = 10.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
-                Imported.ORDER.forEachIndexed { i, which ->
-                    Row(
-                        Modifier.fillMaxWidth().then(if (i == Imported.ORDER.lastIndex) Modifier else Modifier.drawBehindRule(c.foreground.copy(alpha = 0.07f), 66.dp)).padding(horizontal = 16.dp, vertical = 14.dp),
-                        horizontalArrangement = Arrangement.spacedBy(14.dp),
-                    ) {
-                        SourceMark(which, 36.dp)
-                        Column(Modifier.weight(1f)) {
-                            Txt(Imported.SOURCE[which].orEmpty(), P.type.bodyMedium.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold)
-                            Txt(t("settings.import.how.$which"), P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
-                        }
-                    }
-                }
-            }
-        }
     }
 }
 

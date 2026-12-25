@@ -70,7 +70,7 @@ export function StorageLowSheet() {
   return (
     <Sheet open={open} onClose={() => setOpen(false)} title={t(room.full ? "settings.storageLow.full" : "settings.storageLow.title")}>
       <div className="flex flex-col items-center gap-5 px-5 pt-1 pb-6 text-center" data-storage-low>
-        <span className="size-[148px]">
+        <span className="size-[132px]">
           <StepScene name="storage" />
         </span>
         <p className="max-w-[340px] text-[15px] leading-relaxed text-muted-foreground">{t("settings.storageLow.text", { free: formatFree(room.free, locale) })}</p>

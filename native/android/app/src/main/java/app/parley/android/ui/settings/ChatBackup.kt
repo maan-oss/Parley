@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.graphics.Color
 import app.parley.android.ui.components.hinted
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -153,11 +154,9 @@ fun ChatBackupRow(nav: Navigator, last: Boolean = true) {
     SettingRow(Lucide.cloudUpload, t("settings.chatBackup.row"), sub, last = last) { nav.push(Route.ChatBackup) }
 }
 
+/** The backup's picture: a chat going up into the cloud, on and on while a backup is being made. */
 @Composable
-private fun Tile(icon: LineIcon, large: Boolean = false) {
-    val c = P.colors
-    Icon(icon, c.foreground, size = if (large) 34.dp else 28.dp, stroke = 1.6f)
-}
+private fun BackupArt(loop: Boolean = false) = app.parley.android.ui.auth.Scene("backup", Modifier.size(132.dp), gap = if (P.colors.dark) Color(0xFF262420) else Color(0xFFFCF9F2), loop = loop)
 
 /** How far a backup or a restore has got, as the website's ProgressBlock: a bar and what it is doing. */
 @Composable
@@ -242,43 +241,31 @@ fun ChatBackupScreen(nav: Navigator) {
                     } else Skeleton(SkeletonKind.Lines, 5)
                 }
                 !on && Backup.running == null -> Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                    app.parley.android.ui.auth.Scene("backup", Modifier.size(148.dp))
+                    BackupArt()
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Txt(t("settings.chatBackup.offTitle"), P.type.headline.copy(fontSize = 18.sp, lineHeight = 23.sp), weight = FontWeight.SemiBold)
-                        Txt(t("settings.chatBackup.offText"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                        Txt(t("settings.tips.backup"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                     }
                     Button(t("settings.chatBackup.turnOn"), Modifier.fillMaxWidth(), icon = Lucide.cloudUpload) { protectSheet(change = false) { run(JSONObject().put("frequency", "daily").put("videos", true).put("wifiOnly", false)) } }
                     error?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp), color = c.danger) }
                 }
-                else -> Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        Tile(Lucide.cloudUpload)
-                        Column(Modifier.weight(1f)) {
-                            Txt(if (backup != null) t("settings.chatBackup.onTitle") else t("settings.chatBackup.noneYetTitle"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold)
-                            Txt(
-                                when {
-                                    backup == null -> t("settings.chatBackup.noneYet")
-                                    backup.optString("deviceId").isNotEmpty() && backup.optString("deviceId") == s.optString("device") -> t("settings.chatBackup.madeHere")
-                                    else -> t("settings.chatBackup.madeOn", "device" to deviceName(backup.optString("device")))
-                                },
-                                P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp),
-                            )
-                        }
-                    }
-                    if (backup != null) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        for ((label, value) in listOf(t("settings.chatBackup.lastBackup") to whenText(backup.optLong("madeAt")), t("settings.chatBackup.size") to Fmt.bytes(backup.optLong("size")))) {
-                            Column(Modifier.weight(1f).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(horizontal = 16.dp, vertical = 12.dp)) {
-                                Txt(label, P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground)
-                                Txt(value, P.type.bodyMedium.copy(fontSize = 15.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
-                            }
-                        }
+                else -> Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    BackupArt(loop = Backup.running != null)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Txt(if (backup != null) t("settings.chatBackup.onTitle") else t("settings.chatBackup.noneYetTitle"), P.type.headline.copy(fontSize = 18.sp, lineHeight = 23.sp), weight = FontWeight.SemiBold, align = TextAlign.Center)
+                        val elsewhere = backup != null && !(backup.optString("deviceId").isNotEmpty() && backup.optString("deviceId") == s.optString("device"))
+                        Txt(
+                            if (backup == null) t("settings.chatBackup.noneYet") else whenText(backup.optLong("madeAt")) + " · " + Fmt.bytes(backup.optLong("size")),
+                            P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
+                        )
+                        if (elsewhere) Txt(t("settings.chatBackup.madeOn", "device" to deviceName(backup!!.optString("device"))), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, align = TextAlign.Center)
                     }
                     val note = when {
                         on && !mine && settings!!.optBoolean("deviceLive") && settings.optString("device").isNotEmpty() -> t("settings.chatBackup.otherDevice", "device" to deviceName(settings.optString("device")))
                         on && !mine && !settings!!.optBoolean("deviceLive") && backup != null -> t("settings.chatBackup.deviceGone")
                         else -> null
                     }
-                    note?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = c.mutedForeground) }
+                    note?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 19.sp), color = c.mutedForeground, align = TextAlign.Center) }
                     val running = Backup.running
                     AnimatedContent(running != null, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "backupAction") { busy ->
                         if (busy && running != null) ProgressBlock(running)
@@ -444,8 +431,9 @@ fun unlockSheet(meta: JSONObject, restoring: Boolean, onUnlocked: () -> Unit) {
             val result = done
             if (result != null) {
                 val n = result.optInt("messages")
-                Txt(t("settings.chatBackup.restoredTitle"), P.type.headline.copy(fontSize = 18.sp), weight = FontWeight.SemiBold)
-                Txt(if (n > 0) t("settings.chatBackup.restored", "count" to n) else t("settings.chatBackup.restoredNone"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground)
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { SheetArt("enjoy", 176.dp) }
+                Txt(t("settings.chatBackup.restoredTitle"), P.type.headline.copy(fontSize = 18.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Txt(if (n > 0) t("settings.chatBackup.restored", "count" to n) else t("settings.chatBackup.restoredNone"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 Button(t("settings.chatBackup.close"), Modifier.fillMaxWidth()) { close() }
                 return@Column
             }

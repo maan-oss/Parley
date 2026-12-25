@@ -449,7 +449,18 @@ object ImportReader {
         var progress = 0
         var chats = 0; var messages = 0; var media = 0; var missing = 0
         val entries = plan.zip?.entries()?.toList()?.filter { !it.isDirectory }.orEmpty()
+        // An export brought in before, whole: it is here already, so it isn't put in a second time (one whose media was cleared is).
+        val here = runCatching { JSONArray(engine.importsList()).let { a -> List(a.length()) { a.getJSONObject(it) } } }.getOrDefault(emptyList())
         for ((index, chat) in todo) {
+            val twin = here.firstOrNull { h -> h.optString("source") == chat.source && h.optString("title") == chat.title && h.optInt("messageCount") == chat.messages.size && h.optLong("firstAt") == (chat.messages.minOfOrNull { it.at } ?: 0L) && h.optLong("lastAt") == (chat.messages.maxOfOrNull { it.at } ?: 0L) }
+            if (twin != null && !engine.importsChat(twin.optString("id")).contains("\"cleared\":true")) {
+                done += index
+                chats += 1
+                messages += chat.messages.size
+                progress += 1 + chat.messages.mapNotNull { it.media }.toSet().size
+                onProgress(progress, total)
+                continue
+            }
             val id = UUID.randomUUID().toString()
             val files = HashMap<String, Triple<String, String, Long>?>()
             for (name in chat.messages.mapNotNull { it.media }.toSet()) {

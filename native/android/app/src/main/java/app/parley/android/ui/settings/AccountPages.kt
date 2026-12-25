@@ -821,8 +821,8 @@ object TwoStep {
                 Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
                     when (at) {
                         0 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            SheetArt("shield")
-                            Txt(t("settings.twoStep.about"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp))
+                            SheetArt("lock")
+                            Txt(t("settings.tips.twoStep"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp))
                         }
                         1 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             val sx = secret
@@ -914,7 +914,7 @@ object Passkeys {
         LaunchedEffect(owner) { owner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { Security.load() } }
         val day = { at: Long -> app.parley.android.data.Fmt.date(at) }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            SheetIntro(Lucide.fingerprint, t("settings.passkeys.about"), art = "passkey")
+            SheetIntro(Lucide.fingerprint, t("settings.tips.passkey"), art = "passkey")
             val list = Security.passkeys
             if (!list.isNullOrEmpty()) Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
                 list.forEachIndexed { i, p ->

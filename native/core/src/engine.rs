@@ -1425,12 +1425,12 @@ impl Engine {
     /// Asks the account's other devices to share their earlier messages with this one (lib/e2e/history.ts askForEarlier); with
     /// `again`, afresh. JSON {requested, id, from} or {code}.
     /// `since`: how far back to bring them (ms since 1970); 0 for everything.
-    pub async fn earlier_ask(&self, again: bool, since: i64) -> String {
+    pub async fn earlier_ask(&self, again: bool, since: i64, chats: Vec<String>) -> String {
         let inner = self.inner.clone();
         self.rt
             .spawn(async move {
                 *inner.earlier_offer.lock().unwrap() = None;
-                match inner.api.call("requestHistory", json!([again, since])).await {
+                match inner.api.call("requestHistory", json!([again, since, chats])).await {
                     Ok(v) => match failure_code(&v) {
                         Some(code) => json!({ "code": code }).to_string(),
                         None => json!({ "requested": v.get("requested").cloned().unwrap_or(json!(false)), "id": v.get("id").cloned().unwrap_or(Value::Null), "from": v.get("from").cloned().unwrap_or(json!("")) }).to_string(),
@@ -1450,9 +1450,14 @@ impl Engine {
         self.rt
             .spawn(async move {
                 let me = inner.copy.read().unwrap().me_id();
-                // How far back the device that asked wants them (historyRequestSince); 0 for everything.
-                let since = inner.api.call("historyRequestSince", json!([request_id])).await.ok().and_then(|v| v.as_i64()).unwrap_or(0);
-                let mut items: Vec<Value> = Vec::new();
+                // How far back the device that asked wants them (0 for everything), and the chats it picked (none for all of them).
+                let scope = match inner.api.call("historyRequestScope", json!([request_id])).await {
+                    Ok(v) => v,
+                    Err(e) => return net_code(e),
+                };
+                let since = scope.get("since").and_then(|v| v.as_i64()).unwrap_or(0);
+                let only: std::collections::HashSet<String> = scope.get("chats").and_then(|c| c.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
+                let mut items: Vec<(i64, Value)> = Vec::new();
                 let mut keys: Vec<Value> = Vec::new();
                 let mut after: Option<String> = None;
                 loop {
@@ -1471,24 +1476,28 @@ impl Engine {
                         if id.is_empty() || id.len() > 100 || !p.get("body").map(|b| b.is_string()).unwrap_or(false) {
                             continue;
                         }
-                        if since > 0 {
-                            let at = inner.store.message(&id).and_then(|(row, _)| row.get("createdAt").and_then(|x| x.as_i64()));
-                            if at.map(|t| t < since).unwrap_or(false) {
-                                continue;
-                            }
+                        let row = inner.store.message(&id).map(|(row, _)| row);
+                        let at = row.as_ref().and_then(|r| r.get("createdAt")).and_then(|x| x.as_i64()).unwrap_or(0);
+                        if at < since {
+                            continue;
+                        }
+                        if !only.is_empty() && !row.as_ref().and_then(|r| r.get("chatId")).and_then(|c| c.as_str()).map(|c| only.contains(c)).unwrap_or(false) {
+                            continue;
                         }
                         let mut payload = json!({ "v": crate::e2e::ENVELOPE_VERSION, "body": p.get("body").cloned().unwrap_or(json!("")), "meta": p.get("meta").cloned().filter(|m| m.is_object()).unwrap_or(json!({})) });
                         if let Some(media) = p.get("media").filter(|m| m.is_object()) {
                             payload["media"] = media.clone();
                         }
-                        items.push(json!({ "id": id, "p": payload }));
+                        items.push((at, json!({ "id": id, "p": payload })));
                     }
                 }
+                // Newest first, so the chats at the top of the new device's list fill in before old ones do.
+                items.sort_by(|a, b| b.0.cmp(&a.0));
                 // Batches of at most 200 messages and 512 KB of text; always at least one, so the device that asked learns the
                 // share is over.
                 let mut batches: Vec<Vec<Value>> = vec![Vec::new()];
                 let mut bytes = 0usize;
-                for item in items {
+                for (_, item) in items {
                     let size = item.to_string().len();
                     let full = batches.last().map(|b| !b.is_empty() && (b.len() >= 200 || bytes + size > 512 * 1024)).unwrap_or(false);
                     if full {
@@ -1508,7 +1517,7 @@ impl Engine {
                         Ok(c) => c,
                         Err(e) => return e.code,
                     };
-                    match inner.api.call("sendHistoryBatch", json!([request_id, cipher, seq, seq == last])).await {
+                    match inner.api.call("sendHistoryBatch", json!([request_id, cipher, seq, seq == last, last + 1])).await {
                         Ok(v) => {
                             if let Some(code) = failure_code(&v) {
                                 return code;

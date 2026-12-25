@@ -616,7 +616,7 @@ fun ChatsScreen(nav: Navigator) {
         // What can be done to the chats chosen, in the tab bar's own place: it steps down as this comes up.
         if (selecting || pickShown) app.parley.android.ui.components.GlassOver(behind) { SelectFoot(footKeys(picks), pickK, Modifier.align(Alignment.BottomCenter)) }
         // alerts-notice.tsx: just above the tab bar while message alerts are off, with Allow and a way to hide it.
-        if (view == "chats" && !selecting) Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 96.dp, start = 16.dp, end = 16.dp)) { AlertsNotice() }
+        if (view == "chats" && !selecting) Column(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 96.dp, start = 16.dp, end = 16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) { Earlier.Note(); AlertsNotice() }
     }
 }
 

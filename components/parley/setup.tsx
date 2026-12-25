@@ -477,10 +477,9 @@ function PeopleStep({ focus }: { focus: boolean }) {
 
 function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   const t = useT();
-  const title = flow.phase === "done" ? "settings.import.done.title" : flow.phase === "saving" ? "setup.chats.saving" : "setup.chats.title";
   return (
     <>
-      <StepHead title={t(title)} focus={focus} />
+      <StepHead title={t("setup.chats.title")} focus={focus} />
       <ImportPanel flow={flow} heading={false} />
     </>
   );

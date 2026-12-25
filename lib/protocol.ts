@@ -103,7 +103,7 @@ export type LinkEvent =
 // says a sealed batch is waiting for the device it is `to`, and "closed" ends a request: answered by another device, or expired.
 export type HistoryEvent =
   | { kind: "request"; id: Id; device: string; at: number; requester: string }
-  | { kind: "batch"; id: Id; to: string; seq: number; last: boolean }
+  | { kind: "batch"; id: Id; to: string; seq: number; last: boolean; total?: number }
   | { kind: "closed"; id: Id; reason: "answered" | "expired" | "left" };
 
 // Asking again for a message this browser can't read (lib/server/resend.ts). "request" goes to the sender's devices; "answer"

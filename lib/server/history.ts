@@ -82,9 +82,18 @@ const AGAIN_AFTER_MS = 5_000;
 // used most recently ("Parley on Android"), which the new device names in its note (history-share.tsx, EarlierNotice).
 export type EarlierAsked = { ok: true; requested: boolean; id?: string; from?: string };
 // `since`: how far back the new device wants (ms since 1970); 0 for everything.
-export async function requestEarlier(userId: string, sessionId: string, again = false, since = 0): Promise<EarlierAsked | Failure> {
+// `chats`: only these; none for all of them.
+const MAX_CHATS = 1000;
+export function pickedChats(chats: unknown): string[] {
+  if (!Array.isArray(chats)) return [];
+  return [...new Set(chats.filter((c): c is string => typeof c === "string" && c.length > 0 && c.length <= 200))].slice(0, MAX_CHATS);
+}
+export async function requestEarlier(userId: string, sessionId: string, again = false, since = 0, chats: unknown = []): Promise<EarlierAsked | Failure> {
   const device = await deviceOf(userId, sessionId);
   if (!device) return failure("e2e.notRegistered");
+  // Some were picked and none can be read: refused, since an empty list means all of them.
+  const picked = pickedChats(chats);
+  if (Array.isArray(chats) && chats.length > 0 && picked.length === 0) return failure("e2e.historyFailed");
   // The checks and the new request are one transaction, so two tabs of one device can't both open a request.
   return tx<EarlierAsked | Failure>(async () => {
     const now = Date.now();
@@ -107,7 +116,7 @@ export async function requestEarlier(userId: string, sessionId: string, again = 
     const session = await one<{ device: string }>("SELECT device FROM sessions WHERE id = ?", [sessionId]);
     const label = session && !session.device.startsWith("Browser on") ? session.device : "";
     const id = randomUUID();
-    await run("INSERT INTO history_requests (id, user_id, device_id, label, created_at, expires_at, state, since) VALUES (?, ?, ?, ?, ?, ?, 'open', ?)", [id, userId, device, label, now, now + HISTORY_MS, since > 0 && since < now ? Math.floor(since) : 0]);
+    await run("INSERT INTO history_requests (id, user_id, device_id, label, created_at, expires_at, state, since, chats) VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?)", [id, userId, device, label, now, now + HISTORY_MS, since > 0 && since < now ? Math.floor(since) : 0, picked.length ? JSON.stringify(picked) : null]);
     // The request ends at its time even if no device is listening; the checks above catch anything this misses.
     setTimeout(() => void expireDue(Date.now()), HISTORY_MS + 1000).unref();
     tell(userId, { kind: "request", id, device: label, at: now, requester: device });
@@ -150,8 +159,8 @@ export async function reopenEarlier(userId: string, sessionId: string): Promise<
   if (!device) return;
   // Closing the old request and opening the new one are one transaction, so two reconnects can't both reopen it.
   await tx(async () => {
-    const left = await one<{ id: string; label: string; expires_at: number }>(
-      "SELECT id, label, expires_at FROM history_requests WHERE device_id = ? AND user_id = ? AND state = 'left' AND approver_device IS NULL ORDER BY created_at DESC LIMIT 1",
+    const left = await one<{ id: string; label: string; expires_at: number; since: number; chats: string | null }>(
+      "SELECT id, label, expires_at, since, chats FROM history_requests WHERE device_id = ? AND user_id = ? AND state = 'left' AND approver_device IS NULL ORDER BY created_at DESC LIMIT 1",
       [device, userId],
     );
     if (!left) return;
@@ -159,7 +168,7 @@ export async function reopenEarlier(userId: string, sessionId: string): Promise<
     await run("UPDATE history_requests SET state = 'closed' WHERE id = ?", [left.id]);
     if (left.expires_at <= now) return;
     const id = randomUUID();
-    await run("INSERT INTO history_requests (id, user_id, device_id, label, created_at, expires_at, state) VALUES (?, ?, ?, ?, ?, ?, 'open')", [id, userId, device, left.label, now, left.expires_at]);
+    await run("INSERT INTO history_requests (id, user_id, device_id, label, created_at, expires_at, state, since, chats) VALUES (?, ?, ?, ?, ?, ?, 'open', ?, ?)", [id, userId, device, left.label, now, left.expires_at, left.since, left.chats]);
     afterCommit(() => void setTimeout(() => void expireDue(Date.now()), left.expires_at - now + 1000).unref());
     tell(userId, { kind: "request", id, device: left.label, at: now, requester: device });
   });
@@ -180,7 +189,7 @@ export async function openRequestsFor(userId: string, sessionId: string): Promis
 
 // One sealed batch from a device that approved a request. The first batch makes that device the one sharing: batches
 // from any other device are refused, and the other devices' sheets for the request close.
-export async function relayBatch(userId: string, sessionId: string, requestId: string, cipher: string, seq: number, last: boolean): Promise<{ ok: true } | Failure> {
+export async function relayBatch(userId: string, sessionId: string, requestId: string, cipher: string, seq: number, last: boolean, total = 0): Promise<{ ok: true } | Failure> {
   const approver = await deviceOf(userId, sessionId);
   if (!approver) return failure("e2e.notRegistered");
   if (typeof requestId !== "string" || requestId.length > 64 || !Number.isInteger(seq) || seq < 0 || seq > MAX_SEQ || typeof last !== "boolean") {
@@ -201,7 +210,7 @@ export async function relayBatch(userId: string, sessionId: string, requestId: s
     await run("INSERT INTO history_batches (request_id, seq, cipher) VALUES (?, ?, ?) ON CONFLICT (request_id, seq) DO UPDATE SET cipher = EXCLUDED.cipher", [requestId, seq, JSON.stringify(checked.envelope)]);
     await run("UPDATE history_requests SET approver_device = ?, state = ? WHERE id = ?", [approver, last ? "done" : "open", requestId]);
     if (first) tell(userId, { kind: "closed", id: requestId, reason: "answered" });
-    tell(userId, { kind: "batch", id: requestId, to: row.device_id, seq, last });
+    tell(userId, { kind: "batch", id: requestId, to: row.device_id, seq, last, ...(Number.isInteger(total) && total > 0 && total <= MAX_SEQ + 1 ? { total } : {}) });
     return { ok: true };
   });
 }

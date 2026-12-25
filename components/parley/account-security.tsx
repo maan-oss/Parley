@@ -245,10 +245,10 @@ function TwoStepSetup({ open, onClose, onChanged }: { open: boolean; onClose: ()
 
   const pages = [
     <div key="about" className="flex flex-col items-center gap-4 text-center">
-      <span className="size-[148px]">
-        <StepScene name="shield" />
+      <span className="size-[132px]">
+        <StepScene name="lock" />
       </span>
-      <p className="max-w-[320px] text-[16px] leading-relaxed text-muted-foreground">{t("settings.twoStep.about")}</p>
+      <p className="max-w-[320px] text-[16px] leading-relaxed text-muted-foreground">{t("settings.tips.twoStep")}</p>
     </div>,
     <div key="key" className="flex flex-col items-center gap-4">
       {setup ? (
@@ -467,7 +467,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.passkeys.title")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-        <SheetIntro art="passkey" text={t("settings.passkeys.about")} />
+        <SheetIntro art="passkey" text={t("settings.tips.passkey")} />
         <AnimatePresence initial={false}>
           {list && list.length > 0 && (
             <Unfold as="ul" key="list" role="list" className="glass overflow-hidden rounded-[22px]">

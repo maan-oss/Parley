@@ -319,7 +319,7 @@ try {
     await confirm.getByLabel(`Group ${a}`, { exact: true }).fill(group(a));
     await confirm.getByRole("button", { name: "Turn on backup", exact: true }).click();
     await A.getByRole("heading", { name: "Your chats are backed up", exact: true }).waitFor({ timeout: 60_000 });
-    await A.getByText("Made on this device", { exact: true }).waitFor({ timeout: T });
+    await A.locator("[data-backup-last]").getByText(/ · /).waitFor({ timeout: T });
     await shot(A, "a-on.png");
   })());
 

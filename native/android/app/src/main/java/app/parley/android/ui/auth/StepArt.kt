@@ -48,11 +48,13 @@ private val NIGHT = mapOf('I' to Color(0xFFF2EDE3), 'T' to Color(0xFF8D8579), 'S
  * (the cake, its candle, the flame), and one of them goes on a few times after. With motion reduced it is simply there.
  */
 @Composable
-internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.dark, wide: Float = 720f, tall: Float = 720f, gap: Color? = null) {
+internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.dark, wide: Float = 720f, tall: Float = 720f, gap: Color? = null, loop: Boolean = false) {
+    // `loop`: for as long as it is on screen (chats coming over), rather than a few times.
+    val times = if (loop) 10_000 else TIMES
     val parts = remember(name) { SCENES.getValue(name).map { p -> p to p.shapes.map { it to PathParser().parsePathString(it.d).toPath() } } }
     val still = LocalReduceMotion.current
     val inBy = remember(name) { LEAD + parts.maxOf { (p, _) -> p.at + p.ms } }
-    val restBy = remember(name) { LEAD + parts.maxOf { (p, _) -> p.at + p.ms + if (p.idle == null) 0 else p.after + p.every * TIMES } }
+    val restBy = remember(name, times) { LEAD + parts.maxOf { (p, _) -> p.at + p.ms + if (p.idle == null) 0 else p.after + p.every * times } }
     var now by remember(name) { mutableLongStateOf(if (still) restBy.toLong() else 0L) }
     LaunchedEffect(name, still) {
         if (still) { now = restBy.toLong(); return@LaunchedEffect }
@@ -71,7 +73,7 @@ internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.da
                 val off = 1f - come
                 // What it goes on doing: there and back, or to one side and then the other.
                 val g = t - p.ms - p.after
-                val w = if (p.idle == null || g <= 0f || g >= p.every * TIMES) 0f else (g / p.every).let { if (p.sway) sin(2 * PI * it).toFloat() else ((1 - cos(2 * PI * it)) / 2).toFloat() }
+                val w = if (p.idle == null || g <= 0f || g >= p.every * times) 0f else (g / p.every).let { if (p.sway) sin(2 * PI * it).toFloat() else ((1 - cos(2 * PI * it)) / 2).toFloat() }
                 val i = p.idle
                 val alpha = ((1f + p.from.a * off) * (1f + (i?.a ?: 0f) * w)).coerceIn(0f, 1f)
                 val pivot = Offset(p.ox, p.oy)

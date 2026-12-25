@@ -906,6 +906,8 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS history_requests_user ON history_requests(user_id, state);
   -- How far back the new device asked for (ms since 1970; 0 for everything): the device sharing leaves out anything older.
   ALTER TABLE history_requests ADD COLUMN IF NOT EXISTS since BIGINT NOT NULL DEFAULT 0;
+  -- The chats the new device picked (a JSON list of their ids); null for all of them.
+  ALTER TABLE history_requests ADD COLUMN IF NOT EXISTS chats TEXT;
 
   CREATE TABLE IF NOT EXISTS history_batches (
     request_id TEXT NOT NULL REFERENCES history_requests(id) ON DELETE CASCADE,

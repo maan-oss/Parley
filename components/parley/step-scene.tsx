@@ -18,9 +18,10 @@ const vars = (m: Move, still: number) =>
     "--a": still ? 1 + (m.a ?? 0) : (m.a ?? 1),
   }) as CSSProperties;
 
-export function StepScene({ name }: { name: SceneName }) {
+// `loop`: it goes on for as long as it is on screen (chats coming over), rather than a few times.
+export function StepScene({ name, loop = false }: { name: SceneName; loop?: boolean }) {
   return (
-    <svg viewBox="0 0 720 720" className="step-scene size-full overflow-visible" aria-hidden>
+    <svg viewBox="0 0 720 720" className={"step-scene size-full overflow-visible" + (loop ? " scene-loop" : "")} aria-hidden>
       {(SCENES[name] as readonly ScenePart[]).map(([ox, oy, at, takes, enter, idle, shapes], i) => {
         const origin = `${ox}px ${oy}px`;
         const drawn = shapes.map(([d, ink, line], n) =>

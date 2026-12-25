@@ -140,6 +140,10 @@ try {
   await picker(A).setInputFiles(fixture);
   await check("the chat is imported", A.getByRole("heading", { name: "Chats imported", exact: true }).waitFor({ timeout: T }));
   await check("a file missing from the export is said so", A.getByText(/wasn.t in the export/).waitFor({ timeout: T }));
+  await A.waitForTimeout(1500);
+  await A.screenshot({ path: path.join(OUT, "done.png") });
+  await A.getByRole("dialog").getByRole("button", { name: "Done", exact: true }).click();
+  await A.getByRole("dialog").waitFor({ state: "detached", timeout: T });
 
   // Finish the setup and go to the chat list: Not now on the alerts question leaves it.
   const notNow = A.getByRole("button", { name: "Not now", exact: true });
@@ -196,13 +200,26 @@ try {
   await A.getByRole("button", { name: "Remove", exact: true }).click();
   await A.waitForURL("**/imports", { timeout: T });
   // The chat page and the list both say so for a moment while the page changes.
-  await check("removing a chat empties the list", A.getByText("No imported chats", { exact: true }).first().waitFor({ timeout: T }));
+  await check("removing a chat empties the list", A.locator("[data-imports-empty]").waitFor({ timeout: T }));
+  await A.waitForTimeout(1500);
+  await A.screenshot({ path: path.join(OUT, "empty.png") });
+  await A.getByRole("button", { name: "WhatsApp", exact: true }).click();
+  await check("an app opens its own drawer, with how to export and the picker", A.getByRole("dialog", { name: "WhatsApp", exact: true }).getByRole("button", { name: "Choose a file", exact: true }).waitFor({ timeout: T }));
+  await A.waitForTimeout(700);
+  await A.screenshot({ path: path.join(OUT, "whatsapp.png") });
   await check("removing a chat takes it off the device", expectStored(A, 0));
 
   // Import again, from the Imported chats page this time.
   await picker(A).setInputFiles(fixture);
-  await check("the page says the chat is imported", A.getByText("Chats imported", { exact: true }).waitFor({ timeout: T }));
+  await check("the page says the chat is imported", A.getByRole("heading", { name: "Chats imported", exact: true }).waitFor({ timeout: T }));
+  await A.getByRole("dialog").getByRole("button", { name: "Done", exact: true }).click();
   // (For a moment, as the page's notice gives way to the list, the row can be on the page twice.)
+  await A.getByRole("dialog").waitFor({ state: "detached", timeout: T });
+  // The same export once more: it is here already, and isn't put in twice.
+  await picker(A).setInputFiles(fixture);
+  await A.getByRole("dialog").getByRole("button", { name: "Done", exact: true }).click({ timeout: T });
+  await A.waitForTimeout(800);
+  await check("the same export brought in twice is there once", expectStored(A, 1));
   await check("the list shows the chat again", A.getByRole("link", { name: /Ben Test/ }).first().waitFor({ timeout: T }));
 
   // A contacts file: its number is checked once, and it isn't on Parley, so the page says so.

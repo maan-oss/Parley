@@ -12,8 +12,8 @@ export const en = {
   share: "Share",
   notNow: "Not now",
   sharing: "Sharing earlier messages…",
-  arriving: "Bringing over your earlier messages…",
-  arrived: "Your earlier messages are here",
+  arriving: "Bringing your chats over",
+  arrived: "Your chats are here",
   missed: "Your other device didn’t answer.",
   // On a device that has just signed in: the offer to bring the messages from before it here (history-share.tsx,
   // EarlierOffer). {device} is the other device's name ("Parley on Android"). Nothing is asked until the person says so.
@@ -24,7 +24,8 @@ export const en = {
   "range.half": "The last 6 months",
   "range.year": "The last year",
   "range.all": "Everything",
-  "range.background": "Keep chatting while they come over. It all happens in the background.",
-  open: "Open Parley on your other device to bring your earlier messages here.",
-  offerText: "Your other device sends them, sealed for this one only.",
+  open: "Open Parley on your other device",
+  enjoy: "Enjoy your chats",
+  which: "Which chats?",
+  choose: "Choose chats",
 } satisfies Messages;

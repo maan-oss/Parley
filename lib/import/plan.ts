@@ -7,7 +7,7 @@ import { parseTelegram } from "./telegram";
 import { isMetaPage, isMetaThreadFile, metaOwner, metaSourceOf, parseMetaThread, threadFolder, type MetaThread } from "./meta";
 import { readMessagesDb } from "./imessage";
 import { findEntry, mimeOf, readZipEntry, readZipIndex, type ZipEntry } from "./zip";
-import { putChat, putMedia, type ChatDetails, type ImportSource, type StoredMessage } from "./store";
+import { listChats, loadMessages, putChat, putMedia, type ChatDetails, type ImportSource, type StoredMessage } from "./store";
 
 type PlanChat = {
   key: number;
@@ -126,7 +126,24 @@ export async function saveImport(
   let progress = 0;
   const result: SaveResult = { chats: 0, messages: 0, media: 0, missing: 0 };
 
+  const here = await listChats().catch(() => []);
   for (const chat of chosen) {
+    // An export brought in before, whole: it is here already, so it isn't put in a second time (one whose media was cleared is).
+    let first = Infinity;
+    let last = -Infinity;
+    for (const m of chat.messages) {
+      if (m.at < first) first = m.at;
+      if (m.at > last) last = m.at;
+    }
+    const twin = here.find((h) => h.source === chat.source && h.title === chat.title && h.messageCount === chat.messages.length && h.firstAt === first && h.lastAt === last);
+    if (twin && !(await loadMessages(twin.id).catch(() => [])).some((m) => m.cleared)) {
+      result.chats += 1;
+      result.messages += chat.messages.length;
+      progress += 1 + new Set(chat.messages.flatMap((m) => (m.media ? [m.media] : []))).size;
+      onProgress?.(progress, total);
+      onChatSaved?.(chat.key);
+      continue;
+    }
     const id = crypto.randomUUID();
     const files = new Map<string, { key: string; mime: string; size: number } | null>();
     for (const name of new Set(chat.messages.flatMap((m) => (m.media ? [m.media] : [])))) {

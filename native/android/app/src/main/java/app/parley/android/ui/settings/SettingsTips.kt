@@ -103,7 +103,7 @@ internal fun phoneStorage(c: Context) {
 
 /** A drawer's picture: what it is about, drawn and moving as the sign-up's are. */
 @Composable
-internal fun SheetArt(name: String, size: androidx.compose.ui.unit.Dp = 148.dp) = Scene(name, Modifier.size(size), gap = app.parley.android.ui.components.sheetGround(P.colors))
+internal fun SheetArt(name: String, size: androidx.compose.ui.unit.Dp = 132.dp, loop: Boolean = false) = Scene(name, Modifier.size(size), gap = app.parley.android.ui.components.sheetGround(P.colors), loop = loop)
 
 /** Off for the tests of other pages, which count on where Settings' rows are. */
 internal var settingsTipsOn = true
@@ -146,12 +146,12 @@ internal fun SettingsTip(nav: Navigator) {
     AnimatedVisibility(tip != null, enter = fadeIn(tween(260)) + expandVertically(tween(360)), exit = fadeOut(tween(160)) + shrinkVertically(tween(280))) {
         val k = last ?: return@AnimatedVisibility
         val ground = if (c.dark) Color(0xFF2A2722) else Color(0xFFEEE6D8)
-        val title = when (k) { "storage" -> t(if (StorageLow.full) "settings.storageLow.full" else "settings.storageLow.title"); "backup" -> t("settings.chatBackup.offTitle"); "account" -> t("settings.accounts.add"); else -> t("settings.tips.protect") }
-        val text = when (k) { "storage" -> t("settings.storageLow.text", "free" to StorageLow.left); "backup" -> t("settings.chatBackup.offText"); else -> t("settings.tips.$k") }
+        val title = when (k) { "storage" -> t(if (StorageLow.full) "settings.storageLow.full" else "settings.storageLow.title"); "backup" -> t("settings.chatBackup.offTitle"); "passkey" -> t("settings.tips.passkeyTitle"); "account" -> t("settings.accounts.add"); else -> t("settings.tips.protect") }
+        val text = when (k) { "storage" -> t("settings.storageLow.text", "free" to StorageLow.left); else -> t("settings.tips.$k") }
         val action = when (k) { "storage" -> t("settings.storage.manage"); "twoStep" -> t("settings.strict.setUpTwoStep"); "backup" -> t("settings.chatBackup.turnOn"); "passkey" -> t("settings.passkeys.add"); else -> t("settings.accounts.add") }
         Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 20.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(ground)) {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                Scene(when (k) { "twoStep" -> "shield"; else -> k }, Modifier.size(84.dp), gap = ground)
+                Scene(when (k) { "twoStep" -> "lock"; else -> k }, Modifier.size(84.dp), gap = ground)
                 Column(Modifier.weight(1f)) {
                     Txt(title, P.type.headline.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(end = 28.dp))
                     Txt(text, P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 18.5.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp, bottom = 10.dp))

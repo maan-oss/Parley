@@ -3565,6 +3565,7 @@ html[data-power-save="true"] [data-press] { --press-glow: 0.2; }
 .tip-card { --tip: #eee6d8; background: var(--tip); }
 :root.dark .tip-card { --tip: #2a2722; }
 .tip-card .step-scene { --scene-gap: var(--tip); }
+.scene-loop :is(.scene-sway, .scene-nudge) { animation-iteration-count: infinite !important; }
 .scene-in { animation: scene-in cubic-bezier(0.34, 1.42, 0.5, 1) both; }
 .scene-nudge { animation: scene-nudge ease-in-out 6 both; }
 .scene-sway { animation: scene-sway ease-in-out 6 both; }

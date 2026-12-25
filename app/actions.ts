@@ -2072,10 +2072,10 @@ export async function envelopesOpened(ids: string[]): Promise<Result<{ cleared: 
 // On a new device, once its keys are registered: asks the account's other devices for the messages from before it.
 // `again`: asked for by the person (Ask again in a chat), so the other devices are asked afresh.
 // `since`: how far back to bring them (ms since 1970); 0 or none for everything.
-export async function requestHistory(again = false, since = 0): Promise<Result<{ requested: boolean; id: string | null; from: string }>> {
+export async function requestHistory(again = false, since = 0, chats: string[] = []): Promise<Result<{ requested: boolean; id: string | null; from: string }>> {
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
-  const out = await requestEarlier(session.userId, session.sessionId, again === true, typeof since === "number" && Number.isFinite(since) ? since : 0);
+  const out = await requestEarlier(session.userId, session.sessionId, again === true, typeof since === "number" && Number.isFinite(since) ? since : 0, chats);
   return out.ok ? { ok: true, requested: out.requested, id: out.id ?? null, from: out.from ?? "" } : out;
 }
 
@@ -2094,11 +2094,19 @@ export async function historyRequestSince(requestId: string): Promise<number> {
   return row ? Number(row.since) : 0;
 }
 
+// The same, with the chats it picked (none: all of them).
+export async function historyRequestScope(requestId: string): Promise<{ since: number; chats: string[] }> {
+  const session = await currentSession();
+  if (!session || typeof requestId !== "string") return { since: 0, chats: [] };
+  const row = await one<{ since: number; chats: string | null }>("SELECT since, chats FROM history_requests WHERE id = ? AND user_id = ?", [requestId, session.userId]);
+  return { since: row ? Number(row.since) : 0, chats: row?.chats ? (JSON.parse(row.chats) as string[]) : [] };
+}
+
 // On a device that approved a request: one sealed batch of earlier messages, for the device that asked.
-export async function sendHistoryBatch(requestId: string, cipher: string, seq: number, last: boolean): Promise<Result> {
+export async function sendHistoryBatch(requestId: string, cipher: string, seq: number, last: boolean, total = 0): Promise<Result> {
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
-  return await relayBatch(session.userId, session.sessionId, requestId, cipher, seq, last);
+  return await relayBatch(session.userId, session.sessionId, requestId, cipher, seq, last, total);
 }
 
 // On the new device: the batches waiting for it, oldest request first.

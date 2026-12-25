@@ -19,7 +19,7 @@ import { Button, IconButton, spring } from "./ui";
 // comes first, then a second code at sign-in, a chat backup, a passkey and another account. Only what is really missing is
 // offered, one at a time. Put away, a card doesn't come back (storage does after a week), and the next waits a day.
 type Tip = "storage" | "twoStep" | "backup" | "passkey" | "account";
-const PICTURE: Record<Tip, SceneName> = { storage: "storage", twoStep: "shield", backup: "backup", passkey: "passkey", account: "account" };
+const PICTURE: Record<Tip, SceneName> = { storage: "storage", twoStep: "lock", backup: "backup", passkey: "passkey", account: "account" };
 const KEY = "parley.settingsTips";
 const DAY = 86_400_000;
 type Kept = { gone: Partial<Record<Tip, number>>; backup?: boolean };
@@ -101,8 +101,8 @@ function Card() {
   const words: Record<Tip, { title: string; text: string; action: string; run: () => void }> = {
     storage: { title: t(room?.full ? "settings.storageLow.full" : "settings.storageLow.title"), text: t("settings.storageLow.text", { free: formatFree(room?.free ?? 0, locale) }), action: t("settings.storage.manage"), run: () => router.push("/settings/manage-storage") },
     twoStep: { title: t("settings.tips.protect"), text: t("settings.tips.twoStep"), action: t("settings.strict.setUpTwoStep"), run: () => setOpen("twoStep") },
-    backup: { title: t("settings.chatBackup.offTitle"), text: t("settings.chatBackup.offText"), action: t("settings.chatBackup.turnOn"), run: () => router.push("/settings/chat-backup") },
-    passkey: { title: t("settings.tips.protect"), text: t("settings.tips.passkey"), action: t("settings.passkeys.add"), run: () => setOpen("passkeys") },
+    backup: { title: t("settings.chatBackup.offTitle"), text: t("settings.tips.backup"), action: t("settings.chatBackup.turnOn"), run: () => router.push("/settings/chat-backup") },
+    passkey: { title: t("settings.tips.passkeyTitle"), text: t("settings.tips.passkey"), action: t("settings.passkeys.add"), run: () => setOpen("passkeys") },
     account: { title: t("settings.accounts.add"), text: t("settings.tips.account"), action: t("settings.accounts.add"), run: openAccounts },
   };
   const w = tip && words[tip];

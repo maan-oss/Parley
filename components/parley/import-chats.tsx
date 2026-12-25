@@ -1,14 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
-import { CircleAlert, Check, ChevronDown } from "lucide-react";
+import { ChevronRight, CircleAlert } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { planFile, saveImport, type ImportPlan, type SaveResult } from "@/lib/import/plan";
 import { syncVault } from "@/lib/import/vault";
-import { useApp, useCalmMotion } from "./provider";
-import { Unfold, Button, Spinner, spring, popSpring, fade, fadeFast, useReduceMotion } from "./ui";
+import { useApp } from "./provider";
+import { SheetSteps, StepBar } from "./sheet-steps";
+import { StepScene, type SceneName } from "./step-scene";
+import { Button, Sheet, popSpring, useReduceMotion } from "./ui";
 import { PartLabel } from "./meet-editors";
 import { SourceGlyph } from "./source-marks";
 import { useI18n, useT } from "./i18n";
@@ -46,6 +47,8 @@ export function useChatImport() {
     setPhase("reading");
     setProblem(null);
     setResult(null);
+    // Another file: what was stored from the last one says nothing of this one.
+    stored.current = new Set();
     let next: ImportPlan;
     try {
       next = await planFile(file, state.me.name);
@@ -136,7 +139,7 @@ export function SourceMark({ source, size = "md", pulse = false }: { source: Imp
         initial={reduce ? false : { transform: "scale(0.5) rotate(-10deg)" }}
         animate={{ transform: "scale(1) rotate(0deg)" }}
         transition={reduce ? { duration: 0 } : popSpring}
-        className={cn("relative grid place-items-center metal", size === "lg" ? "size-20 rounded-[20px]" : size === "sm" ? "size-9 rounded-[11px]" : "size-14 rounded-[20px]")}
+        className={cn("relative grid place-items-center metal", size === "lg" ? "size-20 rounded-[20px]" : size === "sm" ? "size-10 rounded-[13px]" : "size-14 rounded-[20px]")}
       >
         <SourceGlyph source={source} className={size === "lg" ? "size-[46%]" : "size-[50%]"} />
       </motion.span>
@@ -144,29 +147,24 @@ export function SourceMark({ source, size = "md", pulse = false }: { source: Imp
   );
 }
 
-// The file picker and each step's body. The picker is always here, so a source's tile can open it from the idle step, and
-// "Choose another file" from the others. `heading` puts the section's label above (on the Imported chats page), and `explain` keeps the line about what an import does (the first-run setup leaves it out).
+const APPS: Pickable[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
+
+// The apps a chat can come from, a row each, and the drawer they open (ImportSheet): how to get the file and the picker, then the
+// chats going in, then what came. A file shared or dropped here opens it at the second step. The picker is always here, so it can be
+// opened from any of them. `heading` puts the section's label above (on the Imported chats page).
 export function ImportPanel({ flow, heading = true }: { flow: ChatImport; heading?: boolean }) {
   const t = useT();
-  const { format: f } = useI18n();
   const input = useRef<HTMLInputElement>(null);
-  const calm = useCalmMotion();
-  const reduce = useReduceMotion() || calm;
-  const [picked, setPicked] = useState<ImportSource | null>(null);
-  const { phase, source, problem, progress, result } = flow;
-  const from = source ?? picked;
-  const pct = progress.total > 0 ? Math.min(100, Math.round((progress.done / progress.total) * 100)) : 0;
-  const open = (which: ImportSource | null) => {
-    setPicked(which);
-    input.current?.click();
-  };
-  const tiles: Pickable[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
-  // An odd last tile spans both columns, and reads across as a row instead of stacking into empty space.
-  const spans = (i: number) => i === tiles.length - 1 && tiles.length % 2 === 1;
-
+  const [picked, setPicked] = useState<Pickable | null>(null);
+  const [open, setOpen] = useState(false);
+  // A file that came in by itself opens the drawer, and one picked here is already in it.
+  const [was, setWas] = useState(flow.phase);
+  if (flow.phase !== was) {
+    setWas(flow.phase);
+    if (flow.phase === "reading") setOpen(true);
+  }
   return (
-    <div className="@container/imp flex flex-col">
-      {/* The picker is always here, so a tile or "Choose another file" can open it from any step. */}
+    <div className="flex flex-col">
       <input
         ref={input}
         type="file"
@@ -180,113 +178,102 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
           if (file) void flow.pick(file, picked);
         }}
       />
-
       {heading && <PartLabel>{t("settings.import.row.title")}</PartLabel>}
-
-      <MotionConfig reducedMotion={calm ? "always" : "user"}>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={phase === "reading" || phase === "saving" ? "work" : phase}
-            initial={{ opacity: 0, transform: "translateY(6px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-            exit={{ opacity: 0, transform: "translateY(-4px)", transition: fadeFast }}
-            transition={fade}
-            className="flex flex-col pt-1"
-          >
-            {phase === "idle" && (
-              <>
-                {/* Two across where there's room for them; in a narrow column (the list beside a chat on a computer) one
-                    under another, each a row with its mark beside its name, so no line breaks into three. */}
-                <ul role="list" className="grid grid-cols-1 gap-2.5 @[24rem]/imp:grid-cols-2 @[24rem]/imp:gap-3">
-                  {tiles.map((which, i) => (
-                    <li key={which} className={cn(spans(i) && "@[24rem]/imp:col-span-2")}>
-                      <motion.button
-                        type="button"
-                        onClick={() => open(which)}
-                        initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={reduce ? { duration: 0 } : { ...spring, delay: 0.08 + i * 0.07 }}
-                        whileTap={reduce ? undefined : { scale: 0.97 }}
-                        aria-label={`${SOURCES[which].name}. ${t(`settings.import.source.${which}`)}`}
-                        className={cn("glass flex h-full w-full items-center gap-4 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.065]", !spans(i) && "@[24rem]/imp:flex-col @[24rem]/imp:items-start @[24rem]/imp:gap-3")}
-                      >
-                        <SourceMark source={which} />
-                        <span className="min-w-0">
-                          <span className="block text-[15.5px] font-semibold">{SOURCES[which].name}</span>
-                        </span>
-                      </motion.button>
-                    </li>
-                  ))}
-                </ul>
-                <HowToExport />
-                {problem && <ProblemLine text={t(problem === "notExport" ? "settings.import.error.notExport" : "settings.import.error.read")} />}
-              </>
-            )}
-
-            {(phase === "reading" || phase === "saving") && (
-              <div className="glass flex flex-col gap-4 rounded-[22px] p-5">
-                <div className="flex items-center gap-4">
-                  {from ? <SourceMark source={from} pulse /> : <span className="grid size-14 place-items-center text-muted-foreground"><Spinner size={24} /></span>}
-                  <div className="min-w-0 flex-1">
-                    {phase === "reading" ? (
-                      <p role="status" className="text-[15px] font-semibold">{t("settings.import.reading")}</p>
-                    ) : (
-                      <p role="status" className="text-[15px] font-semibold tabular-nums">
-                        {t("settings.import.saving", { done: f.number(progress.done), total: f.number(progress.total) })}
-                      </p>
-                    )}
-                    <p className="mt-0.5 text-[13px] text-muted-foreground">{from ? SOURCES[from].name : null}</p>
-                  </div>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-foreground/[0.08]" aria-hidden>
-                  <motion.div
-                    className="metal h-full rounded-full"
-                    initial={false}
-                    animate={{ width: phase === "reading" ? "35%" : `${pct}%` }}
-                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 180, damping: 26, mass: 0.6 }}
-                  />
-                </div>
-              </div>
-            )}
-
-            {phase === "done" && result && (
-              <div className="glass flex gap-4 rounded-[22px] p-5">
-                <motion.span initial={reduce ? false : { transform: "scale(0.3)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} transition={popSpring} className="metal grid size-12 shrink-0 place-items-center rounded-full">
-                  <Check size={21} strokeWidth={2.4} aria-hidden />
-                </motion.span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-[15px] font-semibold">{t("settings.import.done.title")}</p>
-                  <p className="mt-2 text-[13px] text-muted-foreground tabular-nums">
-                    {[t("settings.import.count", { count: result.messages }), result.media > 0 ? t("settings.import.files", { count: result.media }) : null].filter(Boolean).join(" · ")}
-                  </p>
-                  {result.missing > 0 && <p className="mt-1.5 text-[13px] text-muted-foreground">{t("settings.import.missing", { count: result.missing })}</p>}
-                </div>
-              </div>
-            )}
-
-            {phase === "failed" && (
-              <div className="flex flex-col gap-3">
-                <ProblemLine text={t("settings.import.error.read")} />
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Button variant="glass" onClick={() => open(from)}>
-                    {t("settings.import.another")}
-                  </Button>
-                  <Button onClick={() => void flow.retry()}>{t("common.tryAgain")}</Button>
-                </div>
-              </div>
-            )}
-
-            {(phase === "done" || phase === "failed") && (
-              <div className="mt-4 flex">
-                <Button variant="ghost" size="sm" onClick={() => { flow.reset(); }} className="-ms-3">
-                  {phase === "done" ? t("settings.import.another") : t("common.cancel")}
-                </Button>
-              </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
-      </MotionConfig>
+      <ul role="list" className="glass inset-rows overflow-hidden rounded-[22px]">
+        {APPS.map((which) => (
+          <li key={which}>
+            <button
+              type="button"
+              onClick={() => {
+                flow.reset();
+                setPicked(which);
+                setOpen(true);
+              }}
+              className="focus-inset flex h-16 w-full items-center gap-4 ps-4 pe-3.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
+            >
+              <span data-row-avatar className="contents">
+                <SourceMark source={which} size="sm" />
+              </span>
+              <span className="min-w-0 flex-1 text-[16px] font-medium">{SOURCES[which].name}</span>
+              <ChevronRight size={18} className="shrink-0 text-muted-foreground/60 rtl:-scale-x-100" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <ImportSheet flow={flow} which={picked} open={open} onClose={() => setOpen(false)} choose={() => input.current?.click()} />
     </div>
+  );
+}
+
+function ImportSheet({ flow, which, open, onClose, choose }: { flow: ChatImport; which: Pickable | null; open: boolean; onClose: () => void; choose: () => void }) {
+  const t = useT();
+  const { format: f } = useI18n();
+  const { phase, source, problem, progress, result } = flow;
+  const from = source ?? which;
+  const step = phase === "reading" || phase === "saving" ? "work" : phase;
+  const title = step === "done" ? t("settings.import.done.title") : from ? SOURCES[from].name : t("settings.import.row.title");
+  return (
+    <Sheet open={open} onClose={onClose} title={title}>
+      <SheetSteps step={step}>
+        <div className="flex flex-col items-center px-5 pb-6 text-center" data-import-step={step}>
+          {step === "idle" && (
+            <>
+              {which ? <SourceMark source={which} size="lg" /> : <Art name="import" />}
+              {which && <p className="mt-4 max-w-[340px] text-[15px] leading-normal text-muted-foreground">{t(`settings.import.how.${which}`)}</p>}
+              {problem && <ProblemLine text={t(problem === "notExport" ? "settings.import.error.notExport" : "settings.import.error.read")} />}
+              <Button className="mt-5 w-full" onClick={choose}>
+                {t("settings.import.choose")}
+              </Button>
+            </>
+          )}
+          {step === "work" && (
+            <>
+              <Art name="import" loop />
+              <div className="mt-3.5">
+                <StepBar fraction={phase === "saving" && progress.total > 0 ? Math.max(0.12, progress.done / progress.total) : 0.12} />
+              </div>
+              <p role="status" className="mt-2.5 pb-2 text-[14px] text-muted-foreground tabular-nums">
+                {phase === "reading" ? t("settings.import.reading") : t("settings.import.saving", { done: f.number(progress.done), total: f.number(progress.total) })}
+              </p>
+            </>
+          )}
+          {step === "done" && (
+            <>
+              <Art name="enjoy" />
+              {result && (
+                <p className="mt-3 text-[14px] text-muted-foreground tabular-nums">
+                  {[t("settings.import.count", { count: result.messages }), result.media > 0 ? t("settings.import.files", { count: result.media }) : null].filter(Boolean).join(" · ")}
+                </p>
+              )}
+              {result && result.missing > 0 && <p className="mt-1 text-[13px] text-muted-foreground">{t("settings.import.missing", { count: result.missing })}</p>}
+              <Button className="mt-4 w-full" onClick={onClose}>
+                {t("common.done")}
+              </Button>
+            </>
+          )}
+          {step === "failed" && (
+            <>
+              {from && <SourceMark source={from} size="lg" />}
+              <ProblemLine text={t("settings.import.error.read")} />
+              <Button className="mt-5 w-full" onClick={() => void flow.retry()}>
+                {t("common.tryAgain")}
+              </Button>
+              <Button variant="glass" className="mt-2 w-full" onClick={choose}>
+                {t("settings.import.another")}
+              </Button>
+            </>
+          )}
+        </div>
+      </SheetSteps>
+    </Sheet>
+  );
+}
+
+function Art({ name, loop }: { name: SceneName; loop?: boolean }) {
+  return (
+    <span className="size-[176px]">
+      <StepScene name={name} loop={loop} />
+    </span>
   );
 }
 
@@ -299,15 +286,12 @@ function ProblemLine({ text }: { text: string }) {
   );
 }
 
-// How to get each app's export, under a line that opens it in place: each app's steps beside its mark.
-export function HowToExport({ open: always = false }: { open?: boolean }) {
+// How to get each app's export: each app's steps beside its mark (beside the list, on a computer).
+export function HowToExport() {
   const t = useT();
-  const [open, setOpen] = useState(always);
-  const reduce = useReduceMotion();
-  const steps: Pickable[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
-  const list = (
+  return (
     <ul role="list" className="glass inset-rows overflow-hidden rounded-[22px]">
-      {steps.map((which) => (
+      {APPS.map((which) => (
         <li key={which} className="flex gap-3.5 px-4 py-3.5">
           <span data-row-avatar className="contents">
             <SourceMark source={which} size="sm" />
@@ -319,23 +303,5 @@ export function HowToExport({ open: always = false }: { open?: boolean }) {
         </li>
       ))}
     </ul>
-  );
-  if (always) return list;
-  return (
-    <div className="mt-4">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="glass-tile mx-auto flex h-10 items-center gap-1.5 rounded-full px-4 text-[14.5px] font-semibold transition-[scale,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.97]">
-        {t("settings.import.how.title")}
-        <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={reduce ? { duration: 0 } : spring} className="inline-flex">
-          <ChevronDown size={15} strokeWidth={2} aria-hidden />
-        </motion.span>
-      </button>
-      <AnimatePresence initial={false}>
-        {open && (
-          <Unfold key="how" className="overflow-hidden">
-            <div className="pt-3">{list}</div>
-          </Unfold>
-        )}
-      </AnimatePresence>
-    </div>
   );
 }

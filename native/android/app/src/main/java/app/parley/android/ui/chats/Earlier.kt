@@ -1,14 +1,13 @@
 package app.parley.android.ui.chats
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.animation.animateContentSize
 import app.parley.android.ui.components.press
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -92,6 +91,12 @@ object Earlier {
     /** The request being waited for, how far back it asked, and when something last came of it. */
     private var asked = ""
     private var since = 0L
+    /** The chats picked; none for all of them. */
+    private var chats = emptyList<String>()
+    /** How much of them has come, 0 to 1. */
+    private val part = androidx.compose.runtime.mutableFloatStateOf(0f)
+    /** Their drawer is up, which says it all: no note under it as well. */
+    private val drawer = mutableStateOf(false)
     private val beat = androidx.compose.runtime.mutableLongStateOf(0L)
     /** How long the other device may be quiet: before anything has come, and part-way through. */
     internal var quiet = 25_000L to 150_000L
@@ -100,9 +105,10 @@ object Earlier {
     private fun request(again: Boolean) {
         val repo = ParleyApp.instance.repo
         coming.value = "waiting"
+        part.floatValue = 0f
         beat.longValue++
         repo.scope.launch {
-            val res = runCatching { JSONObject(repo.engine.earlierAsk(again, since)) }.getOrNull()
+            val res = runCatching { JSONObject(repo.engine.earlierAsk(again, since, chats)) }.getOrNull()
             asked = res?.optString("id").orEmpty()
             if (res?.optBoolean("requested") != true) {
                 // No other device to ask, or no connection: said, and asked again from the banner when it was the connection.
@@ -115,7 +121,15 @@ object Earlier {
     @Composable
     fun Host() {
         val repo = ParleyApp.instance.repo
-        SyncBanner()
+        val state = coming.value
+        // The other device sends them by itself as soon as Parley is open on it. Quiet for a while, it isn't: the note says to open it
+        // there. Quiet part-way through, it went away: the rest can be asked for again.
+        LaunchedEffect(state, beat.longValue) {
+            when (state) {
+                "waiting" -> { delay(quiet.first); coming.value = "away" }
+                "arriving" -> { delay(quiet.second); coming.value = "missed" }
+            }
+        }
         LaunchedEffect(Unit) {
             // An offer made before this screen was listening: it rises a moment after the app has drawn.
             delay(700)
@@ -147,18 +161,19 @@ object Earlier {
                 }
             }
             "batch" -> if (e.optString("to") == me) {
+                e.optInt("total").takeIf { it > 0 }?.let { part.floatValue = ((e.optInt("seq") + 1f) / it).coerceIn(part.floatValue, 1f) }
                 if (e.optBoolean("last")) {
                     coming.value = "arrived"
-                    ParleyApp.instance.repo.scope.launch { delay(4000); if (coming.value == "arrived") coming.value = null }
+                    ParleyApp.instance.repo.scope.launch { delay(4000); if (coming.value == "arrived" && !drawer.value) coming.value = null }
                 } else { coming.value = "arriving"; beat.longValue++ }
             }
         }
     }
 
     /**
-     * A device that has just signed in offers to bring its earlier chats over, asking how far back (as a new phone's own
-     * transfer does): the last month, six months, a year, or everything. Chosen, the other device sends them by itself, and a
-     * banner shows them coming while the chats can be used as normal.
+     * A device that has just signed in offers to bring its earlier chats over (EarlierOffer), in two drawers. The first asks how far
+     * back, and which chats. The second, a small one, is their coming: the picture goes on while they do, with how much has come.
+     * Closed, a small note at the foot of the chats carries on saying so, and the chats can be used as normal all the while.
      */
     internal fun offer(from: String) {
         val repo = ParleyApp.instance.repo
@@ -166,111 +181,122 @@ object Earlier {
         comingFrom = from
         Sheets.show(t("history.offerTitle")) { close ->
             val c = P.colors
-            var pick by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf("year") }
+            val every by repo.chats.collectAsStateWithLifecycle()
+            // Locked chats keep their names to themselves here too; they come with "All".
+            val list = every.filter { !it.locked }
+            val me = repo.me.collectAsStateWithLifecycle().value
+            var pick by remember { mutableStateOf("year") }
+            var some by remember { mutableStateOf(false) }
+            val picked = remember { androidx.compose.runtime.mutableStateListOf<String>() }
             Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    app.parley.android.ui.settings.SheetArt("sync", 132.dp)
-                    if (from.isNotEmpty()) Txt(deviceName(from), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp))
-                    Txt(t("history.offerText"), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 20.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                Label(t("history.range.title"))
+                for (row in listOf(listOf("month", "half"), listOf("year", "all"))) Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (r in row) Choice(t("history.range.$r"), pick == r, Modifier.weight(1f)) { pick = r }
                 }
-                Txt(t("history.range.title"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, color = c.mutedForeground, modifier = Modifier.padding(top = 18.dp, bottom = 8.dp))
-                Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
-                    val ranges = listOf("month", "half", "year", "all")
-                    for ((i, r) in ranges.withIndex()) {
-                        Row(
-                            Modifier.fillMaxWidth().height(52.dp).press(scaleTo = 0.99f) { pick = r }.padding(horizontal = 16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Txt(t("history.range.$r"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
-                            app.parley.android.ui.components.PickMark(pick == r)
+                Label(t("history.which"), top = 12.dp)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Choice(t("chats.filter.all"), !some, Modifier.weight(1f)) { some = false }
+                    Choice(t("history.choose"), some, Modifier.weight(1f)) { some = true }
+                }
+                androidx.compose.animation.AnimatedVisibility(some, enter = fadeIn(tween(220)) + androidx.compose.animation.expandVertically(tween(300)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically(tween(260))) {
+                    androidx.compose.foundation.lazy.LazyColumn(Modifier.padding(top = 10.dp).fillMaxWidth().heightIn(max = 248.dp).glass(c, RoundedCornerShape(22.dp)).clip(RoundedCornerShape(22.dp))) {
+                        items(list.size, key = { list[it].id }) { i ->
+                            val chat = list[i]
+                            val self = chat.kind == "direct" && chat.memberIds.all { it == me?.id }
+                            val name = if (self) me?.name ?: chat.name else chat.name
+                            val on = chat.id in picked
+                            Row(
+                                Modifier.fillMaxWidth().height(56.dp).semantics { role = androidx.compose.ui.semantics.Role.Checkbox; selected = on }.press(scaleTo = 0.99f) { if (on) picked -= chat.id else picked += chat.id }.padding(horizontal = 14.dp),
+                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                app.parley.android.ui.components.Avatar(name, chat.hue, chat.photo, 36.dp)
+                                Txt(name, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                                app.parley.android.ui.components.PickMark(on)
+                            }
                         }
-                        if (i < ranges.lastIndex) Box(Modifier.padding(start = 16.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                     }
                 }
-                Txt(t("history.range.background"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 10.dp, start = 4.dp))
-                androidx.compose.foundation.layout.Spacer(Modifier.height(18.dp))
-                app.parley.android.ui.components.PrimaryButton(t("history.offerYes"), Modifier.fillMaxWidth()) {
-                    close()
+                androidx.compose.foundation.layout.Spacer(Modifier.height(20.dp))
+                Button(t("history.offerYes"), Modifier.fillMaxWidth(), enabled = !some || picked.isNotEmpty()) {
                     val day = 86_400_000L
                     since = when (pick) { "month" -> System.currentTimeMillis() - 31 * day; "half" -> System.currentTimeMillis() - 183 * day; "year" -> System.currentTimeMillis() - 366 * day; else -> 0L }
+                    chats = if (some) picked.toList() else emptyList()
                     request(false)
+                    enjoy()
                 }
-                androidx.compose.foundation.layout.Spacer(Modifier.height(8.dp))
-                app.parley.android.ui.components.SecondaryButton(t("history.notNow"), Modifier.fillMaxWidth()) { close() }
+                Button(t("history.notNow"), Modifier.padding(top = 8.dp).fillMaxWidth(), ButtonKind.Glass) { close() }
             }
         }
     }
 
-    /** The banner over the foot of the screen while the earlier messages come over: it rises in, the hop plays, then a tick. */
     @Composable
-    private fun SyncBanner() {
+    private fun Label(text: String, top: androidx.compose.ui.unit.Dp = 0.dp) = Txt(text, P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, color = P.colors.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = top, bottom = 8.dp))
+
+    @Composable
+    private fun Choice(text: String, on: Boolean, modifier: Modifier, pick: () -> Unit) {
+        val c = P.colors
+        Row(
+            modifier.height(52.dp).semantics { role = androidx.compose.ui.semantics.Role.RadioButton; selected = on }.press(scaleTo = 0.97f, onClick = pick).glass(c, RoundedCornerShape(18.dp)).padding(start = 13.dp, end = 10.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Txt(text, P.type.body.copy(fontSize = 14.sp, lineHeight = 17.sp, letterSpacing = (-0.1).sp), weight = if (on) FontWeight.SemiBold else FontWeight.Medium, maxLines = 2, modifier = Modifier.weight(1f))
+            app.parley.android.ui.components.PickMark(on, 20.dp)
+        }
+    }
+
+    /** What the note and the drawer say. */
+    private fun words(state: String?) = t(when (state) { "away" -> "history.open"; "missed" -> "history.missed"; "waiting", "arriving" -> "history.arriving"; else -> "history.arrived" })
+
+    /** The second drawer, smaller than the first and grown out of it: the chats on their way, and then here. */
+    private fun enjoy() = Sheets.show(t("history.enjoy")) { close ->
+        val c = P.colors
+        val state = coming.value
+        androidx.compose.runtime.DisposableEffect(Unit) {
+            drawer.value = true
+            onDispose { drawer.value = false; if (coming.value == "arrived") coming.value = null }
+        }
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            app.parley.android.ui.settings.SheetArt("enjoy", 196.dp, loop = true)
+            val far by androidx.compose.animation.core.animateFloatAsState(when (state) { "waiting", "away" -> 0.06f; "arriving", "missed" -> part.floatValue.coerceIn(0.12f, 0.96f); else -> 1f }, tween(500), label = "earlierBar")
+            Box(Modifier.padding(top = 14.dp).width(168.dp).height(5.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f))) {
+                Box(Modifier.fillMaxWidth(far).height(5.dp).clip(CircleShape).background(c.foreground))
+            }
+            AnimatedContent(state, Modifier.padding(top = 10.dp, bottom = 18.dp), transitionSpec = { fadeIn(tween(240)) togetherWith fadeOut(tween(120)) }, label = "earlierWords") { s ->
+                Txt(words(s), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            }
+            if (state == "missed") Button(t("thread.askAgain"), Modifier.fillMaxWidth()) { request(true) }
+            else Button(t("common.done"), Modifier.fillMaxWidth()) { close() }
+        }
+    }
+
+    /** The small note at the foot of the chats while they come over: what it is doing, and its few words, side by side. */
+    @Composable
+    internal fun Note() {
         val state = coming.value
         val c = P.colors
-        // The other device sends them by itself as soon as Parley is open on it. Quiet for a while, it isn't: the banner says to open it
-        // there. Quiet part-way through, it went away: the rest can be asked for again.
-        LaunchedEffect(state, beat.longValue) {
-            when (state) {
-                "waiting" -> { delay(quiet.first); coming.value = "away" }
-                "arriving" -> { delay(quiet.second); coming.value = "missed" }
-            }
-        }
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-            androidx.compose.animation.AnimatedVisibility(
-                state != null,
-                Modifier.navigationBarsPadding().padding(start = 16.dp, end = 16.dp, bottom = 100.dp),
-                enter = fadeIn(tween(200)) + androidx.compose.animation.slideInVertically(app.parley.android.ui.theme.Motion.springOf(0.34f)) { it / 2 } + androidx.compose.animation.scaleIn(app.parley.android.ui.theme.Motion.springOf(0.34f), initialScale = 0.96f),
-                exit = fadeOut(tween(220)) + androidx.compose.animation.slideOutVertically(tween(220)) { it / 3 },
+        androidx.compose.animation.AnimatedVisibility(
+            state != null && !drawer.value,
+            enter = fadeIn(tween(200)) + androidx.compose.animation.slideInVertically(app.parley.android.ui.theme.Motion.springOf(0.34f)) { it / 2 } + androidx.compose.animation.scaleIn(app.parley.android.ui.theme.Motion.springOf(0.34f), initialScale = 0.96f),
+            exit = fadeOut(tween(220)) + androidx.compose.animation.slideOutVertically(tween(220)) { it / 3 },
+        ) {
+            var last by remember { mutableStateOf(state) }
+            if (state != null) last = state
+            val shown = last ?: "arrived"
+            val puts = shown == "away" || shown == "missed"
+            Row(
+                Modifier.heightIn(min = 42.dp).softShadow(CircleShape, Shadow(18.dp, Color.Black.copy(alpha = 0.16f), offset = DpOffset(0.dp, 6.dp)))
+                    .glass(c, CircleShape).animateContentSize(tween(260)).padding(start = 14.dp, end = if (puts) 5.dp else 16.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp),
             ) {
-                val shown = state ?: "arrived"
-                Row(
-                    Modifier.widthIn(max = 420.dp).fillMaxWidth().softShadow(RoundedCornerShape(22.dp), Shadow(24.dp, Color.Black.copy(alpha = 0.18f), offset = DpOffset(0.dp, 10.dp)))
-                        .glass(c, RoundedCornerShape(22.dp)).padding(start = 10.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Box(Modifier.width(76.dp).height(40.dp), contentAlignment = Alignment.Center) {
-                        AnimatedContent(shown, transitionSpec = { (fadeIn(tween(200)) + androidx.compose.animation.scaleIn(tween(220), initialScale = 0.6f)) togetherWith (fadeOut(tween(140)) + androidx.compose.animation.scaleOut(tween(160), targetScale = 0.6f)) }, label = "syncMark") { s ->
-                            if (s == "missed" || s == "away") Icon(Lucide.smartphone, c.mutedForeground, size = 24.dp, stroke = 1.7f)
-                            else if (s == "arrived") Box(Modifier.size(34.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.check, c.metalText, size = 18.dp, stroke = 2.4f) }
-                            else MiniHop(comingFrom)
-                        }
-                    }
-                    AnimatedContent(shown, Modifier.weight(1f), transitionSpec = { (fadeIn(tween(240)) + androidx.compose.animation.slideInVertically(tween(240)) { it / 3 }) togetherWith fadeOut(tween(120)) }, label = "syncText") { s ->
-                        Column {
-                            Txt(t(when (s) { "arrived" -> "history.arrived"; "away" -> "history.open"; "missed" -> "history.missed"; else -> "history.arriving" }), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.sp), weight = FontWeight.Medium)
-                            // Nothing waits on it: the chats are there to use while the rest comes over.
-                            if (s == "waiting" || s == "arriving") Txt(t("history.range.background"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = c.mutedForeground)
-                        }
-                    }
-                    if (shown == "missed") app.parley.android.ui.components.Button(t("thread.askAgain"), kind = app.parley.android.ui.components.ButtonKind.Glass, small = true) { request(true) }
-                    if (shown == "missed" || shown == "away") Box(Modifier.size(32.dp).semantics { contentDescription = t("common.close") }.press { coming.value = null }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 15.dp) }
+                when (shown) {
+                    "arrived" -> Icon(Lucide.circleCheck, c.foreground, size = 18.dp, stroke = 2f)
+                    "away" -> Icon(Lucide.smartphone, c.foreground, size = 17.dp, stroke = 1.9f)
+                    "missed" -> Icon(Lucide.circleAlert, c.foreground, size = 17.dp, stroke = 1.9f)
+                    else -> Spinner(c.foreground, 16.dp)
                 }
-            }
-        }
-    }
-
-    /** The hop in small: the other device, this one, and bubbles going across between them, round and round. */
-    @Composable
-    private fun MiniHop(from: String) {
-        val c = P.colors
-        val still = LocalReduceMotion.current
-        val run = rememberInfiniteTransition(label = "miniHop")
-        val t0 by run.animateFloat(0f, 1f, infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart), label = "miniHopT")
-        Box(Modifier.width(76.dp).height(40.dp)) {
-            Box(Modifier.align(Alignment.BottomStart).size(26.dp).glass(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
-                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.foreground, size = 14.dp, stroke = 1.8f)
-            }
-            Box(Modifier.align(Alignment.BottomEnd).size(26.dp).glass(c, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
-                Icon(Lucide.smartphone, c.foreground, size = 14.dp, stroke = 1.8f)
-            }
-            for (k in 0 until 3) {
-                val p = if (still) 0.25f + k * 0.25f else ((t0 + k / 3f) % 1f)
-                val arc = FastOutSlowInEasing.transform(if (p < 0.5f) p * 2 else (1 - p) * 2)
-                val a = if (still) 1f else when { p < 0.14f -> p / 0.14f; p > 0.82f -> (1 - p) / 0.18f; else -> 1f }
-                Box(
-                    Modifier.offset(22.dp + 26.dp * p, 16.dp - 12.dp * arc)
-                        .graphicsLayer { alpha = a; scaleX = 0.82f + 0.18f * arc; scaleY = 0.82f + 0.18f * arc }
-                        .size(10.dp, 7.dp).clip(RoundedCornerShape(4.dp, 4.dp, 4.dp, 2.dp)).background(c.bubbleOut),
-                )
+                Txt(words(shown), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 17.sp), weight = FontWeight.Medium, maxLines = 2, modifier = Modifier.weight(1f, fill = false).padding(vertical = 6.dp))
+                if (shown == "missed") Txt(t("thread.askAgain"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 17.sp), weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.press { request(true) }.padding(vertical = 8.dp, horizontal = 2.dp))
+                if (puts) Box(Modifier.size(34.dp).semantics { contentDescription = t("common.close") }.press { coming.value = null }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 14.dp) }
             }
         }
     }
@@ -291,34 +317,6 @@ object Earlier {
             dismissed += id
             // Another of this person's devices got there first, or the request closed meanwhile: nothing went wrong for them.
             if (code.isNotEmpty() && code != "e2e.historyGone" && code != "e2e.historyTaken") Toasts.show(failText(JSONObject().put("code", code)))
-        }
-    }
-
-    /** The other device (metal) and this phone (glass), with three small bubbles hopping from one to the other along an arc. */
-    @Composable
-    private fun Hop(from: String) {
-        val c = P.colors
-        val still = LocalReduceMotion.current
-        val run = rememberInfiniteTransition(label = "hop")
-        val t0 by run.animateFloat(0f, 1f, infiniteRepeatable(tween(2400, easing = LinearEasing), RepeatMode.Restart), label = "hopT")
-        Box(Modifier.width(248.dp).height(104.dp)) {
-            Box(Modifier.align(Alignment.BottomStart).size(76.dp).glass(c, RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) {
-                Icon(if (Regex("iPhone|Android").containsMatchIn(from)) Lucide.smartphone else Lucide.laptop, c.foreground, size = 32.dp, stroke = 1.6f)
-            }
-            Box(Modifier.align(Alignment.BottomEnd).size(76.dp).glass(c, RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) {
-                Icon(Lucide.smartphone, c.foreground, size = 32.dp, stroke = 1.6f)
-            }
-            for (k in 0 until 3) {
-                val p = if (still) 0.25f + k * 0.25f else ((t0 + k / 3f) % 1f)
-                val arc = FastOutSlowInEasing.transform(if (p < 0.5f) p * 2 else (1 - p) * 2)
-                val alpha = if (still) 1f else when { p < 0.14f -> p / 0.14f; p > 0.82f -> (1 - p) / 0.18f; else -> 1f }
-                Box(
-                    Modifier.offset(70.dp + 96.dp * p, 52.dp - 22.dp * arc)
-                        .graphicsLayer { this.alpha = alpha; scaleX = 0.82f + 0.18f * arc; scaleY = 0.82f + 0.18f * arc }
-                        .softShadow(RoundedCornerShape(7.dp, 7.dp, 7.dp, 3.dp), Shadow(6.dp, Color.Black.copy(alpha = 0.12f), offset = DpOffset(0.dp, 2.dp)))
-                        .size(19.dp, 13.dp).clip(RoundedCornerShape(7.dp, 7.dp, 7.dp, 3.dp)).background(c.bubbleOut),
-                )
-            }
         }
     }
 }

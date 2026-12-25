@@ -1648,7 +1648,7 @@ class ScreenShots {
         compose.mainClock.autoAdvance = false
         fun settle(ms: Long = 1600) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(12) } }
         fun again() { compose.runOnUiThread { show = false }; settle(200); compose.runOnUiThread { show = true }; settle(2600) }
-        val order = listOf("twoStep" to "Ask for a second code", "backup" to "Back up your chats", "passkey" to "Sign in with your fingerprint", "account" to "Keep work and personal")
+        val order = listOf("twoStep" to "Add a second code", "backup" to "Back up your chats", "passkey" to "Use your fingerprint or face", "account" to "Keep work and personal apart")
         settle(4000)
         for ((k, words) in order) {
             compose.onNodeWithText(words, substring = true).assertExists()
@@ -1669,12 +1669,12 @@ class ScreenShots {
         prefs.edit().clear().commit()
         again()
         compose.onNodeWithText("Storage is almost full").assertExists()
-        compose.onNodeWithText("This device has 610 MB left.", substring = true).assertExists()
+        compose.onNodeWithText("610 MB left on this device.", substring = true).assertExists()
         shot("260-tip-storage")
         compose.onNodeWithContentDescription("Dismiss").performClick()
         settle(); again()
         compose.onAllNodesWithText("Storage is almost full").fetchSemanticsNodes().let { org.junit.Assert.assertEquals(0, it.size) }
-        compose.onNodeWithText("Ask for a second code", substring = true).assertExists()
+        compose.onNodeWithText("Add a second code", substring = true).assertExists()
         // The drawer, once by itself; not again the same week.
         ParleyApp.instance.getSharedPreferences("storage-low", 0).edit().clear().commit()
         compose.runOnUiThread { runBlocking { low.boot(ParleyApp.instance, nav) } }
@@ -1706,21 +1706,40 @@ class ScreenShots {
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { first.openDirect(ravi.me()!!.id) }
         first.sendText(chat, "The boat leaves at nine", null)
+        val mina = friend("Mina Park")
+        val other = runBlocking { first.openDirect(mina.me()!!.id) }
+        first.sendText(other, "Not this one", null)
+        waitFor("the other sent") { first.messages(other, null, 20).any { it.body == "Not this one" && it.ticks != "failed" && it.ticks != "pending" } }
         waitFor("sent") { first.messages(chat, null, 20).any { it.body == "The boat leaves at nine" && it.ticks != "failed" && it.ticks != "pending" } }
         runBlocking { repo.signIn(first.me()!!.handle, "Correct horse 7 battery!", null, null) }
         e.quiet = 2_000L to 150_000L
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         waitFor("the offer") { compose.mainClock.advanceTimeBy(100); compose.onAllNodesWithText("Bring them here").fetchSemanticsNodes().isNotEmpty() }
+        repeat(20) { compose.mainClock.advanceTimeBy(50) }
         shot("264-sync-offer")
+        // Only Ravi's.
+        compose.onNodeWithText("Choose chats").performClick()
+        repeat(12) { compose.mainClock.advanceTimeBy(50) }
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        repeat(12) { compose.mainClock.advanceTimeBy(50) }
+        shot("264-sync-choose")
         compose.onNodeWithText("Bring them here").performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+        compose.onAllNodesWithText("Enjoy your chats").onFirst().assertExists()
+        shot("264-sync-enjoy")
         waitFor("quiet") { compose.mainClock.advanceTimeBy(100); e.coming.value == "away" }
         shot("265-sync-away")
-        compose.onNodeWithText("Open Parley on your other device to bring your earlier messages here.").assertExists()
-        val ask = org.json.JSONObject(runBlocking { repo.engine.earlierAsk(true, 0) })
+        compose.onNodeWithText("Open Parley on your other device").assertExists()
+        compose.onNodeWithText("Done").performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) }
+        compose.onNodeWithText("Open Parley on your other device").assertExists()
+        shot("265-sync-note")
+        val ask = org.json.JSONObject(runBlocking { repo.engine.earlierAsk(true, 0, listOf(chat)) })
         org.junit.Assert.assertEquals("", runBlocking { first.earlierShare(ask.getString("id"), repo.engine.deviceId()!!) })
         waitFor("arrived") { compose.mainClock.advanceTimeBy(16); e.coming.value == "arrived" }
         shot("266-sync-arrived")
         waitFor("the message, readable here") { repo.engine.messages(chat, null, 20).any { it.body == "The boat leaves at nine" && !it.waiting } }
+        org.junit.Assert.assertTrue("the chat not picked did not come", repo.engine.messages(other, null, 20).none { it.body == "Not this one" })
         e.quiet = 25_000L to 150_000L
     }
 
@@ -3976,6 +3995,17 @@ class ScreenShots {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1200)
         shot("73-imports")
+        compose.runOnUiThread { app.parley.android.ui.settings.importSheet("whatsapp") }
+        repeat(20) { compose.mainClock.advanceTimeBy(50) }
+        shot("73-import-whatsapp")
+        compose.onNodeWithText("Choose a file").assertExists()
+        compose.runOnUiThread { app.parley.android.ui.settings.ImportFlow.pick(context, android.net.Uri.fromFile(zip), "whatsapp") }
+        waitFor("imported") { compose.mainClock.advanceTimeBy(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); app.parley.android.ui.settings.ImportFlow.phase == "done" }
+        repeat(40) { compose.mainClock.advanceTimeBy(50) }
+        compose.onAllNodesWithText("Chats imported").onFirst().assertExists()
+        shot("73-import-done")
+        compose.onNodeWithText("Done").performClick()
+        repeat(20) { compose.mainClock.advanceTimeBy(50) }
         compose.onAllNodesWithText("Telegram").onFirst().performScrollTo()
         compose.mainClock.advanceTimeBy(1200)
         shot("74-imports-sources")
