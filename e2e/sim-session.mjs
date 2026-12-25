@@ -66,7 +66,7 @@ const app = await browser.newContext({ viewport: { width: 390, height: 844 }, is
 
 try {
   // ----- A browser: seven hours is too long -----
-  const WEB7 = { name: "Browser Seven", handle: `bs${R}`, pw: "session-pass-1" };
+  const WEB7 = { name: "Browser Seven", handle: `bs${R}`, pw: "session-Pass-1" };
   const p7 = await web.newPage();
   await createAccount(p7, WEB7);
   await indianNumber(WEB7.handle);
@@ -87,7 +87,7 @@ try {
   await p7b.close();
 
   // ----- A browser: five hours is still inside the six -----
-  const WEB5 = { name: "Browser Five", handle: `bf${R}`, pw: "session-pass-2" };
+  const WEB5 = { name: "Browser Five", handle: `bf${R}`, pw: "session-Pass-2" };
   const p5 = await web.newPage();
   await createAccount(p5, WEB5);
   await indianNumber(WEB5.handle);
@@ -98,7 +98,7 @@ try {
   await p5.close();
 
   // ----- A browser of an account with no Indian number: seven hours is inside its 90 days -----
-  const ANY7 = { name: "Browser Any", handle: `ba${R}`, pw: "session-pass-4" };
+  const ANY7 = { name: "Browser Any", handle: `ba${R}`, pw: "session-Pass-4" };
   // A browser of its own (the one above is still signed in as Browser Five).
   const other = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const pb = await other.newPage();
@@ -110,7 +110,7 @@ try {
   await other.close();
 
   // ----- The Parley app: seven hours is inside its 90 days -----
-  const APP7 = { name: "App Seven", handle: `as${R}`, pw: "session-pass-3" };
+  const APP7 = { name: "App Seven", handle: `as${R}`, pw: "session-Pass-3" };
   const pa = await app.newPage();
   await createAccount(pa, APP7);
   await age(APP7.handle, 7);

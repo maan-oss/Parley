@@ -1351,4 +1351,13 @@ export const af: Translation<typeof en> = {
   "mode.dnd": "Moenie steur nie",
   "mode.focusHint": "Net gunstelinge en vermeldings sal jou inlig",
   "mode.dndHint": "Geen meldings nie, en oproepe lui nie",
+  "tips.protect": "Beskerm jou rekening",
+  "tips.twoStep": "Vra vir ’n tweede kode wanneer jy op ’n nuwe toestel aanmeld.",
+  "tips.passkey": "Meld aan met jou vingerafdruk, gesig of skermslot.",
+  "tips.account": "Hou werk- en persoonlike kletse apart op een toestel.",
+  "storageLow.title": "Berging is amper vol",
+  "storageLow.full": "Berging is vol",
+  "storageLow.text": "Hierdie toestel het {free} oor. Maak plek sodat nuwe boodskappe, foto’s en video’s gestoor kan word.",
+  "storageLow.phone": "Maak foon se bergingsinstellings oop",
+  "manage.otherApps": "Ander toeps",
 };

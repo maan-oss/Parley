@@ -1382,4 +1382,13 @@ export const hr: Translation<typeof en> = {
   "mode.dnd": "Ne ometaj",
   "mode.focusHint": "Obavještavat će vas samo favoriti i spominjanja",
   "mode.dndHint": "Nema obavijesti, a pozivi neće zvoniti",
+  "tips.protect": "Zaštitite svoj račun",
+  "tips.twoStep": "Traži drugi kod pri prijavi na novom uređaju.",
+  "tips.passkey": "Prijavite se otiskom prsta, licem ili zaključavanjem zaslona.",
+  "tips.account": "Držite poslovne i privatne razgovore odvojeno na jednom uređaju.",
+  "storageLow.title": "Pohrana je gotovo puna",
+  "storageLow.full": "Pohrana je puna",
+  "storageLow.text": "Na ovom je uređaju preostalo {free}. Oslobodite prostor da se nove poruke, fotografije i videozapisi mogu spremiti.",
+  "storageLow.phone": "Otvori postavke pohrane telefona",
+  "manage.otherApps": "Druge aplikacije",
 };

@@ -7,7 +7,7 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Install", handle: `adai${R}`, pw: "install-pass-1" };
+const ADA = { name: "Ada Install", handle: `adai${R}`, pw: "install-Pass-1" };
 const T = 30_000;
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
 const MAC_SAFARI = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";

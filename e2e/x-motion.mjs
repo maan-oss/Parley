@@ -10,8 +10,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "x-motion");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Lind", handle: `adax${R}`, pw: "motion-pass-1" };
-const BEN = { name: "Ben Hart", handle: `benx${R}`, pw: "motion-pass-2" };
+const ADA = { name: "Ada Lind", handle: `adax${R}`, pw: "motion-Pass-1" };
+const BEN = { name: "Ben Hart", handle: `benx${R}`, pw: "motion-Pass-2" };
 const T = 25_000;
 let failures = 0;
 const log = (ok, label, extra = "") => {

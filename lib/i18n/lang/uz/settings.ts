@@ -1351,4 +1351,13 @@ export const uz: Translation<typeof en> = {
   "mode.dnd": "Bezovta qilinmasin",
   "mode.focusHint": "Faqat sevimlilar va eslatmalar sizni ogohlantiradi",
   "mode.dndHint": "Bildirishnomalar yo‘q, qo‘ng‘iroqlar jiringlamaydi",
+  "tips.protect": "Hisobingizni himoyalang",
+  "tips.twoStep": "Yangi qurilmada kirganda ikkinchi kod so‘ralsin.",
+  "tips.passkey": "Barmoq izi, yuz yoki ekran qulfi bilan kiring.",
+  "tips.account": "Ish va shaxsiy suhbatlarni bitta qurilmada alohida saqlang.",
+  "storageLow.title": "Xotira deyarli to‘ldi",
+  "storageLow.full": "Xotira to‘ldi",
+  "storageLow.text": "Bu qurilmada {free} joy qoldi. Yangi xabar, rasm va videolar saqlanishi uchun joy bo‘shating.",
+  "storageLow.phone": "Telefon xotirasi sozlamalarini ochish",
+  "manage.otherApps": "Boshqa ilovalar",
 };

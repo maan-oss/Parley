@@ -12,8 +12,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-signal
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Seal", handle: `adaseal${R}`, pw: "seal-pass-1" };
-const BEN = { name: "Ben Seal", handle: `benseal${R}`, pw: "seal-pass-2" };
+const ADA = { name: "Ada Seal", handle: `adaseal${R}`, pw: "seal-Pass-1" };
+const BEN = { name: "Ben Seal", handle: `benseal${R}`, pw: "seal-Pass-2" };
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 // What a session description or a candidate looks like in the clear. None may reach the server.
 const CLEAR = ["a=fingerprint", "a=ice-ufrag", "candidate:", "o=- "];

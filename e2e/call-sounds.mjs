@@ -9,8 +9,8 @@ import { chromium } from "playwright-core";
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Tone", handle: `adatone${R}`, pw: "tone-pass-1" };
-const BEN = { name: "Ben Tone", handle: `bentone${R}`, pw: "tone-pass-2" };
+const ADA = { name: "Ada Tone", handle: `adatone${R}`, pw: "tone-Pass-1" };
+const BEN = { name: "Ben Tone", handle: `bentone${R}`, pw: "tone-Pass-2" };
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 const log = (ok, label, extra = "") => {
   if (!ok) process.exitCode = 1;

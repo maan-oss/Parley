@@ -14,10 +14,10 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-host");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Host", handle: `adah${R}`, pw: "host-pass-1" };
-const BEN = { name: "Ben Guest", handle: `beng${R}`, pw: "host-pass-2" };
-const CY = { name: "Cy Guest", handle: `cyg${R}`, pw: "host-pass-3" };
-const DEE = { name: "Dee Guest", handle: `deeg${R}`, pw: "host-pass-4" };
+const ADA = { name: "Ada Host", handle: `adah${R}`, pw: "host-Pass-1" };
+const BEN = { name: "Ben Guest", handle: `beng${R}`, pw: "host-Pass-2" };
+const CY = { name: "Cy Guest", handle: `cyg${R}`, pw: "host-Pass-3" };
+const DEE = { name: "Dee Guest", handle: `deeg${R}`, pw: "host-Pass-4" };
 const T = 30000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 // On a phone a call link opens in a sheet; on a computer, in the Calls page's own pane (a region named by its title).

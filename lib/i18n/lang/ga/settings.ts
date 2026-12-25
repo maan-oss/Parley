@@ -1414,4 +1414,13 @@ export const ga: Translation<typeof en> = {
   "mode.dnd": "Ná cuir isteach orm",
   "mode.focusHint": "Ní thabharfaidh ach ceanáin agus tráchtanna foláireamh duit",
   "mode.dndHint": "Gan foláirimh, agus ní bhuailfidh glaonna",
+  "tips.protect": "Cosain do chuntas",
+  "tips.twoStep": "Iarr an dara cód nuair a shíníonn tú isteach ar ghléas nua.",
+  "tips.passkey": "Sínigh isteach le do mhéarlorg, d’aghaidh nó glas scáileáin.",
+  "tips.account": "Coinnigh comhráite oibre agus pearsanta scartha ar aon ghléas amháin.",
+  "storageLow.title": "Tá an stóras beagnach lán",
+  "storageLow.full": "Tá an stóras lán",
+  "storageLow.text": "Tá {free} fágtha ar an ngléas seo. Déan spás ionas gur féidir teachtaireachtaí, grianghraif agus físeáin nua a shábháil.",
+  "storageLow.phone": "Oscail socruithe stórais an fhóin",
+  "manage.otherApps": "Aipeanna eile",
 };

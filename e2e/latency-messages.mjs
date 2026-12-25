@@ -17,9 +17,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const RUNS = Number(process.env.LATENCY_RUNS ?? 12);
 const R = Date.now().toString(36).slice(-5);
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Quick", handle: `adaq${R}`, pw: "quick-pass-1" };
-const BEN = { name: "Ben Quick", handle: `benq${R}`, pw: "quick-pass-2" };
-const CY = { name: "Cy Quick", handle: `cyq${R}`, pw: "quick-pass-3" };
+const ADA = { name: "Ada Quick", handle: `adaq${R}`, pw: "quick-Pass-1" };
+const BEN = { name: "Ben Quick", handle: `benq${R}`, pw: "quick-Pass-2" };
+const CY = { name: "Cy Quick", handle: `cyq${R}`, pw: "quick-Pass-3" };
 const T = 25_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

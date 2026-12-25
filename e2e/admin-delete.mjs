@@ -12,8 +12,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "admin-delet
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored messages");
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Admin", handle: `ann${R}`, pw: "admin-pass-1" };
-const BEN = { name: "Ben Member", handle: `ben${R}`, pw: "admin-pass-2" };
+const ANN = { name: "Ann Admin", handle: `ann${R}`, pw: "admin-Pass-1" };
+const BEN = { name: "Ben Member", handle: `ben${R}`, pw: "admin-Pass-2" };
 const T = 30000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;

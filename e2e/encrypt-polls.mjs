@@ -19,8 +19,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the option texts without changing their last word (the count) on screen.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Poll", handle: `adapo${R}`, pw: "poll-pass-1" };
-const BEN = { name: "Ben Poll", handle: `benpo${R}`, pw: "poll-pass-2" };
+const ADA = { name: "Ada Poll", handle: `adapo${R}`, pw: "poll-Pass-1" };
+const BEN = { name: "Ben Poll", handle: `benpo${R}`, pw: "poll-Pass-2" };
 const T = 20_000;
 
 // The poll's words. Each must never reach the server in readable form.

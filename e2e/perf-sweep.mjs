@@ -28,8 +28,8 @@ const A = await ctxA.newPage();
 const B = await ctxB.newPage();
 const errors = [];
 A.on("pageerror", (e) => errors.push(e.message));
-const ANN = { name: "Ann Sweep", handle: `anw${R}`, pw: "sweep-pass-1" };
-const BEN = { name: "Ben Sweep", handle: `bnw${R}`, pw: "sweep-pass-2" };
+const ANN = { name: "Ann Sweep", handle: `anw${R}`, pw: "sweep-Pass-1" };
+const BEN = { name: "Ben Sweep", handle: `bnw${R}`, pw: "sweep-Pass-2" };
 
 async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);

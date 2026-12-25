@@ -1351,4 +1351,13 @@ export const de: Translation<typeof en> = {
   "mode.dnd": "Nicht stören",
   "mode.focusHint": "Nur Favoriten und Erwähnungen benachrichtigen dich",
   "mode.dndHint": "Keine Mitteilungen, und Anrufe klingeln nicht",
+  "tips.protect": "Schütze dein Konto",
+  "tips.twoStep": "Bei der Anmeldung auf einem neuen Gerät einen zweiten Code verlangen.",
+  "tips.passkey": "Melde dich mit Fingerabdruck, Gesicht oder Displaysperre an.",
+  "tips.account": "Halte berufliche und private Chats auf einem Gerät getrennt.",
+  "storageLow.title": "Speicher fast voll",
+  "storageLow.full": "Speicher voll",
+  "storageLow.text": "Auf diesem Gerät sind noch {free} frei. Schaffe Platz, damit neue Nachrichten, Fotos und Videos gespeichert werden können.",
+  "storageLow.phone": "Speichereinstellungen des Handys öffnen",
+  "manage.otherApps": "Andere Apps",
 };

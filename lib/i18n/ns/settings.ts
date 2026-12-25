@@ -1365,4 +1365,13 @@ export const en = {
   "chats.channelCleared": "History cleared",
   "notify.mentionsOnly": "Groups: mentions and replies only",
   "notify.mentionsOnlySub": "Other group messages arrive quietly",
+  "tips.protect": "Protect your account",
+  "tips.twoStep": "Ask for a second code when you sign in on a new device.",
+  "tips.passkey": "Sign in with your fingerprint, face or screen lock.",
+  "tips.account": "Keep work and personal chats apart on one device.",
+  "storageLow.title": "Storage is almost full",
+  "storageLow.full": "Storage is full",
+  "storageLow.text": "This device has {free} left. Make room so new messages, photos and videos can be saved.",
+  "storageLow.phone": "Open phone storage settings",
+  "manage.otherApps": "Other apps",
 } satisfies Messages;

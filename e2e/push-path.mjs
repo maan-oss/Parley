@@ -8,8 +8,8 @@ import { withDb } from "./support/db.mjs";
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const LOG = process.env.SERVER_LOG;
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Push", handle: `adap${R}`, pw: "push-pass-1" };
-const BEN = { name: "Ben Push", handle: `benp${R}`, pw: "push-pass-2" };
+const ADA = { name: "Ada Push", handle: `adap${R}`, pw: "push-Pass-1" };
+const BEN = { name: "Ben Push", handle: `benp${R}`, pw: "push-Pass-2" };
 const b64u = (buf) => buf.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 
 if (!LOG) {

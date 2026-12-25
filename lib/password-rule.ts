@@ -1,7 +1,7 @@
-// What a new password must be, checked as it is typed and again by the server: long enough, letters and numbers together, and
-// not one that is guessed first. Passwords made before this rule go on working; only a new one is held to it. The Android app
+// What a new password must be, checked as it is typed and again by the server: eight characters, capitals and small
+// letters, a number and a symbol, and not one that is tried first or the person's own name. Passwords made before this rule go on working; only a new one is held to it. The Android app
 // has the same rule (data/PasswordRule.kt).
-export const PASSWORD_MIN = 10;
+export const PASSWORD_MIN = 8;
 
 // The words most passwords are made of (with the usual swaps undone: p4ssw0rd is password), longest first.
 const COMMON = ["parleymessenger", "administrator", "passwort", "password", "contrasena", "motdepasse", "sunshine", "princess", "football", "baseball", "superman", "liverpool", "whatsapp", "telegram", "instagram", "iloveyou", "trustno", "starwars", "whatever", "changeme", "computer", "internet", "samsung", "charlie", "welcome", "letmein", "cricket", "monkey", "dragon", "master", "shadow", "michael", "jordan", "batman", "summer", "winter", "spring", "autumn", "google", "secret", "qwerty", "azerty", "parley", "admin", "hello", "login", "india", "abc"];
@@ -36,21 +36,31 @@ function leftToGuess(password: string, own: string[]): number {
   return Math.min(left, kept.size + 1);
 }
 
-export type PasswordCheck = { long: boolean; mixed: boolean; hard: boolean };
+export type PasswordCheck = { long: boolean; cases: boolean; number: boolean; symbol: boolean; easy: "common" | "name" | null };
 
 export function checkPassword(password: string, own: string[] = []): PasswordCheck {
   const parts = own.flatMap((w) => [w.replace(/\s+/g, ""), ...w.split(/\s+/)]);
   return {
     long: password.length >= PASSWORD_MIN,
-    mixed: /\p{L}/u.test(password) && /\p{N}/u.test(password),
-    hard: leftToGuess(password, parts) >= 6,
+    // A letter of a script that has no capitals (Hindi, Arabic, Chinese) counts as both.
+    cases: (/\p{Lu}/u.test(password) && /\p{Ll}/u.test(password)) || /\p{Lo}/u.test(password),
+    number: /\p{Nd}/u.test(password),
+    symbol: /[\p{P}\p{S}]/u.test(password),
+    // Known well enough to be tried first; and whether that is only because the person's own name is in it.
+    easy: leftToGuess(password, parts) >= 6 ? null : leftToGuess(password, []) >= 6 ? "name" : "common",
   };
 }
 
-// The first thing wrong with it, as a refusal's code, or null when it is good.
-export function passwordProblem(password: string, own: string[] = []): "auth.passwordShort" | "auth.passwordMix" | "auth.passwordGuess" | null {
+// The first thing wrong with it, as a refusal's code, or null when it is good. The codes all begin with passwordShort: the
+// app version before this rule (2.18) knows only that one, and shows it for any code that begins with it.
+export type PasswordProblem = "auth.passwordShort" | "auth.passwordShortCase" | "auth.passwordShortNumber" | "auth.passwordShortSymbol" | "auth.passwordShortCommon" | "auth.passwordShortName";
+export function passwordProblem(password: string, own: string[] = []): PasswordProblem | null {
   const c = checkPassword(password, own);
-  return !c.long ? "auth.passwordShort" : !c.mixed ? "auth.passwordMix" : !c.hard ? "auth.passwordGuess" : null;
+  if (!c.long) return "auth.passwordShort";
+  if (!c.cases) return "auth.passwordShortCase";
+  if (!c.number) return "auth.passwordShortNumber";
+  if (!c.symbol) return "auth.passwordShortSymbol";
+  return c.easy === "name" ? "auth.passwordShortName" : c.easy ? "auth.passwordShortCommon" : null;
 }
 
 // A PIN that is tried first: one digit over and over, or a run up or down (000000, 123456, 987654), or two or three repeated.

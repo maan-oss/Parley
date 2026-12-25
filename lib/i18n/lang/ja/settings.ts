@@ -1351,4 +1351,13 @@ export const ja: Translation<typeof en> = {
   "mode.dnd": "おやすみモード",
   "mode.focusHint": "お気に入りとメンションだけ通知されます",
   "mode.dndHint": "通知は届かず、着信音も鳴りません",
+  "tips.protect": "アカウントを保護",
+  "tips.twoStep": "新しい端末でログインするときに、2つ目のコードを求めます。",
+  "tips.passkey": "指紋、顔、画面ロックでログインできます。",
+  "tips.account": "仕事用と個人用のチャットを1台で分けて使えます。",
+  "storageLow.title": "ストレージの空きがわずかです",
+  "storageLow.full": "ストレージがいっぱいです",
+  "storageLow.text": "この端末の空き容量は{free}です。新しいメッセージや写真、動画を保存できるように空きを増やしてください。",
+  "storageLow.phone": "スマホのストレージ設定を開く",
+  "manage.otherApps": "その他のアプリ",
 };

@@ -10,8 +10,8 @@ import { DB_URL, withDb } from "./support/db.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Sched", handle: `adas${R}`, pw: "sched-pass-1" };
-const BEN = { name: "Ben Sched", handle: `bens${R}`, pw: "sched-pass-2" };
+const ADA = { name: "Ada Sched", handle: `adas${R}`, pw: "sched-Pass-1" };
+const BEN = { name: "Ben Sched", handle: `bens${R}`, pw: "sched-Pass-2" };
 const T = 20_000;
 const WORDS = { later: `harbour-later-${R}`, cancel: `lantern-cancel-${R}`, now: `kettle-now-${R}` };
 

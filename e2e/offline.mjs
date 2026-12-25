@@ -31,8 +31,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "offline");
 const REOPEN_BUDGET_KB = Number(process.env.REOPEN_BUDGET_KB ?? 50);
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Offline", handle: `annof${R}`, pw: "offline-pass-1" };
-const BEN = { name: "Ben Offline", handle: `benof${R}`, pw: "offline-pass-2" };
+const ANN = { name: "Ann Offline", handle: `annof${R}`, pw: "offline-Pass-1" };
+const BEN = { name: "Ben Offline", handle: `benof${R}`, pw: "offline-Pass-2" };
 const T = 30_000;
 const W = {
   hello: `harbour-hello-${R}`,

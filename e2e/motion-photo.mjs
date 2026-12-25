@@ -14,8 +14,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "motion-phot
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the option texts without changing their last word (the count) on screen.
-const ADA = { name: "Ada Motion", handle: `adamo${R}`, pw: "motion-pass-1" };
-const BEN = { name: "Ben Motion", handle: `benmo${R}`, pw: "motion-pass-2" };
+const ADA = { name: "Ada Motion", handle: `adamo${R}`, pw: "motion-Pass-1" };
+const BEN = { name: "Ben Motion", handle: `benmo${R}`, pw: "motion-Pass-2" };
 const PHOTO = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures", "motion", "motion-photo.jpg");
 const T = 20_000;
 

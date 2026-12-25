@@ -1351,4 +1351,13 @@ export const nl: Translation<typeof en> = {
   "mode.dnd": "Niet storen",
   "mode.focusHint": "Alleen favorieten en vermeldingen geven een melding",
   "mode.dndHint": "Geen meldingen, en oproepen gaan niet over",
+  "tips.protect": "Bescherm je account",
+  "tips.twoStep": "Vraag om een tweede code als je inlogt op een nieuw apparaat.",
+  "tips.passkey": "Log in met je vingerafdruk, gezicht of schermvergrendeling.",
+  "tips.account": "Houd werk- en privéchats gescheiden op één apparaat.",
+  "storageLow.title": "Opslag bijna vol",
+  "storageLow.full": "Opslag vol",
+  "storageLow.text": "Dit apparaat heeft nog {free} vrij. Maak ruimte zodat nieuwe berichten, foto’s en video’s kunnen worden bewaard.",
+  "storageLow.phone": "Opslaginstellingen van telefoon openen",
+  "manage.otherApps": "Andere apps",
 };

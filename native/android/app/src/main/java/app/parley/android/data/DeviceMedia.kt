@@ -89,6 +89,9 @@ object DeviceMedia {
         all to runCatching { StatFs(c.filesDir.absolutePath).availableBytes }.getOrDefault(0L)
     }
 
+    /** What the phone has free, and how much it holds in all. */
+    suspend fun room(c: Context): Pair<Long, Long> = withContext(Dispatchers.IO) { runCatching { StatFs(c.filesDir.absolutePath).let { it.availableBytes to it.totalBytes } }.getOrDefault(0L to 0L) }
+
     /** Takes things off this phone. Their messages stay, and don't load them again by themselves until tapped. */
     suspend fun drop(c: Context, gone: List<Item>): Long = withContext(Dispatchers.IO) {
         var freed = 0L

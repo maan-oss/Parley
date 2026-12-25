@@ -1351,4 +1351,13 @@ export const et: Translation<typeof en> = {
   "mode.dnd": "Mitte segada",
   "mode.focusHint": "Sind teavitavad ainult lemmikud ja mainimised",
   "mode.dndHint": "Teavitusi pole ja kõned ei helise",
+  "tips.protect": "Kaitse oma kontot",
+  "tips.twoStep": "Küsi uues seadmes sisselogimisel teist koodi.",
+  "tips.passkey": "Logi sisse sõrmejälje, näo või ekraaniluku abil.",
+  "tips.account": "Hoia töö- ja isiklikud vestlused ühes seadmes lahus.",
+  "storageLow.title": "Salvestusruum on peaaegu täis",
+  "storageLow.full": "Salvestusruum on täis",
+  "storageLow.text": "Selles seadmes on vaba {free}. Tee ruumi, et uued sõnumid, fotod ja videod saaksid salvestuda.",
+  "storageLow.phone": "Ava telefoni salvestusruumi seaded",
+  "manage.otherApps": "Muud rakendused",
 };

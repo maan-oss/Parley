@@ -31,8 +31,8 @@ async function shots(label) {
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Repeat", handle: `adar${R}`, pw: "repeat-pass-1" };
-const BEN = { name: "Ben Repeat", handle: `benr${R}`, pw: "repeat-pass-2" };
+const ADA = { name: "Ada Repeat", handle: `adar${R}`, pw: "repeat-Pass-1" };
+const BEN = { name: "Ben Repeat", handle: `benr${R}`, pw: "repeat-Pass-2" };
 const T = 30_000;
 const WORDS = `water-the-plants-${R}`;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];

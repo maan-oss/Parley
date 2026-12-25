@@ -14,8 +14,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "i18n-calls");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const SOFIA = { name: "Sofia Lopez", handle: `sofia${R}`, pw: "calls-spanish-1" };
-const LAYLA = { name: "Layla Hassan", handle: `layla${R}`, pw: "calls-arabic-2" };
+const SOFIA = { name: "Sofia Lopez", handle: `sofia${R}`, pw: "Calls-spanish-1" };
+const LAYLA = { name: "Layla Hassan", handle: `layla${R}`, pw: "Calls-arabic-2" };
 const T = 20000;
 
 const browser = await chromium.launch({

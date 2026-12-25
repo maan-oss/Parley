@@ -1351,4 +1351,13 @@ export const zu: Translation<typeof en> = {
   "mode.dnd": "Ungaphazamisi",
   "mode.focusHint": "Izintandokazi nokubalulwa kuphela okuzokwazisa",
   "mode.dndHint": "Azikho izexwayiso, futhi izingcingo ngeke zikhale",
+  "tips.protect": "Vikela i-akhawunti yakho",
+  "tips.twoStep": "Cela ikhodi yesibili uma ungena kudivayisi entsha.",
+  "tips.passkey": "Ngena ngezigxivizo zeminwe, ubuso noma ukukhiya isikrini.",
+  "tips.account": "Hlukanisa izingxoxo zomsebenzi nezakho kudivayisi eyodwa.",
+  "storageLow.title": "Isitoreji sesizogcwala",
+  "storageLow.full": "Isitoreji sigcwele",
+  "storageLow.text": "Le divayisi isinele ngo-{free}. Yenza isikhala ukuze kulondolozwe imilayezo, izithombe namavidiyo amasha.",
+  "storageLow.phone": "Vula izilungiselelo zesitoreji sefoni",
+  "manage.otherApps": "Ezinye izinhlelo zokusebenza",
 };

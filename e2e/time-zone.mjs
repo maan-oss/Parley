@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const ZONE = process.env.ZONE ?? "Asia/Kolkata";
 const R = Date.now().toString(36).slice(-5);
-const ME = { name: "Tara Zone", handle: `tz${R}`, pw: "zone-pass-1" };
+const ME = { name: "Tara Zone", handle: `tz${R}`, pw: "zone-Pass-1" };
 const T = 30000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 let failed = 0;

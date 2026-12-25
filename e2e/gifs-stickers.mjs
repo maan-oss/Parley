@@ -30,8 +30,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "gifs-sticke
 fs.mkdirSync(OUT, { recursive: true });
 const PHOTO = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../public/marketing/people/smiling-selfie-portrait.jpg");
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "gifs-pass-1" };
-const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "gifs-pass-2" };
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "gifs-Pass-1" };
+const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "gifs-Pass-2" };
 const PACK = `Pack ${R}`;
 const T = 30000;
 

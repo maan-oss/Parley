@@ -12,10 +12,10 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "mesh-four")
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 60000;
-const ADA = { name: "Ada Four", handle: `adaf${R}`, pw: "mesh-four-1" };
-const BEN = { name: "Ben Four", handle: `benf${R}`, pw: "mesh-four-2" };
-const CY = { name: "Cy Four", handle: `cyf${R}`, pw: "mesh-four-3" };
-const DEE = { name: "Dee Four", handle: `deef${R}`, pw: "mesh-four-4" };
+const ADA = { name: "Ada Four", handle: `adaf${R}`, pw: "Mesh-four-1" };
+const BEN = { name: "Ben Four", handle: `benf${R}`, pw: "Mesh-four-2" };
+const CY = { name: "Cy Four", handle: `cyf${R}`, pw: "Mesh-four-3" };
+const DEE = { name: "Dee Four", handle: `deef${R}`, pw: "Mesh-four-4" };
 const GROUP = `Four crew ${R}`;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 let failed = 0;

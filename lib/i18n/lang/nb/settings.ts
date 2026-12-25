@@ -1351,4 +1351,13 @@ export const nb: Translation<typeof en> = {
   "mode.dnd": "Ikke forstyrr",
   "mode.focusHint": "Bare favoritter og omtaler varsler deg",
   "mode.dndHint": "Ingen varsler, og anrop ringer ikke",
+  "tips.protect": "Beskytt kontoen din",
+  "tips.twoStep": "Be om en ekstra kode når du logger på en ny enhet.",
+  "tips.passkey": "Logg på med fingeravtrykk, ansikt eller skjermlås.",
+  "tips.account": "Hold jobb og privat adskilt på én enhet.",
+  "storageLow.title": "Lagringsplassen er nesten full",
+  "storageLow.full": "Lagringsplassen er full",
+  "storageLow.text": "Denne enheten har {free} igjen. Frigjør plass så nye meldinger, bilder og videoer kan lagres.",
+  "storageLow.phone": "Åpne telefonens lagringsinnstillinger",
+  "manage.otherApps": "Andre apper",
 };

@@ -9,8 +9,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const SCR = path.join(os.tmpdir(), "parley-e2e");
 fs.mkdirSync(SCR, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Tester", handle: `ada${R}`, pw: "first-pass-1", pw2: "second-pass-2", pw3: "third-pass-3" };
-const BEN = { name: "Ben Tester", handle: `ben${R}`, pw: "ben-pass-22" };
+const ADA = { name: "Ada Tester", handle: `ada${R}`, pw: "first-Pass-1", pw2: "second-Pass-2", pw3: "third-Pass-3" };
+const BEN = { name: "Ben Tester", handle: `ben${R}`, pw: "ben-Pass-22" };
 const IMG = path.join(process.cwd(), "public", "icon-192.png");
 
 const log = [];

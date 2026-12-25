@@ -19,10 +19,10 @@ const R = Date.now().toString(36).slice(-5);
 // the import couldn't read Ben's number without his country code.
 const NUM = String(Date.now()).slice(-8);
 // Ann's own number gives the country code for numbers her contacts hold without one.
-const ANN = { name: "Ann Importer", handle: `ann${R}`, pw: "message-pass-1", phone: `9196${NUM}` };
-const BEN = { name: "Ben Closed", handle: `ben${R}`, pw: "message-pass-2", phone: `9198${NUM}` };
-const CAT = { name: "Cat Earlier", handle: `cat${R}`, pw: "message-pass-3" };
-const DAN = { name: "Dan Blocker", handle: `dan${R}`, pw: "message-pass-4", phone: `9177${NUM}` };
+const ANN = { name: "Ann Importer", handle: `ann${R}`, pw: "message-Pass-1", phone: `9196${NUM}` };
+const BEN = { name: "Ben Closed", handle: `ben${R}`, pw: "message-Pass-2", phone: `9198${NUM}` };
+const CAT = { name: "Cat Earlier", handle: `cat${R}`, pw: "message-Pass-3" };
+const DAN = { name: "Dan Blocker", handle: `dan${R}`, pw: "message-Pass-4", phone: `9177${NUM}` };
 const NOBODY_PHONE = `1${NUM}9`;
 const T = 30000;
 

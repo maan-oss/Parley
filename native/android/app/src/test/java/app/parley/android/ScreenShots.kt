@@ -78,6 +78,7 @@ class ScreenShots {
     /** Each test starts on Chats: the tab is kept app-wide (so it survives pushed pages), and so from one test to the next. */
     @org.junit.Before
     fun onChats() {
+        app.parley.android.ui.settings.settingsTipsOn = false
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
         app.parley.android.ui.Tabs.opened.clear()
         app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats)
@@ -131,7 +132,7 @@ class ScreenShots {
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
         runBlocking {
-            e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse 7 battery", "", "1992-03-04", "AU", "en", null)
+            e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null)
             e.start()
         }
         return e
@@ -198,7 +199,15 @@ class ScreenShots {
         shot("231-signup-username-typed")
         compose.onNodeWithText("Next").performClick()
         settle()
-        fields()[0].performTextInput("correct horse 7 battery")
+        fields()[0].performTextInput("password")
+        settle()
+        shot("231-signup-password-some")
+        fields()[0].performTextInput("2024P!")
+        settle()
+        shot("231-signup-password-common")
+        compose.onNodeWithText("This password is too common").assertExists()
+        fields()[0].performTextClearance()
+        fields()[0].performTextInput("Correct horse 7 battery!")
         settle()
         shot("231-signup-password")
         night = true
@@ -378,7 +387,7 @@ class ScreenShots {
     @Test
     fun safetyAndNewContact() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Hi", null)
@@ -402,7 +411,7 @@ class ScreenShots {
     @Test
     fun signUpByAction() {
         val repo = ParleyApp.instance.repo
-        val input = org.json.JSONObject().put("name", "Kai Test").put("handle", "kai" + UUID.randomUUID().toString().take(6).filter { it.isLetterOrDigit() }).put("password", "correct horse 7 battery")
+        val input = org.json.JSONObject().put("name", "Kai Test").put("handle", "kai" + UUID.randomUUID().toString().take(6).filter { it.isLetterOrDigit() }).put("password", "Correct horse 7 battery!")
             .put("phone", "").put("birthDate", "1994-03-14").put("language", "en").put("took", 9000).put("region", "US")
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
@@ -419,7 +428,7 @@ class ScreenShots {
     @Test
     fun newContact() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
         settle()
@@ -447,7 +456,7 @@ class ScreenShots {
     @Test
     fun letterIndex() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Zoe Hart", "zoe" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Zoe Hart", "zoe" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val names = listOf("Ana Silva", "Ben Ortiz", "Chloe Park", "Dev Patel", "Ella Moore", "Finn Walsh", "Grace Lee", "Hugo Brandt", "Isla Reid", "Jack Moss", "Mia Wong", "Noah Reed", "Omar Aziz", "Ravi Kumar", "Sara Diaz", "Tom Becker")
         val chats = names.map { n -> val f = friend(n); runBlocking { repo.engine.openDirect(f.me()!!.id) } }
         chats.forEach { repo.send(it, "Hi", null) }
@@ -491,7 +500,7 @@ class ScreenShots {
     @Test
     fun contactEdit() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Are we still on for Saturday?", null)
@@ -539,7 +548,7 @@ class ScreenShots {
     @Test
     fun stickerMaker() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Nina Cole", "nina" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Nina Cole", "nina" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         // A photo to make it from: a warm gradient with a round shape, written to a file.
         val ctx = ParleyApp.instance
         val f = java.io.File(ctx.cacheDir, "maker.png")
@@ -576,7 +585,7 @@ class ScreenShots {
     fun signedIn() {
         val repo = ParleyApp.instance.repo
         val handle = "maya" + UUID.randomUUID().toString().take(6)
-        runBlocking { repo.signUp("Maya Fernandes", handle, "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", handle, "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat1 = runBlocking { ravi.openDirect(me) }
@@ -657,7 +666,7 @@ class ScreenShots {
     @Test
     fun photoAndSheet() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Noor Haddad", "noor" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Noor Haddad", "noor" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val chat = runBlocking { ana.openDirect(me) }
@@ -692,7 +701,7 @@ class ScreenShots {
     @Test
     fun statuses() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val chat = runBlocking { ana.openDirect(me) }
@@ -764,7 +773,7 @@ class ScreenShots {
     @Test
     fun video() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Mia Torres", "mia" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Mia Torres", "mia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val chat = runBlocking { ana.openDirect(me) }
@@ -798,7 +807,7 @@ class ScreenShots {
     @Test
     fun broadcasts() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val friends = listOf(friend("Ana Silva"), friend("Ravi Kumar"), friend("Tom Becker"))
         for (f in friends) {
             val chat = runBlocking { repo.engine.openDirect(f.me()!!.id) }
@@ -860,7 +869,7 @@ class ScreenShots {
     @Test
     fun statusStickers() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val chat = runBlocking { ana.openDirect(me) }
@@ -951,7 +960,7 @@ class ScreenShots {
     fun collage() {
         val ctx = ParleyApp.instance
         val repo = ctx.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val uris = listOf("col1.jpg", "col2.jpg", "col3.jpg").map { name ->
             val f = java.io.File(ctx.cacheDir, name)
             javaClass.getResourceAsStream("/$name")!!.use { input -> f.outputStream().use { input.copyTo(it) } }
@@ -1012,7 +1021,7 @@ class ScreenShots {
     @Test
     fun plusPage() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         // The pictures come from the website's own files.
         runBlocking { listOf("/stickers/still/plus-hi.webp?r=17", "/plus-art/still/colours.webp", "/plus-art/still/lists.webp", "/plus-art/still/pins.webp", "/plus-art/still/looks.webp", "/plus-art/still/wallpapers.webp", "/plus-art/still/bubbles.webp", "/plus-art/still/portrait.webp", "/plus-art/still/moving.webp", "/ringtones/still/lantern.webp").forEach { repo.picture(it, maxSide = 512) } }
         compose.setContent {
@@ -1040,7 +1049,7 @@ class ScreenShots {
     @Test
     fun plusDrawers() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
@@ -1079,7 +1088,7 @@ class ScreenShots {
     @Test
     fun ringtones() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         runBlocking { (app.parley.android.ui.settings.RING_COVERS.keys + "yours").forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
         // Two sounds of her own, as SoundMaker leaves them: a WAV each, with its picture.
         val S = app.parley.android.ui.settings.OwnSounds
@@ -1141,7 +1150,7 @@ class ScreenShots {
     @Test
     fun switchesLeaveNothingBehind() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Are we still on for Saturday? I booked the table for seven.", null)
@@ -1251,7 +1260,7 @@ class ScreenShots {
     @Test
     fun pickersAndFolders() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val now = System.currentTimeMillis()
         val sql = "INSERT INTO subscriptions (id, user_id, customer_id, price_id, billing_interval, status, period_end, cancel_at_end, started, event_created, updated_at) VALUES ('test:$me', '$me', 'cus_test', 'price_test', 'monthly', 'active', ${now + 30L * 86_400_000}, false, $now, $now, $now)"
@@ -1338,7 +1347,7 @@ class ScreenShots {
     @Test
     fun themeSwitchCost() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Are we still on for Saturday?", null)
@@ -1396,7 +1405,7 @@ class ScreenShots {
     @Test
     fun holdAndRingtones() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Are we still on for Saturday?", null)
@@ -1470,7 +1479,7 @@ class ScreenShots {
     @Test
     fun holdMedia() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         // Ravi's own engine hears of the chat over its connection: sending into it before then is refused (chats.gone).
@@ -1514,7 +1523,7 @@ class ScreenShots {
     @Test
     fun dockAndPanels() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Are we still on for Saturday? I booked the table for seven, and Leo said he might come along if he finishes work in time.", null)
@@ -1582,7 +1591,7 @@ class ScreenShots {
     @Test
     fun stamps() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
@@ -1622,10 +1631,102 @@ class ScreenShots {
         compose.mainClock.autoAdvance = true
     }
 
+    /** Settings' card: only what is missing, one at a time, away for good once put away; and the storage drawer. */
+    @Test
+    fun settingsTips() {
+        val repo = ParleyApp.instance.repo
+        val low = app.parley.android.ui.settings.StorageLow
+        app.parley.android.ui.settings.settingsTipsOn = true
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
+        val prefs = ParleyApp.instance.getSharedPreferences("settings-tips-" + repo.engine.me()!!.id, 0)
+        var dark by androidx.compose.runtime.mutableStateOf(false)
+        var show by androidx.compose.runtime.mutableStateOf(true)
+        var storage by androidx.compose.runtime.mutableStateOf(false)
+        lateinit var nav: app.parley.android.ui.nav.Navigator
+        low.pretend = 40_000_000_000L
+        compose.setContent { ParleyTheme(dark) { val scope = androidx.compose.runtime.rememberCoroutineScope(); nav = androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) }; androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(app.parley.android.ui.theme.P.colors.background)) { if (storage) app.parley.android.ui.settings.ManageStorageScreen(nav, "") else if (show) app.parley.android.ui.settings.SettingsScreen(nav) }; app.parley.android.ui.components.Sheets.Host() } }
+        compose.mainClock.autoAdvance = false
+        fun settle(ms: Long = 1600) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(12) } }
+        fun again() { compose.runOnUiThread { show = false }; settle(200); compose.runOnUiThread { show = true }; settle(2600) }
+        val order = listOf("twoStep" to "Ask for a second code", "backup" to "Back up your chats", "passkey" to "Sign in with your fingerprint", "account" to "Keep work and personal")
+        settle(4000)
+        for ((k, words) in order) {
+            compose.onNodeWithText(words, substring = true).assertExists()
+            for ((other, w) in order) if (other != k) compose.onAllNodesWithText(w, substring = true).fetchSemanticsNodes().let { org.junit.Assert.assertEquals(0, it.size) }
+            shot("260-tip-$k")
+            if (k == "twoStep") { compose.runOnUiThread { dark = true }; settle(300); shot("260-tip-$k-dark"); compose.runOnUiThread { dark = false }; settle(300) }
+            compose.onNodeWithContentDescription("Dismiss").performClick()
+            settle()
+            // Put away: gone, and the next one waits a day.
+            again()
+            compose.onAllNodesWithText(words, substring = true).fetchSemanticsNodes().let { org.junit.Assert.assertEquals(0, it.size) }
+            order.dropWhile { it.first != k }.drop(1).firstOrNull()?.let { compose.onAllNodesWithText(it.second, substring = true).fetchSemanticsNodes().let { org.junit.Assert.assertEquals(0, it.size) } }
+            prefs.edit().putLong(k, System.currentTimeMillis() - 2 * 86_400_000L).commit()
+            again()
+        }
+        // Storage comes before everything, says what is left, and is back a week after it was put away.
+        low.pretend = 640_000_000L
+        prefs.edit().clear().commit()
+        again()
+        compose.onNodeWithText("Storage is almost full").assertExists()
+        shot("260-tip-storage")
+        compose.onNodeWithContentDescription("Dismiss").performClick()
+        settle(); again()
+        compose.onAllNodesWithText("Storage is almost full").fetchSemanticsNodes().let { org.junit.Assert.assertEquals(0, it.size) }
+        compose.onNodeWithText("Ask for a second code", substring = true).assertExists()
+        // The drawer, once by itself; not again the same week.
+        ParleyApp.instance.getSharedPreferences("storage-low", 0).edit().clear().commit()
+        compose.runOnUiThread { runBlocking { low.boot(ParleyApp.instance, nav) } }
+        settle(2600)
+        shot("261-storage-drawer")
+        compose.runOnUiThread { dark = true }; settle(300); shot("261-storage-drawer-dark"); compose.runOnUiThread { dark = false }
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        compose.runOnUiThread { runBlocking { low.boot(ParleyApp.instance, nav) } }
+        org.junit.Assert.assertFalse(app.parley.android.ui.components.Sheets.open)
+        compose.runOnUiThread { app.parley.android.ui.settings.TwoStep.open() }; settle(2600); shot("262-two-step")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        compose.runOnUiThread { app.parley.android.ui.settings.Passkeys.open() }; settle(2600); shot("263-passkeys")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        low.pretend = null
+        // Manage storage: the whole phone in a line, over what Parley keeps. 128 GB, 640 MB of it free.
+        org.robolectric.shadows.ShadowStatFs.registerStats(ParleyApp.instance.filesDir.absolutePath, 31_250_000, 156_250, 156_250)
+        compose.runOnUiThread { storage = true }; settle(2600)
+        compose.onNodeWithText("Other apps", substring = true).assertExists()
+        shot("267-manage-storage")
+        compose.mainClock.autoAdvance = true
+    }
+
+    /** A second device of the same account, for real: quiet while the first is off, then its chats come over once it is on. */
+    @Test
+    fun earlierSync() {
+        val repo = ParleyApp.instance.repo
+        val e = app.parley.android.ui.chats.Earlier
+        val first = friend("Lena Brooks")
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { first.openDirect(ravi.me()!!.id) }
+        first.sendText(chat, "The boat leaves at nine", null)
+        waitFor("sent") { first.messages(chat, null, 20).any { it.body == "The boat leaves at nine" && it.ticks != "failed" && it.ticks != "pending" } }
+        runBlocking { repo.signIn(first.me()!!.handle, "Correct horse 7 battery!", null, null) }
+        e.quiet = 2_000L to 150_000L
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        waitFor("the offer") { compose.mainClock.advanceTimeBy(100); compose.onAllNodesWithText("Bring them here").fetchSemanticsNodes().isNotEmpty() }
+        shot("264-sync-offer")
+        compose.onNodeWithText("Bring them here").performClick()
+        waitFor("quiet") { compose.mainClock.advanceTimeBy(100); e.coming.value == "away" }
+        shot("265-sync-away")
+        compose.onNodeWithText("Open Parley on your other device to bring your earlier messages here.").assertExists()
+        val ask = org.json.JSONObject(runBlocking { repo.engine.earlierAsk(true, 0) })
+        org.junit.Assert.assertEquals("", runBlocking { first.earlierShare(ask.getString("id"), repo.engine.deviceId()!!) })
+        waitFor("arrived") { compose.mainClock.advanceTimeBy(16); e.coming.value == "arrived" }
+        shot("266-sync-arrived")
+        waitFor("the message, readable here") { repo.engine.messages(chat, null, 20).any { it.body == "The boat leaves at nine" && !it.waiting } }
+        e.quiet = 25_000L to 150_000L
+    }
+
     @Test
     fun earlier() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
         // A phone that has just signed in: the offer to bring the earlier messages from the computer.
@@ -1645,7 +1746,7 @@ class ScreenShots {
     @Test
     fun drawersAsSheets() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Are we still on for Saturday?", null)
@@ -1679,7 +1780,7 @@ class ScreenShots {
     @Test
     fun plans() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithContentDescription("New chat").performClick()
         compose.waitForIdle()
@@ -1767,7 +1868,7 @@ class ScreenShots {
     fun plansHost() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val start = java.util.Calendar.getInstance().apply { add(java.util.Calendar.DAY_OF_YEAR, 9); set(java.util.Calendar.HOUR_OF_DAY, 19); set(java.util.Calendar.MINUTE, 0) }.timeInMillis
         val plan = org.json.JSONObject().put("v", 1).put("title", "Mia’s 30th").put("place", "The Terrace, 14 James St").put("details", "It’s a surprise. Be there by 6:45 so we’re all in before she is.")
             .put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0)
@@ -1892,7 +1993,7 @@ class ScreenShots {
     fun planFromCard() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -1956,7 +2057,7 @@ class ScreenShots {
     fun board() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.BoardOverlay.close()
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val direct = runBlocking { ravi.openDirect(me) }
@@ -2026,7 +2127,7 @@ class ScreenShots {
     fun planCosts() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val start = System.currentTimeMillis() + 9 * 86_400_000L
         val plan = org.json.JSONObject().put("v", 1).put("title", "Mia’s 30th").put("tz", "Australia/Brisbane").put("currency", "AUD").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 19)
@@ -2085,7 +2186,7 @@ class ScreenShots {
     fun planUpdates() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val plan = org.json.JSONObject().put("v", 1).put("title", "Beach day").put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", System.currentTimeMillis() + 9 * 86_400_000L))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 24)
         val made = org.json.JSONObject(runBlocking { ravi.makePlan(plan.toString(), "Ravi Kumar") })
@@ -2133,7 +2234,7 @@ class ScreenShots {
     fun locationSheet() {
         val repo = ParleyApp.instance.repo
         val app = ParleyApp.instance
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(repo.engine.me()!!.id) }
         ravi.sendText(chat, "Where are you?", null)
@@ -2184,7 +2285,7 @@ class ScreenShots {
     @Test
     fun askLocation() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(repo.engine.me()!!.id) }
         val asked = ravi.sendKind(chat, "text", "Where are you? Share your location with me.", """{"locAsk":1}""", null)
@@ -2206,7 +2307,7 @@ class ScreenShots {
     fun planApprove() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val start = System.currentTimeMillis() + 9 * 86_400_000L
         val plan = org.json.JSONObject().put("v", 1).put("title", "Mia’s 30th").put("tz", "Australia/Brisbane").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", start))).put("fixed", 0)
             .put("bring", org.json.JSONArray()).put("cover", 19).put("party", true).put("approve", true)
@@ -2234,7 +2335,7 @@ class ScreenShots {
     @Test
     fun newGroup() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val friends = listOf(friend("Ana Silva"), friend("Ravi Kumar"), friend("Tom Becker"))
         for (f in friends) {
@@ -2275,7 +2376,7 @@ class ScreenShots {
     @Test
     fun callScreens() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Omar Haddad", "omar" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Omar Haddad", "omar" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         val C = app.parley.android.calls.Calls
         val base = app.parley.android.calls.Calls.View("c1", "u1", "Ana Silva", 280, "", video = false, incoming = true, phase = app.parley.android.calls.Calls.Phase.Incoming)
@@ -2325,7 +2426,7 @@ class ScreenShots {
     @Test
     fun settingsScreens() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         runBlocking { check(repo.setProfile("Nina Park", "Coffee first, then code")) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Settings").performClick()
@@ -2343,7 +2444,7 @@ class ScreenShots {
     @Test
     fun businessAndFamily() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         // A shop: Business tools on, with a description, hours, an away note and one item.
         val ravi = friend("Ravi Kumar")
         runBlocking {
@@ -2390,7 +2491,7 @@ class ScreenShots {
     @Test
     fun settingsFootAppearanceAndPeople() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         // Someone on Parley Nina has no chat with: found from the chats' own search.
         val tag = UUID.randomUUID().toString().take(5)
         friend("Ravi Okafor $tag")
@@ -2417,7 +2518,7 @@ class ScreenShots {
     @Test
     fun privacyScreens() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Settings").performClick()
         compose.onNodeWithText("Privacy").performClick()
@@ -2434,7 +2535,7 @@ class ScreenShots {
     @Test
     fun poll() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Leo Grant", "leo" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Leo Grant", "leo" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val chat = runBlocking { ana.openDirect(me) }
@@ -2461,7 +2562,7 @@ class ScreenShots {
     @Test
     fun groupInfo() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Iris Lane", "iris" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Iris Lane", "iris" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val friends = listOf(friend("Ana Silva"), friend("Ravi Kumar"))
         val ids = friends.map { f ->
@@ -2493,7 +2594,7 @@ class ScreenShots {
     @Test
     fun richBubbles() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Mila Hart", "mila" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Mila Hart", "mila" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val chat = runBlocking { ana.openDirect(me) }
@@ -2522,7 +2623,7 @@ class ScreenShots {
     @Test
     fun searchAndStarred() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -2580,7 +2681,7 @@ class ScreenShots {
     @Test
     fun viewOnce() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -2615,7 +2716,7 @@ class ScreenShots {
     @Test
     fun messageInfo() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -2654,7 +2755,7 @@ class ScreenShots {
     @Test
     fun chatLock() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -2707,7 +2808,7 @@ class ScreenShots {
     @Test
     fun gifs() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         // Maya wrote first, so there's no request in the way of the message box.
@@ -2738,7 +2839,7 @@ class ScreenShots {
     @Test
     fun scheduleMessage() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Hi Ravi", null)
@@ -2765,7 +2866,7 @@ class ScreenShots {
     @Test
     fun pinLimit() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Noah Reed", "noah" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Noah Reed", "noah" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val names = listOf("Ana Silva", "Ravi Kumar", "Leo Grant", "Iris Lane")
         val chats = names.map { n -> val f = friend(n); runBlocking { repo.engine.openDirect(f.me()!!.id) } }
         chats.forEach { repo.send(it, "Hello", null) }
@@ -2785,7 +2886,7 @@ class ScreenShots {
     @Test
     fun liveLocation() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -2803,7 +2904,7 @@ class ScreenShots {
     @Test
     fun channels() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val ana = friend("Ana Silva")
         val name = "Bondi Swim Club " + UUID.randomUUID().toString().take(4)
         val made = org.json.JSONObject(runBlocking { ana.callAction("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", name).put("description", "Ocean swims every weekend").put("visibility", "discoverable")).toString()) })
@@ -2855,7 +2956,7 @@ class ScreenShots {
     @Test
     fun channelWriting() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val name = "Harbour Swims " + UUID.randomUUID().toString().take(4)
         runBlocking { repo.action("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", name).put("description", "Swims, tides and coffee after").put("visibility", "discoverable")).toString()) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
@@ -2895,7 +2996,7 @@ class ScreenShots {
     @Test
     fun events() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -2923,7 +3024,7 @@ class ScreenShots {
     @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Updates").performClick()
         compose.onNodeWithContentDescription("Add to my updates").performClick()
@@ -2967,7 +3068,7 @@ class ScreenShots {
     @Test
     fun connectSearchFrames() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Connect").performClick()
         compose.waitForIdle()
@@ -2986,7 +3087,7 @@ class ScreenShots {
     @Test
     fun sheetMorphFrames() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithContentDescription("New chat").performClick()
         compose.waitForIdle()
@@ -3001,7 +3102,7 @@ class ScreenShots {
     @Test
     fun connect() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Noa Levi", "noa" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Connect").performClick()
         compose.waitForIdle()
@@ -3034,7 +3135,7 @@ class ScreenShots {
     @Test
     fun tabsAndDark() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Leo Park", "leo" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Leo Park", "leo" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val zoe = friend("Zoe Adams")
         val chat = runBlocking { zoe.openDirect(me) }
@@ -3052,7 +3153,7 @@ class ScreenShots {
     @Test
     fun unreadLine() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3073,7 +3174,7 @@ class ScreenShots {
     @Test
     fun summary() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ann = friend("Ann Mehta")
         val chat = runBlocking { ann.openDirect(me) }
@@ -3102,7 +3203,7 @@ class ScreenShots {
     @Test
     fun listRowsAndSelecting() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ann = friend("Ann Mehta")
         val ravi = friend("Ravi Shah")
@@ -3147,7 +3248,7 @@ class ScreenShots {
         // The Parley AI chat is held back from this release (Release.AI_CHAT): nothing of it shows, so there is nothing to draw.
         org.junit.Assume.assumeTrue(app.parley.android.data.Release.AI_CHAT)
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ann = friend("Ann Mehta")
         val chat = runBlocking { ann.openDirect(me) }
@@ -3191,7 +3292,7 @@ class ScreenShots {
         org.junit.Assume.assumeTrue(model != null && app.parley.android.ai.ParleyAiNative.linked)
         org.robolectric.shadows.ShadowLog.stream = System.out
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Ben Okafor", "ben" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ann = friend("Ann Mehta")
         val chat = runBlocking { ann.openDirect(me) }
@@ -3242,7 +3343,7 @@ class ScreenShots {
     @Test
     fun chipsInMessages() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3289,7 +3390,7 @@ class ScreenShots {
     @Test
     fun meetSearchCancel() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Connect
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
@@ -3323,7 +3424,7 @@ class ScreenShots {
     @Test
     fun popoverFrames() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
         fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
@@ -3347,7 +3448,7 @@ class ScreenShots {
     @Test
     fun callsSearch() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Iris Chen", "iris" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Iris Chen", "iris" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
@@ -3374,7 +3475,7 @@ class ScreenShots {
     fun tabs() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
-        runBlocking { repo.signUp("Iris Chen", "iris" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Iris Chen", "iris" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         shot("07-chats-empty")
         compose.onNodeWithText("Updates").performClick()
@@ -3418,7 +3519,7 @@ class ScreenShots {
     @Test
     fun blockReportClear() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val raviId = ravi.me()!!.id
@@ -3510,7 +3611,7 @@ class ScreenShots {
     fun linkCard() {
         val port = cardSite()
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3528,7 +3629,7 @@ class ScreenShots {
     fun sharedMedia() {
         val port = cardSite()
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3574,7 +3675,7 @@ class ScreenShots {
     @Test
     fun mentions() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Iris Lane", "iris" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Iris Lane", "iris" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         val ravi = friend("Ravi Kumar")
@@ -3619,7 +3720,7 @@ class ScreenShots {
     @Test
     fun albums() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3647,7 +3748,7 @@ class ScreenShots {
     @Test
     fun pins() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3678,7 +3779,7 @@ class ScreenShots {
     @Test
     fun safetyChange() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val raviId = ravi.me()!!.id
@@ -3690,7 +3791,7 @@ class ScreenShots {
         val dir = File.createTempFile("ravi2", "").apply { delete(); mkdirs() }
         val second = Engine(dir.absolutePath, server)
         second.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { second.signIn(ravi.me()!!.handle, "correct horse 7 battery", null, null); second.start() }
+        runBlocking { second.signIn(ravi.me()!!.handle, "Correct horse 7 battery!", null, null); second.start() }
         waitFor("noted") { runBlocking { repo.engine.checkDevices(listOf(raviId)) }; repo.engine.keyNotices(raviId).isNotEmpty() }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
@@ -3701,7 +3802,7 @@ class ScreenShots {
     @Test
     fun appLock() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val lock = app.parley.android.data.AppLock
         val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
         compose.setContent { ParleyTheme(false) { AppRoot() } }
@@ -3737,7 +3838,7 @@ class ScreenShots {
     @Test
     fun statusMusic() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ana = friend("Ana Silva")
         // Ana writes first and Maya answers, so each is in the other's circle (Ana's updates reach her).
@@ -3783,7 +3884,7 @@ class ScreenShots {
     fun chatBackup() {
         val repo = ParleyApp.instance.repo
         val handle = "maya" + UUID.randomUUID().toString().take(6)
-        runBlocking { repo.signUp("Maya Fernandes", handle, "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", handle, "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -3813,7 +3914,7 @@ class ScreenShots {
         val dir = File.createTempFile("maya2", "").apply { delete(); mkdirs() }
         val second = Engine(dir.absolutePath, server)
         second.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { second.signIn(handle, "correct horse 7 battery", null, null); second.start() }
+        runBlocking { second.signIn(handle, "Correct horse 7 battery!", null, null); second.start() }
         val status = org.json.JSONObject(runBlocking { second.backupStatus() })
         val meta = status.getJSONObject("backup")
         second.backupUnlock(meta.toString(), key.chunked(4).joinToString(" "))
@@ -3826,7 +3927,7 @@ class ScreenShots {
     fun chatImports() {
         val repo = ParleyApp.instance.repo
         val handle = "maya" + UUID.randomUUID().toString().take(6)
-        runBlocking { repo.signUp("Maya Fernandes", handle, "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", handle, "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val raviId = ravi.me()!!.id
         // A WhatsApp export with a photo in it, as Export chat makes it.
@@ -3886,7 +3987,7 @@ class ScreenShots {
         val dir = File.createTempFile("maya2", "").apply { delete(); mkdirs() }
         val second = Engine(dir.absolutePath, server)
         second.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { second.signIn(handle, "correct horse 7 battery", null, null); second.start() }
+        runBlocking { second.signIn(handle, "Correct horse 7 battery!", null, null); second.start() }
         waitFor("the chat on the other phone") {
             runBlocking { second.importsSync(); repo.engine.importsSync() }
             org.json.JSONArray(second.importsList()).length() == 1
@@ -3911,7 +4012,7 @@ class ScreenShots {
     @Test
     fun glass() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repo.send(chat, "Hi Ravi", null)
@@ -3977,7 +4078,7 @@ class ScreenShots {
     @Test
     fun motion() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse 7 battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         // Maya wrote first, so Ravi is someone she knows (no request to accept).

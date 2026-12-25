@@ -21,9 +21,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside texts the checks look for whole.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Sealed", handle: `adasl${R}`, pw: "sealed-pass-1" };
-const BEN = { name: "Ben Sealed", handle: `bensl${R}`, pw: "sealed-pass-2" };
-const CY = { name: "Cy Sealed", handle: `cysl${R}`, pw: "sealed-pass-3" };
+const ADA = { name: "Ada Sealed", handle: `adasl${R}`, pw: "sealed-Pass-1" };
+const BEN = { name: "Ben Sealed", handle: `bensl${R}`, pw: "sealed-Pass-2" };
+const CY = { name: "Cy Sealed", handle: `cysl${R}`, pw: "sealed-Pass-3" };
 const ABOUT = `Growing tomatoes on the balcony ${TAG}`;
 const GROUP = `Sealed Club ${TAG}`;
 const COMMUNITY = `Garden Circle ${TAG}`;

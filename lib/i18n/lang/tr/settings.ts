@@ -1351,4 +1351,13 @@ export const tr: Translation<typeof en> = {
   "mode.dnd": "Rahatsız Etme",
   "mode.focusHint": "Yalnızca favoriler ve bahsetmeler sizi uyarır",
   "mode.dndHint": "Bildirim yok ve aramalar çalmaz",
+  "tips.protect": "Hesabını koru",
+  "tips.twoStep": "Yeni bir cihazda oturum açarken ikinci bir kod istensin.",
+  "tips.passkey": "Parmak izin, yüzün veya ekran kilidinle oturum aç.",
+  "tips.account": "İş ve kişisel sohbetleri tek cihazda ayrı tut.",
+  "storageLow.title": "Depolama alanı dolmak üzere",
+  "storageLow.full": "Depolama alanı dolu",
+  "storageLow.text": "Bu cihazda {free} kaldı. Yeni mesaj, fotoğraf ve videoların kaydedilebilmesi için yer aç.",
+  "storageLow.phone": "Telefonun depolama ayarlarını aç",
+  "manage.otherApps": "Diğer uygulamalar",
 };

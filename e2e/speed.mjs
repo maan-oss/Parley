@@ -50,8 +50,8 @@ const breakdown = (name, starts) => {
   console.log(`-- ${name}`);
   for (const [k, v] of Object.entries(by).sort((a, b) => med(a[1]) - med(b[1]))) console.log(`  ${String(med(v)).padStart(6)} ms  ${k}  (${v.length})`);
 };
-const ANN = { name: "Ann Speed", handle: `anns${R}`, pw: "speed-pass-1" };
-const BEN = { name: "Ben Speed", handle: `bens${R}`, pw: "speed-pass-2" };
+const ANN = { name: "Ann Speed", handle: `anns${R}`, pw: "speed-Pass-1" };
+const BEN = { name: "Ben Speed", handle: `bens${R}`, pw: "speed-Pass-2" };
 async function signUp(page, who) {
   await page.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
   await page.goto(`${BASE}/welcome`);

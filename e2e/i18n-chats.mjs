@@ -14,8 +14,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "i18n-chats");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ASHA = { name: "Asha Bhasha", handle: `asha${R}`, pw: "chats-hindi-1" };
-const OMAR = { name: "Omar Lugha", handle: `omar${R}`, pw: "chats-arabic-2" };
+const ASHA = { name: "Asha Bhasha", handle: `asha${R}`, pw: "Chats-hindi-1" };
+const OMAR = { name: "Omar Lugha", handle: `omar${R}`, pw: "Chats-arabic-2" };
 const T = 20000;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });

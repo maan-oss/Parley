@@ -1351,4 +1351,13 @@ export const zhCN: Translation<typeof en> = {
   "mode.dnd": "勿扰",
   "mode.focusHint": "只有收藏的人和提及你的消息会提醒你",
   "mode.dndHint": "没有提醒，来电也不会响铃",
+  "tips.protect": "保护你的账号",
+  "tips.twoStep": "在新设备上登录时，要求输入第二个验证码。",
+  "tips.passkey": "用指纹、面容或屏幕锁登录。",
+  "tips.account": "在一台设备上分开工作和私人聊天。",
+  "storageLow.title": "存储空间即将用完",
+  "storageLow.full": "存储空间已满",
+  "storageLow.text": "此设备还剩 {free}。请腾出空间，以便保存新的消息、照片和视频。",
+  "storageLow.phone": "打开手机存储设置",
+  "manage.otherApps": "其他应用",
 };

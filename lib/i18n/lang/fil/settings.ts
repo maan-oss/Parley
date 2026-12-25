@@ -1351,4 +1351,13 @@ export const fil: Translation<typeof en> = {
   "mode.dnd": "Huwag Istorbohin",
   "mode.focusHint": "Mga paborito at pagbanggit lang ang mag-aalerto sa iyo",
   "mode.dndHint": "Walang alerto, at hindi tutunog ang mga tawag",
+  "tips.protect": "Protektahan ang account mo",
+  "tips.twoStep": "Humingi ng pangalawang code kapag nag-sign in ka sa bagong device.",
+  "tips.passkey": "Mag-sign in gamit ang fingerprint, mukha o screen lock.",
+  "tips.account": "Paghiwalayin ang chat sa trabaho at personal sa iisang device.",
+  "storageLow.title": "Halos puno na ang storage",
+  "storageLow.full": "Puno na ang storage",
+  "storageLow.text": "May {free} pang natitira sa device na ito. Magbakante ng espasyo para ma-save ang mga bagong mensahe, litrato at video.",
+  "storageLow.phone": "Buksan ang storage settings ng telepono",
+  "manage.otherApps": "Iba pang app",
 };

@@ -1351,4 +1351,13 @@ export const ms: Translation<typeof en> = {
   "mode.dnd": "Jangan Ganggu",
   "mode.focusHint": "Hanya kegemaran dan sebutan akan memaklumkan anda",
   "mode.dndHint": "Tiada makluman, dan panggilan tidak akan berdering",
+  "tips.protect": "Lindungi akaun anda",
+  "tips.twoStep": "Minta kod kedua apabila anda log masuk pada peranti baharu.",
+  "tips.passkey": "Log masuk dengan cap jari, wajah atau kunci skrin.",
+  "tips.account": "Asingkan sembang kerja dan peribadi pada satu peranti.",
+  "storageLow.title": "Storan hampir penuh",
+  "storageLow.full": "Storan penuh",
+  "storageLow.text": "Peranti ini ada baki {free}. Kosongkan ruang supaya mesej, foto dan video baharu boleh disimpan.",
+  "storageLow.phone": "Buka tetapan storan telefon",
+  "manage.otherApps": "Apl lain",
 };

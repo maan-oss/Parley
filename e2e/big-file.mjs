@@ -16,8 +16,8 @@ const SIZE = 40 * MB;
 const RANGE_FROM = 10 * MB;
 const RANGE_LEN = 32;
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Big", handle: `adab${R}`, pw: "big-pass-1" };
-const BEN = { name: "Ben Big", handle: `benb${R}`, pw: "big-pass-2" };
+const ADA = { name: "Ada Big", handle: `adab${R}`, pw: "big-Pass-1" };
+const BEN = { name: "Ben Big", handle: `benb${R}`, pw: "big-Pass-2" };
 const T = 30_000;
 const UPLOAD_T = 120_000;
 

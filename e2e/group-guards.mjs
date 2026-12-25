@@ -14,9 +14,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the words without changing how they read.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Guard", handle: `adagu${R}`, pw: "guard-pass-1" };
-const BEN = { name: "Ben Guard", handle: `bengu${R}`, pw: "guard-pass-2" };
-const CY = { name: "Cy Guard", handle: `cygu${R}`, pw: "guard-pass-3" };
+const ADA = { name: "Ada Guard", handle: `adagu${R}`, pw: "guard-Pass-1" };
+const BEN = { name: "Ben Guard", handle: `bengu${R}`, pw: "guard-Pass-2" };
+const CY = { name: "Cy Guard", handle: `cygu${R}`, pw: "guard-Pass-3" };
 const T = 25_000;
 
 const GROUP = `Guarded group ${TAG}`;

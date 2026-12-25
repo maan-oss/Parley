@@ -17,9 +17,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "sfu-layers"
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 60000;
-const ADA = { name: "Ada Layer", handle: `adal${R}`, pw: "sfu-layer-1" };
-const BEN = { name: "Ben Layer", handle: `benl${R}`, pw: "sfu-layer-2" };
-const CY = { name: "Cy Layer", handle: `cyl${R}`, pw: "sfu-layer-3" };
+const ADA = { name: "Ada Layer", handle: `adal${R}`, pw: "Sfu-layer-1" };
+const BEN = { name: "Ben Layer", handle: `benl${R}`, pw: "Sfu-layer-2" };
+const CY = { name: "Cy Layer", handle: `cyl${R}`, pw: "Sfu-layer-3" };
 const GROUP = `Layers crew ${R}`;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 let failed = 0;

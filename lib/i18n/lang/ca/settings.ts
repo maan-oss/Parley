@@ -1368,4 +1368,13 @@ export const ca: Translation<typeof en> = {
   "mode.dnd": "No molestis",
   "mode.focusHint": "Només t’avisaran els preferits i les mencions",
   "mode.dndHint": "Sense avisos, i les trucades no sonaran",
+  "tips.protect": "Protegeix el teu compte",
+  "tips.twoStep": "Demana un segon codi quan iniciïs la sessió en un dispositiu nou.",
+  "tips.passkey": "Inicia la sessió amb l’empremta, la cara o el bloqueig de pantalla.",
+  "tips.account": "Separa els xats de feina i els personals en un sol dispositiu.",
+  "storageLow.title": "L’emmagatzematge és gairebé ple",
+  "storageLow.full": "L’emmagatzematge és ple",
+  "storageLow.text": "A aquest dispositiu li queden {free}. Allibera espai perquè es puguin desar missatges, fotos i vídeos nous.",
+  "storageLow.phone": "Obre la configuració d’emmagatzematge",
+  "manage.otherApps": "Altres aplicacions",
 };

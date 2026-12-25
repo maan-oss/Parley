@@ -13,9 +13,9 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the reports");
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "reports-review");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Report", handle: `annr${R}`, pw: "report-pass-1" };
-const BEN = { name: "Ben Report", handle: `benr${R}`, pw: "report-pass-2" };
-const OPS = { name: "Review Desk", handle: "opsreview", pw: "review-pass-3" };
+const ANN = { name: "Ann Report", handle: `annr${R}`, pw: "report-Pass-1" };
+const BEN = { name: "Ben Report", handle: `benr${R}`, pw: "report-Pass-2" };
+const OPS = { name: "Review Desk", handle: "opsreview", pw: "review-Pass-3" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

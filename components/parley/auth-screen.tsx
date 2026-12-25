@@ -88,8 +88,11 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.phoneRequired": "phone",
   "auth.phoneUnproved": "phone",
   "auth.passwordShort": "password",
-  "auth.passwordMix": "password",
-  "auth.passwordGuess": "password",
+  "auth.passwordShortCase": "password",
+  "auth.passwordShortNumber": "password",
+  "auth.passwordShortSymbol": "password",
+  "auth.passwordShortCommon": "password",
+  "auth.passwordShortName": "password",
   "auth.birthDateNeeded": "birthDate",
   "auth.tooYoung": "birthDate",
   "auth.mismatch": "password",
@@ -829,6 +832,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         ? t("auth.field.addMore", { count: MIN_HANDLE - handle.length })
         : undefined
       : undefined;
+  const weakPassword = !!password && mode !== "in" && !!problems.password && !!passwordProblem(password, [handle, name]);
   const passwordOk = mode !== "in" && !passwordProblem(password, [handle, name]);
   // Whether this create-account screen's answer is ready to go on with. Next is quiet until it is (it can still be pressed:
   // that is how an answer that isn't right gets told what is wrong with it).
@@ -1025,7 +1029,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           onBlur={left("password")}
           autoComplete={mode === "in" ? "current-password" : "new-password"}
           placeholder={mode === "recover" ? t("auth.field.newPasswordHint", { min: PASSWORD_MIN }) : mode === "up" ? t("auth.field.passwordHint", { min: PASSWORD_MIN }) : undefined}
-          error={words(problems.password)}
+          // What a new password is missing is said by the checks under it, not twice.
+          error={weakPassword ? undefined : words(problems.password)}
           shake={tries.password}
           // Hidden, the password is dots: they're spaced out and a touch larger so each one reads as its own mark.
           // The field stays a real password input, so password managers and autofill still work with it.
@@ -1051,7 +1056,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         <AnimatePresence initial={false}>
           {(asked === "password" || (mode === "recover" && password)) && (
             <Reveal eased key="password-checks">
-              <PasswordChecks password={password} own={[handle, name]} className="px-1 pt-1 pb-3" />
+              <PasswordChecks password={password} own={[handle, name]} flagged={weakPassword} className="px-1 pt-1 pb-3" />
             </Reveal>
           )}
         </AnimatePresence>

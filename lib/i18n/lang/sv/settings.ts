@@ -1351,4 +1351,13 @@ export const sv: Translation<typeof en> = {
   "mode.dnd": "Stör ej",
   "mode.focusHint": "Bara favoriter och omnämnanden aviserar dig",
   "mode.dndHint": "Inga aviseringar, och samtal ringer inte",
+  "tips.protect": "Skydda ditt konto",
+  "tips.twoStep": "Be om en andra kod när du loggar in på en ny enhet.",
+  "tips.passkey": "Logga in med fingeravtryck, ansikte eller skärmlås.",
+  "tips.account": "Håll jobb och privat isär på en enhet.",
+  "storageLow.title": "Lagringen är nästan full",
+  "storageLow.full": "Lagringen är full",
+  "storageLow.text": "Den här enheten har {free} kvar. Frigör utrymme så att nya meddelanden, bilder och videor kan sparas.",
+  "storageLow.phone": "Öppna telefonens lagringsinställningar",
+  "manage.otherApps": "Andra appar",
 };

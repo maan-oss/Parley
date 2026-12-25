@@ -150,7 +150,7 @@ internal fun pinSheet(title: String, steps: List<PinStep>, submitLabel: String, 
             PinKeys(step.title, error, busy, if (at == steps.lastIndex) submitLabel else t("common.next"), digits = step.digits, send = steps.size == 1) { pin ->
                 error = null
                 // The PINs tried first (123456, 000000) are turned down as they are chosen, not after they are typed again.
-                if (steps.any { it.confirms == step.key } && app.parley.android.data.PasswordRule.easyPin(pin)) { error = t("errors.auth.passwordGuess"); return@PinKeys }
+                if (steps.any { it.confirms == step.key } && app.parley.android.data.PasswordRule.easyPin(pin)) { error = t("errors.pin.easy"); return@PinKeys }
                 val confirms = step.confirms
                 if (confirms != null && got[confirms] != pin) {
                     // A mismatch starts the choice again.

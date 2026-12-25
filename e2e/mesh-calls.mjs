@@ -13,9 +13,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "mesh-calls"
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Mesh", handle: `adam${R}`, pw: "mesh-pass-1" };
-const BEN = { name: "Ben Mesh", handle: `benm${R}`, pw: "mesh-pass-2" };
-const CY = { name: "Cy Mesh", handle: `cym${R}`, pw: "mesh-pass-3" };
+const ADA = { name: "Ada Mesh", handle: `adam${R}`, pw: "mesh-Pass-1" };
+const BEN = { name: "Ben Mesh", handle: `benm${R}`, pw: "mesh-Pass-2" };
+const CY = { name: "Cy Mesh", handle: `cym${R}`, pw: "mesh-Pass-3" };
 const GROUP = `Mesh crew ${R}`;
 // Who each page is, for the messages below.
 const labels = new Map();

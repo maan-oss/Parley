@@ -14,8 +14,8 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "encrypt-location");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Loc", handle: `adal${R}`, pw: "loc-pass-1" };
-const BEN = { name: "Ben Loc", handle: `benl${R}`, pw: "loc-pass-2" };
+const ADA = { name: "Ada Loc", handle: `adal${R}`, pw: "loc-Pass-1" };
+const BEN = { name: "Ben Loc", handle: `benl${R}`, pw: "loc-Pass-2" };
 const T = 30_000;
 const LONG = 60_000;
 

@@ -47,7 +47,7 @@ async function bothHear(timeout) {
 }
 try {
   try { execSync("iptables -S", { stdio: "ignore" }); } catch { console.log("SKIP needs root and iptables to cut a route"); process.exit(0); }
-  const ADA = { name: "Ada Net", handle: `adn${R}`, pw: "net-pass-1" }, BEN = { name: "Ben Net", handle: `ben${R}`, pw: "net-pass-2" };
+  const ADA = { name: "Ada Net", handle: `adn${R}`, pw: "net-Pass-1" }, BEN = { name: "Ben Net", handle: `ben${R}`, pw: "net-Pass-2" };
   await signUp(A, ADA); await signUp(B, BEN);
   await A.goto(`${BASE}/new/chat`);
   await A.getByPlaceholder("Name or username").fill(BEN.handle);

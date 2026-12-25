@@ -16,10 +16,10 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "mentions-sl
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored rows");
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Mentor", handle: `ann${R}`, pw: "slow-pass-1" };
-const BEN = { name: "Ben Quick", handle: `ben${R}`, pw: "slow-pass-2" };
-const XM = { name: "小明", handle: `xm${R}`, pw: "slow-pass-3" };
-const CAT = { name: "Cat Quiet", handle: `cat${R}`, pw: "slow-pass-4" };
+const ANN = { name: "Ann Mentor", handle: `ann${R}`, pw: "slow-Pass-1" };
+const BEN = { name: "Ben Quick", handle: `ben${R}`, pw: "slow-Pass-2" };
+const XM = { name: "小明", handle: `xm${R}`, pw: "slow-Pass-3" };
+const CAT = { name: "Cat Quiet", handle: `cat${R}`, pw: "slow-Pass-4" };
 const T = 30000;
 const WAIT_SECONDS = 10;
 

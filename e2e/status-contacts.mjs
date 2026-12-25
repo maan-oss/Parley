@@ -15,9 +15,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the words without changing how they read.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Circle", handle: `adaci${R}`, pw: "circle-pass-1" };
-const BEN = { name: "Ben Circle", handle: `benci${R}`, pw: "circle-pass-2" };
-const CY = { name: "Cy Circle", handle: `cyci${R}`, pw: "circle-pass-3" };
+const ADA = { name: "Ada Circle", handle: `adaci${R}`, pw: "circle-Pass-1" };
+const BEN = { name: "Ben Circle", handle: `benci${R}`, pw: "circle-Pass-2" };
+const CY = { name: "Cy Circle", handle: `cyci${R}`, pw: "circle-Pass-3" };
 const T = 25_000;
 
 const ASKED = `Before the yes ${TAG}`;

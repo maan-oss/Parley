@@ -187,7 +187,7 @@ try {
     await p.locator("form button[type=submit]").click();
     await p.getByLabel("Username", { exact: true }).fill(`fr${where.length}${R}`);
     await p.locator("form button[type=submit]").click();
-    await p.getByLabel("Password", { exact: true }).fill("first-run-pass-1");
+    await p.getByLabel("Password", { exact: true }).fill("first-run-Pass-1");
     await p.locator("form button[type=submit]").click();
     const saved = p.getByRole("button", { name: "I’ve saved it", exact: true });
     await saved.waitFor({ timeout: T });

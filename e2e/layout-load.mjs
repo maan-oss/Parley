@@ -12,8 +12,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "layout-load
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Lay", handle: `adalay${R}`, pw: "lay-pass-1" };
-const BEN = { name: "Ben Lay", handle: `benlay${R}`, pw: "lay-pass-2" };
+const ADA = { name: "Ada Lay", handle: `adalay${R}`, pw: "lay-Pass-1" };
+const BEN = { name: "Ben Lay", handle: `benlay${R}`, pw: "lay-Pass-2" };
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 const ARGS = ["--no-sandbox"];
 // A control may move this far between two frames: a phone's bottom bar rises into place on load (a deliberate entrance).

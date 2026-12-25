@@ -1351,4 +1351,13 @@ export const vi: Translation<typeof en> = {
   "mode.dnd": "Không làm phiền",
   "mode.focusHint": "Chỉ mục yêu thích và lượt nhắc đến mới thông báo cho bạn",
   "mode.dndHint": "Không có thông báo và cuộc gọi sẽ không đổ chuông",
+  "tips.protect": "Bảo vệ tài khoản của bạn",
+  "tips.twoStep": "Yêu cầu mã thứ hai khi bạn đăng nhập trên thiết bị mới.",
+  "tips.passkey": "Đăng nhập bằng vân tay, khuôn mặt hoặc khóa màn hình.",
+  "tips.account": "Tách riêng trò chuyện công việc và cá nhân trên một thiết bị.",
+  "storageLow.title": "Bộ nhớ sắp đầy",
+  "storageLow.full": "Bộ nhớ đã đầy",
+  "storageLow.text": "Thiết bị này còn {free}. Hãy giải phóng dung lượng để lưu được tin nhắn, ảnh và video mới.",
+  "storageLow.phone": "Mở cài đặt bộ nhớ của điện thoại",
+  "manage.otherApps": "Ứng dụng khác",
 };

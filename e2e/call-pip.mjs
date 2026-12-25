@@ -17,8 +17,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-pip");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Float", handle: `adaflt${R}`, pw: "float-pass-1" };
-const BEN = { name: "Ben Float", handle: `benflt${R}`, pw: "float-pass-2" };
+const ADA = { name: "Ada Float", handle: `adaflt${R}`, pw: "float-Pass-1" };
+const BEN = { name: "Ben Float", handle: `benflt${R}`, pw: "float-Pass-2" };
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 let failed = 0;
 const log = (ok, label, extra = "") => {

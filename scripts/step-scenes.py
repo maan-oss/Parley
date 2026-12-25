@@ -60,10 +60,32 @@ def heart():
     k=.52; f=lambda x,y:f'{n(690+x*k)} {n(192+y*k)}'; r=n(46*k)
     return F(f'M{f(0,78)}L{f(-74,4)}A{r} {r} 0 0 1 {f(0,-52)}A{r} {r} 0 0 1 {f(74,4)}z','I')
 for p in S['welcome']: p['shapes']=[heart() if s[0]=='H' else s for s in p['shapes']]
+# The pictures over Settings' cards and drawers: storage, the second code, a passkey, another account, the backup, and two devices.
+S['storage']=[part((330,640),[F(rect(196,76,300,568,62),'I'),F(rect(226,106,240,508,36),'P')],0,540,dict(y=80,s=.88))]+[
+ part((346,y+44),[F(rect(246,y,200,88,22),c)],260+k*130,420,dict(y=-(y-80),a=0)) for k,(y,c) in enumerate(((506,'T'),(406,'S'),(306,'T'),(206,'S')))]+[
+ part((504,520),[F(circ(504,520,118),'G'),F(circ(504,520,96),'I'),K('M504 470v52M504 566v1','P',26)],860,460,dict(s=0,r=-30),dict(sx=.07,sy=.07,ms=1300,by=100,sway=0))]
+S['shield']=[part((360,600),[F('M360 78q104 78 214 86a30 30 0 0 1 28 30v150c0 144-98 236-242 290c-144-54-242-146-242-290v-150a30 30 0 0 1 28-30q110-8 214-86z','I')],0,560,dict(s=.5,y=40)),
+ part((360,300),[K('M282 276l56 56l104-112','P',44)],320,460,dict(s=0,r=-20)),
+ part((360,478),[F(rect(166,396,388,164,82),'G'),F(rect(188,418,344,120,60),'S')],480,460,dict(s=0))]+[
+ part((x,478),[F(circ(x,478,18),'I')],640+k*90,300,pop,dict(y=-14,ms=1700,by=(300,240,180,120)[k],sway=0)) for k,x in enumerate((264,328,392,456))]
+S['passkey']=[part((360,360),[F(rect(108,108,504,504,132),'S')],0,520,dict(s=.7,r=-8))]+[
+ part((360,400),[K(d,'I',32)],200+k*110,420,dict(s=.4,a=0),dict(sx=.05,sy=.05,ms=2000,by=(330-k*110)+k*90,sway=0)) for k,d in enumerate((
+  'M360 372v52q0 44-14 84','M292 470q8-34 8-72v-26a60 60 0 0 1 120 0v44q0 56-20 108','M232 432q6-26 6-60a122 122 0 0 1 244 0v36q0 40-8 80','M206 262a182 182 0 0 1 308 0'))]+[
+ part((524,532),[F(circ(524,532,102),'G'),F(circ(524,532,82),'I'),K('M486 534l28 28l50-56','P',26)],760,460,dict(s=0,r=-40))]
+def person(x,y,c): return [F(circ(x,y-40,46),c),F(f'M{x-84} {y+92}a84 84 0 0 1 168 0q0 14-14 14h-140q-14 0-14-14z',c)]
+S['account']=[part((262,286),[F(circ(262,286,166),'S')]+person(262,286,'T'),0,540,dict(x=70,s=.6,a=0),dict(x=16,ms=2600,by=300,sway=0)),
+ part((444,430),[F(circ(444,430,192),'G'),F(circ(444,430,170),'I')]+person(444,430,'P'),160,560,dict(x=-70,s=.6,a=0),dict(x=-16,ms=2600,by=120,sway=0)),
+ part((574,220),[K('M574 160v120M514 220h120','I',34)],600,420,dict(s=0,r=-90))]
+CLOUD='M214 566a134 134 0 0 1-14-267a180 180 0 0 1 344-26a148 148 0 0 1-14 293z'
+S['backup']=[part((360,566),[F(CLOUD,'I')],0,580,dict(s=.6,y=40)),
+ part((360,440),[F('M286 356h148a46 46 0 0 1 46 46v52a46 46 0 0 1-46 46h-62l-40 36a9 9 0 0 1-15-7v-29h-31a46 46 0 0 1-46-46v-52a46 46 0 0 1 46-46z','S'),K('M294 412h132M294 450h76','I',18)],320,620,dict(y=240,a=0),dict(y=-22,ms=2400,by=200,sway=0))]
+S['sync']=[part((240,560),[F(rect(76,268,372,250,40),'I'),F(rect(104,296,316,194,18),'P'),F(rect(40,530,444,44,22),'I')],0,540,dict(x=-70,a=0)),
+ part((560,574),[F(rect(454,226,226,370,56),'G'),F(rect(476,248,182,326,40),'S'),F(rect(540,268,54,12,6),'T')],140,540,dict(x=70,a=0))]+[
+ part((x,y),[F(f'M{x-44} {y-34}h88a24 24 0 0 1 24 24v20a24 24 0 0 1-24 24h-60l-24 22a5 5 0 0 1-8-4v-19a24 24 0 0 1-20-23v-20a24 24 0 0 1 24-24z',c)],420+k*140,420,dict(x=-120,y=60,s=.3,a=0),dict(x=18,y=-16,ms=1900,by=(280-k*140)+k*120,sway=0)) for k,(x,y,c) in enumerate(((236,190,'T'),(388,122,'I'),(552,166,'T')))]
 LOOPS=6
 # ---- the website: signin and welcome are the app's alone
 def ts():
-    o=['// Written by scripts/step-scenes.py: the sign-up pictures as moving parts (step-scene.tsx draws them; the app has the same in StepScenes.kt).','// [pivot x, pivot y, starts at, takes, enter {x y r s sx a}, idle {x y r sx sy a ms by sway}, shapes [path, ink, line width]]','export type Move = Partial<Record<"x" | "y" | "r" | "s" | "sx" | "sy" | "a" | "ms" | "by" | "sway", number>>;','export type ScenePart = readonly [number, number, number, number, Move, Move | null, readonly (readonly [string, "I" | "T" | "S" | "P", number])[]];','export const SCENES = {']
+    o=['// Written by scripts/step-scenes.py: the sign-up pictures as moving parts (step-scene.tsx draws them; the app has the same in StepScenes.kt).','// [pivot x, pivot y, starts at, takes, enter {x y r s sx a}, idle {x y r sx sy a ms by sway}, shapes [path, ink, line width]]','export type Move = Partial<Record<"x" | "y" | "r" | "s" | "sx" | "sy" | "a" | "ms" | "by" | "sway", number>>;','export type ScenePart = readonly [number, number, number, number, Move, Move | null, readonly (readonly [string, "I" | "T" | "S" | "P" | "G", number])[]];','export const SCENES = {']
     for k,ps in S.items():
         if k in('signin','welcome'): continue
         o.append(f'  {k}: [')
@@ -72,7 +94,7 @@ def ts():
     o.append('} satisfies Record<string, readonly ScenePart[]>;'); return re.sub(r'"(x|y|r|s|sx|sy|a|ms|by|sway)": ',r'\1: ','\n'.join(o))+'\n'
 def fl(v): return f'{float(v):g}f'
 def kt():
-    o=['package app.parley.android.ui.auth','','// Written by scripts/step-scenes.py: the sign-up pictures as moving parts (StepArt.kt draws them; the website has the same in step-scenes.ts).','','/** How far a part is from its place: before it has come in, or at the far end of what it goes on doing. */','internal class Move(val x: Float = 0f, val y: Float = 0f, val r: Float = 0f, val sx: Float = 0f, val sy: Float = 0f, val a: Float = 0f)','','/** One shape: its path, its ink (I ink, T taupe, S sand, P paper), and its line\'s width when it is drawn as a line. */','internal class Ink(val d: String, val ink: Char, val line: Float = 0f)','','internal class ScenePart(val ox: Float, val oy: Float, val at: Int, val ms: Int, val from: Move, val idle: Move?, val every: Int, val after: Int, val sway: Boolean, val turn: Float, val shapes: List<Ink>)','','internal val SCENES: Map<String, List<ScenePart>> by lazy {','    mapOf(']
+    o=['package app.parley.android.ui.auth','','// Written by scripts/step-scenes.py: the sign-up pictures as moving parts (StepArt.kt draws them; the website has the same in step-scenes.ts).','','/** How far a part is from its place: before it has come in, or at the far end of what it goes on doing. */','internal class Move(val x: Float = 0f, val y: Float = 0f, val r: Float = 0f, val sx: Float = 0f, val sy: Float = 0f, val a: Float = 0f)','','/** One shape: its path, its ink (I ink, T taupe, S sand, P paper, G the gap round a part, in what it stands on), and its line\'s width when it is drawn as a line. */','internal class Ink(val d: String, val ink: Char, val line: Float = 0f)','','internal class ScenePart(val ox: Float, val oy: Float, val at: Int, val ms: Int, val from: Move, val idle: Move?, val every: Int, val after: Int, val sway: Boolean, val turn: Float, val shapes: List<Ink>)','','internal val SCENES: Map<String, List<ScenePart>> by lazy {','    mapOf(']
     for k,ps in S.items():
         o.append(f'        "{k}" to listOf(')
         for p in ps:

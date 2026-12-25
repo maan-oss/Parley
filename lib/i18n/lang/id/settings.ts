@@ -1351,4 +1351,13 @@ export const id: Translation<typeof en> = {
   "mode.dnd": "Jangan Ganggu",
   "mode.focusHint": "Hanya favorit dan sebutan yang akan memberi tahu Anda",
   "mode.dndHint": "Tidak ada notifikasi, dan panggilan tidak berdering",
+  "tips.protect": "Lindungi akun Anda",
+  "tips.twoStep": "Minta kode kedua saat Anda masuk di perangkat baru.",
+  "tips.passkey": "Masuk dengan sidik jari, wajah, atau kunci layar.",
+  "tips.account": "Pisahkan chat kerja dan pribadi di satu perangkat.",
+  "storageLow.title": "Penyimpanan hampir penuh",
+  "storageLow.full": "Penyimpanan penuh",
+  "storageLow.text": "Sisa ruang di perangkat ini {free}. Kosongkan ruang agar pesan, foto, dan video baru bisa disimpan.",
+  "storageLow.phone": "Buka setelan penyimpanan ponsel",
+  "manage.otherApps": "Aplikasi lain",
 };

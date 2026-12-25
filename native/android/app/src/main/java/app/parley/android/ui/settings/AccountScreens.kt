@@ -886,7 +886,7 @@ private fun changePin() {
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         when (step) {
             0 -> app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), error, busy) { pin -> current = pin; error = null; step = 1 }
-            1 -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPin"), error, busy, digits = 6) { pin -> error = null; if (app.parley.android.data.PasswordRule.easyPin(pin)) error = t("errors.auth.passwordGuess") else { next = pin; step = 2 } }
+            1 -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPin"), error, busy, digits = 6) { pin -> error = null; if (app.parley.android.data.PasswordRule.easyPin(pin)) error = t("errors.pin.easy") else { next = pin; step = 2 } }
             else -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPinAgain"), error, busy, digits = 6, submitLabel = t("settings.locked.changePin")) { pin ->
                 if (pin != next) { error = t("settings.locked.newPinAgain"); step = 1; return@PinPad }
                 busy = true

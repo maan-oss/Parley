@@ -1351,4 +1351,13 @@ export const sq: Translation<typeof en> = {
   "mode.dnd": "Mos shqetëso",
   "mode.focusHint": "Vetëm të preferuarit dhe përmendjet do të të njoftojnë",
   "mode.dndHint": "Pa njoftime, dhe thirrjet nuk do të bien",
+  "tips.protect": "Mbro llogarinë tënde",
+  "tips.twoStep": "Kërko një kod të dytë kur hyn në një pajisje të re.",
+  "tips.passkey": "Hyr me gjurmën e gishtit, fytyrën ose kyçjen e ekranit.",
+  "tips.account": "Mbaji veçmas bisedat e punës dhe ato personale në një pajisje.",
+  "storageLow.title": "Hapësira është gati plot",
+  "storageLow.full": "Hapësira është plot",
+  "storageLow.text": "Në këtë pajisje kanë mbetur {free}. Liro vend që të ruhen mesazhe, foto dhe video të reja.",
+  "storageLow.phone": "Hap cilësimet e hapësirës së telefonit",
+  "manage.otherApps": "Aplikacione të tjera",
 };

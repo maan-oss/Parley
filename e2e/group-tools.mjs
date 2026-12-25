@@ -22,9 +22,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "group-tools
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to look at what the server keeps");
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Tools", handle: `annt${R}`, pw: "tools-pass-1" };
-const BEN = { name: "Ben Tools", handle: `bent${R}`, pw: "tools-pass-2" };
-const CY = { name: "Cy Tools", handle: `cyt${R}`, pw: "tools-pass-3" };
+const ANN = { name: "Ann Tools", handle: `annt${R}`, pw: "tools-Pass-1" };
+const BEN = { name: "Ben Tools", handle: `bent${R}`, pw: "tools-Pass-2" };
+const CY = { name: "Cy Tools", handle: `cyt${R}`, pw: "tools-Pass-3" };
 const GROUP = `Crew ${R}`;
 const HELLO = `hello crew ${R}`;
 const BEN_SAYS = `hi from ben ${R}`;

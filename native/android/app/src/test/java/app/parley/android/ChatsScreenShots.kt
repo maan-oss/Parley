@@ -63,10 +63,10 @@ class ChatsScreenShots {
         val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null); e.start() }
         return e
     }
-    private fun signUp() = runBlocking { ParleyApp.instance.repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+    private fun signUp() = runBlocking { ParleyApp.instance.repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
     private fun waitFor(what: String, check: () -> Boolean) { val end = System.currentTimeMillis() + 25_000; while (System.currentTimeMillis() < end) { if (check()) return; Thread.sleep(60) }; error("timed out: $what") }
 
     // ----- the clock, one frame at a time -----

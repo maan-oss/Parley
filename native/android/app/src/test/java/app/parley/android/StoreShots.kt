@@ -97,7 +97,7 @@ class StoreShots {
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
         runBlocking {
-            e.signUp(name, name.lowercase().filter { it.isLetter() }.take(8) + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null)
+            e.signUp(name, name.lowercase().filter { it.isLetter() }.take(8) + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null)
             e.start()
             e.setPhoto(bytes("people/$face.jpg"), "image/jpeg")
             // Their photo and when they were last here, seen by Sofia (a demo cast shows its faces).
@@ -111,7 +111,7 @@ class StoreShots {
     /** Signs Sofia up, and her people write to her, oldest first, so the list reads newest at the top. */
     private fun seed(): Demo {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1997-04-12", "AU", "en", null) }
         runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
         // Robolectric's phone reads as roaming, where nothing loads by itself: the pictures are wanted here.
         runBlocking { repo.engine.setSettings(JSONObject().put("mediaRoaming", org.json.JSONArray(listOf("photos", "audio", "videos", "documents"))).toString()) }
@@ -313,7 +313,7 @@ class StoreShots {
     /** The update viewer on its own, with just Sofia and Marcus (as ScreenShots' own status test): a full cast keeps the engine too busy. */
     private fun moment() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1997-04-12", "AU", "en", null) }
         runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
         // Robolectric's phone reads as roaming, where nothing loads by itself: the pictures are wanted here.
         runBlocking { repo.engine.setSettings(JSONObject().put("mediaRoaming", org.json.JSONArray(listOf("photos", "audio", "videos", "documents"))).toString()) }
@@ -356,7 +356,7 @@ class StoreShots {
     private fun plan() {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1997-04-12", "AU", "en", null) }
         runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
         val host = friend("Marcus Johnson", "marcus")
         val start = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("Australia/Brisbane")).apply { set(2027, java.util.Calendar.JANUARY, 16, 18, 0, 0) }.timeInMillis

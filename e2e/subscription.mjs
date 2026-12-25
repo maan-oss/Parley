@@ -15,9 +15,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "subscriptio
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the subscription rows");
 const R = Date.now().toString(36).slice(-5);
-const PIA = { name: "Pia Plus", handle: `pia${R}`, pw: "plus-pass-1" };
-const NO = { name: "Nina Free", handle: `nina${R}`, pw: "plus-pass-2" };
-const OM = { name: "Omar Cancel", handle: `omar${R}`, pw: "plus-pass-3" };
+const PIA = { name: "Pia Plus", handle: `pia${R}`, pw: "plus-Pass-1" };
+const NO = { name: "Nina Free", handle: `nina${R}`, pw: "plus-Pass-2" };
+const OM = { name: "Omar Cancel", handle: `omar${R}`, pw: "plus-Pass-3" };
 const T = 30000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;

@@ -1,5 +1,6 @@
 "use client";
 
+import { StepScene } from "./step-scene";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Check, X } from "lucide-react";
 import type { HistoryEvent } from "@/lib/protocol";
@@ -17,13 +18,14 @@ import { HISTORY_EVENT } from "./history-share";
 // the other device (open Parley there and tap Share), then that they're coming, then that they're here. A request nobody
 // answered in time can be made again from it. It never covers the list: the list stays usable the whole time, and the note
 // can be put away.
-type Wait = "waiting" | "arriving" | "arrived" | "missed";
+type Wait = "waiting" | "away" | "arriving" | "arrived" | "missed";
 
 export function EarlierNotice() {
   const { t } = useI18n();
   const ask = useSyncExternalStore(onEarlierAsked, earlierAsked, () => null);
   // The note for the latest ask: a new ask starts it again, waiting. `id` follows the request when it is made again.
-  type Note = { ask: string; id: string; wait: Wait; hidden: boolean };
+  // `beat` is when something last came of it: long quiet says the other device is away, or went away part-way.
+  type Note = { ask: string; id: string; wait: Wait; hidden: boolean; beat: number };
   const [note, setNote] = useState<Note | null>(null);
   const [asking, setAsking] = useState(false);
   const askRef = useRef(ask);
@@ -34,10 +36,10 @@ export function EarlierNotice() {
     setNote((n) => {
       const a = askRef.current;
       if (!a) return n;
-      return f(n?.ask === a.id ? n : { ask: a.id, id: a.id, wait: "waiting", hidden: false });
+      return f(n?.ask === a.id ? n : { ask: a.id, id: a.id, wait: "waiting", hidden: false, beat: 0 });
     });
   }, []);
-  const cur: Note | null = ask ? (note?.ask === ask.id ? note : { ask: ask.id, id: ask.id, wait: "waiting", hidden: false }) : null;
+  const cur: Note | null = ask ? (note?.ask === ask.id ? note : { ask: ask.id, id: ask.id, wait: "waiting", hidden: false, beat: 0 }) : null;
   const me = useRef<string | null>(null);
   useEffect(() => {
     void thisDeviceId().then((id) => (me.current = id));
@@ -48,11 +50,11 @@ export function EarlierNotice() {
       const event = (e as CustomEvent<HistoryEvent>).detail;
       update((n) => {
         // Asked again on its own after this device was away a moment: the same wait, under the new request.
-        if (event.kind === "request" && event.requester === me.current && n.wait !== "arrived") return { ...n, id: event.id, wait: n.wait === "missed" ? "waiting" : n.wait };
-        if (event.kind === "batch" && event.to === me.current && n.wait !== "arrived") return { ...n, wait: "arriving" };
+        if (event.kind === "request" && event.requester === me.current && n.wait !== "arrived") return { ...n, id: event.id, wait: n.wait === "missed" || n.wait === "away" ? "waiting" : n.wait, beat: Date.now() };
+        if (event.kind === "batch" && event.to === me.current && n.wait !== "arrived") return { ...n, wait: "arriving", beat: Date.now() };
         if (event.kind === "closed" && event.id === n.id) {
-          if (event.reason === "answered") return { ...n, wait: "arriving" };
-          if (event.reason === "expired" && n.wait === "waiting") return { ...n, wait: "missed" };
+          if (event.reason === "answered") return { ...n, wait: n.wait === "arrived" ? "arrived" : "arriving", beat: Date.now() };
+          if (event.reason === "expired" && (n.wait === "waiting" || n.wait === "away")) return { ...n, wait: "missed" };
         }
         return n;
       });
@@ -78,14 +80,24 @@ export function EarlierNotice() {
     return () => window.clearTimeout(id);
   }, [wait, update]);
 
+  // The other device sends them by itself as soon as Parley is open on it. Quiet for a while, it isn't: the note says to open it
+  // there. Quiet part-way through, it went away: the rest can be asked for again.
+  const beat = cur?.beat ?? 0;
+  useEffect(() => {
+    if (!ask || (wait !== "waiting" && wait !== "arriving")) return;
+    const id = window.setTimeout(() => update((n) => ({ ...n, wait: wait === "waiting" ? "away" : "missed" })), wait === "waiting" ? 25_000 : 150_000);
+    return () => window.clearTimeout(id);
+  }, [ask, wait, beat, update]);
+
   const shown = !!cur && !!ask && !cur.hidden;
-  // The other device sends them by itself, so there is nothing to do there: waiting reads as on their way.
   const text =
     wait === "waiting"
       ? t("history.arriving")
       : wait === "arriving"
         ? t("history.arriving")
-        : wait === "arrived"
+        : wait === "away"
+          ? t("history.open")
+          : wait === "arrived"
           ? t("history.arrived")
           : t("history.missed");
   const again = () => {
@@ -112,14 +124,14 @@ export function EarlierNotice() {
           <span className="grid size-9 shrink-0 place-items-center rounded-full glass-tile">
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
-                key={wait === "arriving" ? "turn" : wait === "arrived" ? "tick" : "device"}
+                key={wait === "arriving" || wait === "waiting" ? "turn" : wait === "arrived" ? "tick" : "device"}
                 initial={{ opacity: 0, transform: "scale(0.6)" }}
                 animate={{ opacity: 1, transform: "scale(1)" }}
                 exit={{ opacity: 0, transform: "scale(0.6)" }}
                 transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
                 className="grid place-items-center"
               >
-                {wait === "arriving" ? <Spinner size={17} /> : wait === "arrived" ? <Check size={18} strokeWidth={2.2} aria-hidden /> : <DeviceIcon device={ask?.from ?? ""} size={18} />}
+                {wait === "arriving" || wait === "waiting" ? <Spinner size={17} /> : wait === "arrived" ? <Check size={18} strokeWidth={2.2} aria-hidden /> : <DeviceIcon device={ask?.from ?? ""} size={18} />}
               </motion.span>
             </AnimatePresence>
           </span>
@@ -181,7 +193,13 @@ export function EarlierOffer() {
   return (
     <Sheet open={!!offer && ready} onClose={() => closeEarlierOffer()} title={t("history.offerTitle")}>
       <div className="flex flex-col gap-4 px-5 pb-6" data-earlier-offer>
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{from ? t("history.offerFrom", { device: deviceName(from, t) }) : t("history.offerAny")}</p>
+        <div className="flex flex-col items-center gap-3 text-center">
+          <span className="size-[132px]">
+            <StepScene name="sync" />
+          </span>
+          {from && <p className="text-[15.5px] font-semibold">{deviceName(from, t)}</p>}
+          <p className="max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground">{t("history.offerText")}</p>
+        </div>
         <div role="radiogroup" aria-label={t("history.range.title")} className="flex flex-col gap-1.5">
           <p className="text-[13px] font-semibold text-muted-foreground">{t("history.range.title")}</p>
           <div className="field overflow-hidden rounded-2xl">

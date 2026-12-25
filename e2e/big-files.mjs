@@ -37,8 +37,8 @@ const PARTS = Math.ceil(SIZE / PART);
 // How long each part waits before it goes, up or down.
 const PACE_MS = 900;
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Resume", handle: `adar${R}`, pw: "resume-pass-1" };
-const BEN = { name: "Ben Resume", handle: `benr${R}`, pw: "resume-pass-2" };
+const ADA = { name: "Ada Resume", handle: `adar${R}`, pw: "resume-Pass-1" };
+const BEN = { name: "Ben Resume", handle: `benr${R}`, pw: "resume-Pass-2" };
 const T = 30_000;
 const SEND_T = 120_000;
 

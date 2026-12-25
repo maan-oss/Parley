@@ -1351,4 +1351,13 @@ export const da: Translation<typeof en> = {
   "mode.dnd": "Forstyr ikke",
   "mode.focusHint": "Kun favoritter og omtaler giver dig besked",
   "mode.dndHint": "Ingen notifikationer, og opkald ringer ikke",
+  "tips.protect": "Beskyt din konto",
+  "tips.twoStep": "Bed om en ekstra kode, når du logger ind på en ny enhed.",
+  "tips.passkey": "Log ind med fingeraftryk, ansigt eller skærmlås.",
+  "tips.account": "Hold arbejde og privat adskilt på én enhed.",
+  "storageLow.title": "Lagerpladsen er næsten fuld",
+  "storageLow.full": "Lagerpladsen er fuld",
+  "storageLow.text": "Der er {free} tilbage på denne enhed. Gør plads, så nye beskeder, billeder og videoer kan gemmes.",
+  "storageLow.phone": "Åbn telefonens lagerindstillinger",
+  "manage.otherApps": "Andre apps",
 };

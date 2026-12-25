@@ -117,7 +117,7 @@ try {
   await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("Username", { exact: true }).fill(`in${R}`);
   await ip.locator("form button[type=submit]").click();
-  await ip.getByLabel("Password", { exact: true }).fill("india-pass-1");
+  await ip.getByLabel("Password", { exact: true }).fill("india-Pass-1");
   await ip.locator("form button[type=submit]").click();
   await ip.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   log(true, "with a number, the account from India is made");
@@ -125,7 +125,7 @@ try {
 
   // ----- A browser can't sign an Indian account in with a password (it links from the app) -----
   const indianHandle = `ib${R}`;
-  const who = { name: "India Browser", handle: indianHandle, pw: "india-kettle-1", phone: phone() };
+  const who = { name: "India Browser", handle: indianHandle, pw: "India-kettle-1", phone: phone() };
   const maker = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-IN" });
   await createAccount(await maker.newPage(), who);
   await maker.close();
@@ -158,7 +158,7 @@ try {
 
   // A non-Indian account signs in to a browser as before.
   const plainCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-US" });
-  const plain = { name: "Plain Browser", handle: `pb${R}`, pw: "plain-kettle-1" };
+  const plain = { name: "Plain Browser", handle: `pb${R}`, pw: "Plain-kettle-1" };
   await createAccount(await plainCtx.newPage(), plain);
   await plainCtx.close();
   const plainBack = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-US" });

@@ -157,7 +157,7 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
             }
             lock && first == null -> PinPad(t("info.lock.choose"), error, busy, digits = 6) { pin ->
                 error = null
-                if (app.parley.android.data.PasswordRule.easyPin(pin)) error = t("errors.auth.passwordGuess") else first = pin
+                if (app.parley.android.data.PasswordRule.easyPin(pin)) error = t("errors.pin.easy") else first = pin
             }
             lock -> PinPad(t("settings.appLock.again"), error, busy, digits = 6, submitLabel = t("info.lock.lockAction")) { pin ->
                 if (pin != first) {

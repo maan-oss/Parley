@@ -284,7 +284,7 @@ export function PinFlow({
     if (busy || waiting) return;
     if (!ready) return;
     // The PINs tried first (123456, 000000) are turned down as they are chosen, not after they are typed again.
-    if (last ? false : steps.some((s) => s.confirms === step.key) && easyPin(pin)) return wrong({ key: "errors.auth.passwordGuess" }, index);
+    if (last ? false : steps.some((s) => s.confirms === step.key) && easyPin(pin)) return wrong({ key: "errors.pin.easy" }, index);
     if (step.confirms && values[step.confirms] !== pin) {
       return wrong({ key: "errors.pin.mismatch" }, steps.findIndex((s) => s.key === step.confirms));
     }

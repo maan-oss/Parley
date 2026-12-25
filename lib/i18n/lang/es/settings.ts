@@ -1363,4 +1363,13 @@ export const es: Translation<typeof en> = {
   "mode.dnd": "No molestar",
   "mode.focusHint": "Solo te avisarán los favoritos y las menciones",
   "mode.dndHint": "Sin avisos, y las llamadas no sonarán",
+  "tips.protect": "Protege tu cuenta",
+  "tips.twoStep": "Pide un segundo código al iniciar sesión en un dispositivo nuevo.",
+  "tips.passkey": "Inicia sesión con tu huella, tu cara o el bloqueo de pantalla.",
+  "tips.account": "Separa los chats de trabajo y los personales en un mismo dispositivo.",
+  "storageLow.title": "El almacenamiento está casi lleno",
+  "storageLow.full": "El almacenamiento está lleno",
+  "storageLow.text": "A este dispositivo le quedan {free}. Libera espacio para que se puedan guardar mensajes, fotos y vídeos nuevos.",
+  "storageLow.phone": "Abrir los ajustes de almacenamiento",
+  "manage.otherApps": "Otras aplicaciones",
 };

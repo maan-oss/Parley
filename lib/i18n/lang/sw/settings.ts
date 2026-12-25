@@ -1351,4 +1351,13 @@ export const sw: Translation<typeof en> = {
   "mode.dnd": "Usinisumbue",
   "mode.focusHint": "Vipendwa na kutajwa pekee ndivyo vitakuarifu",
   "mode.dndHint": "Hakuna arifa, na simu hazitalia",
+  "tips.protect": "Linda akaunti yako",
+  "tips.twoStep": "Omba msimbo wa pili unapoingia kwenye kifaa kipya.",
+  "tips.passkey": "Ingia kwa alama ya kidole, uso au kifunga skrini.",
+  "tips.account": "Tenganisha gumzo za kazi na za binafsi kwenye kifaa kimoja.",
+  "storageLow.title": "Hifadhi inakaribia kujaa",
+  "storageLow.full": "Hifadhi imejaa",
+  "storageLow.text": "Kifaa hiki kimebakiza {free}. Futa baadhi ya vitu ili ujumbe, picha na video mpya ziweze kuhifadhiwa.",
+  "storageLow.phone": "Fungua mipangilio ya hifadhi ya simu",
+  "manage.otherApps": "Programu nyingine",
 };

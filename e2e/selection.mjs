@@ -9,9 +9,9 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "selection");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Select", handle: `ada${R}`, pw: "select-pass-1" };
-const BEN = { name: "Ben Select", handle: `ben${R}`, pw: "select-pass-2" };
-const CY = { name: "Cy Select", handle: `cy${R}`, pw: "select-pass-3" };
+const ADA = { name: "Ada Select", handle: `ada${R}`, pw: "select-Pass-1" };
+const BEN = { name: "Ben Select", handle: `ben${R}`, pw: "select-Pass-2" };
+const CY = { name: "Cy Select", handle: `cy${R}`, pw: "select-Pass-3" };
 const T = 20000;
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 const log = (ok, label, extra = "") => {

@@ -49,14 +49,14 @@ class EdgesScreenShots {
     private fun friend(name: String): Engine {
         val e = Engine(File.createTempFile("friend", "").apply { delete(); mkdirs() }.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null); e.start() }
         return e
     }
     private fun begin(tab: Tab) {
         Tabs.current = tab
         Tabs.opened.clear(); Tabs.opened.add(tab)
         Sheets.clear(); app.parley.android.ui.components.Menus.clear(); app.parley.android.ui.components.Toasts.clear(); app.parley.android.ui.chats.PlanOverlay.close()
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
     }
     private fun up(by: Float = 0.5f) {
         compose.onRoot().performTouchInput { down(Offset(width * 0.5f, height * 0.75f)); repeat(12) { moveBy(Offset(0f, -height * by / 12)) }; repeat(6) { advanceEventTime(30); moveBy(Offset(0f, 0f)) }; up() }

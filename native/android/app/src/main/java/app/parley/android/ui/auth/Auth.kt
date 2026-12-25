@@ -11,6 +11,7 @@ import app.parley.android.data.t
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.focus.onFocusChanged
@@ -200,8 +201,11 @@ internal val ERRORS get() = mapOf(
     "auth.handleTaken" to t("errors.auth.handleTaken"),
     "auth.handleInvalid" to t("errors.auth.handleInvalid"),
     "auth.passwordShort" to t("errors.auth.passwordShort", "min" to app.parley.android.data.PasswordRule.MIN),
-    "auth.passwordMix" to t("errors.auth.passwordMix"),
-    "auth.passwordGuess" to t("errors.auth.passwordGuess"),
+    "auth.passwordShortCase" to t("errors.auth.passwordShortCase"),
+    "auth.passwordShortNumber" to t("errors.auth.passwordShortNumber"),
+    "auth.passwordShortSymbol" to t("errors.auth.passwordShortSymbol"),
+    "auth.passwordShortCommon" to t("errors.auth.passwordShortCommon"),
+    "auth.passwordShortName" to t("errors.auth.passwordShortName"),
     "auth.nameMissing" to t("errors.auth.nameMissing"),
     "auth.birthDateNeeded" to t("errors.auth.birthDateNeeded"),
     "auth.tooYoung" to t("errors.auth.tooYoung"),
@@ -636,7 +640,7 @@ internal fun PasswordChecks(password: String, own: List<String>, modifier: Modif
     val c = P.colors
     val k = remember(password, own) { app.parley.android.data.PasswordRule.check(password, own) }
     Column(modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        for ((met, words) in listOf(k.long to t("auth.field.passwordRule", "min" to app.parley.android.data.PasswordRule.MIN), k.mixed to t("errors.auth.passwordMix"), (k.hard && password.length >= 6) to t("errors.auth.passwordGuess"))) {
+        for ((met, words) in listOf(k.long to t("auth.field.passwordRule", "min" to app.parley.android.data.PasswordRule.MIN), k.cases to t("errors.auth.passwordShortCase"), k.number to t("errors.auth.passwordShortNumber"), k.symbol to t("errors.auth.passwordShortSymbol"))) {
             val full by androidx.compose.animation.core.animateFloatAsState(if (met) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 500f), label = "met")
             Row(Modifier.semantics(mergeDescendants = true) { selected = met }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.size(20.dp).border(1.5.dp, c.foreground.copy(alpha = 0.3f * (1f - full.coerceIn(0f, 1f))), CircleShape), contentAlignment = Alignment.Center) {
@@ -646,6 +650,11 @@ internal fun PasswordChecks(password: String, own: List<String>, modifier: Modif
                 }
                 Txt(words, P.type.subhead.copy(fontSize = 14.5.sp), weight = FontWeight.Medium, color = androidx.compose.ui.graphics.lerp(c.mutedForeground, c.foreground, full.coerceIn(0f, 1f)))
             }
+        }
+        // All four met and still no good: why.
+        if (k.full && k.easy != null) Row(Modifier.semantics(mergeDescendants = true) { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            app.parley.android.ui.icons.Icon(Lucide.circleAlert, c.danger, size = 20.dp)
+            Txt(t(if (k.easy == "name") "errors.auth.passwordShortName" else "errors.auth.passwordShortCommon"), P.type.subhead.copy(fontSize = 14.5.sp), weight = FontWeight.Medium, color = c.danger)
         }
     }
 }

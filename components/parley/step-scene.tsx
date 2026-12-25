@@ -5,7 +5,7 @@ import { SCENES, type Move, type ScenePart } from "./step-scenes";
 // then its candle, then the flame), and one of them goes on a few times after (the flame flickers, the key turns), then rests.
 // The inks are the theme's, so there is one picture for day and night. The same parts move the same way in the Android app
 // (StepArt.kt); both are written by one script. The movement is the browser's own (globals.css, scene-in and scene-idle).
-const INK = { I: "var(--scene-ink)", T: "var(--scene-taupe)", S: "var(--scene-sand)", P: "var(--scene-paper)" } as const;
+const INK = { I: "var(--scene-ink)", T: "var(--scene-taupe)", S: "var(--scene-sand)", P: "var(--scene-paper)", G: "var(--scene-gap, var(--scene-paper))" } as const;
 export type SceneName = keyof typeof SCENES;
 
 const vars = (m: Move, still: number) =>

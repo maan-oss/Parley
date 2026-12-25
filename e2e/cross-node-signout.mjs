@@ -11,7 +11,7 @@ const B_BASE = process.env.PARLEY_URL_B ?? "http://localhost:3001";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "cross-node-signout");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "signout-pass-1" };
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "signout-Pass-1" };
 const T = 60000;
 
 const log = (ok, label, extra = "") => {

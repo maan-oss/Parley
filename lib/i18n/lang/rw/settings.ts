@@ -1351,4 +1351,13 @@ export const rw: Translation<typeof en> = {
   "mode.dnd": "Ntumpungabanye",
   "mode.focusHint": "Abo ukunda n’abakuvuze ni bo bonyine bazakumenyesha",
   "mode.dndHint": "Nta menyesha, kandi telefoni ntizisona",
+  "tips.protect": "Rinda konti yawe",
+  "tips.twoStep": "Saba kode ya kabiri iyo winjiye ku gikoresho gishya.",
+  "tips.passkey": "Injira ukoresheje igikumwe, isura cyangwa urufunguzo rwa ekarani.",
+  "tips.account": "Tandukanya ibiganiro by’akazi n’ibyawe bwite ku gikoresho kimwe.",
+  "storageLow.title": "Ububiko buri hafi kuzura",
+  "storageLow.full": "Ububiko bwuzuye",
+  "storageLow.text": "Kuri iki gikoresho hasigaye {free}. Rekura umwanya kugira ngo ubutumwa, amafoto na videwo bishya bibikwe.",
+  "storageLow.phone": "Fungura igenamiterere ry’ububiko bwa telefone",
+  "manage.otherApps": "Izindi porogaramu",
 };

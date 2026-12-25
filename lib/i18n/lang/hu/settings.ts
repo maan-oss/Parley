@@ -1351,4 +1351,13 @@ export const hu: Translation<typeof en> = {
   "mode.dnd": "Ne zavarjanak",
   "mode.focusHint": "Csak a kedvencek és az említések értesítenek",
   "mode.dndHint": "Nincs értesítés, és a hívások nem csörögnek",
+  "tips.protect": "Védd a fiókodat",
+  "tips.twoStep": "Kérjen második kódot, ha új eszközön jelentkezel be.",
+  "tips.passkey": "Jelentkezz be ujjlenyomattal, arccal vagy képernyőzárral.",
+  "tips.account": "Tartsd külön a munkahelyi és a személyes csevegéseket egy eszközön.",
+  "storageLow.title": "A tárhely majdnem megtelt",
+  "storageLow.full": "A tárhely megtelt",
+  "storageLow.text": "Ezen az eszközön {free} maradt. Szabadíts fel helyet, hogy az új üzenetek, fotók és videók menthetők legyenek.",
+  "storageLow.phone": "Telefon tárhelybeállításainak megnyitása",
+  "manage.otherApps": "Más alkalmazások",
 };

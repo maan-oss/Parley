@@ -13,8 +13,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "plans");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Plan", handle: `annp${R}`, pw: "plan-pass-1" };
-const BEN = { name: "Ben Plan", handle: `benp${R}`, pw: "plan-pass-2" };
+const ANN = { name: "Ann Plan", handle: `annp${R}`, pw: "plan-Pass-1" };
+const BEN = { name: "Ben Plan", handle: `benp${R}`, pw: "plan-Pass-2" };
 const TITLE = `Rooftop dinner ${R}`;
 // Found by searching (the stand-in for the place lookup knows it as a bar: e2e/mock-services.mjs).
 const PLACE = "The Rooftop Bar";

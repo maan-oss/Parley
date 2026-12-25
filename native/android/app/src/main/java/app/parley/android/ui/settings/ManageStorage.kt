@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -148,6 +149,8 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
     val byKind = KINDS.associateWith { k -> list.filter { it.kind == k }.sumOf { it.bytes } }.filterValues { it > 0 }
     val rest = (u.first - media).coerceAtLeast(0L)
     val label = mapOf("photo" to "settings.manage.legendPhotos", "video" to "settings.manage.legendVideos", "voice" to "settings.manage.legendAudio", "document" to "settings.manage.legendDocuments", "other" to "settings.manage.legendOtherMedia")
+    val phone by produceState<Pair<Long, Long>?>(null, DeviceMedia.version) { value = DeviceMedia.room(context) }
+    PhoneBar(u.first, phone)
     Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(188.dp), contentAlignment = Alignment.Center) {
             Ring(byKind.map { COLOURS[it.key]!! to it.value } + if (rest > 0) listOf(c.foreground.copy(alpha = 0.22f) to rest) else emptyList())
@@ -160,8 +163,7 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
         val whole = (media + rest).coerceAtLeast(1L)
         Column {
             byKind.forEach { (k, n) -> Legend(COLOURS[k]!!, t(label[k]!!), n, n * 100f / whole) }
-            Legend(c.foreground.copy(alpha = 0.22f), t("settings.manage.legendOther"), rest, rest * 100f / whole)
-            Legend(null, t("settings.manage.legendFree"), u.second, null, last = true)
+            Legend(c.foreground.copy(alpha = 0.22f), t("settings.manage.legendOther"), rest, rest * 100f / whole, last = true)
         }
     }
     if (list.isEmpty()) return EmptyState(Art.Storage, t("settings.manage.emptyTitle"), t("settings.manage.emptyText"), tight = true)
@@ -200,6 +202,42 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
         }
         if (status.isNotEmpty()) PlaceRow(t("settings.manage.statuses"), t("settings.manage.files", "count" to status.size), status.sumOf { it.bytes }, other.isEmpty(), { Mark(Lucide.circleDashed) }) { nav.push(Route.ManageStorage("status")) }
         if (other.isNotEmpty()) PlaceRow(t("settings.manage.other"), null, other.sumOf { it.bytes }, true, { Mark(Lucide.fileText) }) { nav.push(Route.ManageStorage("other")) }
+    }
+}
+
+/** The whole phone, in a line: what Parley takes, what everything else does, and what is free. A tap opens the phone's own storage page. */
+@Composable
+private fun PhoneBar(parley: Long, phone: Pair<Long, Long>?) {
+    val (free, total) = phone ?: return
+    if (total <= 0L) return
+    val c = P.colors
+    val context = LocalContext.current
+    val low = free < 1_000_000_000L
+    val others = (total - free - parley).coerceAtLeast(0L)
+    val rest = c.foreground.copy(alpha = 0.32f)
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().press(scaleTo = 0.99f, onClick = { phoneStorage(context) }).glass(c, RoundedCornerShape(24.dp)).padding(20.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Column {
+                Txt(Fmt.bytes(parley), P.type.title.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.4).sp, fontFeatureSettings = "tnum"), weight = FontWeight.Bold)
+                Txt("Parley", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground)
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                Txt(Fmt.bytes(free), P.type.title.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.4).sp, fontFeatureSettings = "tnum"), weight = FontWeight.Bold, color = if (low) c.danger else c.foreground)
+                Txt(t("settings.manage.legendFree"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground)
+            }
+        }
+        Row(Modifier.padding(top = 14.dp, bottom = 12.dp).fillMaxWidth().height(10.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+            // Parley's own piece is always there to see, however little of the phone it is.
+            Box(Modifier.fillMaxHeight().weight((parley.toFloat() / total).coerceAtLeast(0.02f)).background(c.foreground))
+            if (others > 0) Box(Modifier.fillMaxHeight().weight((others.toFloat() / total).coerceAtLeast(0.01f)).background(rest))
+            Spacer(Modifier.weight((free.toFloat() / total).coerceAtLeast(0.005f)))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            for ((colour, words) in listOf(c.foreground to "Parley", rest to t("settings.manage.otherApps") + " " + Fmt.bytes(others))) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Box(Modifier.size(9.dp).clip(CircleShape).background(colour))
+                Txt(words, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground)
+            }
+        }
     }
 }
 

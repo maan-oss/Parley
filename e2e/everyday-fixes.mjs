@@ -17,8 +17,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "everyday-fixes");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Everyday", handle: `adae${R}`, pw: "everyday-pass-1" };
-const BEN = { name: "Ben Everyday", handle: `bene${R}`, pw: "everyday-pass-2" };
+const ADA = { name: "Ada Everyday", handle: `adae${R}`, pw: "everyday-Pass-1" };
+const BEN = { name: "Ben Everyday", handle: `bene${R}`, pw: "everyday-Pass-2" };
 const T = 30_000;
 const ACCENTED = `Un café crème ${R}`;
 

@@ -1,11 +1,11 @@
 package app.parley.android.data
 
 /**
- * What a new password must be (lib/password-rule.ts on the website, which the server also holds it to): long enough, letters and
- * numbers together, and not one that is guessed first. Passwords made before this rule go on working.
+ * What a new password must be (lib/password-rule.ts on the website, which the server also holds it to): eight characters,
+ * capitals and small letters, a number and a symbol, and not one that is tried first or the person's own name. Passwords made before this rule go on working.
  */
 object PasswordRule {
-    const val MIN = 10
+    const val MIN = 8
 
     private val COMMON = listOf("parleymessenger", "administrator", "passwort", "password", "contrasena", "motdepasse", "sunshine", "princess", "football", "baseball", "superman", "liverpool", "whatsapp", "telegram", "instagram", "iloveyou", "trustno", "starwars", "whatever", "changeme", "computer", "internet", "samsung", "charlie", "welcome", "letmein", "cricket", "monkey", "dragon", "master", "shadow", "michael", "jordan", "batman", "summer", "winter", "spring", "autumn", "google", "secret", "qwerty", "azerty", "parley", "admin", "hello", "login", "india", "abc")
     private val ROWS = listOf("abcdefghijklmnopqrstuvwxyz", "01234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm", "azertyuiop", "1qaz2wsx3edc4rfv").flatMap { listOf(it, it.reversed()) }
@@ -37,11 +37,22 @@ object PasswordRule {
         return minOf(left, kept.size + 1)
     }
 
-    class Check(val long: Boolean, val mixed: Boolean, val hard: Boolean) { val ok get() = long && mixed && hard }
+    /** [easy]: why it is no good though it has all four: "common", or "name" when it is only the person's own name that spoils it. */
+    class Check(val long: Boolean, val cases: Boolean, val number: Boolean, val symbol: Boolean, val easy: String?) {
+        val full get() = long && cases && number && symbol
+        val ok get() = full && easy == null
+    }
 
     fun check(password: String, own: List<String> = emptyList()): Check {
         val parts = own.flatMap { w -> listOf(w.replace(Regex("\\s+"), "")) + w.split(Regex("\\s+")) }
-        return Check(password.length >= MIN, password.any(Char::isLetter) && password.any(Char::isDigit), leftToGuess(password, parts) >= 6)
+        return Check(
+            password.length >= MIN,
+            // A letter of a script that has no capitals (Hindi, Arabic, Chinese) counts as both.
+            (Regex("\\p{Lu}").containsMatchIn(password) && Regex("\\p{Ll}").containsMatchIn(password)) || Regex("\\p{Lo}").containsMatchIn(password),
+            Regex("\\p{Nd}").containsMatchIn(password),
+            Regex("[\\p{P}\\p{S}]").containsMatchIn(password),
+            if (leftToGuess(password, parts) >= 6) null else if (leftToGuess(password, emptyList()) >= 6) "name" else "common",
+        )
     }
 
     /** A PIN that is tried first: one digit over and over, a run up or down, or two or three repeated. */

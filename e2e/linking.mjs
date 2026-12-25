@@ -17,7 +17,7 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "linking");
 const CHROME = process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium";
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Linked", handle: `adak${R}`, pw: "linking-pass-1" };
+const ADA = { name: "Ada Linked", handle: `adak${R}`, pw: "linking-Pass-1" };
 const T = 30000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"];
 let failed = 0;

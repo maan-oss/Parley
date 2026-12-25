@@ -29,9 +29,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "native-call
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Native", handle: `adanat${R}`, pw: "native-pass-1" };
-const BEN = { name: "Ben Native", handle: `bennat${R}`, pw: "native-pass-2" };
-const CY = { name: "Cy Browser", handle: `cynat${R}`, pw: "native-pass-3" };
+const ADA = { name: "Ada Native", handle: `adanat${R}`, pw: "native-Pass-1" };
+const BEN = { name: "Ben Native", handle: `bennat${R}`, pw: "native-Pass-2" };
+const CY = { name: "Cy Browser", handle: `cynat${R}`, pw: "native-Pass-3" };
 const GROUP = `Native ${R}`;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 let failed = 0;

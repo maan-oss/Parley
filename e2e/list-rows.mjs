@@ -11,9 +11,9 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "list-rows");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Mehta", handle: `annr${R}`, pw: "rows-pass-1" };
-const CARA = { name: "Cara Lim", handle: `carar${R}`, pw: "rows-pass-3" };
-const BEN = { name: "Ben Okafor", handle: `benr${R}`, pw: "rows-pass-2" };
+const ANN = { name: "Ann Mehta", handle: `annr${R}`, pw: "rows-Pass-1" };
+const CARA = { name: "Cara Lim", handle: `carar${R}`, pw: "rows-Pass-3" };
+const BEN = { name: "Ben Okafor", handle: `benr${R}`, pw: "rows-Pass-2" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

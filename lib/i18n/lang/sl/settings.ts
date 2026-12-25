@@ -1408,4 +1408,13 @@ export const sl: Translation<typeof en> = {
   "mode.dnd": "Ne moti",
   "mode.focusHint": "Obvestili vas bodo le priljubljeni in omembe",
   "mode.dndHint": "Brez obvestil, klici pa ne bodo zvonili",
+  "tips.protect": "Zaščitite svoj račun",
+  "tips.twoStep": "Ob prijavi v novi napravi zahtevaj drugo kodo.",
+  "tips.passkey": "Prijavite se s prstnim odtisom, obrazom ali zaklepom zaslona.",
+  "tips.account": "Službene in osebne klepete imejte ločene v eni napravi.",
+  "storageLow.title": "Shramba je skoraj polna",
+  "storageLow.full": "Shramba je polna",
+  "storageLow.text": "V tej napravi je ostalo {free}. Sprostite prostor, da se bodo shranjevala nova sporočila, fotografije in videi.",
+  "storageLow.phone": "Odpri nastavitve shrambe telefona",
+  "manage.otherApps": "Druge aplikacije",
 };

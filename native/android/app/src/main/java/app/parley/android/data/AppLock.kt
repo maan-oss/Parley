@@ -95,7 +95,7 @@ object AppLock {
     /** Turns the lock on with a new PIN, or replaces the PIN. Null when done, else the refusal's words. */
     fun setPin(context: Context, pin: String): String? {
         if (!NEW_PIN.matches(pin)) return t("errors.pin.digitsPin")
-        if (PasswordRule.easyPin(pin)) return t("errors.auth.passwordGuess")
+        if (PasswordRule.easyPin(pin)) return t("errors.pin.easy")
         val salt = ByteArray(16).also { java.security.SecureRandom().nextBytes(it) }
         pinSalt = android.util.Base64.encodeToString(salt, android.util.Base64.NO_WRAP)
         pinHash = derive(pin, salt)

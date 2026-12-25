@@ -1573,7 +1573,7 @@ private fun WaitingCard(count: Int) {
     Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
         Column(Modifier.clip(RoundedCornerShape(18.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(18.dp)).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Txt(
-                t("history.native.onOther", "count" to count),
+                t("history.open"),
                 P.type.subhead,
                 color = c.mutedForeground,
                 align = androidx.compose.ui.text.style.TextAlign.Center,

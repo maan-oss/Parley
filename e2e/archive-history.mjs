@@ -17,8 +17,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "archive-his
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Away", handle: `adaaw${R}`, pw: "away-pass-1" };
-const BEN = { name: "Ben Away", handle: `benaw${R}`, pw: "away-pass-2" };
+const ADA = { name: "Ada Away", handle: `adaaw${R}`, pw: "away-Pass-1" };
+const BEN = { name: "Ben Away", handle: `benaw${R}`, pw: "away-Pass-2" };
 const text = (i) => `Note ${String(i).padStart(2, "0")} ${TAG}`;
 const DAY = 24 * 60 * 60_000;
 const T = 20_000;

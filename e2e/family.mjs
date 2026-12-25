@@ -22,7 +22,7 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "family");
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored family link");
 const R = Date.now().toString(36).slice(-5);
-const person = (name, tag, n) => ({ name, handle: `${tag}${R}`, pw: `family-pass-${n}` });
+const person = (name, tag, n) => ({ name, handle: `${tag}${R}`, pw: `family-Pass-${n}` });
 const PAM = person("Pam Parent", "pamf", 1);
 const TEE = person("Tee Teen", "teef", 2);
 const SID = person("Sid Stranger", "sidf", 3);

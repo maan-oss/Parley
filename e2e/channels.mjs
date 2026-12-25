@@ -19,8 +19,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the option texts without changing their last word (the count) on screen.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Channel", handle: `adach${R}`, pw: "channel-pass-1" };
-const BEN = { name: "Ben Channel", handle: `bench${R}`, pw: "channel-pass-2" };
+const ADA = { name: "Ada Channel", handle: `adach${R}`, pw: "channel-Pass-1" };
+const BEN = { name: "Ben Channel", handle: `bench${R}`, pw: "channel-Pass-2" };
 const CHANNEL = `Harbour notes ${TAG}`;
 const T = 20_000;
 

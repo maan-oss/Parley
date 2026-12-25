@@ -19,10 +19,10 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "qr-contacts
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored links and blocks");
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Coder", handle: `adaqr${R}`, pw: "qrc-pass-1" };
-const BEN = { name: "Ben Scanner", handle: `benqr${R}`, pw: "qrc-pass-2" };
-const CY = { name: "Cy Blocked", handle: `cyqr${R}`, pw: "qrc-pass-3" };
-const DEE = { name: "Dee Newcomer", handle: `deeqr${R}`, pw: "qrc-pass-4" };
+const ADA = { name: "Ada Coder", handle: `adaqr${R}`, pw: "qrc-Pass-1" };
+const BEN = { name: "Ben Scanner", handle: `benqr${R}`, pw: "qrc-Pass-2" };
+const CY = { name: "Cy Blocked", handle: `cyqr${R}`, pw: "qrc-Pass-3" };
+const DEE = { name: "Dee Newcomer", handle: `deeqr${R}`, pw: "qrc-Pass-4" };
 const T = 20000;
 
 let failures = 0;

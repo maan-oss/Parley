@@ -19,8 +19,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "saved-files");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Files", handle: `annf${R}`, pw: "files-pass-1" };
-const BEN = { name: "Ben Files", handle: `benf${R}`, pw: "files-pass-2" };
+const ANN = { name: "Ann Files", handle: `annf${R}`, pw: "files-Pass-1" };
+const BEN = { name: "Ben Files", handle: `benf${R}`, pw: "files-Pass-2" };
 const T = 30_000;
 
 // Words that must never reach the server in readable form: the names and the contents of the files.

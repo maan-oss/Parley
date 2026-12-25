@@ -1393,4 +1393,13 @@ export const lt: Translation<typeof en> = {
   "mode.dnd": "Netrukdyti",
   "mode.focusHint": "Praneš tik mėgstamiausi ir paminėjimai",
   "mode.dndHint": "Jokių pranešimų, o skambučiai neskambės",
+  "tips.protect": "Apsaugokite savo paskyrą",
+  "tips.twoStep": "Prisijungiant naujame įrenginyje prašyti antro kodo.",
+  "tips.passkey": "Prisijunkite piršto atspaudu, veidu arba ekrano užraktu.",
+  "tips.account": "Laikykite darbo ir asmeninius pokalbius atskirai viename įrenginyje.",
+  "storageLow.title": "Saugykla beveik pilna",
+  "storageLow.full": "Saugykla pilna",
+  "storageLow.text": "Šiame įrenginyje liko {free}. Atlaisvinkite vietos, kad būtų galima išsaugoti naujas žinutes, nuotraukas ir vaizdo įrašus.",
+  "storageLow.phone": "Atidaryti telefono saugyklos nustatymus",
+  "manage.otherApps": "Kitos programos",
 };

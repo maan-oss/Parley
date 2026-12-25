@@ -16,8 +16,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "language");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ASHA = { name: "Asha Bhasha", handle: `asha${R}`, pw: "bhasha-pass-1" };
-const OMAR = { name: "Omar Lugha", handle: `omar${R}`, pw: "lugha-pass-2" };
+const ASHA = { name: "Asha Bhasha", handle: `asha${R}`, pw: "bhasha-Pass-1" };
+const OMAR = { name: "Omar Lugha", handle: `omar${R}`, pw: "lugha-Pass-2" };
 const T = 20000;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
@@ -118,7 +118,7 @@ try {
   await nextA();
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(ASHA.handle);
   await nextA();
-  log((await A.getByLabel("पासवर्ड", { exact: true }).getAttribute("placeholder")) === "पासवर्ड (कम से कम 10 अक्षर)", "the password hint is Hindi, with its number filled in");
+  log((await A.getByLabel("पासवर्ड", { exact: true }).getAttribute("placeholder")) === "पासवर्ड (कम से कम 8 अक्षर)", "the password hint is Hindi, with its number filled in");
   await A.getByLabel("पासवर्ड", { exact: true }).fill(ASHA.pw);
   await nextA();
   await check("the recovery code screen is in Hindi", A.getByRole("heading", { name: "अपना रिकवरी कोड सेव करें" }).waitFor({ timeout: T }));

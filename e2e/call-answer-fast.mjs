@@ -11,8 +11,8 @@ const T = 45000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ARGS });
 const log = (ok, label, extra = "") => { if (!ok) process.exitCode = 1; console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`); };
-const ADA = { name: "Ada Fast", handle: `adf${R}`, pw: "fast-pass-1" };
-const BEN = { name: "Ben Fast", handle: `bef${R}`, pw: "fast-pass-2" };
+const ADA = { name: "Ada Fast", handle: `adf${R}`, pw: "fast-Pass-1" };
+const BEN = { name: "Ben Fast", handle: `bef${R}`, pw: "fast-Pass-2" };
 const ctxs = await Promise.all([1, 2].map(() => browser.newContext({ viewport: { width: 1100, height: 760 } })));
 for (const c of ctxs)
   await c.addInitScript(() => {

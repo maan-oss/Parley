@@ -10,7 +10,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "settings-reload");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ASHA = { name: "Asha Reload", handle: `reload${R}`, pw: "reload-pass-1" };
+const ASHA = { name: "Asha Reload", handle: `reload${R}`, pw: "reload-Pass-1" };
 const T = 20000;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });

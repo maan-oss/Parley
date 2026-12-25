@@ -14,8 +14,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "i18n-settings");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const FLEUR = { name: "Fleur Martin", handle: `fleur${R}`, pw: "settings-french-1" };
-const RAVI = { name: "Ravi Sharma", handle: `ravi${R}`, pw: "settings-hindi-2" };
+const FLEUR = { name: "Fleur Martin", handle: `fleur${R}`, pw: "Settings-french-1" };
+const RAVI = { name: "Ravi Sharma", handle: `ravi${R}`, pw: "Settings-hindi-2" };
 const T = 20000;
 const NB = " ";
 

@@ -101,6 +101,7 @@ const loadDeviceLogo = () => import("./device-logo");
 const HiddenFromRow = dynamic(() => import("./hidden-from").then((m) => m.HiddenFromRow), { ssr: false });
 const StopSlider = dynamic(() => import("./appearance").then((m) => m.StopSlider), { ssr: false });
 const NewSignInCard = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInCard), { ssr: false });
+const SettingsTip = dynamic(() => import("./settings-tip").then((m) => m.SettingsTip), { ssr: false });
 const NewSignInNote = dynamic(() => import("./new-sign-in").then((m) => m.NewSignInNote), { ssr: false });
 const BusinessSettings = dynamic(() => loadBusiness().then((m) => m.BusinessSettings));
 const DeviceLogo = dynamic(() => loadDeviceLogo().then((m) => m.DeviceLogo), {
@@ -271,6 +272,7 @@ function SettingsHome({ selected }: { selected?: string }) {
         {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
 
         <div className="flex flex-col px-4 md:px-5">
+          <SettingsTip />
           <Group>
             {row("account", User)}
             {plus.shown && row("plus", Gem, plus.has ? t("settings.plus.rowActive") : undefined)}

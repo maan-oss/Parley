@@ -38,8 +38,8 @@ if (!fs.existsSync(HUGE) || fs.statSync(HUGE).size <= LIMIT) {
 }
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "video-pass-1" };
-const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "video-pass-2" };
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "video-Pass-1" };
+const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "video-Pass-2" };
 const T = 30000;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,

@@ -28,8 +28,8 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "haptics-motion-offline");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Haptic", handle: `annhm${R}`, pw: "haptic-pass-1" };
-const BEN = { name: "Ben Haptic", handle: `benhm${R}`, pw: "haptic-pass-2" };
+const ANN = { name: "Ann Haptic", handle: `annhm${R}`, pw: "haptic-Pass-1" };
+const BEN = { name: "Ben Haptic", handle: `benhm${R}`, pw: "haptic-Pass-2" };
 const PHOTO = path.join(path.dirname(new URL(import.meta.url).pathname), "fixtures", "motion", "motion-photo.jpg");
 const T = 30_000;
 const W = {

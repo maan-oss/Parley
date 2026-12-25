@@ -11,7 +11,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "history-pages");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const BEN = { name: "Ben Pages", handle: `benp${R}`, pw: "pages-pass-1" };
+const BEN = { name: "Ben Pages", handle: `benp${R}`, pw: "pages-Pass-1" };
 const T = 30_000;
 const note = (n) => `page note ${String(n).padStart(2, "0")} ${R}`;
 let failed = 0;

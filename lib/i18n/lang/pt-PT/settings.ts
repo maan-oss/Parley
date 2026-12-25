@@ -1368,4 +1368,13 @@ export const ptPT: Translation<typeof en> = {
   "mode.dnd": "Não incomodar",
   "mode.focusHint": "Só os favoritos e as menções o vão alertar",
   "mode.dndHint": "Sem alertas, e as chamadas não tocam",
+  "tips.protect": "Proteja a sua conta",
+  "tips.twoStep": "Pedir um segundo código ao iniciar sessão num dispositivo novo.",
+  "tips.passkey": "Inicie sessão com a impressão digital, o rosto ou o bloqueio de ecrã.",
+  "tips.account": "Separe as conversas de trabalho das pessoais num só dispositivo.",
+  "storageLow.title": "Armazenamento quase cheio",
+  "storageLow.full": "Armazenamento cheio",
+  "storageLow.text": "Restam {free} neste dispositivo. Liberte espaço para guardar novas mensagens, fotografias e vídeos.",
+  "storageLow.phone": "Abrir definições de armazenamento",
+  "manage.otherApps": "Outras aplicações",
 };

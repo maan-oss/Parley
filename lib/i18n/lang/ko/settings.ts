@@ -1351,4 +1351,13 @@ export const ko: Translation<typeof en> = {
   "mode.dnd": "방해 금지",
   "mode.focusHint": "즐겨찾기와 멘션만 알림이 옵니다",
   "mode.dndHint": "알림이 없고 전화벨도 울리지 않습니다",
+  "tips.protect": "계정을 보호하세요",
+  "tips.twoStep": "새 기기에서 로그인할 때 두 번째 코드를 요청합니다.",
+  "tips.passkey": "지문, 얼굴 또는 화면 잠금으로 로그인하세요.",
+  "tips.account": "한 기기에서 업무 채팅과 개인 채팅을 따로 관리하세요.",
+  "storageLow.title": "저장 공간이 거의 찼습니다",
+  "storageLow.full": "저장 공간이 가득 찼습니다",
+  "storageLow.text": "이 기기에 {free} 남았습니다. 새 메시지, 사진, 동영상을 저장할 수 있도록 공간을 확보하세요.",
+  "storageLow.phone": "휴대폰 저장 공간 설정 열기",
+  "manage.otherApps": "다른 앱",
 };

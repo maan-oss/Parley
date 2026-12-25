@@ -10,7 +10,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "passkeys");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Key", handle: `annk${R}`, pw: "passkey-pass-1" };
+const ANN = { name: "Ann Key", handle: `annk${R}`, pw: "passkey-Pass-1" };
 const KEY_NAME = `Test laptop ${R}`;
 const T = 30_000;
 let failed = 0;

@@ -241,11 +241,11 @@ fun ChatBackupScreen(nav: Navigator) {
                         Button(t("common.tryAgain"), kind = ButtonKind.Glass, icon = Lucide.rotateCcw) { scope.launch { Backup.refresh() } }
                     } else Skeleton(SkeletonKind.Lines, 5)
                 }
-                !on && Backup.running == null -> Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Tile(Lucide.cloudOff, large = true)
-                    Column {
+                !on && Backup.running == null -> Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    app.parley.android.ui.auth.Scene("backup", Modifier.size(148.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Txt(t("settings.chatBackup.offTitle"), P.type.headline.copy(fontSize = 18.sp, lineHeight = 23.sp), weight = FontWeight.SemiBold)
-                        Txt(t("settings.chatBackup.offText"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 4.dp))
+                        Txt(t("settings.chatBackup.offText"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                     }
                     Button(t("settings.chatBackup.turnOn"), Modifier.fillMaxWidth(), icon = Lucide.cloudUpload) { protectSheet(change = false) { run(JSONObject().put("frequency", "daily").put("videos", true).put("wifiOnly", false)) } }
                     error?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp), color = c.danger) }

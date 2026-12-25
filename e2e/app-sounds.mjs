@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Sounds", handle: `adas${R}`, pw: "sounds-pass-1" };
+const ADA = { name: "Ada Sounds", handle: `adas${R}`, pw: "sounds-Pass-1" };
 const T = 20_000;
 
 let failures = 0;

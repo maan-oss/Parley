@@ -54,8 +54,9 @@ class SettingsScreenShots {
     }
 
     private fun signUp(photo: Boolean = true, plus: Boolean = false) {
+        app.parley.android.ui.settings.settingsTipsOn = false
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Tyler Brooks", "tyler" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Tyler Brooks", "tyler" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         if (photo) File("/home/claude/work/portrait.jpg").takeIf { it.exists() }?.let { f -> runBlocking { check(repo.setPhoto(f.readBytes())) } }
         if (plus) {
             val me = repo.engine.me()!!.id
@@ -402,7 +403,7 @@ class SettingsScreenShots {
         val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
         val e = uniffi.parley_core.Engine(dir.absolutePath, System.getProperty("parley.server") ?: "http://localhost:3100")
         e.setListener(object : uniffi.parley_core.EngineListener { override fun onEvent(event: uniffi.parley_core.EngineEvent) {} })
-        runBlocking { e.signUp(name, name.lowercase().filter { it.isLetter() } + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        runBlocking { e.signUp(name, name.lowercase().filter { it.isLetter() } + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null); e.start() }
         return e
     }
 

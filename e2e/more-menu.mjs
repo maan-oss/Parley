@@ -13,8 +13,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "more-menu");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const DESK = { name: "Dana More", handle: `mdesk${R}`, pw: "more-pass-1" };
-const PHONE = { name: "Pia More", handle: `mphone${R}`, pw: "more-pass-2" };
+const DESK = { name: "Dana More", handle: `mdesk${R}`, pw: "more-Pass-1" };
+const PHONE = { name: "Pia More", handle: `mphone${R}`, pw: "more-Pass-2" };
 const T = 20000;
 
 // What the menu holds on a computer: every item except the one the rail shows (Report a bug).

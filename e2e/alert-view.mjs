@@ -10,8 +10,8 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Alertson", handle: `adaal${R}`, pw: "alert-pass-1" };
-const BEN = { name: "Ben Alertson", handle: `benal${R}`, pw: "alert-pass-2" };
+const ADA = { name: "Ada Alertson", handle: `adaal${R}`, pw: "alert-Pass-1" };
+const BEN = { name: "Ben Alertson", handle: `benal${R}`, pw: "alert-Pass-2" };
 const T = 30_000;
 const FIRST = `Lunch at one? ${R}`;
 const SECOND = `I booked the corner table ${R}`;

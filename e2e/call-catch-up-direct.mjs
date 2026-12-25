@@ -9,8 +9,8 @@ const T = 45000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 const browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ARGS });
 const log = (ok, label, extra = "") => { if (!ok) process.exitCode = 1; console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`); };
-const ADA = { name: "Ada One", handle: `ado${R}`, pw: "one-pass-1" };
-const BEN = { name: "Ben One", handle: `beo${R}`, pw: "one-pass-2" };
+const ADA = { name: "Ada One", handle: `ado${R}`, pw: "one-Pass-1" };
+const BEN = { name: "Ben One", handle: `beo${R}`, pw: "one-Pass-2" };
 const ctxs = await Promise.all([1, 2].map(() => browser.newContext({ viewport: { width: 1100, height: 760 } })));
 for (const c of ctxs) await c.addInitScript(() => {
   window.__pcs = [];

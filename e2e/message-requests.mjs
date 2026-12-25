@@ -31,7 +31,7 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored chats
 const FCM_PORT = Number(process.env.FCM_PORT ?? 3298);
 const PUSH = process.env.SKIP_PUSH !== "1";
 const R = Date.now().toString(36).slice(-5);
-const person = (name, tag, n) => ({ name, handle: `${tag}${R}`, pw: `request-pass-${n}` });
+const person = (name, tag, n) => ({ name, handle: `${tag}${R}`, pw: `request-Pass-${n}` });
 const RAE = person("Rae Target", "raer", 1);
 const SAM = person("Sam Newcomer", "samr", 2);
 const TIA = person("Tia Scammer", "tiar", 3);

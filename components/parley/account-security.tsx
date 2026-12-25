@@ -1,5 +1,6 @@
 "use client";
 
+import { StepScene, type SceneName } from "./step-scene";
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -75,12 +76,20 @@ export function RowPill({ children, onClick, label }: { children: ReactNode; onC
 }
 
 // The head of each sheet: what it is for, under its mark.
-function SheetIntro({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
+function SheetIntro({ icon: Icon, art, text }: { icon?: LucideIcon; art?: SceneName; text: string }) {
   return (
     <div className="flex flex-col items-center gap-3 px-3 pb-1 text-center">
-      <span className="metal grid size-14 place-items-center rounded-[18px]">
-        <Icon size={26} strokeWidth={1.7} aria-hidden />
-      </span>
+      {art ? (
+        <span className="size-[132px]">
+          <StepScene name={art} />
+        </span>
+      ) : (
+        Icon && (
+          <span className="metal grid size-14 place-items-center rounded-[18px]">
+            <Icon size={26} strokeWidth={1.7} aria-hidden />
+          </span>
+        )
+      )}
       <p className="max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground">{text}</p>
     </div>
   );
@@ -236,8 +245,8 @@ function TwoStepSetup({ open, onClose, onChanged }: { open: boolean; onClose: ()
 
   const pages = [
     <div key="about" className="flex flex-col items-center gap-4 text-center">
-      <span className="metal grid size-[72px] place-items-center rounded-[22px]">
-        <LockKeyhole size={32} strokeWidth={1.6} aria-hidden />
+      <span className="size-[148px]">
+        <StepScene name="shield" />
       </span>
       <p className="max-w-[320px] text-[16px] leading-relaxed text-muted-foreground">{t("settings.twoStep.about")}</p>
     </div>,
@@ -458,7 +467,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.passkeys.title")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-        <SheetIntro icon={Fingerprint} text={t("settings.passkeys.about")} />
+        <SheetIntro art="passkey" text={t("settings.passkeys.about")} />
         <AnimatePresence initial={false}>
           {list && list.length > 0 && (
             <Unfold as="ul" key="list" role="list" className="glass overflow-hidden rounded-[22px]">

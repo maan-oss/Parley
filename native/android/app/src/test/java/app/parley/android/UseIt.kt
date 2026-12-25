@@ -49,14 +49,14 @@ class UseIt {
         app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.components.Menus.clear()
         app.parley.android.ui.components.Toasts.clear(); app.parley.android.ui.components.Overlays.close()
         app.parley.android.ui.chats.BoardOverlay.close(); app.parley.android.ui.chats.PlanOverlay.close(); app.parley.android.ui.chats.PlanComposer.dismiss()
-        runBlocking { repo.signUp("Tessa Quinn", "tessa" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Tessa Quinn", "tessa" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
     }
 
     private fun friend(name: String): Engine {
         val dir = File.createTempFile("friend", "").apply { delete(); mkdirs() }
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null); e.start() }
+        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null); e.start() }
         return e
     }
 

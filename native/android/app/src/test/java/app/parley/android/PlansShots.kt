@@ -27,7 +27,7 @@ class PlansShots {
     @get:Rule val compose = createComposeRule()
     private val shots = System.getProperty("parley.shots") ?: "build/shots"
     private fun shot(n: String) { compose.waitForIdle(); compose.onRoot().captureRoboImage("$shots/pl-$n.png") }
-    private fun me() = runBlocking { ParleyApp.instance.repo.signUp("Mia Chen", "mia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+    private fun me() = runBlocking { ParleyApp.instance.repo.signUp("Mia Chen", "mia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
     private fun show(content: @Composable (app.parley.android.ui.nav.Navigator) -> Unit) = compose.setContent {
         ParleyTheme(false) {
             val scope = androidx.compose.runtime.rememberCoroutineScope()

@@ -9,7 +9,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "self-chat");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Self", handle: `anns${R}`, pw: "self-pass-1" };
+const ANN = { name: "Ann Self", handle: `anns${R}`, pw: "self-Pass-1" };
 const NOTE = `note to self ${R}`;
 const T = 30_000;
 let failed = 0;

@@ -22,8 +22,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "media-autodownload");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Auto", handle: `annauto${R}`, pw: "auto-pass-1" };
-const BEN = { name: "Ben Auto", handle: `benauto${R}`, pw: "auto-pass-2" };
+const ANN = { name: "Ann Auto", handle: `annauto${R}`, pw: "auto-Pass-1" };
+const BEN = { name: "Ben Auto", handle: `benauto${R}`, pw: "auto-Pass-2" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

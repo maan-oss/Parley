@@ -1372,4 +1372,13 @@ export const lv: Translation<typeof en> = {
   "mode.dnd": "Netraucēt",
   "mode.focusHint": "Jums paziņos tikai izlase un pieminējumi",
   "mode.dndHint": "Nekādu paziņojumu, un zvani nezvanīs",
+  "tips.protect": "Aizsargājiet savu kontu",
+  "tips.twoStep": "Prasīt otru kodu, pierakstoties jaunā ierīcē.",
+  "tips.passkey": "Pierakstieties ar pirksta nospiedumu, seju vai ekrāna bloķēšanu.",
+  "tips.account": "Turiet darba un personīgās sarunas atsevišķi vienā ierīcē.",
+  "storageLow.title": "Krātuve ir gandrīz pilna",
+  "storageLow.full": "Krātuve ir pilna",
+  "storageLow.text": "Šajā ierīcē atlicis {free}. Atbrīvojiet vietu, lai varētu saglabāt jaunas ziņas, fotoattēlus un video.",
+  "storageLow.phone": "Atvērt tālruņa krātuves iestatījumus",
+  "manage.otherApps": "Citas lietotnes",
 };

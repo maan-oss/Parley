@@ -1351,4 +1351,13 @@ export const fi: Translation<typeof en> = {
   "mode.dnd": "Älä häiritse",
   "mode.focusHint": "Vain suosikit ja maininnat ilmoittavat sinulle",
   "mode.dndHint": "Ei ilmoituksia, eivätkä puhelut soi",
+  "tips.protect": "Suojaa tilisi",
+  "tips.twoStep": "Pyydä toinen koodi, kun kirjaudut uudella laitteella.",
+  "tips.passkey": "Kirjaudu sormenjäljellä, kasvoilla tai näytön lukituksella.",
+  "tips.account": "Pidä työ- ja yksityiskeskustelut erillään samalla laitteella.",
+  "storageLow.title": "Tallennustila on lähes täynnä",
+  "storageLow.full": "Tallennustila on täynnä",
+  "storageLow.text": "Tällä laitteella on vapaana {free}. Tee tilaa, jotta uudet viestit, kuvat ja videot voidaan tallentaa.",
+  "storageLow.phone": "Avaa puhelimen tallennustilan asetukset",
+  "manage.otherApps": "Muut sovellukset",
 };

@@ -13,7 +13,7 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "strict-mode
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the option texts without changing their last word (the count) on screen.
-const ADA = { name: "Ada Strict", handle: `adast${R}`, pw: "strict-pass-1" };
+const ADA = { name: "Ada Strict", handle: `adast${R}`, pw: "strict-Pass-1" };
 const T = 20_000;
 
 

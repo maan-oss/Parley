@@ -10,8 +10,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "burst-latency");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Burst", handle: `annb${R}`, pw: "race-pass-1" };
-const BEN = { name: "Ben Burst", handle: `benb${R}`, pw: "race-pass-2" };
+const ANN = { name: "Ann Burst", handle: `annb${R}`, pw: "race-Pass-1" };
+const BEN = { name: "Ben Burst", handle: `benb${R}`, pw: "race-Pass-2" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

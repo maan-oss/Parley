@@ -12,7 +12,7 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the attempt coun
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "sign-in-limit");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const WHO = { name: "Lim Attempt", handle: `lim${R}`, pw: "limit-pass-1" };
+const WHO = { name: "Lim Attempt", handle: `lim${R}`, pw: "limit-Pass-1" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

@@ -12,10 +12,10 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "join-approv
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored rows");
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Gatekeeper", handle: `ann${R}`, pw: "gate-pass-1" };
-const BEN = { name: "Ben Waiting", handle: `ben${R}`, pw: "gate-pass-2" };
-const CAT = { name: "Cat Declined", handle: `cat${R}`, pw: "gate-pass-3" };
-const DAN = { name: "Dan Member", handle: `dan${R}`, pw: "gate-pass-4" };
+const ANN = { name: "Ann Gatekeeper", handle: `ann${R}`, pw: "gate-Pass-1" };
+const BEN = { name: "Ben Waiting", handle: `ben${R}`, pw: "gate-Pass-2" };
+const CAT = { name: "Cat Declined", handle: `cat${R}`, pw: "gate-Pass-3" };
+const DAN = { name: "Dan Member", handle: `dan${R}`, pw: "gate-Pass-4" };
 const T = 30000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;

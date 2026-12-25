@@ -15,8 +15,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "photo-editor");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Draws", handle: `adape${R}`, pw: "editor-pass-1" };
-const BEN = { name: "Ben Writes", handle: `benpe${R}`, pw: "editor-pass-2" };
+const ADA = { name: "Ada Draws", handle: `adape${R}`, pw: "editor-Pass-1" };
+const BEN = { name: "Ben Writes", handle: `benpe${R}`, pw: "editor-Pass-2" };
 const T = 20000;
 
 let failures = 0;

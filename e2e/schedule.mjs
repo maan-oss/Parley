@@ -6,8 +6,8 @@ import { withDb } from "./support/db.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Plan", handle: `adas${R}`, pw: "plan-pass-1" };
-const BEN = { name: "Ben Plan", handle: `benq${R}`, pw: "plan-pass-2" };
+const ADA = { name: "Ada Plan", handle: `adas${R}`, pw: "plan-Pass-1" };
+const BEN = { name: "Ben Plan", handle: `benq${R}`, pw: "plan-Pass-2" };
 const results = [];
 const ok = (m) => {
   results.push(`PASS ${m}`);

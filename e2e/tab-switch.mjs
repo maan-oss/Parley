@@ -11,7 +11,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "tab-switch");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Tabs", handle: `tabs${R}`, pw: "tabs-pass-1" };
+const ADA = { name: "Ada Tabs", handle: `tabs${R}`, pw: "tabs-Pass-1" };
 const T = 20000;
 const UA = "Mozilla/5.0 (Linux; Android 15; SM-S901B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Mobile Safari/537.36";
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
@@ -171,7 +171,7 @@ try {
   const dctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const D = await dctx.newPage();
   D.on("pageerror", (e) => errors.push(e.message));
-  await signUp(D, { name: "Bea Tabs", handle: `tabsd${R}`, pw: "tabs-pass-2" });
+  await signUp(D, { name: "Bea Tabs", handle: `tabsd${R}`, pw: "tabs-Pass-2" });
   await D.waitForTimeout(1500);
   const rail = await D.evaluate(() => [...document.querySelectorAll("nav[data-hover-glide] a[href]")].map((a) => a.getAttribute("href")).filter((h) => !h.startsWith("/settings")));
   log(rail.includes("/calls") && rail.includes("/people"), "the computer's rail has its areas", rail.join(" "));

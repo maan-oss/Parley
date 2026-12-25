@@ -20,8 +20,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the words without changing how they read.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Sealed", handle: `adasl${R}`, pw: "sealed-pass-1" };
-const BEN = { name: "Ben Sealed", handle: `bensl${R}`, pw: "sealed-pass-2" };
+const ADA = { name: "Ada Sealed", handle: `adasl${R}`, pw: "sealed-Pass-1" };
+const BEN = { name: "Ben Sealed", handle: `bensl${R}`, pw: "sealed-Pass-2" };
 const T = 25_000;
 
 // The updates' words. Each must never reach the server in readable form.

@@ -10,8 +10,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "album");
 const N = Number(process.env.N ?? 99);
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "album-pass-1" };
-const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "album-pass-2" };
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "album-Pass-1" };
+const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "album-Pass-2" };
 const T = 240000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const log = (ok, label, extra = "") => {

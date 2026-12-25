@@ -1351,4 +1351,13 @@ export const zhTW: Translation<typeof en> = {
   "mode.dnd": "勿擾",
   "mode.focusHint": "只有最愛的人和提及你的訊息會提醒你",
   "mode.dndHint": "沒有提醒，來電也不會響鈴",
+  "tips.protect": "保護你的帳號",
+  "tips.twoStep": "在新裝置上登入時，要求輸入第二組驗證碼。",
+  "tips.passkey": "用指紋、臉部或螢幕鎖登入。",
+  "tips.account": "在一部裝置上分開工作與私人聊天。",
+  "storageLow.title": "儲存空間即將用完",
+  "storageLow.full": "儲存空間已滿",
+  "storageLow.text": "此裝置還剩 {free}。請騰出空間，以便儲存新的訊息、相片和影片。",
+  "storageLow.phone": "開啟手機儲存空間設定",
+  "manage.otherApps": "其他應用程式",
 };

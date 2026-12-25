@@ -115,6 +115,8 @@ fun MainScreen(nav: Navigator) {
     androidx.compose.runtime.LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(if (app.parley.android.ParleyApp.instance.repo.justSignedIn) 1200 else 4000)
         app.parley.android.ui.settings.Backup.boot(bootContext)
+        kotlinx.coroutines.delay(2000)
+        app.parley.android.ui.settings.StorageLow.boot(bootContext, nav)
     }
     val holder = rememberSaveableStateHolder()
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)

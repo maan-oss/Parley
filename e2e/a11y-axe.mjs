@@ -77,7 +77,7 @@ try {
   await wideWelcome.close();
 
   // A signed-in account: where it lands, the chat list and settings.
-  const WHO = { name: "Access Check", handle: `ax${R}`, pw: "access-pass-1" };
+  const WHO = { name: "Access Check", handle: `ax${R}`, pw: "access-Pass-1" };
   const page = await context.newPage();
   await createAccount(page, WHO);
   await audit(page, `after sign-up, ${new URL(page.url()).pathname} (phone)`);

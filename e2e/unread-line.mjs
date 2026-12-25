@@ -10,8 +10,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "unread-line");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Unread", handle: `annu${R}`, pw: "chips-pass-1" };
-const BEN = { name: "Ben Unread", handle: `benu${R}`, pw: "chips-pass-2" };
+const ANN = { name: "Ann Unread", handle: `annu${R}`, pw: "chips-Pass-1" };
+const BEN = { name: "Ben Unread", handle: `benu${R}`, pw: "chips-Pass-2" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

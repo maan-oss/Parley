@@ -132,7 +132,7 @@ export async function checkAppPin(pin: string): Promise<AppLockResult> {
 // Turns the lock on with a new PIN (six digits), or replaces the PIN when it is already on.
 export async function setAppPin(pin: string, lockAfter: LockAfter): Promise<AppLockResult> {
   if (!NEW_PIN.test(pin)) return failure("pin.digitsPin");
-  if (easyPin(pin)) return failure("auth.passwordGuess");
+  if (easyPin(pin)) return failure("pin.easy");
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(pin, salt);
   // A new PIN keeps the choice of fingerprint that was already made. It makes the lock the PIN's.
@@ -149,7 +149,7 @@ export async function setFaceLock(way: { kind: "device"; passkey?: PasskeyLock }
   let hash = "";
   if (way.kind === "pin") {
     if (!NEW_PIN.test(way.pin)) return failure("pin.digitsPin");
-    if (easyPin(way.pin)) return failure("auth.passwordGuess");
+    if (easyPin(way.pin)) return failure("pin.easy");
     const bytes = crypto.getRandomValues(new Uint8Array(16));
     salt = toBase64(bytes);
     hash = await derive(way.pin, bytes);

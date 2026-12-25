@@ -148,10 +148,10 @@ fun RowPill(text: String, onClick: () -> Unit) {
 
 /** account-security.tsx SheetIntro: what the sheet is for, under its mark. */
 @Composable
-fun SheetIntro(icon: LineIcon, text: String) {
+fun SheetIntro(icon: LineIcon, text: String, art: String? = null) {
     val c = P.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Icon(icon, c.foreground, size = 32.dp, stroke = 1.6f)
+        if (art != null) SheetArt(art, 132.dp) else Icon(icon, c.foreground, size = 32.dp, stroke = 1.6f)
         Txt(text, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 23.5.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 340.dp))
     }
 }
@@ -821,7 +821,7 @@ object TwoStep {
                 Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
                     when (at) {
                         0 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Icon(Lucide.lockKeyhole, c.foreground, size = 40.dp, stroke = 1.6f)
+                            SheetArt("shield")
                             Txt(t("settings.twoStep.about"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp))
                         }
                         1 -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -914,7 +914,7 @@ object Passkeys {
         LaunchedEffect(owner) { owner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) { Security.load() } }
         val day = { at: Long -> app.parley.android.data.Fmt.date(at) }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            SheetIntro(Lucide.fingerprint, t("settings.passkeys.about"))
+            SheetIntro(Lucide.fingerprint, t("settings.passkeys.about"), art = "passkey")
             val list = Security.passkeys
             if (!list.isNullOrEmpty()) Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
                 list.forEachIndexed { i, p ->

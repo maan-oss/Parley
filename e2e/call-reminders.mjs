@@ -14,8 +14,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-remind
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored documents");
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Reminds", handle: `adr${R}`, pw: "remind-pass-1" };
-const BEN = { name: "Ben Missed", handle: `bnm${R}`, pw: "remind-pass-2" };
+const ADA = { name: "Ada Reminds", handle: `adr${R}`, pw: "remind-Pass-1" };
+const BEN = { name: "Ben Missed", handle: `bnm${R}`, pw: "remind-Pass-2" };
 const T = 30000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ARGS });

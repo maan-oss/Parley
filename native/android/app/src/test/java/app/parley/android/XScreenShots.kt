@@ -84,7 +84,7 @@ class XScreenShots {
         val e = Engine(dir.absolutePath, server)
         e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
         runBlocking {
-            e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "correct horse battery", "", "1992-03-04", "AU", "en", null)
+            e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null)
             e.start()
         }
         return e
@@ -145,7 +145,7 @@ class XScreenShots {
     @Test
     fun xChannelPage() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val name = "Bondi Swim Club"
         val id = runBlocking { repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", name).put("description", "Ocean swims every weekend, all levels welcome.").put("visibility", "discoverable")).toString()) }!!.getString("channelId")
         runBlocking {
@@ -205,7 +205,7 @@ class XScreenShots {
     @Test
     fun xFollower() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val ravi = friend("Ravi Kumar")
         val id = JSONObject(runBlocking { ravi.callAction("createChannelAction", JSONArray().put(JSONObject().put("name", "Bondi Swim Club").put("description", "Ocean swims every weekend, all levels welcome.").put("visibility", "discoverable")).toString()) }).getString("channelId")
         runBlocking { for (w in listOf("Lap night: warm up at six, then sets of four with a minute between them.", "New caps are in. Say hello at the kiosk to pick yours up.", "Bring fins for lap night on Tuesday.", "The kiosk is closed on Sunday.", "Tide is low at noon, so swim early.", "Saturday swim moves to 7am. Water is 21 degrees, see you at the north end.")) ravi.callAction("postToChannel", JSONArray().put(id).put(w).toString()) }
@@ -303,7 +303,7 @@ class XScreenShots {
     @Test
     fun xInChat() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -379,7 +379,7 @@ class XScreenShots {
     @Test
     fun xChatCards() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -429,7 +429,7 @@ class XScreenShots {
     @Test
     fun xStoryKeys() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
         val chat = runBlocking { ravi.openDirect(me) }
@@ -479,7 +479,7 @@ class XScreenShots {
     @Test
     fun xArchive() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Tyler Brooks", "tyler" + java.util.UUID.randomUUID().toString().take(8), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        runBlocking { repo.signUp("Tyler Brooks", "tyler" + java.util.UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         val e = repo.engine
         val photo = File("/home/claude/work/portrait.jpg").readBytes()
         runBlocking {
@@ -514,7 +514,7 @@ class XScreenShots {
     @Test
     fun xMenus() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val id = runBlocking { repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", "Bondi Swim Club").put("description", "").put("visibility", "discoverable")).toString()) }!!.getString("channelId")
         runBlocking { for (w in listOf("Lap night: warm up at six, then sets of four with a minute between them.", "Bring fins.", "Kiosk is shut on Sunday.", "Tide is low at noon.", "Swim at 7am.")) repo.action("postToChannel", JSONArray().put(id).put(w).toString()) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }

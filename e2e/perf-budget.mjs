@@ -31,7 +31,7 @@ const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 394);
 // A three-frame GIF, 96 by 64.
 const MOVING_GIF = "R0lGODlhYABAAIEAANw8PAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAFAAAACwAAAAAYABAAAAIgAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bkwEBACH5BAEUAAEALAAAAABgAEAAgTxa3AAAAAAAAAAAAAiAAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWLGDNq3Mixo8ePIEOKHEmypMmTKFOqXMmypcuXMGPKnEmzps2bOHPq3Mmzp8+fQIMKHUq0qNGjSJMqXcq0qdOnUKNKnUq1qtWrWLNq3cq1q9evYMOKHUu2rNmzaNOqXcu2rduTAQEAIfkEARQAAQAsAAAAAGAAQACBPLRaAAAAAAAAAAAACIAAAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYsYM2rcyLGjx48gQ4ocSbKkyZMoU6pcybKly5cwY8qcSbOmzZs4c+rcybOnz59AgwodSrSo0aNIkypdyrSp06dQo0qdSrWq1atYs2rdyrWr169gw4odS7as2bNo06pdy7at25MBAQA7";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Budget", handle: `pb${R}`, pw: "budget-pass-1" };
+const ADA = { name: "Ada Budget", handle: `pb${R}`, pw: "budget-Pass-1" };
 const T = 20000;
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const log = (ok, label, extra = "") => {

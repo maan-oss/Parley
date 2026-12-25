@@ -1351,4 +1351,13 @@ export const az: Translation<typeof en> = {
   "mode.dnd": "Narahat etməyin",
   "mode.focusHint": "Yalnız sevimlilər və adınızı çəkənlər sizə bildiriş göndərəcək",
   "mode.dndHint": "Bildiriş yoxdur və zənglər çalmayacaq",
+  "tips.protect": "Hesabınızı qoruyun",
+  "tips.twoStep": "Yeni cihazda daxil olanda ikinci kod istənsin.",
+  "tips.passkey": "Barmaq iziniz, üzünüz və ya ekran kilidi ilə daxil olun.",
+  "tips.account": "İş və şəxsi söhbətləri bir cihazda ayrı saxlayın.",
+  "storageLow.title": "Yaddaş dolmaq üzrədir",
+  "storageLow.full": "Yaddaş doludur",
+  "storageLow.text": "Bu cihazda {free} boş yer qalıb. Yeni mesaj, foto və videoların saxlanması üçün yer açın.",
+  "storageLow.phone": "Telefonun yaddaş ayarlarını aç",
+  "manage.otherApps": "Digər tətbiqlər",
 };

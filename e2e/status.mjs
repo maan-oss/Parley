@@ -32,9 +32,9 @@ if (!fs.existsSync(PHOTO)) {
 }
 
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Moreau", handle: `adast${R}`, pw: "status-pass-1" };
-const BEN = { name: "Ben Okafor", handle: `benst${R}`, pw: "status-pass-2" };
-const CY = { name: "Cy Tanaka", handle: `cyst${R}`, pw: "status-pass-3" };
+const ADA = { name: "Ada Moreau", handle: `adast${R}`, pw: "status-Pass-1" };
+const BEN = { name: "Ben Okafor", handle: `benst${R}`, pw: "status-Pass-2" };
+const CY = { name: "Cy Tanaka", handle: `cyst${R}`, pw: "status-Pass-3" };
 const TEXT = "Morning from the lab";
 const CAPTION = "Lab tour";
 const REPLY = "Love the light in there";

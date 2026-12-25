@@ -11,7 +11,7 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "early-tap")
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ANN = { name: "Early Tap", handle: `early${R}`, pw: "early-pass-1" };
+const ANN = { name: "Early Tap", handle: `early${R}`, pw: "early-Pass-1" };
 const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 const HOLD_MS = 1500;
 let failed = 0;

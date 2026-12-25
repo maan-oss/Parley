@@ -14,10 +14,10 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "onboarding");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Onboard", handle: `adao${R}`, pw: "setup-pass-1" };
-const BEN = { name: "Ben Onboard", handle: `beno${R}`, pw: "setup-pass-2" };
-const CY = { name: "Cy Onboard", handle: `cyo${R}`, pw: "setup-pass-3" };
-const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-pass-4" };
+const ADA = { name: "Ada Onboard", handle: `adao${R}`, pw: "setup-Pass-1" };
+const BEN = { name: "Ben Onboard", handle: `beno${R}`, pw: "setup-Pass-2" };
+const CY = { name: "Cy Onboard", handle: `cyo${R}`, pw: "setup-Pass-3" };
+const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-Pass-4" };
 const NAME2 = "Ada Lovelace";
 const TOTAL = 3; // your people (your link), chats (optional import), alerts; a replay starts with the name and photo
 const NAME_Q = "What should people call you?";

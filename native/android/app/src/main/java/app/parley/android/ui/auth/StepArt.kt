@@ -48,7 +48,7 @@ private val NIGHT = mapOf('I' to Color(0xFFF2EDE3), 'T' to Color(0xFF8D8579), 'S
  * (the cake, its candle, the flame), and one of them goes on a few times after. With motion reduced it is simply there.
  */
 @Composable
-internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.dark, wide: Float = 720f, tall: Float = 720f) {
+internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.dark, wide: Float = 720f, tall: Float = 720f, gap: Color? = null) {
     val parts = remember(name) { SCENES.getValue(name).map { p -> p to p.shapes.map { it to PathParser().parsePathString(it.d).toPath() } } }
     val still = LocalReduceMotion.current
     val inBy = remember(name) { LEAD + parts.maxOf { (p, _) -> p.at + p.ms } }
@@ -60,7 +60,8 @@ internal fun Scene(name: String, modifier: Modifier, dark: Boolean = P.colors.da
         while (now < inBy) withFrameMillis { now = (it - began).coerceAtMost(inBy.toLong()) }
         while (now < restBy) withInfiniteAnimationFrameMillis { now = (it - began).coerceAtMost(restBy.toLong()) }
     }
-    val inks = if (dark) NIGHT else DAY
+    // The gap round a part that stands over another is the colour of what the picture is on.
+    val inks = (if (dark) NIGHT else DAY).let { it + ('G' to (gap ?: it.getValue('P'))) }
     Canvas(modifier) {
         val k = size.width / wide
         withTransform({ scale(k, k, Offset.Zero); translate(0f, (size.height / k - tall) / 2f) }) {

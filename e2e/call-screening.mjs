@@ -15,9 +15,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-screen
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored documents");
 const R = Date.now().toString(36).slice(-5);
-const SUE = { name: "Sue Screens", handle: `sue${R}`, pw: "screen-pass-1" };
-const CAL = { name: "Cal Baker", handle: `cal${R}`, pw: "screen-pass-2" };
-const DOT = { name: "Dot Quiet", handle: `dot${R}`, pw: "screen-pass-3" };
+const SUE = { name: "Sue Screens", handle: `sue${R}`, pw: "screen-Pass-1" };
+const CAL = { name: "Cal Baker", handle: `cal${R}`, pw: "screen-Pass-2" };
+const DOT = { name: "Dot Quiet", handle: `dot${R}`, pw: "screen-Pass-3" };
 const WORDS = "Hi Sue, it’s Cal from the bakery. Your cake order is ready.";
 const T = 30000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];

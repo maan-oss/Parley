@@ -14,8 +14,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "call-fit");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
-const ADA = { name: "Ada Fit", handle: `adafit${R}`, pw: "fit-pass-1" };
-const BEN = { name: "Ben Fit", handle: `benfit${R}`, pw: "fit-pass-2" };
+const ADA = { name: "Ada Fit", handle: `adafit${R}`, pw: "fit-Pass-1" };
+const BEN = { name: "Ben Fit", handle: `benfit${R}`, pw: "fit-Pass-2" };
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
 let failed = 0;
 const log = (ok, label, extra = "") => {

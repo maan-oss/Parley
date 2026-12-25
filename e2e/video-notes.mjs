@@ -15,8 +15,8 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "video-notes");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Round", handle: `adavn${R}`, pw: "video-notes-pass-1" };
-const BEN = { name: "Ben Round", handle: `benvn${R}`, pw: "video-notes-pass-2" };
+const ADA = { name: "Ada Round", handle: `adavn${R}`, pw: "video-notes-Pass-1" };
+const BEN = { name: "Ben Round", handle: `benvn${R}`, pw: "video-notes-Pass-2" };
 const T = 30000;
 // SKIP_LIMIT=1 leaves out the minute-long recording.
 const SKIP_LIMIT = process.env.SKIP_LIMIT === "1";

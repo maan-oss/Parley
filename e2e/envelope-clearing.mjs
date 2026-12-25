@@ -21,8 +21,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "envelope-cl
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Clear", handle: `adacl${R}`, pw: "clear-pass-1" };
-const BEN = { name: "Ben Clear", handle: `bencl${R}`, pw: "clear-pass-2" };
+const ADA = { name: "Ada Clear", handle: `adacl${R}`, pw: "clear-Pass-1" };
+const BEN = { name: "Ben Clear", handle: `bencl${R}`, pw: "clear-Pass-2" };
 const OLD = `Old news ${TAG}`;
 const NEW = `Fresh news ${TAG}`;
 const LATE = `Late news ${TAG}`;

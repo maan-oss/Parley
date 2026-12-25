@@ -74,6 +74,7 @@ fun SettingsScreen(nav: Navigator) {
     val online by repo.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     SettingsHome(nav, me, signOut = { askSignOut(scope) }) {
+        item(key = "tip") { SettingsTip(nav) }
         // The website's Settings, in its order and words (components/parley/settings.tsx, SettingsHome).
         item(key = "main") {
             // What sync keeps of the account: Plus (shown only to an account that has it: the phone apps never sell it), the

@@ -13,7 +13,7 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "drafts");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const BEN = { name: "Ben Draft", handle: `bend${R}`, pw: "draft-pass-1" };
+const BEN = { name: "Ben Draft", handle: `bend${R}`, pw: "draft-Pass-1" };
 const WORDS_DESKTOP = `draft-desktop-${R}-unsent words`;
 const WORDS_PHONE = `draft-phone-${R}-more unsent words`;
 const T = 30_000;

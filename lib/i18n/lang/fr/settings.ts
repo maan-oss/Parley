@@ -1364,4 +1364,13 @@ export const fr: Translation<typeof en> = {
   "mode.dnd": "Ne pas déranger",
   "mode.focusHint": "Seuls les favoris et les mentions vous alerteront",
   "mode.dndHint": "Aucune alerte, et les appels ne sonneront pas",
+  "tips.protect": "Protégez votre compte",
+  "tips.twoStep": "Demander un second code lors d’une connexion sur un nouvel appareil.",
+  "tips.passkey": "Connectez-vous avec votre empreinte, votre visage ou le verrouillage de l’écran.",
+  "tips.account": "Séparez les discussions pro et perso sur un même appareil.",
+  "storageLow.title": "Stockage presque plein",
+  "storageLow.full": "Stockage plein",
+  "storageLow.text": "Il reste {free} sur cet appareil. Libérez de l’espace pour enregistrer les nouveaux messages, photos et vidéos.",
+  "storageLow.phone": "Ouvrir les réglages de stockage",
+  "manage.otherApps": "Autres applications",
 };

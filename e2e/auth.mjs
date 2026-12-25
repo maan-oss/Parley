@@ -11,7 +11,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "auth");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANA = { name: `Ana ${R}`, handle: `anaa${R}`, pw: "auth-pass-1" };
+const ANA = { name: `Ana ${R}`, handle: `anaa${R}`, pw: "auth-Pass-1" };
 const T = 20000;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
@@ -129,21 +129,22 @@ try {
   log((await inputs()) === "auth-password", "the last screen asks for the password alone", await inputs());
   await page.getByLabel("Password", { exact: true }).fill("short");
   const ticks = () => page.locator("[data-password-checks] li").evaluateAll((els) => els.map((e) => (e.dataset.met === "true" ? "1" : "0")).join(""));
-  log((await ticks()) === "000", "a new password's three rules are listed, none met by a short word", await ticks());
-  await page.getByLabel("Password", { exact: true }).fill("password2024");
-  log((await ticks()) === "110", "a long one with letters and numbers that is guessed first meets two of them", await ticks());
+  log((await ticks()) === "0000", "a new password's four rules are listed, none met by a short word", await ticks());
+  await page.getByLabel("Password", { exact: true }).fill("Password2024!");
+  log((await ticks()) === "1111", "a common one can have all four", await ticks());
   await next();
-  await check("and Next refuses it, saying why", errorUnder(page, "password").filter({ hasText: "hard to guess" }).waitFor({ timeout: T }));
+  await check("and it says it is too common", page.locator("[data-password-easy]").filter({ hasText: "too common" }).waitFor({ timeout: T }));
+  log((await inputs()) === "auth-password", "and Next does not go on past it");
   await page.getByLabel("Password", { exact: true }).fill("short");
 
   // 5b. A password under the minimum is flagged when it's left, and that clears once it's long enough.
   await page.getByLabel("Password", { exact: true }).blur();
-  await check("a short password is flagged when the field is left", errorUnder(page, "password").waitFor({ timeout: T }));
-  await page.getByLabel("Password", { exact: true }).fill("long-enough-1");
-  await check("the password message clears once it's long enough", errorUnder(page, "password").waitFor({ state: "detached", timeout: T }));
+  await check("what a short password is missing turns red when the field is left", page.locator("[data-password-checks] li.text-danger").first().waitFor({ timeout: T }));
+  await page.getByLabel("Password", { exact: true }).fill("Long-enough-1");
+  await check("and none is red once it has them all", page.waitForFunction(() => !document.querySelector("[data-password-checks] li.text-danger, [data-password-easy]"), null, { timeout: T }));
   // The password gets no tick (it would only say "long enough"); its rule line goes once it is met.
   await page.waitForTimeout(150);
-  log((await ticks()) === "111", "a good password ticks all three", await ticks());
+  log((await ticks()) === "1111", "a good password ticks all four", await ticks());
   await shot(page, "1-signup-fixed.png");
   // Outside India there is no phone screen. This is the last, and its button makes the account.
   const last = ((await page.locator("form button[type=submit]").innerText()) ?? "").trim();

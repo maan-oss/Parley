@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const R = Date.now().toString(36).slice(-5);
-const BEN = { name: "Ben Drop", handle: `bendrop${R}`, pw: "drop-pass-1" };
+const BEN = { name: "Ben Drop", handle: `bendrop${R}`, pw: "drop-Pass-1" };
 const NOTE = `drop-note-${R}`;
 const ASK = "Share earlier messages with this device?";
 const T = 30_000;

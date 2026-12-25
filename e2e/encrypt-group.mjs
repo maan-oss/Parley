@@ -21,9 +21,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 // Letters only, so the tag can sit inside the words without changing how they read.
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ADA = { name: "Ada Grouped", handle: `adagr${R}`, pw: "grouped-pass-1" };
-const BEN = { name: "Ben Grouped", handle: `bengr${R}`, pw: "grouped-pass-2" };
-const CY = { name: "Cy Grouped", handle: `cygr${R}`, pw: "grouped-pass-3" };
+const ADA = { name: "Ada Grouped", handle: `adagr${R}`, pw: "grouped-Pass-1" };
+const BEN = { name: "Ben Grouped", handle: `bengr${R}`, pw: "grouped-Pass-2" };
+const CY = { name: "Cy Grouped", handle: `cygr${R}`, pw: "grouped-Pass-3" };
 const T = 25_000;
 
 // The group's words. Each must never reach the server in readable form, under any of its names.

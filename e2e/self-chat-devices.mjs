@@ -5,7 +5,7 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Twin", handle: `annt${R}`, pw: "twin-pass-1" };
+const ANN = { name: "Ann Twin", handle: `annt${R}`, pw: "twin-Pass-1" };
 const FIRST = `twin-note-first-${R}`;
 const SECOND = `twin-note-second-${R}`;
 const T = 30_000;

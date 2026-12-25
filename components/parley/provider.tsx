@@ -66,6 +66,7 @@ import { plainPartBytes, partCount } from "@/lib/e2e/chunks";
 import type { Report, SendFile, SendSpec, UploadOutcome } from "./upload";
 // The offer to bring earlier messages to a device that has just signed in: it rises a moment after the app has drawn.
 const EarlierOffer = lazyPart(() => import("./history-offer").then((m) => m.EarlierOffer));
+const StorageLowSheet = lazyPart(() => import("./storage-low").then((m) => m.StorageLowSheet));
 
 const uploadCode = () => import("./upload");
 import { loadGlass } from "./glass-late";
@@ -2768,6 +2769,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                     <HistoryShare state={state} />
                     <EarlierOffer />
                     <BackupBoot userId={state.me.id} />
+                    <StorageLowSheet />
                     <StatusArchiveKeeper statuses={state.statuses} me={state.me.id} on={state.settings.statusArchive !== false} />
                     <DirectoryWatch userId={state.me.id} alerts={state.settings.securityAlerts !== false} toast={toast} />
                     <ProfileKeyWatch me={state.me} />

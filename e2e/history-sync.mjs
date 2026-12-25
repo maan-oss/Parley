@@ -8,8 +8,8 @@ import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Hist", handle: `adah${R}`, pw: "hist-pass-1" };
-const BEN = { name: "Ben Hist", handle: `benh${R}`, pw: "hist-pass-2" };
+const ADA = { name: "Ada Hist", handle: `adah${R}`, pw: "hist-Pass-1" };
+const BEN = { name: "Ben Hist", handle: `benh${R}`, pw: "hist-Pass-2" };
 const T = 20_000;
 const SHARED = 40_000;
 const ASK = "Share earlier messages with this device?";

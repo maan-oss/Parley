@@ -1351,4 +1351,13 @@ export const ha: Translation<typeof en> = {
   "mode.dnd": "Kada a dame ni",
   "mode.focusHint": "Waɗanda ka fi so da ambato kaɗai za su sanar da kai",
   "mode.dndHint": "Babu sanarwa, kuma kira ba zai yi ƙara ba",
+  "tips.protect": "Kare asusunka",
+  "tips.twoStep": "A nemi lamba ta biyu idan ka shiga a sabuwar na’ura.",
+  "tips.passkey": "Shiga da zanen yatsa, fuska ko makullin allo.",
+  "tips.account": "Raba hirar aiki da ta kanka a na’ura ɗaya.",
+  "storageLow.title": "Ma’ajiya ta kusa cika",
+  "storageLow.full": "Ma’ajiya ta cika",
+  "storageLow.text": "Saura {free} a wannan na’ura. Samar da wuri don a adana sabbin saƙonni, hotuna da bidiyo.",
+  "storageLow.phone": "Buɗe saitunan ma’ajiyar waya",
+  "manage.otherApps": "Sauran manhajoji",
 };

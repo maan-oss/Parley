@@ -7,8 +7,8 @@ import { DB_URL, withDb } from "./support/db.mjs";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Online", handle: `adao${R}`, pw: "online-pass-1" };
-const BEN = { name: "Ben Online", handle: `beno${R}`, pw: "online-pass-2" };
+const ADA = { name: "Ada Online", handle: `adao${R}`, pw: "online-Pass-1" };
+const BEN = { name: "Ben Online", handle: `beno${R}`, pw: "online-Pass-2" };
 const T = 20_000;
 const WHEN_ONLINE = "8640000000000000";
 const WORDS = { held: `lighthouse-held-${R}`, live: `marigold-live-${R}` };

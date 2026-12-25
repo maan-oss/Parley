@@ -17,7 +17,7 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "forward-lim
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the stored copies");
 const R = Date.now().toString(36).slice(-5);
-const person = (name, tag, n) => ({ name, handle: `${tag}${R}`, pw: `forward-pass-${n}` });
+const person = (name, tag, n) => ({ name, handle: `${tag}${R}`, pw: `forward-Pass-${n}` });
 const ADA = person("Ada Source", "adaf", 1);
 const BEN = person("Ben Sharer", "benf", 2);
 const CY = person("Cy Reader", "cyf", 3);

@@ -25,8 +25,8 @@ const R = Date.now().toString(36).slice(-5);
 const TAG = [...R]
   .map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c))
   .join("");
-const ADA = { name: "Ada Large", handle: `adalg${R}`, pw: "scale-pass-1" };
-const BEN = { name: "Ben Large", handle: `benlg${R}`, pw: "scale-pass-2" };
+const ADA = { name: "Ada Large", handle: `adalg${R}`, pw: "scale-Pass-1" };
+const BEN = { name: "Ben Large", handle: `benlg${R}`, pw: "scale-Pass-2" };
 const T = 30_000;
 const LEAVE_T = 120_000;
 

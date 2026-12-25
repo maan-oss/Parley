@@ -114,13 +114,13 @@ try {
   // ----- users -----
   const ctxA = await browser.newContext({ locale: "en-US" });
   const A = await ctxA.newPage();
-  const ua = { name: "Ari Attack", handle: `ari${R}`, pw: "sec-pass-1" };
+  const ua = { name: "Ari Attack", handle: `ari${R}`, pw: "sec-Pass-1" };
   await signUp(A, ua);
   const aId = await userIdOf(ua.handle);
 
   const ctxB = await browser.newContext({ locale: "en-US" });
   const B = await ctxB.newPage();
-  const ub = { name: "Bea Bystander", handle: `bea${R}`, pw: "sec-pass-2" };
+  const ub = { name: "Bea Bystander", handle: `bea${R}`, pw: "sec-Pass-2" };
   await signUp(B, ub);
   const bId = await userIdOf(ub.handle);
 
@@ -219,14 +219,14 @@ try {
 
   const ctxE = await browser.newContext({ locale: "en-US" });
   const E = await ctxE.newPage();
-  await signUp(E, { name: "Eli Nocustomer", handle: `eli${R}`, pw: "sec-pass-3" });
+  await signUp(E, { name: "Eli Nocustomer", handle: `eli${R}`, pw: "sec-Pass-3" });
   const pE = await E.evaluate(async () => (await fetch("/api/billing/portal", { method: "POST", headers: { "content-type": "application/json" }, body: "{}" })).text());
   log(codeIn(pE) === "billing.noSubscription", "the billing portal needs a customer first");
 
   // ----- rate limit -----
   const ctxF = await browser.newContext({ locale: "en-US" });
   const F = await ctxF.newPage();
-  await signUp(F, { name: "Fay Flood", handle: `fay${R}`, pw: "sec-pass-4" });
+  await signUp(F, { name: "Fay Flood", handle: `fay${R}`, pw: "sec-Pass-4" });
   const statuses = await F.evaluate(async () => {
     const out = [];
     for (let i = 0; i < 14; i++) out.push((await fetch("/api/billing/checkout", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plan: "monthly" }) })).status);
@@ -357,7 +357,7 @@ try {
   // ----- one time: keeps Plus for good, is recorded once, and can't be stacked on -----
   const ctxC = await browser.newContext({ locale: "en-US" });
   const C = await ctxC.newPage();
-  const uc = { name: "Cy Once", handle: `cy${R}`, pw: "sec-pass-6" };
+  const uc = { name: "Cy Once", handle: `cy${R}`, pw: "sec-Pass-6" };
   await signUp(C, uc);
   const cId = await userIdOf(uc.handle);
   const o1 = await checkout(C, { plan: "once" });
@@ -417,7 +417,7 @@ try {
   // ----- a one-time and a monthly checkout open together: the one-time payment ends the monthly subscription -----
   const ctxRace = await browser.newContext({ locale: "en-US" });
   const raceP = await ctxRace.newPage();
-  const ue = { name: "Eve Both", handle: `eve${R}`, pw: "sec-pass-7" };
+  const ue = { name: "Eve Both", handle: `eve${R}`, pw: "sec-Pass-7" };
   await signUp(raceP, ue);
   const eId = await userIdOf(ue.handle);
   const eOnce = await checkout(raceP, { plan: "once" });
@@ -440,7 +440,7 @@ try {
   // ----- deleting the account while paying -----
   const ctxD = await browser.newContext({ locale: "en-US" });
   const D = await ctxD.newPage();
-  const ud = { name: "Dan Deleter", handle: `dan${R}`, pw: "sec-pass-5" };
+  const ud = { name: "Dan Deleter", handle: `dan${R}`, pw: "sec-Pass-5" };
   await signUp(D, ud);
   const dId = await userIdOf(ud.handle);
   const d1 = await checkout(D, { plan: "monthly" });

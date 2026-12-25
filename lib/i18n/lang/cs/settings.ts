@@ -1393,4 +1393,13 @@ export const cs: Translation<typeof en> = {
   "mode.dnd": "Nerušit",
   "mode.focusHint": "Upozorní vás jen oblíbení a zmínky",
   "mode.dndHint": "Žádná upozornění a hovory nebudou zvonit",
+  "tips.protect": "Chraňte svůj účet",
+  "tips.twoStep": "Při přihlášení na novém zařízení vyžadovat druhý kód.",
+  "tips.passkey": "Přihlašujte se otiskem prstu, obličejem nebo zámkem obrazovky.",
+  "tips.account": "Mějte pracovní a osobní chaty zvlášť v jednom zařízení.",
+  "storageLow.title": "Úložiště je téměř plné",
+  "storageLow.full": "Úložiště je plné",
+  "storageLow.text": "V tomto zařízení zbývá {free}. Uvolněte místo, aby se mohly ukládat nové zprávy, fotky a videa.",
+  "storageLow.phone": "Otevřít nastavení úložiště telefonu",
+  "manage.otherApps": "Ostatní aplikace",
 };

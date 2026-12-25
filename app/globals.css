@@ -3560,6 +3560,11 @@ html[data-power-save="true"] [data-press] { --press-glow: 0.2; }
 /* ----- The pictures over the create-account questions (components/parley/step-scene.tsx) ----- */
 :root { --scene-ink: #1a1814; --scene-taupe: #a49b8f; --scene-sand: #d9cfbf; --scene-paper: #fbf6ec; }
 :root.dark { --scene-ink: #f2ede3; --scene-taupe: #8d8579; --scene-sand: #575149; --scene-paper: #201e1a; }
+/* The gap round a part that stands over another is the colour of what the picture is on: a drawer, or Settings' own card. */
+[data-sheet-panel] .step-scene { --scene-gap: var(--sheet-solid); }
+.tip-card { --tip: #eee6d8; background: var(--tip); }
+:root.dark .tip-card { --tip: #2a2722; }
+.tip-card .step-scene { --scene-gap: var(--tip); }
 .scene-in { animation: scene-in cubic-bezier(0.34, 1.42, 0.5, 1) both; }
 .scene-nudge { animation: scene-nudge ease-in-out 6 both; }
 .scene-sway { animation: scene-sway ease-in-out 6 both; }

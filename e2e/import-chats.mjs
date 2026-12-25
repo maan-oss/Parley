@@ -13,7 +13,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "import-chats");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANA = { name: "Ana Import", handle: `anaimp${R}`, pw: "import-pass-1" };
+const ANA = { name: "Ana Import", handle: `anaimp${R}`, pw: "import-Pass-1" };
 const T = 20000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

@@ -17,8 +17,8 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set");
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "file-supply");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Supply", handle: `adasu${R}`, pw: "supply-pass-1" };
-const BEN = { name: "Ben Supply", handle: `bensu${R}`, pw: "supply-pass-2" };
+const ADA = { name: "Ada Supply", handle: `adasu${R}`, pw: "supply-Pass-1" };
+const BEN = { name: "Ben Supply", handle: `bensu${R}`, pw: "supply-Pass-2" };
 const T = 20_000;
 
 const jiti = createJiti(import.meta.url, { alias: { "@": path.resolve(path.dirname(new URL(import.meta.url).pathname), "..") } });

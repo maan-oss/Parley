@@ -4,9 +4,10 @@
 // the device (lib/e2e/cloud-backup.ts) and the server keeps only ciphertext (lib/server/cloud-backup.ts). It is opened with a
 // 64-digit recovery key or a passkey, never by Parley, and restores on a new phone with no other device online.
 
+import { StepScene } from "./step-scene";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ArchiveRestore, Check, Clock, CloudOff, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Wifi, type LucideIcon } from "lucide-react";
+import { ArchiveRestore, Check, Clock, CloudUpload, Download, FileKey, Fingerprint, KeyRound, RotateCcw, Trash2, Wifi, type LucideIcon } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Failure } from "@/lib/i18n/errors";
@@ -286,16 +287,18 @@ export function ChatBackupPage() {
             )
           ) : !on && !running ? (
             <section aria-labelledby="backup-off" className="glass mb-6 flex flex-col gap-5 rounded-[24px] p-5 md:p-6">
-              <div className="flex flex-col items-start gap-4 sm:flex-row">
-                <Tile icon={CloudOff} size="lg" />
-                <div className="min-w-0 flex-1 sm:pt-0.5">
+              <div className="flex flex-col items-center gap-4 text-center">
+                <span className="size-[148px]">
+                  <StepScene name="backup" />
+                </span>
+                <div className="max-w-[400px] min-w-0">
                   <h2 id="backup-off" className="text-[18px] leading-snug font-semibold tracking-tight">
                     {t("settings.chatBackup.offTitle")}
                   </h2>
                   <p className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{t("settings.chatBackup.offText")}</p>
                 </div>
               </div>
-              <Button className="w-full md:w-auto md:self-start" onClick={() => setProtect({ purpose: "on", start: "choose" })}>
+              <Button className="w-full md:w-auto md:self-center" onClick={() => setProtect({ purpose: "on", start: "choose" })}>
                 <CloudUpload size={17} aria-hidden /> {t("settings.chatBackup.turnOn")}
               </Button>
               <ErrorText refusal={refusal} />

@@ -24,9 +24,9 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "cloud-backu
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const TAG = [...R].map((c) => (/\d/.test(c) ? "abcdefghij"[Number(c)] : c)).join("");
-const ANN = { name: "Ann Backup", handle: `annbk${R}`, pw: "backup-pass-1" };
-const BEN = { name: "Ben Backup", handle: `benbk${R}`, pw: "backup-pass-2" };
-const CY = { name: "Cy Passkey", handle: `cybk${R}`, pw: "backup-pass-3" };
+const ANN = { name: "Ann Backup", handle: `annbk${R}`, pw: "backup-Pass-1" };
+const BEN = { name: "Ben Backup", handle: `benbk${R}`, pw: "backup-Pass-2" };
+const CY = { name: "Cy Passkey", handle: `cybk${R}`, pw: "backup-Pass-3" };
 const T = 30_000;
 
 const DIRECT = `Meet at the old library ${TAG}`;

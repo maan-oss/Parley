@@ -14,10 +14,10 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "strangers")
 fs.mkdirSync(OUT, { recursive: true });
 if (!DB_URL) throw new Error("DATABASE_URL must be set, to read and change the stored documents");
 const R = Date.now().toString(36).slice(-5);
-const FAY = { name: "Fay Stranger", handle: `fay${R}`, pw: "stranger-pass-1" };
-const GUS = { name: "Gus Found", handle: `gus${R}`, pw: "stranger-pass-2" };
-const HAL = { name: "Hal Quiet", handle: `hal${R}`, pw: "stranger-pass-3" };
-const IDA = { name: "Ida Blocked", handle: `ida${R}`, pw: "stranger-pass-4" };
+const FAY = { name: "Fay Stranger", handle: `fay${R}`, pw: "stranger-Pass-1" };
+const GUS = { name: "Gus Found", handle: `gus${R}`, pw: "stranger-Pass-2" };
+const HAL = { name: "Hal Quiet", handle: `hal${R}`, pw: "stranger-Pass-3" };
+const IDA = { name: "Ida Blocked", handle: `ida${R}`, pw: "stranger-Pass-4" };
 const T = 30000;
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,

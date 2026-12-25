@@ -10,7 +10,7 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "edit-enter");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ANN = { name: "Ann Edit", handle: `anne${R}`, pw: "edit-pass-1" };
+const ANN = { name: "Ann Edit", handle: `anne${R}`, pw: "edit-Pass-1" };
 const T = 30_000;
 let failed = 0;
 const log = (ok, label, extra = "") => {

@@ -36,9 +36,9 @@ if (!DB_URL) throw new Error("DATABASE_URL must be set, to read the database");
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "group-sender-keys");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
-const ADA = { name: "Ada Senders", handle: `adask${R}`, pw: "senders-pass-1" };
-const BEN = { name: "Ben Senders", handle: `bensk${R}`, pw: "senders-pass-2" };
-const CY = { name: "Cy Senders", handle: `cysk${R}`, pw: "senders-pass-3" };
+const ADA = { name: "Ada Senders", handle: `adask${R}`, pw: "senders-Pass-1" };
+const BEN = { name: "Ben Senders", handle: `bensk${R}`, pw: "senders-Pass-2" };
+const CY = { name: "Cy Senders", handle: `cysk${R}`, pw: "senders-Pass-3" };
 const GROUP = `Sender keys ${R}`;
 const T = 30_000;
 

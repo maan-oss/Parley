@@ -50,10 +50,10 @@ class GlassLoadScreenShots {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
         app.parley.android.ui.Tabs.opened.clear(); app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats)
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val ravi = Engine(File.createTempFile("friend", "").apply { delete(); mkdirs() }.absolutePath, server)
         ravi.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
-        runBlocking { ravi.signUp("Ravi Kumar", "ravi" + UUID.randomUUID().toString().take(6), "correct horse battery", "", "1992-03-04", "AU", "en", null); ravi.start() }
+        runBlocking { ravi.signUp("Ravi Kumar", "ravi" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null); ravi.start() }
         val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
         repeat(14) { repo.send(chat, "Message $it, long enough to reach across most of the chat", null) }
         repo.changeSettings(org.json.JSONObject().put("wallpaperDefault", "photo-iris"))
@@ -88,7 +88,7 @@ class GlassLoadScreenShots {
     @Test
     fun loadOfSettings() {
         val repo = ParleyApp.instance.repo
-        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         app.parley.android.ui.components.Toasts.clear()
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Settings
         app.parley.android.ui.Tabs.opened.clear(); app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Settings)

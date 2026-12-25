@@ -1393,4 +1393,13 @@ export const sk: Translation<typeof en> = {
   "mode.dnd": "Nerušiť",
   "mode.focusHint": "Upozornia vás len obľúbení a zmienky",
   "mode.dndHint": "Žiadne upozornenia a hovory nebudú zvoniť",
+  "tips.protect": "Chráňte svoj účet",
+  "tips.twoStep": "Pri prihlásení na novom zariadení žiadať druhý kód.",
+  "tips.passkey": "Prihláste sa odtlačkom prsta, tvárou alebo zámkou obrazovky.",
+  "tips.account": "Majte pracovné a osobné čety oddelene v jednom zariadení.",
+  "storageLow.title": "Úložisko je takmer plné",
+  "storageLow.full": "Úložisko je plné",
+  "storageLow.text": "V tomto zariadení zostáva {free}. Uvoľnite miesto, aby sa dali ukladať nové správy, fotky a videá.",
+  "storageLow.phone": "Otvoriť nastavenia úložiska telefónu",
+  "manage.otherApps": "Ostatné aplikácie",
 };

@@ -1401,4 +1401,13 @@ export const pl: Translation<typeof en> = {
   "mode.dnd": "Nie przeszkadzać",
   "mode.focusHint": "Powiadomią Cię tylko ulubieni i wzmianki",
   "mode.dndHint": "Brak powiadomień, a połączenia nie będą dzwonić",
+  "tips.protect": "Chroń swoje konto",
+  "tips.twoStep": "Proś o drugi kod przy logowaniu na nowym urządzeniu.",
+  "tips.passkey": "Loguj się odciskiem palca, twarzą lub blokadą ekranu.",
+  "tips.account": "Oddziel czaty służbowe od prywatnych na jednym urządzeniu.",
+  "storageLow.title": "Pamięć prawie pełna",
+  "storageLow.full": "Pamięć pełna",
+  "storageLow.text": "Na tym urządzeniu zostało {free}. Zwolnij miejsce, aby zapisywać nowe wiadomości, zdjęcia i filmy.",
+  "storageLow.phone": "Otwórz ustawienia pamięci telefonu",
+  "manage.otherApps": "Inne aplikacje",
 };

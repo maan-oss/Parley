@@ -1376,4 +1376,13 @@ export const ro: Translation<typeof en> = {
   "mode.dnd": "Nu deranja",
   "mode.focusHint": "Te vor alerta doar favoritele și mențiunile",
   "mode.dndHint": "Fără alerte, iar apelurile nu vor suna",
+  "tips.protect": "Protejează-ți contul",
+  "tips.twoStep": "Cere un al doilea cod când te conectezi pe un dispozitiv nou.",
+  "tips.passkey": "Conectează-te cu amprenta, fața sau blocarea ecranului.",
+  "tips.account": "Ține separate conversațiile de serviciu și cele personale pe un singur dispozitiv.",
+  "storageLow.title": "Spațiul de stocare e aproape plin",
+  "storageLow.full": "Spațiul de stocare e plin",
+  "storageLow.text": "Pe acest dispozitiv au rămas {free}. Eliberează spațiu ca să se poată salva mesaje, fotografii și videoclipuri noi.",
+  "storageLow.phone": "Deschide setările de stocare ale telefonului",
+  "manage.otherApps": "Alte aplicații",
 };

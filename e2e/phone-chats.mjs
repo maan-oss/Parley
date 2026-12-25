@@ -11,8 +11,8 @@ const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "phone-chats
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 25000;
-const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "phone-pass-1" };
-const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "phone-pass-2" };
+const ADA = { name: "Ada Lovelace", handle: `ada${R}`, pw: "phone-Pass-1" };
+const BEN = { name: "Ben Okafor", handle: `ben${R}`, pw: "phone-Pass-2" };
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const log = (ok, label, extra = "") => {
   if (!ok) process.exitCode = 1;
