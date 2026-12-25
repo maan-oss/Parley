@@ -1,10 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.18.0",
-  "code": 40,
-  "keep": [9],
+  "name": "2.19.0",
+  "code": 41,
+  "keep": [
+    9
+  ],
   "notes": {
-    "en-GB": "• 16 new hand-drawn chat wallpapers\n• Plans: link previews, clearer date and place menus, flags beside currencies, and photos you can swipe through\n• Rename your linked devices and see their details\n• Booked calls show up straight away\n• A cleaner QR code page\n• Tidier settings and clearer wording in 68 languages\n• Lots of small fixes"
+    "en-GB": "• New sign up, one simple step at a time\n• Bring your earlier chats to a new phone: choose how far back and which chats, and they sync in the background\n• View once messages now stay as Opened. You can ask to see one again, and the sender decides\n• Import from other apps and chat backup, redrawn\n• Stronger passwords, passkeys and app lock\n• Thumbs up and down on frosted glass in channels\n• Lots of fixes"
   }
 }
