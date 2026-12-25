@@ -265,11 +265,6 @@ class StoreShots {
         Thread.sleep(3000)
         settle(2500)
         shot("6-updates")
-        run {
-            val r = ParleyApp.instance.repo
-            val own = runBlocking { r.engine.statusesOf(r.engine.me()!!.id) }
-            own.forEach { st -> println("OWN status kind=${st.kind} waiting=${st.waiting} src='${st.src}' poster='${st.poster}'"); println("OWN media bytes=" + runCatching { runBlocking { r.engine.media(st.src).size } }.let { it.getOrNull() ?: it.exceptionOrNull().toString() }); println("OWN picture=" + runBlocking { kotlinx.coroutines.withTimeoutOrNull(8000) { r.picture(st.src, maxSide = 2560) } }) }
-        }
         compose.mainClock.autoAdvance = false
         runCatching { compose.onAllNodesWithText("Marcus Johnson").onFirst().performClick() }
         // As ScreenShots does: until the caption is on screen, then the picture's time to come in.
@@ -404,7 +399,12 @@ class StoreShots {
         val his = marcus.sendMedia(chat, "image", p.bytes, p.mime, meta, "", null)
         marcus.sendText(chat, "And this is the place. Look before she\u2019s home", null)
         wait("his") { repo.engine.messages(own, null, 20).any { it.id == his && !it.waiting } && repo.engine.messages(own, null, 20).any { it.id == mine && it.metaJson.contains("askedBy") } }
-        runBlocking { repo.engine.act(JSONObject().put("type", "chat").put("chatId", own).put("patch", JSONObject().put("wallpaper", "plus-dawn")).toString()) }
+        runBlocking { repo.engine.act(JSONObject().put("type", "chat").put("chatId", own).put("patch", JSONObject().put("wallpaper", "desert-dunes")).toString()) }
+        // Now that she is a contact, his face opens on her phone.
+        runBlocking { marcus.setSettings(JSONObject().put("photoVisibility", "everyone").put("lastSeen", "everyone").toString()) }
+        Thread.sleep(2000)
+        wait("face") { photoOf(marcus).isNotEmpty() }
+        runBlocking { repo.refresh() }
         app()
         open(own)
         shot("11-once")
