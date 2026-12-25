@@ -348,9 +348,6 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
               </span>
             ))}
           </div>
-          <p data-in className="mt-4 max-w-[27ch] text-[16px] leading-[1.45] text-balance text-[#f2ede3]/55 md:mt-[1.6vw] md:max-w-none md:text-[clamp(18px,1.5vw,22px)] [@media(max-height:520px)]:hidden" style={{ "--i": 460 } as CSSProperties}>
-            {t("auth.welcome.tagline")}
-          </p>
         </div>
         <div className="flex w-full max-w-[440px] flex-col items-stretch gap-1 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] md:mt-[3vw] md:w-auto md:max-w-none md:flex-row md:items-center md:gap-2 md:px-0 md:pb-0 [@media(max-height:520px)]:flex-row [@media(max-height:520px)]:gap-2 [@media(max-height:520px)]:pb-3">
           <button type="button" data-in data-way="up" onClick={() => choose.current("up")} className={`${way} bg-[#f2ede3] px-9 font-semibold text-[#141311] hover:bg-white active:bg-[#e4ded2]`} style={{ "--i": 760 } as CSSProperties}>

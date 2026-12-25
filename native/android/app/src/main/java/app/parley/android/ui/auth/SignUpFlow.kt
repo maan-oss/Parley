@@ -51,6 +51,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.contentDescription
@@ -68,6 +69,7 @@ import app.parley.android.data.PhoneProof
 import app.parley.android.data.SocialSignIn
 import app.parley.android.data.t
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -116,9 +118,8 @@ internal fun SocialButtons(bot: BotCheck, offer: PhoneProof.Config, onSocial: (S
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         for (p in offer.providers) {
             Row(
-                Modifier.fillMaxWidth().height(52.dp).clip(CircleShape)
-                    .then(if (night) Modifier.border(1.dp, ink.copy(alpha = 0.22f), CircleShape) else Modifier.background(c.foreground.copy(alpha = 0.055f)))
-                    .press(scaleTo = 0.97f, enabled = busy == null) { go(p) },
+                Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, enabled = busy == null) { go(p) }
+                    .glass(if (night) app.parley.android.ui.theme.Dark else c, CircleShape),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
@@ -197,7 +198,7 @@ private fun PhotoPick(photo: ByteArray?, onPhoto: (ByteArray) -> Unit) {
         Modifier.clip(RoundedCornerShape(24.dp)).press(scaleTo = 0.97f) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }.padding(horizontal = 12.dp, vertical = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(Modifier.size(116.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(116.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) {
             if (shown != null) androidx.compose.foundation.Image(shown, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
             else Icon(Lucide.camera, c.foreground.copy(alpha = 0.6f), size = 34.dp, stroke = 1.6f)
         }
@@ -327,22 +328,6 @@ private fun CountryList(value: String?, onPick: (String) -> Unit) {
             }
         }
     }
-}
-
-/** The pictures over the questions (public/onboarding on the website), in the empty pages' own style, each with one drawn for the night. */
-internal enum class StepPicture(val day: Int, val night: Int) {
-    Phone(R.drawable.onb_phone, R.drawable.onb_phone_night), Code(R.drawable.onb_code, R.drawable.onb_code_night), Birthday(R.drawable.onb_birthday, R.drawable.onb_birthday_night),
-    Username(R.drawable.onb_username, R.drawable.onb_username_night), Password(R.drawable.onb_password, R.drawable.onb_password_night), Recovery(R.drawable.onb_recovery, R.drawable.onb_recovery_night),
-    SignIn(R.drawable.onb_signin, R.drawable.onb_signin_night),
-}
-
-/** A question's picture. While the keyboard is up it steps aside, so the question and its field have the room. */
-@Composable
-internal fun StepArt(picture: StepPicture, away: Boolean = false) {
-    AnimatedVisibility(!away, enter = fadeIn(tween(240)) + expandVertically(tween(320)), exit = fadeOut(tween(140)) + shrinkVertically(tween(300))) {
-        androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(if (P.colors.dark) picture.night else picture.day), null, Modifier.padding(top = 12.dp, bottom = 14.dp).size(156.dp))
-    }
-    if (away) Spacer(Modifier.height(18.dp))
 }
 
 /** The top of every screen here: Back, and how far along this is in the middle of the same row. */
@@ -526,8 +511,8 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
             ) { (screen, coding) ->
                 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                     // The name's picture is the person's own.
-                    if (screen == "name") { Spacer(Modifier.height(20.dp)); PhotoPick(photo) { photo = it }; Spacer(Modifier.height(16.dp)) }
-                    else StepArt(when (screen) { "phone" -> if (coding) StepPicture.Code else StepPicture.Phone; "birth" -> StepPicture.Birthday; "handle" -> StepPicture.Username; else -> StepPicture.Password }, away = keysUp)
+                    if (screen == "name") { Spacer(Modifier.height(20.dp)); Box(Modifier.beat(0)) { PhotoPick(photo) { photo = it } }; Spacer(Modifier.height(16.dp)) }
+                    else StepArt(when (screen) { "phone" -> if (coding) "code" else "phone"; "birth" -> "birthday"; "handle" -> "username"; else -> "password" }, away = keysUp)
                     Txt(
                         when (screen) {
                             "phone" -> t(if (coding) "auth.step.code" else "auth.step.phoneProof")
@@ -536,62 +521,55 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                             "handle" -> t("auth.step.username")
                             else -> t("auth.step.password")
                         },
-                        P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), align = TextAlign.Center,
+                        P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), align = TextAlign.Center, modifier = Modifier.beat(1),
                     )
-                    val why = when (screen) {
-                        "phone" -> if (coding) t("auth.code.sentTo", "number" to app.parley.android.data.Dial.shown(sentTo)) else t(if (offer.required) "auth.field.phoneProofHint" else "errors.auth.phoneRequired")
-                        "birth" -> t("auth.field.birthDateHint")
-                        "name" -> t("auth.step.nameWhy")
-                        "handle" -> t("auth.step.usernameWhy")
-                        else -> t("auth.field.passwordRule", "min" to 8)
-                    }
-                    Txt(why, P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 330.dp))
+                    // Only what the question can't be answered without: that a text is coming, and the number it went to.
+                    if (screen == "phone" && (coding || offer.required)) Txt(
+                        if (coding) app.parley.android.data.Dial.shown(sentTo) else t("auth.field.phoneProofHint"),
+                        P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.beat(2).padding(top = 8.dp).widthIn(max = 330.dp),
+                    )
                     Spacer(Modifier.height(19.dp))
-                    when (screen) {
-                        "phone" -> if (coding) {
-                            Spacer(Modifier.height(9.dp))
-                            CodeBoxes(smsCode, { smsCode = it; error = null; if (it.length == 6) checkCode() }, t("auth.field.smsCode"), wrong = error != null, enabled = !busy)
-                            Under(null, error)
-                            Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                                Txt(t("auth.code.change"), P.type.subhead.copy(fontSize = 15.sp), weight = FontWeight.Medium, modifier = Modifier.press(enabled = !busy) { back() }.padding(vertical = 8.dp))
-                                Txt(
-                                    if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"),
-                                    P.type.subhead.copy(fontSize = 15.sp), weight = FontWeight.Medium, color = if (resendIn > 0 || busy) c.mutedForeground else c.foreground,
-                                    modifier = Modifier.press(enabled = resendIn == 0 && !busy) { sendCode() }.padding(vertical = 8.dp),
-                                )
+                    Column(Modifier.fillMaxWidth().beat(3), horizontalAlignment = Alignment.CenterHorizontally) {
+                        when (screen) {
+                            "phone" -> if (coding) {
+                                Spacer(Modifier.height(9.dp))
+                                CodeBoxes(smsCode, { smsCode = it; error = null; if (it.length == 6) checkCode() }, t("auth.field.smsCode"), wrong = error != null, enabled = !busy)
+                                Under(null, error)
+                                androidx.compose.foundation.layout.FlowRow(Modifier.padding(top = 18.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    SmallGlass(t("auth.code.change"), enabled = !busy) { back() }
+                                    SmallGlass(if (resendIn > 0) t("auth.code.resend") + " (0:" + resendIn.toString().padStart(2, '0') + ")" else t("auth.code.resend"), enabled = resendIn == 0 && !busy) { sendCode() }
+                                }
+                            } else {
+                                Spacer(Modifier.height(9.dp))
+                                PhoneField(country, digits, { a, b -> country = a; digits = b; error = null }, invalid = error != null, onDone = next)
+                                Under(null, error)
                             }
-                        } else {
-                            Spacer(Modifier.height(9.dp))
-                            PhoneField(country, digits, { a, b -> country = a; digits = b; error = null }, invalid = error != null, onDone = next)
-                            Under(null, error)
-                        }
-                        "birth" -> {
-                            BirthDateField(birth, { birth = it; birthShown = ageGate(it) == "tooYoung" }, invalid = birthShown && age != "ok", onDone = next, opening = opening)
-                            Under(null, if (!birthShown || age == "ok") null else t(if (age == "tooYoung") "errors.auth.tooYoung" else "errors.auth.birthDateNeeded"))
-                        }
-                        "name" -> {
-                                FloatField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.focusRequester(opening), height = 64.dp, big = true, capitalize = true)
-                            Spacer(Modifier.height(5.dp))
-                                FloatField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), height = 64.dp, big = true, ime = ImeAction.Done, onDone = next, capitalize = true)
-                        }
-                        "handle" -> {
-                            // Letters and numbers only (capitals are taken as small letters), with its "@" in front.
-                            FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), height = 64.dp, big = true, onDone = next, prefix = "@", ime = ImeAction.Done)
-                            Under(if (handle.length >= 3) null else t("auth.field.usernameHint"), if (taken) t("errors.auth.handleTaken") else null)
-                            // Offered once the keyboard is down, so they never jump about under a thumb that's still typing.
-                            AnimatedVisibility((taken || handle.isEmpty()) && ideas.isNotEmpty() && !keysUp, enter = fadeIn(tween(200)) + expandVertically(tween(260)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
-                                androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    for (idea in ideas) {
-                                        Box(Modifier.height(38.dp).clip(CircleShape).background(c.field).border(1.dp, c.foreground.copy(alpha = 0.1f), CircleShape).press(scaleTo = 0.95f) { handle = idea }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
-                                            Txt("@$idea", P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.Medium, maxLines = 1)
+                            "birth" -> {
+                                BirthDateField(birth, { birth = it; birthShown = ageGate(it) == "tooYoung" }, invalid = birthShown && age != "ok", onDone = next, opening = opening)
+                                Under(null, if (!birthShown || age == "ok") null else t(if (age == "tooYoung") "errors.auth.tooYoung" else "errors.auth.birthDateNeeded"))
+                            }
+                            "name" -> {
+                                    FloatField(first, { first = it.take(maxOf(1, 40 - family.length - 1)) }, t("auth.field.firstName"), Modifier.focusRequester(opening), height = 64.dp, big = true, capitalize = true)
+                                Spacer(Modifier.height(5.dp))
+                                    FloatField(family, { family = it.take(maxOf(1, 40 - first.length - 1)) }, t("auth.field.lastName"), height = 64.dp, big = true, ime = ImeAction.Done, onDone = next, capitalize = true)
+                            }
+                            "handle" -> {
+                                // Letters and numbers only (capitals are taken as small letters), with its "@" in front.
+                                FloatField(handle, { handle = it.trim().lowercase(Locale.ROOT).filter { ch -> ch in 'a'..'z' || ch in '0'..'9' }.take(24); error = null }, t("auth.field.username"), Modifier.focusRequester(opening), height = 64.dp, big = true, onDone = next, prefix = "@", ime = ImeAction.Done)
+                                Under(if (handle.isEmpty() || handle.length >= 3) null else t("auth.field.addMore", "count" to 3 - handle.length), if (taken) t("errors.auth.handleTaken") else null)
+                                // Offered once the keyboard is down, so they never jump about under a thumb that's still typing.
+                                AnimatedVisibility((taken || handle.isEmpty()) && ideas.isNotEmpty() && !keysUp, enter = fadeIn(tween(200)) + expandVertically(tween(260)), exit = fadeOut(tween(120)) + shrinkVertically(tween(200))) {
+                                    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth().padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        for (idea in ideas) {
+                                            SmallGlass("@$idea") { handle = idea }
                                         }
                                     }
                                 }
                             }
-                        }
-                        else -> {
-                                FloatField(password, { password = it; error = null }, t("auth.field.password"), Modifier.focusRequester(opening), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
-                                Under(if (password.isEmpty() || password.length >= 8) null else t("auth.field.addMore", "count" to 8 - password.length))
+                            else -> {
+                                    FloatField(password, { password = it; error = null }, t("auth.field.password"), Modifier.focusRequester(opening), height = 64.dp, big = true, password = true, ime = ImeAction.Done, onDone = next)
+                                    Under(if (password.isEmpty() || password.length >= 8) null else t("auth.field.addMore", "count" to 8 - password.length))
+                            }
                         }
                     }
                     if (screen != "phone" && error != null) { Spacer(Modifier.height(10.dp)); ErrorLine(error) }
@@ -599,15 +577,46 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                 }
             }
             if (at == last && !keysUp) Legal(context)
-            Box(
-                Modifier.fillMaxWidth().padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp).height(56.dp).press(enabled = ok && !busy, scaleTo = 0.97f) { next() }
-                    .then(if (ok) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f))),
-                contentAlignment = Alignment.Center,
-            ) {
-                if (busy) app.parley.android.ui.components.Spinner(if (ok) c.metalText else c.foreground, 20.dp)
-                else Txt(if (at < last) t("common.next") else t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = if (ok) c.metalText else c.foreground.copy(alpha = 0.66f))
+            MainButton(if (at < last) t("common.next") else t("auth.mode.signUp"), Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = ok, busy = busy) { next() }
+        }
+    }
+}
+
+/**
+ * The one main button of a screen here: ink metal once the answer is in, and until then the same glass every other button has. Going
+ * from one to the other the metal comes up through the glass.
+ */
+@Composable
+internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Boolean = true, busy: Boolean = false, onClick: () -> Unit) {
+    val c = P.colors
+    val lit by androidx.compose.animation.core.animateFloatAsState(if (ready) 1f else 0f, tween(260), label = "ready")
+    Box(modifier.fillMaxWidth().height(56.dp).press(enabled = ready && !busy, scaleTo = 0.97f, onClick = onClick), contentAlignment = Alignment.Center) {
+        if (lit < 1f) Box(Modifier.fillMaxSize().glass(c, CircleShape))
+        if (lit > 0f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = lit }.metal(c, CircleShape))
+        val ink = androidx.compose.ui.graphics.lerp(c.foreground.copy(alpha = 0.66f), c.metalText, lit)
+        androidx.compose.animation.Crossfade(busy, animationSpec = tween(160), label = "busy") { b ->
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                if (b) app.parley.android.ui.components.Spinner(ink, 20.dp) else Txt(text, P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp), color = ink)
             }
         }
+    }
+}
+
+/** The second button of a screen, as wide as the main one: glass. */
+@Composable
+internal fun GlassWide(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = P.colors
+    Box(modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onClick).glass(c, CircleShape), contentAlignment = Alignment.Center) {
+        Txt(text, P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp))
+    }
+}
+
+/** A small button: a pill of the same glass. */
+@Composable
+internal fun SmallGlass(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+    val c = P.colors
+    Box(modifier.height(42.dp).press(enabled = enabled, scaleTo = 0.95f, onClick = onClick).glass(c, CircleShape).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+        Txt(text, P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, color = if (enabled) c.foreground else c.mutedForeground, maxLines = 1)
     }
 }
 

@@ -4778,8 +4778,8 @@ export function StepDots({ count, at, label, name, className }: { count: number;
         <span
           key={i}
           className={cn(
-            "h-1 w-7 rounded-full transition-[background-color] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]",
-            i <= at ? "bg-foreground" : "bg-foreground/15",
+            "h-1 w-7 rounded-full bg-foreground/15 before:block before:h-full before:origin-left before:rounded-full before:bg-foreground before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] rtl:before:origin-right",
+            i <= at ? "before:scale-x-100" : "before:scale-x-0",
           )}
         />
       ))}

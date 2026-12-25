@@ -247,37 +247,25 @@ private val MARKS = mapOf(
     "messenger" to "M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13",
 )
 
-private val TILES = mapOf(
-    "whatsapp" to (Color(0xFF2FD46F) to Color(0xFF12824A)),
-    "telegram" to (Color(0xFF4FC3F2) to Color(0xFF1B74B6)),
-    "messenger" to (Color(0xFF4FA8FF) to Color(0xFF7A3CFF)),
-    "instagram" to (Color(0xFFFA7E1E) to Color(0xFF962FBF)),
-    "imessage" to (Color(0xFF4A4E57) to Color(0xFF0C0D10)),
-    "parley" to (Color(0xFF3A3835) to Color(0xFF141311)),
-)
-
-/** A source's mark: its logo in its tile, which enters with a small turn and settles (import-chats.tsx SourceMark). */
+/** A source's mark: its logo on the app's own metal, which enters with a small turn and settles (import-chats.tsx SourceMark). */
 @Composable
 fun SourceMark(source: String, size: Dp = 56.dp, pulse: Boolean = false) {
     val reduce = LocalReduceMotion.current
-    val (a, b) = TILES[source] ?: (Color.Gray to Color.DarkGray)
+    val c = P.colors
     val corner = if (size <= 36.dp) 11.dp else 20.dp
-    val brush = if (source == "instagram") Brush.linearGradient(listOf(Color(0xFFFEDA75), Color(0xFFFA7E1E), Color(0xFFD62976), Color(0xFF962FBF), Color(0xFF4F5BD5)), Offset(0f, Float.POSITIVE_INFINITY), Offset(Float.POSITIVE_INFINITY, 0f))
-    else Brush.linearGradient(listOf(a, b), Offset(0f, 0f), Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY))
     val enter = remember { Animatable(if (reduce) 1f else 0f) }
     LaunchedEffect(Unit) { if (!reduce) enter.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 420f)) }
     Box(contentAlignment = Alignment.Center) {
         if (pulse && !reduce) {
             val wave = rememberInfiniteTransition(label = "pulse")
             val k by wave.animateFloat(0f, 1f, infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Restart), label = "k")
-            Box(Modifier.size(size).graphicsLayer { scaleX = 1f + 0.22f * k; scaleY = 1f + 0.22f * k; alpha = 0.45f * (1f - k) }.clip(RoundedCornerShape(corner)).background(brush))
+            Box(Modifier.size(size).graphicsLayer { scaleX = 1f + 0.22f * k; scaleY = 1f + 0.22f * k; alpha = 0.45f * (1f - k) }.metal(c, RoundedCornerShape(corner), lifted = false))
         }
         Box(
             Modifier.size(size).graphicsLayer {
                 val s = 0.5f + 0.5f * enter.value
                 scaleX = s; scaleY = s; rotationZ = -10f * (1f - enter.value)
-            }.clip(RoundedCornerShape(corner)).background(brush)
-                .background(Brush.verticalGradient(0f to Color.White.copy(alpha = 0.18f), 0.06f to Color.Transparent)),
+            }.metal(c, RoundedCornerShape(corner), lifted = false),
             contentAlignment = Alignment.Center,
         ) { SourceGlyph(source, size * 0.5f) }
     }
@@ -285,28 +273,29 @@ fun SourceMark(source: String, size: Dp = 56.dp, pulse: Boolean = false) {
 
 @Composable
 private fun SourceGlyph(source: String, size: Dp) {
+    val ink = P.colors.metalText
     val mark = MARKS[source]
     if (mark != null) {
         val path = remember(source) { PathParser().parsePathString(mark).toPath().apply { fillType = PathFillType.EvenOdd } }
         androidx.compose.foundation.Canvas(Modifier.size(size)) {
-            scale(this.size.width / 24f, pivot = Offset.Zero) { drawPath(path, Color.White) }
+            scale(this.size.width / 24f, pivot = Offset.Zero) { drawPath(path, ink) }
         }
     } else if (source == "instagram") {
         // The camera outline: a rounded square, its lens and the dot.
         androidx.compose.foundation.Canvas(Modifier.size(size)) {
             val w = this.size.width
             val stroke = androidx.compose.ui.graphics.drawscope.Stroke(width = w * 0.095f)
-            drawRoundRect(Color.White, topLeft = Offset(w * 0.06f, w * 0.06f), size = androidx.compose.ui.geometry.Size(w * 0.88f, w * 0.88f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.26f), style = stroke)
-            drawCircle(Color.White, radius = w * 0.2f, center = Offset(w / 2, w / 2), style = stroke)
-            drawCircle(Color.White, radius = w * 0.06f, center = Offset(w * 0.74f, w * 0.26f))
+            drawRoundRect(ink, topLeft = Offset(w * 0.06f, w * 0.06f), size = androidx.compose.ui.geometry.Size(w * 0.88f, w * 0.88f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(w * 0.26f), style = stroke)
+            drawCircle(ink, radius = w * 0.2f, center = Offset(w / 2, w / 2), style = stroke)
+            drawCircle(ink, radius = w * 0.06f, center = Offset(w * 0.74f, w * 0.26f))
         }
     } else {
         // iMessage: a speech bubble.
         androidx.compose.foundation.Canvas(Modifier.size(size)) {
             val w = this.size.width
-            drawOval(Color.White, topLeft = Offset(0f, w * 0.06f), size = androidx.compose.ui.geometry.Size(w, w * 0.78f))
+            drawOval(ink, topLeft = Offset(0f, w * 0.06f), size = androidx.compose.ui.geometry.Size(w, w * 0.78f))
             val tail = androidx.compose.ui.graphics.Path().apply { moveTo(w * 0.2f, w * 0.62f); quadraticTo(w * 0.18f, w * 0.88f, w * 0.04f, w * 0.96f); quadraticTo(w * 0.36f, w * 0.94f, w * 0.48f, w * 0.78f); close() }
-            drawPath(tail, Color.White)
+            drawPath(tail, ink)
         }
     }
 }
@@ -489,7 +478,6 @@ private fun SourceTile(which: String, wide: Boolean, index: Int, reduce: Boolean
         SourceMark(which)
         Column {
             Txt(Imported.SOURCE[which].orEmpty(), P.type.bodyMedium.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
-            Txt(t("settings.import.source.$which"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
         }
     }
     val m = modifier.graphicsLayer {
@@ -499,7 +487,7 @@ private fun SourceTile(which: String, wide: Boolean, index: Int, reduce: Boolean
         scaleX = s; scaleY = s
     }.glass(c, shape).press(scaleTo = 0.97f, onClick = onClick).semantics { contentDescription = "${Imported.SOURCE[which]}. ${t("settings.import.source.$which")}" }.padding(16.dp)
     if (wide) Row(m, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { body() }
-    else Column(m.heightIn(min = 148.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) { body() }
+    else Column(m, verticalArrangement = Arrangement.spacedBy(12.dp)) { body() }
 }
 
 @Composable
@@ -518,11 +506,11 @@ private fun HowToExport(always: Boolean) {
     val turn by animateFloatAsState(if (open) 180f else 0f, spring(dampingRatio = 0.8f, stiffness = 500f), label = "turn")
     Column(Modifier.padding(top = 6.dp)) {
         Row(
-            Modifier.clip(CircleShape).clickable(interactionSource = null, indication = null) { open = !open }.padding(vertical = 6.dp, horizontal = 4.dp),
+            Modifier.align(Alignment.CenterHorizontally).height(42.dp).press(scaleTo = 0.95f) { open = !open }.glass(c, CircleShape).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            Txt(t("settings.import.how.title"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, weight = FontWeight.Medium)
-            Icon(Lucide.chevronDown, c.mutedForeground, Modifier.graphicsLayer { rotationZ = turn }, size = 15.dp, stroke = 2f)
+            Txt(t("settings.import.how.title"), P.type.subhead.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold)
+            Icon(Lucide.chevronDown, c.foreground, Modifier.graphicsLayer { rotationZ = turn }, size = 15.dp, stroke = 2f)
         }
         AnimatedVisibility(open, enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 380f)) + fadeIn(), exit = shrinkVertically(tween(220)) + fadeOut(tween(160))) {
             Column(Modifier.padding(top = 10.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {

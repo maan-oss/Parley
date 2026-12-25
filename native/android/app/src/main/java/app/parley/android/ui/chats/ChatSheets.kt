@@ -455,32 +455,33 @@ object InviteSheet {
                     Txt(t("settings.qr.copyLink"), P.type.subhead, weight = FontWeight.SemiBold)
                 }
             }
+            fun target(label: String, run: (String, String) -> Unit) = label to run
             val targets = listOf(
-                Triple("WhatsApp", Color(0xFF25D366)) { m: String, _: String -> openUri("https://wa.me/?text=${android.net.Uri.encode(m)}") },
-                Triple("Instagram", Color(0xFFE91E63)) { m: String, _: String -> copy(m, t("settings.invite.pasteHint")); openUri("https://www.instagram.com/direct/inbox/") },
-                Triple("Telegram", Color(0xFF2AABEE)) { m: String, u: String -> openUri("https://t.me/share/url?url=${android.net.Uri.encode(u)}&text=${android.net.Uri.encode(m.replace(u, "").trim())}") },
-                Triple(t("settings.invite.sms"), Color(0xFF34C759)) { m: String, _: String -> openUri("sms:?&body=${android.net.Uri.encode(m)}") },
-                Triple(t("settings.invite.email"), c.foreground) { m: String, _: String -> openUri("mailto:?body=${android.net.Uri.encode(m)}") },
-                Triple(t("common.more"), c.foreground.copy(alpha = 0.08f)) { m: String, u: String ->
+                target("WhatsApp") { m: String, _: String -> openUri("https://wa.me/?text=${android.net.Uri.encode(m)}") },
+                target("Instagram") { m: String, _: String -> copy(m, t("settings.invite.pasteHint")); openUri("https://www.instagram.com/direct/inbox/") },
+                target("Telegram") { m: String, u: String -> openUri("https://t.me/share/url?url=${android.net.Uri.encode(u)}&text=${android.net.Uri.encode(m.replace(u, "").trim())}") },
+                target(t("settings.invite.sms")) { m: String, _: String -> openUri("sms:?&body=${android.net.Uri.encode(m)}") },
+                target(t("settings.invite.email")) { m: String, _: String -> openUri("mailto:?body=${android.net.Uri.encode(m)}") },
+                target(t("common.more")) { m: String, u: String ->
                     context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, m), null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 },
             )
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 targets.chunked(3).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        row.forEachIndexed { i, (label, tile, run) ->
+                        row.forEachIndexed { i, (label, run) ->
                             Column(Modifier.weight(1f).clickable(enabled = url != null, interactionSource = null, indication = null) { url?.let { run(message(it), it) } }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Box(Modifier.size(62.dp).clip(RoundedCornerShape(19.dp)).background(if (label == "Instagram") androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFFF9A825), Color(0xFFE91E63), Color(0xFF7B1FA2))) else androidx.compose.ui.graphics.SolidColor(tile)), contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(62.dp).metal(c, RoundedCornerShape(19.dp)), contentAlignment = Alignment.Center) {
                                     when (label) {
                                         "WhatsApp" -> Box {
-                                            Icon(app.parley.android.ui.icons.Glyphs.whatsappBubble, Color.White, size = 30.dp, filled = true, stroke = 0.01f)
-                                            Icon(app.parley.android.ui.icons.Glyphs.whatsappPhone, Color(0xFF25D366), size = 30.dp, filled = true, stroke = 0.01f)
+                                            Icon(app.parley.android.ui.icons.Glyphs.whatsappBubble, c.metalText, size = 30.dp, filled = true, stroke = 0.01f)
+                                            Icon(app.parley.android.ui.icons.Glyphs.whatsappPhone, c.metalMid, size = 30.dp, filled = true, stroke = 0.01f)
                                         }
-                                        "Instagram" -> Icon(app.parley.android.ui.icons.Glyphs.instagram, Color.White, size = 28.dp, stroke = 1.9f)
-                                        "Telegram" -> Icon(app.parley.android.ui.icons.Glyphs.telegram, Color.White, size = 30.dp, filled = true, stroke = 0.01f)
-                                        t("settings.invite.sms") -> Icon(Lucide.messageSquareText, Color.White, size = 27.dp, stroke = 2f)
-                                        t("settings.invite.email") -> Icon(Lucide.mail, c.background, size = 27.dp, stroke = 2f)
-                                        else -> Icon(Lucide.share2, c.foreground, size = 25.dp, stroke = 2f)
+                                        "Instagram" -> Icon(app.parley.android.ui.icons.Glyphs.instagram, c.metalText, size = 28.dp, stroke = 1.9f)
+                                        "Telegram" -> Icon(app.parley.android.ui.icons.Glyphs.telegram, c.metalText, size = 30.dp, filled = true, stroke = 0.01f)
+                                        t("settings.invite.sms") -> Icon(Lucide.messageSquareText, c.metalText, size = 27.dp, stroke = 2f)
+                                        t("settings.invite.email") -> Icon(Lucide.mail, c.metalText, size = 27.dp, stroke = 2f)
+                                        else -> Icon(Lucide.share2, c.metalText, size = 25.dp, stroke = 2f)
                                     }
                                 }
                                 Txt(label, P.type.caption.copy(fontSize = 12.5.sp), weight = FontWeight.Medium, maxLines = 1, align = TextAlign.Center)

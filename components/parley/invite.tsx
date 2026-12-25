@@ -37,25 +37,18 @@ export function useMyLink(): string | null {
   return token && typeof window !== "undefined" ? `${window.location.origin}/add/${token}` : null;
 }
 
-// The apps a link is most often sent through, as their own marks, in their own colours.
+// The apps a link is most often sent through: their own marks, in the app's ink.
 function WhatsAppMark() {
   return (
     <svg viewBox="2 2 20 20" width="32" height="32" aria-hidden>
-      <path fill="#25D366" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" />
-      <path fill="#fff" d="M16.3 15c-.2.5-1 1-1.5 1-.4.1-.9.1-1.4-.1a12 12 0 0 1-5.4-4.4c-.5-.7-.9-1.6-.9-2.4 0-.9.5-1.3.7-1.5.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .4.3l.6 1.4c.1.1.1.3 0 .4l-.2.4-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.4.7c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z" />
+      <path fill="currentColor" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" />
+      <path fill="var(--card)" d="M16.3 15c-.2.5-1 1-1.5 1-.4.1-.9.1-1.4-.1a12 12 0 0 1-5.4-4.4c-.5-.7-.9-1.6-.9-2.4 0-.9.5-1.3.7-1.5.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .4.3l.6 1.4c.1.1.1.3 0 .4l-.2.4-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.4.7c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z" />
     </svg>
   );
 }
 function InstagramMark() {
   return (
-    <svg viewBox="2.6 2.6 18.8 18.8" width="29" height="29" aria-hidden fill="none" stroke="url(#invite-ig)" strokeWidth="2">
-      <defs>
-        <linearGradient id="invite-ig" x1="4" y1="20" x2="20" y2="4" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#f9a825" />
-          <stop offset="0.55" stopColor="#e91e63" />
-          <stop offset="1" stopColor="#9c34b8" />
-        </linearGradient>
-      </defs>
+    <svg viewBox="2.6 2.6 18.8 18.8" width="29" height="29" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
       <rect x="4" y="4" width="16" height="16" rx="5" />
       <circle cx="12" cy="12" r="3.6" />
       <circle cx="16.8" cy="7.2" r="0.4" />
@@ -65,23 +58,17 @@ function InstagramMark() {
 function TelegramMark() {
   return (
     <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
-      <circle cx="12" cy="12" r="12" fill="#2AABEE" />
-      <path fill="#fff" d="m5.2 11.6 11.6-4.5c.5-.2 1 .1.8 1l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.7-.6.1-.9Z" />
+      <circle cx="12" cy="12" r="12" fill="currentColor" />
+      <path fill="var(--card)" d="m5.2 11.6 11.6-4.5c.5-.2 1 .1.8 1l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.7-.6.1-.9Z" />
     </svg>
   );
 }
 
-// iMessage: a bubble in the green of a phone's messages, lighter at the top, its tail curling out of the lower left.
+// iMessage: a bubble, its tail curling out of the lower left.
 function MessagesMark() {
   return (
     <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden>
-      <defs>
-        <linearGradient id="invite-im" x1="16" y1="3" x2="16" y2="28.5" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#67F07A" />
-          <stop offset="1" stopColor="#0BBF2C" />
-        </linearGradient>
-      </defs>
-      <path fill="url(#invite-im)" d="M16 3.2C8.400 3.200 2.200 8.200 2.200 14.500c0 3.700 2.200 7 5.600 9.100.5.300.7.800.5 1.300-.4 1.100-1.200 2.100-2.200 2.800-.4.300-.2.900.3.900 2.300 0 4.400-.8 6-2.200.4-.4 1-.6 1.600-.5.700.1 1.300.1 2 .1 7.600 0 13.800-5.100 13.800-11.500S23.600 3.200 16 3.200Z" />
+      <path fill="currentColor" d="M16 3.2C8.400 3.200 2.200 8.200 2.200 14.500c0 3.700 2.200 7 5.600 9.100.5.300.7.800.5 1.300-.4 1.100-1.200 2.100-2.200 2.800-.4.300-.2.900.3.900 2.300 0 4.400-.8 6-2.200.4-.4 1-.6 1.600-.5.700.1 1.300.1 2 .1 7.600 0 13.800-5.100 13.800-11.500S23.600 3.200 16 3.200Z" />
     </svg>
   );
 }

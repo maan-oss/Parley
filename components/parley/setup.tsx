@@ -218,7 +218,7 @@ export function Setup({ next }: { next: string | null }) {
     </Button>
   );
 
-  const quiet = "-me-2 shrink-0 whitespace-nowrap text-foreground/70 hover:text-foreground";
+  const quiet = "shrink-0 whitespace-nowrap";
   return (
     // Motion follows the device's reduced-motion setting, and the app's own Reduce motion switch.
     <MotionConfig reducedMotion={calm ? "always" : "user"}>
@@ -244,15 +244,15 @@ export function Setup({ next }: { next: string | null }) {
           {finished ? null : <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("setup.label")} />}
           <div className="absolute end-0 top-1/2 flex -translate-y-1/2 justify-end">
             {finished ? null : asking ? (
-              <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
+              <Button variant="glass" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
                 {t("setup.alerts.notNow")}
               </Button>
             ) : step === 0 && firstRun ? (
-              <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
+              <Button variant="glass" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
                 {t("setup.skipSetup")}
               </Button>
             ) : key === "people" || key === "chats" ? (
-              <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving || importBusy} className={quiet}>
+              <Button variant="glass" size="sm" onClick={onSkip} disabled={leaving || importBusy} className={quiet}>
                 {t("common.skip")}
               </Button>
             ) : !firstRun ? (

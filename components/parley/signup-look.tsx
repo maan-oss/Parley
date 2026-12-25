@@ -40,7 +40,7 @@ export function SignupPhoto({ value, onChange }: { value: SignupLook; onChange: 
   return (
     <div className="mb-4 flex flex-col items-center" data-signup-pictures>
       <button type="button" onClick={() => input.current?.click()} className="group flex flex-col items-center gap-2.5 rounded-[24px] px-3 transition-transform active:scale-[0.97]">
-        <span className="relative grid size-[116px] [@media(max-height:700px)]:size-[92px] shrink-0 place-items-center overflow-hidden rounded-full bg-foreground/[0.07] text-foreground/60 transition-colors group-hover:bg-foreground/[0.1]">
+        <span className="relative grid size-[116px] [@media(max-height:700px)]:size-[92px] shrink-0 place-items-center overflow-hidden rounded-full glass-tile text-foreground/60 transition-colors group-hover:bg-foreground/[0.07]">
           {value.photo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value.photo} alt="" className="size-full object-cover [animation:fade-in_260ms_ease-out_both]" />

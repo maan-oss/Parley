@@ -1,5 +1,6 @@
 package app.parley.android
 
+import androidx.compose.foundation.layout.size
 import app.parley.android.data.LiveLocationService as LiveShareService
 import app.parley.android.ui.thread.locationSheet as openLocationSheet
 import app.parley.android.ui.thread.Chip
@@ -247,6 +248,27 @@ class ScreenShots {
             settle()
             shot("240-signup-recovery")
         } finally { app.parley.android.data.PhoneProof.standIn = null }
+    }
+
+    /** The sign-up pictures as they come in, a strip for each moment. */
+    @Test
+    fun signUpMotion() {
+        var night by mutableStateOf(false)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            ParleyTheme(night) {
+                androidx.compose.foundation.layout.Column(with(androidx.compose.ui.Modifier.fillMaxSize()) { background(app.parley.android.ui.theme.P.colors.background) }) {
+                    for (row in listOf(listOf("phone", "code", "birthday"), listOf("username", "password", "recovery"), listOf("signin")))
+                        androidx.compose.foundation.layout.Row { for (n in row) app.parley.android.ui.auth.Scene(n, androidx.compose.ui.Modifier.size(128.dp)) }
+                    app.parley.android.ui.auth.Scene("welcome", androidx.compose.ui.Modifier.size(300.dp, 262.dp), wide = 800f, tall = 700f)
+                }
+            }
+        }
+        var at = 0L
+        for (t in listOf(200L, 350L, 500L, 700L, 1000L, 1600L)) { compose.mainClock.advanceTimeBy(t - at); at = t; shot("242-motion-$t") }
+        night = true
+        compose.mainClock.advanceTimeBy(100)
+        shot("242-motion-night")
     }
 
     /** Sign-up on a small phone (360 by 640): the tallest questions still show their button. */

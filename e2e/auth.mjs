@@ -46,7 +46,6 @@ try {
   // A right answer is shown by nothing being said about it: no hint and no message under it (the fields carry no ticks).
   const settled = (id) => page.waitForFunction((x) => !!document.querySelector(`#auth-${x}`) && !document.querySelector(`#auth-${x}-hint`) && !document.querySelector(`#auth-${x}-error`), id, { timeout: T });
 
-  await check("the date of birth is asked first, with why", page.getByText("Parley is for people aged 13 and over.", { exact: false }).waitFor({ timeout: T }));
   await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "When’s your birthday?", exact: true }).waitFor({ timeout: T }));
   await check("the progress says this is the first of four", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="4"]').waitFor({ timeout: T }));
   await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-birthDate", null, { timeout: T }));
@@ -110,10 +109,10 @@ try {
   await nameField.press("Enter");
   await check("Enter goes on to the username", onStep(3));
 
-  // 5. The username's rule is shown before anything is wrong, and checked once the field is left.
+  // 5. The username says how many letters it still needs as it is typed, and is checked once the field is left.
   log((await inputs()) === "auth-handle", "the third screen asks for the username alone", await inputs());
   const hint = page.locator("#auth-handle-hint");
-  log((await hint.count()) === 1 && (await hint.innerText()).includes("3"), "the username's rule is shown under the answer");
+  log((await hint.count()) === 0, "nothing is said under an empty username");
   await page.getByLabel("Username", { exact: true }).fill("a");
   await check("a username under 3 characters says how many more it needs", page.waitForFunction(() => document.querySelector("#auth-handle-hint")?.textContent?.includes("2 more"), null, { timeout: T }));
   await page.getByLabel("Username", { exact: true }).fill("ab");

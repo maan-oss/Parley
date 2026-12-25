@@ -6,7 +6,7 @@ import { noteSignedIn } from "@/lib/app-lock";
 import { LOOK_COOKIE } from "@/lib/plus-look-script";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
-import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type CSSProperties, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen, QrCode } from "lucide-react";
 import { oauthSignIn, phoneProof, recoverAccount, signIn, signUp, suggestHandles, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
@@ -27,6 +27,7 @@ import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
 import { useI18n } from "./i18n";
+import { StepScene, type SceneName } from "./step-scene";
 import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, type Way } from "./first-run";
 import { EASE_CSS } from "./motion";
 import { LanguageButton } from "./language-picker";
@@ -65,12 +66,13 @@ const ALL_STEPS = ["phone", "birthDate", "name", "handle", "password"] as const 
 type Step = (typeof ALL_STEPS)[number];
 const NO_PHONE_STEPS: readonly Step[] = ALL_STEPS.filter((s) => s !== "phone");
 // Each question's picture; the name's is the person's own photo.
-const STEP_ART: Record<Exclude<Step, "name">, string> = { phone: "phone", birthDate: "birthday", handle: "username", password: "password" };
+const STEP_ART: Record<Exclude<Step, "name">, SceneName> = { phone: "phone", birthDate: "birthday", handle: "username", password: "password" };
 const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phoneProof" } as const;
 
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 metal-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
-const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+// The small ones: a pill of the same glass.
+const textLink = "glass-tile inline-flex h-10 items-center rounded-full px-4 text-[14.5px] font-semibold transition-[scale,opacity,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.97] disabled:opacity-50";
 // The other ways in, under Sign in: a passkey, a code from another device.
 const otherWay =
   "glass-tile flex h-[52px] w-full items-center justify-center gap-2.5 rounded-full text-[15.5px] font-semibold transition-[transform,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.98] disabled:opacity-50";
@@ -805,23 +807,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     );
   }
 
-  // The line under a create-account question: why it is asked, or its rule.
-  const stepReason =
-    asked === "birthDate"
-      ? t("auth.field.birthDateHint")
-      : asked === "phone"
-        ? proveOn
-          ? sent
-            ? t("auth.code.sentTo", { number: shownNumber(sent.to) })
-            : t("auth.field.phoneProofHint")
-          : t("errors.auth.phoneRequired")
-        : asked === "name"
-          ? t("auth.step.nameWhy")
-          : asked === "handle"
-            ? t("auth.step.usernameWhy")
-            : asked === "password"
-              ? t("auth.field.passwordRule", { min: MIN_PASSWORD })
-              : null;
+  // The line under a create-account question, only where the question can't be answered without it: that a text is coming, and
+  // the number it went to.
+  const stepReason = asked === "phone" && proveOn ? (sent ? shownNumber(sent.to) : t("auth.field.phoneProofHint")) : null;
   const passwordLabel = mode === "recover" ? t("auth.field.newPassword") : t("auth.field.password");
   // A recovery code belongs to one username, so the code can't be pasted or sent until the username is typed.
   const needsName = mode === "recover" && !handle.trim();
@@ -832,11 +820,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     mode === "up" && !handleOk
       ? handle.length > 0 && handle.length < MIN_HANDLE
         ? t("auth.field.addMore", { count: MIN_HANDLE - handle.length })
-        : t("auth.field.usernameHint")
+        : undefined
       : undefined;
   const passwordOk = mode !== "in" && password.length >= MIN_PASSWORD;
   const passwordHint =
-    mode === "in" || passwordOk || (asked === "password" && !password)
+    mode === "in" || passwordOk || !password
       ? undefined
       : password.length > 0
         ? t("auth.field.addMore", { count: MIN_PASSWORD - password.length })
@@ -942,8 +930,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         {asked && (
           <div className="mb-7 flex flex-col items-center text-center">
             {asked === "name" ? <SignupPhoto value={look} onChange={setLook} /> : <StepArt name={asked === "phone" && sent ? "code" : STEP_ART[asked]} />}
-            <h1 className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]">{t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])}</h1>
-            {stepReason && <p className="mt-2 max-w-[34ch] text-[16px] leading-6 text-balance text-muted-foreground">{stepReason}</p>}
+            <h1 data-beat className="text-[28px] leading-[34px] font-bold tracking-[-0.02em] text-balance md:text-[34px] md:leading-[40px]">{t(asked === "phone" && sent ? "auth.step.code" : STEP_TITLE[asked])}</h1>
+            {stepReason && <p data-beat style={{ "--beat": 2 } as CSSProperties} className="mt-2 max-w-[34ch] text-[16px] leading-6 text-balance text-muted-foreground">{stepReason}</p>}
           </div>
         )}
         <AnimatePresence initial={false}>
@@ -992,10 +980,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           {asked === "handle" && (handleTakenNow || handle === "") && ideas.length > 0 && !(handleFocused && coarsePointer()) && (
             <Reveal eased key="ideas">
               <div className="-mt-1 mb-2 flex flex-col gap-2 px-1" data-handle-ideas>
-                <p className="text-[13px] font-semibold text-muted-foreground">{t("auth.username.suggest")}</p>
-                <div className="flex flex-wrap gap-2">
+                <div role="group" aria-label={t("auth.username.suggest")} className="flex flex-wrap justify-center gap-2">
                   {ideas.map((idea) => (
-                    <button key={idea} type="button" onClick={() => setHandle(idea)} className="field h-9 rounded-full px-3.5 text-[14px] font-medium transition-transform active:scale-95">
+                    <button key={idea} type="button" onClick={() => setHandle(idea)} className="glass-tile h-10 rounded-full px-4 text-[14.5px] font-semibold transition-[scale,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-95">
                       @{idea}
                     </button>
                   ))}
@@ -1015,9 +1002,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                 onBlur={left("recovery")}
                 autoCapitalize="characters"
                 spellCheck={false}
-                disabled={needsName}
-                hint={needsName ? t("auth.recover.nameFirst") : undefined}
-                inputClassName={recovery ? "font-mono tracking-[0.06em]" : undefined}
+                                inputClassName={recovery ? "font-mono tracking-[0.06em]" : undefined}
                 error={words(problems.recovery)}
                 shake={tries.recovery}
               />
@@ -1066,7 +1051,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         {/* Forgot the password: small, under the password, where it is looked for (an iPhone's own sign-ins put it there). */}
         {mode === "in" && !needsCode && (
           <div className="-mt-0.5 mb-3 flex justify-center">
-            <button type="button" onClick={() => switchMode("recover")} className="rounded-full px-3 py-1.5 text-[14.5px] font-semibold transition-opacity hover:opacity-70">
+            <button type="button" onClick={() => switchMode("recover")} className={textLink}>
               {t("auth.link.forgot")}
             </button>
           </div>
@@ -1106,11 +1091,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
                     error={words(problems.code)}
                     shake={tries.code}
                   />
-                  <div className="mt-3 flex flex-wrap justify-center gap-x-1 gap-y-1 text-[15px]">
-                    <button type="button" className={textLink} disabled={busy} onClick={stepBack}>
+                  <div className="mt-4 flex flex-wrap justify-center gap-2 tabular-nums">
+                    <button type="button" className={cn(textLink, "px-3.5 text-[13.5px]")} disabled={busy} onClick={stepBack}>
                       {t("auth.code.change")}
                     </button>
-                    <button type="button" className={textLink} disabled={busy || resendIn > 0} onClick={() => void textCode(sent.to)}>
+                    <button type="button" className={cn(textLink, "px-3.5 text-[13.5px]")} disabled={busy || resendIn > 0} onClick={() => void textCode(sent.to)}>
                       {resendIn > 0 ? `${t("auth.code.resend")} (0:${String(resendIn).padStart(2, "0")})` : t("auth.code.resend")}
                     </button>
                   </div>
@@ -1234,7 +1219,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               <span className="h-px flex-1 bg-foreground/10" />
             </div>
             {providers.map((p) => (
-              <button key={p} type="button" disabled={busy} onClick={() => void social(p)} className="field flex h-12 items-center justify-center gap-2.5 rounded-full text-[15.5px] font-semibold transition-transform active:scale-[0.98] disabled:opacity-50">
+              <button key={p} type="button" disabled={busy} onClick={() => void social(p)} className={otherWay}>
                 {p === "google" ? <GoogleMark /> : <AppleMark />}
                 {t(p === "google" ? "auth.oauth.google" : "auth.oauth.apple")}
               </button>
@@ -1301,15 +1286,12 @@ function RecoveryPlate({ code }: { code: string }) {
   );
 }
 
-// The picture over a question (public/onboarding), in the empty pages' own style, with one drawn for the night. While a phone's
-// keyboard is up it steps aside (globals.css), so the question and its field have the room.
-function StepArt({ name }: { name: string }) {
+// The picture over a question. While a phone's keyboard is up it steps aside (globals.css), so the question and its field have
+// the room.
+function StepArt({ name }: { name: SceneName }) {
   return (
     <span aria-hidden data-step-art className="mb-4 block size-[148px] md:size-[168px]">
-      {["", "-dark"].map((night) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={night} src={`/onboarding/${name}${night}.webp`} alt="" width={720} height={720} draggable={false} fetchPriority="high" className={cn("size-full select-none", night ? "hidden dark:block" : "block dark:hidden")} />
-      ))}
+      <StepScene name={name} />
     </span>
   );
 }

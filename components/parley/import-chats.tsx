@@ -109,26 +109,25 @@ export type ChatImport = ReturnType<typeof useChatImport>;
 // The apps a chat can be brought in from (a guest chat kept on making an account is the other source, guest-keep.ts).
 type Pickable = Exclude<ImportSource, "parley">;
 
-// Each source's tile: the app's own colour behind its logo (source-marks.tsx).
-export const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
-  whatsapp: { name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#2fd46f,#12824a)]" },
-  telegram: { name: "Telegram", tile: "bg-[linear-gradient(160deg,#4fc3f2,#1b74b6)]" },
-  messenger: { name: "Messenger", tile: "bg-[linear-gradient(160deg,#4fa8ff,#7a3cff)]" },
-  instagram: { name: "Instagram", tile: "bg-[linear-gradient(150deg,#feda75,#fa7e1e_28%,#d62976_52%,#962fbf_76%,#4f5bd5)]" },
-  imessage: { name: "iMessage", tile: "bg-[linear-gradient(160deg,#4a4e57,#0c0d10)]" },
-  parley: { name: "Parley", tile: "bg-[linear-gradient(160deg,#3a3835,#141311)]" },
+// Each source by its name; its logo (source-marks.tsx) sits on the app's own metal.
+export const SOURCES: Record<ImportSource, { name: string }> = {
+  whatsapp: { name: "WhatsApp" },
+  telegram: { name: "Telegram" },
+  messenger: { name: "Messenger" },
+  instagram: { name: "Instagram" },
+  imessage: { name: "iMessage" },
+  parley: { name: "Parley" },
 };
 
 // A source's mark: its logo in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
 export function SourceMark({ source, size = "md", pulse = false }: { source: ImportSource; size?: "md" | "lg" | "sm"; pulse?: boolean }) {
   const reduce = useReduceMotion();
-  const s = SOURCES[source];
   return (
     <span className="relative grid shrink-0 place-items-center">
       {pulse && (
         <motion.span
           aria-hidden
-          className={cn("absolute inset-0 rounded-[20px]", s.tile)}
+          className={"metal absolute inset-0 rounded-[20px]"}
           animate={reduce ? undefined : { transform: ["scale(1)", "scale(1.22)"], opacity: [0.45, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
         />
@@ -137,7 +136,7 @@ export function SourceMark({ source, size = "md", pulse = false }: { source: Imp
         initial={reduce ? false : { transform: "scale(0.5) rotate(-10deg)" }}
         animate={{ transform: "scale(1) rotate(0deg)" }}
         transition={reduce ? { duration: 0 } : popSpring}
-        className={cn("relative grid place-items-center text-white shadow-[0_14px_26px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]", s.tile, size === "lg" ? "size-20 rounded-[20px]" : size === "sm" ? "size-9 rounded-[11px]" : "size-14 rounded-[20px]")}
+        className={cn("relative grid place-items-center metal", size === "lg" ? "size-20 rounded-[20px]" : size === "sm" ? "size-9 rounded-[11px]" : "size-14 rounded-[20px]")}
       >
         <SourceGlyph source={source} className={size === "lg" ? "size-[46%]" : "size-[50%]"} />
       </motion.span>
@@ -214,7 +213,6 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                         <SourceMark source={which} />
                         <span className="min-w-0">
                           <span className="block text-[15.5px] font-semibold">{SOURCES[which].name}</span>
-                          <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">{t(`settings.import.source.${which}`)}</span>
                         </span>
                       </motion.button>
                     </li>
@@ -325,7 +323,7 @@ export function HowToExport({ open: always = false }: { open?: boolean }) {
   if (always) return list;
   return (
     <div className="mt-4">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="-mx-1 flex items-center gap-1 rounded-full px-1 py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="glass-tile mx-auto flex h-10 items-center gap-1.5 rounded-full px-4 text-[14.5px] font-semibold transition-[scale,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.97]">
         {t("settings.import.how.title")}
         <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={reduce ? { duration: 0 } : spring} className="inline-flex">
           <ChevronDown size={15} strokeWidth={2} aria-hidden />

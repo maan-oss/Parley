@@ -3292,9 +3292,9 @@ html[data-switching][data-reduce-motion="true"] body::after {
    keep a readable contrast (4.5:1, e2e/a11y-axe.mjs). Outside the layers, so it wins over the metal and its hover. */
 button[data-ready="false"]:not([aria-busy="true"]) {
   background-image: none;
-  background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+  background-color: var(--lg-tile);
   color: color-mix(in oklab, var(--foreground) 66%, transparent);
-  box-shadow: none;
+  box-shadow: var(--rim), var(--cast-card);
 }
 
 /* Light to dark (and back) crossfades the page once, quickly (lib/theme.ts, setPageTheme). */
@@ -3556,6 +3556,30 @@ html[data-power-save="true"] [data-press] { --press-glow: 0.2; }
     margin-block: -0.16em;
   }
 }
+
+/* ----- The pictures over the create-account questions (components/parley/step-scene.tsx) ----- */
+:root { --scene-ink: #1a1814; --scene-taupe: #a49b8f; --scene-sand: #d9cfbf; --scene-paper: #fbf6ec; }
+:root.dark { --scene-ink: #f2ede3; --scene-taupe: #8d8579; --scene-sand: #575149; --scene-paper: #201e1a; }
+.scene-in { animation: scene-in cubic-bezier(0.34, 1.42, 0.5, 1) both; }
+.scene-nudge { animation: scene-nudge ease-in-out 6 both; }
+.scene-sway { animation: scene-sway ease-in-out 6 both; }
+@keyframes scene-in {
+  from { opacity: var(--a); transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--sx), var(--sy)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes scene-nudge {
+  50% { opacity: var(--a); transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--sx), var(--sy)); }
+}
+@keyframes scene-sway {
+  25% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(var(--sx), var(--sy)); }
+  75% { transform: translate(calc(var(--x) * -1), calc(var(--y) * -1)) rotate(calc(var(--r) * -1)) scale(var(--bx), var(--by)); }
+}
+/* A question's words and field follow its picture in, one beat apart. */
+[data-beat] { animation: enter-rise 460ms var(--ease-out) both; animation-delay: calc(var(--beat, 1) * 70ms); }
+@media (prefers-reduced-motion: reduce) {
+  .scene-in, .scene-nudge, .scene-sway, [data-beat] { animation: none; }
+}
+html[data-power-save="true"] :is(.scene-nudge, .scene-sway) { animation: none; }
 
 /* Moving through sign-in and the create-account questions: forward (Create account, Next) the new screen comes in from the
    end side, back (Back, Sign in) from the start side, so the two ways read as opposite directions. Right to left turns it. */

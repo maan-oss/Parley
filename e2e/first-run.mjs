@@ -69,7 +69,7 @@ try {
   const tookMs = Date.now() - started;
   log(tookMs < 5200, "the title is up within about five seconds", `${tookMs} ms`);
   log((await laid(first.page)) === 3, "with the mark whole above the name");
-  log((await first.page.getByRole("heading", { level: 1, name: "Parley", exact: true }).first().isVisible()) && (await first.page.getByText("Messages, calls and updates, in one calm place.", { exact: true }).isVisible()), "the title says what Parley is");
+  log((await first.page.getByRole("heading", { level: 1, name: "Parley", exact: true }).first().isVisible()) && (await first.page.getByText("Messages, calls and updates, in one calm place.", { exact: true }).count()) === 0, "the title is the mark and the name, with no line under it");
   const ways = await first.page.locator(`${TITLE} button`).allTextContents();
   log(ways.join("|") === "Create account|Sign in", "and offers the two ways in", ways.join("|"));
   await first.page.waitForTimeout(1500);

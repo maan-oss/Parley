@@ -225,7 +225,7 @@ export function LanguageButton({ value, onChange, className }: { value: Lang; on
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={t("common.languageButton", { name })}
-        className={cn("focus-inset mx-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground", className)}
+        className={cn("focus-inset mx-auto glass-tile inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold transition-[scale,background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.97]", className)}
       >
         <Globe aria-hidden size={15} />
         <bdi lang={current.locale}>{current.native}</bdi>
