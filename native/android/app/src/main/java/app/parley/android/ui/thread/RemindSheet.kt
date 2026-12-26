@@ -187,7 +187,7 @@ internal fun remindSheet(m: MessageRow, chat: ChatRow, suggested: Long? = null, 
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 TimeRow(Lucide.calendarClock, t("chats.reminder.custom"), null) { picking = !picking }
             }
-            AnimatedVisibility(picking, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            app.parley.android.ui.components.Folds(picking) {
                 Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     app.parley.android.ui.updates.DateTimeCard(at, openedAt, openedAt + 365 * DAY) { at = it }
                     Button(t("chats.reminder.setAt", "when" to reminderWhen(at, openedAt)), Modifier.fillMaxWidth().height(48.dp), icon = Lucide.alarmClock, busy = busy) { set(at) }

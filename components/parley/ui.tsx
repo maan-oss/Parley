@@ -1614,7 +1614,9 @@ export function choiceChip(on: boolean) {
 // slides down to make room (each piece, up to the list or sheet that holds them); the block shows from its top edge down,
 // behind what is under it; and a sheet round it slides up by what it gained (SheetPanel, "parley:flip"). Closing is the
 // same backwards, and the block is taken out only when it is out of sight.
-const FLIP_SPRING = springCss(0.3, 0);
+const FLIP_SPRING = springCss(0.38, 0);
+// The same, for a row that opens in a menu.
+const OPENS = { type: "spring", visualDuration: 0.38, bounce: 0 } as const;
 // What stands under a block, in two kinds: what moves with the page (`flow`), and what is pinned to the foot of what
 // scrolls it (`pinned`: a sheet's buttons), which stays where it is on the screen whatever opens above it.
 function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[]; cards: HTMLElement[] } {
@@ -2197,6 +2199,13 @@ function settleScroll(el: HTMLElement) {
   };
   requestAnimationFrame(step);
 }
+// What opens comes up to its size and into sight as its room opens, as a menu's words do.
+function comeUp(face: HTMLElement | null) {
+  for (const el of face ? [...face.children] : []) {
+    (el as HTMLElement).style.transformOrigin = "50% 0";
+    el.animate([{ scale: "0.95", opacity: 0 }, { scale: "1", opacity: 1 }], { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }
+}
 function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, children }: { bulk?: boolean; className?: string; boxClassName?: string; boxProps?: HTMLAttributes<HTMLElement>; tag?: "li"; children: ReactNode }) {
   const box = useRef<HTMLElement>(null);
   const face = useRef<HTMLDivElement>(null);
@@ -2211,7 +2220,10 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
   const held = useEffectEvent(() => tabMoves() !== movesAtDraw);
   useLayoutEffect(() => {
     const el = box.current;
-    if (el && !skip.current && !motionReduced() && !held()) run.current = flipFold(el, face.current, true, 1);
+    if (el && !skip.current && !motionReduced() && !held()) {
+      run.current = flipFold(el, face.current, true, 1);
+      comeUp(face.current);
+    }
     // Only as it first comes: React runs this again each time a kept screen is shown again, and a block that had come in
     // earlier then opened again from nothing, the screen under it sliding down after it (Chats' shortcuts, on every return).
     skip.current = true;
@@ -3679,8 +3691,8 @@ export interface MenuItem {
   // A quick action that is an emoji (a reaction), or a picture with its name only read out.
   emoji?: boolean;
   bare?: boolean;
-  // A row with more under it, for the choices used less often (More: export, clear, report, delete): on a phone the card opens out into
-  // a drawer with all of the menu, on a computer they open in place.
+  // A row with more under it, for the choices used less often (More: export, clear, report, delete): they open in place
+  // and the panel grows with them.
   children?: MenuItem[];
   // It opens the call screen, which grows out of the tap (call-motion.ts).
   opensCall?: boolean;
@@ -3855,9 +3867,6 @@ function ActionMenuView({
   const every = items.filter((i) => !i.strip);
   // A menu too long for a phone's card keeps its first rows there, and the rest behind More.
   const list: MenuItem[] = mode === "pull" && every.length > 7 && !every.some((i) => i.children?.length) ? [...every.slice(0, 5), { key: "more", label: t("common.more"), icon: Ellipsis, divider: true, onSelect: () => {}, children: every.slice(5) }] : every;
-  // On a phone a row with more under it opens the card out into a drawer: the same panel, grown to the foot of the screen, with all
-  // of the menu in it.
-  const grown = mode === "pull" && expanded !== null;
   // The note at the top takes about as many lines as its words fill at that width.
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
   const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 70 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 1 : 13);
@@ -3873,7 +3882,11 @@ function ActionMenuView({
   // Opened by a small key (⋯, +, or a wider one marked data-menu-key), the card swells out of the key and hangs under it, its edge on the key's, as an iPhone's does:
   // the key stays where it is. Anything larger (a row, a chip) keeps the card beside it.
   const key = from?.rect && from.el && at && mode !== "context" && mode !== "sheet" && (Math.max(from.rect.width, from.rect.height) <= 60 || from.el.hasAttribute("data-menu-key")) && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
-  const y = at ? Math.max(12, key ? (up ? key.top - 8 - tall : key.bottom + 8) : up ? foot - tall : at.y) : 0;
+  // A row open in it makes it taller by its choices: with no room for that where it hangs, it moves up over its key, rather than
+  // scrolling inside itself.
+  const extra = mode === "pull" ? (every.find((i) => i.key === expanded)?.children?.length ?? list.find((i) => i.key === expanded)?.children?.length ?? 0) * 44 : 0;
+  const hung = at ? Math.max(12, key ? (up ? key.top - 8 - tall : key.bottom + 8) : up ? foot - tall : at.y) : 0;
+  const y = extra ? Math.max(12, up ? hung - extra : Math.min(hung, floor - tall - extra)) : hung;
   // Its edge on the key's: the nearer side of the window's.
   const x = at ? Math.max(8, Math.min(key ? (key.left + key.width / 2 > window.innerWidth / 2 ? key.right - width : key.left) : ax, window.innerWidth - width - 8)) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
@@ -3894,13 +3907,12 @@ function ActionMenuView({
           onClose={onClose}
           preview={preview}
           onPreview={onPreview}
-          grown={grown}
           // A sheet dims the screen; a held thing's menu blurs it, as an iPhone's does; a button's menu leaves it as it is.
           backdrop={mode === "context" ? "held-veil" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
           label={title ?? t("common.menu")}
           className={className}
           // It grows out of the corner nearest the point it was opened at.
-          menuStyle={grown ? { left: Math.max(10, (window.innerWidth - 460) / 2), width: Math.min(460, window.innerWidth - 20), bottom: 10 + safeBottom() } : (mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
+          menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
         >
           {mode === "sheet" && <div className="h-2.5 shrink-0" aria-hidden />}
           {title && mode === "sheet" && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
@@ -3911,13 +3923,9 @@ function ActionMenuView({
             ref={listRef}
             className="no-scrollbar flex flex-col overflow-y-auto overscroll-contain"
             // Kept on the screen when a row opens in place under it: past the window's edge the card scrolls.
-            style={grown ? { maxHeight: window.innerHeight - safeBottom() - 90 } : at && card ? { maxHeight: floor - y } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
+            style={at && card ? { maxHeight: floor - y } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
             onKeyDown={onMenuKey}
           >
-            {grown ? (
-              <MenuDrawerRows strip={strip} rows={list} onClose={onClose} />
-            ) : (
-              <>
             {/* The quick actions: a row of small tiles, icon over a short name, as an iPhone menu's top row. Their padding is
                 in pixels, as the card's width is: in rem it grew with the largest text size and cut "Forward" short. */}
             {strip.length > 0 && (
@@ -4000,13 +4008,13 @@ function ActionMenuView({
                       <ChevronDown size={card ? 19 : 15} strokeWidth={2} aria-hidden className={cn("shrink-0 opacity-70 transition-transform duration-200 ease-out", isOpen && "rotate-180")} />
                     </button>
                     <AnimatePresence initial={false}>
-                      {isOpen && mode !== "pull" && (
+                      {isOpen && (
                         <motion.div
                           key="open"
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          transition={{ type: "spring", visualDuration: 0.28, bounce: 0 }}
+                          transition={OPENS}
                           onAnimationComplete={(def) => {
                             // Opened near the foot of the card: brought into view.
                             if (typeof def === "object" && def && "height" in def && def.height === "auto")
@@ -4065,61 +4073,11 @@ function ActionMenuView({
                 </div>
               );
             })}
-              </>
-            )}
           </div>
         </MenuLayer>
       )}
     </AnimatePresence>,
     document.body,
-  );
-}
-
-// All of a menu, as its drawer has it: the quick ones as tiles across the top, the rest as rows on cards (a card for each part of
-// the list), each its symbol on a soft tile and its words. What was behind More stands in a card of its own.
-function MenuDrawerRows({ strip, rows, onClose }: { strip: MenuItem[]; rows: MenuItem[]; onClose: () => void }) {
-  const parts: MenuItem[][] = [];
-  for (const r of rows) {
-    const own = r.children?.length ? r.children.map((c, i) => (i ? c : { ...c, divider: true })) : [r];
-    for (const o of own) {
-      if (!parts.length || o.divider) parts.push([]);
-      parts[parts.length - 1].push(o);
-    }
-  }
-  const go = (item: MenuItem) => () => {
-    onClose();
-    item.onSelect();
-  };
-  return (
-    <div data-menu-drawer className="flex flex-col gap-2.5 px-2.5 pt-2 pb-3">
-      <span aria-hidden className="mx-auto h-[5px] w-[38px] rounded-full bg-foreground/[0.18]" />
-      {strip.length > 0 && (
-        <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${strip.length}, minmax(0, 1fr))` }}>
-          {strip.map((item) => (
-            <button key={item.key} role="menuitem" type="button" onClick={go(item)} className={cn("focus-inset flex min-w-0 flex-col items-center gap-1.5 rounded-[18px] glass-tile px-1 pt-3 pb-2.5 text-[12.5px] font-medium transition-transform active:scale-[0.95]", item.danger ? "text-(--danger)" : "text-foreground")}>
-              {item.icon && <item.icon size={21} strokeWidth={1.8} aria-hidden />}
-              <span className="w-full truncate text-center">{item.label}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {parts.map((part) => (
-        <div key={part[0].key} className="overflow-hidden rounded-[22px] glass-tile">
-          {part.map((item, i) => (
-            <button key={item.key} role="menuitem" type="button" onClick={go(item)} className={cn("focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-3.5 text-start text-[15.5px] font-medium active:bg-foreground/[0.06]", item.danger ? "text-(--danger)" : "text-foreground")}>
-              <span className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px]", item.danger ? "bg-(--danger)/12" : "bg-foreground/[0.065]")}>{item.icon && <item.icon size={19} strokeWidth={1.8} aria-hidden />}</span>
-              <span className={cn("flex min-h-[56px] min-w-0 flex-1 items-center gap-2 pe-1", i > 0 && "shadow-[inset_0_1px_0_color-mix(in_srgb,var(--foreground)_7%,transparent)]")}>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate">{item.label}</span>
-                  {item.detail && <span className="block truncate text-[13px] font-normal text-muted-foreground">{item.detail}</span>}
-                </span>
-                {item.hint && <span className="text-[14px] font-normal text-muted-foreground">{item.hint}</span>}
-              </span>
-            </button>
-          ))}
-        </div>
-      ))}
-    </div>
   );
 }
 
@@ -4148,17 +4106,6 @@ function morphFrom(el: HTMLElement, from: DOMRect | null | undefined): string | 
   return `inset(${px(from.top - r.top)} ${px(r.right - from.right)} ${px(r.bottom - from.bottom)} ${px(from.left - r.left)} round ${px(round)})`;
 }
 
-// Where the drawer comes from: its panel moved up to the card's top and cut to the card's size, then whole and in its place.
-function drawerFrom(el: HTMLElement, card: DOMRect): [Keyframe, Keyframe] {
-  const w = el.offsetWidth;
-  const h = el.offsetHeight;
-  const left = card.x - el.offsetLeft;
-  return [
-    { translate: `0 ${card.y - el.offsetTop}px`, clipPath: `inset(0px ${Math.max(0, w - left - card.width)}px ${Math.max(0, h - card.height)}px ${Math.max(0, left)}px round 32px)` },
-    { translate: "0 0", clipPath: "inset(0px 0px 0px 0px round 32px)" },
-  ];
-}
-
 function MenuLayer({
   layer,
   mode,
@@ -4171,12 +4118,9 @@ function MenuLayer({
   backdrop,
   label,
   menuStyle,
-  grown = false,
   className,
   children,
 }: {
-  // The card has opened out into a drawer.
-  grown?: boolean;
   className?: string;
   layer: string;
   mode: MenuMode;
@@ -4267,23 +4211,6 @@ function MenuLayer({
     // Only as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  // Opened out: the panel is laid where the drawer goes, and is seen going there from the card's own place and size.
-  const cardAt = useRef<DOMRect | null>(null);
-  useLayoutEffect(() => {
-    const el = menu.current;
-    if (!el) return;
-    if (!grown) {
-      cardAt.current = new DOMRect(el.offsetLeft, el.offsetTop, el.offsetWidth, el.offsetHeight);
-      return;
-    }
-    melt.current?.drop();
-    melt.current = null;
-    const card = cardAt.current;
-    if (!card || motionReduced()) return;
-    const grow = springCss(0.44, 0.12);
-    el.animate(drawerFrom(el, card), { duration: grow.duration, easing: grow.easing });
-    for (const part of el.children) part.animate([{ opacity: 0 }, { opacity: 0, offset: 0.12 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], { duration: grow.duration });
-  }, [grown]);
   // Its holder hands it a new "safe to remove" at each render while it goes: read at the end, not a reason to go again.
   const removed = useEffectEvent(() => safeToRemove?.());
   useEffect(() => {
@@ -4311,12 +4238,6 @@ function MenuLayer({
       void melt.current.close().then(() => removed());
       return;
     }
-    if (grown && !quiet && cardAt.current) {
-      // Back into the card, and gone with it.
-      const [small, whole] = drawerFrom(el, cardAt.current);
-      const back = el.animate([{ ...whole, opacity: 1 }, { opacity: 1, offset: 0.45 }, { ...small, opacity: 0 }], { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
-      return void back.finished.catch(() => {}).then(() => removed());
-    }
     const was = now(el);
     const run = quiet || mode === "desktop"
       ? el.animate([was, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
@@ -4334,7 +4255,7 @@ function MenuLayer({
             { duration: 240, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
           );
     void run.finished.catch(() => {}).then(() => removed());
-  }, [present, mode, grown]);
+  }, [present, mode]);
   // Moved while open (what it hangs from rose to make room for a row opening in it): it glides to its new place on the
   // same spring, through `translate`, which leaves its coming and going (on `transform`) alone.
   const atTop = typeof menuStyle?.top === "number" ? menuStyle.top : null;
@@ -4382,7 +4303,7 @@ function MenuLayer({
       className={cn(
         "pointer-events-auto relative shrink-0 overflow-hidden",
         // A phone's card is crisp on the frosted screen; a computer's menu and a sheet keep the menu's own face.
-        mode === "context" ? "crisp-face w-[256px] rounded-[32px] p-1.5" : mode === "pull" ? cn("menu-glass rounded-[32px]", grown ? "p-0" : "w-[256px] p-1.5") : "menu-glass",
+        mode === "context" ? "crisp-face w-[256px] rounded-[32px] p-1.5" : mode === "pull" ? "menu-glass w-[256px] rounded-[32px] p-1.5" : "menu-glass",
         mode === "desktop" && "absolute w-[264px] rounded-[20px] p-1.5",
         // With no point to open at: iOS's action sheet, a panel of glass clear of the screen's sides and foot.
         mode === "sheet" && "mx-2 mb-[max(8px,env(safe-area-inset-bottom))] rounded-[34px] pb-2 sm:mx-auto sm:w-full sm:max-w-[380px]",
@@ -4398,7 +4319,7 @@ function MenuLayer({
     <div className={cn("fixed inset-0", mode === "context" ? "flex flex-col justify-center px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-[calc(env(safe-area-inset-bottom)+16px)]" : mode === "sheet" ? "flex flex-col justify-end" : "block", layer)}>
       <div
         ref={shade}
-        className={cn("absolute inset-0 transition-[background-color] duration-300", backdrop, grown && "bg-black/20 dark:bg-black/40")}
+        className={cn("absolute inset-0", backdrop)}
         // Only a press that starts on the shade closes the menu: the finger that held something to open it lifts over the
         // shade, and that lift (and the click a browser makes of it) must not close what it just opened.
         onPointerDown={() => {

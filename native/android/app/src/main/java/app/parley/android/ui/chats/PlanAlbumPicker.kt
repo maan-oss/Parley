@@ -107,7 +107,7 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
             P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.68f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
         // What's picked, in the order it was picked.
-        AnimatedVisibility(picked.isNotEmpty(), enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 420f)) + fadeIn(tween(160)), exit = shrinkVertically(tween(220)) + fadeOut(tween(140))) {
+        app.parley.android.ui.components.Folds(picked.isNotEmpty()) {
             LazyRow(Modifier.fillMaxWidth().height(72.dp), contentPadding = PaddingValues(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(picked, key = { it.toString() }) { uri ->
                     AlbumPick(uri, Modifier.animateItem()) { picked = picked - uri; letGo(uri) }

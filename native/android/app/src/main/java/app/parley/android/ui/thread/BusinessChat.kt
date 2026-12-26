@@ -122,10 +122,10 @@ internal fun askAbout(nav: Navigator, seller: String, item: JSONObject) {
 internal fun AskBar(chatId: String) {
     val c = P.colors
     val ask = BusinessAsk.asks[chatId]
-    AnimatedVisibility(ask != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    app.parley.android.ui.components.Folds(ask != null) {
         var last by remember { mutableStateOf(ask) }
         if (ask != null) last = ask
-        val a = last ?: return@AnimatedVisibility
+        val a = last ?: return@Folds
         val hue = app.parley.android.ParleyApp.instance.repo.person(a.optString("seller"))?.hue ?: 0
         Row(
             Modifier.padding(bottom = 8.dp).fillMaxWidth().glass(c, RoundedCornerShape(16.dp)).padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
@@ -218,8 +218,8 @@ internal fun AwayBar(chatId: String, partnerName: String, card: JSONObject?) {
     val showing = card != null && awayNow(card, now)
     val sign = card?.let { "${it.optString("away")}|${it.optBoolean("awayNow")}|$showing" } ?: ""
     val hidden = hiddenAway[chatId] == sign
-    AnimatedVisibility(showing && !hidden, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-        val k = card ?: return@AnimatedVisibility
+    app.parley.android.ui.components.Folds(showing && !hidden) {
+        val k = card ?: return@Folds
         val line = hoursLine(k, now)
         Row(
             Modifier.padding(bottom = 8.dp).fillMaxWidth().glass(c, RoundedCornerShape(16.dp)).padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),

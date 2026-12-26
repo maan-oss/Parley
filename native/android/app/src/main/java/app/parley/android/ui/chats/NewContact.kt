@@ -173,7 +173,7 @@ object NewContact {
             FloatField(reach, { onReach(it.take(ContactCards.PHONE_MAX)) }, if (proving) reachLabel() else t("auth.field.username"))
             // Who that is, or that there's nobody there; nothing until something has been typed.
             val found = who
-            androidx.compose.animation.AnimatedVisibility(found != null || looking || nobody, enter = fadeIn(tween(180)) + androidx.compose.animation.expandVertically(tween(220)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically(tween(200))) {
+            app.parley.android.ui.components.Folds(found != null || looking || nobody) {
                 if (found != null) Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(18.dp)).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Avatar(found.name, found.hue, found.photo, 40.dp)
                     Column(Modifier.weight(1f)) {

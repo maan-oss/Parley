@@ -342,7 +342,7 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
                 contentAlignment = Alignment.Center,
             ) { BasicText(EmojiSet.withTone(EmojiEntry("👋", "", true), tone), style = P.type.body.copy(fontSize = 19.sp, lineHeight = 22.sp)) }
         }
-        AnimatedVisibility(toneOpen, enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut()) {
+        app.parley.android.ui.components.Folds(toneOpen) {
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 for (n in 0..5) {
                     val on = tone == n

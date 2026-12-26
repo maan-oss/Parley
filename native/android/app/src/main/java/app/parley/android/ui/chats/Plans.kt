@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.eases
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.glassSource
@@ -386,7 +387,7 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
         if (words.isNotEmpty() && items.size < max) { items.add(words); item = "" }
     }
     Column(
-        Modifier.fillMaxWidth().tile(RoundedCornerShape(28.dp)).animateContentSize(tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f))).padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp),
+        Modifier.fillMaxWidth().tile(RoundedCornerShape(28.dp)).eases(tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f))).padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(Modifier.padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -457,7 +458,7 @@ private fun LinkPreview(d: PlanDraft, u: String, label: String, onRemove: (() ->
     val shot = card?.shown
     val reading = u in d.linkReading
     val breathe by androidx.compose.animation.core.rememberInfiniteTransition(label = "link").animateFloat(0.05f, 0.12f, androidx.compose.animation.core.infiniteRepeatable(tween(760), androidx.compose.animation.core.RepeatMode.Reverse), label = "link")
-    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.07f)).animateContentSize(tween(260, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))) {
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.07f)).eases(tween(260, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))) {
         Column {
             if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.fillMaxWidth().aspectRatio(1.91f), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
             else if (reading) Box(Modifier.fillMaxWidth().aspectRatio(1.91f).drawBehind { drawRect(c.foreground.copy(alpha = breathe)) })

@@ -715,7 +715,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                                     Icon(Lucide.chevronDown, c.mutedForeground, Modifier.graphicsLayer { rotationZ = turn }, size = 16.dp, stroke = 2.2f)
                                     Txt(t("groups.board.earlier", "count" to past.size), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
                                 }
-                                androidx.compose.animation.AnimatedVisibility(open) { Box(Modifier.padding(top = 8.dp)) { wideShelf(past) } }
+                                app.parley.android.ui.components.Folds(open) { Box(Modifier.padding(top = 8.dp)) { wideShelf(past) } }
                             }
                         }
                     }
@@ -1193,7 +1193,7 @@ internal fun settingsSheet(chatId: String, name: String, about: String) {
                     }
                     Toggle(board?.open == true)
                 }
-                androidx.compose.animation.AnimatedVisibility(board?.open == true, enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()) {
+                app.parley.android.ui.components.Folds(board?.open == true) {
                     val link = board?.link.orEmpty()
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

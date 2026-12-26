@@ -569,7 +569,7 @@ private fun StrictCard(on: Boolean, onChange: (Boolean) -> Unit) {
         Toggle(on, onChange = onChange)
     }
     // While it is on and two-step verification isn't, the one strict setting that can't be switched on for you.
-    androidx.compose.animation.AnimatedVisibility(on && Security.twoStep == false) {
+    app.parley.android.ui.components.Folds(on && Security.twoStep == false) {
         Column {
             Divider(start = 0.dp)
             TwoStepNudge(Modifier.padding(start = 17.dp, end = 12.dp, top = 8.dp, bottom = 8.dp)) { TwoStep.open() }
@@ -1167,7 +1167,7 @@ fun YourDataScreen(nav: Navigator) {
         val percent = { n: Int -> java.text.NumberFormat.getPercentInstance(app.parley.android.data.Fmt.javaLocale).format(n / 100.0) }
         if (power == "auto" && save.on) Note(t("settings.storage.powerAutoNow", "percent" to percent(save.level)), top = 0.dp, bottom = 12.dp)
         // Below what charge it comes on, and what it may leave running.
-        androidx.compose.animation.AnimatedVisibility(power != "off") {
+        app.parley.android.ui.components.Folds(power != "off") {
             Group {
                 if (power == "auto") Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
                     val stops = listOf(5, 10, 15, 20, 25, 30, 40, 50, 60)

@@ -875,7 +875,7 @@ private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks
                 }
             }
         }
-        androidx.compose.animation.AnimatedVisibility(explain.isNotEmpty() && (answered || closed), enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()) {
+        app.parley.android.ui.components.Folds(explain.isNotEmpty() && (answered || closed)) {
             BasicText(
                 androidx.compose.ui.text.buildAnnotatedString {
                     withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.SemiBold)) { append(t("thread.poll.why") + " ") }

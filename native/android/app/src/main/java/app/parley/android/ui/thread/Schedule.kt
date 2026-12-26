@@ -103,7 +103,7 @@ private fun scheduleSheet(chatId: String, words: String, direct: Boolean, replyT
                 }
             }
             app.parley.android.ui.updates.QuickTimes(at, now, if (direct) waiting else null, compact = true) { at = it }
-            AnimatedVisibility(!waiting, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            app.parley.android.ui.components.Folds(!waiting) {
                 app.parley.android.ui.updates.DateTimeCard(if (waiting) now + 60 * MIN else at, now, now + YEAR) { at = it }
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -169,7 +169,7 @@ internal fun ScheduledBar(chatId: String) {
             reload++
         }
     }
-    AnimatedVisibility(rows.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    app.parley.android.ui.components.Folds(rows.isNotEmpty()) {
         Column(
             Modifier.padding(start = 68.dp, end = 12.dp, bottom = 6.dp).fillMaxWidth().glass(c, RoundedCornerShape(16.dp), floating = true).padding(start = 12.dp, end = 4.dp, top = 7.dp, bottom = 5.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),

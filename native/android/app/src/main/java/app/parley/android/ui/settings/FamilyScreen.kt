@@ -528,7 +528,7 @@ private fun TeenView(link: JSONObject) {
     val ends = endsAt(link)
     val since = link.optLong("since", 0L)
     Hero(null, parent, t("settings.family.teen.title", "name" to parent.optString("name")), if (since > 0) t("settings.family.teen.since", "date" to Fmt.date(since)) else null)
-    AnimatedVisibility(ends != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    app.parley.android.ui.components.Folds(ends != null) {
         Group {
             SettingRow(Lucide.hourglass, t("settings.family.teen.ending", "date" to Fmt.date(ends ?: 0L)), chevron = false, last = true,
                 trailingButton = t("settings.family.teen.keep") to { run("keepFamily", t("settings.family.teen.kept", "name" to name)) }) {}
@@ -623,7 +623,7 @@ private fun TeenControls(link: JSONObject) {
     val quiet = rules.optJSONObject("quiet")
 
     Hero(null, teen, teen.optString("name"), if (since > 0) t("settings.family.parent.since", "date" to Fmt.date(since)) else null)
-    AnimatedVisibility(ends != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    app.parley.android.ui.components.Folds(ends != null) {
         Group {
             SettingRow(Lucide.hourglass, t("settings.family.parent.endAsked", "name" to name), sub = t("settings.family.parent.endAskedSub", "date" to Fmt.date(ends ?: 0L)), chevron = false, last = true,
                 trailingButton = t("settings.family.parent.agree") to end) {}
@@ -651,7 +651,7 @@ private fun TeenControls(link: JSONObject) {
         ToggleRow(t("settings.family.parent.quiet"), sub = quiet?.let { quietSpan(it) }, on = quiet != null, icon = Lucide.moonStar, last = quiet == null) {
             save(JSONObject().put("quiet", if (it) JSONObject().put("from", 22 * 60).put("to", 7 * 60) else JSONObject.NULL))
         }
-        AnimatedVisibility(quiet != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        app.parley.android.ui.components.Folds(quiet != null) {
             val parts = listOf("from" to "settings.family.parent.quietFrom", "to" to "settings.family.parent.quietTo")
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -715,7 +715,7 @@ private fun Asks(link: JSONObject) {
         }
         Unit
     }
-    AnimatedVisibility(shown.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    app.parley.android.ui.components.Folds(shown.isNotEmpty()) {
         Column {
             GroupTitle(t("settings.family.parent.waiting"), Modifier.fillMaxWidth())
             Group {

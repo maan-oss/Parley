@@ -249,7 +249,7 @@ object Earlier {
                     }
                 }
                 val top = rows.filter { it.first.id in picked }
-                androidx.compose.animation.AnimatedVisibility(top.isNotEmpty(), enter = fadeIn(tween(200)) + androidx.compose.animation.expandVertically(tween(280)), exit = fadeOut(tween(120)) + androidx.compose.animation.shrinkVertically(tween(240))) {
+                app.parley.android.ui.components.Folds(top.isNotEmpty()) {
                     androidx.compose.foundation.lazy.LazyRow(Modifier.fillMaxWidth().padding(top = 14.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(top.size, key = { top[it].first.id }) { i ->
                             val (chat, name) = top[i]

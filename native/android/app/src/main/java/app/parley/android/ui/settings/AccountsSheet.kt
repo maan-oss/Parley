@@ -186,7 +186,7 @@ object AccountsSheet {
                             contentAlignment = Alignment.Center,
                         ) { Icon(Lucide.chevronDown, if (open) c.foreground else c.mutedForeground, size = 20.dp, stroke = 2f, modifier = Modifier.graphicsLayer { rotationZ = turn }) }
                     }
-                    AnimatedVisibility(open, enter = expandVertically(tween(340)) + fadeIn(tween(220)), exit = shrinkVertically(tween(300)) + fadeOut(tween(160))) {
+                    app.parley.android.ui.components.Folds(open) {
                         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             if (!inUse) Row(
                                 Modifier.weight(1f).height(40.dp).glass(c, CircleShape).press(scaleTo = 0.96f) { switch(activity, a) }.padding(horizontal = 12.dp),

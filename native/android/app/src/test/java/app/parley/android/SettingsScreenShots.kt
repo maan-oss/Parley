@@ -142,6 +142,16 @@ class SettingsScreenShots {
         shot("s2-done")
     }
 
+    /** A question in Help opens as More does in a menu: its room and its words on one spring. */
+    @Test
+    fun settingsQuestions() {
+        signUp(photo = false); app()
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Settings }; settle(1500)
+        openRow("Help and about"); settle(1500); shot("s13-shut")
+        compose.onAllNodesWithText(app.parley.android.data.t("settings.help.q2")).onLast().performClick()
+        film("s13-open", 8, 40); settle(900); shot("s13-rest")
+    }
+
     /** All six switches between Light, Dark and Automatic, then as fast as a finger goes; a picture every other frame. */
     @Test
     fun settingsTheme() {

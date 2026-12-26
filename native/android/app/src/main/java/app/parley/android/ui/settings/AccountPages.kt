@@ -576,7 +576,7 @@ private fun PhoneForm() {
     Group {
         Column {
             app.parley.android.ui.auth.PhoneField(country, digits, { a, b -> country = a; digits = b; error = null; sent = null }, bare = true, enabled = !busy)
-            AnimatedVisibility(sent != null) {
+            app.parley.android.ui.components.Folds(sent != null) {
                 Column {
                     Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                     Box(Modifier.padding(16.dp)) { app.parley.android.ui.auth.CodeBoxes(code, { code = it; error = null; if (it.length == 6) run { check() } }, t("auth.field.smsCode"), wrong = error != null, enabled = !busy) }

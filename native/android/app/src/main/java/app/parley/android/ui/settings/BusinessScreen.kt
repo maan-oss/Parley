@@ -237,8 +237,8 @@ fun BusinessScreen(nav: Navigator) {
         }
         Group { ToggleRow(t("settings.business.account"), on = on, icon = Lucide.store, enabled = !busy, last = true) { turn(it) } }
 
-        AnimatedVisibility(on && profile != null && card != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            val p = profile ?: return@AnimatedVisibility
+        app.parley.android.ui.components.Folds(on && profile != null && card != null) {
+            val p = profile ?: return@Folds
             Column {
                 val notSet = t("settings.business.notSet")
                 val line = { s: String -> s.ifBlank { notSet } }
@@ -284,7 +284,7 @@ fun BusinessScreen(nav: Navigator) {
                     SettingRow(Lucide.moonStar, t("settings.business.away"), sub = if (awayOn) p.optString("away") else null,
                         trailing = { SwitchKnob(awayOn, t("settings.business.away")) { v -> scope.launch { Biz.save(JSONObject().put("awayOn", v).also { if (v && p.optString("away").isEmpty()) it.put("away", t("settings.business.awayPlaceholder")); if (!v) it.put("awayNow", false) }) } } }, last = !awayOn) { awaySheet() }
                     // Away now is about the away note, so it is here only while that is on.
-                    AnimatedVisibility(awayOn, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                    app.parley.android.ui.components.Folds(awayOn) {
                         ToggleRow(t("settings.business.awayNow"), on = p.optBoolean("awayNow"), icon = Lucide.timer, last = true) { v -> scope.launch { Biz.save(JSONObject().put("awayNow", v)) } }
                     }
                 }
@@ -453,7 +453,7 @@ private fun hoursSheet(hours: JSONObject?) {
                                 }
                                 SwitchKnob(day != null, t("settings.business.hoursDay", "day" to name)) { v -> setDay(d, if (v) (days[(d + 6) % 7] ?: (9 * 60 to 18 * 60)) else null) }
                             }
-                            AnimatedVisibility(day != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+                            app.parley.android.ui.components.Folds(day != null) {
                                 val dd = day ?: (9 * 60 to 18 * 60)
                                 Column(Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     if (!whole) Column {

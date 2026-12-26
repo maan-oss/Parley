@@ -128,7 +128,7 @@ internal fun ChannelComposer(nav: Navigator, channelId: String, onPosted: () -> 
         return true
     }
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
-        AnimatedVisibility(picture != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        app.parley.android.ui.components.Folds(picture != null) {
             val shown = remember { arrayOfNulls<ByteArray>(1) }
             picture?.let { shown[0] = it }
             val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, shown[0]) { value = withContext(Dispatchers.Default) { shown[0]?.let { b -> BitmapFactory.decodeByteArray(b, 0, b.size)?.asImageBitmap() } } }
@@ -169,10 +169,10 @@ internal fun ChannelComposer(nav: Navigator, channelId: String, onPosted: () -> 
 @Composable
 internal fun ChannelBooked(items: List<JSONObject>, role: String, onChanged: () -> Unit) {
     val c = P.colors
-    AnimatedVisibility(items.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+    app.parley.android.ui.components.Folds(items.isNotEmpty()) {
         val held = remember { arrayOf<List<JSONObject>>(emptyList()) }
         if (items.isNotEmpty()) held[0] = items
-        val next = held[0].firstOrNull() ?: return@AnimatedVisibility
+        val next = held[0].firstOrNull() ?: return@Folds
         val bad = held[0].count { !it.isNull("failed") }
         Row(
             Modifier.padding(start = 12.dp, end = 12.dp, bottom = 2.dp).fillMaxWidth().glass(c, RoundedCornerShape(18.dp), floating = true).press(scaleTo = 0.985f) {

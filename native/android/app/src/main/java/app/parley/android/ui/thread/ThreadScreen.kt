@@ -644,7 +644,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 if (messages.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Broadcast, t("groups.broadcast.emptyTitle"), t("groups.broadcast.emptyText"), compact = true)
                             } else Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                                 // Searching the chat, only messages show: the card about the chat steps aside.
-                                androidx.compose.animation.AnimatedVisibility(!searching || findLeaving, enter = fadeIn(androidx.compose.animation.core.tween(180)) + androidx.compose.animation.expandVertically(Motion.springOf(0.3f)), exit = fadeOut(androidx.compose.animation.core.tween(140)) + androidx.compose.animation.shrinkVertically(Motion.springOf(0.3f))) {
+                                app.parley.android.ui.components.Folds(!searching || findLeaving) {
                                     IntroCard(chat) { other?.let { nav.push(Route.Person(it)) } ?: chat?.let { if (it.kind == "group") nav.push(Route.GroupInfo(it.id)) } }
                                 }
                                 // The history with this person brought in from another app (imported-earlier.tsx).
@@ -881,7 +881,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
         val callView by app.parley.android.calls.GroupCalls.view.collectAsStateWithLifecycle()
         val liveHere = liveCalls[chatId]
-        AnimatedVisibility(pins.isNotEmpty() && !searching, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = if (portrait) 146.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        app.parley.android.ui.components.Folds(pins.isNotEmpty() && !searching, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = if (portrait) 146.dp else 62.dp)) {
             val k = if (pins.isEmpty()) 0 else pinShown % pins.size
             pins.getOrNull(k)?.let { p ->
                 PinnedBar(p, k, pins.size, onTap = {
@@ -905,8 +905,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // The sheet a bill is split on (BillCard.kt).
         androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.components.Stage) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
         if (isNew && !searching && !chat!!.exited && chat.screen.isEmpty()) app.parley.android.ui.chats.StartHere(chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp))
-        AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
-            val l = liveHere ?: return@AnimatedVisibility
+        app.parley.android.ui.components.Folds(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp)) {
+            val l = liveHere ?: return@Folds
             Row(
                 Modifier.padding(horizontal = 16.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f)).clip(CircleShape).background(P.colors.online)
                     .press { app.parley.android.calls.CallPermissions.ask(l.video) { ok -> if (ok) app.parley.android.calls.GroupCalls.join(chatId) } }
@@ -1841,7 +1841,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                 val online = !live && here
                 val dotOnly = online && partnerBusiness == null
                 val key = when { live -> "a:" + activity!!.first; online -> "online"; else -> "status" }
-                AnimatedVisibility(status.isNotEmpty() && !dotOnly, enter = fadeIn() + expandVertically(Motion.springOf(0.3f)), exit = fadeOut() + shrinkVertically(Motion.springOf(0.3f))) { androidx.compose.animation.AnimatedContent(
+                app.parley.android.ui.components.Folds(status.isNotEmpty() && !dotOnly) { androidx.compose.animation.AnimatedContent(
                     key to status, Modifier.padding(top = 1.dp).height(17.dp),
                     transitionSpec = {
                         if (initialState.first == targetState.first) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
@@ -2069,12 +2069,12 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.liquidGlass(c, pill).padding(4.dp)) {
                 // Replying or editing: a slim quote inside the box, over the words.
                 val quoted = editing ?: replyTo
-                AnimatedVisibility(quoted != null, enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(Motion.webSpring), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut(Motion.webSpring)) {
+                app.parley.android.ui.components.Folds(quoted != null) {
                     var last by remember { mutableStateOf(quoted) }
                     if (quoted != null) last = quoted
                     last?.let { q -> ComposerQuote(q, editing != null, replyHue, onCancel = { if (editing != null) { onCancelEdit(); setText("") } else onCancelReply() }) }
                 }
-                AnimatedVisibility(staged.isNotEmpty(), enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(Motion.webSpring), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut(Motion.webSpring)) {
+                app.parley.android.ui.components.Folds(staged.isNotEmpty()) {
                     var last by remember { mutableStateOf(staged) }
                     if (staged.isNotEmpty()) last = staged
                     androidx.compose.foundation.lazy.LazyRow(

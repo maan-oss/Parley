@@ -240,7 +240,7 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                 }
             }
             // What's picked, in the order it was picked.
-            AnimatedVisibility(picked.isNotEmpty(), enter = expandVertically(spring(dampingRatio = 0.9f, stiffness = 420f)) + fadeIn(tween(160)), exit = shrinkVertically(tween(220)) + fadeOut(tween(140))) {
+            app.parley.android.ui.components.Folds(picked.isNotEmpty()) {
                 LazyRow(
                     Modifier.fillMaxWidth().height(50.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 5.dp),

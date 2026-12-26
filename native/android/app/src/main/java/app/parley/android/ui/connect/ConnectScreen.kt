@@ -240,7 +240,7 @@ fun ConnectScreen(nav: Navigator) {
                         listOf("all" to "meet.people.all", "nearby" to "meet.people.nearby", "languages" to "meet.people.languages", "interests" to "meet.people.interests").map { (v, k) -> app.parley.android.ui.components.ChipChoice(v, t(k)) },
                         filter, height = 36.dp, padding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp),
                     ) { filter = it }
-                    AnimatedVisibility(filter == "interests") { InterestRows(interest) { k -> interest = if (interest == k) null else k } }
+                    app.parley.android.ui.components.Folds(filter == "interests") { InterestRows(interest) { k -> interest = if (interest == k) null else k } }
                 }
             }
             item(key = "for-you") {

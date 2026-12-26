@@ -90,7 +90,7 @@ fun DrawerMenu(items: List<MenuItem>, close: () -> Unit) {
                     else {
                         val on = open == item.key
                         DrawerRow(item, if (on) 1 else 0) { open = if (on) null else item.key }
-                        AnimatedVisibility(on, enter = expandVertically(Motion.springOf(0.3f)) + fadeIn(tween(160)), exit = shrinkVertically(Motion.springOf(0.3f)) + fadeOut(tween(120))) {
+                        app.parley.android.ui.components.Folds(on) {
                             Column(Modifier.background(c.foreground.copy(alpha = 0.035f))) {
                                 item.children.forEach { child ->
                                     Box(Modifier.padding(start = 66.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))

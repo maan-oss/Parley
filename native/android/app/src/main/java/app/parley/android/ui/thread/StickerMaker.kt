@@ -321,7 +321,7 @@ private fun Maker(uri: Uri, onClose: () -> Unit, onMade: (String) -> Unit) {
                         if (!writing) focus.clearFocus()
                     }
                 }
-                AnimatedVisibility(writing, enter = fadeIn(tween(180)) + expandVertically(spring(dampingRatio = 1f, stiffness = 420f)), exit = fadeOut(tween(120)) + shrinkVertically(spring(dampingRatio = 1f, stiffness = 520f))) {
+                app.parley.android.ui.components.Folds(writing) {
                     val w = words ?: Words("", "sans", "#ffffff", 64f, SIDE / 2f, SIDE * 0.8f)
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {

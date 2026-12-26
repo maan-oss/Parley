@@ -341,7 +341,7 @@ private fun RecipientPicker(people: List<uniffi.parley_core.Person>?, picked: Li
     val shown = (people ?: emptyList()).filter { needle.isEmpty() || it.name.lowercase().contains(needle) || it.handle.lowercase().contains(needle) }
     val toggle = { id: String -> onChange(if (id in picked) picked - id else picked + id) }
     Column(modifier.fillMaxWidth()) {
-        AnimatedVisibility(picked.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        app.parley.android.ui.components.Folds(picked.isNotEmpty()) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 4.dp, end = 4.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 picked.forEach { id ->
                     val u = repo.person(id) ?: return@forEach

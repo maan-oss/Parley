@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
+import app.parley.android.ui.components.eases
 import app.parley.android.ui.components.GroupTitle
 import app.parley.android.ui.components.glass
 import androidx.compose.foundation.layout.heightIn
@@ -153,7 +154,7 @@ private fun askSignOut(scope: kotlinx.coroutines.CoroutineScope) {
 @Composable
 fun Group(content: @Composable () -> Unit) {
     // ui.tsx Group: a card of rows, 24 under it (mb-6).
-    Card(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) { Column(Modifier.animateContentSize(if (app.parley.android.ui.theme.LocalReduceMotion.current) androidx.compose.animation.core.snap() else app.parley.android.ui.theme.Motion.springOf(0.36f))) { content() } }
+    Card(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) { Column(Modifier.eases(if (app.parley.android.ui.theme.LocalReduceMotion.current) androidx.compose.animation.core.snap() else app.parley.android.ui.theme.Motion.springOf(0.36f))) { content() } }
 }
 
 @Composable
@@ -322,7 +323,7 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
             // Whose number it is, and whether it has been checked here.
             app.parley.android.ui.components.Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 56.dp)
             Txt(person?.name.orEmpty(), P.type.headline.copy(fontSize = 18.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp), maxLines = 1)
-            androidx.compose.animation.AnimatedVisibility(verified) {
+            app.parley.android.ui.components.Folds(verified) {
                 Row(Modifier.padding(top = 8.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(start = 8.dp, end = 12.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(Lucide.badgeCheck, c.foreground, size = 16.dp, stroke = 2f)
                     Txt(t("info.encryption.verified"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.SemiBold)
@@ -346,7 +347,7 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
             )
             Txt(t("info.encryption.explainScan", "name" to first), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 14.dp))
             // A scan's answer, in place of nothing until there is one.
-            androidx.compose.animation.AnimatedVisibility(result != null) {
+            app.parley.android.ui.components.Folds(result != null) {
                 val r = result == true
                 Row(Modifier.padding(top = 18.dp).fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(if (r) c.foreground.copy(alpha = 0.06f) else c.danger.copy(alpha = 0.1f)).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(if (r) Lucide.shieldCheck else Lucide.shieldAlert, if (r) c.foreground else c.danger, size = 26.dp, stroke = 1.8f)

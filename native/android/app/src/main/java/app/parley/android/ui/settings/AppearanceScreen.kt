@@ -296,7 +296,7 @@ private fun BringChosen(along: androidx.compose.foundation.ScrollState, index: I
 
 @Composable
 private fun Unfold(on: Boolean, content: @Composable () -> Unit) =
-    AnimatedVisibility(on, enter = expandVertically(Motion.springOf(0.34f)) + fadeIn(), exit = shrinkVertically(Motion.springOf(0.3f)) + fadeOut()) { content() }
+    app.parley.android.ui.components.Folds(on) { content() }
 
 /** A slider over whole numbers with the number at its end; `onLive` follows the finger, `onDone` keeps what it was let go on. */
 @Composable

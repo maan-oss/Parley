@@ -350,7 +350,7 @@ object Sheets {
                     // rather than jumping to its new height; while the keys move it follows them instead.
                     // Folding for a lifted search, it follows the fold itself (already eased): a spring on top of it overshot,
                     // and the drawer's top went up and came back.
-                    .then(if (keysMoving || keysUp || entry.spec.folded || entry.spec.selfSized || sheetFold.value > 0f || grow.value < 1f || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
+                    .then(if (FoldsNow.any || keysMoving || keysUp || entry.spec.folded || entry.spec.selfSized || sheetFold.value > 0f || grow.value < 1f || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     // Reshaping: as tall as the drawer it came from at first, then its own height, on the spring.
                     .layout { m, cons ->
                         val p = m.measure(cons)

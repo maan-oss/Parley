@@ -380,7 +380,7 @@ internal fun BusinessDetails(userId: String, card: JSONObject, preview: Boolean,
             val ink = when (line?.first) { "open" -> c.freshInk; "closed", "away" -> c.danger; else -> c.foreground }
             SettingRow(Lucide.clock, line?.second ?: t("info.business.hours"), sub = line?.third, chevron = false, last = !week && card.optString("address").isEmpty() && card.optString("website").isEmpty() && card.optString("email").isEmpty(),
                 trailing = { Icon(Lucide.chevronDown, c.mutedForeground.copy(alpha = 0.7f), Modifier.rotate(if (week) 180f else 0f), size = 18.dp) }, titleColor = ink) { week = !week }
-            AnimatedVisibility(week, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            app.parley.android.ui.components.Folds(week) {
                 val today = zonedClock(hours.optString("tz"), now).first
                 Column(Modifier.fillMaxWidth().padding(start = 54.dp, end = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     weekOrder().forEach { d ->

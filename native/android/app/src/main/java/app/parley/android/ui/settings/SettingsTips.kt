@@ -156,8 +156,8 @@ internal fun SettingsTip(nav: Navigator) {
     // The card keeps its words while it folds away.
     var last by remember { mutableStateOf(tip) }
     if (tip != null) last = tip
-    AnimatedVisibility(tip != null, enter = fadeIn(tween(260)) + expandVertically(tween(360)), exit = fadeOut(tween(160)) + shrinkVertically(tween(280))) {
-        val k = last ?: return@AnimatedVisibility
+    app.parley.android.ui.components.Folds(tip != null) {
+        val k = last ?: return@Folds
         val ground = if (c.dark) Color(0xFF2A2722) else Color(0xFFEEE6D8)
         val title = when (k) { "storage" -> t(if (StorageLow.full) "settings.storageLow.full" else "settings.storageLow.title"); "backup" -> t("settings.chatBackup.offTitle"); "passkey" -> t("settings.tips.passkeyTitle"); "account" -> t("settings.accounts.add"); else -> t("settings.tips.protect") }
         val text = when (k) { "storage" -> t("settings.storageLow.text", "free" to StorageLow.left); else -> t("settings.tips.$k") }

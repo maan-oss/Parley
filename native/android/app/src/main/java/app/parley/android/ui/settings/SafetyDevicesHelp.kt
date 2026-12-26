@@ -303,8 +303,8 @@ fun DevicesScreen(nav: Navigator) {
     val others = devices.count { !it.optBoolean("current") }
     SettingsPage(nav, t("settings.section.devices")) {
         val fresh = newSignIn()
-        AnimatedVisibility(fresh != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            val s = fresh ?: return@AnimatedVisibility
+        app.parley.android.ui.components.Folds(fresh != null) {
+            val s = fresh ?: return@Folds
             app.parley.android.ui.chats.NewSignInCard(s, Modifier, null) { app.parley.android.ui.chats.SignInNotices.seen(s.optString("id")) }
         }
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -562,7 +562,7 @@ fun HelpScreen(nav: Navigator) {
                         val turn by animateFloatAsState(if (shown) 180f else 0f, tween(200), label = "turn")
                         Icon(Lucide.chevronDown, c.mutedForeground.copy(alpha = 0.6f), Modifier.graphicsLayer { rotationZ = turn }, size = 18.dp)
                     }
-                    AnimatedVisibility(shown, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                    app.parley.android.ui.components.Folds(shown) {
                         Txt(t("settings.help.a$i"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 22.75.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
                     }
                 }

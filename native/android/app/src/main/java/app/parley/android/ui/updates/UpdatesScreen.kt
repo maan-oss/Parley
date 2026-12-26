@@ -188,14 +188,14 @@ fun UpdatesScreen(nav: Navigator) {
             var open by remember { mutableStateOf(true) }
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) {
                 Fold(t("status.viewed"), seen.size, open) { open = !open }
-                androidx.compose.animation.AnimatedVisibility(open, enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()) { PeopleCard(seen, "seen", muted, nav) }
+                app.parley.android.ui.components.Folds(open) { PeopleCard(seen, "seen", muted, nav) }
             }
         }
         if (quiet.isNotEmpty()) item(key = "quiet") {
             var open by remember { mutableStateOf(false) }
             Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp)) {
                 Fold(t("status.muted"), quiet.size, open) { open = !open }
-                androidx.compose.animation.AnimatedVisibility(open, enter = androidx.compose.animation.expandVertically() + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically() + androidx.compose.animation.fadeOut()) { PeopleCard(quiet, "quiet", muted, nav) }
+                app.parley.android.ui.components.Folds(open) { PeopleCard(quiet, "quiet", muted, nav) }
             }
         }
         channelsSection(nav, channels)
