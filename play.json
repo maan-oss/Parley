@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.19.0",
-  "code": 41,
+  "name": "2.20.0",
+  "code": 42,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• New sign up, one simple step at a time\n• Bring your earlier chats to a new phone: choose how far back and which chats, and they sync in the background\n• View once messages now stay as Opened. You can ask to see one again, and the sender decides\n• Import from other apps and chat backup, redrawn\n• Stronger passwords, passkeys and app lock\n• Thumbs up and down on frosted glass in channels\n• Lots of fixes"
+    "en-GB": "• New welcome and sign up, with motion from start to finish\n• Split a bill in a chat: set each share, pay by link, UPI or PayID, undo a mistake\n• Share ETA when someone asks how far away you are\n• Songs and live locations as new cards that fade into the chat\n• Pages, lists, tabs, menus and buttons now move everywhere\n• Every button in the same glass and metal\n• One call key with a picker, and Edit beside it on contact info\n• Lots of fixes"
   }
 }
