@@ -411,7 +411,8 @@ class ScreenShots {
         settle(1500)
         compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
         settle(1500)
-        compose.onNode(androidx.compose.ui.test.hasText("Encryption") and androidx.compose.ui.test.hasClickAction()).performScrollTo().performClick()
+        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(900)
+        compose.onAllNodesWithText("Check safety number").onLast().performClick()
         settle(2000)
         shot("240-safety-code")
         compose.onNodeWithText("Mark as verified").performScrollTo().performClick()
@@ -525,8 +526,9 @@ class ScreenShots {
         compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
         settle(1500)
         shot("190-contact-info")
-        // Edit has a key of its own beside the menu's.
-        compose.onNodeWithText("Edit").performClick()
+        // Edit is behind the ⋯.
+        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(900)
+        compose.onAllNodesWithText("Edit contact").onLast().performClick()
         settle(1200)
         shot("191-contact-edit")
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[0].performTextInput("Ravi from work")
@@ -1446,8 +1448,10 @@ class ScreenShots {
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1200)
         compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
-        compose.mainClock.autoAdvance = false
         repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
+        // Taken in, and drawn, before the clock is held.
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
         shot("151-held")
         compose.onAllNodesWithContentDescription("More reactions").onFirst().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -2802,12 +2806,18 @@ class ScreenShots {
             if (look == "portrait") {
                 repo.settings.value = org.json.JSONObject(repo.settings.value.toString()).put("chatStyle", "portrait")
                 go(30)
+                // The same picker as classic's.
+                compose.onAllNodesWithContentDescription("Call").onLast().performClick(); go(30)
+                for (x in listOf("Voice call", "Video call", "Send call link", "Schedule a call")) compose.onAllNodesWithText(x).onFirst().assertExists()
+                shot("271-portrait-picker")
+                compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }
+                go(30)
             }
             shot("271-$look-chat")
             compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
             for (i in 1..6) { compose.mainClock.advanceTimeBy(64); shot("272-$look-to-info-$i") }
             go(40)
-            compose.onNodeWithContentDescription("Edit contact").assertExists()
+            compose.onAllNodesWithContentDescription("More").onLast().assertExists()
             shot("273-$look-info")
             org.junit.Assert.assertNull("nothing left lifted", app.parley.android.ui.nav.KeyMorph.pair)
             compose.onAllNodesWithContentDescription("Back").onLast().performClick()

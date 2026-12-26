@@ -160,7 +160,7 @@ fun SheetIntro(icon: LineIcon, text: String, art: String? = null) {
 /** A refusal under a form, in red, folding in (account-security.tsx ErrorLine). */
 @Composable
 fun ErrorLine(text: String?) {
-    AnimatedVisibility(text != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+    app.parley.android.ui.components.Folds(text != null) {
         Txt(text ?: "", P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 19.sp), color = P.colors.danger, modifier = Modifier.padding(horizontal = 4.dp))
     }
 }
@@ -226,7 +226,7 @@ private fun CardField(value: String, onChange: (String) -> Unit, placeholder: St
 /** A field's save button comes in under it once there is a change to save, and folds away again (settings.tsx SaveReveal). */
 @Composable
 private fun SaveReveal(show: Boolean, content: @Composable () -> Unit) {
-    AnimatedVisibility(show, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+    app.parley.android.ui.components.Folds(show) {
         Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp)) { content() }
     }
 }
@@ -329,7 +329,7 @@ fun ProfileCard() {
         took.value = uri
         try { camera.launch(uri) } catch (e: Exception) { Toasts.show(t("errors.network")) }
     }
-    // The picture opened whole: from its own Preview, or a tap on it anywhere but the camera. With none there is only the menu.
+    // The picture opened whole: from its own Preview, or a tap on it anywhere but the camera. What can be done to it comes only from the camera.
     val look = { field: String ->
         val src = (if (field == "banner") me?.banner else me?.photo).orEmpty()
         app.parley.android.ui.components.Overlays.show { app.parley.android.ui.thread.PhotoViewer(src) { app.parley.android.ui.components.Overlays.close() } }
@@ -354,7 +354,7 @@ fun ProfileCard() {
     }
     Column(Modifier.fillMaxWidth()) {
         // The banner: three to one, rounded 22, its own picture or the person's colours; its camera key at the end corner.
-        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(me?.banner.orEmpty(), 22.dp).press(scaleTo = 0.99f) { if (me?.banner.isNullOrEmpty()) menu("banner") else look("banner") }) {
+        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(me?.banner.orEmpty(), 22.dp).then(if (me?.banner.isNullOrEmpty()) Modifier else Modifier.press(scaleTo = 0.99f) { look("banner") })) {
             val banner = me?.banner ?: ""
             var bmp by remember(banner) { mutableStateOf<Bitmap?>(if (banner.isNotEmpty()) repo.cachedPicture(banner) else null) }
             LaunchedEffect(banner) { if (banner.isNotEmpty() && bmp == null) bmp = repo.picture(banner, maxSide = 1500) }
@@ -371,7 +371,7 @@ fun ProfileCard() {
         ) {
             // ring-[5px] ring-background: drawn outside the photo, taking no room.
             Box(Modifier.size(100.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
-                Box(Modifier.size(100.dp).viewerSource(me?.photo.orEmpty(), 50.dp).press(scaleTo = 0.96f) { if (me?.photo.isNullOrEmpty()) menu("photo") else look("photo") }) {
+                Box(Modifier.size(100.dp).viewerSource(me?.photo.orEmpty(), 50.dp).then(if (me?.photo.isNullOrEmpty()) Modifier else Modifier.press(scaleTo = 0.96f) { look("photo") })) {
                     app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
                 }
                 Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) {
@@ -401,17 +401,19 @@ private fun Color.luminance(): Float = 0.2126f * red + 0.7152f * green + 0.0722f
 private fun EditableLine(value: String, label: String, placeholder: String?, style: androidx.compose.ui.text.TextStyle, weight: FontWeight, color: Color, max: Int, onCommit: (String) -> Unit) {
     val c = P.colors
     var editing by remember { mutableStateOf(false) }
-    var draft by remember(value) { mutableStateOf(value) }
+    // The cursor waits at the end of what is there.
+    var typed by remember(value) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length))) }
+    val draft = typed.text
     val focus = remember { FocusRequester() }
     var focused by remember { mutableStateOf(false) }
     val finish = {
         editing = false
         val next = draft.trim()
-        if (next != value) onCommit(next) else draft = value
+        if (next != value) onCommit(next) else typed = androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length))
     }
     if (!editing) {
         Row(
-            Modifier.clip(RoundedCornerShape(12.dp)).press(scaleTo = 0.98f) { draft = value; editing = true }.padding(horizontal = 8.dp, vertical = 2.dp),
+            Modifier.clip(RoundedCornerShape(12.dp)).press(scaleTo = 0.98f) { typed = androidx.compose.ui.text.input.TextFieldValue(value, androidx.compose.ui.text.TextRange(value.length)); editing = true }.padding(horizontal = 8.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             val empty = value.isEmpty()
@@ -424,9 +426,10 @@ private fun EditableLine(value: String, label: String, placeholder: String?, sty
             Icon(Lucide.pencil, c.mutedForeground.copy(alpha = 0.6f), size = 14.dp, stroke = 1.9f)
         }
     } else {
-        LaunchedEffect(Unit) { focus.requestFocus() }
+        val keys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+        LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; runCatching { focus.requestFocus() }; keys?.show() }
         BasicTextField(
-            draft, { if (it.length <= max) draft = it }, singleLine = true,
+            typed, { if (it.text.length <= max) typed = it }, singleLine = true,
             textStyle = style.copy(color = color, fontWeight = weight, textAlign = TextAlign.Center),
             cursorBrush = SolidColor(c.foreground),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
@@ -493,7 +496,7 @@ private fun UsernameForm(handle: String) {
     Group {
         Column {
             CardField(value, { value = it.lowercase().replace(Regex("\\s"), "").take(25); error = null }, "", enabled = wait == null, lead = "@")
-            AnimatedVisibility(until != null || problem != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            app.parley.android.ui.components.Folds(until != null || problem != null) {
                 Txt(
                     if (until != null) t("settings.username.wait", "date" to until) else problem ?: "",
                     P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp),

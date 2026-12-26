@@ -309,7 +309,7 @@ private fun ViewChips(shown: String?, onView: (String) -> Unit) {
             if (at >= 0) { launch { show.animateTo(1f, androidx.compose.animation.core.tween(120)) }; slide.animateTo(at.toFloat(), androidx.compose.animation.core.tween(160, easing = Motion.Ease)) }
             else show.animateTo(0f, androidx.compose.animation.core.tween(120))
         }
-        Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).graphicsLayer { alpha = show.value }.metal(c, CircleShape, lifted = false))
+        Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value }.metal(c, CircleShape, lifted = false))
         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
             for ((id, icon, label) in views) {
                 val on = id == shown

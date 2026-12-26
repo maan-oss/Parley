@@ -319,7 +319,7 @@ private fun CornerGlyph() {
     }
 }
 
-internal fun styleName(style: String) = t("settings.appearance.style" + style.replaceFirstChar { it.uppercase() })
+internal fun styleName(style: String) = t(when (style) { "tail" -> "thread.wallpaper.bubble.classic"; "gradient" -> "chats.plan.shelfGradients"; "glass" -> "thread.wallpaper.bubble.glass"; else -> "settings.appearance.style" + style.replaceFirstChar { it.uppercase() } })
 
 private fun words(key: String) = t(key).replace(Regex("\\p{So}"), "").trim()
 
@@ -443,7 +443,7 @@ private fun StyleCard(style: String, p: Preset, accent: String?, on: Boolean, pi
                 Wallpapers.Layer(p.wall, Modifier.matchParentSize(), maxSide = 420)
                 Column(Modifier.fillMaxSize().padding(horizontal = 10.dp).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
                     val word = P.type.body.copy(fontSize = 15.sp, lineHeight = 19.sp)
-                    for (mine in listOf(false, true)) BubbleFace(mine, false, Modifier.align(if (mine) Alignment.End else Alignment.Start)) {
+                    for (mine in listOf(false, true)) BubbleFace(mine, true, Modifier.align(if (mine) Alignment.End else Alignment.Start)) {
                         Txt("Aa", word, color = if (mine) pal.bubbleOutText else pal.foreground, weight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
                     }
                 }

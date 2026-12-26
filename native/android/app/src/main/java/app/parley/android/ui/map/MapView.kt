@@ -320,8 +320,20 @@ fun MapView(
             val (z, cols, rows) = need
             // The middle first.
             val all = cols.flatMap { x -> rows.map { y -> x to y } }.sortedBy { (x, y) -> abs(x + 0.5 - camera.x * (1 shl z)) + abs(y + 0.5 - camera.y * (1 shl z)) }
-            kotlinx.coroutines.coroutineScope { all.map { (x, y) -> launch { if (MapTiles.get(z, x, y) != null) came++ } } }
-            if (all.any { (x, y) -> MapTiles.has(z, Math.floorMod(x, 1 shl z), y) != null }) onReady()
+            fun had(x: Int, y: Int) = MapTiles.has(z, Math.floorMod(x, 1 shl z), y) != null
+            // On a slow connection one wide tile comes first and stands in for them all, then the sharp ones over it.
+            if (all.size > 1 && all.none { (x, y) -> had(x, y) } && z >= 3) {
+                val (x, y) = all.first()
+                launch { if (MapTiles.get(z - 2, Math.floorMod(x, 1 shl z) shr 2, y shr 2) != null) { came++; onReady() } }
+            }
+            // What didn't come is asked for again, less and less often, for as long as the map is looked at.
+            var wait = 2_000L
+            while (true) {
+                kotlinx.coroutines.coroutineScope { all.filterNot { (x, y) -> had(x, y) }.map { (x, y) -> launch { if (MapTiles.get(z, x, y) != null) { came++; onReady() } } } }
+                if (all.any { (x, y) -> had(x, y) }) onReady()
+                if (all.all { (x, y) -> y !in 0 until (1 shl z) || had(x, y) }) break
+                kotlinx.coroutines.delay(wait); wait = (wait * 2).coerceAtMost(30_000)
+            }
         }
         Box(
             Modifier.fillMaxSize()

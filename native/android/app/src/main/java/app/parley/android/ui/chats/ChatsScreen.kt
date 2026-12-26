@@ -241,7 +241,7 @@ fun ChatsScreen(nav: Navigator) {
     val swapA = remember { Animatable(1f) }
     val order = listOf("all") + FILTERS.map { it.first }.filter { it != "all" } + folders.map { "folder:${it.id}" } + labels.map { "label:${it.optString("id")}" }
     var swapFrom by remember { mutableStateOf(activeFilter) }
-    val swapped = remember { Modifier.graphicsLayer { translationX = swapX.value * density; alpha = swapA.value } }
+    val swapped = remember { Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationX = swapX.value * density; alpha = swapA.value } }
     LaunchedEffect(activeFilter) {
         if (swapFrom == activeFilter) return@LaunchedEffect
         val way = if (order.indexOf(activeFilter) > order.indexOf(swapFrom)) 1 else -1
@@ -513,7 +513,7 @@ fun ChatsScreen(nav: Navigator) {
                     labels = labelsOf(chat.id),
                     modifier = Modifier.then(swapped)
                         .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = if (swapping || folding || pickMoves) null else Motion.springOf(0.28f))
-                        .then(if (drop != null) Modifier.graphicsLayer { val k = drop.value; alpha = k; translationY = (1f - k) * -14.dp.toPx() } else Modifier),
+                        .then(if (drop != null) Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = drop.value; alpha = k; translationY = (1f - k) * -14.dp.toPx() } else Modifier),
                 )
             }
             if (view == "chats" && activeFilter == "all" && broadcastLists.isNotEmpty()) item(key = "broadcasts", contentType = "broadcasts") {
@@ -1091,7 +1091,7 @@ fun ActivityMark(kind: String) {
     val breathe = androidx.compose.animation.core.rememberInfiniteTransition(label = "rec")
     val k by breathe.animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600, easing = androidx.compose.animation.core.FastOutSlowInEasing), androidx.compose.animation.core.RepeatMode.Reverse), label = "k")
     val reduce = app.parley.android.ui.theme.LocalReduceMotion.current
-    Box(Modifier.graphicsLayer { if (!reduce) { alpha = 0.45f + 0.55f * k; val sc = 0.92f + 0.13f * k; scaleX = sc; scaleY = sc } }, contentAlignment = Alignment.Center) {
+    Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; if (!reduce) { alpha = 0.45f + 0.55f * k; val sc = 0.92f + 0.13f * k; scaleX = sc; scaleY = sc } }, contentAlignment = Alignment.Center) {
         if (kind == "recordingVideo") Icon(app.parley.android.ui.icons.Glyphs.video, c.fresh, size = 14.dp, stroke = 2.3f) else Icon(Lucide.mic, c.fresh, size = 13.dp, stroke = 2.4f)
     }
 }
@@ -1275,7 +1275,6 @@ private fun SelectMore(p: ChatPicks) {
     }
     var box by remember { mutableStateOf(Rect.Zero) }
     CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { box = it.boundsInWindow() }) {
-        if (picked.isEmpty()) return@CircleButton p.onSelectAll()
         val items = buildList {
             if (one != null) add(MenuItem("shortcut", if (p.shortcutOn(one)) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.squarePlus) { p.onShortcut(one) })
             if (partner != null) add(MenuItem("contact", t("info.contactInfo"), Lucide.userRound) { onExit(); nav.push(Route.Person(partner)) })
@@ -1458,7 +1457,7 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
                     val on = id in picked
                     val full = !on && (l.optJSONArray("chatIds")?.length() ?: 0) >= 2000
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = 44.dp).glass(c, RoundedCornerShape(18.dp)).graphicsLayer { alpha = if (full) 0.45f else 1f }
+                        Modifier.fillMaxWidth().heightIn(min = 44.dp).glass(c, RoundedCornerShape(18.dp)).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (full) 0.45f else 1f }
                             .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.StateDescription] = if (on) "On" else t("info.mute.summaryOff") }.clickable(enabled = !full) { picked = if (on) picked - id else picked + id }.padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
@@ -1565,7 +1564,7 @@ private fun ChatFacesRow(row: List<ChatRow>, meId: String, meName: String, onOpe
             ) {
                 Box {
                     Avatar(if (self) meName else chat.name, chat.hue, chat.photo, 92.dp, online = chat.online && !self && !chat.blocked, mode = if (self || chat.blocked) "" else chat.mode)
-                    if (pickShown) Box(Modifier.align(Alignment.BottomEnd).graphicsLayer { val v = pickK(); alpha = v; val s = 0.6f + 0.4f * v; scaleX = s; scaleY = s }.clip(CircleShape).background(c.background).padding(2.dp)) { app.parley.android.ui.components.PickMark(picked(chat), 26.dp) }
+                    if (pickShown) Box(Modifier.align(Alignment.BottomEnd).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val v = pickK(); alpha = v; val s = 0.6f + 0.4f * v; scaleX = s; scaleY = s }.clip(CircleShape).background(c.background).padding(2.dp)) { app.parley.android.ui.components.PickMark(picked(chat), 26.dp) }
                     if (chat.unread > 0) Box(
                         Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = (-4).dp)
                             .border(3.dp, c.background, CircleShape).padding(3.dp)

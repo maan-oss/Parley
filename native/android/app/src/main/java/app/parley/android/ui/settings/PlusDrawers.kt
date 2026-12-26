@@ -189,7 +189,7 @@ object PlusDrawers {
                             },
                             contentAlignment = Alignment.Center,
                         ) {
-                            Box(Modifier.size(68.dp).graphicsLayer { alpha = ring }.border(2.5.dp, c.foreground, CircleShape))
+                            Box(Modifier.size(68.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ring }.border(2.5.dp, c.foreground, CircleShape))
                             if (id == null) {
                                 // A colour of one's own: the rainbow until one is mixed, then that colour's metal with the pipette on it.
                                 val turn by animateFloatAsState(if (mixing) -24f else 0f, spring(dampingRatio = 0.55f, stiffness = 420f), label = "pipette")
@@ -429,7 +429,7 @@ object PlusDrawers {
                     Box(Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).background(c.field))
                     Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 11.dp, stroke = 1.8f) }
                     Box(
-                        Modifier.offset(y = 26.dp).size(24.dp).graphicsLayer { alpha = video; translationY = -6.dp.toPx() * (1f - video); val sc = 0.85f + 0.15f * video; scaleX = sc; scaleY = sc },
+                        Modifier.offset(y = 26.dp).size(24.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = video; translationY = -6.dp.toPx() * (1f - video); val sc = 0.85f + 0.15f * video; scaleX = sc; scaleY = sc },
                         contentAlignment = Alignment.Center,
                     ) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 12.dp, stroke = 1.8f) }
                 }

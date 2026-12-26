@@ -443,10 +443,10 @@ fun TextStatusComposer(nav: Navigator) {
         // Under the card: the kinds of story, then who sees it, when, and Share. With the colours open over them they are gone, not
         // showing through.
         val footShown by animateFloatAsState(if (colourOpen) 0f else 1f, tween(160), label = "tools")
-        Box(Modifier.align(Alignment.BottomCenter).padding(bottom = card.capRest.dp).height(44.dp).graphicsLayer { alpha = footShown }, contentAlignment = Alignment.Center) {
+        Box(Modifier.align(Alignment.BottomCenter).padding(bottom = card.capRest.dp).height(44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = footShown }, contentAlignment = Alignment.Center) {
             ModeBar(false, onPhoto = { nav.pop(); UpdatesPick.photo() }, onVideo = { nav.pop(); UpdatesPick.video() })
         }
-        StoryFoot(span, choice, Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { alpha = footShown }) { ShareButton(t("status.compose.share"), ready, false, later = choice.at != null, onClick = send) }
+        StoryFoot(span, choice, Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = footShown }) { ShareButton(t("status.compose.share"), ready, false, later = choice.at != null, onClick = send) }
 
         // The colour panel over the card's foot: the background or the words, the card changing behind it.
         ColourPanel(colourOpen, keysLight, onClose = { colourOpen = false }, onTop = { panelTop = it }, bg = bg, onBg = { bg = it }, ink = wordsInk, onInk = { wordsInk = it })
@@ -580,7 +580,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
     val shape = CircleShape
     val ink = if (light) Color(0xFFF5F1E8) else Color(0xFF1F1D1A)
     Box(
-        Modifier.size(44.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
+        Modifier.size(44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
             .metal(if (light) app.parley.android.ui.theme.Light else Stage, shape)
             .press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -832,23 +832,23 @@ internal const val WHEN_ONLINE = 8_640_000_000_000_000L
  * while its card is open. Picking a day closes the calendar; the wheels move the time live.
  */
 @Composable
-internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
+internal fun DateTimeCard(value: Long, min: Long, max: Long, id: String = "card", onChange: (Long) -> Unit) {
     val c = P.colors
-    val open = app.parley.android.ui.calls.OpenPicker.key?.removePrefix("card/")
-    DisposableEffect(Unit) { onDispose { if (app.parley.android.ui.calls.OpenPicker.key?.startsWith("card/") == true) app.parley.android.ui.calls.OpenPicker.key = null } }
+    val open = app.parley.android.ui.calls.OpenPicker.key?.removePrefix("$id/")
+    DisposableEffect(Unit) { onDispose { if (app.parley.android.ui.calls.OpenPicker.key?.startsWith("$id/") == true) app.parley.android.ui.calls.OpenPicker.key = null } }
     val live = androidx.compose.runtime.rememberUpdatedState(value)
     val change = androidx.compose.runtime.rememberUpdatedState(onChange)
     val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().apply { timeInMillis = min }.get(Calendar.YEAR)
     val day = android.icu.text.DateFormat.getInstanceForSkeleton(if (otherYear) "EEEdMMMy" else "EEEdMMM", Fmt.javaLocale).format(java.util.Date(value))
     var dayAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     var timeAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-    val shut = { k: String -> { if (app.parley.android.ui.calls.OpenPicker.key == "card/$k") app.parley.android.ui.calls.OpenPicker.key = null } }
+    val shut = { k: String -> { if (app.parley.android.ui.calls.OpenPicker.key == "$id/$k") app.parley.android.ui.calls.OpenPicker.key = null } }
     Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("thread.schedule.date"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
             Box(Modifier.boundsInto { dayAt = it }) {
                 app.parley.android.ui.calls.Pill(day, on = open == "date") {
-                    app.parley.android.ui.calls.OpenPicker.key = "card/date"
+                    app.parley.android.ui.calls.OpenPicker.key = "$id/date"
                     app.parley.android.ui.components.Popovers.show(dayAt, t("thread.schedule.date"), 340, 372, onClose = shut("date")) {
                         app.parley.android.ui.calls.MonthCalendar(live.value, min, max) { d -> change.value(app.parley.android.ui.calls.withDay(live.value, d)); app.parley.android.ui.components.Popovers.close() }
                     }
@@ -860,7 +860,7 @@ internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) ->
             Txt(t("thread.schedule.time"), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
             Box(Modifier.boundsInto { timeAt = it }) {
                 app.parley.android.ui.calls.Pill(Fmt.clock(value), on = open == "time") {
-                    app.parley.android.ui.calls.OpenPicker.key = "card/time"
+                    app.parley.android.ui.calls.OpenPicker.key = "$id/time"
                     app.parley.android.ui.components.Popovers.show(timeAt, t("thread.schedule.time"), 292, 256, onClose = shut("time")) {
                         app.parley.android.ui.calls.TimeWheels(live.value) { change.value(it) }
                     }
@@ -872,32 +872,28 @@ internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) ->
 
 /** status-place.tsx StickerTray: emoji to put on the card, and a name tag for someone who may see it. */
 internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = true, onPick: (String) -> Unit) {
-    val repo = ParleyApp.instance.repo
     Sheets.show(t("thread.emoji.stickers")) { close ->
         val c = P.colors
-        // status-place.tsx StickerTray: the five in one even row, each a tile of the app's own with its sign in the app's ink and
+        // status-place.tsx StickerTray: the five in one even row, each its own drawing in colour on a wash of that colour and
         // its name under it, the same width each so they sit evenly whatever the phone's width.
         Row(Modifier.padding(horizontal = 14.dp).fillMaxWidth().padding(top = 4.dp, bottom = 2.dp)) {
-            val me = repo.me.value
             @Composable
-            fun Tile(label: String, enabled: Boolean, onClick: () -> Unit, sign: @Composable () -> Unit) {
+            fun Tile(label: String, sign: StickerSign, enabled: Boolean = true, onClick: () -> Unit) {
                 Column(
                     Modifier.weight(1f).alpha(if (enabled) 1f else 0.4f).press(enabled = enabled, scaleTo = 0.93f, onClick = onClick),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = if (c.dark) 0.09f else 0.055f)), contentAlignment = Alignment.Center) { sign() }
+                    Box(Modifier.size(56.dp).clip(RoundedCornerShape(18.dp)).background(sign.tint.copy(alpha = if (c.dark) 0.2f else 0.12f)), contentAlignment = Alignment.Center) { sign.Draw(31.dp) }
                     Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = c.foreground, weight = FontWeight.Medium, maxLines = 1, align = androidx.compose.ui.text.style.TextAlign.Center)
                 }
             }
             if (stickers) {
-                Tile(t("status.sticker.question"), true, { close(); onPick("?question") }) { Icon(Lucide.messageCircleQuestion, c.foreground, size = 25.dp, stroke = 1.8f) }
-                Tile(t("status.sticker.poll"), true, { close(); onPick("?poll") }) { Icon(Lucide.chartColumn, c.foreground, size = 25.dp, stroke = 1.8f) }
-                Tile(t("status.music.title"), true, { close(); onPick("?music") }) { Icon(Lucide.music, c.foreground, size = 25.dp, stroke = 1.8f) }
-                Tile(t("status.compose.mode.voice"), true, { close(); onPick("?voice") }) { Icon(Lucide.mic, c.foreground, size = 25.dp, stroke = 1.8f) }
+                Tile(t("status.sticker.question"), StickerSign.question) { close(); onPick("?question") }
+                Tile(t("status.sticker.poll"), StickerSign.poll) { close(); onPick("?poll") }
+                Tile(t("status.music.title"), StickerSign.music) { close(); onPick("?music") }
+                Tile(t("status.compose.mode.voice"), StickerSign.voice) { close(); onPick("?voice") }
             }
-            Tile(t("status.compose.addon.mention"), !mentionOff, { close(); PersonPicker.show(t("status.mention.add")) { p -> onPick("@${p.id}") } }) {
-                Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 34.dp)
-            }
+            Tile(t("status.compose.addon.mention"), StickerSign.mention, !mentionOff) { close(); PersonPicker.show(t("status.mention.add")) { p -> onPick("@${p.id}") } }
         }
         Box(Modifier.padding(top = 16.dp).fillMaxWidth().height(1.dp).background(P.colors.foreground.copy(alpha = 0.08f)))
         // Emoji, and the sticker packs (with Plus's sets): a sticker goes on the update like an emoji, to move, size and turn.

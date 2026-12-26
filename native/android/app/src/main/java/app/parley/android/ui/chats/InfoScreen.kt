@@ -275,6 +275,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             },
             MenuItem("shortcut", if (isShortcut) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut() },
         )
+        if ((partner != null && !selfChat) || canEditText) items.add(0, MenuItem("edit", t(if (isGroup) "info.editName" else "info.contact.edit"), Lucide.pencil) { if (isGroup) editName() else ContactEdit.open(partner!!.id) })
+        if (chat.kind == "direct" && partner != null) items += MenuItem("safety", t("thread.scam.checkNumber"), Lucide.shieldCheck) { nav.push(Route.SafetyNumber(partner.id)) }
         if (shareUser != null) items += MenuItem("share", t("info.share.contact"), Lucide.qrCode) { ShareContact.open(shareUser) }
         if (canInvite) items += MenuItem("invite", t("groups.invite.title"), Lucide.link2) { openInvite() }
         if (canExport) items += MenuItem("export", t("info.export"), Lucide.share) { ExportChat.open(chat) }
@@ -353,7 +355,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 )) {
                     if (!alone) Avatar(faceName, chat.hue, facePhoto, hero, online = here, mode = presence)
                     // What sits on the photo's edge isn't part of the picture: gone as it starts to melt or open.
-                    Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) {
+                    Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) {
                         if (alone && (here || presence.isNotEmpty())) PresenceDot(presence, hero)
                         if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("photo") }, contentAlignment = Alignment.Center) {
                             Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
@@ -455,10 +457,10 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 }
                 InfoCard(t("info.section.privacy")) {
                     if (chat.kind == "direct" && partner != null) {
-                        // WhatsApp's Encryption row: what it means, and Verified once the safety number has been checked here.
+                        // What it means, and Verified once the safety number has been checked here (behind ⋯). It says; it isn't pressed.
                         @Suppress("UNUSED_VARIABLE") val tick = app.parley.android.ui.settings.Verified.tick.intValue
                         val checked = app.parley.android.ui.settings.Verified.of(partner.id) != null
-                        SettingRow(if (checked) Lucide.badgeCheck else Lucide.shieldCheck, t("info.encryption.title"), if (checked) t("info.encryption.verified") else t("thread.intro.sealed")) { nav.push(Route.SafetyNumber(partner.id)) }
+                        SettingRow(if (checked) Lucide.badgeCheck else Lucide.shieldCheck, t("info.encryption.title"), if (checked) t("info.encryption.verified") else t("thread.intro.sealed"), onClick = null)
                     }
                     ToggleRow(t("info.lock.title"), on = chat.locked, icon = if (chat.locked) Lucide.lock else Lucide.lockOpen) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                     val rulesShown = amAdmin && chat.kind == "group"
@@ -473,7 +475,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 if (shareUser != null || canInvite || canExport) InfoCard(t("info.share.section")) {
                     if (shareUser != null) SettingRow(Lucide.qrCode, t("info.share.contact"), last = !canInvite && !canExport) { ShareContact.open(shareUser) }
                     if (canInvite) SettingRow(Lucide.link2, t("groups.invite.title"), last = !canExport) { openInvite() }
-                    AnimatedVisibility(canExport, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) { SettingRow(Lucide.share, t("info.export"), last = true) { ExportChat.open(chat) } }
+                    app.parley.android.ui.components.Folds(canExport) { SettingRow(Lucide.share, t("info.export"), last = true) { ExportChat.open(chat) } }
                 }
                 if (isGroup) InfoCard(t("info.members", "count" to if (chat.kind == "announcement") raw.optInt("memberCount", members.size) else members.size)) {
                     if (canTagSelf) SettingRow(Lucide.tag, t("groups.tags.yours"), tags.optString(me).ifEmpty { null }) { TextEdit.open(t("groups.tags.yours"), t("groups.tags.label"), tags.optString(me), 30, preview = Triple(meP?.name ?: "", meP?.hue ?: 0, meP?.photo ?: "")) { text -> saveTag(chat.id, me, text) } }
@@ -531,15 +533,6 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             app.parley.android.ui.settings.HeroName(chat.name, nameTop, top + 8.dp, pageW, ::scrolled, { pull.room * pull.open }) { 1f }
             CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.padding(start = 16.dp, top = top + 8.dp).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 27.dp, stroke = 2f) }) { nav.pop() }
             Row(Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = top + 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                // Where the chat had its call key: Edit, a person's own details or a group's name. The one key grows into the other (KeyMorph).
-                if ((partner != null && !selfChat) || canEditText) {
-                    val face: @Composable () -> Unit = { Txt(t("thread.msg.edit"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, maxLines = 1) }
-                    Box(
-                        Modifier.height(44.dp).morphKey("call", "edit", face).liquidGlass(c, CircleShape).semantics { contentDescription = t(if (isGroup) "thread.msg.edit" else "info.contact.edit") }
-                            .press(scaleTo = 0.94f) { if (isGroup) editName() else ContactEdit.open(partner!!.id) }.padding(horizontal = 16.dp),
-                        contentAlignment = Alignment.Center,
-                    ) { face() }
-                }
                 CircleButton(Lucide.ellipsis, t("common.more"), Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }) { menu() }
             }
         }

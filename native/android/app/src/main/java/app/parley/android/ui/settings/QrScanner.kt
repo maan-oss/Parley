@@ -183,7 +183,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
 
     BackHandler { if (back) away(onBack) else onClose() }
     BoxWithConstraints(
-        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.graphicsLayer { alpha = if (from == null) ramp(clock.value, 0f, 1f) else 1f }.drawWithContent {
+        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (from == null) ramp(clock.value, 0f, 1f) else 1f }.drawWithContent {
             if (from == null || clock.value == 1f) { drawRect(Color.Black); return@drawWithContent drawContent() }
             clipPath(Path().apply { addRoundRect(grownBox(from, size, clock.value, 0f)) }) { drawRect(Color.Black.copy(alpha = smooth(ramp(clock.value, 0f, 0.2f)))); this@drawWithContent.drawContent() }
         },
@@ -239,7 +239,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
 
         // The camera's picture, coming up inside the pill as it grows.
         val live by animateFloatAsState(if (phase == Phase.Starting || phase == Phase.Off) 0f else 1f, tween(320), label = "camera")
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = live * smooth(ramp(clock.value, 0.25f, 0.8f)) }) {
+        Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = live * smooth(ramp(clock.value, 0.25f, 0.8f)) }) {
             val seenNow = rememberUpdatedState<(Seen) -> Unit> { found(it) }
             val fake = QrCamera.pretend
             if (fake != null) {
@@ -262,7 +262,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
                 AndroidView({ TextureView(it).also { v -> lens.start(v) } }, Modifier.fillMaxSize())
             }
         }
-        Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = smooth(ramp(clock.value, 0.3f, 0.85f)) }) {
+        Canvas(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = smooth(ramp(clock.value, 0.3f, 0.85f)) }) {
             val r = rect.value
             if (r.width <= 0f) return@Canvas
             val c = min(14 * d, r.width / 2)
@@ -281,7 +281,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
             }
         }
 
-        val inside = Modifier.graphicsLayer { alpha = if (going) smooth(ramp(clock.value, 0.72f, 1f)) else smooth(ramp(clock.value, 0.35f, 0.9f)) }
+        val inside = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (going) smooth(ramp(clock.value, 0.72f, 1f)) else smooth(ramp(clock.value, 0.35f, 0.9f)) }
         CompositionLocalProvider(LocalPalette provides Dark) {
             Row(inside.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 CircleButton(if (back) Lucide.chevronLeft else Lucide.x, t(if (back) "common.back" else "common.close")) { if (back) away(onBack) else onClose() }
@@ -292,14 +292,14 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
             }
             val controls by animateFloatAsState(if (phase == Phase.Live || phase == Phase.Starting || phase == Phase.Off) 1f else 0f, tween(200), label = "controls")
             Column(
-                inside.fillMaxWidth().align(Alignment.BottomCenter).padding(horizontal = 32.dp).offset(y = -with(density) { (h - rest.top).toDp() } - 30.dp).graphicsLayer { alpha = controls },
+                inside.fillMaxWidth().align(Alignment.BottomCenter).padding(horizontal = 32.dp).offset(y = -with(density) { (h - rest.top).toDp() } - 30.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = controls },
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Txt(t("settings.qr.scanTitle"), P.type.title.copy(fontSize = 22.sp, lineHeight = 27.sp, letterSpacing = (-0.3).sp), weight = FontWeight.SemiBold, color = Color.White, align = TextAlign.Center)
                 Txt(if (phase == Phase.Off && problem != null) problem!! else t("settings.qr.pointCamera"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.82f), align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 300.dp))
             }
             // A photo to read, and the flashlight where there is one.
-            Row(inside.align(Alignment.BottomCenter).padding(bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 44.dp).graphicsLayer { alpha = controls }, horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            Row(inside.align(Alignment.BottomCenter).padding(bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = controls }, horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 CircleButton(Lucide.image, t("settings.qr.fromPhoto")) { photo.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 torch?.let { on -> CircleButton(if (on) FLASH_OFF else FLASH, t(if (on) "settings.qr.torchOff" else "settings.qr.torchOn"), dark = on) { torch = !on } }
             }
@@ -353,7 +353,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
         }
         // The pill's own words, going as it swells.
         if (from != null) Row(
-            Modifier.offset { androidx.compose.ui.unit.IntOffset(from.left.toInt(), from.top.toInt()) }.padding(start = 16.dp).graphicsLayer { alpha = 1f - smooth(ramp(clock.value, 0f, 0.28f)); translationX = -from.left * lead(clock.value) * 0.4f; translationY = -from.top * lead(clock.value) },
+            Modifier.offset { androidx.compose.ui.unit.IntOffset(from.left.toInt(), from.top.toInt()) }.padding(start = 16.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - smooth(ramp(clock.value, 0f, 0.28f)); translationX = -from.left * lead(clock.value) * 0.4f; translationY = -from.top * lead(clock.value) },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.padding(vertical = 12.dp)) { Icon(Lucide.scanQrCode, Color.White, size = 19.dp, stroke = 2f) }

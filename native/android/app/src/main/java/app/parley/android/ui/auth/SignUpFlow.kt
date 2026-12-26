@@ -594,7 +594,7 @@ internal fun MainButton(text: String, modifier: Modifier = Modifier, ready: Bool
     val lit by androidx.compose.animation.core.animateFloatAsState(if (ready) 1f else 0f, tween(260), label = "ready")
     Box(modifier.fillMaxWidth().height(56.dp).press(enabled = can && !busy, scaleTo = 0.97f, onClick = onClick), contentAlignment = Alignment.Center) {
         if (lit < 1f) Box(Modifier.fillMaxSize().glass(c, CircleShape))
-        if (lit > 0f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = lit }.metal(c, CircleShape))
+        if (lit > 0f) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = lit }.metal(c, CircleShape))
         val ink = androidx.compose.ui.graphics.lerp(c.foreground.copy(alpha = 0.66f), c.metalText, lit)
         androidx.compose.animation.Crossfade(busy, animationSpec = tween(160), label = "busy") { b ->
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

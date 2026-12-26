@@ -18,7 +18,7 @@ interface Job extends MapLook {
 let stage: { map: MlMap; box: HTMLElement; theme: Theme; scale: number } | null = null;
 let rest = 0;
 let line: Promise<unknown> = Promise.resolve();
-const WAIT_MS = 12_000;
+const WAIT_MS = 20_000;
 const REST_MS = 20_000;
 
 function strike() {
@@ -55,7 +55,9 @@ async function draw(job: Job): Promise<Blob | null> {
     map.triggerRepaint();
   });
   const blob = drawn && map.areTilesLoaded() ? await new Promise<Blob | null>((r) => map.getCanvas().toBlob(r, "image/jpeg", 0.9)) : null;
-  rest = window.setTimeout(strike, REST_MS);
+  // A tile that didn't come on a slow line isn't asked for again by the same map: the next try starts with a new one.
+  if (!blob) strike();
+  else rest = window.setTimeout(strike, REST_MS);
   return blob;
 }
 
@@ -93,11 +95,19 @@ export function StillMap({ look, dim = false, night: dark = false, className }: 
     const el = ref.current;
     if (!el) return;
     let alive = true;
+    // On a slow or broken line it is tried again, further apart each time, until the streets are there.
+    let again = 0;
+    let tries = 0;
+    const retry = () => {
+      if (!alive || tries > 6) return;
+      again = window.setTimeout(ask, Math.min(60_000, 2_000 * 2 ** tries++));
+    };
     const ask = () => {
+      window.clearTimeout(again);
       const theme = dark ? "night" : document.documentElement.classList.contains("dark") ? "dark" : "light";
       const w = Math.round(el.clientWidth);
       const h = Math.round(el.clientHeight);
-      if (w && h) void picture({ lat, lng, zoom, w, h, theme, scale: 2 }).then((got) => alive && got && setUrl(got));
+      if (w && h) void picture({ lat, lng, zoom, w, h, theme, scale: 2 }).then((got) => (got ? alive && setUrl(got) : retry()));
     };
     // Drawn as it comes into sight, and again when day turns to night.
     let seen = false;
@@ -111,6 +121,7 @@ export function StillMap({ look, dim = false, night: dark = false, className }: 
     night.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
     return () => {
       alive = false;
+      window.clearTimeout(again);
       eye.disconnect();
       night.disconnect();
     };

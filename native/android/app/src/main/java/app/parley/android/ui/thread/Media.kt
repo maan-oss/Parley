@@ -327,7 +327,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
         val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome && !leaving) 1f else 0f, androidx.compose.animation.core.tween(180), label = "chrome")
         val inkNow by androidx.compose.animation.animateColorAsState(ink, androidx.compose.animation.core.tween(220), label = "ink")
         val context = LocalContext.current
-        ViewerHeader(who, inkNow, Modifier.graphicsLayer { alpha = fade * chromeShown }, actions = {
+        ViewerHeader(who, inkNow, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * chromeShown }, actions = {
             // Share it on, or keep it in the phone's gallery.
             if (b != null) {
                 ViewerKey(Lucide.share2, app.parley.android.data.t("common.share"), inkNow) { scope.launch { sharePhoto(context, src) } }

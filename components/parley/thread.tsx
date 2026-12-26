@@ -101,7 +101,7 @@ import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
 import { EmptyArt } from "./empty-art";
-import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety-number";
+import { SafetyNumberSheet, useKeyNotices } from "./safety-number";
 import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
 import { storyRingOf, storySegmentsOf } from "@/lib/status";
 import { StatusHalo } from "./status-strip";
@@ -377,7 +377,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [wallOpen, setWallOpen] = useState(false);
   // The group's board (board-view.tsx), over the chat.
   const [boardOpen, setBoardOpen] = useState(false);
-  // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
+  // The safety number, opened from the line that says a key changed, and from a warning about someone.
   const [cryptoOpen, setCryptoOpen] = useState(false);
   // A group member's profile, opened from their picture beside their messages.
   const [person, setPerson] = useState<{ id: Id; name: string } | null>(null);
@@ -1319,7 +1319,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
     ...(hasBoard(chat) ? [{ key: "board", label: t("groups.board.title"), icon: StickyNote, onSelect: () => setBoardOpen(true) }] : []),
     // In the classic header these are in the call key's own picker, unless that key is joining a call.
-    ...(groupCallExtras.items.length && (portrait || groupCallExtras.live)
+    ...(groupCallExtras.items.length && groupCallExtras.live
       ? [{ key: "calls", label: t("calls.log.options"), icon: Phone, onSelect: () => {}, children: groupCallExtras.items.map((x) => ({ ...x, divider: false })) }]
       : []),
     {
@@ -1603,8 +1603,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info simply comes in from the side, as any screen does: the portrait's picture stays where it is.
                     router.push(`/chats/${chat.id}/info`);
                   }}
-                  call={canCall && partner ? { voice: () => callNow(partner, "voice"), video: () => callNow(partner, "video") } : null}
-                  groupCall={canGroupCall ? <GroupCallMenu chat={chat} portrait /> : null}
+                  callKey={
+                    canCall && partner ? (
+                      <DirectCallPicker partner={partner} voice={() => callNow(partner, "voice")} video={() => callNow(partner, "video")} />
+                    ) : canGroupCall ? (
+                      <GroupCallMenu chat={chat} portrait extras={groupCallExtras.items} />
+                    ) : null
+                  }
                   extra={selfChat ? <button type="button" aria-label={t("media.files.title")} title={t("media.files.title")} onClick={() => setFilesOpen(true)} className={GLASS_KEY}><FolderOpen size={20} strokeWidth={1.9} aria-hidden /></button> : null}
                   onMore={
                     safety
@@ -1847,11 +1852,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           <div role="log" aria-live="polite" aria-relevant="additions" aria-label={t("thread.messages")} className="mx-auto flex max-w-[860px] flex-col [--head-h:inherit]">
             {/* What this chat is, in a small card floating in the chat: clear of the header, centred, with its icon. In a
                 one-to-one chat or a group it is WhatsApp's notice that the chat is end-to-end encrypted (README: End-to-end
-                encryption), and a tap opens the chat's encryption: the safety number, or what a group's encryption covers. */}
+                encryption). It only says so: the safety number, and what a group seals, are behind ⋯ on the info page. */}
             {/* Clear of the pin's tab at the side, when there is one, at the same height as without it. */}
             <div data-glass-dark={glassTone.top ? "" : undefined} className={cn("mt-4 mb-3 flex justify-center px-2", pinnedList.length > 0 && "max-md:px-[50px]")}>
               {(() => {
-                const sealed = !selfChat && ((chat.kind === "direct" && !!partner) || chat.kind === "group");
                 const Icon = chat.kind === "announcement" ? Megaphone : Lock;
                 const words = selfChat
                   ? t("thread.intro.self")
@@ -1874,16 +1878,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 // showed empty space at both sides.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
                 const look = "crisp-face block w-fit max-w-[min(380px,100%)] rounded-[14px] px-3 py-1 text-center text-[11.5px] leading-[16px] text-foreground/75";
-                return sealed ? (
-                  <button
-                    type="button"
-                    data-chat-intro
-                    onClick={() => setCryptoOpen(true)}
-                    className={cn(look, "transition-transform duration-150 active:scale-[0.98]")}
-                  >
-                    {inner}
-                  </button>
-                ) : (
+                return (
                   <p data-chat-intro className={look}>
                     {inner}
                   </p>
@@ -2299,7 +2294,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       {chat.kind === "direct" && partner && !selfChat && (
         <SafetyNumberSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} name={partner.name.split(" ")[0]} userIds={[state.me.id, partner.id]} />
       )}
-      {chat.kind === "group" && <GroupEncryptionSheet open={cryptoOpen} onClose={() => setCryptoOpen(false)} />}
       {selfChat && (
         <SavedFilesSheet open={filesOpen} onClose={() => setFilesOpen(false)} chatId={chat.id} onDelete={(m) => setDeleting({ messages: [m], everyone: false, fromPick: false })} />
       )}

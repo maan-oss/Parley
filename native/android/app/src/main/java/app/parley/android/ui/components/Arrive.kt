@@ -72,7 +72,7 @@ private class ArriveNode : Modifier.Node(), LayoutModifierNode, CompositionLocal
             val at = coordinates
             if (!seen && at != null) { seen = true; begin(at.positionInWindow().y) }
             if (k >= 1f) p.place(0, 0)
-            else p.placeWithLayer(0, 0) { alpha = (k * 1.7f).coerceIn(0f, 1f); translationY = (1f - k) * 22.dp.toPx() }
+            else p.placeWithLayer(0, 0) { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (k * 1.7f).coerceIn(0f, 1f); translationY = (1f - k) * 22.dp.toPx() }
         }
     }
 

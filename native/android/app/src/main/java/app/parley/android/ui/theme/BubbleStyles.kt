@@ -33,44 +33,49 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-// The bubble styles (app/globals.css [data-chat-bubble]), each with a character of its own:
-//   plain    Parley's own: a clean round bubble with one tight corner towards its sender.
-//   soft     a cushion: very round, a pastel of the colour, lit from above and shaded under its foot.
-//   glass    a clear pane: the wallpaper shows through, a bright rim, a streak of light across it.
-//   pill     a balloon: a full capsule with a high gloss, two small bubbles trailing off to its sender.
-//   sticker  cut out of paper: a thick white edge, its corner peeling up.
-//   pop      out of a comic: an ink outline, a pointed tail and a hard shadow.
-// Going from one to another, every part moves at once on one clock, read only as it is drawn.
+// The message styles (app/globals.css [data-message-style]), each one plainly itself:
+//   bubbles   Parley's own: a clean round bubble with one tight corner towards its sender.
+//   tail      a bubble that points at whoever said it.
+//   gradient  the colour turning into its neighbour from top to foot.
+//   glass     a clear pane: the wallpaper shows through, light along its edge.
+//   outline   paper with a line round it.
+//   plain     theirs with no bubble at all, yours on a pale wash.
+// Message corners round every one of them. Going from one to another, every part moves at once on one clock, read only as it is drawn.
 
 /** What a bubble is made of in one style. The amounts run from 0 to 1. */
 internal data class Finish(
     val radius: Dp, val corner: Dp, val fill: Color, val ring: Color = Color.Transparent, val ringW: Dp = 0.dp,
     val drop: Color = Color.Transparent, val dx: Dp = 0.dp, val dy: Dp = 0.dp,
     val cushion: Float = 0f, val pane: Float = 0f, val gloss: Float = 0f, val dots: Float = 0f, val peel: Float = 0f, val point: Float = 0f,
-    val bar: Float = 0f, val barInk: Color = Color.Transparent,
+    /** How far the tail reaches (0 to 1), and what the colour turns into by the foot. */
+    val tail: Float = 0f, val fillTo: Color = fill,
 )
 
 private fun mixIn(a: Color, b: Color, amountOfB: Float) = lerp(a, b, amountOfB)
 
 internal fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette, look: MessageLook = MessageLook()): Finish {
-    val f = finishOf(style, mine, tail, c)
-    val line = if (mine && c.bubbleLine != Color.Unspecified) c.bubbleLine else c.foreground.copy(alpha = 0.24f)
-    val flat = Finish(f.radius, f.corner, f.fill)
+    val line = if (mine && c.bubbleLine != Color.Unspecified) c.bubbleLine else c.foreground.copy(alpha = if (c.dark) 0.3f else 0.22f)
+    val r = look.corners.dp
+    val own = finishOf(style, mine, tail, c)
+    // The corner by its sender stays tight, and never tighter than the rest are round.
+    val f = own.copy(radius = r, corner = if (own.corner < own.radius) minOf(6.dp, r) else r)
     return when (look.style) {
-        // Messages in sit on the page with no bubble; your own keep theirs.
-        "plain" -> if (mine) cornered(f, style, look) else cornered(flat, "plain", look)
-        "outline" -> cornered(flat, "plain", look).copy(ring = line, ringW = 1.5.dp)
-        "compact" -> minOf(look.corners.dp, 14.dp).let { r -> f.copy(radius = r, corner = r, dots = 0f, point = 0f, peel = 0f) }
-        "edge" -> minOf(look.corners.dp, 14.dp).let { r -> flat.copy(radius = r, corner = r, bar = 1f, barInk = if (mine) line else c.foreground.copy(alpha = 0.42f)) }
-        else -> cornered(f, style, look)
+        "tail" -> f.copy(corner = if (tail) 1.5.dp else r, tail = if (tail) 1f else 0f, ring = Color.Transparent)
+        "gradient" -> f.copy(fillTo = if (mine) neighbour(f.fill) else lerp(f.fill, c.background, if (c.dark) 0.45f else 0.8f))
+        "glass" -> f.copy(ring = Color.White.copy(alpha = if (c.dark) 0.3f else if (mine) 0.42f else 0.95f), ringW = 1.dp, pane = 1f)
+        "outline" -> Finish(f.radius, f.corner, f.fill, ring = line, ringW = 1.25.dp)
+        "plain" -> Finish(f.radius, f.corner, f.fill)
+        else -> f
     }
 }
 
-/** Message corners: Parley's own bubble takes them; the Plus styles keep the shape that makes them what they are. */
-private fun cornered(f: Finish, style: String, look: MessageLook): Finish {
-    if (style != "plain" || look.corners == BUBBLE_CORNERS) return f
-    val r = look.corners.dp
-    return f.copy(radius = r, corner = if (f.corner < f.radius) minOf(6.dp, r) else r)
+/** The colour a sent bubble turns into: a step round the wheel and a little deeper; an ink with no colour to turn opens to graphite. */
+private fun neighbour(c: Color): Color {
+    val hsv = FloatArray(3)
+    android.graphics.Color.colorToHSV(android.graphics.Color.rgb((c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt()), hsv)
+    if (hsv[1] < 0.2f || hsv[2] < 0.22f) return if (hsv[2] < 0.5f) lerp(c, Color(0xFF6E675C), 0.5f) else lerp(c, Color(0xFFC9BFAE), 0.55f)
+    hsv[0] = (hsv[0] + 38f) % 360f; hsv[2] = (hsv[2] * 0.9f).coerceIn(0f, 1f); hsv[1] = (hsv[1] * 1.04f).coerceIn(0f, 1f)
+    return Color(android.graphics.Color.HSVToColor(hsv)).copy(alpha = c.alpha)
 }
 
 private fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette): Finish {
@@ -97,7 +102,7 @@ private fun lerp(a: Finish, b: Finish, k: Float): Finish = if (k >= 1f) b else i
     androidx.compose.ui.unit.lerp(a.radius, b.radius, k), androidx.compose.ui.unit.lerp(a.corner, b.corner, k), lerp(a.fill, b.fill, k), lerp(a.ring, b.ring, k), androidx.compose.ui.unit.lerp(a.ringW, b.ringW, k),
     lerp(a.drop, b.drop, k), androidx.compose.ui.unit.lerp(a.dx, b.dx, k), androidx.compose.ui.unit.lerp(a.dy, b.dy, k),
     mix(a.cushion, b.cushion, k), mix(a.pane, b.pane, k), mix(a.gloss, b.gloss, k), mix(a.dots, b.dots, k), mix(a.peel, b.peel, k), mix(a.point, b.point, k),
-    mix(a.bar, b.bar, k), lerp(a.barInk, b.barInk, k),
+    mix(a.tail, b.tail, k), lerp(a.fillTo, b.fillTo, k),
 )
 
 /** The bubble's outline: its body, and the comic's pointed tail where it has one (outside the body, on its sender's side). */
@@ -112,6 +117,17 @@ private fun DrawScope.outline(f: Finish, mine: Boolean): Path {
         val s = if (mine) 1f else -1f
         val y = 9.dp.toPx()
         body.op(body, Path().apply { moveTo(x - s * 6.dp.toPx(), y); lineTo(x + s * out, y - 3.dp.toPx()); lineTo(x - s * 1.dp.toPx(), y + 12.dp.toPx()); close() }, PathOperation.Union)
+    }
+    if (f.tail > 0.01f) {
+        // One curve out from the top edge to a soft point beside its sender, and back in under it.
+        val x = if (mine) size.width else 0f
+        val s = if (mine) 1f else -1f
+        val out = 7.dp.toPx() * f.tail; val deep = kotlin.math.min(13.dp.toPx(), size.height * 0.5f) * f.tail; val nib = 1.6.dp.toPx() * f.tail
+        body.op(body, Path().apply {
+            moveTo(x - s * 6.dp.toPx(), 0f); lineTo(x + s * (out - nib), 0f)
+            quadraticTo(x + s * (out + nib * 0.6f), 0f, x + s * (out - nib * 0.5f), nib * 1.5f)
+            quadraticTo(x + s * out * 0.18f, deep * 0.62f, x, deep + 2.dp.toPx()); lineTo(x - s * 6.dp.toPx(), deep + 2.dp.toPx()); close()
+        }, PathOperation.Union)
     }
     if (f.peel > 0.01f) {
         val q = 13.dp.toPx() * f.peel
@@ -133,7 +149,7 @@ private fun DrawScope.face(f: Finish, mine: Boolean, dark: Boolean) {
             drawCircle(f.fill, r.dp.toPx() * f.dots, at)
         }
     }
-    drawPath(path, f.fill)
+    if (f.fillTo == f.fill) drawPath(path, f.fill) else drawPath(path, Brush.linearGradient(listOf(f.fill, f.fillTo), Offset(0f, 0f), Offset(size.width * 0.35f, size.height)))
     // The edge: inside the shape for a fine ring, astride it for paper and ink.
     if (f.ring.alpha > 0.004f && f.ringW > 0.05.dp) {
         val w = f.ringW.toPx()
@@ -141,8 +157,6 @@ private fun DrawScope.face(f: Finish, mine: Boolean, dark: Boolean) {
         else if (f.peel > 0.01f || f.point > 0.01f || w > 1.6.dp.toPx()) drawPath(path, f.ring, style = Stroke(w, join = StrokeJoin.Round))
         else clipPath(path) { drawPath(path, f.ring, style = Stroke(w * 2)) }
     }
-    // A bar of the side's colour, standing clear of the edge with ends of its own: cut by the round corners, it came to a hook.
-    if (f.bar > 0.01f) { val w = 3.dp.toPx() * f.bar; val x = 4.dp.toPx(); val y = 7.dp.toPx(); drawRoundRect(f.barInk, Offset(if (mine) size.width - x - w else x, y), Size(w, size.height - 2 * y), CornerRadius(w / 2f)) }
     if (f.cushion > 0.01f || f.gloss > 0.01f || f.pane > 0.01f) clipPath(path) {
         val h = size.height
         if (f.cushion > 0.01f) {
@@ -156,11 +170,7 @@ private fun DrawScope.face(f: Finish, mine: Boolean, dark: Boolean) {
             drawRoundRect(Brush.verticalGradient(listOf(Color.White.copy(alpha = (if (mine) 0.34f else if (dark) 0.12f else 0.9f) * f.gloss), Color.White.copy(alpha = 0.02f)), startY = 2.dp.toPx(), endY = 2.dp.toPx() + band), Offset(pad * 2, 2.dp.toPx()), Size(size.width - pad * 4, band), CornerRadius(band / 2))
             drawRect(Brush.verticalGradient(0f to Color.Transparent, 1f to Color.Black.copy(alpha = (if (mine) 0.2f else 0.05f) * f.gloss), startY = h * 0.45f, endY = h))
         }
-        if (f.pane > 0.01f) {
-            // A streak of light leaning across the pane.
-            val w = size.width
-            drawRect(Brush.linearGradient(0f to Color.Transparent, 0.36f to Color.Transparent, 0.43f to Color.White.copy(alpha = (if (dark) 0.09f else 0.26f) * f.pane), 0.55f to Color.White.copy(alpha = (if (dark) 0.04f else 0.1f) * f.pane), 0.56f to Color.Transparent, 1f to Color.Transparent, start = Offset(0f, h), end = Offset(kotlin.math.min(w, h * 3f), 0f)))
-        }
+        if (f.pane > 0.01f) drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = (if (dark) 0.07f else if (mine) 0.12f else 0.3f) * f.pane), 1f to Color.Transparent, endY = kotlin.math.min(h, 34.dp.toPx())))
     }
     if (f.peel > 0.01f) {
         // The corner turned back: the paper's own back, and the shade it throws on the bubble.
@@ -184,7 +194,7 @@ internal fun Modifier.bubbleFace(style: String, mine: Boolean, tail: Boolean, c:
     @Suppress("NAME_SHADOWING") val style = "$style/${look.style}"
     val state = remember { FaceState(to, style) }
     // The change is noted as the new style is composed, so the first frame already draws the old one going over.
-    if (state.style != style) { state.from = state.now(); state.style = style; state.to = to; state.over = Animatable(0f) } else state.to = to
+    if (state.style != style) { state.from = state.now(); state.style = style; state.to = to; state.over = Animatable(0f) } else if (state.to != to) state.to = to
     val over = state.over
     LaunchedEffect(over) { if (over.value < 1f) over.animateTo(1f, tween(520, easing = TURN)) }
     return this
@@ -203,7 +213,8 @@ internal fun Modifier.bubbleFace(style: String, mine: Boolean, tail: Boolean, c:
 
 private class FaceState(first: Finish, var style: String) {
     var from = first
-    var to = first
+    /** Read as the bubble is drawn, so a change of corners or colour alone draws it again (kept plain, the corners slider moved nothing). */
+    var to by mutableStateOf(first)
     var over: Animatable<Float, androidx.compose.animation.core.AnimationVector1D> by mutableStateOf(Animatable(1f))
     fun now() = lerp(from, to, over.value)
 }

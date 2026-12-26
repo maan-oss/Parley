@@ -137,7 +137,7 @@ const film = async () => {
   log(true, "nothing of the picker is left over");
 };
 const openInfo = () => A.locator("[data-chat-header]").first().click();
-const editKey = A.locator("[data-info-edit]:visible");
+const moreKey = A.locator('[data-key-morph="more"]:visible').last();
 
 const round = async (look, url) => {
   await A.goto(url);
@@ -147,14 +147,12 @@ const round = async (look, url) => {
   await openInfo();
   const mid = await half(0.25);
   await shot(`${look}-1-to-info`);
-  log(mid.length === 3, `${look}: three keys hold together on the way to the info`, JSON.stringify(mid));
+  log(mid.length === 2, `${look}: Back and More hold together on the way to the info`, JSON.stringify(mid));
   await go();
   await clean(`${look}: nothing left over at the info`);
-  await editKey.waitFor({ timeout: T });
+  await moreKey.waitFor({ timeout: T });
   await A.waitForTimeout(500);
   await shot(`${look}-2-info`);
-  const edit = await editKey.boundingBox();
-  log(edit.y < 80 && Math.abs(edit.x + edit.width - (call.x + call.width)) < 12, `${look}: Edit is where the Call key was`, JSON.stringify({ call, edit }));
   await A.getByRole("button", { name: "Back to chat", exact: true }).first().click();
   await half(0.3);
   await shot(`${look}-3-back`);
@@ -165,7 +163,7 @@ const round = async (look, url) => {
 // A pull from the edge, held half way, then let go of.
 const pull = async (look) => {
   await openInfo();
-  await editKey.waitFor({ timeout: T });
+  await moreKey.waitFor({ timeout: T });
   await A.waitForTimeout(1200);
   const cdp = await A.context().newCDPSession(A);
   const at = (type, x) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y: 500 }] });
@@ -194,9 +192,10 @@ try {
   await round("classic", chat);
   await pull("classic");
   await openInfo();
-  await editKey.waitFor({ timeout: T });
+  await moreKey.waitFor({ timeout: T });
   await A.waitForTimeout(900);
-  await editKey.click();
+  await moreKey.click();
+  await A.getByRole("menuitem", { name: "Edit contact" }).click();
   await A.getByRole("dialog").first().waitFor({ timeout: T });
   await A.waitForTimeout(700);
   await shot("classic-5-edit");
@@ -211,7 +210,9 @@ try {
   });
   log(saved === 200, "the portrait look is saved", String(saved));
   await A.goto(chat);
-  await A.locator("[data-call-unfold]").waitFor({ timeout: T });
+  await A.locator("[data-portrait-head] [data-call-picker]").waitFor({ timeout: T });
+  await A.waitForTimeout(1500);
+  await menu(["Voice call", "Video call", "Send call link", "Schedule a call"], "portrait's Call key opens the same picker", "portrait-0-picker");
   await round("portrait", chat);
   await pull("portrait");
   log(errors.length === 0, "no page errors", errors.join(" | "));

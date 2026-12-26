@@ -38,7 +38,7 @@ import { ShareLinkPanel } from "./invite";
 import { LinkedText } from "./channel-parts";
 import { morphToChat } from "./chat-morph";
 import { StarredList } from "./starred";
-import { SafetyNumberSheet } from "./safety-number";
+import { GroupEncryptionSheet, SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, DisappearingSheet, ForwardSheet, PickerSheet, SearchField, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
 import { bubbleName } from "./theme-bubbles";
 import { retrySealedImage } from "./sealed-retry";
@@ -299,8 +299,11 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       icon: chat.unread ? Eye : EyeOff,
       onSelect: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),
     },
+    // A person's own details for someone they know: their name for them, a number, an email, an address (contact-edit.tsx); or a group's name.
+    ...((partner && !selfChat) || canEditText ? [{ key: "edit", label: isGroup ? t("info.editName") : t("info.contact.edit"), icon: Pencil, onSelect: () => (isGroup ? setEditText("name") : setEditingContact(true)) }] : []),
     { key: "shortcut", label: isShortcut ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: Zap, onSelect: toggleShortcut },
-    // A person's own details for someone they know: their name for them, a number, an email, an address (contact-edit.tsx).
+    ...(chat.kind === "direct" && partner ? [{ key: "safety", label: t("thread.scam.checkNumber"), icon: ShieldCheck, onSelect: () => setSafety(true) }] : []),
+    ...(chat.kind === "group" ? [{ key: "safety", label: t("info.encryption.title"), icon: ShieldCheck, onSelect: () => setSafety(true) }] : []),
     ...(shareUser ? [{ key: "share", label: t("info.share.contact"), icon: QrCode, onSelect: () => setSharing(true) }] : []),
     ...(canInvite ? [{ key: "invite", label: t("groups.invite.title"), icon: Link2, onSelect: () => void openInvite() }] : []),
     ...(isGroup && chat.memberIds.length > 1 ? [{ key: "same", label: t("chats.group.same"), icon: Users, onSelect: () => router.push(`/new/group?from=${chat.id}`) }] : []),
@@ -492,13 +495,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         }
         end={
           <div className="flex items-center gap-2">
-            {/* Where the chat had its call key: Edit, a person's own details or a group's name. Coming in from the chat, the one key
-                grows into the other (key-morph.ts). */}
-            {((partner && !selfChat) || canEditText) && (
-              <button type="button" data-key-morph="call" data-info-edit aria-label={isGroup ? t("thread.msg.edit") : t("info.contact.edit")} onClick={() => (isGroup ? setEditText("name") : setEditingContact(true))} className={cn(HERO_KEY, "w-auto px-4 text-[15px] font-semibold")}>
-                {t("thread.msg.edit")}
-              </button>
-            )}
             <button
               type="button"
               data-key-morph="more"
@@ -748,7 +744,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         </Group>
 
         <Group title={t("info.section.privacy")} className="mb-0">
-          {chat.kind === "direct" && partner && <Row icon={ShieldCheck} title={t("info.encryption.title")} onClick={() => setSafety(true)} />}
+          {chat.kind === "direct" && partner && <Row icon={ShieldCheck} title={t("info.encryption.title")} subtitle={t("thread.intro.sealed")} />}
           <Row
             icon={chat.locked ? Lock : LockOpen}
             title={t("info.lock.title")}
@@ -905,6 +901,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       <WallpaperSheet open={wall} onClose={() => setWall(false)} chat={chat} />
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       {chat.kind === "direct" && partner && <SafetyNumberSheet open={safety} onClose={() => setSafety(false)} name={first} userIds={[state.me.id, partner.id]} />}
+      {chat.kind === "group" && <GroupEncryptionSheet open={safety} onClose={() => setSafety(false)} />}
       {shareUser && <ShareContactSheet open={sharing} onClose={() => setSharing(false)} user={shareUser} />}
       {canInvite && <InviteSheet url={invite} onUrl={setInvite} onClose={() => setInvite(null)} chat={chat} />}
       <ContactSheet

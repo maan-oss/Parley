@@ -395,7 +395,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
             if (current != null && current.kind != "text" && current.caption.isNotEmpty()) Txt(
                 current.caption, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp, shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.55f), androidx.compose.ui.geometry.Offset(0f, 2f), 16f)),
                 color = Color.White, align = TextAlign.Center,
-                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 98.dp).graphicsLayer { alpha = chromeIn },
+                modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(start = 24.dp, end = 24.dp, bottom = 98.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = chromeIn },
             )
 
             // The top: a segment for each update, then who and when, and the controls.
@@ -411,7 +411,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                 }
                 val headY by animateFloatAsState(if (bare) -44f else 0f, spring(stiffness = 380f), label = "head")
                 Row(
-                    Modifier.fillMaxWidth().graphicsLayer { translationY = headY * density.density; alpha = chromeIn }.padding(start = 8.dp, end = 4.dp, top = 10.dp, bottom = 8.dp),
+                    Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = headY * density.density; alpha = chromeIn }.padding(start = 8.dp, end = 4.dp, top = 10.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Box(Modifier.padding(start = 4.dp)) { Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 36.dp) }
@@ -457,7 +457,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                 }
                 // Shared with close friends only, and an update that names you.
                 val mentionsMe = !own && meta.optJSONArray("mentions")?.let { a -> (0 until a.length()).any { a.optJSONObject(it)?.optString("id") == repo.me.value?.id } } == true
-                if (current?.audience == "close" || mentionsMe) Row(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 4.dp).graphicsLayer { alpha = chromeIn }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (current?.audience == "close" || mentionsMe) Row(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 4.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = chromeIn }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     val pill = if (light) Modifier.clip(CircleShape).background(INK_DARK.copy(alpha = 0.08f)) else Modifier.glassDark(CircleShape)
                     if (current?.audience == "close") Row(pill.padding(start = 2.dp, end = 10.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         CloseMark(18.dp)
@@ -487,7 +487,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
             val footY by animateFloatAsState(if (bare) 72f else 0f, spring(stiffness = 380f), label = "foot")
             if (current != null) Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 16.dp)
-                    .graphicsLayer { translationY = footY * density.density; alpha = chromeIn },
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = footY * density.density; alpha = chromeIn },
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 if (own) {
@@ -556,7 +556,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                 }
                                 val ready = reply.isNotBlank()
                                 val k by animateFloatAsState(if (ready) 1f else 0.92f, spring(stiffness = 500f), label = "send")
-                                Box(Modifier.size(36.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = if (ready) 1f else 0.55f }.metal(P.colors, CircleShape).press(enabled = ready, scaleTo = 0.92f) { send() }, contentAlignment = Alignment.Center) {
+                                Box(Modifier.size(36.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = k; scaleY = k; alpha = if (ready) 1f else 0.55f }.metal(P.colors, CircleShape).press(enabled = ready, scaleTo = 0.92f) { send() }, contentAlignment = Alignment.Center) {
                                     Icon(app.parley.android.ui.icons.Glyphs.send, P.colors.metalText, size = 18.dp, stroke = 2f)
                                 }
                             }

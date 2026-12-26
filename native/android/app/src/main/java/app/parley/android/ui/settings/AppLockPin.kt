@@ -222,12 +222,12 @@ internal fun AppLockGroup(optionsOnly: Boolean = false) {
     val context = LocalContext.current
     val lock = AppLock
     val does = lockDoes()
-    AnimatedVisibility(!optionsOnly || lock.enabled, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+    app.parley.android.ui.components.Folds(!optionsOnly || lock.enabled) {
         Column {
             app.parley.android.ui.components.GroupTitle(t("settings.appLock.title"))
             Group {
                 if (!optionsOnly) ToggleRow(t("settings.appLock.title"), on = lock.enabled, icon = Lucide.shieldCheck, last = !lock.enabled) { does.turn(it) }
-                AnimatedVisibility(lock.enabled, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                app.parley.android.ui.components.Folds(lock.enabled) {
                     Column {
                         ToggleRow(t("settings.appLock.faceTitle"), on = lock.method == "face", icon = Lucide.scanFace, enabled = does.canBiometric || lock.method == "face") { does.face(it) }
                         if (lock.hasPin) SettingRow(Lucide.keyRound, t("settings.appLock.change"), chevron = false) { does.changePin() }

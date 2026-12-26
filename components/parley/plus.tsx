@@ -8,7 +8,7 @@
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, ArrowLeft, ChevronRight, Ellipsis, Gem, Sparkles } from "lucide-react";
-import { PhoneGlyph, VideoGlyph } from "./call-glyphs";
+import { VideoGlyph } from "./call-glyphs";
 import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
@@ -687,14 +687,9 @@ function MiniPortrait({ icon, online, play }: { icon: string; online: string; pl
         </span>
       </span>
       <span className="flex items-start justify-end gap-1">
-        <span className="relative block size-6 shrink-0">
-          <span className="mini-call-pill crisp-face absolute start-0 top-0 block h-6 w-6 rounded-full shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]" />
-          <span className="relative z-[1] grid size-6 place-items-center text-foreground">
-            <PhoneGlyph size={11} />
-          </span>
-          <span className="mini-call-video absolute start-0 top-[26px] z-[1] grid size-6 place-items-center text-foreground opacity-0">
-            <VideoGlyph size={12} />
-          </span>
+        <span className="crisp-face flex h-6 shrink-0 items-center gap-[2px] rounded-full ps-[7px] pe-[5px] text-foreground">
+          <VideoGlyph size={12} />
+          <ChevronDown size={8} strokeWidth={2.4} className="opacity-60" />
         </span>
         <span className={key}>
           <Ellipsis size={12} strokeWidth={2} />

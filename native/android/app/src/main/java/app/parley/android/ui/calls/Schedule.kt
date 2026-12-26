@@ -262,7 +262,7 @@ fun scheduleSheet(initial: Booked?, presetUserId: String? = null) {
             }
             Column(Modifier.fillMaxWidth().glass(c, card).semantics { contentDescription = t("calls.schedule.time") }) {
                 WhenRow(t("calls.schedule.starts"), at, System.currentTimeMillis(), System.currentTimeMillis() + 366 * DAY) { at = it }
-                AnimatedVisibility(withEnd, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                app.parley.android.ui.components.Folds(withEnd) {
                     Column {
                         Sep()
                         WhenRow(t("calls.schedule.ends"), at + length, at, at + LONGEST) { end -> length = end - at }
@@ -484,7 +484,7 @@ fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
         val cells = List(lead) { null } + List(daysIn) { i -> Calendar.getInstance().apply { timeInMillis = month; set(Calendar.DAY_OF_MONTH, i + 1) }.timeInMillis }
         // The next month comes in a short way from its side.
         for (row in cells.chunked(7)) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).graphicsLayer { alpha = fresh.value; translationX = way * (1f - fresh.value) * 14.dp.toPx() }) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fresh.value; translationX = way * (1f - fresh.value) * 14.dp.toPx() }) {
                 for (k in 0 until 7) {
                     val d = row.getOrNull(k)
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {

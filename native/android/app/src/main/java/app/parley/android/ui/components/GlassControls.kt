@@ -170,7 +170,7 @@ fun GlassSwitch(on: Boolean, onChange: ((Boolean) -> Unit)? = null, modifier: Mo
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val painter = remember { if (lensAble) LensPainter() else null }
     val face = if (ground == Color.Unspecified) c.glassFace() else ground
-    val offTrack = if (c.contrasted) lerp(face, c.foreground, 0.5f) else if (c.dark) Color(0xFF59595E).copy(alpha = 0.9f).let { lerp(it, c.foreground, 0.08f) } else lerp(face, c.foreground, 0.14f)
+    val offTrack = if (c.contrasted) lerp(face, c.foreground, 0.5f) else if (c.dark) Color(0xFF524E48).copy(alpha = 0.9f).let { lerp(it, c.foreground, 0.08f) } else lerp(face, c.foreground, 0.14f)
     val onTrack = c.metalMid
     val knobOn = if (c.dark) c.metalText else Color.White
     var hit = modifier.size(63.dp, 28.dp)
@@ -202,7 +202,7 @@ fun GlassSwitch(on: Boolean, onChange: ((Boolean) -> Unit)? = null, modifier: Mo
                 // A choice that isn't taken (a question asked first) leaves it where it was. One that is taken may be a moment in coming
                 // back: put back and brought over again as it did, the knob swelled twice.
                 scope.launch {
-                    kotlinx.coroutines.withTimeoutOrNull(900) { androidx.compose.runtime.snapshotFlow { now }.first { it == to } }
+                    kotlinx.coroutines.withTimeoutOrNull(4000) { androidx.compose.runtime.snapshotFlow { now }.first { it == to } }
                     if (!m.held) { m.set(now, true); clock.wake() }
                 }
             }

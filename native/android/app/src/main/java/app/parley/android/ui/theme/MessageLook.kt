@@ -21,7 +21,7 @@ internal const val MESSAGE_SIZE = 15
 internal const val BUBBLE_CORNERS = 22
 internal val MESSAGE_SIZES = 12..30
 internal val CORNER_SIZES = 4..24
-internal val MESSAGE_STYLES = listOf("bubbles", "plain", "outline", "compact", "edge")
+internal val MESSAGE_STYLES = listOf("bubbles", "tail", "gradient", "glass", "outline", "plain")
 
 internal data class MessageLook(val size: Int = MESSAGE_SIZE, val corners: Int = BUBBLE_CORNERS, val style: String = "bubbles")
 
@@ -50,13 +50,13 @@ internal fun messageLook(): MessageLook {
     return look.copy(size = MessageLive.size ?: look.size, corners = MessageLive.corners ?: look.corners)
 }
 
-/** The palette in a message style (globals.css [data-message-style]): outline and edge keep the sent colour for their line. */
+/** The palette in a message style (globals.css [data-message-style]). */
 internal fun inStyleOf(p: Palette, style: String): Palette = when (style) {
-    // A theirs with no bubble still has to be read over a picture: a veil of the page itself, unseen on a plain page.
-    "plain" -> p.copy(bubbleIn = p.background.copy(alpha = 0.8f))
+    // No bubble for theirs, only a veil of the page so it reads over a picture; a pale wash of the colour for yours.
+    "plain" -> p.copy(bubbleIn = p.background.copy(alpha = 0.8f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), if (p.dark) 0.2f else 0.13f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
     // Paper, and a clean line in the sent colour.
-    "outline" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = p.background, bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.05f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
-    // A light wash of each side's colour with a bar of it down the side.
-    "edge" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = lerp(p.background, p.foreground, 0.05f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.15f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
+    "outline" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = p.background.copy(alpha = 0.9f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.06f).copy(alpha = 0.92f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
+    // Panes the wallpaper shows through.
+    "glass" -> p.copy(bubbleOut = p.bubbleOut.copy(alpha = if (p.dark) 0.66f else 0.74f), bubbleIn = if (p.dark) Color(0xFF34322F).copy(alpha = 0.62f) else Color.White.copy(alpha = 0.58f))
     else -> p
 }

@@ -6,11 +6,12 @@
 // can change opens it again, and one dragged onto the bin at the foot is taken off. Where each sits and how big it is go with
 // the update as fractions of the card (StatusPlace), drawn for a card 360 wide, so everyone sees it as it was put, on any screen.
 
+import { StickerSign, signTint } from "./sticker-signs";
 import { STICKER_PACKS, stickerSrc } from "@/lib/stickers";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { ChartColumn, MessageCircleQuestion, Mic, Music, Pencil, Search, X } from "lucide-react";
+import { Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { STATUS_DECOR_MAX } from "@/lib/status";
@@ -978,14 +979,14 @@ export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mentio
 // `only`: the kinds a video update can carry (a name tag): the rest aren't offered.
 export function StickerTray({ open, onClose, me, onPick, mentionOff, only }: { open: boolean; onClose: () => void; me: Pick<User, "name" | "hue" | "photo">; onPick: (pick: TrayPick) => void; mentionOff?: boolean; only?: ("question" | "poll" | "music" | "voice" | "mention")[] }) {
   const { t } = useI18n();
-  // The kinds of sticker side by side in one even row, each a tile of the app's own with its sign in the app's ink and its name
+  // The kinds of sticker side by side in one even row, each its own drawing in colour on a wash of that colour, and its name
   // under it.
   const kinds: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; sign: ReactNode; off?: boolean }[] = [
-    { kind: "question", label: t("status.sticker.question"), sign: <MessageCircleQuestion size={25} strokeWidth={1.8} /> },
-    { kind: "poll", label: t("status.sticker.poll"), sign: <ChartColumn size={25} strokeWidth={1.8} /> },
-    { kind: "music", label: t("status.music.title"), sign: <Music size={25} strokeWidth={1.8} /> },
-    { kind: "voice", label: t("status.compose.mode.voice"), sign: <Mic size={25} strokeWidth={1.8} /> },
-    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={34} /> },
+    { kind: "question", label: t("status.sticker.question"), sign: <StickerSign name="question" size={31} /> },
+    { kind: "poll", label: t("status.sticker.poll"), sign: <StickerSign name="poll" size={31} /> },
+    { kind: "music", label: t("status.music.title"), sign: <StickerSign name="music" size={31} /> },
+    { kind: "voice", label: t("status.compose.mode.voice"), sign: <StickerSign name="voice" size={31} /> },
+    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <StickerSign name="mention" size={31} /> },
   ];
   const shown = only ? kinds.filter((k) => only.includes(k.kind)) : kinds;
   return (
@@ -1020,7 +1021,7 @@ export function StickerTray({ open, onClose, me, onPick, mentionOff, only }: { o
             data-tray={k.kind}
             className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[16px] outline-none disabled:opacity-40"
           >
-            <span className="grid size-[56px] place-items-center rounded-[18px] bg-foreground/[0.055] text-foreground transition-transform duration-200 ease-out group-hover:scale-[1.05] group-active:scale-[0.93] group-focus-visible:ring-2 group-focus-visible:ring-foreground/60 group-disabled:scale-100">
+            <span className="grid size-[56px] place-items-center rounded-[18px] transition-transform duration-200 ease-out group-hover:scale-[1.05] group-active:scale-[0.93] group-focus-visible:ring-2 group-focus-visible:ring-foreground/60 group-disabled:scale-100" style={{ backgroundColor: `color-mix(in srgb, ${signTint(k.kind)} 14%, transparent)` }}>
               <span aria-hidden className="grid size-[34px] place-items-center">
                 {k.sign}
               </span>

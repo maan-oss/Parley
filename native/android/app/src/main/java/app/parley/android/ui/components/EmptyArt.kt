@@ -46,7 +46,7 @@ fun EmptyArt(art: Art, size: Dp = 216.dp, modifier: Modifier = Modifier, settled
     Image(
         painterResource(if (c.dark) art.night else art.res),
         null,
-        modifier.size(size).graphicsLayer { alpha = shown.value; val s = 0.95f + 0.05f * shown.value; scaleX = s; scaleY = s },
+        modifier.size(size).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value; val s = 0.95f + 0.05f * shown.value; scaleX = s; scaleY = s },
     )
 }
 
@@ -66,7 +66,7 @@ fun EmptyState(art: Art, title: String, text: String?, modifier: Modifier = Modi
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = if (compact) 40.dp else if (tight) 32.dp else 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         EmptyArt(art, size, settled = settled)
         Spacer(Modifier.height(if (compact) 14.dp else 20.dp))
-        Column(Modifier.graphicsLayer { alpha = words.value; translationY = (1f - words.value) * 10.dp.toPx() }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = words.value; translationY = (1f - words.value) * 10.dp.toPx() }, horizontalAlignment = Alignment.CenterHorizontally) {
             Txt(title, P.type.headline.copy(fontSize = if (compact) 16.sp else 17.sp, lineHeight = if (compact) 22.sp else 23.sp, letterSpacing = (if (compact) -0.16f else -0.17f).sp), align = TextAlign.Center)
             if (text != null) {
                 Spacer(Modifier.height(6.dp))

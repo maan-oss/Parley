@@ -76,7 +76,8 @@ import kotlinx.coroutines.launch
 
 /**
  * One line of a menu (ui.tsx MenuItem). `strip`: one of the quick actions in the row of small tiles across the top. `divider`:
- * a group starts here. `children`: a row that opens in place to show these (More: export, clear, report, delete).
+ * a group starts here. `children`: a row with more under it (More: export, clear, report, delete): the card opens out into a drawer with
+ * all of it.
  */
 class MenuItem(
     val key: String,
@@ -146,13 +147,27 @@ object Menus {
             return
         }
         last = null
-        this.spec = spec
+        this.spec = short(spec)
         leaving = false
         shownSeq = ++seq
     }
 
     fun close() {
         if (spec != null) leaving = true
+    }
+
+    /** A menu too long for a card keeps its first rows there, and the rest behind More, which opens it out into a drawer. */
+    private fun short(spec: MenuSpec): MenuSpec {
+        val rows = spec.items.filter { !it.strip }
+        if (rows.size <= 7 || rows.any { it.children.isNotEmpty() }) return spec
+        val more = MenuItem("more", app.parley.android.data.t("common.more"), app.parley.android.ui.icons.Lucide.ellipsis, divider = true, children = rows.drop(5)) {}
+        return MenuSpec(spec.items.filter { it.strip } + rows.take(5) + more, spec.title, spec.anchor, spec.note, spec.top, spec.fromStart)
+    }
+
+    /** All of a menu, as its drawer has it: what was behind More stands in a part of its own. */
+    private fun whole(spec: MenuSpec): List<MenuItem> = spec.items.flatMap { i ->
+        if (i.children.isEmpty()) listOf(i)
+        else i.children.mapIndexed { n, k -> if (n > 0 || k.divider) k else MenuItem(k.key, k.label, k.icon, k.danger, k.hint, k.detail, true, false, k.children, k.app, k.onSelect) }
     }
 
     /** Takes the menu away at once (a fresh start). */
@@ -190,7 +205,7 @@ object Menus {
         Box(
             Modifier
                 .fillMaxSize()
-                .graphicsLayer { this.alpha = alpha() }
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; this.alpha = alpha() }
                 .background(color)
                 .pointerInput(Unit) { detectTapGestures { close() } },
         )
@@ -209,6 +224,12 @@ object Menus {
         val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
         val clock = remember { Clock(scope) { m.step(it) } }
         var tall by remember { mutableStateOf(0) }
+        // Opened out into the drawer: the same glass goes from the card's place to the foot of the screen, and back.
+        var grown by remember { mutableStateOf(false) }
+        var drawerTall by remember { mutableStateOf(0) }
+        val grow = remember { Animatable(0f) }
+        LaunchedEffect(grown && drawerTall > 0) { if (grown && drawerTall > 0) { if (still) grow.snapTo(1f) else grow.animateTo(1f, Motion.springOf(0.44f, 0.12f)) } }
+        LaunchedEffect(leaving) { if (leaving && grow.value > 0f) { if (still) grow.snapTo(0f) else grow.animateTo(0f, Motion.springOf(0.3f, 0f)) } }
         LaunchedEffect(tall > 0) { if (tall > 0 && !leaving) { m.go(true, still); clock.wake() } }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
@@ -226,13 +247,20 @@ object Menus {
             val from = anchor.bottom + 8.dp.toPx()
             val up = tall > 0 && from + tall > floor && anchor.top - 8.dp.toPx() - tall > 12.dp.toPx()
             val y = if (up) anchor.top - 8.dp.toPx() - tall else from.coerceAtMost(max(12.dp.toPx(), floor - tall))
-            val panel = Rect(x, y, x + w, y + max(1, tall))
+            val card = Rect(x, y, x + w, y + max(1, tall))
+            val side = 10.dp.toPx()
+            val dw = minOf(window.width - side * 2, 460.dp.toPx())
+            val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + 24.dp.toPx()
+            val drawer = Rect((window.width - dw) / 2f, max(ceiling, floor - drawerTall), (window.width + dw) / 2f, floor)
+            fun panelNow(): Rect { val g = grow.value; return if (g == 0f) card else androidx.compose.ui.geometry.lerp(card, drawer, g) }
+            val panel = card
             val seed = MenuMorph.seed(anchor, panel, d)
-            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, seed, 32.dp.toPx(), d, rtl) }
+            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panelNow(), seed, 32.dp.toPx(), d, rtl) }
             val near = m.corner(panel, seed, rtl)
-            val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(52.dp.toPx())
+            val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).let { if (grown) Rect(minOf(it.left, drawer.left), minOf(it.top, drawer.top), maxOf(it.right, drawer.right), maxOf(it.bottom, drawer.bottom)) else it }.inflate(52.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Transparent) { 1f }
+                if (grown) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (c.dark) 0.4f else 0.22f)))
                 if (tall > 0) Box(
                     Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }
                         // Wider than the screen beside a wide row: kept whole, or the glass stopped short of the card's far edge.
@@ -254,15 +282,44 @@ object Menus {
                         }
                         .graphicsLayer {
                             val f = now()
-                            alpha = f.words
+                            alpha = f.words * (1f - grow.value * 2.6f).coerceIn(0f, 1f)
                             transformOrigin = TransformOrigin(near.x, near.y)
                             scaleX = f.wordsScale; scaleY = f.wordsScale
                             translationX = f.shift.x; translationY = f.shift.y
                             renderEffect = if (f.blur > 0.5f) androidx.compose.ui.graphics.BlurEffect(f.blur, f.blur, androidx.compose.ui.graphics.TileMode.Decal) else null
                         }
                         .heightIn(max = (if (up) floor else floor - y).coerceAtLeast(160f).toDp())
-                        .onSizeChanged { tall = it.height },
-                ) { CardBody(spec) }
+                        .onSizeChanged { if (!grown) tall = it.height },
+                ) { CardBody(spec) { grown = true } }
+                if (grown) Box(
+                    Modifier.offset { IntOffset(drawer.left.toInt(), drawer.top.toInt()) }.width(dw.toDp())
+                        .drawWithContent {
+                            val f = now()
+                            path.reset()
+                            path.addRoundRect(androidx.compose.ui.geometry.RoundRect(f.panel.translate(-drawer.left, -drawer.top), androidx.compose.ui.geometry.CornerRadius(f.corner)))
+                            drawContext.canvas.save()
+                            drawContext.canvas.clipPath(path)
+                            drawContent()
+                            drawContext.canvas.restore()
+                        }
+                        .graphicsLayer {
+                            val f = now()
+                            alpha = ((grow.value - 0.28f) / 0.5f).coerceIn(0f, 1f) * f.words
+                            // Its rows ride on the glass, as wide as it is at every moment.
+                            transformOrigin = TransformOrigin(0f, 0f)
+                            val k = (f.panel.width / drawer.width).coerceIn(0.3f, 1.2f)
+                            scaleX = k; scaleY = k
+                            translationX = f.panel.left - drawer.left; translationY = f.panel.top - drawer.top
+                        }
+                        .heightIn(max = (floor - ceiling).toDp())
+                        .pointerInput(Unit) { detectTapGestures { } }
+                        .onSizeChanged { drawerTall = it.height },
+                ) {
+                    Column(Modifier.verticalScroll(rememberScrollState())) {
+                        Box(Modifier.fillMaxWidth().padding(top = 9.dp, bottom = 11.dp), contentAlignment = Alignment.Center) { Box(Modifier.size(38.dp, 5.dp).clip(RoundedCornerShape(3.dp)).background(c.foreground.copy(alpha = 0.18f))) }
+                        DrawerMenu(remember(spec) { whole(spec) }) { this@Menus.close() }
+                    }
+                }
             }
         }
     }
@@ -326,7 +383,7 @@ object Menus {
                     horizontalAlignment = if (spec.fromStart) Alignment.Start else Alignment.End,
                 ) {
                     spec.top?.let { it(); Spacer(Modifier.height(8.dp)) }
-                    Column(Modifier.width(CARD_W.dp).menuGlass(P.colors, RoundedCornerShape(32.dp))) { CardBody(spec) }
+                    Column(Modifier.width(CARD_W.dp).menuGlass(P.colors, RoundedCornerShape(32.dp))) { CardBody(spec) { close(); menuDrawer(spec.title, whole(spec), spec.note) } }
                 }
             }
         }
@@ -374,11 +431,10 @@ object Menus {
         }
     }
 
-    /** A card's insides: the note, the quick actions as small tiles, then the rows, label first and symbol at the far end. */
+    /** A card's insides. [onMore]: a row with more under it opens the whole menu out into a drawer. The note, the quick actions as small tiles, then the rows, label first and symbol at the far end. */
     @Composable
-    private fun CardBody(spec: MenuSpec) {
+    private fun CardBody(spec: MenuSpec, onMore: () -> Unit) {
         val c = P.colors
-        var expanded by remember { mutableStateOf<String?>(null) }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(6.dp)) {
             spec.note?.let {
                 Txt(it, P.type.footnote.copy(lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp))
@@ -395,13 +451,7 @@ object Menus {
                 val first = i == 0 && strip.isEmpty()
                 if (item.divider && !first) Box(Modifier.padding(horizontal = 18.dp, vertical = 6.dp).fillMaxWidth().height(0.75.dp).background(c.foreground.copy(alpha = 0.12f)))
                 if (item.children.isNotEmpty()) {
-                    val open = expanded == item.key
-                    CardRow(item, chevron = if (open) 1 else 0, tint = Color.Transparent) { expanded = if (open) null else item.key }
-                    androidx.compose.animation.AnimatedVisibility(open, enter = androidx.compose.animation.expandVertically(Motion.springOf(0.28f)) + androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.shrinkVertically(Motion.springOf(0.28f)) + androidx.compose.animation.fadeOut()) {
-                        Column {
-                            item.children.forEach { child -> CardRow(child) { close(); child.onSelect() } }
-                        }
-                    }
+                    CardRow(item, chevron = 0) { onMore() }
                 } else CardRow(item) { close(); item.onSelect() }
             }
         }

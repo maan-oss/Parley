@@ -352,12 +352,12 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
         val asList by androidx.compose.animation.core.animateFloatAsState(if (listing && find != null) 1f else 0f, androidx.compose.animation.core.tween(260), label = "asList")
         Box(Modifier.fillMaxSize().glassSource(behind).then(hush)) {
             // The ground of a chat, giving way to the plain one of a list.
-            if (asList < 1f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - asList }.chatPaper()) { app.parley.android.ui.thread.Wallpapers.Layer(app.parley.android.ui.thread.Wallpapers.chatWallpaper(null, settings)) }
+            if (asList < 1f) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - asList }.chatPaper()) { app.parley.android.ui.thread.Wallpapers.Layer(app.parley.android.ui.thread.Wallpapers.chatWallpaper(null, settings)) }
             when {
                 failed -> Txt(t("channels.feed.missingTitle"), P.type.callout, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(40.dp))
                 view == null -> Box(Modifier.padding(top = top + 64.dp)) { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 6) }
                 posts.isEmpty() -> ChannelNote(ch!!, following, Modifier.align(Alignment.Center))
-                else -> Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - asList }) {
+                else -> Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - asList }) {
                     androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.thread.LocalFind provides (find?.trim().orEmpty())) {
                         LazyColumn(Modifier.fillMaxSize().edgeTop(top), state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 66.dp, bottom = with(density) { foot.toDp() } + 6.dp)) {
                             itemsIndexed(newest, key = { _, it -> it.optString("id") }) { i, p ->
@@ -376,7 +376,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                     }
                 }
             }
-            if (ch != null && asList > 0.01f) Box(Modifier.fillMaxSize().graphicsLayer { alpha = asList; translationY = (1f - asList) * 12.dp.toPx() }.background(c.background.copy(alpha = 0f)).edgeTop(top)) {
+            if (ch != null && asList > 0.01f) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = asList; translationY = (1f - asList) * 12.dp.toPx() }.background(c.background.copy(alpha = 0f)).edgeTop(top)) {
                 ChannelFound(ch, matches, looking, top, with(density) { foot.toDp() }) { p ->
                     matchAt = matches.indexOf(p).coerceAtLeast(0); listing = false
                     scope.launch { go(p.optString("id")) }
@@ -405,11 +405,11 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             }
             if (ch != null) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().then(hush), contentAlignment = Alignment.BottomCenter) {
                 // Whoever writes here has the box; searched, it gives way to the same bar.
-                if (canPost && seek < 0.5f) Column(Modifier.onSizeChanged { foot = it.height }.graphicsLayer { alpha = (1f - seek * 2f).coerceIn(0f, 1f) }) {
+                if (canPost && seek < 0.5f) Column(Modifier.onSizeChanged { foot = it.height }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - seek * 2f).coerceIn(0f, 1f) }) {
                     ChannelBooked(view?.list("scheduled").orEmpty(), role) { tick++ }
                     ChannelComposer(nav, channelId) { tick++ }
                 }
-                if (!canPost || seek > 0.02f) Box(Modifier.onSizeChanged { if (!canPost || seek >= 0.5f) foot = it.height }.graphicsLayer { alpha = if (canPost) seek.coerceIn(0f, 1f) else 1f; clip = false }) {
+                if (!canPost || seek > 0.02f) Box(Modifier.onSizeChanged { if (!canPost || seek >= 0.5f) foot = it.height }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (canPost) seek.coerceIn(0f, 1f) else 1f; clip = false }) {
                     ChannelFoot(
                         if (canPost) 1f else seek, find, matches.size, now, listing,
                         // Not followed: following it is the one thing to do. Followed: muting it.

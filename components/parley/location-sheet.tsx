@@ -239,7 +239,7 @@ function LocationBody({ onSendPin, onShareLive, preset, way }: { preset: LiveDes
     const locate = () => {
       // Two asks at once: a quick rough answer (the device's last known spot, or Wi-Fi), which shows in a moment, and the
       // watch for a sharp one from GPS, which replaces it as it settles.
-      navigator.geolocation.getCurrentPosition(take, () => {}, { enableHighAccuracy: false, maximumAge: FRESH_MS, timeout: 6000 });
+      navigator.geolocation.getCurrentPosition(take, () => {}, { enableHighAccuracy: false, maximumAge: FRESH_MS, timeout: 30_000 });
       watch = navigator.geolocation.watchPosition(
         take,
         (err) => {
@@ -247,15 +247,16 @@ function LocationBody({ onSendPin, onShareLive, preset, way }: { preset: LiveDes
           if (err.code === err.PERMISSION_DENIED) {
             stop();
             setFix({ status: "denied" });
-          } else if (best === Infinity) {
-            stop();
-            setFix({ status: "unavailable" });
           }
+          // Too slow, or no signal yet: the watch goes on asking, and only the end of the wait says it can't be found.
         },
         { enableHighAccuracy: true, timeout: 15_000, maximumAge: 10_000 },
       );
     };
-    const giveUp = window.setTimeout(stop, 20_000);
+    const giveUp = window.setTimeout(() => {
+      stop();
+      if (alive && best === Infinity) setFix({ status: "unavailable" });
+    }, 45_000);
     // A browser that has already been told no says so at once, without asking again.
     if (navigator.permissions) {
       navigator.permissions.query({ name: "geolocation" as PermissionName }).then(

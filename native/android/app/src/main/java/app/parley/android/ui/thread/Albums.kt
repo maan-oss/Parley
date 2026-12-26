@@ -177,7 +177,7 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClo
             }
         }
         val context = androidx.compose.ui.platform.LocalContext.current
-        ViewerHeader(who, Color.White, Modifier.graphicsLayer { alpha = fade }, title = app.parley.android.data.t("media.viewer.position", "index" to app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong()), "count" to app.parley.android.data.Fmt.number(items.size.toLong())), actions = {
+        ViewerHeader(who, Color.White, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade }, title = app.parley.android.data.t("media.viewer.position", "index" to app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong()), "count" to app.parley.android.data.Fmt.number(items.size.toLong())), actions = {
             // The photo showing: shared on, or kept in the phone's gallery, as with a single photo.
             val src = items.getOrNull(pager.currentPage)?.src
             if (src != null) {

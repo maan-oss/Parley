@@ -653,8 +653,29 @@ impl Engine {
                     let chat = copy.chat(&chat_id).cloned().ok_or_else(|| fail("chats.gone"))?;
                     if s(&chat, "kind") == "direct" { strs(&chat, "memberIds").into_iter().find(|m| *m != me).unwrap_or(chat_id.clone()) } else { chat_id.clone() }
                 };
-                let res = inner.api.commit(&json!({ "type": "favorite", "userId": target, "value": value }), &inner.client_id).await.map_err(api_err)?;
-                if let Some(code) = failure_code(&res) {
+                // Shown as it was set at once; put back if it didn't go through. (Waiting for the answer on a slow line, the switch went
+                // back by itself and then over again.)
+                let before = {
+                    let mut copy = inner.copy.write().unwrap();
+                    let was = copy.singles.get("favorites").cloned().unwrap_or(json!([]));
+                    let mut list: Vec<Value> = was.as_array().cloned().unwrap_or_default().into_iter().filter(|x| x.as_str() != Some(target.as_str())).collect();
+                    if value {
+                        list.push(json!(target));
+                    }
+                    copy.singles.insert("favorites".into(), Value::Array(list));
+                    was
+                };
+                inner.notify(EngineEvent::ChatsChanged);
+                let res = inner.api.commit(&json!({ "type": "favorite", "userId": target, "value": value }), &inner.client_id).await.map_err(api_err);
+                let failed = match &res {
+                    Err(_) => true,
+                    Ok(r) => failure_code(r).is_some(),
+                };
+                if failed {
+                    inner.copy.write().unwrap().singles.insert("favorites".into(), before);
+                    inner.notify(EngineEvent::ChatsChanged);
+                }
+                if let Some(code) = failure_code(&res?) {
                     return Err(fail(&code));
                 }
                 inner.sync().await;
@@ -4311,7 +4332,10 @@ impl Inner {
         let _one = self.send_lock.lock().await;
         loop {
             let list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
-            let Some(id) = list.first().cloned() else { return };
+            // In the order they were written, but a place goes ahead of a photo or a video still on its way up: it weighs nothing, and
+            // where someone is now is no use once their video has gone.
+            let place = list.iter().find(|id| self.store.get("kv", &format!("outbox:{id}")).is_some_and(|m| s(&m, "kind") == "location"));
+            let Some(id) = place.or(list.first()).cloned() else { return };
             let Some(message) = self.store.get("kv", &format!("outbox:{id}")) else {
                 self.drop_outbox(&id);
                 continue;

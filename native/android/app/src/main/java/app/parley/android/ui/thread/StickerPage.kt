@@ -458,7 +458,7 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
                         else -> {
                             val pack = Stickers.packs.firstOrNull { it.id == s }
                             Box(Modifier.size(22.dp)) {
-                                if (pack != null) app.parley.android.ui.settings.SiteArt(StickerArt.stillPath(pack.icon), Modifier.size(22.dp).graphicsLayer { alpha = if (on) 1f else 0.75f })
+                                if (pack != null) app.parley.android.ui.settings.SiteArt(StickerArt.stillPath(pack.icon), Modifier.size(22.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (on) 1f else 0.75f })
                                 if (pack?.plus == true) Box(
                                     Modifier.align(Alignment.BottomEnd).offset(x = 5.dp, y = 3.dp).size(15.dp).clip(CircleShape).background(c.surface),
                                     contentAlignment = Alignment.Center,

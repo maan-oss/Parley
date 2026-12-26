@@ -150,12 +150,12 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
                 val h = if (shut) 0 else (full * room.value).toInt().coerceIn(0, full + 8)
                 layout(p.width, h) { p.place(0, 0) }
             }
-            .graphicsLayer { alpha = if (shut) 0f else 1f }
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (shut) 0f else 1f }
             .clearAndSetSemantics { contentDescription = line; liveRegion = LiveRegionMode.Polite },
     ) {
         Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp), verticalAlignment = Alignment.Top) {
             if (group) {
-                Box(Modifier.padding(top = 14.dp).width(28.dp).graphicsLayer { alpha = seen.value; val s = 0.3f + 0.7f * swell.value; scaleX = s; scaleY = s }) {
+                Box(Modifier.padding(top = 14.dp).width(28.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value; val s = 0.3f + 0.7f * swell.value; scaleX = s; scaleY = s }) {
                     if (typer.name != null) Avatar(typer.name, typer.hue, typer.photo, 28.dp)
                 }
                 Spacer(Modifier.width(8.dp))
@@ -175,7 +175,7 @@ internal fun TypingBubble(chatId: String, on: Boolean, typer: Typer, line: Strin
                     .clip(TYPING_SHAPE),
             ) { TypingInside(typer.kind) }
         }
-        if (under > 0.01f) LitWords(line, Modifier.padding(start = if (group) 50.dp else 14.dp, end = 14.dp, top = 58.dp).graphicsLayer { alpha = under.coerceIn(0f, 1f) * seen.value })
+        if (under > 0.01f) LitWords(line, Modifier.padding(start = if (group) 50.dp else 14.dp, end = 14.dp, top = 58.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = under.coerceIn(0f, 1f) * seen.value })
     }
     // Still going: the place is fresh for as long as the bubble is up.
     if (on) LaunchedEffect(typer.id) { while (true) { kotlinx.coroutines.delay(500); TypingSpot.refresh() } }

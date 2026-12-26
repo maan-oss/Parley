@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -65,7 +66,7 @@ internal fun SelectTop(count: Int, onClose: () -> Unit, modifier: Modifier = Mod
     ) {
         CircleButton(Lucide.x, t("chats.select.cancel"), onClick = onClose)
         Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            Box(Modifier.glass(P.colors, CircleShape).padding(horizontal = 16.dp, vertical = 7.dp)) {
+            Box(Modifier.padding(horizontal = 16.dp, vertical = 7.dp)) {
                 Txt(t("chats.selected", "count" to count), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 22.sp, letterSpacing = (-0.155).sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 1)
             }
         }
@@ -79,16 +80,15 @@ internal fun SelectFoot(keys: List<SelectKey>, k: () -> Float, modifier: Modifie
     val c = P.colors
     Box(
         modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)
-            .graphicsLayer { val v = k(); translationY = (1f - v) * (size.height + 40.dp.toPx()); alpha = (v * 1.6f).coerceIn(0f, 1f) },
+            .graphicsLayer { translationY = (1f - k()) * (size.height + 40.dp.toPx()) },
         contentAlignment = Alignment.BottomCenter,
     ) {
         Row(Modifier.widthIn(max = 400.dp).fillMaxWidth().height(62.dp).liquidGlass(c, CircleShape).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             keys.forEach { key ->
-                val ink = if (key.danger) c.danger else c.foreground
+                val lit by androidx.compose.animation.core.animateFloatAsState(if (key.on) 1f else 0.42f, androidx.compose.animation.core.tween(160), label = "lit")
+                val ink = (if (key.danger) c.danger else c.foreground).copy(alpha = lit)
                 Column(
                     Modifier.weight(1f).fillMaxHeight()
-                        // Greyed piece by piece on one layer, or the key was drawn empty as it first went grey (see stepsAside).
-                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (key.on) 1f else 0.38f }
                         .semantics(mergeDescendants = true) { contentDescription = key.label; role = Role.Button }.press(enabled = key.on, onClick = key.run),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
                 ) {

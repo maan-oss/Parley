@@ -166,7 +166,7 @@ private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Con
     val words = t("auth.welcome.words").split('|')
     Box(Modifier.fillMaxSize().background(NIGHT)) {
         LightRings(wait = (lead - 160).coerceAtLeast(0).toLong())
-        if (big.value < 1f) LogoMark(IVORY, 128.dp, Modifier.align(Alignment.Center).graphicsLayer { alpha = 1f - big.value; val k = 1f - 0.2f * big.value; scaleX = k; scaleY = k })
+        if (big.value < 1f) LogoMark(IVORY, 128.dp, Modifier.align(Alignment.Center).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - big.value; val k = 1f - 0.2f * big.value; scaleX = k; scaleY = k })
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-8).dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -309,7 +309,7 @@ fun FloatField(
             verticalAlignment = if (multi) Alignment.Top else Alignment.CenterVertically,
         ) {
             // A username's "@", in front of what is typed once the name has risen, so the field reads as the handle it makes.
-            if (prefix != null && up > 0.01f) Txt(prefix, P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, letterSpacing = if (big) (-0.2).sp else 0.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.graphicsLayer { alpha = up }.padding(end = 1.dp))
+            if (prefix != null && up > 0.01f) Txt(prefix, P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, letterSpacing = if (big) (-0.2).sp else 0.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = up }.padding(end = 1.dp))
             androidx.compose.foundation.text.BasicTextField(
                 value = value,
                 onValueChange = onChange,
@@ -653,7 +653,7 @@ internal fun PasswordChecks(password: String, own: List<String>, modifier: Modif
             val full by androidx.compose.animation.core.animateFloatAsState(if (met) 1f else 0f, androidx.compose.animation.core.spring(dampingRatio = 0.6f, stiffness = 500f), label = "met")
             Row(Modifier.semantics(mergeDescendants = true) { selected = met }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.size(20.dp).border(1.5.dp, c.foreground.copy(alpha = 0.3f * (1f - full.coerceIn(0f, 1f))), CircleShape), contentAlignment = Alignment.Center) {
-                    if (full > 0.02f) Box(Modifier.size(20.dp).graphicsLayer { scaleX = full; scaleY = full; alpha = full.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
+                    if (full > 0.02f) Box(Modifier.size(20.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = full; scaleY = full; alpha = full.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
                         app.parley.android.ui.icons.Icon(Lucide.check, c.metalText, size = 13.dp, stroke = 3f)
                     }
                 }

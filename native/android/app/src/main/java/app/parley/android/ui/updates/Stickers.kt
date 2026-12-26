@@ -92,7 +92,7 @@ private val STICKER_INK = Color(0xFF1D1B18)
 
 /** status-stickers.tsx Card: white on any background, as a sticker would be, with its kind over it. */
 @Composable
-private fun StickerCard(label: String, icon: LineIcon, content: @Composable () -> Unit) {
+private fun StickerCard(label: String, sign: StickerSign, content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(26.dp)
     Column(
         Modifier.width(STICKER_WIDTH.dp)
@@ -101,7 +101,7 @@ private fun StickerCard(label: String, icon: LineIcon, content: @Composable () -
             .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
     ) {
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, STICKER_INK.copy(alpha = 0.55f), size = 13.dp, stroke = 2.2f)
+            sign.Draw(17.dp)
             Txt(label, P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = STICKER_INK.copy(alpha = 0.55f), weight = FontWeight.SemiBold)
         }
         content()
@@ -130,7 +130,7 @@ fun QuestionSticker(prompt: String, mode: StickerMode, ownerName: String = "", o
             }
         }
     }
-    StickerCard(t("status.sticker.question"), Lucide.messageCircleQuestion) {
+    StickerCard(t("status.sticker.question"), StickerSign.question) {
         Txt(prompt, P.type.title.copy(fontSize = 18.sp, lineHeight = 24.75.sp, letterSpacing = (-0.18).sp), color = STICKER_INK, weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         val box = Modifier.padding(top = 12.dp).fillMaxWidth().height(44.dp).clip(RoundedCornerShape(16.dp)).background(STICKER_INK.copy(alpha = 0.06f))
         if (mode == StickerMode.Other) {
@@ -176,7 +176,7 @@ fun PollSticker(sticker: JSONObject, mode: StickerMode, ownerName: String = "", 
     val counts = options.indices.map { i -> tally.count { it.choice == i } }
     val total = counts.sum()
     val percent = java.text.NumberFormat.getPercentInstance(app.parley.android.data.Fmt.javaLocale).apply { maximumFractionDigits = 0 }
-    StickerCard(t("status.sticker.poll"), Lucide.barChart3) {
+    StickerCard(t("status.sticker.poll"), StickerSign.poll) {
         Txt(sticker.optString("question"), P.type.title.copy(fontSize = 17.sp, lineHeight = 23.4.sp, letterSpacing = (-0.17).sp), color = STICKER_INK, weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             options.forEachIndexed { i, o ->
@@ -198,7 +198,7 @@ fun PollSticker(sticker: JSONObject, mode: StickerMode, ownerName: String = "", 
                     StickerMode.Other -> {
                         val picked = myChoice == i
                         Row(
-                            Modifier.fillMaxWidth().height(44.dp).graphicsLayer { alpha = if (myChoice != null && !picked) 0.7f else 1f }
+                            Modifier.fillMaxWidth().height(44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (myChoice != null && !picked) 0.7f else 1f }
                                 .then(if (picked) Modifier.metal(P.colors, shape) else Modifier.clip(shape).background(STICKER_INK.copy(alpha = 0.06f)))
                                 .press(scaleTo = 0.98f) { onVote(i) }.padding(horizontal = 14.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -326,12 +326,12 @@ fun stickerSheet(draft: StickerDraft?, start: String?, onDone: (StickerDraft) ->
                                     modifier = Modifier.hinted(hint).fillMaxWidth())
                             }
                             val canRemove = options.size > POLL_OPTIONS_MIN
-                            Box(Modifier.size(28.dp).graphicsLayer { alpha = if (canRemove) 1f else 0f; scaleX = if (canRemove) 1f else 0.5f; scaleY = scaleX }.clip(CircleShape).press(enabled = canRemove, scaleTo = 0.9f) { options.removeAt(i) }, contentAlignment = Alignment.Center) {
+                            Box(Modifier.size(28.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (canRemove) 1f else 0f; scaleX = if (canRemove) 1f else 0.5f; scaleY = scaleX }.clip(CircleShape).press(enabled = canRemove, scaleTo = 0.9f) { options.removeAt(i) }, contentAlignment = Alignment.Center) {
                                 Icon(Lucide.minus, c.mutedForeground, size = 15.dp, stroke = 2f)
                             }
                         }
                     }
-                    AnimatedVisibility(options.size < POLL_OPTIONS_MAX, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                    app.parley.android.ui.components.Folds(options.size < POLL_OPTIONS_MAX) {
                         Row(Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(16.dp)).press(scaleTo = 0.98f) { if (options.size < POLL_OPTIONS_MAX) options.add("") }, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2f)
                             Txt(t("thread.poll.addOption"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, weight = FontWeight.Medium)

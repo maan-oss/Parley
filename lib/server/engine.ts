@@ -66,7 +66,7 @@ import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import { darkHoursOk, isThemeMode } from "../theme";
 import { QUICK_SWIPES } from "../types";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
-import { isMessageStyle } from "../message-style";
+import { messageStyleOk } from "../message-style";
 import { isMessageSize } from "../text-scale";
 import { bubbleCornersOk, isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
@@ -1466,7 +1466,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.bubbleCorners !== undefined && !bubbleCornersOk(patch.bubbleCorners)) return "settings.unavailable";
   if (patch.messageSize !== undefined && !isMessageSize(patch.messageSize)) return "settings.unavailable";
   if (patch.textScale !== undefined && !isTextScale(patch.textScale)) return "settings.unavailable";
-  if (patch.messageStyle !== undefined && !isMessageStyle(patch.messageStyle)) return "settings.unavailable";
+  if (patch.messageStyle !== undefined && !messageStyleOk(patch.messageStyle)) return "settings.unavailable";
   if (patch.mode !== undefined && patch.mode !== "" && !isMode(patch.mode)) return "settings.unavailable";
   if (patch.groupsMentionsOnly !== undefined && typeof patch.groupsMentionsOnly !== "boolean") return "settings.unavailable";
   if (patch.quietPeople !== undefined && (!Array.isArray(patch.quietPeople) || patch.quietPeople.length > 500 || patch.quietPeople.some((x) => typeof x !== "string" || x.length > 64))) return "settings.unavailable";

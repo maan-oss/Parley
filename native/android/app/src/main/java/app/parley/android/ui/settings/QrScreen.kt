@@ -342,7 +342,7 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
     val scanK = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     BackHandler { close() }
     Box(
-        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.graphicsLayer { alpha = if (from == null) ramp(clock.value, 0f, 0.8f) else 1f }.drawWithContent {
+        Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (from == null) ramp(clock.value, 0f, 0.8f) else 1f }.drawWithContent {
             if (from == null || clock.value >= 1f && !closing) return@drawWithContent drawContent()
             val box = grownBox(from, size, clock.value, 44.dp.toPx())
             clipPath(Path().apply { addRoundRect(box) }) {
@@ -352,7 +352,7 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
         },
     ) {
         val behind = rememberGlassSource(ground.base)
-        Canvas(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { val t = clock.value; alpha = if (from == null) 1f else if (closing) 1f - smooth(ramp(1f - t, 0.35f, 0.9f)) else smooth(ramp(t, 0.04f, 0.42f)) }) {
+        Canvas(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val t = clock.value; alpha = if (from == null) 1f else if (closing) 1f - smooth(ramp(1f - t, 0.35f, 0.9f)) else smooth(ramp(t, 0.04f, 0.42f)) }) {
             glow(ground)
             for (f in floods) {
                 val far = hypot(max(f.at.x, size.width - f.at.x), max(f.at.y, size.height - f.at.y))
@@ -363,7 +363,7 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
         CompositionLocalProvider(LocalPalette provides if (night) Dark else app.parley.android.ui.theme.Light) {
             GlassOver(behind) {
                 val shown = { val t = clock.value; if (closing) 1f - smooth(ramp(1f - t, 0f, 0.3f)) else smooth(ramp(t, 0.4f, 0.9f)) }
-                if (mine) Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown(); val s = mix(0.94f, 1f, shown()); scaleX = s; scaleY = s }) {
+                if (mine) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown(); val s = mix(0.94f, 1f, shown()); scaleX = s; scaleY = s }) {
                     MyCode(
                         qrLook(colour, night), colour, night, still,
                         onColour = { hex, at -> if (hex != colour) { colour = hex; turn(at) } }, onNight = { at ->
@@ -385,7 +385,7 @@ private fun QrOverlay(nav: Navigator, first: String, from: Rect?, gone: () -> Un
         }
         if (from != null) Box(
             Modifier.offset { androidx.compose.ui.unit.IntOffset(from.left.roundToInt(), from.top.roundToInt()) }.size(with(LocalDensity.current) { from.width.toDp() }, with(LocalDensity.current) { from.height.toDp() })
-                .graphicsLayer { alpha = 1f - smooth(ramp(clock.value, 0f, 0.28f)); val e = lead(max(clock.value, 0f)); translationX = -from.left * e; translationY = -from.top * e },
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - smooth(ramp(clock.value, 0f, 0.28f)); val e = lead(max(clock.value, 0f)); translationX = -from.left * e; translationY = -from.top * e },
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.qrCode, ink, size = 20.dp, stroke = 2f) }
     }
@@ -520,7 +520,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
 
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = safeTop + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             CircleButton(Lucide.x, t("common.close")) { onClose() }
-            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { alpha = 1f - smooth(ramp(scanK(), 0.02f, 0.2f)) }, onClick = { onScan(pillAt) }) {
+            PillKey(Modifier.onGloballyPositioned { pillAt = it.boundsInRoot() }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - smooth(ramp(scanK(), 0.02f, 0.2f)) }, onClick = { onScan(pillAt) }) {
                 Icon(Lucide.scanQrCode, P.colors.foreground, size = 19.dp, stroke = 2f)
                 Txt(t("settings.qr.scanShort"), P.type.bodyMedium.copy(fontSize = 16.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp))
             }
@@ -535,7 +535,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
             },
             contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.fillMaxSize().graphicsLayer { this.shape = RoundedCornerShape(side * 0.11f); shadowElevation = 22.dp.toPx(); ambientShadowColor = Color.Black.copy(alpha = 0.35f); spotShadowColor = Color.Black.copy(alpha = 0.35f) }.background(Color.White, RoundedCornerShape(side * 0.11f)))
+            Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; this.shape = RoundedCornerShape(side * 0.11f); shadowElevation = 22.dp.toPx(); ambientShadowColor = Color.Black.copy(alpha = 0.35f); spotShadowColor = Color.Black.copy(alpha = 0.35f) }.background(Color.White, RoundedCornerShape(side * 0.11f)))
             val img = side * 0.82f
             val s = shape
             val ink by androidx.compose.animation.animateColorAsState(look.ink, tween(380), label = "qrInk")
@@ -545,8 +545,8 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
                     val seen = remember(s) { Animatable(if (turns) 0f else 1f) }
                     val mark = remember(s) { Animatable(if (still) 1f else 0f) }
                     LaunchedEffect(s) { launch { delay(if (turns) 260 else 0); seen.animateTo(1f, tween(460)) }; launch { delay(if (turns) 420 else 150); mark.animateTo(1f, Motion.springOf(0.5f, 0.4f)) } }
-                    Canvas(Modifier.fillMaxSize().semantics { contentDescription = t("settings.qr.codeLabel", "name" to name) }.graphicsLayer { alpha = seen.value; val k = mix(0.96f, 1f, seen.value); scaleX = k; scaleY = k }) { drawQr(s, ink, size.width) }
-                    LogoMark(Color.White, img * ((s.hole - 1.4f) / s.size) * 0.5f, Modifier.graphicsLayer { alpha = mark.value.coerceIn(0f, 1f) * seen.value; val k = mix(0.3f, 1f, mark.value); scaleX = k; scaleY = k; rotationZ = (1f - mark.value) * -35f })
+                    Canvas(Modifier.fillMaxSize().semantics { contentDescription = t("settings.qr.codeLabel", "name" to name) }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value; val k = mix(0.96f, 1f, seen.value); scaleX = k; scaleY = k }) { drawQr(s, ink, size.width) }
+                    LogoMark(Color.White, img * ((s.hole - 1.4f) / s.size) * 0.5f, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = mark.value.coerceIn(0f, 1f) * seen.value; val k = mix(0.3f, 1f, mark.value); scaleX = k; scaleY = k; rotationZ = (1f - mark.value) * -35f })
                 } else problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 21.sp), color = Color(0xFFC4352B), align = TextAlign.Center, modifier = Modifier.padding(8.dp)) }
                     ?: Shimmer(still)
                 gone?.let { g -> Dust(g, ink) { gone = null } }
@@ -554,14 +554,14 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
         }
         val sayInk = if (androidx.core.graphics.ColorUtils.calculateLuminance(look.base.toArgb()) > 0.5) Color(0xFF1F1D1A) else Color.White
         Box(
-            Modifier.align(Alignment.TopCenter).offset(y = y + side + 14.dp).graphicsLayer { alpha = 1f - smooth(ramp(panel.value, 0f, 0.3f)) }.clip(CircleShape)
+            Modifier.align(Alignment.TopCenter).offset(y = y + side + 14.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - smooth(ramp(panel.value, 0f, 0.3f)) }.clip(CircleShape)
                 .press(enabled = number.isNotBlank() && !colours) { byNumber = !byNumber; prefs.edit().putBoolean("qrNumber", byNumber).apply() }.padding(horizontal = 16.dp, vertical = 6.dp),
         ) {
             androidx.compose.animation.Crossfade(caption, animationSpec = tween(220), label = "caption") { Txt(it, P.type.title.copy(fontSize = 21.sp, lineHeight = 26.sp, letterSpacing = (-0.3).sp), color = sayInk, weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center) }
         }
         // The foot: Share, the colours with day and night, and Save picture.
         Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = safeFoot).graphicsLayer { alpha = 1f - smooth(ramp(panel.value, 0f, 0.35f)); translationY = panel.value * 8.dp.toPx() },
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = safeFoot).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - smooth(ramp(panel.value, 0f, 0.35f)); translationY = panel.value * 8.dp.toPx() },
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             CircleButton(Lucide.share2, t("common.share"), Modifier.onGloballyPositioned { shareAt = it.boundsInRoot() }) {

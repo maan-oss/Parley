@@ -103,7 +103,7 @@ internal object InviteSheets {
         androidx.activity.compose.BackHandler { close() }
         val ground = androidx.compose.ui.graphics.lerp(PlanTint.deep(tint), Color(0xFF1D1D21), 0.5f)
         Box(Modifier.fillMaxSize().zIndex(6f)) {
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = shown.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.45f)).pointerInput(Unit) { detectTapGestures { close() } })
+            Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.45f)).pointerInput(Unit) { detectTapGestures { close() } })
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.92f).dp)
                     .graphicsLayer { translationY = (1f - shown.value) * size.height + drag.value }

@@ -374,7 +374,7 @@ internal fun ComposerDock(
                 // From one to the other only what is in it changes: the one leaving goes at once, the new one comes in.
                 val fade = remember { Animatable(if (emojiOn) 1f else 0f) }
                 androidx.compose.runtime.LaunchedEffect(emojiOn) { fade.animateTo(if (emojiOn) 1f else 0f, tween(170)) }
-                if (built) Box(Modifier.fillMaxSize().graphicsLayer { alpha = fade.value }) {
+                if (built) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade.value }) {
                     app.parley.android.ui.thread.EmojiPanel(
                         onPick = onEmoji,
                         onDelete = onDelete,
@@ -406,12 +406,12 @@ internal fun ComposerDock(
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
-                if (!emojiOn) Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - fade.value }) {
+                if (!emojiOn) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - fade.value }) {
                     val galleryItem = attachItems.firstOrNull { it.key == "gallery" }
                     // The + menu's tiles; Gallery opens the phone's own photo picker as a drawer that grows out of its tile.
                     if (attachItems.isNotEmpty()) Box(
                         // At the height it comes to rest at, from the first: laid out as tall as the panel it takes over from, its tiles jumped as that one had gone.
-                        Modifier.fillMaxWidth().height(with(density) { (base - nav).toDp() }).graphicsLayer { val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
+                        Modifier.fillMaxWidth().height(with(density) { (base - nav).toDp() }).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = galleryK.floatValue; alpha = 1f - k; scaleX = 1f - 0.05f * k; scaleY = 1f - 0.05f * k },
                     ) {
                         AttachGrid(attachItems) { item ->
                             if (item.key == "gallery" && item.onPicked != null && EmbeddedGallery.available) { galleryK.floatValue = 0f; gallery = true }

@@ -66,7 +66,7 @@ import org.json.JSONObject
 // A channel's two bars (channel-bars.tsx). The top: a round back key, one long glass pill (the picture, the name, the
 // followers under it), and the ⋯ key. Searched, the pill runs on over the ⋯ key and is the field; the back key never moves, and
 // closes it. The foot: a round search key, a pill as high as a message box, a round share key. Searched, the search key and the
-// pill are one pill that says which match is showing, and the keys to the older and the newer one stand over its end.
+// pill are one pill that says which match is showing, with the keys to the older and the newer one in it.
 
 private val GAP = 8.dp
 private val FOOT = 48.dp
@@ -95,11 +95,11 @@ internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpot
                 .then(if (on) Modifier else Modifier.semantics { contentDescription = t("channels.info.title"); role = Role.Button }.press(scaleTo = 0.98f) { onOpen() }),
         ) {
             // The glass on its own under the words, so what it does as it stretches never touches them.
-            Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - away() * 3.2f).coerceIn(0f, 1f); clip = false }.liquidGlass(c, CircleShape))
+            Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - away() * 3.2f).coerceIn(0f, 1f); clip = false }.liquidGlass(c, CircleShape))
             // Both are always there, one of them unseen: nothing comes or goes in the middle of the change.
             Row(Modifier.fillMaxSize().soft(!on) { 1f - k * 1.8f }.padding(start = 4.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 // What travels into the page isn't here while it is up there; the glass it stood on stays.
-                val here = Modifier.graphicsLayer { alpha = if (away() > 0f) 0f else 1f }
+                val here = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (away() > 0f) 0f else 1f }
                 // Drawn at the page's size and brought down, so it is sharp at both.
                 Box(Modifier.size(36.dp).onGloballyPositioned { spots.face = it.boundsInWindow() }.then(here)) { ChannelFace(ch, 36.dp) }
                 Column(Modifier.weight(1f)) {
@@ -133,6 +133,10 @@ private fun Small(icon: LineIcon, label: String, ink: Color, on: Boolean, onClic
     Box(Modifier.size(38.dp).semantics { contentDescription = label; role = Role.Button }.then(if (on) Modifier.press(scaleTo = 0.9f) { onClick() } else Modifier), contentAlignment = Alignment.Center) { Icon(icon, ink, size = 19.dp, stroke = 1.9f) }
 
 @Composable
+private fun Step(icon: LineIcon, label: String, on: Boolean, onClick: () -> Unit) =
+    Box(Modifier.size(38.dp).semantics { contentDescription = label; role = Role.Button }.press(enabled = on, scaleTo = 0.9f) { onClick() }, contentAlignment = Alignment.Center) { Icon(icon, P.colors.foreground.copy(alpha = if (on) 1f else 0.35f), size = 20.dp, stroke = 2f) }
+
+@Composable
 private fun FootKey(icon: LineIcon, label: String, modifier: Modifier = Modifier, enabled: Boolean = true, onClick: () -> Unit) {
     val c = P.colors
     Box(modifier.size(FOOT).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled) { onClick() }.liquidGlass(c, CircleShape), contentAlignment = Alignment.Center) {
@@ -149,15 +153,6 @@ internal fun ChannelFoot(k: Float, find: String?, count: Int, at: Int, listing: 
     val on = find != null
     BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 10.dp)) {
         val full = maxWidth
-        val steps by androidx.compose.animation.core.animateFloatAsState(if (on && !listing && count > 0) 1f else 0f, app.parley.android.ui.theme.Motion.springOf(0.34f, 0.16f), label = "steps")
-        // The older and the newer match, over the bar's end.
-        if (steps > 0.01f) Column(
-            Modifier.align(Alignment.TopEnd).offset(y = -(FOOT * 2 + GAP + 10.dp)).height(FOOT * 2 + GAP).graphicsLayer { alpha = steps.coerceIn(0f, 1f); val s = 0.7f + 0.3f * steps; scaleX = s; scaleY = s; translationY = (1f - steps) * 14.dp.toPx(); clip = false },
-            verticalArrangement = Arrangement.spacedBy(GAP),
-        ) {
-            FootKey(Lucide.chevronUp, t("thread.pdf.find.previous"), enabled = at + 1 < count) { onStep(1) }
-            FootKey(Lucide.chevronDown, t("thread.pdf.find.next"), enabled = at > 0) { onStep(-1) }
-        }
         Box(Modifier.gives { k }) { if (k < 0.5f) FootKey(Lucide.search, t("common.search")) { onSearch() } }
         val room = FOOT + GAP
         Box(
@@ -174,7 +169,12 @@ internal fun ChannelFoot(k: Float, find: String?, count: Int, at: Int, listing: 
                     when { count == 0 -> if (words) t("thread.pdf.find.none") else t("thread.pdf.find.count", "n" to Fmt.number(0), "count" to Fmt.number(0)); listing -> t("thread.search.found", "count" to count); else -> t("thread.pdf.find.count", "n" to Fmt.number(at + 1), "count" to Fmt.number(count)) },
                     P.type.body.copy(fontSize = 15.sp, fontFeatureSettings = "tnum"), color = if (count == 0) c.mutedForeground else c.foreground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f),
                 )
-                if (count > 0 || listing) Box(Modifier.height(36.dp).semantics { role = Role.Button }.press(scaleTo = 0.95f) { onListing(!listing) }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                // The older and the newer match, in the bar itself: over its end they stood on the post being read.
+                if (count > 1 && !listing) {
+                    Step(Lucide.chevronUp, t("thread.pdf.find.previous"), on && at + 1 < count) { onStep(1) }
+                    Step(Lucide.chevronDown, t("thread.pdf.find.next"), on && at > 0) { onStep(-1) }
+                }
+                if (count > 0 || listing) Box(Modifier.height(36.dp).semantics { role = Role.Button }.press(scaleTo = 0.95f) { onListing(!listing) }.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
                     Txt(t(if (listing) "thread.search.asChat" else "thread.search.asList"), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, maxLines = 1)
                 }
             }

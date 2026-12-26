@@ -533,6 +533,72 @@ c.commit(); print(json.dumps(kept))
         compose.runOnUiThread { dark = true }; settle(1500); shot("night")
     }
 
+    /** The name's way to the top and back, the tabs changing, choosing chats, a menu opened out into its drawer, and an update's stickers. */
+    @Test fun moves() {
+        size = "mv"
+        val d = seed(); val repo = ParleyApp.instance.repo
+        app()
+        fun film(name: String, n: Int = 7, step: Long = 48, go: () -> Unit) { compose.mainClock.autoAdvance = false; go(); for (i in 0 until n) { compose.mainClock.advanceTimeBy(step); shot("$name-$i") }; settle(900); compose.mainClock.autoAdvance = true; settle(300) }
+        fun key(x: Float = 1064f, y: Float = 100f) { compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(x, y)); up() }; settle(1000) }
+        fun up(far: Float) = compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(center.x, if (far > 0) 1900f else 700f), androidx.compose.ui.geometry.Offset(center.x, (if (far > 0) 1900f else 700f) - far), 260) }
+        film("title", 9, 40) { up(420f) }; shot("title-rest"); film("title-back", 9, 40) { up(-900f) }; shot("title-back-rest")
+        settle(3500)
+        film("tab") { compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Calls } }; shot("tab-rest")
+        film("tab-back") { compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats } }
+        // Choosing chats: … offers, it never chooses.
+        compose.onAllNodesWithContentDescription("More").onFirst().performClick(); settle(900); shot("chats-menu")
+        compose.onAllNodesWithText("Select chats").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); settle(1500); shot("select-on")
+        key(); shot("select-menu")
+        check(compose.onAllNodesWithText("Select all").fetchSemanticsNodes().isNotEmpty()) { "no menu while choosing" }
+        app.parley.android.ui.components.Menus.clear(); settle(300)
+        androidx.test.espresso.Espresso.pressBack(); settle(900)
+        open(d.group)
+        key(1098f); shot("thread-menu")
+        film("grow", 9, 48) { compose.onAllNodesWithText("More").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) }; shot("grow-rest")
+        film("grow-close", 7, 40) { app.parley.android.ui.components.Menus.close() }
+        compose.runOnUiThread { repo.openRequest.value = null }
+        app.parley.android.ui.updates.stickerTray("ink", false) {}; settle(1500); shot("stickers")
+        app.parley.android.ui.components.Sheets.clear(); settle(700)
+        open(d.mum); compose.onAllNodesWithText("Mum").onFirst().performClick(); settle(1500); shot("info-0")
+        for (i in 1..5) { compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(center.x, 1900f)); for (k in 1..6) { moveTo(androidx.compose.ui.geometry.Offset(center.x, 1900f - k * 22f)); advanceEventTime(30) }; advanceEventTime(200); up() }; settle(300); shot("info-$i") }
+    }
+
+    /** What was asked for on 26 Dec at night: a page opened again starts at its top, Edit is behind ⋯, the event drawer fits, dark. */
+    @Test fun fixes() {
+        size = "fx"
+        val d = seed(); val repo = ParleyApp.instance.repo
+        app()
+        fun film(name: String, n: Int = 6, step: Long = 48, go: () -> Unit) { compose.mainClock.autoAdvance = false; go(); for (i in 0 until n) { compose.mainClock.advanceTimeBy(step); shot("$name-$i") }; compose.mainClock.autoAdvance = true; settle(700) }
+        fun tap(x: Float, y: Float) { compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(x, y)); up() }; settle(1000) }
+        fun drag() = compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(center.x, 1900f), androidx.compose.ui.geometry.Offset(center.x, 600f), 300) }
+        fun act(words: String) { compose.onAllNodesWithText(words).onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); settle(1100) }
+        val dan = repo.chats.value.first { it.id == d.mum }.otherId!!
+        open(d.mum)
+        for (night in listOf(false, true)) {
+            compose.runOnUiThread { dark = night }; settle(900)
+            val n = if (night) "night" else "day"
+            app.parley.android.ui.thread.eventSheet(d.mum); settle(1500); shot("$n-event")
+            compose.onAllNodesWithText("Ends").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); settle(1200); shot("$n-event-ends")
+            app.parley.android.ui.components.Sheets.clear(); settle(700)
+            app.parley.android.ui.thread.locationSheet(ParleyApp.instance, d.mum); settle(1500); compose.onAllNodesWithText("Live").onFirst().performTouchInput { down(center); up() }; settle(1200); shot("$n-live"); film("$n-place", 5) { act("Until I arrive") }; shot("$n-place-rest")
+            app.parley.android.ui.components.Sheets.clear(); settle(700)
+        }
+        compose.onAllNodesWithText("Mum").onFirst().performClick(); settle(1500); shot("info-night")
+        for (i in 1..2) { drag(); settle(700) }; shot("info-far")
+        androidx.test.espresso.Espresso.pressBack(); settle(1200)
+        compose.onAllNodesWithText("Mum").onFirst().performClick(); settle(1500); shot("info-again")
+        compose.onAllNodesWithText("Favourite").onFirst().assertExists()
+        tap(1064f, 130f); shot("info-menu")
+        act("Edit contact"); shot("edit")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetText) { it(androidx.compose.ui.text.AnnotatedString("Mama")) }; settle(400)
+        act("Save"); settle(3500); shot("edit-saved")
+        check(repo.person(dan)?.name == "Mama") { "the name given wasn't kept: ${repo.person(dan)?.name}" }
+        compose.runOnUiThread { repo.openRequest.value = null }
+        androidx.test.espresso.Espresso.pressBack(); settle(900); androidx.test.espresso.Espresso.pressBack(); settle(1200)
+        for (t in app.parley.android.ui.Tab.entries) { compose.runOnUiThread { app.parley.android.ui.Tabs.current = t }; settle(1800); shot("night-" + t.name) }
+        act("Account"); settle(1500); shot("night-account")
+    }
+
     @Test fun cardsPhone() { size = "phone"; cards() }
     @Config(qualifiers = "w1280dp-h800dp-xhdpi")
     @Test fun cardsTab10() { size = "tab10"; cards() }

@@ -102,7 +102,6 @@ import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
-import app.parley.android.ui.components.menuDrawer
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -260,7 +259,7 @@ fun SourceMark(source: String, size: Dp = 56.dp, pulse: Boolean = false) {
         if (pulse && !reduce) {
             val wave = rememberInfiniteTransition(label = "pulse")
             val k by wave.animateFloat(0f, 1f, infiniteRepeatable(tween(1600, easing = FastOutSlowInEasing), RepeatMode.Restart), label = "k")
-            Box(Modifier.size(size).graphicsLayer { scaleX = 1f + 0.22f * k; scaleY = 1f + 0.22f * k; alpha = 0.45f * (1f - k) }.metal(c, RoundedCornerShape(corner), lifted = false))
+            Box(Modifier.size(size).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 1f + 0.22f * k; scaleY = 1f + 0.22f * k; alpha = 0.45f * (1f - k) }.metal(c, RoundedCornerShape(corner), lifted = false))
         }
         Box(
             Modifier.size(size).graphicsLayer {
@@ -609,7 +608,7 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
             }
             if (chat != null) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more")) {
                         val hasMedia = messages.any { it.has("mediaKey") || it.has("vault") }
-                        menuDrawer(
+                        app.parley.android.ui.components.menuCard(
                             chat.optString("title"),
                             listOfNotNull(
                                 if (hasMedia) MenuItem("media", t("settings.import.media.clear"), Lucide.imageOff) {
@@ -705,7 +704,7 @@ private fun ImportedLines(chat: JSONObject, messages: List<JSONObject>) {
         // The day of the messages at the top, held there while scrolling (thread.tsx's sticky day).
         val scrolling = list.isScrollInProgress
         val stuck by animateFloatAsState(if (scrolling && list.firstVisibleItemIndex > 1) 1f else 0f, tween(if (scrolling) 120 else 600, delayMillis = if (scrolling) 0 else 900), label = "stuck")
-        if (stuck > 0f && topDay != null) Box(Modifier.fillMaxWidth().padding(top = 8.dp).graphicsLayer { alpha = stuck }, contentAlignment = Alignment.TopCenter) { DayPill(Fmt.dayLabel(topDay!!)) }
+        if (stuck > 0f && topDay != null) Box(Modifier.fillMaxWidth().padding(top = 8.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = stuck }, contentAlignment = Alignment.TopCenter) { DayPill(Fmt.dayLabel(topDay!!)) }
     }
 }
 

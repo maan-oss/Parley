@@ -263,14 +263,14 @@ private fun Listening(name: String, hue: Int, photo: String) {
         val big = maxOf(maxWidth, maxHeight) * 1.4f
         ring.forEach { p ->
             Box(
-                Modifier.align(Alignment.Center).size(big).graphicsLayer { val s = 0.05f + 0.95f * p.value; scaleX = s; scaleY = s; alpha = 0.7f * (1f - p.value) }
+                Modifier.align(Alignment.Center).size(big).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.05f + 0.95f * p.value; scaleX = s; scaleY = s; alpha = 0.7f * (1f - p.value) }
                     .border(1.dp, c.foreground.copy(alpha = 0.25f), CircleShape),
             )
         }
         Column(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceBetween) {
             Txt(t("settings.bump.listenTitle"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.widthIn(max = 300.dp))
             Box(contentAlignment = Alignment.Center) {
-                Box(Modifier.size(124.dp).graphicsLayer { val s = 1f + 1.4f * (1f - pulse.value); scaleX = s; scaleY = s; alpha = 0.8f * pulse.value }.border(2.dp, c.foreground.copy(alpha = 0.4f), CircleShape))
+                Box(Modifier.size(124.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 1f + 1.4f * (1f - pulse.value); scaleX = s; scaleY = s; alpha = 0.8f * pulse.value }.border(2.dp, c.foreground.copy(alpha = 0.4f), CircleShape))
                 Box(Modifier.graphicsLayer { scaleX = breathe * give.value; scaleY = breathe * give.value }.size(124.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) {
                     Avatar(name, hue, photo, 112.dp)
                 }

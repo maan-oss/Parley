@@ -44,6 +44,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -225,13 +226,16 @@ private fun deviceSheet(d: JSONObject, last: String, onChanged: () -> Unit) = Sh
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val own = deviceName(d.optString("device"))
-    var name by remember { mutableStateOf(calledOf(d)) }
+    var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(calledOf(d))) }
+    val name = field.text
     var was by remember { mutableStateOf(name) }
+    val focus = remember { androidx.compose.ui.focus.FocusRequester() }
+    val board = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val keys = androidx.compose.ui.platform.LocalFocusManager.current
     val id = d.optString("id")
     val save = {
-        val next = name.trim().ifEmpty { own }
-        name = next
+        val next = field.text.trim().ifEmpty { own }
+        if (next != field.text) field = androidx.compose.ui.text.input.TextFieldValue(next)
         if (next != was) {
             was = next
             repo.scope.launch {
@@ -244,14 +248,18 @@ private fun deviceSheet(d: JSONObject, last: String, onChanged: () -> Unit) = Sh
         Box(Modifier.size(72.dp), contentAlignment = Alignment.Center) { Box(Modifier.graphicsLayer { scaleX = 1.7f; scaleY = 1.7f }) { DeviceLogo(d.optString("device")) } }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             androidx.compose.foundation.text.BasicTextField(
-                name, { name = it.replace('\n', ' ').take(40) }, singleLine = true,
+                field, { if (it.text.length <= 40) field = it }, singleLine = true,
                 textStyle = P.type.title.copy(fontSize = 21.sp, lineHeight = 27.sp, letterSpacing = (-0.3).sp, fontWeight = FontWeight.SemiBold, color = c.foreground, textAlign = androidx.compose.ui.text.style.TextAlign.Center),
                 cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Words, imeAction = androidx.compose.ui.text.input.ImeAction.Done),
                 keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { keys.clearFocus(); save() }),
-                modifier = Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Min).widthIn(min = 60.dp, max = 270.dp).onFocusChanged { if (!it.isFocused && name != was) save() }.semantics { contentDescription = t("settings.profile.editName") },
+                modifier = Modifier.focusRequester(focus).width(androidx.compose.foundation.layout.IntrinsicSize.Min).widthIn(min = 60.dp, max = 270.dp).onFocusChanged { if (!it.isFocused && name != was) save() }.semantics { contentDescription = t("settings.profile.editName") },
             )
-            Icon(Lucide.pencil, c.mutedForeground, size = 16.dp, stroke = 2f)
+            Box(Modifier.size(36.dp).semantics { contentDescription = t("thread.msg.edit") }.press(scaleTo = 0.9f) {
+                field = field.copy(selection = androidx.compose.ui.text.TextRange(field.text.length))
+                runCatching { focus.requestFocus() }
+                board?.show()
+            }, contentAlignment = Alignment.Center) { Icon(Lucide.pencil, c.mutedForeground, size = 16.dp, stroke = 2f) }
         }
         Group {
             val facts = listOfNotNull(

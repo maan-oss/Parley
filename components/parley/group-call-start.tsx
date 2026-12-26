@@ -8,14 +8,13 @@ import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id, User } from "@/lib/types";
 import { groupCallHref } from "./call-href";
-import { CallUnfold } from "./portrait-head";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { ActionMenu, Avatar, Sheet, type MenuItem } from "./ui";
 
-// The one call key of the classic header, as WhatsApp's: a camera with a small arrow, which opens a picker: a voice call, a
+// The one call key of a chat, in classic and in portrait, as WhatsApp's: a camera with a small arrow, which opens a picker: a voice call, a
 // video call, and under a line the other ways to call (`more`).
 export function CallPicker({ voice, video, more }: { voice: () => void; video: () => void; more: MenuItem[] }) {
   const { t, dir } = useI18n();
@@ -73,8 +72,7 @@ export function DirectCallPicker({ partner, voice, video }: { partner: User; voi
 
 // A group chat's call key: the picker (CallPicker), with a voice chat, picking who to ring, a call link and a call for later
 // (`extras`, useGroupCallExtras). While a call is going on in the group, it joins that call.
-// `portrait`: in the Plus portrait header, where the call key is the same glass key as a person's chat has, growing down into
-// voice and video (portrait-head.tsx, CallUnfold), and a call to join sits on its own glass beside the other keys.
+// `portrait`: in the Plus portrait header, where a call to join sits on its own glass beside the other keys.
 export function GroupCallMenu({ chat, portrait = false, extras = [] }: { chat: Chat; portrait?: boolean; extras?: MenuItem[] }) {
   const { groupController, state } = useApp();
   const group = useGroupView();
@@ -116,7 +114,6 @@ export function GroupCallMenu({ chat, portrait = false, extras = [] }: { chat: C
       </button>,
     );
   }
-  if (portrait) return <CallUnfold voice={() => router.push(groupCallHref(chat.id, "voice"))} video={() => router.push(groupCallHref(chat.id, "video"))} />;
   return <CallPicker voice={() => router.push(groupCallHref(chat.id, "voice"))} video={() => router.push(groupCallHref(chat.id, "video"))} more={extras} />;
 }
 

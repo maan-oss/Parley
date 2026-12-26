@@ -734,7 +734,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
         }
         val b = bmp
         if (b != null) {
-            Image(b.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = shown })
+            Image(b.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown })
         }
         val sending = m.mine && m.ticks == "sending"
         if (sending) UploadRing(m.id)
@@ -1216,7 +1216,7 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
             val fixed = if (plan.isNull("fixed")) -1 else plan.optInt("fixed", -1)
             val at = times?.optJSONObject(if (fixed >= 0) fixed else if (times.length() == 1) 0 else -1)?.optLong("start")
             Column(
-                Modifier.fillMaxWidth().height(156.dp).planCoverOf(plan.optInt("cover"), app.parley.android.ui.chats.PlanLook.photo(id, key, plan)).graphicsLayer { if (off) alpha = 0.82f }.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
+                Modifier.fillMaxWidth().height(156.dp).planCoverOf(plan.optInt("cover"), app.parley.android.ui.chats.PlanLook.photo(id, key, plan)).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; if (off) alpha = 0.82f }.padding(start = 14.dp, end = 14.dp, bottom = 12.dp),
                 verticalArrangement = Arrangement.Bottom,
             ) {
                 val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.28f), androidx.compose.ui.geometry.Offset(0f, 1f), 24f)

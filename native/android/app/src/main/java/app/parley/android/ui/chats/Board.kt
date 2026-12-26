@@ -389,7 +389,7 @@ object BoardOverlay {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val w = with(density) { maxWidth.toPx() }
             // The page under it dims a little as the board comes over it.
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.25f)))
+            Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.25f)))
             Box(
                 Modifier.fillMaxSize()
                     .graphicsLayer {
@@ -596,7 +596,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                 ) {
                     val shown = remember { Animatable(0f) }
                     LaunchedEffect(Unit) { shown.animateTo(1f, spring(dampingRatio = 0.87f, stiffness = 380f)) }
-                    Row(Modifier.graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 10.dp.toPx() }, verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Row(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value; translationY = (1f - shown.value) * 10.dp.toPx() }, verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                         Box(Modifier.size(64.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.85f)), contentAlignment = Alignment.Center) { Avatar(name, chat?.hue ?: 200, chat?.photo.orEmpty(), 58.dp) }
                         Column(Modifier.weight(1f)) {
                             val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.28f), androidx.compose.ui.geometry.Offset(0f, 1f), 24f)

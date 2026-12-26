@@ -57,6 +57,10 @@ import androidx.compose.ui.unit.dp
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -66,7 +70,7 @@ import java.util.Locale
  * A tab's page as the website's PageTitle draws it on a phone: the tab's name big at the start of its row, its buttons at the
  * end, and under them what stays put (the search); the list runs up under all of it (their room is the list's own padding), so
  * what scrolls up passes beneath them with nothing behind them but each one's own face, fading out by the title row's middle.
- * Scrolled past 24, the big name fades and the small one fades in at the middle of its row, over a strip of clear frosted glass
+ * Scrolled past 24, the big name glides to the middle of its row, growing small as it goes, over a strip of clear frosted glass
  * across the top ([TopVeil]), so what goes by under it never mixes with the name; back under 8, they change back.
  */
 @Composable
@@ -100,7 +104,7 @@ fun TitledList(
             if (!small.value && offset > px24) small.value = true else if (small.value && offset < px8) small.value = false
         }
     }
-    val morph by animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "morph")
+    val morph by animateFloatAsState(if (small.value) 1f else 0f, TitleSpring, label = "morph")
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val composedHeadH = headH
     // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes. One curve for all of
@@ -137,7 +141,7 @@ fun TitledList(
             state = state,
             // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
             // screen, under the title, before its padding was known, and showed as a flash of something else.
-            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
+            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
             // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
             // one), with room to spare, so the last row (Sign out) scrolls fully into view.
             contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp else bottom),
@@ -147,8 +151,8 @@ fun TitledList(
             TopVeil(statusTop + 60.dp) { morph * (1f - fold.value) }
             androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
             Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp).onSizeChanged { titleH = it.height; if (!folded && fold.value == 0f) titleFull = it.height }) {
-                Box(Modifier.graphicsLayer { alpha = (1f - overK() * 1.7f).coerceIn(0f, 1f) }) { PageTitleRow(title, { morph }, actions) }
-                over?.let { o -> Box(Modifier.matchParentSize().graphicsLayer { alpha = ((overK() - 0.3f) / 0.7f).coerceIn(0f, 1f) }) { o() } }
+                Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - overK() * 1.7f).coerceIn(0f, 1f) }) { PageTitleRow(title, { morph }, actions) }
+                over?.let { o -> Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((overK() - 0.3f) / 0.7f).coerceIn(0f, 1f) }) { o() } }
             }
             // The search goes away as the list is scrolled (the rows pass over it and it folds up under the title). Read while laid
             // out, so scrolling never composes the header again; the list keeps the room for it, so nothing jumps. A lifted
@@ -206,11 +210,11 @@ fun Modifier.foldAway(fold: androidx.compose.runtime.State<Float>, rest: Dp = 0.
 /** Whether the tab a page is in is the one showing. */
 val LocalTabShown = androidx.compose.runtime.compositionLocalOf { true }
 
-/** A tab's list goes back to its top once another tab is opened, so it is always opened from its start. */
+/** A tab's list goes back to its top once another tab is opened and it is out of sight, so it is always opened from its start. */
 @Composable
 fun LazyListState.StartsOver() {
     val shown = LocalTabShown.current
-    androidx.compose.runtime.LaunchedEffect(shown) { if (!shown) scrollToItem(0) }
+    androidx.compose.runtime.LaunchedEffect(shown) { if (!shown) { kotlinx.coroutines.delay(400); scrollToItem(0) } }
 }
 
 /** As wide as what holds it and its padding of [by] at each side: a row that scrolls sideways, or anything whose shadow would be cut there. */
@@ -263,7 +267,7 @@ fun Modifier.edgeTop(statusTop: Dp): Modifier = this
 /** PageTitle's row: px 16, the status bar plus 14 over it and 12 under; the name 34 bold at -0.022em; the buttons 40 high, 8 apart. */
 @Composable
 fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowScope.() -> Unit) {
-    val c = P.colors
+    val tm = androidx.compose.runtime.remember { TitleMorph() }
     Box(Modifier.fillMaxWidth()) {
         Row(
             Modifier.fillMaxWidth().statusBarsPadding().height(66.dp).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp),
@@ -275,26 +279,26 @@ fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowSc
                     P.type.largeTitle.copy(lineHeight = 34.sp, letterSpacing = (-0.748).sp),
                     maxLines = 1,
                     // Inter's metrics set the big name 2 lower here than a browser sets it; lifted back to the website's line.
-                    modifier = Modifier
-                        .offset(y = (-2).dp)
-                        .graphicsLayer {
-                            val k = morphOf()
-                            alpha = leaveAlpha(k)
-                            translationY = -6.dp.toPx() * k
-                        },
+                    modifier = Modifier.offset(y = (-2).dp).morphBig(tm, 0.5f, morphOf),
                 )
             }
             Row(Modifier.height(KEY), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
         }
-        SmallTitle(title, morphOf, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 12.dp).height(KEY).padding(horizontal = 112.dp))
+        SmallTitle(title, tm, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 12.dp).height(KEY).padding(horizontal = 112.dp))
     }
 }
 
-/** The name a scrolled page keeps at the middle of its top: words alone, coming in softly as the big one goes. */
+/**
+ * Where a scrolled page's name comes to rest, at the middle of its top, and how large it is there. Never drawn: the big name itself
+ * goes there ([morphBig]), so there is one name the whole way, there and back.
+ */
 @Composable
-private fun SmallTitle(title: String, morph: () -> Float, modifier: Modifier) {
-    Box(modifier.graphicsLayer { val k = comeAlpha(morph()); alpha = k; translationY = 5.dp.toPx() * (1f - k) }, contentAlignment = Alignment.Center) {
-        Txt(title, P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.3).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
+private fun SmallTitle(title: String, m: TitleMorph, modifier: Modifier) {
+    Box(modifier.clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+        Txt(
+            title, P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.3).sp), weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1,
+            modifier = Modifier.onGloballyPositioned { m.small = Rect(it.positionInRoot(), it.size.toSize()) }.graphicsLayer { alpha = 0f },
+        )
     }
 }
 
@@ -328,21 +332,37 @@ fun TopVeil(height: Dp, shown: () -> Float) {
     }
 }
 
-/** morphTitle's leave and come keyframes: the big name gone between 12% and 50%, the small one in between 30% and 68%. */
-fun leaveAlpha(p: Float) = when { p <= 0.12f -> 1f; p >= 0.5f -> 0f; else -> 1f - (p - 0.12f) / 0.38f }
-fun comeAlpha(p: Float) = when { p <= 0.3f -> 0f; p >= 0.68f -> 1f; else -> (p - 0.3f) / 0.38f }
+/** A page's name in its two places: large at the start of its row, and small at the middle of the top once the page is scrolled. */
+class TitleMorph {
+    var big by androidx.compose.runtime.mutableStateOf(Rect.Zero)
+    var small by androidx.compose.runtime.mutableStateOf(Rect.Zero)
+}
 
-/** A big name and the small one of a scrolled page: the big fades out early, the small fades in late, neither on anything of its own. */
-class TitleMorph
+/**
+ * The name, going from the one place to the other as [morph] runs 0 to 1: it shrinks as it glides, one piece of text that never
+ * fades. [scale]: how small it is there, until its place has been measured.
+ */
+fun Modifier.morphBig(m: TitleMorph, scale: Float, morph: () -> Float): Modifier = this
+    .onGloballyPositioned { m.big = Rect(it.positionInRoot(), it.size.toSize()) }
+    .graphicsLayer {
+        val k = morph()
+        val to = m.small
+        val from = m.big
+        if (k == 0f || to.isEmpty || from.isEmpty) return@graphicsLayer
+        val s = if (to.width > 0f) to.width / from.width else scale
+        val z = 1f + (s - 1f) * k
+        scaleX = z; scaleY = z
+        translationX = (to.center.x - from.center.x) * k
+        translationY = (to.center.y - from.center.y) * k
+    }
 
-/** The big name. ([scale] is kept for its callers; it no longer shrinks.) */
-@Suppress("UNUSED_PARAMETER")
-fun Modifier.morphBig(m: TitleMorph, scale: Float, morph: () -> Float): Modifier = this.graphicsLayer { val k = morph(); alpha = leaveAlpha(k); translationY = -6.dp.toPx() * k }
-
-/** The small name a scrolled page or drawer shows at the middle of its top. */
+/** Marks the name's place at the middle of a scrolled page's or drawer's top. */
 @Suppress("UNUSED_PARAMETER")
 @Composable
-fun MorphPill(title: String, m: TitleMorph, scale: Float, morph: () -> Float, modifier: Modifier = Modifier) = SmallTitle(title, morph, modifier.height(36.dp))
+fun MorphPill(title: String, m: TitleMorph, scale: Float, morph: () -> Float, modifier: Modifier = Modifier) = SmallTitle(title, m, modifier.height(36.dp))
+
+/** How the name moves: it eases off and settles without a bounce, and turned back half way it keeps the speed it had. */
+val TitleSpring = Motion.springOf<Float>(0.42f, 0f)
 
 /** How far a scrolled list's name has gone over onto its pill: over 24 down it goes, back under 8 it returns (440 ms, iOS's curve). */
 @Composable
@@ -356,7 +376,7 @@ fun rememberTitleMorph(listState: LazyListState): androidx.compose.runtime.State
             if (!small.value && o > px24) small.value = true else if (small.value && o < px8) small.value = false
         }
     }
-    return animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "titleMorph")
+    return animateFloatAsState(if (small.value) 1f else 0f, TitleSpring, label = "titleMorph")
 }
 
 @Composable
@@ -370,12 +390,12 @@ fun rememberTitleMorph(scroll: androidx.compose.foundation.ScrollState, on: Bool
             if (!small.value && o > px24) small.value = true else if (small.value && o < px8) small.value = false
         }
     }
-    return animateFloatAsState(if (small.value && on) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "titleMorph")
+    return animateFloatAsState(if (small.value && on) 1f else 0f, TitleSpring, label = "titleMorph")
 }
 
 /**
  * A pushed screen's top: the back arrow with the big name beside it in the same row, and its own buttons. Given [morph] (the
- * page scrolled), the big name goes over onto a small pill in the middle of the row, as a tab's does (morphTitle).
+ * page scrolled), the big name glides to the middle of the row, as a tab's does (morphTitle).
  */
 @Composable
 fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, morph: (() -> Float)? = null, actions: @Composable RowScope.() -> Unit = {}) {
@@ -459,7 +479,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().background(P.colors.background)) {
         val composedHeadH = headH
-        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
+        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
         GlassOver(behind) { AdaptiveGlass { here -> Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }.then(here)) { header() } } }
     }
 }

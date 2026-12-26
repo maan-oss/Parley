@@ -73,7 +73,6 @@ sealed interface Route {
     data class Forward(val messageId: String) : Route { override val key = "forward:$messageId" }
     data class NewPoll(val chatId: String) : Route { override val key = "new-poll:$chatId" }
     data class NewChannelPoll(val channelId: String) : Route { override val key = "new-channel-poll:$channelId" }
-    data class NewEvent(val chatId: String, val title: String = "", val at: Long = 0L) : Route { override val key = "new-event:$chatId" }
     data class GroupInfo(val chatId: String) : Route { override val key = "group-info:$chatId" }
     data class EditGroup(val chatId: String) : Route { override val key = "edit-group:$chatId" }
     data class AddMembers(val chatId: String) : Route { override val key = "add-members:$chatId" }
@@ -396,6 +395,15 @@ private fun PaneRest() {
 @Composable
 private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.SaveableStateHolder, scope: CoroutineScope, content: @Composable (Route) -> Unit) {
     val c = P.colors
+    // A page gone back from is forgotten: opened again it starts at its top. One that another page was opened from is still in the
+    // stack, and is come back to where it was. (A chat has its own way of remembering where it was read to.)
+    val kept = remember { HashMap<String, Route>() }
+    val now = nav.stack.toList()
+    androidx.compose.runtime.LaunchedEffect(now) {
+        val keys = now.map { it.key }.toSet()
+        for ((key, r) in kept.toList()) if (key !in keys) { kept.remove(key); if (r !is Route.Thread) holder.removeState(key) }
+        for (r in now) kept[r.key] = r
+    }
     BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
         val width = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()
@@ -489,7 +497,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                     else -> Modifier.fillMaxSize()
                 }
                 Box(if (inSheet && covered) mod.graphicsLayer { alpha = 0f } else mod) {
-                    Box(if (inSheet) inner.graphicsLayer { alpha = coverSeen } else inner) {
+                    Box(if (inSheet) inner.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = coverSeen } else inner) {
                         val idx = stack.indexOfFirst { it.key == r.key }
                         val sheetRoot = inSheet && (idx <= 0 || !stack[idx - 1].isSheet)
                         val root = remember { ScreenRoot(r.key) }
@@ -510,7 +518,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
 val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGroup || this is Route.NewContact || this is Route.NewBroadcast ||
     // Drawers on the website (pickers.tsx, message-info.tsx, chat-media.tsx, chat-sheets.tsx, safety-number.tsx,
     // channel-comments.tsx, channel-create.tsx, event-sheet.tsx), drawn as the same tall drawer here.
-    this is Route.Forward || this is Route.NewPoll || this is Route.NewEvent || this is Route.MessageInfo || this is Route.Timer ||
+    this is Route.Forward || this is Route.NewPoll || this is Route.MessageInfo || this is Route.Timer ||
     this is Route.SharedMedia || this is Route.AddMembers || this is Route.Report || this is Route.LockChat || this is Route.SafetyNumber ||
     this is Route.ChannelComments || this is Route.EditGroup || this is Route.NewChannel
 

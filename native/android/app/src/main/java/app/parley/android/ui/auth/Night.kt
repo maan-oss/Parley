@@ -167,7 +167,7 @@ internal fun Modifier.nightIn(wait: Int, from: Dp = 46.dp, small: Float = 1f, bo
     val seen = remember { Animatable(0f) }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(wait.toLong()); up.animateTo(1f, spring(bounce, 170f)) }
     LaunchedEffect(Unit) { seen.animateTo(1f, tween(320, delayMillis = wait)) }
-    return graphicsLayer { alpha = seen.value; translationY = (1f - up.value) * from.toPx(); val k = small + (1f - small) * up.value; scaleX = k; scaleY = k }
+    return graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value; translationY = (1f - up.value) * from.toPx(); val k = small + (1f - small) * up.value; scaleX = k; scaleY = k }
 }
 
 /** A question whose letters come in from the start to the end, each from a little above. Drawn as slices of the one line, so letters that join stay joined. */

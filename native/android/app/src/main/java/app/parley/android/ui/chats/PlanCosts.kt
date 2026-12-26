@@ -279,7 +279,7 @@ internal fun PlanCosts(
         }
 
         // Settling up: the fewest payments that make everyone square.
-        AnimatedVisibility(split.transfers.isNotEmpty(), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+        app.parley.android.ui.components.Folds(split.transfers.isNotEmpty()) {
             Column(Modifier.padding(top = 10.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = 0.08f)).padding(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 split.transfers.forEach { x ->
                     val fromMe = x.from == me
@@ -713,7 +713,7 @@ internal fun SplitSentPill(top: Dp, tint: Color) {
         }
         Box(Modifier.fillMaxWidth().zIndex(9f).padding(top = top + 64.dp, start = 16.dp, end = 16.dp), contentAlignment = Alignment.TopCenter) {
             Row(
-                Modifier.graphicsLayer { val k = shown.value; translationY = (k - 1f) * 130.dp.toPx(); alpha = k.coerceIn(0f, 1f); scaleX = 0.92f + 0.08f * k; scaleY = scaleX }
+                Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = shown.value; translationY = (k - 1f) * 130.dp.toPx(); alpha = k.coerceIn(0f, 1f); scaleX = 0.92f + 0.08f * k; scaleY = scaleX }
                     .clip(CircleShape).background(PlanTint.deep(tint)).clearGlass(CircleShape).height(52.dp).padding(start = 10.dp, end = 20.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {

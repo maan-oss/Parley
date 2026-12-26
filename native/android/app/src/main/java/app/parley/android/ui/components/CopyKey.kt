@@ -91,8 +91,8 @@ fun CopyKey(modifier: Modifier = Modifier, label: String = t("common.copy"), onC
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(Lucide.copy, ink, Modifier.graphicsLayer { alpha = (1f - k * 1.6f).coerceIn(0f, 1f); scaleX = 1f - 0.5f * k; scaleY = scaleX }, size = 15.dp, stroke = 2f)
-            Icon(Lucide.check, ink, Modifier.graphicsLayer { alpha = (k * 1.6f - 0.6f).coerceIn(0f, 1f); scaleX = 0.5f + 0.5f * k; scaleY = scaleX }, size = 15.dp, stroke = 2.8f)
+            Icon(Lucide.copy, ink, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - k * 1.6f).coerceIn(0f, 1f); scaleX = 1f - 0.5f * k; scaleY = scaleX }, size = 15.dp, stroke = 2f)
+            Icon(Lucide.check, ink, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (k * 1.6f - 0.6f).coerceIn(0f, 1f); scaleX = 0.5f + 0.5f * k; scaleY = scaleX }, size = 15.dp, stroke = 2.8f)
         }
         MorphWords(if (done) t("common.copied") else label, P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 20.sp), ink, FontWeight.SemiBold)
     }

@@ -1009,7 +1009,7 @@ fun PhotoEditor(
         // ----- Along the top: what each mode offers -----
         app.parley.android.ui.components.GlassOver(glass) {
         val mode = if (st.cropping) "crop" else if (st.drawing) "draw" else "main"
-        Box(Modifier.align(Alignment.TopCenter).width(span.dp).padding(top = (if (story) card.top else above).dp).padding(vertical = 8.dp).heightIn(min = 44.dp).graphicsLayer { alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
+        Box(Modifier.align(Alignment.TopCenter).width(span.dp).padding(top = (if (story) card.top else above).dp).padding(vertical = 8.dp).heightIn(min = 44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = barsAlpha }, contentAlignment = Alignment.CenterStart) {
             AnimatedContent(
                 mode,
                 transitionSpec = { (fadeIn(tween(200)) + slideInVertically(spring(stiffness = 500f)) { -it / 6 }) togetherWith (fadeOut(tween(120)) + slideOutVertically { it / 8 }) },
@@ -1022,7 +1022,7 @@ fun PhotoEditor(
                             val f = st.frame
                             val changed = st.rotation != 0 || f.crop != FULL || f.view.w != 1f
                             val shown by animateFloatAsState(if (changed) 1f else 0f, tween(150), label = "reset")
-                            if (shown > 0f) Box(Modifier.graphicsLayer { alpha = shown }) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
+                            if (shown > 0f) Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown }) { TextKey(t("media.editor.reset")) { if (changed) { st.turnTo(0); st.frame = START; st.morph++ } } }
                         }
                     }
                     "draw" -> Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -1079,7 +1079,7 @@ fun PhotoEditor(
         val capAlpha by animateFloatAsState(if (mode == "main") 1f else 0f, tween(180), label = "caption")
         if (capAlpha > 0f) Column(
             Modifier.align(Alignment.BottomCenter).padding(bottom = capRest.dp).width(min(span, 616f).dp).padding(horizontal = 8.dp)
-                .ridesOnKeys(capRest - 8f).graphicsLayer { alpha = footAlpha * capAlpha },
+                .ridesOnKeys(capRest - 8f).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = footAlpha * capAlpha },
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
                 // An @ being typed in the caption: the people it can name, to pick one (status-mentions.tsx useMentionPicker).
@@ -1118,11 +1118,11 @@ fun PhotoEditor(
                 if (foot == null) sendKey()
                 }
         }
-        if (foot != null && capAlpha > 0f) Box(Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { alpha = footAlpha * capAlpha }) { foot(span, sendKey) }
+        if (foot != null && capAlpha > 0f) Box(Modifier.align(Alignment.BottomCenter).padding(bottom = card.rest.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = footAlpha * capAlpha }) { foot(span, sendKey) }
 
         // ----- At the foot: what cropping and drawing are done with -----
         AnimatedContent(
-            modifier = Modifier.align(Alignment.BottomCenter).wrapContentHeight(Alignment.Bottom, unbounded = true).graphicsLayer { alpha = footAlpha }
+            modifier = Modifier.align(Alignment.BottomCenter).wrapContentHeight(Alignment.Bottom, unbounded = true).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = footAlpha }
                 // Stepped aside for the bin, a press on it only puts the picked one down.
                 .then(if (picked) Modifier.pointerInput(Unit) {
                     awaitEachGesture {
@@ -1175,7 +1175,7 @@ fun PhotoEditor(
         ) {
             val k by animateFloatAsState(if (st.overBin) 1.18f else 1f, spring(stiffness = 600f), label = "bin")
             Box(
-                Modifier.size(56.dp).graphicsLayer { scaleX = k; scaleY = k }.clip(CircleShape).background(if (st.overBin) P.colors.danger else Color.Black.copy(alpha = 0.45f))
+                Modifier.size(56.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = k; scaleY = k }.clip(CircleShape).background(if (st.overBin) P.colors.danger else Color.Black.copy(alpha = 0.45f))
                     .border(1.dp, if (st.overBin) Color.Transparent else Color.White.copy(alpha = 0.25f), CircleShape),
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.trash2, Color.White, size = 22.dp, stroke = 1.9f) }
@@ -1856,7 +1856,7 @@ private fun Swatches(value: String, onChange: (String) -> Unit) {
                     Modifier.size(36.dp).semantics { contentDescription = t("media.editor.color.$key"); role = Role.RadioButton }.press(scaleTo = 0.9f) { onChange(hex) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Box(Modifier.size(26.dp).graphicsLayer { scaleX = k; scaleY = k }.clip(CircleShape).background(inkOf(hex) ?: Color.White).border(1.dp, if (key == "white") Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.16f), CircleShape))
+                    Box(Modifier.size(26.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = k; scaleY = k }.clip(CircleShape).background(inkOf(hex) ?: Color.White).border(1.dp, if (key == "white") Color.Black.copy(alpha = 0.14f) else Color.White.copy(alpha = 0.16f), CircleShape))
                     if (on) Box(Modifier.fillMaxSize().border(2.5.dp, Color.White, CircleShape))
                 }
             }

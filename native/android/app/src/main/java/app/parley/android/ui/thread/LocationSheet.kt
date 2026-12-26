@@ -103,7 +103,10 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
     val repo = ParleyApp.instance.repo
     Sheets.show(t("thread.location.share")) { close ->
         val c = P.colors
-        var spot by remember { mutableStateOf<android.location.Location?>(null) }
+        // Where the phone last was, straight away; the fresh place takes over as it comes.
+        var spot by remember { mutableStateOf(Where.last(context)) }
+        // Send was pressed before there was a place: it goes the moment one is found.
+        var goes by remember { mutableStateOf(false) }
         var lost by remember { mutableStateOf(false) }
         var ask by remember { mutableIntStateOf(0) }
         var live by remember { mutableStateOf(way) }
@@ -117,7 +120,7 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
         LaunchedEffect(ask) {
             lost = false
             val at = Where.now(context)
-            if (at != null) spot = at else if (spot == null) lost = true
+            if (at != null) spot = at else if (spot == null) { lost = true; goes = false }
         }
         // Looked up as it is typed, near here (only the area goes: rounded to a tenth of a degree).
         LaunchedEffect(query, dest) {
@@ -164,16 +167,17 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
                     if (here == null) t(if (lost) "thread.location.unavailableBody" else "thread.location.waiting") else t("media.location.accuracy", "distance" to distance(max(1.0, here.accuracy.toDouble()))),
                     small, color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp),
                 )
-                PrimaryButton(t("thread.location.sendCurrent"), Modifier.fillMaxWidth(), enabled = here != null) {
-                    val at = here ?: return@PrimaryButton
+                fun send(at: android.location.Location) {
                     try { repo.engine.sendKind(chatId, "location", "", JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), answers); close() } catch (e: Exception) { Toasts.show(t("errors.network")) }
                 }
+                LaunchedEffect(goes, here) { if (goes && here != null) { goes = false; send(here) } }
+                PrimaryButton(t("thread.location.sendCurrent"), Modifier.fillMaxWidth(), enabled = !lost, busy = goes) { if (here != null) send(here) else goes = true }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(15, 60, 480).forEach { m -> Choice(lengthWords(m), !arrive && minutes == m, Modifier.weight(1f)) { minutes = m; arrive = false } } }
                     Choice(t("thread.location.untilArrive"), arrive, Modifier.fillMaxWidth()) { arrive = true }
                 }
-                AnimatedVisibility(arrive, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                app.parley.android.ui.components.Folds(arrive) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         val to = dest
                         if (to != null) {
@@ -194,7 +198,7 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
                                     Toggle(checkIn != null)
                                 }
                                 val by = checkIn
-                                AnimatedVisibility(by != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                                app.parley.android.ui.components.Folds(by != null) {
                                     Row(Modifier.fillMaxWidth().padding(top = 10.dp, start = 48.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Txt(t("thread.checkIn.by", "time" to Fmt.clock(by ?: 0L)), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f))
                                         val now = System.currentTimeMillis()

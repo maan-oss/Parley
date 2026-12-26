@@ -327,7 +327,7 @@ private fun BoxScope.AvatarPin(name: String, hue: Int, photo: String, running: B
         listOf(0, 1100).forEach { delay ->
             val p by wave.animateFloat(0f, 1f, infiniteRepeatable(tween(2200, easing = FastOutSlowInEasing), RepeatMode.Restart, StartOffset(delay)), label = "wave")
             Box(
-                Modifier.align(Alignment.Center).size(size + 6.dp).graphicsLayer { val s = 1f + 1.3f * p; scaleX = s; scaleY = s; alpha = (if (delay == 0) 0.7f else 0.6f) * (1f - p) }
+                Modifier.align(Alignment.Center).size(size + 6.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 1f + 1.3f * p; scaleX = s; scaleY = s; alpha = (if (delay == 0) 0.7f else 0.6f) * (1f - p) }
                     .background(c.fresh.copy(alpha = if (delay == 0) 0.35f else 0.3f), CircleShape),
             )
         }

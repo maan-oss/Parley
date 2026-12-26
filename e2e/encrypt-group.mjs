@@ -235,8 +235,10 @@ try {
     const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
     if (words !== "Encrypted Disappearing after 7 days") throw new Error(words);
   })());
-  await check("tapping it explains what is encrypted in a group and what isn't yet", (async () => {
-    await B.locator("[data-chat-intro]").click();
+  await check("the group's info explains what is encrypted in a group and what isn't yet", (async () => {
+    await B.goto(`${BASE}/chats/${chatId}/info`);
+    await B.getByRole("button", { name: "More", exact: true }).last().click();
+    await B.getByRole("menuitem", { name: "Encryption" }).click();
     const sheet = B.getByRole("dialog", { name: "Encryption" });
     await sheet.getByText("Messages, photos, videos, voice messages and documents", { exact: true }).waitFor({ timeout: T });
     await sheet.getByText("The group’s photo", { exact: true }).waitFor({ timeout: T });
@@ -245,6 +247,7 @@ try {
     await B.screenshot({ path: path.join(OUT, "group-encryption-sheet.png") }).catch(() => {});
     await B.keyboard.press("Escape");
     await sheet.waitFor({ state: "detached", timeout: T });
+    await B.goto(`${BASE}/chats/${chatId}`);
   })());
 
   // ===== Ada renames the group and changes its description; Ben sees both =====

@@ -9,6 +9,7 @@ import { MessageStyleCards, QuoteFace, THEME_PRESETS, useIsDark, type ThemeMode,
 import { AUTO_BUBBLE, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { cn } from "@/lib/cn";
+import { isMessageStyle } from "@/lib/message-style";
 import { useApp } from "./provider";
 import { useI18n, useT } from "./i18n";
 import { usePhotoAccent } from "./photo-accent";
@@ -16,7 +17,7 @@ import { Sheet } from "./ui";
 
 export function useStyleNames() {
   const t = useT();
-  return { bubbles: t("settings.appearance.styleBubbles"), plain: t("settings.appearance.stylePlain"), outline: t("settings.appearance.styleOutline"), compact: t("settings.appearance.styleCompact"), edge: t("settings.appearance.styleEdge") };
+  return { bubbles: t("settings.appearance.styleBubbles"), plain: t("settings.appearance.stylePlain"), outline: t("settings.appearance.styleOutline"), tail: t("thread.wallpaper.bubble.classic"), gradient: t("chats.plan.shelfGradients"), glass: t("thread.wallpaper.bubble.glass") };
 }
 
 export function MessageStyleSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -33,7 +34,7 @@ export function MessageStyleSheet({ open, onClose }: { open: boolean; onClose: (
         <div className="mx-5 overflow-hidden rounded-[26px] ring-1 ring-foreground/[0.08] [&>div]:border-y-0">
           <AppearancePreview words={words} />
         </div>
-        <MessageStyleCards value={s.messageStyle ?? "bubbles"} onPick={(v) => act({ type: "settings", patch: { messageStyle: v } })} label={t("settings.appearance.messageStyle")} labels={names} preset={preset} accent={bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null} />
+        <MessageStyleCards value={isMessageStyle(s.messageStyle) ? s.messageStyle : "bubbles"} onPick={(v) => act({ type: "settings", patch: { messageStyle: v } })} label={t("settings.appearance.messageStyle")} labels={names} preset={preset} accent={bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null} />
       </div>
     </Sheet>
   );
@@ -48,7 +49,7 @@ export function AppearancePreview({ words }: { words: ReturnType<typeof usePrevi
   // The page's own message style and corners draw these too (app/globals.css), so they are exactly what a chat shows.
   const face = "relative max-w-[82%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1.5 text-(length:--msg-text,0.9375rem) leading-[1.42] [backdrop-filter:var(--bubble-backdrop)]";
   const theirs = (text: string, at: number) => (
-    <p data-bubble-face className={cn(face, "self-start bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]")}>
+    <p data-bubble-face data-first-of-run="" className={cn(face, "self-start bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]")}>
       {text}
       <span suppressHydrationWarning className="relative top-1 float-end ms-2 mt-1.5 -me-0.5 flex h-[14px] items-center text-[0.6875rem] leading-none text-muted-foreground tabular-nums">
         {words.time(at)}
@@ -60,7 +61,7 @@ export function AppearancePreview({ words }: { words: ReturnType<typeof usePrevi
       {wall && wall.id !== "default" && <div className="absolute inset-0" style={{ background: wall.css }} />}
       <div className="relative flex flex-col gap-1.5 px-3 py-4">
         {theirs(words.a, 120_000)}
-        <div data-bubble-face data-mine="" className={cn(face, "self-end bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]")}>
+        <div data-bubble-face data-first-of-run="" data-mine="" className={cn(face, "self-end bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]")}>
           <QuoteFace name={words.who} text={words.a} />
           {words.b}
           <span suppressHydrationWarning className="relative top-1 float-end ms-2 mt-1.5 -me-0.5 flex h-[14px] items-center gap-0.5 text-[0.6875rem] leading-none tabular-nums opacity-80">

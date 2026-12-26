@@ -129,27 +129,42 @@ fun MainScreen(nav: Navigator) {
         androidx.compose.runtime.LaunchedEffect(tab) { if (tab !in opened) opened.add(tab) }
         val showing = shownTabs()
         androidx.compose.runtime.LaunchedEffect(showing, tab) { if (tab !in showing) tab = Tab.Chats }
+        // Both pages move together: the one left slips a little to the side and is gone early, the one opened follows it in from the
+        // other side. Neither is ever taken away before the other is there, and it starts only once the new page is ready to be drawn.
+        val still = app.parley.android.ui.theme.LocalReduceMotion.current
+        val was = remember(tab) { lastTab.also { lastTab = tab } }
+        val turn = remember(tab) { androidx.compose.animation.core.Animatable(if (was == tab || still) 1f else 0f) }
+        androidx.compose.runtime.LaunchedEffect(turn) { if (turn.value < 1f) turn.animateTo(1f, androidx.compose.animation.core.tween(300, easing = Motion.Push)) }
+        val way = if (tab.ordinal > was.ordinal) 1f else -1f
+        // The tabs not opened yet are made ready one at a time while nothing is going on, so the first visit is as quick as the next.
+        val small = remember { android.os.Build.FINGERPRINT == "robolectric" || bootContext.getSystemService(android.app.ActivityManager::class.java)?.isLowRamDevice == true }
+        androidx.compose.runtime.LaunchedEffect(Unit) {
+            if (small) return@LaunchedEffect
+            kotlinx.coroutines.delay(2500)
+            for (t in tabsNow()) if (t !in opened) { while (turn.isRunning) kotlinx.coroutines.delay(100); opened.add(t); kotlinx.coroutines.delay(600) }
+        }
         Box(Modifier.fillMaxSize().glassSource(behind)) { for (t in if (tab in opened) opened.toList() else opened.toList() + tab) {
             key(t) {
                 val on = t == tab
-                // The tab gone to comes in from the side it lies on; what is in it, the first time, rises into place.
-                val coming = app.parley.android.ui.components.rememberComing(on)
-                val born = remember { app.parley.android.ui.components.PageBorn() }
-                val from = remember(on) { if (on) lastTab.also { lastTab = t } else t }
+                val going = !on && t == was
                 Box(
                     Modifier
                         .fillMaxSize()
                         .layout { m, c ->
                             val p = m.measure(c)
                             layout(p.width, p.height) {
-                                if (on) p.placeWithLayer(0, 0) {
-                                    val k = coming.value
-                                    if (k < 1f) { alpha = (k * 1.5f).coerceIn(0f, 1f); translationX = (1f - k) * 34.dp.toPx() * when { t.ordinal > from.ordinal -> 1f; t.ordinal < from.ordinal -> -1f; else -> 0f } }
+                                if (on || (going && turn.value < 1f)) p.placeWithLayer(0, 0) {
+                                    val k = turn.value
+                                    if (k >= 1f) return@placeWithLayer
+                                    compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+                                    val step = 28.dp.toPx() * way
+                                    if (on) { alpha = ((k - 0.18f) / 0.5f).coerceIn(0f, 1f); translationX = step * (1f - k) }
+                                    else { alpha = (1f - k / 0.42f).coerceIn(0f, 1f); translationX = -step * k }
                                 }
                             }
                         },
                 ) {
-                    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalTabShown provides on, app.parley.android.ui.components.LocalPageBorn provides (if (t == Tab.Chats) null else born)) { holder.SaveableStateProvider(t.name) {
+                    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalTabShown provides on, app.parley.android.ui.components.LocalPageBorn provides null) { holder.SaveableStateProvider(t.name) {
                         when (t) {
                             Tab.Chats -> ChatsScreen(nav)
                             Tab.Updates -> UpdatesScreen(nav)

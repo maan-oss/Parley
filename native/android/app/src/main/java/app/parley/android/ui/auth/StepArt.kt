@@ -108,5 +108,5 @@ internal fun Modifier.beat(order: Int): Modifier {
     if (LocalReduceMotion.current) return this
     val rise = remember { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(Unit) { rise.animateTo(1f, tween(460, delayMillis = order * 70, easing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f))) }
-    return this.graphicsLayer { alpha = rise.value; translationY = (1f - rise.value) * 14.dp.toPx() }
+    return this.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = rise.value; translationY = (1f - rise.value) * 14.dp.toPx() }
 }

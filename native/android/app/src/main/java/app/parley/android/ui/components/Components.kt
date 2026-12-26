@@ -239,7 +239,7 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
     Box(Modifier.size(size).clip(shape)) {
         if (waiting) {
             Box(Modifier.size(size).background(if (P.colors.dark) Color(0x1AF3EFE6) else Color(0x171F1D1A)))
-            bmp?.let { b -> Image(b.remembered(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { alpha = reveal.value }) }
+            bmp?.let { b -> Image(b.remembered(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = reveal.value }) }
         } else {
             val (a, b) = hueColors(hue)
             Box(Modifier.size(size).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
@@ -346,7 +346,7 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
 private fun androidx.compose.foundation.layout.BoxScope.MetalFace(on: Boolean) {
     val c = P.colors
     val k by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(240), label = "metal")
-    if (k > 0.001f) Box(Modifier.matchParentSize().graphicsLayer { alpha = k }.metal(c, CircleShape))
+    if (k > 0.001f) Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = k }.metal(c, CircleShape))
 }
 
 /** What a button says, and the ring that takes its place while it works: one comes up as the other goes. */
@@ -684,7 +684,7 @@ object Toasts {
             tick.animateTo(1f, tween(300, easing = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0f, 0.2f, 1f)))
         }
         androidx.compose.foundation.Canvas(
-            Modifier.size(22.dp).graphicsLayer { val s = 0.4f + 0.6f * disc.value; scaleX = s; scaleY = s; alpha = (disc.value / 0.3f).coerceIn(0f, 1f) },
+            Modifier.size(22.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.4f + 0.6f * disc.value; scaleX = s; scaleY = s; alpha = (disc.value / 0.3f).coerceIn(0f, 1f) },
         ) {
             drawCircle(c.foreground)
             val u = size.width / 24f
@@ -759,7 +759,7 @@ fun Button(
     Row(
         modifier
             .height(if (small) 36.dp else 44.dp)
-            .graphicsLayer { clip = false; alpha = if (!enabled && kind != ButtonKind.Metal && kind != ButtonKind.Destructive) 0.4f else 1f }
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; clip = false; alpha = if (!enabled && kind != ButtonKind.Metal && kind != ButtonKind.Destructive) 0.4f else 1f }
             .clickable(enabled = enabled && !busy, interactionSource = source, indication = PressLook.of(0.96f), onClick = onClick)
             .then(face)
             .semantics { role = Role.Button }

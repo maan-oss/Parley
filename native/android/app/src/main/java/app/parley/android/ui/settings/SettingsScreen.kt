@@ -157,7 +157,7 @@ fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, titleColor: androidx.compose.ui.graphics.Color? = null, onClick: () -> Unit) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, titleColor: androidx.compose.ui.graphics.Color? = null, onClick: (() -> Unit)?) {
     val c = P.colors
     Column {
         // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
@@ -166,7 +166,7 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
         Row(
             Modifier.fillMaxWidth().heightIn(min = 60.dp)
                 .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(54.dp.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
-                .press(scaleTo = 0.985f, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+                .then(if (onClick != null) Modifier.press(scaleTo = 0.985f, onClick = onClick) else Modifier).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.components.SwapIcon(icon, if (danger) c.danger else c.foreground, size = 22.dp, stroke = 1.8f) }
@@ -177,7 +177,7 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
             if (value != null) app.parley.android.ui.components.MorphWords(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), c.mutedForeground)
             if (trailingButton != null) app.parley.android.ui.components.Button(trailingButton.first, small = true, onClick = trailingButton.second)
             trailing?.invoke()
-            if (chevron && !danger && trailingButton == null && trailing == null) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
+            if (chevron && onClick != null && !danger && trailingButton == null && trailing == null) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
         }
     }
 }
@@ -234,7 +234,7 @@ fun PersonScreen(nav: Navigator, userId: String) {
                 }
                 GroupTitle(t("info.section.privacy"), Modifier.fillMaxWidth())
                 Group {
-                    SettingRow(Lucide.lock, t("info.encryption.title"), t("thread.intro.sealed")) { nav.push(Route.SafetyNumber(userId)) }
+                    SettingRow(Lucide.lock, t("info.encryption.title"), t("thread.intro.sealed"), onClick = null)
                     SettingRow(Lucide.lockKeyhole, if (chat.locked) t("info.lock.unlockAction") else t("info.lock.title"), if (chat.locked) null else t("info.native.lockHint"), last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                 }
             }

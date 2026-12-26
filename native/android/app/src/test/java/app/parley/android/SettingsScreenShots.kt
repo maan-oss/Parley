@@ -250,7 +250,7 @@ class SettingsScreenShots {
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
         for (k in listOf("bubbles", "colours", "ringtones", "lists", "stickers", "portrait")) {
             compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; settle(1500); Thread.sleep(3500); settle(1500); shot("s11-$k")
-            if (k == "bubbles") for (b in listOf("Plain", "Outline", "Edge", "Compact")) {
+            if (k == "bubbles") for (b in listOf("Classic", "Gradients")) {
                 compose.mainClock.autoAdvance = false
                 compose.onAllNodesWithText(b).onLast().performClick(); film("s9-$b", 4, 130); settle(700); shot("s9-$b-end")
             }
@@ -317,9 +317,9 @@ class SettingsScreenShots {
         println("SIZE " + repo.settings.value.opt("messageSize"))
         shot("s12-size")
         text("Message style").performClick(); settle(1500)
-        for (st in listOf("Outline", "Compact", "Edge", "Plain", "Bubbles")) {
+        for ((st, key) in listOf("Classic" to "tail", "Gradients" to "gradient", "Glass" to "glass", "Outline" to "outline", "Plain" to "plain", "Bubbles" to "bubbles")) {
             compose.onAllNodesWithText(st).onLast().performScrollTo().performClick(); settle(900)
-            check(repo.settings.value.optString("messageStyle") == st.lowercase()) { "$st: " + repo.settings.value.optString("messageStyle") }
+            check(repo.settings.value.optString("messageStyle") == key) { "$st: " + repo.settings.value.optString("messageStyle") }
             shot("s12-style-$st")
         }
         app.parley.android.ui.components.Sheets.clear(); settle(900)

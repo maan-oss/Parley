@@ -388,7 +388,7 @@ private fun RecipientPicker(people: List<uniffi.parley_core.Person>?, picked: Li
     }
 }
 
-private fun Modifier.graphicsAlpha(a: Float) = this.graphicsLayer { alpha = a }
+private fun Modifier.graphicsAlpha(a: Float) = this.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = a }
 
 /** broadcast-list.tsx BroadcastAvatar: a megaphone on metal, the same everywhere a list shows. */
 @Composable

@@ -304,7 +304,8 @@ await shot(B, "1-direct-ben.png");
 // ===== 2b. Safety number: the same on both phones =====
 async function safetyNumberOn(page, chatUrl) {
   await page.goto(`${chatUrl}/info`);
-  await page.getByRole("button", { name: /^Encryption/ }).first().click();
+  await page.getByRole("button", { name: "More", exact: true }).last().click();
+  await page.getByRole("menuitem", { name: "Check safety number" }).click();
   const dialog = page.getByRole("dialog", { name: "Safety number" });
   await dialog.locator("div[dir=ltr] > span").nth(11).waitFor({ timeout: T });
   const groups = await dialog.locator("div[dir=ltr] > span").allInnerTexts();
@@ -334,15 +335,8 @@ await check("the chat opens with the notice: messages and calls are end-to-end e
   if (words !== want) throw new Error(words);
   if (/server/i.test(words)) throw new Error("still talks about the server");
 })());
-await check("tapping the notice opens the chat's safety number, the same digits as Chat info → Encryption", (async () => {
-  await A.locator("[data-chat-intro]").click();
-  const dialog = A.getByRole("dialog", { name: "Safety number" });
-  await dialog.locator("div[dir=ltr] > span").nth(11).waitFor({ timeout: T });
-  const digits = (await dialog.locator("div[dir=ltr] > span").allInnerTexts()).join("");
-  await shot(A, "2c-notice-safety-number.png");
-  await A.keyboard.press("Escape");
-  await dialog.waitFor({ state: "detached", timeout: T });
-  if (digits !== safetyA) throw new Error(`${digits.slice(0, 10)}… vs ${safetyA.slice(0, 10)}…`);
+await check("the notice only says so: it isn't a button", (async () => {
+  if (await A.locator("button[data-chat-intro]").count()) throw new Error("it can be pressed");
 })());
 
 // ===== 3. Edit =====

@@ -203,7 +203,7 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
     val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
     androidx.compose.foundation.layout.BoxWithConstraints(
         Modifier.fillMaxSize()
-            .graphicsLayer { if (!flies && !open) alpha = p.value.coerceIn(0f, 1f) }
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; if (!flies && !open) alpha = p.value.coerceIn(0f, 1f) }
             .drawBehind { drawRect(c.background, alpha = (p.value * 3.2f).coerceIn(0f, 1f)) }
             // Nothing under it is pressed through it. It only listens: taking the touch here would take it from the page's own keys,
             // which let go when a finger that moves a hair is taken by something else.

@@ -137,7 +137,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
                     setFloatUniform("optics", minOf(20f, short * 0.25f), minOf(1f, 120f / short), 0f, 0f)
                     val l = faceTone(false); val k = faceTone(true)
                     fun mid(i: Int) = l[i] + (k[i] - l[i]) * night
-                    setFloatUniform("tone", mid(0), mid(1), mid(2), mid(3))
+                    setFloatUniform("tone", mid(0) + (if (short <= 50f) 0.045f * night else 0f), mid(1), mid(2), mid(3))
                     setFloatUniform("lights", 0.198f * (1f - night), 0.099f * (1f - night), lit)
                     setFloatUniform("paper", PAPER * (1f - night))
                     veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else face) }

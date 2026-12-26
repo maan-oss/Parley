@@ -1,5 +1,6 @@
 "use client";
 
+import { isMessageStyle } from "@/lib/message-style";
 import { withCards } from "@/lib/contact-cards";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
@@ -2166,7 +2167,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     if (typeof corners === "number") document.documentElement.style.setProperty("--corners", `${corners}px`);
     else document.documentElement.style.removeProperty("--corners");
     // Message style (Appearance): Plain draws messages in without a bubble (app/globals.css).
-    document.documentElement.dataset.messageStyle = (hasPlus && state.settings.messageStyle) || "bubbles";
+    document.documentElement.dataset.messageStyle = hasPlus && isMessageStyle(state.settings.messageStyle) ? state.settings.messageStyle : "bubbles";
     // Message text size: the words in messages alone.
     const size = state.settings.messageSize;
     if (size) document.documentElement.style.setProperty("--msg-text", `${size / 16}rem`);

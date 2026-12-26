@@ -114,7 +114,7 @@ fun FillBar(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.size(20.dp).clip(mark).then(if (tick > 0.5f) Modifier.background(tone) else Modifier.border(1.5.dp, ink.copy(alpha = 0.38f), mark)), contentAlignment = Alignment.Center) {
-            if (tick > 0.01f) Icon(if (right == false) Lucide.x else Lucide.check, if (right != null) Color.White else onInk, Modifier.graphicsLayer { scaleX = tick; scaleY = tick; alpha = tick.coerceIn(0f, 1f) }, size = 12.dp, stroke = 3f)
+            if (tick > 0.01f) Icon(if (right == false) Lucide.x else Lucide.check, if (right != null) Color.White else onInk, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = tick; scaleY = tick; alpha = tick.coerceIn(0f, 1f) }, size = 12.dp, stroke = 3f)
         }
         Txt(words, P.type.callout.copy(fontSize = 14.5.sp, lineHeight = 20.sp), color = ink, weight = if (bold) FontWeight.SemiBold else null, modifier = Modifier.weight(1f))
         if (value != null) RollText(value, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 20.sp), color = ink.copy(alpha = 0.75f), weight = FontWeight.SemiBold)

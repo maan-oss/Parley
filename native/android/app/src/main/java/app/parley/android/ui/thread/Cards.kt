@@ -190,7 +190,7 @@ internal fun SongCard(
             if (onSeek != null && k > 0.01f) {
                 val thick by animateFloatAsState(if (held != null) 9f else 5f, Motion.springOf(0.24f), label = "thick")
                 Canvas(
-                    Modifier.align(Alignment.BottomCenter).offset { IntOffset(0, -24.dp.roundToPx()) }.fillMaxWidth().padding(horizontal = 14.dp).height(26.dp).graphicsLayer { alpha = (k * 2f - 1f).coerceIn(0f, 1f) }
+                    Modifier.align(Alignment.BottomCenter).offset { IntOffset(0, -24.dp.roundToPx()) }.fillMaxWidth().padding(horizontal = 14.dp).height(26.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (k * 2f - 1f).coerceIn(0f, 1f) }
                         .pointerInput(Unit) {
                             awaitEachGesture {
                                 val d = awaitFirstDown(); d.consume()

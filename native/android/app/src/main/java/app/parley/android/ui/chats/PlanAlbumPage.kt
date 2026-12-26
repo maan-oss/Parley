@@ -188,7 +188,7 @@ private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
     BackHandler { if (person != null) leavePerson() else if (cardsOn) leaveCards() else leave() }
     val shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.4f)).pointerInput(Unit) { detectTapGestures { leave() } })
+        Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.4f)).pointerInput(Unit) { detectTapGestures { leave() } })
         Box(Modifier.fillMaxSize().padding(top = top + 10.dp).graphicsLayer { translationY = (1f - up.value) * size.height }) {
             Box(
                 Modifier.fillMaxSize().graphicsLayer { val k = cards.value; scaleX = 1f - 0.05f * k; scaleY = scaleX; translationY = 6.dp.toPx() * k }
@@ -203,7 +203,7 @@ private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
             ) {
                 val away = remember { Animatable(0f) }
                 LaunchedEffect(person, closing) { away.animateTo(if (person != null && closing == null) 1f else 0f, tween(300)) }
-                Box(Modifier.fillMaxSize().graphicsLayer { alpha = 1f - away.value; scaleX = 1f + 0.02f * away.value; scaleY = scaleX }) { People(a, fans, leaveCards) { if (person == null) person = it } }
+                Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - away.value; scaleX = 1f + 0.02f * away.value; scaleY = scaleX }) { People(a, fans, leaveCards) { if (person == null) person = it } }
                 person?.let { w -> key(w) { OnePerson(a, w, closing != null, fans[w], leavePerson) { person = null; closing = null } } }
             }
         }
@@ -532,7 +532,7 @@ private fun People(a: AlbumOf, fans: HashMap<String, Rect>, onBack: () -> Unit, 
                 val dip = remember { Animatable(1f) }
                 LaunchedEffect(Unit) { delay(80 + min(gi, 5) * 60L); rise.animateTo(1f, spring(0.86f, 170f)) }
                 Column(
-                    Modifier.fillMaxWidth().height(252.dp).graphicsLayer { translationY = (1f - rise.value) * 46.dp.toPx(); alpha = rise.value.coerceIn(0f, 1f); scaleX = dip.value; scaleY = dip.value }
+                    Modifier.fillMaxWidth().height(252.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = (1f - rise.value) * 46.dp.toPx(); alpha = rise.value.coerceIn(0f, 1f); scaleX = dip.value; scaleY = dip.value }
                         .clip(RoundedCornerShape(28.dp)).background(if (c.dark) Color.White.copy(alpha = 0.07f) else c.foreground.copy(alpha = 0.05f))
                         .semantics { contentDescription = a.face(w).name }
                         .press(scaleTo = 0.97f) { feel.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { dip.animateTo(1.02f, tween(110)); onOpen(w); dip.animateTo(1f, spring(0.8f, 300f)) } }
@@ -629,8 +629,8 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
     val photoStep = with(LocalDensity.current) { (PER * 9).dp.toPx() }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            Box(Modifier.padding(start = 14.dp, top = 14.dp).graphicsLayer { alpha = show.value.coerceIn(0f, 1f) }) { CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack) }
-            Box(Modifier.graphicsLayer { alpha = show.value.coerceIn(0f, 1f) }) { Heading(a.face(who).name, t("chats.plan.albumPersonSub", "count" to Fmt.number(n), "days" to dayCount(daysOver(photos)))) }
+            Box(Modifier.padding(start = 14.dp, top = 14.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }) { CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack) }
+            Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }) { Heading(a.face(who).name, t("chats.plan.albumPersonSub", "count" to Fmt.number(n), "days" to dayCount(daysOver(photos)))) }
             BoxWithConstraints(
                 Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp).onGloballyPositioned { row = it.boundsInRoot() }
                     .pulls { stepPx }
@@ -671,7 +671,7 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
                 }
             }
             val cur = photos.getOrNull(at)
-            Column(Modifier.fillMaxWidth().graphicsLayer { alpha = show.value.coerceIn(0f, 1f) }.padding(bottom = foot + 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }.padding(bottom = foot + 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Txt(cur?.let { Fmt.dayLabel(it.at) }.orEmpty(), P.type.headline.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 16.dp, bottom = 16.dp))
                 Box(
                     Modifier.fillMaxWidth().height(92.dp).semantics { contentDescription = t("chats.plan.albumWhen") }.pulls { photoStep }
@@ -715,7 +715,7 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
             LaunchedEffect(Unit) { grow.animateTo(1f, spring(0.88f, 300f)) }
             val shut: () -> Unit = { scope.launch { grow.animateTo(0f, tween(180)); big = null } }
             BackHandler { shut() }
-                        Box(Modifier.fillMaxSize().graphicsLayer { alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black).pointerInput(Unit) { detectTapGestures { shut() } }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = grow.value.coerceIn(0f, 1f) }.background(Color.Black).pointerInput(Unit) { detectTapGestures { shut() } }, contentAlignment = Alignment.Center) {
                 PhotoPager(a.id, a.key, remember(photos) { photos.map { it.id } }, photos.indexOf(p).coerceAtLeast(0), Modifier.fillMaxSize().graphicsLayer { val k = 0.9f + 0.1f * grow.value; scaleX = k; scaleY = k }) { i -> if (i != at) { at = i; scope.launch { pos.snapTo(i.toFloat()) } } }
             }
         }

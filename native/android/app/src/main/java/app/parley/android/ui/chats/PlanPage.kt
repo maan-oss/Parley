@@ -511,7 +511,7 @@ internal fun PlanContent(
     fun Modifier.enter(i: Int): Modifier {
         val shown = remember { Animatable(0f) }
         LaunchedEffect(Unit) { kotlinx.coroutines.delay(40L * i); shown.animateTo(1f, spring(dampingRatio = 0.87f, stiffness = 380f)) }
-        return this.graphicsLayer { alpha = shown.value; translationY = (1f - shown.value) * 12.dp.toPx() }
+        return this.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value; translationY = (1f - shown.value) * 12.dp.toPx() }
     }
     val label = P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp)
     val hostFace = PlanPhotos.rememberSmall(ref?.first.orEmpty(), ref?.second, plan.optString("hostPhoto").takeIf { it.isNotEmpty() })
@@ -831,7 +831,7 @@ private fun replySheet(start: String, party: Boolean, headsMax: Int, mine: Perso
                     }
                 }
             }
-            AnimatedVisibility(party && choice != "no", enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            app.parley.android.ui.components.Folds(party && choice != "no") {
                 Row(Modifier.fillMaxWidth().inviteGroup().padding(start = 16.dp, end = 8.dp, top = 9.dp, bottom = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Txt(t("chats.plan.howMany"), P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White)
@@ -1147,9 +1147,9 @@ private fun BringButton(on: Boolean, onClick: () -> Unit) {
     val c = P.colors
     val metal by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, tween(200), label = "bring")
     Box(Modifier.height(36.dp).glass(c, CircleShape).press(scaleTo = 0.96f, onClick = onClick), contentAlignment = Alignment.Center) {
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = metal }.metal(c, CircleShape))
-        Txt(t("chats.plan.illBring"), P.type.subhead.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 14.dp).graphicsLayer { alpha = 1f - metal; translationY = -metal * 6.dp.toPx() })
-        Row(Modifier.graphicsLayer { alpha = metal; translationY = (1f - metal) * 6.dp.toPx() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = metal }.metal(c, CircleShape))
+        Txt(t("chats.plan.illBring"), P.type.subhead.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 14.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - metal; translationY = -metal * 6.dp.toPx() })
+        Row(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = metal; translationY = (1f - metal) * 6.dp.toPx() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Lucide.check, c.metalText, size = 14.dp, stroke = 2.6f)
             Txt(t("common.you"), P.type.subhead.copy(fontSize = 13.sp), color = c.metalText, weight = FontWeight.SemiBold)
         }

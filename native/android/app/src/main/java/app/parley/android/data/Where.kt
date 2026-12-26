@@ -36,39 +36,43 @@ object Where {
     fun allowed(context: Context): Boolean = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
 
-    private fun provider(lm: LocationManager): String? = when {
-        Build.VERSION.SDK_INT >= 31 && lm.isProviderEnabled(LocationManager.FUSED_PROVIDER) -> LocationManager.FUSED_PROVIDER
-        lm.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
-        lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) -> LocationManager.NETWORK_PROVIDER
-        else -> null
+    private fun providers(lm: LocationManager): List<String> = listOfNotNull(
+        if (Build.VERSION.SDK_INT >= 31) LocationManager.FUSED_PROVIDER else null, LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER,
+    ).filter { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
+
+    /** Where the phone last knew itself to be, at once: nothing is asked of its radio or the network. Null when it never has. */
+    @SuppressLint("MissingPermission")
+    fun last(context: Context, within: Long = 2 * 60_000L): Location? {
+        if (!allowed(context)) return null
+        val lm = context.getSystemService(LocationManager::class.java) ?: return null
+        return (runCatching { lm.allProviders }.getOrNull() ?: emptyList<String>()).mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }
+            .filter { System.currentTimeMillis() - it.time < within }.minByOrNull { (System.currentTimeMillis() - it.time) / 1000.0 + it.accuracy }
     }
 
-    /** A fresh position (within 20 seconds), or the last one known when none comes. Null when location is off or not allowed. */
+    /**
+     * A fresh position, or the last one known when none comes in 20 seconds. Null when location is off or not allowed. Every way the
+     * phone has is asked at once and the first to answer is taken: on a phone without Google's services the joined one says nothing
+     * at all, and indoors the satellites don't, and waiting on the one that was silent is why a place was never sent from those.
+     */
     @SuppressLint("MissingPermission")
     suspend fun now(context: Context): Location? {
         if (!allowed(context)) return null
         val lm = context.getSystemService(LocationManager::class.java) ?: return null
-        val p = provider(lm) ?: return null
-        val fresh = withTimeoutOrNull(20_000) {
+        val all = providers(lm)
+        val fresh = if (all.isEmpty()) null else withTimeoutOrNull(20_000) {
             suspendCancellableCoroutine<Location?> { cont ->
-                if (Build.VERSION.SDK_INT >= 30) {
-                    val cancel = android.os.CancellationSignal()
-                    cont.invokeOnCancellation { cancel.cancel() }
-                    lm.getCurrentLocation(p, cancel, ContextCompat.getMainExecutor(context)) { if (cont.isActive) cont.resume(it) }
-                } else {
-                    val listener = object : LocationListener {
-                        override fun onLocationChanged(location: Location) {
-                            lm.removeUpdates(this)
-                            if (cont.isActive) cont.resume(location)
-                        }
-                    }
-                    cont.invokeOnCancellation { lm.removeUpdates(listener) }
-                    @Suppress("DEPRECATION")
-                    lm.requestSingleUpdate(p, listener, Looper.getMainLooper())
+                val listener = object : LocationListener {
+                    override fun onLocationChanged(location: Location) { runCatching { lm.removeUpdates(this) }; if (cont.isActive) cont.resume(location) }
+                    override fun onProviderDisabled(provider: String) {}
+                    override fun onProviderEnabled(provider: String) {}
+                    @Deprecated("Android 9 and older call it") override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
                 }
+                cont.invokeOnCancellation { runCatching { lm.removeUpdates(listener) } }
+                val asked = all.count { p -> runCatching { lm.requestLocationUpdates(p, 0L, 0f, listener, Looper.getMainLooper()) }.isSuccess }
+                if (asked == 0 && cont.isActive) cont.resume(null)
             }
         }
-        return fresh ?: listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER).mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }
+        return fresh ?: last(context, Long.MAX_VALUE)
     }
 }
 
@@ -79,6 +83,8 @@ object Where {
 class LiveLocationService : Service(), LocationListener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var listening = false
+    private var best: Location? = null
+    private var sending: kotlinx.coroutines.Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -120,12 +126,8 @@ class LiveLocationService : Service(), LocationListener {
     private fun listen() {
         if (listening || !Where.allowed(this)) return
         val lm = getSystemService(LocationManager::class.java) ?: return
-        val p = when {
-            Build.VERSION.SDK_INT >= 31 && lm.isProviderEnabled(LocationManager.FUSED_PROVIDER) -> LocationManager.FUSED_PROVIDER
-            lm.isProviderEnabled(LocationManager.GPS_PROVIDER) -> LocationManager.GPS_PROVIDER
-            else -> LocationManager.NETWORK_PROVIDER
-        }
-        runCatching { lm.requestLocationUpdates(p, 15_000L, 10f, this, Looper.getMainLooper()) }.onSuccess { listening = true }
+        // Satellites and the network both: indoors, or on a phone without Google's services, only one of them may ever answer.
+        for (p in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) runCatching { lm.requestLocationUpdates(p, 15_000L, 10f, this, Looper.getMainLooper()) }.onSuccess { listening = true }
     }
 
     override fun onLocationChanged(location: Location) {
@@ -133,9 +135,15 @@ class LiveLocationService : Service(), LocationListener {
         val live = shares.value.filterValues { it > now }
         if (live.size != shares.value.size) shares.value = live
         if (live.isEmpty()) return finish()
-        scope.launch {
+        // A rough place from the network never takes over from a sharp one just had.
+        val before = best
+        if (before != null && now - before.time < 40_000 && location.accuracy > before.accuracy * 2 && location.accuracy > 60f) return
+        best = location
+        // On a slow connection only the newest is sent: older ones still waiting would come late and move them backwards.
+        sending?.cancel()
+        sending = scope.launch {
             for (id in live.keys) {
-                runCatching { ParleyApp.instance.repo.engine.livePosition(id, location.latitude, location.longitude) }
+                for (wait in longArrayOf(0, 2_000, 5_000)) { kotlinx.coroutines.delay(wait); if (runCatching { ParleyApp.instance.repo.engine.livePosition(id, location.latitude, location.longitude) }.isSuccess) break }
                 // Within reach of where it was going, by a fix sharp enough to say so (lib/message-meta.ts): arrived.
                 val trip = trips(this@LiveLocationService).optJSONObject(id) ?: continue
                 val away = FloatArray(1).also { Location.distanceBetween(location.latitude, location.longitude, trip.optDouble("lat"), trip.optDouble("lng"), it) }[0]

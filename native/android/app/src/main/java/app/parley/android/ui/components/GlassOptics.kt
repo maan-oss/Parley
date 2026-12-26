@@ -38,7 +38,7 @@ internal fun blurRadius(sigmaPx: Float) = max(0f, (sigmaPx - 0.5f) / 0.57735f)
 internal const val PAPER = 0.42f
 
 /** The face's tone on brightness: lift, gain, curve, saturation. */
-internal fun faceTone(dark: Boolean) = if (dark) floatArrayOf(30f / 255f, 0.83f, 0.405f, 1.3f) else floatArrayOf(128f / 255f, 0.55f, 0.06f, 1.2f)
+internal fun faceTone(dark: Boolean) = if (dark) floatArrayOf(19f / 255f, 0.83f, 0.405f, 1.7f) else floatArrayOf(128f / 255f, 0.55f, 0.06f, 1.2f)
 
 /** The colour glass has over a flat ground: the same sum as the shader's, for the pieces that lie on one. */
 fun glassOn(ground: Color, dark: Boolean): Color {
@@ -356,8 +356,11 @@ internal const val FROST_WORDS = 14f
 /** What a piece of glass casts. Small pieces cast a close one, what floats over the page (a menu, a dialog) a wide one. */
 internal fun glassShadows(c: Palette, floating: Boolean, card: Boolean = false): Array<androidx.compose.ui.graphics.shadow.Shadow> {
     fun s(r: Float, y: Float, a: Float, spread: Float = 0f) = androidx.compose.ui.graphics.shadow.Shadow(radius = r.dp, spread = spread.dp, color = Color.Black.copy(alpha = a), offset = androidx.compose.ui.unit.DpOffset(0.dp, y.dp))
-    if (card) return arrayOf(s(12f, 4f, if (c.dark) 0.2f else 0.05f), s(2f, 1f, if (c.dark) 0.14f else 0.035f))
-    return if (floating) arrayOf(s(40f, 8f, if (c.dark) 0.42f else 0.15f)) else arrayOf(s(18f, 6f, if (c.dark) 0.34f else 0.09f), s(3f, 1f, if (c.dark) 0.2f else 0.05f))
+    // Barely there: enough to lift a key off a page of its own colour, never a glow round it.
+    // In the dark a shadow is only dirt on the page: what lies on it is told by being lighter than it, and only what floats casts one.
+    if (c.dark && !floating) return emptyArray()
+    if (card) return arrayOf(s(6f, 1.5f, 0.03f))
+    return if (floating) arrayOf(s(32f, 8f, if (c.dark) 0.36f else 0.11f)) else arrayOf(s(7f, 1.5f, 0.055f))
 }
 
 /** A tint for a colour's ink on glass. */

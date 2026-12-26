@@ -1,8 +1,9 @@
 "use client";
 
+import { StickerSign } from "./sticker-signs";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { BarChart3, Check, MessageCircleQuestion, Minus, Plus, Trash2, Users } from "lucide-react";
+import { BarChart3, Check, Minus, Plus, Trash2, Users } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { POLL_OPTION_MAX, POLL_OPTIONS_MAX, POLL_OPTIONS_MIN, STICKER_PROMPT_MAX } from "@/lib/status";
@@ -219,11 +220,11 @@ export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: 
 // ----- On the card -----
 
 // The card itself: white on any background, as a sticker would be.
-function Card({ children, label, icon: Icon, kind }: { children: React.ReactNode; label: string; icon: typeof BarChart3; kind: "question" | "poll" }) {
+function Card({ children, label, kind }: { children: React.ReactNode; label: string; kind: "question" | "poll" }) {
   return (
     <div data-status-sticker={kind} className="rounded-[26px] bg-white/[0.97] p-4 pt-3.5 text-[#1d1b18] shadow-[0_22px_48px_-20px_rgb(0_0_0/0.6),0_0_0_1px_rgb(0_0_0/0.04)] backdrop-blur">
       <p className="mb-2 flex items-center justify-center gap-1.5 text-[11.5px] font-semibold text-[#1d1b18]/55">
-        <Icon size={13} strokeWidth={2.2} aria-hidden /> {label}
+        <StickerSign name={kind} size={17} /> {label}
       </p>
       {children}
     </div>
@@ -251,7 +252,7 @@ export function QuestionSticker({ prompt, mode, ownerName, onAnswer, onTyping }:
     }
   };
   return (
-    <Card kind="question" label={t("status.sticker.question")} icon={MessageCircleQuestion}>
+    <Card kind="question" label={t("status.sticker.question")}>
       <p dir="auto" className="text-center text-[18px] leading-snug font-bold tracking-[-0.01em] [overflow-wrap:anywhere]">
         {prompt}
       </p>
@@ -332,7 +333,7 @@ export function PollSticker({
   const pct = (n: number) => (total ? n / total : 0);
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
   return (
-    <Card kind="poll" label={t("status.sticker.poll")} icon={BarChart3}>
+    <Card kind="poll" label={t("status.sticker.poll")}>
       <p dir="auto" className="mb-3 text-center text-[17px] leading-snug font-bold tracking-[-0.01em] [overflow-wrap:anywhere]">
         {sticker.question}
       </p>

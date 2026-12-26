@@ -103,7 +103,7 @@ object Dialogs {
         BackHandler(enabled = !s.leaving) { s.leaving = true }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Box(
-                Modifier.fillMaxSize().graphicsLayer { clock.tick; this.alpha = shade.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (c.dark) 0.48f else 0.2f))
+                Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; clock.tick; this.alpha = shade.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (c.dark) 0.48f else 0.2f))
                     .pointerInput(s) { detectTapGestures { s.leaving = true } },
             )
             Column(
@@ -145,7 +145,7 @@ object Dialogs {
         BackHandler(enabled = !s.leaving) { s.leaving = true }
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
             Box(
-                Modifier.fillMaxSize().graphicsLayer { clock.tick; this.alpha = shade.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (c.dark) 0.48f else 0.2f))
+                Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; clock.tick; this.alpha = shade.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (c.dark) 0.48f else 0.2f))
                     .pointerInput(s) { detectTapGestures { s.leaving = true } },
             )
             Column(

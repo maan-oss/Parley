@@ -119,7 +119,7 @@ internal class DrawerShape(private val floated: Float) : androidx.compose.ui.gra
 }
 
 /** A drawer's own ground. */
-internal fun sheetGround(c: app.parley.android.ui.theme.Palette) = if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7)
+internal fun sheetGround(c: app.parley.android.ui.theme.Palette) = if (c.dark) Color(0xFF191714) else Color(0xFFF0EDE7)
 
 object Sheets {
     /** `parked`: stepped down out of view under a drawer opened over it (push), kept alive, and back up when that one goes. */
@@ -311,7 +311,7 @@ object Sheets {
             val brighten = if (tall > 0) 1f - (pull.value / tall).coerceIn(0f, 1f) * 0.85f else 1f
             Box(
                 Modifier.fillMaxSize()
-                    .graphicsLayer { alpha = shade.value * brighten }
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shade.value * brighten }
                     .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
                     .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held && !entry.parked && !entry.morphOut) entry.leaving = true } },
             )
@@ -425,7 +425,7 @@ object Sheets {
                         }
                     }
                 val side = DRAWER_IN * floated
-                Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
                     if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
@@ -447,14 +447,14 @@ object Sheets {
                 // forms do, rather than riding up on them over the fields being typed in. The keys put away, it's back.
                 val footShown by androidx.compose.animation.core.animateFloatAsState(if (keysUp) 0f else 1f, tween(if (keysUp) 90 else 220), label = "footShown")
                 entry.spec.footer?.let { foot ->
-                    if (footShown > 0.01f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { alpha = seen.value * footShown; translationY = (1f - footShown) * 24.dp.toPx() }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp + side, end = 20.dp + side, top = 14.dp, bottom = 16.dp + side)) {
+                    if (footShown > 0.01f) Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value * footShown; translationY = (1f - footShown) * 24.dp.toPx() }.onSizeChanged { footH = it.height }.navigationBarsPadding().padding(start = 20.dp + side, end = 20.dp + side, top = 14.dp, bottom = 16.dp + side)) {
                         foot { if (!entry.leaving) entry.leaving = true }
                     }
                 }
                 if (over) GlassOver(under) {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
                     TopVeil(56.dp) { pillOn * (1f - gone) * seen.value }
-                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
+                    if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
                         MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
                         if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                         androidx.compose.animation.AnimatedVisibility(entry.spec.note.isNotEmpty(), Modifier.align(Alignment.TopEnd).padding(end = 54.dp).height(44.dp), enter = androidx.compose.animation.fadeIn(tween(200)), exit = androidx.compose.animation.fadeOut(tween(140))) {
@@ -523,10 +523,10 @@ fun PickMark(on: Boolean, size: androidx.compose.ui.unit.Dp = 22.dp) {
         }
     }
     Box(Modifier.size(size), contentAlignment = Alignment.Center) {
-        if (ring.value > 0f) Box(Modifier.size(size).graphicsLayer { alpha = ring.value }.clip(CircleShape).border(1.5.dp, c.foreground.copy(alpha = 0.3f), CircleShape))
+        if (ring.value > 0f) Box(Modifier.size(size).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ring.value }.clip(CircleShape).border(1.5.dp, c.foreground.copy(alpha = 0.3f), CircleShape))
         if (disc.value > 0f) {
             val s = 0.4f + 0.6f * disc.value
-            Box(Modifier.size(size).graphicsLayer { scaleX = s; scaleY = s; alpha = disc.value.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(size).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = s; scaleY = s; alpha = disc.value.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
                 val stroke = if (size >= 22.dp) 2.7f else 2.9f
                 androidx.compose.foundation.Canvas(Modifier.size(size * 0.66f)) {
                     val k = this.size.width / 24f

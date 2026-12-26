@@ -116,7 +116,7 @@ private fun PickTick(on: Boolean) {
     val c = P.colors
     val scale by animateFloatAsState(if (on) 1f else 0f, label = "tick")
     Box(Modifier.size(24.dp).clip(CircleShape).border(1.6.dp, if (on) c.foreground else c.border, CircleShape), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(24.dp).graphicsLayer { scaleX = scale; scaleY = scale; alpha = scale }.clip(CircleShape).background(c.foreground), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(24.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = scale; scaleY = scale; alpha = scale }.clip(CircleShape).background(c.foreground), contentAlignment = Alignment.Center) {
             Icon(Lucide.check, c.background, size = 14.dp, stroke = 2.6f)
         }
     }

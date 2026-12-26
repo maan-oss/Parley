@@ -83,9 +83,23 @@ function noReplay(screen: HTMLElement) {
 }
 function arrived(screen: HTMLElement) {
   if (screen === onScreen) return;
+  const before = onScreen;
   onScreen = screen;
   if (shownBefore.has(screen)) noReplay(screen);
   else shownBefore.add(screen);
+  if (before) comeIn(screen, before);
+}
+// On a phone a tab comes in from its own side of the bar: a short way, as it fades in, so the change is one soft move.
+const TAB_ORDER = ["chats", "updates", "people", "calls", "settings"];
+function comeIn(screen: HTMLElement, before: HTMLElement) {
+  if (window.innerWidth >= 768 || matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true") return;
+  const place = (el: HTMLElement) => TAB_ORDER.indexOf(el.getAttribute("data-screen") ?? "");
+  const to = place(screen);
+  const from = place(before);
+  if (to < 0 || from < 0 || to === from) return;
+  const side = (to > from ? 1 : -1) * (document.documentElement.dir === "rtl" ? -1 : 1);
+  screen.animate([{ translate: `${side * 26}px 0` }, { translate: "0 0" }], { duration: 300, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  screen.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 170, easing: "ease-out" });
 }
 
 function cover(main: HTMLElement, target: HTMLElement, path: string) {

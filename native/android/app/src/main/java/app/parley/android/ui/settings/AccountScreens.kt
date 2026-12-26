@@ -704,7 +704,7 @@ fun NotificationsScreen(nav: Navigator) {
         Group {
             val tones = listOf("glass", "pop", "chime", "drop", "silent")
             val current = s.optString("tone", "glass")
-            Column(Modifier.graphicsLayer { alpha = if (n.optBoolean("sounds", true)) 1f else 0.6f }) {
+            Column(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (n.optBoolean("sounds", true)) 1f else 0.6f }) {
                 tones.forEachIndexed { i, tone ->
                     val name = t("settings.tone.$tone")
                     Row(Modifier.fillMaxWidth().padding(end = 12.dp), verticalAlignment = Alignment.CenterVertically) {

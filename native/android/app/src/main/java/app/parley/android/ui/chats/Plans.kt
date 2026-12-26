@@ -263,7 +263,7 @@ internal fun PlanStage(cover: Int, photo: androidx.compose.ui.graphics.ImageBitm
     Box(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().glassSource(source)) {
             Box(Modifier.fillMaxSize().planCover(cover, photo, small = false))
-            Box(Modifier.fillMaxSize().graphicsLayer { alpha = away() }.planBackdrop(cover, photo))
+            Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = away() }.planBackdrop(cover, photo))
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.16f), 0.16f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.1f), 1f to PlanTint.deep(tint).copy(alpha = 0.55f))))
         }
         app.parley.android.ui.components.GlassOver(source, content)
@@ -341,7 +341,7 @@ internal fun Stepper(value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
     val c = P.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val key = { icon: LineIcon, label: String, on: Boolean, go: () -> Unit ->
-            @Composable { Box(Modifier.size(36.dp).graphicsLayer { alpha = if (on) 1f else 0.35f }.glass(c, CircleShape).semantics { contentDescription = label }.press(enabled = on, scaleTo = 0.9f, onClick = go), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 16.dp, stroke = 2.4f) } }
+            @Composable { Box(Modifier.size(36.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (on) 1f else 0.35f }.glass(c, CircleShape).semantics { contentDescription = label }.press(enabled = on, scaleTo = 0.9f, onClick = go), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 16.dp, stroke = 2.4f) } }
         }
         key(Lucide.minus, t("chats.plan.fewer"), value > min) { onChange(maxOf(min, value - 1)) }()
         Txt(Fmt.number(value), P.type.headline.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, modifier = Modifier.widthIn(min = 40.dp), align = androidx.compose.ui.text.style.TextAlign.Center)
@@ -368,7 +368,7 @@ private fun AddField(value: String, onValue: (String) -> Unit, hint: String, cha
             )
         }
         Box(
-            Modifier.size(38.dp).graphicsLayer { alpha = k.coerceIn(0f, 1f); val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }.metal(c, CircleShape).semantics { contentDescription = hint }.press(enabled = ready, scaleTo = 0.92f, haptic = true) { onAdd() },
+            Modifier.size(38.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = k.coerceIn(0f, 1f); val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }.metal(c, CircleShape).semantics { contentDescription = hint }.press(enabled = ready, scaleTo = 0.92f, haptic = true) { onAdd() },
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.plus, c.metalText, size = 19.dp, stroke = 2.4f) }
     }
@@ -493,12 +493,12 @@ private fun LinksCard(d: PlanDraft) {
         d.links.forEachIndexed { i, (u, l) -> LinkPreview(d, u, l) { d.links.removeAt(i) } }
         if (d.links.size < PLAN_LINKS_MAX) {
             PlanField(d.linkTyped, { d.linkTyped = it }, t("chats.plan.linkUrl"), 600, height = 50, onDone = add, flat = true)
-            AnimatedVisibility(d.linkTyped.isNotBlank(), enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            app.parley.android.ui.components.Folds(d.linkTyped.isNotBlank()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (typed != null && (typed in d.linkCards || typed in d.linkReading)) LinkPreview(d, typed, d.linkName, null)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(Modifier.weight(1f)) { PlanField(d.linkName, { d.linkName = it }, t("chats.plan.linkLabel"), 60, height = 50, onDone = add, flat = true) }
-                        Box(Modifier.size(50.dp).graphicsLayer { alpha = if (typed != null) 1f else 0.35f }.metal(c, CircleShape).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(50.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (typed != null) 1f else 0.35f }.metal(c, CircleShape).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
                             Icon(Lucide.plus, c.metalText, size = 20.dp, stroke = 2.4f)
                         }
                     }
@@ -1274,7 +1274,7 @@ object PlanComposer {
                 }
                 Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
                     SwitchLine(Lucide.ticket, t("chats.plan.spots"), d.spots != null) { d.spots = if (it) 10 else null }
-                    AnimatedVisibility(d.spots != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                    app.parley.android.ui.components.Folds(d.spots != null) {
                         Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End) { Stepper(d.spots ?: 10, 2, PLAN_SPOTS_MAX) { d.spots = it } }
                     }
                 }
@@ -1294,7 +1294,7 @@ object PlanComposer {
         androidx.activity.compose.BackHandler { if (s.d.previewing && s.d.made == null) s.d.previewing = false else close() }
         androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides invitePalette(base)) {
             Box(
-                Modifier.fillMaxSize().graphicsLayer { alpha = shown.value.coerceIn(0f, 1f); translationY = (1f - shown.value) * 60.dp.toPx() }
+                Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value.coerceIn(0f, 1f); translationY = (1f - shown.value) * 60.dp.toPx() }
                     .planBackdrop(s.d.cover, s.d.photo).pointerInput(Unit) { detectTapGestures { } },
             ) {
                 val step = when { s.d.made != null -> 2; s.d.previewing -> 1; else -> 0 }
@@ -1418,7 +1418,7 @@ object PlanComposer {
                             )
                         }
                         // The style the name is set in: each choice shows itself.
-                        AnimatedVisibility(styling, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+                        app.parley.android.ui.components.Folds(styling) {
                             Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 for (i in 0 until PLAN_FONTS) {
                                     val on = d.font == i

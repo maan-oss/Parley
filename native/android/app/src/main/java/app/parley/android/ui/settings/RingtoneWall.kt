@@ -330,7 +330,7 @@ private fun Listening(on: Boolean, modifier: Modifier = Modifier) {
         }
     }
     Row(
-        modifier.graphicsLayer { scaleX = 0.75f + 0.25f * k; scaleY = 0.75f + 0.25f * k; alpha = k.coerceIn(0f, 1f) }
+        modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 0.75f + 0.25f * k; scaleY = 0.75f + 0.25f * k; alpha = k.coerceIn(0f, 1f) }
             .height(28.dp).clearGlass(CircleShape).padding(start = 10.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -401,7 +401,7 @@ private fun RingCover(
                 // Editing, each cover carries a small picture key at its foot: a tap there (or anywhere on it) puts a photo on it.
                 val k by animateFloatAsState(if (editing) 1f else 0f, spring(dampingRatio = 0.62f, stiffness = 520f), label = "picture")
                 if (k > 0.01f) Box(
-                    Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).size(30.dp).graphicsLayer { scaleX = 0.4f + 0.6f * k; scaleY = 0.4f + 0.6f * k; alpha = k.coerceIn(0f, 1f) }
+                    Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).size(30.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 0.4f + 0.6f * k; scaleY = 0.4f + 0.6f * k; alpha = k.coerceIn(0f, 1f) }
                         .metal(c, CircleShape)
                         .semantics { contentDescription = t("setup.name.changePhoto") }
                         .press(scaleTo = 0.9f, enabled = editing, onClick = onPicture),
@@ -411,7 +411,7 @@ private fun RingCover(
             if (onRemove != null) {
                 val k by animateFloatAsState(if (editing) 1f else 0f, spring(dampingRatio = 0.62f, stiffness = 520f), label = "remove")
                 if (k > 0.01f) Box(
-                    Modifier.align(Alignment.TopStart).offset((-6).dp, (-6).dp).size(28.dp).graphicsLayer { scaleX = 0.4f + 0.6f * k; scaleY = 0.4f + 0.6f * k; alpha = k.coerceIn(0f, 1f) }
+                    Modifier.align(Alignment.TopStart).offset((-6).dp, (-6).dp).size(28.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 0.4f + 0.6f * k; scaleY = 0.4f + 0.6f * k; alpha = k.coerceIn(0f, 1f) }
                         .clip(CircleShape).background(c.danger)
                         .semantics { contentDescription = t("settings.ringtone.delete", "name" to label) }
                         .press(scaleTo = 0.9f, enabled = editing, onClick = onRemove),
@@ -460,7 +460,7 @@ private fun Arriving(fresh: Boolean, leaving: Boolean, onGone: () -> Unit, conte
             onGone()
         } else k.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = 420f))
     }
-    Box(Modifier.graphicsLayer { val s = 0.6f + 0.4f * k.value; scaleX = s; scaleY = s; alpha = k.value.coerceIn(0f, 1f) }) { content() }
+    Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.6f + 0.4f * k.value; scaleX = s; scaleY = s; alpha = k.value.coerceIn(0f, 1f) }) { content() }
 }
 
 /**
@@ -840,7 +840,7 @@ object SoundMaker {
                 }
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(
-                        Modifier.size(44.dp).graphicsLayer { alpha = if (ready) 1f else 0.4f }.metal(c, CircleShape)
+                        Modifier.size(44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (ready) 1f else 0.4f }.metal(c, CircleShape)
                             .semantics { role = Role.Button; contentDescription = if (preview != null) t("settings.ringtone.stop") else t("settings.notify.play", "tone" to name.ifBlank { t("settings.ringtone.yourSound") }) }
                             .press(scaleTo = 0.94f, enabled = ready) { listen() },
                         contentAlignment = Alignment.Center,

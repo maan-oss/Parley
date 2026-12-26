@@ -58,7 +58,7 @@ fun Skeleton(kind: SkeletonKind = SkeletonKind.Rows, count: Int? = null, modifie
             breath.animateTo(0.55f, infiniteRepeatable(tween(800, easing = FastOutSlowInEasing), RepeatMode.Reverse))
         }
     }
-    Column(modifier.fillMaxWidth().semantics { contentDescription = t("common.loading") }.graphicsLayer { alpha = fade.value * breath.value }) {
+    Column(modifier.fillMaxWidth().semantics { contentDescription = t("common.loading") }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade.value * breath.value }) {
         when (kind) {
             SkeletonKind.Rows -> repeat(n) { i ->
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

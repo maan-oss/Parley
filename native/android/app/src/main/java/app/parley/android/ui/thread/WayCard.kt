@@ -108,7 +108,7 @@ internal fun WayCard(
             if (to != null) {
                 val pop = ((drawn.value - 0.82f) / 0.18f).coerceIn(0f, 1f)
                 Box(
-                    Modifier.align(Alignment.Center).graphicsLayer { val at = put(to); translationX = at.x - wp / 2; translationY = at.y - hp / 2; scaleX = 0.2f + 0.8f * pop; scaleY = scaleX; alpha = pop }
+                    Modifier.align(Alignment.Center).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val at = put(to); translationX = at.x - wp / 2; translationY = at.y - hp / 2; scaleX = 0.2f + 0.8f * pop; scaleY = scaleX; alpha = pop }
                         .size(22.dp).background(if (running) Color(0xFFE5304A) else Color(0xFF6D7078), CircleShape).border(2.dp, Color.White, CircleShape),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.flag, Color.White, size = 10.dp, stroke = 2.6f, filled = true) }

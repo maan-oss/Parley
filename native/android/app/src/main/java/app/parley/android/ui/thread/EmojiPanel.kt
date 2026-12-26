@@ -259,7 +259,7 @@ private fun DeleteKey(shown: Boolean, modifier: Modifier, onDelete: () -> Unit) 
         }
     }
     if (a > 0f) Box(
-        modifier.size(44.dp).graphicsLayer { alpha = a; val s = (0.75f + 0.25f * a) * k; scaleX = s; scaleY = s }.liquidGlass(c, CircleShape)
+        modifier.size(44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = a; val s = (0.75f + 0.25f * a) * k; scaleX = s; scaleY = s }.liquidGlass(c, CircleShape)
             .semantics { contentDescription = t("common.delete"); role = androidx.compose.ui.semantics.Role.Button; this.onClick { run(); true } }
             .pointerInput(shown) { if (shown) awaitEachGesture { awaitFirstDown().consume(); down = true; try { waitForUpOrCancellation() } finally { down = false } } },
         contentAlignment = Alignment.Center,
@@ -291,7 +291,7 @@ internal fun SectionHeading(name: String?, start: androidx.compose.ui.unit.Dp = 
     val a by androidx.compose.animation.core.animateFloatAsState(if (name != null) 1f else 0f, androidx.compose.animation.core.tween(120), label = "heading")
     var last by remember { mutableStateOf("") }
     if (name != null) last = name
-    if (a > 0f) Box(Modifier.fillMaxWidth().graphicsLayer { alpha = a }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to c.surface, 0.72f to c.surface.copy(alpha = 0.94f), 1f to c.surface.copy(alpha = 0f))).padding(start = start, end = start, top = 8.dp, bottom = 10.dp)) {
+    if (a > 0f) Box(Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = a }.background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to c.surface, 0.72f to c.surface.copy(alpha = 0.94f), 1f to c.surface.copy(alpha = 0f))).padding(start = start, end = start, top = 8.dp, bottom = 10.dp)) {
         Txt(last, P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
     }
 }
@@ -337,7 +337,7 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
             val squeeze = LocalSearchSqueeze.current
             PanelSearch(q, { q = it }, t("thread.emoji.search"), Modifier.weight(1f).padding(end = 46.dp * squeeze()))
             if (squeeze() < 0.99f) Box(
-                Modifier.size(36.dp).graphicsLayer { val k = 1f - squeeze(); alpha = k; scaleX = 0.5f + 0.5f * k; scaleY = 0.5f + 0.5f * k }.clip(CircleShape).background(if (toneOpen) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
+                Modifier.size(36.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = 1f - squeeze(); alpha = k; scaleX = 0.5f + 0.5f * k; scaleY = 0.5f + 0.5f * k }.clip(CircleShape).background(if (toneOpen) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
                     .semantics { contentDescription = t("thread.emoji.skinTone") }.press { toneOpen = !toneOpen },
                 contentAlignment = Alignment.Center,
             ) { BasicText(EmojiSet.withTone(EmojiEntry("👋", "", true), tone), style = P.type.body.copy(fontSize = 19.sp, lineHeight = 22.sp)) }

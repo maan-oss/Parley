@@ -222,7 +222,7 @@ object AccountsSheet {
                     Modifier.fillMaxWidth().heightIn(min = 60.dp).press(scaleTo = 0.99f, enabled = !full) {
                         close()
                         Accounts.add(activity)
-                    }.padding(horizontal = 16.dp, vertical = 12.dp).graphicsLayer { alpha = if (full) 0.5f else 1f },
+                    }.padding(horizontal = 16.dp, vertical = 12.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (full) 0.5f else 1f },
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     DashedCircle(44.dp, 0.25f) { Icon(Lucide.userPlus, c.foreground, size = 20.dp, stroke = 1.8f) }

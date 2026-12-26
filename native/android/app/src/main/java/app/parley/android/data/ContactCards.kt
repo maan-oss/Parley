@@ -32,6 +32,11 @@ object ContactCards {
     /** The cards by user id, opened; empty until read (and while this phone hasn't the account's key yet). */
     val cards = MutableStateFlow<Map<String, Card>>(emptyMap())
     private var readCipher: String? = null
+    /** Saved here and not yet come back from the server: until it has, an older copy arriving is not taken over it. */
+    private var waiting: String? = null
+    private var waitUntil = 0L
+    /** The set kept is there but couldn't be opened yet: saving over it would lose it. */
+    private var shut = false
 
     private fun clean(v: String, max: Int, lines: Boolean = false): String {
         val noControl = if (lines) v.replace(Regex("[\\u0000-\\u0009\\u000B-\\u001F\\u007F]"), "") else v.replace(Regex("[\\u0000-\\u001F\\u007F]"), " ")
@@ -77,19 +82,31 @@ object ContactCards {
     /** Opens the sealed set again when the account's copy of it changed (another device saved it, or this one). */
     fun refresh(settings: JSONObject) {
         val cipher = settings.optString("contactsCipher")
+        if (cipher == waiting) waiting = null
         if (cipher == readCipher) return
+        if (waiting != null && System.currentTimeMillis() < waitUntil) return
         readCipher = cipher
         if (cipher.isEmpty()) { cards.value = emptyMap(); return }
         val repo = ParleyApp.instance.repo
         repo.scope.launch {
             val opened = runCatching { JSONObject(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.contactCards() }) }.getOrNull() ?: return@launch
-            if (readCipher == cipher) cards.value = fromJson(opened)
+            if (readCipher == cipher) {
+                shut = opened.length() == 0
+                // Not opened: asked again the next time the account's settings come.
+                if (shut) readCipher = null else cards.value = fromJson(opened)
+            }
         }
     }
 
     /** Saves one person's card (an empty one takes it away): sealed here, then kept with the settings. */
     suspend fun save(userId: String, card: Card): Boolean {
         val repo = ParleyApp.instance.repo
+        if (shut) {
+            val opened = runCatching { JSONObject(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.contactCards() }) }.getOrNull()
+            if (opened == null || opened.length() == 0) return false
+            cards.value = fromJson(opened)
+            shut = false
+        }
         val c = clean(card.copy(at = System.currentTimeMillis()))
         val next = cards.value.toMutableMap()
         if (c.empty) next.remove(userId) else next[userId] = c
@@ -97,6 +114,8 @@ object ContactCards {
         val cipher = try { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sealContactCards(json) } } catch (e: Exception) { android.util.Log.w("ContactCards", "seal failed: $e"); return false }
         cards.value = next
         readCipher = cipher
+        waiting = cipher
+        waitUntil = System.currentTimeMillis() + 60_000
         repo.changeSettings(JSONObject().put("contactsCipher", cipher))
         return true
     }

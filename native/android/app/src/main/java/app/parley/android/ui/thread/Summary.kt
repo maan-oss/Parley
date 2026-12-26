@@ -171,7 +171,7 @@ private fun PointRow(p: Recap.Point, index: Int, ask: Boolean, onJump: (String) 
         append(p.text)
     }
     Row(
-        Modifier.fillMaxWidth().graphicsLayer { alpha = shown.value.coerceIn(0f, 1f); translationY = (1f - shown.value) * 6.dp.toPx() }
+        Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value.coerceIn(0f, 1f); translationY = (1f - shown.value) * 6.dp.toPx() }
             .clip(RoundedCornerShape(10.dp)).press(scaleTo = 0.98f) { p.refs.firstOrNull()?.let(onJump) }
             .padding(horizontal = 6.dp, vertical = 4.dp),
         verticalAlignment = Alignment.Top,

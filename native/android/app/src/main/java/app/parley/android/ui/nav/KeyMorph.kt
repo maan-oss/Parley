@@ -81,7 +81,7 @@ fun Modifier.morphKey(name: String, symbol: Any, face: @Composable () -> Unit): 
         KeyMorph.put(name, key)
         onDispose { KeyMorph.drop(name, key) }
     }
-    this.onGloballyPositioned { key.at = it }.graphicsLayer { alpha = if (KeyMorph.lifted(root.key, name)) 0f else 1f }
+    this.onGloballyPositioned { key.at = it }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (KeyMorph.lifted(root.key, name)) 0f else 1f }
 }
 
 /** Drawn over the two screens while they move. */
@@ -118,7 +118,7 @@ private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph
     ) {
         // Each screen's glass bends what is behind it there; the one gives way to the other.
         CompositionLocalProvider(LocalGlassSource provides chat.glass) { Box(Modifier.fillMaxSize().liquidGlass(c, shape)) }
-        CompositionLocalProvider(LocalGlassSource provides info.glass) { Box(Modifier.fillMaxSize().graphicsLayer { alpha = nav.shownFor(top) }.liquidGlass(c, shape, lifted = false)) }
+        CompositionLocalProvider(LocalGlassSource provides info.glass) { Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = nav.shownFor(top) }.liquidGlass(c, shape, lifted = false)) }
         for ((of, isInfo) in listOf(chat to false, info to true)) {
             if (same && !isInfo) continue
             val r = of.rest() ?: continue

@@ -58,7 +58,7 @@ import uniffi.parley_core.ChatRow
 private const val MOST = 15
 
 /**
- * The classic header's one call key (group-call-start.tsx CallPicker), as WhatsApp's: a camera with a small arrow, which opens a
+ * A chat's one call key, in classic and in Portrait (group-call-start.tsx CallPicker), as WhatsApp's: a camera with a small arrow, which opens a
  * picker of the ways to call. `live`: a call is going on in the group, and the key joins it.
  */
 @Composable

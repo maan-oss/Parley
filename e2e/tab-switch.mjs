@@ -158,7 +158,7 @@ try {
     });
     return seen;
   });
-  log(back.length > 0 && Math.abs(back[0] - scrolled) <= 2 && back.every((v) => Math.abs(v - scrolled) <= 2), "Settings comes back scrolled where it was, from its first frame", `${back.slice(0, 6).join(", ")}${back.length > 6 ? "…" : ""} (was ${scrolled})`);
+  log(back.length > 0 && back.every((v) => v <= 2), "Settings opens again at its top, from its first frame", `${back.slice(0, 6).join(", ")}${back.length > 6 ? "…" : ""} (was ${scrolled})`);
   // Tapping the tab that's open takes its list back to the top, as a phone's tab bar does.
   await A.waitForTimeout(600);
   await A.locator('[data-tab-bar] a[href="/settings"]').tap();

@@ -87,7 +87,7 @@ internal object StickerPeek {
         val c = P.colors
         if (shown != null) BackHandler { close() }
         Box(
-            Modifier.fillMaxSize().graphicsLayer { alpha = a }.background(c.background.copy(alpha = 0.86f))
+            Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = a }.background(c.background.copy(alpha = 0.86f))
                 // Held, the finger belongs to the page under it; with its menu up, a tap beside it puts it away.
                 .then(if (shown != null && menu) Modifier.pointerInput(Unit) { detectTapGestures { close() } } else Modifier),
         ) {
@@ -100,14 +100,14 @@ internal object StickerPeek {
                     key(s.ref) {
                         val grow = remember { Animatable(0.55f) }
                         LaunchedEffect(Unit) { grow.animateTo(1f, spring(0.68f, 340f)) }
-                        Box(Modifier.size(size.dp).graphicsLayer { scaleX = grow.value; scaleY = grow.value; alpha = ((grow.value - 0.5f) * 4f).coerceIn(0f, 1f) }) { s.art(Modifier.fillMaxSize()) }
+                        Box(Modifier.size(size.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = grow.value; scaleY = grow.value; alpha = ((grow.value - 0.5f) * 4f).coerceIn(0f, 1f) }) { s.art(Modifier.fillMaxSize()) }
                     }
                     Spacer(Modifier.height(20.dp))
                     // Its room is kept, so the sticker doesn't move as this comes.
                     Box(Modifier.height(104.dp), contentAlignment = Alignment.TopCenter) {
                         val m by animateFloatAsState(if (menu) 1f else 0f, spring(0.74f, 420f), label = "peekMenu")
                         if (m > 0.01f) Column(
-                            Modifier.width(230.dp).graphicsLayer { alpha = m.coerceIn(0f, 1f); scaleX = 0.86f + 0.14f * m; scaleY = scaleX; translationY = (1f - m) * -10.dp.toPx() }
+                            Modifier.width(230.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = m.coerceIn(0f, 1f); scaleX = 0.86f + 0.14f * m; scaleY = scaleX; translationY = (1f - m) * -10.dp.toPx() }
                                 .liquidGlass(c, RoundedCornerShape(22.dp)).padding(6.dp),
                         ) {
                             s.items.forEachIndexed { i, x ->

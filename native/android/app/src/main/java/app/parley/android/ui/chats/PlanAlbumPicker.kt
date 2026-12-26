@@ -195,7 +195,7 @@ private fun AlbumPick(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     val pop = remember { Animatable(0f) }
     LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 480f)) }
     Box(
-        modifier.size(64.dp).graphicsLayer { val s = 0.6f + 0.4f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
+        modifier.size(64.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.6f + 0.4f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
             .clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.1f))
             .semantics { contentDescription = t("calls.remove.remove") }.press(scaleTo = 0.92f, onClick = onRemove),
     ) {

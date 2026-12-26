@@ -305,7 +305,7 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
 
         // The card the clip is seen on (StoryFrame.kt), its corners rounded; with the crop tool open, only the ground.
         val onCard by animateFloatAsState(if (cropping != null) 0f else 1f, tween(200), label = "card")
-        Box(Modifier.offset(card.left.dp, card.top.dp).size(card.width.dp, card.height.dp).graphicsLayer { alpha = onCard }.clip(RoundedCornerShape(StoryMeasure.RADIUS)).background(Color(0xFF161614)))
+        Box(Modifier.offset(card.left.dp, card.top.dp).size(card.width.dp, card.height.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = onCard }.clip(RoundedCornerShape(StoryMeasure.RADIUS)).background(Color(0xFF161614)))
         // The clip: all of the turned picture with the crop tool open, the part kept otherwise.
         Box(
             Modifier.offset(bl.dp, bt.dp).size(bw.dp, bh.dp).then(if (cropping == null) Modifier.clip(RoundedCornerShape(if (box.height > card.height - 24f) StoryMeasure.RADIUS else 0.dp)) else Modifier)
@@ -340,7 +340,7 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
 
         // On the card, along its top: close, and the tools; under them the trim strip. The crop tool's own bar while it is open.
         val span = card.span(stageW)
-        Box(Modifier.align(Alignment.TopCenter).width((if (cropping != null) stageW else span).dp).padding(top = ((if (cropping != null) barTop else card.top) + StoryMeasure.EDGE).dp).graphicsLayer { alpha = chrome }) {
+        Box(Modifier.align(Alignment.TopCenter).width((if (cropping != null) stageW else span).dp).padding(top = ((if (cropping != null) barTop else card.top) + StoryMeasure.EDGE).dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = chrome }) {
             AnimatedContent(cropping != null, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { -it / 8 }) togetherWith fadeOut(tween(120)) }, label = "top") { inCrop ->
                 if (inCrop) Row(Modifier.fillMaxWidth().padding(horizontal = StoryMeasure.EDGE.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.height(44.dp).glassDark(CircleShape).press { cancelCrop() }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
@@ -377,7 +377,7 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         val main = cropping == null
         val mainA by animateFloatAsState(if (main) 1f else 0f, tween(200), label = "foot")
         if (mainA > 0f) Column(
-            Modifier.align(Alignment.TopCenter).padding(top = (card.top + StoryMeasure.EDGE + 52f).dp).width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp).graphicsLayer { alpha = chrome * mainA },
+            Modifier.align(Alignment.TopCenter).padding(top = (card.top + StoryMeasure.EDGE + 52f).dp).width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = chrome * mainA },
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (v.durationS > MAX_SECONDS + 0.5) Txt(t("media.editor.trimLong", "max" to MAX_SECONDS.toInt()), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.8f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -390,9 +390,9 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
             }) { s, e, moved -> changeStretch(s, e, moved) }
         }
         // Under the card: the caption, which rides up on the keys alone; then who sees it, when, and Send.
-        if (mainA > 0f) StoryCaption(caption, 700, Modifier.align(Alignment.BottomCenter).padding(bottom = card.capRest.dp).width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp).ridesOnKeys(card.capRest - 8f).graphicsLayer { alpha = chrome * mainA }) { caption = it }
+        if (mainA > 0f) StoryCaption(caption, 700, Modifier.align(Alignment.BottomCenter).padding(bottom = card.capRest.dp).width(span.dp).padding(horizontal = StoryMeasure.EDGE.dp).ridesOnKeys(card.capRest - 8f).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = chrome * mainA }) { caption = it }
         // Who sees it, when, and Send; the crop tool's shapes and turns while it is open.
-        AnimatedContent(main, Modifier.align(Alignment.BottomCenter).graphicsLayer { alpha = chrome }, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 6 }) togetherWith fadeOut(tween(120)) }, contentAlignment = Alignment.BottomCenter, label = "bar") { on ->
+        AnimatedContent(main, Modifier.align(Alignment.BottomCenter).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = chrome }, transitionSpec = { (fadeIn(tween(200)) + slideInVertically { it / 6 }) togetherWith fadeOut(tween(120)) }, contentAlignment = Alignment.BottomCenter, label = "bar") { on ->
             if (on) StoryFoot(span, choice, Modifier.padding(bottom = card.rest.dp)) {
                     if (sending) Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { Spinner(Color.White, 22.dp) }
                     else ShareButton(t("status.compose.shareVideo"), true, false, later = choice.at != null) {
@@ -723,7 +723,7 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
             // Where it is playing (out of the way while an end is held: the picture is finding the new place).
             val d = LocalDensity.current.density
             val headK by animateFloatAsState(if (holding) 0f else 1f, tween(160), label = "head")
-            Box(Modifier.graphicsLayer { translationX = wPx * (now / max(0.001, duration).toFloat()).coerceIn(0f, 1f) - d; alpha = headK }.padding(vertical = 4.dp).width(2.dp).fillMaxHeight().clip(CircleShape).background(Color.White))
+            Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationX = wPx * (now / max(0.001, duration).toFloat()).coerceIn(0f, 1f) - d; alpha = headK }.padding(vertical = 4.dp).width(2.dp).fillMaxHeight().clip(CircleShape).background(Color.White))
             Box(
                 Modifier.offset(x = (fx / d).dp).width((fw / d).dp).fillMaxHeight().border(3.dp, Color.White, RoundedCornerShape(14.dp)),
             ) {

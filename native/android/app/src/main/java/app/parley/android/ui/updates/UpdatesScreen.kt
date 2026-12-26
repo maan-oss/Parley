@@ -269,7 +269,7 @@ private fun PersonRow(p: StatusPerson, section: String, isMuted: Boolean, nav: N
             Txt(statusTime(p.latestAt), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 2.dp))
         }
         if (!quiet) Box(
-            Modifier.size(34.dp, 52.dp).clearAndSetSemantics {}.graphicsLayer { alpha = if (section == "seen") 0.8f else 1f }
+            Modifier.size(34.dp, 52.dp).clearAndSetSemantics {}.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (section == "seen") 0.8f else 1f }
                 .softShadow(RoundedCornerShape(9.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color(0x1F000000), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
                 .clip(RoundedCornerShape(9.dp)).background(Color(0xFF12110F)),
         ) { latest?.let { UpdateThumb(it) } }

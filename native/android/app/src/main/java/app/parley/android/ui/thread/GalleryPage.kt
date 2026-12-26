@@ -187,7 +187,7 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                 drawRoundRect(lerp(tint, c.surface, kk), r.topLeft, r.size, CornerRadius(corner))
             },
         )
-        Column(Modifier.fillMaxSize().graphicsLayer { alpha = ((grow.value - 0.45f) / 0.55f).coerceIn(0f, 1f); translationY = (1f - grow.value.coerceIn(0f, 1f)) * 24.dp.toPx() }) {
+        Column(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((grow.value - 0.45f) / 0.55f).coerceIn(0f, 1f); translationY = (1f - grow.value.coerceIn(0f, 1f)) * 24.dp.toPx() }) {
             // Back at the start (its arrow alone, no ground of its own), the gallery's name in the middle, and at the end All
             // photos, which opens the phone's own full picker; once a photo is picked it morphs into Send with the count, and
             // back to All photos when none are left. Send puts them in the chat's box, for words to go with them.
@@ -294,7 +294,7 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = 480f)) }
     val c = P.colors
     Box(
-        modifier.size(40.dp).graphicsLayer { val s = 0.5f + 0.5f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
+        modifier.size(40.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.5f + 0.5f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
             .clip(RoundedCornerShape(12.dp)).background(c.muted).press(scaleTo = 0.9f, onClick = onRemove),
     ) {
         // Loading: a small spinner where it will be, and the picture fades in over it.

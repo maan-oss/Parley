@@ -102,7 +102,7 @@ internal fun BoxScope.PresenceDot(mode: String, of: Dp) {
     LaunchedEffect(mode) { if (still) pop.snapTo(1f) else pop.animateTo(1f, Motion.springOf(0.3f, 0.3f)) }
     Box(
         Modifier.align(Alignment.TopEnd).offset(x = 3.dp, y = (-3).dp)
-            .graphicsLayer { scaleX = pop.value; scaleY = pop.value; alpha = ((pop.value - 0.2f) / 0.5f).coerceIn(0f, 1f) }
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = pop.value; scaleY = pop.value; alpha = ((pop.value - 0.2f) / 0.5f).coerceIn(0f, 1f) }
             .background(P.colors.background, CircleShape).padding(2.dp)
             .size(dot).background(modeColour(mode), CircleShape),
         contentAlignment = Alignment.Center,
@@ -197,7 +197,7 @@ internal fun BoxScope.ModePicker(size: Dp, grown: (Float) -> Unit = {}) {
                     layout(0, 0) { p.place((-h / 2).roundToInt(), (-h / 2).roundToInt()) }
                 }
                 .onGloballyPositioned { ModeTray.at = it.boundsInWindow() }
-                .graphicsLayer { shape = CircleShape; shadowElevation = 7.dp.toPx() * out.value.coerceIn(0f, 1f); ambientShadowColor = Color.Black.copy(alpha = 0.5f); spotShadowColor = Color.Black.copy(alpha = 0.5f) }
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; shape = CircleShape; shadowElevation = 7.dp.toPx() * out.value.coerceIn(0f, 1f); ambientShadowColor = Color.Black.copy(alpha = 0.5f); spotShadowColor = Color.Black.copy(alpha = 0.5f) }
                 .drawBehind { drawRoundRect(androidx.compose.ui.graphics.lerp(c.background, trayFace, out.value.coerceIn(0f, 1f)), cornerRadius = androidx.compose.ui.geometry.CornerRadius(this.size.height / 2)) },
         )
         MODES.forEachIndexed { i, m ->
@@ -231,14 +231,14 @@ internal fun BoxScope.ModePicker(size: Dp, grown: (Float) -> Unit = {}) {
                     .then(if (open || on) Modifier.semantics { contentDescription = names[i]; role = Role.RadioButton; selected = on; onClick { if (ModeTray.open) pick(i) else { over = i; ModeTray.open = true }; true } } else Modifier)
                     .background(ink(m), CircleShape),
                 contentAlignment = Alignment.Center,
-            ) { Box(Modifier.graphicsLayer { alpha = if (m.isNotEmpty()) 1f else ((out.value - 0.3f) / 0.5f).coerceIn(0f, 1f) }) { ModeGlyph(m, 18.dp) } }
+            ) { Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (m.isNotEmpty()) 1f else ((out.value - 0.3f) / 0.5f).coerceIn(0f, 1f) }) { ModeGlyph(m, 18.dp) } }
         }
         // The name of the one under the finger, over its own key, in a pill of its own that slides and widens with the words.
         val said by animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.3f, 0.2f) else tween(120), label = "modeName")
         val under by animateFloatAsState(over.toFloat(), Motion.springOf(0.3f, 0.12f), label = "modeAt")
         if (said > 0.01f) Box(
             Modifier.align(Alignment.Center).zIndex(3f).offset { androidx.compose.ui.unit.IntOffset((stepPx * under).roundToInt(), -((key / 2 + pad + 5.dp + 13.dp).roundToPx())) }.wrapContentSize(unbounded = true)
-                .graphicsLayer { alpha = said.coerceIn(0f, 1f); val s = 0.8f + 0.2f * said; scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0.5f, 1f); shape = CircleShape; shadowElevation = 5.dp.toPx(); ambientShadowColor = Color.Black.copy(alpha = 0.4f); spotShadowColor = Color.Black.copy(alpha = 0.4f) }
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = said.coerceIn(0f, 1f); val s = 0.8f + 0.2f * said; scaleX = s; scaleY = s; transformOrigin = TransformOrigin(0.5f, 1f); shape = CircleShape; shadowElevation = 5.dp.toPx(); ambientShadowColor = Color.Black.copy(alpha = 0.4f); spotShadowColor = Color.Black.copy(alpha = 0.4f) }
                 .background(trayFace, CircleShape).height(26.dp).padding(horizontal = 11.dp),
             contentAlignment = Alignment.Center,
         ) { TurningWords(names[over]) }

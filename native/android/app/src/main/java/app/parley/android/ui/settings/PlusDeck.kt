@@ -95,7 +95,7 @@ internal fun SiteArt(path: String, modifier: Modifier = Modifier, contentScale: 
     // One already kept is simply there; one still on its way fades in as it arrives, rather than popping in.
     val fade = remember(path) { androidx.compose.animation.core.Animatable(if (kept != null) 1f else 0f) }
     LaunchedEffect(bmp != null) { if (bmp != null && fade.value < 1f) fade.animateTo(1f, androidx.compose.animation.core.tween(240, easing = app.parley.android.ui.theme.Motion.Ease)) }
-    bmp?.let { Image(remember(it) { it.asImageBitmap() }, null, modifier.graphicsLayer { alpha = fade.value }, contentScale = contentScale) } ?: Box(modifier)
+    bmp?.let { Image(remember(it) { it.asImageBitmap() }, null, modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade.value }, contentScale = contentScale) } ?: Box(modifier)
 }
 
 /**
@@ -127,7 +127,7 @@ internal fun Ground(id: String, modifier: Modifier = Modifier) {
     val img by produceState(first, id) { if (value == null) value = Grounds.get(id) }
     val fade = remember(id) { androidx.compose.animation.core.Animatable(if (first != null) 1f else 0f) }
     LaunchedEffect(img != null) { if (img != null && fade.value < 1f) fade.animateTo(1f, tween(260)) }
-    img?.let { Image(it, null, modifier.fillMaxSize().graphicsLayer { alpha = fade.value }, contentScale = ContentScale.Crop) }
+    img?.let { Image(it, null, modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade.value }, contentScale = ContentScale.Crop) }
 }
 
 internal val DECK = listOf("stickers", "moving", "bubbles", "colours", "portrait", "ringtones")

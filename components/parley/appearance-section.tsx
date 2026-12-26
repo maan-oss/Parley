@@ -11,7 +11,7 @@ import * as motion from "motion/react-m";
 import { ChevronLeft, Clock3, Contrast, Ellipsis, LayoutGrid, MessageCircle, MessageSquareText, MoonStar, Palette, PanelTop, RotateCcw, Smartphone, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
 import { ACCENTS, CornerGlyph, NightKey, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
-import type { MessageStyle } from "@/lib/message-style";
+import { isMessageStyle, type MessageStyle } from "@/lib/message-style";
 import { DEFAULT_DARK_HOURS, chooseTheme, revealInwardNext, setPageTextScale } from "@/lib/theme";
 import { BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour } from "@/lib/bubbles";
 import { haptic } from "@/lib/haptics";
@@ -95,7 +95,7 @@ export function AppearanceSection() {
   const mode: ThemeMode = dark ? (s.darkBlack ? "black" : "night") : "day";
   const preset = presetFor(s.wallpaperDefault, mode);
   const accent = bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null;
-  const style: MessageStyle = (plus.has && s.messageStyle) || "bubbles";
+  const style: MessageStyle = plus.has && isMessageStyle(s.messageStyle) ? s.messageStyle : "bubbles";
   const words = usePreviewWords();
   const names = useStyleNames();
   const textRow = useRef<HTMLDivElement>(null);

@@ -147,7 +147,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
             }
         }
     }) {
-        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { alpha = 1f - open.value.coerceIn(0f, 1f) }) {
+        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - open.value.coerceIn(0f, 1f) }) {
             // Placed by hand from the screen's own left edge, in every language.
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
                 MeltingPhoto(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", HERO, photoTop, ::scrolled, pull, { grown.floatValue }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
@@ -161,7 +161,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
                     Column(Modifier.fillMaxWidth().padding(bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(Modifier.padding(top = 16.dp).size(HERO)) {
                             Box(Modifier.size(HERO).semantics { contentDescription = t("settings.section.account"); role = Role.Button }.press(scaleTo = 1f) { nav.push(Route.Account) })
-                            Box(Modifier.matchParentSize().graphicsLayer { alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) { ModePicker(HERO) { grown.floatValue = it } }
+                            Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) { ModePicker(HERO) { grown.floatValue = it } }
                         }
                         // The name's own room; the name itself is drawn once, over the page, and docks between the keys.
                         Spacer(Modifier.layout { m, c0 -> val h = (46.dp.toPx() + pull.room * pull.open).roundToInt(); val pl = m.measure(c0); layout(pl.width, h) { } })
@@ -196,29 +196,29 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
 }
 
 /**
- * Your name: large under the photo, it goes up with the page, grows small as it nears the keys and stays between them in a small glass
- * pill. One piece of text all the way, so nothing fades into anything.
+ * A profile's name: large under the photo, it goes up with the page, growing small all the way, and slows into its place between the
+ * keys. One piece of text that stands on nothing; what passes under it is behind the page's own strip of frosted glass (TopVeil).
+ * Where it is depends only on how far the page is scrolled, so it comes back exactly as it went.
  */
 @Composable
 internal fun HeroName(name: String, restTop: androidx.compose.ui.unit.Dp, dockTop: androidx.compose.ui.unit.Dp, screenW: androidx.compose.ui.unit.Dp, scrolled: () -> Float, pushed: () -> Float, seen: () -> Float) {
-    val c = P.colors
     val density = LocalDensity.current
     var wide by remember { mutableStateOf(0) }
     val restMid = with(density) { (restTop + 16.dp).toPx() }
     val dockMid = with(density) { (dockTop + 22.dp).toPx() }
-    val near = with(density) { 64.dp.toPx() }
+    val ease = with(density) { 16.dp.toPx() }
     // How small it is between the keys: 17 of 28, less for a long name.
     fun small(): Float = with(density) { minOf(17f / 28f, (screenW - 216.dp - 32.dp).toPx() / wide.coerceAtLeast(1)) }
-    fun mid() = maxOf(restMid + pushed() - scrolled(), dockMid)
-    fun docked(): Float { val p = (1f - (mid() - dockMid) / near).coerceIn(0f, 1f); return p * p * (3 - 2 * p) }
-    fun pill() = ((scrolled() - (restMid - dockMid) + near * 0.12f) / (near * 0.3f)).coerceIn(0f, 1f)
-    val pillH = 44.dp
-    Box(Modifier.fillMaxWidth().height(pillH).graphicsLayer { translationY = mid() - pillH.toPx() / 2f; alpha = seen() }, contentAlignment = Alignment.Center) {
-        Box(
-            Modifier.graphicsLayer { val p = pill(); alpha = p; val s = 0.86f + 0.14f * p; scaleX = s; scaleY = s }
-                .layout { m, _ -> val w = (wide * small() + 36.dp.toPx()).roundToInt(); val pl = m.measure(androidx.compose.ui.unit.Constraints.fixed(w, pillH.roundToPx())); layout(pl.width, pl.height) { pl.place(0, 0) } }
-                .liquidGlass(c, CircleShape),
-        )
+    // It rises with the page and slows as it nears its place, never stopping short (a soft floor in place of a hard one).
+    fun mid(): Float {
+        val above = restMid + pushed() - scrolled() - dockMid
+        val x = above / ease
+        return dockMid + if (x > 12f) above else if (x < -12f) 0f else ease * kotlin.math.ln(1f + kotlin.math.exp(x))
+    }
+    fun docked(): Float { val p = (1f - (mid() - dockMid) / (restMid - dockMid).coerceAtLeast(1f)).coerceIn(0f, 1f); return p * p * (3 - 2 * p) }
+    app.parley.android.ui.components.TopVeil(dockTop + 50.dp) { ((docked() - 0.86f) / 0.14f).coerceIn(0f, 1f) * seen() }
+    val tall = 44.dp
+    Box(Modifier.fillMaxWidth().height(tall).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = mid() - tall.toPx() / 2f; alpha = seen() }, contentAlignment = Alignment.Center) {
         Txt(name, P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center,
             modifier = Modifier.widthIn(max = screenW - 48.dp).onSizeChanged { wide = it.width }.graphicsLayer { val s = 1f + (small() - 1f) * docked(); scaleX = s; scaleY = s })
     }
@@ -320,24 +320,24 @@ private fun androidx.compose.foundation.layout.BoxScope.SearchMorph(nav: Navigat
         // The round key the … turns into, drawn off the pill's end.
         Box(
             Modifier.align(Alignment.TopEnd).padding(end = 16.dp).size(44.dp)
-                .graphicsLayer { alpha = (k * 1.6f).coerceIn(0f, 1f); val s = 0.7f + 0.3f * k; scaleX = s; scaleY = s }
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (k * 1.6f).coerceIn(0f, 1f); val s = 0.7f + 0.3f * k; scaleX = s; scaleY = s }
                 .then(if (k > 0.02f) Modifier.liquidGlass(c, CircleShape) else Modifier)
                 .then(if (searching) Modifier.semantics { contentDescription = t("common.close"); role = Role.Button }.press(scaleTo = 0.92f) { onClose() } else Modifier),
             contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.x, c.foreground, Modifier.graphicsLayer { alpha = (k * 1.7f - 0.7f).coerceIn(0f, 1f); rotationZ = (1f - k) * -45f }, size = 19.dp, stroke = 2.1f) }
+        ) { Icon(Lucide.x, c.foreground, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (k * 1.7f - 0.7f).coerceIn(0f, 1f); rotationZ = (1f - k) * -45f }, size = 19.dp, stroke = 2.1f) }
         Box(Modifier.offset(x = left).width((maxWidth - right - left).coerceAtLeast(44.dp)).height(44.dp).liquidGlass(c, CircleShape)) {
             Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(44.dp).then(if (!searching) Modifier.semantics { contentDescription = t("common.search"); role = Role.Button }.press(scaleTo = 0.9f) { onOpen() } else Modifier),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.search, if (searching) c.mutedForeground else c.foreground, size = 19.dp, stroke = 1.9f) }
-                if (k > 0.05f) Box(Modifier.weight(1f).graphicsLayer { alpha = ((k - 0.35f) / 0.5f).coerceIn(0f, 1f) }, contentAlignment = Alignment.CenterStart) {
+                if (k > 0.05f) Box(Modifier.weight(1f).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((k - 0.35f) / 0.5f).coerceIn(0f, 1f) }, contentAlignment = Alignment.CenterStart) {
                     if (query.isEmpty()) Txt(t("settings.search.placeholder"), P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground, maxLines = 1)
                     BasicTextField(query, { query = it }, singleLine = true, enabled = searching, textStyle = P.type.body.copy(fontSize = 16.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.fillMaxWidth().padding(end = 14.dp).focusRequester(focus).semantics { contentDescription = t("settings.search.placeholder") })
                 }
             }
             if (k < 0.6f) Box(
-                Modifier.align(Alignment.CenterEnd).size(44.dp).onGloballyPositioned { moreAt = it.boundsInWindow() }.graphicsLayer { alpha = 1f - (k * 1.8f).coerceIn(0f, 1f); val s = 1f - 0.35f * k; scaleX = s; scaleY = s }
+                Modifier.align(Alignment.CenterEnd).size(44.dp).onGloballyPositioned { moreAt = it.boundsInWindow() }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - (k * 1.8f).coerceIn(0f, 1f); val s = 1f - 0.35f * k; scaleX = s; scaleY = s }
                     .semantics { contentDescription = t("common.more"); role = Role.Button }.press(scaleTo = 0.9f) { onMore(moreAt) },
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f) }

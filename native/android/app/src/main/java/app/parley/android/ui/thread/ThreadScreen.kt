@@ -581,7 +581,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             val chipOpen: (MessageRow, Chip) -> Unit = { m, chip ->
                 val ch = chat
                 if (ch != null) when (chip) {
-                    is Chip.When -> remindSheet(m, ch, suggested = chip.at, onEvent = if (canEvent) ({ nav.push(Route.NewEvent(chatId, m.body.replace(Regex("\\s+"), " ").trim().take(80), chip.at)) }) else null)
+                    is Chip.When -> remindSheet(m, ch, suggested = chip.at, onEvent = if (canEvent) ({ eventSheet(chatId, m.body.replace(Regex("\\s+"), " ").trim().take(80), chip.at) }) else null)
                     is Chip.Money -> moneySheet(chip, if (m.mine) myId.orEmpty() else m.senderId, if (m.mine) "" else m.senderName)
                 }
             }
@@ -593,7 +593,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     reverseLayout = true,
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
-                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = swapIn.value }.underKeys(keysPx).then(if (portrait) Modifier.portraitFade(headH) else Modifier.edgeTop(status)),
+                    modifier = Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = swapIn.value }.underKeys(keysPx).then(if (portrait) Modifier.portraitFade(headH) else Modifier.edgeTop(status)),
                     contentPadding = remember(status, portraitOn, pins.isNotEmpty(), density) { FootPadding({ val k = seek.floatValue; val rest = if (portraitOn) 154f else 63f; status + (rest + (112f - rest) * k + (if (pins.isNotEmpty()) 58f * (1f - k) else 0f)).dp + with(density) { riskPx.intValue.toDp() } }, dockH, density, 12.dp) { keysPx() + dockFloor.below() } },
                 ) {
                     typer?.let { ty -> item(key = "typing", contentType = "typing") { TypingBubble(chatId, typing.isNotEmpty(), ty, typingLine, group) { if (typing.isEmpty()) typer = null } } }
@@ -688,7 +688,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             val stuckAlpha by animateFloatAsState(if (stuck) 1f else 0f, androidx.compose.animation.core.tween(300), label = "stuckDay")
             var shownDay by remember { mutableStateOf("") }
             if (stuck && day != null) shownDay = day.label
-            if (stuckAlpha > 0f) Box(Modifier.fillMaxWidth().padding(top = stuckAt).graphicsLayer { alpha = stuckAlpha }, contentAlignment = Alignment.TopCenter) { DayPill(shownDay) }
+            if (stuckAlpha > 0f) Box(Modifier.fillMaxWidth().padding(top = stuckAt).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = stuckAlpha }, contentAlignment = Alignment.TopCenter) { DayPill(shownDay) }
 
             // Back to the newest message, with how many new ones are waiting below (thread.tsx).
             AnimatedVisibility(
@@ -780,7 +780,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 add(AttachItem("audio", t("media.attach.audio"), Lucide.headphones) { pickAudio.launch(arrayOf("audio/*")) })
                 add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
                 if (payable) add(AttachItem("bill", t("thread.bill.menu"), Lucide.receipt) { billSheet(chatId, chat?.memberIds.orEmpty()) })
-                if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { nav.push(Route.NewEvent(chatId)) })
+                if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { eventSheet(chatId) })
                 if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
                 add(AttachItem("schedule", t("thread.schedule.menu"), Lucide.clock3) {
                     scheduleFromMenu(chatId, chat?.kind == "direct" && chat.otherId != meId, replyTo?.id) { replyTo = null }
@@ -792,7 +792,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height - dockFloor.below() }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()
                 // Searching, there is nothing to write: the box goes down out of sight, and is back as the search goes.
                 .layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height) { if (!searching || seek.floatValue < 0.96f) p.place(0, 0) } }
-                .graphicsLayer { val k = selK(); val s = if (searching) (seek.floatValue * 1.15f).coerceIn(0f, 1f) else 0f; alpha = ((1f - k * 1.7f).coerceIn(0f, 1f)) * (1f - s); translationY = k * 28.dp.toPx() + s * size.height }) {
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = selK(); val s = if (searching) (seek.floatValue * 1.15f).coerceIn(0f, 1f) else 0f; alpha = ((1f - k * 1.7f).coerceIn(0f, 1f)) * (1f - s); translationY = k * 28.dp.toPx() + s * size.height }) {
                 if (chat != null && chat.screen.isNotEmpty() && !chat.blocked) app.parley.android.ui.chats.RequestBar(chat, nav)
                 else if (chat != null && (chat.blocked || chat.exited)) app.parley.android.ui.chats.ClosedBar(chat) else if (heldBy != null && other != null) KeyHoldPanel(chat?.name.orEmpty().substringBefore(' '), other, heldBy) { nav.push(Route.SafetyNumber(other)) } else Column {
                 if (!listMode) ScheduledBar(chatId)
@@ -855,9 +855,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
         }
         Box(Modifier.fillMaxWidth()) {
-            Box(Modifier.graphicsLayer { alpha = (1f - selK() * 1.7f).coerceIn(0f, 1f) }) {
+            Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - selK() * 1.7f).coerceIn(0f, 1f) }) {
                 // The header steps aside as the search comes out of its ⋯ key, and is back as it goes in again.
-                Box(Modifier.graphicsLayer { alpha = (1f - seek.floatValue * 2.4f).coerceIn(0f, 1f) }) {
+                Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - seek.floatValue * 2.4f).coerceIn(0f, 1f) }) {
                     if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
                     else if (portraitOn) PortraitHeader(nav, chat, typing, group)
                     else ThreadHeader(nav, chat, typing, group, wallTone)
@@ -865,7 +865,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onStep = { seek.floatValue = it }, onLeave = { findLeaving = true }, onClose = { searching = false; findLeaving = false; query = ""; searchKind = "all" })
             }
             // Choosing: the header gives way to how many, and the rest of what one message offers.
-            if (choosing != null || selShown) Box(Modifier.graphicsLayer { alpha = ((selK() - 0.3f) / 0.7f).coerceIn(0f, 1f) }) {
+            if (choosing != null || selShown) Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((selK() - 0.3f) / 0.7f).coerceIn(0f, 1f) }) {
                 app.parley.android.ui.chats.SelectTop(picksNow.size, { choosing = null }) {
                     val one = picksNow.singleOrNull()?.let { byId[it] }
                     var box by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
@@ -1133,7 +1133,7 @@ private fun MessageLine(
                 val p = mm.measure(androidx.compose.ui.unit.Constraints.fixed(cc.maxWidth, h))
                 layout(cc.maxWidth, cc.maxHeight) { p.place(0, -up) }
             }
-                .graphicsLayer { alpha = maxOf(wash.value, pickWash) }.background(c.foreground.copy(alpha = 0.07f)),
+                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = maxOf(wash.value, pickWash) }.background(c.foreground.copy(alpha = 0.07f)),
         )
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 12.dp),
@@ -1216,7 +1216,7 @@ private fun MessageLine(
                 val pulled = (drag.value / line).coerceIn(0f, 1f)
                 if (pulled > 0.01f) Box(
                     Modifier.align(Alignment.CenterEnd).offset(x = 36.dp)
-                        .graphicsLayer { alpha = pulled; val sc = 0.6f + 0.4f * pulled; scaleX = sc; scaleY = sc }
+                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = pulled; val sc = 0.6f + 0.4f * pulled; scaleX = sc; scaleY = sc }
                         .size(28.dp).clip(CircleShape).background(if (armed) c.foreground else c.foreground.copy(alpha = 0.08f)),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.reply, if (armed) c.background else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }, size = 15.dp, stroke = 2f) }
@@ -1224,14 +1224,14 @@ private fun MessageLine(
                 val other = (-drag.value / line).coerceIn(0f, 1f)
                 if (other > 0.01f && quick != "off") Box(
                     Modifier.align(Alignment.CenterStart).offset(x = (-36).dp)
-                        .graphicsLayer { alpha = other; val sc = 0.6f + 0.4f * other; scaleX = sc; scaleY = sc }
+                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = other; val sc = 0.6f + 0.4f * other; scaleX = sc; scaleY = sc }
                         .size(28.dp).clip(CircleShape).background(if (armed) c.foreground else c.foreground.copy(alpha = 0.08f)),
                     contentAlignment = Alignment.Center,
                 ) { Icon(when (quick) { "react" -> Lucide.heart; "star" -> Lucide.star; "copy" -> Lucide.copy; else -> Lucide.forward }, if (armed) c.background else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop.value * if (quick == "forward") sign else 1f; scaleY = pop.value }, size = 15.dp, stroke = 2f) }
             }
         }
         // While choosing, a tap anywhere on the row picks it or lets it go (over the bubble, which takes no taps of its own then).
-        if (mine && pickShown) Box(Modifier.align(Alignment.CenterStart).padding(start = 12.dp).graphicsLayer { val k = pickK(); translationX = (k - 1f) * 34.dp.toPx(); alpha = k; val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }) { app.parley.android.ui.components.PickMark(isPicked) }
+        if (mine && pickShown) Box(Modifier.align(Alignment.CenterStart).padding(start = 12.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = pickK(); translationX = (k - 1f) * 34.dp.toPx(); alpha = k; val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }) { app.parley.android.ui.components.PickMark(isPicked) }
         if (picking) Box(Modifier.matchParentSize().pointerInput(m.id) { detectTapGestures(onLongPress = { onPick() }) { onPick() } }.semantics { contentDescription = m.body.take(40); selected = isPicked })
     }
 }
@@ -1420,7 +1420,7 @@ private fun ReactionChip(m: MessageRow, modifier: Modifier) {
     LaunchedEffect(Unit) { appear.animateTo(1f, Motion.webSpring) }
     Row(
         modifier
-            .graphicsLayer { alpha = ((appear.value - 0.5f) * 2f).coerceIn(0f, 1f); scaleX = appear.value; scaleY = appear.value; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f) }
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((appear.value - 0.5f) * 2f).coerceIn(0f, 1f); scaleX = appear.value; scaleY = appear.value; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0f) }
             .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 12.dp, spread = (-6).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 4.dp)))
             .height(26.dp)
             .clip(shape)
@@ -1533,7 +1533,7 @@ private fun DayPill(label: String, modifier: Modifier = Modifier) {
 
 /**
  * What this chat is, in a small card at the top of it (thread.tsx): that it is end-to-end encrypted, with a lock running in its
- * first line, and how long messages last when they disappear. A tap opens the chat's encryption.
+ * first line, and how long messages last when they disappear. It only says so: it isn't a key.
  */
 @Composable
 private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
@@ -1552,7 +1552,6 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
             Modifier
                 .widthIn(max = 380.dp)
                 .wallGlass(c, shape)
-                .then(if (!self && chat?.kind != "announcement") Modifier.press(scaleTo = 0.98f, onClick = onOpen) else Modifier)
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -1637,7 +1636,7 @@ private fun SearchHeader(query: String, onQuery: (String) -> Unit, kind: String,
         // What kind of message to look for: each a key of its own, lit where it is tapped; the lit one tapped again lets go.
         app.parley.android.ui.components.TapChips(
             listOf("media" to (Lucide.image to "info.media.tabMedia"), "links" to (Lucide.link2 to "info.media.tabLinks"), "docs" to (Lucide.fileText to "info.media.tabDocs"), "audio" to (Lucide.mic to "info.media.tabAudio")).map { (k, look) -> app.parley.android.ui.components.ChipChoice(k, t(look.second), icon = look.first) },
-            kind.takeIf { it != "all" }, Modifier.graphicsLayer { alpha = ((come - 0.3f) / 0.7f).coerceIn(0f, 1f); translationY = (1f - come) * -8.dp.toPx() }.semantics { contentDescription = t("thread.search.filters") }, padding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 18.dp),
+            kind.takeIf { it != "all" }, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((come - 0.3f) / 0.7f).coerceIn(0f, 1f); translationY = (1f - come) * -8.dp.toPx() }.semantics { contentDescription = t("thread.search.filters") }, padding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 18.dp),
         ) { k -> onKind(if (kind == k) "all" else k) }
     }
 }
@@ -1684,8 +1683,7 @@ private fun Modifier.portraitFade(head: androidx.compose.ui.unit.Dp): Modifier =
 
 /**
  * The Plus chat style "Portrait" (portrait-head.tsx): the picture large in the middle, under it one glass tile with the name and
- * how they are; a round glass back key at one side, and at the other the call key (it opens downward into a voice and a video
- * call) and the … key. A tap on the picture or the name opens the chat's info.
+ * how they are; a round glass back key at one side, and at the other the call key (its picker is classic's own, CallPicker) and the … key. A tap on the picture or the name opens the chat's info.
  */
 @Composable
 private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean) {
@@ -1711,6 +1709,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     }
     val openInfo = { if (chat?.kind == "group") nav.push(Route.GroupInfo(chat.id)) else chat?.otherId?.let { nav.push(Route.Person(it)) } ?: Unit }
     val call = headerCall(chat)
+            val going by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
     val glassKey = Modifier.size(44.dp).liquidGlass(c, CircleShape)
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
         Box(Modifier.align(Alignment.TopStart).morphKey("back", "arrow") { Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
@@ -1761,7 +1760,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             }
         }
         Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
-            if (chat != null && !selfChat && !chat.blocked && chat.kind != "announcement") CallUnfold(onVoice = { call(false) }, onVideo = { call(true) })
+            if (chat != null && !selfChat && !chat.blocked && chat.kind != "announcement") CallPicker(chat, chat.kind == "group" && going.containsKey(chat.id), call)
             if (chat != null && selfChat) Box(glassKey.semantics { contentDescription = t("info.media.title") }.press(scaleTo = 0.92f) { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.folder, c.foreground, size = 19.dp, stroke = 1.8f)
             }
@@ -1770,31 +1769,6 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f)
             }
         }
-    }
-}
-
-/** portrait-head.tsx CallUnfold: the call key opens downward into a voice call (where the key was) and a video call under it. */
-@Composable
-private fun CallUnfold(onVoice: () -> Unit, onVideo: () -> Unit) {
-    val c = P.colors
-    var open by remember { mutableStateOf(false) }
-    val k by androidx.compose.animation.core.animateFloatAsState(if (open) 1f else 0f, if (open) Motion.springOf(0.34f) else Motion.springOf(0.24f), label = "unfold")
-    // Folds back by itself after a while, as a tap elsewhere folds it on the website.
-    LaunchedEffect(open) { if (open) { delay(4000); open = false } }
-    // The key's own box grows with its pill, so the video call under it is on a solid face and can be tapped (a key drawn
-    // outside its box is neither).
-    Box(Modifier.width(44.dp).height(44.dp + 46.dp * k).morphKey("call", "call") { Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 19.dp, stroke = 1.8f) }) {
-        Box(
-            Modifier.fillMaxSize()
-                .liquidGlass(c, RoundedCornerShape(22.dp)),
-        )
-        Box(Modifier.size(44.dp).semantics { contentDescription = t("thread.call.voice"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { if (open) { open = false; onVoice() } else open = true }, contentAlignment = Alignment.Center) {
-            Icon(app.parley.android.ui.icons.Glyphs.phone, c.foreground, size = 19.dp, stroke = 1.8f)
-        }
-        if (k > 0.01f) Box(
-            Modifier.offset(y = 46.dp * k).size(44.dp).graphicsLayer { alpha = k }.semantics { contentDescription = t("thread.call.video"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { open = false; onVideo() },
-            contentAlignment = Alignment.Center,
-        ) { Icon(app.parley.android.ui.icons.Glyphs.video, c.foreground, size = 21.dp, stroke = 1.8f) }
     }
 }
 
@@ -2087,8 +2061,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     .press(scaleTo = 0.92f) { if (recording) { dropVoice(); return@press }; if (!attachOpen) { focus.clearFocus(); keyboard?.hide(); panel = false }; onAttach() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Lucide.plus, c.foreground, Modifier.graphicsLayer { val k = rec.value; rotationZ = turn + 90f * k; alpha = (1f - 1.4f * k).coerceIn(0f, 1f); val s = 1f - 0.5f * k; scaleX = s; scaleY = s }, size = 24.dp, stroke = 1.9f)
-                if (recording || rec.value > 0.01f) Icon(Lucide.trash2, c.destructive, Modifier.graphicsLayer { val k = rec.value; rotationZ = -40f * (1f - k); alpha = (1.4f * k - 0.4f).coerceIn(0f, 1f); val s = 0.5f + 0.5f * k; scaleX = s; scaleY = s }, size = 21.dp, stroke = 1.9f)
+                Icon(Lucide.plus, c.foreground, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = rec.value; rotationZ = turn + 90f * k; alpha = (1f - 1.4f * k).coerceIn(0f, 1f); val s = 1f - 0.5f * k; scaleX = s; scaleY = s }, size = 24.dp, stroke = 1.9f)
+                if (recording || rec.value > 0.01f) Icon(Lucide.trash2, c.destructive, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = rec.value; rotationZ = -40f * (1f - k); alpha = (1.4f * k - 0.4f).coerceIn(0f, 1f); val s = 0.5f + 0.5f * k; scaleX = s; scaleY = s }, size = 21.dp, stroke = 1.9f)
             }
             Spacer(Modifier.width(8.dp))
             val pill = RoundedCornerShape(24.dp)
@@ -2142,7 +2116,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     Box(Modifier.weight(1f)) {
                     Row(
-                        Modifier.fillMaxWidth().graphicsLayer { val k = rec.value; alpha = (1f - 1.4f * k).coerceIn(0f, 1f); translationX = -14.dp.toPx() * k },
+                        Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = rec.value; alpha = (1f - 1.4f * k).coerceIn(0f, 1f); translationX = -14.dp.toPx() * k },
                         verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                     // Emoji and stickers at the start of the pill; while the panel is up, the same key brings the keyboard back.
@@ -2161,8 +2135,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         contentAlignment = Alignment.Center,
                     ) {
                         val k by animateFloatAsState(if (panel) 1f else 0f, androidx.compose.animation.core.tween(200), label = "face")
-                        Icon(Lucide.smile, c.mutedForeground, Modifier.graphicsLayer { alpha = 1f - k; val s = 1f - 0.5f * k; scaleX = s; scaleY = s }, size = 22.dp, stroke = 1.8f)
-                        Icon(Lucide.keyboard, c.foreground, Modifier.graphicsLayer { alpha = k; val s = 0.5f + 0.5f * k; scaleX = s; scaleY = s }, size = 22.dp, stroke = 1.8f)
+                        Icon(Lucide.smile, c.mutedForeground, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - k; val s = 1f - 0.5f * k; scaleX = s; scaleY = s }, size = 22.dp, stroke = 1.8f)
+                        Icon(Lucide.keyboard, c.foreground, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = k; val s = 0.5f + 0.5f * k; scaleX = s; scaleY = s }, size = 22.dp, stroke = 1.8f)
                     }
                     val enterSends = repo.settings.collectAsStateWithLifecycle().value.optBoolean("enterToSend")
                     Box(Modifier.weight(1f).heightIn(min = 40.dp, max = 168.dp).padding(horizontal = 4.dp, vertical = 9.dp)) {
@@ -2173,7 +2147,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         val quiet = SendFlight.quiet[chatId] == true || leaving != null
                         val hint by animateFloatAsState(if (quiet) 0f else 1f, if (quiet) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "hint")
                         if (text.isEmpty() && leaving != null) BasicText(leaving.text, style = words.copy(color = c.foreground))
-                        else if (text.isEmpty()) Txt(if (editing != null) t("thread.composer.editPlaceholder") else t("thread.composer.placeholder"), words, color = c.mutedForeground, maxLines = 1, modifier = Modifier.graphicsLayer { alpha = hint })
+                        else if (text.isEmpty()) Txt(if (editing != null) t("thread.composer.editPlaceholder") else t("thread.composer.placeholder"), words, color = c.mutedForeground, maxLines = 1, modifier = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = hint })
                         BasicTextField(
                             value = field,
                             onValueChange = { field = it },
@@ -2213,7 +2187,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                             for ((f, icon) in listOf(0 to Lucide.mic, 1 to app.parley.android.ui.icons.Glyphs.send, 2 to Lucide.check)) {
                                 val here = f == (if (face == 3) 1 else face)
                                 val on by animateFloatAsState(if (here) 1f else 0f, Motion.springOf(0.32f), label = "keyFace")
-                                if (here || on > 0.01f) Icon(icon, c.metalText, Modifier.graphicsLayer { alpha = (1.6f * on - 0.6f).coerceIn(0f, 1f); val s = 0.4f + 0.6f * on; scaleX = s; scaleY = s; rotationZ = (if (f == 0) 50f else -50f) * (1f - on) }, size = if (f == 0) 20.dp else 18.dp, stroke = if (f == 0) 1.9f else 2f)
+                                if (here || on > 0.01f) Icon(icon, c.metalText, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.6f * on - 0.6f).coerceIn(0f, 1f); val s = 0.4f + 0.6f * on; scaleX = s; scaleY = s; rotationZ = (if (f == 0) 50f else -50f) * (1f - on) }, size = if (f == 0) 20.dp else 18.dp, stroke = if (f == 0) 1.9f else 2f)
                             }
                         }
                 }
@@ -2329,10 +2303,10 @@ private fun VoiceStrip(recorder: app.parley.android.data.VoiceRecorder, k: () ->
         modifier.fillMaxWidth().height(40.dp)
             // Nothing under it is pressed through it.
             .pointerInput(Unit) { detectTapGestures { } }
-            .graphicsLayer { val on = k(); alpha = (1.45f * on - 0.45f).coerceIn(0f, 1f); translationX = 18.dp.toPx() * (1f - on) }.padding(start = 12.dp, end = 10.dp),
+            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val on = k(); alpha = (1.45f * on - 0.45f).coerceIn(0f, 1f); translationX = 18.dp.toPx() * (1f - on) }.padding(start = 12.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(9.dp).graphicsLayer { alpha = dot.value; val s = k().coerceIn(0f, 1f); scaleX = s; scaleY = s }.clip(CircleShape).background(c.destructive))
+        Box(Modifier.size(9.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = dot.value; val s = k().coerceIn(0f, 1f); scaleX = s; scaleY = s }.clip(CircleShape).background(c.destructive))
         Spacer(Modifier.width(9.dp))
         Txt("%d:%02d".format(elapsed / 60000, (elapsed / 1000) % 60), P.type.callout.copy(fontFeatureSettings = "tnum"), color = c.foreground, weight = FontWeight.Medium)
         Spacer(Modifier.width(12.dp))
@@ -2546,7 +2520,7 @@ private fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> 
             val lift by animateFloatAsState(if (hovered == e) 1f else 0f, androidx.compose.animation.core.tween(150), label = "lift")
             Box(
                 Modifier.size(40.dp)
-                    .graphicsLayer { alpha = inn.value.coerceIn(0f, 1f); translationY = (1f - inn.value) * 8f * density - lift * 6.dp.toPx(); val s = (0.6f + 0.4f * inn.value) * (1f + 0.25f * lift); scaleX = s; scaleY = s }
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = inn.value.coerceIn(0f, 1f); translationY = (1f - inn.value) * 8f * density - lift * 6.dp.toPx(); val s = (0.6f + 0.4f * inn.value) * (1f + 0.25f * lift); scaleX = s; scaleY = s }
                     .clip(CircleShape).background(if (mine == e) c.foreground.copy(alpha = 0.1f) else if (hovered == e) c.foreground.copy(alpha = 0.06f) else Color.Transparent)
                     .semantics { contentDescription = t("thread.react.with", "emoji" to e); role = androidx.compose.ui.semantics.Role.Button }
                     .press(scaleTo = 0.92f, haptic = true) { onReact(e) },
@@ -2557,7 +2531,7 @@ private fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> 
         val inn = remember { Animatable(0f) }
         LaunchedEffect(Unit) { delay(170); inn.animateTo(1f, Motion.webSpring) }
         Box(
-            Modifier.size(40.dp).graphicsLayer { alpha = inn.value.coerceIn(0f, 1f); val s = 0.6f + 0.4f * inn.value; scaleX = s; scaleY = s }
+            Modifier.size(40.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = inn.value.coerceIn(0f, 1f); val s = 0.6f + 0.4f * inn.value; scaleX = s; scaleY = s }
                 .clip(CircleShape).background(c.foreground.copy(alpha = 0.06f))
                 .semantics { contentDescription = t("thread.react.more"); role = androidx.compose.ui.semantics.Role.Button }
                 .press(scaleTo = 0.92f, onClick = onMore),
