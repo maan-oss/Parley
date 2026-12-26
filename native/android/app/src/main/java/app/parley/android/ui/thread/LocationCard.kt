@@ -479,7 +479,7 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
     WayCard(
         m.id, if (point) lat to lng else null, dest?.let { it.optDouble("lat") to it.optDouble("lng") }?.takeIf { running || !point }, WayPerson(who.first, who.second, who.third), running, fresh,
         name = who.first.trim().substringBefore(' '),
-        state = if (!running) null else if (quiet) WayState(false, t("thread.location.updated", "time" to Fmt.clock(updated))) else WayState(true, t("thread.location.mode.live")),
+        since = if (running && quiet) t("thread.location.updated", "time" to Fmt.clock(updated)) else null,
         line = headline,
         modifier = Modifier.width(262.dp).press(enabled = point, scaleTo = 0.985f, onClick = open),
         chip = { if (running && left != null) EtaChip(m.id, updated, left, Modifier.align(Alignment.TopStart)) },

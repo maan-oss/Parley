@@ -50,8 +50,6 @@ html[data-reduce-motion="true"] :is(.song, .song-art, .song-track, .state-button
 @keyframes way-line { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .way-pop { animation: way-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 820ms backwards; }
 @keyframes way-pop { from { opacity: 0; scale: 0.2; } }
-.way-live { animation: way-live 1.8s ease-in-out infinite; }
-@keyframes way-live { 0%, 100% { box-shadow: 0 0 0 0 rgb(75 224 122 / 0.5); } 60% { box-shadow: 0 0 0 5px rgb(75 224 122 / 0); } }
 
 /* A bill: everyone's shares, and the key, make and close their own room. */
 .bill-fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 180ms; }
@@ -59,9 +57,9 @@ html[data-reduce-motion="true"] :is(.song, .song-art, .song-track, .state-button
 .bill-fold[data-open] { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 420ms cubic-bezier(0.32, 0.72, 0, 1), opacity 240ms 60ms; }
 .pop-in { animation: pop-in 320ms cubic-bezier(0.25, 1.35, 0.5, 1) backwards; }
 @keyframes pop-in { from { opacity: 0; scale: 0.4; } }
-html[data-reduce-motion="true"] :is(.way-line, .way-pop, .way-live, .pop-in) { animation: none !important; }
+html[data-reduce-motion="true"] :is(.way-line, .way-pop, .pop-in) { animation: none !important; }
 html[data-reduce-motion="true"] .bill-fold { transition-duration: 1ms; }
-@media (prefers-reduced-motion: reduce) { :is(.way-line, .way-pop, .way-live, .pop-in) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { :is(.way-line, .way-pop, .pop-in) { animation: none !important; } }
 
 /* The time on a card that is dark whatever the page is. */
 .card-stamp { --muted-foreground: rgb(255 255 255 / 0.7); }

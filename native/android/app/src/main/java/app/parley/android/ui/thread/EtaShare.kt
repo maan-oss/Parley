@@ -171,7 +171,7 @@ internal fun EtaShareRow(ask: MessageRow, messages: List<MessageRow>, indent: Bo
             val me = repo.me.value
             WayCard(
                 "eta-${ask.id}", s.at.latitude to s.at.longitude, s.dest.lat to s.dest.lng, WayPerson(me?.name.orEmpty(), me?.hue ?: 0, me?.photo.orEmpty()), running = true, fresh = true,
-                name = me?.name.orEmpty().trim().substringBefore(' '), state = null,
+                name = me?.name.orEmpty().trim().substringBefore(' '), since = null,
                 line = if (s.dest.name.isNotEmpty()) t("thread.location.toGoPlace", "distance" to distance(s.away), "place" to s.dest.name) else t("thread.location.toGo", "distance" to distance(s.away)),
                 modifier = Modifier.clip(RoundedCornerShape(22.dp)), chip = { EtaChip("eta-${ask.id}", 0L, s.away) },
             )

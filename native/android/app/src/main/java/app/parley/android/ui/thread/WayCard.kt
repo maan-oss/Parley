@@ -57,22 +57,18 @@ import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.P
 
 // Someone on their way, as one dark card (components/parley/way-card.tsx): the streets at night, a solid line to where they are going,
-// their photo riding on it, how long they still need at the top, and their name with Live at the foot.
+// their photo riding on it, how long they still need at the top, and their name at the foot.
 
 private val WAY = Color(0xFF1E96FF)
-private val LIVE = Color(0xFF4BE07A)
 // The map runs out into the card's own colour under the words.
 private val WAY_GROUND = Color(0xFF0E1014)
 private val WAY_FOOT = arrayOf(0f to WAY_GROUND.copy(alpha = 0f), 0.16f to WAY_GROUND.copy(alpha = 0.10f), 0.32f to WAY_GROUND.copy(alpha = 0.34f), 0.48f to WAY_GROUND.copy(alpha = 0.68f), 0.62f to WAY_GROUND.copy(alpha = 0.92f), 0.72f to WAY_GROUND, 1f to WAY_GROUND)
 
 internal class WayPerson(val name: String, val hue: Int, val photo: String)
 
-/** Live with its dot, or a plain word, beside the name. */
-internal class WayState(val live: Boolean, val words: String)
-
 @Composable
 internal fun WayCard(
-    seed: String, from: Pair<Double, Double>?, to: Pair<Double, Double>?, person: WayPerson, running: Boolean, fresh: Boolean, name: String, state: WayState?, line: String,
+    seed: String, from: Pair<Double, Double>?, to: Pair<Double, Double>?, person: WayPerson, running: Boolean, fresh: Boolean, name: String, since: String?, line: String,
     modifier: Modifier = Modifier, chip: @Composable BoxScope.() -> Unit = {}, action: @Composable BoxScope.() -> Unit = {}, stamp: @Composable () -> Unit = {},
 ) {
     val still = LocalReduceMotion.current
@@ -126,15 +122,14 @@ internal fun WayCard(
             if (ready) Txt("© OpenStreetMap", P.type.caption.copy(fontSize = 9.sp, lineHeight = 11.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = 78.dp))
         }
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(132.dp).background(Brush.verticalGradient(*WAY_FOOT)))
+        // A little shade for the words at the top.
+        Box(Modifier.align(Alignment.TopCenter).fillMaxWidth().height(56.dp).background(Brush.verticalGradient(listOf(WAY_GROUND.copy(alpha = 0.6f), WAY_GROUND.copy(alpha = 0f)))))
         chip()
         action()
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Txt(name, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                if (state != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    if (state.live) LiveDot()
-                    Txt(state.words, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = if (state.live) LIVE else Color.White.copy(alpha = 0.65f), weight = FontWeight.Medium, maxLines = 1)
-                }
+                if (since != null) Txt(since, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.65f), weight = FontWeight.Medium, maxLines = 1)
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Txt(line, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = Color.White.copy(alpha = 0.72f), maxLines = 1, modifier = Modifier.weight(1f))
@@ -144,24 +139,13 @@ internal fun WayCard(
     }
 }
 
-@Composable
-private fun LiveDot() {
-    val still = LocalReduceMotion.current
-    val p = if (still) 1f else rememberInfiniteTransition(label = "live").animateFloat(0f, 1f, infiniteRepeatable(tween(1800), RepeatMode.Restart), label = "p").value
-    Box(Modifier.size(6.dp).drawBehind { drawCircle(LIVE, size.width / 2 + 5.dp.toPx() * p, alpha = 0.5f * (1f - p)); drawCircle(LIVE) })
-}
-
-/** The minutes left, on a small dark chip over the map, turning over as they fall. A guess from the distance reads "~" until they have been watched coming closer. */
+/** The minutes left, in plain words over the map, turning over as they fall. A guess from the distance reads "~" until they have been watched coming closer. */
 @Composable
 internal fun EtaChip(id: String, tick: Long, left: Double, modifier: Modifier = Modifier) {
     val real = remember(id, tick) { OnTheWay.minutes(id) }
     val guess = roughWay(left)
     val minutes = real ?: guess.first
-    val car = if (real != null) OnTheWay.riding(id) else guess.second
     val measure = if (minutes < 90) android.icu.util.Measure(minutes, android.icu.util.MeasureUnit.MINUTE) else android.icu.util.Measure(Math.round(minutes / 6.0) / 10.0, android.icu.util.MeasureUnit.HOUR)
     val words = (if (real == null) "~" else "") + android.icu.text.MeasureFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.SHORT).format(measure)
-    Row(modifier.padding(10.dp).height(27.dp).background(Color.Black.copy(alpha = 0.62f), CircleShape).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Icon(if (car) Lucide.carFront else Lucide.footprints, Color.White, size = 14.dp, stroke = 2.1f)
-        RollText(words, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
-    }
+    RollText(words, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.75f), Offset(0f, 2f), 14f)), modifier.padding(start = 12.dp, top = 10.dp), color = Color.White, weight = FontWeight.SemiBold)
 }

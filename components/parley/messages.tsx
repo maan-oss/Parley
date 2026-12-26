@@ -4385,7 +4385,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
               fresh={fresh}
               chip={chip}
               name={(sender?.name ?? "?").split(" ")[0]}
-              live={running ? (quiet ? { dot: false, text: t("thread.location.updated", { time: format.clock(live.at) }) } : { dot: true, text: t("thread.location.mode.live") }) : null}
+              since={running && quiet ? t("thread.location.updated", { time: format.clock(live.at) }) : undefined}
               line={
                 running || !arrival ? (
                   headline

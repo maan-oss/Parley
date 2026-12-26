@@ -1,11 +1,11 @@
 "use client";
 
 // Someone on their way, as one dark card (native/android ui/thread/WayCard.kt): the streets at night, a solid line to where they are
-// going, their photo riding on it, how long they still need at the top, and their name with Live at the foot.
+// going, their photo riding on it, how long they still need at the top, and their name at the foot.
 import "./x-motion.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { Car, Flag, Footprints } from "lucide-react";
+import { Flag } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { User } from "@/lib/types";
 import type { LatLng } from "@/lib/google-maps";
@@ -31,7 +31,7 @@ function Rider({ user, running }: { user: User | undefined; running: boolean }) 
   );
 }
 
-export function WayCard({ id, from, to, user, running = true, fresh = false, chip, name, live, line, stamp, action, className }: {
+export function WayCard({ id, from, to, user, running = true, fresh = false, chip, name, since, line, stamp, action, className }: {
   id: string;
   from: LatLng | null;
   to: LatLng | null;
@@ -41,8 +41,8 @@ export function WayCard({ id, from, to, user, running = true, fresh = false, chi
   fresh?: boolean;
   chip?: ReactNode;
   name: string;
-  // Beside the name: Live, with its dot, or a plain word.
-  live?: { dot: boolean; text: string } | null;
+  // Beside the name, when nothing has come for a while: when it last did.
+  since?: string;
   line?: ReactNode;
   stamp?: ReactNode;
   action?: ReactNode;
@@ -101,17 +101,13 @@ export function WayCard({ id, from, to, user, running = true, fresh = false, chi
         </motion.span>
       )}
       <span aria-hidden className="way-foot" />
+      {chip && <span aria-hidden className="absolute inset-x-0 top-0 h-14 bg-linear-to-b from-[#0e1014]/60 to-transparent" />}
       {chip}
       {action}
       <div className="absolute inset-x-0 bottom-0 px-3 pb-2.5">
         <p className="flex items-center gap-1.5 text-[15px] leading-[20px] font-semibold">
           <span dir="auto" className="min-w-0 truncate">{name}</span>
-          {live && (
-            <span className={cn("flex shrink-0 items-center gap-1 text-[12.5px] font-medium", live.dot ? "text-[#4be07a]" : "text-white/65")}>
-              {live.dot && <span aria-hidden className="way-live size-[6px] rounded-full bg-[#4be07a]" />}
-              {live.text}
-            </span>
-          )}
+          {since && <span className="shrink-0 text-[12.5px] font-medium text-white/65">{since}</span>}
         </p>
         <div className="flex items-end gap-2">
           <p dir="auto" suppressHydrationWarning className="min-w-0 flex-1 truncate text-start text-[12.5px] leading-[17px] text-white/72">{line}</p>
@@ -127,7 +123,7 @@ export function WayCard({ id, from, to, user, running = true, fresh = false, chi
 const seen = new Map<string, { at: number; left: number; lastAt: number; last: number }>();
 export function EtaChip({ id, left, at }: { id: string; left: number; at?: number }) {
   const { locale } = useI18n();
-  let { minutes, car } = roughWay(left);
+  let { minutes } = roughWay(left);
   let rough = true;
   if (at !== undefined) {
     let s = seen.get(id);
@@ -142,16 +138,13 @@ export function EtaChip({ id, left, at }: { id: string; left: number; at?: numbe
       const real = Math.ceil(s.last / (gone / took) / 60);
       if (real >= 1 && real <= 600) {
         minutes = real;
-        car = gone / took > 3.5;
         rough = false;
       }
     }
   }
-  const Mark = car ? Car : Footprints;
   const unit = minutes < 90 ? new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short" }).format(minutes) : new Intl.NumberFormat(locale, { style: "unit", unit: "hour", unitDisplay: "short", maximumFractionDigits: 1 }).format(minutes / 60);
   return (
-    <span className="absolute start-2.5 top-2.5 z-[2] flex h-[27px] items-center gap-[6px] rounded-full bg-black/62 px-[10px] text-[12.5px] font-semibold text-white" data-eta={minutes} data-eta-rough={rough ? "" : undefined}>
-      <Mark size={14} strokeWidth={2.1} aria-hidden />
+    <span className="absolute start-3 top-2.5 z-[2] text-[15px] leading-5 font-semibold text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.75)]" data-eta={minutes} data-eta-rough={rough ? "" : undefined}>
       <RollText text={rough ? `~${unit}` : unit} />
     </span>
   );
