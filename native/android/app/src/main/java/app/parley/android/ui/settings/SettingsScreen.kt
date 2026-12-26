@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -152,7 +153,7 @@ private fun askSignOut(scope: kotlinx.coroutines.CoroutineScope) {
 @Composable
 fun Group(content: @Composable () -> Unit) {
     // ui.tsx Group: a card of rows, 24 under it (mb-6).
-    Card(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) { Column { content() } }
+    Card(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) { Column(Modifier.animateContentSize(if (app.parley.android.ui.theme.LocalReduceMotion.current) androidx.compose.animation.core.snap() else app.parley.android.ui.theme.Motion.springOf(0.36f))) { content() } }
 }
 
 @Composable
@@ -168,12 +169,12 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
                 .press(scaleTo = 0.985f, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { Icon(icon, if (danger) c.danger else c.foreground, size = 22.dp, stroke = 1.8f) }
+            Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.components.SwapIcon(icon, if (danger) c.danger else c.foreground, size = 22.dp, stroke = 1.8f) }
             Column(Modifier.weight(1f)) {
                 Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), color = titleColor ?: if (danger) c.danger else c.foreground)
                 if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = subLines, modifier = Modifier.padding(top = 2.dp))
             }
-            if (value != null) Txt(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)
+            if (value != null) app.parley.android.ui.components.MorphWords(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), c.mutedForeground)
             if (trailingButton != null) app.parley.android.ui.components.Button(trailingButton.first, small = true, onClick = trailingButton.second)
             trailing?.invoke()
             if (chevron && !danger && trailingButton == null && trailing == null) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)

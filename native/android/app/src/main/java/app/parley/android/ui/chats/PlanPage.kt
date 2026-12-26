@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.redGlass
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.clearGlass
@@ -553,7 +554,7 @@ internal fun PlanContent(
                     Icon(Lucide.calendarOff, accent, size = 22.dp, stroke = 1.8f)
                     Txt(if (isMaker) t("chats.plan.offYou") else t("chats.plan.offBy", "name" to first(makerName)), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
                     if (isMaker && act != null) Row(
-                        Modifier.padding(top = 12.dp).height(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(scaleTo = 0.96f, haptic = true) { act.again() }.padding(horizontal = 20.dp),
+                        Modifier.padding(top = 12.dp).height(42.dp).glass(P.colors, CircleShape).press(scaleTo = 0.96f, haptic = true) { act.again() }.padding(horizontal = 20.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(Lucide.copy, Color.White, size = 16.dp, stroke = 2f)
@@ -634,7 +635,7 @@ internal fun PlanContent(
                                     Txt(hoursWords(time) + " · " + t("chats.plan.canMake", "count" to can.size), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                                 }
                             }
-                            if (isMaker && !off && !picked && act != null) Box(Modifier.height(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(scaleTo = 0.95f) { act.pickTime(i) }.padding(horizontal = 13.dp), contentAlignment = Alignment.Center) {
+                            if (isMaker && !off && !picked && act != null) Box(Modifier.height(32.dp).glass(P.colors, CircleShape).press(scaleTo = 0.95f) { act.pickTime(i) }.padding(horizontal = 13.dp), contentAlignment = Alignment.Center) {
                                 Txt(t("chats.plan.pick"), P.type.caption.copy(fontSize = 12.sp), weight = FontWeight.SemiBold)
                             }
                             if (picked) Icon(Lucide.check, c.foreground, size = 18.dp, stroke = 2.4f)
@@ -882,8 +883,8 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
                                 }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Box(Modifier.weight(1f).height(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f) { done.add(p.who); host.guest(p.who, false) }, contentAlignment = Alignment.Center) { Txt(t("calls.remove.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold) }
-                                Box(Modifier.weight(1f).height(42.dp).clip(CircleShape).background(Color.White).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f, haptic = true) { done.add(p.who); host.guest(p.who, true) }, contentAlignment = Alignment.Center) { Txt(t("calls.request.approve"), P.type.subhead.copy(fontSize = 15.sp), color = Color(0xFF111111), weight = FontWeight.SemiBold) }
+                                Box(Modifier.weight(1f).height(42.dp).glass(P.colors, CircleShape).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f) { done.add(p.who); host.guest(p.who, false) }, contentAlignment = Alignment.Center) { Txt(t("calls.remove.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold) }
+                                Box(Modifier.weight(1f).height(42.dp).metal(P.colors, CircleShape).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f, haptic = true) { done.add(p.who); host.guest(p.who, true) }, contentAlignment = Alignment.Center) { Txt(t("calls.request.approve"), P.type.subhead.copy(fontSize = 15.sp), color = P.colors.metalText, weight = FontWeight.SemiBold) }
                             }
                         }
                     }
@@ -925,11 +926,11 @@ private fun planConfirm(title: String, body: String, label: String, run: () -> U
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
             Txt(body, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.72f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.weight(1f).height(52.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).press(scaleTo = 0.97f) { close() }, contentAlignment = Alignment.Center) {
+                Box(Modifier.weight(1f).height(52.dp).glass(P.colors, CircleShape).press(scaleTo = 0.97f) { close() }, contentAlignment = Alignment.Center) {
                     Txt(t("common.cancel"), P.type.headline.copy(fontSize = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
                 }
-                Box(Modifier.weight(1f).height(52.dp).clip(CircleShape).background(Color(0xFFFF453A)).press(scaleTo = 0.97f, haptic = true) { close(); run() }, contentAlignment = Alignment.Center) {
-                    Txt(label, P.type.headline.copy(fontSize = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
+                Box(Modifier.weight(1f).height(52.dp).redGlass(P.colors, CircleShape).press(scaleTo = 0.97f, haptic = true) { close(); run() }, contentAlignment = Alignment.Center) {
+                    Txt(label, P.type.headline.copy(fontSize = 17.sp), color = P.colors.danger, weight = FontWeight.SemiBold)
                 }
             }
         }
@@ -1004,7 +1005,7 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     Column(modifier.fillMaxWidth().tile().padding(start = 14.dp, end = 14.dp, top = 16.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             TileHead(Lucide.images, t("chats.plan.photos"), accent, Modifier.weight(1f))
-            if (ordered.size > 1) Row(Modifier.height(32.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).press(scaleTo = 0.95f, onClick = onAlbum).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (ordered.size > 1) Row(Modifier.height(32.dp).glass(P.colors, CircleShape).press(scaleTo = 0.95f, onClick = onAlbum).padding(start = 12.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 Txt(t("chats.plan.albumOpen", "count" to Fmt.number(ordered.size)), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 1)
                 Icon(Lucide.chevronRight, Color.White, size = 15.dp, stroke = 2.2f)
             } else if (ordered.isNotEmpty()) Txt(Fmt.number(ordered.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
@@ -1033,7 +1034,7 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
         if (failed) Txt(t("chats.plan.photoFailed"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         if (batch > 0) UploadPill(batch, landed, shots)
         else if (canAdd && room > 0) Row(
-            Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).press(scaleTo = 0.98f, haptic = true) { albumPicker(room, add) },
+            Modifier.fillMaxWidth().height(46.dp).glass(P.colors, CircleShape).press(scaleTo = 0.98f, haptic = true) { albumPicker(room, add) },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
             Icon(Lucide.imagePlus, Color.White, size = 17.dp, stroke = 2f)
@@ -1138,7 +1139,7 @@ private fun TopBar(top: androidx.compose.ui.unit.Dp, onBack: () -> Unit, end: @C
 private fun BringButton(on: Boolean, onClick: () -> Unit) {
     val c = P.colors
     val metal by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, tween(200), label = "bring")
-    Box(Modifier.height(36.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).press(scaleTo = 0.96f, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.height(36.dp).glass(c, CircleShape).press(scaleTo = 0.96f, onClick = onClick), contentAlignment = Alignment.Center) {
         Box(Modifier.matchParentSize().graphicsLayer { alpha = metal }.metal(c, CircleShape))
         Txt(t("chats.plan.illBring"), P.type.subhead.copy(fontSize = 13.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(horizontal = 14.dp).graphicsLayer { alpha = 1f - metal; translationY = -metal * 6.dp.toPx() })
         Row(Modifier.graphicsLayer { alpha = metal; translationY = (1f - metal) * 6.dp.toPx() }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

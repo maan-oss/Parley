@@ -153,7 +153,7 @@ fun ChoiceRows(options: List<Pair<String, String>>, chosen: String, onChoose: (S
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Txt(label, P.type.bodyMedium, modifier = Modifier.weight(1f))
-                if (value == chosen) Icon(Lucide.check, c.foreground, size = 20.dp, stroke = 2.4f)
+                app.parley.android.ui.components.PopMark(value == chosen) { Icon(Lucide.check, c.foreground, size = 20.dp, stroke = 2.4f) }
             }
             if (k < options.lastIndex) Divider(start = 16.dp)
         }
@@ -719,7 +719,7 @@ fun NotificationsScreen(nav: Navigator) {
                                 Txt(t("settings.tone.${tone}Hint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
                             }
                         }
-                        Box(Modifier.size(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("settings.notify.play", "tone" to name) }.press(scaleTo = 0.92f) { Tones.play(tone) }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(32.dp).glass(c, CircleShape).semantics { contentDescription = t("settings.notify.play", "tone" to name) }.press(scaleTo = 0.92f) { Tones.play(tone) }, contentAlignment = Alignment.Center) {
                             Icon(Lucide.play, c.foreground, size = 14.dp, stroke = 1.8f)
                         }
                     }

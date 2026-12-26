@@ -88,6 +88,9 @@ enum class Tab(val key: String, val icon: LineIcon) {
     val label: String get() = app.parley.android.data.t(key)
 }
 
+/** The tab that was open before this one, for which side the next comes in from. */
+private var lastTab = Tab.Chats
+
 /** Space the floating tab bar takes at the foot of a tab's list, so its last row can scroll clear of it. */
 val TabBarClearance = 96.dp
 
@@ -129,15 +132,24 @@ fun MainScreen(nav: Navigator) {
         Box(Modifier.fillMaxSize().glassSource(behind)) { for (t in if (tab in opened) opened.toList() else opened.toList() + tab) {
             key(t) {
                 val on = t == tab
+                // The tab gone to comes in from the side it lies on; what is in it, the first time, rises into place.
+                val coming = app.parley.android.ui.components.rememberComing(on)
+                val born = remember { app.parley.android.ui.components.PageBorn() }
+                val from = remember(on) { if (on) lastTab.also { lastTab = t } else t }
                 Box(
                     Modifier
                         .fillMaxSize()
                         .layout { m, c ->
                             val p = m.measure(c)
-                            layout(p.width, p.height) { if (on) p.place(0, 0) }
+                            layout(p.width, p.height) {
+                                if (on) p.placeWithLayer(0, 0) {
+                                    val k = coming.value
+                                    if (k < 1f) { alpha = (k * 1.5f).coerceIn(0f, 1f); translationX = (1f - k) * 34.dp.toPx() * when { t.ordinal > from.ordinal -> 1f; t.ordinal < from.ordinal -> -1f; else -> 0f } }
+                                }
+                            }
                         },
                 ) {
-                    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalTabShown provides on) { holder.SaveableStateProvider(t.name) {
+                    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalTabShown provides on, app.parley.android.ui.components.LocalPageBorn provides (if (t == Tab.Chats) null else born)) { holder.SaveableStateProvider(t.name) {
                         when (t) {
                             Tab.Chats -> ChatsScreen(nav)
                             Tab.Updates -> UpdatesScreen(nav)
@@ -208,7 +220,7 @@ private fun TabRow(unread: Int, tint: Color, open: Boolean, onPick: (Tab) -> Uni
                         Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-6).dp).border(2.dp, c.background, CircleShape).padding(2.dp)
                             .height(17.dp).widthIn(min = 17.dp).clip(CircleShape).background(c.badge).padding(horizontal = 4.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Txt(if (unread > 99) "99+" else app.parley.android.data.Fmt.number(unread), P.type.tab.copy(fontSize = 10.sp, lineHeight = 17.sp), color = c.badgeText, weight = androidx.compose.ui.text.font.FontWeight.Bold) }
+                    ) { app.parley.android.ui.components.RollText(if (unread > 99) "99+" else app.parley.android.data.Fmt.number(unread), P.type.tab.copy(fontSize = 10.sp, lineHeight = 17.sp), color = c.badgeText, weight = androidx.compose.ui.text.font.FontWeight.Bold) }
                 }
                 Txt(t.label, P.type.tab.copy(lineHeight = 13.75.sp), color = tint, maxLines = 1)
             }

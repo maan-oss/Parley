@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SizeTransform
@@ -170,7 +172,7 @@ internal fun splitCosts(people: List<Person>): Split {
     return Split(total, heads, if (heads > 0) pot / heads else 0, out)
 }
 
-private fun minor(currency: String): Int = runCatching { java.util.Currency.getInstance(currency).defaultFractionDigits.coerceAtLeast(0) }.getOrDefault(2)
+internal fun minor(currency: String): Int = runCatching { java.util.Currency.getInstance(currency).defaultFractionDigits.coerceAtLeast(0) }.getOrDefault(2)
 
 /**
  * A number that turns over to its new figures (RollingText): each figure that changed rolls up, or down when it falls, the rest
@@ -259,17 +261,17 @@ internal fun PlanCosts(
                 Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Txt(money(x.optLong("cents")), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold)
                     if (p.who == me && live && people.size > 1) Box(
-                        Modifier.height(28.dp).clip(CircleShape).background(Color.White).semantics { role = Role.Button }.press(scaleTo = 0.94f) {
+                        Modifier.height(28.dp).metal(P.colors, CircleShape).semantics { role = Role.Button }.press(scaleTo = 0.94f) {
                             val others = people.filter { it.who != me }.map { SplitPerson(it.who, it.name, hue(it.who), photoOf(it.who)) }
                             splitSheet(x.optString("what"), x.optLong("cents"), currency, me, others, with, plan.optString("title")) { ids ->
                                 savePaid(paidNow.mapIndexed { j, y -> if (j != i) y else JSONObject(y.toString()).apply { remove("with"); if (ids.isNotEmpty()) put("with", JSONArray(ids)) } })
                             }
                         }.padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Txt(t("chats.plan.split"), P.type.footnote.copy(fontSize = 12.5.sp), color = Color(0xFF111111), weight = FontWeight.SemiBold) }
+                    ) { Txt(t("chats.plan.split"), P.type.footnote.copy(fontSize = 12.5.sp), color = P.colors.metalText, weight = FontWeight.SemiBold) }
                 }
                 if (p.who == me && live) Box(
-                    Modifier.size(24.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).semantics { contentDescription = t("common.delete"); role = Role.Button }
+                    Modifier.size(24.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("common.delete"); role = Role.Button }
                         .press(scaleTo = 0.88f) { savePaid(paidNow.filterIndexed { j, _ -> j != i }) },
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.x, Color.White.copy(alpha = 0.8f), size = 12.dp, stroke = 2.8f) }
@@ -292,7 +294,7 @@ internal fun PlanCosts(
                             Txt(money(x.cents), P.type.body.copy(fontSize = 14.5.sp, fontFeatureSettings = "tnum"), color = if (strong) c.foreground else c.mutedForeground, weight = if (strong) FontWeight.SemiBold else FontWeight.Normal)
                         }
                         if (fromMe && live) Row(
-                            Modifier.fillMaxWidth().height(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).semantics { role = Role.Button }
+                            Modifier.fillMaxWidth().height(40.dp).glass(P.colors, CircleShape).semantics { role = Role.Button }
                                 .press(scaleTo = 0.97f) { saveSettled(settled + JSONObject().put("to", x.to).put("cents", x.cents)) },
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         ) {
@@ -339,94 +341,99 @@ private val CURRENCIES = listOf(
     "GHS", "ZAR", "EGP", "MAD", "TRY", "ILS", "RUB", "UAH", "PLN", "CZK", "HUF", "RON", "SEK", "NOK", "DKK", "CHF",
 )
 
-/** Also a bill split in a chat (thread/BillCard.kt), with its own title and key, `people` to pick between, and no notes. */
-internal fun expenseSheet(
-    startCurrency: String, onCurrency: ((String) -> Unit)?, title: String? = null, saveLabel: String? = null, ready: () -> Boolean = { true }, people: (@Composable () -> Unit)? = null,
-    onSave: (JSONObject) -> Unit,
-) {
+/** What a press on the keypad makes of what is typed so far: digits, one point, no more decimals than the currency has. */
+internal fun typedMoney(typed: String, k: Char, digits: Int): String = when {
+    k == '<' -> typed.dropLast(1)
+    k == '.' -> if (digits == 0 || '.' in typed) typed else typed.ifEmpty { "0" } + "."
+    '.' in typed && typed.substringAfter('.').length >= digits -> typed
+    '.' !in typed && typed.length >= 8 -> typed
+    typed == "0" -> k.toString()
+    else -> typed + k
+}
+
+private val point: Char get() = java.text.DecimalFormatSymbols.getInstance(app.parley.android.data.Fmt.javaLocale).decimalSeparator
+
+/** An amount as it will be written, with the decimals typed so far. */
+internal fun moneyWords(typed: String, currency: String): String {
+    val whole = typed.substringBefore('.').ifEmpty { "0" }
+    return formatPrice((whole.toLongOrNull() ?: 0L) * Math.pow(10.0, minor(currency).toDouble()).toLong(), currency) + if ('.' in typed) point + typed.substringAfter('.') else ""
+}
+
+/** The keys an amount is typed on. */
+@Composable
+internal fun MoneyPad(digits: Int, modifier: Modifier = Modifier, tall: androidx.compose.ui.unit.Dp = 50.dp, onKey: (Char) -> Unit) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf("123", "456", "789", (if (digits > 0) "." else " ") + "0<").forEach { line ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                line.forEach { k ->
+                    val label = if (k == '<') t("chats.plan.deleteDigit") else if (k == '.') point.toString() else app.parley.android.data.Fmt.number(k.digitToIntOrNull() ?: 0)
+                    if (k == ' ') Box(Modifier.weight(1f)) else Box(
+                        Modifier.weight(1f).height(tall).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.95f) { onKey(k) }.glass(P.colors, RoundedCornerShape(16.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        if (k == '<') Icon(Lucide.delete, Color.White, size = 23.dp, stroke = 1.9f)
+                        else Txt(label, P.type.title.copy(fontSize = 23.sp), color = Color.White, weight = FontWeight.Medium, modifier = Modifier.clearAndSetSemantics { })
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The currency an amount is in, and the others to pick from. */
+@Composable
+internal fun CurrencyPicker(currency: String, onPick: (String) -> Unit) {
+    var listing by remember { mutableStateOf(false) }
+    androidx.compose.animation.AnimatedContent(listing, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, contentAlignment = Alignment.Center, label = "currency") { open ->
+        if (!open) Row(
+            Modifier.height(34.dp).semantics { contentDescription = t("chats.plan.currency") + " " + currency; role = Role.Button }.press(scaleTo = 0.95f) { listing = true }.glass(P.colors, CircleShape).padding(horizontal = 13.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) { app.parley.android.ui.components.CurrencyFlag(currency, 18.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
+        else Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            (listOf(currency) + CURRENCIES.filter { it != currency }).forEach { code ->
+                Row(Modifier.height(34.dp).semantics { selected = code == currency; role = Role.Button }.press(scaleTo = 0.95f) { listing = false; if (code != currency) onPick(code) }.then(if (code == currency) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).padding(start = 9.dp, end = 13.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    app.parley.android.ui.components.CurrencyFlag(code, 18.dp)
+                    Txt(code, P.type.subhead.copy(fontSize = 13.5.sp), color = if (code == currency) P.colors.metalText else Color.White, weight = FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+internal fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?, onSave: (JSONObject) -> Unit) {
     var typed by mutableStateOf("")
     var what by mutableStateOf("")
     var note by mutableStateOf("")
     var saved by mutableStateOf(false)
     var currency by mutableStateOf(startCurrency)
-    InviteSheets.show(title ?: t("chats.plan.addExpense")) { close ->
+    InviteSheets.show(t("chats.plan.addExpense")) { close ->
         val digits = minor(currency)
         val feel = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()
-        val point = java.text.DecimalFormatSymbols.getInstance(app.parley.android.data.Fmt.javaLocale).decimalSeparator
         val cents = typed.toBigDecimalOrNull()?.movePointRight(digits)?.toLong() ?: 0L
-        // The amount as it will be written, with the decimals typed so far.
-        val shown = remember(typed, currency) {
-            val whole = typed.substringBefore('.').ifEmpty { "0" }
-            val frac = if ('.' in typed) typed.substringAfter('.') else null
-            formatPrice((whole.toLongOrNull() ?: 0L) * Math.pow(10.0, digits.toDouble()).toLong(), currency) + (if (frac != null) point + frac else "")
-        }
-        fun press(k: Char) {
-            feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            typed = when {
-                k == '<' -> typed.dropLast(1)
-                k == '.' -> if (digits == 0 || '.' in typed) typed else typed.ifEmpty { "0" } + "."
-                '.' in typed && typed.substringAfter('.').length >= digits -> typed
-                '.' !in typed && typed.length >= 8 -> typed
-                typed == "0" -> k.toString()
-                else -> typed + k
-            }
-        }
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.padding(top = 10.dp, bottom = 12.dp)) {
-                RollingText(shown, P.type.title.copy(fontSize = 52.sp, lineHeight = 60.sp, letterSpacing = (-1.5).sp), if (typed.isEmpty()) Color.White.copy(alpha = 0.3f) else Color.White, fromLeft = true)
+            Box(Modifier.padding(top = 4.dp, bottom = 8.dp)) {
+                RollingText(remember(typed, currency) { moneyWords(typed, currency) }, P.type.title.copy(fontSize = 52.sp, lineHeight = 60.sp, letterSpacing = (-1.5).sp), if (typed.isEmpty()) Color.White.copy(alpha = 0.3f) else Color.White, fromLeft = true)
             }
             // Its maker sets the currency for the whole plan.
-            if (onCurrency != null) {
-                var listing by remember { mutableStateOf(false) }
-                Row(
-                    Modifier.height(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).semantics { contentDescription = t("chats.plan.currency") + " " + currency; role = Role.Button }.press(scaleTo = 0.95f) { listing = !listing }.padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) { app.parley.android.ui.components.CurrencyFlag(currency, 20.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
-                AnimatedVisibility(listing) {
-                    Row(Modifier.padding(top = 10.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        (listOf(currency) + CURRENCIES.filter { it != currency }).forEach { code ->
-                            Row(Modifier.height(40.dp).clip(CircleShape).background(if (code == currency) Color.White else Color.White.copy(alpha = 0.1f)).semantics { selected = code == currency }.press(scaleTo = 0.95f) { currency = code; typed = typed.substringBefore('.'); listing = false }.padding(start = 9.dp, end = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                                app.parley.android.ui.components.CurrencyFlag(code, 22.dp)
-                                Txt(code, P.type.subhead.copy(fontSize = 13.5.sp), color = if (code == currency) Color(0xFF111111) else Color.White, weight = FontWeight.SemiBold)
-                            }
-                        }
-                    }
-                }
-            } else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
-            people?.invoke()
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            if (onCurrency != null) CurrencyPicker(currency) { currency = it; typed = typed.substringBefore('.') }
+            else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
                 // What it was, and anything to say about it: one group, a fine line between.
                 Column(Modifier.fillMaxWidth().inviteGroup()) {
                     InviteField(what, { what = it }, t("settings.account.name"), max = COST_CHARS, bare = true)
-                    if (title == null) Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
-                    if (title == null) InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS, bare = true)
+                    Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
+                    InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS, bare = true)
                 }
-                Box(Modifier.height(4.dp))
-                listOf("123", "456", "789", (if (digits > 0) "." else " ") + "0<").forEach { line ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        line.forEach { k ->
-                            val label = if (k == '<') t("chats.plan.deleteDigit") else if (k == '.') point.toString() else app.parley.android.data.Fmt.number(k.digitToIntOrNull() ?: 0)
-                            if (k == ' ') Box(Modifier.weight(1f)) else Box(
-                                Modifier.weight(1f).height(52.dp).clip(RoundedCornerShape(16.dp)).background(Color.White.copy(alpha = if (k.isDigit()) 0.1f else 0.05f))
-                                    .semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.95f) { press(k) },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                if (k == '<') Icon(Lucide.delete, Color.White, size = 24.dp, stroke = 1.9f)
-                                else Txt(label, P.type.title.copy(fontSize = 24.sp), color = Color.White, weight = FontWeight.Medium, modifier = Modifier.clearAndSetSemantics { })
-                            }
-                        }
-                    }
-                }
-                Box(Modifier.height(4.dp))
-                InviteButton(if (saved && saveLabel == null) t("chats.plan.saved") else saveLabel ?: t("chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank() && ready()) {
+                MoneyPad(digits, Modifier.padding(top = 10.dp, bottom = 10.dp)) { k -> feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); typed = typedMoney(typed, k, digits) }
+                InviteButton(t(if (saved) "chats.plan.saved" else "chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank()) {
                     if (saved) return@InviteButton
                     saved = true
                     feel.performHapticFeedback(HapticFeedbackType.LongPress)
                     val cost = JSONObject().put("what", what.trim().replace(Regex("\\s+"), " ").take(COST_CHARS)).put("cents", cents).apply { note.trim().replace(Regex("\\s+"), " ").takeIf { it.isNotEmpty() }?.let { put("note", it) } }
                     if (currency != startCurrency) onCurrency?.invoke(currency)
                     onSave(cost)
-                    scope.launch { if (saveLabel == null) delay(420); close() }
+                    scope.launch { delay(420); close() }
                 }
             }
         }

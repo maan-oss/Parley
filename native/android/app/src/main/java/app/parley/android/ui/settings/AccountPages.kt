@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.redGlass
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.remembered
 import android.content.Intent
@@ -929,7 +930,7 @@ object Passkeys {
                                 P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground,
                             )
                         }
-                        Box(Modifier.height(32.dp).clip(CircleShape).background(c.danger.copy(alpha = 0.1f)).press(scaleTo = 0.96f) {
+                        Box(Modifier.height(32.dp).redGlass(c, CircleShape).press(scaleTo = 0.96f) {
                             Confirm.show(t("settings.passkeys.removeTitle"), t("settings.passkeys.removeText"), t("settings.passkeys.remove"), danger = true) {
                                 scope.launch {
                                     val res = repo.action("passkeyRemove", JSONArray().put(p.optString("id")).toString())

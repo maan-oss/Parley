@@ -401,7 +401,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
             <p className="text-[17px] leading-snug font-semibold tracking-[-0.01em]" dir="auto">{isMaker ? t("chats.plan.offYou") : t("chats.plan.offBy", { name: first(wire.creator.name) })}</p>
             {/* Its maker can start it again as a new plan, everything kept but the time. */}
             {isMaker && (
-              <button type="button" onClick={() => setDuplicating(true)} className="mt-3 flex h-[42px] items-center gap-2 rounded-full bg-white/16 px-5 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.96]" data-plan-again>
+              <button type="button" onClick={() => setDuplicating(true)} className="mt-3 flex h-[42px] items-center gap-2 rounded-full glass-tile px-5 text-[15px] font-semibold transition-[background-color,scale] active:scale-[0.96]" data-plan-again>
                 <Copy size={16} strokeWidth={2} aria-hidden />
                 {t("chats.plan.duplicate")}
               </button>
@@ -596,7 +596,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
               <PlanOnTheWay chatId={chatId} dest={{ lat: plan.where.lat, lng: plan.where.lon, name: plan.where.name }} />
             )}
             <div className="px-4 pt-3.5 pb-4">
-              <a href={mapsUrl} onClick={toMaps} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white/16 text-[15px] font-semibold transition-[background-color,scale] hover:bg-white/22 active:scale-[0.98]" data-plan-directions>
+              <a href={mapsUrl} onClick={toMaps} target="_blank" rel="noopener noreferrer" className="flex h-11 w-full items-center justify-center gap-2 rounded-full glass-tile text-[15px] font-semibold transition-[background-color,scale] active:scale-[0.98]" data-plan-directions>
                 <MapPin size={17} strokeWidth={2} aria-hidden />
                 {t("thread.location.openMaps")}
               </a>

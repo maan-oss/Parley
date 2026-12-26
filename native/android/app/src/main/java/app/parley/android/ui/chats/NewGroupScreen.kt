@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -139,13 +140,13 @@ fun NewGroupScreen(nav: Navigator) {
                 Box(Modifier.weight(1f).fillMaxWidth().reachUnder { headH }) {
                 LazyColumn(Modifier.fillMaxSize().fadeUnder { headH }, state = listState, contentPadding = PaddingValues(top = headDp, bottom = 16.dp, end = if (unpickedContacts.size >= 2 && app.parley.android.data.Release.LETTER_INDEX) app.parley.android.ui.components.railRoom() else 0.dp)) {
                     if (picked.isNotEmpty()) item(key = "h-picked") { ListLabel(t("chats.group.selected"), top = 0.dp) }
-                    items(picked, key = { "p:" + it.id }) { u -> PickPerson(u, true) { toggle(u) } }
+                    items(picked, key = { "p:" + it.id }) { u -> androidx.compose.foundation.layout.Column(moves()) { PickPerson(u, true) { toggle(u) } } }
                     if (unpickedContacts.isNotEmpty()) item(key = "h-contacts") { ListLabel(t("chats.new.contacts"), top = 12.dp) }
-                    items(unpickedContacts, key = { "c:" + it.id }) { u -> PickPerson(u, false) { toggle(u) } }
+                    items(unpickedContacts, key = { "c:" + it.id }) { u -> androidx.compose.foundation.layout.Column(moves()) { PickPerson(u, false) { toggle(u) } } }
                     val asking = q.trim().length >= 2 || q.filter { it.isDigit() }.length >= 4
                     if (asking && (searching || others.isNotEmpty())) {
                         item(key = "h-others") { ListLabel(if (searching) t("common.searching") else t("chats.new.onParley"), top = 12.dp) }
-                        items(others, key = { "o:" + it.id }) { u -> PickPerson(u, false) { toggle(u) } }
+                        items(others, key = { "o:" + it.id }) { u -> androidx.compose.foundation.layout.Column(moves()) { PickPerson(u, false) { toggle(u) } } }
                     }
                     if (contacts.isEmpty() && q.trim().length < 2 && picked.isEmpty()) item(key = "empty") {
                         EmptyState(app.parley.android.ui.components.Art.Contacts, t("chats.empty.action"), t("chats.empty.text"), compact = true)

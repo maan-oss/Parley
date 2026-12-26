@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.hinted
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -121,15 +123,15 @@ internal object InviteSheets {
                     Box(Modifier.padding(top = 7.dp).size(width = 38.dp, height = 5.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.3f)))
                     Box(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 14.dp)) {
                         Box(
-                            Modifier.align(Alignment.CenterStart).size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f))
+                            Modifier.align(Alignment.CenterStart).size(36.dp).glass(P.colors, CircleShape)
                                 .semantics { contentDescription = t("common.close") }.press(scaleTo = 0.92f) { close() },
                             contentAlignment = Alignment.Center,
                         ) { Icon(Lucide.x, Color.White, size = 17.dp, stroke = 2.4f) }
                         Txt(s.title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White, weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 1, modifier = Modifier.align(Alignment.Center).padding(horizontal = 64.dp))
                         if (s.done != null) Box(
-                            Modifier.align(Alignment.CenterEnd).height(36.dp).clip(CircleShape).background(Color.White).press(scaleTo = 0.95f) { s.onDone?.invoke(); close() }.padding(horizontal = 15.dp),
+                            Modifier.align(Alignment.CenterEnd).height(36.dp).metal(P.colors, CircleShape).press(scaleTo = 0.95f) { s.onDone?.invoke(); close() }.padding(horizontal = 15.dp),
                             contentAlignment = Alignment.Center,
-                        ) { Txt(s.done, P.type.subhead.copy(fontSize = 15.sp), color = Color(0xFF111111), weight = FontWeight.Bold) }
+                        ) { Txt(s.done, P.type.subhead.copy(fontSize = 15.sp), color = P.colors.metalText, weight = FontWeight.Bold) }
                     }
                 }
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { s.content(this, close) }
@@ -157,11 +159,11 @@ internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String
     }
 }
 
-/** The one filled button at the foot of a sheet: white, full width, as Apple Invites' Send Reply is. */
+/** The one filled button at the foot of a sheet: the app's metal, full width. */
 @Composable
 internal fun InviteButton(label: String, enabled: Boolean = true, onClick: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().height(52.dp).clip(CircleShape).background(if (enabled) Color.White else Color.White.copy(alpha = 0.25f)).press(enabled = enabled, scaleTo = 0.97f, haptic = true, onClick = onClick),
+        Modifier.fillMaxWidth().height(52.dp).then(if (enabled) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).press(enabled = enabled, scaleTo = 0.97f, haptic = true, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { Txt(label, P.type.headline.copy(fontSize = 17.sp), color = if (enabled) Color(0xFF111111) else Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold) }
+    ) { Txt(label, P.type.headline.copy(fontSize = 17.sp), color = if (enabled) P.colors.metalText else Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold) }
 }

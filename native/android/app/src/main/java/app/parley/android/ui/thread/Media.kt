@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.clearGlass
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import app.parley.android.ui.components.hinted
@@ -114,10 +116,10 @@ class ViewerWho(val name: String, val hue: Int, val photo: String, val at: Long)
  */
 @Composable
 fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, title: String? = null, actions: @Composable () -> Unit = {}, onBack: () -> Unit) {
-    val back = if (ink == Color.White) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.08f)
+    val back = if (ink == Color.White) Modifier.clearGlass(CircleShape) else Modifier.glass(app.parley.android.ui.theme.Light, CircleShape)
     Row(modifier.statusBarsPadding().padding(start = 10.dp, end = 12.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(back).semantics { contentDescription = app.parley.android.data.t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
+            Modifier.size(40.dp).then(back).semantics { contentDescription = app.parley.android.data.t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.arrowLeft, ink, size = 20.dp, stroke = 2f) }
         if (who != null) {
@@ -137,9 +139,9 @@ fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, tit
 /** A round key in the viewer's top bar (back, share, save), on a light wash that reads over the photo. */
 @Composable
 internal fun ViewerKey(icon: app.parley.android.ui.icons.LineIcon, label: String, ink: Color, onClick: () -> Unit) {
-    val back = if (ink == Color.White) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.08f)
+    val back = if (ink == Color.White) Modifier.clearGlass(CircleShape) else Modifier.glass(app.parley.android.ui.theme.Light, CircleShape)
     Box(
-        Modifier.padding(start = 8.dp).size(40.dp).clip(CircleShape).background(back).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onClick),
+        Modifier.padding(start = 8.dp).size(40.dp).then(back).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, ink, size = 19.dp, stroke = 2f) }
 }
@@ -454,7 +456,7 @@ fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }
         Row(Modifier.statusBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose).semantics { contentDescription = t("common.close") }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(42.dp).clearGlass(CircleShape).press(onClick = onClose).semantics { contentDescription = t("common.close") }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
             }
             Spacer(Modifier.width(12.dp))

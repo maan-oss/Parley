@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glass
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -239,7 +240,7 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                     Txt(t("thread.gif.unreachable"), P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground, align = TextAlign.Center)
                     Spacer(Modifier.height(12.dp))
                     Row(
-                        Modifier.height(36.dp).clip(CircleShape).background(c.field).press(scaleTo = 0.96f) { GifSearch.lists.remove(key); retry++ }.padding(horizontal = 16.dp),
+                        Modifier.height(36.dp).glass(c, CircleShape).press(scaleTo = 0.96f) { GifSearch.lists.remove(key); retry++ }.padding(horizontal = 16.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(Lucide.rotateCw, c.foreground, size = 15.dp, stroke = 1.9f)

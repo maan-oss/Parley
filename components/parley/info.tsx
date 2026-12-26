@@ -673,7 +673,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                     role="listitem"
                     onClick={() => setViewer({ items: photos, start: photos.findIndex((x) => x.key === p.key) })}
                     data-photo={gallery ? undefined : p.key}
-                    className="aspect-square overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.96]"
+                    className="aspect-square overflow-hidden rounded-[14px] glass-tile transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.96]"
                     aria-label={t("media.openPhoto")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -217,7 +217,7 @@ fun ArchivedUpdateScreen(nav: Navigator, id: String) {
                 if (u.kind != "text" && u.caption.isNotEmpty()) Txt(u.caption, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), color = Color.White, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(
-                        Modifier.weight(1f).height(48.dp).press(scaleTo = 0.96f, onClick = again).clip(CircleShape).background(if (light) INK_DARK else Color.White).padding(horizontal = 20.dp),
+                        Modifier.weight(1f).height(48.dp).press(scaleTo = 0.96f, onClick = again).metal(if (light) app.parley.android.ui.theme.Light else Stage, CircleShape).padding(horizontal = 20.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     ) {
                         val on = if (light) Color.White else INK_DARK

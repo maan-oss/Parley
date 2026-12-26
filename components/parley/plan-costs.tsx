@@ -164,7 +164,7 @@ export function PlanCosts({
                     <button type="button" onClick={() => {
                         setSplitting(c.i);
                         setSplitOpen(true);
-                      }} className="hit-area relative inline-flex h-6 items-center rounded-full bg-foreground px-3 text-[12.5px] font-semibold text-background transition-transform active:scale-95" data-plan-cost-split>
+                      }} className="hit-area relative inline-flex h-6 items-center rounded-full metal px-3 text-[12.5px] font-semibold transition-transform active:scale-95" data-plan-cost-split>
                       {t("chats.plan.split")}
                     </button>
                   )}
@@ -255,7 +255,7 @@ export function PlanCosts({
           isMaker ? (
             <SelectField
               bare
-              className="h-10 rounded-full glass-tile px-3 text-[13.5px] font-semibold"
+              className="h-10 w-[116px] rounded-full glass-tile px-3 text-[13.5px] font-semibold"
               value={currency}
               onChange={onCurrency}
               label={t("chats.plan.currency")}
@@ -303,7 +303,7 @@ function TinyX({ label, onClick, ...rest }: { label: string; onClick: () => void
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="relative grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground/[0.09] text-foreground/70 transition-[background-color,scale] after:absolute after:-inset-2.5 hover:bg-foreground/[0.14] active:scale-90"
+      className="relative grid size-[22px] shrink-0 place-items-center rounded-full glass-tile text-foreground/70 transition-[background-color,scale] after:absolute after:-inset-2.5 hover:bg-foreground/[0.14] active:scale-90"
       {...rest}
     >
       <X size={12} strokeWidth={2.8} aria-hidden />

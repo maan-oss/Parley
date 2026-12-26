@@ -350,7 +350,11 @@ export interface Bill {
   what: string;
   cents: number;
   cur: string;
+  // Whoever paid first; `shares` is each one's part in the same order (absent: even).
   ids: Id[];
+  shares?: number[];
+  // How to pay them back: a payment link, a UPI ID or a PayID.
+  pay?: string;
 }
 // The bill, and whose share: the sender's own, or, from whoever sent the bill, somebody else's.
 export interface BillPaid {

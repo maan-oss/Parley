@@ -4553,7 +4553,7 @@ export function useDragScroll<T extends HTMLElement>() {
 // The heading over a group of rows, or over a control that stands alone (a segmented choice).
 export function SectionLabel({ children, className, id }: { children: ReactNode; className?: string; id?: string }) {
   return (
-    <h3 id={id} className={cn("px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground", className)}>
+    <h3 id={id} className={cn("arrive px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground", className)}>
       {children}
     </h3>
   );
@@ -4756,7 +4756,7 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
     };
   }, [still]);
   return (
-    <div className={cn("glass scroll-rise overflow-hidden rounded-[22px]", className)}>
+    <div className={cn("glass scroll-rise arrive overflow-hidden rounded-[22px]", className)}>
       <div ref={clip} className="overflow-hidden">
         <div
           ref={setRows}

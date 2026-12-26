@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.clearGlass
 import android.net.Uri
 import androidx.compose.foundation.border
@@ -112,7 +114,7 @@ fun VideoViewer(id: String, src: String, onClose: () -> Unit) {
                 Icon(LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 30.dp, filled = true)
             }
         }
-        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp).size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onClose), contentAlignment = Alignment.Center) {
+        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp).size(42.dp).clearGlass(CircleShape).press(onClick = onClose), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
         }
     }
@@ -149,7 +151,7 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
     val gif = canGif && gifOn
     LaunchedEffect(sound, gif) { player.volume = if (sound && !gif) 1f else 0f }
     val glass = Modifier.clip(CircleShape).background(Color(0x66121211)).border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
-    val metal = Modifier.clip(CircleShape).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
+    val metal = Modifier.metal(Stage, CircleShape)
     Column(Modifier.fillMaxSize().background(Color(0xFF0D0D0C)).imePadding()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {

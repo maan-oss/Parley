@@ -638,7 +638,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                   <button type="button" onClick={() => toggle(c)} aria-label={t("thread.forward.unpick", { name: c.name })} className="group flex w-full flex-col items-center gap-1">
                     <span className="relative">
                       <Avatar name={c.name} hue={c.hue} photo={c.photo} size={46} />
-                      <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full bg-foreground text-background ring-2 ring-background transition-transform group-active:scale-[0.92]">
+                      <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full metal ring-2 ring-background transition-transform group-active:scale-[0.92]">
                         <X size={11} strokeWidth={3} />
                       </span>
                     </span>

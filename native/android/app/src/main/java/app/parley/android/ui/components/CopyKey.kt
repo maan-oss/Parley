@@ -83,11 +83,11 @@ fun CopyKey(modifier: Modifier = Modifier, label: String = t("common.copy"), onC
     var done by remember { mutableStateOf(false) }
     var n by remember { mutableStateOf(0) }
     LaunchedEffect(n) { if (n > 0) { kotlinx.coroutines.delay(1600); done = false } }
-    val ground by animateColorAsState(if (done) Color(0xFF17803A) else c.foreground, tween(300), label = "ground")
+    val green by animateColorAsState(if (done) Color(0xFF17803A) else Color(0x0017803A), tween(300), label = "ground")
     val k by animateFloatAsState(if (done) 1f else 0f, Motion.springOf(0.34f, 0.25f), label = "mark")
-    val ink = if (done) Color.White else c.background
+    val ink = if (done) Color.White else c.metalText
     Row(
-        modifier.height(36.dp).clip(CircleShape).background(ground).press(scaleTo = 0.95f, haptic = true) { onCopy(); done = true; n++ }.padding(start = 12.dp, end = 15.dp),
+        modifier.height(36.dp).metal(c, CircleShape).background(green).press(scaleTo = 0.95f, haptic = true) { onCopy(); done = true; n++ }.padding(start = 12.dp, end = 15.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {

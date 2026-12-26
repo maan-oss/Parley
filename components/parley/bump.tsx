@@ -272,7 +272,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
       <span aria-hidden className="bump-wave pointer-events-none absolute inset-x-0 top-0 z-20 h-[30cqh]" />
       <ContactCard person={them} />
       <div className="bump-in relative z-10 mt-3 flex flex-col items-center gap-1 px-1" style={{ animationDelay: "560ms" }}>
-        <button type="button" onClick={onSave} className="focus-light h-[54px] w-full rounded-full bg-white text-[16.5px] font-semibold text-[#1d1b18] shadow-[0_12px_28px_-14px_rgb(0_0_0/0.45)] transition-transform duration-150 active:scale-[0.97] dark:bg-[#f4efe6]">
+        <button type="button" onClick={onSave} className="focus-light h-[54px] w-full rounded-full metal-bright text-[16.5px] font-semibold transition-transform duration-150 active:scale-[0.97]">
           {t("settings.bump.save")}
         </button>
         <button type="button" onClick={onLater} className="focus-inset h-11 w-full rounded-[22px] text-[15px] font-medium text-foreground/80 transition-colors hover:text-foreground">

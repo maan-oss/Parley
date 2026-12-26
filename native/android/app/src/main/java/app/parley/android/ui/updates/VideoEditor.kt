@@ -1,5 +1,8 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.Stage
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
 import android.net.Uri
@@ -489,7 +492,7 @@ private fun HdNote(text: String?) {
 @Composable
 private fun MetalKey(label: String, onClick: () -> Unit) {
     Box(
-        Modifier.height(40.dp).clip(CircleShape).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD))).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 20.dp),
+        Modifier.height(40.dp).metal(Stage, CircleShape).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 20.dp),
         contentAlignment = Alignment.Center,
     ) { Txt(label, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color(0xFF1F1D1A), weight = FontWeight.SemiBold) }
 }
@@ -498,7 +501,7 @@ private fun MetalKey(label: String, onClick: () -> Unit) {
 @Composable
 private fun RoundTool(icon: LineIcon, label: String, on: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.size(44.dp).clip(CircleShape).background(if (on) Color.White else Color.White.copy(alpha = 0.08f)).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick),
+        Modifier.size(44.dp).then(if (on) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape)).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, if (on) Color(0xFF0D0D0C) else Color.White, size = 20.dp, stroke = 2f) }
 }
@@ -510,7 +513,7 @@ private fun Shapes(value: String, rw: Float, rh: Float, onChange: (String) -> Un
     val slide = animateFloatAsState(at.toFloat(), spring(dampingRatio = 0.85f, stiffness = 420f), label = "shape")
     BoxWithConstraints(Modifier.widthIn(max = 420.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = 0.06f)).padding(6.dp)) {
         val cell = (maxWidth - 4.dp * 5) / 6
-        Box(Modifier.offset { IntOffset(((cell + 4.dp) * slide.value).roundToPx(), 0) }.size(cell, 58.dp).clip(RoundedCornerShape(16.dp)).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD))))
+        Box(Modifier.offset { IntOffset(((cell + 4.dp) * slide.value).roundToPx(), 0) }.size(cell, 58.dp).metal(Stage, RoundedCornerShape(16.dp)))
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             ASPECTS.forEach { a ->
                 val on = a == value

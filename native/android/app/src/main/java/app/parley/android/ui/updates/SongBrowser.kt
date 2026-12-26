@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.moves
 import android.Manifest
 import android.content.ContentUris
 import android.content.Context
@@ -141,7 +142,7 @@ fun SongBrowser(onSong: (PhoneSong) -> Unit, onFile: () -> Unit, busy: Uri?) {
             } else if (shown.isEmpty()) item(key = "nomatch") {
                 Txt(t("calls.pick.noMatch"), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 28.dp))
             }
-            items(shown, key = { it.uri.toString() }) { s ->
+            items(shown, key = { it.uri.toString() }) { s -> androidx.compose.foundation.layout.Column(moves()) {
                 LaunchedEffect(s.uri) { if (!covers.containsKey(s.uri)) covers[s.uri] = withContext(Dispatchers.IO) { coverOf(context, s) } }
                 Row(
                     Modifier.fillMaxWidth().press(scaleTo = 0.99f) { hearing = null; onSong(s) }.padding(horizontal = 20.dp, vertical = 8.dp),
@@ -164,7 +165,7 @@ fun SongBrowser(onSong: (PhoneSong) -> Unit, onFile: () -> Unit, busy: Uri?) {
                         }
                     }
                 }
-            }
+            } }
             item(key = "files") {
                 Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f, onClick = onFile).padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { Icon(Lucide.folderOpen, c.foreground, size = 22.dp, stroke = 1.8f) }

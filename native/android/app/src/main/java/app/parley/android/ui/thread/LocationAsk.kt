@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.metal
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,9 +60,9 @@ internal fun LocationAskBlock(m: MessageRow, fg: Color, stamp: @Composable () ->
         if (answers.isNotEmpty()) Txt(if (answers.any { it.mine }) t("thread.askLocation.youShared") else t("thread.askLocation.shared", "name" to first(answers[0].senderName)), P.type.footnote.copy(fontSize = 13.5.sp), color = fg.copy(alpha = 0.75f), weight = FontWeight.Medium)
         else if (m.mine) Txt(t("thread.askLocation.waiting"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = fg.copy(alpha = 0.8f))
         else Box(
-            Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(P.colors.foreground).semantics { role = Role.Button }.press(scaleTo = 0.97f) { asks.answer(m.id) },
+            Modifier.fillMaxWidth().height(44.dp).metal(P.colors, CircleShape).semantics { role = Role.Button }.press(scaleTo = 0.97f) { asks.answer(m.id) },
             contentAlignment = Alignment.Center,
-        ) { Txt(t("thread.askLocation.answer"), P.type.subhead.copy(fontSize = 14.sp), color = P.colors.background, weight = FontWeight.SemiBold) }
+        ) { Txt(t("thread.askLocation.answer"), P.type.subhead.copy(fontSize = 14.sp), color = P.colors.metalText, weight = FontWeight.SemiBold) }
         Box(Modifier.align(Alignment.End)) { stamp() }
     }
 }

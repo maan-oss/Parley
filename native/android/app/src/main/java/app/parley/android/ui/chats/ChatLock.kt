@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.metal
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -108,7 +109,7 @@ fun LockedChatsScreen(nav: Navigator) {
         } else {
             val locked = chats.filter { it.locked }
             LazyColumn(Modifier.fillMaxSize()) {
-                items(locked, key = { it.id }) { chat -> ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = {}) { nav.push(Route.Thread(chat.id)) } }
+                items(locked, key = { it.id }) { chat -> androidx.compose.foundation.layout.Column(moves()) { ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = {}) { nav.push(Route.Thread(chat.id)) } } }
                 item(key = "foot") {
                     Txt(
                         t("info.native.lockedAbout"),

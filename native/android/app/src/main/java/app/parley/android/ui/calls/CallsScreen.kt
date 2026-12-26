@@ -1,5 +1,7 @@
 package app.parley.android.ui.calls
 
+import app.parley.android.ui.components.arrive
+import app.parley.android.ui.components.moves
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -202,11 +204,11 @@ fun CallsScreen(nav: Navigator) {
         }
         // No heading over nothing: with no calls the empty picture says it.
         if (shown.isNotEmpty()) item(key = "recent") { Heading(t("calls.recent")) }
-        for (e in shown) item(key = e.call.id) { LogRow(e, nav, rows, needle) }
+        for (e in shown) item(key = e.call.id) { Column(moves()) { LogRow(e, nav, rows, needle) } }
         if (callable.isNotEmpty()) {
             item(key = "people") { Heading(t("thread.contactSheet.contacts")) }
             for (u in callable) item(key = "p:" + u.id) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(moves().fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f).padding(horizontal = 8.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                         Avatar(u.name, u.hue, u.photo, 48.dp)
                         Spacer(Modifier.width(14.dp))
@@ -259,7 +261,7 @@ private fun Modifier.androidx_pointer(onTap: () -> Unit, onHold: () -> Unit): Mo
 
 @Composable
 private fun Heading(text: String) {
-    Txt(text, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
+    Txt(text, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.arrive().padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp))
 }
 
 /** calls.tsx Shortcut: a soft filled circle of 60 with its icon at 23, and its name under it. */
@@ -417,7 +419,7 @@ private fun callInfo(e: Entry, nav: Navigator) {
 @Composable
 private fun InfoKey(icon: LineIcon, label: String, modifier: Modifier, onClick: () -> Unit) {
     val c = P.colors
-    Column(modifier.height(64.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.065f)).press(scaleTo = 0.96f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+    Column(modifier.height(64.dp).glass(c, RoundedCornerShape(18.dp)).press(scaleTo = 0.96f, onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
         Icon(icon, c.foreground, size = 20.dp, stroke = 1.9f)
         Spacer(Modifier.height(4.dp))
         Txt(label, P.type.caption.copy(fontSize = 12.5.sp), weight = FontWeight.Medium)

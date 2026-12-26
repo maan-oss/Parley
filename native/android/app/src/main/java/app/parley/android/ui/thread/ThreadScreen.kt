@@ -903,7 +903,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // Someone new to a group is pointed to where its board says to start.
         val isNew = remember(messages, chat?.kind) { chat?.kind == "group" && hasBoard(chat) && app.parley.android.ui.chats.newHere(messages) }
         // The sheet a bill is split on (BillCard.kt).
-        androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
+        androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.components.Stage) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
         if (isNew && !searching && !chat!!.exited && chat.screen.isEmpty()) app.parley.android.ui.chats.StartHere(chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp))
         AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             val l = liveHere ?: return@AnimatedVisibility
@@ -1604,7 +1604,7 @@ private fun WaitingCard(count: Int) {
                 align = androidx.compose.ui.text.style.TextAlign.Center,
             )
             Spacer(Modifier.height(10.dp))
-            Box(Modifier.clip(CircleShape).background(c.muted).press(enabled = !asked) { asked = true; scope.launch { repo.engine.askForEarlier() } }.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Box(Modifier.glass(c, CircleShape).press(enabled = !asked) { asked = true; scope.launch { repo.engine.askForEarlier() } }.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Txt(if (asked) t("thread.native.asked") else t("thread.askAgain"), P.type.subhead, weight = FontWeight.SemiBold)
             }
         }

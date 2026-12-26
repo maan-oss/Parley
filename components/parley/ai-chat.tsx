@@ -259,7 +259,7 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, download
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.5, opacity: 0 }}
                   transition={spring}
-                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-foreground text-background active:scale-90"
+                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full metal active:scale-90"
                 >
                   <Square size={12} strokeWidth={0} fill="currentColor" />
                 </motion.button>

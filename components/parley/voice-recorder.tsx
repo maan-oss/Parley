@@ -471,7 +471,7 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
       <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full glass-tile ps-1 pe-3">
-      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.09] transition-[background-color,transform] hover:bg-foreground/[0.13] active:scale-[0.92]">
+      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full glass-tile transition-[background-color,transform] hover:bg-foreground/[0.13] active:scale-[0.92]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
             {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ms-0.5" />}

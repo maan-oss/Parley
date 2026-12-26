@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glass
 import app.parley.android.ui.remembered
 import android.net.Uri
 import android.os.Build
@@ -215,7 +216,7 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                     label = "add",
                 ) { adding ->
                     if (!adding) Box(
-                        Modifier.height(34.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).press(scaleTo = 0.94f) { onAll() }.padding(horizontal = 13.dp),
+                        Modifier.height(34.dp).glass(c, CircleShape).press(scaleTo = 0.94f) { onAll() }.padding(horizontal = 13.dp),
                         contentAlignment = Alignment.Center,
                     ) { Txt(t("media.attach.allPhotos"), P.type.callout.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, maxLines = 1) }
                     else Row(

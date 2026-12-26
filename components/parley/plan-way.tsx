@@ -93,7 +93,7 @@ export function PlanOnTheWay({ chatId, dest }: { chatId: string; dest: LatLng & 
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent(LOCATION_GO, { detail: { chatId, dest } }))}
-          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white text-[15px] font-semibold text-[#1f1d1a] transition-[scale] active:scale-[0.98]"
+          className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full metal-bright text-[15px] font-semibold transition-[scale] active:scale-[0.98]"
           data-plan-way-share
         >
           <Navigation size={16} strokeWidth={2.2} aria-hidden />

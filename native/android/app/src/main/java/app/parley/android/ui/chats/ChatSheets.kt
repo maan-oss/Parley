@@ -447,7 +447,7 @@ object InviteSheet {
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).border(1.dp, c.foreground.copy(alpha = 0.12f), RoundedCornerShape(18.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Txt(url?.removePrefix("https://")?.removePrefix("http://") ?: t("common.loading"), P.type.body.copy(fontSize = 15.sp), color = if (url != null) c.foreground else c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f))
                 Row(
-                    Modifier.height(40.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.06f)).clickable(enabled = url != null, interactionSource = null, indication = null) { url?.let { copy(it, t("settings.qr.copied")) } }.padding(horizontal = 14.dp),
+                    Modifier.height(40.dp).glass(c, CircleShape).press(enabled = url != null) { url?.let { copy(it, t("settings.qr.copied")) } }.padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {

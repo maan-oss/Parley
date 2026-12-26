@@ -60,11 +60,11 @@ export function WayCard({ id, from, to, user, running = true, fresh = false, chi
     return () => eye.disconnect();
   }, []);
   const w = box.w || 262;
-  const h = box.h || 186;
+  const h = box.h || 204;
   // The photo stands over its dot and the words lie over the foot, so what has to be seen keeps to the middle.
   // With neither place known (a new position still being opened), the last look stays.
   const spot = from ?? to;
-  const next = from && to ? lookAround([from, to], w - 92, h - 112, 15.6, 6) : spot ? lookAround([spot], w, h, 15.2, 2) : null;
+  const next = from && to ? lookAround([from, to], w - 92, h - 132, 15.6, 18) : spot ? lookAround([spot], w, h, 15.2, 14) : null;
   const [kept, setKept] = useState(next);
   if (next && (next.lat !== kept?.lat || next.lng !== kept.lng || next.zoom !== kept.zoom)) setKept(next);
   const look = next ?? kept;
@@ -75,7 +75,7 @@ export function WayCard({ id, from, to, user, running = true, fresh = false, chi
   const a = from ? at(from) : null;
   const b = to ? at(to) : null;
   return (
-    <div className={cn("way-card dark relative isolate h-[186px] w-full overflow-hidden bg-[#1c1e22] text-white", className)} data-way-card={running ? "live" : "over"}>
+    <div className={cn("way-card dark relative isolate h-[204px] w-full overflow-hidden bg-[#1c1e22] text-white", className)} data-way-card={running ? "live" : "over"}>
       <MapArt id={id} dim={!running} className="absolute! inset-0 h-full! rounded-none">
         <div ref={ref} className="absolute inset-0">
           {box.w > 0 && look && <StillMap look={look} dim={!running} night />}
@@ -100,7 +100,7 @@ export function WayCard({ id, from, to, user, running = true, fresh = false, chi
           <Rider user={user} running={running} />
         </motion.span>
       )}
-      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[92px] bg-linear-to-t from-black/92 via-black/60 to-transparent" />
+      <span aria-hidden className="way-foot" />
       {chip}
       {action}
       <div className="absolute inset-x-0 bottom-0 px-3 pb-2.5">

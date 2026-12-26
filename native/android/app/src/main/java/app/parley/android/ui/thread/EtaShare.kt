@@ -190,7 +190,7 @@ internal fun EtaShareRow(ask: MessageRow, messages: List<MessageRow>, indent: Bo
                 Modifier.height(40.dp).glass(c, CircleShape).semantics { role = Role.Button }.press(scaleTo = 0.96f, haptic = true) { if (step == EtaStep.Offer) allow { begin() } }.padding(start = 14.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (step == EtaStep.Finding) Spinner(ink, 16.dp) else Icon(Lucide.map, ink, size = 17.dp, stroke = 2f)
+                if (step == EtaStep.Finding) Spinner(ink, 16.dp) else Icon(Lucide.navigation, ink, size = 16.dp, stroke = 2f, filled = true)
                 Txt(t("thread.place.shareEta"), P.type.subhead.copy(fontSize = 14.5.sp), color = ink, weight = FontWeight.SemiBold)
             }
         }

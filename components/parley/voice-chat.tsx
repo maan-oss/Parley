@@ -456,7 +456,7 @@ function SpeakAsk({ name, onAnswer }: { name: string; onAnswer: (yes: boolean) =
         <button type="button" onClick={() => onAnswer(false)} className="h-11 shrink-0 rounded-full px-3 text-[14px] font-semibold text-muted-foreground transition-colors hover:bg-foreground/[0.07] sm:h-9">
           {t("group-call.voiceChat.askNotNow")}
         </button>
-        <button type="button" onClick={() => onAnswer(true)} className="h-11 shrink-0 rounded-full bg-foreground px-4 text-[14px] font-semibold text-background transition-transform active:scale-[0.96] sm:h-9">
+        <button type="button" onClick={() => onAnswer(true)} className="h-11 shrink-0 rounded-full metal px-4 text-[14px] font-semibold transition-transform active:scale-[0.96] sm:h-9">
           {t("group-call.voiceChat.askUnmute")}
         </button>
       </div>

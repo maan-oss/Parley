@@ -1,5 +1,8 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.hinted
 import android.content.Context
 import android.graphics.Bitmap
@@ -393,7 +396,7 @@ private fun clampView(v: View, photo: Bitmap): View {
 
 @Composable
 private fun Chip(icon: app.parley.android.ui.icons.LineIcon, label: String, onClick: () -> Unit) {
-    Box(Modifier.size(40.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f)).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(40.dp).glass(Stage, CircleShape).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, Color.White.copy(alpha = 0.85f), size = 19.dp, stroke = 2f)
     }
 }
@@ -401,7 +404,7 @@ private fun Chip(icon: app.parley.android.ui.icons.LineIcon, label: String, onCl
 @Composable
 private fun Pill(label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Box(
-        modifier.height(42.dp).clip(CircleShape).then(if (on) Modifier.brightMetal(CircleShape) else Modifier.background(Color.White.copy(alpha = 0.08f)))
+        modifier.height(42.dp).then(if (on) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape))
             .semantics { contentDescription = label; role = Role.Switch }.press(scaleTo = 0.96f, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Txt(label, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 17.sp), color = if (on) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.85f), weight = FontWeight.SemiBold, maxLines = 1) }

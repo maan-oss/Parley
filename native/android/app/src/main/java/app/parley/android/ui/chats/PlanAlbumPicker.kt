@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.glass
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -133,11 +135,11 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
         // Add, with how many: white once there is something to add.
         val some = picked.isNotEmpty()
         Row(
-            Modifier.fillMaxWidth().height(52.dp).clip(CircleShape).background(if (some) Color.White else Color.White.copy(alpha = 0.16f))
+            Modifier.fillMaxWidth().height(52.dp).then(if (some) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape))
                 .press(enabled = some, scaleTo = 0.98f, haptic = true) { scope.launch { onAdd(picked) } }.testTag("plan-album-add"),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
         ) {
-            val ink = if (some) Color(0xFF111111) else Color.White.copy(alpha = 0.5f)
+            val ink = if (some) P.colors.metalText else Color.White.copy(alpha = 0.5f)
             Txt(t("chats.plan.addPhotos"), P.type.body.copy(fontSize = 17.sp), color = ink, weight = FontWeight.SemiBold)
             if (some) Box(Modifier.heightIn(min = 24.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.12f)).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
                 Txt(Fmt.number(picked.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = ink, weight = FontWeight.SemiBold)

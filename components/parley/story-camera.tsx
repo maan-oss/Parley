@@ -466,7 +466,7 @@ function Camera({ onClose, onPhoto, onVideo, onGallery, onText }: { onClose: () 
           {ready === "refused" && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-8 text-center">
               <p className="text-[17px] font-semibold">{t("status.camera.refused")}</p>
-              <button type="button" onClick={onGallery} className="h-12 rounded-full bg-white px-6 text-[16px] font-semibold text-black active:scale-95">
+              <button type="button" onClick={onGallery} className="h-12 rounded-full metal-bright px-6 text-[16px] font-semibold active:scale-95">
                 {t("status.camera.gallery")}
               </button>
             </div>
@@ -532,7 +532,7 @@ function Camera({ onClose, onPhoto, onVideo, onGallery, onText }: { onClose: () 
             <Lock size={21} strokeWidth={2} />
           </span>
         ) : (
-          <button type="button" aria-label={t("calls.control.flip")} onClick={() => void turn()} className="grid size-[52px] place-items-center rounded-full bg-white/[0.14] transition-[scale] active:scale-90">
+          <button type="button" aria-label={t("calls.control.flip")} onClick={() => void turn()} className="grid size-[52px] place-items-center rounded-full glass-clear transition-[scale] active:scale-90">
             <SwitchCamera size={24} strokeWidth={1.8} aria-hidden />
           </button>
         )}

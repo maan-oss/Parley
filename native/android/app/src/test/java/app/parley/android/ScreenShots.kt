@@ -525,10 +525,8 @@ class ScreenShots {
         compose.onAllNodesWithText("Ravi Kumar").onFirst().performClick()
         settle(1500)
         shot("190-contact-info")
-        compose.onNodeWithContentDescription("More").performClick()
-        settle(700)
-        shot("190b-contact-menu")
-        compose.onNodeWithText("Edit contact").performClick()
+        // Edit has a key of its own beside the menu's.
+        compose.onNodeWithText("Edit").performClick()
         settle(1200)
         shot("191-contact-edit")
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[0].performTextInput("Ravi from work")

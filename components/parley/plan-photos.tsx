@@ -285,7 +285,7 @@ export function PlanPhotos({
         className="px-1"
         end={
           ordered.length > 1 ? (
-            <button type="button" onClick={() => setAlbum(true)} className="inline-flex h-8 items-center gap-1 rounded-full bg-foreground/[0.07] ps-3 pe-2 text-[13px] font-semibold tabular-nums transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-95" data-plan-album-open>
+            <button type="button" onClick={() => setAlbum(true)} className="inline-flex h-8 items-center gap-1 rounded-full glass-tile ps-3 pe-2 text-[13px] font-semibold tabular-nums transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-95" data-plan-album-open>
               {t("chats.plan.albumOpen", { count: format.number(ordered.length) })} <ChevronRight size={15} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
             </button>
           ) : ordered.length > 0 ? (

@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.moves
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -112,7 +113,7 @@ private fun selectPeople(chat: ChatRow) {
                 }
             }
             LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
-                items(people.size, key = { people[it].id }) { i ->
+                items(people.size, key = { people[it].id }) { i -> androidx.compose.foundation.layout.Column(moves()) {
                     val u = people[i]
                     val on = u.id in picked
                     Row(
@@ -124,7 +125,7 @@ private fun selectPeople(chat: ChatRow) {
                         Txt(u.name, P.type.body.copy(fontSize = 16.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
                         PickMark(on)
                     }
-                }
+                } }
             }
             Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(t("calls.voice"), Modifier.weight(1f), enabled = picked.isNotEmpty()) { ring(false) }

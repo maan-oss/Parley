@@ -393,7 +393,7 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
             </Link>
             <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:-mx-8 md:px-8" data-storage-biggest>
               {biggest.map((it) => (
-                <Link key={it.key} scroll={false} href="/settings/manage-storage?view=biggest" aria-label={f.bytes(it.bytes)} className="relative block size-[108px] shrink-0 overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-transform active:scale-[0.96]">
+                <Link key={it.key} scroll={false} href="/settings/manage-storage?view=biggest" aria-label={f.bytes(it.bytes)} className="relative block size-[108px] shrink-0 overflow-hidden rounded-[14px] glass-tile transition-transform active:scale-[0.96]">
                   <Face item={it} />
                   <span className="absolute end-1.5 bottom-1.5 rounded-full bg-black/50 px-1.5 py-0.5 text-[10.5px] leading-[1.35] text-white tabular-nums">{f.bytes(it.bytes)}</span>
                 </Link>

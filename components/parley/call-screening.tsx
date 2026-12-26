@@ -184,7 +184,7 @@ export function ScreeningPanel({ name, onSend }: { name: string; onSend: (text: 
               type="submit"
               disabled={!words || busy}
               aria-label={busy ? t("calls.screening.sending") : t("calls.screening.send")}
-              className="grid size-9 place-items-center rounded-full bg-white text-(--call-stage) transition-[transform,opacity] active:scale-[0.92] disabled:opacity-35 focus-light"
+              className="grid size-9 place-items-center rounded-full metal-bright transition-[transform,opacity] active:scale-[0.92] disabled:opacity-35 focus-light"
             >
               <ArrowUp size={18} strokeWidth={2.6} aria-hidden />
             </button>

@@ -1,5 +1,9 @@
 package app.parley.android
 
+import androidx.compose.ui.test.performSemanticsAction
+import app.parley.android.ui.thread.PayWay
+import app.parley.android.ui.thread.evenShares
+import app.parley.android.ui.thread.payWay
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -478,17 +482,25 @@ class XScreenShots {
         val group = runBlocking { ravi.newGroup("Dinner crew", "", listOf(me, lena.me()!!.id)) }
         waitFor("the group") { runBlocking { repo.refresh(); lena.refresh() }; repo.engine.chats().any { it.id == group } && lena.chats().any { it.id == group } }
         val raviId = ravi.me()!!.id; val lenaId = lena.me()!!.id
-        ravi.sendKind(group, "text", "Dinner: A\$129 · A\$43 each", JSONObject().put("bill", JSONObject().put("what", "Dinner").put("cents", 12900).put("cur", "AUD").put("ids", JSONArray(listOf(raviId, me, lenaId)))).toString(), null)
+        ravi.sendKind(group, "text", "Dinner: A\$129 · A\$43 each", JSONObject().put("bill", JSONObject().put("what", "Dinner").put("cents", 12900).put("cur", "AUD").put("ids", JSONArray(listOf(raviId, me, lenaId))).put("shares", JSONArray(listOf(4300, 4300, 4300))).put("pay", "paypal.me/ravik")).toString(), null)
         waitFor("the bill") { repo.engine.messages(group, null, 20L).any { "\"bill\"" in it.metaJson && !it.waiting } }
         val bill = repo.engine.messages(group, null, 20L).first { "\"bill\"" in it.metaJson }.id
         androidx.test.espresso.Espresso.pressBack()
         settle(900)
         waitFor("back") { has("Dinner crew") }
         tap(compose.onAllNodesWithText("Dinner crew").onFirst())
-        waitFor("the card") { has("Mark as paid") }; settle(300); shot("bill-01-total")
-        settle(2600); shot("bill-02-each")
+        waitFor("the card") { has("Pay $43") }; settle(300); shot("bill-01-total")
+        settle(2600); shot("bill-02-each"); assertTrue(has("You owe Ravi"))
+        // Pay goes to his own link with the amount filled in, and the key then asks if it's done.
+        org.robolectric.Shadows.shadowOf(app).clearNextStartedActivities()
+        tap(compose.onNodeWithText("Pay $43")); waitFor("gone to pay") { has("Mark as paid") }; settle(700); shot("bill-02b-went")
+        assertEquals("https://paypal.me/ravik/43.00AUD", generateSequence { org.robolectric.Shadows.shadowOf(app).nextStartedActivity }.mapNotNull { it.dataString }.firstOrNull())
         tap(compose.onNodeWithText("Mark as paid"))
         waitFor("mine counted") { repo.engine.messages(group, null, 20L).any { "\"billPaid\"" in it.metaJson } }; settle(1200); shot("bill-03-mine")
+        // Marked by mistake: taken back, and marked again.
+        tap(compose.onNodeWithText("You paid them back")); waitFor("undo") { has("Undo") }; settle(700); shot("bill-03b-open")
+        tap(compose.onNodeWithText("Undo")); waitFor("owing again") { has("You owe Ravi") }; settle(900); shot("bill-03c-undone")
+        tap(compose.onNodeWithText("Mark as paid")); waitFor("paid again") { has("You paid them back") }; settle(900)
         waitFor("no key left") { !has("Mark as paid") }
         // Somebody else's word for it doesn't count; whoever sent the bill can say so.
         lena.sendKind(group, "text", "Thanks Ravi", JSONObject().put("billPaid", JSONObject().put("bill", bill).put("who", raviId)).toString(), null)
@@ -498,8 +510,37 @@ class XScreenShots {
         // The sheet a bill is made on.
         openBillSheet(group, listOf(me, raviId, lenaId))
         settle(900)
-        for (k in listOf("1", "2", "9")) tap(compose.onAllNodes(hasContentDescription(k) and hasClickAction()).onLast())
-        settle(900); shot("bill-05-sheet")
+        fun keys(w: String) = w.forEach { k -> tap(compose.onAllNodes(hasContentDescription(k.toString()) and hasClickAction()).onLast()) }
+        keys("129"); settle(900); shot("bill-05-sheet")
+        // Lena had the wine: her part is set, and what is left is shared by the rest.
+        tap(compose.onAllNodes(hasContentDescription("Lena $43") and hasClickAction()).onLast()); settle(400)
+        keys("50"); settle(900); shot("bill-06-uneven")
+        val before = repo.engine.messages(group, null, 40L).count { "\"bill\"" in it.metaJson }
+        tap(compose.onNodeWithText("Send"))
+        waitFor("sent without a name") { repo.engine.messages(group, null, 40L).count { "\"bill\"" in it.metaJson } == before + 1 }
+        val made = JSONObject(repo.engine.messages(group, null, 40L).last { "\"bill\"" in it.metaJson }.metaJson).getJSONObject("bill")
+        assertEquals("[3950,3950,5000]", made.getJSONArray("shares").toString())
+        waitFor("Ravi has it") { ravi.messages(group, null, 40L).any { !it.waiting && "\"bill\"" in it.metaJson && it.senderId == me } }
+        settle(2600); shot("bill-07-own")
+        assertEquals(listOf(34L, 33L, 33L), evenShares(100, 3))
+        assertTrue(payWay("ravi@okaxis", 4350, "INR", "Ravi", "Dinner") is PayWay.Upi)
+        assertTrue(payWay("http://pay.example/x", 4350, "AUD", "Ravi", "") is PayWay.Copy)
+        assertTrue(payWay("ravi@bank.com.au", 4350, "AUD", "Ravi", "") is PayWay.Copy)
+    }
+
+    /** A tab gone to, a page opened and gone back from, a row that comes: each on the way. */
+    @Test
+    fun xPageMotion() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        waitFor("the tabs") { compose.onAllNodes(hasContentDescription("Settings")).fetchSemanticsNodes().isNotEmpty() }; settle(1500)
+        fun film(name: String, n: Int = 8, step: Long = 48, go: () -> Unit) { compose.mainClock.autoAdvance = false; go(); for (i in 0 until n) { compose.mainClock.advanceTimeBy(step); shot("$name-$i") }; compose.mainClock.autoAdvance = true; settle(900) }
+        film("pm-tab") { compose.onAllNodes(hasContentDescription("Settings")).onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) }
+        film("pm-page", 11) { compose.onAllNodesWithText("Privacy").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) }
+        shot("pm-page-rest")
+        film("pm-back") { androidx.test.espresso.Espresso.pressBack() }
+        shot("pm-back-rest")
     }
 
     /** A friend's story: its keys over a photo, a dark card and a light one; the reaction, the heart and the reply used. */
@@ -603,8 +644,8 @@ class XScreenShots {
         waitFor("its posts") { has("Swim at 7am.") }; settle(1200)
         val M = app.parley.android.ui.components.Menus
         for (w in listOf("Swim at 7am.", "Bring fins.", "Kiosk is shut on Sunday.")) {
-            val post = compose.onNodeWithText(w).fetchSemanticsNode().boundsInRoot
-            tap(compose.onNodeWithText(w, useUnmergedTree = true)); val a = M.spec?.anchor
+            val post = compose.onAllNodesWithText(w).onLast().fetchSemanticsNode().boundsInRoot
+            tap(compose.onAllNodesWithText(w, useUnmergedTree = true).onLast()); val a = M.spec?.anchor
             println("ANCHOR $w post=$post anchor=$a")
             compose.mainClock.autoAdvance = false
             for (i in 0 until 8) { compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame(); shot("x-menu-${w.take(4).trim()}-$i") }

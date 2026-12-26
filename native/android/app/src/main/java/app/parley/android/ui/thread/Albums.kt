@@ -1,5 +1,8 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.clearGlass
+import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.hinted
 import app.parley.android.data.t
 import app.parley.android.ui.remembered
@@ -214,7 +217,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
             big?.let { Image(it.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(bottom = 150.dp).statusBarsPadding()) }
                 ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }
-        Box(Modifier.statusBarsPadding().padding(12.dp).size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onDone), contentAlignment = Alignment.Center) {
+        Box(Modifier.statusBarsPadding().padding(12.dp).size(42.dp).clearGlass(CircleShape).press(onClick = onDone), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
         }
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(bottom = 12.dp)) {
@@ -249,7 +252,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                 }
                 Spacer(Modifier.width(10.dp))
                 Box(
-                    Modifier.size(48.dp).clip(CircleShape).background(Color.White).semantics { contentDescription = t("thread.composer.send") }.press(enabled = !sending && picked.isNotEmpty(), haptic = true) {
+                    Modifier.size(48.dp).metal(Stage, CircleShape).semantics { contentDescription = t("thread.composer.send") }.press(enabled = !sending && picked.isNotEmpty(), haptic = true) {
                         sending = true
                         val photos = picked.filter { kinds[it] != true }
                         val videos = picked.filter { kinds[it] == true }
@@ -263,7 +266,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                         }
                     },
                     contentAlignment = Alignment.Center,
-                ) { if (sending) Spinner(Color.Black, 20.dp) else Icon(Lucide.arrowUp, Color.Black, size = 22.dp, stroke = 2.2f) }
+                ) { app.parley.android.ui.components.BusySwap(sending, { Spinner(Stage.metalText, 20.dp) }) { Icon(Lucide.arrowUp, Stage.metalText, size = 22.dp, stroke = 2.2f) } }
             }
         }
     }

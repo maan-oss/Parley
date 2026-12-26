@@ -417,7 +417,7 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
  */
 @Composable
 fun GroupTitle(text: String, modifier: Modifier = Modifier) {
-    Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.mutedForeground, modifier = modifier.padding(start = 32.dp, end = 32.dp, bottom = 8.dp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+    Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.mutedForeground, modifier = modifier.arrive().padding(start = 32.dp, end = 32.dp, bottom = 8.dp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
 }
 
 /** Section label above a group of rows. */

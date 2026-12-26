@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.morphBig
 import androidx.compose.animation.AnimatedContent
@@ -364,7 +365,7 @@ private fun RecipientPicker(people: List<uniffi.parley_core.Person>?, picked: Li
             if (people == null) item(key = "loading") {
                 app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 3)
             }
-            items(shown, key = { it.id }) { u ->
+            items(shown, key = { it.id }) { u -> androidx.compose.foundation.layout.Column(moves()) {
                 val on = u.id in picked
                 val off = full && !on
                 Row(
@@ -379,7 +380,7 @@ private fun RecipientPicker(people: List<uniffi.parley_core.Person>?, picked: Li
                     }
                     PickMark(on, 24.dp)
                 }
-            }
+            } }
             if (people != null && people.isNotEmpty() && shown.isEmpty()) item(key = "none") {
                 Txt(t("groups.broadcast.noMatch", "query" to q.trim()), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 24.dp))
             }

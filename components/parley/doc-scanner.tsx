@@ -644,7 +644,7 @@ function Review({
                   aria-label={t("media.scan.skipReading")}
                   data-scan-skip
                   onClick={onSkip}
-                  className="h-8 rounded-full bg-white px-3.5 text-[13.5px] font-medium text-[#141311] transition-transform active:scale-[0.96] focus-light"
+                  className="h-8 rounded-full metal-bright px-3.5 text-[13.5px] font-medium transition-transform active:scale-[0.96] focus-light"
                 >
                   {t("common.skip")}
                 </button>

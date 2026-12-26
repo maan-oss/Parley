@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.moves
 import app.parley.android.data.t
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -75,9 +76,9 @@ fun StarredScreen(nav: Navigator, chatId: String?) {
             app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Starred, t("chats.starredEmpty.title"), t("chats.starredEmpty.text"), Modifier.fillMaxWidth().padding(top = 24.dp))
         } else {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
-                items(list.orEmpty(), key = { it.id }) { m ->
+                items(list.orEmpty(), key = { it.id }) { m -> androidx.compose.foundation.layout.Column(moves()) {
                     FoundMessageRow(m, null, showChat = chatId == null, onHold = { held = m }) { nav.toThread(m.chatId, focus = m.id) }
-                }
+                } }
                 item(key = "end") { Spacer(Modifier.navigationBarsPadding()) }
             }
         }

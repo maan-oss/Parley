@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.edgeTop
 import app.parley.android.ui.components.liquidGlass
@@ -228,12 +229,12 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
                 val following = o.list("following")
                 if (following.isNotEmpty()) {
                     item(key = "f-label") { SectionLabel("Following") }
-                    items(following, key = { "f:" + it.optString("id") }) { c -> ChannelRow(c, nav, showFollow = false) }
+                    items(following, key = { "f:" + it.optString("id") }) { c -> androidx.compose.foundation.layout.Column(moves()) { ChannelRow(c, nav, showFollow = false) } }
                 }
                 item(key = "d-label") { SectionLabel(t("channels.discover")) }
                 val discover = o.list("discover")
                 if (discover.isEmpty()) item(key = "d-none") { Txt(t("channels.discoverEmpty"), P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
-                items(discover, key = { "d:" + it.optString("id") }) { c -> ChannelRow(c, nav, showFollow = true) }
+                items(discover, key = { "d:" + it.optString("id") }) { c -> androidx.compose.foundation.layout.Column(moves()) { ChannelRow(c, nav, showFollow = true) } }
             }
         }
     }
@@ -574,11 +575,11 @@ private fun PostBox(placeholder: String = t("channels.composer.placeholder"), on
             BasicTextField(text, { if (it.length <= 500) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())
         }
         Spacer(Modifier.width(8.dp))
-        Box(Modifier.size(48.dp).clip(CircleShape).background(c.foreground).press(enabled = text.isNotBlank(), haptic = true) {
+        Box(Modifier.size(48.dp).metal(c, CircleShape).press(enabled = text.isNotBlank(), haptic = true) {
             onPost(text.trim())
             text = ""
             focus.clearFocus()
-        }, contentAlignment = Alignment.Center) { Icon(Lucide.arrowUp, c.background, size = 22.dp, stroke = 2.2f) }
+        }, contentAlignment = Alignment.Center) { Icon(Lucide.arrowUp, c.metalText, size = 22.dp, stroke = 2.2f) }
     }
 }
 
@@ -596,7 +597,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp)) {
             if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 4) }
             else if (comments.isEmpty()) item(key = "none") { Txt(t("channels.comments.emptyTitle") + "\n" + t("channels.comments.emptyText"), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
-            items(comments, key = { it.optString("id") }) { cm ->
+            items(comments, key = { it.optString("id") }) { cm -> androidx.compose.foundation.layout.Column(moves()) {
                 val who = cm.optJSONObject("author") ?: JSONObject()
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
                     Avatar(who.optString("name"), who.optInt("hue"), who.optString("photo"), 36.dp)
@@ -612,7 +613,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
                         Txt(cm.optString("body"), P.type.body)
                     }
                 }
-            }
+            } }
         }
         PostBox(t("channels.comments.placeholder")) { text ->
             scope.launch {

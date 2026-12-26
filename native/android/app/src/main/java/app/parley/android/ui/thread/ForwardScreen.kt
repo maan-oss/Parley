@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.moves
+import app.parley.android.ui.components.metal
 import app.parley.android.data.t
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -72,7 +74,7 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
     Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f).then(fade), state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = top)) {
             item(key = "label") { SectionLabel(t("chats.palette.recent")) }
-            items(shown, key = { it.id }) { chat ->
+            items(shown, key = { it.id }) { chat -> androidx.compose.foundation.layout.Column(moves()) {
                 val on = chat.id in picked
                 Row(
                     Modifier.fillMaxWidth().press(scaleTo = 0.99f) {
@@ -87,7 +89,7 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
                     Txt(chat.name, P.type.headline, maxLines = 1, modifier = Modifier.weight(1f))
                     PickTick(on)
                 }
-            }
+            } }
         }
         AnimatedVisibility(picked.isNotEmpty(), enter = fadeIn() + slideInVertically { it }, exit = fadeOut() + slideOutVertically { it }) {
             Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -96,13 +98,13 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
                 }
                 Spacer(Modifier.width(10.dp))
                 Box(
-                    Modifier.size(48.dp).clip(CircleShape).background(P.colors.foreground).press(haptic = true) {
+                    Modifier.size(48.dp).metal(P.colors, CircleShape).press(haptic = true) {
                         val ok = ids.map { id -> try { repo.engine.forward(id, picked.toList()) > 0u } catch (e: Exception) { false } }.all { it }
                         if (ok) { Toasts.show(t("thread.forward.doneChats", "count" to picked.size)); nav.pop() }
                         else Toasts.show(t("thread.native.forwardFailed"))
                     },
                     contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.arrowUp, P.colors.background, size = 22.dp, stroke = 2.2f) }
+                ) { Icon(Lucide.arrowUp, P.colors.metalText, size = 22.dp, stroke = 2.2f) }
             }
         }
     }

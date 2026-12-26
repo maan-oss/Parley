@@ -3100,7 +3100,7 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
           type="button"
           onClick={() => say("👋")}
           style={{ animationDelay: "460ms" }}
-          className="hello-in mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-[15.5px] font-semibold text-[#1d1b18] shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)] transition-transform duration-150 active:scale-[0.97]"
+          className="hello-in mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full metal-bright text-[15.5px] font-semibold transition-transform duration-150 active:scale-[0.97]"
         >
           <span aria-hidden className={cn("emoji-text inline-block text-[19px] leading-none", sent === "👋" && "hello-hand-wave")}>👋</span>
           {t("meet.card.sayHi")}

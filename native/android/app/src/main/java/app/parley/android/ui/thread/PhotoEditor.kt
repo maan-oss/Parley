@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.hinted
 import android.content.Context
 import android.graphics.Bitmap
@@ -1577,7 +1579,7 @@ private fun TextKey(label: String, onClick: () -> Unit) {
 
 /** metal-bright: the white metal of a key on a dark stage. */
 internal fun Modifier.brightMetal(shape: androidx.compose.ui.graphics.Shape): Modifier =
-    this.clip(shape).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
+    this.metal(Stage, shape)
 
 private fun Modifier.glassDarkPill(): Modifier = this.clip(CircleShape).background(Color(0xB3121211)).border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
 
@@ -1635,7 +1637,7 @@ private fun SendKey(label: String, enabled: Boolean, busy: Boolean, onClick: () 
     Box(
         Modifier.size(44.dp).brightMetal(CircleShape).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
         contentAlignment = Alignment.Center,
-    ) { if (busy) Spinner(Color(0xFF1F1D1A), 20.dp) else Icon(Glyphs.send, Color(0xFF1F1D1A), size = 20.dp, stroke = 2f) }
+    ) { app.parley.android.ui.components.BusySwap(busy, { Spinner(Stage.metalText, 20.dp) }) { Icon(Glyphs.send, Stage.metalText, size = 20.dp, stroke = 2f) } }
 }
 
 /** The dark dock the drawing tools come in: the tools and the colour wheel in a light capsule, the stroke size under it. */

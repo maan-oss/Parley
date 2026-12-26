@@ -744,7 +744,7 @@ private fun ListRows(tiles: List<Tile>) {
 private fun CountChip(n: Int, loud: Boolean) {
     val c = P.colors
     Box(Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(if (loud) c.badge else c.foreground.copy(alpha = 0.07f)).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
-        Txt(Fmt.number(n), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = if (loud) c.badgeText else c.mutedForeground, weight = FontWeight.Bold)
+        app.parley.android.ui.components.RollText(Fmt.number(n), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = if (loud) c.badgeText else c.mutedForeground, weight = FontWeight.Bold)
     }
 }
 
@@ -946,7 +946,7 @@ private fun ChatRowView(
                         },
                         contentAlignment = Alignment.CenterStart, label = "rowLine",
                     ) { _ -> RowLine(chat, meId, meName, now, typers, call, safety, selfChat) }
-                    if (chat.pinned) Icon(Lucide.pin, c.mutedForeground, size = 14.dp, stroke = 1.8f, filled = true, modifier = Modifier.graphicsLayer { rotationZ = 45f })
+                    app.parley.android.ui.components.PopMark(chat.pinned) { Icon(Lucide.pin, c.mutedForeground, size = 14.dp, stroke = 1.8f, filled = true, modifier = Modifier.graphicsLayer { rotationZ = 45f }) }
                     if (chat.mentioned && !safety) Box(Modifier.size(21.dp).clip(CircleShape).background(if (isMuted) c.mutedForeground else c.badge), contentAlignment = Alignment.Center) {
                         Txt("@", P.type.caption.copy(fontSize = 12.sp), color = if (isMuted) c.background else c.badgeText, weight = FontWeight.Bold)
                     }
@@ -1102,7 +1102,7 @@ private fun PopBadge(n: Int, mutedTone: Boolean) {
     val c = P.colors
     AnimatedVisibility(n > 0, enter = androidx.compose.animation.scaleIn(Motion.popSpring) + fadeIn(), exit = androidx.compose.animation.scaleOut() + fadeOut()) {
         Box(Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(if (mutedTone) c.mutedForeground else c.badge).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
-            Txt(Fmt.number(n), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = if (mutedTone) c.background else c.badgeText, weight = FontWeight.Bold)
+            app.parley.android.ui.components.RollText(Fmt.number(n.coerceAtLeast(1)), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = if (mutedTone) c.background else c.badgeText, weight = FontWeight.Bold)
         }
     }
 }

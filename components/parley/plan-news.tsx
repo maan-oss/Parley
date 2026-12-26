@@ -92,7 +92,7 @@ export function PlanUpdates({
                     type="button"
                     aria-label={t("common.delete")}
                     onClick={() => void remove(n.at)}
-                    className="relative mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground/[0.08] text-foreground/65 transition-[background-color,scale] after:absolute after:-inset-2.5 hover:bg-foreground/[0.13] active:scale-90"
+                    className="relative mt-0.5 grid size-[22px] shrink-0 place-items-center rounded-full glass-tile text-foreground/65 transition-[background-color,scale] after:absolute after:-inset-2.5 hover:bg-foreground/[0.13] active:scale-90"
                     data-plan-news-x
                   >
                     <X size={12} strokeWidth={2.8} aria-hidden />

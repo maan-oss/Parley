@@ -153,7 +153,7 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
                     Txt(words, P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.Medium, maxLines = 1)
                 }
                 Box(
-                    Modifier.align(Alignment.TopEnd).padding(8.dp).size(40.dp).clip(CircleShape).background(c.card).semantics { contentDescription = t("media.location.relocate"); role = Role.Button }.press(scaleTo = 0.92f) { ask++ },
+                    Modifier.align(Alignment.TopEnd).padding(8.dp).size(40.dp).glass(c, CircleShape).semantics { contentDescription = t("media.location.relocate"); role = Role.Button }.press(scaleTo = 0.92f) { ask++ },
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.locateFixed, c.foreground, size = 18.dp, stroke = 1.9f) }
             }
@@ -259,7 +259,7 @@ private fun Choice(words: String, on: Boolean, modifier: Modifier, onClick: () -
 @Composable
 private fun Step(icon: app.parley.android.ui.icons.LineIcon, label: String, enabled: Boolean, onClick: () -> Unit) {
     val c = P.colors
-    Box(Modifier.size(40.dp).clip(CircleShape).background(c.foreground.copy(alpha = if (enabled) 0.07f else 0.03f)).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.9f, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(40.dp).glass(c, CircleShape).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, scaleTo = 0.9f, onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, c.foreground.copy(alpha = if (enabled) 1f else 0.35f), size = 17.dp, stroke = 2f)
     }
 }

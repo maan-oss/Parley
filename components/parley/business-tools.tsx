@@ -937,7 +937,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
                 type="button"
                 aria-label={t("settings.business.items.removePhoto")}
                 onClick={() => setPhotos((list) => list.filter((x) => x !== src))}
-                className="hit-area absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-[0.92]"
+                className="hit-area absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full metal transition-transform active:scale-[0.92]"
               >
                 <X size={13} strokeWidth={2.4} />
               </button>

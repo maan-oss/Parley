@@ -443,7 +443,7 @@ export function PlanForm({
                         // The field keeps the keys up while a style is tried.
                         onPointerDown={(e) => e.preventDefault()}
                         onClick={() => setFont(i)}
-                        className={cn("h-[42px] rounded-[14px] text-[18px] leading-none transition-[background-color,scale] active:scale-95", planFontClass(i), font === i ? "bg-foreground text-background" : "bg-foreground/[0.12]")}
+                        className={cn("h-[42px] rounded-[14px] text-[18px] leading-none transition-[background-color,scale] active:scale-95", planFontClass(i), font === i ? "metal" : "glass-tile")}
                       >
                         Aa
                       </button>
@@ -479,7 +479,7 @@ export function PlanForm({
                             type="button"
                             aria-label={t("common.delete")}
                             onClick={() => setTimes((all) => all.filter((y) => y.key !== x.key))}
-                            className="absolute -end-1.5 top-0 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-90"
+                            className="absolute -end-1.5 top-0 grid size-6 place-items-center rounded-full metal transition-transform active:scale-90"
                           >
                             <X size={13} strokeWidth={2.6} aria-hidden />
                           </button>
@@ -597,7 +597,7 @@ export function PlanForm({
                     dir="auto"
                     className="h-[50px] min-w-0 flex-1 rounded-full bg-foreground/[0.08] px-[18px] text-[16px] outline-none placeholder:text-muted-foreground"
                   />
-                  <button type="button" aria-label={t("chats.plan.addLink")} disabled={!linkOf(linkUrl)} onClick={addLink} className="grid size-[50px] shrink-0 place-items-center rounded-full bg-foreground text-background transition-[opacity,scale] active:scale-95 disabled:opacity-35">
+                  <button type="button" aria-label={t("chats.plan.addLink")} disabled={!linkOf(linkUrl)} onClick={addLink} className="grid size-[50px] shrink-0 place-items-center rounded-full metal transition-[opacity,scale] active:scale-95 disabled:opacity-35">
                     <Plus size={20} strokeWidth={2.4} aria-hidden />
                   </button>
                 </div>
@@ -730,7 +730,7 @@ function AddField({ value, onValue, onAdd, hint, label, max }: { value: string; 
         dir="auto"
         className="h-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground"
       />
-      <button type="button" aria-label={hint} disabled={!ready} onClick={onAdd} className={cn("grid size-[38px] shrink-0 place-items-center rounded-full bg-foreground text-background transition-[opacity,scale] duration-200", ready ? "scale-100 opacity-100 active:scale-90" : "scale-[0.6] opacity-0")}>
+      <button type="button" aria-label={hint} disabled={!ready} onClick={onAdd} className={cn("grid size-[38px] shrink-0 place-items-center rounded-full metal transition-[opacity,scale] duration-200", ready ? "scale-100 opacity-100 active:scale-90" : "scale-[0.6] opacity-0")}>
         <Plus size={19} strokeWidth={2.4} aria-hidden />
       </button>
     </div>

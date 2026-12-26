@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.metal
 import android.graphics.BitmapFactory
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -157,9 +158,9 @@ internal fun ChannelComposer(nav: Navigator, channelId: String, onPosted: () -> 
                 )
             }
             Box(
-                Modifier.size(48.dp).clip(CircleShape).background(c.foreground.copy(alpha = if (ready || busy) 1f else 0.25f)).semantics { contentDescription = t("channels.composer.post") }.press(enabled = ready, haptic = true) { scope.launch { send(null) } },
+                Modifier.size(48.dp).then(if (ready || busy) Modifier.metal(c, CircleShape) else Modifier.glass(c, CircleShape)).semantics { contentDescription = t("channels.composer.post") }.press(enabled = ready, haptic = true) { scope.launch { send(null) } },
                 contentAlignment = Alignment.Center,
-            ) { if (busy) Spinner(c.background, 19.dp) else Icon(Lucide.arrowUp, c.background, size = 22.dp, stroke = 2.2f) }
+            ) { app.parley.android.ui.components.BusySwap(busy, { Spinner(c.metalText, 19.dp) }) { Icon(Lucide.arrowUp, if (ready) c.metalText else c.foreground.copy(alpha = 0.4f), size = 22.dp, stroke = 2.2f) } }
         }
     }
 }

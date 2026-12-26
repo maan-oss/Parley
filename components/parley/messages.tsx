@@ -850,7 +850,7 @@ function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
             <button
               type="button"
               onClick={out.onRetry}
-              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] px-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.11] active:scale-[0.96]"
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full glass-tile px-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.11] active:scale-[0.96]"
             >
               <Play size={12} strokeWidth={2.4} aria-hidden />
               {t("thread.send.resume")}
@@ -1219,9 +1219,8 @@ function Content({
       const bill = billOf(m);
       if (bill)
         return (
-          <Bubble mine={mine} tail={tail} className="w-[270px] max-w-full overflow-hidden p-0">
-            {hasHeader && <div className="dark bg-black px-3 pt-1.5 pb-0.5 text-white">{header}</div>}
-            <BillCard m={m} bill={bill} mine={mine} stamp={<Stamp m={m} mine={mine} />} />
+          <Bubble mine={mine} tail={tail} className="w-[236px] max-w-full overflow-hidden p-0">
+            <BillCard m={m} bill={bill} mine={mine} top={hasHeader ? <div className="pb-0.5">{header}</div> : undefined} stamp={<Stamp m={m} mine={mine} />} />
           </Bubble>
         );
       // One to three emoji: large, with no bubble. The time and ticks sit at their bottom-end corner on the same small pill

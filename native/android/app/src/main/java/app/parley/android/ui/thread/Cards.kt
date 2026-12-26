@@ -168,11 +168,11 @@ internal fun SongCard(
         if (art != null) Image(
             art, null,
             square.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-                .drawWithContent { drawContent(); drawRect(Brush.verticalGradient(0.58f to Color.Black, 0.97f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn) }
+                .drawWithContent { drawContent(); drawRect(Brush.verticalGradient(0.26f to Color.Black, 0.38f to Color.Black.copy(alpha = 0.90f), 0.48f to Color.Black.copy(alpha = 0.68f), 0.58f to Color.Black.copy(alpha = 0.38f), 0.68f to Color.Black.copy(alpha = 0.13f), 0.78f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn) }
                 .graphicsLayer { scaleX = near; scaleY = near; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0.4f) },
             contentScale = ContentScale.Crop,
         ) else Box(square, contentAlignment = Alignment.Center) { Icon(Lucide.music2, Color.White.copy(alpha = 0.3f), size = 76.dp, stroke = 1.5f) }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.48f to Color.Transparent, 0.74f to Color.Black.copy(alpha = 0.34f), 1f to Color.Black.copy(alpha = 0.52f))))
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.40f to Color.Transparent, 0.58f to Color.Black.copy(alpha = 0.16f), 0.76f to Color.Black.copy(alpha = 0.40f), 1f to Color.Black.copy(alpha = 0.62f))))
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides LayoutDirection.Ltr) {
             Column(Modifier.align(Alignment.BottomStart).offset { IntOffset(0, -(33.dp + rise * k).roundToPx()) }.fillMaxWidth().padding(start = 14.dp, end = 72.dp)) {
                 Txt(title, P.type.body.copy(fontSize = 16.5.sp, lineHeight = 21.sp, letterSpacing = (-0.16).sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)

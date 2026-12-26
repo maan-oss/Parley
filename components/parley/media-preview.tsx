@@ -29,7 +29,7 @@ export function BlurThumb({ src, className, round = false }: { src: string; clas
 export function DownloadPill({ text, className }: { text: string; className?: string }) {
   return (
     <span className={cn("glass-dark flex h-10 items-center gap-2 rounded-full ps-1.5 pe-3.5 text-white shadow-[0_8px_24px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/15", className)}>
-      <span className="grid size-7 place-items-center rounded-full bg-white/[0.16] transition-transform duration-200 group-hover/load:scale-105 group-active/load:scale-95">
+      <span className="grid size-7 place-items-center rounded-full glass-tile transition-transform duration-200 group-hover/load:scale-105 group-active/load:scale-95">
         <ArrowDown size={16} strokeWidth={2.2} />
       </span>
       <span dir="auto" className="text-[13px] font-semibold tabular-nums">{text}</span>

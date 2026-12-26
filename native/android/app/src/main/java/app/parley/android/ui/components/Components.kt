@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import androidx.compose.animation.togetherWith
 import app.parley.android.data.t
 import app.parley.android.ui.remembered
 import androidx.compose.animation.core.tween
@@ -298,7 +299,7 @@ fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, s
             .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, if (dark) c.metalText else c.foreground, Modifier.graphicsLayer { alpha = if (enabled) 1f else 0.35f; if (icon == Lucide.chevronLeft) translationX = -1.dp.toPx() }, size = if (small) (if (iconSize > 0.dp) iconSize else 16.dp) else keySymbol(icon), stroke = 2f)
+        SwapIcon(icon, if (dark) c.metalText else c.foreground, Modifier.graphicsLayer { alpha = if (enabled) 1f else 0.35f; if (icon == Lucide.chevronLeft) translationX = -1.dp.toPx() }, size = if (small) (if (iconSize > 0.dp) iconSize else 16.dp) else keySymbol(icon), stroke = 2f)
     }
 }
 
@@ -332,13 +333,32 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
         modifier
             .height(52.dp)
             .press(enabled = enabled && !busy, scaleTo = 0.97f, onClick = onClick)
-            .then(if (enabled) Modifier.metal(c, CircleShape) else Modifier.clip(CircleShape).background(c.muted)),
+            .then(if (enabled) Modifier else Modifier.clip(CircleShape).background(c.muted)),
         contentAlignment = Alignment.Center,
     ) {
-        if (busy) Spinner(color = c.metalText, size = 20.dp)
-        else Txt(text, P.type.headline.copy(fontSize = 16.5.sp, letterSpacing = (-0.17).sp), color = if (enabled) c.metalText else c.mutedForeground)
+        MetalFace(enabled)
+        BusySwap(busy, { Spinner(color = c.metalText, size = 20.dp) }) { Txt(text, P.type.headline.copy(fontSize = 16.5.sp, letterSpacing = (-0.17).sp), color = if (enabled) c.metalText else c.mutedForeground) }
     }
 }
+
+/** The metal of a button that can be pressed now, coming up over its faint wash and going again. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.MetalFace(on: Boolean) {
+    val c = P.colors
+    val k by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(240), label = "metal")
+    if (k > 0.001f) Box(Modifier.matchParentSize().graphicsLayer { alpha = k }.metal(c, CircleShape))
+}
+
+/** What a button says, and the ring that takes its place while it works: one comes up as the other goes. */
+@Composable
+internal fun BusySwap(busy: Boolean, ring: @Composable () -> Unit, words: @Composable () -> Unit) = androidx.compose.animation.AnimatedContent(
+    busy, contentAlignment = Alignment.Center, label = "busy",
+    transitionSpec = {
+        (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(180, 60)) + androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(220, 40, Motion.Push), 0.8f))
+            .togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(160), 0.85f))
+            .using(androidx.compose.animation.SizeTransform(clip = false))
+    },
+) { b -> if (b) ring() else words() }
 
 @Composable
 fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
@@ -441,7 +461,7 @@ fun Badge(count: Int, muted: Boolean = false) {
     Box(
         Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(if (muted) c.mutedForeground else c.primary).padding(horizontal = 6.dp),
         contentAlignment = Alignment.Center,
-    ) { Txt(if (count > 999) "999+" else count.toString(), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = c.onPrimary, weight = FontWeight.Bold) }
+    ) { RollText(if (count > 999) "999+" else count.toString(), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = c.onPrimary, weight = FontWeight.Bold) }
 }
 
 /** A card of rows (settings and lists), rounded, on the card colour. */
@@ -747,12 +767,11 @@ fun Button(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
     ) {
-        if (busy) Spinner(ink, size = 16.dp)
-        else {
+        BusySwap(busy, { Spinner(ink, size = 16.dp) }) { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!iconAfter) icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = if (small) 15.dp else 17.dp, stroke = 1.9f) }
             Txt(text, P.type.body.copy(fontSize = if (small) 14.sp else 15.sp, lineHeight = 20.sp), color = ink, weight = if (kind == ButtonKind.Destructive) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
             if (iconAfter) icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = 16.dp, stroke = 1.9f, modifier = Modifier.graphicsLayer { if (rtl) scaleX = -1f }) }
-        }
+        } }
     }
 }
 

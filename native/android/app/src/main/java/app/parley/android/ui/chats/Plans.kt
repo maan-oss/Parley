@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.glassSource
 import com.kyant.backdrop.effects.lens
@@ -340,7 +341,7 @@ internal fun Stepper(value: Int, min: Int, max: Int, onChange: (Int) -> Unit) {
     val c = P.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         val key = { icon: LineIcon, label: String, on: Boolean, go: () -> Unit ->
-            @Composable { Box(Modifier.size(36.dp).graphicsLayer { alpha = if (on) 1f else 0.35f }.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).semantics { contentDescription = label }.press(enabled = on, scaleTo = 0.9f, onClick = go), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 16.dp, stroke = 2.4f) } }
+            @Composable { Box(Modifier.size(36.dp).graphicsLayer { alpha = if (on) 1f else 0.35f }.glass(c, CircleShape).semantics { contentDescription = label }.press(enabled = on, scaleTo = 0.9f, onClick = go), contentAlignment = Alignment.Center) { Icon(icon, c.foreground, size = 16.dp, stroke = 2.4f) } }
         }
         key(Lucide.minus, t("chats.plan.fewer"), value > min) { onChange(maxOf(min, value - 1)) }()
         Txt(Fmt.number(value), P.type.headline.copy(fontSize = 16.sp), weight = FontWeight.SemiBold, modifier = Modifier.widthIn(min = 40.dp), align = androidx.compose.ui.text.style.TextAlign.Center)
@@ -367,9 +368,9 @@ private fun AddField(value: String, onValue: (String) -> Unit, hint: String, cha
             )
         }
         Box(
-            Modifier.size(38.dp).graphicsLayer { alpha = k.coerceIn(0f, 1f); val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }.clip(CircleShape).background(c.foreground).semantics { contentDescription = hint }.press(enabled = ready, scaleTo = 0.92f, haptic = true) { onAdd() },
+            Modifier.size(38.dp).graphicsLayer { alpha = k.coerceIn(0f, 1f); val s = 0.6f + 0.4f * k; scaleX = s; scaleY = s }.metal(c, CircleShape).semantics { contentDescription = hint }.press(enabled = ready, scaleTo = 0.92f, haptic = true) { onAdd() },
             contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.plus, Color(0xFF111111), size = 19.dp, stroke = 2.4f) }
+        ) { Icon(Lucide.plus, c.metalText, size = 19.dp, stroke = 2.4f) }
     }
 }
 
@@ -497,8 +498,8 @@ private fun LinksCard(d: PlanDraft) {
                     if (typed != null && (typed in d.linkCards || typed in d.linkReading)) LinkPreview(d, typed, d.linkName, null)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(Modifier.weight(1f)) { PlanField(d.linkName, { d.linkName = it }, t("chats.plan.linkLabel"), 60, height = 50, onDone = add, flat = true) }
-                        Box(Modifier.size(50.dp).graphicsLayer { alpha = if (typed != null) 1f else 0.35f }.clip(CircleShape).background(c.foreground).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
-                            Icon(Lucide.plus, Color(0xFF111111), size = 20.dp, stroke = 2.4f)
+                        Box(Modifier.size(50.dp).graphicsLayer { alpha = if (typed != null) 1f else 0.35f }.metal(c, CircleShape).semantics { contentDescription = t("chats.plan.addLink") }.press(enabled = typed != null, scaleTo = 0.94f) { add() }, contentAlignment = Alignment.Center) {
+                            Icon(Lucide.plus, c.metalText, size = 20.dp, stroke = 2.4f)
                         }
                     }
                 }
@@ -1144,12 +1145,12 @@ object PlanComposer {
                     listOf(Triple(Lucide.images, t("media.attach.photos"), onPhotos) to Color(0xFF1E7BF2), Triple(Lucide.camera, t("media.attach.camera"), onCamera) to Color(0xFF34B3D9)).forEach { (one, ink) ->
                         val (icon, words, go) = one
                         Column(Modifier.widthIn(min = 68.dp).press(scaleTo = 0.94f) { closeSheet(); go() }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Box(Modifier.size(66.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(icon, ink, size = 28.dp, stroke = 1.9f) }
+                            Box(Modifier.size(66.dp).metal(P.colors, CircleShape), contentAlignment = Alignment.Center) { Icon(icon, P.colors.metalText, size = 28.dp, stroke = 1.9f) }
                             Txt(words, P.type.subhead.copy(fontSize = 15.sp), color = Color.White, maxLines = 1)
                         }
                     }
                     if (d.photo != null) Column(Modifier.widthIn(min = 68.dp).press(scaleTo = 0.94f) { choose(d.cover) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(Modifier.size(66.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) { Icon(Lucide.trash, Color(0xFFFF6B60), size = 26.dp, stroke = 1.9f) }
+                        Box(Modifier.size(66.dp).glass(P.colors, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.trash, Color(0xFFFF6B60), size = 26.dp, stroke = 1.9f) }
                         Txt(t("media.photo.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, maxLines = 1)
                     }
                 }
@@ -1319,11 +1320,10 @@ object PlanComposer {
     @Composable
     private fun PillOnCover(label: String, enabled: Boolean, busy: Boolean, onClick: () -> Unit) {
         Box(
-            Modifier.height(40.dp).clip(CircleShape).background(if (enabled) Color.White else Color.White.copy(alpha = 0.3f)).press(scaleTo = 0.95f, enabled = enabled, onClick = onClick).padding(horizontal = 18.dp),
+            Modifier.height(40.dp).then(if (enabled) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).press(scaleTo = 0.95f, enabled = enabled, onClick = onClick).padding(horizontal = 18.dp),
             contentAlignment = Alignment.Center,
         ) {
-            if (busy) Spinner(Color(0xFF111111), 16.dp)
-            else Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = if (enabled) Color(0xFF111111) else Color.White.copy(alpha = 0.75f), weight = FontWeight.Bold)
+            app.parley.android.ui.components.BusySwap(busy, { Spinner(P.colors.metalText, 16.dp) }) { Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = if (enabled) P.colors.metalText else Color.White.copy(alpha = 0.75f), weight = FontWeight.Bold) }
         }
     }
 
@@ -1390,13 +1390,13 @@ object PlanComposer {
                         verticalArrangement = if (d.chosen) Arrangement.Bottom else Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         if (!d.chosen) {
-                            Box(Modifier.size(62.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.16f)).press(scaleTo = 0.94f) { pickBackground(d, shoot, choose) }, contentAlignment = Alignment.Center) {
+                            Box(Modifier.size(62.dp).clearGlass(CircleShape).press(scaleTo = 0.94f) { pickBackground(d, shoot, choose) }, contentAlignment = Alignment.Center) {
                                 Icon(Lucide.image, Color.White, size = 27.dp, stroke = 1.8f)
                             }
                             Spacer(Modifier.height(12.dp))
                         }
                         Row(
-                            Modifier.height(40.dp).clip(CircleShape).background(Color.Black.copy(alpha = if (d.chosen) 0.34f else 0.16f)).press(scaleTo = 0.95f) { pickBackground(d, shoot, choose) }.padding(horizontal = 16.dp),
+                            Modifier.height(40.dp).clearGlass(CircleShape).press(scaleTo = 0.95f) { pickBackground(d, shoot, choose) }.padding(horizontal = 16.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             if (d.readying) Spinner(Color.White, 15.dp)
@@ -1423,10 +1423,10 @@ object PlanComposer {
                                 for (i in 0 until PLAN_FONTS) {
                                     val on = d.font == i
                                     Box(
-                                        Modifier.weight(1f).height(42.dp).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = if (on) 0.94f else 0.12f))
+                                        Modifier.weight(1f).height(42.dp).then(if (on) Modifier.metal(P.colors, RoundedCornerShape(14.dp)) else Modifier.glass(P.colors, RoundedCornerShape(14.dp)))
                                             .press(scaleTo = 0.95f) { d.font = i }.semantics { contentDescription = t("chats.plan.titleStyle") + " " + Fmt.number(i + 1); selected = on },
                                         contentAlignment = Alignment.Center,
-                                    ) { Txt("Aa", planTitleStyle(i, P.type.body.copy(fontSize = 17.sp, letterSpacing = (-0.4).sp)), color = if (on) Color(0xFF111111) else Color.White.copy(alpha = 0.88f)) }
+                                    ) { Txt("Aa", planTitleStyle(i, P.type.body.copy(fontSize = 17.sp, letterSpacing = (-0.4).sp)), color = if (on) P.colors.metalText else Color.White.copy(alpha = 0.88f)) }
                                 }
                             }
                         }

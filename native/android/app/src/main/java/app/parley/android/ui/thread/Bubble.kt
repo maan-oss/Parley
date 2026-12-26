@@ -272,8 +272,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             }
             val bill = remember(m.metaJson, m.deleted) { billOf(m) }
             if (bill != null) return@BubbleFace Column {
-                if (header != null) DarkTop(Color.Black, 270.dp, header)
-                BillCard(m, bill) { MetaRow(time, Color.White.copy(alpha = 0.7f), if (mine) m.ticks else null, m.edited) }
+                BillCard(m, bill, header?.let { h -> { androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark.copy(bubbleOutText = Color.White)) { h() } } }) { MetaRow(time, Color.White.copy(alpha = 0.7f), if (mine) m.ticks else null, m.edited) }
             }
             if (isLocationAsk(m)) return@BubbleFace LocationAskBlock(m, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
             if (plainText) {

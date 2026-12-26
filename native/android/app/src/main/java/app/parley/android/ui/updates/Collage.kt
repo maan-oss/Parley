@@ -1,5 +1,7 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.metal
+import app.parley.android.ui.components.Stage
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Build
@@ -401,7 +403,7 @@ fun CollageComposer(nav: Navigator, uris: List<Uri>) {
                         Box(Modifier.size(64.dp).clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) { Icon(Lucide.layoutGrid, Color.White, size = 28.dp, stroke = 1.6f) }
                         Txt(t("status.collage.needTwo", "min" to COLLAGE_MIN, "max" to COLLAGE_MAX), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.8f), align = TextAlign.Center)
                         Row(
-                            Modifier.height(44.dp).clip(CircleShape).background(Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD))).press(scaleTo = 0.96f) { addMore() }.padding(horizontal = 20.dp),
+                            Modifier.height(44.dp).metal(Stage, CircleShape).press(scaleTo = 0.96f) { addMore() }.padding(horizontal = 20.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             Icon(Lucide.imagePlus, INK_DARK, size = 17.dp, stroke = 2f)

@@ -323,8 +323,8 @@ private fun Match(person: JSONObject, saved: Boolean) {
         if (saved) Box(Modifier.fillMaxWidth().height(98.dp).semantics { liveRegion = LiveRegionMode.Polite }, contentAlignment = Alignment.Center) {
             Txt(t("settings.bump.saved"), P.type.title.copy(fontSize = 22.sp, letterSpacing = (-0.44).sp), weight = FontWeight.SemiBold)
         } else Column(Modifier.fillMaxWidth().padding(top = 12.dp, start = 4.dp, end = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Box(Modifier.fillMaxWidth().height(54.dp).clip(CircleShape).background(if (c.dark) Color(0xFFF4EFE6) else Color.White).press(scaleTo = 0.97f) { Bump.save() }, contentAlignment = Alignment.Center) {
-                Txt(t("settings.bump.save"), P.type.bodyMedium.copy(fontSize = 16.5.sp), color = Color(0xFF1D1B18), weight = FontWeight.SemiBold)
+            Box(Modifier.fillMaxWidth().height(54.dp).metal(c, CircleShape).press(scaleTo = 0.97f) { Bump.save() }, contentAlignment = Alignment.Center) {
+                Txt(t("settings.bump.save"), P.type.bodyMedium.copy(fontSize = 16.5.sp), color = c.metalText, weight = FontWeight.SemiBold)
             }
             Box(Modifier.fillMaxWidth().height(44.dp).press(scaleTo = 0.98f) { Bump.notNow() }, contentAlignment = Alignment.Center) {
                 Txt(t("settings.bump.notNow"), P.type.body.copy(fontSize = 15.sp), color = c.foreground.copy(alpha = 0.8f), weight = FontWeight.Medium)

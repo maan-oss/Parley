@@ -404,7 +404,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                   aria-label={t("thread.sticker.createLabel")}
                   title={t("thread.sticker.createLabel")}
                   // A tile like the stickers beside it: a soft square with the picture-and-plus mark, and its name under.
-                  className="group/create m-[3px] flex aspect-square min-w-0 flex-col items-center justify-center gap-1.5 rounded-[18px] bg-foreground/[0.05] text-foreground/75 transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.08] hover:text-foreground active:scale-[0.92]"
+                  className="group/create m-[3px] flex aspect-square min-w-0 flex-col items-center justify-center gap-1.5 rounded-[18px] glass-tile text-foreground/75 transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.08] hover:text-foreground active:scale-[0.92]"
                 >
                   <ImagePlus size={26} strokeWidth={1.6} className="transition-transform duration-200 group-hover/create:scale-[1.06]" />
                   <span className="text-[11.5px] leading-none font-medium">{t("thread.sticker.create")}</span>

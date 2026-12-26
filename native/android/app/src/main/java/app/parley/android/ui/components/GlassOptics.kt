@@ -361,4 +361,7 @@ internal fun glassShadows(c: Palette, floating: Boolean, card: Boolean = false):
 }
 
 /** A tint for a colour's ink on glass. */
-internal fun Palette.glassFace(): Color = glassOn(background, dark)
+internal fun Palette.glassFace(): Color = if (seeThrough) glass else glassOn(background, dark)
+
+/** A page tinted by its own picture (a plan, an editor): its glass is a veil of light that takes the page's colour, and casts nothing. */
+internal val Palette.seeThrough: Boolean get() = glassShadow == Color.Transparent

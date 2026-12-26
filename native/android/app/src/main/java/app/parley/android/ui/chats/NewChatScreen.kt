@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.morphBig
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
@@ -250,13 +251,13 @@ fun NewChatScreen(nav: Navigator) {
             }
             if (meShown || contacts.isNotEmpty()) item(key = "contacts") { Heading(t("chats.new.contacts")) }
             if (meShown && me != null) item(key = "me") {
-                Box {
+                Box(moves()) {
                     Rows(1) { PersonLine(me!!.name, me!!.hue, me!!.photo, false, t("chats.messageYourselfHint"), opener(me!!.id)) { open(me!!.id) } }
                 }
             }
             sections.forEach { (letter, people) ->
                 item(key = "l:$letter") {
-                    Column(Modifier.padding(bottom = 4.dp)) {
+                    Column(moves().padding(bottom = 4.dp)) {
                         if (letter.isNotEmpty()) Txt(letter, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp))
                         Rows(people.size) { i -> val u = people[i]; PersonLine(u.name, u.hue, u.photo, u.online, u.about.ifBlank { "@" + u.handle }, opener(u.id), mark = query) { open(u.id) } }
                     }
@@ -270,7 +271,7 @@ fun NewChatScreen(nav: Navigator) {
                 }
             }
             if (asking && others.isNotEmpty()) item(key = "others") {
-                Column {
+                Column(moves()) {
                     Heading(t("chats.new.onParley"))
                     Rows(others.size) { i ->
                         val u = others[i]

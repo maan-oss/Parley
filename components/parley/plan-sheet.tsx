@@ -141,7 +141,7 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
       {/* The link itself, whole on one line, to copy. */}
       <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-1.5">
         <span dir="ltr" className="min-w-0 flex-1 truncate text-[14px] text-muted-foreground" data-plan-link>{made.link}</span>
-        <button type="button" onClick={() => void copy()} aria-live="polite" data-done={copied ? "" : undefined} className="done-fill relative flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-foreground/[0.07] px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.96]">
+        <button type="button" onClick={() => void copy()} aria-live="polite" data-done={copied ? "" : undefined} className="done-fill relative flex h-9 shrink-0 items-center gap-1.5 rounded-full glass-tile px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.96]">
           <SwapMark on={copied} from={<Copy size={15} strokeWidth={2} />} to={<Check size={15} strokeWidth={2.4} />} />
           <span className="relative"><MorphText text={copied ? t("common.copied") : t("chats.plan.copyLink")} /></span>
         </button>

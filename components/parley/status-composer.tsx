@@ -329,7 +329,7 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
                     <span aria-hidden className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
                     {o.sub && <span aria-hidden className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
                     {o.onEdit && o.edit ? (
-                      <button type="button" onClick={o.onEdit} className="pointer-events-auto relative mt-2 inline-flex h-7 items-center rounded-full bg-foreground/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-foreground/[0.12] active:scale-[0.97]">
+                      <button type="button" onClick={o.onEdit} className="pointer-events-auto relative mt-2 inline-flex h-7 items-center rounded-full glass-tile px-3 text-[12.5px] font-semibold transition-colors hover:bg-foreground/[0.12] active:scale-[0.97]">
                         {o.edit}
                       </button>
                     ) : null}

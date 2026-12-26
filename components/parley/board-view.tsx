@@ -379,7 +379,7 @@ export function BoardCard({
             ev.stopPropagation();
             menu(ev);
           }}
-          className="-me-1 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-foreground/[0.07] px-3 text-[12.5px] font-semibold text-foreground transition-[background-color,scale] active:scale-[0.95]"
+          className="-me-1 inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full glass-tile px-3 text-[12.5px] font-semibold text-foreground transition-[background-color,scale] active:scale-[0.95]"
           data-board-calendar={entry.id}
         >
           <CalendarPlus size={14} strokeWidth={2} aria-hidden />

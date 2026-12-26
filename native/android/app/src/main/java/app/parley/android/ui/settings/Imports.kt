@@ -834,7 +834,7 @@ private fun AudioRow(file: File, name: String) {
     }
     Row(Modifier.width(240.dp).padding(4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)).semantics { contentDescription = name }.press(scaleTo = 0.9f) {
+            Modifier.size(40.dp).glass(c, CircleShape).semantics { contentDescription = name }.press(scaleTo = 0.9f) {
                 val p = player ?: runCatching {
                     android.media.MediaPlayer().apply {
                         setDataSource(file.path); prepare()

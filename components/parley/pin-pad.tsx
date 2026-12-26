@@ -45,7 +45,7 @@ export function PinPad({ onDigit, onDelete, disabled, canDelete }: { onDigit: (d
             type="button"
             disabled={disabled}
             {...press(() => onDigit(k))}
-            className="grid size-[clamp(64px,19vw,74px)] place-items-center rounded-full bg-foreground/[0.07] text-[30px] leading-none font-light tabular-nums transition-[background-color] duration-300 ease-out active:bg-foreground/[0.2] active:duration-0 disabled:opacity-40"
+            className="grid size-[clamp(64px,19vw,74px)] place-items-center rounded-full glass-tile text-[30px] leading-none font-light tabular-nums transition-[background-color] duration-300 ease-out active:bg-foreground/[0.2] active:duration-0 disabled:opacity-40"
           >
             {k}
           </button>

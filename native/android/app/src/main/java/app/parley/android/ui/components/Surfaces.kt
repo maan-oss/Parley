@@ -19,7 +19,7 @@ import app.parley.android.ui.theme.Palette
 /** Glass on flat ground: a card, a chip, a raised control. `shadow` false for a piece that lies in another. */
 @Suppress("UNUSED_PARAMETER")
 fun Modifier.glass(c: Palette, shape: Shape, floating: Boolean = false, shadow: Boolean = true): Modifier =
-    shape.continuous().let { s -> this.then(GlassPieceElement(c, s, Face.Flat, c.glassFace(), shadow, false, true, null)).clip(s) }
+    shape.continuous().let { s -> (if (shape == androidx.compose.foundation.shape.CircleShape) this else this.arrive()).then(GlassPieceElement(c, s, Face.Flat, c.glassFace(), shadow && !c.seeThrough, false, true, null)).clip(s) }
 
 /** A field (a search box, a text box): the glass's colour, solid, with its line and no shadow. */
 fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).background(c.field).then(if (c.plainDark) Modifier else Modifier.border(1.dp, c.glassLine, shape))
@@ -27,6 +27,12 @@ fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).backgr
 /** Ink glass: the fill of the chosen and the main control, glass tinted with the app's own colour. */
 fun Modifier.metal(c: Palette, shape: Shape, lifted: Boolean = true): Modifier =
     shape.continuous().let { s -> this.then(GlassPieceElement(c, s, Face.Ink, Color.Transparent, lifted, false, true, null)).clip(s) }
+
+/** The keys of a page that is dark whatever the app is (a photo or a video being looked at or changed): the same two finishes, at night. */
+val Stage: Palette = app.parley.android.ui.theme.Dark.copy(foreground = Color.White, glass = Color.White.copy(alpha = 0.13f), glassLine = Color.White.copy(alpha = 0.14f), glassShadow = Color.Transparent, metalTop = Color.White, metalMid = Color(0xFFF1F1F1), metalBottom = Color(0xFFD9D9D9), metalText = Color(0xFF111111))
+
+/** Glass with red in it: the key that takes something away for good. Its words are `danger`. */
+fun Modifier.redGlass(c: Palette, shape: Shape): Modifier = this.glass(c, shape).background(c.danger.copy(alpha = if (c.dark) 0.18f else 0.10f))
 
 /** The soft top-half sheen over a coloured avatar (a white wash fading out by the middle). */
 fun sheen(): Brush = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.35f), 0.5f to Color.Transparent, startY = 0f)

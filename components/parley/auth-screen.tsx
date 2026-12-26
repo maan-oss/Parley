@@ -1738,7 +1738,7 @@ function TextField({
 // username is always seen.
 function HugeInput({ id, label, value, onChange, invalid, disabled, trailing, prefix, note, type, ...input }: Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "prefix" | "value"> & { id: string; label: string; value: string; onChange: (v: string) => void; invalid: boolean; trailing?: ReactNode; prefix?: string; note?: string }) {
   const n = Math.max(value.length, value ? 0 : label.length) + (prefix ? 1 : 0);
-  const size = Math.max(19, Math.min(38, Math.round((trailing ? 440 : 560) / Math.max(1, n))));
+  const size = Math.max(19, Math.min(38, Math.round((trailing ? 440 : prefix ? 500 : 560) / Math.max(1, n))));
   return (
     <div data-huge dir={prefix ? "ltr" : undefined} onClick={(e) => e.currentTarget.querySelector("input")?.focus()} className="relative flex min-h-[54px] cursor-text items-center justify-center">
       {prefix && <span aria-hidden className={cn("font-bold tracking-[-0.02em] transition-[color,font-size] duration-200", value ? "text-foreground/55" : "text-foreground/20")} style={{ fontSize: size }}>{prefix}</span>}

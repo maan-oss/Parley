@@ -7,7 +7,7 @@ import "./x-motion.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Lock, Map as MapIcon, X } from "lucide-react";
+import { Lock, Navigation, X } from "lucide-react";
 import { findDestination } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { haptic } from "@/lib/haptics";
@@ -134,7 +134,7 @@ export function EtaShare({ ask, messages, indent }: { ask: Message; messages: re
         ) : (
           <motion.div key="chip" className="flex pt-1.5" style={{ transformOrigin: "0% 0%" }} initial={{ opacity: 0, scale: 0.6, y: still ? 0 : -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.14 } }} transition={spring}>
             <button type="button" onClick={() => step === "offer" && void begin()} className="glass flex h-10 items-center gap-2 rounded-full ps-3.5 pe-4 text-[14.5px] font-semibold transition-transform active:scale-[0.96]" data-eta-offer>
-              {step === "finding" ? <Spinner size={16} /> : <MapIcon size={17} strokeWidth={2} aria-hidden />}
+              {step === "finding" ? <Spinner size={16} /> : <Navigation size={16} strokeWidth={2} className="fill-current" aria-hidden />}
               {t("thread.place.shareEta")}
             </button>
           </motion.div>

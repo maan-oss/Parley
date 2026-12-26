@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.remembered
 import android.graphics.Bitmap
@@ -520,7 +521,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                                     contentAlignment = Alignment.Center,
                                 ) { Txt(e, P.type.title.copy(fontSize = 25.sp, lineHeight = 28.sp)) }
                             }
-                            Box(Modifier.padding(start = 2.dp).size(44.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.12f)).semantics { contentDescription = t("status.story.moreReactions") }.press(scaleTo = 0.92f) { moreOpen = true }, contentAlignment = Alignment.Center) {
+                            Box(Modifier.padding(start = 2.dp).size(44.dp).glass(Stage, CircleShape).semantics { contentDescription = t("status.story.moreReactions") }.press(scaleTo = 0.92f) { moreOpen = true }, contentAlignment = Alignment.Center) {
                                 Icon(Lucide.plus, Color.White, size = 20.dp, stroke = 2f)
                             }
                         }

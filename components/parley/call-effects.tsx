@@ -335,7 +335,7 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                               aria-label={t("calls.effects.bg.removePhoto")}
                               title={t("calls.effects.bg.removePhoto")}
                               onClick={() => removePhoto(p.id)}
-                              className="absolute end-0.5 -top-0.5 grid size-6 place-items-center rounded-full bg-white text-(--call-stage) shadow-[0_2px_8px_rgb(0_0_0/0.5)] transition-transform active:scale-[0.92]"
+                              className="absolute end-0.5 -top-0.5 grid size-6 place-items-center rounded-full metal-bright transition-transform active:scale-[0.92]"
                             >
                               <X size={14} strokeWidth={2.6} aria-hidden />
                             </button>
@@ -361,7 +361,7 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
           )}
         </div>
         <div className="mt-2 flex justify-center px-3">
-          <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-6 text-[14.5px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
+          <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-full metal-bright px-6 text-[14.5px] font-semibold transition-transform active:scale-[0.96] focus-light">
             <Check size={17} strokeWidth={2.6} aria-hidden />
             {t("common.done")}
           </button>

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.redGlass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -132,8 +133,8 @@ object AccountsSheet {
                 Box(Modifier.weight(1f).height(48.dp).glass(c, CircleShape).press(scaleTo = 0.96f, onClick = onCancel), contentAlignment = Alignment.Center) {
                     Txt(t("common.cancel"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
                 }
-                Box(Modifier.weight(1f).height(48.dp).clip(CircleShape).background(c.danger).press(scaleTo = 0.96f, onClick = onGo), contentAlignment = Alignment.Center) {
-                    Txt(ask.third.first, P.type.headline.copy(fontSize = 15.5.sp), color = androidx.compose.ui.graphics.Color.White, weight = FontWeight.SemiBold)
+                Box(Modifier.weight(1f).height(48.dp).redGlass(c, CircleShape).press(scaleTo = 0.96f, onClick = onGo), contentAlignment = Alignment.Center) {
+                    Txt(ask.third.first, P.type.headline.copy(fontSize = 15.5.sp), color = c.danger, weight = FontWeight.SemiBold)
                 }
             }
         }
@@ -195,7 +196,7 @@ object AccountsSheet {
                                 Txt(t("settings.accounts.switchTo"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, maxLines = 1)
                             }
                             Row(
-                                Modifier.weight(1f).height(40.dp).clip(CircleShape).background(c.danger.copy(alpha = 0.12f)).press(scaleTo = 0.96f) {
+                                Modifier.weight(1f).height(40.dp).redGlass(c, CircleShape).press(scaleTo = 0.96f) {
                                     ask(t("settings.accounts.removeTitle", "name" to a.name), t("settings.accounts.removeBody"), t("settings.accounts.removeAction")) {
                                         if (inUse) {
                                             repo.scope.launch {

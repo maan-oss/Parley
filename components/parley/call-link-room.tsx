@@ -89,7 +89,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
           <h1 className="text-[22px] font-semibold tracking-[-0.01em]">{t("calls.room.cantJoin")}</h1>
           <p role="alert" className="mt-2 text-[15px] leading-relaxed text-(--call-dim)">{errorText(info)}</p>
         </div>
-        <button onClick={leave} className="relative h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
+        <button onClick={leave} className="relative h-12 rounded-full metal-bright px-8 text-[15px] font-semibold transition-transform active:scale-[0.96] focus-light">
           {t("calls.backToCalls")}
         </button>
       </div>
@@ -280,7 +280,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
           </p>
           {url && (
             <div className="mt-3 flex gap-2">
-              <button type="button" onClick={() => void copy()} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full bg-white text-[14px] font-semibold text-(--call-stage) active:scale-[0.98]">
+              <button type="button" onClick={() => void copy()} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full metal-bright text-[14px] font-semibold active:scale-[0.98]">
                 <Copy size={16} /> {t("calls.link.copy")}
               </button>
               {canShare && (

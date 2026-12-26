@@ -106,12 +106,148 @@ export interface NewExpense {
 
 const MAX_DIGITS = 8;
 
-// Also a bill split in a chat (bill-card.tsx), with its own title and key, `people` to pick between, and no notes.
-export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButton, title, saveLabel, people, ready = true }: { open: boolean; onClose: () => void; currency: string; onSave: (cost: NewExpense) => void; currencyButton?: ReactNode; title?: string; saveLabel?: string; people?: ReactNode; ready?: boolean }) {
+// What a press on the keypad makes of what is typed so far: digits, one point, no more decimals than the currency has.
+export function typedMoney(v: string, key: string, digits: number): string {
+  if (key === "del") return v.slice(0, -1);
+  if (key === ".") return digits === 0 || v.includes(".") ? v : v ? `${v}.` : "0.";
+  const [whole, frac] = v.split(".");
+  if (frac !== undefined && frac.length >= digits) return v;
+  if (frac === undefined && (whole?.length ?? 0) >= MAX_DIGITS) return v;
+  return v === "0" ? key : v + key;
+}
+export const centsOf = (typed: string, digits: number) => (typed && typed !== "." ? Math.round(Number(typed) * 10 ** digits) : 0);
+
+// The amount as it will be written, in the person's own way of writing money, with the decimals typed so far.
+export function moneyWords(typed: string, currency: string, locale: string): string {
+  const digits = minorDigits(currency);
+  const [whole, frac] = typed.split(".");
+  const n = Number(whole || "0");
+  try {
+    const f = new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: frac === undefined ? 0 : frac.length, maximumFractionDigits: digits });
+    let s = f.format(frac ? Number(`${n}.${frac}`) : n);
+    if (frac === "") s += pointOf(locale);
+    return s;
+  } catch {
+    return `${currency} ${typed || "0"}`;
+  }
+}
+const pointOf = (locale: string) => new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".";
+
+// The keys an amount is typed on.
+export function MoneyPad({ digits, onKey, tall = 50 }: { digits: number; onKey: (key: string) => void; tall?: number }) {
   const { t, locale } = useI18n();
+  return (
+    <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+      {["1", "2", "3", "4", "5", "6", "7", "8", "9", digits ? "." : "", "0", "del"].map((k, i) =>
+        k ? (
+          <button key={i} type="button" aria-label={k === "del" ? t("chats.plan.deleteDigit") : k} onClick={() => onKey(k)} data-key={k} style={{ height: tall }} className="grid place-items-center rounded-[16px] glass-tile text-[23px] font-medium transition-[background-color,scale] duration-100 active:scale-[0.95] active:bg-white/[0.2]">
+            {k === "del" ? <Delete size={23} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> : k === "." ? pointOf(locale) : k}
+          </button>
+        ) : (
+          <span key={i} />
+        ),
+      )}
+    </div>
+  );
+}
+
+// The sheet an amount is typed on: its name and a close over what it holds, as tall as that and no taller. Typing on a computer works too.
+export function MoneySheet({ open, onClose, title, corner, onKey, onEnter, children }: { open: boolean; onClose: () => void; title: string; corner?: ReactNode; onKey: (key: string) => void; onEnter: () => void; children: ReactNode }) {
+  const { t } = useI18n();
   const mounted = useMounted();
   const reduce = useReduceMotion();
   useLayer(open, onClose);
+  useEffect(() => {
+    if (!open) return;
+    const on = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement)?.tagName === "INPUT") return;
+      if (/^\d$/.test(e.key)) onKey(e.key);
+      else if (e.key === "." || e.key === ",") onKey(".");
+      else if (e.key === "Backspace") onKey("del");
+      else if (e.key === "Enter" && (e.target as HTMLElement)?.tagName !== "BUTTON") onEnter();
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  });
+  if (!mounted) return null;
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <>
+          <motion.div key="shade" className="fixed inset-0 z-[60] bg-black/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div
+            key="sheet"
+            role="dialog"
+            aria-label={title}
+            data-add-expense
+            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col overflow-y-auto rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
+            initial={reduce ? { opacity: 0 } : { y: "100%" }}
+            animate={reduce ? { opacity: 1 } : { y: 0 }}
+            exit={reduce ? { opacity: 0 } : { y: "100%" }}
+            transition={{ type: "spring", visualDuration: 0.42, bounce: 0.06 }}
+          >
+            <span aria-hidden className="mx-auto mb-2 h-[5px] w-9 shrink-0 rounded-full bg-foreground/15" />
+            <div className="grid shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <span>
+                <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 place-items-center rounded-full glass-tile transition-transform active:scale-90">
+                  <X size={18} strokeWidth={2.2} aria-hidden />
+                </button>
+              </span>
+              <h2 className="text-[16px] font-semibold">{title}</h2>
+              <span className="flex h-10 items-center justify-end">{corner}</span>
+            </div>
+            {children}
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+
+export function MoneyShown({ text, faint, wrong = false }: { text: string; faint: boolean; wrong?: boolean }) {
+  return (
+    <p className={cn("flex items-center justify-center text-[50px] leading-none font-bold tracking-[-0.03em] transition-colors", wrong && "text-(--danger)")} data-expense-amount>
+      <RollingText text={text} fromLeft spin={8} className={faint ? "text-foreground/25" : ""} />
+      <motion.span aria-hidden className="ms-0.5 inline-block h-[0.9em] w-[3px] rounded-full bg-(--accent,currentColor)" animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }} />
+    </p>
+  );
+}
+
+// A few lines to fill in, one group with a fine line between.
+export function MoneyFields({ fields }: { fields: { id: string; value: string; set: (v: string) => void; label: string; max: number }[] }) {
+  const { t } = useI18n();
+  return (
+    <div className="mt-3 flex shrink-0 flex-col rounded-[20px] bg-white/[0.08]">
+      {fields.map(({ id, value, set, label, max }, i) => (
+        <div key={id} className={cn("flex h-[50px] items-center ps-4 pe-2", i > 0 && "shadow-[inset_0_0.5px_0_rgb(255_255_255/0.16)]")}>
+          <input
+            value={value}
+            onChange={(e) => set(e.target.value.slice(0, max))}
+            placeholder={label}
+            aria-label={label}
+            dir="auto"
+            autoCapitalize={id === "pay" ? "none" : undefined}
+            autoComplete="off"
+            enterKeyHint={i < fields.length - 1 ? "next" : "done"}
+            onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+            className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/50"
+            data-expense={id}
+          />
+          {value && (
+            <button type="button" aria-label={t("chats.search.clear")} onClick={() => set("")} className="grid size-9 shrink-0 place-items-center text-foreground/45 active:scale-90">
+              <X size={17} strokeWidth={2} aria-hidden />
+            </button>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButton }: { open: boolean; onClose: () => void; currency: string; onSave: (cost: NewExpense) => void; currencyButton?: ReactNode }) {
+  const { t, locale } = useI18n();
+  const reduce = useReduceMotion();
   const digits = minorDigits(currency);
   const [typed, setTyped] = useState("");
   const [what, setWhat] = useState("");
@@ -127,168 +263,57 @@ export function AddExpenseSheet({ open, onClose, currency, onSave, currencyButto
       setSaved(0);
     }
   }
-  const cents = typed && typed !== "." ? Math.round(Number(typed) * 10 ** digits) : 0;
-  // What shows: the amount as it will be written, in the person's own way of writing money, with the decimals typed so far.
-  const shown = useMemo(() => {
-    const [whole, frac] = typed.split(".");
-    const n = Number(whole || "0");
-    try {
-      const f = new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", minimumFractionDigits: frac === undefined ? 0 : frac.length, maximumFractionDigits: digits });
-      const value = frac ? Number(`${n}.${frac}`) : n;
-      let s = f.format(value);
-      if (frac === "") s += new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".";
-      return s;
-    } catch {
-      return `${currency} ${typed || "0"}`;
-    }
-  }, [typed, locale, currency, digits]);
+  const cents = centsOf(typed, digits);
+  const shown = useMemo(() => moneyWords(typed, currency, locale), [typed, locale, currency]);
   const press = (key: string) => {
     haptic("light");
-    setTyped((v) => {
-      if (key === "del") return v.slice(0, -1);
-      if (key === ".") return digits === 0 || v.includes(".") ? v : v ? `${v}.` : "0.";
-      const [whole, frac] = v.split(".");
-      if (frac !== undefined && frac.length >= digits) return v;
-      if (frac === undefined && (whole?.length ?? 0) >= MAX_DIGITS) return v;
-      if (v === "0") return key;
-      return v + key;
-    });
+    setTyped((v) => typedMoney(v, key, digits));
   };
   const named = what.trim().replace(/\s+/g, " ");
   const said = note.trim().replace(/\s+/g, " ");
-  const canSave = cents > 0 && !!named && !saved && ready;
   const save = () => {
-    if (!canSave) return;
+    if (!cents || !named || saved) return;
     haptic("success");
     const cost = { what: named, cents, ...(said ? { note: said } : {}) };
-    // Sent, it goes at once.
-    if (saveLabel) {
-      onSave(cost);
-      return onClose();
-    }
     setSaved(Date.now());
     window.setTimeout(() => {
       onSave(cost);
       onClose();
     }, reduce ? 150 : 720);
   };
-  // Typing on a computer works too.
-  useEffect(() => {
-    if (!open) return;
-    const on = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.tagName === "INPUT") return;
-      if (/^\d$/.test(e.key)) press(e.key);
-      else if (e.key === "." || e.key === ",") press(".");
-      else if (e.key === "Backspace") press("del");
-      else if (e.key === "Enter") save();
-    };
-    window.addEventListener("keydown", on);
-    return () => window.removeEventListener("keydown", on);
-  });
-  if (!mounted) return null;
-  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", digits ? "." : "", "0", "del"];
-  return createPortal(
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div key="shade" className="fixed inset-0 z-[60] bg-black/30" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <motion.div
-            key="sheet"
-            role="dialog"
-            aria-label={title ?? t("chats.plan.addExpense")}
-            data-add-expense
-            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
-            initial={reduce ? { opacity: 0 } : { y: "100%" }}
-            animate={reduce ? { opacity: 1 } : { y: 0 }}
-            exit={reduce ? { opacity: 0 } : { y: "100%" }}
-            transition={{ type: "spring", visualDuration: 0.42, bounce: 0.06 }}
-          >
-            <span aria-hidden className="mx-auto mb-2 h-[5px] w-9 rounded-full bg-foreground/15" />
-            <div className="flex items-center justify-between">
-              <span className="w-[5.5rem]"><button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 place-items-center rounded-full bg-white/[0.12] transition-transform active:scale-90">
-                <X size={18} strokeWidth={2.2} aria-hidden />
-              </button></span>
-              <h2 className="text-[16px] font-semibold">{title ?? t("chats.plan.addExpense")}</h2>
-              <span className="flex h-10 w-[5.5rem] items-center justify-end">{currencyButton}</span>
-            </div>
-            <div className="flex flex-col items-center pt-4 pb-2">
-              <p className="flex items-center text-[54px] leading-none font-bold tracking-[-0.03em]" data-expense-amount>
-                <RollingText text={shown} fromLeft spin={8} className={typed ? "" : "text-foreground/25"} />
-                <motion.span aria-hidden className="ms-0.5 inline-block h-[0.9em] w-[3px] rounded-full bg-(--accent,currentColor)" animate={{ opacity: [1, 1, 0, 0] }} transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }} />
-              </p>
-            </div>
-            {/* What it was, and anything to say about it: one group, a fine line between. */}
-            <div className="mt-4 flex flex-col rounded-[20px] bg-white/[0.08]">
-              {(
-                [
-                  ["what", what, setWhat, t("settings.account.name"), PLAN_COST_CHARS],
-                  ["note", note, setNote, t("groups.board.notes"), PLAN_COST_NOTE_CHARS],
-                ] as const
-              ).slice(0, title ? 1 : 2).map(([id, value, set, label, max], i) => (
-                <div key={id} className={cn("flex h-[52px] items-center ps-4 pe-2", i > 0 && "shadow-[inset_0_0.5px_0_rgb(255_255_255/0.16)]")}>
-                  <input
-                    value={value}
-                    onChange={(e) => set(e.target.value.slice(0, max))}
-                    placeholder={label}
-                    aria-label={label}
-                    dir="auto"
-                    enterKeyHint={i ? "done" : "next"}
-                    onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
-                    className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-foreground/50"
-                    data-expense={id}
-                  />
-                  {value && (
-                    <button type="button" aria-label={t("chats.search.clear")} onClick={() => set("")} className="grid size-9 shrink-0 place-items-center text-foreground/45 active:scale-90">
-                      <X size={17} strokeWidth={2} aria-hidden />
-                    </button>
-                  )}
-                </div>
-              ))}
-            </div>
-            {people}
-            <div className="mt-2.5 grid grid-cols-3 gap-1.5">
-              {keys.map((k, i) =>
-                k ? (
-                  <button
-                    key={i}
-                    type="button"
-                    aria-label={k === "del" ? t("chats.plan.deleteDigit") : k}
-                    onClick={() => press(k)}
-                    data-key={k}
-                    className={cn("grid h-[52px] place-items-center rounded-[16px] text-[24px] font-medium transition-[background-color,scale] duration-100 active:scale-[0.95]", /\d/.test(k) ? "bg-white/[0.1] active:bg-white/[0.2]" : "bg-white/[0.05] active:bg-white/[0.14]")}
-                  >
-                    {k === "del" ? <Delete size={24} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> : k === "." ? (new Intl.NumberFormat(locale).formatToParts(1.5).find((p) => p.type === "decimal")?.value ?? ".") : k}
-                  </button>
-                ) : (
-                  <span key={i} />
-                ),
-              )}
-            </div>
-            <button
-              type="button"
-              disabled={!cents || !named || !ready}
-              onClick={save}
-              data-expense-save
-              className={cn("relative mt-3 flex h-14 items-center justify-center gap-2 overflow-hidden rounded-full text-[16px] font-semibold transition-[opacity,scale,background-color] active:scale-[0.98] disabled:opacity-40", saved ? "bg-[#2fb457] text-white" : "metal")}
-            >
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.span key={saved ? "saved" : "save"} className="flex items-center gap-2" initial={{ opacity: 0, y: 14, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -14, filter: "blur(4px)" }} transition={{ type: "spring", visualDuration: 0.3, bounce: 0.2 }}>
-                  {saved ? (
-                    <>
-                      <Check size={19} strokeWidth={2.6} aria-hidden /> {t("chats.plan.saved")}
-                    </>
-                  ) : (
-                    (saveLabel ?? t("chats.plan.saveExpense"))
-                  )}
-                </motion.span>
-              </AnimatePresence>
-              <IrisSweep play={saved} />
-            </button>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>,
-    document.body,
+  return (
+    <MoneySheet open={open} onClose={onClose} title={t("chats.plan.addExpense")} corner={currencyButton} onKey={press} onEnter={save}>
+      <div className="pt-4 pb-2">
+        <MoneyShown text={shown} faint={!typed} />
+      </div>
+      <MoneyFields
+        fields={[
+          { id: "what", value: what, set: setWhat, label: t("settings.account.name"), max: PLAN_COST_CHARS },
+          { id: "note", value: note, set: setNote, label: t("groups.board.notes"), max: PLAN_COST_NOTE_CHARS },
+        ]}
+      />
+      <MoneyPad digits={digits} onKey={press} />
+      <button
+        type="button"
+        disabled={!cents || !named}
+        onClick={save}
+        data-expense-save
+        className={cn("relative mt-3 flex h-14 shrink-0 items-center justify-center gap-2 overflow-hidden rounded-full text-[16px] font-semibold transition-[opacity,scale,background-color] active:scale-[0.98] disabled:opacity-40", saved ? "bg-[#2fb457] text-white" : "metal")}
+      >
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span key={saved ? "saved" : "save"} className="flex items-center gap-2" initial={{ opacity: 0, y: 14, filter: "blur(4px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -14, filter: "blur(4px)" }} transition={{ type: "spring", visualDuration: 0.3, bounce: 0.2 }}>
+            {saved ? (
+              <>
+                <Check size={19} strokeWidth={2.6} aria-hidden /> {t("chats.plan.saved")}
+              </>
+            ) : (
+              t("chats.plan.saveExpense")
+            )}
+          </motion.span>
+        </AnimatePresence>
+        <IrisSweep play={saved} />
+      </button>
+    </MoneySheet>
   );
 }
 
@@ -644,7 +669,7 @@ export function SplitSheet({
                   {title}
                 </p>
               </div>
-              <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full bg-white/[0.12] transition-transform active:scale-90">
+              <button type="button" aria-label={t("common.close")} onClick={onClose} className="grid size-10 shrink-0 place-items-center rounded-full glass-tile transition-transform active:scale-90">
                 <X size={18} strokeWidth={2.2} aria-hidden />
               </button>
             </div>

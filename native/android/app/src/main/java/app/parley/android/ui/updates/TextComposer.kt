@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.boundsInto
 import androidx.compose.ui.unit.IntOffset
@@ -556,7 +557,7 @@ internal fun StageButton(label: String, light: Boolean, pressed: Boolean = false
     val face = if (light) app.parley.android.ui.theme.Light else app.parley.android.ui.theme.Dark
     Box(
         Modifier.size(44.dp).semantics { contentDescription = label; role = Role.Button }.press(enabled = enabled, onClick = onClick)
-            .then(if (pressed) Modifier.clip(CircleShape).background(if (light) INK_DARK else Color.White) else if (light) Modifier.liquidGlass(face, CircleShape) else Modifier.glassDark(CircleShape)),
+            .then(if (pressed) Modifier.metal(if (light) face else Stage, CircleShape) else if (light) Modifier.liquidGlass(face, CircleShape) else Modifier.glassDark(CircleShape)),
         contentAlignment = Alignment.Center,
     ) { Box(Modifier.alpha(if (enabled) 1f else 0.4f)) { content(if (light != pressed) INK_DARK else Color.White) } }
 }
@@ -580,11 +581,7 @@ internal fun ShareButton(label: String, enabled: Boolean, light: Boolean, later:
     val ink = if (light) Color(0xFFF5F1E8) else Color(0xFF1F1D1A)
     Box(
         Modifier.size(44.dp).graphicsLayer { scaleX = k; scaleY = k; alpha = a }.semantics { contentDescription = if (later) t("status.schedule.shareLater") else label; role = Role.Button }
-            .softShadow(shape, Shadow(radius = 22.dp, spread = (-12).dp, color = Color.Black.copy(alpha = if (light) 0.6f else 0.8f), offset = DpOffset(0.dp, 10.dp)))
-            .clip(shape)
-            .background(if (light) Brush.verticalGradient(0f to Color(0xFF4A4742), 0.55f to Color(0xFF1F1D1A), 1f to Color(0xFF12110F)) else Brush.verticalGradient(0f to Color.White, 0.55f to Color(0xFFECECEC), 1f to Color(0xFFBDBDBD)))
-            .innerShadow(shape, Shadow(radius = 0.dp, color = Color.White.copy(alpha = if (light) 0.3f else 0.6f), offset = DpOffset(0.dp, 1.dp)))
-            .innerShadow(shape, Shadow(radius = 0.dp, color = Color.Black.copy(alpha = if (light) 0.3f else 0.25f), offset = DpOffset(0.dp, (-1).dp)))
+            .metal(if (light) app.parley.android.ui.theme.Light else Stage, shape)
             .press(enabled = enabled, scaleTo = 0.92f, haptic = true, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(if (later) Lucide.calendarClock else app.parley.android.ui.icons.Glyphs.send, ink, size = 21.dp, stroke = 2f) }
@@ -597,7 +594,7 @@ internal fun ModeBar(light: Boolean, current: String = "text", onText: () -> Uni
         listOf(Triple("text", t("status.compose.mode.text"), onText), Triple("photo", t("status.compose.mode.photo"), onPhoto), Triple("video", t("media.viewer.video"), onVideo)).forEach { (key, label, run) ->
             val on = key == current
             Box(
-                Modifier.height(32.dp).clip(CircleShape).then(if (on) Modifier.background(if (light) INK_DARK else Color.White) else Modifier)
+                Modifier.height(32.dp).then(if (on) Modifier.metal(if (light) app.parley.android.ui.theme.Light else Stage, CircleShape) else Modifier)
                     .press(scaleTo = 0.96f) { if (!on) run() }.padding(horizontal = 14.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -722,7 +719,7 @@ private fun audienceSheet(choice: ShareChoice) {
                         Txt(o.label, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.Medium)
                         o.sub?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = 2, modifier = Modifier.padding(top = 2.dp)) }
                         if (o.onEdit != null && o.edit != null) Box(
-                            Modifier.padding(top = 8.dp).height(28.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).press(scaleTo = 0.97f, onClick = o.onEdit).padding(horizontal = 12.dp),
+                            Modifier.padding(top = 8.dp).height(28.dp).glass(c, CircleShape).press(scaleTo = 0.97f, onClick = o.onEdit).padding(horizontal = 12.dp),
                             contentAlignment = Alignment.Center,
                         ) { Txt(o.edit, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), weight = FontWeight.SemiBold) }
                     }
@@ -981,7 +978,7 @@ private fun ColourPanel(open: Boolean, light: Boolean, onClose: () -> Unit, onTo
                 val inkC = if (light) INK_DARK else Color.White
                 Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     PanelSwitch(listOf("bg" to t("thread.wallpaper.tabBackground"), "ink" to t("status.compose.mode.text")), target, light, Modifier.weight(1f)) { target = it }
-                    Box(Modifier.height(32.dp).clip(CircleShape).background(if (light) INK_DARK.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.15f)).press(scaleTo = 0.96f, onClick = onClose).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+                    Box(Modifier.height(32.dp).glass(if (light) app.parley.android.ui.theme.Light else Stage, CircleShape).press(scaleTo = 0.96f, onClick = onClose).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
                         Txt(t("common.done"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 17.sp), color = inkC, weight = FontWeight.SemiBold)
                     }
                 }

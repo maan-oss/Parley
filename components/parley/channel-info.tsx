@@ -707,7 +707,7 @@ function PersonRow({ person, tag, action, onTag }: { person: ChannelPerson; tag:
         </span>
       </span>
       {onTag ? (
-        <button type="button" onClick={onTag} aria-haspopup="menu" className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] ps-3 pe-2 text-[13px] font-medium active:scale-95" data-channel-role>
+        <button type="button" onClick={onTag} aria-haspopup="menu" className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full glass-tile ps-3 pe-2 text-[13px] font-medium active:scale-95" data-channel-role>
           {tag} <ChevronDown size={14} strokeWidth={2.2} aria-hidden />
         </button>
       ) : (

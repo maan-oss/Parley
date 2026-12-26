@@ -122,7 +122,7 @@ try {
   await shot(A, "04-live-other");
   await shot(B, "05-live-own");
   const card = await live.locator("[data-way-card]").boundingBox();
-  log(card.width > 250 && Math.abs(card.height - 186) < 1, "the card fills its bubble", JSON.stringify(card));
+  log(card.width > 250 && Math.abs(card.height - 204) < 1, "the card fills its bubble", JSON.stringify(card));
   await B.getByRole("button", { name: "Stop sharing", exact: true }).click();
   await check("stopping it says so on her side", live.getByText("Live location ended", { exact: true }).waitFor({ timeout: T }));
   await A.waitForTimeout(900);
@@ -153,6 +153,7 @@ try {
   log((await sheet.locator("[data-bill-person][aria-pressed=true]").count()) === 2, "everyone in a small group starts in it");
   for (const k of ["1", "2", "9"]) await sheet.locator(`[data-key="${k}"]`).click();
   await sheet.locator("[data-expense=what]").fill("Dinner");
+  await sheet.locator("[data-expense=pay]").fill("paypal.me/adabills");
   await A.waitForTimeout(700);
   await shot(A, "10-sheet");
   await sheet.locator("[data-expense-save]").click();
@@ -166,10 +167,26 @@ try {
   await shot(C, "12-each");
   await shot(A, "13-own-bill");
   log((await A.locator("[data-bill-pay]").count()) === 0, "whoever paid it owes nothing");
+  // Pay goes to Ada's own page with the amount filled in, and the key then asks if it's done.
+  log(/You owe Ada/.test(await billC.innerText()), "it says who is owed");
+  await C.evaluate(() => (window.open = (u) => ((window.__went = u), null)));
+  await billC.locator("[data-bill-go]").click();
+  log(/^https:\/\/paypal\.me\/adabills\/43\.00[A-Z]{3}$/.test(await C.evaluate(() => window.__went)), "pay opens her page with the amount", await C.evaluate(() => window.__went));
+  await billC.locator("[data-bill-pay]").waitFor({ timeout: T });
+  await C.waitForTimeout(500);
+  await shot(C, "12b-went");
   await billC.locator("[data-bill-pay]").click();
   await check("Cam's share is counted on Ada's card", paidOn(A, 1));
   await check("and on Ben's", paidOn(B, 1));
   log((await C.locator("[data-bill-pay]").count()) === 0, "he isn't asked again");
+  // Marked by mistake: he takes it back, and marks it again.
+  await billC.locator("button[aria-expanded]").click();
+  await C.waitForTimeout(500);
+  await shot(C, "13b-open");
+  await billC.locator("[data-bill-undo]").click();
+  await check("taken back, it is owed again", Promise.all([billC.locator("[data-bill-pay]").waitFor({ timeout: T }), paidOn(A, 0)]));
+  await billC.locator("[data-bill-pay]").click();
+  await check("and paid again", paidOn(A, 1));
   await A.waitForTimeout(900);
   await shot(A, "14-one-paid");
   await shot(B, "15-ben");
@@ -184,7 +201,22 @@ try {
   await A.waitForTimeout(1200);
   await shot(A, "17-settled");
   await shot(C, "18-settled-computer");
-  const kept = [...(await storedFinds(["Dinner: ", "paid $43", "billPaid", '"cents"', "12.9352", "77.6245"], []))];
+  // One without a name, where Ben's part is set by hand: what is left is shared by the rest.
+  await attach(A, "Split a bill");
+  await sheet.waitFor({ timeout: T });
+  log((await sheet.locator("[data-expense=pay]").inputValue()) === "paypal.me/adabills", "how to be paid is kept for next time");
+  for (const k of ["9", "0"]) await sheet.locator(`[data-key="${k}"]`).click();
+  await sheet.getByRole("button", { name: /^Ben .*30/ }).click();
+  for (const k of ["5", "0"]) await sheet.locator(`[data-key="${k}"]`).click();
+  await A.waitForTimeout(900);
+  await shot(A, "19-uneven");
+  log(/20/.test(await sheet.getByRole("button", { name: /^Cam .*20/ }).innerText()), "the rest share what is left");
+  await sheet.locator("[data-expense-save]").click();
+  await check("Ben owes what was set", B.locator("[data-bill]").last().getByText(/You owe Ada/).waitFor({ timeout: T }));
+  await B.waitForTimeout(700);
+  log(/50/.test(await B.locator("[data-bill]").last().innerText()), "fifty", await B.locator("[data-bill]").last().innerText());
+  await shot(B, "20-uneven-ben");
+  const kept = [...(await storedFinds(["adabills", "Dinner: ", "paid $43", "billPaid", '"cents"', "12.9352", "77.6245"], []))];
   log(kept.length === 0, "the server holds none of it in the clear", kept.join(", "));
 } catch (e) {
   log(false, "the run", String(e?.message ?? e).split("\n")[0]);

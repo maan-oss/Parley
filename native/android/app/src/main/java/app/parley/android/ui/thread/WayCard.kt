@@ -61,6 +61,9 @@ import app.parley.android.ui.theme.P
 
 private val WAY = Color(0xFF1E96FF)
 private val LIVE = Color(0xFF4BE07A)
+// The map runs out into the card's own colour under the words.
+private val WAY_GROUND = Color(0xFF0E1014)
+private val WAY_FOOT = arrayOf(0f to WAY_GROUND.copy(alpha = 0f), 0.16f to WAY_GROUND.copy(alpha = 0.10f), 0.32f to WAY_GROUND.copy(alpha = 0.34f), 0.48f to WAY_GROUND.copy(alpha = 0.68f), 0.62f to WAY_GROUND.copy(alpha = 0.92f), 0.72f to WAY_GROUND, 1f to WAY_GROUND)
 
 internal class WayPerson(val name: String, val hue: Int, val photo: String)
 
@@ -75,7 +78,7 @@ internal fun WayCard(
     val still = LocalReduceMotion.current
     val drawn = remember { Animatable(if (fresh && !still) 0f else 1f) }
     LaunchedEffect(Unit) { if (drawn.value < 1f) drawn.animateTo(1f, tween(900, delayMillis = 160, easing = CubicBezierEasing(0.4f, 0f, 0.1f, 1f))) }
-    Box(modifier.fillMaxWidth().height(186.dp).clipToBounds().background(Color(0xFF1C1E22))) {
+    Box(modifier.fillMaxWidth().height(204.dp).clipToBounds().background(Color(0xFF1C1E22))) {
         val spot = from ?: to
         if (spot == null) MapArt(seed, !running, Modifier.fillMaxSize(), night = true)
         else BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -84,9 +87,9 @@ internal fun WayCard(
             val here = lat to lng
             val w = maxWidth.value.toDouble(); val h = maxHeight.value.toDouble()
             // The photo stands over its dot and the words lie over the foot, so what has to be seen keeps to the middle.
-            val look = if (from != null && to != null) remember(lat, lng, to, w) { MapCamera.around(listOf(here, to), w - 92, h - 112, 15.6) } else null
+            val look = if (from != null && to != null) remember(lat, lng, to, w) { MapCamera.around(listOf(here, to), w - 92, h - 132, 15.6) } else null
             val camera = remember { MapCamera(lat, lng, 15.2) }
-            SideEffect { camera.x = look?.first ?: MapCamera.xOf(lng); camera.y = look?.second ?: MapCamera.yOf(lat); camera.zoom = look?.third ?: 15.2; camera.y += (if (look != null) 6 else 2) / (512.0 * Math.pow(2.0, camera.zoom)) }
+            SideEffect { camera.x = look?.first ?: MapCamera.xOf(lng); camera.y = look?.second ?: MapCamera.yOf(lat); camera.zoom = look?.third ?: 15.2; camera.y += (if (look != null) 18 else 14) / (512.0 * Math.pow(2.0, camera.zoom)) }
             var ready by remember { mutableStateOf(false) }
             MapView(
                 camera, Modifier.fillMaxSize(), still = true, night = true, onReady = { ready = true },
@@ -120,9 +123,9 @@ internal fun WayCard(
                     Avatar(person.name, person.hue, person.photo, 32.dp)
                 }
             }
-            if (ready) Txt("© OpenStreetMap", P.type.caption.copy(fontSize = 9.sp, lineHeight = 11.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = 50.dp))
+            if (ready) Txt("© OpenStreetMap", P.type.caption.copy(fontSize = 9.sp, lineHeight = 11.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.align(Alignment.BottomEnd).padding(end = 10.dp, bottom = 78.dp))
         }
-        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(92.dp).background(Brush.verticalGradient(0f to Color.Transparent, 0.55f to Color.Black.copy(alpha = 0.6f), 1f to Color.Black.copy(alpha = 0.92f))))
+        Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(132.dp).background(Brush.verticalGradient(*WAY_FOOT)))
         chip()
         action()
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {

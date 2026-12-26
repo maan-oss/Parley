@@ -117,7 +117,7 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
                 <button type="button" onClick={() => toggle(u.id)} aria-label={t("groups.broadcast.remove", { name: u.name })} className="group flex w-full flex-col items-center gap-1">
                   <span className="relative">
                     <Avatar name={u.name} hue={u.hue} photo={u.photo} size={48} />
-                    <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full bg-foreground text-background ring-2 ring-background transition-transform group-active:scale-[0.92]">
+                    <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full metal ring-2 ring-background transition-transform group-active:scale-[0.92]">
                       <X size={11} strokeWidth={3} />
                     </span>
                   </span>

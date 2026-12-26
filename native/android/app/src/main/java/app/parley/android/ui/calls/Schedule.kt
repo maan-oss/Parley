@@ -1,5 +1,6 @@
 package app.parley.android.ui.calls
 
+import app.parley.android.ui.components.moves
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -170,7 +171,7 @@ fun UpcomingCalls(now: Long, onEdit: (Booked) -> Unit, onStart: (Booked) -> Unit
             Txt(t("calls.schedule.count", "count" to upcoming.size), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.sp, fontWeight = FontWeight.Normal), color = c.mutedForeground)
         }
         LazyRow(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            items(upcoming.size, key = { upcoming[it].id }) { i ->
+            items(upcoming.size, key = { upcoming[it].id }) { i -> androidx.compose.foundation.layout.Column(moves()) {
                 val s = upcoming[i]
                 val u = repo.person(s.userId)!!
                 val left = s.at - now
@@ -214,7 +215,7 @@ fun UpcomingCalls(now: Long, onEdit: (Booked) -> Unit, onStart: (Booked) -> Unit
                         ) { Icon(if (s.media == "video") Glyphs.video else Glyphs.phone, if (soon) c.metalText else c.foreground, size = 18.dp, stroke = 2f) }
                     }
                 }
-            }
+            } }
         }
     }
 }
@@ -434,7 +435,7 @@ internal fun Pill(text: String, on: Boolean = false, onClick: () -> Unit) {
     val c = P.colors
     // schedule.tsx pillClass: lit in metal while its picker is open; the words change with a quick cross-fade.
     Box(
-        pillAt.height(36.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(11.dp)) else Modifier.clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.065f)))
+        pillAt.height(36.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(11.dp)) else Modifier.glass(c, RoundedCornerShape(11.dp)))
             .press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp).animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f)),
         contentAlignment = Alignment.Center,
     ) {

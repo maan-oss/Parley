@@ -1764,7 +1764,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           <div className="relative z-20 mx-auto mb-1 w-[calc(100%-24px)] max-w-[400px] rounded-[22px] bg-(--call-island) p-3.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06]">
             <p className="px-1 text-[14.5px] text-(--call-ink)">{t("calls.switch.prompt", { name: firstName })}</p>
             <div className="mt-3 flex gap-2.5">
-              <button type="button" onClick={() => setSwitchAsk({ on: true, dismissed: true })} className="h-11 flex-1 rounded-full bg-white text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
+              <button type="button" onClick={() => setSwitchAsk({ on: true, dismissed: true })} className="h-11 flex-1 rounded-full metal-bright text-[15px] font-semibold transition-transform active:scale-[0.96] focus-light">
                 {t("calls.switch.decline")}
               </button>
               <button

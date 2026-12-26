@@ -493,8 +493,9 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         val idx = stack.indexOfFirst { it.key == r.key }
                         val sheetRoot = inSheet && (idx <= 0 || !stack[idx - 1].isSheet)
                         val root = remember { ScreenRoot(r.key) }
+                        val born = remember { if (r is Route.Thread || r is Route.ParleyAi || r is Route.Channel || r == Route.Main) null else app.parley.android.ui.components.PageBorn() }
                         Box(Modifier.fillMaxSize().onGloballyPositioned { root.at = it })
-                        androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot, LocalScreenRoot provides root) {
+                        androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot, LocalScreenRoot provides root, app.parley.android.ui.components.LocalPageBorn provides born) {
                             holder.SaveableStateProvider(r.key) { content(r) }
                         }
                     }
