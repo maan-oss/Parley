@@ -304,7 +304,7 @@ await step("a poll grows out of the dots and its bars fill", async () => {
 
 const song = process.env.SONG ?? "/tmp/x/song/song.mp3";
 if (fs.existsSync(song))
-  await step("a song keeps its name and cover, and plays with its record out", async () => {
+  await step("a song keeps its name and cover, and plays with a line to follow", async () => {
     await B.locator('input[type=file][accept="audio/*"]').first().setInputFiles(song);
     const card = A.locator("[data-song]").first();
     await card.waitFor({ timeout: T });
@@ -316,17 +316,21 @@ if (fs.existsSync(song))
     await f;
     await A.waitForTimeout(600);
     const open = (await card.boundingBox()).height;
-    if (open < shut + 60) throw new Error(`${shut} to ${open}`);
-    const turn = () => A.evaluate(() => document.querySelector(".song-label").style.transform);
-    const a = await turn();
-    await A.waitForTimeout(300);
-    if (a === (await turn())) throw new Error("the record isn't turning");
+    if (Math.abs(open - shut - 24) > 2) throw new Error(`${shut} to ${open}`);
+    const along = () => A.evaluate(() => parseFloat(document.querySelector(".song-track i").style.width));
+    const a = await along();
+    await A.waitForTimeout(700);
+    if (!((await along()) > a)) throw new Error("the line isn't moving");
+    const line = await card.locator(".song-line").boundingBox();
+    await A.mouse.click(line.x + line.width * 0.7, line.y + line.height / 2);
+    await A.waitForTimeout(150);
+    if (Math.abs((await along()) - 70) > 9) throw new Error(`moved to ${await along()}%`);
     await A.screenshot({ path: path.join(OUT, "song.png") });
     await card.getByRole("button", { name: "Pause" }).click();
     return `${Math.round(shut)} to ${Math.round(open)} px`;
   });
 
-await step("a plan in the chat is a ticket with its bill, settling", async () => {
+await step("a plan in the chat is a ticket with its day and who is going", async () => {
   await A.goto(`${BASE}/new/chat`);
   await A.getByRole("button", { name: /^New plan/ }).click();
   const sheet = A.getByRole("dialog", { name: "New plan" });
@@ -362,7 +366,8 @@ await step("a plan in the chat is a ticket with its bill, settling", async () =>
   await A.getByLabel("Message", { exact: true }).fill(link);
   await A.getByRole("button", { name: "Send", exact: true }).click();
   const card = B.locator("[data-plan-card]").last();
-  await card.locator("[data-plan-bill]").waitFor({ timeout: T });
+  await card.getByText("2 going").waitFor({ timeout: T });
+  if (!(await card.innerText()).includes("Dinner at the wharf")) throw new Error(await card.innerText());
   await film(B, "plan", 12);
   await B.waitForTimeout(3000);
   await B.screenshot({ path: path.join(OUT, "plan.png") });

@@ -1,4 +1,4 @@
-/* Numbers that roll, the button of many states, the song's record and a plan's ticket and bill
+/* Numbers that roll, the button of many states, a song's card and a plan's ticket and bill
    (roll-text.tsx, state-button.tsx, message-cards.tsx). */
 .roll { display: inline-flex; font-variant-numeric: tabular-nums; }
 .roll > span { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: 1px; white-space: pre; }
@@ -17,18 +17,25 @@
 .state-turn { animation: state-turn 900ms linear infinite; }
 @keyframes state-turn { to { rotate: 360deg; } }
 
-/* A song: `--k` runs 0 to 1 as it opens. */
+/* A song: `--k` runs 0 to 1 as its line opens. */
 @property --k { syntax: "<number>"; inherits: true; initial-value: 0; }
-.song { --k: 0; --side: calc(62px + 34px * var(--k)); position: relative; height: calc(82px + 78px * var(--k)); overflow: clip; border-radius: var(--bubble-inner-radius, 15px); color: #fff; transition: --k 620ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.012, 1.028, 1.032, 1.028, 1.02, 1.012, 1.006, 1.002, 1); }
+.song { --k: 0; position: relative; isolation: isolate; width: 100%; height: calc(302px + 24px * var(--k)); overflow: clip; border-radius: inherit; color: #fff; transition: --k 520ms cubic-bezier(0.32, 0.72, 0, 1); }
 .song[data-open] { --k: 1; }
-.song-sleeve { position: absolute; left: 10px; top: 10px; width: var(--side); height: var(--side); border-radius: 9px; overflow: hidden; box-shadow: 0 5px 14px -4px rgb(0 0 0 / 0.55); }
-.song-disc { position: absolute; left: calc(10px + var(--side) * (0.02 + 0.68 * var(--k))); top: calc(10px + var(--side) * 0.02); width: calc(var(--side) * 0.96); height: calc(var(--side) * 0.96); border-radius: 50%; background: repeating-radial-gradient(circle, #1a1817 0 1.6px, #121110 1.6px 3.4px); box-shadow: 0 3px 10px -2px rgb(0 0 0 / 0.5); opacity: min(1, var(--k) * 12); }
-.song-disc::after { content: ""; position: absolute; inset: 1%; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 1%, rgb(255 255 255 / 0.17) 9%, transparent 18% 50%, rgb(255 255 255 / 0.13) 59%, transparent 68%); }
-.song-label { position: absolute; inset: 32%; border-radius: 50%; overflow: hidden; background: linear-gradient(#f3d9a8 48%, #5b4a35 48% 52%, #f3d9a8 52%); }
-.song-hole { position: absolute; inset: 47.6%; border-radius: 50%; background: #121110; z-index: 1; }
-.song-words { position: absolute; left: calc(84px - 71px * var(--k)); top: calc(20px + 94px * var(--k)); width: calc(122px + 42px * var(--k)); }
-.song-key { position: absolute; right: 10px; top: calc(23px + 91px * var(--k)); width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / 0.18); display: grid; place-items: center; transition: scale 160ms ease-out; }
+.song-art, .song-melt, .song-bare { position: absolute; inset-inline: 0; top: 0; width: 100%; object-fit: cover; user-select: none; }
+.song-art { aspect-ratio: 1; -webkit-mask-image: linear-gradient(#000 58%, transparent 97%); mask-image: linear-gradient(#000 58%, transparent 97%); transform-origin: 50% 40%; transition: scale 900ms cubic-bezier(0.32, 0.72, 0, 1); }
+.song[data-playing] .song-art { scale: 1.055; }
+.song-melt { height: 100%; scale: 1.35; filter: blur(30px) saturate(1.35); }
+.song-bare { display: grid; aspect-ratio: 1; place-items: center; color: rgb(255 255 255 / 0.3); }
+.song-shade { position: absolute; inset: 0; background: linear-gradient(transparent 48%, rgb(0 0 0 / 0.34) 74%, rgb(0 0 0 / 0.52)); }
+.song-words { position: absolute; left: 14px; right: 72px; bottom: calc(33px + 24px * var(--k)); text-align: left; text-shadow: 0 1px 10px rgb(0 0 0 / 0.25); }
+.song-key { position: absolute; right: 12px; bottom: calc(31px + 24px * var(--k)); width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / 0.2); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 0.5px 0 rgb(255 255 255 / 0.35), inset 0 0 0 0.5px rgb(255 255 255 / 0.14); transition: scale 180ms ease-out; }
 .song-key:active { scale: 0.9; }
+.song-line { position: absolute; left: 14px; right: 14px; bottom: 24px; height: 26px; display: grid; align-items: center; opacity: calc(var(--k) * 2 - 1); touch-action: none; cursor: pointer; }
+.song:not([data-open]) .song-line { pointer-events: none; }
+.song-track { display: block; height: 5px; overflow: hidden; border-radius: 9px; background: rgb(255 255 255 / 0.28); transition: height 220ms cubic-bezier(0.32, 0.72, 0, 1); }
+.song-track i { display: block; height: 100%; border-radius: inherit; background: rgb(255 255 255 / 0.92); }
+.song-line[data-held] .song-track { height: 9px; }
+.song-foot { position: absolute; left: 14px; right: 12px; bottom: 9px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11px; line-height: 14px; color: rgb(255 255 255 / 0.7); }
 [dir="rtl"] .song { direction: ltr; }
 
 
@@ -36,18 +43,7 @@
 .poll-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 12px; transition: width 620ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.008, 1.016, 1.014, 1.008, 1.003, 1), background-color 220ms ease-out; }
 
 html[data-reduce-motion="true"] :is(.roll-in, .roll-out, .state-say, .state-turn) { animation-duration: 1ms; animation-iteration-count: 1; }
-html[data-reduce-motion="true"] :is(.song, .state-button, .bill-row, .poll-fill) { transition-duration: 1ms; }
-
-/* The bars beside a song's key, moving while it plays. */
-.song-bars { position: absolute; right: 54px; top: calc(23px + 91px * var(--k)); height: 36px; display: flex; align-items: center; gap: 2.5px; opacity: calc((var(--k) - 0.6) * 2.6); }
-.song-bars i { width: 2.5px; height: 17px; border-radius: 2px; background: #fff; transform: scaleY(0.2); transition: transform 300ms ease-out; }
-.song[data-turning] .song-bars i { animation: song-bar 900ms ease-in-out infinite alternate; }
-.song-bars i:nth-child(1) { animation-delay: -820ms !important; animation-duration: 620ms !important; }
-.song-bars i:nth-child(2) { animation-delay: -310ms !important; animation-duration: 480ms !important; }
-.song-bars i:nth-child(3) { animation-delay: -560ms !important; animation-duration: 710ms !important; }
-.song-bars i:nth-child(4) { animation-delay: -140ms !important; animation-duration: 540ms !important; }
-.song-bars i:nth-child(5) { animation-delay: -430ms !important; animation-duration: 660ms !important; }
-@keyframes song-bar { 0% { transform: scaleY(0.22); } 45% { transform: scaleY(0.62); } 100% { transform: scaleY(1); } }
+html[data-reduce-motion="true"] :is(.song, .song-art, .song-track, .state-button, .bill-row, .poll-fill) { transition-duration: 1ms; }
 
 /* Someone on the way: the line drawing itself to the flag, the flag landing, and the light that says it is live. */
 .way-line { stroke-dasharray: 100 200; animation: way-line 900ms cubic-bezier(0.4, 0, 0.1, 1) 160ms backwards; }
@@ -64,9 +60,9 @@ html[data-reduce-motion="true"] :is(.song, .state-button, .bill-row, .poll-fill)
 .bill-pile { position: relative; transition: height 420ms cubic-bezier(0.32, 0.72, 0, 1), margin-top 420ms cubic-bezier(0.32, 0.72, 0, 1); }
 .bill-share { position: absolute; inset-inline: 0; top: 0; display: flex; align-items: center; gap: 9px; padding-inline: 9px 11px; border-radius: 15px; background: #1a1a1c; box-shadow: inset 0 0 0 0.75px rgb(255 255 255 / 0.11), 0 6px 14px -8px #000; transform-origin: 50% 100%; transition: transform 480ms linear(0, 0.045, 0.16, 0.31, 0.47, 0.62, 0.75, 0.85, 0.93, 0.98, 1.012, 1.028, 1.032, 1.028, 1.02, 1.012, 1.006, 1.002, 1), opacity 260ms; animation: bill-drop 460ms cubic-bezier(0.25, 1.25, 0.5, 1) backwards; }
 @keyframes bill-drop { from { opacity: 0; translate: 0 -16px; scale: 0.94; filter: blur(4px); } }
-html[data-reduce-motion="true"] :is(.song-bars i, .way-line, .way-pop, .way-live, .bill-share) { animation: none !important; }
+html[data-reduce-motion="true"] :is(.way-line, .way-pop, .way-live, .bill-share) { animation: none !important; }
 html[data-reduce-motion="true"] :is(.bill-faces, .bill-pile, .bill-share) { transition-duration: 1ms; }
-@media (prefers-reduced-motion: reduce) { :is(.song-bars i, .way-line, .way-pop, .way-live, .bill-share) { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { :is(.way-line, .way-pop, .way-live, .bill-share) { animation: none !important; } }
 
 /* The time on a card that is dark whatever the page is. */
 .card-stamp { --muted-foreground: rgb(255 255 255 / 0.7); }

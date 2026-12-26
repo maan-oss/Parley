@@ -1692,7 +1692,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       async (report, signal, resumable) => {
         const id = mediaIdFor(f);
         // A song keeps its name, whose it is and its small cover (message-cards.tsx, SongFile).
-        const tags = await import("@/lib/media/music").then((x) => x.songTags(f)).catch(() => null);
+        const tags = await import("@/lib/media/music").then((x) => x.songTags(f, 480)).catch(() => null);
         const title = tags?.title || f.name.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/_+/g, " ").trim();
         const song = title ? { title: title.slice(0, 120), ...(tags?.artist ? { artist: tags.artist.slice(0, 120) } : {}), ...(tags?.art ? { art: tags.art } : {}) } : undefined;
         const spec: SendSpec = { files: [sendFile(id, f, { role: "src" })], meta: { src: `/media/${id}`, ...meta, ...(song ? { song } : {}) } };

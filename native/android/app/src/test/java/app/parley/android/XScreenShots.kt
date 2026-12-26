@@ -265,7 +265,7 @@ class XScreenShots {
             ParleyTheme(false) {
                 val c = P.colors
                 androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().background(c.background).padding(start = 14.dp, top = 30.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-                    app.parley.android.ui.thread.BubbleFace(false, true) { Box(Modifier.padding(3.dp)) { app.parley.android.ui.thread.SongCard(cover, "Golden Hour Drive", "Marlow Avenue", open, open, if (open) 0.35f else null, "Play") {} } }
+                    app.parley.android.ui.thread.BubbleFace(false, true) { app.parley.android.ui.thread.SongCard(cover, "Golden Hour Drive", "Marlow Avenue", open, if (open) 0.35f else null, 192_000, "Play", onSeek = {}) {} }
                     app.parley.android.ui.thread.BubbleFace(false, true) {
                         androidx.compose.foundation.layout.Column(Modifier.padding(12.dp).width(268.dp)) {
                             val counts = listOf(listOf(1, 1, 0), listOf(1, 2, 0), listOf(1, 2, 1), listOf(1, 3, 1))[vote.coerceAtMost(3)]

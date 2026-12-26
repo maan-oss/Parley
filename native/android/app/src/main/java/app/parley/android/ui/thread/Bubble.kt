@@ -261,6 +261,15 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 }
                 return@BubbleFace
             }
+            // A song's link on its own is the song's card, edge to edge.
+            val songAlone = if (plainText && !m.waiting && m.kind == "text" && m.metaJson.contains("\"preview\"")) {
+                val show = app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle().value.optBoolean("linkPreviews", true)
+                remember(m.metaJson, m.body, show) { if (show) linkCardOf(m.metaJson)?.takeIf { isSong(it.url) && it.title.isNotEmpty() && m.body.trim().let { b -> b.startsWith("http") && !b.contains(Regex("\\s")) } } else null }
+            } else null
+            if (songAlone != null) return@BubbleFace Column {
+                if (header != null) DarkTop(Color(0xFF1A1917), SONG_WIDTH, header)
+                SongLink(songAlone) { MetaRow(time, Color.White.copy(alpha = 0.7f), if (mine) m.ticks else null, m.edited) }
+            }
             val bill = remember(m.metaJson, m.deleted) { billOf(m) }
             if (bill != null) return@BubbleFace Column {
                 if (header != null) DarkTop(Color.Black, 270.dp, header)
@@ -284,7 +293,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                                 val show = app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle().value.optBoolean("linkPreviews", true)
                                 remember(m.metaJson, show) { if (show) linkCardOf(m.metaJson) else null }
                             } else null
-                            if (card != null) { if (isSong(card.url) && card.title.isNotEmpty()) SongLink(card, Modifier.padding(bottom = 6.dp)) else LinkCard(card, fg, meta, Modifier.padding(bottom = 6.dp)) }
+                            if (card != null) { if (isSong(card.url) && card.title.isNotEmpty()) SongLink(card, Modifier.padding(bottom = 6.dp).clip(RoundedCornerShape(15.dp))) else LinkCard(card, fg, meta, Modifier.padding(bottom = 6.dp)) }
                             // A customer's words about a catalogue item carry the item, shown over them as a reply's quote is.
                             val asked = if (m.kind == "text" && m.metaJson.contains("\"product\"")) remember(m.metaJson) { readProductCard(m.metaJson) } else null
                             if (asked != null) AskedQuote(asked, fg)
@@ -303,6 +312,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 return@BubbleFace
             }
             if (header != null && isLocation && m.metaJson.contains("\"live\"")) DarkTop(Color(0xFF1C1E22), 262.dp, header)
+            else if (header != null && isVoice && m.metaJson.contains("\"song\"")) DarkTop(Color(0xFF1A1917), SONG_WIDTH, header)
             else if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
             // The photo's corners follow the bubble's, less the 3 round it: an even frame, the tail corner included. Where words
             // sit over or under it, those corners are its own small ones.
@@ -621,10 +631,7 @@ fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb
 private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, ticks: String?) {
     FetchAhead(m)
     val song = remember(m.metaJson) { songIn(m.metaJson) }
-    if (song != null) return Column(Modifier.padding(3.dp)) {
-        SongFile(m, song)
-        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 7.dp, bottom = 2.dp)) { MetaRow(time, metaTint, ticks, false) }
-    }
+    if (song != null) return SongFile(m, song) { MetaRow(time, Color.White.copy(alpha = 0.7f), ticks, false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val now by app.parley.android.data.VoicePlayer.now.collectAsState()
     val mine = now?.id == m.id

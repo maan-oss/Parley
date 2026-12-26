@@ -362,9 +362,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         r.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_ARTIST)?.trim()?.takeIf { it.isNotEmpty() }?.let { into.put("artist", it.take(120)) }
         val art = r.embeddedPicture?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) } ?: return
         val side = minOf(art.width, art.height)
-        val small = android.graphics.Bitmap.createScaledBitmap(android.graphics.Bitmap.createBitmap(art, (art.width - side) / 2, (art.height - side) / 2, side, side), 240, 240, true)
-        val jpeg = java.io.ByteArrayOutputStream().also { small.compress(android.graphics.Bitmap.CompressFormat.JPEG, 78, it) }.toByteArray()
-        if (jpeg.size < 40_000) into.put("art", "data:image/jpeg;base64," + android.util.Base64.encodeToString(jpeg, android.util.Base64.NO_WRAP))
+        val small = android.graphics.Bitmap.createScaledBitmap(android.graphics.Bitmap.createBitmap(art, (art.width - side) / 2, (art.height - side) / 2, side, side), 480, 480, true)
+        // As good as fits a message, which keeps its cover under 60,000 letters.
+        val jpeg = listOf(86, 76, 66, 54, 40).firstNotNullOfOrNull { q -> java.io.ByteArrayOutputStream().also { small.compress(android.graphics.Bitmap.CompressFormat.JPEG, q, it) }.toByteArray().takeIf { it.size < 43_000 } }
+        if (jpeg != null) into.put("art", "data:image/jpeg;base64," + android.util.Base64.encodeToString(jpeg, android.util.Base64.NO_WRAP))
     }
 
     fun startAudio(context: android.content.Context, chatId: String, uri: android.net.Uri, replyTo: String?) {

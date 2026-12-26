@@ -2,14 +2,13 @@
 
 import "./x-motion.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Pause, Play, X } from "lucide-react";
+import { Check, Music2, Pause, Play, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { LinkPreview, Message } from "@/lib/types";
 import { useI18n } from "./i18n";
-import { useReduceMotion } from "./ui";
 import { RollText } from "./roll-text";
 
-// Messages that are more than words: a song with its record, and a poll's answers
+// Messages that are more than words: a song with its cover, and a poll's answers
 // (native/android ui/thread/Cards.kt). Each moves only when something about it does.
 
 // ----- A song -----
@@ -72,59 +71,38 @@ function useDeep(src: string | undefined): [string, string] {
   return deep && deep.src === src ? deep.two : PLAIN;
 }
 
-// Its cover, its name and whose it is. Played, the card grows, the cover with it, and the record slides out from behind the cover
-// and turns; paused, it runs down and stops; closed, it slides back in.
-export function SongCard({ cover, title, by, open, turning, progress, label, onKey, className }: { cover?: string; title: string; by: string; open: boolean; turning: boolean; progress?: number; label: string; onKey: () => void; className?: string }) {
+// The cover, edge to edge, melting into its own colours at the foot, where the song's name, whose it is and a glass key stand. Playing,
+// the cover comes a little closer and a line to follow and move along it opens under the name.
+export function SongCard({ cover, title, by, playing, progress, seconds, label, onKey, onSeek, start, stamp, className }: { cover?: string; title: string; by: string; playing: boolean; progress?: number; seconds?: number; label: string; onKey: () => void; onSeek?: (at: number) => void; start?: ReactNode; stamp?: ReactNode; className?: string }) {
+  const { format } = useI18n();
   const deep = useDeep(cover);
-  const reduce = useReduceMotion();
-  const face = useRef<HTMLSpanElement>(null);
-  const spin = useRef({ angle: 0, speed: 0 });
-  useEffect(() => {
-    if (reduce) return;
-    let raf = 0;
-    let last = performance.now();
-    const s = spin.current;
-    const go = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      // A record doesn't start or stop at once.
-      s.speed += ((turning ? 200 : 0) - s.speed) * (1 - Math.exp(-dt * (turning ? 3.2 : 4.2)));
-      s.angle = (s.angle + s.speed * dt) % 360;
-      if (face.current) face.current.style.transform = `rotate(${s.angle.toFixed(2)}deg)`;
-      if (turning || s.speed > 0.5) raf = requestAnimationFrame(go);
-    };
-    raf = requestAnimationFrame(go);
-    return () => cancelAnimationFrame(raf);
-  }, [turning, reduce]);
+  const line = useRef<HTMLSpanElement>(null);
+  const [held, setHeld] = useState<number | null>(null);
+  const open = progress !== undefined;
+  const at = held ?? progress ?? 0;
+  const under = (x: number) => {
+    const r = line.current!.getBoundingClientRect();
+    return Math.min(1, Math.max(0, (x - r.left) / r.width));
+  };
+  const time = (s: number) => <span className="tabular-nums">{format.callDuration(Math.round(s))}</span>;
   return (
-    <div className={cn("song w-[258px] max-w-full", className)} data-open={open ? "" : undefined} data-turning={turning ? "" : undefined} data-song style={{ background: `linear-gradient(135deg, ${deep[0]}, ${deep[1]})` }}>
-      <span aria-hidden className="song-disc">
-        <span ref={face} className="song-label">
+    <div className={cn("song", className)} data-open={open ? "" : undefined} data-playing={playing ? "" : undefined} data-song style={{ background: `linear-gradient(160deg, ${deep[0]}, ${deep[1]})` }}>
+      {cover ? (
+        <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {cover && <img src={cover} alt="" className="size-full object-cover" />}
+          <img aria-hidden src={cover} alt="" className="song-melt" draggable={false} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={cover} alt="" className="song-art" draggable={false} />
+        </>
+      ) : (
+        <span aria-hidden className="song-bare">
+          <Music2 size={76} strokeWidth={1.5} />
         </span>
-        <span className="song-hole" />
-      </span>
-      <span aria-hidden className="song-sleeve" style={{ background: `color-mix(in srgb, ${deep[0]} 80%, white)` }}>
-        {cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover} alt="" className="size-full object-cover" draggable={false} />
-        ) : (
-          <svg viewBox="0 0 100 100" className="size-full" fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={1.6}>
-            {[15.5, 23, 30.5, 38, 45.5].map((r) => (
-              <circle key={r} cx={50} cy={50} r={r} />
-            ))}
-          </svg>
-        )}
-      </span>
+      )}
+      <span aria-hidden className="song-shade" />
       <span className="song-words">
-        <span dir="auto" className="block truncate text-[14.5px] leading-[19px] font-semibold">{title}</span>
-        <span dir="auto" className="block truncate text-[12.5px] leading-[17px] text-white/72">{by}</span>
-      </span>
-      <span aria-hidden className="song-bars">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <i key={i} />
-        ))}
+        <span dir="auto" className="block truncate text-[16.5px] leading-[21px] font-semibold tracking-[-0.01em]">{title}</span>
+        <span dir="auto" className="block truncate text-[13.5px] leading-[18px] text-white/75">{by}</span>
       </span>
       <button
         type="button"
@@ -136,47 +114,50 @@ export function SongCard({ cover, title, by, open, turning, progress, label, onK
           onKey();
         }}
       >
-        {progress !== undefined && (
-          <svg viewBox="0 0 36 36" aria-hidden className={cn("absolute inset-0 -rotate-90 transition-opacity duration-300", !open && "opacity-0")} fill="none" stroke="#fff" strokeWidth={2} strokeLinecap="round">
-            <circle cx={18} cy={18} r={17} pathLength={100} strokeDasharray={`${progress * 100} 200`} />
-          </svg>
-        )}
-        <span className="swap-mark col-start-1 row-start-1" data-off={turning ? "" : undefined}>
-          <Play size={16} fill="currentColor" strokeWidth={0} className="ms-0.5" />
+        <span className="swap-mark col-start-1 row-start-1" data-off={playing ? "" : undefined}>
+          <Play size={19} fill="currentColor" strokeWidth={0} className="ms-0.5" />
         </span>
-        <span className="swap-mark col-start-1 row-start-1" data-off={turning ? undefined : ""}>
-          <Pause size={16} fill="currentColor" strokeWidth={0} />
+        <span className="swap-mark col-start-1 row-start-1" data-off={playing ? undefined : ""}>
+          <Pause size={19} fill="currentColor" strokeWidth={0} />
         </span>
       </button>
+      {onSeek && (
+        <span
+          className="song-line"
+          data-held={held !== null ? "" : undefined}
+          onPointerDown={(e) => {
+            if (!open) return;
+            e.stopPropagation();
+            e.currentTarget.setPointerCapture(e.pointerId);
+            setHeld(under(e.clientX));
+          }}
+          onPointerMove={(e) => held !== null && setHeld(under(e.clientX))}
+          onPointerUp={(e) => {
+            if (held === null) return;
+            onSeek(under(e.clientX));
+            setHeld(null);
+          }}
+          onPointerCancel={() => setHeld(null)}
+        >
+          <span ref={line} className="song-track">
+            <i style={{ width: `${at * 100}%` }} />
+          </span>
+        </span>
+      )}
+      <span className="song-foot">
+        <span className="min-w-0 truncate">{open && seconds ? <>{time(at * seconds)} / {time(seconds)}</> : seconds ? time(seconds) : start}</span>
+        <span className="card-stamp shrink-0">{stamp}</span>
+      </span>
     </div>
   );
 }
 
-// A link to a song. It plays where it lives, so the key opens it there; its record comes out to meet that.
-export function SongLink({ preview, className }: { preview: LinkPreview; className?: string }) {
+// A link to a song. It plays where it lives, so the key opens it there.
+export function SongLink({ preview, stamp, className }: { preview: LinkPreview; stamp?: ReactNode; className?: string }) {
   const { t } = useI18n();
-  const [out, setOut] = useState(false);
-  useEffect(() => {
-    if (!out) return;
-    const back = window.setTimeout(() => setOut(false), 7000);
-    return () => window.clearTimeout(back);
-  }, [out]);
   return (
     <a href={preview.url} target="_blank" rel="noopener noreferrer nofollow" className={cn("block", className)}>
-      <SongCard
-        cover={preview.image}
-        title={preview.title}
-        by={songBy(preview)}
-        open={out}
-        turning={out}
-        label={t("thread.voice.play")}
-        className="w-full"
-        onKey={() => {
-          if (out) return setOut(false);
-          setOut(true);
-          window.open(preview.url, "_blank", "noopener,noreferrer");
-        }}
-      />
+      <SongCard cover={preview.image} title={preview.title} by={songBy(preview)} playing={false} start={preview.site} stamp={stamp} label={t("thread.voice.play")} onKey={() => window.open(preview.url, "_blank", "noopener,noreferrer")} />
     </a>
   );
 }
@@ -197,7 +178,7 @@ export function songIn(m: Message): Song | null {
 let sounding: HTMLAudioElement | null = null;
 // A song sent as a file: it plays here, one at a time.
 export function SongFile({ m, song, stamp }: { m: Message; song: Song; stamp: ReactNode }) {
-  const { t, format } = useI18n();
+  const { t } = useI18n();
   const audio = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -229,13 +210,13 @@ export function SongFile({ m, song, stamp }: { m: Message; song: Song; stamp: Re
     sounding = a;
     void a.play().catch(() => setPlaying(false));
   };
-  const time = length > 0 ? format.callDuration(Math.round(length)) : "";
-  return (
-    <div>
-      <SongCard cover={song.art} title={song.title} by={[song.artist, time].filter(Boolean).join(" · ")} open={playing || progress > 0} turning={playing} progress={progress} label={playing ? t("thread.voice.pause") : t("thread.voice.play")} onKey={toggle} />
-      <div className="flex justify-end px-[7px] pt-1 pb-0.5">{stamp}</div>
-    </div>
-  );
+  const seek = (to: number) => {
+    const a = audio.current;
+    if (!a || !(a.duration > 0)) return;
+    a.currentTime = to * a.duration;
+    setProgress(to);
+  };
+  return <SongCard cover={song.art} title={song.title} by={song.artist ?? ""} playing={playing} progress={playing || progress > 0 ? progress : undefined} seconds={length > 0 ? length : undefined} label={playing ? t("thread.voice.pause") : t("thread.voice.play")} onKey={toggle} onSeek={seek} stamp={stamp} />;
 }
 
 // ----- A poll's answer -----

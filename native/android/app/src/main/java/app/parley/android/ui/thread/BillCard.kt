@@ -173,7 +173,6 @@ internal fun BillCard(m: MessageRow, bill: Bill, stamp: @Composable () -> Unit) 
             Modifier.padding(top = 12.dp).fillMaxWidth().height(44.dp).clip(CircleShape).background(Color.White).semantics { role = Role.Button }.press(scaleTo = 0.97f, haptic = true) { pay(me.id) },
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
         ) {
-            Icon(Lucide.check, Color.Black, size = 17.dp, stroke = 2.6f)
             Txt(t("chats.plan.markPaid"), P.type.subhead.copy(fontSize = 14.5.sp), color = Color.Black, weight = FontWeight.SemiBold)
         }
         Box(Modifier.align(Alignment.End).padding(top = 8.dp)) { stamp() }

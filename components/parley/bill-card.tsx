@@ -139,7 +139,7 @@ export function BillCard({ m, bill, mine, stamp }: { m: Message; bill: Bill; min
       </div>
       {owe && (
         <button type="button" onClick={() => pay(state.me.id)} className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-full bg-white text-[14.5px] font-semibold text-black transition-transform active:scale-[0.97]" data-bill-pay>
-          <Check size={17} strokeWidth={2.6} aria-hidden /> {t("chats.plan.markPaid")}
+          {t("chats.plan.markPaid")}
         </button>
       )}
       <div className="card-stamp mt-2 flex justify-end">{stamp}</div>

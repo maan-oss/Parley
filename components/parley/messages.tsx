@@ -36,7 +36,7 @@ import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { ADDED_OPTIONS_MAX, EMPTY_BALLOT, OPTION_TEXT_MAX, addedId, addedOptions, castBallot, openBallots, sealBallot, type Ballot } from "@/lib/e2e/poll";
 import { MotionGlyph } from "./motion-glyph";
 import type { AlbumItem, Chat, Id, LinkPreview, Message, QuickSwipe, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
-import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "@/lib/message-meta";
+import { EVERYONE, firstLink, isVideoNote, liveState, mentionLabels, metersBetween } from "@/lib/message-meta";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { findChips, type Chip } from "@/lib/chips";
@@ -1244,6 +1244,14 @@ function Content({
       const planAlone = !!plan && m.body.trim() === plan.link;
       const preview = !plan && m.meta.preview && state.settings.linkPreviews ? m.meta.preview : null;
       const translated = null;
+      // A song's link on its own is the song's card, edge to edge.
+      if (preview && isSong(preview.url) && preview.title && m.body.trim() === firstLink(m.body))
+        return (
+          <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
+            {hasHeader && <div className="dark bg-[#1a1917] px-3 pt-1.5 pb-1 text-white">{header}</div>}
+            <SongLink preview={preview} stamp={<Stamp m={m} mine={mine} />} />
+          </Bubble>
+        );
       return (
         <Bubble mine={mine} tail={tail} className={cn("px-3 pt-1.5 pb-1.5", (preview || plan) && "w-[316px] max-w-full px-[3px] pt-[3px]", planAlone && "overflow-hidden p-0 pt-0 pb-0")}>
           {plan ? (
@@ -1261,7 +1269,7 @@ function Content({
           ) : preview ? (
             <>
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
-              {isSong(preview.url) && preview.title ? <SongLink preview={preview} /> : <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />}
+              {isSong(preview.url) && preview.title ? <SongLink preview={preview} className="overflow-hidden rounded-[15px]" /> : <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />}
               <div className="px-[9px] pt-1.5">
                 <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
                 {translated}
@@ -1319,8 +1327,8 @@ function Content({
     case "voice":
       if (songIn(m))
         return (
-          <Bubble mine={mine} tail={tail} className="p-[3px]">
-            {hasHeader && <div className="px-2 pt-1 pb-0.5">{header}</div>}
+          <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
+            {hasHeader && <div className="dark bg-[#1a1917] px-3 pt-1.5 pb-1 text-white">{header}</div>}
             <SongFile m={m} song={songIn(m)!} stamp={<Stamp m={m} mine={mine} />} />
           </Bubble>
         );

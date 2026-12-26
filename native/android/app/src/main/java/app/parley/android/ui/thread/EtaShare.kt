@@ -52,6 +52,7 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.metal
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -177,20 +178,19 @@ internal fun EtaShareRow(ask: MessageRow, messages: List<MessageRow>, indent: Bo
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Box(Modifier.size(44.dp).glass(c, CircleShape).semantics { contentDescription = t("common.cancel"); role = Role.Button }.press(scaleTo = 0.9f) { step = EtaStep.Offer }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.foreground, size = 18.dp, stroke = 2.2f) }
                 Row(
-                    Modifier.weight(1f).height(44.dp).clip(CircleShape).background(Color(0xFF1583F0)).semantics { role = Role.Button }.press(scaleTo = 0.97f, haptic = true) { shareWay(context, ask.chatId, s.at, s.dest) }.padding(horizontal = 14.dp),
+                    Modifier.weight(1f).height(44.dp).metal(c, CircleShape).semantics { role = Role.Button }.press(scaleTo = 0.97f, haptic = true) { shareWay(context, ask.chatId, s.at, s.dest) }.padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 ) {
-                    Icon(Lucide.arrowUp, Color.White, size = 18.dp, stroke = 2.6f)
-                    Txt(t("thread.location.shareUntilArrive"), P.type.body.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                    Txt(t("thread.location.shareUntilArrive"), P.type.body.copy(fontSize = 15.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
                 }
             }
         } else {
-            val ink = if (c.dark) Color(0xFF5EB1FF) else Color(0xFF0A78E6)
+            val ink = c.foreground
             Row(
                 Modifier.height(40.dp).glass(c, CircleShape).semantics { role = Role.Button }.press(scaleTo = 0.96f, haptic = true) { if (step == EtaStep.Offer) allow { begin() } }.padding(start = 14.dp, end = 16.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (step == EtaStep.Finding) Spinner(ink, 16.dp) else Icon(Lucide.navigation, ink, size = 16.dp, stroke = 2f, filled = true)
+                if (step == EtaStep.Finding) Spinner(ink, 16.dp) else Icon(Lucide.map, ink, size = 17.dp, stroke = 2f)
                 Txt(t("thread.place.shareEta"), P.type.subhead.copy(fontSize = 14.5.sp), color = ink, weight = FontWeight.SemiBold)
             }
         }

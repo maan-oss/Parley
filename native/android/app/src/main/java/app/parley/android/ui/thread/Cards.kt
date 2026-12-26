@@ -1,5 +1,13 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.input.pointer.pointerInput
 import android.graphics.Bitmap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -86,7 +94,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import uniffi.parley_core.MessageRow
 
-// Messages that are more than words (message-cards.tsx): a song with its record, a plan as a ticket with its bill, and how long
+// Messages that are more than words (message-cards.tsx): a song with its cover, a plan as a ticket with its bill, and how long
 // someone on the way still needs. Each moves only when something about it does.
 
 private val PLAY = LineIcon("play", "M8 5.5v13l10.5-6.5z")
@@ -124,125 +132,98 @@ private fun deepOf(cover: Bitmap?): Pair<Color, Color> {
     return half(0) to half(3)
 }
 
+/** A cover brought down to a few dots and up again: its colours, run together. */
+private fun meltOf(cover: Bitmap?): ImageBitmap? = cover?.let { c -> runCatching { Bitmap.createScaledBitmap(Bitmap.createScaledBitmap(Bitmap.createScaledBitmap(c, 7, 7, true), 28, 28, true), 112, 112, true).asImageBitmap() }.getOrNull() }
+
+private val GLASS_KEY = Color.White.copy(alpha = 0.22f)
+internal val SONG_WIDTH = 262.dp
+
 /**
- * A song: its cover, its name and whose it is. Played, the card grows, the cover with it, and the record slides out from behind
- * the cover and turns; paused, it runs down and stops; closed, it slides back in.
+ * A song: the cover, edge to edge, melting into its own colours at the foot, where its name, whose it is and a glass key stand. Playing,
+ * the cover comes a little closer and a line to follow and move along it opens under the name.
  */
 @Composable
-internal fun SongCard(cover: Bitmap?, title: String, by: String, open: Boolean, turning: Boolean, progress: Float?, label: String, modifier: Modifier = Modifier, loading: Boolean = false, onKey: () -> Unit) {
+internal fun SongCard(
+    cover: Bitmap?, title: String, by: String, playing: Boolean, progress: Float?, durationMs: Long, label: String, modifier: Modifier = Modifier, loading: Boolean = false, start: String = "",
+    onSeek: ((Float) -> Unit)? = null, stamp: @Composable () -> Unit = {}, onKey: () -> Unit,
+) {
     val still = LocalReduceMotion.current
-    val k by animateFloatAsState(if (open) 1f else 0f, if (still) tween(1) else Motion.springOf(0.52f, 0.14f), label = "open")
+    val k by animateFloatAsState(if (progress != null) 1f else 0f, if (still) tween(1) else tween(520, easing = Motion.Push), label = "open")
+    val near by animateFloatAsState(if (playing && !still) 1.055f else 1f, tween(900, easing = Motion.Push), label = "near")
     val deep = remember(cover) { deepOf(cover) }
     val art = remember(cover) { cover?.asImageBitmap() }
-    var angle by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(turning, still) {
-        if (still) return@LaunchedEffect
-        // A record doesn't start or stop at once.
-        var speed = if (turning) 0f else 200f
-        if (!turning && angle == 0f) return@LaunchedEffect
-        var last = androidx.compose.runtime.withFrameNanos { it }
-        while (turning || speed > 0.5f) androidx.compose.runtime.withFrameNanos { now ->
-            val dt = ((now - last) / 1e9f).coerceAtMost(0.05f)
-            last = now
-            speed += ((if (turning) 200f else 0f) - speed) * (1f - kotlin.math.exp(-dt * if (turning) 3.2f else 4.2f))
-            angle = (angle + speed * dt) % 360f
-        }
-    }
+    val melt = remember(cover) { meltOf(cover) }
+    var held by remember { mutableStateOf<Float?>(null) }
+    val at = held ?: progress ?: 0f
+    val rise = 24.dp
     Box(
-        modifier.width(258.dp).layout { m, c ->
-            val h = lerp(82.dp, 160.dp, k.coerceAtLeast(0f)).roundToPx()
+        modifier.width(SONG_WIDTH).layout { m, c ->
+            val h = (302.dp + rise * k).roundToPx()
             val p = m.measure(c.copy(minHeight = h, maxHeight = h))
             layout(p.width, h) { p.place(0, 0) }
-        }.clip(RoundedCornerShape(15.dp)).background(Brush.linearGradient(listOf(deep.first, deep.second))),
+        }.clipToBounds().background(Brush.linearGradient(listOf(deep.first, deep.second))),
     ) {
-        fun side(p: Float): Dp = lerp(62.dp, 96.dp, p)
-        // The record, behind the cover, out by most of its own width.
-        Canvas(Modifier.fillMaxSize()) {
-            if (k <= 0.004f) return@Canvas
-            val s = side(k).toPx()
-            val r = s * 0.48f
-            val at = Offset(10.dp.toPx() + s / 2 + s * 0.68f * k, 10.dp.toPx() + s / 2)
-            drawCircle(Color.Black.copy(alpha = 0.28f), r * 1.03f, at + Offset(0f, 2.dp.toPx()))
-            drawCircle(Color(0xFF131211), r, at)
-            for (i in 1..7) drawCircle(Color.White, r * (0.44f + i * 0.072f), at, alpha = if (i % 3 == 0) 0.10f else 0.045f, style = Stroke(0.7.dp.toPx()))
-            // The light on it stays where the lamp is while the record turns under it.
-            drawCircle(Brush.sweepGradient(0f to Color.White.copy(alpha = 0f), 0.09f to Color.White.copy(alpha = 0.17f), 0.18f to Color.White.copy(alpha = 0f), 0.5f to Color.White.copy(alpha = 0f), 0.59f to Color.White.copy(alpha = 0.13f), 0.68f to Color.White.copy(alpha = 0f), center = at), r * 0.97f, at)
-            val label0 = r * 0.36f
-            val hole = Path().apply { addOval(Rect(at, label0)) }
-            drawContext.canvas.save()
-            drawContext.canvas.clipPath(hole)
-            drawContext.transform.rotate(angle, at)
-            if (art != null) drawImage(art, dstOffset = IntOffset((at.x - label0).toInt(), (at.y - label0).toInt()), dstSize = androidx.compose.ui.unit.IntSize((label0 * 2).toInt() + 1, (label0 * 2).toInt() + 1))
-            else {
-                drawCircle(lerp(deep.first, Color.White, 0.55f), label0, at)
-                drawLine(deep.second, at - Offset(label0, 0f), at + Offset(label0, 0f), 1.2.dp.toPx())
+        if (melt != null) Image(melt, null, Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds, filterQuality = androidx.compose.ui.graphics.FilterQuality.High)
+        val square = Modifier.fillMaxWidth().aspectRatio(1f)
+        if (art != null) Image(
+            art, null,
+            square.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+                .drawWithContent { drawContent(); drawRect(Brush.verticalGradient(0.58f to Color.Black, 0.97f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn) }
+                .graphicsLayer { scaleX = near; scaleY = near; transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0.4f) },
+            contentScale = ContentScale.Crop,
+        ) else Box(square, contentAlignment = Alignment.Center) { Icon(Lucide.music2, Color.White.copy(alpha = 0.3f), size = 76.dp, stroke = 1.5f) }
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.48f to Color.Transparent, 0.74f to Color.Black.copy(alpha = 0.34f), 1f to Color.Black.copy(alpha = 0.52f))))
+        androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides LayoutDirection.Ltr) {
+            Column(Modifier.align(Alignment.BottomStart).offset { IntOffset(0, -(33.dp + rise * k).roundToPx()) }.fillMaxWidth().padding(start = 14.dp, end = 72.dp)) {
+                Txt(title, P.type.body.copy(fontSize = 16.5.sp, lineHeight = 21.sp, letterSpacing = (-0.16).sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                if (by.isNotEmpty()) Txt(by, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.75f), maxLines = 1)
             }
-            drawContext.canvas.restore()
-            drawCircle(Color(0xFF131211), r * 0.045f, at)
-        }
-        Sleeve(art, deep, Modifier.layout { m, _ ->
-            val s = side(k.coerceIn(0f, 1.1f)).roundToPx()
-            val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(s, s))
-            layout(p.width, p.height) { p.place(10.dp.roundToPx(), 10.dp.roundToPx()) }
-        })
-        // The words go from beside the cover to under it.
-        Column(Modifier.offset { IntOffset(lerp(84.dp, 13.dp, k).roundToPx(), lerp(21.dp, 114.dp, k).roundToPx()) }.width(122.dp + 40.dp * k.coerceIn(0f, 1f))) {
-            Txt(title, P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-            Txt(by, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = Color.White.copy(alpha = 0.72f), maxLines = 1)
-        }
-        SongBars(turning, { ((k - 0.6f) * 2.6f).coerceIn(0f, 1f) }, Modifier.align(Alignment.TopEnd).offset { IntOffset(-54.dp.roundToPx(), lerp(23.dp, 114.dp, k).roundToPx()) }.height(36.dp))
-        Box(
-            Modifier.align(Alignment.TopEnd).offset { IntOffset(-10.dp.roundToPx(), lerp(23.dp, 114.dp, k).roundToPx()) }.size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f))
-                .semantics { contentDescription = label }.press(scaleTo = 0.9f, haptic = true, onClick = onKey)
-                .drawBehind { if (progress != null && k > 0.5f) drawArc(Color.White, -90f, 360f * progress, false, Offset(1.dp.toPx(), 1.dp.toPx()), Size(size.width - 2.dp.toPx(), size.height - 2.dp.toPx()), alpha = (k - 0.5f) * 2f, style = Stroke(2.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)) },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (loading) app.parley.android.ui.components.Spinner(Color.White, 16.dp)
-            else androidx.compose.animation.Crossfade(turning, animationSpec = tween(140), label = "key") { on -> Icon(if (on) PAUSE else PLAY, Color.White, size = 17.dp, filled = true, stroke = 1f) }
-        }
-    }
-}
-
-/** The bars beside a song's key, moving while it plays and lying down when it stops. */
-@Composable
-private fun SongBars(on: Boolean, show: () -> Float, modifier: Modifier) {
-    val still = LocalReduceMotion.current
-    val up by animateFloatAsState(if (on) 1f else 0f, tween(300), label = "up")
-    var clock by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(on, still) {
-        if (!on || still) return@LaunchedEffect
-        val from = androidx.compose.runtime.withFrameNanos { it } - (clock * 1e9f).toLong()
-        while (true) androidx.compose.runtime.withFrameNanos { clock = (it - from) / 1e9f }
-    }
-    Canvas(modifier.width(22.5.dp)) {
-        val a = show()
-        if (a <= 0f) return@Canvas
-        val w = 2.5.dp.toPx()
-        for (i in 0 until 5) {
-            val wave = 0.5f + 0.5f * kotlin.math.sin(clock * (5.2f + i * 1.17f % 2.3f) * 2f + i * 1.9f) * kotlin.math.cos(clock * 1.7f + i)
-            val h = 17.dp.toPx() * (0.2f + (if (still) 0.4f else 0.8f * wave) * up)
-            drawRoundRect(Color.White, Offset(i * 5.dp.toPx(), (size.height - h) / 2), Size(w, h), androidx.compose.ui.geometry.CornerRadius(w / 2), alpha = a)
+            Box(
+                Modifier.align(Alignment.BottomEnd).offset { IntOffset(-12.dp.roundToPx(), -(31.dp + rise * k).roundToPx()) }.size(46.dp).clip(CircleShape).background(GLASS_KEY)
+                    .border(0.5.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.42f), Color.White.copy(alpha = 0.12f))), CircleShape)
+                    .semantics { contentDescription = label }.press(scaleTo = 0.9f, haptic = true, onClick = onKey),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (loading) app.parley.android.ui.components.Spinner(Color.White, 18.dp)
+                else androidx.compose.animation.Crossfade(playing, animationSpec = tween(140), label = "key") { on -> Icon(if (on) PAUSE else PLAY, Color.White, size = 21.dp, filled = true, stroke = 1f) }
+            }
+            if (onSeek != null && k > 0.01f) {
+                val thick by animateFloatAsState(if (held != null) 9f else 5f, Motion.springOf(0.24f), label = "thick")
+                Canvas(
+                    Modifier.align(Alignment.BottomCenter).offset { IntOffset(0, -24.dp.roundToPx()) }.fillMaxWidth().padding(horizontal = 14.dp).height(26.dp).graphicsLayer { alpha = (k * 2f - 1f).coerceIn(0f, 1f) }
+                        .pointerInput(Unit) {
+                            awaitEachGesture {
+                                val d = awaitFirstDown(); d.consume()
+                                held = (d.position.x / size.width).coerceIn(0f, 1f)
+                                while (true) {
+                                    val e = awaitPointerEvent().changes.firstOrNull { it.id == d.id } ?: break
+                                    held = (e.position.x / size.width).coerceIn(0f, 1f); e.consume()
+                                    if (!e.pressed) break
+                                }
+                                held?.let(onSeek); held = null
+                            }
+                        },
+                ) {
+                    val h = thick.dp.toPx(); val y = (size.height - h) / 2; val round = androidx.compose.ui.geometry.CornerRadius(h / 2)
+                    drawRoundRect(Color.White.copy(alpha = 0.28f), Offset(0f, y), Size(size.width, h), round)
+                    clipPath(Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(Rect(Offset(0f, y), Size(size.width, h)), round)) }) { drawRoundRect(Color.White.copy(alpha = 0.92f), Offset(0f, y), Size(size.width * at, h), round) }
+                }
+            }
+            Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 14.dp, end = 12.dp, bottom = 9.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                fun clock(ms: Long) = "%d:%02d".format(ms / 60000, (ms / 1000) % 60)
+                val words = if (durationMs > 0) (if (progress != null) clock((at * durationMs).toLong()) + " / " else "") + clock(durationMs) else start
+                Txt(words, P.type.caption.copy(fontSize = 11.sp, lineHeight = 14.sp, fontFeatureSettings = "tnum", fontWeight = FontWeight.Normal), color = Color.White.copy(alpha = 0.7f), maxLines = 1)
+                stamp()
+            }
         }
     }
 }
 
-/** The cover; with none, a plain sleeve with a record's rings pressed into it. */
+/** A link to a song. It plays where it lives, so the key opens it there. */
 @Composable
-private fun Sleeve(art: ImageBitmap?, deep: Pair<Color, Color>, modifier: Modifier) {
-    val shape = RoundedCornerShape(9.dp)
-    Box(modifier.graphicsLayer { shadowElevation = 5.dp.toPx(); this.shape = shape; clip = true }.background(lerp(deep.first, Color.White, 0.2f))) {
-        if (art != null) Image(art, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-        else Canvas(Modifier.fillMaxSize()) { for (i in 1..5) drawCircle(Color.White, size.width * (0.08f + i * 0.075f), alpha = 0.22f, style = Stroke(1.dp.toPx())) }
-    }
-}
-
-/** A link to a song. It plays where it lives, so the key opens it there; its record comes out to meet that. */
-@Composable
-internal fun SongLink(card: LinkCardInfo, modifier: Modifier = Modifier) {
-    val cover by produceState<Bitmap?>(null, card.image) { if (card.image.isNotEmpty()) value = ParleyApp.instance.repo.picture(card.image, 480) }
-    var out by remember { mutableStateOf(false) }
-    LaunchedEffect(out) { if (out) { delay(620); LinkGuard.open(card.url, true); delay(6_000); out = false } }
-    SongCard(cover, card.title, songBy(card), open = out, turning = out, progress = null, label = t("thread.voice.play"), modifier = modifier) { out = !out }
+internal fun SongLink(card: LinkCardInfo, modifier: Modifier = Modifier, stamp: @Composable () -> Unit = {}) {
+    val cover by produceState<Bitmap?>(null, card.image) { if (card.image.isNotEmpty()) value = ParleyApp.instance.repo.picture(card.image, 800) }
+    SongCard(cover, card.title, songBy(card), playing = false, progress = null, durationMs = 0, label = t("thread.voice.play"), modifier = modifier, start = card.site, stamp = stamp) { LinkGuard.open(card.url, true) }
 }
 
 /** The song a voice message really is, when it was sent as a file: its name, whose it is and its small cover. */
@@ -256,18 +237,16 @@ internal fun songIn(metaJson: String): Song? {
 
 /** A song sent as a file: it plays here. */
 @Composable
-internal fun SongFile(m: MessageRow, song: Song, modifier: Modifier = Modifier) {
+internal fun SongFile(m: MessageRow, song: Song, modifier: Modifier = Modifier, stamp: @Composable () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val now by VoicePlayer.now.collectAsState()
     val mine = now?.takeIf { it.id == m.id }
     val media = m.media.first()
     val cover = remember(song.art) { runCatching { android.util.Base64.decode(song.art.substringAfter(","), android.util.Base64.DEFAULT).let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull() }
     val playing = mine?.playing == true
-    val length = "%d:%02d".format(media.durationMs / 60000, (media.durationMs / 1000) % 60)
     SongCard(
-        cover, song.title, listOf(song.by, length).filter { it.isNotEmpty() }.joinToString(" · "),
-        open = mine != null && (playing || mine.progress > 0f), turning = playing, progress = mine?.progress, loading = mine?.loading == true,
-        label = t(if (playing) "thread.voice.pause" else "thread.voice.play"), modifier = modifier,
+        cover, song.title, song.by, playing, progress = mine?.takeIf { playing || it.progress > 0f }?.progress, durationMs = media.durationMs.toLong(), loading = mine?.loading == true,
+        label = t(if (playing) "thread.voice.pause" else "thread.voice.play"), modifier = modifier, onSeek = { VoicePlayer.seek(m.id, it) }, stamp = stamp,
     ) { VoicePlayer.toggle(context, m.id, media.src, media.mime) }
 }
 

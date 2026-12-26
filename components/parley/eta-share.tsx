@@ -7,7 +7,7 @@ import "./x-motion.css";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowUp, Lock, Navigation, X } from "lucide-react";
+import { Lock, Map as MapIcon, X } from "lucide-react";
 import { findDestination } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { haptic } from "@/lib/haptics";
@@ -126,16 +126,15 @@ export function EtaShare({ ask, messages, indent }: { ask: Message; messages: re
               <button type="button" aria-label={t("common.cancel")} onClick={() => setStep("offer")} className="glass grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-90" data-eta-cancel>
                 <X size={18} strokeWidth={2.2} aria-hidden />
               </button>
-              <button type="button" onClick={share} className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-[#1583f0] px-4 text-[15px] font-semibold text-white transition-transform active:scale-[0.97]" data-eta-go>
-                <ArrowUp size={18} strokeWidth={2.6} aria-hidden className="shrink-0" />
+              <button type="button" onClick={share} className="metal flex h-11 min-w-0 flex-1 items-center justify-center rounded-full px-4 text-[15px] font-semibold transition-transform active:scale-[0.97]" data-eta-go>
                 <span className="truncate">{t("thread.location.shareUntilArrive")}</span>
               </button>
             </motion.div>
           </motion.div>
         ) : (
           <motion.div key="chip" className="flex pt-1.5" style={{ transformOrigin: "0% 0%" }} initial={{ opacity: 0, scale: 0.6, y: still ? 0 : -6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.14 } }} transition={spring}>
-            <button type="button" onClick={() => step === "offer" && void begin()} className="glass flex h-10 items-center gap-2 rounded-full ps-3.5 pe-4 text-[14.5px] font-semibold text-[#0a78e6] transition-transform active:scale-[0.96] dark:text-[#5eb1ff]" data-eta-offer>
-              {step === "finding" ? <Spinner size={16} /> : <Navigation size={16} strokeWidth={2} aria-hidden className="fill-current rtl:-scale-x-100" />}
+            <button type="button" onClick={() => step === "offer" && void begin()} className="glass flex h-10 items-center gap-2 rounded-full ps-3.5 pe-4 text-[14.5px] font-semibold transition-transform active:scale-[0.96]" data-eta-offer>
+              {step === "finding" ? <Spinner size={16} /> : <MapIcon size={17} strokeWidth={2} aria-hidden />}
               {t("thread.place.shareEta")}
             </button>
           </motion.div>

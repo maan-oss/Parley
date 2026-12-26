@@ -66,8 +66,8 @@ export async function cutSong(file: Blob, start: number, seconds = MUSIC_SECONDS
 }
 
 // The song's cover art, from its own tags (ID3, MP4, Vorbis), as a small square JPEG data URL to show as its sleeve: about
-// 6 KB, sealed in the update with the song's name. Also its title and artist as tagged. Null pieces when the file has none.
-export async function songTags(file: Blob): Promise<{ art: string | null; title: string | null; artist: string | null }> {
+// 6 KB (`side` 120), or as large and as good as fits a message (`side` 480), sealed in the update or the message with the song's name. Also its title and artist as tagged. Null pieces when the file has none.
+export async function songTags(file: Blob, side = 120): Promise<{ art: string | null; title: string | null; artist: string | null }> {
   const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
   try {
     const tags = await input.getMetadataTags();
@@ -76,7 +76,6 @@ export async function songTags(file: Blob): Promise<{ art: string | null; title:
     if (image?.data.byteLength) {
       try {
         const bitmap = await createImageBitmap(new Blob([image.data as BlobPart], { type: image.mimeType || "image/jpeg" }));
-        const side = 120;
         const canvas = document.createElement("canvas");
         canvas.width = side;
         canvas.height = side;
@@ -85,7 +84,8 @@ export async function songTags(file: Blob): Promise<{ art: string | null; title:
           // Cropped to a square from its middle, as a sleeve is.
           const s = Math.min(bitmap.width, bitmap.height);
           g.drawImage(bitmap, (bitmap.width - s) / 2, (bitmap.height - s) / 2, s, s, 0, 0, side, side);
-          art = canvas.toDataURL("image/jpeg", 0.78);
+          // A message keeps its cover under 60,000 letters (message-cards.tsx, songIn).
+          for (let q = side > 120 ? 0.86 : 0.78; q > 0.3 && (!art || art.length > 58_000); q -= 0.1) art = canvas.toDataURL("image/jpeg", q);
         }
         bitmap.close();
       } catch {
