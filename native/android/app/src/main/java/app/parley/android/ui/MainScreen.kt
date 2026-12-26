@@ -111,7 +111,7 @@ fun MainScreen(nav: Navigator) {
     var tab by Tabs::current
     val opened = Tabs.opened
     androidx.compose.runtime.LaunchedEffect(Tabs.asked) {
-        Tabs.asked?.let { if (it !in opened) opened.add(it); tab = it; Tabs.asked = null }
+        Tabs.asked?.let { if (it !in opened) opened.add(it); if (nav.form != app.parley.android.ui.nav.Form.Phone) nav.toTab(tab, it); tab = it; Tabs.asked = null }
     }
     // Chat backup's start: the restore offered on a phone just signed in, and automatic backups when one is due.
     val bootContext = androidx.compose.ui.platform.LocalContext.current
@@ -184,7 +184,7 @@ fun MainScreen(nav: Navigator) {
         val typing by remember(d) { androidx.compose.runtime.derivedStateOf { ime.getBottom(d) > 0 } }
         // Choosing chats, it steps down too: the choosing bar comes up in its place.
         val away by androidx.compose.animation.core.animateFloatAsState(if (typing || (TabBarAway.choosing && tab == Tab.Chats) || (TabBarAway.searching && tab == Tab.Settings)) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
-        app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.components.AdaptiveGlass { here -> TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }.then(here)) {
+        if (nav.form == app.parley.android.ui.nav.Form.Phone) app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.components.AdaptiveGlass { here -> TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }.then(here)) {
             if (it !in opened) opened.add(it)
             tab = it
         } } }
@@ -212,6 +212,34 @@ private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
     }
 }
 
+/** The tabs on anything bigger than a phone (Rail.kt): the same five, one over the other, your own picture for Settings at the foot. */
+@Composable
+internal fun SideTabBar(nav: Navigator, tablet: Boolean) {
+    val c = P.colors
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val me by repo.me.collectAsStateWithLifecycle()
+    val unread = chats.count { it.unread > 0 && !it.locked && it.screen.isEmpty() && !(it.mutedUntil == -1L || it.mutedUntil > System.currentTimeMillis()) }
+    val tabs = shownTabs()
+    val short = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 480
+    app.parley.android.ui.nav.SideTabs(
+        tabs.size, tabs.indexOf(Tabs.current).coerceAtLeast(0), if (tablet) 66.dp else if (short) 46.dp else 52.dp, if (tablet) 72.dp else 54.dp,
+        name = { i -> tabs[i].let { t -> if (t == Tab.Chats && unread > 0) t.label + ", " + app.parley.android.data.t("chats.filters.unread") + " " + unread else t.label } },
+        onPick = { i -> val to = tabs[i]; val from = Tabs.current; if (to !in Tabs.opened) Tabs.opened.add(to); nav.toTab(from, to); Tabs.current = to },
+    ) { i, on ->
+        val t = tabs[i]
+        val tint = if (on) c.foreground else c.foreground.copy(alpha = 0.7f)
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Box {
+                if (t == Tab.Settings && me != null) app.parley.android.ui.components.Avatar(me!!.name, me!!.hue, me!!.photo, 28.dp)
+                else TabIcon(t, on, tint)
+                if (t == Tab.Chats && unread > 0) UnreadMark(unread, Modifier.align(Alignment.TopEnd).offset(x = 11.dp, y = (-7).dp))
+            }
+            if (tablet) Txt(t.label, P.type.tab.copy(lineHeight = 13.75.sp), color = tint, maxLines = 1)
+        }
+    }
+}
+
 /** The tabs the bar has: Updates only while it is shown (Settings > Chats > Show Updates). */
 private fun tabsNow(): List<Tab> = if (app.parley.android.ParleyApp.instance.repo.settings.value.optBoolean("showUpdates", true)) Tab.entries else Tab.entries - Tab.Updates
 @Composable
@@ -231,11 +259,7 @@ private fun TabRow(unread: Int, tint: Color, open: Boolean, onPick: (Tab) -> Uni
             ) {
                 Box {
                     TabIcon(t, open, tint)
-                    if (t == Tab.Chats && unread > 0) Box(
-                        Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-6).dp).border(2.dp, c.background, CircleShape).padding(2.dp)
-                            .height(17.dp).widthIn(min = 17.dp).clip(CircleShape).background(c.badge).padding(horizontal = 4.dp),
-                        contentAlignment = Alignment.Center,
-                    ) { app.parley.android.ui.components.RollText(if (unread > 99) "99+" else app.parley.android.data.Fmt.number(unread), P.type.tab.copy(fontSize = 10.sp, lineHeight = 17.sp), color = c.badgeText, weight = androidx.compose.ui.text.font.FontWeight.Bold) }
+                    if (t == Tab.Chats && unread > 0) UnreadMark(unread, Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-6).dp))
                 }
                 Txt(t.label, P.type.tab.copy(lineHeight = 13.75.sp), color = tint, maxLines = 1)
             }
@@ -266,4 +290,15 @@ private fun TabIcon(t: Tab, on: Boolean, tint: Color) {
 object TabBarAway {
     var choosing by androidx.compose.runtime.mutableStateOf(false)
     var searching by androidx.compose.runtime.mutableStateOf(false)
+}
+
+/** How many chats have something unread, on the Chats tab. */
+@Composable
+private fun UnreadMark(unread: Int, modifier: Modifier) {
+    val c = P.colors
+    Box(
+        modifier.border(2.dp, c.background, CircleShape).padding(2.dp)
+                            .height(17.dp).widthIn(min = 17.dp).clip(CircleShape).background(c.badge).padding(horizontal = 4.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { app.parley.android.ui.components.RollText(if (unread > 99) "99+" else app.parley.android.data.Fmt.number(unread), P.type.tab.copy(fontSize = 10.sp, lineHeight = 17.sp), color = c.badgeText, weight = androidx.compose.ui.text.font.FontWeight.Bold) }
 }

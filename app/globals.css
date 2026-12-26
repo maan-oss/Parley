@@ -1580,12 +1580,35 @@ html:not([data-power-save="true"]) [role="dialog"].glass-strong > * {
    coming down, a tab changing). Glass that floats over what scrolls (the tab bar, a chat's header and message box, menus)
    is outside the scrolling box and keeps its blur. */
 :root {
-  --page-glass: color-mix(in srgb, rgb(255 253 248) 70%, var(--background));
-  --page-glass-strong: color-mix(in srgb, white 72%, var(--background));
+  --page-glass: rgb(255 255 255 / 0.56);
+  --page-glass-strong: rgb(255 255 255 / 0.66);
+  --page-solid: color-mix(in srgb, rgb(255 253 248) 70%, var(--background));
+  /* The page itself (Ground.kt in the app): glass over one flat colour is only a paler colour, so the page has light on it:
+     three wide soft pools, warm, cool and rose, with no edge anywhere. Cards and keys are clear enough to take it on. */
+  --page-light:
+    radial-gradient(85vmax 85vmax at 2% 0%, rgb(255 224 180 / 0.44), rgb(255 224 180 / 0.2) 38%, transparent 72%),
+    radial-gradient(80vmax 80vmax at 105% 42%, rgb(211 226 238 / 0.46), rgb(211 226 238 / 0.2) 38%, transparent 72%),
+    radial-gradient(85vmax 85vmax at 10% 102%, rgb(243 211 203 / 0.24), rgb(243 211 203 / 0.1) 38%, transparent 72%);
 }
 :root.dark {
-  --page-glass: color-mix(in srgb, white 10.5%, var(--background));
-  --page-glass-strong: color-mix(in srgb, white 12%, var(--background));
+  --page-glass: rgb(255 246 230 / 0.085);
+  --page-glass-strong: rgb(255 246 230 / 0.105);
+  --page-solid: color-mix(in srgb, white 10.5%, var(--background));
+  --page-light:
+    radial-gradient(80vmax 80vmax at 5% 2%, rgb(90 63 40 / 0.26), rgb(90 63 40 / 0.11) 38%, transparent 72%),
+    radial-gradient(78vmax 78vmax at 102% 44%, rgb(43 66 88 / 0.28), rgb(43 66 88 / 0.12) 38%, transparent 72%),
+    radial-gradient(85vmax 85vmax at 12% 100%, rgb(75 46 58 / 0.24), rgb(75 46 58 / 0.1) 38%, transparent 72%);
+}
+html:is([data-contrast="high"], [data-power-save="true"]),
+:root.dark.black {
+  --page-light: none;
+}
+:is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="max-split:bg-background"], [class~="split:bg-background"], [class~="split:bg-surface"]) {
+  background-image: var(--page-light);
+}
+/* A bar pinned over what scrolls under it is not clear: it isn't blurred there, and its words would be lost. */
+html .overflow-y-auto :is(.sticky, .sticky *) {
+  --glass: var(--page-solid);
 }
 :root.dark.black {
   --page-glass: color-mix(in srgb, white 11%, var(--background));

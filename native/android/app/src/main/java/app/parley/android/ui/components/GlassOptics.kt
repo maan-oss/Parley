@@ -269,6 +269,7 @@ internal class GlassEdge {
     private val inn = Path()
     private var outBrush: Brush? = null
     private var inBrush: Brush? = null
+    private var glintBrush: Brush? = null
     private var sheenBrush: Brush? = null
     private var bare: Path? = null
     private var shadeV: Brush? = null
@@ -313,6 +314,9 @@ internal class GlassEdge {
         val shine = if (dark) 0f else 0.8f
         fun bevel(a: Float) = arrayOf(0f to a, f * 0.25f to a * 0.42f, f * 0.5f to a * 0.125f, f to 0f)
         val w = Color.White
+        // The light a rounded edge of glass catches: along the corner that faces it, and again, fainter, where it leaves on the far side.
+        val g = if (dark) 0.17f else 0.95f
+        glintBrush = Brush.linearGradient(0f to w.copy(alpha = g), 0.26f to w.copy(alpha = g * 0.28f), 0.5f to w.copy(alpha = 0f), 0.76f to w.copy(alpha = g * 0.16f), 1f to w.copy(alpha = g * 0.62f), start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset(size.width, size.height))
         inBrush = Brush.verticalGradient(
             *bevel(shine).map { it.first to w.copy(alpha = it.second) }.toTypedArray(),
             *bevel(shine * 0.8f).reversed().map { (1f - it.first) to w.copy(alpha = it.second) }.toTypedArray(),
@@ -343,7 +347,7 @@ internal class GlassEdge {
 
     fun DrawScope.bevel(alpha: Float = 1f) {
         val b = inBrush ?: return
-        if (bare == null) drawPath(inn, b, alpha = alpha, style = Stroke(1f * density))
+        if (bare == null) { drawPath(inn, b, alpha = alpha, style = Stroke(1f * density)); glintBrush?.let { drawPath(inn, it, alpha = alpha, style = Stroke(1.1f * density)) } }
     }
 }
 
@@ -365,6 +369,9 @@ internal fun glassShadows(c: Palette, floating: Boolean, card: Boolean = false):
 
 /** A tint for a colour's ink on glass. */
 internal fun Palette.glassFace(): Color = if (seeThrough) glass else glassOn(background, dark)
+
+/** A card's or a chip's face: clear enough for the page's light to come through, clear of it enough for its words. */
+internal fun Palette.clearFace(): Color = if (seeThrough || contrasted) glassFace() else if (dark) foreground.copy(alpha = 0.075f) else Color.White.copy(alpha = 0.56f)
 
 /** A page tinted by its own picture (a plan, an editor): its glass is a veil of light that takes the page's colour, and casts nothing. */
 internal val Palette.seeThrough: Boolean get() = glassShadow == Color.Transparent

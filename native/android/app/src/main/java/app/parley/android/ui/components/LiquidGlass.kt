@@ -45,8 +45,10 @@ val LocalGlassSource = compositionLocalOf<Backdrop?> { null }
 fun rememberGlassSource(ground: Color = Color.Transparent): LayerBackdrop? {
     val context = LocalContext.current
     val able = remember { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && context.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true }
+    val c = app.parley.android.ui.theme.P.colors
     val source = rememberLayerBackdrop {
-        if (ground.alpha > 0f) drawRect(ground)
+        // The page's own colour is the page's own light with it (Ground.kt).
+        if (ground == c.background) ground(c) else if (ground.alpha > 0f) drawRect(ground)
         drawContent()
     }
     return if (able && !app.parley.android.ui.theme.PowerSave.glass) source else null

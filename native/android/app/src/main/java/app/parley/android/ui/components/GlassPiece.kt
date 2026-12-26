@@ -140,7 +140,7 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
         val outline = o.shape.createOutline(size, layoutDirection, this)
         if (o.face == Face.Flat) {
             // In the dark a key is a step lighter than the card it may stand on.
-            val ground = if (o.c.dark && size.minDimension <= 50f * density) lerp(o.ground, o.c.foreground, 0.06f) else o.ground
+            val ground = if (o.c.dark && size.minDimension <= 50f * density) (if (o.ground.alpha < 0.5f) o.ground.copy(alpha = o.ground.alpha + 0.05f) else lerp(o.ground, o.c.foreground, 0.06f)) else o.ground
             drawOutline(outline, ground)
             with(edge) { shade(outline, o.ground) }
             if (lit > 0.002f) drawOutline(outline, Color.White, alpha = lit * if (o.c.dark) 0.18f else 0.3f)

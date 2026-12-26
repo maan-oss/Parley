@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.ground
+import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.morphBig
@@ -422,7 +424,7 @@ internal fun PickHeader(title: String, sub: String?, morph: (() -> Float)? = nul
     if (morph != null) app.parley.android.ui.components.TopVeil(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 62.dp, k)
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
+            if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0)) { onBack() }
             Spacer(Modifier.width(12.dp))
             Box(Modifier.weight(1f)) {
                 Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp), weight = FontWeight.Bold, maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, k) else Modifier)
@@ -504,7 +506,7 @@ fun NewBroadcastScreen(nav: Navigator) {
         },
         label = "step",
     ) { s ->
-        Column(Modifier.fillMaxSize().background(c.background).imePadding()) {
+        Column(Modifier.fillMaxSize().ground(c).imePadding()) {
             if (s == 1) {
                 PickHeader(t("chats.menu.newBroadcast"), t("groups.broadcast.pickedOf", "count" to picked.size, "max" to Broadcasts.MAX)) { nav.pop() }
                 if (people != null && people.isEmpty()) {
@@ -592,7 +594,7 @@ fun BroadcastHeader(nav: Navigator, list: JSONObject?) {
         Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        CircleButton(Lucide.chevronLeft, t("chats.backToChats")) { nav.pop() }
+        if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("chats.backToChats"), Modifier.railKey(0)) { nav.pop() }
         Row(
             Modifier.weight(1f).press(scaleTo = 0.99f) { list?.let { nav.push(Route.BroadcastInfo(it.optString("id"))) } }.padding(horizontal = 6.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -603,7 +605,7 @@ fun BroadcastHeader(nav: Navigator, list: JSONObject?) {
                 Txt(list?.let { Broadcasts.namesOf(it) }.orEmpty(), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
             }
         }
-        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.onGloballyPositioned { anchor = it.boundsInWindow() }) { list?.let { Broadcasts.menu(nav, it, anchor) } }
+        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.railKey(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1).onGloballyPositioned { anchor = it.boundsInWindow() }) { list?.let { Broadcasts.menu(nav, it, anchor) } }
     }
 }
 
@@ -638,9 +640,9 @@ fun BroadcastInfoScreen(nav: Navigator, listId: String) {
     val loaded by produceState<JSONObject?>(null, me) { value = Broadcasts.of(listId) ?: JSONObject().put("gone", true) }
     val list = loaded?.takeIf { !it.has("gone") }
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().background(c.background)) {
+    Column(Modifier.fillMaxSize().ground(c)) {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircleButton(Lucide.chevronLeft, t("groups.broadcast.backToList")) { nav.pop() }
+            if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("groups.broadcast.backToList"), Modifier.railKey(0)) { nav.pop() }
             Spacer(Modifier.width(4.dp))
             Txt(t("groups.broadcast.info"), P.type.headline.copy(fontSize = 17.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1)
         }

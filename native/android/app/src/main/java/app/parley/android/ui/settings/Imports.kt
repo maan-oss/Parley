@@ -1,5 +1,7 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.ground
+import app.parley.android.ui.nav.railKey
 import androidx.compose.ui.text.style.TextAlign
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.zIndex
@@ -587,7 +589,7 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
     val themeSettings by repo.settings.collectAsStateWithLifecycle()
     val wallId = Wallpapers.chatWallpaper(null, themeSettings)
 
-    Column(Modifier.fillMaxSize().background(c.background)) {
+    Column(Modifier.fillMaxSize().ground(c)) {
         // The header: back, the chat's picture and name, where it came from and how long it is, and its menu.
         // The same bar as a chat's own (ThreadScreen ThreadHeader): the card colour with its soft shadow, 62 high, the chevron
         // at 29, the picture at 38 and the name at 15.5 with its line under it, so an imported chat reads as a chat.
@@ -599,14 +601,14 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
                 .statusBarsPadding(),
         ) {
         Row(Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back")) { nav.pop() }
+            if (!app.parley.android.ui.nav.LocalNoBack.current) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0)) { nav.pop() }
             Spacer(Modifier.width(10.dp))
             if (chat != null) { Avatar(chat.optString("title"), hueForName(chat.optString("title")), "", 38.dp); Spacer(Modifier.width(10.dp)) }
             Column(Modifier.weight(1f)) {
                 Txt(chat?.optString("title") ?: t("settings.import.title"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1)
                 if (chat != null) Txt(listOf(Imported.SOURCE[chat.optString("source")].orEmpty(), t("settings.import.count", "count" to chat.optInt("messageCount"))).joinToString(" · "), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
             }
-            if (chat != null) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more")) {
+            if (chat != null) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.railKey(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1)) {
                         val hasMedia = messages.any { it.has("mediaKey") || it.has("vault") }
                         app.parley.android.ui.components.menuCard(
                             chat.optString("title"),
@@ -1005,7 +1007,7 @@ fun ImportedEarlier(userId: String, onOpen: (String) -> Unit) {
         for (chat in mine) {
             Row(
                 Modifier.widthIn(max = 380.dp).softShadow(RoundedCornerShape(16.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
-                    .clip(RoundedCornerShape(16.dp)).background(c.surface).press(scaleTo = 0.98f) { onOpen(chat.optString("id")) }.padding(horizontal = 14.dp, vertical = 8.dp),
+                    .glass(c, RoundedCornerShape(16.dp)).press(scaleTo = 0.98f) { onOpen(chat.optString("id")) }.padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(Lucide.history, c.foreground.copy(alpha = 0.6f), size = 14.dp, stroke = 2.1f)

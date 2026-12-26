@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
  * and back. A key says its name with [morphKey]; one with no partner on the other screen goes with its page.
  */
 class ScreenRoot(val key: String) {
-    var at: LayoutCoordinates? = null
+    var at: LayoutCoordinates? by mutableStateOf(null)
 }
 
 val LocalScreenRoot = compositionLocalOf<ScreenRoot?> { null }

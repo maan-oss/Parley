@@ -361,7 +361,7 @@ object ReportSheet {
                             }
                             Button(t("info.report.change"), kind = ButtonKind.Ghost, small = true) { step = "reason" }
                         }
-                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border1(c).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row {
                                 Txt(t("info.report.noteLabel"), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
                                 Txt("${note.length}/$NOTE_MAX", P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground)

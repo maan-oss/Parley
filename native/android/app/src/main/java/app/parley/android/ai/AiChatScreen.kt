@@ -1,5 +1,7 @@
 package app.parley.android.ai
 
+import app.parley.android.ui.components.ground
+import app.parley.android.ui.nav.railKey
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -204,10 +206,10 @@ fun AiChatScreen(nav: Navigator) {
     val mood = if (busy != null) FaceMood.Thinking else if (pleased) FaceMood.Happy else FaceMood.Idle
     val lastAnswer = turns.lastOrNull { !it.user }?.id
 
-    Column(Modifier.fillMaxSize().background(c.background).windowInsetsPadding(WindowInsets.statusBars).imePadding()) {
+    Column(Modifier.fillMaxSize().ground(c).windowInsetsPadding(WindowInsets.statusBars).imePadding()) {
         // Header: back, the bird, its name and mark, and what it's reading while it works.
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircleButton(Lucide.arrowLeft, t("chats.backToChats")) { nav.pop() }
+            if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.arrowLeft, t("chats.backToChats"), Modifier.railKey(0)) { nav.pop() }
             Spacer(Modifier.width(8.dp))
             AssistantFace(38.dp, mood)
             Spacer(Modifier.width(10.dp))
@@ -222,7 +224,7 @@ fun AiChatScreen(nav: Navigator) {
                     Txt(t("thread.ai.reading", "name" to (reading?.subject?.name ?: "")), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
                 }
             }
-            CircleButton(Lucide.settings, t("assistant.chatSettings")) { nav.push(Route.AiSettings) }
+            CircleButton(Lucide.settings, t("assistant.chatSettings"), Modifier.railKey(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1)) { nav.push(Route.AiSettings) }
         }
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -252,7 +254,7 @@ fun AiChatScreen(nav: Navigator) {
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.sparkles, c.metalText, size = 20.dp, stroke = 2f) }
                 Row(
-                    Modifier.weight(1f).heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(c.surface).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                    Modifier.weight(1f).heightIn(min = 52.dp).glass(c, RoundedCornerShape(26.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {
                     Box(Modifier.weight(1f).heightIn(min = 40.dp).padding(vertical = 9.dp), contentAlignment = Alignment.CenterStart) {
@@ -320,7 +322,7 @@ private fun Welcome(name: String) {
 private fun DownloadBar(engine: AiEngine.State) {
     val c = P.colors
     if (engine.phase == AiEngine.Phase.Unsupported || engine.phase == AiEngine.Phase.Unknown) {
-        if (engine.phase == AiEngine.Phase.Unsupported) Box(Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(RoundedCornerShape(26.dp)).background(c.surface).padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) {
+        if (engine.phase == AiEngine.Phase.Unsupported) Box(Modifier.fillMaxWidth().heightIn(min = 52.dp).glass(c, RoundedCornerShape(26.dp)).padding(horizontal = 18.dp), contentAlignment = Alignment.CenterStart) {
             Txt(t("thread.ai.unsupportedPhone"), P.type.callout, color = c.mutedForeground)
         }
         return
@@ -331,7 +333,7 @@ private fun DownloadBar(engine: AiEngine.State) {
     // The title, and under it only what's happening: how much has come in, Wi-Fi awaited, or what went wrong.
     val sub = modelLine(engine)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 60.dp).clip(RoundedCornerShape(30.dp)).background(c.surface)
+        Modifier.fillMaxWidth().heightIn(min = 60.dp).glass(c, RoundedCornerShape(30.dp))
             .press(enabled = !downloading && !waiting, scaleTo = 0.985f) { AiEngine.startDownload() }
             .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 380f))
             .padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),

@@ -1,5 +1,6 @@
 package app.parley.android.ui.nav
 
+import app.parley.android.ui.components.ground
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Easing
@@ -11,6 +12,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.clipRect
+import app.parley.android.ui.components.glassSource
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
@@ -150,6 +157,27 @@ class Navigator(private val scope: CoroutineScope) {
     private var job: Job? = null
     /** Laid out for a big screen (NavHost): the chats on the left, what they open on the right. */
     var wide by mutableStateOf(false)
+    /** What the window is, and so where the tabs stand (Rail.kt). */
+    var form by mutableStateOf(Form.Phone)
+    /** The last touch was on the list, not on what it opened: what it opens next takes that one's place. */
+    internal var fromList = false
+    /** The move now running changes one page for another beside the list: it comes up in place rather than sliding in. */
+    internal var soft by mutableStateOf(false)
+        private set
+    /** What each tab had open beside it, for coming back to. */
+    private val left4 = HashMap<app.parley.android.ui.Tab, List<Route>>()
+    internal val put: List<Route> get() = left4.values.flatten()
+
+    /** Another tab, picked at the side: what is open stays with its own tab. The tab already open goes back to its start. */
+    fun toTab(from: app.parley.android.ui.Tab, to: app.parley.android.ui.Tab) {
+        if (pulling) return
+        settle()
+        if (from == to) { if (stack.size == 2) pop() else if (stack.size > 2) { while (stack.size > 2) stack.removeAt(1); pop() }; return }
+        left4[from] = stack.drop(1).filter { !it.isSheet && !it.isWhole }
+        left = null
+        while (stack.size > 1) stack.removeAt(stack.lastIndex)
+        left4.remove(to)?.let { stack.addAll(it) }
+    }
     /** A finger (or the system's back gesture) has the top screen. */
     var pulling by mutableStateOf(false)
         private set
@@ -184,6 +212,7 @@ class Navigator(private val scope: CoroutineScope) {
         job?.cancel()
         job = null
         drop()
+        if (soft && move == Move.In) while (stack.size > 2) stack.removeAt(1)
         move = null
         scope.launch { shown.snapTo(1f) }
     }
@@ -199,12 +228,17 @@ class Navigator(private val scope: CoroutineScope) {
         if (pulling || stack.lastOrNull()?.key == route.key) return
         settle()
         left = null
+        val takes = wide && fromList && stack.size > 1 && !route.isSheet && !route.isWhole
+        if (takes && stack.getOrNull(1)?.key == route.key) { while (stack.size > 2) stack.removeAt(1); pop(); return }
+        soft = wide && !route.isSheet && !route.isWhole && (takes || stack.size == 1)
+        val old = if (takes) stack.drop(1).map { it.key } else emptyList()
         stack.add(route)
         play(Move.In) {
             shown.snapTo(0f)
             // The new screen is composed and laid out (off screen) before the clock starts, so its first frame costs no motion.
             withFrameNanos { }
             shown.animateTo(1f, tween(Motion.PushMs, easing = Motion.Push))
+            if (old.isNotEmpty()) { while (stack.size > 2) stack.removeAt(1) }
         }
     }
 
@@ -214,6 +248,7 @@ class Navigator(private val scope: CoroutineScope) {
         job?.cancel()
         job = null
         gone = stack.last().key
+        soft = wide && stack.size == 2 && !stack.last().isSheet && !stack.last().isWhole
         play(Move.Out) {
             val from = shown.value
             shown.animateTo(0f, tween((Motion.PopMs * max(0.4f, from)).toInt(), easing = Motion.Push))
@@ -333,33 +368,69 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
             throw e
         }
     }
-    BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
-        val wide = maxWidth >= WideFrom
-        androidx.compose.runtime.SideEffect { nav.wide = wide }
-        if (!wide) {
-            Stack(nav, holder, scope, content)
+    BoxWithConstraints(Modifier.fillMaxSize().ground(c)) {
+        val form = Form.of(maxWidth, maxHeight)
+        androidx.compose.runtime.SideEffect { nav.wide = form.two; nav.form = form; WindowForm.now = form }
+        if (form == Form.Phone) {
+            Stack(nav, holder, scope, 0.dp, form, false, content)
             return@BoxWithConstraints
         }
-        // A tablet (or a phone opened out): the list beside the open chat, as WhatsApp's and the website's are on a big screen.
-        val pane = (maxWidth * 0.38f).coerceIn(340.dp, 420.dp)
-        androidx.compose.foundation.layout.Row(Modifier.fillMaxSize()) {
-            Box(Modifier.width(pane).fillMaxHeight()) {
-                androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides true, LocalWide provides true) {
-                    holder.SaveableStateProvider("main-pane") { content(Route.Main) }
+        // The keys go down the strip where it is tall enough for them and the tabs both; on its side, a phone keeps them along the top.
+        val keys = form != Form.Tablet && maxHeight >= 480.dp
+        val side = if (form == Form.Tablet) SideWidth else 0.dp
+        // Opened out, the fold is down the middle: the list has the smaller part, as on a tablet.
+        val pane = if (form.two) (maxWidth * if (maxWidth < 760.dp) 0.42f else 0.36f).coerceIn(264.dp, 420.dp) else 0.dp
+        val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
+        Box(Modifier.fillMaxSize().glassSource(behind)) {
+            if (form.two) {
+                Sized(pane) {
+                    Box(Modifier.padding(start = side).width(pane).fillMaxHeight().fromHere(nav, true)) {
+                        androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides true, LocalWide provides true) {
+                            holder.SaveableStateProvider("main-pane") { content(Route.Main) }
+                        }
+                    }
                 }
+                Box(Modifier.padding(start = side + pane).width(1.dp).fillMaxHeight().background(c.glassLine))
             }
-            Box(Modifier.width(1.dp).fillMaxHeight().background(c.glassLine))
-            Box(Modifier.weight(1f).fillMaxHeight()) {
-                androidx.compose.runtime.CompositionLocalProvider(LocalWide provides true) {
-                    Stack(nav, holder, scope) { r -> if (r == Route.Main) PaneRest() else content(r) }
-                }
+            val left = if (form.two) side + pane + 1.dp else 0.dp
+            androidx.compose.runtime.CompositionLocalProvider(LocalWide provides form.two) {
+                Stack(nav, holder, scope, left, form, keys) { r -> if (r == Route.Main && form.two) PaneRest() else content(r) }
             }
         }
+        app.parley.android.ui.components.GlassOver(behind) { SideRail(nav, form) }
     }
 }
 
-/** Where the app lays itself out for a big screen: the width of a small tablet held upright, and anything wider. */
-val WideFrom = 720.dp
+/** What stands in a part of the window is told how wide that part is, not the window. */
+@Composable
+private fun Sized(width: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
+    val now = androidx.compose.ui.platform.LocalConfiguration.current
+    val its = remember(now, width) { android.content.res.Configuration(now).apply { screenWidthDp = width.value.toInt() } }
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalConfiguration provides its, content = content)
+}
+
+/** Which side of a big screen was touched last. */
+private fun Modifier.fromHere(nav: Navigator, list: Boolean): Modifier = pointerInput(nav, list) {
+    awaitEachGesture { awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial); nav.fromList = list }
+}
+
+/** The tabs at the side, stepping out of the way of the keys, of a drawer and of what has the whole window. */
+@Composable
+private fun androidx.compose.foundation.layout.BoxScope.SideRail(nav: Navigator, form: Form) {
+    val density = LocalDensity.current
+    val ime = WindowInsets.ime
+    val typing by remember(density) { androidx.compose.runtime.derivedStateOf { ime.getBottom(density) > 0 } }
+    val top = nav.stack.last()
+    val away = top.isSheet || top.isWhole || RailAway.count > 0 || (app.parley.android.ui.TabBarAway.searching && !form.two) || (typing && form != Form.Tablet)
+    val gone by androidx.compose.animation.core.animateFloatAsState(if (away) 1f else 0f, Motion.springOf(0.36f, 0.06f), label = "rail")
+    val tablet = form == Form.Tablet
+    if (gone < 0.999f) Box(
+        Modifier.align(if (tablet) androidx.compose.ui.Alignment.CenterStart else androidx.compose.ui.Alignment.BottomEnd)
+            .then(if (tablet) Modifier.width(SideWidth) else Modifier.navigationBarsPadding().padding(bottom = 12.dp).width(RailWidth).padding(end = 4.dp))
+            .graphicsLayer { translationX = (if (tablet) -1f else 1f) * gone * (size.width + 12.dp.toPx()) },
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) { app.parley.android.ui.SideTabBar(nav, tablet) }
+}
 
 /** Whether the screen is drawn in the big-screen layout (beside the list, or as the list). */
 val LocalWide = androidx.compose.runtime.compositionLocalOf { false }
@@ -371,6 +442,14 @@ val LocalWide = androidx.compose.runtime.compositionLocalOf { false }
 @Composable
 private fun PaneRest() {
     val c = P.colors
+    val tab = app.parley.android.ui.Tabs.current
+    val low = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 480
+    val art = when (tab) {
+        app.parley.android.ui.Tab.Updates -> app.parley.android.ui.components.Art.Updates
+        app.parley.android.ui.Tab.Settings -> app.parley.android.ui.components.Art.Settings
+        else -> null
+    }
+    if (art != null) return Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.Center) { app.parley.android.ui.components.EmptyArt(art, 184.dp) }
     androidx.compose.foundation.layout.Column(
         Modifier.fillMaxSize().padding(horizontal = 40.dp),
         horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
@@ -379,7 +458,7 @@ private fun PaneRest() {
         androidx.compose.foundation.Image(
             androidx.compose.ui.res.painterResource(if (c.dark) app.parley.android.R.drawable.empty_desk_night else app.parley.android.R.drawable.empty_desk),
             null,
-            Modifier.fillMaxWidth(0.78f).widthIn(max = 440.dp).aspectRatio(1080f / 742f),
+            Modifier.fillMaxWidth(0.78f).widthIn(max = if (low) 210.dp else 440.dp).aspectRatio(1080f / 742f),
         )
         app.parley.android.ui.components.Txt("Parley", P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold, letterSpacing = (-0.5).sp), modifier = Modifier.padding(top = 32.dp))
         app.parley.android.ui.components.Txt(app.parley.android.data.t("auth.welcome.tagline"), P.type.body.copy(fontSize = 16.sp, lineHeight = 24.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(top = 10.dp).widthIn(max = 360.dp))
@@ -393,19 +472,20 @@ private fun PaneRest() {
 
 /** The stack of screens, each pushed over the one below (the whole window on a phone; the pane beside the list on a tablet). */
 @Composable
-private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.SaveableStateHolder, scope: CoroutineScope, content: @Composable (Route) -> Unit) {
+private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.SaveableStateHolder, scope: CoroutineScope, left: androidx.compose.ui.unit.Dp, form: Form, keys: Boolean, content: @Composable (Route) -> Unit) {
     val c = P.colors
     // A page gone back from is forgotten: opened again it starts at its top. One that another page was opened from is still in the
     // stack, and is come back to where it was. (A chat has its own way of remembering where it was read to.)
     val kept = remember { HashMap<String, Route>() }
     val now = nav.stack.toList()
     androidx.compose.runtime.LaunchedEffect(now) {
-        val keys = now.map { it.key }.toSet()
+        val keys = (now + nav.put).map { it.key }.toSet()
         for ((key, r) in kept.toList()) if (key !in keys) { kept.remove(key); if (r !is Route.Thread) holder.removeState(key) }
         for (r in now) kept[r.key] = r
     }
-    BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
-        val width = constraints.maxWidth.toFloat()
+    BoxWithConstraints(if (form.two) Modifier.fillMaxSize() else Modifier.fillMaxSize().ground(c)) {
+        val leftPx = with(LocalDensity.current) { left.toPx() }
+        val full = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()
         val density = LocalDensity.current
         val statusTop = WindowInsets.statusBars.getTop(density)
@@ -413,6 +493,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
         val stack = nav.stack
         val top = stack.last()
         val below = stack.getOrNull(stack.size - 2)
+        val width = full - if (top.isWhole || top.isSheet) 0f else leftPx
         // New chat, New group and New broadcast list come up as one tall drawer over the chats (chats-frame.tsx, the new chat
         // Sheet): its top sits under the status bar, rounded 28; pages inside it come in from the end as on an iPhone.
         val sheetTop = top.isSheet
@@ -424,11 +505,15 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
             else -> null
         }
         val drawn = (listOfNotNull(base) + stack.takeLast(2)).distinctBy { it.key }
-        val sheetY = (statusTop + 8 * density.density)
-        val sheetShape = remember { app.parley.android.ui.components.ContinuousShape(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)) }
-        val sheetBg = if (c.dark) Color(0xFF211F1C) else c.background
+        // On a big screen it is a card in the middle of the window, clear of its edges.
+        val cardH = if (form.two) minOf(height - statusTop - 24 * density.density, 780 * density.density) else 0f
+        val sheetY = if (form.two) (height + statusTop - cardH) / 2f else (statusTop + 8 * density.density)
+        val sheetFoot = if (form.two) with(density) { (height - sheetY - cardH).coerceAtLeast(0f).toDp() } else 0.dp
+        val sheetShape = remember { app.parley.android.ui.components.ContinuousShape(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)) }.let { if (form.two) app.parley.android.ui.components.ContinuousShape(androidx.compose.foundation.shape.RoundedCornerShape(34.dp)) else it }
+        val sheetBg = if (c.dark) Color(0xFF191714) else c.background
         // A small drawer opened from this one takes its shape (Sheets): it needs the height, and this one hides under it.
-        val routeHNow = if (sheetTop) (height - sheetY).toInt() else 0
+        val routeHNow = if (sheetTop) (if (form.two) cardH else height - sheetY).toInt() else 0
+        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { WindowForm.now = Form.Phone } }
         androidx.compose.runtime.SideEffect { app.parley.android.ui.components.Sheets.routeH = routeHNow }
         val covered = app.parley.android.ui.components.Sheets.coversRoute
         val coverSeen by androidx.compose.animation.core.animateFloatAsState(if (covered) 0f else 1f, if (covered) androidx.compose.animation.core.snap() else androidx.compose.animation.core.tween(220, 40), label = "coverSeen")
@@ -436,11 +521,15 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
         val rising = sheetTop && !sheetBelow
         for (r in drawn) {
             key(r.key) {
+                // Beside the list a page keeps to its own part of the window; what is drawn past it as it moves is cut there.
+                val part = if (!form.two || r.isSheet || r.isWhole) Modifier else Modifier.padding(start = left).fromHere(nav, false)
+                    .drawWithContent { if (nav.shownFor(top) < 1f && !sheetTop) clipRect { this@drawWithContent.drawContent() } else drawContent() }
+                val card = if (form.two) Modifier.padding(bottom = sheetFoot).wrapContentWidth().widthIn(max = 560.dp) else Modifier
                 val isTop = r === top
                 val isBase = r === base
                 val inSheet = r.isSheet
                 val mod: Modifier = when {
-                    isBase -> Modifier
+                    isBase -> part
                         .fillMaxSize()
                         .then(if (isTop) Modifier else Modifier.clearAndSetSemantics { })
                         .drawWithContent {
@@ -448,11 +537,11 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                             // The dim under the drawer: full while a drawer is up, following the drawer as it rises or falls.
                             val k = if (rising) nav.shownFor(top) else 1f
                             // Under a small drawer that took the page drawer's place, that drawer's own shade is the dim.
-                            if (!covered) drawRect(Color.Black.copy(alpha = (if (c.dark) 0.55f else 0.35f) * k))
+                            if (!covered) { val x = if (form.two) leftPx else 0f; drawRect(Color.Black.copy(alpha = (if (c.dark) 0.55f else 0.35f) * k), Offset(-x, 0f), Size(size.width + x, size.height)) }
                         }
                     inSheet && isTop && rising -> Modifier
                         .fillMaxSize()
-                        .padding(top = with(density) { sheetY.toDp() })
+                        .padding(top = with(density) { sheetY.toDp() }).then(card)
                         // The drawer's top is below the status bar: what's inside keeps no room for it.
                         .consumeWindowInsets(WindowInsets.statusBars)
                         .graphicsLayer { translationY = (height - sheetY) * (1f - nav.shownFor(top)) }
@@ -461,26 +550,38 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         .sheetPull(nav, height - sheetY, scope)
                     inSheet -> Modifier
                         .fillMaxSize()
-                        .padding(top = with(density) { sheetY.toDp() })
+                        .padding(top = with(density) { sheetY.toDp() }).then(card)
                         .consumeWindowInsets(WindowInsets.statusBars)
                         .clip(sheetShape)
                         .then(if (isTop) Modifier.edgePull(nav, width, 64 * density.density, scope) else Modifier.clearAndSetSemantics { })
-                    isTop -> Modifier
+                    isTop && nav.soft && nav.wide -> part.fillMaxSize().graphicsLayer {
+                        // Changed for the one beside it: it comes up in its place, a touch small and out of focus at first.
+                        val k = nav.shownFor(top)
+                        alpha = (k * 1.5f).coerceIn(0f, 1f); val z = 0.972f + 0.028f * k; scaleX = z; scaleY = z
+                    }.then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
+                    isTop -> part
                         .fillMaxSize()
                         .graphicsLayer { translationX = width * (1f - nav.shownFor(top)) }
                         .drawWithCache {
                             val w = 40.dp.toPx()
                             val shade = Brush.horizontalGradient(*EdgeShade.map { (at, a) -> at to Color.Black.copy(alpha = a) }.toTypedArray(), startX = -w, endX = 0f)
-                            onDrawBehind {
-                                if (nav.shownFor(top) < 1f && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
+                            val round = androidx.compose.ui.graphics.Path()
+                            // Moving, the page is a sheet of its own with the screen's round corners, which it settles out of as it lands.
+                            onDrawWithContent {
+                                val off = 1f - nav.shownFor(top)
+                                if (off <= 0f || stack.size < 2) { drawContent(); return@onDrawWithContent }
+                                drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
+                                val r = androidx.compose.ui.geometry.CornerRadius(42.dp.toPx() * (off * 7f).coerceIn(0f, 1f))
+                                round.rewind(); round.addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, r, r, r, r))
+                                clipPath(round) { this@onDrawWithContent.drawContent() }
                             }
                         }
                         .then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
-                    else -> Modifier
+                    else -> part
                         .fillMaxSize()
                         // Out of sight under the top screen: nothing in it is read out or found by a screen reader.
                         .clearAndSetSemantics { }
-                        .graphicsLayer { translationX = -0.28f * width * nav.shownFor(top) }
+                        .graphicsLayer { translationX = if (nav.soft && nav.wide) 0f else -0.28f * width * nav.shownFor(top) }
                         .drawWithContent {
                             // Hidden under the top screen except while one is moving; the shade between them dims it.
                             if (nav.shownFor(top) < 1f) {
@@ -504,7 +605,13 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         val born = remember { if (r is Route.Thread || r is Route.ParleyAi || r is Route.Channel || r == Route.Main) null else app.parley.android.ui.components.PageBorn() }
                         Box(Modifier.fillMaxSize().onGloballyPositioned { root.at = it })
                         androidx.compose.runtime.CompositionLocalProvider(LocalOnTop provides isTop, LocalInSheet provides inSheet, LocalSheetRoot provides sheetRoot, LocalScreenRoot provides root, app.parley.android.ui.components.LocalPageBorn provides born) {
-                            holder.SaveableStateProvider(r.key) { content(r) }
+                            // The strip down the right is the page's own: its keys are there, and its words stop short of it. A chat's wallpaper goes on under it.
+                            val strip = form != Form.Phone && form != Form.Tablet && !inSheet && !r.isWhole && !(r == Route.Main && form.two)
+                            androidx.compose.runtime.CompositionLocalProvider(LocalRail provides (strip && keys), LocalStrip provides strip, LocalNoBack provides (form.two && idx == 1), LocalWide provides (form.two && !r.isWhole && !inSheet)) {
+                                val its: @Composable () -> Unit = { holder.SaveableStateProvider(r.key) { content(r) } }
+                                if (inSheet || r.isWhole) its() else if (form == Form.Phone) its()
+                                else Sized(with(density) { width.toDp() } - if (strip) RailWidth else 0.dp) { Box(if (strip && r !is Route.Thread && r !is Route.GroupInfo && r !is Route.Person) Modifier.fillMaxSize().ground(c).padding(end = RailWidth) else Modifier.fillMaxSize()) { androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalGrounded provides (strip && r !is Route.Thread && r !is Route.GroupInfo && r !is Route.Person), content = its) } }
+                            }
                         }
                     }
                 }
@@ -521,6 +628,15 @@ val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGro
     this is Route.Forward || this is Route.NewPoll || this is Route.MessageInfo || this is Route.Timer ||
     this is Route.SharedMedia || this is Route.AddMembers || this is Route.Report || this is Route.LockChat || this is Route.SafetyNumber ||
     this is Route.ChannelComments || this is Route.EditGroup || this is Route.NewChannel
+
+/** Screens that take the whole window whatever is beside them: updates being looked at or made. */
+val Route.isWhole: Boolean get() = this is Route.Status || this is Route.NewTextStatus || this is Route.NewPhotoStatus || this is Route.NewVideoStatus || this is Route.NewCollage || this is Route.ArchivedUpdate
+
+/** Whether the tabs' strip is down this page's right side. */
+val LocalStrip = androidx.compose.runtime.compositionLocalOf { false }
+
+/** The first page beside the list: there is nothing to go back to that isn't already in view, so it has no back key. */
+val LocalNoBack = androidx.compose.runtime.compositionLocalOf { false }
 
 /** In the drawer, whether this page is its first (a close at its top) or one pushed inside it (a back arrow). */
 val LocalSheetRoot = androidx.compose.runtime.compositionLocalOf { true }

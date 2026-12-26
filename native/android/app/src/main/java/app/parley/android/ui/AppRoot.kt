@@ -1,5 +1,6 @@
 package app.parley.android.ui
 
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.glassSource
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -45,12 +46,15 @@ fun AppRoot() {
     // A menu's glass looks through to the whole app; kept only while one is up, so nothing is drawn twice otherwise.
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
     val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up || app.parley.android.ui.components.Dialogs.open || app.parley.android.ui.components.Toasts.list.isNotEmpty()
-    Box(Modifier.fillMaxSize().background(P.colors.background).then(app.parley.android.ui.components.Popovers.guard).then(app.parley.android.ui.components.Menus.touches)) {
+    Box(Modifier.fillMaxSize().ground(P.colors).then(app.parley.android.ui.components.Popovers.guard).then(app.parley.android.ui.components.Menus.touches)) {
         // While a call is folded into its bar, the app moves down under it to make room (call-mini.tsx).
         val barShown = signedIn && app.parley.android.calls.callBarShown()
         val barRoom by androidx.compose.animation.core.animateDpAsState(if (barShown) app.parley.android.calls.CallBarRoom else 0.dp, androidx.compose.animation.core.tween(260), label = "callBar")
         // Everything a menu, a question or a notice can lie over, drawers included.
         Box(Modifier.fillMaxSize().then(if (menu) Modifier.glassSource(behind) else Modifier)) {
+        // A drawer is glass over everything else (Sheets.kt), so what it is over is kept while one is up.
+        val page = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
+        Box(Modifier.fillMaxSize().then(if (app.parley.android.ui.components.Sheets.showing) Modifier.glassSource(page) else Modifier)) {
         // A plan's page, once open, hides everything under it: that isn't drawn meanwhile, nor any of its glass.
         val under = androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { app.parley.android.ui.chats.PlanOverlay.covers } }
         androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalUnder provides under) {
@@ -64,7 +68,8 @@ fun AppRoot() {
         if (signedIn) app.parley.android.ui.chats.PlanComposer.Host()
         if (signedIn) app.parley.android.ui.chats.BoardOverlay.Host()
         if (signedIn) app.parley.android.ui.chats.Earlier.Host()
-        app.parley.android.ui.components.Sheets.Host()
+        }
+        app.parley.android.ui.components.GlassOver(page) { app.parley.android.ui.components.Sheets.Host() }
         }
         app.parley.android.ui.components.GlassOver(behind) {
             app.parley.android.ui.components.Menus.Host()
@@ -166,7 +171,7 @@ private fun SignedIn() {
                 val chats by repo.chats.collectAsStateWithLifecycle()
                 val me = repo.me.value?.id
                 val direct = chats.firstOrNull { it.kind == "direct" && (it.otherId == route.userId || (route.userId == me && it.memberIds.all { m -> m == me })) }
-                if (direct != null) app.parley.android.ui.chats.InfoScreen(nav, direct.id) else PersonScreen(nav, route.userId)
+                if (direct != null) app.parley.android.ui.chats.InfoScreen(nav, direct.id) else Box(Modifier.padding(end = if (app.parley.android.ui.nav.LocalStrip.current) app.parley.android.ui.nav.RailWidth else 0.dp)) { PersonScreen(nav, route.userId) }
             }
             Route.Profile -> ProfileScreen(nav)
             Route.Account -> app.parley.android.ui.settings.AccountScreen(nav)

@@ -65,17 +65,19 @@ private const val MOST = 15
 internal fun CallPicker(chat: ChatRow, live: Boolean, call: (Boolean) -> Unit) {
     val c = P.colors
     var at by remember { mutableStateOf(Rect.Zero) }
+    // In the strip down the side it is no wider than the keys it stands among.
+    val slim = app.parley.android.ui.nav.LocalRail.current
     val face: @Composable () -> Unit = {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            Icon(Glyphs.video, c.foreground, size = 24.dp, stroke = 1.8f)
-            if (!live) Icon(Lucide.chevronDown, c.foreground.copy(alpha = 0.6f), size = 14.dp, stroke = 2.4f)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (slim) 2.dp else 4.dp)) {
+            Icon(Glyphs.video, c.foreground, size = if (slim) 21.dp else 24.dp, stroke = 1.8f)
+            if (!live) Icon(Lucide.chevronDown, c.foreground.copy(alpha = 0.6f), size = if (slim) 11.dp else 14.dp, stroke = 2.4f)
         }
     }
     Box(
         Modifier.height(44.dp).morphKey("call", "call", face).onGloballyPositioned { at = it.boundsInWindow() }.liquidGlass(c, CircleShape)
             .semantics { contentDescription = t(if (live) "calls.start.join" else "calls.start.call"); role = Role.Button }
             .press(scaleTo = 0.94f) { if (live) call(true) else Menus.show(MenuSpec(ways(chat, call), anchor = at)) }
-            .padding(start = 12.dp, end = if (live) 12.dp else 10.dp),
+            .padding(start = if (slim) 9.dp else 12.dp, end = if (live) 12.dp else if (slim) 7.dp else 10.dp),
         contentAlignment = Alignment.Center,
     ) { face() }
 }

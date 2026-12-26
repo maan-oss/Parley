@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.ground
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.ui.graphics.Color
@@ -66,6 +67,7 @@ import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.nav.Route
+import app.parley.android.ui.nav.chosen
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.launch
 
@@ -75,6 +77,8 @@ fun SettingsScreen(nav: Navigator) {
     val me by repo.me.collectAsStateWithLifecycle()
     val online by repo.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
+    // On a big screen the page open beside the list is marked in it.
+    val beside = if (app.parley.android.ui.nav.LocalWide.current) nav.stack.getOrNull(1) else null
     SettingsHome(nav, me, signOut = { askSignOut(scope) }) {
         item(key = "tip") { SettingsTip(nav) }
         // The website's Settings, in its order and words (components/parley/settings.tsx, SettingsHome).
@@ -88,33 +92,33 @@ fun SettingsScreen(nav: Navigator) {
                 Triple(plusOn && plus?.optBoolean("plus") == true, familySubtitle(familyView()), business)
             }
             Group {
-                SettingRow(Lucide.user, t("settings.section.account")) { nav.push(Route.Account) }
-                if (singles.first) SettingRow(Lucide.gem, t("settings.section.plus"), sub = t("settings.plus.rowActive")) { nav.push(Route.Plus) }
-                SettingRow(Lucide.lock, t("settings.section.privacy")) { nav.push(Route.Privacy) }
-                SettingRow(Lucide.shieldCheck, t("settings.section.safety")) { nav.push(Route.Safety) }
-                SettingRow(Lucide.compass, t("meet.section.title")) { nav.push(Route.MeetSettings) }
-                SettingRow(Lucide.shieldHouse, t("settings.section.family"), sub = singles.second, last = true) { nav.push(Route.Family) }
+                SettingRow(Lucide.user, t("settings.section.account"), on = beside == Route.Account) { nav.push(Route.Account) }
+                if (singles.first) SettingRow(Lucide.gem, t("settings.section.plus"), sub = t("settings.plus.rowActive"), on = beside == Route.Plus) { nav.push(Route.Plus) }
+                SettingRow(Lucide.lock, t("settings.section.privacy"), on = beside == Route.Privacy) { nav.push(Route.Privacy) }
+                SettingRow(Lucide.shieldCheck, t("settings.section.safety"), on = beside == Route.Safety) { nav.push(Route.Safety) }
+                SettingRow(Lucide.compass, t("meet.section.title"), on = beside == Route.MeetSettings) { nav.push(Route.MeetSettings) }
+                SettingRow(Lucide.shieldHouse, t("settings.section.family"), sub = singles.second, last = true, on = beside == Route.Family) { nav.push(Route.Family) }
             }
             // Business tools: free for every shop, so it sits with the account rows rather than behind a separate app.
             Group {
                 val b = singles.third
-                SettingRow(Lucide.store, t("settings.section.business"), sub = b?.let { t("settings.home.businessOn", "category" to t("settings.business.category.${it.optString("category")}")) }, last = true) { nav.push(Route.Business) }
+                SettingRow(Lucide.store, t("settings.section.business"), sub = b?.let { t("settings.home.businessOn", "category" to t("settings.business.category.${it.optString("category")}")) }, last = true, on = beside == Route.Business) { nav.push(Route.Business) }
             }
         }
         item(key = "chats") {
             Group {
-                SettingRow(Lucide.messageCircle, t("settings.section.chats")) { nav.push(Route.ChatSettings) }
-                SettingRow(Lucide.bell, t("settings.section.notifications")) { nav.push(Route.Notifications) }
-                SettingRow(Lucide.database, t("settings.section.storage"), last = true) { nav.push(Route.YourData) }
+                SettingRow(Lucide.messageCircle, t("settings.section.chats"), on = beside == Route.ChatSettings) { nav.push(Route.ChatSettings) }
+                SettingRow(Lucide.bell, t("settings.section.notifications"), on = beside == Route.Notifications) { nav.push(Route.Notifications) }
+                SettingRow(Lucide.database, t("settings.section.storage"), last = true, on = beside == Route.YourData) { nav.push(Route.YourData) }
             }
         }
         item(key = "look") {
-            Group { SettingRow(Lucide.palette, t("settings.section.appearance"), last = true) { nav.push(Route.Appearance) } }
+            Group { SettingRow(Lucide.palette, t("settings.section.appearance"), last = true, on = beside == Route.Appearance) { nav.push(Route.Appearance) } }
         }
         item(key = "help") {
             Group {
-                SettingRow(Lucide.circleHelp, t("settings.section.help")) { nav.push(Route.Help) }
-                SettingRow(Lucide.smartphone, t("settings.section.devices"), sub = newSignIn()?.let { t("chats.signIn.title", "device" to it.optString("device")) }) { nav.push(Route.Devices) }
+                SettingRow(Lucide.circleHelp, t("settings.section.help"), on = beside == Route.Help) { nav.push(Route.Help) }
+                SettingRow(Lucide.smartphone, t("settings.section.devices"), sub = newSignIn()?.let { t("chats.signIn.title", "device" to it.optString("device")) }, on = beside == Route.Devices) { nav.push(Route.Devices) }
                 SettingRow(Lucide.userPlus, t("settings.home.invite"), chevron = false, last = true) { app.parley.android.ui.chats.InviteSheet.open() }
             }
         }
@@ -158,14 +162,14 @@ fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, titleColor: androidx.compose.ui.graphics.Color? = null, onClick: (() -> Unit)?) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, titleColor: androidx.compose.ui.graphics.Color? = null, on: Boolean = false, onClick: (() -> Unit)?) {
     val c = P.colors
     Column {
         // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
         // The line between rows takes no room (globals.css inset-rows: a 1 px rule at foreground 7%, from the words' start).
         val rule = c.foreground.copy(alpha = if (c.contrasted) 0.4f else 0.07f)
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 60.dp)
+            Modifier.fillMaxWidth().then(chosen(on, RoundedCornerShape(20.dp))).heightIn(min = 60.dp)
                 .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(54.dp.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
                 .then(if (onClick != null) Modifier.press(scaleTo = 0.985f, onClick = onClick) else Modifier).padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -196,7 +200,7 @@ fun PersonScreen(nav: Navigator, userId: String) {
     val blocked = chat?.blocked ?: (userId in remember(chats) { repo.engine.blocked() })
     // The website's Contact info: a banner in the person's colours with their picture over its edge, their name and handle,
     // four keys, then the chat's things in cards.
-    Column(Modifier.fillMaxSize().background(c.background)) {
+    Column(Modifier.fillMaxSize().ground(c)) {
         app.parley.android.ui.components.BackHeader(t("info.contactInfo"), onBack = { nav.pop() })
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(172.dp)) {
@@ -387,7 +391,7 @@ private fun androidx.compose.foundation.layout.RowScope.Action(icon: LineIcon, l
 
 @Composable
 fun InfoScreen(nav: Navigator, title: String, body: String) {
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
+    Column(Modifier.fillMaxSize().ground(P.colors)) {
         BackHeader(title, onBack = { nav.pop() })
         Card(Modifier.padding(16.dp)) { Txt(body, P.type.callout, modifier = Modifier.padding(18.dp)) }
     }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.ground
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -230,7 +231,7 @@ private fun BumpSheet() {
         owner.lifecycle.addObserver(obs)
         onDispose { owner.lifecycle.removeObserver(obs) }
     }
-    BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { translationY = rise.value * size.height }.background(c.background).semantics { contentDescription = t("settings.bump.title") }) {
+    BoxWithConstraints(Modifier.fillMaxSize().graphicsLayer { translationY = rise.value * size.height }.ground(c).semantics { contentDescription = t("settings.bump.title") }) {
         AnimatedContent(Bump.phase, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(180)) }, label = "bump", modifier = Modifier.fillMaxSize()) { phase ->
             Box(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 when (phase) {

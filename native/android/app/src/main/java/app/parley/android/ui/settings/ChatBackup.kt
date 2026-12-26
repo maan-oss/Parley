@@ -339,7 +339,7 @@ private fun KeyPlate(key: String) {
 @Composable
 private fun DigitsField(value: String, hint: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val c = P.colors
-    Box(modifier.heightIn(min = 52.dp).clip(RoundedCornerShape(16.dp)).background(c.card).padding(horizontal = 16.dp, vertical = 14.dp)) {
+    Box(modifier.heightIn(min = 52.dp).glass(c, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 14.dp)) {
         val away = app.parley.android.ui.components.rememberHint()
         if (value.isEmpty()) away.Show { Txt(hint, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground) }
         BasicTextField(

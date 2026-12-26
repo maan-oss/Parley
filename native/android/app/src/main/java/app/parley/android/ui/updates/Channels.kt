@@ -1,5 +1,7 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.ground
+import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.edgeTop
@@ -217,7 +219,7 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     var overview by remember { mutableStateOf<JSONObject?>(null) }
     LaunchedEffect(Unit) { overview = repo.action("channelOverview", "[]")?.optJSONObject("overview") }
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
+    Column(Modifier.fillMaxSize().ground(P.colors)) {
         // Making one's own is the + at the top, as on Updates, not a card above the channels to follow.
         BackHeader(t("channels.navLabel"), onBack = { nav.pop() }) {
             app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { nav.push(Route.NewChannel) }
@@ -248,7 +250,7 @@ fun NewChannelScreen(nav: Navigator) {
     var name by remember { mutableStateOf("") }
     var about by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
+    Column(Modifier.fillMaxSize().ground(P.colors).imePadding()) {
         BackHeader(t("channels.create.title"), onBack = { nav.pop() })
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Field(name, { if (it.length <= 40) name = it }, t("channels.create.name"))
@@ -346,7 +348,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     val openInfo = { infoUp = true; infoOpen = true }
     val settings by repo.settings.collectAsStateWithLifecycle()
     // As a chat (channel-bars.tsx): glass over the feed, the posts fading as they go up under it, on the chats' own background.
-    Box(Modifier.fillMaxSize().background(c.background).imePadding()) {
+    Box(Modifier.fillMaxSize().ground(c).imePadding()) {
         // Under its own page it is out of reach, for a screen reader too.
         val hush = if (infoUp) Modifier.clearAndSetSemantics { } else Modifier
         val asList by androidx.compose.animation.core.animateFloatAsState(if (listing && find != null) 1f else 0f, androidx.compose.animation.core.tween(260), label = "asList")
@@ -385,7 +387,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
         }
         app.parley.android.ui.components.GlassOver(behind) {
             Box(Modifier.fillMaxWidth().then(hush).padding(start = 16.dp, end = 16.dp, top = top + 8.dp)) {
-                if (ch == null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), size = 44.dp, iconSize = 26.dp) { nav.pop() }
+                if (ch == null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0), size = 44.dp, iconSize = 26.dp) { nav.pop() }
                 else ChannelTop(
                     ch, seek, find, spots, { if (infoUp) share.value.coerceAtLeast(0.0001f) else 0f }, onBack = { if (find != null) endFind() else nav.pop() }, onOpen = openInfo, onFind = { find = it },
                     onDate = { calendar(posts) { id -> scope.launch { listing = false; go(id) } } },
@@ -592,7 +594,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(tick) { thread = repo.action("channelComments", JSONArray().put(postId).toString())?.optJSONObject("thread") }
     val comments = thread?.list("comments").orEmpty()
-    Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
+    Column(Modifier.fillMaxSize().ground(P.colors).imePadding()) {
         BackHeader(t("channels.comments.title"), onBack = { nav.pop() })
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp)) {
             if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 4) }

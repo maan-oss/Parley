@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.metal
 import app.parley.android.data.t
@@ -93,7 +94,7 @@ fun ForwardScreen(nav: Navigator, messageId: String) {
         }
         AnimatedVisibility(picked.isNotEmpty(), enter = fadeIn() + slideInVertically { it }, exit = fadeOut() + slideOutVertically { it }) {
             Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).clip(RoundedCornerShape(22.dp)).background(P.colors.card).border(1.dp, P.colors.border, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 13.dp)) {
+                Box(Modifier.weight(1f).glass(P.colors, RoundedCornerShape(22.dp)).padding(horizontal = 16.dp, vertical = 13.dp)) {
                     Txt(picked.mapNotNull { id -> chats.firstOrNull { it.id == id }?.name }.joinToString(", "), P.type.subhead, maxLines = 1)
                 }
                 Spacer(Modifier.width(10.dp))

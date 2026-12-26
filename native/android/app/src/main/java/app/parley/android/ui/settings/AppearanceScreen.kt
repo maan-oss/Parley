@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.ground
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -483,7 +484,7 @@ private fun ThemePage(current: Preset, accentNow: String?, style: String, bubble
     // Each theme's whole picture is read before it is asked for, so none floods in as its small tile first.
     LaunchedEffect(Unit) { for (p in PRESETS.sortedBy { it.day != current.day }) Wallpapers.warm(p.wall, !p.day, BIG) }
     // Under it, nothing of the page is reached.
-    Column(Modifier.fillMaxSize().background(c.background).press(scaleTo = 1f) {}.statusBarsPadding().navigationBarsPadding().padding(bottom = 14.dp)) {
+    Column(Modifier.fillMaxSize().ground(c).press(scaleTo = 1f) {}.statusBarsPadding().navigationBarsPadding().padding(bottom = 14.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             CircleButton(Lucide.chevronLeft, t("common.back"), onClick = close)
             Txt(t("settings.appearance.colourTheme"), P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 1, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))

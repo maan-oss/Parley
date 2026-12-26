@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
 import androidx.compose.animation.AnimatedContent
@@ -121,7 +122,7 @@ fun NewGroupScreen(nav: Navigator) {
         },
         label = "step",
     ) { s ->
-        Column(Modifier.fillMaxSize().background(c.background).imePadding()) {
+        Column(Modifier.fillMaxSize().ground(c).imePadding()) {
             if (s == 1) {
                 val listState = androidx.compose.foundation.lazy.rememberLazyListState()
                 val tucked = app.parley.android.ui.components.rememberTitleMorph(listState)

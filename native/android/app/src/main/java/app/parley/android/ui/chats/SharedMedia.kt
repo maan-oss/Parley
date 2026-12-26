@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.ground
 import app.parley.android.data.t
 import androidx.compose.ui.unit.IntOffset
 import app.parley.android.ui.remembered
@@ -109,7 +111,7 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
     if (loaded != null && loaded.isEmpty()) LaunchedEffect(Unit) { emptySeen = true }
     var viewing by remember { mutableStateOf<Pair<MessageRow, MediaRef>?>(null) }
     val show = { m: MessageRow -> nav.toThread(chatId, focus = m.id) }
-    Box(Modifier.fillMaxSize().background(P.colors.background)) {
+    Box(Modifier.fillMaxSize().ground(P.colors)) {
         Column(Modifier.fillMaxSize()) {
             BackHeader(t("info.media.title"), onBack = { nav.pop() })
             Segmented(TABS, tab, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { tab = it }
@@ -125,7 +127,7 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
                 "media" -> MediaGrid(rows, onOpen = { m, r -> viewing = m to r }, onHold = show)
                 else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp)) {
                     item {
-                        Column(Modifier.clip(RoundedCornerShape(22.dp)).background(P.colors.card)) {
+                        Column(Modifier.glass(P.colors, RoundedCornerShape(22.dp))) {
                             rows.forEachIndexed { k, m ->
                                 when (tab) {
                                     "links" -> LinkRow(m, onHold = { show(m) })

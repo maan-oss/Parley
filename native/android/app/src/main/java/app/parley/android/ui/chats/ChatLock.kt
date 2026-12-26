@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.metal
 import androidx.compose.foundation.rememberScrollState
@@ -93,7 +94,7 @@ fun LockedChatsScreen(nav: Navigator) {
     var open by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
+    Column(Modifier.fillMaxSize().ground(P.colors)) {
         BackHeader(if (open) t("chats.locked") else "", onBack = { nav.pop() })
         if (!open) {
             PinPad(t("info.pin.enter"), error, busy, submitLabel = t("info.lock.unlock")) { pin ->
@@ -150,7 +151,7 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
             if (res?.optBoolean("ok") == true) done(t("info.lock.done")) else error = pinError(res)
         }
     }
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
+    Column(Modifier.fillMaxSize().ground(P.colors)) {
         BackHeader("", onBack = { nav.pop() })
         when {
             hasPin == null || (lock && hasPin == true) -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

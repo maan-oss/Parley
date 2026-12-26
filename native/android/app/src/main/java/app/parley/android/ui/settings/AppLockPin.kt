@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.ground
 import android.app.Activity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -263,7 +264,7 @@ fun AppLockCover() {
     }
     androidx.activity.compose.BackHandler { activity?.moveTaskToBack(true) }
     Column(
-        Modifier.fillMaxSize().background(c.background).clickable(interactionSource = null, indication = null) {}.statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp),
+        Modifier.fillMaxSize().ground(c).clickable(interactionSource = null, indication = null) {}.statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(48.dp))

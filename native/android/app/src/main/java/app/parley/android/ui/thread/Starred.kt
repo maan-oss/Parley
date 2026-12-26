@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
 import app.parley.android.data.t
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -69,7 +70,7 @@ fun StarredScreen(nav: Navigator, chatId: String?) {
         rows = withContext(Dispatchers.Default) { repo.engine.starred(chatId) }.filter { chatId != null || it.chatId !in locked }
     }
     var held by remember { mutableStateOf<MessageRow?>(null) }
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
+    Column(Modifier.fillMaxSize().ground(P.colors)) {
         BackHeader(t("chats.starred"), onBack = { nav.pop() })
         val list = rows
         if (list != null && list.isEmpty()) {

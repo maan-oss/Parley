@@ -614,7 +614,7 @@ class SettingsScreenShots {
         compose.onAllNodesWithContentDescription("Send").onLast().performClick(); settle(1200); words("Send anyway").performClick(); settle(1500); shot("u2-sent")
         check(repo.engine.messages(c2, null, 5).any { it.body.contains("4111") }) { "Send anyway didn't send" }
         // Her number checked, then changed: the box gives way to the ask.
-        app.parley.android.ui.settings.Verified.set(g.me()!!.id, "0".repeat(60)); repo.changeSettings(org.json.JSONObject().put("verifiedHold", true)); settle(2500); shot("u3-held")
+        app.parley.android.ui.settings.Verified.set(g.me()!!.id, "0".repeat(60)); repo.changeSettings(org.json.JSONObject().put("verifiedHold", true)); run { val until = System.currentTimeMillis() + 25_000; while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Send anyway").fetchSemanticsNodes().isEmpty()) { settle(500) } }; shot("u3-held")
         words("Send anyway").performClick(); settle(1500); shot("u3-released")
     }
 

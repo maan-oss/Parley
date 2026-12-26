@@ -141,9 +141,7 @@ fun UpdatesScreen(nav: Navigator) {
             val shape = RoundedCornerShape(24.dp)
             Row(
                 Modifier.padding(horizontal = 16.dp).fillMaxWidth()
-                    .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-                    .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
-                    .clip(shape).background(c.card),
+                    .glass(c, shape),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Row(
@@ -221,9 +219,7 @@ private fun PeopleCard(list: List<StatusPerson>, section: String, muted: Set<Str
     val shape = RoundedCornerShape(22.dp)
     Column(
         Modifier.fillMaxWidth()
-            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 0.dp, color = Color(0x0F1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color(0x591F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 8.dp)))
-            .clip(shape).background(c.card),
+            .glass(c, shape),
     ) {
         list.forEachIndexed { i, p ->
             if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 80.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))

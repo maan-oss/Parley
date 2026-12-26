@@ -160,7 +160,7 @@ internal fun quickMatches(text: String): List<JSONObject> {
 @Composable
 internal fun QuickList(options: List<JSONObject>, onPick: (JSONObject) -> Unit, onManage: () -> Unit) {
     val c = P.colors
-    Column(Modifier.padding(bottom = 8.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.surface).padding(bottom = 4.dp)) {
+    Column(Modifier.padding(bottom = 8.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(bottom = 4.dp)) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Lucide.zap, c.mutedForeground, size = 12.dp, stroke = 2f)
             Txt(t("thread.business.quick.list"), P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp).weight(1f))
@@ -185,7 +185,7 @@ internal fun GreetingCard(name: String, hue: Int, photo: String, card: JSONObjec
     val c = P.colors
     val greeting = card.optString("greeting")
     if (greeting.isEmpty()) return
-    Column(Modifier.padding(bottom = 12.dp).widthIn(max = 360.dp).fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.surface).padding(16.dp)) {
+    Column(Modifier.padding(bottom = 12.dp).widthIn(max = 360.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Avatar(name, hue, photo, 34.dp)
             Column(Modifier.weight(1f)) {

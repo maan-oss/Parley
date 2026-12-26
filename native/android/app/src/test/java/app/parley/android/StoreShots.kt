@@ -563,6 +563,47 @@ c.commit(); print(json.dumps(kept))
         for (i in 1..5) { compose.onRoot().performTouchInput { down(androidx.compose.ui.geometry.Offset(center.x, 1900f)); for (k in 1..6) { moveTo(androidx.compose.ui.geometry.Offset(center.x, 1900f - k * 22f)); advanceEventTime(30) }; advanceEventTime(200); up() }; settle(300); shot("info-$i") }
     }
 
+    /** The app on anything bigger or squarer than a phone (Rail.kt): every tab, a page of each, drawers, menus, and the keys pressed where they stand. */
+    private fun big() {
+        val d = seed(); val repo = ParleyApp.instance.repo
+        app(); settle(1500)
+        val two = app.parley.android.ui.nav.WindowForm.now.two
+        val rail = app.parley.android.ui.nav.WindowForm.now != app.parley.android.ui.nav.Form.Tablet
+        fun press(words: String, by: String = "text") { (if (by == "text") compose.onAllNodesWithText(words).onFirst() else compose.onAllNodesWithContentDescription(words, substring = true).onFirst()).performTouchInput { down(center); advanceEventTime(60); up() }; settle(1300) }
+        fun tab(name: String) = press(name, "label")
+        shot("a-chats")
+        press("Mum"); shot("b-chat")
+        if (two) { press("Trail crew"); shot("b2-other"); check(compose.onAllNodesWithContentDescription("Back to chats").fetchSemanticsNodes().isEmpty()) { "a back key beside the list" }; press("Mum") }
+        press("More options", "label"); shot("c-menu"); compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }; settle(700)
+        compose.onAllNodesWithText("Mum").onLast().performTouchInput { down(center); up() }; settle(1500); shot("d-info")
+        press("Back", "label"); shot("d2-back")
+        check(compose.onAllNodesWithText("Contact info").fetchSemanticsNodes().isEmpty()) { "Back in the strip did nothing" }
+        if (!two) press("Back to chats", "label")
+        tab("Updates"); shot("e-updates")
+        tab("Connect"); shot("f-connect")
+        tab("Calls"); shot("g-calls")
+        tab("Settings"); shot("h-settings")
+        if (size == "side") return
+        press("Privacy"); shot("i-privacy")
+        if (two) { press("Safety"); shot("i2-safety") }
+        tab("Chats"); shot("j-chats-again")
+        if (two) check(compose.onAllNodesWithText("Two-step verification", substring = true).fetchSemanticsNodes().isEmpty()) { "a settings page stayed over the chats" }
+        tab("Settings"); shot("k-settings-again")
+        check(compose.onAllNodesWithText(if (two) "Two-step verification" else "Last seen online", substring = true).fetchSemanticsNodes().isNotEmpty()) { "the page left on Settings was gone" }
+        tab("Chats")
+        compose.runOnUiThread { app.parley.android.ui.settings.pickLanguage() }; settle(1500); shot("l-drawer"); app.parley.android.ui.components.Sheets.clear(); settle(700)
+        press("New chat", "label"); shot("m-newchat"); androidx.test.espresso.Espresso.pressBack(); settle(1200)
+        compose.runOnUiThread { dark = true }; settle(1200); open(d.group); shot("n-night")
+        tab("Calls"); shot("o-night-calls")
+        println("BIG $size ok rail=$rail " + repo.chats.value.size)
+    }
+    @Config(qualifiers = "w673dp-h841dp-xhdpi") @Test fun bigFold() { size = "fold"; big() }
+    @Config(qualifiers = "w841dp-h673dp-xhdpi") @Test fun bigFoldWide() { size = "foldwide"; big() }
+    @Config(qualifiers = "w466dp-h620dp-xhdpi") @Test fun bigCover() { size = "cover"; big() }
+    @Config(qualifiers = "w1280dp-h800dp-xhdpi") @Test fun bigTablet() { size = "tablet"; big() }
+    @Config(qualifiers = "w800dp-h1280dp-xhdpi") @Test fun bigTabletUp() { size = "tabletup"; big() }
+    @Config(qualifiers = "w852dp-h393dp-xxhdpi") @Test fun bigSide() { size = "side"; big() }
+
     /** What was asked for on 26 Dec at night: a page opened again starts at its top, Edit is behind ⋯, the event drawer fits, dark. */
     @Test fun fixes() {
         size = "fx"

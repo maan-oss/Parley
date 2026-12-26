@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.ground
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -79,7 +80,7 @@ fun NewContactScreen(nav: Navigator) {
     }
     val proving by app.parley.android.data.PhoneProof.on.collectAsStateWithLifecycle()
     var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-    Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
+    Column(Modifier.fillMaxSize().ground(P.colors).imePadding()) {
         app.parley.android.ui.components.BackHeader(t("chats.newContact.title"), { nav.pop() }, morph = { tucked.value }) {
             if (proving) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.boundsInto { moreAt = it }) {
                 app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(

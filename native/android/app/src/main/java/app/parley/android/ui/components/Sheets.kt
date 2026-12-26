@@ -190,6 +190,9 @@ object Sheets {
     /** Drops every drawer at once, with no way out drawn (a fresh start: signing out, a new window). */
     fun clear() = stack.clear()
 
+    /** Whether any is up, or on its way down. */
+    val showing: Boolean get() = stack.isNotEmpty()
+
     @Composable
     fun Host() {
         val top = stack.lastOrNull() ?: return
@@ -304,7 +307,10 @@ object Sheets {
         val keysMoving = imeNow.getBottom(density) != keysAt
         val keysUp = keysAt > 0 || imeNow.getBottom(density) > 0
         val topRoom = maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
-        val drop = { if (tall > 0) tall.toFloat() else 3000f }
+        // On a big screen a drawer is a card in the middle of the window (as on an iPad), all its corners round.
+        val glassUnder = LocalGlassSource.current
+        val card = app.parley.android.ui.nav.WindowForm.now.two && window.height >= 560 * density.density
+        val drop = { if (tall > 0) tall + (if (card) (window.height - tall) / 2f else 0f) else 3000f }
         val sheetFold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "sheetFold")
         Box(Modifier.fillMaxSize().zIndex(if (entry.morphOut) 1f else 0f), contentAlignment = Alignment.BottomCenter) {
             // Pulled down, the screen behind brightens as the sheet goes.
@@ -315,12 +321,12 @@ object Sheets {
                     .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
                     .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held && !entry.parked && !entry.morphOut) entry.leaving = true } },
             )
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.BottomCenter) {
-            val maxH = maxHeight - topRoom
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().imePadding(), contentAlignment = if (card) Alignment.Center else Alignment.BottomCenter) {
+            val maxH = if (card) minOf(maxHeight - topRoom - 16.dp, 780.dp) else maxHeight - topRoom
             // As tall as it can be, it meets the screen's sides and foot; anything shorter floats clear of them.
             val most = with(density) { maxH.toPx() }
             var whole by remember { mutableStateOf(false) }
-            if (tall > 0) { if (tall >= most - 1f) whole = true else if (tall < most * 0.94f) whole = false }
+            if (tall > 0) { if (tall >= most - 1f && !card) whole = true else if (tall < most * 0.94f) whole = false }
             val floated by androidx.compose.animation.core.animateFloatAsState(if (whole) 0f else 1f, if (rise.value > 0.5f) androidx.compose.animation.core.snap() else Motion.springOf(0.34f, 0f), label = "floated")
             val scroll = rememberScrollState()
             val bigGone by remember { derivedStateOf { scroll.value > 30 } }
@@ -343,7 +349,7 @@ object Sheets {
                         clip = true
                     }
                     // Being reshaped into another drawer, it has no ground of its own: only its content, fading over that one.
-                    .background(if (entry.morphOut) Color.Transparent else sheetGround(c))
+                    .then(if (entry.morphOut) Modifier else if (glassUnder != null && !c.contrasted) Modifier.frosted(glassUnder, sheetGround(c).copy(alpha = if (c.dark) 0.90f else 0.89f)) else Modifier.background(sheetGround(c)))
                     // Inside its ground, so the ground is always as tall as the drawer is at that moment: outside it, a drawer
                     // growing smaller stood taller than its own ground and the page showed at its foot.
                     // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring

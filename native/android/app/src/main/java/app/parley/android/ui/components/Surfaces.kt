@@ -17,12 +17,12 @@ import app.parley.android.ui.theme.Palette
 // floats over a list (LiquidGlass.kt), in the colour that glass has over the page, so one is not told from the other.
 
 /** Glass on flat ground: a card, a chip, a raised control. `shadow` false for a piece that lies in another. */
-@Suppress("UNUSED_PARAMETER")
 fun Modifier.glass(c: Palette, shape: Shape, floating: Boolean = false, shadow: Boolean = true): Modifier =
-    shape.continuous().let { s -> (if (shape == androidx.compose.foundation.shape.CircleShape) this else this.arrive()).then(GlassPieceElement(c, s, Face.Flat, c.glassFace(), shadow && !c.seeThrough, false, true, null)).clip(s) }
+    // Over something that scrolls it is the glass that blurs what is under it, or its words would be lost in it.
+    if (floating) this.liquidGlass(c, shape) else shape.continuous().let { s -> (if (shape == androidx.compose.foundation.shape.CircleShape) this else this.arrive()).then(GlassPieceElement(c, s, Face.Flat, c.clearFace(), shadow && !c.seeThrough, false, true, null)).clip(s) }
 
 /** A field (a search box, a text box): the glass's colour, solid, with its line and no shadow. */
-fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).background(c.field).then(if (c.plainDark) Modifier else Modifier.border(1.dp, c.glassLine, shape))
+fun Modifier.field(c: Palette, shape: Shape): Modifier = this.clip(shape).background(if (c.contrasted) c.field else c.field.copy(alpha = 0.72f)).then(if (c.plainDark) Modifier else Modifier.border(1.dp, c.glassLine, shape))
 
 /** Ink glass: the fill of the chosen and the main control, glass tinted with the app's own colour. */
 fun Modifier.metal(c: Palette, shape: Shape, lifted: Boolean = true): Modifier =

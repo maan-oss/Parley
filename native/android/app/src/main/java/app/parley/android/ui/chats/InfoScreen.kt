@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.ground
+import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.nav.morphKey
 import app.parley.android.ui.remembered
@@ -163,7 +165,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val meP by repo.me.collectAsStateWithLifecycle()
     val chat = chats.firstOrNull { it.id == chatId } ?: repo.chat(chatId)
     if (chat == null) {
-        Box(Modifier.fillMaxSize().background(c.background).statusBarsPadding().padding(32.dp)) { Txt(t("info.gone"), P.type.body, color = c.mutedForeground) }
+        Box(Modifier.fillMaxSize().ground(c).statusBarsPadding().padding(32.dp)) { Txt(t("info.gone"), P.type.body, color = c.mutedForeground) }
         return
     }
     val me = meP?.id ?: ""
@@ -316,9 +318,10 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val hero = 104.dp
     val photoTop = top + 74.dp
     val nameTop = photoTop + hero + 14.dp
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(c.background)) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().ground(c)) {
         // As wide as this page, which on a tablet is less than the screen.
-        val pageW = maxWidth
+        val sideRoom = if (app.parley.android.ui.nav.LocalStrip.current) app.parley.android.ui.nav.RailWidth else 0.dp
+        val pageW = maxWidth - sideRoom
         val alone = !app.parley.android.ui.nav.LocalWide.current
         // It opens only once the large picture is here: pulled before that, it opened on nothing.
         val ready by produceState(false, facePhoto) { value = facePhoto.isNotEmpty() && repo.picture(facePhoto, maxSide = 1280) != null }
@@ -339,10 +342,10 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
                 }
             }
-            if (alone) androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+            if (alone) Box(Modifier.padding(end = sideRoom)) { androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
                 app.parley.android.ui.settings.MeltingPhoto(faceName, chat.hue, facePhoto, hero, photoTop, ::scrolled, pull) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
-            }
-            Column(Modifier.fillMaxSize().nestedScroll(pull).edgeTop(top).verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
+            } }
+            Column(Modifier.fillMaxSize().padding(end = sideRoom).nestedScroll(pull).edgeTop(top).verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
             // Whoever may change the banner taps it, or picks it in ⋯.
             Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else Modifier))
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -530,9 +533,9 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             }
         }
         app.parley.android.ui.components.GlassOver(behind) {
-            app.parley.android.ui.settings.HeroName(chat.name, nameTop, top + 8.dp, pageW, ::scrolled, { pull.room * pull.open }) { 1f }
-            CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.padding(start = 16.dp, top = top + 8.dp).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 27.dp, stroke = 2f) }) { nav.pop() }
-            Row(Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = top + 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.padding(end = sideRoom)) { app.parley.android.ui.settings.HeroName(chat.name, nameTop, top + 8.dp, pageW, ::scrolled, { pull.room * pull.open }) { 1f } }
+            if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.padding(start = 16.dp, top = top + 8.dp).railKey(0).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 27.dp, stroke = 2f) }) { nav.pop() }
+            app.parley.android.ui.nav.PageKeys(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1, Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = top + 8.dp), gap = 8.dp) {
                 CircleButton(Lucide.ellipsis, t("common.more"), Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }) { menu() }
             }
         }
@@ -797,7 +800,7 @@ private fun ShareTile(icon: LineIcon, label: String, modifier: Modifier, onClick
 @Composable
 private fun LinkField(url: String, onCopy: () -> Unit) {
     val c = P.colors
-    Row(Modifier.fillMaxWidth().clip(CircleShape).background(c.card).border(1.dp, c.foreground.copy(alpha = 0.1f), CircleShape).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(Modifier.fillMaxWidth().glass(c, CircleShape).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Icon(Lucide.link2, c.mutedForeground, size = 15.dp)
         Txt(url, P.type.footnote.copy(fontSize = 13.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
         app.parley.android.ui.components.CopyKey { onCopy() }

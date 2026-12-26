@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.layout.onSizeChanged
 import android.graphics.Bitmap
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
@@ -232,12 +233,15 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
     LaunchedEffect(photo) { if (photo.isNotEmpty()) big = ParleyApp.instance.repo.picture(photo, maxSide = 1280) }
     val restY = (restTop + size / 2).value * density
     val restR = size.value * density / 2f
+    // As wide as the page, which beside a list is less than the screen.
+    val page = remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    fun across() = (if (page.intValue > 0) page.intValue else view.width).toFloat().coerceAtLeast(1f)
     var hole by remember { mutableStateOf<CameraHole?>(null) }
     fun camera(width: Float) = hole?.takeIf { !it.real || abs(it.x - width / 2f) < 40f * density } ?: Camera.of(view, width, density).also { hole = it }
     LaunchedEffect(view) { hole = null }
 
     Box(
-        Modifier.fillMaxWidth().height(restTop + size + 24.dp).graphicsLayer {
+        Modifier.fillMaxWidth().height(restTop + size + 24.dp).onSizeChanged { page.intValue = it.width }.graphicsLayer {
             val s = scrolled()
             alpha = if (pull.open > 0.004f) 0f else 1f
             if (s <= 0.5f || melt == null || Build.VERSION.SDK_INT < 33) { renderEffect = null; return@graphicsLayer }
@@ -259,8 +263,8 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
         Box(
             Modifier.size(size).graphicsLayer {
                 val s = scrolled()
-                val d = if (s <= 0f) null else dropAt(camera(view.width.toFloat().coerceAtLeast(1f)), restY, restR, s, density)
-                val x = view.width / 2f
+                val d = if (s <= 0f) null else dropAt(camera(across()), restY, restR, s, density)
+                val x = across() / 2f
                 translationX = (d?.x ?: x) - restR
                 translationY = (d?.y ?: (restY - s)) - restR
                 val k = (if (d == null) 1f else d.r / restR) * (1f + 0.07f * grown())

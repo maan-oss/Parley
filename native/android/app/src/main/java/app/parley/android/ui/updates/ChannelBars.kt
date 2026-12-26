@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.nav.railKey
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -88,10 +89,15 @@ internal fun ChannelTop(ch: JSONObject, k: Float, find: String?, spots: HeadSpot
     BackHandler(enabled = on) { onBack() }
     BoxWithConstraints(Modifier.fillMaxWidth().height(44.dp)) {
         val full = maxWidth
-        CircleButton(Lucide.chevronLeft, t(if (on) "thread.search.close" else "common.back"), size = 44.dp, iconSize = 26.dp) { onBack() }
-        Box(Modifier.align(Alignment.CenterEnd).gives { k }) { if (k < 0.5f) more() }
+        // In the strip down the side, or not there at all beside the list, the keys leave their room to the name.
+        val rail = app.parley.android.ui.nav.LocalRail.current
+        val back = on || !app.parley.android.ui.nav.LocalNoBack.current
+        val lead = if (rail || !back) 0.dp else 44.dp + GAP
+        val tail = if (rail) 0.dp else 44.dp + GAP
+        if (back) CircleButton(Lucide.chevronLeft, t(if (on) "thread.search.close" else "common.back"), Modifier.railKey(0), size = 44.dp, iconSize = 26.dp) { onBack() }
+        Box(Modifier.align(Alignment.CenterEnd).railKey(if (back) 1 else 0).gives { k }) { if (k < 0.5f) more() }
         Box(
-            Modifier.offset(x = 44.dp + GAP).width(full - 44.dp - GAP - (44.dp + GAP) * (1f - k)).height(44.dp)
+            Modifier.offset(x = lead).width(full - lead - tail * (1f - k)).height(44.dp)
                 .then(if (on) Modifier else Modifier.semantics { contentDescription = t("channels.info.title"); role = Role.Button }.press(scaleTo = 0.98f) { onOpen() }),
         ) {
             // The glass on its own under the words, so what it does as it stretches never touches them.

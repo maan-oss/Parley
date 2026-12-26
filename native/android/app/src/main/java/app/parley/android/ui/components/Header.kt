@@ -58,6 +58,7 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import androidx.compose.ui.geometry.Rect
+import app.parley.android.ui.nav.railKey
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -282,7 +283,7 @@ fun PageTitleRow(title: String, morphOf: () -> Float, actions: @Composable RowSc
                     modifier = Modifier.offset(y = (-2).dp).morphBig(tm, 0.5f, morphOf),
                 )
             }
-            Row(Modifier.height(KEY), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            app.parley.android.ui.nav.PageKeys(0, Modifier.height(KEY), content = actions)
         }
         SmallTitle(title, tm, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 12.dp).height(KEY).padding(horizontal = 112.dp))
     }
@@ -420,12 +421,14 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
     if (morph != null) TopVeil(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 58.dp, morph)
     Box(modifier.fillMaxWidth().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
-            Spacer(Modifier.width(12.dp))
+            val back = !app.parley.android.ui.nav.LocalNoBack.current
+            val rail = app.parley.android.ui.nav.LocalRail.current
+            if (back) CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0), onClick = onBack)
+            Spacer(Modifier.width(if (back && !rail) 12.dp else 8.dp))
             Box(Modifier.weight(1f)) {
                 Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.56).sp), maxLines = 1, modifier = if (morph != null) Modifier.morphBig(tm, 15.5f / 28f, morph) else Modifier)
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+            app.parley.android.ui.nav.PageKeys(if (back) 1 else 0, content = actions)
         }
         if (morph != null) MorphPill(title, tm, 15.5f / 28f, morph, Modifier.align(Alignment.TopCenter).padding(top = 12.dp).padding(horizontal = 64.dp))
     }
@@ -477,7 +480,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val fade = if (app.parley.android.ui.nav.LocalInSheet.current) Modifier.fadeUnder { headH } else Modifier.edgeTop(status)
     val behind = rememberGlassSource(P.colors.background)
-    Box(modifier.fillMaxSize().background(P.colors.background)) {
+    Box(modifier.fillMaxSize().ground(P.colors)) {
         val composedHeadH = headH
         Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
         GlassOver(behind) { AdaptiveGlass { here -> Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }.then(here)) { header() } } }

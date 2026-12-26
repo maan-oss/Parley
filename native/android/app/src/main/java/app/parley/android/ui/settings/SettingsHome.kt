@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.ground
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -180,7 +181,9 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
             app.parley.android.ui.components.CircleButton(Lucide.qrCode, t("settings.qr.open"), Modifier.padding(start = 16.dp, top = top + 8.dp).onGloballyPositioned { qrAt = it.boundsInWindow() }.graphicsLayer {
                 val p = open.value.coerceIn(0f, 1f); alpha = if (QrCodeSheet.lifted) 0f else 1f - p; val s = 1f - 0.3f * p; scaleX = s; scaleY = s
             }) { if (!searching) QrCodeSheet.open(nav, from = qrAt) }
-            SearchMorph(nav, open, searching, top, onOpen = { searching = true }, onClose = { searching = false }) { at ->
+            // Its keys stand at the page's own corner, over the strip where there is one.
+            val more = if (app.parley.android.ui.nav.LocalRail.current) app.parley.android.ui.nav.RailWidth - 6.dp else 0.dp
+            Box(Modifier.fillMaxSize().layout { m, c0 -> val w = c0.maxWidth + more.roundToPx(); val p = m.measure(c0.copy(minWidth = w, maxWidth = w)); layout(c0.maxWidth, p.height) { p.placeRelative(0, 0) } }) { SearchMorph(nav, open, searching, top, onOpen = { searching = true }, onClose = { searching = false }) { at ->
                 val others = Accounts.list(context).any { it.id != me?.id }
                 Menus.show(MenuSpec(listOf(
                     MenuItem("copy", t("settings.home.copyUsername"), Lucide.copy) {
@@ -190,7 +193,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
                     MenuItem("add", t(if (others) "settings.accounts.switch" else "settings.accounts.add"), if (others) Lucide.usersRound else Lucide.userPlus) { AccountsSheet.open() },
                     MenuItem("out", t("settings.home.signOut"), Lucide.logOut, danger = true, divider = true) { signOut() },
                 ), anchor = at))
-            }
+            } }
         }
     }
 }
@@ -283,7 +286,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SearchMorph(nav: Navigat
         val all = remember(plus) { ALL.filter { plus || it.section != "plus" } }
         val hits = remember(query) { if (q.isEmpty()) emptyList() else all.filter { f -> val hay = words(t(f.key) + " " + (f.crumb?.let { t(it) } ?: "")); q.all { w -> hay.any { it.startsWith(w) } } }.take(60) }
         fun pick(f: Found) { keep(listOf(f.id) + recent.filter { it != f.id }); keys?.hide(); openSection(nav, f.section) }
-        LazyColumn(Modifier.fillMaxSize().background(c.background).imePadding(), contentPadding = PaddingValues(top = top + 66.dp, bottom = 32.dp)) {
+        LazyColumn(Modifier.fillMaxSize().ground(c).imePadding(), contentPadding = PaddingValues(top = top + 66.dp, bottom = 32.dp)) {
             @Composable
             fun Hit(f: Found, forget: Boolean) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).press(scaleTo = 0.985f) { pick(f) }.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {

@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -81,7 +82,7 @@ fun MentionList(query: String, members: List<Person>, canEveryone: Boolean, onPi
     val fits = members.filter { it.name.contains(query, ignoreCase = true) || it.handle.startsWith(query, ignoreCase = true) }.take(5)
     val everyone = canEveryone && ("everyone".startsWith(query, ignoreCase = true) || "all".startsWith(query, ignoreCase = true))
     if (fits.isEmpty() && !everyone) return
-    Column(Modifier.fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(18.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(18.dp))) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 6.dp).liquidGlass(c, RoundedCornerShape(18.dp))) {
         if (everyone) {
             Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { onPick("everyone") }.padding(horizontal = 12.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(34.dp).clip(CircleShape).background(c.muted), contentAlignment = Alignment.Center) { Icon(Lucide.users, c.foreground, size = 18.dp) }

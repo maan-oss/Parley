@@ -1,5 +1,7 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.press
 
 import androidx.activity.compose.BackHandler
@@ -637,10 +639,10 @@ fun SubHeader(title: String, lead: LineIcon? = null, leadLabel: String, onLead: 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        CircleButton(lead ?: Lucide.chevronLeft, leadLabel, onClick = onLead)
+        CircleButton(lead ?: Lucide.chevronLeft, leadLabel, Modifier.railKey(0), onClick = onLead)
         Spacer(Modifier.width(6.dp))
         Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.1.sp, letterSpacing = (-0.204).sp), maxLines = 1, modifier = Modifier.weight(1f))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+        app.parley.android.ui.nav.PageKeys(1, gap = 8.dp, content = actions)
     }
 }
 
@@ -1418,7 +1420,7 @@ private fun AlertsNotice() {
     val canAsk = android.os.Build.VERSION.SDK_INT >= 33 && !prefs.getBoolean("asked", false)
     AnimatedVisibility(engaged && !on && !hidden, enter = fadeIn() + slideInVertically { it / 2 }, exit = fadeOut()) {
         Row(
-            Modifier.widthIn(max = 420.dp).clip(RoundedCornerShape(20.dp)).background(c.surface).semantics { this[androidx.compose.ui.semantics.SemanticsProperties.LiveRegion] = androidx.compose.ui.semantics.LiveRegionMode.Polite }
+            Modifier.widthIn(max = 420.dp).liquidGlass(c, RoundedCornerShape(20.dp)).semantics { this[androidx.compose.ui.semantics.SemanticsProperties.LiveRegion] = androidx.compose.ui.semantics.LiveRegionMode.Polite }
                 .padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -1517,7 +1519,7 @@ object SignInNotices {
 internal fun NewSignInCard(s: JSONObject, modifier: Modifier, onReview: (() -> Unit)?, onClose: () -> Unit) {
     val c = P.colors
     Row(
-        modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card)
+        modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp))
             .border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(20.dp)).padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

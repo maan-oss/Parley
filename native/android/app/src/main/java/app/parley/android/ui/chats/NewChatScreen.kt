@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.morphBig
 import android.graphics.Bitmap
@@ -194,7 +195,7 @@ fun NewChatScreen(nav: Navigator) {
     }
     val opener: (String) -> (@Composable () -> Unit)? = { id -> if (opening == id) ({ Txt(t("chats.new.opening"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground) }) else null }
 
-    Column(Modifier.fillMaxSize().background(c.background).statusBarsPadding().imePadding()) {
+    Column(Modifier.fillMaxSize().ground(c).statusBarsPadding().imePadding()) {
         // "New chat" big and plain at the start; the close on its own round glass at the end.
         // new-chat.tsx FoldTitle: lifting the search, the title and the close go up together and fade, the field takes their
         // place and draws in for Cancel, all on one curve.

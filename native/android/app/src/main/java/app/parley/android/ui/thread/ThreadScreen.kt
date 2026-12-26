@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.ground
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
@@ -117,6 +118,8 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.nav.morphKey
 import app.parley.android.ui.nav.Route
+import app.parley.android.ui.nav.railKey
+import app.parley.android.ui.nav.wholeWindow
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
@@ -488,16 +491,18 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val themed = remember(basePalette, bubbleChoice, wallId, photoHue) { bubbleStyled(Wallpapers.bubblePalette(basePalette, bubbleChoice, wallId, photoHue), bubbleStyle) }
     val selfThread = chat?.kind == "direct" && chat.memberIds.all { it == repo.me.value?.id }
     androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides easedBubbles(themed, bubbleStyle), LocalBubbleStyle provides bubbleStyle, LocalNoTicks provides selfThread) {
-    BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background).chatPaper()) {
+    BoxWithConstraints(Modifier.fillMaxSize().ground(P.colors).chatPaper()) {
         val wallBehind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
         val listBehind = app.parley.android.ui.components.rememberGlassSource()
         val behind = app.parley.android.ui.components.rememberGlassSources(wallBehind, listBehind)
         val wallTone = Wallpapers.topTone(wallId)
         Box(Modifier.fillMaxSize().glassSource(wallBehind)) { Wallpapers.Layer(wallId) }
-        app.parley.android.ui.components.GlassOver(behind) {
+        // Beside the tabs' strip the wallpaper goes on under it; everything else stops short of it.
+        val strip = if (app.parley.android.ui.nav.LocalStrip.current) app.parley.android.ui.nav.RailWidth else 0.dp
+        app.parley.android.ui.components.GlassOver(behind) { Box(Modifier.fillMaxSize().padding(end = strip)) {
         // thread.tsx: a bubble is at most 86% of the chat's width inside its 12 a side.
         // On a tablet a bubble keeps to a comfortable reading width (as WhatsApp's do) rather than 84% of a wide pane.
-        val bubbleMax = minOf((maxWidth - 24.dp) * 0.86f, 460.dp)
+        val bubbleMax = minOf((this@BoxWithConstraints.maxWidth - strip - 24.dp) * 0.86f, 460.dp)
         val density = androidx.compose.ui.platform.LocalDensity.current
         val latest = androidx.compose.runtime.rememberUpdatedState(byId)
         val chatKeys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
@@ -921,16 +926,16 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // Messages you've just sent, flying from where they left into the chat, over everything in it.
         val bubbleText = messageText()
         FlightLayer(flights, list, bubbleMax, with(density) { bubbleText.fontSize.toPx() }, with(density) { bubbleText.lineHeight.toPx() })
-        picked?.let { uri ->
+        picked?.let { uri -> Box(Modifier.wholeWindow()) {
             val done = { picked = null; replyTo = null; if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }; Unit }
             val isVideo = remember(uri) { context.contentResolver.getType(uri)?.startsWith("video/") == true }
             if (isVideo && listMode) { LaunchedEffect(uri) { app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds")); picked = null } }
             else if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
-        }
-        if (pickedMany.isNotEmpty()) AlbumSend(pickedMany, chatId, replyTo?.id) {
+        } }
+        if (pickedMany.isNotEmpty()) Box(Modifier.wholeWindow()) { AlbumSend(pickedMany, chatId, replyTo?.id) {
             pickedMany = emptyList(); replyTo = null; if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
-        }
-        viewing?.let { src ->
+        } }
+        viewing?.let { src -> Box(Modifier.wholeWindow()) {
             if (src.startsWith("album:")) {
                 val parts = src.split(":", limit = 3)
                 // From the messages on screen; only one further back is read from the store, off the main thread.
@@ -959,8 +964,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }
                 PhotoViewer(src, who) { viewing = null }
             }
-        }
-        }
+        } }
+        } }
     }
     }
 }
@@ -1594,7 +1599,7 @@ private fun WaitingCard(count: Int) {
     val scope = rememberCoroutineScope()
     var asked by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
-        Column(Modifier.clip(RoundedCornerShape(18.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(18.dp)).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.glass(c, RoundedCornerShape(18.dp)).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Txt(
                 t("history.open"),
                 P.type.subhead,
@@ -1712,7 +1717,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             val going by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
     val glassKey = Modifier.size(44.dp).liquidGlass(c, CircleShape)
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
-        Box(Modifier.align(Alignment.TopStart).morphKey("back", "arrow") { Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
+        if (!app.parley.android.ui.nav.LocalNoBack.current) Box(Modifier.align(Alignment.TopStart).railKey(0).morphKey("back", "arrow") { Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
             Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f)
         }
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = 300.dp).press(scaleTo = 0.97f) { openInfo() }, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1759,7 +1764,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 }
             }
         }
-        Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+        app.parley.android.ui.nav.PageKeys(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1, Modifier.align(Alignment.TopEnd), gap = 8.dp) {
             if (chat != null && !selfChat && !chat.blocked && chat.kind != "announcement") CallPicker(chat, chat.kind == "group" && going.containsKey(chat.id), call)
             if (chat != null && selfChat) Box(glassKey.semantics { contentDescription = t("info.media.title") }.press(scaleTo = 0.92f) { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.folder, c.foreground, size = 19.dp, stroke = 1.8f)
@@ -1813,7 +1818,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
     Box(Modifier.fillMaxWidth().statusBarsPadding()) {
     Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         // ui.tsx BackChevron: a chevron a size up from the icons beside it (29) and a little heavier (2.1).
-        Box(Modifier.size(44.dp).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f) }.liquidGlass(c, CircleShape).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
+        if (!app.parley.android.ui.nav.LocalNoBack.current) Box(Modifier.railKey(0).size(44.dp).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f) }.liquidGlass(c, CircleShape).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.pop() }, contentAlignment = Alignment.Center) {
             Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f)
         }
         Row(
@@ -1871,6 +1876,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                 } }
             }
         }
+        app.parley.android.ui.nav.PageKeys(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1, gap = 8.dp) {
         if (selfChat && chat != null) {
             Box(Modifier.size(44.dp).liquidGlass(c, CircleShape).semantics { contentDescription = t("info.media.title"); role = androidx.compose.ui.semantics.Role.Button }.press { nav.push(Route.SharedMedia(chat.id)) }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.folder, c.foreground, size = 20.dp, stroke = 1.8f)
@@ -1881,6 +1887,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
         }
         var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
         CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) { chat?.let { threadMore(nav, it, moreAt) } }
+        }
     }
     }
 }

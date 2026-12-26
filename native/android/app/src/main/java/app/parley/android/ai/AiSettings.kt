@@ -1,5 +1,6 @@
 package app.parley.android.ai
 
+import app.parley.android.ui.components.glass
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -159,7 +160,7 @@ fun AiSettingsScreen(nav: app.parley.android.ui.nav.Navigator) {
         if (engine.phase == AiEngine.Phase.Unknown) return@SettingsPage
         // The model, as one card: the bird, its name, a word on where the model is, and the key.
         Row(
-            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.surface)
+            Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp))
                 .press(enabled = engine.phase == AiEngine.Phase.Absent && !waiting, scaleTo = 0.985f) { AiEngine.startDownload() }
                 .animateContentSize(spring(dampingRatio = 0.9f, stiffness = 380f))
                 .padding(start = 12.dp, end = 14.dp, top = 14.dp, bottom = 14.dp),
