@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.20.0",
-  "code": 42,
+  "name": "2.21.0",
+  "code": 43,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• New welcome and sign up, with motion from start to finish\n• Split a bill in a chat: set each share, pay by link, UPI or PayID, undo a mistake\n• Share ETA when someone asks how far away you are\n• Songs and live locations as new cards that fade into the chat\n• Pages, lists, tabs, menus and buttons now move everywhere\n• Every button in the same glass and metal\n• One call key with a picker, and Edit beside it on contact info\n• Lots of fixes"
+    "en-GB": "• Folding phones and tablets: your list and your chat side by side, with the tabs down the side\n• Clear glass on every page, card, menu and drawer, light and dark\n• New message styles, and message corners that work\n• Menus open more choices in place\n• Darker, warmer dark mode\n• Location sends on a slow connection\n• Edit contact, favourites, channel search and choosing chats fixed\n• Lots of fixes"
   }
 }
