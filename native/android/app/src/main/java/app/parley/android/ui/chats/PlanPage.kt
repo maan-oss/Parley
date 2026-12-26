@@ -667,7 +667,7 @@ internal fun PlanContent(
                     val counts = groups.filter { it.third.isNotEmpty() }.joinToString("  •  ") { (_, words, them) -> Fmt.number(them.sumOf { it.heads }) + " " + words }
                     Txt(counts.ifEmpty { t("chats.plan.nobody") }, label, color = if (counts.isEmpty()) c.mutedForeground else accent, weight = if (counts.isEmpty()) FontWeight.Normal else FontWeight.SemiBold, align = TextAlign.Center)
                     // The host first, then everyone else coming, gathered as an iPhone gathers a group's faces.
-                    if (answered.isNotEmpty()) FaceCluster(answered.sortedByDescending { it.who == makerId }.map { Face(it.name, hueFor(it), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else "") }, PlanTint.deep(tint))
+                    if (answered.isNotEmpty()) FaceCluster(answered.sortedByDescending { it.who == makerId }.map { Face(it.name, hueFor(it), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else guestPhoto(it.who)) }, PlanTint.deep(tint))
                     if (said != null && !off) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Txt(said.note, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), align = TextAlign.Center, maxLines = 2)
                         Txt(if (said.who == me) t("common.you") else said.name, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
@@ -893,7 +893,7 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
             // Everyone coming gathered at the top, as the tile on the page has them.
             val coming = (groups[0].third + groups[2].third)
             if (coming.size > 1) Box(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentAlignment = Alignment.Center) {
-                FaceCluster(coming.sortedByDescending { it.who == makerId }.map { Face(it.name, if (it.who == makerId) makerHue else hueOf(it.who), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else "") }, Color(0xFF1D1D21))
+                FaceCluster(coming.sortedByDescending { it.who == makerId }.map { Face(it.name, if (it.who == makerId) makerHue else hueOf(it.who), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else guestPhoto(it.who)) }, Color(0xFF1D1D21))
             }
             groups.filter { it.third.isNotEmpty() }.forEach { (_, words, them) ->
                 Txt(words + " (" + Fmt.number(them.sumOf { it.heads }) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
@@ -935,6 +935,13 @@ private fun planConfirm(title: String, body: String, label: String, run: () -> U
             }
         }
     }
+}
+
+/** A guest's own photo, where this account sees it already (yourself, or someone you talk to); "" for anyone else, who keeps their initials. */
+private fun guestPhoto(who: String): String {
+    if (who.isEmpty()) return ""
+    val repo = ParleyApp.instance.repo
+    return repo.me.value?.takeIf { it.id == who }?.photo ?: runCatching { repo.person(who)?.photo }.getOrNull().orEmpty()
 }
 
 /** One face among those gathered: a name and colour, and their photo when there is one (in hand, or by its address). */

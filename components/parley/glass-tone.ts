@@ -4,8 +4,8 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { wallpaperPhoto, type Wallpaper } from "@/lib/look";
 
 // Small glass takes its tone from what is behind it, as an iPhone's does: over a dark part of a picture it is dark glass with
-// light marks, over a light part the reverse, and a chat's top bar and its message box each go by their own part of the
-// picture. Read from a tiny copy of the picture, on this device, once for each; only in the light theme, since at night every
+// light marks, over a light part the reverse, and a chat's top bar, its message box and the pills between them all take the one tone of the whole
+// picture, so they always match. Read from a tiny copy of the picture, on this device, once for each; only in the light theme, since at night every
 // picture is dimmed and all the glass is dark already.
 export interface GlassTone {
   top: boolean;
@@ -15,7 +15,7 @@ export interface GlassTone {
   name: "dark" | "light" | null;
 }
 const NONE: GlassTone = { top: false, foot: false, name: null };
-const KEY = "parley:glass-tone-2:";
+const KEY = "parley:glass-tone-3:";
 const found = new Map<string, GlassTone>();
 const FILE = /url\("\/wallpapers\/([a-z0-9-]+)\.webp"\)/;
 // Below this the glass turns dark. A little under the middle, so a picture of middling light keeps the theme's own glass.
@@ -56,7 +56,8 @@ async function read(src: string, veil: number): Promise<GlassTone> {
     for (let i = 0; i < px.length; i += 4) sum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
     return (sum / (px.length / 4) / 255) * (1 - veil) + veil;
   };
-  return { top: light(0, 5) < DARK, foot: light(35, 5) < DARK, name: light(0, 3, 5, 8) < NAME_DARK ? "dark" : "light" };
+  const dark = (light(0, 5) + light(35, 5)) / 2 < DARK;
+  return { top: dark, foot: dark, name: light(0, 3, 5, 8) < NAME_DARK ? "dark" : "light" };
 }
 
 const onTheme = (changed: () => void) => {

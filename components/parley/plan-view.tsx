@@ -1,5 +1,6 @@
 "use client";
 
+import { useAppMaybe } from "./provider";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -94,6 +95,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   const ready = live.status === "ready";
   const own = usePlanPhoto(id, planKey, ready ? live.plan.photo : undefined);
   // Its host's own photo, when the plan carries it.
+  const account = useAppMaybe()?.state;
   const face = usePlanPhoto(id, planKey, ready ? live.plan.hostPhoto : undefined, true);
   // The small map of where it is, when its maker's app drew one.
   const placeMap = usePlanPhoto(id, planKey, ready ? live.plan.where?.map : undefined);
@@ -271,6 +273,8 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   const look = { ...INVITE_LOOK, "--plan-tint": tint, "--plan-accent": `color-mix(in oklab, ${tint} 32%, white)`, "--plan-deep": `color-mix(in oklab, ${tint} 52%, black)` } as CSSProperties;
   const tile = "plan-glass flex flex-col rounded-[28px]";
   const label = "text-center text-[15px] font-semibold text-(--plan-accent)";
+  // A guest's own photo, where this account sees it already (yourself, or someone you talk to); anyone else keeps their initials.
+  const faceOf = (who: string) => (who === wire.creator.id ? face.url : null) || (account && who === account.me.id ? account.me.photo : account?.users[who]?.photo) || null;
   const hueFor = (p: PlanPerson) => (p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who));
   // Who's coming, the host first: the faces gathered in the guests tile, and the latest thing one of them said.
   const coming = [...groups[0].people, ...groups[2].people].sort((a, b) => Number(b.who === wire.creator.id) - Number(a.who === wire.creator.id));
@@ -562,7 +566,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
                 ))}
               </span>
             )}
-            {coming.length > 0 && <FaceCluster faces={coming.map((p) => ({ who: p.who, name: p.answer.name, hue: hueFor(p), photo: p.who === wire.creator.id ? face.url : null }))} />}
+            {coming.length > 0 && <FaceCluster faces={coming.map((p) => ({ who: p.who, name: p.answer.name, hue: hueFor(p), photo: faceOf(p.who) }))} />}
             {said && !off && (
               <span className="flex max-w-full flex-col items-center">
                 <span className="line-clamp-2 text-[15px] leading-snug [overflow-wrap:anywhere]" dir="auto">{said.answer.note}</span>

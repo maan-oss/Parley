@@ -81,6 +81,7 @@ class StoreShots {
 
     private var size = "phone"
     private fun shot(name: String) {
+        if (timePlan != null) { retime(); settle(900) }
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/$size-$name.png")
     }
@@ -104,6 +105,41 @@ class StoreShots {
             e.setSettings(JSONObject().put("photoVisibility", "everyone").put("aboutVisibility", "everyone").put("lastSeen", "everyone").toString())
         }
         return e
+    }
+
+    /**
+     * Times as a real phone has them: the demo's messages are all written in the same minute, so each chat's are moved back to
+     * when they would have been sent. [last]: the minute (before 9:41 today) its newest message came, and the minutes between two.
+     */
+    private fun times(last: Map<String, Pair<Int, Int>>) {
+        val cal = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, 9); set(java.util.Calendar.MINUTE, 41); set(java.util.Calendar.SECOND, 0); if (timeInMillis > System.currentTimeMillis()) add(java.util.Calendar.DAY_OF_YEAR, -1) }
+        timePlan = JSONObject().apply { for ((id, v) in last) put(id, org.json.JSONArray(listOf(cal.timeInMillis - v.first * 60_000L, v.second * 60_000L))) }
+        retime()
+    }
+    private var timePlan: JSONObject? = null
+    private var timeKept = ""
+
+    /** Puts the times in this phone's own store, the same ones each time: a sync since may have brought the first ones back. */
+    private fun retime() {
+        val plan = timePlan ?: return
+        val py = """
+import sqlite3, json, sys
+db, plan, kept = sys.argv[1] + '/parley.db', json.loads(sys.argv[2]), json.loads(sys.argv[3] or '{}')
+c = sqlite3.connect(db, timeout=20)
+for chat, (end, gap) in plan.items():
+    ids = [r[0] for r in c.execute("SELECT id FROM messages WHERE chat_id = ? ORDER BY created_at DESC, rowid DESC", (chat,))]
+    if not any(i in kept for i in ids):
+        for n, i in enumerate(ids): kept[i] = end - n * gap - (n * n * 37000 % 110000 if n else 0)
+    for i in ids:
+        if i in kept: c.execute("UPDATE messages SET created_at = ?, raw = json_set(raw, '$.createdAt', ?), opened = CASE WHEN opened IS NULL THEN NULL ELSE json_set(opened, '$.createdAt', ?) END WHERE id = ?", (kept[i], kept[i], kept[i], i))
+c.commit(); print(json.dumps(kept))
+"""
+        val out = ProcessBuilder("python3", "-c", py, app.parley.android.data.Accounts.dir(ParleyApp.instance), plan.toString(), timeKept).redirectErrorStream(true).start().inputStream.bufferedReader().readText().trim()
+        check(out.startsWith("{")) { out }
+        timeKept = out
+        val repo = ParleyApp.instance.repo
+        repo.onEvent(EngineEvent.ChatsChanged)
+        for (id in plan.keys()) repo.onEvent(EngineEvent.MessagesChanged(id))
     }
 
     private class Demo(val mum: String, val group: String, val marcus: Engine, val people: Map<String, Engine>)
@@ -158,7 +194,7 @@ class StoreShots {
         listOf("Marcus Johnson", "Jack Wilson", "Mia Chen").forEach { runBlocking { people.getValue(it).refresh() } }
         runBlocking { marcus.vote(pollId, listOf(1u)); people.getValue("Jack Wilson").vote(pollId, listOf(0u)); people.getValue("Mia Chen").vote(pollId, listOf(1u)) }
         Thread.sleep(300)
-        people.getValue("Mia Chen").sendMedia(group, "voice", bytes("voice.m4a"), "audio/mp4", "{\"duration\":9,\"wave\":[3,6,9,12,8,5,10,14,11,7,4,8,12,15,10,6,9,13,8,5,7,11,9,6,4,7,10,8,5,3]}", "", null)
+        people.getValue("Mia Chen").sendMedia(group, "voice", bytes("voice.m4a"), "audio/mp4", "{\"duration\":9,\"wave\":[0.2,0.4,0.6,0.8,0.5,0.3,0.7,0.95,0.7,0.45,0.25,0.5,0.8,1,0.65,0.4,0.6,0.85,0.5,0.3,0.45,0.75,0.6,0.4,0.25,0.45,0.65,0.5,0.3,0.2]}", "", null)
         Thread.sleep(300)
         people.getValue("Jack Wilson").sendText(group, "I'm in for the mountains", null); Thread.sleep(150)
         direct("Marcus Johnson", "Did you see the sunrise pic? Unreal", opener = "Home safe?")
@@ -205,7 +241,10 @@ class StoreShots {
         runBlocking { repo.engine.statusesOf(me) }.filter { it.kind == "photo" }.forEach { runBlocking { kotlinx.coroutines.withTimeoutOrNull(8000) { repo.picture(it.src, maxSide = 2560) } } }
         // Each of them hands Sofia their profile key now she is a contact (the engine does it when settings are saved), so
         // their faces open on her phone.
-        for (e in people.values) runBlocking { e.setSettings(JSONObject().put("photoVisibility", "everyone").put("aboutVisibility", "everyone").put("lastSeen", "everyone").toString()) }
+        // Not everyone is here at once, and most chats have been read.
+        val here = setOf("Mum", "Marcus Johnson", "Jack Wilson")
+        for ((n, e) in people) runBlocking { e.setSettings(JSONObject().put("photoVisibility", "everyone").put("aboutVisibility", "everyone").put("lastSeen", if (n in here) "everyone" else "nobody").toString()) }
+        for (n in listOf("Marcus Johnson", "Jack Wilson", "Sarah Mitchell", "Omar Haddad", "Dad", "Mia Chen", "Priya Nair")) repo.read(runBlocking { repo.engine.openDirect(people.getValue(n).me()!!.id) })
         Thread.sleep(2500)
         runBlocking { repo.refresh() }
         Thread.sleep(1500)
@@ -238,8 +277,8 @@ class StoreShots {
         C.preview(null)
         settle(600)
         val G = app.parley.android.calls.GroupCalls
-        val members = listOf("Marcus Johnson", "Jack Wilson", "Priya Nair").map { n -> val e = d.people.getValue(n); app.parley.android.calls.GroupCalls.Member(e.me()!!.id, n, 200, photoOf(e), muted = n == "Priya Nair", connected = true) }
-        G.preview(app.parley.android.calls.GroupCalls.View("g1", d.group, "Trail crew", 200, video = false, phase = app.parley.android.calls.GroupCalls.Phase.Live, from = "Marcus Johnson", since = System.currentTimeMillis() - 1_342_000, members = members))
+        val members = listOf("Marcus Johnson", "Jack Wilson", "Priya Nair").map { n -> val e = d.people.getValue(n); app.parley.android.calls.GroupCalls.Member(e.me()!!.id, n, 200, photoOf(e), video = true, connected = true) }
+        G.preview(app.parley.android.calls.GroupCalls.View("g1", d.group, "Trail crew", 200, video = true, cameraOn = true, phase = app.parley.android.calls.GroupCalls.Phase.Live, from = "Marcus Johnson", since = System.currentTimeMillis() - 1_342_000, members = members))
         settle(1200)
         shot("5-groupcall")
         G.preview(null)
@@ -250,6 +289,11 @@ class StoreShots {
         val d = seed()
         val r = ParleyApp.instance.repo
         for ((n, e) in d.people) println("PHOTO $n: '" + r.person(e.me()!!.id)?.photo + "' engine='" + runCatching { r.engine.person(e.me()!!.id)?.photo }.getOrNull() + "'")
+        val at = { n: String -> runBlocking { r.engine.openDirect(d.people.getValue(n).me()!!.id) } }
+        times(mapOf(
+            d.mum to (3 to 4), at("Marcus Johnson") to (12 to 9), d.group to (26 to 3), at("Amara Okafor") to (49 to 14), at("Jack Wilson") to (83 to 21),
+            at("Sarah Mitchell") to (15 * 60 + 7 to 18), at("Omar Haddad") to (17 * 60 + 32 to 25), at("Dad") to (19 * 60 + 4 to 40), at("Mia Chen") to (39 * 60 to 11), at("Priya Nair") to (66 * 60 to 8),
+        ))
         println("GROUP: " + r.chats.value.firstOrNull { it.id == d.group }?.let { it.toString().take(400) })
         app()
         settle(3000)
@@ -362,16 +406,22 @@ class StoreShots {
         fun face(e: Engine, f: String): String { val p = prep("people/$f.jpg"); return JSONObject(runBlocking { e.planPhotoAdd(id, key, p.bytes, p.bytes) }).optString("id") }
         plan.put("hostPhoto", face(host, "marcus"))
         runBlocking { host.planChange(id, key, plan.toString(), "", "") }
-        fun answer(e: Engine, name: String, f: String, choice: String = "yes") = runBlocking {
-            e.planAnswer(id, key, JSONObject().put("name", name).put("choice", choice).put("can", org.json.JSONArray(listOf(0))).put("bring", org.json.JSONArray()).put("plus", 0).put("replies", org.json.JSONArray()).put("note", "").put("photo", face(e, f)).toString())
+        fun answer(e: Engine, name: String) = runBlocking {
+            e.planAnswer(id, key, JSONObject().put("name", name).put("choice", "yes").put("can", org.json.JSONArray(listOf(0))).put("bring", org.json.JSONArray()).put("plus", 0).put("replies", org.json.JSONArray()).put("note", "").toString())
         }
-        listOf("Amara Okafor" to "amara", "Jack Wilson" to "jack", "Priya Nair" to "priya", "Mia Chen" to "mia").forEach { (n, f) -> answer(friend(n, f), n, f) }
-        answer(repo.engine, "Sofia Reyes", "sofia")
+        // Friends of hers, so their own faces show.
+        val pals = listOf("Amara Okafor" to "amara", "Jack Wilson" to "jack", "Priya Nair" to "priya", "Mia Chen" to "mia").map { (n, f) -> friend(n, f).also { e -> answer(e, n) } }
+        for (e in pals + host) repo.send(runBlocking { repo.engine.openDirect(e.me()!!.id) }, "See you Saturday", null)
+        Thread.sleep(1500)
+        for (e in pals + host) runBlocking { e.refresh(); e.setSettings(JSONObject().put("photoVisibility", "everyone").put("lastSeen", "everyone").toString()) }
+        val until = System.currentTimeMillis() + 30_000
+        while (System.currentTimeMillis() < until && (pals + host).any { photoOf(it).isEmpty() }) { runBlocking { repo.refresh() }; Thread.sleep(400) }
+        answer(repo.engine, "Sofia Reyes")
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         settle(1200)
         compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Campfire weekend").fetchSemanticsNodes().isNotEmpty() }
-        repeat(60) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
+        repeat(160) { compose.mainClock.advanceTimeBy(50); Thread.sleep(60) }
         shot("10-plan")
         app.parley.android.ui.chats.PlanOverlay.close()
     }
@@ -409,6 +459,86 @@ class StoreShots {
         open(own)
         shot("11-once")
     }
+    /** A bill split between friends, and Marcus on his way with a song for it: the two newest cards in a chat. */
+    private fun cards() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1997-04-12", "AU", "en", null) }
+        runBlocking { repo.engine.setPhoto(bytes("people/sofia.jpg"), "image/jpeg") }
+        runBlocking { repo.engine.setSettings(JSONObject().put("mediaRoaming", org.json.JSONArray(listOf("photos", "audio", "videos", "documents"))).toString()) }
+        val me = repo.engine.me()!!.id
+        val marcus = friend("Marcus Johnson", "marcus"); val priya = friend("Priya Nair", "priya"); val mia = friend("Mia Chen", "mia")
+        val all = listOf(marcus, priya, mia)
+        fun wait(what: String, ok: () -> Boolean) { val until = System.currentTimeMillis() + 40_000; while (System.currentTimeMillis() < until && !ok()) { runBlocking { repo.refresh(); all.forEach { it.refresh() } }; Thread.sleep(250) }; check(ok()) { what } }
+        // Sofia writes first to each, so they are contacts and their faces open.
+        val direct = all.map { e -> runBlocking { repo.engine.openDirect(e.me()!!.id) }.also { repo.send(it, "Coffee by the wharf?", null) } }
+        wait("contacts") { all.all { e -> e.chats().any { it.kind == "direct" } } }
+        val ids = all.map { it.me()!!.id }
+        val group = runBlocking { repo.engine.newGroup("Friday dinner", "", ids) }
+        Thread.sleep(500); runBlocking { repo.engine.setChatPicture(group, "photo", bytes("table-s.jpg"), "image/jpeg") }
+        wait("the group") { all.all { e -> e.chats().any { it.id == group } } }
+        priya.sendText(group, "Last night was perfect", null); Thread.sleep(200)
+        val food = prep("table.jpg")
+        // A tablet lies on its side: the photo would push the bill off it.
+        if (size == "phone") mia.sendPhoto(group, food.bytes, food.mime, food.width, food.height, food.thumb, "", null); Thread.sleep(300)
+        repo.send(group, "Same time next week?", null); Thread.sleep(300)
+        val people = listOf(ids[0], me, ids[1], ids[2])
+        marcus.sendKind(group, "text", "Dinner: \$172 \u00b7 \$43 each", JSONObject().put("bill", JSONObject().put("what", "Dinner").put("cents", 17200).put("cur", "AUD").put("ids", org.json.JSONArray(people)).put("shares", org.json.JSONArray(listOf(4300, 4300, 4300, 4300))).put("pay", "paypal.me/marcusj")).toString(), null)
+        wait("the bill") { all.all { e -> e.messages(group, null, 20).any { "\"bill\"" in it.metaJson && !it.waiting } } }
+        val bill = repo.engine.messages(group, null, 20).first { "\"bill\"" in it.metaJson }.id
+        priya.sendKind(group, "text", "Priya paid \$43 for Dinner", JSONObject().put("billPaid", JSONObject().put("bill", bill).put("who", ids[1])).toString(), null)
+        wait("her share") { repo.engine.messages(group, null, 20).any { "\"billPaid\"" in it.metaJson && !it.waiting } }
+        // Marcus, later: on his way, live, with something to listen to.
+        val own = direct[0]; val chat = runBlocking { marcus.openDirect(me) }
+        marcus.sendText(chat, "Leaving now, save me a seat", null)
+        wait("said") { repo.engine.messages(own, null, 20).any { it.body.startsWith("Leaving") } }
+        repo.send(own, "How far away are you?", null); Thread.sleep(400)
+        val dest = JSONObject().put("lat", -27.4790).put("lng", 153.0265).put("name", "the wharf").toString()
+        marcus.shareLiveLocation(chat, -27.4700, 153.0420, 60u, null, dest)
+        val art = "data:image/jpeg;base64," + android.util.Base64.encodeToString(bytes("cover.jpg"), android.util.Base64.NO_WRAP)
+        val song = JSONObject().put("duration", 212).put("wave", org.json.JSONArray(List(28) { 0.3 + (it % 5) * 0.14 })).put("song", JSONObject().put("title", "Low Tide").put("artist", "Paper Boats").put("art", art))
+        // On a tablet the map alone, whole.
+        if (size == "phone") marcus.sendMedia(chat, "voice", bytes("voice.m4a"), "audio/mp4", song.toString(), "", null)
+        wait("the song") { repo.engine.messages(own, null, 20).count { !it.waiting } >= if (size == "phone") 5 else 4 }
+        runBlocking { repo.engine.act(JSONObject().put("type", "chat").put("chatId", group).put("patch", JSONObject().put("wallpaper", "desert-dunes")).toString()) }
+        for (e in all) runBlocking { e.setSettings(JSONObject().put("photoVisibility", "everyone").put("lastSeen", "everyone").toString()) }
+        Thread.sleep(2500)
+        wait("faces") { all.all { photoOf(it).isNotEmpty() } }
+        times(mapOf(group to (2 to 6), own to (1 to 3), direct[1] to (15 * 60 to 5), direct[2] to (16 * 60 to 5)))
+        app(); open(group)
+        // The bill has turned from the total to each one's share.
+        for (i in 0 until 60) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(20) }
+        shot("12-bill")
+        open(own)
+        for (i in 0 until 60) { settle(100); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(20) }
+        shot("13-way")
+    }
+    /** A chat's bars and pills over a light and a dark picture, and in Portrait: one glass, top to bottom. */
+    @Test fun bars() {
+        size = "look"
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sofia Reyes", "sofia" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1997-04-12", "AU", "en", null) }
+        val marcus = friend("Marcus Johnson", "marcus")
+        val own = runBlocking { repo.engine.openDirect(marcus.me()!!.id) }
+        for (w in listOf("Landed. The light here is unreal", "Did you bring the long lens?", "Meet you at the lake at six", "Coffee is on me", "And bring a jacket, it is cold up here after dark", "Last one there carries the tent", "See you soon")) { repo.send(own, w, null); Thread.sleep(150) }
+        Thread.sleep(1200)
+        app()
+        for (wall in listOf("desert-dunes", "milky-way-lake", "default")) {
+            runBlocking { repo.engine.act(JSONObject().put("type", "chat").put("chatId", own).put("patch", JSONObject().put("wallpaper", wall)).toString()) }
+            Thread.sleep(400); open(own); settle(1500); shot(wall)
+        }
+        // Scrolled away and back up to them, the note and the day keep their words and their glass.
+        for (i in 1..14) { repo.send(own, "Line $i of the packing list, long enough to fill most of a row", null); Thread.sleep(100) }
+        settle(2500); shot("scroll-0")
+        repeat(3) { compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(center.x, 700f), androidx.compose.ui.geometry.Offset(center.x, 2100f), 300) }; settle(600); shot("scroll-${it + 1}") }
+        compose.runOnUiThread { dark = true }; settle(1500); shot("night")
+    }
+
+    @Test fun cardsPhone() { size = "phone"; cards() }
+    @Config(qualifiers = "w1280dp-h800dp-xhdpi")
+    @Test fun cardsTab10() { size = "tab10"; cards() }
+    @Config(qualifiers = "w960dp-h600dp-xhdpi")
+    @Test fun cardsTab7() { size = "tab7"; cards() }
+
     @Test fun oncePhone() { size = "phone"; once() }
 
     @Test fun planPhone() { size = "phone"; plan() }

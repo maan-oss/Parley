@@ -860,7 +860,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 Box(Modifier.graphicsLayer { alpha = (1f - seek.floatValue * 2.4f).coerceIn(0f, 1f) }) {
                     if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
                     else if (portraitOn) PortraitHeader(nav, chat, typing, group)
-                    else app.parley.android.ui.components.AdaptiveGlass { here -> Box(here) { ThreadHeader(nav, chat, typing, group, wallTone) } }
+                    else ThreadHeader(nav, chat, typing, group, wallTone)
                 }
                 if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onStep = { seek.floatValue = it }, onLeave = { findLeaving = true }, onClose = { searching = false; findLeaving = false; query = ""; searchKind = "all" })
             }
@@ -1473,14 +1473,15 @@ private fun KeyChangeLine(first: String, onOpen: () -> Unit) {
     }
 }
 
+/** The face every notice in a chat wears (who joined, a new device, a pinned message): the same glass as the day labels and the bars. */
+internal fun Modifier.noticeFace(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier = this.wallGlass(c, shape)
+
 /**
- * The face every notice in a chat wears (WhatsApp's: who joined, a new device, a pinned message): a solid pill in the bar's own
- * colour with a soft shadow, like the day labels, so its words read on every wallpaper. A see-through tint vanished on busy or
- * dark backgrounds.
+ * The bars' glass for a pill that stands among the messages: the same see-through face, edge and shadow over the wallpaper, with no
+ * blur of its own. There can be many of them and they scroll, and a live blur each is what made phones flicker.
  */
-internal fun Modifier.noticeFace(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier =
-    this.softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 12.dp, spread = (-8).dp, color = Color.Black.copy(alpha = 0.28f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 3.dp)))
-        .clip(shape).background(c.surface)
+internal fun Modifier.wallGlass(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    this.liquidGlass(c, shape, solid = (if (c.dark) c.surface else Color.White).copy(alpha = if (c.dark) 0.74f else 0.76f), lifted = false)
 
 /** What happened in the chat (made, someone added or left): centred, quiet, not a message from anyone. */
 /** A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in. */
@@ -1526,9 +1527,8 @@ private fun DayPill(label: String, modifier: Modifier = Modifier) {
     val c = P.colors
     Box(
         modifier
-            .softShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
-            .clip(CircleShape).background(c.surface).padding(horizontal = 12.dp, vertical = 4.dp),
-    ) { Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 18.sp), color = c.mutedForeground, weight = FontWeight.Medium) }
+            .wallGlass(c, CircleShape).padding(horizontal = 12.dp, vertical = 4.dp),
+    ) { Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.72f), weight = FontWeight.Medium) }
 }
 
 /**
@@ -1551,8 +1551,7 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
         Column(
             Modifier
                 .widthIn(max = 380.dp)
-                .softShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 16.dp, spread = (-10).dp, color = Color.Black.copy(alpha = 0.35f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp)))
-                .clip(shape).background(c.surface)
+                .wallGlass(c, shape)
                 .then(if (!self && chat?.kind != "announcement") Modifier.press(scaleTo = 0.98f, onClick = onOpen) else Modifier)
                 .padding(horizontal = 14.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -1561,7 +1560,7 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
             val tint = c.foreground.copy(alpha = 0.6f)
             BasicText(
                 androidx.compose.ui.text.buildAnnotatedString { appendInlineContent("lock", "○"); append(words) },
-                style = style.copy(color = c.mutedForeground),
+                style = style.copy(color = c.foreground.copy(alpha = 0.75f)),
                 inlineContent = mapOf("lock" to androidx.compose.foundation.text.InlineTextContent(androidx.compose.ui.text.Placeholder(15.sp, 11.sp, androidx.compose.ui.text.PlaceholderVerticalAlign.Center)) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) { Icon(icon, tint, Modifier.offset(y = 0.5.dp), size = 11.dp, stroke = 2.3f) }
                 }),
@@ -1569,7 +1568,7 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
             if (timer != "off") BasicText(
                 t("thread.intro.disappearing", "length" to disappearingLength(timer)),
                 Modifier.padding(top = 2.dp),
-                style = style.copy(color = c.mutedForeground.copy(alpha = c.mutedForeground.alpha * 0.75f)),
+                style = style.copy(color = c.foreground.copy(alpha = 0.7f)),
             )
         }
     }
@@ -1730,7 +1729,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 Modifier.padding(top = 8.dp)
                     .softShadow(RoundedCornerShape(18.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 24.dp, spread = (-16).dp, color = Color.Black.copy(alpha = 0.55f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 10.dp)))
                     // Frosted clear glass: what goes by under it is only a blur, so the name is always read.
-                    .then(Modifier.tileGlass(c, RoundedCornerShape(16.dp)))
+                    .liquidGlass(c, RoundedCornerShape(16.dp))
                     .then(Modifier.animateContentSize())
                     .padding(start = 13.dp, end = 13.dp, top = 5.dp, bottom = 5.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -1772,14 +1771,6 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
             }
         }
     }
-}
-
-/** The page's own colour as frosted glass, for words over a moving chat: seen through as a blur, never as other words. */
-@Composable
-private fun Modifier.tileGlass(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier {
-    val source = app.parley.android.ui.components.LocalGlassSource.current
-    val wash = c.surface.copy(alpha = if (c.dark) 0.8f else 0.82f)
-    return if (source != null) this.frosted(source, wash, shape).clip(shape) else this.clip(shape).background(c.surface.copy(alpha = 0.94f))
 }
 
 /** portrait-head.tsx CallUnfold: the call key opens downward into a voice call (where the key was) and a video call under it. */
@@ -2101,7 +2092,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             }
             Spacer(Modifier.width(8.dp))
             val pill = RoundedCornerShape(24.dp)
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.liquidGlass(c, pill, face = 0.8f).padding(4.dp)) {
+            Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.liquidGlass(c, pill).padding(4.dp)) {
                 // Replying or editing: a slim quote inside the box, over the words.
                 val quoted = editing ?: replyTo
                 AnimatedVisibility(quoted != null, enter = expandVertically(Motion.springOf(0.28f)) + fadeIn(Motion.webSpring), exit = shrinkVertically(Motion.springOf(0.28f)) + fadeOut(Motion.webSpring)) {

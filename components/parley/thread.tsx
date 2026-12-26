@@ -208,7 +208,7 @@ function EarlierSealed() {
   const [asked, setAsked] = useState<"no" | "asking" | "yes">("no");
   return (
     <div data-earlier-sealed className="my-3 flex justify-center">
-      <div className="flex max-w-[320px] flex-col items-center gap-2 rounded-[20px] bg-surface px-4 py-3 text-center shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]">
+      <div className="flex max-w-[320px] flex-col items-center gap-2 rounded-[20px] crisp-face px-4 py-3 text-center">
         <p dir="auto" className="text-[13px] leading-snug text-muted-foreground">
           {asked === "yes" ? t("thread.earlier.asked") : t("thread.earlier.note")}
         </p>
@@ -1849,7 +1849,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 one-to-one chat or a group it is WhatsApp's notice that the chat is end-to-end encrypted (README: End-to-end
                 encryption), and a tap opens the chat's encryption: the safety number, or what a group's encryption covers. */}
             {/* Clear of the pin's tab at the side, when there is one, at the same height as without it. */}
-            <div className={cn("mt-4 mb-3 flex justify-center px-2", pinnedList.length > 0 && "max-md:px-[50px]")}>
+            <div data-glass-dark={glassTone.top ? "" : undefined} className={cn("mt-4 mb-3 flex justify-center px-2", pinnedList.length > 0 && "max-md:px-[50px]")}>
               {(() => {
                 const sealed = !selfChat && ((chat.kind === "direct" && !!partner) || chat.kind === "group");
                 const Icon = chat.kind === "announcement" ? Megaphone : Lock;
@@ -1909,7 +1909,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               // One section a day, so the day's label floats at the top while you scroll through that day.
               <div key={day.key} className="flex flex-col [--head-h:inherit]">
                 <div className="sticky top-[calc(var(--head-h,64px)+var(--search-h,0px)+8px)] z-[5] my-3 flex justify-center [--head-h:inherit] [--search-h:inherit]" data-day>
-                  <span suppressHydrationWarning className="rounded-full bg-surface px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
+                  <span suppressHydrationWarning data-glass-dark={glassTone.top ? "" : undefined} className="rounded-full crisp-face px-3 py-1 text-[12px] font-medium text-foreground/75 transition-opacity duration-300">
                     {format.dayLabel(day.at)}
                   </span>
                 </div>
@@ -1953,7 +1953,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           <CallBubble message={m} onRecord={(kind) => router.replace(`/chats/${chat.id}?record=${kind}`)} />
                         )
                       ) : m.meta.keyNotice ? (
-                        <div className="my-2 flex justify-center">
+                        <div data-glass-dark={glassTone.top ? "" : undefined} className="my-2 flex justify-center">
                           <button
                             type="button"
                             data-key-notice
@@ -1961,7 +1961,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             // Its words at one size, on a second line where they need it: set smaller to stay on one line, they were
                             // measured as the chat opened (at a narrow width, then a font arriving) and shrank, grew and shrank again.
                             // As WhatsApp on the iPhone says it: in the middle, what happened, and Verify contact under it.
-                            className="inline-flex max-w-[86%] flex-col items-center gap-0.5 rounded-[14px] bg-(--surface) px-3.5 py-1.5 text-center text-[12.5px] leading-[17px] text-pretty text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)] transition-[filter] hover:brightness-[0.98] active:brightness-95"
+                            className="inline-flex max-w-[86%] flex-col items-center gap-0.5 rounded-[14px] crisp-face px-3.5 py-1.5 text-center text-[12.5px] leading-[17px] text-pretty text-foreground/80 transition-[filter] hover:brightness-[0.98] active:brightness-95"
                           >
                             <span className="inline-flex items-center gap-1.5">
                               <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
@@ -1971,12 +1971,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           </button>
                         </div>
                       ) : m.meta.pinNotice ? (
-                        <div className="my-2 flex justify-center">
+                        <div data-glass-dark={glassTone.top ? "" : undefined} className="my-2 flex justify-center">
                           <button
                             type="button"
                             data-pin-line
                             onClick={() => jump(m.meta.pinNotice!)}
-                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-(--surface) px-3 py-1 text-[12.5px] text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)] transition-[filter] hover:brightness-[0.98]"
+                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full crisp-face px-3 py-1 text-[12.5px] text-foreground/80 transition-[filter] hover:brightness-[0.98]"
                           >
                             <Pin size={12} strokeWidth={2.2} className="shrink-0" aria-hidden />
                             <span dir="auto" className="truncate">
@@ -1986,19 +1986,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                         </div>
                       ) : m.kind === "system" && m.meta.notice?.key?.includes("boardAdded") && hasBoard(chat) ? (
                         // Someone added to the group's board: the line opens it.
-                        <div className="my-2 flex justify-center">
+                        <div data-glass-dark={glassTone.top ? "" : undefined} className="my-2 flex justify-center">
                           <button
                             type="button"
                             data-board-line
                             onClick={() => setBoardOpen(true)}
-                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full bg-(--surface) px-3 py-1 text-[12.5px] text-foreground/80 shadow-[0_3px_12px_-8px_rgb(0_0_0/0.55)] transition-[filter] hover:brightness-[0.98]"
+                            className="focus-ring inline-flex max-w-[86%] items-center gap-1.5 rounded-full crisp-face px-3 py-1 text-[12.5px] text-foreground/80 transition-[filter] hover:brightness-[0.98]"
                           >
                             <StickyNote size={12} strokeWidth={2.2} className="shrink-0" aria-hidden />
                             <span dir="auto" className="truncate">{systemText(m, lang)}</span>
                           </button>
                         </div>
                       ) : m.kind === "system" ? (
-                        <div className="my-2 flex justify-center">
+                        <div data-glass-dark={glassTone.top ? "" : undefined} className="my-2 flex justify-center">
                           <span data-system-line dir="auto" className="service-pill max-w-[80%] rounded-[14px] px-3 py-[5px] text-center text-[13px] leading-[18px] font-medium text-balance">{systemText(m, lang)}</span>
                         </div>
                       ) : (
@@ -2078,13 +2078,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             <motion.button
               key="down"
               type="button"
+              data-glass-dark={glassTone.top ? "" : undefined}
               onClick={toBottom}
               aria-label={below ? `${t("thread.scrollDown")}. ${t("thread.newBelow", { count: below })}` : t("thread.scrollDown")}
               initial={{ opacity: 0, transform: "translateY(12px) scale(0.6)" }}
               animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
               exit={{ opacity: 0, transform: "translateY(12px) scale(0.6)" }}
               transition={spring}
-              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.065] active:scale-[0.96] md:end-6"
+              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full crisp-face text-foreground active:scale-[0.96] md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
               {/* The count pops in and rolls up as more arrive, as the chat list's badges do. */}

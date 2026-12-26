@@ -5866,9 +5866,7 @@ html[data-settings-search] [data-tab-bar] > div {
 /* The name under a portrait header (portrait-head.tsx), over a chat that scrolls: the page's own colour as frosted glass, so what
    goes by is seen through it only as a blur. */
 .name-tile {
-  background-color: color-mix(in srgb, var(--surface) 94%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
+  @apply crisp-face;
 }
 
 /* The words a chat is searched for, lit where they stand (components/parley/search-foot.tsx). */
