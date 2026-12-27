@@ -24,6 +24,9 @@ import { useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
 import { NewContact } from "./new-contact";
+import { ContactEditSheet } from "./contact-edit";
+import { InviteOne } from "./contact-form";
+import { isOutside } from "@/lib/contact-cards";
 import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
@@ -331,6 +334,11 @@ function NewChat() {
   const [lastFound, setLastFound] = useState<User[]>([]);
   if (asking && !searching && lastFound !== results) setLastFound(results);
   const found = !asking ? [] : searching ? lastFound.filter((u) => matchesQuery(q, u.name, u.handle, u.phone)) : results;
+  const [editing, setEditing] = useState<Id | null>(null);
+  const typedDigits = q.replace(/\D/g, "");
+  const outside = Object.entries(state.settings.contactCards ?? {})
+    .filter(([id, c]) => isOutside(id) && c.nickname && (matchesQuery(q, c.nickname, "") || (typedDigits.length >= 3 && (c.phone ?? "").replace(/\D/g, "").includes(typedDigits))))
+    .sort((a, b) => a[1].nickname!.localeCompare(b[1].nickname!));
   const contactIds = new Set(contacts.map((u) => u.id));
   const others = found.filter((u) => !contactIds.has(u.id));
   const meShown = !typing || matchesQuery(q, state.me.name, state.me.handle);
@@ -582,6 +590,29 @@ function NewChat() {
             </section>
           </Folding>
 
+          {/* Kept by name and number, and not on Parley: an invite each, and a press opens what is kept about them. */}
+          <Folding show={outside.length > 0} id="outside" className="pb-4">
+            <section data-outside>
+              <h3 className={HEADING}>{t("chats.newContact.notHere")}</h3>
+              <ul role="list" className={LIST}>
+                {outside.map(([id, c]) => (
+                  <li key={id} className="flex items-center pe-4">
+                    <button type="button" className={cn(ROW, "min-w-0 flex-1")} onClick={() => setEditing(id)}>
+                      <span data-row-avatar="" className="shrink-0">
+                        <Avatar name={c.nickname!} hue={hueFor(c.nickname!)} size={44} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[15.5px] font-medium">{c.nickname}</span>
+                        <span dir="ltr" className="block truncate text-start text-[13px] text-muted-foreground">{c.phone}</span>
+                      </span>
+                    </button>
+                    <InviteOne name={c.nickname!} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Folding>
+          <ContactEditSheet id={editing ?? undefined} open={!!editing} onClose={() => setEditing(null)} />
           <InviteSheet open={inviting} onClose={() => setInviting(false)} />
           {planning !== null && <PlanSheet open={planning} onClose={() => setPlanning(false)} />}
           {/* Anyone else on Parley who matches, as they are found. */}
@@ -591,7 +622,7 @@ function NewChat() {
               <PeopleCard people={others} bulk={false} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="me-1 text-muted-foreground" />} />} />
             </section>
           </Folding>
-          <Folding show={asking && !searching && others.length === 0 && contacts.length === 0 && !meShown} id="none">
+          <Folding show={asking && !searching && others.length === 0 && contacts.length === 0 && !meShown && outside.length === 0} id="none">
             <div className="flex flex-col items-center gap-4 px-8 py-10 text-center">
               <p className="text-[14px] text-pretty text-muted-foreground">{t("chats.new.noMatch")}</p>
               <Button variant="glass" size="sm" onClick={() => setInviting(true)}>
@@ -600,7 +631,7 @@ function NewChat() {
             </div>
           </Folding>
           {/* No contacts yet: the picture, which steps aside while a search is on. */}
-          <Folding show={!looking && contacts.length === 0} id="empty">
+          <Folding show={!looking && contacts.length === 0 && outside.length === 0} id="empty">
             <div className="px-8 py-6">
               <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
             </div>

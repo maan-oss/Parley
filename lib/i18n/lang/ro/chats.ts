@@ -481,6 +481,8 @@ export const ro: Translation<typeof en> = {
   "newContact.find": "Scrie numele de utilizator Parley ca să-l găsești.",
   "newContact.none": "Nimeni de pe Parley nu are acest nume de utilizator.",
   "newContact.looking": "Se caută…",
+  "newContact.notHere": "Încă nu este pe Parley",
+  "newContact.toPhone": "Salvați și în telefon",
   "plan.getTitle": "Vorbește cu toți cei care vin",
   "plan.getText": "Parley este o aplicație privată de mesagerie: chaturi, apeluri și planuri. Gratuit.",
   "plan.getButton": "Descarcă Parley",

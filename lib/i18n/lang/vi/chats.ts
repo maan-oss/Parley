@@ -464,6 +464,8 @@ export const vi: Translation<typeof en> = {
   "newContact.find": "Nhập tên người dùng Parley của họ để tìm.",
   "newContact.none": "Không ai trên Parley có tên người dùng đó.",
   "newContact.looking": "Đang tìm…",
+  "newContact.notHere": "Chưa có trên Parley",
+  "newContact.toPhone": "Lưu cả vào điện thoại",
   "plan.getTitle": "Trò chuyện với mọi người sẽ đi",
   "plan.getText": "Parley là ứng dụng nhắn tin riêng tư: trò chuyện, gọi và lên kế hoạch. Miễn phí.",
   "plan.getButton": "Tải Parley",

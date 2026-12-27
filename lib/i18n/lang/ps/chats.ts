@@ -464,6 +464,8 @@ export const ps: Translation<typeof en> = {
   "newContact.find": "د موندلو لپاره یې په Parley کې کارن نوم ولیکئ.",
   "newContact.none": "په Parley کې هېڅوک دا کارن نوم نه لري.",
   "newContact.looking": "لټول کېږي…",
+  "newContact.notHere": "لا په Parley کې نشته",
+  "newContact.toPhone": "په ټلیفون کې هم خوندي کړئ",
   "plan.getTitle": "له ټولو تلونکو سره خبرې وکړئ",
   "plan.getText": "Parley شخصي پیغام‌رسان دی: چټونه، زنګونه او پلانونه. وړیا.",
   "plan.getButton": "Parley ترلاسه کړئ",

@@ -82,7 +82,7 @@ export function VideoSend({
   const send = () => onSend({ caption: viewOnce ? "" : caption.trim(), viewOnce: viewOnce && !gif, quality, gif });
 
   if (!mounted) return null;
-  const tool = "glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92] focus-light";
+  const tool = "glass-dark hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92] focus-light";
   return createPortal(
     <motion.div
       ref={rootRef}
@@ -127,13 +127,13 @@ export function VideoSend({
               title={gif ? t("media.videoSend.gifOn") : t("media.videoSend.gif")}
               onClick={toggleGif}
               data-video-gif
-              className={cn("hit-area relative flex h-8 items-center rounded-full px-3 text-[12px] font-bold tracking-[0.06em] transition-[background-color,transform] active:scale-[0.96] focus-light", gif ? "metal-bright" : "glass-dark text-white/85")}
+              className={cn("hit-area relative flex h-9 items-center rounded-full px-3 text-[12px] font-bold tracking-[0.06em] transition-[background-color,transform] active:scale-[0.96] focus-light", gif ? "metal-bright" : "glass-dark text-white/85")}
             >
               {t("thread.preview.gif")}
             </button>
           )}
           {seconds !== null && !gif && (
-            <span className="glass-dark flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold tabular-nums" data-video-estimate={goes}>
+            <span className="glass-dark flex h-9 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold tabular-nums" data-video-estimate={goes}>
               <Video size={14} strokeWidth={2} aria-hidden />
               <span dir="ltr">{format.callDuration(Math.max(1, Math.round(seconds)))}</span>
               <span aria-hidden className="text-white/45">·</span>

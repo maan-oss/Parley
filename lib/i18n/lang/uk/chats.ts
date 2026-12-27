@@ -506,6 +506,8 @@ export const uk: Translation<typeof en> = {
   "newContact.find": "Введіть його ім'я користувача в Parley, щоб знайти.",
   "newContact.none": "У Parley немає нікого з таким іменем користувача.",
   "newContact.looking": "Пошук…",
+  "newContact.notHere": "Ще немає в Parley",
+  "newContact.toPhone": "Зберегти й у телефоні",
   "plan.getTitle": "Спілкуйтеся з усіма, хто йде",
   "plan.getText": "Parley — приватний месенджер: чати, дзвінки й плани. Безкоштовно.",
   "plan.getButton": "Завантажити Parley",

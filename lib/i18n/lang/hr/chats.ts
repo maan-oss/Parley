@@ -485,6 +485,8 @@ export const hr: Translation<typeof en> = {
   "newContact.find": "Upiši njegovo korisničko ime na Parleyju da ga pronađeš.",
   "newContact.none": "Nitko na Parleyju nema to korisničko ime.",
   "newContact.looking": "Traženje…",
+  "newContact.notHere": "Još nije na Parleyju",
+  "newContact.toPhone": "Spremi i na telefon",
   "plan.getTitle": "Dopisuj se sa svima koji dolaze",
   "plan.getText": "Parley je privatni messenger: razgovori, pozivi i planovi. Besplatno.",
   "plan.getButton": "Preuzmi Parley",

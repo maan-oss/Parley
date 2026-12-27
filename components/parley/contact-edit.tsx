@@ -2,113 +2,126 @@
 
 import { useState } from "react";
 import { UserMinus, UserPlus } from "lucide-react";
-import { CARD_LIMITS, cleanCard, emailOk, phoneOk, type ContactCard } from "@/lib/contact-cards";
+import { openDirect } from "@/app/actions";
+import { cleanCard, isOutside, type ContactCard } from "@/lib/contact-cards";
+import { answered } from "@/lib/i18n/errors";
 import type { Id, User } from "@/lib/types";
+import { ContactFields, ContactPicture, FormBar, FormRow, useContactDraft } from "./contact-form";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Button, ConfirmSheet, NotchedField, Row, Group, Sheet } from "./ui";
+import { ConfirmSheet, Group, Sheet } from "./ui";
 
-// Edit contact (WhatsApp's): a name of the person's own for someone, and a number, an email address, a home address and a note.
-// Only their own devices read it (lib/contact-cards.ts): it is sealed before it leaves, and the server keeps the sealed copy.
-// A card never changes who the other person is: their own name stays on their profile, shown under the field.
-export function ContactEditSheet({ user, open, onClose }: { user: User; open: boolean; onClose: () => void }) {
+// Edit contact, the form New contact has (contact-form.tsx): a name of the person's own for someone, and a number, an email
+// address, a home address and a note. Only their own devices read it (lib/contact-cards.ts): it is sealed before it leaves, and
+// the server keeps the sealed copy. Their own name stays on their profile, shown under their picture. `id` alone is someone kept
+// who isn't on Parley: found here once they are, and their card moves over to them.
+export function ContactEditSheet({ user, id, open, onClose }: { user?: User; id?: Id; open: boolean; onClose: () => void }) {
   const { t } = useI18n();
   return (
-    <Sheet open={open} onClose={onClose} title={t("info.contact.edit")}>
-      {open && <ContactEditForm user={user} onClose={onClose} />}
+    <Sheet open={open} onClose={onClose} title={t("info.contact.edit")} bare>
+      {open && <ContactEditForm user={user ?? null} id={user?.id ?? id ?? ""} onClose={onClose} />}
     </Sheet>
   );
 }
 
-function ContactEditForm({ user, onClose }: { user: User; onClose: () => void }) {
-  const { state, act, toast } = useApp();
-  const { t } = useI18n();
+function ContactEditForm({ user, id, onClose }: { user: User | null; id: Id; onClose: () => void }) {
+  const { state, act, sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const outside = isOutside(id);
   const cards = state.settings.contactCards ?? {};
-  const was: ContactCard = cards[user.id] ?? {};
-  const own = user.profileName ?? user.name;
-  const [nickname, setNickname] = useState(was.nickname ?? "");
-  const [phone, setPhone] = useState(was.phone ?? "");
-  const [email, setEmail] = useState(was.email ?? "");
-  const [address, setAddress] = useState(was.address ?? "");
-  const [note, setNote] = useState(was.note ?? "");
-  const removed = (state.removedContacts ?? []).includes(user.id);
+  // As it was when the form opened: another device saving meanwhile doesn't change what is being typed over.
+  const [was] = useState<ContactCard>(() => cards[id] ?? {});
+  const own = user ? (user.profileName ?? user.name) : "";
+  const d = useContactDraft(was, was.nickname ?? own, outside ? null : id);
+  const [busy, setBusy] = useState(false);
+  const removed = !outside && (state.removedContacts ?? []).includes(id);
   const [asking, setAsking] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
-  const badPhone = !phoneOk(phone);
-  const badEmail = !emailOk(email);
-  const valid = !badPhone && !badEmail;
 
-  const save = () => {
-    if (!valid) return;
-    const card = cleanCard({ nickname: nickname === own ? "" : nickname, phone, email, address, note, at: Date.now() });
+  const save = async () => {
+    if (!d.valid || busy) return;
+    const now = d.who;
     const next: Record<Id, ContactCard> = { ...cards };
-    if (card) next[user.id] = card;
-    else delete next[user.id];
+    if (now) {
+      setBusy(true);
+      const res = await answered(() => openDirect(now.id));
+      setBusy(false);
+      if (!res.ok) return toast(errorText(res));
+      delete next[id];
+    }
+    const to = now?.id ?? id;
+    const card = cleanCard(d.card(now ? now.name : own));
+    if (card) next[to] = card;
+    else delete next[to];
     act({ type: "settings", patch: { contactCards: next } });
+    if (now) void sync();
     toast(t("info.contact.saved"));
     onClose();
   };
+  const called = own || was.nickname || "";
 
   return (
-    <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-contact-edit={user.id}>
-      <div className="flex flex-col gap-1.5">
-        <NotchedField id="contact-nickname" label={t("info.contact.nickname")} value={nickname} onChange={(v) => setNickname(v.slice(0, CARD_LIMITS.nickname))} maxLength={CARD_LIMITS.nickname} dir="auto" autoComplete="off" className="mt-1.5" />
+    <form
+      data-contact-edit={id}
+      onSubmit={(e) => {
+        e.preventDefault();
+        void save();
+      }}
+    >
+      <div className="sticky top-0 z-10 px-3 pt-3 pb-2.5">
+        <FormBar title={t("info.contact.edit")} onClose={onClose} onDone={d.valid && !busy ? () => void save() : null} />
       </div>
-      <NotchedField id="contact-phone" label={t("settings.phone.title")} value={phone} onChange={(v) => setPhone(v.slice(0, CARD_LIMITS.phone))} invalid={badPhone} inputMode="tel" autoComplete="off" dir="ltr" />
-      <NotchedField id="contact-email" label={t("info.business.email")} value={email} onChange={(v) => setEmail(v.slice(0, CARD_LIMITS.email))} invalid={badEmail} inputMode="email" autoComplete="off" dir="ltr" />
-      <NotchedField id="contact-address" label={t("info.business.address")} value={address} onChange={(v) => setAddress(v.slice(0, CARD_LIMITS.address))} multiline rows={2} autoComplete="off" dir="auto" />
-      <NotchedField id="contact-note" label={t("calls.schedule.note")} value={note} onChange={(v) => setNote(v.slice(0, CARD_LIMITS.note))} multiline rows={3} autoComplete="off" dir="auto" />
-      {!valid && (
-        <p role="alert" className="px-1 text-[13px] text-(--danger)">
-          {t("info.contact.invalid")}
-        </p>
-      )}
-      {removed && (
-        <Group className="mb-0">
-          <Row
-            icon={UserPlus}
-            title={t("info.contact.add")}
-            chevron={false}
-            onClick={() => {
-              act({ type: "removeContact", userId: user.id, value: false });
-              toast(t("info.contact.added", { name: own.split(" ")[0] }));
-            }}
-          />
-        </Group>
-      )}
-      <div className="sheet-foot mt-1 grid grid-cols-2 gap-2.5">
-        <Button variant="glass" onClick={onClose}>
-          {t("common.cancel")}
-        </Button>
-        <Button disabled={!valid} onClick={save}>
-          {t("common.save")}
-        </Button>
+      <div className="px-4 pb-7">
+        <ContactFields
+          d={d}
+          username={outside}
+          outside={outside}
+          picture={
+            <div className="flex min-w-0 flex-col items-center gap-2">
+              <ContactPicture name={d.name || own} hue={user?.hue ?? d.who?.hue} photo={user?.photo ?? d.who?.photo} />
+              {/* Who they are on Parley, whatever they are called here. */}
+              {user && <p className="max-w-full truncate text-[14px] text-muted-foreground">{own !== d.name && <span className="me-2">{own}</span>}@{user.handle}</p>}
+            </div>
+          }
+        >
+          {removed ? (
+            <FormRow
+              icon={UserPlus}
+              label={t("info.contact.add")}
+              onClick={() => {
+                act({ type: "removeContact", userId: id, value: false });
+                toast(t("info.contact.added", { name: own.split(" ")[0] }));
+              }}
+            />
+          ) : (
+            // Last and in red, as the contacts app ends its edit page: asked first, and a chat stays.
+            <FormRow
+              icon={UserMinus}
+              label={t("info.contact.delete")}
+              danger
+              onClick={() =>
+                setAsking({
+                  title: t("info.contact.deleteTitle", { name: called }),
+                  body: outside ? "" : t("info.contact.deleteBody"),
+                  label: t("common.delete"),
+                  danger: true,
+                  run: () => {
+                    if (outside) {
+                      const next = { ...cards };
+                      delete next[id];
+                      act({ type: "settings", patch: { contactCards: next } });
+                    } else act({ type: "removeContact", userId: id, value: true });
+                    toast(t("info.contact.deleted", { name: called.split(" ")[0] }));
+                    onClose();
+                  },
+                })
+              }
+            />
+          )}
+        </ContactFields>
       </div>
-      {/* Delete contact, last and in red (as the contacts app ends its edit page): asked first, the chat stays. */}
-      {!removed && (
-        <Group className="mb-0">
-          <Row
-            icon={UserMinus}
-            title={t("info.contact.delete")}
-            danger
-            chevron={false}
-            onClick={() =>
-              setAsking({
-                title: t("info.contact.deleteTitle", { name: own }),
-                body: t("info.contact.deleteBody"),
-                label: t("info.contact.delete"),
-                danger: true,
-                run: () => {
-                  act({ type: "removeContact", userId: user.id, value: true });
-                  toast(t("info.contact.deleted", { name: own.split(" ")[0] }));
-                  onClose();
-                },
-              })
-            }
-          />
-        </Group>
-      )}
+      <button type="submit" hidden />
       <ConfirmSheet state={asking} onClose={() => setAsking(null)} />
-    </div>
+    </form>
   );
 }
 

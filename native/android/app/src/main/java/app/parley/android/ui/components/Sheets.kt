@@ -92,6 +92,10 @@ class SheetSpec(title: String?, val description: String? = null, val held: Boole
      * curve, and come back when it is put down.
      */
     var folded by mutableStateOf(false)
+    /** Set out as an iPhone's form: the close at the start, the name small in the middle, [done] at the end, all staying as it scrolls. */
+    var centred = false
+    /** The tick at the end of a [centred] bar: what it does, or null while it can't be pressed. */
+    var done by mutableStateOf<(() -> Unit)?>(null)
     /** A few quiet words beside the close (how many are picked), or "". */
     var note by mutableStateOf("")
     /** What's in it is changing size on a spring of its own: the drawer goes exactly with it, with none on top. */
@@ -432,7 +436,8 @@ object Sheets {
                     }
                 val side = DRAWER_IN * floated
                 Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
-                    if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
+                    if (entry.spec.centred) Spacer(Modifier.height(66.dp))
+                    else if (over) Column(Modifier.fillMaxWidth().onSizeChanged { if (fold.value == 0f) entry.spec.foldGives = (it.height - with(density) { 10.dp.roundToPx() }).coerceAtLeast(0) }.foldAway(fold, 10.dp)) {
                         androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "title") { name ->
                             Txt(
                                 name,
@@ -461,8 +466,9 @@ object Sheets {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
                     TopVeil(56.dp) { pillOn * (1f - gone) * seen.value }
                     if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
-                        MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
-                        if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
+                        if (entry.spec.centred) FormBar(entry.spec.title.orEmpty(), { entry.leaving = true }, entry.spec.done)
+                        else MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
+                        if (!entry.spec.held && !entry.spec.centred) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                         androidx.compose.animation.AnimatedVisibility(entry.spec.note.isNotEmpty(), Modifier.align(Alignment.TopEnd).padding(end = 54.dp).height(44.dp), enter = androidx.compose.animation.fadeIn(tween(200)), exit = androidx.compose.animation.fadeOut(tween(140))) {
                             // What it last said stays while it goes.
                             val said = androidx.compose.runtime.remember { arrayOf("") }
@@ -549,3 +555,13 @@ fun PickMark(on: Boolean, size: androidx.compose.ui.unit.Dp = 22.dp) {
 
 @Composable
 fun RadioMark(on: Boolean) = PickMark(on)
+
+/** The bar of a form, as an iPhone's: the close, the form's name in the middle, and a tick that keeps it (dim until it can). */
+@Composable
+fun FormBar(title: String, onClose: () -> Unit, done: (() -> Unit)?) {
+    Box(Modifier.fillMaxWidth().height(44.dp)) {
+        CircleButton(Lucide.x, app.parley.android.data.t("common.close"), Modifier.align(Alignment.CenterStart), onClick = onClose)
+        Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.3).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1, modifier = Modifier.align(Alignment.Center).padding(horizontal = 56.dp))
+        CircleButton(Lucide.check, app.parley.android.data.t("common.save"), Modifier.align(Alignment.CenterEnd), dark = done != null, enabled = done != null) { done?.invoke() }
+    }
+}

@@ -464,6 +464,8 @@ export const zhCN: Translation<typeof en> = {
   "newContact.find": "输入对方的 Parley 用户名来查找。",
   "newContact.none": "Parley 上没有人使用这个用户名。",
   "newContact.looking": "正在查找…",
+  "newContact.notHere": "尚未加入 Parley",
+  "newContact.toPhone": "同时保存到手机",
   "plan.getTitle": "和所有要去的人聊天",
   "plan.getText": "Parley 是一款私密通讯应用：聊天、通话和计划。免费。",
   "plan.getButton": "获取 Parley",

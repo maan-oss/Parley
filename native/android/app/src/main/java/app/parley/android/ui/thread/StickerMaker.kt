@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.updates.glassDark
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
@@ -254,10 +255,10 @@ private fun Maker(uri: Uri, onClose: () -> Unit, onMade: (String) -> Unit) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()) {
             // The bar: close, the title.
             Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(44.dp).clip(CircleShape).semantics { contentDescription = t("common.close"); role = Role.Button }.press(scaleTo = 0.92f, onClick = onClose), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(44.dp).glassDark(CircleShape).semantics { contentDescription = t("common.close"); role = Role.Button }.press(scaleTo = 0.92f, onClick = onClose), contentAlignment = Alignment.Center) {
                     Icon(Lucide.x, Color.White, size = 22.dp, stroke = 2f)
                 }
-                Txt(t("thread.stickerMaker.title"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp), color = Color.White, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(start = 4.dp))
+                Txt(t("thread.stickerMaker.title"), P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp), color = Color.White, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(start = 12.dp))
             }
             // The frame: the sticker as it goes, over a check so its see-through corners show.
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
@@ -397,7 +398,7 @@ private fun clampView(v: View, photo: Bitmap): View {
 
 @Composable
 private fun Chip(icon: app.parley.android.ui.icons.LineIcon, label: String, onClick: () -> Unit) {
-    Box(Modifier.size(40.dp).glass(Stage, CircleShape).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(44.dp).glassDark(CircleShape).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, Color.White.copy(alpha = 0.85f), size = 19.dp, stroke = 2f)
     }
 }
@@ -405,7 +406,7 @@ private fun Chip(icon: app.parley.android.ui.icons.LineIcon, label: String, onCl
 @Composable
 private fun Pill(label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Box(
-        modifier.height(42.dp).then(if (on) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape))
+        modifier.height(42.dp).then(if (on) Modifier.metal(Stage, CircleShape) else Modifier.glassDark(CircleShape))
             .semantics { contentDescription = label; role = Role.Switch }.press(scaleTo = 0.96f, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Txt(label, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 17.sp), color = if (on) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.85f), weight = FontWeight.SemiBold, maxLines = 1) }

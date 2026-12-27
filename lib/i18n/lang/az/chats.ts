@@ -464,6 +464,8 @@ export const az: Translation<typeof en> = {
   "newContact.find": "Tapmaq üçün onun Parley istifadəçi adını yazın.",
   "newContact.none": "Parley-də bu istifadəçi adı ilə heç kim yoxdur.",
   "newContact.looking": "Axtarılır…",
+  "newContact.notHere": "Hələ Parley-də deyil",
+  "newContact.toPhone": "Telefonda da saxla",
   "plan.getTitle": "Gedənlərin hamısı ilə söhbət et",
   "plan.getText": "Parley məxfi messencerdir: söhbətlər, zənglər və planlar. Pulsuz.",
   "plan.getButton": "Parley-i yüklə",

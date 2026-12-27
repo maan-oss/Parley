@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ChevronRight, CircleAlert, Search } from "lucide-react";
+import { ChevronDown, ChevronRight, CircleAlert, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { allCountries, callingCode, couldBeCode, countryOf, joinNumber, spaced, splitNumber, takeCode, type Country } from "@/lib/dial";
 import { useI18n } from "./i18n";
@@ -10,8 +10,8 @@ import { PickMark, Sheet, useShake } from "./ui";
 
 // Sign-up's phone number: the country on a row of its own, and under it the calling code and the number. The country follows
 // the code as it is typed (+61 is Australia), and picking a country puts its code in. A number pasted or filled in whole
-// ("+61 412 345 678") is taken apart into the two. `value` is lib/dial.ts's one string.
-export function PhoneField({ id, value, country, onChange, error, shake }: { id: string; value: string; country: Country | null; onChange: (value: string, country: Country | null) => void; error?: string | null; shake?: number }) {
+// ("+61 412 345 678") is taken apart into the two. `line` has the country in front of the number, on the one line. `value` is lib/dial.ts's one string.
+export function PhoneField({ id, value, country, onChange, error, shake, line = false }: { line?: boolean; id: string; value: string; country: Country | null; onChange: (value: string, country: Country | null) => void; error?: string | null; shake?: number }) {
   const { t, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const { code, rest } = splitNumber(value);
@@ -48,14 +48,19 @@ export function PhoneField({ id, value, country, onChange, error, shake }: { id:
     put(code, atEnd && clean.length > rest.length ? spaced(country, clean) : clean);
   };
   return (
-    <div className="pb-3">
+    <div className={line ? undefined : "pb-3"}>
       <div ref={shaker} data-phone-field data-invalid={error ? "" : undefined} className="flex flex-col gap-2.5">
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" data-country={country ?? ""} className="field flex h-14 w-full items-center gap-3 px-[22px] text-start">
+        {!line && <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" data-country={country ?? ""} className="field flex h-14 w-full items-center gap-3 px-[22px] text-start">
           <span className={cn("min-w-0 flex-1 truncate text-[18px] font-medium", !country && "text-muted-foreground")}>{country ? names.of(country) : t("auth.phone.pickCountry")}</span>
           <ChevronRight size={19} aria-hidden className="-me-1 shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
-        </button>
+        </button>}
         <div className="field flex h-[60px] items-stretch overflow-hidden" data-invalid={error ? true : undefined} dir="ltr">
-          <label className="flex w-[92px] shrink-0 items-center ps-5 text-[21px] font-medium tabular-nums">
+          {line ? (
+            <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={t("auth.phone.country")} data-country={country ?? ""} className="flex shrink-0 items-center gap-1.5 ps-[22px] pe-3.5 text-[17px] font-medium tabular-nums">
+              {[country, code && `+${code}`].filter(Boolean).join(" ") || "+"}
+              <ChevronDown size={15} strokeWidth={2.2} aria-hidden className="text-muted-foreground" />
+            </button>
+          ) : <label className="flex w-[92px] shrink-0 items-center ps-5 text-[21px] font-medium tabular-nums">
             <span aria-hidden>+</span>
             <input
               ref={codeBox}
@@ -67,7 +72,7 @@ export function PhoneField({ id, value, country, onChange, error, shake }: { id:
               data-dial-code
               className="h-full w-full min-w-0 bg-transparent outline-none"
             />
-          </label>
+          </label>}
           <span aria-hidden className="my-3.5 w-px bg-foreground/10" />
           <input
             ref={number}
@@ -87,7 +92,7 @@ export function PhoneField({ id, value, country, onChange, error, shake }: { id:
             aria-label={t("auth.field.phoneIndia")}
             aria-invalid={!!error || undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className="min-w-0 flex-1 bg-transparent px-4 text-[21px] font-medium tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/60"
+            className={cn("min-w-0 flex-1 bg-transparent px-4 font-medium tabular-nums outline-none placeholder:font-normal placeholder:text-muted-foreground/60", line ? "text-[17px]" : "text-[21px]")}
           />
         </div>
       </div>

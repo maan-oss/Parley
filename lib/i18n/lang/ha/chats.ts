@@ -464,6 +464,8 @@ export const ha: Translation<typeof en> = {
   "newContact.find": "Rubuta sunan mai amfani nasu a Parley don samun su.",
   "newContact.none": "Babu wanda ke da wannan sunan mai amfani a Parley.",
   "newContact.looking": "Ana nema…",
+  "newContact.notHere": "Bai shiga Parley ba tukuna",
+  "newContact.toPhone": "Ajiye a waya ma",
   "plan.getTitle": "Yi hira da duk masu zuwa",
   "plan.getText": "Parley manhajar saƙo ce ta sirri: hira, kira da tsare-tsare. Kyauta.",
   "plan.getButton": "Samu Parley",

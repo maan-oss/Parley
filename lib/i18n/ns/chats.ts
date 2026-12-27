@@ -486,6 +486,8 @@ export const en = {
   "newContact.find": "Type their username on Parley to find them.",
   "newContact.none": "Nobody on Parley has that username.",
   "newContact.looking": "Looking…",
+  "newContact.notHere": "Not on Parley yet",
+  "newContact.toPhone": "Save to phone too",
   "plan.getTitle": "Chat with everyone going",
   "plan.getText": "Parley is a private messenger: chats, calls and plans. Free.",
   "plan.getButton": "Get Parley",

@@ -67,5 +67,10 @@ export function couldBeCode(digits: string): boolean {
 // A number as its country writes it, as far as it is typed.
 export function spaced(country: Country | null, rest: string): string {
   if (!country) return rest;
-  return new AsYouType(country).input(rest.replace(/[^\d]/g, ""));
+  const digits = rest.replace(/[^\d]/g, "");
+  const own = new AsYouType(country).input(digits);
+  if (/\D/.test(own)) return own;
+  // Without the 0 it is dialled with at home (412 345 678): as it is written after its country's code.
+  const code = getCountryCallingCode(country);
+  return new AsYouType().input(`+${code}${digits}`).slice(code.length + 1).trim();
 }

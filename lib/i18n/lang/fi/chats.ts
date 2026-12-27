@@ -464,6 +464,8 @@ export const fi: Translation<typeof en> = {
   "newContact.find": "Löydät henkilön kirjoittamalla hänen Parley-käyttäjänimensä.",
   "newContact.none": "Kenelläkään Parleyssa ei ole tätä käyttäjänimeä.",
   "newContact.looking": "Haetaan…",
+  "newContact.notHere": "Ei vielä Parleyssa",
+  "newContact.toPhone": "Tallenna myös puhelimeen",
   "plan.getTitle": "Juttele kaikkien tulijoiden kanssa",
   "plan.getText": "Parley on yksityinen viestisovellus: keskustelut, puhelut ja suunnitelmat. Ilmainen.",
   "plan.getButton": "Hanki Parley",

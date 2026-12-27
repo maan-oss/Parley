@@ -464,6 +464,8 @@ export const gu: Translation<typeof en> = {
   "newContact.find": "તેમને શોધવા Parley પરનું તેમનું યુઝરનેમ લખો.",
   "newContact.none": "Parley પર કોઈનું આ યુઝરનેમ નથી.",
   "newContact.looking": "શોધી રહ્યા છીએ…",
+  "newContact.notHere": "હજુ Parley પર નથી",
+  "newContact.toPhone": "ફોનમાં પણ સેવ કરો",
   "plan.getTitle": "જનારા બધા સાથે ચેટ કરો",
   "plan.getText": "Parley એક ખાનગી મેસેન્જર છે: ચેટ, કૉલ અને પ્લાન. મફત.",
   "plan.getButton": "Parley મેળવો",

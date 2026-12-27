@@ -454,13 +454,14 @@ class ScreenShots {
         settle(1200)
         shot("243-new-contact")
         val fields = compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())
-        val n0 = fields.fetchSemanticsNodes().size - 2
-        fields[n0].performTextInput("Sam from climbing")
-        fields[n0 + 1].performTextInput(samHandle)
+        val n0 = fields.fetchSemanticsNodes().size - 4
+        fields[n0].performTextInput("Sam")
+        fields[n0 + 1].performTextInput("from climbing")
+        fields[n0 + 3].performTextInput(samHandle)
         run { var n = 0; while (compose.onAllNodesWithText("@$samHandle").fetchSemanticsNodes().isEmpty() && n++ < 120) { Thread.sleep(50); compose.mainClock.advanceTimeBy(50) } }
         settle()
         shot("244-new-contact-found")
-        compose.onNode(androidx.compose.ui.test.hasText("Save") and androidx.compose.ui.test.hasClickAction()).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.onAllNodesWithContentDescription("Save").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         run { var n = 0; while (app.parley.android.data.ContactCards.nickname(sam.me()!!.id) == null && n++ < 300) { Thread.sleep(100); compose.mainClock.advanceTimeBy(50) } }
         check(app.parley.android.data.ContactCards.nickname(sam.me()!!.id) == "Sam from climbing") { "saved with the name given" }
         check(lena.id.isNotEmpty())
@@ -531,13 +532,15 @@ class ScreenShots {
         compose.onAllNodesWithText("Edit contact").onLast().performClick()
         settle(1200)
         shot("191-contact-edit")
-        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[0].performTextInput("Ravi from work")
-        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[1].performTextInput("+61 400 123 456")
-        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[2].performTextInput("ravi@example.com")
-        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[3].performTextInput("12 Harbour St, Brisbane")
+        // The name shown is there to be changed; the rest is under Add more.
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[1].performTextReplacement("from work")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[2].performTextInput("+61 400 123 456")
+        compose.onAllNodesWithText("Add more").onLast().performClick(); settle(900)
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[3].performTextInput("ravi@example.com")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[4].performTextInput("12 Harbour St, Brisbane")
         settle(400)
         shot("192-contact-filled")
-        compose.onNode(androidx.compose.ui.test.hasText("Save") and androidx.compose.ui.test.hasClickAction()).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        compose.onAllNodesWithContentDescription("Save").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         // The sealing runs on the engine (making the account's vault the first time) and comes back to the main thread.
         run { var n = 0; while (repo.settings.value.optString("contactsCipher").isEmpty() && n++ < 300) { Thread.sleep(100); compose.mainClock.advanceTimeBy(50) } }
         shot("192b-contact-after-save")

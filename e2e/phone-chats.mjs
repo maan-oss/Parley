@@ -343,7 +343,7 @@ try {
     await wait(1200);
     await shot("e2-new-contact");
     gone = watch(`[...document.querySelectorAll('span,a')].find((h) => h.childElementCount === 0 && h.textContent === 'New group')`, 700, "left");
-    await tap(A.getByRole("button", { name: "Back", exact: true }).last());
+    await tap(A.getByRole("button", { name: "Close", exact: true }).last());
     // (Before the tap lands New chat isn't there at all; from the first frame of the move it must be, to the last.)
     const all = await gone;
     const first = all.findIndex((v) => v !== null);

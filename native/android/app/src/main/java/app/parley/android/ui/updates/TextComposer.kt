@@ -546,10 +546,11 @@ internal fun NameTag(name: String, hue: Int, photo: String) {
  * the picture's own tone went pale over a pale one and black over a dark one, and its signs were lost in both.)
  */
 internal fun Modifier.glassDark(shape: androidx.compose.ui.graphics.Shape): Modifier = this.composed {
-    val source = app.parley.android.ui.components.LocalGlassSource.current
-    if (source != null) Modifier.frosted(source, SMOKE.copy(alpha = 0.66f), shape).clip(shape) else Modifier.clip(shape).background(SMOKE.copy(alpha = 0.74f))
+    // The app's own liquid glass, in the dark: the same bend, frost and lit edge as every other piece. Where nothing can be seen through
+    // it (over a video), the same smoke and edge.
+    Modifier.liquidGlass(app.parley.android.ui.components.Stage, shape, solid = LIT_SMOKE.copy(alpha = 0.72f), lifted = false, tint = Color.White.copy(alpha = 0.08f)).clip(shape)
 }
-private val SMOKE = Color(0xFF191816)
+private val LIT_SMOKE = Color(0xFF2E2C2A)
 
 /** A round key on a story: the app's one round key (CircleButton), in the glass that reads on what is behind it. Pressed, it is lit. */
 @Composable

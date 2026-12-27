@@ -464,6 +464,8 @@ export const th: Translation<typeof en> = {
   "newContact.find": "พิมพ์ชื่อผู้ใช้ Parley ของเขาเพื่อค้นหา",
   "newContact.none": "ไม่มีใครใน Parley ใช้ชื่อผู้ใช้นี้",
   "newContact.looking": "กำลังค้นหา…",
+  "newContact.notHere": "ยังไม่อยู่ใน Parley",
+  "newContact.toPhone": "บันทึกลงโทรศัพท์ด้วย",
   "plan.getTitle": "แชตกับทุกคนที่ไป",
   "plan.getText": "Parley คือแอปแชตส่วนตัว: แชต โทร และนัดหมาย ฟรี",
   "plan.getButton": "ดาวน์โหลด Parley",

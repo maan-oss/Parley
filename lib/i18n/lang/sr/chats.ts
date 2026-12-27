@@ -480,6 +480,8 @@ export const sr: Translation<typeof en> = {
   "newContact.find": "Унесите његово корисничко име на Parley-ју да га нађете.",
   "newContact.none": "Нико на Parley-ју нема то корисничко име.",
   "newContact.looking": "Тражи се…",
+  "newContact.notHere": "Још није на Parley-ју",
+  "newContact.toPhone": "Сачувај и у телефону",
   "plan.getTitle": "Ћаскајте са свима који долазе",
   "plan.getText": "Parley је приватни месинџер: ћаскања, позиви и планови. Бесплатно.",
   "plan.getButton": "Преузмите Parley",

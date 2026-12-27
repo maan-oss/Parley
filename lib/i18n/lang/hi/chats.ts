@@ -464,6 +464,8 @@ export const hi: Translation<typeof en> = {
   "newContact.find": "उन्हें ढूँढने के लिए Parley पर उनका यूज़रनेम लिखें।",
   "newContact.none": "Parley पर किसी का यह यूज़रनेम नहीं है।",
   "newContact.looking": "ढूँढ रहे हैं…",
+  "newContact.notHere": "अभी Parley पर नहीं",
+  "newContact.toPhone": "फ़ोन में भी सेव करें",
   "plan.getTitle": "जाने वाले सभी से चैट करें",
   "plan.getText": "Parley एक प्राइवेट मैसेंजर है: चैट, कॉल और प्लान। मुफ़्त।",
   "plan.getButton": "Parley पाएँ",

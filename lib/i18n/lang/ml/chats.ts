@@ -464,6 +464,8 @@ export const ml: Translation<typeof en> = {
   "newContact.find": "കണ്ടെത്താൻ Parley-യിലെ അവരുടെ യൂസർനെയിം ടൈപ്പ് ചെയ്യുക.",
   "newContact.none": "Parley-യിൽ ആർക്കും ആ യൂസർനെയിമില്ല.",
   "newContact.looking": "തിരയുന്നു…",
+  "newContact.notHere": "ഇതുവരെ Parley-ൽ ഇല്ല",
+  "newContact.toPhone": "ഫോണിലും സേവ് ചെയ്യുക",
   "plan.getTitle": "പോകുന്ന എല്ലാവരുമായും ചാറ്റ് ചെയ്യുക",
   "plan.getText": "Parley ഒരു സ്വകാര്യ മെസഞ്ചറാണ്: ചാറ്റ്, കോൾ, പ്ലാനുകൾ. സൗജന്യം.",
   "plan.getButton": "Parley നേടുക",

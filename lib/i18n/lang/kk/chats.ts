@@ -464,6 +464,8 @@ export const kk: Translation<typeof en> = {
   "newContact.find": "Табу үшін оның Parley пайдаланушы атын жазыңыз.",
   "newContact.none": "Parley-де бұл пайдаланушы аты ешкімде жоқ.",
   "newContact.looking": "Ізделуде…",
+  "newContact.notHere": "Әлі Parley-де жоқ",
+  "newContact.toPhone": "Телефонға да сақтау",
   "plan.getTitle": "Баратындардың бәрімен сөйлесіңіз",
   "plan.getText": "Parley — жеке мессенджер: чаттар, қоңыраулар және жоспарлар. Тегін.",
   "plan.getButton": "Parley алу",

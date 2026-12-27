@@ -464,6 +464,8 @@ export const ka: Translation<typeof en> = {
   "newContact.find": "მოსაძებნად ჩაწერეთ მისი Parley-ის მომხმარებლის სახელი.",
   "newContact.none": "Parley-ზე ასეთი მომხმარებლის სახელი არავის აქვს.",
   "newContact.looking": "ძებნა…",
+  "newContact.notHere": "ჯერ არ არის Parley-ზე",
+  "newContact.toPhone": "ტელეფონშიც შენახვა",
   "plan.getTitle": "ესაუბრეთ ყველას, ვინც მოდის",
   "plan.getText": "Parley პირადი მესენჯერია: ჩატები, ზარები და გეგმები. უფასოდ.",
   "plan.getButton": "Parley-ის მიღება",

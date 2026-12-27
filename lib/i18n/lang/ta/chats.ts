@@ -464,6 +464,8 @@ export const ta: Translation<typeof en> = {
   "newContact.find": "அவர்களைக் கண்டறிய Parley இல் அவர்களின் பயனர்பெயரை உள்ளிடவும்.",
   "newContact.none": "Parley இல் யாருக்கும் அந்தப் பயனர்பெயர் இல்லை.",
   "newContact.looking": "தேடுகிறது…",
+  "newContact.notHere": "இன்னும் Parley-இல் இல்லை",
+  "newContact.toPhone": "ஃபோனிலும் சேமி",
   "plan.getTitle": "போகும் அனைவருடனும் அரட்டையடிக்கவும்",
   "plan.getText": "Parley ஒரு தனிப்பட்ட மெசஞ்சர்: அரட்டை, அழைப்பு, திட்டங்கள். இலவசம்.",
   "plan.getButton": "Parley-ஐப் பெறுக",

@@ -494,6 +494,8 @@ export const lt: Translation<typeof en> = {
   "newContact.find": "Įveskite jo Parley naudotojo vardą, kad rastumėte.",
   "newContact.none": "Niekas Parley neturi tokio naudotojo vardo.",
   "newContact.looking": "Ieškoma…",
+  "newContact.notHere": "Dar ne „Parley“",
+  "newContact.toPhone": "Išsaugoti ir telefone",
   "plan.getTitle": "Kalbėkitės su visais, kurie ateina",
   "plan.getText": "Parley – privati žinučių programa: pokalbiai, skambučiai ir planai. Nemokamai.",
   "plan.getButton": "Gauti Parley",

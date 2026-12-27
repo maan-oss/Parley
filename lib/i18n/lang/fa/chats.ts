@@ -464,6 +464,8 @@ export const fa: Translation<typeof en> = {
   "newContact.find": "برای پیدا کردنش، نام کاربری او در Parley را بنویس.",
   "newContact.none": "کسی در Parley این نام کاربری را ندارد.",
   "newContact.looking": "در حال جستجو…",
+  "newContact.notHere": "هنوز در Parley نیست",
+  "newContact.toPhone": "ذخیره در تلفن هم",
   "plan.getTitle": "با همهٔ کسانی که می‌آیند گفتگو کن",
   "plan.getText": "Parley پیام‌رسانی خصوصی است: گفتگو، تماس و برنامه. رایگان.",
   "plan.getButton": "دریافت Parley",

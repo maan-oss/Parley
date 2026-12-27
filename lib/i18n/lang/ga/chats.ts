@@ -506,6 +506,8 @@ export const ga: Translation<typeof en> = {
   "newContact.find": "Clóscríobh a ainm úsáideora ar Parley chun é a aimsiú.",
   "newContact.none": "Níl an t-ainm úsáideora sin ag aon duine ar Parley.",
   "newContact.looking": "Ag cuardach…",
+  "newContact.notHere": "Níl ar Parley fós",
+  "newContact.toPhone": "Sábháil ar an bhfón freisin",
   "plan.getTitle": "Déan comhrá le gach duine atá ag dul",
   "plan.getText": "Is teachtaire príobháideach é Parley: comhráite, glaonna agus pleananna. Saor in aisce.",
   "plan.getButton": "Faigh Parley",

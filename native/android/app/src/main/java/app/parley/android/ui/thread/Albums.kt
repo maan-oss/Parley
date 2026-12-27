@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.updates.glassDark
+import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.clearGlass
@@ -150,9 +152,11 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClo
     BackHandler(onBack = onClose)
     val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f)
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = fade))) {
+        // The photo, seen through the glass of the keys over it.
+        val behind = app.parley.android.ui.components.rememberGlassSource(Color.Black)
         HorizontalPager(
             pager,
-            Modifier.fillMaxSize().pointerInput(Unit) {
+            Modifier.fillMaxSize().glassSource(behind).pointerInput(Unit) {
                 detectVerticalDragGestures(onDragEnd = {
                     scope.launch {
                         if (abs(drop.value) > 180f) { drop.animateTo(drop.value * 4f); onClose() } else drop.animateTo(0f, spring(dampingRatio = 0.75f, stiffness = 500f))
@@ -178,7 +182,7 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClo
             }
         }
         val context = androidx.compose.ui.platform.LocalContext.current
-        ViewerHeader(who, Color.White, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade }, title = app.parley.android.data.t("media.viewer.position", "index" to app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong()), "count" to app.parley.android.data.Fmt.number(items.size.toLong())), actions = {
+        app.parley.android.ui.components.GlassOver(behind) { ViewerHeader(who, Color.White, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade }, title = app.parley.android.data.t("media.viewer.position", "index" to app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong()), "count" to app.parley.android.data.Fmt.number(items.size.toLong())), actions = {
             // The photo showing: shared on, or kept in the phone's gallery, as with a single photo.
             val src = items.getOrNull(pager.currentPage)?.src
             if (src != null) {
@@ -187,7 +191,7 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClo
                     scope.launch { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
                 }
             }
-        }, onBack = onClose)
+        }, onBack = onClose) }
     }
 }
 
@@ -208,8 +212,9 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
     BackHandler(onBack = onDone)
     LaunchedEffect(picked.size) { if (picked.isEmpty()) onDone() else if (shown > picked.lastIndex) shown = picked.lastIndex }
     val current = picked.getOrNull(shown)
+    val behind = app.parley.android.ui.components.rememberGlassSource(Color.Black)
     Box(Modifier.fillMaxSize().background(Color.Black)) {
-        if (current != null) {
+        Box(Modifier.fillMaxSize().glassSource(behind)) { if (current != null) {
             val big by produceState<Bitmap?>(null, current) {
                 value = withContext(Dispatchers.Default) {
                     if (kinds[current] == true) app.parley.android.data.Videos.info(context, current)?.poster else Photos.decode(context, current, 1600)
@@ -217,8 +222,9 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
             }
             big?.let { Image(it.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(bottom = 150.dp).statusBarsPadding()) }
                 ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
-        }
-        Box(Modifier.statusBarsPadding().padding(12.dp).size(42.dp).clearGlass(CircleShape).press(onClick = onDone), contentAlignment = Alignment.Center) {
+        } }
+        app.parley.android.ui.components.GlassOver(behind) {
+        Box(Modifier.statusBarsPadding().padding(12.dp).size(44.dp).glassDark(CircleShape).press(onClick = onDone), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
         }
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(bottom = 12.dp)) {
@@ -235,7 +241,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                         small?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                         if (kinds[u] == true) Icon(Lucide.video, Color.White, size = 14.dp, stroke = 2f, modifier = Modifier.align(Alignment.BottomStart).padding(4.dp))
                         Box(
-                            Modifier.align(Alignment.TopEnd).padding(3.dp).size(18.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.6f))
+                            Modifier.align(Alignment.TopEnd).padding(3.dp).size(20.dp).clearGlass(CircleShape)
                                 .semantics { contentDescription = t("chats.folders.leaveOut") }.press { picked = picked.filterIndexed { i, _ -> i != k } },
                             contentAlignment = Alignment.Center,
                         ) { Icon(Lucide.x, Color.White, size = 11.dp, stroke = 2.4f) }
@@ -244,7 +250,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
             }
             Spacer(Modifier.size(10.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.Bottom) {
-                Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color.Black.copy(alpha = 0.3f)).fieldGlass(app.parley.android.ui.components.Stage, many = true).padding(horizontal = 18.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f).heightIn(min = 48.dp).glassDark(RoundedCornerShape(24.dp)).padding(horizontal = 18.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         val hint = app.parley.android.ui.components.rememberHint()
                         if (caption.isEmpty()) hint.Show { Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f)) }
@@ -269,6 +275,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                     contentAlignment = Alignment.Center,
                 ) { app.parley.android.ui.components.BusySwap(sending, { Spinner(Stage.metalText, 20.dp) }) { Icon(Lucide.arrowUp, Stage.metalText, size = 22.dp, stroke = 2.2f) } }
             }
+        }
         }
     }
 }

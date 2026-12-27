@@ -464,6 +464,8 @@ export const zhTW: Translation<typeof en> = {
   "newContact.find": "輸入對方的 Parley 使用者名稱來尋找。",
   "newContact.none": "Parley 上沒有人使用這個使用者名稱。",
   "newContact.looking": "正在尋找…",
+  "newContact.notHere": "尚未加入 Parley",
+  "newContact.toPhone": "同時儲存到手機",
   "plan.getTitle": "和所有要去的人聊天",
   "plan.getText": "Parley 是一款私密通訊應用程式：聊天、通話和計畫。免費。",
   "plan.getButton": "取得 Parley",

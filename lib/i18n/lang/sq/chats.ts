@@ -464,6 +464,8 @@ export const sq: Translation<typeof en> = {
   "newContact.find": "Shkruaj emrin e përdoruesit në Parley për ta gjetur.",
   "newContact.none": "Askush në Parley nuk e ka këtë emër përdoruesi.",
   "newContact.looking": "Po kërkohet…",
+  "newContact.notHere": "Ende jo në Parley",
+  "newContact.toPhone": "Ruaje edhe në telefon",
   "plan.getTitle": "Bisedo me të gjithë që vijnë",
   "plan.getText": "Parley është një aplikacion privat mesazhesh: biseda, thirrje dhe plane. Falas.",
   "plan.getButton": "Merr Parley",

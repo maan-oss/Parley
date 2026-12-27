@@ -474,6 +474,8 @@ export const ca: Translation<typeof en> = {
   "newContact.find": "Escriu el seu nom d'usuari de Parley per trobar-lo.",
   "newContact.none": "Ningú a Parley té aquest nom d'usuari.",
   "newContact.looking": "Cercant…",
+  "newContact.notHere": "Encara no és a Parley",
+  "newContact.toPhone": "Desa també al telèfon",
   "plan.getTitle": "Xateja amb tothom qui hi va",
   "plan.getText": "Parley és una missatgeria privada: xats, trucades i plans. Gratis.",
   "plan.getButton": "Aconsegueix Parley",

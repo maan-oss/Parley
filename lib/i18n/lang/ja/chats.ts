@@ -464,6 +464,8 @@ export const ja: Translation<typeof en> = {
   "newContact.find": "相手のParleyのユーザー名を入力して探します。",
   "newContact.none": "そのユーザー名のParleyユーザーはいません。",
   "newContact.looking": "検索中…",
+  "newContact.notHere": "まだParleyにいません",
+  "newContact.toPhone": "電話にも保存",
   "plan.getTitle": "参加する全員とチャット",
   "plan.getText": "Parleyはプライベートなメッセンジャー：チャット、通話、予定。無料です。",
   "plan.getButton": "Parleyを入手",

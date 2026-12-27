@@ -244,10 +244,10 @@ internal fun CodeBoxes(value: String, onChange: (String) -> Unit, label: String,
 
 /**
  * phone-field.tsx: the country on a row of its own, and under it its calling code and the number. A number pasted or filled in whole
- * ("+61 412 345 678") is taken apart into the two. `bare` leaves out the outline, for a card that has one (Settings).
+ * ("+61 412 345 678") is taken apart into the two. `line` puts the country in front of the number, on the one line. `bare` leaves out the outline, for a card that has one (Settings).
  */
 @Composable
-internal fun PhoneField(country: String?, digits: String, onChange: (country: String?, digits: String) -> Unit, invalid: Boolean = false, bare: Boolean = false, enabled: Boolean = true, onDone: () -> Unit = {}) {
+internal fun PhoneField(country: String?, digits: String, onChange: (country: String?, digits: String) -> Unit, invalid: Boolean = false, bare: Boolean = false, enabled: Boolean = true, line: Boolean = false, onDone: () -> Unit = {}) {
     val c = P.colors
     var focused by remember { mutableStateOf(false) }
     var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(app.parley.android.data.Dial.spaced(country, digits))) }
@@ -255,7 +255,7 @@ internal fun PhoneField(country: String?, digits: String, onChange: (country: St
     val written = app.parley.android.data.Dial.spaced(country, digits)
     if (field.text.filter(Char::isDigit) != digits) field = androidx.compose.ui.text.input.TextFieldValue(written, androidx.compose.ui.text.TextRange(written.length))
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
+        if (!line) Row(
             Modifier.fillMaxWidth().height(if (bare) 52.dp else 58.dp).fieldGlass(c, lit = false).press(scaleTo = 1f, enabled = enabled) {
                 app.parley.android.ui.components.Sheets.show(t("auth.phone.country")) { close -> CountryList(country) { onChange(it, digits); close() } }
             }.padding(horizontal = 22.dp),
@@ -266,8 +266,16 @@ internal fun PhoneField(country: String?, digits: String, onChange: (country: St
         }
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row(Modifier.fillMaxWidth().height(if (bare) 52.dp else 58.dp).fieldGlass(c, wrong = invalid).padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
-                val style = P.type.body.copy(fontSize = if (bare) 17.sp else 20.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum", color = c.foreground)
-                Txt("+" + (app.parley.android.data.Dial.codes[country] ?: ""), style, maxLines = 1)
+                val style = P.type.body.copy(fontSize = if (bare || line) 17.sp else 20.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum", color = c.foreground)
+                if (line) Row(
+                    Modifier.height(44.dp).semantics { contentDescription = t("auth.phone.country") }.press(enabled = enabled) {
+                        app.parley.android.ui.components.Sheets.push(t("auth.phone.country")) { close -> CountryList(country) { onChange(it, digits); close() } }
+                    },
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    Txt(listOfNotNull(country, app.parley.android.data.Dial.codes[country]?.let { "+$it" }).joinToString(" ").ifEmpty { "+" }, style, maxLines = 1)
+                    Icon(Lucide.chevronDown, c.mutedForeground, size = 15.dp, stroke = 2.2f)
+                } else Txt("+" + (app.parley.android.data.Dial.codes[country] ?: ""), style, maxLines = 1)
                 Box(Modifier.padding(horizontal = 14.dp).width(1.dp).height(26.dp).background(c.foreground.copy(alpha = 0.12f)))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                     if (field.text.isEmpty()) Txt(t("auth.field.phoneIndia"), style, color = c.mutedForeground.copy(alpha = 0.7f), maxLines = 1)

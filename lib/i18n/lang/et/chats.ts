@@ -464,6 +464,8 @@ export const et: Translation<typeof en> = {
   "newContact.find": "Leidmiseks sisesta tema Parley kasutajanimi.",
   "newContact.none": "Kellelgi Parleys pole sellist kasutajanime.",
   "newContact.looking": "Otsin…",
+  "newContact.notHere": "Pole veel Parleys",
+  "newContact.toPhone": "Salvesta ka telefoni",
   "plan.getTitle": "Vestle kõigiga, kes tulevad",
   "plan.getText": "Parley on privaatne sõnumirakendus: vestlused, kõned ja plaanid. Tasuta.",
   "plan.getButton": "Hangi Parley",

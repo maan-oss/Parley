@@ -1,5 +1,10 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.updates.glassDark
+import app.parley.android.ui.components.glassSource
+import app.parley.android.ui.components.liquidGlass
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.layout.height
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.clearGlass
@@ -117,32 +122,37 @@ class ViewerWho(val name: String, val hue: Int, val photo: String, val at: Long)
  */
 @Composable
 fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, title: String? = null, actions: @Composable () -> Unit = {}, onBack: () -> Unit) {
-    val back = if (ink == Color.White) Modifier.clearGlass(CircleShape) else Modifier.glass(app.parley.android.ui.theme.Light, CircleShape)
+    val back = Modifier.viewerGlass(ink)
     Row(modifier.statusBarsPadding().padding(start = 10.dp, end = 12.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).then(back).semantics { contentDescription = app.parley.android.data.t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
+            Modifier.size(44.dp).then(back).semantics { contentDescription = app.parley.android.data.t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
             contentAlignment = Alignment.Center,
         ) { Icon(Lucide.arrowLeft, ink, size = 20.dp, stroke = 2f) }
         if (who != null) {
-            Spacer(Modifier.width(10.dp))
-            app.parley.android.ui.components.Avatar(who.name, who.hue, who.photo, 36.dp)
-            Spacer(Modifier.width(10.dp))
-            androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+            Spacer(Modifier.width(8.dp))
+            Box(Modifier.weight(1f)) { Row(Modifier.height(44.dp).viewerGlass(ink).padding(start = 5.dp, end = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+            app.parley.android.ui.components.Avatar(who.name, who.hue, who.photo, 34.dp)
+            Spacer(Modifier.width(9.dp))
+            androidx.compose.foundation.layout.Column(Modifier.weight(1f, fill = false)) {
                 Txt(who.name, P.type.body.copy(fontSize = 15.5.sp), color = ink, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
-                Txt("${app.parley.android.ui.components.When.day(who.at)}, ${app.parley.android.ui.components.When.clock(who.at)}", P.type.caption.copy(fontSize = 12.5.sp), color = ink.copy(alpha = 0.75f), maxLines = 1)
-            }
+                Txt((if (title != null) "$title · " else "") + "${app.parley.android.ui.components.When.day(who.at)}, ${app.parley.android.ui.components.When.clock(who.at)}", P.type.caption.copy(fontSize = 12.5.sp), color = ink.copy(alpha = 0.75f), maxLines = 1)
+            } } }
         } else Spacer(Modifier.weight(1f))
-        if (title != null) Txt(title, P.type.subhead, color = ink)
+        if (title != null && who == null) Box(Modifier.padding(start = 8.dp).height(44.dp).viewerGlass(ink).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) { Txt(title, P.type.subhead, color = ink, maxLines = 1) }
         actions()
     }
 }
 
+/** The one glass of a viewer's keys and its sender's pill: smoked, or light over a light photo. */
+private fun Modifier.viewerGlass(ink: Color): Modifier =
+    if (ink.luminance() > 0.5f) this.glassDark(CircleShape) else this.liquidGlass(app.parley.android.ui.theme.Light, CircleShape, lifted = false)
+
 /** A round key in the viewer's top bar (back, share, save), on a light wash that reads over the photo. */
 @Composable
 internal fun ViewerKey(icon: app.parley.android.ui.icons.LineIcon, label: String, ink: Color, onClick: () -> Unit) {
-    val back = if (ink == Color.White) Modifier.clearGlass(CircleShape) else Modifier.glass(app.parley.android.ui.theme.Light, CircleShape)
+    val back = Modifier.viewerGlass(ink)
     Box(
-        Modifier.padding(start = 8.dp).size(40.dp).then(back).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onClick),
+        Modifier.padding(start = 8.dp).size(44.dp).then(back).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { Icon(icon, ink, size = 19.dp, stroke = 2f) }
 }
@@ -270,7 +280,9 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
             else if (topLightness(b, ((headerBottom - fit.top) / fit.height).coerceIn(0.02f, 1f)) > 0.62f) Color(0xFF111111) else Color.White
         }
         Box(Modifier.fillMaxSize().onGloballyPositioned { here = it.positionInWindow() })
-        if (b != null) {
+        // The photo, seen through the glass of the keys over it.
+        val behind = app.parley.android.ui.components.rememberGlassSource(Color.Black)
+        Box(Modifier.fillMaxSize().glassSource(behind)) { if (b != null) {
             val k = grow.value
             val r = androidx.compose.ui.geometry.Rect(
                 androidx.compose.ui.util.lerp(start.left, fit.left, k), androidx.compose.ui.util.lerp(start.top, fit.top, k),
@@ -324,11 +336,11 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
                         }
                     },
             )
-        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
+        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) } }
         val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome && !leaving) 1f else 0f, androidx.compose.animation.core.tween(180), label = "chrome")
         val inkNow by androidx.compose.animation.animateColorAsState(ink, androidx.compose.animation.core.tween(220), label = "ink")
         val context = LocalContext.current
-        ViewerHeader(who, inkNow, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * chromeShown }, actions = {
+        app.parley.android.ui.components.GlassOver(behind) { ViewerHeader(who, inkNow, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * chromeShown }, actions = {
             // Share it on, or keep it in the phone's gallery.
             if (b != null) {
                 ViewerKey(Lucide.share2, app.parley.android.data.t("common.share"), inkNow) { scope.launch { sharePhoto(context, src) } }
@@ -336,7 +348,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
                     scope.launch { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
                 }
             }
-        }, onBack = close)
+        }, onBack = close) }
     }
 }
 
@@ -366,7 +378,7 @@ fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
  */
 @Composable
 fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color.Black.copy(alpha = 0.3f)).fieldGlass(app.parley.android.ui.components.Stage, many = true).padding(start = 18.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.heightIn(min = 48.dp).glassDark(RoundedCornerShape(24.dp)).padding(start = 18.dp, end = 8.dp, top = 7.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).padding(vertical = 6.dp)) {
             if (once) Txt(t("media.editor.noCaption"), P.type.body, color = Color.White.copy(alpha = 0.6f), maxLines = 1)
             else {
@@ -386,14 +398,12 @@ fun OnceCaption(caption: String, onCaption: (String) -> Unit, once: Boolean, onT
         Spacer(Modifier.width(8.dp))
         Box(
             Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-                .background(if (once) Color.White else Color.Transparent)
-                .then(if (once) Modifier else Modifier.border(1.6.dp, Color.White.copy(alpha = 0.85f), CircleShape))
+                .size(36.dp)
+                .then(if (once) Modifier.brightMetal(CircleShape) else Modifier.clip(CircleShape))
                 .semantics { contentDescription = if (once) t("media.editor.viewOnceOn") else t("media.viewOnce.title"); role = androidx.compose.ui.semantics.Role.Switch }
                 .press(haptic = true, onClick = onToggle),
             contentAlignment = Alignment.Center,
-        ) { OnceMark(if (once) Color.Black else Color.White, 15.sp) }
+        ) { Icon(app.parley.android.ui.icons.Glyphs.viewOnce, if (once) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.75f), size = 20.dp, stroke = if (once) 2.1f else 1.8f) }
     }
 }
 
@@ -457,7 +467,7 @@ fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
             else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
         }
         Row(Modifier.statusBarsPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(42.dp).clearGlass(CircleShape).press(onClick = onClose).semantics { contentDescription = t("common.close") }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(44.dp).glassDark(CircleShape).press(onClick = onClose).semantics { contentDescription = t("common.close") }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
             }
             Spacer(Modifier.width(12.dp))

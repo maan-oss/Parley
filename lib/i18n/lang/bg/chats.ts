@@ -464,6 +464,8 @@ export const bg: Translation<typeof en> = {
   "newContact.find": "Въведете потребителското му име в Parley, за да го намерите.",
   "newContact.none": "Никой в Parley няма това потребителско име.",
   "newContact.looking": "Търсене…",
+  "newContact.notHere": "Още не е в Parley",
+  "newContact.toPhone": "Запазване и в телефона",
   "plan.getTitle": "Пишете с всички, които идват",
   "plan.getText": "Parley е частен месинджър: чатове, обаждания и планове. Безплатно.",
   "plan.getButton": "Вземете Parley",

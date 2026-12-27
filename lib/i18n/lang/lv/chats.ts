@@ -482,6 +482,8 @@ export const lv: Translation<typeof en> = {
   "newContact.find": "Ieraksti viņa Parley lietotājvārdu, lai atrastu.",
   "newContact.none": "Nevienam Parley nav šāda lietotājvārda.",
   "newContact.looking": "Meklē…",
+  "newContact.notHere": "Vēl nav Parley",
+  "newContact.toPhone": "Saglabāt arī tālrunī",
   "plan.getTitle": "Tērzē ar visiem, kas nāk",
   "plan.getText": "Parley ir privāts ziņapmaiņas rīks: tērzēšana, zvani un plāni. Bez maksas.",
   "plan.getButton": "Iegūt Parley",

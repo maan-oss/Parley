@@ -464,6 +464,8 @@ export const sw: Translation<typeof en> = {
   "newContact.find": "Andika jina lake la mtumiaji kwenye Parley ili umpate.",
   "newContact.none": "Hakuna mtu kwenye Parley mwenye jina hilo la mtumiaji.",
   "newContact.looking": "Inatafuta…",
+  "newContact.notHere": "Bado hayupo kwenye Parley",
+  "newContact.toPhone": "Hifadhi kwenye simu pia",
   "plan.getTitle": "Ongea na wote wanaokwenda",
   "plan.getText": "Parley ni programu ya ujumbe ya faragha: gumzo, simu na mipango. Bure.",
   "plan.getButton": "Pata Parley",

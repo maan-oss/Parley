@@ -180,6 +180,12 @@ fun NewChatScreen(nav: Navigator) {
         val groups = contacts.groupBy { letterOf(it.name) }
         groups.keys.filter { it != "#" }.sorted().map { it to groups.getValue(it) } + (groups["#"]?.let { listOf("#" to it) } ?: emptyList())
     }
+    val cards by app.parley.android.data.ContactCards.cards.collectAsStateWithLifecycle()
+    val outside = remember(cards, query) {
+        val number = query.filter(Char::isDigit)
+        cards.entries.filter { (id, c) -> app.parley.android.data.ContactCards.outside(id) && c.nickname.isNotEmpty() && (matches(query, c.nickname, "") || (number.length >= 3 && number in c.phone.filter(Char::isDigit))) }
+            .map { it.key to it.value }.sortedBy { it.second.nickname.lowercase() }
+    }
     val others = found.filter { f -> contacts.none { it.id == f.id } && f.id != me?.id }
     val meShown = !typing || (me != null && matches(query, me!!.name, me!!.handle))
 
@@ -264,8 +270,18 @@ fun NewChatScreen(nav: Navigator) {
                     }
                 }
             }
+            // Kept by name and number, and not on Parley: an invite each, and a press opens what is kept about them.
+            if (outside.isNotEmpty()) item(key = "outside") {
+                Column(moves()) {
+                    Heading(t("chats.newContact.notHere"))
+                    Rows(outside.size) { i ->
+                        val (id, card) = outside[i]
+                        PersonLine(card.nickname, app.parley.android.ui.settings.hueForName(card.nickname), "", false, card.phone, { SmallButton(t("settings.invite.short"), null, metal = false) { inviteOutside(card.nickname, card.phone) } }, mark = query) { ContactEdit.open(id) }
+                    }
+                }
+            }
             // Nobody by that name: what can still be done about it, sending them your link.
-            if (asking && searched == query.trim() && others.isEmpty() && contacts.isEmpty() && !meShown) item(key = "none") {
+            if (asking && searched == query.trim() && others.isEmpty() && contacts.isEmpty() && !meShown && outside.isEmpty()) item(key = "none") {
                 app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Search, t("chats.empty.noMatch", "query" to query.trim()), null, compact = true) {
                     Spacer(Modifier.height(18.dp))
                     SmallButton(t("settings.invite.someone"), Lucide.userPlus, metal = false) { InviteSheet.open() }

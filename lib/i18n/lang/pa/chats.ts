@@ -464,6 +464,8 @@ export const pa: Translation<typeof en> = {
   "newContact.find": "ਉਹਨਾਂ ਨੂੰ ਲੱਭਣ ਲਈ Parley 'ਤੇ ਉਹਨਾਂ ਦਾ ਯੂਜ਼ਰਨੇਮ ਲਿਖੋ।",
   "newContact.none": "Parley 'ਤੇ ਕਿਸੇ ਦਾ ਇਹ ਯੂਜ਼ਰਨੇਮ ਨਹੀਂ ਹੈ।",
   "newContact.looking": "ਲੱਭ ਰਹੇ ਹਾਂ…",
+  "newContact.notHere": "ਹਾਲੇ Parley 'ਤੇ ਨਹੀਂ",
+  "newContact.toPhone": "ਫ਼ੋਨ ਵਿੱਚ ਵੀ ਸੇਵ ਕਰੋ",
   "plan.getTitle": "ਜਾਣ ਵਾਲੇ ਸਭ ਨਾਲ ਚੈਟ ਕਰੋ",
   "plan.getText": "Parley ਇੱਕ ਨਿੱਜੀ ਮੈਸੇਂਜਰ ਹੈ: ਚੈਟ, ਕਾਲ ਅਤੇ ਪਲਾਨ। ਮੁਫ਼ਤ।",
   "plan.getButton": "Parley ਲਓ",

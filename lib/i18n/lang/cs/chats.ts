@@ -497,6 +497,8 @@ export const cs: Translation<typeof en> = {
   "newContact.find": "Napište jeho uživatelské jméno v Parley a najděte ho.",
   "newContact.none": "Nikdo v Parley nemá toto uživatelské jméno.",
   "newContact.looking": "Hledá se…",
+  "newContact.notHere": "Zatím není na Parley",
+  "newContact.toPhone": "Uložit i do telefonu",
   "plan.getTitle": "Pište si se všemi, kdo jdou",
   "plan.getText": "Parley je soukromý messenger: chaty, hovory a plány. Zdarma.",
   "plan.getButton": "Získat Parley",

@@ -915,7 +915,7 @@ private fun ContinueBar(nav: Navigator, chat: JSONObject) {
                     }
                 }
                 Button(t("settings.invite.short"), kind = ButtonKind.Glass, icon = Lucide.userPlus) {
-                    app.parley.android.ui.chats.InviteSheet.open(t("settings.import.link.invite", "name" to others[0])) { url -> t("settings.invite.forName", "name" to others[0].split(Regex("\\s+")).first(), "url" to url) }
+                    app.parley.android.ui.chats.InviteSheet.open(t("settings.import.link.invite", "name" to others[0]), { url -> t("settings.invite.forName", "name" to others[0].split(Regex("\\s+")).first(), "url" to url) })
                 }
             }
         }

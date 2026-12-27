@@ -191,7 +191,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
   const who = close ? t("status.close.title") : scoped && choice.label ? choice.label : audienceText(state.settings, t);
   const chip = cn(
     "inline-flex h-11 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.96] hit-area relative",
-    light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
+    light ? "glass-pale" : "glass-dark",
   );
   return (
     <>
@@ -411,7 +411,7 @@ export function StatusColours({ open, onClose, bg, onBg, ink, onInk, light }: { 
 export function ReshareLine({ name, light = false, className }: { name: string; light?: boolean; className?: string }) {
   const { t } = useI18n();
   return (
-    <span className={cn("inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark", className)} data-reshare-line>
+    <span className={cn("inline-flex max-w-full min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12.5px] font-medium", light ? "glass-pale" : "glass-dark", className)} data-reshare-line>
       <Repeat2 size={13} strokeWidth={2.2} className="shrink-0" aria-hidden />
       <span className="truncate">{t("status.reshare.from", { name })}</span>
     </span>
@@ -542,7 +542,7 @@ export function StageButton({ label, onClick, pressed, light = false, children, 
       }}
       className={cn(
         "grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40",
-        light ? "bg-[#fbf8f2] text-[#1d1b18] shadow-[0_2px_10px_rgb(0_0_0/0.18)] hover:bg-white [--ring:rgb(29_27_24/0.6)]" : "glass-dark hover:bg-black/55 focus-light",
+        light ? "glass-pale [--ring:rgb(29_27_24/0.6)]" : "glass-dark focus-light",
         // Pressed (its panel open) it stays lit under the pointer too: the plain hover was the unpressed look, so pointing at the
         // open colour button made it seem to close.
         pressed && (light ? "bg-[#1d1b18]/[0.18] hover:bg-[#1d1b18]/[0.22]" : "bg-white/25 hover:bg-white/30"),
@@ -678,7 +678,7 @@ export function StatusLinkCard({ preview, light = false, onRemove, href = false 
       </span>
     </>
   );
-  const look = cn("flex w-full items-center gap-3 rounded-[18px] p-2 pe-3", light ? "bg-[#1d1b18]/[0.07] text-[#1d1b18]" : "glass-dark text-white");
+  const look = cn("flex w-full items-center gap-3 rounded-[18px] p-2 pe-3", light ? "glass-pale" : "glass-dark text-white");
   if (href) {
     return (
       <a href={preview.url} target="_blank" rel="noopener noreferrer" data-no-hold data-status-link onPointerDown={(e) => e.stopPropagation()} onClick={(e) => e.stopPropagation()} className={cn(look, "transition-transform active:scale-[0.98]")}>
@@ -1295,7 +1295,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
             exit={{ opacity: 0, transform: "translateY(-4px) scale(0.98)" }}
             transition={spring}
             style={{ borderRadius: 999 }}
-            className={cn("pointer-events-none absolute top-[62px] left-1/2 z-20 -translate-x-1/2 overflow-hidden px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
+            className={cn("pointer-events-none absolute top-[62px] left-1/2 z-20 -translate-x-1/2 overflow-hidden px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap", light ? "glass-pale" : "glass-dark")}
           >
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span key={face} layout="position" className="block" initial={{ opacity: 0, transform: "translateY(7px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} exit={{ opacity: 0, transform: "translateY(-7px)" }} transition={spring}>

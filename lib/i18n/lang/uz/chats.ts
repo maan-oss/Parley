@@ -464,6 +464,8 @@ export const uz: Translation<typeof en> = {
   "newContact.find": "Topish uchun uning Parley foydalanuvchi nomini yozing.",
   "newContact.none": "Parley’da hech kimda bu foydalanuvchi nomi yo‘q.",
   "newContact.looking": "Qidirilmoqda…",
+  "newContact.notHere": "Hali Parleyʼda emas",
+  "newContact.toPhone": "Telefonga ham saqlash",
   "plan.getTitle": "Boradiganlarning hammasi bilan suhbatlashing",
   "plan.getText": "Parley – shaxsiy messenjer: chatlar, qo‘ng‘iroqlar va rejalar. Bepul.",
   "plan.getButton": "Parley’ni olish",

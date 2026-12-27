@@ -500,6 +500,8 @@ export const ar: Translation<typeof en> = {
   "newContact.find": "اكتب اسم المستخدم الخاص به على Parley للعثور عليه.",
   "newContact.none": "لا أحد على Parley يحمل اسم المستخدم هذا.",
   "newContact.looking": "جارٍ البحث…",
+  "newContact.notHere": "ليس على Parley بعد",
+  "newContact.toPhone": "الحفظ في الهاتف أيضًا",
   "plan.getTitle": "تحدّث مع كل الذاهبين",
   "plan.getText": "Parley تطبيق مراسلة خاص: دردشات ومكالمات وخطط. مجاني.",
   "plan.getButton": "احصل على Parley",

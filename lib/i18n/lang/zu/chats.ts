@@ -464,6 +464,8 @@ export const zu: Translation<typeof en> = {
   "newContact.find": "Bhala igama lakhe lomsebenzisi ku-Parley ukuze umthole.",
   "newContact.none": "Akekho ku-Parley onalelo gama lomsebenzisi.",
   "newContact.looking": "Iyasesha…",
+  "newContact.notHere": "Akakabi ku-Parley",
+  "newContact.toPhone": "Londoloza nasefonini",
   "plan.getTitle": "Xoxa nabo bonke abahambayo",
   "plan.getText": "I-Parley iyisithumeli semilayezo esiyimfihlo: izingxoxo, amakholi nezinhlelo. Mahhala.",
   "plan.getButton": "Thola i-Parley",

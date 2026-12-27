@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.updates.glassDark
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.Stage
@@ -111,11 +112,11 @@ fun VideoViewer(id: String, src: String, onClose: () -> Unit) {
         if (file != null) PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
         else if (!failed) Spinner(Color.White)
         if (file != null && !playing) {
-            Box(Modifier.size(64.dp).clearGlass(CircleShape), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(64.dp).glassDark(CircleShape), contentAlignment = Alignment.Center) {
                 Icon(LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 30.dp, filled = true)
             }
         }
-        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp).size(42.dp).clearGlass(CircleShape).press(onClick = onClose), contentAlignment = Alignment.Center) {
+        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp).size(44.dp).glassDark(CircleShape).press(onClick = onClose), contentAlignment = Alignment.Center) {
             Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
         }
     }
@@ -151,7 +152,7 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
     val canGif = v != null && v.durationS > 0 && v.durationS <= 6.05
     val gif = canGif && gifOn
     LaunchedEffect(sound, gif) { player.volume = if (sound && !gif) 1f else 0f }
-    val glass = Modifier.clip(CircleShape).background(Color(0x66121211)).border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
+    val glass = Modifier.glassDark(CircleShape)
     val metal = Modifier.metal(Stage, CircleShape)
     Column(Modifier.fillMaxSize().background(Color(0xFF0D0D0C)).imePadding()) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -164,12 +165,12 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
             }
             Box(Modifier.fillMaxWidth().height(112.dp).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent))))
             Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(Modifier.size(40.dp).then(glass).semantics { contentDescription = t("media.videoSend.close"); role = Role.Button }.press(scaleTo = 0.92f, onClick = onDone), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(44.dp).then(glass).semantics { contentDescription = t("media.videoSend.close"); role = Role.Button }.press(scaleTo = 0.92f, onClick = onDone), contentAlignment = Alignment.Center) {
                     Icon(Lucide.x, Color.White, size = 20.dp, stroke = 1.8f)
                 }
                 Spacer(Modifier.weight(1f))
                 if (canGif) Box(
-                    Modifier.height(32.dp).then(if (gif) metal else glass).semantics { contentDescription = t("media.videoSend.gif"); role = Role.Switch }
+                    Modifier.height(36.dp).then(if (gif) metal else glass).semantics { contentDescription = t("media.videoSend.gif"); role = Role.Switch }
                         .press(scaleTo = 0.96f) { gifOn = !gifOn }.padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) { Txt(t("thread.preview.gif"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 14.sp, letterSpacing = 0.72.sp), color = if (gif) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.85f), weight = FontWeight.Bold) }
@@ -177,7 +178,7 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
                     val (tw, th) = app.parley.android.data.Videos.targetSize(v.width, v.height, hd)
                     val compress = hd || minOf(v.width, v.height) > 720 || v.bitrate > 2_500_000 * 3 / 2
                     val goes = if (compress) (app.parley.android.data.Videos.bytesPerSecond(tw, th, hd) * v.durationS).toLong() else fileBytes
-                    Row(Modifier.height(32.dp).then(glass).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(Modifier.height(36.dp).then(glass).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Icon(Lucide.video, Color.White, size = 14.dp, stroke = 2f)
                         val small = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp, fontFeatureSettings = "tnum")
                         Txt(app.parley.android.data.Fmt.callDuration(maxOf(1L, Math.round(v.durationS))), small, color = Color.White, weight = FontWeight.SemiBold)
@@ -187,18 +188,18 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
                     }
                 }
                 if (!gif) Box(
-                    Modifier.size(40.dp).then(if (hd) Modifier.clip(CircleShape).background(Color.White) else glass).semantics { contentDescription = t("media.hd.label"); role = Role.Switch }
+                    Modifier.size(44.dp).then(if (hd) metal else glass).semantics { contentDescription = t("media.hd.label"); role = Role.Switch }
                         .press(scaleTo = 0.92f) { hd = !hd; hint = hd to System.currentTimeMillis() },
                     contentAlignment = Alignment.Center,
                 ) { Icon(Glyphs.hd, if (hd) Color(0xFF0D0D0C) else Color.White, size = 22.dp, stroke = 1.7f) }
                 if (!gif) Box(
-                    Modifier.size(40.dp).then(glass).semantics { contentDescription = t(if (sound) "media.viewer.mute" else "media.viewer.unmute"); role = Role.Switch }.press(scaleTo = 0.92f) { sound = !sound },
+                    Modifier.size(44.dp).then(glass).semantics { contentDescription = t(if (sound) "media.viewer.mute" else "media.viewer.unmute"); role = Role.Switch }.press(scaleTo = 0.92f) { sound = !sound },
                     contentAlignment = Alignment.Center,
                 ) { Icon(if (sound) Lucide.volume2 else Lucide.volumeX, Color.White, size = 19.dp, stroke = 1.8f) }
             }
             hint?.let { (on, _) ->
                 Row(
-                    Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp).clip(CircleShape).background(Color(0xB3121211)).padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
+                    Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp).glassDark(CircleShape).padding(start = 12.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(Glyphs.hd, if (on) Color.White else Color.White.copy(alpha = 0.55f), size = 18.dp, stroke = 1.8f)
@@ -207,7 +208,7 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
             }
         }
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.weight(1f).height(48.dp).fieldGlass(app.parley.android.ui.components.Stage).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).height(48.dp).glassDark(CircleShape).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
                     val style = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
                     if (once || caption.isEmpty()) Txt(t(if (once) "media.editor.noCaption" else "media.editor.caption"), style, color = Color.White.copy(alpha = 0.5f), maxLines = 1)

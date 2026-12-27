@@ -855,7 +855,7 @@ function ToolButton({ label, pressed, onClick, children }: { label: string; pres
       onClick={onClick}
       className={cn(
         "hit-area relative grid size-11 place-items-center rounded-full transition-[background-color,color,transform] duration-150 active:scale-[0.92] focus-light",
-        pressed ? "bg-white text-[#0d0d0c]" : "bg-white/[0.08] text-white hover:bg-white/[0.16]",
+        pressed ? "metal-bright" : "glass-dark",
       )}
     >
       {children}

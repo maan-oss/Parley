@@ -476,6 +476,8 @@ export const he: Translation<typeof en> = {
   "newContact.find": "יש להקליד את שם המשתמש שלו ב-Parley כדי למצוא אותו.",
   "newContact.none": "לאף אחד ב-Parley אין את שם המשתמש הזה.",
   "newContact.looking": "מחפש…",
+  "newContact.notHere": "עדיין לא ב-Parley",
+  "newContact.toPhone": "לשמור גם בטלפון",
   "plan.getTitle": "לשוחח עם כל מי שמגיע",
   "plan.getText": "Parley היא אפליקציית הודעות פרטית: צ׳אטים, שיחות ותוכניות. בחינם.",
   "plan.getButton": "להוריד את Parley",

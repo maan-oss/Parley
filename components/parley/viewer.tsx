@@ -1432,7 +1432,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       <Chrome shown={chrome && !flying && !held} fadeOut={barsFade} edge="bottom">
         <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
           {by && count > 1 && (
-            <span className="rounded-full bg-white/12 px-2.5 py-1 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>
+            <span className="rounded-full glass-clear px-3 py-1.5 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>
           )}
           {item.caption && <p dir="auto" className="max-h-[30vh] w-full overflow-y-auto px-3 text-center text-[15px] leading-relaxed text-white/90">{item.caption}</p>}
           {/* A loop plays by itself, silent, with no bar: a tap on the picture pauses it, and its play button shows when it stops. */}

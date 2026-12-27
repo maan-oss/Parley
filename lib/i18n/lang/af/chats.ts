@@ -464,6 +464,8 @@ export const af: Translation<typeof en> = {
   "newContact.find": "Tik hul gebruikersnaam op Parley om hulle te vind.",
   "newContact.none": "Niemand op Parley het daardie gebruikersnaam nie.",
   "newContact.looking": "Soek tans…",
+  "newContact.notHere": "Nog nie op Parley nie",
+  "newContact.toPhone": "Stoor ook op foon",
   "plan.getTitle": "Klets met almal wat gaan",
   "plan.getText": "Parley is ’n private boodskapper: kletse, oproepe en planne. Gratis.",
   "plan.getButton": "Kry Parley",

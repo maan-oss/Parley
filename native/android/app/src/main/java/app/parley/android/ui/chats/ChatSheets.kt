@@ -424,10 +424,10 @@ object FeedbackSheet {
 /** Invite someone (invite.tsx InviteSheet): your own link, with Copy, and the apps to send it through. */
 object InviteSheet {
     /** `title` and `message` for an invite to someone in particular (an imported chat's person, imports.tsx ContinueBar). */
-    fun open(title: String = t("settings.invite.title"), message: ((String) -> String)? = null) = Sheets.show(title) { _ -> Body(message) }
+    fun open(title: String = t("settings.invite.title"), message: ((String) -> String)? = null, to: String = "") = Sheets.show(title) { _ -> Body(message, to) }
 
     @Composable
-    private fun Body(custom: ((String) -> String)? = null) {
+    private fun Body(custom: ((String) -> String)? = null, to: String = "") {
         val c = P.colors
         val context = androidx.compose.ui.platform.LocalContext.current
         val url by produceState<String?>(null) {
@@ -460,7 +460,7 @@ object InviteSheet {
                 target("WhatsApp") { m: String, _: String -> openUri("https://wa.me/?text=${android.net.Uri.encode(m)}") },
                 target("Instagram") { m: String, _: String -> copy(m, t("settings.invite.pasteHint")); openUri("https://www.instagram.com/direct/inbox/") },
                 target("Telegram") { m: String, u: String -> openUri("https://t.me/share/url?url=${android.net.Uri.encode(u)}&text=${android.net.Uri.encode(m.replace(u, "").trim())}") },
-                target(t("settings.invite.sms")) { m: String, _: String -> openUri("sms:?&body=${android.net.Uri.encode(m)}") },
+                target(t("settings.invite.sms")) { m: String, _: String -> openUri("sms:${to.filter { it.isDigit() || it == '+' }}?&body=${android.net.Uri.encode(m)}") },
                 target(t("settings.invite.email")) { m: String, _: String -> openUri("mailto:?body=${android.net.Uri.encode(m)}") },
                 target(t("common.more")) { m: String, u: String ->
                     context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, m), null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))

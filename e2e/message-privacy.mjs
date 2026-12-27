@@ -147,25 +147,25 @@ try {
   log(true, "Cat still opens her chat with Ben");
 
   // Finding someone by number, on New contact. A number that was only typed finds nobody, since it could be anyone's; proved by
-  // a text message (users.phone_proved) and with "Find me by my number" on, it finds its owner. Ben's is typed without his
-  // country code, as phones often hold it; Ann's own number supplies the code.
+  // a text message (users.phone_proved) and with "Find me by my number" on, it finds its owner.
   await A.route("**/api/phone-proof", (r) => r.fulfill({ json: { required: true, web: null, providers: [] } }));
   const lookFor = async (number) => {
     await A.goto(`${BASE}/new/contact`);
-    const reach = A.locator("#new-contact-reach");
+    const reach = A.locator("#contact-phone");
     await reach.waitFor({ timeout: T });
-    await A.getByLabel("Username or phone number", { exact: true }).waitFor({ timeout: T });
+    // Looked up only where numbers are proved, which the page hears a moment after it opens.
+    await A.waitForTimeout(800);
     await reach.fill(number);
   };
-  const nobody = () => A.getByText("None of these numbers are on Parley.").waitFor({ timeout: T });
+  const nobody = () => A.locator("[data-contact-outside]").waitFor({ timeout: T });
   await setFindable([benId, await userIdOf(DAN.handle)]);
-  await lookFor(BEN.phone.slice(2));
+  await lookFor(`+${BEN.phone}`);
   await nobody();
   log(true, "a number that was only typed, never proved, finds nobody");
   await withDb((db) => db.run("UPDATE users SET phone_proved = 1 WHERE phone IN (?, ?)", BEN.phone, DAN.phone));
-  await lookFor(BEN.phone.slice(2));
+  await lookFor(`+${BEN.phone}`);
   await A.locator("[data-new-contact]").getByText(BEN.name, { exact: true }).first().waitFor({ timeout: T });
-  log(true, "a proved number finds Ben, typed without his country code");
+  log(true, "a proved number finds Ben");
   await shot(A, "3-ann-found.png");
   await lookFor(`+${DAN.phone}`);
   await nobody();

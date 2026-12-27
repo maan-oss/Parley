@@ -464,6 +464,8 @@ export const fil: Translation<typeof en> = {
   "newContact.find": "I-type ang username nila sa Parley para mahanap sila.",
   "newContact.none": "Walang tao sa Parley na may ganyang username.",
   "newContact.looking": "Hinahanap…",
+  "newContact.notHere": "Wala pa sa Parley",
+  "newContact.toPhone": "I-save din sa telepono",
   "plan.getTitle": "Makipag-chat sa lahat ng pupunta",
   "plan.getText": "Ang Parley ay pribadong messenger: chat, tawag at plano. Libre.",
   "plan.getButton": "Kunin ang Parley",

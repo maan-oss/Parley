@@ -464,6 +464,8 @@ export const ko: Translation<typeof en> = {
   "newContact.find": "찾으려면 상대의 Parley 사용자 이름을 입력하세요.",
   "newContact.none": "Parley에 그 사용자 이름을 쓰는 사람이 없어요.",
   "newContact.looking": "찾는 중…",
+  "newContact.notHere": "아직 Parley에 없음",
+  "newContact.toPhone": "휴대전화에도 저장",
   "plan.getTitle": "가는 모든 사람과 채팅하기",
   "plan.getText": "Parley는 비공개 메신저예요: 채팅, 통화, 약속. 무료예요.",
   "plan.getButton": "Parley 받기",

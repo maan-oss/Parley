@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
@@ -393,12 +394,12 @@ class ChatsScreenShots {
         for (gone in listOf("Scan QR code", "From your phone’s contacts", "Invite someone")) check(text(gone) == null) { "$gone is off this page" }
         // E2: New contact comes in and goes out in one move, with New chat still drawn behind it all the way.
         tap(text("New contact"))
-        val into = trace(50) { x(text("Name")) }
+        val into = trace(50) { x(text("First name")) }
         settle(400); shot("e2-new-contact")
         oneMove("new contact in", into)
         tap(says("Back") ?: says("Close"))
         val seen = mutableListOf<Boolean>()
-        val out = (0 until 45).map { i -> frame(); if (i in 8..30) shot("e2-leaving-%02d".format(i)); seen += text("New group") != null; x(text("Name")).let { v -> if (v > 392f) Float.NaN else v } }
+        val out = (0 until 45).map { i -> frame(); if (i in 8..30) shot("e2-leaving-%02d".format(i)); seen += text("New group") != null; x(text("First name")).let { v -> if (v > 392f) Float.NaN else v } }
         oneMove("new contact out", out)
         check(seen.all { it }) { "New chat drawn behind on every frame: $seen" }
         settle(500); shot("e2-back")
@@ -406,20 +407,38 @@ class ChatsScreenShots {
         val sam = friend("Sam Okafor")
         tap(text("New contact")); settle(900)
         val fields = compose.onAllNodes(hasSetTextAction())
-        val n0 = fields.fetchSemanticsNodes().size - 2
-        fields[n0].performTextInput("Sam from climbing"); frame(4)
-        fields[n0 + 1].performTextInput(sam.me()!!.handle)
+        // First name, last name, number, username.
+        val n0 = fields.fetchSemanticsNodes().size - 4
+        fields[n0].performTextInput("Sam"); frame(4)
+        fields[n0 + 1].performTextInput("from climbing"); frame(4)
+        fields[n0 + 3].performTextInput(sam.me()!!.handle)
         for (i in 0 until 200) { frame(4); Thread.sleep(40); if (text("@" + sam.me()!!.handle) != null) break }
         settle(400)
         tap(text("Add more")); settle(700)
         shot("e2-filled")
-        tap(text("Save"))
+        tap(says("Save"))
         val t0 = System.currentTimeMillis()
-        for (i in 0 until 600) { frame(4); Thread.sleep(40); if (text("New group") != null && text("Save") == null && text("Sam from climbing") != null) break }
+        for (i in 0 until 600) { frame(4); Thread.sleep(40); if (text("New group") != null && says("Save") == null && text("Sam from climbing") != null) break }
         println("TRACE saving a contact took ${System.currentTimeMillis() - t0} ms, name kept ${app.parley.android.data.ContactCards.nickname(sam.me()!!.id)}, chat ${repo.engine.chats().any { it.otherId == sam.me()!!.id }}, toast ${app.parley.android.ui.components.Toasts}, texts ${listOf("Save", "New group", "Sam from climbing", "Sam Okafor").map { text(it) != null }}")
         settle(900)
         shot("e2-saved")
         check(text("Sam from climbing") != null) { "kept, and under Your contacts by the name given" }
+        // Someone who isn't on Parley: kept by name and number, with an Invite, and opened again from there.
+        tap(text("New contact")); settle(900)
+        val again = compose.onAllNodes(hasSetTextAction()); val m0 = again.fetchSemanticsNodes().size - 4
+        again[m0].performTextInput("Aunt"); frame(4); again[m0 + 1].performTextInput("Rose"); frame(4)
+        again[m0 + 2].performTextInput("+61 412 345 678"); settle(900); shot("e3-outside")
+        tap(says("Save"))
+        for (i in 0 until 400) { frame(4); Thread.sleep(40); if (text("Not on Parley yet") != null && text("Aunt Rose") != null && says("Save") == null) break }
+        settle(900); shot("e3-outside-listed")
+        val kept = app.parley.android.data.ContactCards.cards.value.entries.single { app.parley.android.data.ContactCards.outside(it.key) }.value
+        check(kept.nickname == "Aunt Rose" && kept.phone.filter(Char::isDigit) == "61412345678") { "kept: $kept" }
+        check(text("Invite") != null) { "with an Invite" }
+        tap(text("Aunt Rose")); settle(1300); shot("e3-outside-edit")
+        tap(text("Delete contact")); settle(1000); shot("e3-outside-delete")
+        compose.onAllNodesWithText("Delete").onLast().performClick()
+        for (i in 0 until 300) { frame(4); Thread.sleep(40); if (app.parley.android.data.ContactCards.cards.value.keys.none { app.parley.android.data.ContactCards.outside(it) }) break }
+        check(app.parley.android.data.ContactCards.cards.value.keys.none { app.parley.android.data.ContactCards.outside(it) }) { "deleted" }
     }
 
     // 201: the search opening, looked at every 8 ms, so a blink of a single drawn frame shows.

@@ -2716,8 +2716,8 @@ export function PhotoEditor({
               ref={trashRef}
               data-over={dragging.over || undefined}
               className={cn(
-                "grid size-14 place-items-center rounded-full border text-white backdrop-blur-md transition-[background-color,border-color,transform] duration-150",
-                dragging.over ? "scale-[1.18] border-transparent bg-(--danger)" : "border-white/25 bg-black/45",
+                "grid size-14 place-items-center rounded-full text-white transition-[background-color,border-color,transform] duration-150",
+                dragging.over ? "scale-[1.18] border-transparent bg-(--danger)" : "glass-dark",
               )}
             >
               <Trash2 size={22} strokeWidth={1.9} />

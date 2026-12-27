@@ -464,6 +464,8 @@ export const te: Translation<typeof en> = {
   "newContact.find": "వారిని కనుగొనడానికి Parleyలో వారి వినియోగదారు పేరు టైప్ చేయండి.",
   "newContact.none": "Parleyలో ఎవరికీ ఆ వినియోగదారు పేరు లేదు.",
   "newContact.looking": "వెతుకుతోంది…",
+  "newContact.notHere": "ఇంకా Parleyలో లేరు",
+  "newContact.toPhone": "ఫోన్‌లో కూడా సేవ్ చేయండి",
   "plan.getTitle": "వెళ్లేవారందరితో చాట్ చేయండి",
   "plan.getText": "Parley ఒక ప్రైవేట్ మెసెంజర్: చాట్‌లు, కాల్‌లు, ప్లాన్‌లు. ఉచితం.",
   "plan.getButton": "Parley పొందండి",

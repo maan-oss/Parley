@@ -465,6 +465,8 @@ export const fr: Translation<typeof en> = {
   "newContact.find": "Saisissez son nom d'utilisateur Parley pour le trouver.",
   "newContact.none": "Personne sur Parley n'a ce nom d'utilisateur.",
   "newContact.looking": "Recherche…",
+  "newContact.notHere": "Pas encore sur Parley",
+  "newContact.toPhone": "Enregistrer aussi sur le téléphone",
   "plan.getTitle": "Discutez avec tous les participants",
   "plan.getText": "Parley est une messagerie privée : discussions, appels et sorties. Gratuit.",
   "plan.getButton": "Obtenir Parley",

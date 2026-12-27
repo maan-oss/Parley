@@ -464,6 +464,8 @@ export const sv: Translation<typeof en> = {
   "newContact.find": "Skriv personens användarnamn på Parley för att hitta hen.",
   "newContact.none": "Ingen på Parley har det användarnamnet.",
   "newContact.looking": "Söker…",
+  "newContact.notHere": "Inte på Parley än",
+  "newContact.toPhone": "Spara i telefonen också",
   "plan.getTitle": "Chatta med alla som kommer",
   "plan.getText": "Parley är en privat meddelandeapp: chattar, samtal och planer. Gratis.",
   "plan.getButton": "Skaffa Parley",

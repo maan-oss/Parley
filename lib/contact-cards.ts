@@ -69,6 +69,10 @@ export function cleanCards(raw: unknown): ContactCards {
   return Object.fromEntries(entries);
 }
 
+// Someone kept who isn't on Parley (yet): the card has an id of its own, and no account behind it (ContactCards.kt).
+export const isOutside = (id: string) => id.startsWith("c-");
+export const newOutsideId = () => `c-${crypto.randomUUID().slice(0, 18)}`;
+
 // Whether a number someone typed is a valid one to keep.
 export const phoneOk = (v: string) => !v.trim() || PHONE.test(v.trim());
 export const emailOk = (v: string) => !v.trim() || EMAIL.test(v.trim());

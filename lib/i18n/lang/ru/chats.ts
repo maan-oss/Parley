@@ -496,6 +496,8 @@ export const ru: Translation<typeof en> = {
   "newContact.find": "Введите его имя пользователя в Parley, чтобы найти.",
   "newContact.none": "В Parley нет никого с таким именем пользователя.",
   "newContact.looking": "Поиск…",
+  "newContact.notHere": "Ещё нет в Parley",
+  "newContact.toPhone": "Сохранить и в телефоне",
   "plan.getTitle": "Общайтесь со всеми, кто идёт",
   "plan.getText": "Parley — частный мессенджер: чаты, звонки и планы. Бесплатно.",
   "plan.getButton": "Скачать Parley",

@@ -464,6 +464,8 @@ export const rw: Translation<typeof en> = {
   "newContact.find": "Andika izina rye ry'ukoresha kuri Parley kugira ngo umubone.",
   "newContact.none": "Nta muntu kuri Parley ufite iryo zina ry'ukoresha.",
   "newContact.looking": "Birashakishwa…",
+  "newContact.notHere": "Ntarajya kuri Parley",
+  "newContact.toPhone": "Bika no muri telefone",
   "plan.getTitle": "Ganira n'abazaza bose",
   "plan.getText": "Parley ni porogaramu yo kohererezanya ubutumwa wenyine: ibiganiro, guhamagara n'imigambi. Ni ubuntu.",
   "plan.getButton": "Bona Parley",

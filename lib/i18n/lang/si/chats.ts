@@ -464,6 +464,8 @@ export const si: Translation<typeof en> = {
   "newContact.find": "ඔවුන් සොයා ගැනීමට Parley හි ඔවුන්ගේ පරිශීලක නාමය ටයිප් කරන්න.",
   "newContact.none": "Parley හි කිසිවෙකුට එම පරිශීලක නාමය නැත.",
   "newContact.looking": "සොයමින්…",
+  "newContact.notHere": "තවම Parley හි නැත",
+  "newContact.toPhone": "දුරකථනයේද සුරකින්න",
   "plan.getTitle": "යන සියලු දෙනා සමඟ කතාබහ කරන්න",
   "plan.getText": "Parley යනු පුද්ගලික පණිවිඩකරුවෙකි: කතාබහ, ඇමතුම් සහ සැලසුම්. නොමිලේ.",
   "plan.getButton": "Parley ලබා ගන්න",

@@ -2127,18 +2127,27 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
 
 /* Clear glass over a picture or a camera (a viewer's keys, a photo's marks): a breath of shade so white marks read, the same
    frost and rim as the rest. */
+/* What floats over someone's picture or video: one smoked glass (glass-dark, and glass-clear where it lies in a chat or turns
+   light over a light picture), and one pale glass for a light page of an update (glass-pale). The same everywhere, with one lit edge. */
 @utility glass-clear {
-  background-color: rgb(20 20 20 / 0.3);
-  -webkit-backdrop-filter: blur(3px) saturate(1.4) var(--lg-lens,);
-  backdrop-filter: blur(3px) saturate(1.4) var(--lg-lens,);
+  background-color: rgb(44 42 40 / 0.68);
+  -webkit-backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
+  backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
+  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.42), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.3), inset 0 5px 6px -5px rgb(255 255 255 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.2);
   color: #fff;
-  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.5), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.36), inset 0 5px 6px -5px rgb(255 255 255 / 0.2), 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.16);
+}
+@utility glass-pale {
+  background-color: rgb(255 253 249 / 0.62);
+  -webkit-backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
+  backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
+  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.1);
+  color: #1d1b18;
 }
 
 /* Over a light picture or a pale card, clear glass is light with dark marks: white ones on it couldn't be read. */
 [data-light].glass-clear,
 [data-light] > .glass-clear {
-  background-color: rgb(255 255 255 / 0.5);
+  background-color: rgb(255 253 249 / 0.62);
   color: #1d1b18;
 }
 [data-light].key-row > button:active {
@@ -2161,13 +2170,12 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
 }
 
 @utility glass-dark {
-  /* What floats over someone's picture: always as dark, with white on it, whatever the picture is. */
-  background-color: rgb(25 24 22 / 0.66);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
-  backdrop-filter: blur(12px) saturate(1.4);
+  background-color: rgb(44 42 40 / 0.68);
+  -webkit-backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
+  backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
   border: 1px solid transparent;
   background-origin: border-box;
-  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.36), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.28), inset 0 5px 6px -5px rgb(255 255 255 / 0.13), 0 0 0 0.5px rgb(0 0 0 / 0.36), 0 6px 18px rgb(0 0 0 / 0.24);
+  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.42), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.3), inset 0 5px 6px -5px rgb(255 255 255 / 0.16), 0 0 0 0.5px rgb(0 0 0 / 0.3), 0 6px 18px rgb(0 0 0 / 0.2);
   color: #fff;
 }
 

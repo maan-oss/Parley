@@ -1090,7 +1090,7 @@ fun PhotoEditor(
                 over?.invoke()
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(
-                    Modifier.weight(1f).height(44.dp).glassDark(CircleShape).padding(start = 16.dp, end = 6.dp),
+                    Modifier.weight(1f).height(44.dp).glassDark(CircleShape).padding(start = 18.dp, end = 5.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Box(Modifier.weight(1f)) {
@@ -1175,8 +1175,7 @@ fun PhotoEditor(
         ) {
             val k by animateFloatAsState(if (st.overBin) 1.18f else 1f, spring(stiffness = 600f), label = "bin")
             Box(
-                Modifier.size(56.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = k; scaleY = k }.clip(CircleShape).background(if (st.overBin) P.colors.danger else Color.Black.copy(alpha = 0.45f))
-                    .border(1.dp, if (st.overBin) Color.Transparent else Color.White.copy(alpha = 0.25f), CircleShape),
+                Modifier.size(56.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = k; scaleY = k }.then(if (st.overBin) Modifier.clip(CircleShape).background(P.colors.danger) else Modifier.glassDark(CircleShape)),
                 contentAlignment = Alignment.Center,
             ) { Icon(Lucide.trash2, Color.White, size = 22.dp, stroke = 1.9f) }
             if (st.dragging == null) Box(
@@ -1186,7 +1185,7 @@ fun PhotoEditor(
         }
 
         // Writing: the photo dims, the words are written large in the middle, and their looks sit above the keyboard.
-        st.typing?.let { ty -> TextWriter(ty, stageWdp, if (story) card.top else above) { finishText(stageWdp) } }
+        app.parley.android.ui.components.GlassOver(glass) { st.typing?.let { ty -> TextWriter(ty, stageWdp, if (story) card.top else above) { finishText(stageWdp) } } }
     }
 }
 
@@ -1581,11 +1580,11 @@ private fun TextKey(label: String, onClick: () -> Unit) {
 internal fun Modifier.brightMetal(shape: androidx.compose.ui.graphics.Shape): Modifier =
     this.metal(Stage, shape)
 
-private fun Modifier.glassDarkPill(): Modifier = this.clip(CircleShape).background(Color(0xB3121211)).border(1.dp, Color.White.copy(alpha = 0.14f), CircleShape)
+private fun Modifier.glassDarkPill(): Modifier = this.glassDark(CircleShape)
 
 @Composable
 private fun DoneKey(onClick: () -> Unit) {
-    Box(Modifier.height(40.dp).brightMetal(CircleShape).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.height(44.dp).brightMetal(CircleShape).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
         Txt(t("common.done"), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), color = Color(0xFF1F1D1A), weight = FontWeight.SemiBold, maxLines = 1)
     }
 }
@@ -1647,13 +1646,11 @@ private fun DrawDock(st: Editor) {
     // The colours, above the dock: the colour, how dark, how see-through.
     AnimatedVisibility(st.colourOpen && st.brush != "eraser", enter = fadeIn(tween(140)) + slideInVertically(spring(stiffness = 500f)) { it / 8 }, exit = fadeOut(tween(120)) + slideOutVertically { it / 10 }) {
         Box(
-            Modifier.padding(bottom = 12.dp).widthIn(max = 340.dp).fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color(0xEB1B1A18))
-                .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(26.dp)).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 16.dp),
+            Modifier.padding(bottom = 12.dp).widthIn(max = 340.dp).fillMaxWidth().glassDark(RoundedCornerShape(26.dp)).padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 16.dp),
         ) { ColourPicker(st.penColor, alpha = true, light = false) { st.penColor = it } }
     }
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(26.dp)).background(Color(0xCC161614))
-            .border(1.dp, Color.White.copy(alpha = 0.09f), RoundedCornerShape(26.dp)).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
+        Modifier.fillMaxWidth().glassDark(RoundedCornerShape(26.dp)).padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -1769,7 +1766,7 @@ internal fun TextWriter(ty: Typing, stageWdp: Float, barTop: Float? = null, onDo
                 contentAlignment = Alignment.BottomCenter,
             ) {
                 val shape = RoundedCornerShape(if (folded) 24.dp else 26.dp)
-                Box(Modifier.clip(shape).background(Color(0xCC161614)).border(1.dp, Color.White.copy(alpha = 0.09f), shape).animateContentSizeSpring()) {
+                Box(Modifier.glassDark(shape).animateContentSizeSpring()) {
                     if (folded) {
                         Row(
                             Modifier.height(48.dp).semantics { contentDescription = t("media.editor.look"); role = Role.Button }.press(scaleTo = 0.97f) { toolsOpen = true; keyboard?.hide(); focusManager.clearFocus() }.padding(start = 16.dp, end = 14.dp),

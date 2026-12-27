@@ -464,6 +464,8 @@ export const hu: Translation<typeof en> = {
   "newContact.find": "A megtalálásához írd be a Parley-felhasználónevét.",
   "newContact.none": "Senkinek sincs ilyen felhasználóneve a Parley-n.",
   "newContact.looking": "Keresés…",
+  "newContact.notHere": "Még nincs a Parleyn",
+  "newContact.toPhone": "Mentés a telefonra is",
   "plan.getTitle": "Cseveg mindenkivel, aki jön",
   "plan.getText": "A Parley privát üzenetküldő: csevegések, hívások és tervek. Ingyenes.",
   "plan.getButton": "Parley letöltése",

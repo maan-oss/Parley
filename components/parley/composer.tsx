@@ -2895,7 +2895,7 @@ function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove
         )}
       </div>
       <div className="absolute start-2 bottom-3 flex gap-1.5">
-        <button type="button" onClick={onHd} aria-pressed={hd} aria-label="HD" className={cn("h-7 rounded-full px-2.5 text-[12px] font-bold backdrop-blur-sm active:scale-90", hd ? "bg-white text-black" : "bg-black/50 text-white")}>
+        <button type="button" onClick={onHd} aria-pressed={hd} aria-label="HD" className={cn("h-7 rounded-full px-2.5 text-[12px] font-bold active:scale-90", hd ? "metal-bright" : "glass-clear")}>
           HD
         </button>
         {one && (

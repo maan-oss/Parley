@@ -464,6 +464,8 @@ export const bn: Translation<typeof en> = {
   "newContact.find": "খুঁজে পেতে Parley-তে তাদের ইউজারনেম লিখুন।",
   "newContact.none": "Parley-তে এই ইউজারনেমে কেউ নেই।",
   "newContact.looking": "খোঁজা হচ্ছে…",
+  "newContact.notHere": "এখনও Parley-তে নেই",
+  "newContact.toPhone": "ফোনেও সেভ করুন",
   "plan.getTitle": "যারা যাচ্ছেন সবার সাথে চ্যাট করুন",
   "plan.getText": "Parley একটি প্রাইভেট মেসেঞ্জার: চ্যাট, কল আর প্ল্যান। বিনামূল্যে।",
   "plan.getButton": "Parley নিন",

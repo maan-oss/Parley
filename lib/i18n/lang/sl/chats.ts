@@ -506,6 +506,8 @@ export const sl: Translation<typeof en> = {
   "newContact.find": "Vnesite njegovo uporabniško ime v Parleyju, da ga najdete.",
   "newContact.none": "Nihče v Parleyju nima tega uporabniškega imena.",
   "newContact.looking": "Iskanje…",
+  "newContact.notHere": "Še ni na Parley",
+  "newContact.toPhone": "Shrani tudi v telefon",
   "plan.getTitle": "Klepetajte z vsemi, ki pridejo",
   "plan.getText": "Parley je zasebna aplikacija za sporočanje: klepeti, klici in načrti. Brezplačno.",
   "plan.getButton": "Prenesi Parley",

@@ -464,6 +464,8 @@ export const ms: Translation<typeof en> = {
   "newContact.find": "Taip nama pengguna Parley mereka untuk mencarinya.",
   "newContact.none": "Tiada sesiapa di Parley yang menggunakan nama pengguna itu.",
   "newContact.looking": "Mencari…",
+  "newContact.notHere": "Belum ada di Parley",
+  "newContact.toPhone": "Simpan ke telefon juga",
   "plan.getTitle": "Bersembang dengan semua yang hadir",
   "plan.getText": "Parley ialah aplikasi pesanan peribadi: sembang, panggilan dan rancangan. Percuma.",
   "plan.getButton": "Dapatkan Parley",

@@ -26,6 +26,11 @@ object ContactCards {
     private val EMAIL = Regex("^[^\\s@]{1,64}@[^\\s@]{1,100}\\.[^\\s@]{2,24}$")
     private val ID = Regex("^[A-Za-z0-9_-]{1,64}$")
 
+    /** Someone kept who isn't on Parley (yet): the card has an id of its own, and no account behind it. Older apps carry it along unseen. */
+    private const val OUTSIDE = "c-"
+    fun outside(id: String) = id.startsWith(OUTSIDE)
+    fun newOutside() = OUTSIDE + java.util.UUID.randomUUID().toString().take(18)
+
     fun phoneOk(v: String) = v.isBlank() || PHONE.matches(v.trim())
     fun emailOk(v: String) = v.isBlank() || EMAIL.matches(v.trim())
 

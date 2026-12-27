@@ -464,6 +464,8 @@ export const id: Translation<typeof en> = {
   "newContact.find": "Ketik nama pengguna Parley-nya untuk menemukannya.",
   "newContact.none": "Tidak ada yang memakai nama pengguna itu di Parley.",
   "newContact.looking": "Mencari…",
+  "newContact.notHere": "Belum ada di Parley",
+  "newContact.toPhone": "Simpan juga ke ponsel",
   "plan.getTitle": "Mengobrol dengan semua yang datang",
   "plan.getText": "Parley adalah messenger pribadi: chat, panggilan, dan rencana. Gratis.",
   "plan.getButton": "Dapatkan Parley",

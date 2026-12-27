@@ -41,77 +41,69 @@ import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 /**
- * contact-edit.tsx: Edit contact. The person's own name for someone, and a number, an email, a home address and a note, which
- * only their own devices can read (ContactCards: sealed by the engine before it leaves). Their own name stays on their profile,
- * shown under the field; one taken off the person's contacts can be added back from here.
+ * contact-edit.tsx: Edit contact, the form New contact has (ContactForm.kt). The person's own name for someone, and a number, an
+ * email, a home address and a note, which only their own devices can read (ContactCards: sealed by the engine before it leaves).
+ * Their own name stays on their profile, shown under their picture; one taken off the person's contacts can be added back here.
  */
 object ContactEdit {
-    fun open(userId: String) = Sheets.show(t("info.contact.edit")) { close -> Form(userId, close) }
+    fun open(id: String) = Sheets.show(app.parley.android.ui.components.SheetSpec(t("info.contact.edit")) { close -> Form(id, close) }.apply { centred = true })
 
     @Composable
-    private fun Form(userId: String, close: () -> Unit) {
-        val c = P.colors
+    private fun Form(id: String, close: () -> Unit) {
         val repo = ParleyApp.instance.repo
         val scope = rememberCoroutineScope()
-        val was = remember { ContactCards.cards.value[userId] ?: ContactCards.Card() }
-        val own = remember { repo.profileName(userId) ?: repo.person(userId)?.name.orEmpty() }
-        var nickname by remember { mutableStateOf(was.nickname) }
-        var phone by remember { mutableStateOf(was.phone) }
-        var email by remember { mutableStateOf(was.email) }
-        var address by remember { mutableStateOf(was.address) }
-        var note by remember { mutableStateOf(was.note) }
+        val spec = app.parley.android.ui.components.LocalSheet.current
+        // Someone kept who isn't on Parley: found here once they are, and their card moves over to them.
+        val outside = remember { ContactCards.outside(id) }
+        val was = remember { ContactCards.cards.value[id] ?: ContactCards.Card() }
+        val person = remember { if (outside) null else repo.person(id) }
+        val own = remember { if (outside) "" else repo.profileName(id) ?: person?.name.orEmpty() }
+        val d = remember { ContactDraft(was, was.nickname.ifEmpty { own }, if (outside) null else id) }
         var busy by remember { mutableStateOf(false) }
         val removed = remember {
-            runCatching { org.json.JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == userId } } ?: false
+            !outside && runCatching { org.json.JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == id } } ?: false
         }
         var added by remember { mutableStateOf(false) }
-        val valid = ContactCards.phoneOk(phone) && ContactCards.emailOk(email)
+        fun take(value: Boolean) { scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "removeContact").put("userId", id).put("value", value).toString()) } } }
         fun save() {
-            if (!valid || busy) return
+            if (!d.valid || busy) return
             busy = true
             scope.launch {
-                val ok = ContactCards.save(userId, ContactCards.Card(if (nickname.trim() == own) "" else nickname, phone, email, address, note))
+                val now = d.who
+                val ok = if (now == null) ContactCards.save(id, d.card(own))
+                else (repo.chats.value.any { it.kind == "direct" && it.otherId == now.id } || repo.openDirect(now.id) != null) &&
+                    ContactCards.save(now.id, d.card(now.name)) && ContactCards.save(id, ContactCards.Card())
                 busy = false
                 if (ok) { Toasts.show(t("info.contact.saved")); close() } else Toasts.show(t("errors.network"))
             }
         }
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                FloatField(nickname, { nickname = it.take(ContactCards.NICKNAME_MAX) }, t("info.contact.nickname"), Modifier.padding(top = 6.dp), capitalize = true)
-            }
-            FloatField(phone, { phone = it.take(ContactCards.PHONE_MAX) }, t("settings.phone.title"), keyboard = KeyboardType.Phone)
-            FloatField(email, { email = it.take(ContactCards.EMAIL_MAX) }, t("info.business.email"), keyboard = KeyboardType.Email)
-            FloatField(address, { address = it.take(ContactCards.ADDRESS_MAX) }, t("info.business.address"), grows = true, capitalize = true)
-            FloatField(note, { note = it.take(ContactCards.NOTE_MAX) }, t("calls.schedule.note"), lines = 3, ime = ImeAction.Default, capitalize = true)
-            if (!valid) Txt(t("info.contact.invalid"), P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp))
-            if (removed && !added) Row(
-                Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) {
-                    added = true
-                    scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "removeContact").put("userId", userId).put("value", false).toString()) } }
-                    Toasts.show(t("info.contact.added", "name" to own.substringBefore(' ')))
-                }.padding(horizontal = 16.dp, vertical = 15.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        androidx.compose.runtime.SideEffect { spec?.done = if (d.valid && !busy) ({ save() }) else null }
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 28.dp)) {
+            ContactFields(
+                d,
+                {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        ContactPicture(d.name.ifBlank { own }, person?.hue ?: d.who?.hue, person?.photo ?: d.who?.photo.orEmpty())
+                        // Who they are on Parley, whatever they are called here.
+                        person?.let { Txt((if (own != d.name) "$own  " else "") + "@" + it.handle, P.type.subhead, color = P.colors.mutedForeground, maxLines = 1) }
+                    }
+                },
+                username = outside,
+                onInvite = if (outside && d.who == null && !d.looking && !d.nobody) ({ inviteOutside(d.name, d.phone) }) else null,
             ) {
-                Icon(Lucide.userPlus, c.foreground, size = 20.dp, stroke = 1.8f)
-                Txt(t("info.contact.add"), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium)
-            }
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Button(t("common.cancel"), Modifier.weight(1f), ButtonKind.Glass) { close() }
-                Button(t("common.save"), Modifier.weight(1f), enabled = valid && !busy, busy = busy) { save() }
-            }
-            // Delete contact, last and in red (as the contacts app ends its edit page): asked first, the chat stays.
-            if (!removed && !added) Row(
-                Modifier.fillMaxWidth().padding(top = 2.dp).glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) {
-                    app.parley.android.ui.components.Confirm.show(t("info.contact.deleteTitle", "name" to own), t("info.contact.deleteBody"), t("info.contact.delete"), danger = true) {
-                        scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "removeContact").put("userId", userId).put("value", true).toString()) } }
-                        Toasts.show(t("info.contact.deleted", "name" to own.substringBefore(' ')))
+                if (removed && !added) FormRow(Lucide.userPlus, t("info.contact.add")) {
+                    added = true
+                    take(false)
+                    Toasts.show(t("info.contact.added", "name" to own.substringBefore(' ')))
+                } else FormRow(Lucide.userMinus, t("info.contact.delete"), danger = true) {
+                    // Last and in red, as the contacts app ends its edit page: asked first, and a chat stays.
+                    val called = own.ifEmpty { was.nickname }
+                    app.parley.android.ui.components.Confirm.show(t("info.contact.deleteTitle", "name" to called), if (outside) "" else t("info.contact.deleteBody"), t("common.delete"), danger = true) {
+                        if (outside) scope.launch { ContactCards.save(id, ContactCards.Card()) } else take(true)
+                        Toasts.show(t("info.contact.deleted", "name" to called.substringBefore(' ')))
                         close()
                     }
-                }.padding(horizontal = 16.dp, vertical = 15.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Icon(Lucide.userMinus, c.danger, size = 20.dp, stroke = 1.8f)
-                Txt(t("info.contact.delete"), P.type.body.copy(fontSize = 15.5.sp), color = c.danger, weight = FontWeight.Medium)
+                }
             }
         }
     }

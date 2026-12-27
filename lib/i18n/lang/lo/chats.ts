@@ -464,6 +464,8 @@ export const lo: Translation<typeof en> = {
   "newContact.find": "ພິມຊື່ຜູ້ໃຊ້ Parley ຂອງເຂົາເພື່ອຊອກຫາ.",
   "newContact.none": "ບໍ່ມີໃຜໃນ Parley ໃຊ້ຊື່ຜູ້ໃຊ້ນັ້ນ.",
   "newContact.looking": "ກຳລັງຊອກຫາ…",
+  "newContact.notHere": "ຍັງບໍ່ຢູ່ໃນ Parley",
+  "newContact.toPhone": "ບັນທຶກໃສ່ໂທລະສັບນຳ",
   "plan.getTitle": "ສົນທະນາກັບທຸກຄົນທີ່ໄປ",
   "plan.getText": "Parley ແມ່ນແອັບສົ່ງຂໍ້ຄວາມສ່ວນຕົວ: ແຊັດ, ໂທ ແລະ ແຜນ. ຟຣີ.",
   "plan.getButton": "ຮັບ Parley",

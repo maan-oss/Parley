@@ -464,6 +464,8 @@ export const kn: Translation<typeof en> = {
   "newContact.find": "ಅವರನ್ನು ಹುಡುಕಲು Parley ನಲ್ಲಿರುವ ಅವರ ಬಳಕೆದಾರ ಹೆಸರು ಟೈಪ್ ಮಾಡಿ.",
   "newContact.none": "Parley ನಲ್ಲಿ ಯಾರಿಗೂ ಆ ಬಳಕೆದಾರ ಹೆಸರಿಲ್ಲ.",
   "newContact.looking": "ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
+  "newContact.notHere": "ಇನ್ನೂ Parley ನಲ್ಲಿಲ್ಲ",
+  "newContact.toPhone": "ಫೋನ್‌ನಲ್ಲೂ ಉಳಿಸಿ",
   "plan.getTitle": "ಹೋಗುವ ಎಲ್ಲರೊಂದಿಗೆ ಚಾಟ್ ಮಾಡಿ",
   "plan.getText": "Parley ಖಾಸಗಿ ಮೆಸೆಂಜರ್: ಚಾಟ್, ಕರೆ ಮತ್ತು ಯೋಜನೆಗಳು. ಉಚಿತ.",
   "plan.getButton": "Parley ಪಡೆಯಿರಿ",

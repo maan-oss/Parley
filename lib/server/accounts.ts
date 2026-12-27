@@ -430,7 +430,8 @@ function likeText(text: string): string {
 // Partial match on name or username, or the whole phone number. Phone numbers are never listed: a search for one
 // finds only the account that has exactly that number, so the directory can't be walked by number.
 export async function searchDirectory(viewerId: string, query: string): Promise<User[]> {
-  const q = query.trim().toLowerCase();
+  // "@name" is how a username is written: the @ is no part of it.
+  const q = query.trim().toLowerCase().replace(/^@/, "");
   if (q.length < 2) return [];
   const digits = q.replace(/\D/g, "");
   const phone = digits.length >= 6 && digits.length <= 15 ? digits : "";

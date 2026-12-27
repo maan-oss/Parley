@@ -464,6 +464,8 @@ export const ur: Translation<typeof en> = {
   "newContact.find": "انہیں ڈھونڈنے کے لیے Parley پر ان کا یوزر نیم لکھیں۔",
   "newContact.none": "Parley پر کسی کا یہ یوزر نیم نہیں ہے۔",
   "newContact.looking": "تلاش ہو رہی ہے…",
+  "newContact.notHere": "ابھی Parley پر نہیں",
+  "newContact.toPhone": "فون میں بھی محفوظ کریں",
   "plan.getTitle": "جانے والے سب سے چیٹ کریں",
   "plan.getText": "Parley ایک نجی میسنجر ہے: چیٹ، کال اور پلان۔ مفت۔",
   "plan.getButton": "Parley حاصل کریں",
