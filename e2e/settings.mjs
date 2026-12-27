@@ -315,7 +315,7 @@ try {
   await check("the default timer is saved", A.getByText("New chats start with 24 hours").first().waitFor({ timeout: T }));
   await shot(A, "8-chat-settings.png");
   const cyChat = await openChatWith(A, CY);
-  await check("a new chat takes the default timer", A.getByText("Disappearing after 24 hours").first().waitFor({ timeout: T }));
+  await check("a new chat takes the default timer", A.locator("[data-chat-intro]").getByText("24 hours").first().waitFor({ timeout: T }));
   await A.goto(`${cyChat}/info`);
   await check("its info screen shows the timer, and can still change it", A.getByText("Messages go after 24 hours", { exact: true }).waitFor({ timeout: T }));
   await A.goto(cyChat);

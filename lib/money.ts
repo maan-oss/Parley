@@ -48,6 +48,20 @@ export function formatPrice(price: number, currency: string, locale: string): st
   }
 }
 
+// A sum that has to fit: as it is up to nine characters, then the language's own short way ("$11.11M"), never rounded up.
+export function shortPrice(price: number, currency: string, locale: string): string {
+  const full = formatPrice(price, currency, locale);
+  if (full.length <= 9 || price < 1_000_000) return full;
+  const value = price / 10 ** minorDigits(currency);
+  try {
+    const f = new Intl.NumberFormat(locale, { style: "currency", currency, currencyDisplay: "narrowSymbol", notation: "compact", maximumFractionDigits: 2, roundingMode: "trunc" } as Intl.NumberFormatOptions);
+    const short = f.format(value);
+    return short.length < full.length ? short : full;
+  } catch {
+    return full;
+  }
+}
+
 // The country a device's clock is set for, where that says more than its language: someone in India often has their phone
 // in US English, and would be given dollars by its language alone. Only zones that are a single country are read.
 const ZONE_REGION: Record<string, string> = {

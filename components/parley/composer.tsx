@@ -1978,6 +1978,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   useLayoutEffect(() => {
     panelActs.current = { insertEmoji, deleteBack, sendSticker, sendGif, growDock };
   });
+  const worded = text.length > 0;
   const emojiPanel = useMemo(
     () => (
       <EmojiPanel
@@ -1986,6 +1987,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         ahead={!emojiSeen}
         onPick={(e) => panelActs.current.insertEmoji(e)}
         onDelete={() => panelActs.current.deleteBack()}
+        canDelete={worded}
         onSticker={broadcast || wordsOnly ? undefined : (pick) => panelActs.current.sendSticker(pick)}
         // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
         // leaves it where it was.
@@ -2003,7 +2005,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         onBrowse={docked ? () => panelActs.current.growDock() : undefined}
       />
     ),
-    [broadcast, docked, emojiSeen, wordsOnly],
+    [broadcast, docked, emojiSeen, wordsOnly, worded],
   );
   if (disabled) {
     return (

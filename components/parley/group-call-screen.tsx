@@ -1347,7 +1347,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
           title={chat.name}
           status={
             <>
-              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("thread.intro.short")} />
               <CallStatusLine className="truncate tabular-nums" text={statusText} running={timerShown} />
             </>
           }
@@ -1386,7 +1386,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
           title={chat.name}
           status={
             <>
-              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("thread.intro.short")} />
               <CallStatusLine className="truncate tabular-nums" text={statusText} running={timerShown} />
             </>
           }

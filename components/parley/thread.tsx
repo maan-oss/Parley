@@ -1854,7 +1854,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 one-to-one chat or a group it is WhatsApp's notice that the chat is end-to-end encrypted (README: End-to-end
                 encryption). It only says so: the safety number, and what a group seals, are behind ⋯ on the info page. */}
             {/* Clear of the pin's tab at the side, when there is one, at the same height as without it. */}
-            <div data-glass-dark={glassTone.top ? "" : undefined} className={cn("mt-4 mb-3 flex justify-center px-2", pinnedList.length > 0 && "max-md:px-[50px]")}>
+            <div data-glass-dark={glassTone.top ? "" : undefined} className={cn("mt-4 mb-3 flex justify-center px-2", search !== null && "hidden", pinnedList.length > 0 && "max-md:px-[50px]")}>
               {(() => {
                 const Icon = chat.kind === "announcement" ? Megaphone : Lock;
                 const words = selfChat
@@ -1868,7 +1868,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <Icon aria-hidden size={11} strokeWidth={2.3} className="me-1 inline-block align-[-1px] text-foreground/60" />
                     <span>{words}</span>
                     {chat.disappearing !== "off" && (
-                      <span className="block text-foreground/70">{t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}</span>
+                      <span className="ms-3 inline-block text-foreground/75" title={t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}>
+                        <Timer aria-hidden size={12} strokeWidth={2.2} className="me-1 inline-block align-[-2px] text-foreground/60" />
+                        {disappearingLength(chat.disappearing, locale)}
+                      </span>
                     )}
                   </>
                 );
@@ -1877,7 +1880,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 // last. The lines are not balanced: balanced lines are shorter than the box, which keeps its width, and the note
                 // showed empty space at both sides.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
-                const look = "crisp-face block w-fit max-w-[min(380px,100%)] rounded-[14px] px-3 py-1 text-center text-[11.5px] leading-[16px] text-foreground/75";
+                const look = "crisp-face block w-fit max-w-[min(380px,100%)] rounded-[13px] px-3 py-1 text-center text-[11.5px] leading-[16px] text-foreground/75";
                 return (
                   <p data-chat-intro className={look}>
                     {inner}

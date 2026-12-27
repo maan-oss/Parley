@@ -161,7 +161,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
             <CallStatusLine className="truncate" text={statusText} running={false} />
           ) : inCall ? (
             <>
-              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("calls.screen.encrypted")} />
+              <Lock size={11} strokeWidth={2.5} className="shrink-0" role="img" aria-label={t("thread.intro.short")} />
               <CallStatusLine className="truncate tabular-nums" text={group.reconnecting ? t("calls.status.reconnecting") : statusText} running={inCall && !alone && !ended && !elsewhere && !group.reconnecting} />
             </>
           ) : (

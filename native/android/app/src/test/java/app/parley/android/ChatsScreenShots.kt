@@ -472,9 +472,9 @@ class ChatsScreenShots {
             shot("k8-$what-rest")
             // Scrolled a little at a time, looked at each time.
             compose.onRoot().performTouchInput { down(Offset(200 * d, 700 * d)) }
-            for (k in 1..12) {
-                compose.onRoot().performTouchInput { moveTo(Offset(200 * d, (700 - k * 22) * d)) }; frame(2)
-                if (k % 2 == 0) shot("k8-$what-up-%02d".format(k))
+            for (k in 1..26) {
+                compose.onRoot().performTouchInput { moveTo(Offset(200 * d, (700 - k * 10) * d)) }; frame(2)
+                if (k in 3..14) shot("k8-$what-up-%02d".format(k))
             }
             frame(8); compose.onRoot().performTouchInput { up() }; settle(500)
             shot("k8-$what-docked")

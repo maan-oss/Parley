@@ -40,6 +40,9 @@ internal const val PAPER = 0.42f
 /** The face's tone on brightness: lift, gain, curve, saturation. */
 internal fun faceTone(dark: Boolean) = if (dark) floatArrayOf(19f / 255f, 0.83f, 0.405f, 1.7f) else floatArrayOf(128f / 255f, 0.55f, 0.06f, 1.2f)
 
+/** A menu's: a step less bright than a key, so it reads as glass over a light page and not as a white card. */
+internal fun menuTone(dark: Boolean) = if (dark) faceTone(true) else floatArrayOf(0.45f, 0.53f, 0.06f, 1.35f)
+
 /** The colour glass has over a flat ground: the same sum as the shader's, for the pieces that lie on one. */
 fun glassOn(ground: Color, dark: Boolean): Color {
     val f = faceTone(dark)
@@ -161,7 +164,7 @@ half4 main(float2 coord) {
         float2 off = (edge - size * 0.5) / max(size * 0.5, float2(1.0));
         float glint = 1.0 - smoothstep(0.0, 0.75, abs(dot(off, float2(-n.y, n.x))));
         // In dark glass the colour comes in as a soft wash only: a lit rim there reads as a grey line drawn round the piece.
-        float weight = mix(0.30, 0.18, dark) * wash * wash + (0.66 + 0.20 * glint) * rim(within, 1.2) * (1.0 - dark);
+        float weight = mix(0.30, 0.18, dark) * wash * wash + (0.16 + 0.10 * glint) * rim(within, 1.2) * (1.0 - dark);
         seen += (1.0 - seen) * clamp(spill * weight, 0.0, 1.0);
       }
     }
@@ -305,17 +308,18 @@ internal class GlassEdge {
         // The hairline: down the sides, less along the top and foot: a breath, so no line is seen drawn round a piece, light or dark.
         // (Its width is averaged over the pixels it crosses, which leaves about two thirds of it.) On the light page it is kept
         // to a breath: any more there and it reads as a drawn border, where the shape should come from the light and the shadow.
-        val side = if (dark) 0.2f else 0.075f
-        val cap = if (dark) 0.05f else 0.03f
+        val side = if (dark) 0.12f else 0.03f
+        val cap = if (dark) 0.03f else 0.018f
         val ink = Color.Black
         outBrush = Brush.verticalGradient(0f to ink.copy(alpha = cap), f to ink.copy(alpha = side), 1f - f to ink.copy(alpha = side), 1f to ink.copy(alpha = cap * 1.25f), startY = 0f, endY = size.height)
         // The bevel: the cube of how far the edge faces up or down.
         // None on dark glass: any light there reads as a grey line round every key.
-        val shine = if (dark) 0f else 0.8f
+        // Light glass has only a breath of it: more reads as a white line along its top and foot.
+        val shine = if (dark) 0f else 0.14f
         fun bevel(a: Float) = arrayOf(0f to a, f * 0.25f to a * 0.42f, f * 0.5f to a * 0.125f, f to 0f)
         val w = Color.White
         // The light a rounded edge of glass catches: along the corner that faces it, and again, fainter, where it leaves on the far side.
-        val g = if (dark) 0.17f else 0.95f
+        val g = if (dark) 0.12f else 0.16f
         glintBrush = Brush.linearGradient(0f to w.copy(alpha = g), 0.26f to w.copy(alpha = g * 0.28f), 0.5f to w.copy(alpha = 0f), 0.76f to w.copy(alpha = g * 0.16f), 1f to w.copy(alpha = g * 0.62f), start = androidx.compose.ui.geometry.Offset.Zero, end = androidx.compose.ui.geometry.Offset(size.width, size.height))
         inBrush = Brush.verticalGradient(
             *bevel(shine).map { it.first to w.copy(alpha = it.second) }.toTypedArray(),

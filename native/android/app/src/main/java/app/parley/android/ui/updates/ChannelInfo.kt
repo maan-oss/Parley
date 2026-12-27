@@ -519,10 +519,10 @@ private fun channelType(ch: JSONObject, does: ChannelDoes) = Sheets.show(t("chan
         note = if (res?.optBoolean("ok") == true) true to t("channels.create.linkFree", "link" to link) else false to failText(res)
     }
     Column(SHEET, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        RadioCard(listOf(Triple("discoverable", t("channels.create.public"), t("channels.create.publicText")), Triple("link", t("channels.create.private"), t("channels.create.privateText"))), visibility) { visibility = it }
+        RadioCard(listOf(Triple("discoverable", t("channels.create.public"), t("channels.create.publicText")), Triple("link", t("channels.create.private"), t("channels.create.privateText"))), visibility, Modifier.fillMaxWidth()) { visibility = it }
         if (visibility == "discoverable") Column {
             FloatField(link, { v -> link = v.filter { (it.isLetterOrDigit() && it.code < 128) || it == '_' }.take(32) }, t("channels.create.link"), Modifier.fillMaxWidth(), prefix = app.parley.android.BuildConfig.SERVER.substringAfter("//") + "/c/")
-            Txt(note?.second ?: t("channels.create.linkHint"), P.type.footnote, color = if (note?.first == false) c.danger else c.mutedForeground, modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp))
+            note?.let { Txt(it.second, P.type.footnote, color = if (note?.first == false) c.danger else c.mutedForeground, modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 8.dp)) }
         }
         PrimaryButton(t("common.save"), Modifier.fillMaxWidth(), enabled = !busy && !(visibility == "discoverable" && note?.first == false)) {
             busy = true

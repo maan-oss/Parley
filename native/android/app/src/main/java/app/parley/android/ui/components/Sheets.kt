@@ -489,9 +489,9 @@ fun CloseX(modifier: Modifier = Modifier, label: String = t("common.close"), onC
 
 /** A sheet's card of choices with one tick that travels to the one picked (chat-sheets.tsx MuteSheet's list, RadioMark). */
 @Composable
-fun RadioCard(rows: List<Triple<String, String, String?>>, picked: String?, onPick: (String) -> Unit) {
+fun RadioCard(rows: List<Triple<String, String, String?>>, picked: String?, modifier: Modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp).fillMaxWidth(), onPick: (String) -> Unit) {
     val c = P.colors
-    Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
+    Column(modifier.glass(c, RoundedCornerShape(22.dp))) {
         rows.forEachIndexed { i, (key, label, hint) ->
             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
             val source = remember { MutableInteractionSource() }
@@ -503,7 +503,7 @@ fun RadioCard(rows: List<Triple<String, String, String?>>, picked: String?, onPi
             ) {
                 Column(Modifier.weight(1f)) {
                     Txt(label, P.type.bodyMedium)
-                    hint?.let { Txt(it, P.type.footnote, color = c.mutedForeground) }
+                    hint?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = if (it.length <= 44) 1 else 3) }
                 }
                 RadioMark(picked == key)
             }

@@ -227,7 +227,7 @@ try {
     await A.getByRole("button", { name: "Create community", exact: true }).click();
     await A.waitForURL(/\/communities\/cm_/, { timeout: T });
     quietUrl = A.url();
-    await A.getByText("Private · end-to-end encrypted", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
+    await A.getByText("Encrypted", { exact: true }).locator("visible=true").first().waitFor({ timeout: T });
     await A.getByRole("button", { name: /^Manage groups/ }).click();
     const sheet = A.getByRole("dialog", { name: "Manage groups" });
     await sheet.getByText("Your groups you can add", { exact: true }).waitFor({ timeout: T });

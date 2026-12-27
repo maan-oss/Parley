@@ -70,7 +70,7 @@ export function BootShell({ waiting, cover = false, onGone }: { waiting: boolean
       </div>
       <p className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+30px)] flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-muted-foreground [animation:enter-rise_520ms_var(--ease-out)_250ms_both]">
         <Lock size={12} strokeWidth={2.2} aria-hidden />
-        {t("calls.screen.encrypted")}
+        {t("thread.intro.short")}
       </p>
     </div>
   );

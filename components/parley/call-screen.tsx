@@ -357,7 +357,7 @@ function MoreContent({ close, onReact, hand, items, noise, quality, compact }: {
     <div className={compact ? "py-2.5" : "pb-1"}>
       <p className="flex items-center justify-center gap-1.5 px-5 pb-3 text-[13.5px] text-(--call-dim)">
         <Lock size={13} strokeWidth={2.4} aria-hidden />
-        {t("calls.screen.encrypted")}
+        {t("thread.intro.short")}
       </p>
       {onReact && (
         <div role="group" aria-label={t("calls.react.label")} className={cn("flex items-center justify-between", compact ? "px-3 pb-2.5" : "px-4 pb-3.5")}>
@@ -866,7 +866,7 @@ export function EncryptedLine({ className }: { className?: string }) {
   return (
     <p className={cn("flex min-w-0 items-center justify-center gap-1.5 text-[12.5px] font-medium text-(--call-dim)", className)}>
       <Lock size={12} strokeWidth={2.5} className="shrink-0" aria-hidden />
-      <span className="truncate">{t("calls.screen.encrypted")}</span>
+      <span className="truncate">{t("thread.intro.short")}</span>
     </p>
   );
 }

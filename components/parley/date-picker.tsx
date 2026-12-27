@@ -515,8 +515,8 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
         data-date-picker
         // Out of its button on the springs every menu has (lib/menu-melt.ts); what is in it comes in once the glass is nearly there.
         initial={{ transform: "scale(0.16)" }}
-        animate={{ transform: "scale(1)", transition: { type: "spring", visualDuration: 0.35, bounce: 0.25 } }}
-        exit={{ transform: "scale(0.16)", transition: { type: "spring", visualDuration: 0.3, bounce: 0.1 } }}
+        animate={{ transform: "scale(1)", transition: { type: "spring", visualDuration: 0.24, bounce: 0.14 } }}
+        exit={{ transform: "scale(0.16)", transition: { type: "spring", visualDuration: 0.2, bounce: 0 } }}
         style={{ left: at.left, ...(at.up ? { bottom: at.foot } : { top: at.top }), width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${at.ox}px ${at.up ? `calc(100% + ${GAP}px)` : `-${GAP}px`}` }}
         className="absolute p-3 outline-none"
       >
@@ -533,7 +533,7 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
           </svg>
         </motion.div>
         <motion.div ref={pane} aria-hidden className="menu-melt-glass" style={{ inset: `${-GAP}px 0` }} {...seen} transition={{ duration: 0.12 }} />
-        <motion.div className="relative" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.16, delay: 0.1 } }} exit={{ opacity: 0, transition: { duration: 0.08 } }}>
+        <motion.div className="relative" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { duration: 0.14, delay: 0.05 } }} exit={{ opacity: 0, transition: { duration: 0.08 } }}>
           {children}
         </motion.div>
       </motion.div>

@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -144,6 +145,20 @@ internal fun payWay(to: String, cents: Long, cur: String, name: String, note: St
     return PayWay.Copy(to)
 }
 
+/** A sum that has to fit: as it is up to nine characters, then the language's own short way ("$11.11M", "₹1.11Cr"), never rounded up. */
+internal fun shortPrice(cents: Long, cur: String): String {
+    val full = formatPrice(cents, cur)
+    if (full.length <= 9 || cents < 1_000_000L) return full
+    return runCatching {
+        val f = android.icu.text.CompactDecimalFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.CompactDecimalFormat.CompactStyle.SHORT)
+        f.maximumFractionDigits = 2
+        f.roundingMode = java.math.RoundingMode.DOWN.ordinal
+        val n = f.format(cents / Math.pow(10.0, minor(cur).toDouble()))
+        val one = formatPrice(Math.pow(10.0, minor(cur).toDouble()).toLong(), cur)
+        one.replace(Regex("\\p{Nd}+"), java.util.regex.Matcher.quoteReplacement(n)).takeIf { it.length < full.length } ?: full
+    }.getOrDefault(full)
+}
+
 private fun bills(context: android.content.Context) = context.getSharedPreferences("parley.bills", android.content.Context.MODE_PRIVATE)
 
 @Composable
@@ -196,7 +211,7 @@ internal fun BillCard(m: MessageRow, bill: Bill, top: (@Composable () -> Unit)? 
                 Column(Modifier.weight(1f)) {
                     Txt(bill.what.ifEmpty { t("thread.bill.menu") }, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.72f), weight = FontWeight.Medium, maxLines = 1)
                     val shown = if (!turned) bill.cents else if (inIt) bill.of(me!!.id) else if (bill.even) bill.each else bill.cents
-                    RollText(formatPrice(shown, bill.cur), P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.6).sp), color = Color.White, weight = FontWeight.SemiBold)
+                    RollText(shortPrice(shown, bill.cur), P.type.title.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.6).sp), color = Color.White, weight = FontWeight.SemiBold)
                 }
                 // Everyone it is between: whoever has paid stands at full strength in a green ring.
                 Row(horizontalArrangement = Arrangement.spacedBy((-9).dp), verticalAlignment = Alignment.CenterVertically) {
@@ -216,7 +231,11 @@ internal fun BillCard(m: MessageRow, bill: Bill, top: (@Composable () -> Unit)? 
             }
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val say = if (!turned) 0 else if (settled) 4 else if (owe) 1 else if (inIt) 2 else if (bill.even) 3 else 0
-                Crossfade(say, Modifier.weight(1f), tween(if (still) 1 else 220), label = "words") { k ->
+                androidx.compose.animation.AnimatedContent(
+                    say, Modifier.weight(1f), label = "words",
+                    // One goes before the other comes: crossed, the two were read on top of each other.
+                    transitionSpec = { androidx.compose.animation.ContentTransform(fadeIn(tween(if (still) 1 else 140, if (still) 0 else 90)), fadeOut(tween(if (still) 1 else 90)), sizeTransform = null) },
+                ) { k ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         val ink = if (k == 4 || k == 2) PAID else Color.White.copy(alpha = 0.6f)
                         if (k == 4) Icon(Lucide.badgeCheck, ink, size = 14.dp, stroke = 2.4f)
@@ -234,17 +253,19 @@ internal fun BillCard(m: MessageRow, bill: Bill, top: (@Composable () -> Unit)? 
                 bill.ids.filter { it != m.senderId && bill.of(it) > 0 }.forEach { id ->
                     val p = personOf(id)
                     val done = marks.lastOrNull { it.who == id }
-                    val amount = formatPrice(bill.of(id), bill.cur)
-                    Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Avatar(p.first, p.second, p.third, 26.dp)
-                        Txt(p.first.trim().substringBefore(' '), P.type.subhead.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
-                        Txt(amount, P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = if (done != null) PAID else Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
+                    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                        Avatar(p.first, p.second, p.third, 28.dp)
+                        // What theirs comes to is under their name, so the key beside it has room for its words.
+                        Column(Modifier.weight(1f)) {
+                            Txt(p.first.trim().substringBefore(' '), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 18.sp), color = Color.White, weight = FontWeight.Medium, maxLines = 1)
+                            Txt(shortPrice(bill.of(id), bill.cur), P.type.subhead.copy(fontSize = 13.sp, lineHeight = 17.sp, fontFeatureSettings = "tnum"), color = if (done != null) PAID else Color.White.copy(alpha = 0.66f), weight = FontWeight.SemiBold, maxLines = 1)
+                        }
                         // Marked by mistake, whoever marked it takes it back.
                         val words = if (done == null && m.mine) t("chats.plan.markPaid") else if (done != null && done.by == me?.id) t("chats.plan.undo") else null
                         if (words != null) Box(
-                            Modifier.height(28.dp).widthIn(max = 112.dp).semantics { role = Role.Button }.press(scaleTo = 0.95f, haptic = true) { if (done == null) mark(id) else marks.filter { it.who == id && it.by == me?.id }.forEach { repo.delete(it.id, true) } }.glass(Stage, CircleShape).padding(horizontal = 11.dp),
+                            Modifier.height(32.dp).widthIn(max = 128.dp).semantics { role = Role.Button }.press(scaleTo = 0.95f, haptic = true) { if (done == null) mark(id) else marks.filter { it.who == id && it.by == me?.id }.forEach { repo.delete(it.id, true) } }.glass(Stage, CircleShape).padding(horizontal = 11.dp),
                             contentAlignment = Alignment.Center,
-                        ) { Txt(words, P.type.caption.copy(fontSize = 12.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1) }
+                        ) { Txt(words, P.type.caption.copy(fontSize = 12.5.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1) }
                     }
                 }
             }
@@ -356,7 +377,7 @@ internal fun billSheet(chatId: String, others: List<String>) {
                             Modifier.alpha(if (on && cents > 0) 1f else 0f).height(26.dp).widthIn(max = 76.dp).semantics { role = Role.Button; contentDescription = name(id) + " " + formatPrice(shareOf(id), cur) }
                                 .press(enabled = on && cents > 0, scaleTo = 0.94f, haptic = true) { target = if (lit) null else id }.then(if (lit) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape)).padding(horizontal = 9.dp),
                             contentAlignment = Alignment.Center,
-                        ) { RollText(formatPrice(shareOf(id), cur), P.type.caption.copy(fontSize = 12.sp), color = if (lit) Stage.metalText else if (id in set) Color.White else Color.White.copy(alpha = 0.75f), weight = FontWeight.SemiBold) }
+                        ) { RollText(shortPrice(shareOf(id), cur), P.type.caption.copy(fontSize = 12.sp), color = if (lit) Stage.metalText else if (id in set) Color.White else Color.White.copy(alpha = 0.75f), weight = FontWeight.SemiBold) }
                     }
                 }
             }

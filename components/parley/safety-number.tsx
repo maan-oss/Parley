@@ -380,10 +380,10 @@ export function GroupEncryptionSheet({ open, onClose }: { open: boolean; onClose
           <span aria-hidden className="grid size-14 place-items-center rounded-full glass-tile text-foreground/85">
             <Lock size={24} strokeWidth={1.8} />
           </span>
-          <p className="max-w-[320px] text-[16.5px] leading-snug font-semibold tracking-tight text-balance">{t("info.encryption.groupTitle")}</p>
+          <p className="max-w-[320px] text-[16.5px] leading-snug font-semibold tracking-tight text-balance">{t("thread.intro.short")}</p>
           <p className="max-w-[340px] text-[14px] leading-[1.45] text-muted-foreground">{t("info.encryption.groupExplain")}</p>
         </div>
-        <ul role="list" aria-label={t("info.encryption.groupSealed")} className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]">
+        <ul role="list" aria-label={t("thread.intro.short")} className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]">
           {sealed.map((line) => (
             <li key={line} className="flex items-start gap-3 px-4 py-3 text-[14.5px] leading-snug">
               <span aria-hidden className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-foreground/[0.07] text-foreground/80">

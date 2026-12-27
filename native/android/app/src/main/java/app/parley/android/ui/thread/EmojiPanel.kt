@@ -219,21 +219,38 @@ fun EmojiPanel(
                 }
             }
         }
-        if (tabs.size > 1) app.parley.android.ui.components.GlassOver(source) {
-            // The app's own bar of tabs: tapped, or its lens held and slid from one to another.
-            app.parley.android.ui.components.Segmented(
-                tabs.map { k -> k to when (k) { "emoji" -> t("thread.emoji.tab"); "gif" -> t("thread.emoji.gifs"); else -> t("thread.emoji.stickers") } },
-                tab, Modifier.align(Alignment.BottomCenter).padding(bottom = 10.dp).width((92 * tabs.size).dp), tall = 44.dp,
-            ) { k ->
-                if (k != tab) {
-                    leaving = tab
-                    tab = k
-                    EmojiSet.tab = k
-                    opened = opened + k
+        // The tabs and the delete key stand side by side at the foot, never one over the other; the key only while there is something to
+        // delete. With the phone's keys up for a search here they stay down, out of the way.
+        val typing = DockSearch.focused
+        val away by androidx.compose.animation.core.animateFloatAsState(if (typing) 1f else 0f, androidx.compose.animation.core.tween(160), label = "foot")
+        val erasing = onDelete != null && tab == "emoji"
+        val room by androidx.compose.animation.core.animateDpAsState(if (erasing) 52.dp else 0.dp, Motion.springOf(0.3f), label = "eraser")
+        if (away < 1f) app.parley.android.ui.components.GlassOver(source) {
+            BoxWithConstraints(
+                Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - away; translationY = away * 40.dp.toPx() },
+                contentAlignment = Alignment.Center,
+            ) {
+                val wide = minOf((92 * tabs.size).dp, maxWidth - room)
+                Box(Modifier.width(wide + room).height(44.dp)) {
+                    // The app's own bar of tabs: tapped, or its lens held and slid from one to another.
+                    if (tabs.size > 1) app.parley.android.ui.components.Segmented(
+                        tabs.map { k -> k to when (k) { "emoji" -> t("thread.emoji.tab"); "gif" -> t("thread.emoji.gifs"); else -> t("thread.emoji.stickers") } },
+                        tab, Modifier.align(Alignment.CenterStart).width(wide), tall = 44.dp,
+                    ) { k ->
+                        if (k != tab) {
+                            leaving = tab
+                            tab = k
+                            EmojiSet.tab = k
+                            opened = opened + k
+                        }
+                    }
+                    val last = remember { arrayOf<() -> Unit>({}) }
+                    if (onDelete != null) last[0] = onDelete
+                    DeleteKey(erasing, Modifier.align(Alignment.CenterEnd)) { last[0]() }
                 }
             }
         }
-        if (onDelete != null) app.parley.android.ui.components.GlassOver(source) { DeleteKey(tab == "emoji", Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 10.dp), onDelete) }
     }
 }
 

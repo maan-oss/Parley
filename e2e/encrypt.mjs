@@ -325,13 +325,13 @@ await check("Ben's safety number is the same as Ada's", (async () => {
 })());
 
 // ===== 2c. The notice at the top of the chat says so, and opens the safety number =====
-await check("the chat opens with the notice: messages and calls are end-to-end encrypted", (async () => {
+await check("the chat opens with the notice: it is encrypted", (async () => {
   await A.goto(directUrl);
   const notice = A.locator("[data-chat-intro]");
   await notice.waitFor({ timeout: T });
   const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
   // A new chat takes the 7-day default timer, so the notice also says so (thread.tsx, intro.disappearing).
-  const want = "Encrypted Disappearing after 7 days";
+  const want = "Encrypted 7 days";
   if (words !== want) throw new Error(words);
   if (/server/i.test(words)) throw new Error("still talks about the server");
 })());

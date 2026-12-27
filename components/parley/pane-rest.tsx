@@ -59,7 +59,7 @@ export function PaneRest({ handoff = false }: { handoff?: boolean }) {
       </div>
       <p className="flex shrink-0 items-center gap-1.5 pt-4 pb-7 text-[13px] text-muted-foreground">
         <Lock size={13} strokeWidth={2} aria-hidden />
-        {t("calls.screen.encrypted")}
+        {t("thread.intro.short")}
       </p>
     </div>
   );

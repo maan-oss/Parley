@@ -76,7 +76,7 @@ val FIELD_PLAIN = 50.dp
 val FIELD_ROUND = RoundedCornerShape(28.dp)
 
 /**
- * The glass of a field. Given the cursor it wakes: a little larger, a little brighter, its edge in ink; let go, it settles.
+ * The glass of a field. Given the cursor it wakes: a little larger, a little brighter; no line is drawn round it. Let go, it settles.
  * [wrong] turns the edge red. [many] is for one with room for more than a line.
  */
 fun Modifier.fieldGlass(c: Palette, many: Boolean = false, wrong: Boolean = false, lit: Boolean? = null): Modifier = composed {
@@ -93,8 +93,9 @@ fun Modifier.fieldGlass(c: Palette, many: Boolean = false, wrong: Boolean = fals
         .drawBehind {
             val r = if (many) minOf(28.dp.toPx(), size.height / 2f) else size.height / 2f
             val lift = k.coerceIn(0f, 1f)
-            if (lift > 0f) drawRoundRect((if (c.dark) Color.White else Color.White).copy(alpha = (if (c.dark) 0.045f else 0.42f) * lift), cornerRadius = CornerRadius(r))
-            val a = maxOf(lift * if (c.dark) 0.5f else 0.62f, red * 0.8f)
+            if (lift > 0f) drawRoundRect((if (c.dark) Color.White else Color.White).copy(alpha = (if (c.dark) 0.06f else 0.5f) * lift), cornerRadius = CornerRadius(r))
+            // Only what is wrong has an edge, or, in high contrast, the one being typed in.
+            val a = maxOf(if (c.contrasted) lift * 0.8f else 0f, red * 0.8f)
             if (a > 0f) { val s = 1.25.dp.toPx(); drawRoundRect(edge.copy(alpha = a), Offset(s / 2, s / 2), Size(size.width - s, size.height - s), CornerRadius(r - s / 2), style = Stroke(s)) }
         }
 }

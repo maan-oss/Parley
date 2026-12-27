@@ -471,7 +471,7 @@ private fun PaneRest() {
         androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
         androidx.compose.foundation.layout.Row(Modifier.padding(top = 16.dp, bottom = 28.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
             app.parley.android.ui.icons.Icon(app.parley.android.ui.icons.Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f)
-            app.parley.android.ui.components.Txt(app.parley.android.data.t("calls.screen.encrypted"), P.type.caption.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 6.dp))
+            app.parley.android.ui.components.Txt(app.parley.android.data.t("thread.intro.short"), P.type.caption.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 6.dp))
         }
     }
 }

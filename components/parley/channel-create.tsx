@@ -14,7 +14,7 @@ import type { Id, User } from "@/lib/types";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { lazyPart } from "./lazy";
-import { Avatar, Button, FloatField, Sheet, Spinner, StepDots, Unfold, useReduceMotion } from "./ui";
+import { Avatar, Button, FloatField, RadioMark, Sheet, Spinner, StepDots, Unfold, useReduceMotion } from "./ui";
 import { EditablePhoto } from "./profile-photo";
 import { SearchField } from "./pickers";
 import { directChatWith } from "./status-mentions";
@@ -226,8 +226,9 @@ export function ChannelTypeEditor({ visibility, onVisibility, link, onLink, onOk
   ];
   return (
     <div>
-      <div role="radiogroup" aria-label={t("channels.create.type")} className="grid grid-cols-2 gap-2.5">
-        {choices.map((c) => {
+      {/* One card as wide as the fields, a choice a line. */}
+      <div role="radiogroup" aria-label={t("channels.create.type")} className="overflow-hidden rounded-[24px] glass-tile">
+        {choices.map((c, i) => {
           const on = visibility === c.value;
           return (
             <button
@@ -237,11 +238,14 @@ export function ChannelTypeEditor({ visibility, onVisibility, link, onLink, onOk
               aria-checked={on}
               data-channel-type={c.value}
               onClick={() => onVisibility(c.value)}
-              className={cn("flex min-h-[128px] flex-col items-start rounded-[24px] glass-tile p-4 text-start transition-[background-color,box-shadow,transform] duration-base active:scale-[0.98]", on ? "shadow-[inset_0_0_0_2px_var(--foreground)]" : "")}
+              className={cn("flex min-h-[64px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors duration-fast active:bg-foreground/[0.065]", i > 0 && "shadow-[inset_0_1px_0_rgb(127_122_112/0.14)]")}
             >
-              <c.icon size={24} strokeWidth={1.7} aria-hidden />
-              <span className="mt-auto block pt-4 text-[17px] font-semibold">{c.title}</span>
-              <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{c.text}</span>
+              <c.icon size={21} strokeWidth={1.8} aria-hidden className="shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[16px] leading-[21px] font-semibold">{c.title}</span>
+                <span className="block text-[13px] leading-[18px] text-muted-foreground">{c.text}</span>
+              </span>
+              <RadioMark on={on} group="channel-type" />
             </button>
           );
         })}
@@ -270,8 +274,8 @@ export function ChannelTypeEditor({ visibility, onVisibility, link, onLink, onOk
                 {link && !now && <Spinner size={15} />}
                 {now && !now.refusal && <Check size={18} strokeWidth={2.4} className="shrink-0 text-(--live-ink)" aria-hidden />}
               </label>
-              <p aria-live="polite" className={cn("px-1 pt-2 text-[13px] leading-snug", now?.refusal ? "text-(--danger)" : "text-muted-foreground")}>
-                {now?.refusal ? errorText(now.refusal) : now ? t("channels.create.linkFree", { link }) : t("channels.create.linkHint")}
+              <p aria-live="polite" className={cn("px-1 pt-2 text-[13px] leading-snug empty:hidden", now?.refusal ? "text-(--danger)" : "text-muted-foreground")}>
+                {now?.refusal ? errorText(now.refusal) : now ? t("channels.create.linkFree", { link }) : null}
               </p>
             </div>
           </Unfold>

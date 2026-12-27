@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BadgeCheck, Check, Copy } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
-import { CURRENCIES, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
+import { CURRENCIES, deviceCurrency, formatPrice, minorDigits, shortPrice } from "@/lib/money";
 import { payWay } from "@/lib/plan-costs";
 import { PLAN_PAY_CHARS } from "@/lib/plan-rules";
 import type { Bill, Chat, Id, Message } from "@/lib/types";
@@ -87,6 +87,7 @@ export function BillCard({ m, bill, mine, top, stamp }: { m: Message; bill: Shar
   // Gone off to pay it: the next thing to say is that it's done.
   const [went, setWent] = useState(() => store.get(`parley-bill:${m.id}`) === "1");
   const money = (cents: number) => formatPrice(cents, bill.cur, locale);
+  const brief = (cents: number) => shortPrice(cents, bill.cur, locale);
   const personOf = (id: Id) => (id === me ? state.me : state.users[id]);
   const nameOf = (id: Id) => (personOf(id)?.name ?? "?").split(" ")[0];
   const mark = (who: Id) => {
@@ -143,7 +144,7 @@ export function BillCard({ m, bill, mine, top, stamp }: { m: Message; bill: Shar
         <span className="min-w-0 flex-1">
           <span dir="auto" className="block truncate text-[13px] leading-[18px] font-medium text-white/72">{bill.what || t("thread.bill.menu")}</span>
           <span className="block text-[28px] leading-[34px] font-semibold tracking-[-0.02em]">
-            <RollText text={money(!turned ? bill.cents : inIt ? shareOf(me) : even ? bill.shares[1] : bill.cents)} />
+            <RollText text={brief(!turned ? bill.cents : inIt ? shareOf(me) : even ? bill.shares[1] : bill.cents)} />
           </span>
         </span>
         {/* Everyone it is between: whoever has paid stands at full strength in a green ring. */}
@@ -183,17 +184,20 @@ export function BillCard({ m, bill, mine, top, stamp }: { m: Message; bill: Shar
                 const p = personOf(id);
                 const done = marks.findLast((x) => x.who === id);
                 return (
-                  <div key={id} className="flex h-[38px] items-center gap-2" data-bill-row={done ? "paid" : "owes"}>
-                    <Avatar name={p?.name ?? "?"} hue={p?.hue ?? 0} photo={p?.photo} size={26} />
-                    <span dir="auto" className="min-w-0 flex-1 truncate text-[14px] font-medium">{nameOf(id)}</span>
-                    <span className={cn("shrink-0 text-[14px] font-semibold tabular-nums transition-colors duration-300", done ? "text-[#4be07a]" : "text-white/60")}>{money(shareOf(id))}</span>
+                  <div key={id} className="flex min-h-[44px] items-center gap-2.5" data-bill-row={done ? "paid" : "owes"}>
+                    <Avatar name={p?.name ?? "?"} hue={p?.hue ?? 0} photo={p?.photo} size={28} />
+                    {/* What theirs comes to is under their name, so the key beside it has room for its words. */}
+                    <span className="min-w-0 flex-1">
+                      <span dir="auto" className="block truncate text-[14px] leading-[18px] font-medium">{nameOf(id)}</span>
+                      <span title={money(shareOf(id))} className={cn("block truncate text-[13px] leading-[17px] font-semibold tabular-nums transition-colors duration-300", done ? "text-[#4be07a]" : "text-white/66")}>{brief(shareOf(id))}</span>
+                    </span>
                     {/* Marked by mistake, whoever marked it takes it back. */}
                     {!done && mine ? (
-                      <button type="button" onClick={() => mark(id)} className="h-7 max-w-[112px] shrink-0 truncate rounded-full glass-tile px-[11px] text-[12px] font-semibold transition-transform active:scale-95" data-bill-mark={id}>
+                      <button type="button" onClick={() => mark(id)} className="h-8 max-w-[128px] shrink-0 truncate rounded-full glass-tile px-3 text-[12.5px] font-semibold transition-transform active:scale-95" data-bill-mark={id}>
                         {t("chats.plan.markPaid")}
                       </button>
                     ) : done?.by === me ? (
-                      <button type="button" onClick={() => undo(id)} className="h-7 shrink-0 rounded-full glass-tile px-[11px] text-[12px] font-semibold transition-transform active:scale-95" data-bill-undo={id}>
+                      <button type="button" onClick={() => undo(id)} className="h-8 shrink-0 rounded-full glass-tile px-3 text-[12.5px] font-semibold transition-transform active:scale-95" data-bill-undo={id}>
                         {t("chats.plan.undo")}
                       </button>
                     ) : null}

@@ -136,7 +136,6 @@ internal class PressLook private constructor(private val scaleTo: Float, private
                             down++
                             // A piece of glass answers as glass does; a row or plain words keep the give below.
                             if (down == 1 && scaleTo < 0.995f) piece = pieceUnder(part)?.also { p ->
-                                Menus.pressed(p)
                                 // Within a pill, the touch is where it is in the pill.
                                 p.press(if (part) p.requireLayoutCoordinates().localPositionOf(requireLayoutCoordinates(), i.pressPosition) else i.pressPosition)
                             }

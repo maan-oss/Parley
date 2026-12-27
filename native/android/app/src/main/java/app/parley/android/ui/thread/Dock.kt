@@ -271,10 +271,12 @@ internal fun ComposerDock(
     androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(900); built = true }
     val open = kind != null
     val imeTarget = WindowInsets.imeAnimationTarget
+    // The keys coming up in its place, what is in it goes down out of their way at once, rather than standing over them as they rise.
+    val sink = remember { Animatable(0f) }
     // One sequence for every move, so two can never pull against each other.
     androidx.compose.runtime.LaunchedEffect(open, kind == "emoji", tall, gallery, galleryH) {
         val want = if (!open) 0 else if (gallery) galleryH else if (tall) tallH else if (kind == "emoji") emojiH else base
-        if (open) laidOut = maxOf(laidOut, want)
+        if (open) { laidOut = maxOf(laidOut, want); sink.snapTo(0f) }
         val keysNow = ime.getBottom(density)
         when {
             still -> hold.snapTo(want.toFloat())
@@ -287,6 +289,7 @@ internal fun ComposerDock(
             // never come, it falls as it would on its own.
             !open && toKeys[0] -> {
                 toKeys[0] = false
+                launch { sink.animateTo(1f, tween(KEYS_MS, easing = KEYS_CURVE)) }
                 // It starts down to where the keys stood last at once, before the phone has said how high they'll be: waiting for that,
                 // a tall panel stood still a moment and then dropped.
                 val ahead = launch { if (hold.value > base) hold.animateTo(base.toFloat(), tween(KEYS_MS, easing = KEYS_CURVE)) }
@@ -367,7 +370,7 @@ internal fun ComposerDock(
         // The system bar's room at its foot, as a fixed amount: the keys coming up mustn't lay it out again. Searching, the
         // keys cover the bar, and the room eases away with them rather than going at once.
         val navPad by androidx.compose.animation.core.animateDpAsState(if (searching) 0.dp else with(density) { nav.toDp() }, tween(KEYS_MS, easing = KEYS_CURVE), label = "navPad")
-        Column(Modifier.fillMaxSize().then(if (showing || searching) Modifier else Modifier.clearAndSetSemantics { }).background(c.surface).padding(bottom = navPad)) {
+        Column(Modifier.fillMaxSize().then(if (showing || searching) Modifier else Modifier.clearAndSetSemantics { }).graphicsLayer { translationY = sink.value * size.height }.background(c.surface).padding(bottom = navPad)) {
             if (!c.plainDark) Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 val emojiOn = shown == "emoji"

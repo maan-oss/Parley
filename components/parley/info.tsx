@@ -744,7 +744,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         </Group>
 
         <Group title={t("info.section.privacy")} className="mb-0">
-          {chat.kind === "direct" && partner && <Row icon={ShieldCheck} title={t("info.encryption.title")} subtitle={t("thread.intro.sealed")} />}
+          {chat.kind === "direct" && partner && <Row icon={ShieldCheck} title={t("info.encryption.title")} subtitle={t("thread.intro.short")} />}
           <Row
             icon={chat.locked ? Lock : LockOpen}
             title={t("info.lock.title")}

@@ -593,7 +593,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
             androidx.compose.runtime.CompositionLocalProvider(LocalLocationAsks provides asks, LocalBills provides bills, LocalFind provides if (searching && !findLeaving) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
                 // What the glass looks through to is never drawn as that glass.
-                app.parley.android.ui.components.GlassOver(null) { Box(Modifier.fillMaxSize().glassSource(listBehind)) {
+                app.parley.android.ui.components.GlassOver(null) { androidx.compose.runtime.CompositionLocalProvider(LocalWall provides wallBehind) { Box(Modifier.fillMaxSize().glassSource(listBehind)) {
                 LazyColumn(
                     state = list,
                     reverseLayout = true,
@@ -668,7 +668,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         }
                         }
                     }
-                } } }
+                } } } }
             }
             // The day's label floats at the top while the chat is scrolled, then fades once it stops (thread.tsx settleDays).
             val stuckAt = headH + bands + 8.dp
@@ -1494,11 +1494,13 @@ private fun KeyChangeLine(first: String, onOpen: () -> Unit) {
 internal fun Modifier.noticeFace(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier = this.wallGlass(c, shape)
 
 /**
- * The bars' glass for a pill that stands among the messages: the same see-through face, edge and shadow over the wallpaper, with no
- * blur of its own. There can be many of them and they scroll, and a live blur each is what made phones flicker.
+ * The bars' glass for a pill that stands among the messages, over the wallpaper, with no blur of its own. There can be many of them and they scroll, and a live blur each is what made phones flicker.
  */
 internal fun Modifier.wallGlass(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier =
-    this.liquidGlass(c, shape, solid = (if (c.dark) c.surface else Color.White).copy(alpha = if (c.dark) 0.74f else 0.76f), lifted = false)
+    this.composed { liquidGlass(c, shape, solid = (if (c.dark) c.surface else Color.White).copy(alpha = if (c.dark) 0.74f else 0.76f), lifted = false, still = LocalWall.current) }
+
+/** The chat's wallpaper, for the glass that lies on it among the messages. */
+private val LocalWall = androidx.compose.runtime.staticCompositionLocalOf<com.kyant.backdrop.Backdrop?> { null }
 
 /** What happened in the chat (made, someone added or left): centred, quiet, not a message from anyone. */
 /** A group with a board: an encrypted group (the board's key is kept under the group's) that this person is still in. */
@@ -1549,8 +1551,8 @@ private fun DayPill(label: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * What this chat is, in a small card at the top of it (thread.tsx): that it is end-to-end encrypted, with a lock running in its
- * first line, and how long messages last when they disappear. It only says so: it isn't a key.
+ * What this chat is, in one small pill at the top of it (thread.tsx): a lock and "Encrypted", and how long messages last when they
+ * disappear. It only says so: it isn't a key.
  */
 @Composable
 private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
@@ -1559,18 +1561,18 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
     val words = when {
         self -> t("thread.intro.self")
         chat?.kind == "announcement" -> t("thread.intro.channel")
-        else -> t("thread.intro.sealed")
+        else -> t("thread.intro.short")
     }
     val timer = chat?.disappearing ?: "off"
-    val shape = RoundedCornerShape(16.dp)
+    val shape = if (self || chat?.kind == "announcement") RoundedCornerShape(16.dp) else CircleShape
     val style = P.type.caption.copy(fontSize = 12.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     Box(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 16.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
-        Column(
+        Row(
             Modifier
                 .widthIn(max = 380.dp)
                 .wallGlass(c, shape)
-                .padding(horizontal = 14.dp, vertical = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+                .padding(horizontal = 14.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             val icon = if (chat?.kind == "announcement") Lucide.megaphone else Lucide.lock
             val tint = c.foreground.copy(alpha = 0.6f)
@@ -1581,11 +1583,10 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.CenterStart) { Icon(icon, tint, Modifier.offset(y = 0.5.dp), size = 11.dp, stroke = 2.3f) }
                 }),
             )
-            if (timer != "off") BasicText(
-                t("thread.intro.disappearing", "length" to disappearingLength(timer)),
-                Modifier.padding(top = 2.dp),
-                style = style.copy(color = c.foreground.copy(alpha = 0.7f)),
-            )
+            if (timer != "off") Row(Modifier.semantics(mergeDescendants = true) { contentDescription = t("thread.intro.disappearing", "length" to disappearingLength(timer)) }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Icon(Lucide.timer, tint, size = 12.dp, stroke = 2.2f)
+                BasicText(disappearingLength(timer), style = style.copy(color = c.foreground.copy(alpha = 0.75f)))
+            }
         }
     }
 }
@@ -2240,7 +2241,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             onRunAttach = { item -> onCloseAttach(); item.run() },
             onClose = { panel = false; if (attachOpen) onCloseAttach() },
             onEmoji = insert,
-            onDelete = erase,
+            onDelete = if (field.text.isEmpty()) null else erase,
             pillAt = pillAt,
             replyTo = replyTo?.id,
             onSent = { panel = false; onCancelReply() },

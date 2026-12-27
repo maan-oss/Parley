@@ -3865,13 +3865,13 @@ function ActionMenuView({
   // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.
   const hang = from?.rect && at && at.y >= from.rect.bottom - 2 && at.y <= from.rect.bottom + 20 ? from.rect : null;
   const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, floor) : 0;
-  // Opened by a small key (⋯, +, or a wider one marked data-menu-key), the card swells out of the key and hangs under it, its edge on the key's, as an iPhone's does:
-  // the key stays where it is. Anything larger (a row, a chip) keeps the card beside it.
+  // Opened by a small key (⋯, +, or a wider one marked data-menu-key), the key itself opens out into the card, which lies over where the
+  // key was, its edge on the key's, as an iPhone's does. Anything larger (a row, a chip) keeps the card beside it.
   const key = from?.rect && from.el && at && mode !== "context" && (Math.max(from.rect.width, from.rect.height) <= 60 || from.el.hasAttribute("data-menu-key")) && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
   // A row open in it makes it taller by its choices: with no room for that where it hangs, it moves up over its key, rather than
   // scrolling inside itself.
   const extra = mode === "pull" ? (every.find((i) => i.key === expanded)?.children?.length ?? list.find((i) => i.key === expanded)?.children?.length ?? 0) * 44 : 0;
-  const hung = at ? Math.max(12, key ? (up ? key.top - 8 - tall : key.bottom + 8) : up ? foot - tall : at.y) : 0;
+  const hung = at ? Math.max(12, key ? (up ? key.bottom - tall : key.top) : up ? foot - tall : at.y) : 0;
   const y = extra ? Math.max(12, up ? hung - extra : Math.min(hung, floor - tall - extra)) : hung;
   // Its edge on the key's: the nearer side of the window's.
   const x = at ? Math.max(8, Math.min(key ? (key.left + key.width / 2 > window.innerWidth / 2 ? key.right - width : key.left) : ax, window.innerWidth - width - 8)) : 0;
@@ -4160,7 +4160,7 @@ function MenuLayer({
     }
     const melts = menuMelt();
     if (mode === "pull" && from && melts && !travel) {
-      // A drop of glass swells out of the key into the card, and shrinks back into it on closing (lib/menu-melt.ts).
+      // The key opens out into the card, and the card draws in to it on closing (lib/menu-melt.ts).
       melt.current = melts(el, from, opener);
       melt.current.open();
       return;

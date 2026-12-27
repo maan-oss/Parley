@@ -84,6 +84,8 @@ pub struct Inner {
     /// Changes to messages and chats still to reach the server (a reaction, an edit, a star), oldest first; kept on the
     /// device too (meta "ops"), so one made with no signal goes when it returns, even after a restart.
     ops: std::sync::Mutex<Vec<Value>>,
+    /// What was deleted here, and whether for everyone: a copy the server sent before it knew must not bring it back.
+    erased: std::sync::Mutex<HashMap<String, bool>>,
     ops_wanted: Notify,
     /// This person's updates changed, or the vault did: the archive of updates is looked at again (archive_worker).
     archive_wanted: Notify,
@@ -242,6 +244,7 @@ impl Engine {
             send_lock: AsyncMutex::new(()),
             sends_wanted: Notify::new(),
             ops: std::sync::Mutex::new(waiting_ops),
+            erased: std::sync::Mutex::new(HashMap::new()),
             ops_wanted: Notify::new(),
             archive_wanted: Notify::new(),
             archive_sync: AtomicBool::new(true),
@@ -3004,6 +3007,7 @@ impl Engine {
     pub fn delete_message(&self, message_id: String, for_everyone: bool) {
         let Some((raw, opened)) = self.inner.store.message(&message_id) else { return };
         let was = json!({ "raw": raw, "opened": opened });
+        self.inner.erased.lock().unwrap().insert(message_id.clone(), for_everyone);
         // One that never got through isn't tried again.
         if ["sending", "failed"].contains(&s(&raw, "ticks")) {
             self.inner.drop_outbox(&message_id);
@@ -3812,12 +3816,33 @@ impl Inner {
             let opened = self.open_message(&raw, edited_again).await;
             batch.push((raw, opened));
             if batch.len() >= 50 {
+                self.keep_erased(&mut batch);
                 let _ = self.store.put_messages(&batch);
                 batch.clear();
             }
         }
+        self.keep_erased(&mut batch);
         let _ = self.store.put_messages(&batch);
         touched
+    }
+
+    /// Messages on their way into the store that were deleted here meanwhile: deleted they stay (or out of it, for one deleted
+    /// for this person only), so undoing something still being sent never flashes it back.
+    fn keep_erased(&self, batch: &mut Vec<(Value, Option<Value>)>) {
+        let mut erased = self.erased.lock().unwrap().clone();
+        for e in self.ops.lock().unwrap().iter().filter(|e| s(&e["op"], "type") == "delete") {
+            erased.insert(s(&e["op"], "messageId").to_string(), b(&e["op"], "forEveryone"));
+        }
+        if erased.is_empty() {
+            return;
+        }
+        batch.retain(|(raw, _)| erased.get(s(raw, "id")) != Some(&false));
+        for (raw, opened) in batch.iter_mut() {
+            if erased.contains_key(s(raw, "id")) && !b(raw, "deleted") {
+                raw["deleted"] = json!(true);
+                *opened = Some(raw.clone());
+            }
+        }
     }
 
     /// A message as the screens show it: text and details opened, reactions opened. None while it can't be opened here.
@@ -4380,7 +4405,9 @@ impl Inner {
                 Err(_) => {
                     let mut failed = message.clone();
                     failed["ticks"] = json!("failed");
-                    let _ = self.store.put_messages(&[(failed.clone(), Some(failed))]);
+                    let mut one = vec![(failed.clone(), Some(failed))];
+                    self.keep_erased(&mut one);
+                    let _ = self.store.put_messages(&one);
                     self.drop_outbox(&id);
                     self.notify(EngineEvent::MessagesChanged { chat_id: s(&message, "chatId").to_string() });
                 }
@@ -4545,6 +4572,7 @@ impl Inner {
                 let _ = self.store.set_opened(id, &self.reactions_afresh(&raw, m));
             }
             "delete" => {
+                self.erased.lock().unwrap().remove(id);
                 let opened = Some(was["opened"].clone()).filter(|o| !o.is_null());
                 if was["raw"].is_object() {
                     let _ = self.store.put_messages(&[(was["raw"].clone(), opened)]);
@@ -4683,7 +4711,9 @@ impl Inner {
                             m.remove(k);
                         }
                     }
-                    let _ = self.store.put_messages(&[(shown.clone(), Some(shown))]);
+                    let mut one = vec![(shown.clone(), Some(shown))];
+                    self.keep_erased(&mut one);
+                    let _ = self.store.put_messages(&one);
                     self.notify(EngineEvent::MessagesChanged { chat_id: s(&message, "chatId").to_string() });
                 }
                 let _ = self.store.set("kv", &format!("outbox:{mid}"), &message);

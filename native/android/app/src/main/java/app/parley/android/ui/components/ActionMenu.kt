@@ -113,6 +113,9 @@ class MenuSpec(
     val fromStart: Boolean = false,
 )
 
+/** Inside a menu: its own pieces of glass are none of the page's keys. */
+internal val LocalInMenu = androidx.compose.runtime.staticCompositionLocalOf { false }
+
 object Menus {
     /** The menu showing, or the one going away (`leaving`), drawn by Host over everything. */
     var spec by mutableStateOf<MenuSpec?>(null)
@@ -122,11 +125,10 @@ object Menus {
     /** The key pressed last. A menu asked for by it grows out of it and goes back to it; the key itself goes into it (MenuMorph.key). */
     private var last: Rect? = null
     internal fun from(at: Rect) { last = at }
-    /** The piece of glass pressed last: the key that goes into the menu it opens. */
-    private var piece: java.lang.ref.WeakReference<GlassPieceNode>? = null
-    internal fun pressed(p: GlassPieceNode) { piece = java.lang.ref.WeakReference(p) }
-    internal fun keyAt(anchor: Rect, d: Float): GlassPieceNode? = piece?.get()?.takeIf { p ->
-        p.isAttached && MenuMorph.isKey(anchor, d) && p.box().let { it.overlaps(anchor) && MenuMorph.isKey(it, d) }
+    /** Every piece of glass on screen but a menu's own. The key a menu opens from is found among them, and so is the one that stands there as it closes (another page's, when a choice led to one). */
+    internal val pieces: MutableSet<GlassPieceNode> = java.util.Collections.newSetFromMap(java.util.WeakHashMap())
+    internal fun keysAt(anchor: Rect, d: Float): List<GlassPieceNode> = if (!MenuMorph.isKey(anchor, d)) emptyList() else pieces.filter { p ->
+        p.isAttached && p.box().let { b -> kotlin.math.abs(b.width - anchor.width) < 16f * d && kotlin.math.abs(b.height - anchor.height) < 16f * d && (b.center - anchor.center).getDistance() < 12f * d }
     }
 
     /** Where a finger last came down and when: a menu asked for by anything else (a photo, a row, a chip) comes out of there. */
@@ -197,7 +199,7 @@ object Menus {
         val at = shownSeq
         BackHandler { close() }
         val source = LocalGlassSource.current
-        androidx.compose.runtime.key(at) { Melt(spec, at, source.takeIf { lensAble }) }
+        androidx.compose.runtime.CompositionLocalProvider(LocalInMenu provides true) { androidx.compose.runtime.key(at) { Melt(spec, at, source.takeIf { lensAble }) } }
     }
 
     /** The shade: only a press that starts on it closes the menu (the finger that held something lifts over it). */
@@ -245,20 +247,28 @@ object Menus {
             val floor = window.height - 12.dp.toPx() - navBar()
             val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + gap
             val bar = if (spec.top == null) 0f else over.height + gap
-            val from = anchor.bottom + gap + bar
+            // Out of a key, the card lies over where the key was, as an iPhone's does; out of anything else it stands clear of it.
+            val over0 = spec.top == null && MenuMorph.isKey(anchor, d)
+            val from = if (over0) anchor.top else anchor.bottom + gap + bar
             // Which side of the key it is on is settled as it opens; grown past the room there, it moves over the key.
-            val up = shut > 0 && from + shut > floor && anchor.top - gap - shut - bar > ceiling
-            val y = if (up) max(ceiling + bar, anchor.top - gap - tall) else from.coerceAtMost(max(ceiling + bar, floor - tall))
+            val foot = if (over0) anchor.bottom else anchor.top - gap
+            val up = shut > 0 && from + shut > floor && foot - shut - bar > ceiling
+            val y = if (up) max(ceiling + bar, foot - tall) else from.coerceAtMost(max(ceiling + bar, floor - tall))
             val panel = Rect(x, y, x + w, y + max(1, tall))
             val seed = MenuMorph.seed(anchor, panel, d)
             val now = { clock.tick; if (this@Menus.spec !== spec || !ready) MenuMorph.NOTHING else m.frame(panel, seed, CARD_R.dp.toPx(), d) }
-            // The key goes with its menu, for as long as that is up.
-            val key = remember { keyAt(anchor, d) }
-            if (key != null) {
-                val box = remember { key.box() }
-                LaunchedEffect(panel, ready) { androidx.compose.runtime.snapshotFlow { clock.tick }.collect { if (ready && !still) key.into = m.key(panel, box, d) } }
-                androidx.compose.runtime.DisposableEffect(Unit) { onDispose { key.into = null } }
+            // The key is the glass that opens: its own is out of sight while the card is up, and back as the card has drawn in to it.
+            // Gone to another page meanwhile, the key standing there now is the one it draws in to.
+            val held = remember { ArrayList<GlassPieceNode>() }
+            LaunchedEffect(ready) {
+                if (!ready || still) return@LaunchedEffect
+                androidx.compose.runtime.snapshotFlow { clock.tick }.collect {
+                    if (held.isEmpty() || leaving) for (p in keysAt(anchor, d)) if (p !in held) held.add(p)
+                    val k = m.key()
+                    held.forEach { it.into = k }
+                }
             }
+            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { held.forEach { it.into = null } } }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(100.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) }
@@ -290,7 +300,7 @@ object Menus {
                             translationX = f.shift.x; translationY = f.shift.y
                             renderEffect = if (f.blur > 0.5f && Build.VERSION.SDK_INT >= 31) androidx.compose.ui.graphics.BlurEffect(f.blur, f.blur, androidx.compose.ui.graphics.TileMode.Decal) else null
                         }
-                        .heightIn(max = ((if (up) anchor.top - gap else floor) - ceiling - bar).coerceAtLeast(160.dp.toPx()).toDp())
+                        .heightIn(max = ((if (up) foot else floor) - ceiling - bar).coerceAtLeast(160.dp.toPx()).toDp())
                         .onSizeChanged { if (shut == 0) shut = it.height; tall = it.height },
                 ) { CardBody(spec) }
                 spec.top?.let { top ->

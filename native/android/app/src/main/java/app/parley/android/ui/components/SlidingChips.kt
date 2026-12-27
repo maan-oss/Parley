@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import app.parley.android.ui.theme.LocalReduceMotion
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.heightIn
@@ -133,7 +134,7 @@ fun SlidingChips(
                 Box(
                     Modifier.height(height)
                         .onPlaced { spots[ch.key] = it.positionInParent().x to it.size.width.toFloat() }
-                        .then(if (quiet) Modifier else Modifier.glass(c, CircleShape))
+                        .then(if (quiet) Modifier else Modifier.chipGlass(c))
                         .clip(CircleShape)
                         .semantics { role = Role.Tab; selected = on }
                         .press(scaleTo = 0.96f) { onPick(ch.key) },
@@ -176,7 +177,7 @@ fun TapChips(choices: List<ChipChoice>, picked: String?, modifier: Modifier = Mo
                 val on = ch.key == picked
                 val k by androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(if (on) 180 else 150), label = "lit")
                 Box(
-                    Modifier.height(height).glass(c, CircleShape).clip(CircleShape).semantics { role = Role.Checkbox; toggleableState = androidx.compose.ui.state.ToggleableState(on) }.press(scaleTo = 0.93f) { tap(ch.key) },
+                    Modifier.height(height).chipGlass(c).clip(CircleShape).semantics { role = Role.Checkbox; toggleableState = androidx.compose.ui.state.ToggleableState(on) }.press(scaleTo = 0.93f) { tap(ch.key) },
                     contentAlignment = Alignment.Center,
                 ) {
                     if (k > 0.004f) Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = k.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false))
@@ -186,6 +187,9 @@ fun TapChips(choices: List<ChipChoice>, picked: String?, modifier: Modifier = Mo
         }
     }
 }
+
+/** A chip's glass: over a page that shows through (a chat being searched) the very glass of its keys, on a card or plain ground its flat face. */
+private fun Modifier.chipGlass(c: app.parley.android.ui.theme.Palette): Modifier = composed { if (LocalGlassSource.current != null) this.liquidGlass(c, CircleShape) else this.glass(c, CircleShape) }
 
 /** What a chip says, in the ink it has off the pill or on it. */
 @Composable

@@ -32,6 +32,8 @@ import uniffi.parley_core.SignInOutcome
 class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private val _chats = MutableStateFlow(named(engine.chats()))
     val chats: StateFlow<List<ChatRow>> = _chats.asStateFlow()
+    /** Goes up whenever the engine says something changed that no chat row shows (the archive kept or cleared). */
+    val changed = MutableStateFlow(0)
     private val _me = MutableStateFlow(engine.me())
     val me: StateFlow<Person?> = _me.asStateFlow()
     private val _signedIn = MutableStateFlow(engine.signedIn())
@@ -68,7 +70,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     override fun onEvent(event: EngineEvent) {
         if (event is EngineEvent.ChatsChanged || event is EngineEvent.MeChanged || event is EngineEvent.MessagesChanged || event is EngineEvent.SignedOut) forgetPeople()
         when (event) {
-            is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); importsTick.update { it + 1 }; app.parley.android.ui.chats.FolderLooks.forget() }
+            is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); changed.update { it + 1 }; importsTick.update { it + 1 }; app.parley.android.ui.chats.FolderLooks.forget() }
             is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
             is EngineEvent.Typing -> {
                 val now = _typing.value[event.chatId].orEmpty()

@@ -233,7 +233,7 @@ try {
     const notice = B.locator("[data-chat-intro]");
     await notice.waitFor({ timeout: T });
     const words = (await notice.innerText()).replace(/\s+/g, " ").trim();
-    if (words !== "Encrypted Disappearing after 7 days") throw new Error(words);
+    if (words !== "Encrypted 7 days") throw new Error(words);
   })());
   await check("the group's info explains what is encrypted in a group and what isn't yet", (async () => {
     await B.goto(`${BASE}/chats/${chatId}/info`);

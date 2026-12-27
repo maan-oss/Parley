@@ -1,7 +1,6 @@
 package app.parley.android.ui.components
 
 import android.os.Build
-import android.os.PowerManager
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -18,7 +17,6 @@ import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.shadow.Shadow
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import app.parley.android.ui.theme.Palette
@@ -44,11 +42,10 @@ import androidx.compose.ui.layout.onGloballyPositioned
 /** The page behind the glass drawn here, or null where there is none (or the phone can't, or is saving power). */
 val LocalGlassSource = compositionLocalOf<Backdrop?> { null }
 
-/** A page to float glass over, on its own ground; null on a phone that can't draw it or is saving power, where the glass is solid. */
+/** A page to float glass over, on its own ground; null on a phone that can't draw it or with Parley's own Power saving on. The phone's battery saver leaves it: glass that turned to plain cream with it looked broken. */
 @Composable
 fun rememberGlassSource(ground: Color = Color.Transparent): LayerBackdrop? {
-    val context = LocalContext.current
-    val able = remember { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && context.getSystemService(PowerManager::class.java)?.isPowerSaveMode != true }
+    val able = remember { Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }
     val c = app.parley.android.ui.theme.P.colors
     val source = rememberLayerBackdrop {
         // The page's own colour is the page's own light with it (Ground.kt).
@@ -91,23 +88,23 @@ private class GlassRimNode(var dark: Boolean, var shape: Shape) : Modifier.Node(
 }
 
 /** Glass with words or icons on it over a chat: a dark message under it tints it and never muddies it. */
-const val WORDS = 0.62f
+const val WORDS = 0.8f
 
 /**
  * A floating piece of glass. `solid` is what it is where nothing scrolls under it (or the phone can't show it); `deep` a piece
  * that floats over the page (a menu, a popover). `face`: how far its face keeps to its own white or dark over what is behind it
- * (0 clear, 1 solid), for glass that carries words over a chat ([WORDS]).
+ * (0 clear, 1 solid), for glass that carries words over a chat ([WORDS]). `still`: what it looks through to in place of the page, unblurred.
  */
-fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: Color = c.glassFace(), lifted: Boolean = true, deep: Boolean = false, tint: Color = Color.Transparent): Modifier = composed {
+fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: Color = c.glassFace(), lifted: Boolean = true, deep: Boolean = false, tint: Color = Color.Transparent, still: Backdrop? = null): Modifier = composed {
     @Suppress("NAME_SHADOWING") val shape = shape.continuous()
-    val source = LocalGlassSource.current
+    val source = still ?: LocalGlassSource.current
     // In a bar that turns light or dark with what is behind it, how dark the glass is now (else it is as the page is).
     val tone = LocalGlassTone.current.takeIf { !deep }
     val touch = remember { GlassTouch() }
     if (source == null) return@composed this.then(GlassPieceElement(c, shape, Face.Flat, if (tint.alpha > 0f) tint.compositeOver(solid) else solid, lifted, deep, true, touch)).clip(shape)
     val shaded = lensAble
     // One frost for all the glass over a page (GlassFrost.kt). What floats over everything, and has a thicker one, makes its own.
-    val frost = LocalGlassFrost.current.takeIf { !deep && it?.source === source }
+    val frost = LocalGlassFrost.current.takeIf { !deep && still == null && it?.source === source }
     val piece = remember { Any() }
     val density = androidx.compose.ui.platform.LocalDensity.current.density
     androidx.compose.runtime.DisposableEffect(frost) { onDispose { frost?.drop(piece, density); GlassLoad.own.remove(piece) } }
@@ -126,7 +123,8 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
             if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
             val short = size.minDimension / density
             if (shaded) {
-                if (frost == null) blur(blurRadius((if (deep) FROST_WORDS else FROST) * density))
+                // Over what keeps still and is soft already (a wallpaper) nothing is blurred again: there may be many of these, and they scroll.
+                if (frost == null && still == null) blur(blurRadius((if (deep) FROST_WORDS else FROST) * density))
                 // Room for the light that spills in from outside the edge.
                 val reach = SPILL
                 padding = maxOf(padding, reach * density)
@@ -144,7 +142,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
                     val l = faceTone(false); val k = faceTone(true)
                     fun mid(i: Int) = l[i] + (k[i] - l[i]) * night
                     setFloatUniform("tone", mid(0) + (if (short <= 50f) 0.045f * night else 0f), mid(1), mid(2), mid(3))
-                    setFloatUniform("lights", 0.198f * (1f - night), 0.099f * (1f - night), lit)
+                    setFloatUniform("lights", 0.03f * (1f - night), 0.045f * (1f - night), lit)
                     setFloatUniform("paper", PAPER * (1f - night))
                     veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else face) }
                     setFloatUniform("reach", reach)
@@ -190,11 +188,11 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
             setFloatUniform("px", density)
             setFloatUniform("dark", if (c.dark) 1f else 0f)
             setFloatUniform("optics", minOf(20f, maxOf(short, 44f) * 0.25f), minOf(1f, 120f / maxOf(1f, short)), 0f, 0f)
-            val t = faceTone(c.dark)
+            val t = menuTone(c.dark)
             setFloatUniform("tone", t[0], t[1], t[2], t[3])
-            setFloatUniform("lights", if (c.dark) 0f else 0.198f, if (c.dark) 0f else 0.099f, 0f)
-            setFloatUniform("paper", if (c.dark) 0f else PAPER)
-            veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], v[1] * f.thick) }
+            setFloatUniform("lights", if (c.dark) 0f else 0.03f, if (c.dark) 0f else 0.045f, 0f)
+            setFloatUniform("paper", 0f)
+            veilOf(c.dark).let { v -> setFloatUniform("veil", if (c.dark) v[0] else 0.95f, (if (c.dark) 0.45f else 0.52f) * f.thick) }
             setFloatUniform("reach", 40f)
             setFloatUniform("tint", 0f, 0f, 0f, 0f)
             setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)
@@ -202,7 +200,7 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
             setFloatUniform("bodyB", dp(f.key.center.x - o.x), dp(f.key.center.y - o.y), if (f.keyScale > 0.01f) dp(f.key.width / 2f) else 0f, dp(f.key.height / 2f))
             setFloatUniform("corners", dp(f.corner), 999f)
             setFloatUniform("melt", dp(f.merge))
-            setFloatUniform("shadow", if (c.dark) 0.36f else 0.13f)
+            setFloatUniform("shadow", if (c.dark) 0.36f else 0.17f)
             setFloatUniform("seen0", f.alpha)
         }
     },
@@ -216,7 +214,7 @@ internal fun Modifier.meltingOrSolid(c: Palette, source: Backdrop?, frame: () ->
         val f = frame()
         if (f.alpha <= 0f || f.panel.isEmpty) return@drawBehind
         val o = origin()
-        val face = c.glassFace().compositeOver(c.background)
+        val face = c.glassFace().compositeOver(c.background).let { if (c.dark) it else androidx.compose.ui.graphics.lerp(it, Color.Black, 0.05f) }
         drawIntoCanvas {
             val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
             fun round(r: androidx.compose.ui.geometry.Rect, by: Float) = it.nativeCanvas.drawRoundRect(r.left - o.x, r.top - o.y, r.right - o.x, r.bottom - o.y, by, by, paint)

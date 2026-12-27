@@ -1,0 +1,170 @@
+package app.parley.android
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import app.parley.android.data.t
+import app.parley.android.ui.AppRoot
+import app.parley.android.ui.Tab
+import app.parley.android.ui.Tabs
+import app.parley.android.ui.components.Sheets
+import app.parley.android.ui.theme.ParleyTheme
+import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.runBlocking
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import uniffi.parley_core.Engine
+import uniffi.parley_core.EngineEvent
+import uniffi.parley_core.EngineListener
+import java.io.File
+import java.util.UUID
+
+/** The list of 28 December, seen as it moves. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], qualifiers = "w393dp-h852dp-xxhdpi")
+class FixShots {
+    @get:Rule val compose = createAndroidComposeRule<androidx.activity.ComponentActivity>()
+    private val shots = System.getProperty("parley.shots") ?: "build/shots"
+    private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
+    private val repo get() = ParleyApp.instance.repo
+    @get:Rule val onFail = object : org.junit.rules.TestWatcher() {
+        override fun failed(e: Throwable?, d: org.junit.runner.Description) { runCatching { shot("fail-${d.methodName}") } }
+    }
+
+    private fun settle(ms: Int = 1000) = repeat(ms / 50) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeBy(50); Thread.sleep(10) }
+    private fun shot(name: String) = compose.onRoot().captureRoboImage("$shots/fx-$name.png")
+    private fun friend(name: String): Engine {
+        val e = Engine(File.createTempFile("friend", "").apply { delete(); mkdirs() }.absolutePath, server)
+        e.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
+        runBlocking { e.signUp(name, name.lowercase().replace(" ", "") + UUID.randomUUID().toString().take(8), "Correct horse 7 battery!", "", "1992-03-04", "AU", "en", null); e.start() }
+        return e
+    }
+    private fun begin(tab: Tab) {
+        Tabs.current = tab
+        Tabs.opened.clear(); Tabs.opened.add(tab)
+        Sheets.clear(); app.parley.android.ui.components.Menus.clear(); app.parley.android.ui.components.Toasts.clear(); app.parley.android.ui.chats.PlanOverlay.close()
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
+    }
+    private fun tap(n: SemanticsNodeInteraction) = n.performTouchInput { down(center); advanceEventTime(40); up() }
+    private fun keys(px: Int) = compose.runOnUiThread {
+        val v = compose.activity.window.decorView
+        val i = androidx.core.view.WindowInsetsCompat.Builder()
+            .setInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars(), androidx.core.graphics.Insets.of(0, 100, 0, 0))
+            .setInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars(), androidx.core.graphics.Insets.of(0, 0, 0, 120))
+            .setInsets(androidx.core.view.WindowInsetsCompat.Type.ime(), androidx.core.graphics.Insets.of(0, 0, 0, px)).build()
+        v.dispatchApplyWindowInsets(i.toWindowInsets()!!)
+    }
+    private fun waitFor(what: String, ok: () -> Boolean) { var n = 0; while (!ok()) { if (n++ > 200) error("never: $what"); settle(100) } }
+
+    private fun chat(): Pair<String, Engine> {
+        begin(Tab.Chats)
+        repo.changeSettings(org.json.JSONObject().put("wallpaperDefault", "photo-iris"))
+        val f = friend("Hitarth Shah")
+        val r = runBlocking { repo.engine.openDirect(f.me()!!.id) }
+        repeat(6) { repo.send(r, "Message $it with a few more words in it", null) }
+        val me = repo.me.value!!.id
+        repo.engine.sendKind(r, "text", "bill", org.json.JSONObject().put("bill", org.json.JSONObject().put("what", "").put("cents", 2222222200L).put("cur", "AUD").put("ids", org.json.JSONArray(listOf(me, f.me()!!.id))).put("shares", org.json.JSONArray(listOf(1111111100L, 1111111100L)))).toString(), null)
+        runBlocking { repo.refresh() }
+        return r to f
+    }
+
+    @Test fun composer() {
+        val (r, _) = chat()
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle(); keys(0)
+        compose.runOnUiThread { repo.openRequest.value = r }
+        settle(3000)
+        compose.mainClock.autoAdvance = false
+        shot("composer-0")
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.placeholder")).onLast())
+        for ((n, k) in listOf(120, 300, 500, 700, 850, 950, 1000).withIndex()) { keys(k); compose.mainClock.advanceTimeBy(32); org.robolectric.shadows.ShadowLooper.idleMainLooper(); if (n % 2 == 0) shot("composer-1-$n") }
+        settle(1500); shot("composer-2-keys")
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.emoji")).onLast())
+        for ((n, k) in listOf(900, 700, 500, 300, 100, 0).withIndex()) { keys(k); compose.mainClock.advanceTimeBy(48); org.robolectric.shadows.ShadowLooper.idleMainLooper(); if (n % 2 == 0) shot("composer-3-$n") }
+        settle(1500); shot("composer-4-emoji")
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.keyboard")).onLast())
+        for ((n, k) in listOf(120, 300, 500, 700, 850, 950, 1000).withIndex()) { keys(k); compose.mainClock.advanceTimeBy(48); org.robolectric.shadows.ShadowLooper.idleMainLooper(); shot("composer-5-$n") }
+        settle(1500); shot("composer-6-keys")
+        compose.mainClock.autoAdvance = true
+    }
+
+    private fun open(r: String) {
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle(); keys(0)
+        compose.runOnUiThread { repo.openRequest.value = r }
+        settle(3000)
+    }
+    private fun frames(name: String, n: Int, ms: Long = 32) { for (i in 0 until n) { compose.mainClock.advanceTimeBy(ms); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(6); shot("$name-%02d".format(i)) } }
+
+    @Test fun menus() {
+        val (r, _) = chat()
+        open(r)
+        compose.mainClock.autoAdvance = false
+        tap(compose.onAllNodesWithContentDescription(t("thread.moreOptions")).onLast())
+        frames("menu-a", 12); settle(900); shot("menu-b")
+        tap(compose.onAllNodesWithText(t("info.contactInfo"), useUnmergedTree = true).onLast())
+        frames("menu-c", 12); settle(1200); shot("menu-d")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun billing() {
+        val (r, _) = chat()
+        open(r)
+        fun has(w: String) = compose.onAllNodesWithText(w, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        tap(compose.onAllNodesWithText(t("thread.bill.menu"), useUnmergedTree = true).onLast()); settle(900); shot("bill-open")
+        tap(compose.onAllNodesWithText(t("chats.plan.markPaid"), useUnmergedTree = true).onLast()); settle(700); shot("bill-paid")
+        waitFor("undo") { has(t("chats.plan.undo")) }
+        tap(compose.onAllNodesWithText(t("chats.plan.undo"), useUnmergedTree = true).onLast())
+        waitFor("back") { has(t("chats.plan.markPaid")) }
+        // It stays undone, however the message was doing on its way.
+        repeat(40) { settle(150); check(has(t("chats.plan.markPaid"))) { "paid again at $it" }; if (it == 1 || it == 8) shot("bill-undo-$it") }
+        shot("bill-undone")
+    }
+
+    @Test fun finding() {
+        val (r, _) = chat()
+        open(r)
+        tap(compose.onAllNodesWithContentDescription(t("thread.moreOptions")).onLast()); settle(900)
+        tap(compose.onAllNodesWithText(t("common.search"), useUnmergedTree = true).onLast()); settle(1800); shot("find")
+    }
+
+    @Test @Config(sdk = [35], qualifiers = "w360dp-h780dp-xxhdpi") fun emoji() {
+        val (r, _) = chat()
+        open(r)
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.emoji")).onLast()); settle(1500); shot("emoji-0")
+        tap(compose.onAllNodesWithText("\uD83D\uDE00", useUnmergedTree = true).onFirst()); settle(900); shot("emoji-1")
+        tap(compose.onAllNodesWithText(t("thread.emoji.gifs"), useUnmergedTree = true).onLast()); settle(900); shot("emoji-2")
+    }
+
+    @Test fun archive() {
+        begin(Tab.Updates)
+        val e = repo.engine
+        runBlocking { e.postStatus("text", "First swim", "teal", ByteArray(0), "", "{}"); e.postStatus("text", "Second", "violet", ByteArray(0), "", "{}") }
+        val db = ParleyApp.instance.filesDir.walkTopDown().first { it.name == "parley.db" }
+        settle(3000)
+        ProcessBuilder("python3", "-c", "import sqlite3,sys,json;c=sqlite3.connect(sys.argv[1],timeout=9);\nfor n,(k,v) in enumerate(c.execute(\"select k,v from kv where ns='statusArchive'\").fetchall()):\n u=json.loads(v);u['createdAt']-=86400000*(n+2);c.execute(\"update kv set v=? where ns='statusArchive' and k=?\",(json.dumps(u),k))\nc.commit()", db.path).start().waitFor()
+        check(e.archiveList().size == 2) { "${e.archiveList().size}" }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }; settle(2500); shot("arch-row")
+        tap(compose.onAllNodesWithText(t("status.archive.title"), useUnmergedTree = true).onLast()); settle(1500); shot("arch-grid")
+        tap(compose.onAllNodesWithContentDescription(t("status.archive.settings")).onLast()); settle(900)
+        tap(compose.onAllNodesWithText(t("status.archive.clear"), useUnmergedTree = true).onLast()); settle(900); shot("arch-ask")
+        tap(compose.onAllNodesWithText(t("status.archive.clearConfirm"), useUnmergedTree = true).onLast()); settle(1200); shot("arch-cleared")
+        compose.onAllNodesWithText(t("status.archive.emptyTitle"), useUnmergedTree = true).onLast().assertExists()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(1200); shot("arch-gone")
+        check(compose.onAllNodesWithText(t("status.archive.title"), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) { "the row is still there" }
+    }
+
+    @Test fun channelType() {
+        begin(Tab.Updates)
+        val id = runBlocking { repo.action("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", "Bondi Swim Club").put("description", "").put("visibility", "link")).toString()) }!!.getString("channelId")
+        compose.setContent { ParleyTheme(false) { app.parley.android.ui.updates.ChannelScreen(androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(kotlinx.coroutines.MainScope()) }, id); app.parley.android.ui.components.Sheets.Host() } }
+        waitFor("the channel") { compose.onAllNodesWithContentDescription("Channel info").fetchSemanticsNodes().isNotEmpty() }; settle(500); tap(compose.onAllNodesWithContentDescription("Channel info").onLast()); settle(1500)
+        compose.onAllNodesWithText(t("channels.create.type"), useUnmergedTree = true).onLast().performScrollTo().performClick(); settle(1200); shot("type-private")
+        compose.onAllNodesWithText(t("channels.create.public"), useUnmergedTree = true).onLast().performClick(); settle(900); shot("type-public")
+    }
+}

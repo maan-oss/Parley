@@ -137,6 +137,7 @@ const CATEGORY_NAMES: Record<EmojiCategory | "recent", Key> = {
 export function EmojiPanel({
   onPick,
   onDelete,
+  canDelete = true,
   onGif,
   onMakeGif,
   onSticker,
@@ -150,6 +151,8 @@ export function EmojiPanel({
   onPick: (emoji: string) => void;
   // Takes out what stands before the caret, where the panel writes into a box: the key at the panel's foot.
   onDelete?: () => void;
+  // Whether there is anything to delete: the key is there only then.
+  canDelete?: boolean;
   onGif?: (gif: GifSend) => void;
   onMakeGif?: () => void;
   onSticker?: (pick: StickerPick) => void;
@@ -250,25 +253,30 @@ export function EmojiPanel({
       </div>
       {/* Emoji, GIFs and stickers on a glass pill floating over the foot of the panel, as Telegram has them. */}
       {tabs.length > 1 && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] flex justify-center pb-2.5">
+        <div data-emoji-foot className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] flex items-center justify-center px-3 pb-2.5">
           {/* The app's own bar of tabs: tapped, or its lens held and slid from one to another. */}
           <Segmented
             id="emoji-tabs"
             label={t("thread.composer.emoji")}
             keepFocus
-            className="pointer-events-auto h-11 w-[248px]"
+            className="pointer-events-auto h-11 w-[264px] min-w-0 shrink"
             options={tabs.map((k) => ({ value: k, label: k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers") }))}
             value={tab}
             onChange={setTab}
           />
+          {onDelete && <DeleteKey shown={canDelete && tab === "emoji"} onDelete={onDelete} />}
         </div>
       )}
-      {onDelete && <DeleteKey shown={tab === "emoji"} onDelete={onDelete} />}
+      {onDelete && tabs.length <= 1 && (
+        <div className="pointer-events-none absolute end-3 bottom-2.5 z-[3]">
+          <DeleteKey shown={canDelete} onDelete={onDelete} />
+        </div>
+      )}
     </div>
   );
 }
 
-// The delete key at the end of the panel's foot, level with the pill: a press takes one out, held it keeps on, faster after a
+// The delete key beside the pill at the panel's foot, never over it, and only while there is something to delete: a press takes one out, held it keeps on, faster after a
 // moment, as a keyboard's does.
 function DeleteKey({ shown, onDelete }: { shown: boolean; onDelete: () => void }) {
   const { t } = useI18n();
@@ -310,7 +318,7 @@ function DeleteKey({ shown, onDelete }: { shown: boolean; onDelete: () => void }
         e.preventDefault();
         latest.current();
       }}
-      className={cn("menu-glass absolute end-3 bottom-2.5 z-[3] grid size-11 touch-none place-items-center rounded-full text-foreground transition-[scale,opacity] duration-150 select-none [-webkit-touch-callout:none] active:scale-[0.92]", !shown && "pointer-events-none scale-75 opacity-0")}
+      className={cn("menu-glass pointer-events-auto ms-2 grid h-11 w-11 shrink-0 touch-none place-items-center overflow-hidden rounded-full text-foreground transition-[scale,opacity,width,margin] duration-200 select-none [-webkit-touch-callout:none] active:scale-[0.92]", !shown && "pointer-events-none ms-0 w-0 scale-75 opacity-0")}
     >
       <Delete size={21} strokeWidth={2} aria-hidden className="-translate-x-px rtl:-scale-x-100" />
     </button>

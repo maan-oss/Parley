@@ -62,7 +62,7 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     private val motion = PressMotion()
     private var run: Job? = null
     private var still = false
-    /** While a menu this key opened is up: pulled into it (MenuMorph.key), and back out as it closes. */
+    /** While a menu this key opened is up: it turns into it (MenuMorph.key), and back as it closes. */
     var into: MenuMorph.Key? = null
         set(v) { if (field !== v) { field = v; if (isAttached) invalidateDraw() } }
 
@@ -102,7 +102,9 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
         }
     }
 
-    override fun onDetach() { run = null; motion.rest(); of.touch?.light = 0f }
+    override fun onAttach() { if (!currentValueOf(LocalInMenu)) Menus.pieces.add(this) }
+
+    override fun onDetach() { Menus.pieces.remove(this); into = null; run = null; motion.rest(); of.touch?.light = 0f }
 
     override fun onPointerEvent(pointerEvent: PointerEvent, pass: PointerEventPass, bounds: IntSize) {
         if (pass != PointerEventPass.Initial || !motion.held || still) return
@@ -117,12 +119,11 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     override fun ContentDrawScope.draw() {
         val gone = into
         if (gone != null) {
-            if (gone.scale < 0.02f || gone.alpha < 0.02f) return
+            if (gone.alpha < 0.02f) return
+            if (gone.alpha > 0.98f) { piece(); return }
             val canvas = drawContext.canvas
-            canvas.save()
-            canvas.translate(center.x + gone.dx, center.y + gone.dy)
-            canvas.scale(gone.scale, gone.scale)
-            canvas.translate(-center.x, -center.y)
+            val by = 24f * density
+            canvas.saveLayer(androidx.compose.ui.geometry.Rect(-by, -by, size.width + by, size.height + by), androidx.compose.ui.graphics.Paint().apply { alpha = gone.alpha })
             piece()
             canvas.restore()
             return

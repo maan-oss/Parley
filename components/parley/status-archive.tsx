@@ -113,7 +113,7 @@ export function StatusArchiveScreen() {
           </div>
           <p className="flex items-center gap-1 truncate text-[13px] text-muted-foreground split:mt-1.5">
             <Lock size={12} strokeWidth={2.2} aria-hidden className="shrink-0" />
-            <span className="truncate">{t("calls.screen.encrypted")}</span>
+            <span className="truncate">{t("thread.intro.short")}</span>
           </p>
         </div>
         {/* The archive's own switch opens over it, rather than taking the person off to Settings. */}

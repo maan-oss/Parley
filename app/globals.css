@@ -1106,7 +1106,7 @@ textarea:-webkit-autofill {
 /* Glass: a translucent surface with a blur, a fine line round it and a soft shadow. No bright line inside its top edge: on
    a button, a chip or a round icon that line showed as a white strip across the top as soon as the face darkened under a
    pointer. The large panels that keep one (a dialog) set it themselves. */
-/* What a piece of glass wears, from @moerat/liquid-glass (MIT: core/material.ts, render/shaders): two thin edges of light from
+/* What a piece of glass wears, from @moerat/liquid-glass (MIT: core/material.ts, render/shaders): a breath of light from
    straight above (--lens), a sheen and a breath of shade just inside them, and a hairline of shade just outside, darkest down
    the sides (--hair). Its face takes what is behind it, softened, half way to white (or to a deep grey at night), and a touch
    further on Parley's flat cream, where glass of its own colour would hardly show. One set for every surface. */
@@ -1114,7 +1114,8 @@ textarea:-webkit-autofill {
   --lg-face: rgb(255 255 255 / 0.56);
   --lg-tile: rgb(255 253 248 / 0.7);
   --lg-hover: rgb(255 255 255 / 0.24);
-  --lens: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.8), inset 0 5px 6px -5px rgb(255 255 255 / 0.55), inset 0 10px 12px -8px rgb(31 29 26 / 0.075), inset 7px 0 10px -7px rgb(31 29 26 / 0.065), inset -7px 0 10px -7px rgb(31 29 26 / 0.065), inset 0 0 0 0.75px rgb(255 255 255 / 0.5);
+  /* (Only a breath of light along the edge: any more read as a white line drawn along the top and foot of every piece.) */
+  --lens: inset 0 1px 1px -0.5px rgb(255 255 255 / 0.3), inset 0 10px 14px -10px rgb(31 29 26 / 0.05), inset 7px 0 12px -8px rgb(31 29 26 / 0.04), inset -7px 0 12px -8px rgb(31 29 26 / 0.04);
   --hair: 0 0 0 0.5px rgb(31 29 26 / 0.04);
   /* What is chosen in a bar of glass, a control's empty track, and the ground a lens shows. */
   --glass-pill: rgb(31 29 26 / 0.135);
@@ -1822,14 +1823,21 @@ html[data-contrast="high"] .inset-rows > * + *::before { opacity: 1; background-
   box-shadow: var(--rim), var(--cast-float);
 }
 :root {
-  --glass-words: rgb(255 253 249 / 0.68);
+  --glass-words: rgb(243 240 234 / 0.72);
 }
 :root.dark,
 [data-glass-dark] {
-  --glass-words: rgb(43 42 40 / 0.75);
+  --glass-words: rgb(38 37 35 / 0.76);
 }
-html[data-power-save="true"] {
+html[data-power-save="true"],
+html[data-power-save="true"].dark {
   --glass-words: var(--glass-strong);
+}
+/* A search in the emoji panel with a phone's keys up: the tabs at its foot go down out of the way, rather than riding up on them. */
+[data-emoji-foot] { transition: opacity 160ms ease, translate 200ms cubic-bezier(0.32, 0.72, 0, 1); }
+@media (pointer: coarse) {
+  [data-emoji-panel]:has(input:focus) [data-emoji-foot] { opacity: 0; translate: 0 44px; }
+  [data-emoji-panel]:has(input:focus) [data-emoji-foot] * { pointer-events: none; }
 }
 /* A menu on its way out of its key or back into it (lib/menu-melt.ts): the pane cut to the two of them stands in for its glass. */
 [data-melting] {
@@ -1853,8 +1861,8 @@ html[data-power-save="true"] {
 .menu-melt-edge {
   fill: none;
   /* Under the pane, so only the half outside the two bodies' one outline is seen. */
-  stroke: rgb(31 29 26 / 0.1);
-  stroke-width: 1.5;
+  stroke: rgb(31 29 26 / 0.05);
+  stroke-width: 1;
 }
 :root.dark .menu-melt-edge {
   stroke: rgb(0 0 0 / 0.42);
@@ -1958,7 +1966,7 @@ html[data-holding] [data-toasts] {
 }
 .notched[data-multiline] > fieldset { border-radius: 28px; }
 .notched > fieldset > legend { display: none; }
-/* Awake: brighter, its edge in ink. The same for every field, whatever it is made of. */
+/* Awake: brighter, with no line drawn round it (high contrast has one). The same for every field, whatever it is made of. */
 .notched > fieldset,
 .field,
 .field-many,
@@ -1970,11 +1978,14 @@ html[data-holding] [data-toasts] {
 .field-many:is(:focus, :focus-within),
 [data-search-field]:focus-within {
   background-color: color-mix(in srgb, white 46%, var(--glass));
-  box-shadow: var(--lens), inset 0 0 0 1.25px color-mix(in oklab, var(--foreground) 58%, transparent), var(--cast);
+  box-shadow: var(--lens), 0 2px 12px rgb(31 29 26 / 0.09);
 }
 :root.dark :is(.notched:focus-within > fieldset, .field:is(:focus, :focus-within, .field-on), .field-many:is(:focus, :focus-within), [data-search-field]:focus-within) {
-  background-color: color-mix(in srgb, white 5%, var(--glass));
-  box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--foreground) 48%, transparent);
+  background-color: color-mix(in srgb, white 7%, var(--glass));
+  box-shadow: none;
+}
+html[data-contrast="high"] :is(.notched:focus-within > fieldset, .field:is(:focus, :focus-within, .field-on), .field-many:is(:focus, :focus-within), [data-search-field]:focus-within) {
+  box-shadow: inset 0 0 0 1.5px var(--foreground);
 }
 :is(.notched[data-invalid="true"] > fieldset, .field[data-invalid]:not([data-invalid="false"]), .field-many[data-invalid]:not([data-invalid="false"])) {
   box-shadow: var(--lens), inset 0 0 0 1.25px color-mix(in oklab, var(--destructive) 75%, transparent) !important;
@@ -2096,7 +2107,7 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
 @utility metal-bright {
   background-image: linear-gradient(180deg, #f9f9f9, #f1f1f1 60%, #e7e7e7);
   color: #111111;
-  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.9), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.5), 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.24);
+  box-shadow: inset 0 1px 1px -0.5px rgb(255 255 255 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 2px 8px rgb(0 0 0 / 0.24);
 }
 @utility metal-ink {
   background-image: linear-gradient(180deg, #4a4742 0%, #1f1d1a 55%, #12110f 100%);
@@ -2140,7 +2151,7 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
   background-color: rgb(255 253 249 / 0.62);
   -webkit-backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
   backdrop-filter: blur(10px) saturate(1.7) var(--lg-lens,);
-  box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.1);
+  box-shadow: inset 0 1px 1px -0.5px rgb(255 255 255 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.1);
   color: #1d1b18;
 }
 
@@ -2157,7 +2168,7 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
 .photo-page { --photo-ground: #000; color: #fff; }
 .photo-ground { background: var(--photo-ground); transition: background-color 240ms ease-out; }
 :root:not(.dark) .photo-page:not([data-alone]) { --photo-ground: var(--background); color: var(--foreground); }
-:root:not(.dark) .photo-page:not([data-alone]) .glass-clear { background-color: rgb(255 253 249 / 0.72); color: #1d1b18; box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.1); }
+:root:not(.dark) .photo-page:not([data-alone]) .glass-clear { background-color: rgb(255 253 249 / 0.72); color: #1d1b18; box-shadow: inset 0 1px 1px -0.5px rgb(255 255 255 / 0.3), 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.1); }
 :root:not(.dark) .photo-page:not([data-alone]) .key-row > button { background: none; box-shadow: none; }
 :root:not(.dark) .photo-page:not([data-alone]) .key-row > button:active { background-color: rgb(29 27 24 / 0.1); }
 /* Keys side by side on one pill: the glass is the pill's, and a key in it only lights under the finger. */

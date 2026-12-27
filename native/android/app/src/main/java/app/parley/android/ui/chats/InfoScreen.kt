@@ -463,7 +463,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         // What it means, and Verified once the safety number has been checked here (behind ⋯). It says; it isn't pressed.
                         @Suppress("UNUSED_VARIABLE") val tick = app.parley.android.ui.settings.Verified.tick.intValue
                         val checked = app.parley.android.ui.settings.Verified.of(partner.id) != null
-                        SettingRow(if (checked) Lucide.badgeCheck else Lucide.shieldCheck, t("info.encryption.title"), if (checked) t("info.encryption.verified") else t("thread.intro.sealed"), onClick = null)
+                        SettingRow(if (checked) Lucide.badgeCheck else Lucide.shieldCheck, t("info.encryption.title"), if (checked) t("info.encryption.verified") else t("thread.intro.short"), onClick = null)
                     }
                     ToggleRow(t("info.lock.title"), on = chat.locked, icon = if (chat.locked) Lucide.lock else Lucide.lockOpen) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                     val rulesShown = amAdmin && chat.kind == "group"

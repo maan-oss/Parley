@@ -473,7 +473,7 @@ function CommunityDetail({ id }: { id: string }) {
         {/* A private community's name and description are sealed (lib/e2e/group.ts): said once, quietly, under its name. */}
         {sealed && (
           <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-white/80">
-            <Lock size={12} strokeWidth={2.2} aria-hidden /> {t("groups.community.privateNote")}
+            <Lock size={12} strokeWidth={2.2} aria-hidden /> {t("thread.intro.short")}
           </p>
         )}
       </div>

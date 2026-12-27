@@ -46,11 +46,11 @@ import uniffi.parley_core.StatusView
 @Composable
 internal fun rememberArchive(): List<StatusView> {
     val repo = ParleyApp.instance.repo
-    val chats by repo.chats.collectAsStateWithLifecycle()
+    val changed by repo.changed.collectAsStateWithLifecycle()
     // Read again when something changed, and each minute, as an update's day ends.
     var minute by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000); minute++ } }
-    val list by produceState(emptyList<StatusView>(), chats, minute) { value = withContext(Dispatchers.IO) { runCatching { repo.engine.archiveList() }.getOrDefault(emptyList()) } }
+    val list by produceState(emptyList<StatusView>(), changed, minute) { value = withContext(Dispatchers.IO) { runCatching { repo.engine.archiveList() }.getOrDefault(emptyList()) } }
     return list
 }
 
