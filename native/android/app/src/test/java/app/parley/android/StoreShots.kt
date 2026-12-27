@@ -635,7 +635,7 @@ c.commit(); print(json.dumps(kept))
         tap(1064f, 130f); shot("info-menu")
         act("Edit contact"); shot("edit")
         compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetText) { it(androidx.compose.ui.text.AnnotatedString("Mama")) }; settle(400)
-        act("Save"); settle(3500); shot("edit-saved")
+        compose.onAllNodesWithContentDescription("Save").onLast().performClick(); settle(3500); shot("edit-saved")
         check(repo.person(dan)?.name == "Mama") { "the name given wasn't kept: ${repo.person(dan)?.name}" }
         compose.runOnUiThread { repo.openRequest.value = null }
         androidx.test.espresso.Espresso.pressBack(); settle(900); androidx.test.espresso.Espresso.pressBack(); settle(1200)

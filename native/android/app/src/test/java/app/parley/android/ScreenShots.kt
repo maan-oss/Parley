@@ -3929,7 +3929,7 @@ class ScreenShots {
         compose.onNodeWithText("+2").performClick()
         compose.waitForIdle()
         Thread.sleep(800)
-        pumpUntil("viewer") { compose.onAllNodesWithText("4 of 6").fetchSemanticsNodes().isNotEmpty() }
+        pumpUntil("viewer") { compose.onAllNodesWithText("4 of 6", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("64-album-viewer")
     }
 

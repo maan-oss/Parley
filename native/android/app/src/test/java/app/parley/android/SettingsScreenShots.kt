@@ -652,7 +652,7 @@ class SettingsScreenShots {
         until("all six load") { runBlocking { app.parley.android.data.DeviceMedia.list(ParleyApp.instance) }.count { it.chatId == chat } >= 4 }
         settle(1200); shot("x1-loaded")
         words("+2").performTouchInput { down(center); up() }
-        until("the album opens") { compose.onAllNodesWithText("4 of 6").fetchSemanticsNodes().isNotEmpty() }
+        until("the album opens") { compose.onAllNodesWithText("4 of 6", substring = true).fetchSemanticsNodes().isNotEmpty() }
         settle(900); shot("x1-open")
     }
 }
