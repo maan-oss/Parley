@@ -21,9 +21,9 @@ const navLink =
   "inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]";
 const ghost = "inline-flex h-9 items-center rounded-full px-3.5 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-foreground";
 const primary = "metal inline-flex h-10 items-center gap-1.5 rounded-full px-4.5 text-[14.5px] font-semibold transition-[transform,filter] duration-200 hover:brightness-110 active:scale-[0.98]";
-const menuSurface = "glass-strong z-[70] rounded-2xl p-1.5 shadow-[0_24px_60px_-24px_rgb(0_0_0/0.35)]";
+const menuSurface = "menu-glass z-[70] rounded-[32px] p-1.5";
 const menuItem =
-  "flex cursor-pointer items-center rounded-xl px-3 py-2.5 text-[14.5px] outline-none transition-colors data-[highlighted]:bg-[var(--muted)]";
+  "flex min-h-[44px] cursor-pointer items-center rounded-[22px] px-3.5 py-2 text-[16px] outline-none transition-colors data-[highlighted]:bg-foreground/[0.06]";
 
 // The header on every page. On pages other than the landing page, section links go back to it ("/#features").
 export function SiteHeader({ base = "" }: { base?: string }) {

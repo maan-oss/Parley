@@ -84,7 +84,7 @@ async function storedSetting(userId, key, value) {
 async function chooseMessages(page, option) {
   await page.goto(`${BASE}/settings/privacy`);
   await page.getByRole("button", { name: /Who can message you/ }).click();
-  await page.getByRole("radiogroup", { name: "Who can message you" }).getByRole("radio", { name: new RegExp(`^${option}`) }).click();
+  await page.getByRole("menu", { name: "Who can message you" }).getByRole("menuitemradio", { name: new RegExp(`^${option}`) }).click();
 }
 
 // Opens a person from New chat by searching their username. Waits for the result to appear first.

@@ -357,10 +357,10 @@ try {
 
   await check("the frequency can be changed", (async () => {
     await A.getByRole("button", { name: /Back up automatically/ }).click();
-    const picker = backupDialog(A, "Back up automatically");
+    const picker = A.getByRole("menu", { name: "Back up automatically" });
     await picker.waitFor({ timeout: T });
     await shot(A, "a-frequency.png");
-    await picker.getByRole("radio", { name: /Weekly/ }).click();
+    await picker.getByRole("menuitemradio", { name: /Weekly/ }).click();
     await until("the setting is saved as weekly", async () => (await withDb((db) => db.one("SELECT s.frequency FROM backup_settings s JOIN users u ON u.id = s.user_id WHERE u.handle = ?", ANN.handle)))?.frequency === "weekly");
     await A.getByRole("button", { name: /Back up automatically/ }).getByText("Weekly", { exact: true }).waitFor({ timeout: T });
   })());
@@ -379,7 +379,7 @@ try {
 
   await check("an automatic backup runs while Parley is open, once one is due", (async () => {
     await A.getByRole("button", { name: /Back up automatically/ }).click();
-    await backupDialog(A, "Back up automatically").getByRole("radio", { name: /Daily/ }).click();
+    await A.getByRole("menu", { name: "Back up automatically" }).getByRole("menuitemradio", { name: /Daily/ }).click();
     await until("the setting is saved as daily", async () => (await withDb((db) => db.one("SELECT s.frequency FROM backup_settings s JOIN users u ON u.id = s.user_id WHERE u.handle = ?", ANN.handle)))?.frequency === "daily");
     // The server's backup made two days ago, so a daily one is due; the app is opened again, as after a night away.
     await withDb((db) => db.run("UPDATE backups SET completed_at = completed_at - ? WHERE id = ?", 2 * 86_400_000, second.id));

@@ -220,7 +220,7 @@ export function StickerPeek({ peek, over, onClose, art, items, label }: { peek: 
                     role="menu"
                     aria-label={label}
                     data-sticker-menu
-                    className="menu-glass pointer-events-auto w-[230px] origin-top rounded-[22px] p-1.5"
+                    className="menu-glass pointer-events-auto w-[256px] origin-top rounded-[32px] p-1.5"
                     initial={{ opacity: 0, scale: reduce ? 1 : 0.86, y: reduce ? 0 : -10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, transition: { duration: 0.1 } }}
@@ -234,7 +234,7 @@ export function StickerPeek({ peek, over, onClose, art, items, label }: { peek: 
                         data-peek-item={x.key}
                         onClick={x.run}
                         className={cn(
-                          "focus-inset flex h-[46px] w-full items-center gap-3 rounded-[17px] px-3.5 text-start text-[15px] font-medium transition-colors hover:bg-foreground/[0.07] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.1]",
+                          "focus-inset flex min-h-[44px] w-full items-center gap-3.5 rounded-[22px] px-3.5 py-[5px] text-start text-[17px] leading-[22px] tracking-[-0.025em] transition-colors hover:bg-foreground/[0.07] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.1]",
                           over === x.key && "bg-foreground/[0.1]",
                           x.danger && "text-(--danger)",
                         )}

@@ -5,8 +5,7 @@ import type { Chat, ChatMediaDownload } from "@/lib/types";
 
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Choices, SHEET_CARD } from "./ui";
-import { PickerSheet } from "./pickers";
+import { ChoiceMenu } from "./ui";
 
 // Chat info → Media auto-download: this chat's own choice. Default follows the lists in Settings, and media from people
 // who aren't your contacts still waits for a tap. Always loads every kind by itself on any network, from everyone in the
@@ -30,18 +29,16 @@ export function ChatMediaSheet({ open, onClose, chat }: { open: boolean; onClose
     { value: "never", label: t("info.mediaDownload.never") },
   ];
   return (
-    <PickerSheet open={open} onClose={onClose} title={t("info.mediaDownload.title")}>
-      <div className={SHEET_CARD}>
-        <Choices
-          label={t("info.mediaDownload.title")}
-          value={value}
-          options={options}
-          onChange={(v) => {
-            if (v !== value) act({ type: "chat", chatId: chat.id, patch: { mediaDownload: v } });
-            onClose();
-          }}
-        />
-      </div>
-    </PickerSheet>
+    <ChoiceMenu
+      open={open}
+      onClose={onClose}
+      title={t("info.mediaDownload.title")}
+      value={value}
+      options={options}
+      onChange={(v) => {
+        if (v !== value) act({ type: "chat", chatId: chat.id, patch: { mediaDownload: v } });
+        onClose();
+      }}
+    />
   );
 }

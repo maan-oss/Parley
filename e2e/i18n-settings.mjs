@@ -99,7 +99,7 @@ async function chooseLanguage(page, native, lang, dir) {
 
 // Hindi and Arabic: any Latin word of three or more letters in the accessibility tree that isn't a name, a
 // role, a product or a brand name.
-const ROLE_WORDS = /^(textbox|button|link|heading|img|list|listitem|menu|menuitem|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|generic|figure|timer|note|document|application|slider|progressbar|tooltip|false|true|mixed|placeholder|url)$/;
+const ROLE_WORDS = /^(textbox|button|link|heading|img|list|listitem|menu|menuitem|menuitemradio|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|generic|figure|timer|note|document|application|slider|progressbar|tooltip|false|true|mixed|placeholder|url)$/;
 const PRODUCT_WORDS = ["parley", "plus", "chrome", "edge", "safari", "firefox", "linux", "pin", "enter", "shift", "zip", "json", "iphone", "ipad", "wifi", "google", "microsoft"];
 async function latinLeft(scope, names) {
   const ok = new Set([...PRODUCT_WORDS, ...names.flatMap((s) => s.split(/[^A-Za-z]+/)).map((w) => w.toLowerCase())]);
@@ -224,8 +224,8 @@ async function settingsTour(page, lang, prefix) {
   const choiceRow = (title) => page.getByRole("button", { name: new RegExp(`^${escapeRe(title)}`) }).first();
   const sheetHas = async (title, option) => {
     await choiceRow(title).click();
-    const group = page.getByRole("radiogroup", { name: title, exact: true });
-    await group.getByRole("radio", { name: new RegExp(`^${escapeRe(option)}`) }).waitFor({ timeout: T });
+    const group = page.getByRole("menu", { name: title, exact: true });
+    await group.getByRole("menuitemradio", { name: new RegExp(`^${escapeRe(option)}`) }).waitFor({ timeout: T });
     await page.keyboard.press("Escape");
     await group.waitFor({ state: "detached", timeout: T });
   };
@@ -278,8 +278,8 @@ async function settingsTour(page, lang, prefix) {
   await check(`${lang}: chat list filter`, page.getByRole("tablist", { name: s.chats.opensOn }).getByRole("tab", { name: s.chats.unread }).waitFor({ timeout: T }));
   await check(`${lang}: locked chats switch`, page.getByRole("switch", { name: s.chats.lockedShow }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: s.chats.timer }).click();
-  const timer = page.getByRole("dialog", { name: s.chats.timerSheet });
-  await timer.getByRole("radio", { name: s.chats.h24 }).click();
+  const timer = page.getByRole("menu", { name: s.chats.timerSheet });
+  await timer.getByRole("menuitemradio", { name: s.chats.h24 }).click();
   await check(`${lang}: the default timer reads “${s.chats.timerOn}”`, page.getByRole("button", { name: s.chats.timer }).getByText(s.chats.timerOn, { exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: s.chats.clearAll }).click();
   const clear = page.getByRole("alertdialog", { name: s.chats.clearSheet });
@@ -452,9 +452,9 @@ try {
   log(middle(back) > middle(heading), "ar: the back button is on the right of the section title");
   // The photo choices open as a sheet: a list of radio choices, Everyone first.
   await B.getByRole("button", { name: /^صورة الملف الشخصي/ }).first().click();
-  const choices = B.getByRole("radiogroup", { name: "صورة الملف الشخصي", exact: true });
-  const first = await box(choices.getByRole("radio", { name: /^الجميع/ }).first());
-  const last = await box(choices.getByRole("radio", { name: /^لا أحد/ }).first());
+  const choices = B.getByRole("menu", { name: "صورة الملف الشخصي", exact: true });
+  const first = await box(choices.getByRole("menuitemradio", { name: /^الجميع/ }).first());
+  const last = await box(choices.getByRole("menuitemradio", { name: /^لا أحد/ }).first());
   log(first.y < last.y, "ar: the privacy choices list Everyone first");
   await B.keyboard.press("Escape");
   await B.getByRole("button", { name: /^الحالة/ }).first().click();

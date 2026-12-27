@@ -66,7 +66,7 @@ async function chooseLanguage(page, native, lang, dir) {
 
 // Latin words left on a screen. Names, usernames, the product name and the keys or file formats a Gujarati screen keeps are not English.
 const ALLOWED = new Set(["parley", "plus", "enter", "ctrl", "shift", "esc", "alt", "space", "pin", "qr", "mp4", "webm", "quicktime", "kb", "mb", "gb", "txt", "ben", "ann", "writer", "gujarati", "ok", "id", "am", "pm"]);
-const ROLE_WORDS = /^(button|link|heading|img|list|listitem|radio|radiogroup|checkbox|tab|tablist|tabpanel|textbox|switch|dialog|group|menu|menuitem|option|status|alert|navigation|region|main|banner|contentinfo|complementary|combobox|generic|paragraph|text|separator|none|presentation|article|figure|search|form|grid|row|cell|columnheader|rowheader|toolbar|tooltip|progressbar|slider|spinbutton|table|log|level|placeholder|selected|expanded|checked|disabled|pressed|required|invalid)$/i;
+const ROLE_WORDS = /^(button|link|heading|img|list|listitem|radio|radiogroup|checkbox|tab|tablist|tabpanel|textbox|switch|dialog|group|menu|menuitem|menuitemradio|option|status|alert|navigation|region|main|banner|contentinfo|complementary|combobox|generic|paragraph|text|separator|none|presentation|article|figure|search|form|grid|row|cell|columnheader|rowheader|toolbar|tooltip|progressbar|slider|spinbutton|table|log|level|placeholder|selected|expanded|checked|disabled|pressed|required|invalid)$/i;
 async function latinWords(scope, names) {
   const tree = await scope.ariaSnapshot({ timeout: T });
   const known = new Set([...ALLOWED, ...names.flatMap((s) => s.split(/[^A-Za-z]+/)).map((w) => w.toLowerCase())]);

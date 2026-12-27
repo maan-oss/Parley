@@ -171,7 +171,7 @@ function QuickList({ id, options, active, onHover, onPick, onManage }: { id: str
       exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
       transition={spring}
     >
-      <div className="menu-surface overflow-hidden rounded-[22px]">
+      <div className="menu-glass overflow-hidden rounded-[32px]">
         <div className="flex items-center justify-between gap-3 ps-4 pe-2 pt-2 pb-0.5">
           <span className="flex items-center gap-1.5 text-[12px] font-semibold text-muted-foreground">
             <Zap size={12} aria-hidden /> {t("thread.business.quick.list")}
@@ -195,7 +195,7 @@ function QuickList({ id, options, active, onHover, onPick, onManage }: { id: str
               onMouseDown={(e) => e.preventDefault()}
               onMouseEnter={() => onHover(i)}
               onClick={() => onPick(r)}
-              className={cn("flex min-h-11 cursor-pointer flex-col justify-center rounded-2xl px-3 py-2 transition-colors", active === r.id ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
+              className={cn("flex min-h-11 cursor-pointer flex-col justify-center rounded-[22px] px-3.5 py-2 transition-colors", active === r.id ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
             >
               <span dir="ltr" className="self-start font-mono text-[13.5px] leading-tight font-semibold">/{r.shortcut}</span>
               <span dir="auto" className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{r.text}</span>
@@ -2159,7 +2159,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 id={`mentions-${chat.id}`}
                 role="listbox"
                 aria-label={t("thread.mention.list")}
-                className="menu-surface no-scrollbar max-h-[268px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5"
+                className="menu-glass no-scrollbar max-h-[268px] overflow-y-auto overscroll-contain rounded-[32px] p-1.5"
               >
                 {mentionOptions.map((o, i) => {
                   const active = activeMention?.id === o.id;
@@ -2172,7 +2172,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       onMouseDown={(e) => e.preventDefault()}
                       onMouseEnter={() => setMentionIndex(i)}
                       onClick={() => chooseMention(o)}
-                      className={cn("flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors", active ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
+                      className={cn("flex min-h-11 cursor-pointer items-center gap-3.5 rounded-[22px] px-3 py-[5px] transition-colors", active ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
                     >
                       {o.user ? (
                         <Avatar name={o.user.name} hue={o.user.hue} photo={o.user.photo} size={34} />

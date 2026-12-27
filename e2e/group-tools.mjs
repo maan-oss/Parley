@@ -427,7 +427,7 @@ try {
   // Search is in the chat's more menu on every size.
   await A.getByRole("button", { name: "More options", exact: true }).click();
   await A.getByRole("menuitem", { name: "Search", exact: true }).click();
-  await A.getByRole("radiogroup", { name: "Search filters" }).getByRole("radio", { name: "Links" }).click();
+  await A.getByRole("group", { name: "Search filters" }).getByRole("button", { name: "Links" }).click();
   await settle(A, 400);
   const linkShown = await thread(A).getByText(LINK).count();
   const helloShown = await thread(A).getByText(HELLO).count();

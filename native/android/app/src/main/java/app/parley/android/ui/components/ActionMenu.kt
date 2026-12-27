@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import kotlin.math.max
@@ -91,13 +92,15 @@ class MenuItem(
     val children: List<MenuItem> = emptyList(),
     /** An app on the phone whose own icon stands in place of `icon` (a maps app, the calendar). */
     val app: String? = null,
+    /** One of a few to pick from: whether it is the one picked now (a tick at its end). */
+    val checked: Boolean? = null,
     val onSelect: () -> Unit,
 )
 
 /**
- * A menu as the website's ActionMenu shows it on a phone, as an iPhone does: from a button or from where a finger tapped
- * (`anchor`, its box in the window) a pull-down card beside it; with no anchor, a sheet from the foot of the screen. Nothing is
- * ever lifted or previewed: holding a chat or a message chooses it.
+ * The app's one menu: a card of glass out of the key, the row or the place a finger was at (`anchor`, its box in the window). There
+ * is no other kind: no drawer, no pop of its own. The card's sizes, its glass and how it moves are @moerat/liquid-glass's (MIT);
+ * the breath of shade over the page and the tick as something is chosen are LiquidDroid's (NiladriHazra/LiquidDroid, Apache 2.0).
  */
 class MenuSpec(
     val items: List<MenuItem>,
@@ -137,14 +140,12 @@ object Menus {
         private set
 
     fun show(spec: MenuSpec) {
-        // With no place given it comes out of the key just pressed, or of where the finger was: a menu is a card that pops up, not a
-        // drawer. Only with neither (asked for by no touch at all) is it one of the app's drawers.
+        // With no place given it comes out of the key just pressed, or of where the finger was. Asked for by no touch at all (a
+        // screen reader, a keyboard), out of the last key; with none, in the middle of the window (Host).
         if (spec.anchor == null) {
             val recent = android.os.SystemClock.uptimeMillis() - touchAt < 1500
-            val at = if (!recent) null else last?.takeIf { it.inflate(40f).contains(touch) } ?: Rect(touch.x - 24f, touch.y - 24f, touch.x + 24f, touch.y + 24f)
-            if (at == null) menuDrawer(spec.title, spec.items, spec.note)
-            else show(MenuSpec(spec.items, spec.title, at, spec.note, spec.top, spec.fromStart))
-            return
+            val at = if (!recent) last else last?.takeIf { it.inflate(40f).contains(touch) } ?: Rect(touch.x - 24f, touch.y - 24f, touch.x + 24f, touch.y + 24f)
+            if (at != null) return show(MenuSpec(spec.items, spec.title, at, spec.note, spec.top, spec.fromStart))
         }
         last = null
         this.spec = short(spec)
@@ -181,8 +182,8 @@ object Menus {
     val up: Boolean get() = spec != null
 
     private const val CARD_W = 256
-    /** The card with the quick reactions over it is as wide as they are. */
-    private const val TOP_W = 304
+    /** Its corners; a pop-over's are the same. */
+    internal const val CARD_R = 32
 
     @Composable
     fun Host() {
@@ -190,7 +191,7 @@ object Menus {
         val at = shownSeq
         BackHandler { close() }
         val source = LocalGlassSource.current
-        if (spec.anchor == null) Sheet(spec, at) else androidx.compose.runtime.key(at) { if (lensAble && source != null && spec.top == null) Melt(spec, at, source) else Pull(spec, at) }
+        androidx.compose.runtime.key(at) { Melt(spec, at, source.takeIf { lensAble }) }
     }
 
     /** The shade: only a press that starts on it closes the menu (the finger that held something lifts over it). */
@@ -205,22 +206,24 @@ object Menus {
         )
     }
 
-    /** A key's menu, as an iPhone's: glass that starts as the key, flows out of it into the panel under it, and flows back (MenuMorph). */
+    /** The card: a drop of glass out of the key that swells into it, and is drawn back (MenuMorph). `source` null: a phone that can't bend what is behind, or is saving power; the same shapes, in solid glass. */
     @Composable
-    private fun Melt(spec: MenuSpec, at: Int, source: com.kyant.backdrop.Backdrop) {
+    private fun Melt(spec: MenuSpec, at: Int, source: com.kyant.backdrop.Backdrop?) {
         val c = P.colors
         val density = LocalDensity.current
         val window = LocalWindowInfo.current.containerSize
-        val anchor = spec.anchor!!
+        val anchor = spec.anchor ?: Rect(Offset(window.width / 2f, window.height / 3f), 1f)
         val still = app.parley.android.ui.theme.LocalReduceMotion.current
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         val m = remember { MenuMorph() }
-        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
         val clock = remember { Clock(scope) { m.step(it) } }
         var tall by remember { mutableStateOf(0) }
         // Its height as it opened, which says where it hangs; More open, it grows from there.
         var shut by remember { mutableStateOf(0) }
-        LaunchedEffect(tall > 0) { if (tall > 0 && !leaving) { m.go(true, still); clock.wake() } }
+        // The quick reactions over it, a piece of glass of their own.
+        var over by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+        val ready = tall > 0 && (spec.top == null || over.height > 0)
+        LaunchedEffect(ready) { if (ready && !leaving) { m.go(true, still); clock.wake() } }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
             m.go(false, still); clock.wake()
@@ -234,24 +237,23 @@ object Menus {
             val gap = 8.dp.toPx()
             val x = (if (spec.fromStart) anchor.left else anchor.right - w).coerceIn(gap, max(gap, window.width - w - gap))
             val floor = window.height - 12.dp.toPx() - navBar()
-            val from = anchor.bottom + 8.dp.toPx()
-            val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + 8.dp.toPx()
+            val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + gap
+            val bar = if (spec.top == null) 0f else over.height + gap
+            val from = anchor.bottom + gap + bar
             // Which side of the key it is on is settled as it opens; grown past the room there, it moves over the key.
-            val up = shut > 0 && from + shut > floor && anchor.top - 8.dp.toPx() - shut > 12.dp.toPx()
-            val y = if (up) max(ceiling, anchor.top - 8.dp.toPx() - tall) else from.coerceAtMost(max(ceiling, floor - tall))
-            val card = Rect(x, y, x + w, y + max(1, tall))
-            val panel = card
+            val up = shut > 0 && from + shut > floor && anchor.top - gap - shut - bar > ceiling
+            val y = if (up) max(ceiling + bar, anchor.top - gap - tall) else from.coerceAtMost(max(ceiling + bar, floor - tall))
+            val panel = Rect(x, y, x + w, y + max(1, tall))
             val seed = MenuMorph.seed(anchor, panel, d)
-            val now = { clock.tick; if (this@Menus.spec !== spec) MenuMorph.NOTHING else m.frame(panel, seed, 32.dp.toPx(), d, rtl) }
-            val near = m.corner(panel, seed, rtl)
-            val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(52.dp.toPx())
+            val now = { clock.tick; if (this@Menus.spec !== spec || !ready) MenuMorph.NOTHING else m.frame(panel, seed, CARD_R.dp.toPx(), d) }
+            val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(100.dp.toPx())
             Box(Modifier.fillMaxSize()) {
-                Shade(Color.Transparent) { 1f }
+                Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) }
                 if (tall > 0) Box(
                     Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }
                         // Wider than the screen beside a wide row: kept whole, or the glass stopped short of the card's far edge.
                         .wrapContentSize(androidx.compose.ui.Alignment.TopStart, unbounded = true).size(room.width.toDp(), room.height.toDp())
-                        .meltingGlass(c, source, now) { androidx.compose.ui.geometry.Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
+                        .meltingOrSolid(c, source, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
                 )
                 val path = remember { androidx.compose.ui.graphics.Path() }
                 Box(
@@ -269,78 +271,29 @@ object Menus {
                         .graphicsLayer {
                             val f = now()
                             alpha = f.words
-                            transformOrigin = TransformOrigin(near.x, near.y)
+                            // The words ride on the middle of the glass, through its give too.
+                            transformOrigin = TransformOrigin.Center
                             scaleX = f.wordsScale; scaleY = f.wordsScale
                             translationX = f.shift.x; translationY = f.shift.y
-                            renderEffect = if (f.blur > 0.5f) androidx.compose.ui.graphics.BlurEffect(f.blur, f.blur, androidx.compose.ui.graphics.TileMode.Decal) else null
+                            renderEffect = if (f.blur > 0.5f && Build.VERSION.SDK_INT >= 31) androidx.compose.ui.graphics.BlurEffect(f.blur, f.blur, androidx.compose.ui.graphics.TileMode.Decal) else null
                         }
-                        .heightIn(max = (if (up) anchor.top - 8.dp.toPx() - ceiling else floor - ceiling).coerceAtLeast(160f).toDp())
+                        .heightIn(max = ((if (up) anchor.top - gap else floor) - ceiling - bar).coerceAtLeast(160.dp.toPx()).toDp())
                         .onSizeChanged { if (shut == 0) shut = it.height; tall = it.height },
                 ) { CardBody(spec) }
-            }
-        }
-    }
-
-    /** A button's menu: a card hung under the button, its far edge on the button's, opening above it when there's no room. */
-    @Composable
-    private fun Pull(spec: MenuSpec, at: Int) {
-        val density = LocalDensity.current
-        val window = LocalWindowInfo.current.containerSize
-        val anchor = spec.anchor!!
-        var tall by remember { mutableStateOf(0) }
-        val pop = remember { Animatable(0.55f) }
-        val fade = remember { Animatable(0f) }
-        val shade = remember { Animatable(0f) }
-        LaunchedEffect(Unit) {
-            launch { shade.animateTo(1f, tween(200, easing = Motion.Ease)) }
-            launch { fade.animateTo(1f, tween(120)) }
-            pop.animateTo(1f, Motion.springOf(0.36f, 0.14f))
-        }
-        LaunchedEffect(leaving) {
-            if (!leaving) return@LaunchedEffect
-            coroutineScope {
-                launch { shade.animateTo(0f, tween(200)) }
-                launch { fade.animateTo(0f, tween(150, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f))) }
-                pop.animateTo(0.6f, tween(240, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
-            }
-            gone(at)
-        }
-        Box(Modifier.fillMaxSize()) {
-            Shade(Color.Transparent) { shade.value }
-            with(density) {
-                val w = (if (spec.top != null) TOP_W else CARD_W).dp.toPx()
-                val x = (if (spec.fromStart) anchor.left else anchor.right - w).coerceIn(8.dp.toPx(), window.width - w - 8.dp.toPx())
-                val floor = window.height - 12.dp.toPx() - navBar()
-                val below = anchor.bottom + 6.dp.toPx()
-                val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + 8.dp.toPx()
-                val roomBelow = floor - below
-                val roomAbove = anchor.top - 6.dp.toPx() - ceiling
-                // Which side it hangs on is settled once, from its whole height (measured with the screen to itself on its first,
-                // unseen frame): under what it came from, over it, or, with room on neither side, up from the foot across it.
-                // (Measured in the room under it, it was cut to that room and so always seemed to fit.)
-                var side by remember { mutableStateOf<Int?>(null) }
-                if (side == null && tall > 0) side = if (tall <= roomBelow) 0 else if (tall <= roomAbove) 1 else 2
-                val up = side == 1 || side == 2
-                val most = when (side) { null, 2 -> floor - ceiling; 1 -> roomAbove; else -> roomBelow }
-                val y = when (side) { 1 -> anchor.top - 6.dp.toPx() - tall; 2 -> floor - tall; else -> below }
-                val originX = ((anchor.center.x - x) / w).coerceIn(0.06f, 0.94f)
-                Column(
-                    Modifier
-                        .offset { IntOffset(x.toInt(), y.toInt()) }
-                        .width(w.toDp())
-                        .onSizeChanged { tall = it.height }
-                        .graphicsLayer {
-                            scaleX = pop.value
-                            scaleY = pop.value
-                            alpha = fade.value
-                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                            transformOrigin = TransformOrigin(originX, if (up) 1f else 0f)
-                        }
-                        .heightIn(max = most.coerceAtLeast(120f).toDp()),
-                    horizontalAlignment = if (spec.fromStart) Alignment.Start else Alignment.End,
-                ) {
-                    spec.top?.let { it(); Spacer(Modifier.height(8.dp)) }
-                    Column(Modifier.width(CARD_W.dp).menuGlass(P.colors, RoundedCornerShape(32.dp))) { CardBody(spec) }
+                spec.top?.let { top ->
+                    val bx = (if (spec.fromStart) x else x + w - over.width).coerceIn(gap, max(gap, window.width - over.width - gap))
+                    val by = y - bar
+                    Box(
+                        Modifier.offset { IntOffset(bx.toInt(), by.toInt()) }.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { over = it }
+                            .graphicsLayer {
+                                clock.tick
+                                val h = m.open.value.coerceAtLeast(0f)
+                                alpha = if (ready) (h * 1.6f).coerceIn(0f, 1f) else 0f
+                                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+                                scaleX = 0.4f + 0.6f * h; scaleY = scaleX
+                                transformOrigin = TransformOrigin(if (over.width > 0) ((seed.center.x - bx) / over.width).coerceIn(0f, 1f) else 0.5f, if (up) 1f else 0f)
+                            },
+                    ) { top() }
                 }
             }
         }
@@ -351,51 +304,16 @@ object Menus {
         androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.getBottom(this).toFloat()
     }
 
-    /** With no point to open at: a sheet from the foot of the screen over a dimmed one. */
-    @Composable
-    private fun Sheet(spec: MenuSpec, at: Int) {
-        val c = P.colors
-        val rise = remember { Animatable(1f) }
-        val shade = remember { Animatable(0f) }
-        var tall by remember { mutableStateOf(0) }
-        LaunchedEffect(Unit) {
-            launch { shade.animateTo(1f, tween(200, easing = Motion.Ease)) }
-            rise.animateTo(0f, Motion.springOf(0.34f, 0f))
-        }
-        LaunchedEffect(leaving) {
-            if (!leaving) return@LaunchedEffect
-            coroutineScope {
-                launch { shade.animateTo(0f, tween(200)) }
-                rise.animateTo(1f, tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
-            }
-            gone(at)
-        }
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-            Shade(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f)) { shade.value }
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .onSizeChanged { tall = it.height }
-                    .graphicsLayer { translationY = rise.value * (if (tall > 0) tall.toFloat() else 2000f) }
-                    .menuSurface(c, RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
-                    .navigationBarsPadding()
-                    .padding(bottom = 8.dp),
-            ) {
-                Spacer(Modifier.height(10.dp))
-                spec.title?.let { Txt(it, P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 8.dp)) }
-                SheetBody(spec)
-            }
-        }
-    }
-
     /** A card's insides. A row with more under it opens in place, and the glass grows with it. The note, the quick actions as small tiles, then the rows, label first and symbol at the far end. */
     @Composable
     private fun CardBody(spec: MenuSpec) {
         val c = P.colors
         var open by remember(spec) { mutableStateOf<String?>(null) }
         Column(Modifier.verticalScroll(rememberScrollState()).padding(6.dp)) {
+            // What is being picked, over a few to pick from.
+            if (spec.title != null && spec.items.any { it.checked != null }) Txt(spec.title, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.73f), weight = FontWeight.Medium, maxLines = 2, modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 9.dp, bottom = 7.dp))
             spec.note?.let {
-                Txt(it, P.type.footnote.copy(lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp))
+                Txt(it, P.type.footnote.copy(lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = if (spec.items.any { i -> i.checked != null }) 0.dp else 12.dp, bottom = 10.dp))
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.09f)))
             }
             val strip = spec.items.filter { it.strip }
@@ -457,6 +375,7 @@ object Menus {
         val source = remember { MutableInteractionSource() }
         val pressed by source.collectIsPressedAsState()
         val color = if (item.danger) c.danger else c.foreground
+        val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
         val lit by androidx.compose.animation.core.animateFloatAsState(if (pressed) 1f else 0f, tween(if (pressed) 60 else 180), label = "lit")
         Row(
             Modifier
@@ -465,8 +384,8 @@ object Menus {
                 .clip(RoundedCornerShape(22.dp))
                 .background(tint)
                 .drawBehind { if (lit > 0f) drawRect(c.foreground.copy(alpha = 0.1f * lit)) }
-                .clickable(interactionSource = source, indication = null, onClick = onClick)
-                .semantics { role = Role.Button }
+                .clickable(interactionSource = source, indication = null) { if (chevron < 0) feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); onClick() }
+                .semantics { role = if (item.checked != null) Role.RadioButton else Role.Button; item.checked?.let { selected = it } }
                 .padding(horizontal = 14.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -476,56 +395,15 @@ object Menus {
             val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.42).sp)
             if (item.detail != null) {
                 Column(Modifier.weight(1f)) {
-                    Txt(item.label, style, color = color, maxLines = 1)
-                    Txt(item.detail, P.type.body.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.7f), maxLines = 1)
+                    Txt(item.label, style, color = color, maxLines = 2)
+                    Txt(item.detail, P.type.body.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.8f), maxLines = 1)
                 }
             } else Txt(item.label, style, color = color, modifier = Modifier.weight(1f))
             item.hint?.let { Txt(it, P.type.body.copy(fontSize = 14.sp), color = c.foreground.copy(alpha = 0.7f)) }
+            if (item.checked == true) Icon(app.parley.android.ui.icons.Lucide.check, color, size = 18.dp, stroke = 2.6f)
             if (chevron >= 0) {
                 val turn by androidx.compose.animation.core.animateFloatAsState(if (chevron == 1) 180f else 0f, Motion.springOf(0.38f, 0.1f), label = "chev")
                 Icon(app.parley.android.ui.icons.Lucide.chevronDown, color.copy(alpha = 0.7f), size = 18.dp, stroke = 2.2f, modifier = Modifier.graphicsLayer { rotationZ = turn })
-            }
-        }
-    }
-
-    /** A sheet's rows: the symbol first, then the words, as a phone's action sheet has them. */
-    @Composable
-    private fun SheetBody(spec: MenuSpec) {
-        val c = P.colors
-        spec.note?.let { Txt(it, P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 12.dp)) }
-        val strip = spec.items.filter { it.strip }
-        if (strip.isNotEmpty()) {
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                strip.forEach { item ->
-                    val source = remember { MutableInteractionSource() }
-                    val pressed by source.collectIsPressedAsState()
-                    Column(
-                        Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                            .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }.padding(vertical = 12.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        item.icon?.let { Icon(it, if (item.danger) c.danger else c.foreground, size = 17.dp, stroke = 1.8f) }
-                        Txt(item.label, P.type.footnote.copy(fontWeight = FontWeight.Medium), color = if (item.danger) c.danger else c.foreground, maxLines = 1)
-                    }
-                }
-            }
-        }
-        spec.items.filter { !it.strip }.forEachIndexed { i, item ->
-            if (item.divider || (i == 0 && strip.isNotEmpty())) Box(Modifier.padding(vertical = 6.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
-            val source = remember { MutableInteractionSource() }
-            val pressed by source.collectIsPressedAsState()
-            Row(
-                Modifier.fillMaxWidth().background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
-                    .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }
-                    .padding(horizontal = 20.dp, vertical = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                val color = if (item.danger) c.danger else c.foreground
-                item.icon?.let { Icon(it, color.copy(alpha = 0.8f), size = 19.dp, stroke = 1.8f) }
-                Txt(item.label, P.type.bodyMedium.copy(fontWeight = FontWeight.Normal), color = color, modifier = Modifier.weight(1f), maxLines = 2)
-                item.hint?.let { Txt(it, P.type.footnote, color = c.mutedForeground) }
             }
         }
     }

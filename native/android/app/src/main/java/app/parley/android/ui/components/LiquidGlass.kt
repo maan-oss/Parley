@@ -10,6 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -205,6 +209,28 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
     highlight = null,
     shadow = null,
 )
+
+/** [meltingGlass], or, where nothing behind can be bent, the same shapes in solid glass with its edge and shadow. */
+internal fun Modifier.meltingOrSolid(c: Palette, source: Backdrop?, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier =
+    if (source != null) this.meltingGlass(c, source, frame, origin) else this.drawBehind {
+        val f = frame()
+        if (f.alpha <= 0f || f.panel.isEmpty) return@drawBehind
+        val o = origin()
+        val face = c.glassFace().compositeOver(c.background)
+        drawIntoCanvas {
+            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
+            fun round(r: androidx.compose.ui.geometry.Rect, by: Float) = it.nativeCanvas.drawRoundRect(r.left - o.x, r.top - o.y, r.right - o.x, r.bottom - o.y, by, by, paint)
+            paint.color = face.copy(alpha = f.alpha).toArgb()
+            paint.setShadowLayer(19.dp.toPx(), 0f, 7.dp.toPx(), Color.Black.copy(alpha = (if (c.dark) 0.29f else 0.14f) * f.alpha).toArgb())
+            round(f.panel, f.corner)
+            if (!f.key.isEmpty) { paint.clearShadowLayer(); round(f.key, f.key.width / 2f) }
+            paint.clearShadowLayer()
+            paint.style = android.graphics.Paint.Style.STROKE
+            paint.strokeWidth = 0.75.dp.toPx()
+            paint.color = c.foreground.copy(alpha = 0.09f * f.alpha).toArgb()
+            round(f.panel, f.corner)
+        }
+    }
 
 /** The page behind, frosted and washed with [wash], with no edge, light or shadow: a strip across a page's top (Header.kt TopVeil). */
 fun Modifier.frosted(source: Backdrop, wash: Color, shape: Shape = androidx.compose.ui.graphics.RectangleShape): Modifier = this.drawBackdrop(

@@ -44,10 +44,9 @@ import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
 import { useApp, useCalmMotion } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, ConfirmSheet, Group, Reveal, Row, Segmented, Sheet, Switch, spring, useNow, usePrefersReducedMotion, Skeleton } from "./ui";
-// Choices and the sheet card are the Privacy section's own; this module is loaded from Settings when Family opens.
-import { PickerSheet } from "./pickers";
-import { Choices, SHEET_CARD } from "./settings";
+import { ChoiceMenu, Avatar, Button, ConfirmSheet, Group, Reveal, Row, Segmented, Sheet, Switch, spring, useNow, usePrefersReducedMotion, Skeleton } from "./ui";
+// ChoiceMenu and the sheet card are the Privacy section's own; this module is loaded from Settings when Family opens.
+import {  } from "./settings";
 import { QrPlate } from "./qr-plate";
 import { CodeCells, QrScanner } from "./link-with-code";
 import { firstName, quietSpan } from "./family-parts";
@@ -726,10 +725,10 @@ function TeenControls({ link }: { link: FamilyLink }) {
   const label = <T extends string>(list: { value: T; label: string }[], v: T) => list.find((o) => o.value === v)?.label ?? "";
   const sheet =
     last === "messages"
-      ? { title: t("settings.family.parent.messages", { name }), node: <Choices label={t("settings.family.parent.messages", { name })} value={rules.messages} options={messages} onChange={(v) => { save({ messages: v }); setPick(null); }} /> }
+      ? { title: t("settings.family.parent.messages", { name }), node: (shown: boolean, title: string) => <ChoiceMenu open={shown} onClose={() => setPick(null)} title={title} value={rules.messages} options={messages} onChange={(v) => save({ messages: v })} /> }
       : last === "groups"
-        ? { title: t("settings.family.parent.groups", { name }), node: <Choices label={t("settings.family.parent.groups", { name })} value={rules.groups} options={groups} onChange={(v) => { save({ groups: v }); setPick(null); }} /> }
-        : { title: t("settings.family.parent.profile"), node: <Choices label={t("settings.family.parent.profile")} value={rules.profile} options={profile} onChange={(v) => { save({ profile: v }); setPick(null); }} /> };
+        ? { title: t("settings.family.parent.groups", { name }), node: (shown: boolean, title: string) => <ChoiceMenu open={shown} onClose={() => setPick(null)} title={title} value={rules.groups} options={groups} onChange={(v) => save({ groups: v })} /> }
+        : { title: t("settings.family.parent.profile"), node: (shown: boolean, title: string) => <ChoiceMenu open={shown} onClose={() => setPick(null)} title={title} value={rules.profile} options={profile} onChange={(v) => save({ profile: v })} /> };
 
   const quiet = rules.quiet;
   const setQuiet = (part: "from" | "to", value: string) => {
@@ -822,9 +821,7 @@ function TeenControls({ link }: { link: FamilyLink }) {
           }
         />
       </Group>
-      <PickerSheet open={pick !== null} onClose={() => setPick(null)} title={sheet.title}>
-        <div className={SHEET_CARD}>{sheet.node}</div>
-      </PickerSheet>
+      {sheet.node(pick !== null, sheet.title)}
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </>
   );

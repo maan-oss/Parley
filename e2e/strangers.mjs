@@ -112,7 +112,7 @@ try {
   // ----- 2. Someone who silences unknown callers doesn't ring for a stranger; the caller hears it ring -----
   await H.goto(`${BASE}/settings/privacy`);
   await H.getByRole("button", { name: /^Calls from unknown people/ }).click();
-  await H.getByRole("radio", { name: /^Silence unknown callers/ }).click();
+  await H.getByRole("menuitemradio", { name: /^Silence unknown callers/ }).click();
   await H.getByRole("button", { name: /^Calls from unknown people.*Silence unknown callers/ }).waitFor({ timeout: 8000 });
   await storedSetting(halId, "silenceUnknownCalls", true);
 

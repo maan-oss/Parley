@@ -85,7 +85,7 @@ class StoreShots {
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("$out/$size-$name.png")
     }
-    private fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
+    private fun settle(ms: Long = 900) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); org.robolectric.shadows.ShadowLooper.idleMainLooper(); repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
     private fun bytes(f: String) = File("$src/$f").readBytes()
     private fun prep(f: String): AlbumPhoto {
         val b = bytes(f)
@@ -722,6 +722,42 @@ c.commit(); print(json.dumps(kept))
             sheet("$at-event") { app.parley.android.ui.thread.eventSheet(d.mum) }
             for (tab in listOf(app.parley.android.ui.Tab.Updates, app.parley.android.ui.Tab.Calls, app.parley.android.ui.Tab.Settings)) { compose.runOnUiThread { app.parley.android.ui.Tabs.current = tab }; settle(1800); shot("$at-${tab.name}") }
             compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats }; settle(1200)
+        }
+    }
+
+    /** Every way a menu comes up, by day and night: from a key, a row, a message (with its reactions), a short choice, a picker; caught on the way out of the key too. */
+    @Test fun menus() {
+        size = "mn"
+        val d = seed(); app()
+        val nav = app.parley.android.ui.nav.Navigator.here!!.get()!!
+        val M = app.parley.android.ui.components.Menus
+        fun up(name: String, open: () -> Unit) {
+            open(); settle(1300)
+            check(M.up || app.parley.android.ui.components.Popovers.up) { "no menu: $name" }
+            check(!app.parley.android.ui.components.Sheets.open) { "a drawer came up: $name" }
+            shot((if (dark) "n-" else "d-") + name)
+            compose.runOnUiThread { M.close(); app.parley.android.ui.components.Popovers.close() }
+            var n = 0; while (M.up && n < 12) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); org.robolectric.shadows.ShadowLooper.idleMainLooper(); settle(200); n++ }; println("GONE $name after ${n * 200} leaving ${M.leaving}")
+            check(!M.up) { "it didn't go: $name" }
+        }
+        val chat = app.parley.android.ParleyApp.instance.repo.chats.value.first { it.id == d.mum }
+        for (night in listOf(false, true)) {
+            compose.runOnUiThread { dark = night }; settle(900)
+            up("chats") { compose.onAllNodesWithContentDescription("More").onFirst().performClick() }
+            if (!night) {
+                compose.mainClock.autoAdvance = false
+                compose.onAllNodesWithContentDescription("More").onFirst().performClick()
+                for (i in 0..13) { compose.mainClock.advanceTimeBy(32); Thread.sleep(6); shot("film-%02d".format(i)) }
+                settle(900); compose.runOnUiThread { M.close() }
+                for (i in 0..11) { compose.mainClock.advanceTimeBy(32); Thread.sleep(6); shot("film-x%02d".format(i)) }
+                settle(1200)
+            }
+            up("mute") { compose.runOnUiThread { app.parley.android.ui.chats.askMute(chat) } }
+            up("timer") { compose.runOnUiThread { app.parley.android.ui.chats.DisappearingSheet.open(chat) } }
+            compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Thread(d.mum)) }; settle(2200)
+            up("thread") { compose.onAllNodesWithContentDescription("More options").onLast().performClick() }
+            up("message") { compose.runOnUiThread { M.show(app.parley.android.ui.components.MenuSpec(listOf("Reply" to app.parley.android.ui.icons.Lucide.reply, "Copy" to app.parley.android.ui.icons.Lucide.copy, "Delete" to app.parley.android.ui.icons.Lucide.trash2).map { (n, i) -> app.parley.android.ui.components.MenuItem(n, n, i, danger = n == "Delete", divider = n == "Delete") {} }, anchor = androidx.compose.ui.geometry.Rect(40f, 900f, 700f, 1050f), fromStart = true, top = { app.parley.android.ui.thread.ReactionBar(null, {}) {} })) } }
+            compose.runOnUiThread { nav.pop() }; settle(1300)
         }
     }
 

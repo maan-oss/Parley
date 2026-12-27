@@ -54,7 +54,7 @@ import { e164Of, sendCode, smsTrouble, type PhoneProofWeb, type SentCode } from 
 import { Logo } from "./logo";
 import { PASSWORD_MIN, passwordProblem } from "@/lib/password-rule";
 import { PasswordChecks } from "./password-checks";
-import { FloatField, Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
+import { FloatField, Unfold, BackChevron, Avatar, Button, ChoiceMenu, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -144,8 +144,7 @@ const isolate = (text: string) => `⁨${text}⁩`;
 
 // The choice list and its card live in ui.tsx, so Chat info can use them without loading Settings; named here too for the
 // screens that took them from Settings.
-export { Choices, SHEET_CARD };
-
+export { SHEET_CARD };
 // Every text field in the account, privacy and security forms: one height, one radius, one size.
 // A field that is a row of its card (Username, Phone number, Password): no box of its own, the card is its edge.
 const CARD_FIELD = "field mx-2.5 mt-2.5 mb-2.5 block h-[50px] px-5 text-[16px] outline-none placeholder:text-muted-foreground/80 disabled:opacity-60";
@@ -1481,42 +1480,38 @@ function PrivacySection() {
         })}
       </Group>
 
-      <PickerSheet open={!!open && open !== "status"} onClose={close} title={sheet.title}>
-        <div className={SHEET_CARD}>
-          <Choices
-            label={sheet.title}
-            value={sheet.value}
-            options={[
-              { value: "everyone", label: shown.everyone },
-              { value: "contacts", label: shown.contacts },
-              { value: "nobody", label: shown.nobody },
-            ]}
-            onChange={(v) => {
-              sheet.save(v);
-              close();
-            }}
-          />
-        </div>
-      </PickerSheet>
+      <ChoiceMenu
+        open={!!open && open !== "status"}
+        onClose={close}
+        title={sheet.title}
+        value={sheet.value}
+        options={[
+          { value: "everyone", label: shown.everyone },
+          { value: "contacts", label: shown.contacts },
+          { value: "nobody", label: shown.nobody },
+        ]}
+        onChange={(v) => {
+          sheet.save(v);
+          close();
+        }}
+      />
       {/* Calls from people who aren't contacts: ring as usual, ask the caller why they're calling first, or don't ring. */}
-      <PickerSheet open={filterOpen} onClose={() => setFilterOpen(false)} title={t("settings.privacy.callFiltering")}>
-        <div className={SHEET_CARD}>
-          <Choices
-            label={t("settings.privacy.callFiltering")}
-            value={filtering}
-            options={[
-              { value: "never", label: filterShown.never },
-              { value: "ask", label: filterShown.ask },
-              { value: "silence", label: filterShown.silence },
-            ]}
-            onChange={(v) => {
-              // The old switch is kept in step, for a Parley that only knows that.
-              set({ callScreening: v, silenceUnknownCalls: v === "silence" });
-              setFilterOpen(false);
-            }}
-          />
-        </div>
-      </PickerSheet>
+      <ChoiceMenu
+        open={filterOpen}
+        onClose={() => setFilterOpen(false)}
+        title={t("settings.privacy.callFiltering")}
+        value={filtering}
+        options={[
+          { value: "never", label: filterShown.never },
+          { value: "ask", label: filterShown.ask },
+          { value: "silence", label: filterShown.silence },
+        ]}
+        onChange={(v) => {
+          // The old switch is kept in step, for a Parley that only knows that.
+          set({ callScreening: v, silenceUnknownCalls: v === "silence" });
+          setFilterOpen(false);
+        }}
+      />
       <PickerSheet open={open === "status"} onClose={close} title={t("status.privacy.title")}>
         <StatusPrivacy inSheet archive />
       </PickerSheet>
@@ -1901,34 +1896,30 @@ function ChatsSection() {
           }
         />
       </Group>
-      <PickerSheet open={callLog} onClose={() => setCallLog(false)} title={t("settings.chats.callLog")}>
-        <div className={SHEET_CARD}>
-          <Choices
-            label={t("settings.chats.callLog")}
-            value={s.callLogKeep}
-            options={callLogs}
-            onChange={(v) => {
-              set({ callLogKeep: v });
-              setCallLog(false);
-              toast(v === "off" ? t("settings.chats.callLogOff") : t("settings.chats.callLogOn", { length: (callLogs.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) }));
-            }}
-          />
-        </div>
-      </PickerSheet>
-      <PickerSheet open={timer} onClose={() => setTimer(false)} title={t("settings.chats.timer")}>
-        <div className={SHEET_CARD}>
-          <Choices
-            label={t("settings.chats.timer")}
-            value={s.defaultDisappearing}
-            options={timers}
-            onChange={(v) => {
-              set({ defaultDisappearing: v });
-              setTimer(false);
-              toast(v === "off" ? t("settings.chats.timerOff") : startsWith(v));
-            }}
-          />
-        </div>
-      </PickerSheet>
+      <ChoiceMenu
+        open={callLog}
+        onClose={() => setCallLog(false)}
+        title={t("settings.chats.callLog")}
+        value={s.callLogKeep}
+        options={callLogs}
+        onChange={(v) => {
+          set({ callLogKeep: v });
+          setCallLog(false);
+          toast(v === "off" ? t("settings.chats.callLogOff") : t("settings.chats.callLogOn", { length: (callLogs.find((o) => o.value === v)?.label ?? "").toLocaleLowerCase(locale) }));
+        }}
+      />
+      <ChoiceMenu
+        open={timer}
+        onClose={() => setTimer(false)}
+        title={t("settings.chats.timer")}
+        value={s.defaultDisappearing}
+        options={timers}
+        onChange={(v) => {
+          set({ defaultDisappearing: v });
+          setTimer(false);
+          toast(v === "off" ? t("settings.chats.timerOff") : startsWith(v));
+        }}
+      />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </Pad>
   );
@@ -2374,24 +2365,22 @@ function StorageSection() {
         <DownloadDataRow />
       </Group>
       <AutoDownloadSheet network={sheet === "mobile" || sheet === "wifi" || sheet === "roaming" ? sheet : null} onClose={() => setSheet(null)} />
-      <PickerSheet open={sheet === "cleanup"} onClose={() => setSheet(null)} title={t("settings.cleanup.title")}>
-        <div className={SHEET_CARD}>
-          <Choices label={t("settings.cleanup.title")} value={cleanup} options={cleanups} onChange={pickCleanup} />
-        </div>
-      </PickerSheet>
-      <PickerSheet open={sheet === "quality"} onClose={() => setSheet(null)} title={t("settings.quality.title")}>
-        <div className={SHEET_CARD}>
-          <Choices
-            label={t("settings.quality.title")}
-            value={s.mediaQuality}
-            options={qualities}
-            onChange={(v) => {
-              set({ mediaQuality: v });
-              setSheet(null);
-            }}
-          />
-        </div>
-      </PickerSheet>
+      <ChoiceMenu
+        open={sheet === "cleanup"}
+        onClose={() => setSheet(null)}
+        title={t("settings.cleanup.title")} value={cleanup} options={cleanups} onChange={pickCleanup}
+      />
+      <ChoiceMenu
+        open={sheet === "quality"}
+        onClose={() => setSheet(null)}
+        title={t("settings.quality.title")}
+        value={s.mediaQuality}
+        options={qualities}
+        onChange={(v) => {
+          set({ mediaQuality: v });
+          setSheet(null);
+        }}
+      />
     </Pad>
   );
 }

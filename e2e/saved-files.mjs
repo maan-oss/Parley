@@ -449,12 +449,12 @@ try {
     }, 400);
     await A.goto(`${BASE}/settings/storage`);
     await A.getByRole("button", { name: /^Remove old media from this device/ }).click({ timeout: T });
-    const sheet = A.getByRole("dialog", { name: "Remove old media from this device" });
+    const sheet = A.getByRole("menu", { name: "Remove old media from this device" });
     await sheet.waitFor({ timeout: T });
     await shot(A, "7-cleanup-choices.png");
     await Promise.all([
       A.waitForResponse((r) => r.request().method() === "POST" && (r.request().postData() ?? "").includes("mediaCleanup"), { timeout: T }),
-      sheet.getByRole("radio", { name: /^After 1 year/ }).click(),
+      sheet.getByRole("menuitemradio", { name: /^After 1 year/ }).click(),
     ]);
     await A.getByText(/^Removed \d+ old files? from this device, freeing /).first().waitFor({ timeout: T });
     const ids = await keptIds();

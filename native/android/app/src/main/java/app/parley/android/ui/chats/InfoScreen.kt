@@ -684,25 +684,16 @@ object AllMembers {
     }
 }
 
-/** pickers.tsx DisappearingSheet: Off, 24 hours, 7 days, 90 days, one ticked; the sheet goes a moment after a pick. */
+/** Off, 24 hours, 7 days or 90 days for a chat's messages, the one it is on ticked. */
 object DisappearingSheet {
-    fun open(chat: ChatRow) = Sheets.show(t("thread.disappearing.title")) { close ->
+    fun open(chat: ChatRow) {
         val repo = ParleyApp.instance.repo
-        val scope = rememberCoroutineScope()
-        var picked by remember { mutableStateOf(chat.disappearing) }
         val options = listOf("off" to t("thread.disappearing.off")) + listOf("24h", "7d", "90d").map { it to app.parley.android.ui.thread.disappearingLengthOf(it) }
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            RadioCard(options.map { Triple(it.first, it.second, null) }, picked) { v ->
-                if (v == chat.disappearing) return@RadioCard close()
-                picked = v
-                scope.launch {
-                    runCatching { repo.engine.setChatTimer(chat.id, v) }
-                    Toasts.show(if (v == "off") t("thread.disappearing.offToast") else t("thread.disappearing.onToast", "length" to options.first { it.first == v }.second))
-                    kotlinx.coroutines.delay(260)
-                    close()
-                }
+        app.parley.android.ui.components.pickMenu(t("thread.disappearing.title"), options, chat.disappearing, t("thread.disappearing.note")) { v ->
+            if (v != chat.disappearing) repo.scope.launch {
+                runCatching { repo.engine.setChatTimer(chat.id, v) }
+                Toasts.show(if (v == "off") t("thread.disappearing.offToast") else t("thread.disappearing.onToast", "length" to options.first { it.first == v }.second))
             }
-            Txt(t("thread.disappearing.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
         }
     }
 }
@@ -1013,13 +1004,10 @@ object ChatNotify {
         }
     }
 
-    fun media(chatId: String, now: String) = Sheets.show(t("info.mediaDownload.title")) { close ->
+    fun media(chatId: String, now: String) {
         val repo = ParleyApp.instance.repo
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
-            RadioCard(listOf(Triple("default", t("info.mediaDownload.default"), null), Triple("always", t("info.mediaDownload.always"), null), Triple("never", t("info.mediaDownload.never"), null)), now) { v ->
-                if (v != now) repo.scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("mediaDownload", v)).toString()) } }
-                close()
-            }
+        app.parley.android.ui.components.pickMenu(t("info.mediaDownload.title"), listOf("default", "always", "never").map { it to t("info.mediaDownload.$it") }, now) { v ->
+            if (v != now) repo.scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("mediaDownload", v)).toString()) } }
         }
     }
 

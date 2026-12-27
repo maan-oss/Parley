@@ -265,7 +265,7 @@ try {
   await E.goto(`${BASE}/settings/privacy`);
   // Calls from unknown people → Silence unknown callers, as WhatsApp's switch.
   await E.getByRole("button", { name: /^Calls from unknown people/ }).click();
-  await E.getByRole("radio", { name: /^Silence unknown callers/ }).click();
+  await E.getByRole("menuitemradio", { name: /^Silence unknown callers/ }).click();
   await check("Eve turns on Silence unknown callers", E.getByRole("button", { name: /^Calls from unknown people.*Silence unknown callers/ }).waitFor({ timeout: 8000 }));
   await storedSetting(eveId, "silenceUnknownCalls", true);
 
@@ -288,7 +288,7 @@ try {
   // The same kind of call rings once the setting is off. Ben makes it: Dee's silenced call is still open for a while.
   await E.goto(`${BASE}/settings/privacy`);
   await E.getByRole("button", { name: /^Calls from unknown people/ }).click();
-  await E.getByRole("radio", { name: /^Ring as usual/ }).click();
+  await E.getByRole("menuitemradio", { name: /^Ring as usual/ }).click();
   await E.getByRole("button", { name: /^Calls from unknown people.*Ring as usual/ }).waitFor({ timeout: 8000 });
   await storedSetting(eveId, "silenceUnknownCalls", false);
   await placeCall(B, eveId);

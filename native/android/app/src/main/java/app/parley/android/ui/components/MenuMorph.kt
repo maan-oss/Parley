@@ -4,69 +4,99 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 
 /**
- * A menu coming out of its key and going back into it, as the website's (lib/menu-melt.ts), on the springs of motion/menu.ts in
- * @moerat/liquid-glass (MIT). The glass starts as the key itself, its very shape and place, and flows out of it: across first,
- * then down past its size and back, the words coming into focus inside it. The key stays where it is. In px.
+ * How every menu and pop-over comes and goes, as the website's (lib/menu-melt.ts): motion/menu.ts of @moerat/liquid-glass (MIT,
+ * unzoid), its springs, its moments and its shapes. A drop of glass leaves the middle of the key, is thrown a little past its
+ * place, and swells into the card, the words coming into focus on it; closing, it is drawn back into the key. In px.
  */
 internal class MenuMorph {
-    /** How far each way it has flowed: down (or up), and across. */
+    /** How far it has come out. */
     val open = GlassSpring()
-    private val wide = GlassSpring()
+    private val kick = GlassSpring()
+    private val swell = GlassSpring(1f)
+    private val round = GlassSpring(1f)
     private val label = GlassSpring()
+    private val veil = GlassSpring()
     private var opening = true
+    private var since = 0f
 
     fun go(on: Boolean, still: Boolean) {
         opening = on
+        since = 0f
         val end = if (on) 1f else 0f
-        if (still) { open.set(end); wide.set(end); label.set(end); return }
-        if (on) { wide.to(1f, 0.34f, 0.8f); open.to(1f, 0.43f, 0.72f); label.to(1f, 0.3f, 1f) }
-        else { open.to(0f, 0.3f, 0.92f); wide.to(0f, 0.36f, 0.92f); label.to(0f, 0.15f, 1f) }
+        if (still) { open.set(end); kick.set(0f); swell.set(1f); round.set(1f - end); label.set(end); veil.set(end); return }
+        main(open, end)
+        veil.to(end, 0.17f, 1f)
+        kick.to(1f, 0.14f, 1f)
+        main(round, 1f)
+        swell.to(2f, 0.21f, 1f)
+        if (on) label.to(1f, 0.21f, 1f) else label.to(0f, 0.114f, 1f)
     }
+
+    private fun main(s: GlassSpring, to: Float) = if (opening) s.to(to, 0.35f, 0.75f) else s.to(to, 0.49f, 0.8f)
 
     fun step(dt: Float): Boolean {
+        val was = since
+        since += dt
         var m = open.step(dt)
-        m = wide.step(dt) || m
-        return label.step(dt) || m
+        m = label.step(dt) || m
+        m = veil.step(dt) || m
+        m = later(kick, was, dt, 0.07f) { main(kick, 0f) } || m
+        m = later(swell, was, dt, if (opening) 0.084f else 0.07f) { swell.to(1f, 0.315f, 0.8f) } || m
+        return later(round, was, dt, 0.07f) { main(round, if (opening) 0f else 1f) } || m
     }
 
-    val fadedOut get() = !opening && open.value < 0.02f && wide.value < 0.03f
+    /** A spring that turns for home at its own moment, even in the middle of a long frame. */
+    private inline fun later(s: GlassSpring, was: Float, dt: Float, at: Float, turn: () -> Unit): Boolean {
+        if (was < at && was + dt >= at) { s.step(at - was); turn(); return s.step(was + dt - at) || s.active }
+        return s.step(dt)
+    }
+
+    val fadedOut get() = !opening && open.value < 0.02f
 
     class Frame(val panel: Rect, val corner: Float, val key: Rect, val keyScale: Float, val merge: Float, val alpha: Float, val iconAlpha: Float, val words: Float, val wordsScale: Float, val blur: Float, val shift: Offset, /** How thick its face is: a key's at first, a panel of words' once it is one. */ val thick: Float = 1f)
 
     companion object {
         val NOTHING = Frame(Rect.Zero, 0f, Rect.Zero, 0f, 0f, 0f, 0f, 0f, 1f, 0f, Offset.Zero)
 
-        /** What the glass starts as: the key, or, for a wide row or a picture, a round piece of it by the card's near end. */
+        /** What the glass comes out of: the key, or, for a wide row, a message or a picture, a round piece of it by the card's near end. */
         fun seed(anchor: Rect, panel: Rect, d: Float): Rect {
-            if (anchor.width <= 120f * d && anchor.height <= 80f * d) return anchor
+            if (isKey(anchor, d)) return anchor
             val half = 22f * d
             val x = if (anchor.center.x > panel.center.x) min(anchor.right, panel.right) - half else max(anchor.left, panel.left) + half
             val y = if (panel.center.y > anchor.center.y) anchor.bottom - half else anchor.top + half
             return Rect(x - half, y - half, x + half, y + half)
         }
+
+        fun isKey(anchor: Rect, d: Float) = anchor.width <= 120f * d && anchor.height <= 80f * d
     }
 
-    /** From the key at `b` to its place `p`. The words turn about [corner]. */
-    fun frame(p: Rect, b: Rect, radius: Float, d: Float, rtl: Boolean): Frame {
-        val h = open.value
-        val across = wide.value
-        val left = mix(b.left, p.left, across)
-        val right = max(left + 1f, mix(b.right, p.right, across))
-        val top = mix(b.top, p.top, h)
-        val foot = max(top + 1f, mix(b.bottom, p.bottom, h))
-        val grown = h.coerceIn(0f, 1f)
-        val far = corner(p, b, rtl)
+    /** From the key at [b] to its place [p]. [still]: what is in it keeps its place and only comes up (a pop-over's wheels and days). */
+    fun frame(p: Rect, b: Rect, radius: Float, d: Float, still: Boolean = false): Frame {
+        val h = max(0f, open.value)
+        val seed = b.height * 0.5f / max(1f, max(p.width, p.height))
+        val k = mix(seed, 1f, h)
+        val w = p.width * k
+        val tall = if (still) mix(p.width * seed, p.height, h) else mix(p.width, p.height, h) * k
+        val down = p.center.y >= b.center.y
+        val throws = if (still) 0f else (if (down) 1f else -1f) * max(0.5f, ((p.height / d - 60f) / 140f).coerceIn(0f, 1f))
+        // The throw is spent on the way: it never carries the card off its place once it is there.
+        val x = b.center.x + (p.center.x - b.center.x) * h - w / 2f
+        val y = b.center.y + (p.center.y - b.center.y) * h + 80f * d * throws * kick.value * k * (1f - smooth((h - 0.35f) / 0.6f)) - tall / 2f
+        val there = h.coerceIn(0f, 1f).pow(1.2f)
         return Frame(
-            Rect(left, top, right, foot), min(min(right - left, foot - top) / 2f, mix(min(b.width, b.height) / 2f, radius, smooth(grown / 0.6f))), Rect.Zero, 0f, 0f, smooth(max(h, across) / 0.12f), 0f,
-            label.value.coerceIn(0f, 1f) * smooth((h - 0.12f) / 0.5f), mix(0.84f, 1f, h), 7f * (1f - smooth(grown / 0.85f)) * d,
-            Offset(if (far.x > 0f) right - p.right else left - p.left, if (far.y > 0f) foot - p.bottom else top - p.top), smooth((h - 0.05f) / 0.5f),
+            Rect(x, y, x + max(1f, w), y + max(1f, tall)),
+            max(0f, min(min(w, tall) / 2f, mix(radius, p.width, round.value.coerceIn(0f, 1f)) * k)),
+            Rect.Zero, 0f, 0f, smooth(h / 0.1f), 0f,
+            label.value.coerceIn(0f, 1f) * (if (still) smooth((h - 0.5f) / 0.45f) else there),
+            if (still) 1f else 1f + 0.3f * (swell.value - 1f),
+            if (still) 0f else 2.5f * (swell.value - 1f).coerceIn(0f, 1f) * d,
+            if (still) Offset.Zero else Offset(x + w / 2f - p.center.x, y + tall / 2f - p.center.y),
+            smooth((h - 0.05f) / 0.5f),
         )
     }
-
-    /** The card's corner on the side its symbols are (so none is cut by the glass on its way out) and at the key's end, 0 or 1 each way. */
-    fun corner(p: Rect, b: Rect, rtl: Boolean) = Offset(if (rtl) 1f else 0f, if (b.center.y > p.center.y) 1f else 0f)
 
     private fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t
     private fun smooth(v: Float): Float { val t = v.coerceIn(0f, 1f); return t * t * (3f - 2f * t) }

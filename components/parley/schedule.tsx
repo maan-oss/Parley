@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarClock, ChevronDown, ChevronLeft, ChevronRight, ChevronsUpDown, Clock3, Moon, PenLine, Sunrise, Trash2, Users, Wifi, type LucideIcon } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
@@ -14,7 +14,7 @@ import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State, User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { ActionMenu, Avatar, Button, ChoiceRow, choiceChip, ConfirmSheet, Folding, IconButton, Reveal, Sheet, spring, stagger, Switch, Tick, useFirstShow, useNow } from "./ui";
+import { ActionMenu, Avatar, Button, ChoiceRow, choiceChip, ConfirmSheet, Folding, IconButton, Reveal, Sheet, spring, stagger, Switch, useFirstShow, useNow } from "./ui";
 import { Popover } from "./date-picker";
 import { ContactSheet, TALL_SHEET } from "./pickers";
 import { Tail } from "./bubble-tail";
@@ -459,31 +459,12 @@ export function ScheduleForm({ initial, presetUserId, onDone, pane = false }: { 
           </span>
         </button>
       </section>
-      <Popover open={typeOpen} onClose={() => setTypeOpen(false)} anchor={typeButton} title={t("calls.callType")} width={250} height={136}>
-        <div role="menu" aria-label={t("calls.callType")} className="flex flex-col">
-          {(["voice", "video"] as const).map((m) => {
-            const Icon = m === "video" ? Video : Phone;
-            const on = media === m;
-            return (
-              <button
-                key={m}
-                type="button"
-                role="menuitemradio"
-                aria-checked={on}
-                onClick={() => {
-                  setMedia(m);
-                  setTypeOpen(false);
-                }}
-                className="focus-inset flex h-[54px] items-center gap-3.5 rounded-[17px] px-3.5 text-start text-[17px] font-medium transition-colors duration-150 hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
-              >
-                <Icon size={21} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 truncate">{m === "video" ? t("calls.video") : t("calls.voice")}</span>
-                <Tick on={on} size={17} strokeWidth={2.4} />
-              </button>
-            );
-          })}
-        </div>
-      </Popover>
+      <ActionMenu
+        open={typeOpen}
+        onClose={() => setTypeOpen(false)}
+        layer="z-[300]"
+        items={(["voice", "video"] as const).map((m) => ({ key: m, label: m === "video" ? t("calls.video") : t("calls.voice"), icon: m === "video" ? Video : Phone, checked: media === m, onSelect: () => setMedia(m) }))}
+      />
 
       {/* Pinned to the foot of the sheet, so the action stays in reach. */}
       <div className={cn("sheet-foot flex flex-col gap-2", pane ? "-mt-2" : "mt-auto")}>

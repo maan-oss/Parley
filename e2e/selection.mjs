@@ -124,7 +124,11 @@ try {
   // 2b. Starred messages page: every starred message across chats. A tap opens its chat at that message.
   await A.goto(`${BASE}/chats`);
   await A.getByRole("button", { name: "More", exact: true }).first().click();
-  await A.getByText("Starred messages", { exact: true }).click();
+  // Folded under More on a computer, whose menu has New group too.
+  const starredItem = A.getByRole("menuitem", { name: "Starred messages", exact: true });
+  await A.getByRole("menu").last().waitFor({ timeout: 5000 });
+  if (!(await starredItem.isVisible().catch(() => false))) await A.getByRole("menuitem", { name: "More", exact: true }).click();
+  await starredItem.click();
   await A.getByRole("heading", { name: "Starred messages" }).waitFor({ timeout: T });
   const starredRows = await A.locator("a[href*='#m-']").count();
   log(starredRows === 3, "Starred messages lists the starred messages", `${starredRows} rows`);

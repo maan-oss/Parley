@@ -364,7 +364,7 @@ try {
   await B.goto(`${BASE}/settings/privacy`);
   // The privacy choices are rows that open their own sheet of radio choices.
   await B.getByRole("button", { name: /^Who can add you to groups/ }).first().click();
-  await B.getByRole("radiogroup", { name: "Who can add you to groups", exact: true }).getByRole("radio", { name: /^Nobody/ }).click();
+  await B.getByRole("menu", { name: "Who can add you to groups", exact: true }).getByRole("menuitemradio", { name: /^Nobody/ }).click();
   await B.keyboard.press("Escape");
   await B.waitForTimeout(600);
   await shot(B, "13-ben-privacy-groups.png");
@@ -394,7 +394,7 @@ try {
   await B.getByRole("button", { name: /^Who can add you to groups/ }).first().click();
   await check(
     "Ben's choice reads back as Nobody after a reload",
-    B.getByRole("radiogroup", { name: "Who can add you to groups", exact: true }).getByRole("radio", { name: /^Nobody/, checked: true }).waitFor({ timeout: T }),
+    B.getByRole("menu", { name: "Who can add you to groups", exact: true }).getByRole("menuitemradio", { name: /^Nobody/, checked: true }).waitFor({ timeout: T }),
   );
   await B.keyboard.press("Escape");
 

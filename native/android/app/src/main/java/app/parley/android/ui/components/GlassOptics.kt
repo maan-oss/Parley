@@ -352,7 +352,7 @@ internal class GlassEdge {
 }
 
 /** What the face of glass that carries words goes towards, and how far: it reads over a strong photo and is still tinted by it. */
-internal fun veilOf(dark: Boolean) = if (dark) floatArrayOf(0.1f, 0.56f) else floatArrayOf(1f, 0.46f)
+internal fun veilOf(dark: Boolean) = if (dark) floatArrayOf(0.1f, 0.34f) else floatArrayOf(1f, 0.2f)
 
 /** The frost behind words is a little deeper too (the reference's tinted end). */
 internal const val FROST_WORDS = 14f

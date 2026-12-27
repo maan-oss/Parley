@@ -357,10 +357,8 @@ fun PrivacyScreen(nav: Navigator) {
             val filterShown = mapOf("never" to t("settings.privacy.filterNever"), "ask" to t("settings.privacy.filterAsk"), "silence" to t("settings.privacy.silenceCalls"))
             SettingRow(Lucide.phoneOff, t("settings.privacy.callFiltering"), filterShown[filtering]) {
                 held {
-                    app.parley.android.ui.components.Sheets.show(t("settings.privacy.callFiltering")) { close ->
-                        app.parley.android.ui.components.RadioCard(listOf("never", "ask", "silence").map { Triple(it, filterShown[it]!!, null) }, filtering) { v ->
-                            set(JSONObject().put("callScreening", v).put("silenceUnknownCalls", v == "silence")); close()
-                        }
+                    app.parley.android.ui.components.pickMenu(t("settings.privacy.callFiltering"), listOf("never", "ask", "silence").map { it to filterShown[it]!! }, filtering) { v ->
+                            set(JSONObject().put("callScreening", v).put("silenceUnknownCalls", v == "silence"))
                     }
                 }()
             }
@@ -425,13 +423,11 @@ private fun PhotoViewsRow(s: JSONObject) {
     ToggleRow(t("settings.privacy.photoViews"), line, on = on, icon = Lucide.eye) { repo.changeSettings(JSONObject().put("photoViews", it)) }
 }
 
-/** Everyone, my contacts or nobody, in a sheet (PickerSheet with Choices). */
+/** Everyone, my contacts or nobody. */
 private fun pickVisibility(title: String, key: String, s: JSONObject) {
     val repo = ParleyApp.instance.repo
-    app.parley.android.ui.components.Sheets.show(title) { close ->
-        app.parley.android.ui.components.RadioCard(listOf("everyone", "contacts", "nobody").map { Triple(it, t("settings.visibility.$it"), null) }, s.optString(key, "contacts")) { v ->
-            repo.changeSettings(JSONObject().put(key, v)); close()
-        }
+    app.parley.android.ui.components.pickMenu(title, listOf("everyone", "contacts", "nobody").map { it to t("settings.visibility.$it") }, s.optString(key, "contacts")) { v ->
+            repo.changeSettings(JSONObject().put(key, v))
     }
 }
 
@@ -787,11 +783,9 @@ fun ChatSettingsScreen(nav: Navigator) {
         Group {
             val v = s.optString("defaultDisappearing", "7d")
             SettingRow(Lucide.timer, t("settings.chats.timer"), if (v == "off") t("settings.timer.off") else startsWith(v), last = true) {
-                app.parley.android.ui.components.Sheets.show(t("settings.chats.timer")) { close ->
-                    app.parley.android.ui.components.RadioCard(timers.map { Triple(it, timerName(it), null) }, v) { pick ->
-                        set(JSONObject().put("defaultDisappearing", pick)); close()
+                app.parley.android.ui.components.pickMenu(t("settings.chats.timer"), timers.map { it to timerName(it) }, v) { pick ->
+                        set(JSONObject().put("defaultDisappearing", pick))
                         app.parley.android.ui.components.Toasts.show(if (pick == "off") t("settings.chats.timerOff") else startsWith(pick))
-                    }
                 }
             }
         }
@@ -799,11 +793,9 @@ fun ChatSettingsScreen(nav: Navigator) {
         Group {
             val keep = s.optString("callLogKeep", "off")
             SettingRow(Lucide.history, t("settings.chats.callLog"), callLogs.firstOrNull { it.first == keep }?.second ?: t("settings.chats.callLogKeep"), last = true) {
-                app.parley.android.ui.components.Sheets.show(t("settings.chats.callLog")) { close ->
-                    app.parley.android.ui.components.RadioCard(callLogs.map { Triple(it.first, it.second, null) }, keep) { pick ->
-                        set(JSONObject().put("callLogKeep", pick)); close()
+                app.parley.android.ui.components.pickMenu(t("settings.chats.callLog"), callLogs.map { it.first to it.second }, keep) { pick ->
+                        set(JSONObject().put("callLogKeep", pick))
                         app.parley.android.ui.components.Toasts.show(if (pick == "off") t("settings.chats.callLogOff") else t("settings.chats.callLogOn", "length" to (callLogs.first { it.first == pick }.second).lowercase(app.parley.android.data.Fmt.javaLocale)))
-                    }
                 }
             }
         }
@@ -1092,16 +1084,13 @@ fun YourDataScreen(nav: Navigator) {
             SettingRow(Lucide.hardDrive, t("settings.storage.manage"), kept?.let { if (it > 0) t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(it)) else t("settings.storage.manageSubNone") } ?: "\u00a0") { nav.push(Route.ManageStorage()) }
             val cleanup = s.optString("mediaCleanup", "off")
             SettingRow(Lucide.history, t("settings.cleanup.title"), t("settings.cleanup.$cleanup"), last = true) {
-                app.parley.android.ui.components.Sheets.show(t("settings.cleanup.title")) { close ->
-                    app.parley.android.ui.components.RadioCard(listOf("off", "30d", "90d", "1y").map { Triple(it, t("settings.cleanup.$it"), null) }, cleanup) { v ->
-                        close()
+                app.parley.android.ui.components.pickMenu(t("settings.cleanup.title"), listOf("off", "30d", "90d", "1y").map { it to t("settings.cleanup.$it") }, cleanup) { v ->
                         if (v != cleanup) {
                             set(JSONObject().put("mediaCleanup", v))
                             // A new choice runs at once, so it is seen what it frees.
                             if (v != "off") repo.scope.launch {
                                 val run = media.cleanUp(context.applicationContext, v)
                                 app.parley.android.ui.components.Toasts.show(if (run.files > 0) t("settings.cleanup.done", "count" to run.files, "size" to app.parley.android.data.Fmt.bytes(run.freed)) else t("settings.cleanup.doneNone"))
-                            }
                         }
                     }
                 }
@@ -1150,9 +1139,7 @@ fun YourDataScreen(nav: Navigator) {
         Group {
             val q = s.optString("mediaQuality", "standard")
             SettingRow(Lucide.imageUp, t("settings.quality.row"), t("settings.quality.$q"), last = true) {
-                app.parley.android.ui.components.Sheets.show(t("settings.quality.title")) { close ->
-                    app.parley.android.ui.components.RadioCard(listOf("standard", "hd").map { Triple(it, t("settings.quality.$it"), null) }, q) { v -> set(JSONObject().put("mediaQuality", v)); close() }
-                }
+                app.parley.android.ui.components.pickMenu(t("settings.quality.title"), listOf("standard", "hd").map { it to t("settings.quality.$it") }, q) { v -> set(JSONObject().put("mediaQuality", v)) }
             }
         }
         app.parley.android.ui.components.GroupTitle(t("settings.storage.network"))

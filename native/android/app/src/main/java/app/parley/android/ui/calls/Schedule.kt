@@ -281,22 +281,10 @@ fun scheduleSheet(initial: Booked?, presetUserId: String? = null) {
                 val liveMedia = androidx.compose.runtime.rememberUpdatedState(media)
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 52.dp).boundsInto { typeAt = it }.press(scaleTo = 0.99f) {
-                        app.parley.android.ui.components.Popovers.show(typeAt, t("calls.callType"), 250, 136) {
-                            for (m in listOf("voice", "video")) {
-                                val on = liveMedia.value == m
-                                Row(
-                                    Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(17.dp)).press(scaleTo = 0.98f) { media = m; app.parley.android.ui.components.Popovers.close() }.padding(horizontal = 14.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Icon(if (m == "video") Glyphs.video else Glyphs.phone, c.mutedForeground, size = 21.dp, stroke = 1.9f)
-                                    Spacer(Modifier.width(14.dp))
-                                    Txt(if (m == "video") t("calls.video") else t("calls.voice"), P.type.body.copy(fontSize = 17.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
-                                    androidx.compose.animation.AnimatedVisibility(on, enter = fadeIn(tween(160)) + androidx.compose.animation.scaleIn(tween(200), 0.6f), exit = fadeOut(tween(120)) + androidx.compose.animation.scaleOut(tween(160), 0.6f)) {
-                                        Icon(Lucide.check, c.foreground, size = 17.dp, stroke = 2.4f)
-                                    }
-                                }
-                            }
-                        }
+                        app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(
+                            app.parley.android.ui.components.MenuItem("voice", t("calls.voice"), Glyphs.phone, checked = liveMedia.value == "voice") { media = "voice" },
+                            app.parley.android.ui.components.MenuItem("video", t("calls.video"), Glyphs.video, checked = liveMedia.value == "video") { media = "video" },
+                        ), anchor = typeAt))
                     }.padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

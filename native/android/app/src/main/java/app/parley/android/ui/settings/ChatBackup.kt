@@ -282,9 +282,7 @@ fun ChatBackupScreen(nav: Navigator) {
                 val freq = settings!!.optString("frequency", "daily")
                 val options = listOf("daily", "weekly", "monthly", "off")
                 SettingRow(Lucide.clock, t("settings.chatBackup.frequency"), t("settings.chatBackup.$freq")) {
-                    Sheets.show(t("settings.chatBackup.frequency")) { close ->
-                        app.parley.android.ui.components.RadioCard(options.map { Triple(it, t("settings.chatBackup.$it"), null) }, freq) { pick -> close(); patch(JSONObject().put("frequency", pick)) }
-                    }
+                    app.parley.android.ui.components.pickMenu(t("settings.chatBackup.frequency"), options.map { it to t("settings.chatBackup.$it") }, freq) { pick -> patch(JSONObject().put("frequency", pick)) }
                 }
                 ToggleRow(t("settings.chatBackup.videos"), on = settings.optBoolean("videos", true), icon = Lucide.video) { patch(JSONObject().put("videos", it)) }
                 ToggleRow(t("settings.chatBackup.wifi"), on = settings.optBoolean("wifiOnly"), icon = Lucide.wifi, last = true) { patch(JSONObject().put("wifiOnly", it)) }

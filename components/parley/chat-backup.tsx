@@ -44,8 +44,8 @@ import { BACKUP_EVENT, useApp } from "./provider";
 import { useI18n, useT } from "./i18n";
 import { ActionButton, Button, ConfirmSheet, CopyButton, Group, Loading, Row, Sheet, Switch, PickMark, Skeleton } from "./ui";
 import { ScrollPage } from "./shell";
-import { Choices, SHEET_CARD, SubHeader } from "./settings";
-import { PickerSheet } from "./pickers";
+import { SHEET_CARD, SubHeader } from "./settings";
+import { ChoiceMenu } from "./ui";
 import { BackupSheet } from "./backup";
 import { deviceName } from "./device-name";
 import { goBack } from "./app-nav";
@@ -388,19 +388,17 @@ export function ChatBackupPage() {
         </div>
       </ScrollPage>
 
-      <PickerSheet open={frequency} onClose={() => setFrequency(false)} title={t("settings.chatBackup.frequency")}>
-        <div className={SHEET_CARD}>
-          <Choices
-            label={t("settings.chatBackup.frequency")}
-            value={settings?.frequency ?? "daily"}
-            options={frequencies}
-            onChange={(v) => {
-              setFrequency(false);
-              void patch({ frequency: v });
-            }}
-          />
-        </div>
-      </PickerSheet>
+      <ChoiceMenu
+        open={frequency}
+        onClose={() => setFrequency(false)}
+        title={t("settings.chatBackup.frequency")}
+        value={settings?.frequency ?? "daily"}
+        options={frequencies}
+        onChange={(v) => {
+          setFrequency(false);
+          void patch({ frequency: v });
+        }}
+      />
 
       <Sheet open={change} onClose={() => setChange(false)} title={t("settings.chatBackup.changeTitle")}>
         <div className="flex flex-col gap-3 px-5 pb-6">

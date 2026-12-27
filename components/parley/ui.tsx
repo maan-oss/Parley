@@ -1196,36 +1196,6 @@ export function RadioMark({ on, group, fill = "metal", className }: { on: boolea
 // A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
 export const SHEET_CARD = "overflow-hidden rounded-[20px] glass-tile";
 
-// One choice of a few, each with a line saying what it does, and at its end the round mark every single choice in Parley
-// has: an empty ring, filled with a tick for the one picked. Settings and Chat info both
-// use it inside their sheets.
-export function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub?: string }[]; onChange: (v: T) => void }) {
-  const group = useId();
-  return (
-    <div role="radiogroup" aria-label={label} className="divide-y divide-foreground/[0.07]">
-      {options.map((o) => {
-        const on = o.value === value;
-        return (
-          <button
-            key={o.value}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            onClick={() => onChange(o.value)}
-            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] md:min-h-[56px] md:py-2.5"
-          >
-            <span className="min-w-0 flex-1">
-              <span className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
-              {o.sub && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
-            </span>
-            <RadioMark on={on} group={group} />
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 // The thumb of a row of choices (Segmented, the location sheet's modes): held, it lifts (Parley's lens: a touch bigger, a
 // deeper shadow) and can be slid along to another choice, taken where it is let go, with a little give past the ends; a
 // tap on another choice glides it there. It runs on the compositor (CSS transitions on springs), so it never stutters
@@ -3682,6 +3652,8 @@ export interface MenuItem {
   onSelect: () => void;
   danger?: boolean;
   hint?: string;
+  // One of a few to pick from: whether it is the one picked now (a tick at its end).
+  checked?: boolean;
   // A short state under the label on a phone's card ("7 days"), so a long label keeps its one line; at the far end on a
   // computer's menu, as a hint is.
   detail?: string;
@@ -3701,13 +3673,27 @@ export interface MenuItem {
 // Like a sheet, a closed menu isn't drawn again while it stays closed.
 export const ActionMenu = memo(ActionMenuView, (a, b) => !a.open && !b.open);
 
+// A few to pick from, one of them picked: the app's menu with a tick on that one, its name over it.
+export function ChoiceMenu<T extends string>({ open, onClose, title, value, options, onChange, note, layer }: { open: boolean; onClose: () => void; title: string; value: T | null; options: { value: T; label: string; sub?: string }[]; onChange: (v: T) => void; note?: string; layer?: string }) {
+  return (
+    <ActionMenu
+      open={open}
+      onClose={onClose}
+      title={title}
+      note={note}
+      layer={layer}
+      items={options.map((o) => ({ key: o.value, label: o.label, detail: o.sub, checked: o.value === value, onSelect: () => onChange(o.value) }))}
+    />
+  );
+}
+
 // What a menu was opened from: the last press (a click, a tap, Enter or Space on a control) and the box of the control it
 // was on, read as a menu opens. The menu grows out of that point, so a "…" at the far end of a bar opens from there and not
 // from the menu's other corner, and a menu with no room under its button opens above the button rather than over it.
 type Opener = { x: number; y: number; rect: DOMRect | null; el: HTMLElement | null; t: number };
 let lastOpener: Opener | null = null;
 if (typeof window !== "undefined") {
-  const controlOf = (el: EventTarget | null) => (el instanceof Element ? el.closest<HTMLElement>("button, [role=button], a, [role=menuitem]") : null);
+  const controlOf = (el: EventTarget | null) => (el instanceof Element ? el.closest<HTMLElement>("button, [role=button], a, [role^=menuitem]") : null);
   window.addEventListener(
     "pointerdown",
     (e) => {
@@ -3810,7 +3796,7 @@ function ActionMenuView({
     if (!open || !desktop || under) return;
     const before = document.activeElement as HTMLElement | null;
     const menu = listRef.current;
-    const id = requestAnimationFrame(() => listRef.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus({ preventScroll: true }));
+    const id = requestAnimationFrame(() => listRef.current?.querySelector<HTMLElement>("[aria-checked=true], [role^=menuitem]")?.focus({ preventScroll: true }));
     return () => {
       cancelAnimationFrame(id);
       // Unless what was chosen moved focus somewhere itself (Reply puts it in the message box).
@@ -3821,7 +3807,7 @@ function ActionMenuView({
   }, [open, desktop, under]);
 
   const onMenuKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    const items = [...(listRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
+    const items = [...(listRef.current?.querySelectorAll<HTMLElement>("[role^=menuitem]") ?? [])];
     if (!items.length) return;
     const at = items.indexOf(document.activeElement as HTMLElement);
     let to = -1;
@@ -3853,23 +3839,23 @@ function ActionMenuView({
   // pull-down card under it; from a held thing (a preview), the thing lifted with the card beneath it; with neither, a sheet.
   // A held message lifted over the frost (under) always has the card hung under it, as on an iPhone: on an iPad too, where
   // the window is a computer's width but the message was held by a finger (it showed a computer's menu over the frost).
-  const mode: MenuMode = desktop && !under ? "desktop" : preview ? "context" : anchor ? "pull" : "sheet";
-  const card = mode === "pull" || mode === "context";
+  const mode: MenuMode = preview && (!desktop || under) ? "context" : "pull";
   // Opened with no point to open at (from the keyboard, say), a computer's menu opens under whatever has focus, the control
   // that asked for it, rather than in the window's corner; with nothing focused, in the middle of the window.
-  const at = anchor ?? (desktop ? fallback : null);
-  const width = mode === "pull" ? CARD_W : 264;
+  const at = mode === "context" ? anchor : (anchor ?? fallback ?? { x: (window.innerWidth - 264) / 2, y: window.innerHeight / 3 });
+  const width = CARD_W;
   // A button's menu lines up with the button's far edge (the callers place a computer's 264 px menu so).
-  const ax = at ? (mode === "pull" ? at.x + 264 - CARD_W : at.x) : 0;
+  const ax = at ? (from?.rect && Math.abs(at.y - from.rect.bottom) <= 20 ? at.x + 264 - CARD_W : at.x) : 0;
   // A long menu near the bottom of the window opens upwards from the point instead of running off the screen.
-  const row = mode === "pull" ? 44 : 36;
+  const row = 44;
   const strip = items.filter((i) => i.strip);
+  const picks = items.some((i) => i.checked !== undefined);
   const every = items.filter((i) => !i.strip);
   // A menu too long for a phone's card keeps its first rows there, and the rest behind More.
   const list: MenuItem[] = mode === "pull" && every.length > 7 && !every.some((i) => i.children?.length) ? [...every.slice(0, 5), { key: "more", label: t("common.more"), icon: Ellipsis, divider: true, onSelect: () => {}, children: every.slice(5) }] : every;
   // The note at the top takes about as many lines as its words fill at that width.
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
-  const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 70 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 1 : 13);
+  const guess = 12 + noteH + (strip.length ? (70) : 0) + list.length * row + list.filter((i) => i.divider).length * (13);
   const tall = real?.key === shapeKey ? real.h : guess;
   // A card hung under something that has already made room for it (a held message, lifted clear of it) never flips above it.
   // The foot of the room it has: above the phone's own bar (safeBottom), which the page runs under.
@@ -3881,7 +3867,7 @@ function ActionMenuView({
   const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, floor) : 0;
   // Opened by a small key (⋯, +, or a wider one marked data-menu-key), the card swells out of the key and hangs under it, its edge on the key's, as an iPhone's does:
   // the key stays where it is. Anything larger (a row, a chip) keeps the card beside it.
-  const key = from?.rect && from.el && at && mode !== "context" && mode !== "sheet" && (Math.max(from.rect.width, from.rect.height) <= 60 || from.el.hasAttribute("data-menu-key")) && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
+  const key = from?.rect && from.el && at && mode !== "context" && (Math.max(from.rect.width, from.rect.height) <= 60 || from.el.hasAttribute("data-menu-key")) && at.y >= from.rect.top - 20 && at.y <= from.rect.bottom + 20 ? from.rect : null;
   // A row open in it makes it taller by its choices: with no room for that where it hangs, it moves up over its key, rather than
   // scrolling inside itself.
   const extra = mode === "pull" ? (every.find((i) => i.key === expanded)?.children?.length ?? list.find((i) => i.key === expanded)?.children?.length ?? 0) * 44 : 0;
@@ -3892,7 +3878,7 @@ function ActionMenuView({
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
   // It grows out of the point it was opened from (the pressed control, or the pointer), held to the menu's edge; without
   // one, out of the corner nearest where it was asked to open.
-  const originX = from && at ? `${Math.round(Math.max(16, Math.min(width - 16, from.x - x)))}px` : mode === "pull" ? side : at && at.x - x <= 132 ? "left" : "right";
+  const originX = from && at ? `${Math.round(Math.max(16, Math.min(width - 16, from.x - x)))}px` : side;
 
   return createPortal(
     <AnimatePresence>
@@ -3901,29 +3887,28 @@ function ActionMenuView({
           key="menu"
           layer={layer}
           mode={mode}
-          from={key ?? (mode === "pull" ? (from?.rect ?? null) : null)}
+          from={key ?? seedOf(from, at, y + tall / 2)}
           opener={key ? (from?.el ?? null) : null}
           travel={mode === "pull" ? travel : 0}
           onClose={onClose}
           preview={preview}
           onPreview={onPreview}
-          // A sheet dims the screen; a held thing's menu blurs it, as an iPhone's does; a button's menu leaves it as it is.
-          backdrop={mode === "context" ? "held-veil" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
+          // A held thing's menu blurs the page; any other puts a breath of shade on it (LiquidDroid's: NiladriHazra/LiquidDroid,
+          // Apache 2.0).
+          backdrop={mode === "context" ? "held-veil" : "bg-black/[0.055]"}
           label={title ?? t("common.menu")}
           className={className}
           // It grows out of the corner nearest the point it was opened at.
-          menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
+          menuStyle={mode === "pull" && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
         >
-          {mode === "sheet" && <div className="h-2.5 shrink-0" aria-hidden />}
-          {title && mode === "sheet" && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
-          {note && (
-            <p className={cn("text-muted-foreground", mode === "sheet" ? "px-6 pt-1 pb-3 text-center text-[14px] leading-snug" : "border-b border-foreground/[0.09] px-4 pt-3 pb-2.5 text-[13px] leading-snug")}>{note}</p>
-          )}
+          {/* What is being picked, over a few to pick from. */}
+          {title && picks && <p className="px-3.5 pt-[9px] pb-[7px] text-[13px] leading-[18px] font-medium opacity-[0.73]">{title}</p>}
+          {note && <p className={cn("px-3.5 pb-2.5 text-[13px] leading-snug text-muted-foreground", picks ? "" : "border-b border-foreground/[0.09] pt-3")}>{note}</p>}
           <div
             ref={listRef}
             className="no-scrollbar flex flex-col overflow-y-auto overscroll-contain"
             // Kept on the screen when a row opens in place under it: past the window's edge the card scrolls.
-            style={at && card ? { maxHeight: floor - y } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
+            style={at ? { maxHeight: floor - y - 12 } : undefined}
             onKeyDown={onMenuKey}
           >
             {/* The quick actions: a row of small tiles, icon over a short name, as an iPhone menu's top row. Their padding is
@@ -3932,7 +3917,7 @@ function ActionMenuView({
               <div
                 // On a phone's card each quick action is a small tile of its own, set in from the card's edge, rather than a
                 // cell of one grey band split by lines.
-                className={cn("grid", card ? "gap-1 pb-1" : mode === "sheet" ? "gap-1 px-3 pb-1" : "gap-1 pb-1")}
+                className={"grid gap-1 pb-1"}
                 style={{ gridTemplateColumns: `repeat(${strip.length}, minmax(0, 1fr))` }}
               >
                 {strip.map((item) => (
@@ -3947,11 +3932,7 @@ function ActionMenuView({
                     className={cn(
                       (item.emoji || item.bare) && "min-h-[42px]! bg-transparent! p-0! active:scale-[0.82]!",
                       "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-[background-color,scale] duration-fast focus-visible:bg-foreground/[0.08]",
-                      card
-                        ? "min-h-[58px] rounded-[26px] bg-foreground/[0.045] px-0 py-2 text-[12px] font-medium tracking-[-0.01em] hover:bg-foreground/[0.075] active:scale-[0.96] active:bg-foreground/[0.1]"
-                        : mode === "sheet"
-                          ? "rounded-2xl py-3 text-[13px] font-medium hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
-                          : "rounded-xl py-2 text-[12px] font-medium hover:bg-foreground/[0.06] active:bg-foreground/[0.1]",
+                      "min-h-[58px] rounded-[26px] bg-foreground/[0.045] px-0 py-2 text-[12px] font-medium tracking-[-0.01em] hover:bg-foreground/[0.075] active:scale-[0.96] active:bg-foreground/[0.1]",
                       item.danger ? "text-(--danger)" : "text-foreground",
                     )}
                   >
@@ -3959,8 +3940,8 @@ function ActionMenuView({
                       <span className="emoji-text text-[25px] leading-none">{item.label}</span>
                     ) : (
                       <>
-                        {item.icon && <item.icon size={item.bare ? 21 : card ? 19 : 17} strokeWidth={1.8} aria-hidden />}
-                        {!item.bare && <span className={cn("w-full truncate", !card && "px-[2px]")}>{item.label}</span>}
+                        {item.icon && <item.icon size={item.bare ? 21 : 19} strokeWidth={1.8} aria-hidden />}
+                        {!item.bare && <span className="w-full truncate">{item.label}</span>}
                       </>
                     )}
                   </button>
@@ -3970,10 +3951,8 @@ function ActionMenuView({
             {list.map((item, i) => {
               const rowClass = cn(
                 "focus-inset flex w-full items-center text-start transition-colors duration-fast",
-                mode === "desktop" && "gap-3 rounded-xl px-3 py-2 text-[14px]",
-                mode === "sheet" && "gap-3 px-5 py-3.5 text-[15.5px] active:bg-foreground/[0.1]",
                 // The symbol, then the words, as an iPhone's menus have them now; the pressed row is a pill inside the panel.
-                card && "min-h-[44px] gap-3.5 rounded-[22px] px-3.5 py-[5px] text-[17px] leading-[22px] tracking-[-0.025em] active:bg-foreground/[0.1]",
+                "min-h-[44px] gap-3.5 rounded-[22px] px-3.5 py-[5px] text-[17px] leading-[22px] tracking-[-0.025em] active:bg-foreground/[0.1]",
                 "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
               );
               // Between groups a hairline; between items nothing.
@@ -3981,11 +3960,7 @@ function ActionMenuView({
               // under a full-width hairline with a little air round it.)
               // One true hairline everywhere on a card (half a pixel, the same tint): a group's line runs the card's width, an
               // item's starts at the words. (A whole pixel with air round it read as a thick grey bar on a phone's screen.)
-              const sep = card
-                ? item.divider
-                  ? <div className="mx-[18px] my-1.5 h-[0.75px] bg-foreground/[0.12]" />
-                  : null
-                : (item.divider || (i === 0 && strip.length > 0)) && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />;
+              const sep = item.divider && (i > 0 || strip.length > 0) ? <div className="mx-[18px] my-1.5 h-[0.75px] bg-foreground/[0.12]" /> : null;
               if (item.children?.length) {
                 const isOpen = expanded === item.key;
                 return (
@@ -4001,11 +3976,11 @@ function ActionMenuView({
                       }}
                       // Opened, the row takes the tint of what it opens, easing into it, so the row and its choices read as one
                       // block that grew out of it; shut, it eases back to the card's own colour.
-                      className={cn(rowClass, "text-foreground transition-[background-color] duration-300 ease-out", isOpen && !card && "bg-foreground/[0.04]")}
+                      className={cn(rowClass, "text-foreground transition-[background-color] duration-300 ease-out")}
                     >
-                      {item.icon && <item.icon size={card ? 21 : desktop ? 16 : 19} strokeWidth={card ? 1.9 : 1.8} className={cn("shrink-0", !card && "opacity-80")} />}
+                      {item.icon && <item.icon size={21} strokeWidth={1.9} className="shrink-0" />}
                       <span className="flex-1">{item.label}</span>
-                      <ChevronDown size={card ? 19 : 15} strokeWidth={2} aria-hidden className={cn("shrink-0 opacity-70 transition-transform duration-200 ease-out", isOpen && "rotate-180")} />
+                      <ChevronDown size={19} strokeWidth={2} aria-hidden className={cn("shrink-0 opacity-70 transition-transform duration-200 ease-out", isOpen && "rotate-180")} />
                     </button>
                     <AnimatePresence initial={false}>
                       {isOpen && (
@@ -4022,7 +3997,7 @@ function ActionMenuView({
                           }}
                           className="overflow-hidden"
                         >
-                          <div data-menu-group={item.key} className={cn(!card && mode === "desktop" && "ps-3")}>
+                          <div data-menu-group={item.key} >
                             {item.children.map((child) => (
                               <div key={child.key}>
                                 <button
@@ -4033,9 +4008,9 @@ function ActionMenuView({
                                   }}
                                   className={cn(rowClass, child.danger ? "text-(--danger)" : "text-foreground")}
                                 >
-                                  {child.icon && <child.icon size={card ? 21 : desktop ? 16 : 19} strokeWidth={card ? 1.9 : 1.8} className={cn("shrink-0", !card && "opacity-80")} />}
+                                  {child.icon && <child.icon size={21} strokeWidth={1.9} className="shrink-0" />}
                                   <span className="flex-1">{child.label}</span>
-                                  {child.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{child.hint}</span>}
+                                  {child.hint && <span className="text-[14px] opacity-70">{child.hint}</span>}
                                 </button>
                               </div>
                             ))}
@@ -4050,7 +4025,8 @@ function ActionMenuView({
                 <div key={item.key}>
                   {sep}
                   <button
-                    role="menuitem"
+                    role={item.checked === undefined ? "menuitem" : "menuitemradio"}
+                    aria-checked={item.checked}
                     data-opens-call={item.opensCall || undefined}
                     onClick={() => {
                       onClose();
@@ -4058,17 +4034,17 @@ function ActionMenuView({
                     }}
                     className={cn(rowClass, item.danger ? "text-(--danger)" : "text-foreground")}
                   >
-                    {item.icon && <item.icon size={card ? 21 : desktop ? 16 : 19} strokeWidth={card ? 1.9 : 1.8} className={cn("shrink-0", !card && "opacity-80")} />}
-                    {item.detail && card ? (
+                    {item.icon && <item.icon size={21} strokeWidth={1.9} className="shrink-0" />}
+                    {item.detail ? (
                       <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate">{item.label}</span>
-                        <span className="truncate text-[13.5px] leading-tight tracking-normal text-muted-foreground">{item.detail}</span>
+                        <span className="line-clamp-2">{item.label}</span>
+                        <span className="truncate text-[13px] leading-[18px] tracking-normal opacity-80">{item.detail}</span>
                       </span>
                     ) : (
                       <span className="flex-1">{item.label}</span>
                     )}
-                    {item.detail && !card && <span className="text-[12px] text-muted-foreground">{item.detail}</span>}
-                    {item.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{item.hint}</span>}
+                    {item.hint && <span className="text-[14px] opacity-70">{item.hint}</span>}
+                    {item.checked && <Check size={18} strokeWidth={2.6} aria-hidden className="shrink-0" />}
                   </button>
                 </div>
               );
@@ -4085,7 +4061,7 @@ function ActionMenuView({
 // on the compositor (element.animate), like a sheet's: on a computer a quick fade and scale out of the corner it was opened
 // at; on a phone the menu slides up on the smooth spring while the held thing rises with a little give, and both leave
 // quickly on iOS's curve.
-type MenuMode = "desktop" | "pull" | "context" | "sheet";
+type MenuMode = "pull" | "context";
 // A card riding in with what it hangs from: from `travel` back along that thing's way, to its place, on that thing's spring.
 function rideFrom(el: HTMLElement, travel: number): Animation | null {
   if (Math.abs(travel) < 1 || motionReduced()) return null;
@@ -4095,15 +4071,20 @@ function rideFrom(el: HTMLElement, travel: number): Animation | null {
 // An iPhone menu card's width.
 const CARD_W = 256;
 
-// A button's box as a clip on a menu card: where the card is the button, before it grows (or after it has gone back). Only for
-// a button-sized control near the card (a ⋯, a bar's key), not a whole row a card was opened from.
-function morphFrom(el: HTMLElement, from: DOMRect | null | undefined): string | null {
-  if (!from || from.width > 120 || from.height > 80) return null;
-  const r = el.getBoundingClientRect();
-  if (!r.width || from.left > r.right + 40 || from.right < r.left - 40 || from.top > r.bottom + 40 || from.bottom < r.top - 60) return null;
-  const round = Math.min(from.width, from.height) / 2;
-  const px = (n: number) => `${Math.round(n)}px`;
-  return `inset(${px(from.top - r.top)} ${px(r.right - from.right)} ${px(r.bottom - from.bottom)} ${px(from.left - r.left)} round ${px(round)})`;
+// What a card's glass comes out of, where that isn't a key: a round piece of the row or the message by the card's near end, or the
+// place a pointer was at.
+function seedOf(from: Opener | null, at: { x: number; y: number } | null, middle: number): DOMRect | null {
+  if (!at) return null;
+  const r = from?.rect;
+  if (r && (r.width > 120 || r.height > 80)) {
+    const x = Math.max(r.left + 22, Math.min(r.right - 22, from.x));
+    const y = middle > r.top + r.height / 2 ? r.bottom - 22 : r.top + 22;
+    return new DOMRect(x - 22, y - 22, 44, 44);
+  }
+  if (r && Math.abs(at.y - r.bottom) <= 60) return r;
+  const x = from ? from.x : at.x;
+  const y = from ? from.y : at.y;
+  return new DOMRect(x - 12, y - 12, 24, 24);
 }
 
 function MenuLayer({
@@ -4170,13 +4151,6 @@ function MenuLayer({
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
       return;
     }
-    const button = mode === "pull" || (mode === "desktop" && opener) ? morphFrom(el, from) : null;
-    if (mode === "desktop" && !button) {
-      const grow = springCss(0.24, 0.08);
-      el.animate([{ transform: "scale(0.9)" }, { transform: "none" }], { duration: grow.duration, easing: grow.easing });
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
-      return;
-    }
     if (mode === "context" && column.current) {
       // The held thing and its card arrive as one piece, together, on one spring: neither leads the other in from its own side.
       const rise = springCss(0.34, 0.14);
@@ -4185,24 +4159,18 @@ function MenuLayer({
       return;
     }
     const melts = menuMelt();
-    if (button && opener && from && melts) {
+    if (mode === "pull" && from && melts && !travel) {
       // A drop of glass swells out of the key into the card, and shrinks back into it on closing (lib/menu-melt.ts).
       melt.current = melts(el, from, opener);
       melt.current.open();
       return;
     }
-    if (mode === "pull" || mode === "context" || button) {
-      // The card unfolds out of the corner it hangs from on a lively spring, and is solid almost at once. From half its size,
-      // not a speck: grown from a speck, its words were seen tiny and squeezed for the first few frames.
-      const pop = springCss(0.36, 0.14);
-      el.animate([{ transform: "scale(0.35)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
-      // Riding along with what it hangs from, on that thing's own spring (`translate`, apart from the pop on `transform`).
-      ride.current = rideFrom(el, travel);
-    } else {
-      const rise = springCss(0.34, 0);
-      el.animate([{ transform: "translateY(calc(100% + 8px))" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
-    }
+    // Until the glass's own movement is loaded (the first moments of a page): out of the same place, on the same spring.
+    const pop = springCss(0.35, 0.25);
+    el.animate([{ transform: "scale(0.35)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
+    // Riding along with what it hangs from, on that thing's own spring (`translate`, apart from the pop on `transform`).
+    ride.current = rideFrom(el, travel);
     if (lifted.current) {
       const lift = springCss(0.34, 0.18);
       lifted.current.animate([{ transform: "translateY(28px) scale(0.88)" }, { transform: "none" }], { duration: lift.duration, easing: lift.easing });
@@ -4239,10 +4207,8 @@ function MenuLayer({
       return;
     }
     const was = now(el);
-    const run = quiet || mode === "desktop"
+    const run = quiet
       ? el.animate([was, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
-      : mode === "sheet"
-        ? el.animate([{ transform: was.transform }, { transform: "translateY(calc(100% + 8px))" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
         : // A card folds back into the corner it hangs from, gone before the screen behind it has cleared, so it never lingers
           // as a ghost over the messages coming back into view. Hung under something going back to its place (a held message
           // settling), it rides down with that thing as it folds, rather than shrinking where the thing was.
@@ -4302,11 +4268,7 @@ function MenuLayer({
       style={menuStyle}
       className={cn(
         "pointer-events-auto relative shrink-0 overflow-hidden",
-        // A phone's card is crisp on the frosted screen; a computer's menu and a sheet keep the menu's own face.
-        mode === "context" ? "crisp-face w-[256px] rounded-[32px] p-1.5" : mode === "pull" ? "menu-glass w-[256px] rounded-[32px] p-1.5" : "menu-glass",
-        mode === "desktop" && "absolute w-[264px] rounded-[20px] p-1.5",
-        // With no point to open at: iOS's action sheet, a panel of glass clear of the screen's sides and foot.
-        mode === "sheet" && "mx-2 mb-[max(8px,env(safe-area-inset-bottom))] rounded-[34px] pb-2 sm:mx-auto sm:w-full sm:max-w-[380px]",
+        "menu-glass w-[256px] rounded-[32px] p-1.5",
         mode === "pull" && "absolute",
         mode === "context" && "origin-top-left rtl:origin-top-right",
         className,
@@ -4316,7 +4278,7 @@ function MenuLayer({
     </div>
   );
   return (
-    <div className={cn("fixed inset-0", mode === "context" ? "flex flex-col justify-center px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-[calc(env(safe-area-inset-bottom)+16px)]" : mode === "sheet" ? "flex flex-col justify-end" : "block", layer)}>
+    <div className={cn("fixed inset-0", mode === "context" ? "flex flex-col justify-center px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-[calc(env(safe-area-inset-bottom)+16px)]" : "block", layer)}>
       <div
         ref={shade}
         className={cn("absolute inset-0", backdrop)}

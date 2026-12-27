@@ -94,7 +94,7 @@ async function englishLeft(scope, extra) {
   const ok = allowed(extra);
   const lines = tree.split("\n").filter((l) => !/^\s*- \/url:/.test(l));
   const words = new Set();
-  for (const line of lines) for (const w of line.match(/[A-Za-z]{3,}/g) ?? []) if (!ok.has(w.toLowerCase()) && !/^(textbox|button|link|heading|img|list|listitem|menu|menuitem|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|listbox|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|code|strong|emphasis|generic|figure|cell|row|grid|rowgroup|columnheader|mark|term|definition|log|marquee|timer|math|note|document|application|tooltip|progressbar|slider|spinbutton|meter|scrollbar|searchbox|combobox|tree|treeitem|treegrid|insertion|deletion|subscript|superscript|blockquote|caption|false|true|mixed|placeholder|url)$/.test(w)) words.add(w);
+  for (const line of lines) for (const w of line.match(/[A-Za-z]{3,}/g) ?? []) if (!ok.has(w.toLowerCase()) && !/^(textbox|button|link|heading|img|list|listitem|menu|menuitem|menuitemradio|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|listbox|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|code|strong|emphasis|generic|figure|cell|row|grid|rowgroup|columnheader|mark|term|definition|log|marquee|timer|math|note|document|application|tooltip|progressbar|slider|spinbutton|meter|scrollbar|searchbox|combobox|tree|treeitem|treegrid|insertion|deletion|subscript|superscript|blockquote|caption|false|true|mixed|placeholder|url)$/.test(w)) words.add(w);
   return [...words];
 }
 
@@ -324,11 +324,11 @@ try {
 
   // Mute from info: the sheet, its lengths and the toast are Arabic.
   await infoB.getByRole("button", { name: /^كتم الإشعارات/ }).first().click();
-  const muteSheet = B.getByRole("dialog", { name: "كتم الإشعارات" });
-  await check("the mute sheet is in Arabic", muteSheet.getByRole("radio", { name: /^[8٨] ساعات/ }).waitFor({ timeout: T }));
+  const muteSheet = B.getByRole("menu", { name: "كتم الإشعارات" });
+  await check("the mute sheet is in Arabic", muteSheet.getByRole("menuitemradio", { name: /^[8٨] ساعات/ }).waitFor({ timeout: T }));
   left = await englishLeft(muteSheet, omarWords);
   log(left.length === 0, "no English in the mute sheet", left.join(", "));
-  await muteSheet.getByRole("radio", { name: /^[8٨] ساعات/ }).click();
+  await muteSheet.getByRole("menuitemradio", { name: /^[8٨] ساعات/ }).click();
   await check("the toast says it was muted, in Arabic", B.getByText(/^تم الكتم لمدة [8٨] ساعات$/).waitFor({ timeout: T }));
   await check("and chat info says until when, in Arabic", infoB.getByText(/^مكتومة حتى/).waitFor({ timeout: T }));
   await B.waitForTimeout(400);

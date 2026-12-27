@@ -428,11 +428,11 @@ private fun Body(ch: JSONObject, posts: List<JSONObject>, owner: Boolean, runs: 
         Card { Column {
             if (owner) ToggleRow(t("channels.info.comments"), on = comments, icon = Lucide.messageCircle) { set("comments", it, "setChannelComments") }
             if (comments) PickRow(Lucide.timer, t("groups.slowMode.label"), if (slow == 0) off else span(slow, true), last = false) {
-                SLOW.map { s -> MenuItem("$s", if (s == 0) off else span(s), if (slow == s) Lucide.check else null) { set("slow", s, "setChannelSlow") } }
+                SLOW.map { s -> MenuItem("$s", if (s == 0) off else span(s), checked = slow == s) { set("slow", s, "setChannelSlow") } }
             }
             PickRow(Lucide.rotateCcwClock, t("channels.info.autoDelete"), if (keep == 0) off else span(keep), last = true) {
-                KEEP.map { s -> MenuItem("$s", if (s == 0) off else span(s), if (keep == s) Lucide.check else null) { set("keep", s, "setChannelKeep") } } +
-                    MenuItem("custom", t("channels.info.custom"), if (keep in KEEP) null else Lucide.check, divider = true) { keepDays(if (keep == 0) 3 else max(1, keep / DAY)) { d -> set("keep", d * DAY, "setChannelKeep") } }
+                KEEP.map { s -> MenuItem("$s", if (s == 0) off else span(s), checked = keep == s) { set("keep", s, "setChannelKeep") } } +
+                    MenuItem("custom", t("channels.info.custom"), divider = true, checked = keep !in KEEP) { keepDays(if (keep == 0) 3 else max(1, keep / DAY)) { d -> set("keep", d * DAY, "setChannelKeep") } }
             }
         } }
     }
@@ -630,7 +630,7 @@ private fun admins(ch: JSONObject): Unit = Sheets.show(t("channels.info.admins")
     fun roles(a: JSONObject, at: Rect) {
         val role = a.optString("role", "admin")
         Menus.show(MenuSpec(
-            listOf("admin", "editor", "moderator").map { r -> MenuItem(r, t("channels.info.role.$r"), if (r == role) Lucide.check else null, detail = t("channels.info.roleSub.$r")) { change(a, true, r) } } +
+            listOf("admin", "editor", "moderator").map { r -> MenuItem(r, t("channels.info.role.$r"), detail = t("channels.info.roleSub.$r"), checked = r == role) { change(a, true, r) } } +
                 MenuItem("remove", t("channels.info.removeAdmin", "name" to a.optString("name")), Lucide.x, danger = true, divider = true) { change(a, false) },
             anchor = at,
         ))

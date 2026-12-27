@@ -1817,16 +1817,16 @@ html[data-contrast="high"] .inset-rows > * + *::before { opacity: 1; background-
 @utility menu-glass {
   /* Thicker than a key's: it carries words, which have to read over a strong photo, that only tints it. */
   background-color: var(--glass-words);
-  -webkit-backdrop-filter: blur(16px) saturate(1.7) var(--lg-lens,);
-  backdrop-filter: blur(16px) saturate(1.7) var(--lg-lens,);
+  -webkit-backdrop-filter: blur(20px) saturate(1.7) var(--lg-lens,);
+  backdrop-filter: blur(20px) saturate(1.7) var(--lg-lens,);
   box-shadow: var(--rim), var(--cast-float);
 }
 :root {
-  --glass-words: rgb(255 253 249 / 0.8);
+  --glass-words: rgb(255 253 249 / 0.68);
 }
 :root.dark,
 [data-glass-dark] {
-  --glass-words: rgb(43 42 40 / 0.76);
+  --glass-words: rgb(43 42 40 / 0.75);
 }
 html[data-power-save="true"] {
   --glass-words: var(--glass-strong);

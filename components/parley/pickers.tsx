@@ -15,7 +15,7 @@ import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
+import { ChoiceMenu, Unfold, Avatar, Button, ForwardedManyIcon, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
 
 import { nameList } from "./activity";
 import { GlassKnob, type KnobHandle } from "./glass-knob";
@@ -1476,44 +1476,12 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
     { value: "7d", label: disappearingLength("7d", locale) },
     { value: "90d", label: disappearingLength("90d", locale) },
   ];
-  // The tick travels to the length picked, and the sheet goes a moment after, so the change is seen.
-  const [picked, setPicked] = useState<Chat["disappearing"] | null>(null);
-  const shown = picked ?? chat.disappearing;
-  const pick = (value: Chat["disappearing"], label: string) => {
-    if (value === chat.disappearing) return onClose();
-    setPicked(value);
+  const pick = (value: Chat["disappearing"]) => {
+    if (value === chat.disappearing) return;
     act({ type: "chat", chatId: chat.id, patch: { disappearing: value } });
-    toast(value === "off" ? t("thread.disappearing.offToast") : t("thread.disappearing.onToast", { length: label }));
-    window.setTimeout(() => {
-      onClose();
-      setPicked(null);
-    }, 260);
+    toast(value === "off" ? t("thread.disappearing.offToast") : t("thread.disappearing.onToast", { length: options.find((o) => o.value === value)?.label ?? "" }));
   };
-  return (
-    <Sheet open={open} onClose={onClose} title={t("thread.disappearing.title")}>
-      <div className="flex flex-col gap-3.5 px-5 pb-6">
-        <div role="radiogroup" aria-label={t("thread.disappearing.title")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-          {options.map((o) => {
-            const on = shown === o.value;
-            return (
-              <button
-                key={o.value}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => pick(o.value, o.label)}
-                className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.065]"
-              >
-                <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium">{o.label}</span>
-                <RadioMark on={on} group={`disappearing-${chat.id}`} />
-              </button>
-            );
-          })}
-        </div>
-        <p className="px-1 text-[13px] leading-snug text-muted-foreground">{t("thread.disappearing.note")}</p>
-      </div>
-    </Sheet>
-  );
+  return <ChoiceMenu open={open} onClose={onClose} title={t("thread.disappearing.title")} note={t("thread.disappearing.note")} value={chat.disappearing} options={options} onChange={pick} />;
 }
 
 // The colours for a text update, as a row of swatches on the update itself. The chosen one is ringed in the update's

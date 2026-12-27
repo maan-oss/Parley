@@ -92,11 +92,11 @@ try {
   await check("Sue chooses Calls from unknown people → Ask why they’re calling", async () => {
     await S.goto(`${BASE}/settings/privacy`);
     await S.getByRole("button", { name: /^Calls from unknown people.*Ring as usual/ }).click();
-    const sheet = S.getByRole("radiogroup", { name: "Calls from unknown people" });
+    const sheet = S.getByRole("menu", { name: "Calls from unknown people" });
     await sheet.waitFor({ timeout: T });
     await S.waitForTimeout(400);
     await shot(S, "1-settings-sheet");
-    await sheet.getByRole("radio", { name: /^Ask why they’re calling/ }).click();
+    await sheet.getByRole("menuitemradio", { name: /^Ask why they’re calling/ }).click();
     await S.getByRole("button", { name: /^Calls from unknown people.*Ask why they’re calling/ }).waitFor({ timeout: T });
     await storedSetting(sueId, "callScreening", "ask");
   });

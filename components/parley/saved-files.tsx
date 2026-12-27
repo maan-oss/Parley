@@ -5,6 +5,7 @@
 // and nothing new is stored. A file's size is its file key's plaintext size, which this browser keeps with the key
 // (lib/e2e/media.ts); a document also carries its size in its message.
 
+import { pendingSends } from "@/lib/outbox";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Download, Ellipsis, FileText, FolderOpen, Mic, Plus, Trash2 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -146,6 +147,8 @@ export function useSaveToFiles(): (input: SendInput) => Promise<void> {
         selfId = chat(res.chatId) ? res.chatId : null;
       }
       if (!selfId || !send(selfId, input)) return;
+      // Said only once this browser keeps it, so leaving the page straight after doesn't lose it (lib/outbox.ts).
+      await pendingSends().catch(() => undefined);
       toast(t("media.files.saved"));
     },
     [state.chats, state.me.id, send, sync, chat, toast, t, errorText],

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,7 +29,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.boundsInWindow
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -112,9 +110,8 @@ object Popovers {
     }
 
     /**
-     * The card is one piece of glass with the tip that points at its button, and grows out of that button as one (react/popover.tsx,
-     * callout.tsx and panel-transition.ts of @moerat/liquid-glass, MIT): from 0.16 of its size round the button's middle, on a
-     * spring of 0.38 s; what is in it comes in once the glass is nearly there.
+     * The card is one piece of glass with the tip that points at its button. It comes out of that button as every menu does
+     * (MenuMorph), with a menu's corners; what is in it keeps its place and comes up once the glass is nearly there.
      */
     @Composable
     private fun Card(id: Int, s: Spec) {
@@ -124,14 +121,16 @@ object Popovers {
         val still = app.parley.android.ui.theme.LocalReduceMotion.current
         val source = LocalGlassSource.current
         val scope = androidx.compose.runtime.rememberCoroutineScope()
-        val grow = remember { GlassSpring() }
-        val clock = remember { Clock(scope) { grow.step(it) } }
-        LaunchedEffect(s.leaving) {
-            if (!s.leaving) { if (still) grow.set(1f) else grow.to(1f, 0.38f, 0.82f); clock.wake() }
+        val m = remember { MenuMorph() }
+        val clock = remember { Clock(scope) { m.step(it) } }
+        var set by remember { mutableStateOf(false) }
+        LaunchedEffect(s.leaving, set) {
+            if (!s.leaving) { if (set) { m.go(true, still); clock.wake() } }
             else {
-                if (still) grow.set(0f) else grow.to(0f, 0.26f, 1f)
+                m.go(false, still)
                 clock.wake()
-                while (grow.value > 0.02f) androidx.compose.runtime.withFrameNanos { }
+                var left = 90
+                while (left-- > 0 && !m.fadedOut && !still) androidx.compose.runtime.withFrameNanos { }
                 shown.removeAll { it.first == id }
             }
         }
@@ -154,26 +153,27 @@ object Popovers {
             val up = r.bottom + gap + ch > vh - edge && r.top - gap - ch > edge
             val left = (if (rtl) r.left else r.right - cw).coerceIn(edge, (vw - cw - edge).coerceAtLeast(edge))
             val top = if (up) r.top - gap - ch else minOf(vh - ch - edge, r.bottom + gap)
-            val shape = RoundedCornerShape(26.dp)
+            val radius = Menus.CARD_R * d
             // Where it has had to lie over its own button, there is nothing for a tip to point at.
             val tips = if (up) top + ch <= r.top + 1f else top >= r.bottom - 1f
-            val tipX = (r.center.x).coerceIn(left + 26f * d, left + cw - 26f * d)
+            val tipX = (r.center.x).coerceIn(left + 38f * d, left + cw - 38f * d)
             val panel = Rect(left, top, left + cw, top + ch)
             val tip = if (!tips) Rect.Zero else if (up) Rect(tipX - 5f * d, top + ch - d, tipX + 5f * d, top + ch + 11f * d) else Rect(tipX - 5f * d, top - 11f * d, tipX + 5f * d, top + d)
-            val room = Rect(minOf(left, r.left), minOf(top, r.top), maxOf(left + cw, r.right), maxOf(top + ch, r.bottom)).inflate(52f * d)
-            fun scale(v: Float) = 0.16f + 0.84f * v
-            fun from(q: Rect, k: Float) = Rect(r.center.x + (q.left - r.center.x) * k, r.center.y + (q.top - r.center.y) * k, r.center.x + (q.right - r.center.x) * k, r.center.y + (q.bottom - r.center.y) * k)
+            val room = Rect(minOf(left, r.left), minOf(top, r.top), maxOf(left + cw, r.right), maxOf(top + ch, r.bottom)).inflate(100f * d)
+            val seed = MenuMorph.seed(r, panel, d)
+            fun from(q: Rect, k: Float) = Rect(seed.center.x + (q.left - seed.center.x) * k, seed.center.y + (q.top - seed.center.y) * k, seed.center.x + (q.right - seed.center.x) * k, seed.center.y + (q.bottom - seed.center.y) * k)
             val now = {
                 clock.tick
-                val v = grow.value.coerceAtLeast(0f)
-                val k = scale(v)
                 if (measured == 0) MenuMorph.NOTHING
-                else MenuMorph.Frame(from(panel, k), 26f * d * k, if (tips) from(tip, k) else Rect.Zero, if (tips) 1f else 0f, 18f * d * k, (v * 2f).coerceIn(0f, 1f), 0f, 1f, 1f, 0f, Offset.Zero)
+                else {
+                    val f = m.frame(panel, seed, radius, d, still = true)
+                    val k = m.open.value.coerceAtLeast(0f)
+                    MenuMorph.Frame(f.panel, f.corner, if (tips) from(tip, k) else Rect.Zero, if (tips) k else 0f, 18f * d * k, f.alpha, 0f, f.words, 1f, 0f, Offset.Zero, f.thick)
+                }
             }
-            val melts = lensAble && source != null
-            if (melts && measured > 0) androidx.compose.foundation.layout.Box(
+            if (measured > 0) androidx.compose.foundation.layout.Box(
                 Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }.wrapContentSize(androidx.compose.ui.Alignment.TopStart, unbounded = true).size(with(density) { room.width.toDp() }, with(density) { room.height.toDp() })
-                    .meltingGlass(c, source!!, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
+                    .meltingOrSolid(c, source.takeIf { lensAble }, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
             )
             val path = remember { androidx.compose.ui.graphics.Path() }
             androidx.compose.foundation.layout.Box(
@@ -181,33 +181,17 @@ object Popovers {
                     .onGloballyPositioned { if (!s.leaving) cardAt = it.boundsInWindow() }
                     // Inside the glass as it stands at that moment, never past it.
                     .drawWithContent {
-                        clock.tick
-                        val v = grow.value.coerceAtLeast(0f)
-                        if (!melts || (v >= 0.998f && !tall.isRunning)) { drawContent(); return@drawWithContent }
-                        val q = from(panel, scale(v))
+                        val f = now()
+                        if (f.words <= 0.004f) return@drawWithContent
                         path.reset()
-                        path.addRoundRect(androidx.compose.ui.geometry.RoundRect(q.translate(-left, -top), androidx.compose.ui.geometry.CornerRadius(26f * d * scale(v))))
+                        path.addRoundRect(androidx.compose.ui.geometry.RoundRect(f.panel.translate(-left, -top), androidx.compose.ui.geometry.CornerRadius(f.corner)))
                         clipPath(path) { this@drawWithContent.drawContent() }
                     }
-                    .graphicsLayer {
-                        clock.tick
-                        val v = grow.value.coerceAtLeast(0f)
-                        if (melts) {
-                            val t = ((v - 0.45f) / 0.45f).coerceIn(0f, 1f)
-                            alpha = t * t * (3f - 2f * t)
-                        } else {
-                            val k = scale(v)
-                            scaleX = k; scaleY = k
-                            alpha = (v * 2f).coerceIn(0f, 1f)
-                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
-                            transformOrigin = TransformOrigin((r.center.x - left) / cw, (r.center.y - top) / ch)
-                        }
-                    }
-                    .then(if (melts) Modifier else Modifier.menuGlass(c, shape))
+                    .graphicsLayer { alpha = now().words }
                     .then(if (measured > 0) Modifier.height(with(density) { ch.toDp() }) else Modifier),
             ) {
                 Column(
-                    Modifier.wrapContentHeight(androidx.compose.ui.Alignment.Top, unbounded = true).onSizeChanged { measured = it.height }
+                    Modifier.wrapContentHeight(androidx.compose.ui.Alignment.Top, unbounded = true).onSizeChanged { measured = it.height; set = true }
                         .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }
                         .padding(12.dp),
                 ) { s.content(this) }

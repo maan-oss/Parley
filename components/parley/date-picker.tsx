@@ -403,7 +403,7 @@ const GAP = 12;
 // A card's outline, 26 round, with a tip 11 high that flows out of its edge at `x` (none: no tip), on its foot when `up`; `y`: how
 // far down the box it is drawn in the card starts.
 function cardOutline(w: number, h: number, x: number | null, up: boolean, y = 0): string {
-  const r = 26;
+  const r = 32;
   const b = y + h;
   const at = x === null ? 0 : Math.max(r + 14, Math.min(w - r - 14, x));
   const head = x !== null && !up ? `H${at - 14}C${at - 7} ${y} ${at - 5} ${y - 11} ${at} ${y - 11}C${at + 5} ${y - 11} ${at + 7} ${y} ${at + 14} ${y}` : "";
@@ -513,11 +513,10 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
         aria-label={title}
         tabIndex={-1}
         data-date-picker
-        // From its button's middle, 0.16 of its size, on a spring of 0.38 s with a little give; what is in it comes in once the
-        // glass is nearly there (react/panel-transition.ts of @moerat/liquid-glass, MIT).
+        // Out of its button on the springs every menu has (lib/menu-melt.ts); what is in it comes in once the glass is nearly there.
         initial={{ transform: "scale(0.16)" }}
-        animate={{ transform: "scale(1)", transition: { type: "spring", visualDuration: 0.32, bounce: 0.18 } }}
-        exit={{ transform: "scale(0.16)", transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
+        animate={{ transform: "scale(1)", transition: { type: "spring", visualDuration: 0.35, bounce: 0.25 } }}
+        exit={{ transform: "scale(0.16)", transition: { type: "spring", visualDuration: 0.3, bounce: 0.1 } }}
         style={{ left: at.left, ...(at.up ? { bottom: at.foot } : { top: at.top }), width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${at.ox}px ${at.up ? `calc(100% + ${GAP}px)` : `-${GAP}px`}` }}
         className="absolute p-3 outline-none"
       >

@@ -148,9 +148,9 @@ async function uploaded(p) {
 async function setChatMedia(p, chatId, choice) {
   await p.goto(`${BASE}/chats/${chatId}/info`);
   await p.getByRole("button", { name: /^Media auto-download/ }).click({ timeout: T });
-  const sheet = p.getByRole("dialog", { name: "Media auto-download" });
+  const sheet = p.getByRole("menu", { name: "Media auto-download" });
   await sheet.waitFor({ timeout: T });
-  await Promise.all([saved(p, "mediaDownload"), sheet.getByRole("radio", { name: new RegExp(`^${choice}`) }).click()]);
+  await Promise.all([saved(p, "mediaDownload"), sheet.getByRole("menuitemradio", { name: new RegExp(`^${choice}`) }).click()]);
   await sheet.waitFor({ state: "detached", timeout: T }).catch(() => {});
   return (await p.getByRole("button", { name: /^Media auto-download/ }).innerText()).replace(/\s+/g, " ");
 }

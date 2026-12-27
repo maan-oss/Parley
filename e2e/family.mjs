@@ -275,7 +275,7 @@ try {
   // ===== 5. A new person waits for the parent's yes =====
   await openFamily(P);
   await tap(P.getByRole("button", { name: new RegExp(`Who can message ${TEE.name.split(" ")[0]}`) }));
-  await tap(P.getByRole("radio", { name: /Contacts, and people you say yes to/ }));
+  await tap(P.getByRole("menuitemradio", { name: /Contacts, and people you say yes to/ }));
   await until("the rule to change on the server", async () => JSON.parse((await linkOf(teeId))?.rules ?? "{}").messages === "approve");
   const waitingChat = await writeTo(S, TEE, `Hello Tee ${R}`);
   log(!!waitingChat, "Sid can start a chat now, as with anyone who hasn't read it yet");

@@ -35,7 +35,7 @@ import { sendFeedback, sendReportReason, type ReportReason } from "./feedback";
 import { clearChatWithDissolve } from "./clear-chat";
 import { useApp } from "./provider";
 import { partnerIn, type Choice, type ReportThen } from "./chat-controls";
-import { Avatar, Button, CharCount, Kbd, RadioMark, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, PickMark } from "./ui";
+import { ChoiceMenu, Avatar, Button, CharCount, Kbd, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, PickMark } from "./ui";
 import { useI18n } from "./i18n";
 import type { Key, Lang, Translate, Vars } from "@/lib/i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
@@ -50,65 +50,23 @@ export function MuteSheet({ chat, onClose }: { chat: Chat | null; onClose: () =>
   const { act, toast } = useApp();
   const { t, lang } = useI18n();
   const now = useNow(30_000) ?? 0;
-  // Off is one of the choices, so the sheet always shows where the chat is now, with a tick; picking another moves the
-  // tick there, and the sheet goes a moment later.
+  // Off is one of the choices, so the menu always shows where the chat is now, with a tick.
   const current: Choice4 | null = !chat ? null : chat.mutedUntil === "always" ? "always" : !now || !isMuted(chat, now) ? "off" : (chat.mutedUntil as number) - now <= 8 * 3_600_000 + 60_000 ? "8h" : "1w";
-  const [picked, setPicked] = useState<Choice4 | null>(null);
-  const shown = picked ?? current;
   const pick = (key: Choice4) => {
-    if (!chat || key === current) return onClose();
-    setPicked(key);
-    if (key === "off") {
-      act({ type: "chat", chatId: chat.id, patch: { mutedUntil: 0 } });
-      toast(t("info.mute.unmuted"));
-    } else {
-      act({ type: "chat", chatId: chat.id, patch: { mutedUntil: muteUntil(key) } });
-      toast(key === "always" ? t("info.mute.muted") : t("info.mute.mutedFor", { length: muteChoiceLabel(key, lang) }));
-    }
-    window.setTimeout(() => {
-      onClose();
-      setPicked(null);
-    }, 260);
+    if (!chat || key === current) return;
+    act({ type: "chat", chatId: chat.id, patch: { mutedUntil: key === "off" ? 0 : muteUntil(key) } });
+    toast(key === "off" ? t("info.mute.unmuted") : key === "always" ? t("info.mute.muted") : t("info.mute.mutedFor", { length: muteChoiceLabel(key, lang) }));
   };
-  const rows: { key: Choice4; label: string; hint?: string }[] = [
-    { key: "off", label: t("info.mute.summaryOff") },
+  const options: { value: Choice4; label: string; sub?: string }[] = [
+    { value: "off", label: t("info.mute.summaryOff") },
     ...MUTE_CHOICES.map((o) => ({
-      key: o.key,
+      value: o.key,
       label: muteChoiceLabel(o.key, lang),
       // The length it is on now says until when.
-      hint: o.key === current && chat && o.key !== "always" ? muteSummary(chat, now, lang) : undefined,
+      sub: o.key === current && chat && o.key !== "always" ? muteSummary(chat, now, lang) : undefined,
     })),
   ];
-  return (
-    <Sheet open={!!chat} onClose={onClose} title={t("info.mute.title")}>
-      <div className="flex flex-col gap-3.5 px-5 pb-6">
-        <ul role="radiogroup" className="glass overflow-hidden rounded-[22px] divide-y divide-foreground/[0.07]" aria-label={t("info.mute.for")}>
-          {rows.map((o) => {
-            const on = shown === o.key;
-            return (
-              <li key={o.key}>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  data-mute-choice={o.key}
-                  onClick={() => pick(o.key)}
-                  className="focus-inset flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05]"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[15.5px] font-medium">{o.label}</span>
-                    {o.hint && <span suppressHydrationWarning className="block text-[13px] text-muted-foreground">{o.hint}</span>}
-                  </span>
-                  {/* One tick, which travels to the choice picked, over a ring on every choice. */}
-                  <RadioMark on={on} group={`mute-${chat?.id ?? ""}`} />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </Sheet>
-  );
+  return <ChoiceMenu open={!!chat} onClose={onClose} title={t("info.mute.title")} value={current} options={options} onChange={pick} />;
 }
 type Choice4 = "off" | "8h" | "1w" | "always";
 

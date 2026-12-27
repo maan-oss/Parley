@@ -202,7 +202,7 @@ try {
   await A.getByRole("menuitem", { name: "Read", exact: true }).click();
   await row(A, BEN.name).click({ button: "right" });
   await A.getByRole("menuitem", { name: /^Mute( notifications)?$/ }).click();
-  await A.getByRole("dialog", { name: "Mute notifications" }).getByRole("radio", { name: /^8 hours/ }).click();
+  await A.getByRole("menu", { name: "Mute notifications" }).getByRole("menuitemradio", { name: /^8 hours/ }).click();
   await check(
     "muting for 8 hours shows the mute icon with the time left in the chat list",
     row(A, BEN.name).locator('[data-muted="timed"]').filter({ hasText: "8h" }).waitFor({ timeout: T }),
@@ -223,8 +223,8 @@ try {
   await check("the info screen says until when the chat is muted", A.getByText(/^Muted until/).waitFor({ timeout: T }));
   // The row opens the same choices, with Off among them and the length in use ticked.
   await A.getByRole("button", { name: /^Mute notifications/ }).click();
-  const muteSheet = A.getByRole("dialog", { name: "Mute notifications" });
-  await muteSheet.getByRole("radio", { name: /^Off/ }).click();
+  const muteSheet = A.getByRole("menu", { name: "Mute notifications" });
+  await muteSheet.getByRole("menuitemradio", { name: /^Off/ }).click();
   // The sheet goes a moment after the tick moves; then the info row says the chat is on again.
   await muteSheet.waitFor({ state: "detached", timeout: T });
   await check("Off in the info screen's mute choices unmutes the chat", A.getByText(/^Muted until/).waitFor({ state: "detached", timeout: T }));
@@ -309,7 +309,7 @@ try {
   // ----- 4. Default disappearing messages -----
   await A.goto(`${BASE}/settings/chats`);
   await A.getByText("Default disappearing messages", { exact: true }).click();
-  await A.getByRole("dialog", { name: "Default disappearing messages" }).getByRole("radio", { name: /^24 hours/ }).click();
+  await A.getByRole("menu", { name: "Default disappearing messages" }).getByRole("menuitemradio", { name: /^24 hours/ }).click();
   await A.getByText("New chats start with 24 hours").first().waitFor({ timeout: T });
   await A.reload();
   await check("the default timer is saved", A.getByText("New chats start with 24 hours").first().waitFor({ timeout: T }));
@@ -391,7 +391,11 @@ try {
   // ----- 8. Keyboard shortcuts -----
   await A.goto(`${BASE}/chats`);
   await A.getByRole("button", { name: "More", exact: true }).first().click();
-  await A.getByRole("menuitem", { name: "Keyboard shortcuts", exact: true }).click();
+  // Folded under More: a menu shows its first few rows.
+  const keysItem = A.getByRole("menuitem", { name: "Keyboard shortcuts", exact: true });
+  await A.getByRole("menu").last().waitFor({ timeout: 5000 });
+  if (!(await keysItem.isVisible().catch(() => false))) await A.getByRole("menuitem", { name: "More", exact: true }).click();
+  await keysItem.click();
   const sheet = A.getByRole("dialog", { name: "Keyboard shortcuts" });
   await check("the shortcuts sheet opens from the chat list's menu", sheet.getByText("Search chats and messages").waitFor({ timeout: T }));
   await A.waitForTimeout(400);

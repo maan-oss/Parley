@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { Sheet } from "./ui";
+import { ChoiceMenu, Sheet } from "./ui";
 import { useI18n } from "./i18n";
 
 // Parley's own choice-of-many, where a browser would draw its <select>: the field shows the choice with a mark that it opens,
@@ -44,11 +44,13 @@ export function SelectField({
 }) {
   const [open, setOpen] = useState(false);
   const picked = options.find((o) => o.value === value);
+  // A few words to pick from are the app's menu, out of the field; a long list, or people, is a sheet with a search.
+  const short = options.length <= 7 && !options.some((o) => o.image);
   return (
     <>
       <button
         type="button"
-        aria-haspopup="dialog"
+        aria-haspopup={short ? "menu" : "dialog"}
         aria-label={`${label}: ${picked?.label ?? value}`}
         onClick={() => setOpen(true)}
         className={cn(
@@ -64,7 +66,8 @@ export function SelectField({
           {display ?? picked?.label ?? value}</span>
         <ChevronsUpDown size={15} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={title ?? label} layer="z-[60]" bodyClassName="px-3 pb-4">
+      <ChoiceMenu open={open && short} onClose={() => setOpen(false)} title={title ?? label} value={value} options={options} onChange={onChange} layer="z-[60]" />
+      <Sheet open={open && !short} onClose={() => setOpen(false)} title={title ?? label} layer="z-[60]" bodyClassName="px-3 pb-4">
         <SelectList
           value={value}
           options={options}

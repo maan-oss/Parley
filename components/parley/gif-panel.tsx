@@ -476,7 +476,7 @@ export function GifPanel({ giphy, onPick, onMake }: { giphy: boolean; onPick: (g
             role="menu"
             aria-label={t("thread.gif.menu")}
             onKeyDown={onMenuKey}
-            className={cn("menu-surface absolute z-10 w-[220px] -translate-x-1/2 rounded-[16px] p-1", !menu.below && "-translate-y-full")}
+            className={cn("menu-glass absolute z-10 w-[256px] max-w-[calc(100%-16px)] -translate-x-1/2 rounded-[32px] p-1.5", !menu.below && "-translate-y-full")}
             style={{ left: menu.x, top: menu.y }}
             initial={{ opacity: 0, transform: "scale(0.94)" }}
             animate={{ opacity: 1, transform: "scale(1)" }}
@@ -728,11 +728,11 @@ function MenuButton({ icon: Icon, label, onClick, danger = false, autoFocus = fa
       autoFocus={autoFocus}
       onClick={onClick}
       className={cn(
-        "focus-inset flex w-full items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
+        "focus-inset flex min-h-[44px] w-full items-center gap-3.5 rounded-[22px] px-3.5 py-[5px] text-start text-[17px] leading-[22px] tracking-[-0.025em] transition-colors hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
         danger && "text-(--danger)",
       )}
     >
-      <Icon size={17} strokeWidth={1.9} className="shrink-0" />
+      <Icon size={21} strokeWidth={1.9} className="shrink-0" />
       {label}
     </button>
   );

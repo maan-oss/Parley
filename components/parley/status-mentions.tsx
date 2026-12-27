@@ -175,7 +175,8 @@ export function useMentionPicker({
           animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
           exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
           transition={spring}
-          className="glass-dark no-scrollbar max-h-[236px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5 text-white shadow-[0_18px_44px_-22px_rgb(0_0_0/0.7)]"
+          className="menu-glass no-scrollbar max-h-[236px] overflow-y-auto overscroll-contain rounded-[32px] p-1.5 text-white"
+          data-glass-dark=""
         >
           {options.map((u, i) => (
             <li
@@ -186,7 +187,7 @@ export function useMentionPicker({
               onMouseDown={(e) => e.preventDefault()}
               onMouseEnter={() => setIndex(i)}
               onClick={() => choose(u)}
-              className={cn("flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors", active?.id === u.id ? "bg-white/15" : "hover:bg-white/10")}
+              className={cn("flex min-h-11 cursor-pointer items-center gap-3.5 rounded-[22px] px-3 py-[5px] transition-colors", active?.id === u.id ? "bg-white/15" : "hover:bg-white/10")}
             >
               <Avatar name={u.name} hue={u.hue} photo={u.photo} size={32} />
               <span className="min-w-0 flex-1">

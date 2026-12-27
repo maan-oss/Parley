@@ -1307,29 +1307,19 @@ private fun SelectMore(p: ChatPicks) {
 /** The mute choices (chat-sheets.tsx MuteSheet): Off, 8 hours, 1 week, Always, one tick on where the chat is now. */
 fun askMute(chat: ChatRow) {
     val repo = ParleyApp.instance.repo
-    Sheets.show(t("info.mute.title")) { close ->
-        val now = System.currentTimeMillis()
-        val current = when { chat.mutedUntil == -1L -> "always"; chat.mutedUntil <= now -> "off"; chat.mutedUntil - now <= 8 * 3_600_000L + 60_000 -> "8h"; else -> "1w" }
-        var picked by remember { mutableStateOf(current) }
-        val scope = rememberCoroutineScope()
-        app.parley.android.ui.components.RadioCard(
-            listOf(
-                Triple("off", t("info.mute.summaryOff"), null),
-                Triple("8h", muteLength(8, android.icu.util.MeasureUnit.HOUR), null),
-                Triple("1w", muteLength(1, android.icu.util.MeasureUnit.WEEK), null),
-                Triple("always", t("info.mute.always"), null),
-            ),
-            picked,
-        ) { key ->
-            if (key == current) return@RadioCard close()
-            picked = key
-            scope.launch {
-                val until: Any = when (key) { "off" -> 0; "8h" -> System.currentTimeMillis() + 8 * 3_600_000L; "1w" -> System.currentTimeMillis() + 7 * 86_400_000L; else -> "always" }
-                try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("mutedUntil", until)).toString()) } catch (e: Exception) { }
-                Toasts.show(when (key) { "off" -> t("info.mute.unmuted"); "always" -> t("info.mute.muted"); else -> t("info.mute.mutedFor", "length" to t(if (key == "8h") "info.mute.choice.8h" else "info.mute.choice.1w")) })
-                delay(260)
-                close()
-            }
+    val now = System.currentTimeMillis()
+    val current = when { chat.mutedUntil == -1L -> "always"; chat.mutedUntil <= now -> "off"; chat.mutedUntil - now <= 8 * 3_600_000L + 60_000 -> "8h"; else -> "1w" }
+    val options = listOf(
+        "off" to t("info.mute.summaryOff"),
+        "8h" to muteLength(8, android.icu.util.MeasureUnit.HOUR),
+        "1w" to muteLength(1, android.icu.util.MeasureUnit.WEEK),
+        "always" to t("info.mute.always"),
+    )
+    app.parley.android.ui.components.pickMenu(t("info.mute.title"), options, current) { key ->
+        if (key != current) repo.scope.launch {
+            val until: Any = when (key) { "off" -> 0; "8h" -> System.currentTimeMillis() + 8 * 3_600_000L; "1w" -> System.currentTimeMillis() + 7 * 86_400_000L; else -> "always" }
+            try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("mutedUntil", until)).toString()) } catch (e: Exception) { }
+            Toasts.show(when (key) { "off" -> t("info.mute.unmuted"); "always" -> t("info.mute.muted"); else -> t("info.mute.mutedFor", "length" to t(if (key == "8h") "info.mute.choice.8h" else "info.mute.choice.1w")) })
         }
     }
 }
