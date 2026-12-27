@@ -171,7 +171,6 @@ export const zu: Translation<typeof en> = {
   "insights.top": "Okushicilelwe okubonwe kakhulu, izinsuku ezingu-30 zokugcina",
   "insights.noPosts": "Akukho okushicilelwe ezinsukwini ezingu-30 zokugcina.",
   "native.createSub": "Thumela kubo bonke abayilandelayo",
-  "native.createNote": "Noma ubani ku-Parley angayithola futhi ayilandele. Abalandeli babona okuthumelayo, hhayi inombolo noma iphrofayela yakho.",
   "native.making": "Iyakha…",
   "info.similar": "Iziteshi ezifanayo",
   "info.calendar": "Ikhalenda",

@@ -220,7 +220,6 @@ fun ProfileScreen(nav: Navigator) {
         Field(name, { if (it.length <= 40) name = it }, t("auth.field.name"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
         app.parley.android.ui.components.GroupTitle(t("settings.account.about"))
         Field(about, { if (it.length <= 140) about = it }, "A line about you", Modifier.fillMaxWidth().padding(horizontal = 16.dp), grows = true)
-        Txt(t("settings.profile.sealedNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
         if (changed) {
             PrimaryButton(t("common.save"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), enabled = name.isNotBlank() && !saving, busy = saving) {
                 saving = true
@@ -292,7 +291,6 @@ fun UsernameScreen(nav: Navigator) {
         Field(handle, { handle = it.lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '_' || ch == '.' }.take(30) }, "username", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done, lead = Lucide.atSign)
         note?.let { Txt(it, P.type.footnote, color = if (free) P.colors.foreground else P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp)) }
         next?.let { Txt(t("settings.username.wait", "date" to app.parley.android.data.Fmt.date(it)), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
-        Txt(t("settings.native.handleNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
         PrimaryButton(t("settings.username.change"), Modifier.fillMaxWidth().padding(16.dp), enabled = free && !saving, busy = saving) {
             saving = true
             scope.launch {
@@ -501,7 +499,7 @@ internal fun pickStatusAudience(@Suppress("UNUSED_PARAMETER") from: JSONObject) 
             }
             Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 18.dp)
         }
-        Txt(t("status.close.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = note)
+        Spacer(Modifier.height(16.dp))
         Group { SettingRow(Lucide.archive, t("status.archive.title"), last = true) { app.parley.android.ui.updates.archiveSettings() } }
     }
 }
@@ -845,7 +843,7 @@ private fun QuickSwipePicker(chosen: String, onPick: (String) -> Unit) {
             }
         }
     }
-    Txt(t("settings.chats.quickSwipeNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 32.dp, end = 32.dp, top = 0.dp, bottom = 24.dp))
+    Spacer(Modifier.height(20.dp))
 }
 
 /** settings.tsx LockedChatsSettings: open them, show or hide their row in Chats, change the PIN, or turn chat lock off. */
@@ -936,9 +934,8 @@ fun TimerScreen(nav: Navigator, chatId: String?) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(Lucide.clock, P.colors.foreground, size = 40.dp, stroke = 1.6f)
             Spacer(Modifier.height(12.dp))
-            Txt(
-                if (chatId == null) t("settings.native.defaultTimerNote")
-                else t("settings.native.timerNote"),
+            if (chatId != null) Txt(
+                t("settings.native.timerNote"),
                 P.type.subhead,
                 color = P.colors.mutedForeground,
                 align = androidx.compose.ui.text.style.TextAlign.Center,

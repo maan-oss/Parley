@@ -955,10 +955,38 @@ impl Engine {
                     return "{}".to_string();
                 }
                 let Some(vault) = inner.account_key(false).await else { return "{}".to_string() };
-                inner.own_open(&vault, &cipher).filter(|v| v.is_object()).map(|v| v.to_string()).unwrap_or_else(|| "{}".into())
+                let Some(cards) = inner.own_open(&vault, &cipher).filter(|v| v.is_object()) else { return "{}".to_string() };
+                // A photo chosen for someone is an encrypted file: its key is kept where files are opened from.
+                for c in cards.as_object().into_iter().flat_map(|o| o.values()) {
+                    let id = s(c, "photo").strip_prefix("/media/").unwrap_or_default();
+                    if id.len() >= 8 && !s(c, "k").is_empty() && s(c, "t").starts_with("image/") {
+                        let _ = inner.store.set("media", id, &json!({ "k": s(c, "k"), "t": s(c, "t") }));
+                    }
+                }
+                cards.to_string()
             })
             .await
             .unwrap_or_else(|_| "{}".into())
+    }
+
+    /// A photo of the person's own for someone they know (Edit contact): encrypted here with a key of its own and uploaded, so the
+    /// server keeps a file it can't open. JSON {photo, k, t} for the card, which is itself sealed for their own devices.
+    pub async fn upload_contact_photo(&self, jpeg: Vec<u8>) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let (sealed, record) = crate::media::seal_file(&jpeg, "image/jpeg").ok_or("media.seal")?;
+                let mid = crate::b64::random_id(16);
+                let res = inner.api.put_media(&mid, sealed).await.map_err(net_code)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(code);
+                }
+                let _ = inner.store.set("media", &mid, &record);
+                Ok(json!({ "photo": format!("/media/{mid}"), "k": s(&record, "k"), "t": "image/jpeg" }).to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+            .map_err(|c: String| fail(&c))
     }
 
     /// Seals the person's contact cards for their own devices, for settings.contactsCipher ("" for none). Nothing about them ever

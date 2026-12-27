@@ -501,8 +501,8 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
     var capsuleAt by remember { mutableStateOf(Rect.Zero) }
     var sunAt by remember { mutableStateOf(Rect.Zero) }
 
-    val safeTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val safeFoot = max(16f, WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding().value + 8f).dp
+    val safeTop = app.parley.android.ui.components.pageTop()
+    val safeFoot = max(16f, app.parley.android.ui.components.pageFoot().value + 8f).dp
     BoxWithConstraints(Modifier.fillMaxSize().pointerInput(colours) { if (colours) detectTapGestures { colours = false } }) {
         val bar = safeTop + 60.dp
         val footTop = maxHeight - safeFoot - 44.dp

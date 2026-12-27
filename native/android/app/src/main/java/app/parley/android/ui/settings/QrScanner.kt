@@ -283,7 +283,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
 
         val inside = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (going) smooth(ramp(clock.value, 0.72f, 1f)) else smooth(ramp(clock.value, 0.35f, 0.9f)) }
         CompositionLocalProvider(LocalPalette provides Dark) {
-            Row(inside.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(inside.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = app.parley.android.ui.components.pageTop() + 8.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 CircleButton(if (back) Lucide.chevronLeft else Lucide.x, t(if (back) "common.back" else "common.close")) { if (back) away(onBack) else onClose() }
                 if (!back) PillKey(onClick = { onMine(); away(onBack) }) {
                     Icon(Lucide.qrCode, P.colors.foreground, size = 18.dp, stroke = 2f)
@@ -299,7 +299,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
                 Txt(if (phase == Phase.Off && problem != null) problem!! else t("settings.qr.pointCamera"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.82f), align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 300.dp))
             }
             // A photo to read, and the flashlight where there is one.
-            Row(inside.align(Alignment.BottomCenter).padding(bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = controls }, horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            Row(inside.align(Alignment.BottomCenter).padding(bottom = app.parley.android.ui.components.pageFoot() + 44.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = controls }, horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 CircleButton(Lucide.image, t("settings.qr.fromPhoto")) { photo.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
                 torch?.let { on -> CircleButton(if (on) FLASH_OFF else FLASH, t(if (on) "settings.qr.torchOff" else "settings.qr.torchOn"), dark = on) { torch = !on } }
             }
@@ -315,7 +315,7 @@ internal fun QrScanner(nav: Navigator, from: Rect?, back: Boolean, onStep: (Floa
                 hit?.let { shown[0] = it; shown[1] = null } ?: problem?.let { shown[1] = it; shown[0] = null }
                 @Suppress("UNCHECKED_CAST") val card = shown[0] as Pair<String, JSONObject>?
                 Column(
-                    Modifier.padding(start = 12.dp, end = 12.dp, bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 10.dp).widthIn(max = 420.dp).fillMaxWidth()
+                    Modifier.padding(start = 12.dp, end = 12.dp, bottom = app.parley.android.ui.components.pageFoot() + 10.dp).widthIn(max = 420.dp).fillMaxWidth()
                         .background(c.card, RoundedCornerShape(32.dp)).padding(start = 22.dp, end = 22.dp, top = 26.dp, bottom = 14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {

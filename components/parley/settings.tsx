@@ -1804,7 +1804,7 @@ function ChatsSection() {
         <Segmented id="lists-default" label={t("settings.chats.listOpensOn")} options={filters} value={s.listFilter} onChange={(v) => set({ listFilter: v })} />
       </Group>
       {/* Pulling a message towards its reply side answers it; the other way does this. */}
-      <Group title={t("settings.chats.quickSwipe")} note={t("settings.chats.quickSwipeNote")}>
+      <Group title={t("settings.chats.quickSwipe")}>
         <div role="radiogroup" aria-label={t("settings.chats.quickSwipe")} data-quick-swipe>
           {QUICK_SWIPES.map((q) => {
             const on = (s.quickSwipe ?? "forward") === q;

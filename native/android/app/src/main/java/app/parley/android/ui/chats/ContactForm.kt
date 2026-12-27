@@ -45,6 +45,10 @@ import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.semantics.contentDescription
+import app.parley.android.ui.components.metal
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -63,6 +67,20 @@ internal class ContactDraft(card: ContactCards.Card, shownAs: String, private va
     var email by mutableStateOf(card.email)
     var address by mutableStateOf(card.address)
     var note by mutableStateOf(card.note)
+    /** The photo kept for them ("" for none), and one just picked that goes up as the form is saved. */
+    private var kept by mutableStateOf(card)
+    var picked by mutableStateOf<ByteArray?>(null)
+    val photo: String get() = kept.photo
+    fun removePhoto() { picked = null; kept = ContactCards.Card() }
+
+    /** Sends the photo just picked, encrypted; false when it couldn't go. */
+    suspend fun sendPhoto(): Boolean {
+        val jpeg = picked ?: return true
+        val o = runCatching { JSONObject(ParleyApp.instance.repo.engine.uploadContactPhoto(jpeg)) }.getOrNull() ?: return false
+        kept = ContactCards.Card(photo = o.optString("photo"), k = o.optString("k"), t = o.optString("t"))
+        picked = null
+        return true
+    }
     var more by mutableStateOf(card.email.isNotEmpty() || card.address.isNotEmpty() || card.note.isNotEmpty())
 
     /** Found on Parley by the username or the number typed. */
@@ -96,7 +114,7 @@ internal class ContactDraft(card: ContactCards.Card, shownAs: String, private va
         else -> who != null || (name.isNotEmpty() && numberWhole)
     }
 
-    fun card(own: String) = ContactCards.Card(if (name == own) "" else name, phone, email, address, note)
+    fun card(own: String) = ContactCards.Card(if (name == own) "" else name, phone, email, address, note, photo = kept.photo, k = kept.k, t = kept.t)
 
     /** Looks for them a moment after typing stops: by the username, or by the number where numbers are proved. It is checked once and dropped. */
     @Composable
@@ -181,12 +199,48 @@ internal fun FormRow(icon: LineIcon, label: String, danger: Boolean = false, onC
     }
 }
 
-/** A picture made from the name as it is typed, or the person's own. */
+/**
+ * Their picture: the one chosen for them here, their own, or their initials as the name is typed. The camera changes it, for the
+ * person alone; it is kept with the rest when the form is saved.
+ */
 @Composable
-internal fun ContactPicture(name: String, hue: Int?, photo: String) {
+internal fun ContactPicture(d: ContactDraft, name: String, hue: Int?, photo: String) {
     val c = P.colors
-    if (name.isBlank()) Box(Modifier.size(96.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(Lucide.userRound, c.mutedForeground, size = 42.dp, stroke = 1.5f) }
-    else Avatar(name, hue ?: app.parley.android.ui.settings.hueForName(name), photo, 96.dp)
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val took = androidx.compose.runtime.remember { mutableStateOf<android.net.Uri?>(null) }
+    val take = { uri: android.net.Uri ->
+        scope.launch {
+            val jpeg = withContext(Dispatchers.Default) { app.parley.android.ui.settings.squarePhotoOf(context, uri) }
+            if (jpeg == null) app.parley.android.ui.components.Toasts.show(t("errors.qr.photoUnreadable")) else d.picked = jpeg
+        }
+        Unit
+    }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) take(uri) }
+    val camera = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.TakePicture()) { ok -> took.value?.let { if (ok) take(it) } }
+    val fresh = androidx.compose.runtime.remember(d.picked) { d.picked?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }?.asImageBitmap() }
+    val shown = d.photo.ifEmpty { photo }
+    Box(
+        Modifier.size(104.dp).semantics { contentDescription = t(if (shown.isEmpty() && fresh == null) "media.photo.addProfile" else "media.photo.changeProfile"); role = Role.Button }.press(scaleTo = 0.96f) {
+            app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOfNotNull(
+                app.parley.android.ui.components.MenuItem("camera", t("media.photo.take"), Lucide.camera) {
+                    val file = java.io.File(java.io.File(context.cacheDir, "camera").apply { mkdirs() }, "take-${System.currentTimeMillis()}.jpg")
+                    val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
+                    took.value = uri
+                    runCatching { camera.launch(uri) }.onFailure { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
+                },
+                app.parley.android.ui.components.MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                if (d.photo.isNotEmpty() || d.picked != null) app.parley.android.ui.components.MenuItem("remove", t("media.photo.remove"), Lucide.trash, danger = true) { d.removePhoto() } else null,
+            )))
+        },
+    ) {
+        when {
+            fresh != null -> androidx.compose.foundation.Image(fresh, null, Modifier.size(104.dp).clip(CircleShape), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
+            name.isBlank() && shown.isEmpty() -> Box(Modifier.size(104.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(Lucide.userRound, c.mutedForeground, size = 44.dp, stroke = 1.5f) }
+            else -> Avatar(name, hue ?: app.parley.android.ui.settings.hueForName(name), shown, 104.dp)
+        }
+        Box(Modifier.align(Alignment.BottomEnd).size(36.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.camera, c.metalText, size = 17.dp, stroke = 2f) }
+    }
 }
 
 /** An invite to one person kept here who isn't on Parley: the words to them by name, a text already addressed to their number. */

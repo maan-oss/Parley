@@ -494,7 +494,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
         val full = constraints.maxWidth.toFloat()
         val height = constraints.maxHeight.toFloat()
         val density = LocalDensity.current
-        val statusTop = WindowInsets.statusBars.getTop(density)
+        val statusTop = with(density) { app.parley.android.ui.components.pageTop().toPx() }
         val topEdge = statusTop + 64 * density.density
         val stack = nav.stack
         val top = stack.last()

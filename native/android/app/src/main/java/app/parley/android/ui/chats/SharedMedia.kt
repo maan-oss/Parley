@@ -74,7 +74,6 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.thread.LinkCardInfo
-import app.parley.android.ui.thread.PhotoViewer
 import app.parley.android.ui.thread.VideoViewer
 import app.parley.android.ui.thread.viewerSource
 import app.parley.android.ui.thread.linkCardOf
@@ -144,9 +143,18 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
         }
         viewing?.let { (m, r) ->
             // Who sent it and when, along the viewer's top, as in the chat.
-            val who = if (m.mine) repo.me.value?.let { me -> app.parley.android.ui.thread.ViewerWho(t("common.you"), me.hue, me.photo, m.createdAt) }
-            else app.parley.android.ui.thread.ViewerWho(m.senderName, m.senderHue, repo.person(m.senderId)?.photo.orEmpty(), m.createdAt)
-            if (m.kind == "video") VideoViewer(m.id, r.src) { viewing = null } else PhotoViewer(r.src, who) { viewing = null }
+            val whoOf = { m: MessageRow -> if (m.mine) repo.me.value?.let { me -> app.parley.android.ui.thread.ViewerWho(t("common.you"), me.hue, me.photo, m.createdAt) }
+                else app.parley.android.ui.thread.ViewerWho(m.senderName, m.senderHue, repo.person(m.senderId)?.photo.orEmpty(), m.createdAt) }
+            val inChat = { m: MessageRow -> listOf(app.parley.android.ui.components.MenuItem("chat", t("chats.reminder.open"), app.parley.android.ui.icons.Lucide.messageSquareShare) { viewing = null; show(m) }) }
+            if (m.kind == "video") VideoViewer(m.id, r.src, whoOf(m), inChat(m)) { viewing = null } else {
+                // All of the chat's photos, oldest first, from the one tapped.
+                val photos = remember(all) { all?.get("media").orEmpty().filter { it.kind != "video" }.sortedBy { it.createdAt }.flatMap { x -> x.media.map { x to it } } }
+                val keep = repo.chats.value.firstOrNull { it.id == chatId }?.rawJson?.contains("\"advancedPrivacy\":true") != true
+                app.parley.android.ui.thread.AlbumViewer(
+                    photos.map { it.second }, photos.indexOfFirst { it.second.src == r.src }.coerceAtLeast(0), { k -> photos.getOrNull(k)?.first?.let(whoOf) },
+                    { k -> app.parley.android.ui.thread.ViewerActs(keep = keep, more = photos.getOrNull(k)?.first?.let(inChat).orEmpty()) },
+                ) { viewing = null }
+            }
         }
     }
 }

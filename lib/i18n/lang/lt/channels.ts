@@ -185,7 +185,6 @@ export const lt: Translation<typeof en> = {
   "insights.top": "Daugiausia peržiūrėti įrašai, paskutinės 30 dienų",
   "insights.noPosts": "Per paskutines 30 dienų nieko nepaskelbta.",
   "native.createSub": "Skelbkite visiems, kurie jį seka",
-  "native.createNote": "Bet kas „Parley“ gali jį rasti ir sekti. Sekėjai mato jūsų įrašus, o ne numerį ar profilį.",
   "native.making": "Kuriama…",
   "info.similar": "Panašūs kanalai",
   "info.calendar": "Kalendorius",

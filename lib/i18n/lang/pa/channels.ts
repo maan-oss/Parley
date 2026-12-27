@@ -171,7 +171,6 @@ export const pa: Translation<typeof en> = {
   "insights.top": "ਸਭ ਤੋਂ ਵੱਧ ਦੇਖੀਆਂ ਗਈਆਂ ਪੋਸਟਾਂ, ਪਿਛਲੇ 30 ਦਿਨ",
   "insights.noPosts": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ ਕੁਝ ਵੀ ਪੋਸਟ ਨਹੀਂ ਕੀਤਾ ਗਿਆ।",
   "native.createSub": "ਇਸਨੂੰ ਫ਼ਾਲੋ ਕਰਨ ਵਾਲੇ ਸਭ ਲਈ ਪੋਸਟ ਕਰੋ",
-  "native.createNote": "Parley 'ਤੇ ਕੋਈ ਵੀ ਇਸਨੂੰ ਲੱਭ ਕੇ ਫ਼ਾਲੋ ਕਰ ਸਕਦਾ ਹੈ। ਫ਼ਾਲੋਅਰ ਤੁਹਾਡੀਆਂ ਪੋਸਟਾਂ ਦੇਖਦੇ ਹਨ, ਤੁਹਾਡਾ ਨੰਬਰ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਨਹੀਂ।",
   "native.making": "ਬਣਾ ਰਹੇ ਹਾਂ…",
   "info.similar": "ਮਿਲਦੇ-ਜੁਲਦੇ ਚੈਨਲ",
   "info.calendar": "ਕੈਲੰਡਰ",

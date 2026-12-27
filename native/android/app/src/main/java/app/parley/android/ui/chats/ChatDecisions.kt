@@ -232,8 +232,8 @@ object ExportChat {
                 app.parley.android.ui.components.Avatar(chat.name, chat.hue, chat.photo, 46.dp)
                 Column(Modifier.weight(1f)) {
                     Txt(chat.name, P.type.headline.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, maxLines = 1)
-                    Txt(
-                        if (lines.isNotEmpty()) "${t("info.export.count", "count" to lines.size)} · ${t("info.export.range", "from" to app.parley.android.data.Fmt.date(picked.first().createdAt), "to" to app.parley.android.data.Fmt.date(picked.last().createdAt))}" else t("info.export.intro"),
+                    if (lines.isNotEmpty()) Txt(
+                        "${t("info.export.count", "count" to lines.size)} · ${t("info.export.range", "from" to app.parley.android.data.Fmt.date(picked.first().createdAt), "to" to app.parley.android.data.Fmt.date(picked.last().createdAt))}",
                         P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1,
                     )
                 }
@@ -305,7 +305,7 @@ object ReportSheet {
         val also = then ?: if (chat.kind == "direct" && chat.otherId != null && !chat.blocked) "block" else if (chat.kind != "direct" && !chat.exited) "exit" else null
         var alsoOn by remember { mutableStateOf(then != null) }
         val alsoTitle = mapOf("block" to t("info.report.alsoBlock", "name" to first), "exit" to t("info.report.alsoExit"), "delete" to if (chat.kind == "direct") t("info.report.alsoDelete") else t("info.report.alsoLeaveDelete"), "clear" to t("info.report.alsoClear"))
-        val alsoText = mapOf("block" to t("info.report.alsoBlockText"), "exit" to t("info.report.alsoExitText"), "delete" to t("info.report.alsoDeleteText"), "clear" to t("info.report.alsoClearText"))
+        val alsoText = mapOf("delete" to t("info.report.alsoDeleteText"), "clear" to t("info.report.alsoClearText"))
         val alsoDone = mapOf("block" to t("info.report.didBlock", "name" to first), "exit" to t("info.report.didExit"), "delete" to t("info.report.didDelete"), "clear" to t("info.report.didClear"))
         var leaveAfter by remember { mutableStateOf(false) }
         val send = {
@@ -340,7 +340,6 @@ object ReportSheet {
                                     Box(Modifier.size(36.dp).clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(r.icon, c.foreground, size = 18.dp, stroke = 1.8f) }
                                     Column(Modifier.weight(1f)) {
                                         Txt(t("info.report.reason.${r.value}"), P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.6.sp))
-                                        Txt(t("info.report.reason.${r.value}Text"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
                                     }
                                     Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.padding(end = 0.dp), size = 18.dp)
                                 }
@@ -365,7 +364,7 @@ object ReportSheet {
                         if (also != null) Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) { alsoOn = !alsoOn }.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             Column(Modifier.weight(1f)) {
                                 Txt(alsoTitle[also] ?: "", P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.6.sp))
-                                Txt(alsoText[also] ?: "", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+                                alsoText[also]?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp)) }
                             }
                             app.parley.android.ui.settings.Toggle(alsoOn)
                         }

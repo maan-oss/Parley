@@ -47,9 +47,8 @@ fun AppRoot() {
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
     val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up || app.parley.android.ui.components.Dialogs.open || app.parley.android.ui.components.Toasts.list.isNotEmpty()
     Box(Modifier.fillMaxSize().ground(P.colors).then(app.parley.android.ui.components.Popovers.guard).then(app.parley.android.ui.components.Menus.touches)) {
-        // While a call is folded into its bar, the app moves down under it to make room (call-mini.tsx).
+        // While a call is folded away, the app stands in a coloured frame with the call across its top (Frame.kt).
         val barShown = signedIn && app.parley.android.calls.callBarShown()
-        val barRoom by androidx.compose.animation.core.animateDpAsState(if (barShown) app.parley.android.calls.CallBarRoom else 0.dp, androidx.compose.animation.core.tween(260), label = "callBar")
         // Everything a menu, a question or a notice can lie over, drawers included.
         Box(Modifier.fillMaxSize().then(if (menu) Modifier.glassSource(behind) else Modifier)) {
         // A drawer is glass over everything else (Sheets.kt), so what it is over is kept while one is up.
@@ -58,11 +57,12 @@ fun AppRoot() {
         // A plan's page, once open, hides everything under it: that isn't drawn meanwhile, nor any of its glass.
         val under = androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { app.parley.android.ui.chats.PlanOverlay.covers } }
         androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalUnder provides under) {
-        AnimatedContent(signedIn, modifier = Modifier.drawWithContent { if (!under.value) drawContent() }.padding(top = barRoom), transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
+        app.parley.android.ui.components.Framed(barShown, { app.parley.android.calls.CallBarHost() }) {
+        AnimatedContent(signedIn, modifier = Modifier.drawWithContent { if (!under.value) drawContent() }, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
         }
         }
-        if (signedIn) app.parley.android.calls.CallBarHost()
+        }
         app.parley.android.ui.components.Overlays.current?.invoke()
         if (signedIn) app.parley.android.ui.chats.PlanOverlay.Host()
         if (signedIn) app.parley.android.ui.chats.PlanComposer.Host()

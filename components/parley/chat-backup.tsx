@@ -362,7 +362,6 @@ export function ChatBackupPage() {
                     <Row
                       icon={mode === "passkey" ? Fingerprint : KeyRound}
                       title={mode === "passkey" ? t("settings.chatBackup.byPasskey") : t("settings.chatBackup.byKey")}
-                      subtitle={mode === "passkey" ? t("settings.chatBackup.byPasskeySub") : t("settings.chatBackup.byKeySub")}
                       onClick={() => setChange(true)}
                     />
                   );
@@ -382,7 +381,7 @@ export function ChatBackupPage() {
 
           {on && (
             <Group className="mt-10 mb-0">
-              <Row icon={Trash2} title={t("settings.chatBackup.turnOff")} subtitle={t("settings.chatBackup.turnOffSub")} danger chevron={false} onClick={() => setConfirmOff(true)} />
+              <Row icon={Trash2} title={t("settings.chatBackup.turnOff")} danger chevron={false} onClick={() => setConfirmOff(true)} />
             </Group>
           )}
         </div>

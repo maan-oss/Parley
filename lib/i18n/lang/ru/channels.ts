@@ -185,7 +185,6 @@ export const ru: Translation<typeof en> = {
   "insights.top": "Самые просматриваемые публикации за 30 дней",
   "insights.noPosts": "За последние 30 дней ничего не опубликовано.",
   "native.createSub": "Публикуйте для всех, кто на него подписан",
-  "native.createNote": "Любой в Parley может найти его и подписаться. Подписчики видят ваши публикации, а не ваш номер или профиль.",
   "native.making": "Создание…",
   "info.similar": "Похожие каналы",
   "info.calendar": "Календарь",

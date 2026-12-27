@@ -570,7 +570,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val dockFloor = remember { DockFloor() }
         // The scam warning's card, which the messages start under.
         val riskPx = remember { androidx.compose.runtime.mutableIntStateOf(0) }
-        val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val status = app.parley.android.ui.components.pageTop()
         // The header floats over the messages; they start under it (--head-h), and under the pinned bar when there is one.
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
         // Coming back out of a search it is already the header that fades in: it was the ordinary one until the search had gone.
@@ -936,6 +936,24 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         if (pickedMany.isNotEmpty()) Box(Modifier.wholeWindow()) { AlbumSend(pickedMany, chatId, replyTo?.id) {
             pickedMany = emptyList(); replyTo = null; if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
         } }
+        // Who sent it and when, along a viewer's top, and what can be done with it from there.
+        val whoOf = { msg: MessageRow ->
+            if (msg.mine) meNow?.let { me -> ViewerWho(t("common.you"), me.hue, me.photo, msg.createdAt) }
+            else ViewerWho(msg.senderName, msg.senderHue, repo.person(msg.senderId)?.photo.orEmpty(), msg.createdAt)
+        }
+        val actsOf = { m: MessageRow? ->
+            val open = chat?.rawJson?.contains("\"advancedPrivacy\":true") != true
+            if (m == null || m.ticks == "sending" || m.ticks == "failed") ViewerActs(keep = open)
+            else ViewerActs(
+                reply = if (chat?.exited == true || chat?.blocked == true || listMode) null else ({ viewing = null; replyTo = m }),
+                starred = m.starred,
+                star = if (listMode) null else ({ repo.star(m.id, !m.starred) }),
+                forward = if (!open || listMode) null else ({ viewing = null; nav.push(Route.Forward(m.id)) }),
+                keep = open,
+                more = itemsOf(m).flatMap { if (it.children.isEmpty()) listOf(it) else it.children }.filter { it.key !in setOf("reply", "forward", "star", "copy", "select", "edit") }
+                    .map { i -> app.parley.android.ui.components.MenuItem(i.key, i.label, i.icon, i.danger, i.hint, i.detail, i.divider) { viewing = null; i.onSelect() } },
+            )
+        }
         viewing?.let { src -> Box(Modifier.wholeWindow()) {
             if (src.startsWith("album:")) {
                 val parts = src.split(":", limit = 3)
@@ -944,26 +962,19 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 val album by androidx.compose.runtime.produceState(here, src) {
                     if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.messages(chatId, null, 2000).firstOrNull { it.id == parts[1] }?.media.orEmpty() }.getOrDefault(emptyList()) }
                 }
-                val sent = remember(src) { messages.firstOrNull { it.id == parts[1] } }
-                val who = sent?.let { msg ->
-                    if (msg.mine) meNow?.let { me -> ViewerWho(t("common.you"), me.hue, me.photo, msg.createdAt) }
-                    else ViewerWho(msg.senderName, msg.senderHue, repo.person(msg.senderId)?.photo.orEmpty(), msg.createdAt)
-                }
-                album?.let { a -> if (a.isEmpty()) viewing = null else AlbumViewer(a, parts[2].toIntOrNull() ?: 0, who) { viewing = null } }
+                val sent = messages.firstOrNull { it.id == parts[1] }
+                val who = sent?.let(whoOf)
+                album?.let { a -> if (a.isEmpty()) viewing = null else AlbumViewer(a, parts[2].toIntOrNull() ?: 0, { who }, { actsOf(sent) }) { viewing = null } }
             } else if (src.startsWith("once:")) {
                 val parts = src.split(":", limit = 3)
                 OnceViewer(parts[1], parts[2]) { viewing = null }
             } else if (src.startsWith("video:")) {
                 val parts = src.split(":", limit = 3)
-                VideoViewer(parts[1], parts[2]) { viewing = null }
+                val sent = messages.firstOrNull { it.id == parts[1] }
+                VideoViewer(parts[1], parts[2], sent?.let(whoOf), actsOf(sent).more) { viewing = null }
             } else {
-                // Who sent it and when, along the viewer's top.
-                val m = remember(src) { messages.firstOrNull { msg -> msg.media.any { it.src == src } } }
-                val who = m?.let { msg ->
-                    if (msg.mine) meNow?.let { me -> ViewerWho(t("common.you"), me.hue, me.photo, msg.createdAt) }
-                    else ViewerWho(msg.senderName, msg.senderHue, repo.person(msg.senderId)?.photo.orEmpty(), msg.createdAt)
-                }
-                PhotoViewer(src, who) { viewing = null }
+                val m = messages.firstOrNull { msg -> msg.media.any { it.src == src } }
+                PhotoViewer(src, m?.let(whoOf), actsOf(m)) { viewing = null }
             }
         } }
         } }

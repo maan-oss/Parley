@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
-import { Check, Plus, UserRound, X, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
+import { Camera, Check, ImagePlus, Plus, Trash2, UserRound, X, type LucideIcon } from "lucide-react";
 import { findByNumbers } from "@/app/actions";
 import { CARD_LIMITS, emailOk, type ContactCard } from "@/lib/contact-cards";
 import { callingCode, joinNumber, spaced, splitNumber, takeCode, countryOf, type Country } from "@/lib/dial";
@@ -14,7 +15,10 @@ import { InviteSheet } from "./invite";
 import { useNumbersProved } from "./numbers";
 import { PhoneField } from "./phone-field";
 import { useDirectory } from "./pickers";
-import { Avatar, Button, Folding, IconButton, NotchedField, PickMark } from "./ui";
+import { PhotoCropper, readPicked, type Picked } from "./profile-photo";
+import { uid, useApp } from "./provider";
+import { ActionMenu, Avatar, Button, Folding, IconButton, NotchedField, PickMark, useIsComputer, type MenuItem } from "./ui";
+import { dataUrlToBlob, uploadBlob } from "./upload";
 
 // What New contact and Edit contact are both filled in with (ContactForm.kt), set out as WhatsApp's on an iPhone: the first name
 // over the last, the number with its country in front, and who that is on Parley under it as it is typed. `known` is someone
@@ -29,6 +33,7 @@ export function useContactDraft(card: ContactCard | undefined, shownAs: string, 
   const [email, setEmail] = useState(card?.email ?? "");
   const [address, setAddress] = useState(card?.address ?? "");
   const [note, setNote] = useState(card?.note ?? "");
+  const [photo, setPhoto] = useState(card?.photo ?? "");
   const [more, setMore] = useState(!!(card?.email || card?.address || card?.note));
 
   const digits = splitNumber(phone.value).rest.replace(/\D/g, "");
@@ -65,11 +70,11 @@ export function useContactDraft(card: ContactCard | undefined, shownAs: string, 
   // Someone on Parley can be kept with nothing more; anyone else by a name and a number.
   const valid = !badEmail && !looking && (!digits || whole) && (known ? true : h ? !!who : !!who || (!!name && whole));
   return {
-    first, setFirst, last, setLast, phone, setPhone, handle, setHandle, email, setEmail, address, setAddress, note, setNote, more, setMore,
+    first, setFirst, last, setLast, phone, setPhone, handle, setHandle, email, setEmail, address, setAddress, note, setNote, more, setMore, photo, setPhoto,
     name, number, who, looking, badEmail, valid,
     nobody: typed && !searching && !who,
     numberFree: checked && !who,
-    card: (own: string) => ({ nickname: name === own ? "" : name, phone: number, email, address, note, at: Date.now() }),
+    card: (own: string) => ({ nickname: name === own ? "" : name, phone: number, email, address, note, photo: photo || undefined, at: Date.now() }),
     // One contact picked from the phone's own list fills the form.
     fill: (n: string | undefined, tel: string) => {
       setPhone(startNumber(tel));
@@ -161,13 +166,88 @@ export function FormRow({ icon: Icon, label, danger, onClick }: { icon: LucideIc
   );
 }
 
-// A picture made from the name as it is typed, or the person's own.
-export function ContactPicture({ name, hue, photo }: { name: string; hue?: number; photo?: string | null }) {
-  if (name) return <Avatar name={name} hue={hue ?? hueFor(name)} photo={photo ?? undefined} size={96} />;
+// Their picture: the one chosen for them here, their own, or their initials as the name is typed. The camera changes it, for the
+// person alone: cropped, encrypted and uploaded at once, and kept with the rest when the form is saved.
+export function ContactPicture({ d, name, hue, photo }: { d: ContactDraft; name: string; hue?: number; photo?: string | null }) {
+  const { t, errorText } = useI18n();
+  const { toast } = useApp();
+  const desktop = useIsComputer();
+  const gallery = useRef<HTMLInputElement>(null);
+  const camera = useRef<HTMLInputElement>(null);
+  const key = useRef<HTMLButtonElement>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [picked, setPicked] = useState<Picked | null>(null);
+  const shown = d.photo || photo || undefined;
+  const items: MenuItem[] = [
+    ...(desktop ? [] : [{ key: "camera", label: t("media.photo.take"), icon: Camera, onSelect: () => camera.current?.click() }]),
+    { key: "gallery", label: desktop ? t("media.photo.upload") : t("media.photo.gallery"), icon: ImagePlus, onSelect: () => gallery.current?.click() },
+    ...(d.photo ? [{ key: "remove", label: t("media.photo.remove"), icon: Trash2, danger: true, onSelect: () => d.setPhoto("") }] : []),
+  ];
+  const choose = async (file: File | undefined) => {
+    if (!file) return;
+    const p = file.type.startsWith("image/") ? await readPicked(file) : null;
+    if (p) setPicked(p);
+    else toast(t("errors.media.photoUnreadableTry"));
+  };
+  const close = () =>
+    setPicked((p) => {
+      p?.bmp.close();
+      if (p) URL.revokeObjectURL(p.url);
+      return null;
+    });
+  const save = async (dataUrl: string) => {
+    const id = uid();
+    const res = await uploadBlob(id, await dataUrlToBlob(dataUrl), { encrypt: true, once: true });
+    if (!res.ok) {
+      toast(errorText(res));
+      return false;
+    }
+    d.setPhoto(`/media/${id}`);
+    return true;
+  };
+  const input = (ref: RefObject<HTMLInputElement | null>, capture: boolean) => (
+    <input
+      ref={ref}
+      type="file"
+      accept="image/*"
+      capture={capture ? "environment" : undefined}
+      hidden
+      data-contact-photo={capture ? "camera" : "gallery"}
+      onChange={(e) => {
+        void choose(e.target.files?.[0]);
+        e.target.value = "";
+      }}
+    />
+  );
   return (
-    <span aria-hidden className="grid size-24 place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground">
-      <UserRound size={42} strokeWidth={1.5} />
-    </span>
+    <>
+      <button
+        ref={key}
+        type="button"
+        data-menu-key
+        aria-label={shown ? t("media.photo.changeProfile") : t("media.photo.addProfile")}
+        onClick={() => {
+          const r = key.current!.getBoundingClientRect();
+          setMenu({ x: r.left + r.width / 2, y: r.bottom + 6 });
+        }}
+        className="relative rounded-full"
+      >
+        {name || shown ? (
+          <Avatar name={name || " "} hue={hue ?? hueFor(name)} photo={shown} size={104} />
+        ) : (
+          <span aria-hidden className="grid size-[104px] place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground">
+            <UserRound size={44} strokeWidth={1.5} />
+          </span>
+        )}
+        <span aria-hidden className="metal absolute -end-0.5 -bottom-0.5 grid size-9 place-items-center rounded-full">
+          <Camera size={17} strokeWidth={2} />
+        </span>
+      </button>
+      {input(gallery, false)}
+      {input(camera, true)}
+      <ActionMenu open={!!menu} anchor={menu} items={items} onClose={() => setMenu(null)} />
+      {picked && createPortal(<PhotoCropper picked={picked} title={t("media.photo.profile")} aspect={1} onCancel={close} onSave={save} onDone={close} />, document.body)}
+    </>
   );
 }
 

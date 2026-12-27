@@ -192,7 +192,6 @@ export const ga: Translation<typeof en> = {
   "insights.top": "Na postálacha is mó a chonacthas, 30 lá seo caite",
   "insights.noPosts": "Níor postáladh aon rud le 30 lá anuas.",
   "native.createSub": "Postáil do gach duine a leanann é",
-  "native.createNote": "Is féidir le duine ar bith ar Parley é a aimsiú agus a leanúint. Feiceann leantóirí do phostálacha, ní d’uimhir ná do phróifíl.",
   "native.making": "Á dhéanamh…",
   "info.similar": "Cainéil chosúla",
   "info.calendar": "Féilire",

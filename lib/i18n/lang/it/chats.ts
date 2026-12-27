@@ -81,7 +81,7 @@ export const it: Translation<typeof en> = {
   "favorites.removed": "{name} rimosso dai Preferiti",
   "favorites.full": "I Preferiti sono pieni ({max}). Ne rimuova uno prima.",
   "favorites.edit": "Modifica Preferiti",
-  "favorites.editNote": "Le persone e i gruppi che sceglie, nell’ordine che preferisce. Compaiono in Preferiti nelle Chat, e le persone anche in cima a Chiamate. Trascini un elemento dalla maniglia per spostarlo.",
+  "favorites.editNote": "Le persone e i gruppi che sceglie, nell’ordine che preferisce.",
   "favorites.none": "Ancora nessun preferito",
   "favorites.noneHint": "Aggiunga le persone e i gruppi con cui parla di più, per raggiungerli con un tocco.",
   "favorites.emptyAction": "Aggiungi preferiti",
@@ -331,10 +331,8 @@ export const it: Translation<typeof en> = {
   "feedback.category": "Di cosa si tratta?",
   "feedback.optional": "Facoltativo",
   "feedback.label": "Cosa è successo?",
-  "feedback.placeholder": "Ad esempio: dopo aver archiviato una chat, l’elenco ha smesso di scorrere.",
   "feedback.tooShort": "Aggiunga qualche parola su cosa è successo.",
   "feedback.limit": "Ha inviato più segnalazioni nell’ultima ora. Riprovi tra poco.",
-  "feedback.note": "Crittografato nel percorso verso di noi. I tuoi messaggi non sono mai inclusi.",
   "feedback.send": "Invia segnalazione",
   "feedback.sending": "Invio in corso…",
   "feedback.thanksTitle": "Grazie per la segnalazione",
@@ -401,7 +399,7 @@ export const it: Translation<typeof en> = {
   "reminder.remove": "Rimuovi promemoria",
   "reminder.removed": "Promemoria rimosso",
   "reminder.badTime": "Scelga un orario compreso tra un minuto da adesso e un anno.",
-  "reminder.note": "Solo Lei vede questo promemoria. Il contenuto è protetto sui Suoi dispositivi: il server di Parley conserva solo quando avvisarLa.",
+  "reminder.note": "Solo Lei vede questo promemoria.",
   "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} in {chat}: {text}", // en
   "reminder.from": "Un messaggio di {name}",

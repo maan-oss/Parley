@@ -171,7 +171,6 @@ export const et: Translation<typeof en> = {
   "insights.top": "Enim nähtud postitused, viimased 30 päeva",
   "insights.noPosts": "Viimase 30 päeva jooksul pole midagi postitatud.",
   "native.createSub": "Postita kõigile, kes seda jälgivad",
-  "native.createNote": "Igaüks Parleys saab selle leida ja seda jälgida. Jälgijad näevad sinu postitusi, mitte sinu numbrit ega profiili.",
   "native.making": "Loon…",
   "info.similar": "Sarnased kanalid",
   "info.calendar": "Kalender",

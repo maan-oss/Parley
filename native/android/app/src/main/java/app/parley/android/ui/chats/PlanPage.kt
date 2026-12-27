@@ -296,7 +296,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
             kotlinx.coroutines.delay(30_000)
         }
     }
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val top = app.parley.android.ui.components.pageTop()
     val raw = page
     if (raw == "gone" || raw == "badKey") {
         Box(Modifier.fillMaxSize()) {

@@ -164,6 +164,21 @@ try {
   await A.waitForTimeout(500);
   const label = await viewer.getAttribute("aria-label");
   log(label === `Photo 4 of ${N}`, "arrow keys step through the album", label);
+  // Which of how many is plain words at the foot, over the strip of small pictures.
+  log((await viewer.locator("[data-photo-count]").innerText()) === `4 of ${N}`, "4 of N in plain words");
+  const strip = viewer.locator("[data-film-strip]");
+  await strip.getByRole("button", { name: `Photo 6 of ${N}`, exact: true }).click();
+  await A.waitForTimeout(600);
+  log((await viewer.getAttribute("aria-label")) === `Photo 6 of ${N}`, "a small picture tapped goes to its photo");
+  const sb = await strip.boundingBox();
+  await A.mouse.move(sb.x + sb.width / 2 + 40, sb.y + 19); await A.mouse.down(); await A.mouse.move(sb.x + sb.width / 2 - 100, sb.y + 19, { steps: 12 }); await A.mouse.up();
+  await A.waitForTimeout(600);
+  const ran = await viewer.getAttribute("aria-label");
+  log(/^Photo (10|11|12) of/.test(ran), "the strip drawn along runs through them", ran);
+  await A.screenshot({ path: path.join(OUT, "3b-a-strip.png") });
+  await viewer.getByRole("button", { name: "Star", exact: true }).click();
+  await viewer.getByRole("button", { name: "Unstar", exact: true }).waitFor({ timeout: 5000 });
+  log(true, "starred from the photo");
   await A.keyboard.press("Escape");
   await viewer.waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
 

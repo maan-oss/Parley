@@ -599,7 +599,7 @@ function NewChat() {
                   <li key={id} className="flex items-center pe-4">
                     <button type="button" className={cn(ROW, "min-w-0 flex-1")} onClick={() => setEditing(id)}>
                       <span data-row-avatar="" className="shrink-0">
-                        <Avatar name={c.nickname!} hue={hueFor(c.nickname!)} size={44} />
+                        <Avatar name={c.nickname!} hue={hueFor(c.nickname!)} photo={c.photo} size={44} />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15.5px] font-medium">{c.nickname}</span>

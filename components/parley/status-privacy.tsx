@@ -150,7 +150,6 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
           <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
         </button>
       </div>
-      <p className={note}>{t("status.close.note")}</p>
       <CloseFriendsSheet open={closeOpen} layer={layer} onClose={() => setCloseOpen(false)} onDone={() => setCloseOpen(false)} />
 
       {archive && <ArchiveSetting card={card} note={note} inSheet={inSheet} />}

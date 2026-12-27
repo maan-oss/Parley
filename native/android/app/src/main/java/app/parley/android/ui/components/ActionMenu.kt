@@ -119,9 +119,15 @@ object Menus {
         private set
     var leaving by mutableStateOf(false)
         private set
-    /** The key pressed last. A menu asked for by it grows out of it and goes back to it; the key itself stays where it is. */
+    /** The key pressed last. A menu asked for by it grows out of it and goes back to it; the key itself goes into it (MenuMorph.key). */
     private var last: Rect? = null
     internal fun from(at: Rect) { last = at }
+    /** The piece of glass pressed last: the key that goes into the menu it opens. */
+    private var piece: java.lang.ref.WeakReference<GlassPieceNode>? = null
+    internal fun pressed(p: GlassPieceNode) { piece = java.lang.ref.WeakReference(p) }
+    internal fun keyAt(anchor: Rect, d: Float): GlassPieceNode? = piece?.get()?.takeIf { p ->
+        p.isAttached && MenuMorph.isKey(anchor, d) && p.box().let { it.overlaps(anchor) && MenuMorph.isKey(it, d) }
+    }
 
     /** Where a finger last came down and when: a menu asked for by anything else (a photo, a row, a chip) comes out of there. */
     private var touch = Offset.Zero
@@ -246,6 +252,13 @@ object Menus {
             val panel = Rect(x, y, x + w, y + max(1, tall))
             val seed = MenuMorph.seed(anchor, panel, d)
             val now = { clock.tick; if (this@Menus.spec !== spec || !ready) MenuMorph.NOTHING else m.frame(panel, seed, CARD_R.dp.toPx(), d) }
+            // The key goes with its menu, for as long as that is up.
+            val key = remember { keyAt(anchor, d) }
+            if (key != null) {
+                val box = remember { key.box() }
+                LaunchedEffect(panel, ready) { androidx.compose.runtime.snapshotFlow { clock.tick }.collect { if (ready && !still) key.into = m.key(panel, box, d) } }
+                androidx.compose.runtime.DisposableEffect(Unit) { onDispose { key.into = null } }
+            }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(100.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) }

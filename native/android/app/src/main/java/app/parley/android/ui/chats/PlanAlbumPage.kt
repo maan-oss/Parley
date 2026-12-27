@@ -171,7 +171,7 @@ private class Closing(val who: String)
 private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
     val c = P.colors
     val scope = rememberCoroutineScope()
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val top = app.parley.android.ui.components.pageTop()
     val up = remember { Animatable(0f) }
     // The photos are held together only the first time this album is ever opened here; after that it opens on them, new ones or not.
     val prefs = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences("albums-opened", android.content.Context.MODE_PRIVATE)
@@ -453,7 +453,7 @@ private fun Gather(a: AlbumOf, onClose: () -> Unit, onDone: () -> Unit) {
                 }
             }
         }
-        val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+        val foot = app.parley.android.ui.components.pageFoot()
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = foot + 22.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             val said = t(if (all) "chats.plan.albumSeeAll" else if (held) "chats.plan.albumGathering" else "chats.plan.albumHold", "count" to Fmt.number(total))
             Box(if (all && !held) Modifier else hold.semantics { onClick { count = total; true } }) {
@@ -522,7 +522,7 @@ private fun People(a: AlbumOf, fans: HashMap<String, Rect>, onBack: () -> Unit, 
     val scope = rememberCoroutineScope()
     val feel = LocalHapticFeedback.current
     val groups = remember(a) { a.photos.groupBy { it.who }.map { (w, l) -> w to l.sortedByDescending { it.at } }.sortedByDescending { it.second[0].at } }
-    val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val foot = app.parley.android.ui.components.pageFoot()
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.padding(start = 14.dp, top = 14.dp)) { CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack) }
         Heading(a.title, t("chats.plan.albumSub", "count" to Fmt.number(a.photos.size), "people" to Fmt.number(groups.size)))
@@ -624,7 +624,7 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
             if (now != at) { at = now; feel.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
         }
     }
-    val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val foot = app.parley.android.ui.components.pageFoot()
     var stepPx by remember { mutableStateOf(900f) }
     val photoStep = with(LocalDensity.current) { (PER * 9).dp.toPx() }
     Box(Modifier.fillMaxSize()) {

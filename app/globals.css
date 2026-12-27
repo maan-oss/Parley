@@ -2153,6 +2153,13 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
 [data-light].key-row > button:active {
   background-color: rgb(29 27 24 / 0.1);
 }
+/* A photo's page (viewer.tsx PhotoViewer): on the page's own ground with its bars up, on black with the photo alone. */
+.photo-page { --photo-ground: #000; color: #fff; }
+.photo-ground { background: var(--photo-ground); transition: background-color 240ms ease-out; }
+:root:not(.dark) .photo-page:not([data-alone]) { --photo-ground: var(--background); color: var(--foreground); }
+:root:not(.dark) .photo-page:not([data-alone]) .glass-clear { background-color: rgb(255 253 249 / 0.72); color: #1d1b18; box-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.7), 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 6px 18px rgb(0 0 0 / 0.1); }
+:root:not(.dark) .photo-page:not([data-alone]) .key-row > button { background: none; box-shadow: none; }
+:root:not(.dark) .photo-page:not([data-alone]) .key-row > button:active { background-color: rgb(29 27 24 / 0.1); }
 /* Keys side by side on one pill: the glass is the pill's, and a key in it only lights under the finger. */
 .key-row > :is(button, a) {
   background: none;
@@ -3001,6 +3008,35 @@ html[data-reduce-motion="true"] .call-wave[data-on] > span {
   [data-call-bar] ~ :not([data-call-bar], .absolute, .fixed) {
     margin-top: calc(-1 * env(safe-area-inset-top));
   }
+  /* A call folded away: all of Parley is a rounded sheet in a coloured frame, as Parley Plus's page is, and the call is across
+     the frame's top (call-mini.tsx CallCard). */
+  html[data-has-call-mini] [data-shell-ready] {
+    --frame: var(--metal-mid);
+    background: linear-gradient(color-mix(in oklab, var(--frame) 92%, white), var(--frame));
+  }
+  html.dark[data-has-call-mini] [data-shell-ready], .dark[data-has-call-mini] [data-shell-ready] { --frame: color-mix(in oklab, var(--metal-mid) 38%, black); }
+  html[data-has-call-mini] [data-call-bar] ~ :not([data-call-bar], .absolute, .fixed) {
+    margin: 0 8px 8px;
+    padding-top: 0;
+    border-radius: 34px;
+    overflow: clip;
+    background-color: var(--background);
+    background-image: var(--page-light);
+  }
+  html[data-has-call-mini] [data-shell-ready] > nav.fixed { inset-inline: 8px; bottom: 8px; }
+}
+.call-card { color: var(--metal-text); }
+.dark .call-card { color: #fff; }
+.call-card-key { background: color-mix(in oklab, currentColor 16%, transparent); }
+.call-card-key[aria-pressed="true"] { background: currentColor; }
+.call-card-key[aria-pressed="true"] > svg { color: var(--metal-mid); }
+.dark .call-card-key[aria-pressed="true"] > svg { color: #1f1d1a; }
+@media (min-width: 768px) {
+  .call-card {
+    background: linear-gradient(color-mix(in oklab, var(--metal-mid) 92%, white), var(--metal-mid));
+    box-shadow: 0 18px 44px -18px rgb(0 0 0 / 0.5);
+  }
+  .dark .call-card { background: color-mix(in oklab, var(--metal-mid) 38%, black); }
 }
 
 /* A pointer on anything that acts. In the base layer, so a utility (cursor-default, disabled:cursor-default) still wins
@@ -3465,6 +3501,8 @@ html[data-reduce-motion="true"] [role="alert"] {
     0 10px 28px -6px rgb(0 0 0 / calc(var(--press-light, 0) * 0.16)) !important;
   transition-property: color, opacity, fill, stroke, visibility !important;
 }
+/* What isn't glass goes in on the same springs (lib/press-glass.ts), in place of the class's own shrink. */
+[data-give] { scale: none !important; }
 .dark [data-press], [data-glass-dark] [data-press], [data-glass-dark][data-press] { --press-glow: 0.26; }
 [data-press]:is(.metal, .metal-sheen, .danger-metal) { --press-glow: 0.2; }
 :is(.dark, [data-glass-dark]) [data-press]:is(.metal, .metal-sheen) { --press-glow: 0.6; }

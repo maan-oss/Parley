@@ -858,7 +858,7 @@ fun PhotoEditor(
     val picked = st.chosen != null && !st.cropping && !st.drawing && st.typing == null
     val footAlpha by animateFloatAsState(if (quiet || !settled || picked) 0f else 1f, tween(240, easing = SLIDE), label = "foot")
     var rootH by remember { mutableFloatStateOf(0f) }
-    val navBottom = WindowInsets.navigationBars.getBottom(LocalDensity.current).toFloat()
+    val navBottom = with(LocalDensity.current) { app.parley.android.ui.components.pageFoot().toPx() }
     val imeNow = WindowInsets.ime
     val navNow = WindowInsets.navigationBars
 

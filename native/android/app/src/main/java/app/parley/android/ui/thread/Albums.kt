@@ -61,6 +61,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
+import androidx.compose.foundation.gestures.transformable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -142,18 +144,28 @@ fun AlbumBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     }
 }
 
-/** An album full screen: swipe between its photos, double-tap to zoom, drag down to put it away. */
+/**
+ * Photos full screen, laid out as Apple's Photos is: the photo between the bars, which of how many in plain words, and the strip of
+ * them under it. Swipe between them, pinch or double-tap to zoom, tap for the photo alone on black, drag down to put it away.
+ */
 @Composable
-fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClose: () -> Unit) {
+fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, actsAt: (Int) -> ViewerActs = { ViewerActs() }, onClose: () -> Unit) {
     val pager = rememberPagerState(initialPage = start.coerceIn(0, (items.size - 1).coerceAtLeast(0))) { items.size }
     val drop = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     var zoomed by remember { mutableStateOf(false) }
+    var chrome by remember { mutableStateOf(true) }
     BackHandler(onBack = onClose)
+    val c = P.colors
     val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f)
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = fade))) {
+    val shown by androidx.compose.animation.core.animateFloatAsState(if (chrome) 1f else 0f, androidx.compose.animation.core.tween(240), label = "chrome")
+    val ground = androidx.compose.ui.graphics.lerp(Color.Black, if (c.dark) Color.Black else c.background, shown)
+    app.parley.android.ui.components.BarMarks(!c.dark && chrome)
+    val strip = items.size > 1
+    val (top, foot) = viewerRoom(strip)
+    Box(Modifier.fillMaxSize().background(ground.copy(alpha = fade))) {
         // The photo, seen through the glass of the keys over it.
-        val behind = app.parley.android.ui.components.rememberGlassSource(Color.Black)
+        val behind = app.parley.android.ui.components.rememberGlassSource(ground)
         HorizontalPager(
             pager,
             Modifier.fillMaxSize().glassSource(behind).pointerInput(Unit) {
@@ -165,33 +177,48 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, who: ViewerWho? = null, onClo
             }.graphicsLayer { translationY = drop.value },
             userScrollEnabled = !zoomed,
             beyondViewportPageCount = 1,
+            pageSpacing = 20.dp,
         ) { page ->
             val r = items[page]
             val repo = ParleyApp.instance.repo
             val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) { value = repo.picture(r.src, 4096) ?: value }
             var scale by remember { mutableFloatStateOf(1f) }
-            LaunchedEffect(pager.currentPage) { if (pager.currentPage != page) scale = 1f }
-            if (pager.currentPage == page) zoomed = scale > 1f
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            var pan by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
+            LaunchedEffect(pager.currentPage) { if (pager.currentPage != page) { scale = 1f; pan = androidx.compose.ui.geometry.Offset.Zero } }
+            if (pager.currentPage == page) zoomed = scale > 1.01f
+            val pinch = androidx.compose.foundation.gestures.rememberTransformableState { z, by, _ ->
+                scale = (scale * z).coerceIn(1f, 6f)
+                pan = if (scale > 1.01f) pan + by else androidx.compose.ui.geometry.Offset.Zero
+            }
+            Box(
+                Modifier.fillMaxSize()
+                    .pointerInput(r.src) { detectTapGestures(onTap = { chrome = !chrome }, onDoubleTap = { if (scale > 1.01f) { scale = 1f; pan = androidx.compose.ui.geometry.Offset.Zero } else scale = 2.5f }) }
+                    .transformable(pinch, canPan = { scale > 1.01f }, lockRotationOnZoomPan = true),
+                contentAlignment = Alignment.Center,
+            ) {
                 val b = bmp
-                if (b == null) Spinner(Color.White)
+                if (b == null) Spinner(if (c.dark || !chrome) Color.White else c.foreground)
                 else Image(
                     b.asImageBitmap(), null, contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize().pointerInput(r.src) { detectTapGestures(onDoubleTap = { scale = if (scale > 1f) 1f else 2.5f }) }.graphicsLayer { scaleX = scale; scaleY = scale },
+                    modifier = Modifier.fillMaxSize().layout { m, cons ->
+                        // Between the bars while they show, the whole window once they are put away.
+                        val a = (top * shown).toInt()
+                        val z = (foot * shown).toInt()
+                        val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, (cons.maxHeight - a - z).coerceAtLeast(1)))
+                        layout(cons.maxWidth, cons.maxHeight) { p.place(0, a) }
+                    }.graphicsLayer { scaleX = scale; scaleY = scale; translationX = pan.x; translationY = pan.y },
                 )
             }
         }
-        val context = androidx.compose.ui.platform.LocalContext.current
-        app.parley.android.ui.components.GlassOver(behind) { ViewerHeader(who, Color.White, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade }, title = app.parley.android.data.t("media.viewer.position", "index" to app.parley.android.data.Fmt.number((pager.currentPage + 1).toLong()), "count" to app.parley.android.data.Fmt.number(items.size.toLong())), actions = {
-            // The photo showing: shared on, or kept in the phone's gallery, as with a single photo.
-            val src = items.getOrNull(pager.currentPage)?.src
-            if (src != null) {
-                ViewerKey(app.parley.android.ui.icons.Lucide.share2, app.parley.android.data.t("common.share"), Color.White) { scope.launch { sharePhoto(context, src) } }
-                ViewerKey(app.parley.android.ui.icons.Lucide.download, app.parley.android.data.t("media.viewer.save"), Color.White) {
-                    scope.launch { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
-                }
+        val at = pager.currentPage
+        val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * shown }
+        if (shown > 0f) app.parley.android.ui.components.GlassOver(behind) {
+            val acts = actsAt(at)
+            ViewerTop(whoAt(at), acts.more, bars, onClose)
+            Box(Modifier.align(Alignment.BottomCenter)) {
+                ViewerFoot(acts, items.getOrNull(at)?.src, bars, count = if (strip) t("media.viewer.position", "index" to at + 1, "count" to items.size) else null, strip = if (strip) ({ FilmStrip(items, pager) }) else null)
             }
-        }, onBack = onClose) }
+        }
     }
 }
 

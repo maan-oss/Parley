@@ -111,15 +111,6 @@ fun LockedChatsScreen(nav: Navigator) {
             val locked = chats.filter { it.locked }
             LazyColumn(Modifier.fillMaxSize()) {
                 items(locked, key = { it.id }) { chat -> androidx.compose.foundation.layout.Column(moves()) { ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = {}) { nav.push(Route.Thread(chat.id)) } } }
-                item(key = "foot") {
-                    Txt(
-                        t("info.native.lockedAbout"),
-                        P.type.footnote,
-                        color = P.colors.mutedForeground,
-                        align = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 20.dp),
-                    )
-                }
             }
         }
     }

@@ -7,13 +7,13 @@ import org.json.JSONObject
 
 /**
  * lib/contact-cards.ts: what the person keeps about the people they know (Edit contact): their own name for someone, a number,
- * an email, a home address and a note. Only their own devices read it: the whole set is sealed under the account's key by the
+ * an email, a home address, a note and a photo. Only their own devices read it: the whole set is sealed under the account's key by the
  * engine before it leaves (settings.contactsCipher), so the server, and anyone who reaches it, sees nothing of it. A card never
  * changes who someone is on Parley: their own name stays on their profile.
  */
 object ContactCards {
-    data class Card(val nickname: String = "", val phone: String = "", val email: String = "", val address: String = "", val note: String = "", val at: Long = 0) {
-        val empty: Boolean get() = nickname.isEmpty() && phone.isEmpty() && email.isEmpty() && address.isEmpty() && note.isEmpty()
+    data class Card(val nickname: String = "", val phone: String = "", val email: String = "", val address: String = "", val note: String = "", val at: Long = 0, val photo: String = "", val k: String = "", val t: String = "") {
+        val empty: Boolean get() = nickname.isEmpty() && phone.isEmpty() && email.isEmpty() && address.isEmpty() && note.isEmpty() && photo.isEmpty()
     }
 
     const val NICKNAME_MAX = 40
@@ -24,6 +24,7 @@ object ContactCards {
     private const val MAX_CARDS = 2000
     private val PHONE = Regex("^[+0-9 ()\\-.]{3,32}$")
     private val EMAIL = Regex("^[^\\s@]{1,64}@[^\\s@]{1,100}\\.[^\\s@]{2,24}$")
+    private val PHOTO = Regex("^/media/[A-Za-z0-9_-]{8,64}$")
     private val ID = Regex("^[A-Za-z0-9_-]{1,64}$")
 
     /** Someone kept who isn't on Parley (yet): the card has an id of its own, and no account behind it. Older apps carry it along unseen. */
@@ -56,6 +57,9 @@ object ContactCards {
         clean(c.address, ADDRESS_MAX, lines = true),
         clean(c.note, NOTE_MAX, lines = true),
         c.at,
+        c.photo.takeIf { PHOTO.matches(it) }.orEmpty(),
+        c.k.take(100),
+        c.t.takeIf { it.startsWith("image/") }?.take(40).orEmpty(),
     )
 
     private fun fromJson(o: JSONObject): Map<String, Card> {
@@ -63,7 +67,7 @@ object ContactCards {
         for (id in o.keys()) {
             if (!ID.matches(id)) continue
             val j = o.optJSONObject(id) ?: continue
-            val c = clean(Card(j.optString("nickname"), j.optString("phone"), j.optString("email"), j.optString("address"), j.optString("note"), j.optLong("at")))
+            val c = clean(Card(j.optString("nickname"), j.optString("phone"), j.optString("email"), j.optString("address"), j.optString("note"), j.optLong("at"), j.optString("photo"), j.optString("k"), j.optString("t")))
             if (!c.empty) out[id] = c
         }
         return out
@@ -78,6 +82,7 @@ object ContactCards {
             if (c.email.isNotEmpty()) j.put("email", c.email)
             if (c.address.isNotEmpty()) j.put("address", c.address)
             if (c.note.isNotEmpty()) j.put("note", c.note)
+            if (c.photo.isNotEmpty()) { j.put("photo", c.photo); if (c.k.isNotEmpty()) j.put("k", c.k).put("t", c.t) }
             if (c.at > 0) j.put("at", c.at)
             o.put(id, j)
         }
@@ -124,6 +129,9 @@ object ContactCards {
         repo.changeSettings(JSONObject().put("contactsCipher", cipher))
         return true
     }
+
+    /** The photo the person chose for someone, if any: shown in place of their own, to the person alone. */
+    fun photo(userId: String?): String? = userId?.let { cards.value[it]?.photo?.takeIf { p -> p.isNotEmpty() } }
 
     /** The name the person gave someone, if any. */
     fun nickname(userId: String?): String? = userId?.let { cards.value[it]?.nickname?.takeIf { n -> n.isNotEmpty() } }

@@ -248,7 +248,6 @@ export const id: Translation<typeof en> = {
   "close.empty": "Pilih siapa yang menerima pembaruan teman dekat Anda",
   "close.edit": "Edit teman dekat Anda",
   "close.editShort": "Edit", // en
-  "close.note": "Saat membagikan pembaruan, Anda bisa mengirimnya hanya ke teman dekat.",
   "close.saved": "Teman dekat: {who}",
   "close.cleared": "Daftar teman dekat Anda kosong",
   "close.none": "Belum ada teman dekat",
@@ -300,7 +299,6 @@ export const id: Translation<typeof en> = {
   "archive.deleteBody": "Pembaruan dihapus dari arsip di semua perangkat Anda. Jika masih ada di status Anda, pembaruan tetap di sana sampai kedaluwarsa.",
   "archive.gone": "Pembaruan itu sudah tidak ada di arsip.",
   "archive.setting": "Simpan pembaruan saya di arsip",
-  "archive.settingNote": "Dienkripsi secara end-to-end dan ada di semua perangkat Anda, jadi Anda bisa melihat pembaruan dan membagikannya lagi setelah kedaluwarsa. Hingga {max} terbaru.",
   "archive.clear": "Kosongkan arsip",
   "archive.clearTitle": "Kosongkan arsip?",
   "archive.clearBody": "Semua isi arsip akan dihapus dari semua perangkat Anda. Status Anda tidak berubah.",

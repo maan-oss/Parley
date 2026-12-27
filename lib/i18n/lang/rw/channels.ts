@@ -171,7 +171,6 @@ export const rw: Translation<typeof en> = {
   "insights.top": "Ibyashyizweho byarebwe cyane, iminsi 30 ishize",
   "insights.noPosts": "Nta kintu cyashyizweho mu minsi 30 ishize.",
   "native.createSub": "Shyiraho ku bayikurikira bose",
-  "native.createNote": "Umuntu wese kuri Parley ashobora kuyibona no kuyikurikira. Abayikurikira babona ibyo ushyiraho, si nimero yawe cyangwa umwirondoro wawe.",
   "native.making": "Kurikora…",
   "info.similar": "Imiyoboro isa",
   "info.calendar": "Kalendari",

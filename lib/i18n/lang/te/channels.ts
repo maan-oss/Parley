@@ -171,7 +171,6 @@ export const te: Translation<typeof en> = {
   "insights.top": "ఎక్కువ మంది చూసిన పోస్ట్‌లు, గత 30 రోజులు",
   "insights.noPosts": "గత 30 రోజుల్లో ఏమీ పోస్ట్ చేయలేదు.",
   "native.createSub": "దాన్ని ఫాలో అయ్యే అందరికీ పోస్ట్ చేయండి",
-  "native.createNote": "Parleyలో ఎవరైనా దాన్ని కనుగొని ఫాలో కావచ్చు. ఫాలోవర్‌లు మీ పోస్ట్‌లను చూస్తారు, మీ నంబర్ లేదా ప్రొఫైల్‌ను కాదు.",
   "native.making": "సృష్టిస్తోంది…",
   "info.similar": "ఇలాంటి ఛానెల్‌లు",
   "info.calendar": "క్యాలెండర్",

@@ -6,7 +6,7 @@ import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { isMotionPath } from "@/lib/photo-path";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Ellipsis, Film, Forward, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Share2, Star, StarOff, Volume2, VolumeX, X } from "lucide-react";
 import { GlassRange } from "./glass-controls";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -14,7 +14,7 @@ import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { MotionGlyph } from "./motion-glyph";
 import { useApp } from "./provider";
-import { ActionMenu, Avatar, ViewOnceIcon, fade, fadeFast, spring, useLayer, useReduceMotion } from "./ui";
+import { type MenuItem, ActionMenu, Avatar, ViewOnceIcon, fade, fadeFast, spring, useLayer, useReduceMotion } from "./ui";
 import { SaveGlyph, useSaveFile } from "./save-feedback";
 
 // One photo or video in the viewer. `key` names the thumbnail it came from, so a photo can fly out of that tile
@@ -156,10 +156,11 @@ function cornersOf(el: HTMLElement, r: DOMRect): number[] {
 
 // The largest box a photo or video takes at rest, leaving room for the bars above and below it (and, on a
 // computer, for the arrows either side). Zoomed in, it reaches under them.
-function fitBox(w: number, h: number, vp: Size): Box {
+function fitBox(w: number, h: number, vp: Size, bare = false): Box {
   const wide = vp.w >= 768;
   const maxW = Math.max(120, vp.w - (wide ? 176 : 0));
-  const maxH = Math.max(120, vp.h - (wide ? 152 : 136));
+  // (`bare`: the space given is already clear of the bars.)
+  const maxH = Math.max(120, vp.h - (bare ? (wide ? 20 : 0) : wide ? 152 : 136));
   const ratio = w > 0 && h > 0 ? w / h : 4 / 3;
   let width = Math.min(maxW, maxH * ratio);
   let height = width / ratio;
@@ -186,8 +187,8 @@ function rubber(x: number, size: number) {
 // ----- Size, zoom and gestures, shared by both viewers -----
 
 // The viewer's own size: the window, or the screen while it is full screen.
-function useViewport(ref: RefObject<HTMLElement | null>): Size {
-  const [size, setSize] = useState<Size>(() => (typeof window === "undefined" ? { w: 390, h: 844 } : { w: window.innerWidth, h: window.innerHeight }));
+function useViewport(ref: RefObject<HTMLElement | null>, taken = 0): Size {
+  const [size, setSize] = useState<Size>(() => (typeof window === "undefined" ? { w: 390, h: 844 } : { w: window.innerWidth, h: window.innerHeight - taken }));
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -685,6 +686,161 @@ const ViewerTop = forwardRef<HTMLButtonElement, { closeLabel: string; onClose: (
   );
 });
 
+// The top of a photo, as in Apple's Photos: back, who sent it over when in the middle (their picture beside), and the rest behind
+// the ⋯. With no sender (a profile photo) there is only the way back.
+const PhotoTop = forwardRef<HTMLButtonElement, { closeLabel: string; onClose: () => void; by: { senderId: Id; at: number } | null; sub?: string; menu: MenuItem[] }>(function PhotoTop({ closeLabel, onClose, by, sub, menu }, ref) {
+  const { t, format } = useI18n();
+  const { state } = useApp();
+  const [open, setOpen] = useState(false);
+  const mine = !!by && by.senderId === state.me.id;
+  const user = by ? (mine ? state.me : state.users[by.senderId]) : undefined;
+  const when = by ? (format.listTime(by.at) === format.clock(by.at) ? format.clock(by.at) : t("media.viewer.sentAt", { day: format.dayLabel(by.at), time: format.clock(by.at) })) : sub;
+  return (
+    <div className="grid h-16 grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3 px-3.5" style={{ marginTop: "env(safe-area-inset-top)" }}>
+      <ViewerButton ref={ref} label={closeLabel} onClick={onClose}>
+        <ChevronLeft size={25} strokeWidth={2} className="-translate-x-px rtl:-scale-x-100" />
+      </ViewerButton>
+      {by || when ? (
+        <div className="glass-clear flex h-[46px] max-w-full min-w-0 items-center gap-2.5 justify-self-center rounded-full ps-1.5 pe-[18px]">
+          {by && <Avatar name={user?.name ?? "?"} hue={user?.hue ?? 0} photo={user?.photo} size={34} />}
+          <span className={cn("min-w-0 text-center", !by && "ps-3")}>
+            {by && <span className="block truncate text-[15.5px] leading-[19px] font-semibold" dir="auto">{mine ? t("common.you") : (user?.name ?? t("common.unknown"))}</span>}
+            <span suppressHydrationWarning className="block truncate text-[12px] leading-[15px] opacity-75">{when}</span>
+          </span>
+        </div>
+      ) : (
+        <span />
+      )}
+      {menu.length > 0 && (
+        <ViewerButton label={t("common.more")} onClick={() => setOpen(true)}>
+          <Ellipsis size={23} strokeWidth={2} />
+        </ViewerButton>
+      )}
+      <ActionMenu open={open} onClose={() => setOpen(false)} layer="z-[80]" items={menu} />
+    </div>
+  );
+});
+
+// The strip of small pictures under the photo: the one shown stands wider with room round it, in the middle, and they pass from one
+// to the next as the photos are swiped (`at`, a place between them). Drawn along with a finger it runs through them; a tap goes to one.
+const THUMB = 26;
+const THUMB_WIDE = 38;
+const THUMB_GAP = 2;
+const THUMB_ROOM = 8;
+const AROUND = 14;
+function FilmStrip({ items, index, at, sign, onScrub, onPick }: { items: ViewerItem[]; index: number; at: MotionValue<number>; sign: number; onScrub: (p: number) => void; onPick: (i: number) => void }) {
+  const { t } = useI18n();
+  const row = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ id: number; x: number; from: number; on: boolean } | null>(null);
+  const dragged = useRef(false);
+  const first = Math.max(0, index - AROUND);
+  const shown = items.slice(first, index + AROUND + 1);
+  const place = useCallback(
+    (p: number) => {
+      const el = row.current;
+      if (!el) return;
+      const near = (i: number) => Math.min(1, Math.max(0, 1 - Math.abs(i - p)));
+      const kids = [...el.children] as HTMLElement[];
+      let x = 0;
+      const starts: number[] = [];
+      const widths: number[] = [];
+      kids.forEach((_, k) => {
+        const n = near(first + k);
+        x += THUMB_ROOM * n;
+        starts.push(x);
+        widths.push(THUMB + (THUMB_WIDE - THUMB) * n);
+        x += widths[k] + THUMB_ROOM * n + THUMB_GAP;
+      });
+      const mid = (i: number) => {
+        const k = Math.min(kids.length - 1, Math.max(0, i - first));
+        return starts[k] + widths[k] / 2;
+      };
+      const lo = Math.floor(p);
+      const here = mid(lo) + (mid(Math.ceil(p)) - mid(lo)) * (p - lo);
+      kids.forEach((kid, k) => {
+        kid.style.width = `${widths[k]}px`;
+        kid.style.transform = `translateX(${sign > 0 ? starts[k] - here : here - starts[k] - widths[k]}px)`;
+      });
+    },
+    [first, sign],
+  );
+  useLayoutEffect(() => {
+    place(at.get());
+  }, [place, at, shown.length]);
+  useMotionValueEvent(at, "change", place);
+  return (
+    <div
+      data-film-strip
+      className="pointer-events-auto relative h-[38px] w-full touch-none overflow-hidden select-none [mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-28px),transparent)]"
+      onPointerDown={(e) => {
+        drag.current = { id: e.pointerId, x: e.clientX, from: at.get(), on: false };
+        dragged.current = false;
+      }}
+      onPointerMove={(e) => {
+        const d = drag.current;
+        if (!d || d.id !== e.pointerId) return;
+        const dx = e.clientX - d.x;
+        if (!d.on && Math.abs(dx) < SLOP) return;
+        if (!d.on) {
+          d.on = dragged.current = true;
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }
+        onScrub(Math.min(items.length - 1, Math.max(0, d.from - (dx * sign) / (THUMB + THUMB_GAP))));
+      }}
+      onPointerUp={() => {
+        if (drag.current?.on) onPick(Math.round(at.get()));
+        drag.current = null;
+      }}
+      onPointerCancel={() => {
+        if (drag.current?.on) onPick(Math.round(at.get()));
+        drag.current = null;
+      }}
+    >
+      <div ref={row} className="absolute inset-y-0 left-1/2">
+        {shown.map((it, k) => {
+          const i = first + k;
+          const still = it.kind === "video" ? it.poster : it.src;
+          return (
+            <button
+              key={it.key}
+              type="button"
+              tabIndex={-1}
+              aria-label={t("media.viewer.label", { index: i + 1, count: items.length })}
+              aria-current={i === index || undefined}
+              onClick={() => {
+                if (!dragged.current) onPick(i);
+              }}
+              className="absolute inset-y-0 left-0 overflow-hidden rounded-[5px] bg-current/10 outline-none"
+              style={{ width: THUMB }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {still && <img src={still} alt="" draggable={false} onError={retrySealedImage} className="size-full object-cover" />}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+// Whether this device can hand a picture to another app (a phone's share sheet).
+const canShareFiles = () => {
+  try {
+    return typeof navigator !== "undefined" && !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], "a.jpg", { type: "image/jpeg" })] });
+  } catch {
+    return false;
+  }
+};
+async function shareItem(src: string) {
+  try {
+    const blob = await (await fetch(src)).blob();
+    const ext = blob.type.split("/")[1]?.replace("jpeg", "jpg").split(";")[0] || "jpg";
+    await navigator.share({ files: [new File([blob], `Parley.${ext}`, { type: blob.type })] });
+  } catch {
+    // Put away without sharing: nothing to say.
+  }
+}
+
 // "1:05" or "1:02:03" with the language's digits, "0:00" included.
 function videoTime(seconds: number, locale: string) {
   const n = Math.max(0, Math.floor(seconds || 0));
@@ -712,7 +868,7 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
       <ViewerButton label={play.playing ? t("media.viewer.pause") : t("media.viewer.play")} onClick={onToggle}>
         {play.playing ? <Pause {...ICON} fill="currentColor" /> : <Play {...ICON} fill="currentColor" className="translate-x-px" />}
       </ViewerButton>
-      <span className="w-[3.25rem] shrink-0 text-end text-[12px] font-medium text-white/85 tabular-nums">{videoTime(play.at, locale)}</span>
+      <span className="w-[3.25rem] shrink-0 text-end text-[12px] font-medium opacity-85 tabular-nums">{videoTime(play.at, locale)}</span>
       <GlassRange
         dark
         min={0}
@@ -724,7 +880,7 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
         dir={dir}
         onChange={(e) => onSeek(Number(e.target.value))}
       />
-      <span className="w-[3.25rem] shrink-0 text-[12px] font-medium text-white/60 tabular-nums">{videoTime(play.length, locale)}</span>
+      <span className="w-[3.25rem] shrink-0 text-[12px] font-medium opacity-60 tabular-nums">{videoTime(play.length, locale)}</span>
       <ViewerButton
         label={play.muted ? t("media.viewer.unmute") : t("media.viewer.mute")}
         pressed={play.muted}
@@ -801,7 +957,7 @@ function PlayOverlay({ show, label, onPlay }: { show: boolean; label: string; on
 
 // The bars fade away with a tap on the picture (on a touch screen), and while the viewer is pulled down to close. They
 // slide a little way in from their own edge as they come, and back out to it as they go.
-function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: MotionValue<number>; edge: "top" | "bottom"; children: ReactNode }) {
+function Chrome({ shown, fadeOut, edge, plain, children }: { shown: boolean; fadeOut: MotionValue<number>; edge: "top" | "bottom"; plain?: boolean; children: ReactNode }) {
   const away = edge === "top" ? -14 : 14;
   const y = useTransform(fadeOut, (v) => (1 - v) * away);
   return (
@@ -811,7 +967,7 @@ function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: M
         animate={shown ? { opacity: 1, y: 0, visibility: "visible" } : { opacity: 0, y: away, transitionEnd: { visibility: "hidden" } }}
         transition={{ ...fade, y: { type: "spring", visualDuration: 0.3, bounce: 0 } }}
         // A soft shade behind the bars, so they read over a bright or zoomed-in picture.
-        className={edge === "top" ? "bg-gradient-to-b from-black/60 via-black/25 to-transparent pb-6" : "bg-gradient-to-t from-black/65 via-black/30 to-transparent pt-8"}
+        className={plain ? undefined : edge === "top" ? "bg-gradient-to-b from-black/60 via-black/25 to-transparent pb-6" : "bg-gradient-to-t from-black/65 via-black/30 to-transparent pt-8"}
       >
         {children}
       </motion.div>
@@ -825,7 +981,7 @@ function Chrome({ shown, fadeOut, edge, children }: { shown: boolean; fadeOut: M
 // to its tile when the tile is still on screen. Pinch, double-tap, the wheel or + and − zoom; a drag looks around.
 // Right to left, the next item is to the left: the arrows, the swipe and the slide all follow reading order.
 // canSave is off in a chat with advanced chat privacy on: the viewer then has no way to save the photo or video.
-export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowInChat, onReply }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean; onShowInChat?: (messageId: Id, index: number) => void; onReply?: (messageId: Id, part: number | undefined) => void }) {
+export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowInChat, onReply, onForward, onStar, starred }: { items: ViewerItem[]; start?: number; onClose: () => void; canSave?: boolean; onShowInChat?: (messageId: Id, index: number) => void; onReply?: (messageId: Id, part: number | undefined) => void; onForward?: (messageId: Id) => void; onStar?: (messageId: Id) => void; starred?: (messageId: Id) => boolean }) {
   const { t, dir: textDir } = useI18n();
   const sign = textDir === "rtl" ? -1 : 1;
   const [index, setIndex] = useState(start);
@@ -839,19 +995,22 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const [saveMenu, setSaveMenu] = useState<{ x: number; y: number } | null>(null);
   // The save button shows the file coming down, then a tick (save-feedback.tsx).
   const [saved, saveItem] = useSaveFile();
-  const count = items.length;
-  const item = items[index];
-  const video = item.kind === "video";
 
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const vp = useViewport(rootRef);
+  const count = items.length;
+  const item = items[index];
+  const video = item.kind === "video";
+  // The photo stands clear between the bars; with them put away it has the whole window.
+  const topRoom = chrome ? 64 : 0;
+  const footRoom = chrome ? 76 + (count > 1 ? 72 : 0) + (item.caption ? 24 * Math.min(4, Math.ceil(item.caption.length / 44)) + 10 : 0) + (video && !item.gif ? 54 : 0) : 0;
+  const vp = useViewport(stageRef, topRoom + footRoom);
   const full = useFullscreen(rootRef);
   const size = natural && natural.key === item.key ? natural : item;
-  const box = fitBox(size.w, size.h, vp);
+  const box = fitBox(size.w, size.h, vp, true);
   const zoom = useZoom(box, vp, stageRef);
   const toggleVideo = () => {
     const v = videoRef.current;
@@ -1020,6 +1179,20 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       dragging.current = false;
       if (trackX.get() !== -placeOf(index)) animate(trackX, -placeOf(index), PAGE);
     },
+  };
+  // Where the row is between the photos, for the strip under them; and the strip run through by hand.
+  const place = useTransform(trackX, (x) => Math.min(count - 1, Math.max(0, (-x * sign) / pitch)));
+  const scrub = (p: number) => {
+    trackX.stop();
+    const to = Math.round(p);
+    if (to !== index) {
+      zoom.reset("now");
+      setPlay(STOPPED);
+      setHeld(false);
+      setIndex(to);
+      haptic("light");
+    }
+    trackX.set(-p * pitch * sign);
   };
   // The photos either side hide while the one shown is pulled down to close, so they don't edge in as it shrinks.
   const sides = useTransform(dragY, [0, 36], [1, 0]);
@@ -1216,6 +1389,14 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
 
   const by = useSentBy(item);
   const label = video ? t("media.viewer.video") : t("media.viewer.photo", { index: index + 1 });
+  const [shares] = useState(canShareFiles);
+  const id = item.messageId;
+  const isStarred = !!id && !!starred?.(id);
+  // The left of the foot: hand it to another app where that can be done, or the whole screen on a computer.
+  const screenKey = full.can && { key: "screen", label: full.on ? t("media.viewer.exitFullscreen") : t("media.viewer.fullscreen"), icon: full.on ? Minimize2 : Maximize2, onSelect: full.toggle };
+  const menu: MenuItem[] = [];
+  if (onShowInChat && id) menu.push({ key: "chat", label: t("chats.reminder.open"), icon: MessageSquareShare, onSelect: () => onShowInChat(id, index) });
+  if (shares && canSave && screenKey) menu.push(screenKey);
 
   // Drawn over the whole page, wherever it was opened from: inside a page or a sheet that moves, clips or is its own
   // picture, a box "fixed to the screen" is held to that page instead, and the opened photo was cut off by its edges.
@@ -1226,7 +1407,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       aria-modal="true"
       aria-label={t("media.viewer.label", { index: index + 1, count })}
       // While the photo flies back, the chat under it already takes taps.
-      className={cn("focus-light fixed inset-0 z-[70] overflow-hidden text-white outline-none", flying && "pointer-events-none")}
+      data-alone={chrome ? undefined : ""}
+      className={cn("photo-page focus-light fixed inset-0 z-[70] overflow-hidden outline-none", flying && "pointer-events-none")}
       initial={flight ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -1234,11 +1416,12 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     >
       {/* The page's own ink, not a flat black. The chat shows through only while it comes up, and again as the photo is
           pulled down to close (`backdrop`); at rest it is solid, so no ghost of the chat sits behind the photo. */}
-      <motion.div aria-hidden className="absolute inset-0 bg-[rgb(13_12_10)]" style={{ opacity: backdrop }} />
+      <motion.div aria-hidden className="photo-ground absolute inset-0" style={{ opacity: backdrop }} />
 
       <div
         ref={stageRef}
-        className={cn("absolute inset-0 touch-none select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : video ? "cursor-default" : "cursor-zoom-in")}
+        className={cn("absolute inset-x-0 touch-none transition-[top,bottom] duration-200 ease-out select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : video ? "cursor-default" : "cursor-zoom-in")}
+        style={{ top: chrome ? `calc(${topRoom}px + env(safe-area-inset-top))` : 0, bottom: chrome ? `calc(${footRoom}px + env(safe-area-inset-bottom))` : 0 }}
         {...gestures}
       >
         <motion.div className="absolute inset-0" style={{ y: dragY, scale: shrink }}>
@@ -1332,56 +1515,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         </motion.div>
       </div>
 
-      <Chrome shown={chrome && !flying && !held} fadeOut={barsFade} edge="top">
-        <ViewerTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} title={by ? undefined : count > 1 ? t("media.viewer.position", { index: index + 1, count }) : undefined} sub={by ? undefined : item.sub}>
-          {!video && item.motion && (
-            <ViewerButton label={t("media.viewer.playMotion")} onClick={() => setReplay((n) => n + 1)}>
-              <MotionGlyph size={20} />
-            </ViewerButton>
-          )}
-          {/* Reply to this photo: one of an album is quoted on its own, as WhatsApp does. */}
-          {onReply && item.messageId && (
-            <ViewerButton label={t("thread.msg.reply")} onClick={() => onReply(item.messageId!, item.part)}>
-              <Reply {...ICON} />
-            </ViewerButton>
-          )}
-          {onShowInChat && item.messageId && (
-            <ViewerButton label={t("chats.reminder.open")} onClick={() => onShowInChat(item.messageId!, index)}>
-              <MessageSquareShare {...ICON} />
-            </ViewerButton>
-          )}
-          {full.can && (
-            <ViewerButton label={full.on ? t("media.viewer.exitFullscreen") : t("media.viewer.fullscreen")} pressed={full.on} onClick={full.toggle}>
-              {full.on ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}
-            </ViewerButton>
-          )}
-          {canSave && !video && item.motion ? (
-            <ViewerButton
-              label={t("media.viewer.saveMenu")}
-              onClick={() => {
-                const r = document.activeElement instanceof HTMLElement ? document.activeElement.getBoundingClientRect() : null;
-                setSaveMenu({ x: r ? r.right - 264 : window.innerWidth - 276, y: r ? r.bottom + 6 : 64 });
-              }}
-            >
-              <SaveGlyph state={saved} icon={<Download {...ICON} />} />
-            </ViewerButton>
-          ) : (
-            canSave && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (saved.phase !== "saving") void saveItem(item.src);
-                }}
-                aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
-                aria-busy={saved.phase === "saving"}
-                title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
-                className="glass-clear press-quiet hit-area pointer-events-auto relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92] focus-light"
-              >
-                <SaveGlyph state={saved} icon={<Download {...ICON} />} />
-              </button>
-            )
-          )}
-        </ViewerTop>
+      <Chrome plain shown={chrome && !flying && !held} fadeOut={barsFade} edge="top">
+        <PhotoTop ref={closeRef} closeLabel={t("media.viewer.close")} onClose={close} by={by} sub={by ? undefined : item.sub} menu={menu} />
       </Chrome>
 
       {count > 1 && (
@@ -1429,18 +1564,86 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         }
       />
 
-      <Chrome shown={chrome && !flying && !held} fadeOut={barsFade} edge="bottom">
-        <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
-          {by && count > 1 && (
-            <span className="rounded-full glass-clear px-3 py-1.5 text-[12px] font-semibold text-white/90 tabular-nums">{t("media.viewer.position", { index: index + 1, count })}</span>
-          )}
-          {item.caption && <p dir="auto" className="max-h-[30vh] w-full overflow-y-auto px-3 text-center text-[15px] leading-relaxed text-white/90">{item.caption}</p>}
+      <Chrome plain shown={chrome && !flying && !held} fadeOut={barsFade} edge="bottom">
+        <div className="mx-auto flex w-full max-w-[720px] flex-col items-center" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+          {item.caption && <p dir="auto" className={cn("pointer-events-auto mb-2.5 max-h-24 w-full overflow-y-auto px-5 text-center text-[15px] leading-6 transition-opacity", zoom.zoomed && "opacity-0")}>{item.caption}</p>}
           {/* A loop plays by itself, silent, with no bar: a tap on the picture pauses it, and its play button shows when it stops. */}
           {video && !item.gif && (
-            <div className="w-full">
+            <div className="mb-2.5 w-full px-3">
               <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
             </div>
           )}
+          {count > 1 && (
+            <>
+              <p data-photo-count className={cn("h-[18px] text-[13px] leading-[18px] font-medium tabular-nums opacity-65 transition-opacity", zoom.zoomed && "opacity-0")}>{t("media.viewer.position", { index: index + 1, count })}</p>
+              <div className={cn("mt-2 mb-1 w-full transition-opacity", zoom.zoomed && "pointer-events-none opacity-0")}>
+                <FilmStrip items={items} index={index} at={place} sign={sign} onScrub={scrub} onPick={turnTo} />
+              </div>
+            </>
+          )}
+          <div className="grid h-[76px] w-full grid-cols-[44px_1fr_44px] items-center px-3.5">
+            {shares && canSave ? (
+              <ViewerButton label={t("common.share")} onClick={() => void shareItem(item.src)}>
+                <Share2 {...ICON} />
+              </ViewerButton>
+            ) : screenKey ? (
+              <ViewerButton label={screenKey.label} pressed={full.on} onClick={full.toggle}>
+                {full.on ? <Minimize2 {...ICON} /> : <Maximize2 {...ICON} />}
+              </ViewerButton>
+            ) : (
+              <span />
+            )}
+            {/* What can be done with the message it came in, side by side on one pill of glass (globals.css, .key-row). */}
+            <div className="key-row glass-clear pointer-events-auto flex h-[46px] items-center justify-self-center rounded-full px-1.5 empty:invisible">
+              {!video && item.motion && (
+                <ViewerButton label={t("media.viewer.playMotion")} onClick={() => setReplay((n) => n + 1)}>
+                  <MotionGlyph size={20} />
+                </ViewerButton>
+              )}
+              {/* Reply to this photo: one of an album is quoted on its own, as WhatsApp does. */}
+              {onReply && id && (
+                <ViewerButton label={t("thread.msg.reply")} onClick={() => onReply(id, item.part)}>
+                  <Reply {...ICON} />
+                </ViewerButton>
+              )}
+              {onStar && id && (
+                <ViewerButton label={isStarred ? t("thread.msg.unstar") : t("thread.msg.star")} onClick={() => onStar(id)}>
+                  {isStarred ? <StarOff {...ICON} /> : <Star {...ICON} />}
+                </ViewerButton>
+              )}
+              {onForward && id && (
+                <ViewerButton label={t("thread.msg.forward")} onClick={() => onForward(id)}>
+                  <Forward {...ICON} />
+                </ViewerButton>
+              )}
+            </div>
+            {canSave && !video && item.motion ? (
+            <ViewerButton
+              label={t("media.viewer.saveMenu")}
+              onClick={() => {
+                const r = document.activeElement instanceof HTMLElement ? document.activeElement.getBoundingClientRect() : null;
+                setSaveMenu({ x: r ? r.right - 264 : window.innerWidth - 276, y: r ? r.top - 120 : 64 });
+              }}
+            >
+              <SaveGlyph state={saved} icon={<Download {...ICON} />} />
+            </ViewerButton>
+          ) : (
+            canSave && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (saved.phase !== "saving") void saveItem(item.src);
+                }}
+                aria-label={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+                aria-busy={saved.phase === "saving"}
+                title={video ? t("media.viewer.saveVideo") : t("media.viewer.save")}
+                className="glass-clear press-quiet hit-area pointer-events-auto relative grid size-11 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92] focus-light"
+              >
+                <SaveGlyph state={saved} icon={<Download {...ICON} />} />
+              </button>
+            )
+          )}
+          </div>
         </div>
       </Chrome>
     </motion.div>,

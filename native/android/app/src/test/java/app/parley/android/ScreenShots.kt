@@ -558,6 +558,37 @@ class ScreenShots {
         runCatching { compose.onAllNodesWithContentDescription("Back").onFirst().performClick() }
         settle(1200)
         shot("194-contact-in-chats")
+        // A photo of the person's own for Ravi: sealed with the card, shown in the list and in the form, and gone again once removed.
+        val pic = java.io.ByteArrayOutputStream().also { o ->
+            val b = android.graphics.Bitmap.createBitmap(400, 400, android.graphics.Bitmap.Config.ARGB_8888)
+            val cv = android.graphics.Canvas(b); cv.drawColor(android.graphics.Color.rgb(236, 158, 74)); cv.drawCircle(200f, 170f, 90f, android.graphics.Paint().apply { color = android.graphics.Color.rgb(52, 104, 190) })
+            b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, o)
+        }.toByteArray()
+        val cards = app.parley.android.data.ContactCards
+        val rid = ravi.me()!!.id
+        val up = runBlocking { org.json.JSONObject(repo.engine.uploadContactPhoto(pic)) }
+        check(up.optString("photo").startsWith("/media/") && up.optString("k").isNotEmpty()) { "the photo went up sealed" }
+        var saved = false
+        repo.scope.launch { saved = cards.save(rid, cards.cards.value[rid]!!.copy(photo = up.optString("photo"), k = up.optString("k"), t = up.optString("t"))) }
+        run { var n = 0; while (!saved && n++ < 200) { Thread.sleep(100); compose.mainClock.advanceTimeBy(50) } }
+        check(saved) { "the card kept the photo" }
+        settle(2500)
+        check(!repo.settings.value.toString().contains(up.optString("photo"))) { "where the photo is isn't in the clear" }
+        check(repo.chats.value.first { it.id == chat }.photo == up.optString("photo")) { "the chat shows the photo chosen" }
+        shot("195-contact-photo-chats")
+        compose.runOnUiThread { repo.openRequest.value = chat }; settle(1500)
+        compose.onAllNodesWithText("Ravi from work").onFirst().performClick(); settle(1500)
+        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(900)
+        compose.onAllNodesWithText("Edit contact").onLast().performClick(); settle(1800)
+        shot("196-contact-photo-edit")
+        compose.onAllNodesWithContentDescription("Edit photo").onLast().performClick(); settle(900)
+        shot("197-contact-photo-menu")
+        compose.onAllNodesWithText("Remove photo").onLast().performClick(); settle(900)
+        compose.onAllNodesWithContentDescription("Save").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        run { var n = 0; while (cards.cards.value[rid]?.photo != "" && n++ < 200) { Thread.sleep(100); compose.mainClock.advanceTimeBy(50) } }
+        settle(900)
+        check(repo.chats.value.first { it.id == chat }.photo.isEmpty()) { "their own look is back" }
+        check(cards.cards.value[rid]?.nickname == "Ravi from work") { "the rest of the card stays" }
     }
 
     @Test
@@ -2494,6 +2525,10 @@ class ScreenShots {
         compose.runOnUiThread { app.parley.android.calls.CallUi.minimised = true }
         compose.mainClock.advanceTimeBy(800)
         shot("24b-call-bar")
+        // On another tab, and with a menu over it: the page stays inside its frame.
+        compose.onAllNodesWithText("Settings").onLast().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("24d-call-frame-settings")
         compose.onNodeWithText("Ana Silva").performClick()
         compose.mainClock.advanceTimeBy(800)
         C.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Ended, since = System.currentTimeMillis() - 4_000))
@@ -2520,6 +2555,46 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(700)
         shot("48c-group-call-two")
         G.preview(null)
+    }
+
+    /** The call folded away, at night, over a chat with words in it. */
+    @Test
+    fun callFrameInChat() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Omar Haddad", "omar" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Are we still on for Saturday?", null)
+        runBlocking { repo.refresh() }
+        compose.setContent { ParleyTheme(true) { AppRoot() } }
+        fun settle(ms: Long = 900) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(8) } }
+        compose.runOnUiThread { repo.openRequest.value = chat }; settle(1500)
+        val C = app.parley.android.calls.Calls
+        C.preview(app.parley.android.calls.Calls.View("c1", "u1", "Ravi Kumar", 280, "", video = false, incoming = false, phase = app.parley.android.calls.Calls.Phase.Live, since = System.currentTimeMillis() - 83_000))
+        settle(600)
+        compose.runOnUiThread { app.parley.android.calls.CallUi.minimised = true }; settle(140)
+        shot("24e-call-frame-coming"); settle(900)
+        shot("24f-call-frame-chat")
+        compose.onNodeWithContentDescription("Mute").assertExists()
+        compose.onNodeWithContentDescription("End call").assertExists()
+        // The call's own menu, out of its key, inside the frame; the key goes into it.
+        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(140)
+        shot("24g-menu-coming"); settle(900)
+        shot("24h-menu-open")
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }; settle(900)
+        compose.runOnUiThread { C.preview(null) }; settle(900)
+        shot("24i-call-frame-gone")
+    }
+
+    @Test
+    fun feedbackSheet() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Omar Haddad", "omar" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.mainClock.advanceTimeBy(900)
+        compose.runOnUiThread { app.parley.android.ui.chats.FeedbackSheet.open() }
+        compose.mainClock.advanceTimeBy(1200)
+        shot("198-report-a-bug")
     }
 
     @Test
@@ -3931,6 +4006,39 @@ class ScreenShots {
         Thread.sleep(800)
         pumpUntil("viewer") { compose.onAllNodesWithText("4 of 6", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("64-album-viewer")
+        // A small picture tapped goes to its photo; a tap on the photo leaves it alone on black.
+        compose.onNodeWithContentDescription("Photo 2 of 6").performClick()
+        pumpUntil("the second") { compose.onAllNodesWithText("2 of 6").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle(); Thread.sleep(500)
+        shot("64b-album-second")
+        compose.onNodeWithContentDescription("Star").performClick()
+        pumpUntil("starred") { compose.onAllNodesWithContentDescription("Unstar").fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodesWithContentDescription("More").onLast().performClick()
+        compose.waitForIdle(); Thread.sleep(300)
+        shot("64c-album-menu")
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }
+        compose.waitForIdle()
+        compose.onRoot().performTouchInput { click(androidx.compose.ui.geometry.Offset(width / 2f, height * 0.45f)) }
+        compose.mainClock.advanceTimeBy(900); compose.waitForIdle()
+        shot("64d-album-alone")
+    }
+
+    /** The same viewer at night. */
+    @Test
+    fun albumNight() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        ravi.sendAlbum(runBlocking { ravi.openDirect(me) }, listOf(intArrayOf(36, 110, 170), intArrayOf(31, 111, 92), intArrayOf(200, 120, 60), intArrayOf(120, 80, 160)).mapIndexed { k, c -> photo(c, k) }, "", null)
+        waitFor("the album") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { it.kind == "album" && !it.waiting } }
+        val a = repo.engine.messages(chat, null, 20).first { it.kind == "album" }
+        a.media.forEach { runBlocking { repo.picture(it.src, 900) } }
+        compose.setContent { ParleyTheme(true) { app.parley.android.ui.thread.AlbumViewer(a.media, 2, { app.parley.android.ui.thread.ViewerWho("Ravi Kumar", 210, "", a.createdAt) }, { app.parley.android.ui.thread.ViewerActs(reply = {}, star = {}, forward = {}) }) {} } }
+        pumpUntil("viewer") { compose.onAllNodesWithText("3 of 4").fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(900); compose.waitForIdle()
+        shot("64e-album-night")
     }
 
     @Test

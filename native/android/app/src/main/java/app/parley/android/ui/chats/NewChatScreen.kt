@@ -276,7 +276,7 @@ fun NewChatScreen(nav: Navigator) {
                     Heading(t("chats.newContact.notHere"))
                     Rows(outside.size) { i ->
                         val (id, card) = outside[i]
-                        PersonLine(card.nickname, app.parley.android.ui.settings.hueForName(card.nickname), "", false, card.phone, { SmallButton(t("settings.invite.short"), null, metal = false) { inviteOutside(card.nickname, card.phone) } }, mark = query) { ContactEdit.open(id) }
+                        PersonLine(card.nickname, app.parley.android.ui.settings.hueForName(card.nickname), card.photo, false, card.phone, { SmallButton(t("settings.invite.short"), null, metal = false) { inviteOutside(card.nickname, card.phone) } }, mark = query) { ContactEdit.open(id) }
                     }
                 }
             }

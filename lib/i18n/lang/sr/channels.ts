@@ -178,7 +178,6 @@ export const sr: Translation<typeof en> = {
   "insights.top": "Najviše viđene objave, poslednjih 30 dana",
   "insights.noPosts": "U poslednjih 30 dana ništa nije objavljeno.",
   "native.createSub": "Objavljujte za sve koji ga prate",
-  "native.createNote": "Svako na Parley-ju može da ga pronađe i prati. Pratioci vide vaše objave, a ne vaš broj ili profil.",
   "native.making": "Pravi se…",
   "info.similar": "Слични канали",
   "info.calendar": "Календар",

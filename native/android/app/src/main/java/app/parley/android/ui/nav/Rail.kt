@@ -132,7 +132,7 @@ fun Modifier.wholeWindow(): Modifier = composed {
 fun Modifier.railKey(nth: Int): Modifier = composed {
     val root = LocalScreenRoot.current
     if (!LocalRail.current || root == null) return@composed this
-    val top = WindowInsets.statusBars.getTop(LocalDensity.current)
+    val top = with(LocalDensity.current) { app.parley.android.ui.components.pageTop().roundToPx() }
     this.layout { m, _ ->
         val p = m.measure(Constraints())
         layout(0, 0) {

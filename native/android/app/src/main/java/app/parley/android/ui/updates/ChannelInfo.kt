@@ -180,7 +180,7 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
     val following = ch.optBoolean("following")
     val scroll = rememberScrollState()
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val top = app.parley.android.ui.components.pageTop()
     // Scrolled away from its top there is nothing to send home: the page only fades.
     val flies by remember { derivedStateOf { scroll.value < with(density) { 24.dp.toPx() } } }
     val rest = Modifier.graphicsLayer {

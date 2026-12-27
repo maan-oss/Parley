@@ -240,7 +240,7 @@ fun PersonScreen(nav: Navigator, userId: String) {
                 GroupTitle(t("info.section.privacy"), Modifier.fillMaxWidth())
                 Group {
                     SettingRow(Lucide.lock, t("info.encryption.title"), t("thread.intro.sealed"), onClick = null)
-                    SettingRow(Lucide.lockKeyhole, if (chat.locked) t("info.lock.unlockAction") else t("info.lock.title"), if (chat.locked) null else t("info.native.lockHint"), last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
+                    SettingRow(Lucide.lockKeyhole, if (chat.locked) t("info.lock.unlockAction") else t("info.lock.title"), null, last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                 }
             }
             if (person != null && !person.isMe) {

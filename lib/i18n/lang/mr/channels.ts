@@ -171,7 +171,6 @@ export const mr: Translation<typeof en> = {
   "insights.top": "सर्वाधिक पाहिलेल्या पोस्ट, गेले 30 दिवस",
   "insights.noPosts": "गेल्या 30 दिवसांत काहीही पोस्ट केलेले नाही.",
   "native.createSub": "त्याला फॉलो करणाऱ्या सर्वांसाठी पोस्ट करा",
-  "native.createNote": "Parley वर कोणीही ते शोधून फॉलो करू शकते. फॉलोअर्सना तुमच्या पोस्ट दिसतात, तुमचा नंबर किंवा प्रोफाइल नाही.",
   "native.making": "तयार करत आहे…",
   "info.similar": "तत्सम चॅनेल",
   "info.calendar": "कॅलेंडर",

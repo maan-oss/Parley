@@ -171,7 +171,6 @@ export const ky: Translation<typeof en> = {
   "insights.top": "Эң көп каралган жазуулар, акыркы 30 күн",
   "insights.noPosts": "Акыркы 30 күндө эч нерсе жарыяланган жок.",
   "native.createSub": "Аны ээрчигендердин баарына жарыялаңыз",
-  "native.createNote": "Parley'деги каалаган адам аны таап, ээрчий алат. Ээрчигендер номериңизди же профилиңизди эмес, жазууларыңызды көрөт.",
   "native.making": "Түзүлүүдө…",
   "info.similar": "Окшош каналдар",
   "info.calendar": "Календарь",

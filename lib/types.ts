@@ -68,6 +68,8 @@ export interface User {
   // Their own name on their profile, where the person gave them one of their own (lib/contact-cards.ts): `name` is then that one.
   // Only ever set on this device, never kept or sent.
   profileName?: string;
+  // Their own photo, where the person chose one of their own for them.
+  profilePhoto?: string;
   handle: string;
   phone: string;
   hue: number;

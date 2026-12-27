@@ -498,8 +498,8 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
     val about = info?.description.orEmpty()
     val members = info?.members ?: emptyList()
     val cover = board?.cover ?: defaultCover(chatId)
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val top = app.parley.android.ui.components.pageTop()
+    val bottom = app.parley.android.ui.components.pageFoot()
 
     // An open board shows people outside the group's name and line as they were: someone who may change them keeps that copy up
     // to date as they change (board-view.tsx).

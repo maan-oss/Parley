@@ -422,7 +422,7 @@ internal fun PickHeader(title: String, sub: String?, morph: (() -> Float)? = nul
     val tm = remember { app.parley.android.ui.components.TitleMorph() }
     val k = morph ?: { 0f }
     Box(Modifier.fillMaxWidth()) {
-    if (morph != null) app.parley.android.ui.components.TopVeil(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 62.dp, k)
+    if (morph != null) app.parley.android.ui.components.TopVeil(app.parley.android.ui.components.pageTop() + 62.dp, k)
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0)) { onBack() }

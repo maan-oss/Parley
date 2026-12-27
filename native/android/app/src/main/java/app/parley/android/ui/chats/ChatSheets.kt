@@ -393,12 +393,8 @@ object FeedbackSheet {
             } else Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Box(Modifier.fillMaxWidth().heightIn(min = 224.dp).fieldGlass(c, many = true, wrong = problem == "chats.feedback.tooShort").padding(horizontal = 20.dp, vertical = 16.dp)) {
                     val hint = app.parley.android.ui.components.rememberHint()
-                    if (text.isEmpty()) hint.Show { Txt(t("chats.feedback.placeholder"), P.type.body.copy(fontSize = 15.5.sp, lineHeight = 25.sp), color = c.mutedForeground) }
+                    if (text.isEmpty()) hint.Show { Txt(t("chats.feedback.label"), P.type.body.copy(fontSize = 15.5.sp, lineHeight = 25.sp), color = c.mutedForeground) }
                     BasicTextField(text, { text = it.take(4000); problem = null }, textStyle = P.type.body.copy(fontSize = 15.5.sp, lineHeight = 25.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth().heightIn(min = 196.dp))
-                }
-                Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Icon(Lucide.lock, c.mutedForeground, size = 14.dp, stroke = 2f)
-                    Txt(t("chats.feedback.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground)
                 }
                 problem?.let { Txt(t(it), P.type.footnote, color = c.danger, modifier = Modifier.padding(horizontal = 4.dp)) }
                 SheetFoot(t("chats.feedback.send"), busy = phase == "sending", onCancel = close, onAction = {

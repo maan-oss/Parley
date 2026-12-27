@@ -109,7 +109,7 @@ fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Bool
         }
     }
 
-/** The give itself: scaled towards `scaleTo` and dimmed to 72% while pressed, on the press spring, back as it lets go. */
+/** The give of whatever isn't glass, on the springs glass has. `scaleTo` of 1: it is lit instead. */
 internal class PressLook private constructor(private val scaleTo: Float, private val part: Boolean) : androidx.compose.foundation.IndicationNodeFactory {
     override fun create(interactionSource: androidx.compose.foundation.interaction.InteractionSource): androidx.compose.ui.node.DelegatableNode = Node(interactionSource, scaleTo, part)
     override fun equals(other: Any?) = other is PressLook && other.scaleTo == scaleTo && other.part == part
@@ -123,11 +123,12 @@ internal class PressLook private constructor(private val scaleTo: Float, private
 
     private class Node(private val source: androidx.compose.foundation.interaction.InteractionSource, private val scaleTo: Float, private val part: Boolean) : Modifier.Node(), androidx.compose.ui.node.DrawModifierNode {
         private val k = androidx.compose.animation.core.Animatable(0f)
-        private val paint = androidx.compose.ui.graphics.Paint()
 
         override fun onAttach() {
             coroutineScope.launch {
                 var down = 0
+                var turns = 0
+                var since = 0L
                 var piece: GlassPieceNode? = null
                 source.interactions.collect { i ->
                     when (i) {
@@ -135,6 +136,7 @@ internal class PressLook private constructor(private val scaleTo: Float, private
                             down++
                             // A piece of glass answers as glass does; a row or plain words keep the give below.
                             if (down == 1 && scaleTo < 0.995f) piece = pieceUnder(part)?.also { p ->
+                                Menus.pressed(p)
                                 // Within a pill, the touch is where it is in the pill.
                                 p.press(if (part) p.requireLayoutCoordinates().localPositionOf(requireLayoutCoordinates(), i.pressPosition) else i.pressPosition)
                             }
@@ -146,26 +148,32 @@ internal class PressLook private constructor(private val scaleTo: Float, private
                     }
                     if (piece != null) return@collect
                     val target = if (down > 0) 1f else 0f
-                    launch { k.animateTo(target, Motion.press) }
+                    // The springs every key has (motion/press.ts of @moerat/liquid-glass): held 0.262 s at 0.625, let go 0.4 s at 0.375. A
+                    // quick tap still goes in before it comes out.
+                    val turn = ++turns
+                    if (target > 0f) since = android.os.SystemClock.uptimeMillis()
+                    launch {
+                        if (target == 0f) kotlinx.coroutines.delay((90 - (android.os.SystemClock.uptimeMillis() - since)).coerceAtLeast(0))
+                        if (turn != turns) return@launch
+                        k.animateTo(target, if (target > 0f) androidx.compose.animation.core.spring(0.625f, 575f) else androidx.compose.animation.core.spring(if (scaleTo >= 0.995f) 1f else 0.375f, 247f))
+                    }
                 }
             }
         }
 
         override fun androidx.compose.ui.graphics.drawscope.ContentDrawScope.draw() {
             val v = k.value
-            // A big surface that doesn't shrink when pressed (a page catching taps) doesn't dim: dimming a whole page flashed it.
-            if (v <= 0.0005f || (scaleTo >= 0.995f && size.height > 320f * density)) { drawContent(); return }
-            val s = 1f + (scaleTo - 1f) * v
-            val a = (1f - 0.28f * v).coerceIn(0f, 1f)
+            // A row or a card's part stays where it is and is lit softly while a finger is on it; a page catching taps isn't.
+            if (kotlin.math.abs(v) <= 0.0005f || (scaleTo >= 0.995f && size.height > 320f * density)) { drawContent(); return }
+            if (scaleTo >= 0.995f) { drawContent(); drawRect(androidx.compose.ui.graphics.Color(0xFF8A8783), alpha = 0.13f * v.coerceIn(0f, 1f)); return }
+            // Plain words, a picture or a sign gives by five and a half in a hundred, a wide row by two. Nothing fades.
+            val s = 1f - (if (size.width > 200f * density) 0.02f else 0.055f) * v
             val canvas = drawContext.canvas
             canvas.save()
             canvas.translate(center.x, center.y)
             canvas.scale(s, s)
             canvas.translate(-center.x, -center.y)
-            paint.alpha = a
-            canvas.saveLayer(androidx.compose.ui.geometry.Rect(androidx.compose.ui.geometry.Offset.Zero, size), paint)
             drawContent()
-            canvas.restore()
             canvas.restore()
         }
     }

@@ -359,34 +359,30 @@ internal fun Scrims(shown: Boolean) {
  * running time, mute and end. A tap on it opens the call again.
  */
 @Composable
-internal fun CallBar(name: String, hue: Int, photo: String, status: String, muted: Boolean, onOpen: () -> Unit, onMute: (() -> Unit)?, onEnd: () -> Unit, endLabel: String, muteLabel: String) {
+internal fun CallBar(name: String, status: String, muted: Boolean, onOpen: () -> Unit, onMute: (() -> Unit)?, onEnd: () -> Unit, endLabel: String, muteLabel: String) {
     val c = P.colors
+    val ink = remember(c) { app.parley.android.ui.components.FrameLook(c) }.ink
     Row(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 6.dp)
-            .glass(c, RoundedCornerShape(22.dp), floating = true).press(scaleTo = 0.98f, onClick = onOpen).padding(8.dp),
+        Modifier.fillMaxWidth().statusBarsPadding().height(app.parley.android.ui.components.FRAME_BAR).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(Modifier.size(width = 56.dp, height = 48.dp).clip(RoundedCornerShape(15.dp)).background(Stage).background(backdrop(hue)), contentAlignment = Alignment.Center) {
-            Avatar(name, hue, photo, 32.dp)
+        if (onMute != null) BarKey(muteLabel, if (muted) ink else ink.copy(alpha = 0.16f), onMute) {
+            Icon(if (muted) Lucide.micOff else Lucide.mic, if (muted) (if (ink == Color.White) Color(0xFF1F1D1A) else Color.White) else ink, size = 20.dp, stroke = 2f)
+        } else Box(Modifier.size(44.dp))
+        Column(Modifier.weight(1f).press(onClick = onOpen), horizontalAlignment = Alignment.CenterHorizontally) {
+            Txt(name, P.type.subhead.copy(fontSize = 15.5.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold), color = ink, maxLines = 1, align = TextAlign.Center)
+            Txt(status, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp, fontFeatureSettings = "tnum"), color = ink.copy(alpha = 0.78f), maxLines = 1, align = TextAlign.Center)
         }
-        Column(Modifier.weight(1f)) {
-            Txt(name, P.type.subhead.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold), color = c.foreground, maxLines = 1)
-            Txt(status, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
-        }
-        if (onMute != null) {
-            Box(
-                Modifier.size(40.dp).semantics { contentDescription = muteLabel; role = Role.Button }.clip(CircleShape)
-                    .background(if (muted) c.foreground else c.foreground.copy(alpha = 0.08f)).press(scaleTo = 0.92f, haptic = true, onClick = onMute),
-                contentAlignment = Alignment.Center,
-            ) { Icon(if (muted) Lucide.micOff else Lucide.mic, if (muted) c.background else c.foreground, size = 18.dp, stroke = 2f) }
-        }
-        Box(
-            Modifier.size(40.dp).semantics { contentDescription = endLabel; role = Role.Button }.clip(CircleShape).background(EndRed).press(scaleTo = 0.92f, haptic = true, onClick = onEnd),
-            contentAlignment = Alignment.Center,
-        ) { HangUp(19.dp) }
+        BarKey(endLabel, EndRed, onEnd) { HangUp(20.dp) }
     }
 }
+
+@Composable
+private fun BarKey(label: String, fill: Color, onClick: () -> Unit, icon: @Composable () -> Unit) = Box(
+    Modifier.size(44.dp).semantics { contentDescription = label; role = Role.Button }.press(haptic = true, onClick = onClick).clip(CircleShape).background(fill),
+    contentAlignment = Alignment.Center,
+) { icon() }
 
 enum class Foot { Ring, Live, Ended }
 
@@ -407,9 +403,6 @@ internal fun CallFoot(foot: Foot, modifier: Modifier = Modifier, content: @Compo
         label = "foot",
     ) { f -> Box(Modifier.fillMaxWidth().height(128.dp), contentAlignment = Alignment.BottomCenter) { content(f) } }
 }
-
-/** How much room the call bar takes at the top of the app, under the status bar. */
-internal val CallBarRoom = 70.dp
 
 /** The Speaker key's picture: the loudspeaker, or where the sound goes while it's off (a Bluetooth or wired headset). */
 @Composable

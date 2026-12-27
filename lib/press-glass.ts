@@ -2,7 +2,8 @@
 // the spot touched; the finger moved while it is down, the glass leans and stretches after it; let go, it springs back past its
 // size and settles. One listener for the whole app, so every key, pill and field made of glass behaves as the same material.
 //
-// Only small glass does this (a key, a pill, a field): a card keeps the press that sets it down (globals.css, active:scale).
+// Whatever isn't glass (plain words, a sign, a picture, a card) goes in instead, by five and a half in a hundred, or two for a wide
+// one, on the same springs, as the actions of @moerat/liquid-glass do (react/button.tsx useActionPress).
 // The swell is an animation added on top of whatever else moves the element, so a key that is also moved by its screen keeps
 // both. With motion reduced it only lights up.
 
@@ -40,9 +41,12 @@ function pieceOf(target: Element): HTMLElement | null {
   const key = target.closest<HTMLElement>(PRESSABLE);
   if (key?.matches(":disabled, [aria-disabled='true'], .press-quiet")) return null;
   const small = (el: HTMLElement | null) => (el && el.offsetHeight > 0 && el.offsetHeight <= TALLEST ? el : null);
-  if (key?.matches(GLASS)) return small(key);
-  return small((key ?? target).closest<HTMLElement>(PILL));
+  if (key?.matches(GLASS)) return small(key) ?? plain(key);
+  return small((key ?? target).closest<HTMLElement>(PILL)) ?? plain(key);
 }
+
+// Something that acts and isn't a small piece of glass: only what says it gives under a finger (its active:scale class).
+const plain = (key: HTMLElement | null): HTMLElement | null => (key && /active:scale-/.test(key.getAttribute("class") ?? "") ? key : null);
 
 function draw(p: Press) {
   const [grown, x, y, light, strain] = p.at;
@@ -63,6 +67,7 @@ function end(p: Press) {
   cancelAnimationFrame(p.raf);
   p.anim?.cancel();
   p.el.removeAttribute("data-press");
+  p.el.removeAttribute("data-give");
   for (const n of ["light", "x", "y", "base", "shadow", "face"]) p.el.style.removeProperty(`--press-${n}`);
   if (live.get(p.el) === p) live.delete(p.el);
 }
@@ -129,7 +134,18 @@ export function trackGlassPress(): () => void {
     p.swell = (inPill ? 8 : 16 - (Math.max(w, h) < 120 ? 0 : 12 * Math.min(1, Math.max(0, (Math.min(w, h) - 44) / 116)))) / Math.max(w, h);
     // A key that is dragged for something of its own (the microphone) doesn't also lean.
     p.lean = cs.touchAction !== "none";
-    p.to = [p.swell, 0, 0, 1, 0];
+    const give = !(el.matches(GLASS) && h <= TALLEST) && !el.matches(PILL);
+    if (give) {
+      p.swell = Math.max(w, h) > 200 ? -0.02 : -0.055;
+      p.lean = false;
+    }
+    p.to = [p.swell, 0, 0, give ? 0 : 1, 0];
+    if (give) {
+      el.setAttribute("data-give", "");
+      live.set(el, p);
+      now = p;
+      return run(p);
+    }
     if (!again) {
       el.style.setProperty("--press-base", cs.backgroundImage === "none" ? "linear-gradient(transparent, transparent)" : cs.backgroundImage);
       el.style.setProperty("--press-face", cs.backgroundColor);

@@ -171,7 +171,6 @@ export const da: Translation<typeof en> = {
   "insights.top": "Mest sete opslag, seneste 30 dage",
   "insights.noPosts": "Der er ikke slået noget op de seneste 30 dage.",
   "native.createSub": "Del opslag med alle, der følger den",
-  "native.createNote": "Alle på Parley kan finde og følge den. Følgere ser dine opslag, ikke dit nummer eller din profil.",
   "native.making": "Opretter…",
   "info.similar": "Lignende kanaler",
   "info.calendar": "Kalender",

@@ -171,7 +171,6 @@ export const bn: Translation<typeof en> = {
   "insights.top": "সবচেয়ে বেশি দেখা পোস্ট, গত 30 দিন",
   "insights.noPosts": "গত 30 দিনে কিছু পোস্ট করা হয়নি।",
   "native.createSub": "যারা এটি ফলো করে তাদের সবার জন্য পোস্ট করুন",
-  "native.createNote": "Parley-এ যে কেউ এটি খুঁজে ফলো করতে পারেন। ফলোয়াররা আপনার পোস্ট দেখেন, আপনার নম্বর বা প্রোফাইল নয়।",
   "native.making": "তৈরি হচ্ছে…",
   "info.similar": "একই ধরনের চ্যানেল",
   "info.calendar": "ক্যালেন্ডার",

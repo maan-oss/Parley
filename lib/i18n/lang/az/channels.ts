@@ -171,7 +171,6 @@ export const az: Translation<typeof en> = {
   "insights.top": "Ən çox baxılan paylaşımlar, son 30 gün",
   "insights.noPosts": "Son 30 gündə heç nə paylaşılmayıb.",
   "native.createSub": "Onu izləyən hər kəs üçün paylaş",
-  "native.createNote": "Parley-də hər kəs onu tapıb izləyə bilər. İzləyicilər nömrənizi və ya profilinizi deyil, paylaşımlarınızı görür.",
   "native.making": "Yaradılır…",
   "info.similar": "Oxşar kanallar",
   "info.calendar": "Təqvim",

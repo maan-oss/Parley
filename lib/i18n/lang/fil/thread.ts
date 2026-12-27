@@ -98,10 +98,10 @@ export const fil: Translation<typeof en> = {
   "scheduled.on": "Tawag sa {day}, {time}",
   "scheduled.video": "video", // en
   "scheduled.voice": "voice", // en
-  "intro.encrypted": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa chat na ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
+  "intro.encrypted": "Naka-end-to-end encrypt ang mga mensahe at tawag.",
   "intro.learnMore": "Matuto pa",
   "intro.channel": "Mga admin lang ang nagpo-post sa channel na ito.",
-  "intro.encryptedGroup": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
+  "intro.encryptedGroup": "Naka-end-to-end encrypt ang mga mensahe at tawag.",
   "intro.sealed": "End-to-end encrypted ang mga mensahe at tawag.",
   "intro.imported": "Mga naunang mensahe mula sa {source}",
   "intro.sealedGroup": "End-to-end encrypted ang mga mensahe at tawag sa grupong ito.",
@@ -895,7 +895,6 @@ export const fil: Translation<typeof en> = {
   "native.notHere": "Wala sa teleponong ito ang mensaheng iyon.",
   "native.preparingVideos_one": "Inihahanda ang {count} video",
   "native.asked": "Hiniling",
-  "native.infoGroupNote": "Sa isang grupo, lumalabas ang Naihatid at Nabasa kapag naabot at nabasa na ng lahat ang mensahe.",
   "native.earlier": "Mas maaga",
   "native.forwardFailed": "Hindi maipasa ang mensaheng iyon.",
   "native.liveNote": "Ipinapadala ng Parley sa chat kung nasaan ka hanggang sa ihinto mo o maubos ang oras.",

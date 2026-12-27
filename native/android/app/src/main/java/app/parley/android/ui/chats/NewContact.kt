@@ -66,6 +66,7 @@ fun NewContactScreen(nav: Navigator) {
         busy = true
         keys?.hide()
         scope.launch {
+            if (!d.sendPhoto()) { busy = false; return@launch Toasts.show(t("errors.network")) }
             val p = d.who
             val ok = if (p == null) ContactCards.save(ContactCards.newOutside(), d.card("")) else {
                 // Someone kept is someone with a chat: that is what puts them under Your contacts.
@@ -95,7 +96,7 @@ fun NewContactScreen(nav: Navigator) {
     Column(Modifier.fillMaxSize().ground(P.colors).imePadding()) {
         Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) { FormBar(t("chats.newContact.title"), { nav.pop() }, if (d.valid && !busy) ({ save() }) else null) }
         Box(Modifier.weight(1f).verticalScroll(androidx.compose.foundation.rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 28.dp)) {
-            ContactFields(d, { ContactPicture(d.name.ifBlank { d.who?.name.orEmpty() }, d.who?.hue, d.who?.photo.orEmpty()) }, username = true, onInvite = if (d.numberFree) ({ inviteOutside(d.name, d.phone) }) else null) {
+            ContactFields(d, { ContactPicture(d, d.name.ifBlank { d.who?.name.orEmpty() }, d.who?.hue, d.who?.photo.orEmpty()) }, username = true, onInvite = if (d.numberFree) ({ inviteOutside(d.name, d.phone) }) else null) {
                 FormRow(Lucide.scanQrCode, t("chats.new.scanQr")) { app.parley.android.ui.settings.QrCodeSheet.open(nav, "scan") }
                 FormRow(Lucide.contactRound, t("chats.new.fromContacts")) {
                     runCatching { picker.launch(android.content.Intent(android.content.Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI)) }

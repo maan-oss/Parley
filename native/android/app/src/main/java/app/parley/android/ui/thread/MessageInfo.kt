@@ -74,9 +74,6 @@ fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
                 steps.forEachIndexed { k, s -> StepRow(s, next = steps.getOrNull(k + 1)) }
             }
         }
-        if (chat?.kind != "direct") {
-            Txt(t("thread.native.infoGroupNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 24.dp, vertical = 4.dp))
-        }
     }
 }
 

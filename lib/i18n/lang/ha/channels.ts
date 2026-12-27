@@ -171,7 +171,6 @@ export const ha: Translation<typeof en> = {
   "insights.top": "Wallafe-wallafen da aka fi gani, kwanaki 30 da suka wuce",
   "insights.noPosts": "Ba a wallafa komai ba cikin kwanaki 30 da suka wuce.",
   "native.createSub": "Wallafa ga duk masu bin sa",
-  "native.createNote": "Kowa a Parley zai iya samun sa ya bi shi. Mabiya suna ganin rubuce-rubucenka, ba lambarka ko bayanin martabarka ba.",
   "native.making": "Ana ƙirƙira…",
   "info.similar": "Tashoshi masu kama",
   "info.calendar": "Kalanda",

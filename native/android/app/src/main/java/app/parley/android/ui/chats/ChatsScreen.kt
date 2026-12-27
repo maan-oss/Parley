@@ -613,7 +613,7 @@ fun ChatsScreen(nav: Navigator) {
                     more()
                 }
                 header()
-                androidx.compose.foundation.lazy.LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 112.dp + androidx.compose.foundation.layout.WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()), content = body)
+                androidx.compose.foundation.lazy.LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 112.dp + app.parley.android.ui.components.pageFoot()), content = body)
             }
         }
         }

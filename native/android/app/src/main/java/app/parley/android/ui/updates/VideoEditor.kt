@@ -286,8 +286,8 @@ fun VideoStatusEditor(nav: Navigator, uri: Uri) {
         // The crop tool's room: under its bar and above its shapes, each measured from the phone's own bars, so the
         // picture never runs under Cancel and Done or the shapes under the phone's buttons.
         val dens = LocalDensity.current
-        val barTop = WindowInsets.statusBars.getTop(dens) / density
-        val barFoot = WindowInsets.navigationBars.getBottom(dens) / density
+        val barTop = app.parley.android.ui.components.pageTop().value
+        val barFoot = app.parley.android.ui.components.pageFoot().value
         val card = StoryMeasure.card(stageW, stageH, barTop, barFoot)
         val cropTop = barTop + CROP_TOP
         val cropFoot = barFoot + CROP_FOOT

@@ -77,7 +77,7 @@ function ContactEditForm({ user, id, onClose }: { user: User | null; id: Id; onC
           outside={outside}
           picture={
             <div className="flex min-w-0 flex-col items-center gap-2">
-              <ContactPicture name={d.name || own} hue={user?.hue ?? d.who?.hue} photo={user?.photo ?? d.who?.photo} />
+              <ContactPicture d={d} name={d.name || own} hue={user?.hue ?? d.who?.hue} photo={user ? (user.profilePhoto ?? user.photo) : d.who?.photo} />
               {/* Who they are on Parley, whatever they are called here. */}
               {user && <p className="max-w-full truncate text-[14px] text-muted-foreground">{own !== d.name && <span className="me-2">{own}</span>}@{user.handle}</p>}
             </div>

@@ -255,7 +255,6 @@ fun NewChannelScreen(nav: Navigator) {
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Field(name, { if (it.length <= 40) name = it }, t("channels.create.name"))
             Field(about, { if (it.length <= 240) about = it }, t("groups.community.about"), lines = 3)
-            Txt(t("channels.native.createNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 6.dp))
             Spacer(Modifier.height(6.dp))
             PrimaryButton(if (busy) t("channels.native.making") else t("channels.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
                 busy = true
@@ -299,7 +298,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     val posts = view?.list("posts").orEmpty().reversed()
     val c = P.colors
     val muted = ch?.optBoolean("muted") == true
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val top = app.parley.android.ui.components.pageTop()
     val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
     fun follow(on: Boolean) = scope.launch {
         val res = repo.action("followChannelAction", JSONArray().put(channelId).put(on).toString())

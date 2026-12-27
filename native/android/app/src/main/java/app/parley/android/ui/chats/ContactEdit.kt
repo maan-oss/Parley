@@ -59,6 +59,8 @@ object ContactEdit {
         val person = remember { if (outside) null else repo.person(id) }
         val own = remember { if (outside) "" else repo.profileName(id) ?: person?.name.orEmpty() }
         val d = remember { ContactDraft(was, was.nickname.ifEmpty { own }, if (outside) null else id) }
+        // Their own photo, under any chosen for them here.
+        val theirs = remember { if (outside) "" else repo.engine.person(id)?.photo.orEmpty() }
         var busy by remember { mutableStateOf(false) }
         val removed = remember {
             !outside && runCatching { org.json.JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == id } } ?: false
@@ -69,6 +71,7 @@ object ContactEdit {
             if (!d.valid || busy) return
             busy = true
             scope.launch {
+                if (!d.sendPhoto()) { busy = false; return@launch Toasts.show(t("errors.network")) }
                 val now = d.who
                 val ok = if (now == null) ContactCards.save(id, d.card(own))
                 else (repo.chats.value.any { it.kind == "direct" && it.otherId == now.id } || repo.openDirect(now.id) != null) &&
@@ -83,7 +86,7 @@ object ContactEdit {
                 d,
                 {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ContactPicture(d.name.ifBlank { own }, person?.hue ?: d.who?.hue, person?.photo ?: d.who?.photo.orEmpty())
+                        ContactPicture(d, d.name.ifBlank { own }, person?.hue ?: d.who?.hue, if (outside) d.who?.photo.orEmpty() else theirs)
                         // Who they are on Parley, whatever they are called here.
                         person?.let { Txt((if (own != d.name) "$own  " else "") + "@" + it.handle, P.type.subhead, color = P.colors.mutedForeground, maxLines = 1) }
                     }

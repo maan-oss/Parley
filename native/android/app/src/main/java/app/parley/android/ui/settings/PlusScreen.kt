@@ -167,22 +167,13 @@ fun PlusScreen(nav: Navigator) {
 @Composable
 private fun PlusFrame(nav: Navigator, content: @Composable () -> Unit) {
     val c = P.colors
-    val frame = if (c.dark) androidx.compose.ui.graphics.lerp(c.metalMid, androidx.compose.ui.graphics.Color.Black, 0.62f) else c.metalMid
-    val light = 0.2126f * frame.red + 0.7152f * frame.green + 0.0722f * frame.blue > 0.6f
-    val ink = if (light) androidx.compose.ui.graphics.Color(0xFF1F1D1A) else androidx.compose.ui.graphics.Color.White
-    // The status bar's own marks read on the frame, not on the page.
-    val view = androidx.compose.ui.platform.LocalView.current
-    androidx.compose.runtime.DisposableEffect(light, c.dark) {
-        val win = (view.context as? android.app.Activity)?.window
-        val bars = win?.let { androidx.core.view.WindowCompat.getInsetsController(it, view) }
-        bars?.isAppearanceLightStatusBars = light
-        onDispose { bars?.isAppearanceLightStatusBars = !c.dark }
-    }
+    val look = remember(c) { app.parley.android.ui.components.FrameLook(c) }
+    app.parley.android.ui.components.FrameMarks(look)
     val shape = RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp, bottomStart = 34.dp, bottomEnd = 34.dp)
-    Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(frame, androidx.compose.ui.graphics.Color.White, 0.08f), frame))).statusBarsPadding().navigationBarsPadding()) {
+    Column(Modifier.fillMaxSize().background(look.fill).statusBarsPadding().navigationBarsPadding()) {
         Box(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
             app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.align(Alignment.CenterStart), dark = true) { nav.pop() }
-            app.parley.android.ui.components.LogoMark(ink, 30.dp)
+            app.parley.android.ui.components.LogoMark(look.ink, 30.dp)
         }
         Column(
             Modifier.fillMaxWidth().weight(1f).padding(start = 8.dp, end = 8.dp, bottom = 8.dp).clip(shape).background(c.background)

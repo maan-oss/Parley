@@ -171,7 +171,6 @@ export const zhCN: Translation<typeof en> = {
   "insights.top": "浏览最多的帖子（过去 30 天）",
   "insights.noPosts": "过去 30 天内没有发布过任何内容。",
   "native.createSub": "向所有关注者发帖",
-  "native.createNote": "Parley 上的任何人都可以找到并关注它。关注者看到的是你的帖子，而不是你的号码或个人资料。",
   "native.making": "正在创建…",
   "info.similar": "相似频道",
   "info.calendar": "日历",

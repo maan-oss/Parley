@@ -171,7 +171,6 @@ export const sw: Translation<typeof en> = {
   "insights.top": "Machapisho yaliyotazamwa zaidi, siku 30 zilizopita",
   "insights.noPosts": "Hakuna kilichochapishwa katika siku 30 zilizopita.",
   "native.createSub": "Chapisha kwa kila anayeifuata",
-  "native.createNote": "Mtu yeyote kwenye Parley anaweza kuipata na kuifuata. Wafuasi huona machapisho yako, si namba wala wasifu wako.",
   "native.making": "Inaunda…",
   "info.similar": "Chaneli zinazofanana",
   "info.calendar": "Kalenda",

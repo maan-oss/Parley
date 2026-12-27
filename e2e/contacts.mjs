@@ -61,8 +61,17 @@ for (const [n, vp, scheme, touch] of [["p", { width: 393, height: 852 }, "light"
   await page.reload(); await check(n + " both still there after a reload", Promise.all([page.getByText("Sam from climbing").first().waitFor({ timeout: T }), page.locator("[data-outside]").getByText("Aunt Rose").waitFor({ timeout: T })]));
   await page.locator("[data-outside]").getByText("Aunt Rose").click(); await page.locator("[data-contact-edit]").waitFor({ timeout: T }); await s("4edit");
   log((await page.locator("#contact-phone").inputValue()).replace(/\D/g, "") === "412345678", n + " her number is there", await page.locator("#contact-phone").inputValue());
+  // A photo of the person's own for her: only they see it, sealed before it leaves.
+  const ups = []; page.on("request", (r) => { const b = r.postDataBuffer(); if (b && b.length > 500) ups.push(b); });
+  const png = Buffer.from((await page.evaluate(() => { const c = document.createElement("canvas"); c.width = c.height = 640; const x = c.getContext("2d"); x.fillStyle = "#e8964a"; x.fillRect(0, 0, 640, 640); x.fillStyle = "#3468be"; x.beginPath(); x.arc(320, 280, 150, 0, 7); x.fill(); return c.toDataURL("image/png").split(",")[1]; })), "base64");
+  await page.locator('[data-contact-photo="gallery"]').setInputFiles({ name: "rose.png", mimeType: "image/png", buffer: png });
+  await page.getByRole("button", { name: "Save photo", exact: true }).click({ timeout: T }); await s("5photo");
   await page.locator("#contact-last").fill("Hill"); await save.click(); await check(n + " a new last name", page.locator("[data-outside]").getByText("Aunt Hill").waitFor({ timeout: T })); await page.waitForTimeout(700);
-  await page.locator("[data-outside]").getByText("Aunt Hill").click(); await page.getByText("Delete contact", { exact: true }).click(); await page.waitForTimeout(600); await page.getByRole("button", { name: "Delete", exact: true }).last().click();
+  await check(n + " her photo shows in the list", page.locator("[data-outside] img").first().waitFor({ timeout: T }));
+  log(ups.length > 0 && !ups.some((b) => b.includes(Buffer.from([0xff, 0xd8, 0xff])) || b.includes("JFIF") || b.includes("WEBP")), n + " and it left this device sealed");
+  await page.reload(); await check(n + " and after a reload", page.locator("[data-outside] img").first().waitFor({ timeout: T })); await s("6photolist");
+  await page.locator("[data-outside]").getByText("Aunt Hill").click(); await page.locator("[data-contact-edit]").waitFor({ timeout: T }); await s("7photoedit");
+  await page.getByText("Delete contact", { exact: true }).click(); await page.waitForTimeout(600); await page.getByRole("button", { name: "Delete", exact: true }).last().click();
   await check(n + " deleted", page.locator("[data-outside]").waitFor({ state: "detached", timeout: T }));
   await page.context().close();
 }

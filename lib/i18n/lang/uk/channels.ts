@@ -185,7 +185,6 @@ export const uk: Translation<typeof en> = {
   "insights.top": "Найпопулярніші дописи за 30 днів",
   "insights.noPosts": "За останні 30 днів нічого не опубліковано.",
   "native.createSub": "Публікуйте для всіх, хто на нього підписаний",
-  "native.createNote": "Будь-хто в Parley може знайти його й підписатися. Підписники бачать ваші дописи, а не ваш номер чи профіль.",
   "native.making": "Створення…",
   "info.similar": "Схожі канали",
   "info.calendar": "Календар",

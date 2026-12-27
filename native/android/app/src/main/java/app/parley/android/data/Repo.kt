@@ -691,11 +691,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     fun profileName(id: String): String? = if (ContactCards.nickname(id) != null) engine.person(id)?.name else null
 
     /** Someone the person named themselves shows by that name (lib/contact-cards.ts withCards). */
-    private fun named(p: uniffi.parley_core.Person): uniffi.parley_core.Person = ContactCards.nickname(p.id)?.let { p.copy(name = it) } ?: p
+    private fun named(p: uniffi.parley_core.Person): uniffi.parley_core.Person = ContactCards.cards.value[p.id]?.let { p.copy(name = it.nickname.ifEmpty { p.name }, photo = it.photo.ifEmpty { p.photo }) } ?: p
     private fun named(rows: List<ChatRow>): List<ChatRow> {
         val cards = ContactCards.cards.value
         if (cards.isEmpty()) return rows
-        return rows.map { r -> if (r.kind == "direct") r.otherId?.let { cards[it]?.nickname?.takeIf { n -> n.isNotEmpty() } }?.let { r.copy(name = it) } ?: r else r }
+        return rows.map { r -> if (r.kind == "direct") r.otherId?.let { cards[it] }?.let { r.copy(name = it.nickname.ifEmpty { r.name }, photo = it.photo.ifEmpty { r.photo }) } ?: r else r }
     }
     private fun forgetPeople() = synchronized(people) { people.clear() }
     fun chat(id: String): ChatRow? = _chats.value.firstOrNull { it.id == id } ?: engine.chat(id)

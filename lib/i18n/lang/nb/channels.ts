@@ -171,7 +171,6 @@ export const nb: Translation<typeof en> = {
   "insights.top": "Mest sette innlegg, siste 30 dager",
   "insights.noPosts": "Ingenting er lagt ut de siste 30 dagene.",
   "native.createSub": "Publiser for alle som følger den",
-  "native.createNote": "Alle på Parley kan finne og følge den. Følgere ser innleggene dine, ikke nummeret eller profilen din.",
   "native.making": "Oppretter …",
   "info.similar": "Lignende kanaler",
   "info.calendar": "Kalender",

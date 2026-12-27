@@ -1,7 +1,7 @@
 // How every menu comes and goes, as in the Android app (MenuMorph.kt): motion/menu.ts of @moerat/liquid-glass (MIT, unzoid), its
 // springs, its moments and its shapes. A drop of glass leaves the middle of the key, is thrown a little past its place, and swells
-// into the card, the words coming into focus on it; closing, it is drawn back into the key, which gives a little as it lands. The
-// key stays where it is. One outline cuts a pane of glass, written once a frame.
+// into the card, the words coming into focus on it, and the key is pulled along and goes into it; closing, the key comes out of the
+// glass again. One outline cuts a pane of glass, written once a frame.
 
 import { Spring, runner } from "./glass-motion";
 
@@ -22,6 +22,8 @@ class Morph {
   private swell = new Spring(1);
   private round = new Spring(1);
   private label = new Spring(0);
+  private trigger = new Spring(1);
+  private tug = new Spring(0);
   private opening = true;
   private since = 0;
   private main(s: Spring, to: number) {
@@ -36,6 +38,8 @@ class Morph {
     this.main(this.round, 1);
     this.swell.to(2, 0.21, 1);
     this.label.to(on ? 1 : 0, on ? 0.21 : 0.114, 1);
+    this.main(this.trigger, on ? 0 : 1);
+    this.tug.to(on ? 0 : 1, 0.49, 0.8);
   }
   // A spring that turns for home at its own moment, even in the middle of a long frame.
   private later(s: Spring, was: number, dt: number, at: number, turn: () => void): boolean {
@@ -55,10 +59,35 @@ class Morph {
     const c = this.later(this.kick, was, dt, 0.07, () => this.main(this.kick, 0));
     const d = this.later(this.swell, was, dt, this.opening ? 0.084 : 0.07, () => this.swell.to(1, 0.315, 0.8));
     const e = this.later(this.round, was, dt, 0.07, () => this.main(this.round, this.opening ? 0 : 1));
-    return a || b || c || d || e;
+    const f = this.trigger.step(dt);
+    const g = this.later(this.tug, was, dt, 0.105, () => this.tug.to(0, 0.49, 0.8));
+    return a || b || c || d || e || f || g;
   }
   get gone() {
     return !this.opening && this.open.value < 0.02;
+  }
+  // The key itself while its menu is up: pulled along by the drop, touching its rounded end, and shrinking into it until it is gone.
+  key(p: Box, b: Box, f: Frame): { x: number; y: number; scale: number } {
+    const h = Math.max(0, this.open.value);
+    const to = mid(p);
+    const from = mid(b);
+    const down = to.y >= from.y;
+    const throws = (down ? 1 : -1) * Math.max(0.5, clamp((p.h - 60) / 140));
+    const flight = smooth((h - 0.06) / 0.2);
+    const scale = mix(1, Math.max(0, this.trigger.value), flight);
+    let x = (to.x - from.x) * 0.25 * h;
+    let y = (to.y - from.y) * 0.25 * h - 40 * throws * this.tug.value * scale;
+    if (scale > 0) {
+      const { panel } = f;
+      const r = Math.min(panel.w, panel.h) / 2;
+      const vx = panel.x + panel.w / 2 - from.x - x;
+      const vy = panel.y + r + (panel.h - 2 * r) * (down ? 0 : 1) - from.y - y;
+      const reach = 0.86 * (r + (Math.min(b.w, b.h) * scale) / 2);
+      const join = clamp(1 - reach / Math.max(1, Math.hypot(vx, vy))) * clamp(Math.abs(this.open.velocity) / 3);
+      x += vx * join;
+      y += vy * join;
+    }
+    return { x: x * flight, y: y * flight, scale };
   }
   frame(p: Box, b: Box, radius: number): Frame {
     const h = Math.max(0, this.open.value);
@@ -96,6 +125,8 @@ function rounded(b: Box, r0: number): string {
   return `M${n(b.x + r)} ${n(b.y)}H${n(b.x + b.w - r)}${a}${n(b.x + b.w)} ${n(b.y + r)}V${n(b.y + b.h - r)}${a}${n(b.x + b.w - r)} ${n(b.y + b.h)}H${n(b.x + r)}${a}${n(b.x)} ${n(b.y + b.h - r)}V${n(b.y + r)}${a}${n(b.x + r)} ${n(b.y)}Z`;
 }
 
+const KEYS = ".glass, .crisp-face, .bar-button, .glass-tile, .metal, .metal-sheen, .head-key";
+
 export type Melt = { open: () => void; close: () => Promise<void>; drop: () => void };
 
 /**
@@ -130,8 +161,21 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
   const words = [...menu.children] as HTMLElement[];
   // Every part turns about the middle of the card, so the parts keep their places in it at any scale.
   const pivot = words.map((w) => `${box.w / 2 - w.offsetLeft}px ${box.h / 2 - w.offsetTop}px`);
-  // The key gives a little as the glass lands back in it (`scale`, apart from its own press on `transform`).
-  const land = () => opener?.isConnected && opener.animate([1, 1.07, 0.985, 1].map((v) => ({ scale: String(v) })), { duration: 320, easing: "ease-in-out" });
+  // Only a key of glass goes into its menu: a row, a message or plain words stay where they are. Added on top of its own press.
+  const goes = opener && from.width <= 120 && from.height <= 80 && opener.matches(KEYS) ? opener : null;
+  let ride: Animation | null = null;
+  const carry = (f: Frame) => {
+    if (!goes?.isConnected) return;
+    const k = m.key(panel, key, f);
+    const s = Math.max(0.001, k.scale);
+    const at = { transform: `translate(${k.x.toFixed(1)}px, ${k.y.toFixed(1)}px) scale(${s.toFixed(3)})`, opacity: String(clamp(k.scale * 1.4)) };
+    if (ride) (ride.effect as KeyframeEffect).setKeyframes([at, at]);
+    else ride = goes.animate([at, at], { duration: 1, fill: "forwards" });
+  };
+  const back = () => {
+    ride?.cancel();
+    ride = null;
+  };
   const show = (on: boolean) => {
     if (on === up) return;
     up = on;
@@ -151,6 +195,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
     shade.setAttribute("d", d);
     line.setAttribute("d", d);
     pane.style.setProperty("--thick", `${(f.thick * 100).toFixed(0)}%`);
+    carry(f);
     host.style.opacity = f.seen.toFixed(3);
     pane.style.clipPath = d ? `path("${d}")` : "";
     const inner = rounded({ x: f.panel.x - panel.x, y: f.panel.y - panel.y, w: f.panel.w, h: f.panel.h }, f.corner);
@@ -166,7 +211,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
     const more = m.step(dt);
     if (done && m.gone) {
       show(false);
-      land();
+      back();
       done();
       done = null;
       return false;
@@ -196,6 +241,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
     drop: () => {
       run.stop();
       show(false);
+      back();
     },
   };
 }

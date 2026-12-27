@@ -84,7 +84,7 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
             SettingRow(Lucide.search, t("thread.search.inChat")) { nav.toThread(chatId, find = true) }
             SettingRow(Lucide.star, t("chats.starred")) { nav.push(Route.Starred(chatId)) }
             SettingRow(Lucide.clock, t("thread.disappearing.title"), app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off")) { nav.push(Route.Timer(chatId)) }
-            SettingRow(Lucide.lockKeyhole, if (chat?.locked == true) t("info.lock.unlockAction") else t("info.lock.lockAction"), if (chat?.locked == true) null else t("info.native.lockHint"), last = true) { nav.push(Route.LockChat(chatId, chat?.locked != true)) }
+            SettingRow(Lucide.lockKeyhole, if (chat?.locked == true) t("info.lock.unlockAction") else t("info.lock.lockAction"), null, last = true) { nav.push(Route.LockChat(chatId, chat?.locked != true)) }
         }
         if (info?.iAmAdmin == true && chat?.exited != true) Group {
             SettingRow(Lucide.pencil, t("groups.admin.editInfo")) { nav.push(Route.EditGroup(chatId)) }

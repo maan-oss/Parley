@@ -254,7 +254,7 @@ internal fun ComposerDock(
     // it under the status bar. Its photos scroll at either.
     var galleryTall by remember { mutableStateOf(false) }
     if (!gallery && galleryTall) galleryTall = false
-    val galleryH = if (galleryTall) win.height - WindowInsets.statusBars.getTop(density) - with(density) { 72.dp.roundToPx() } else maxOf(base, (win.height * 0.58f).toInt())
+    val galleryH = if (galleryTall) win.height - (app.parley.android.ui.components.pageTop() + app.parley.android.ui.components.framedRoom()).let { with(density) { (it + 72.dp).roundToPx() } } else maxOf(base, (win.height * 0.58f).toInt())
     // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
     // sits on it, or on the keys when they are higher.
     val hold = remember { Animatable(0f) }

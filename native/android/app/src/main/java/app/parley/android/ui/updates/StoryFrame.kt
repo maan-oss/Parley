@@ -85,7 +85,7 @@ internal object StoryMeasure {
 @Composable
 internal fun storyInsets(): Pair<Float, Float> {
     val d = LocalDensity.current
-    return WindowInsets.statusBars.getTop(d) / d.density to WindowInsets.navigationBars.getBottom(d) / d.density
+    return app.parley.android.ui.components.pageTop().value to app.parley.android.ui.components.pageFoot().value
 }
 
 /** Rides on the keyboard: `rest` is how far this stands above the foot of the screen (dp) with the keys away. */

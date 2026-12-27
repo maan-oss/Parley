@@ -106,7 +106,7 @@ fun TitledList(
         }
     }
     val morph by animateFloatAsState(if (small.value) 1f else 0f, TitleSpring, label = "morph")
-    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val statusTop = app.parley.android.ui.components.pageTop()
     val composedHeadH = headH
     // search-fold.tsx: a search lifted, the title goes up by as much as the field does and fades as it goes. One curve for all of
     // it, and the list's own room at the top follows the same curve, so on Cancel nothing lands after the rest or jumps.
@@ -145,7 +145,7 @@ fun TitledList(
             modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
             // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
             // one), with room to spare, so the last row (Sign out) scrolls fully into view.
-            contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp else bottom),
+            contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + app.parley.android.ui.components.pageFoot() + 16.dp else bottom),
             content = content,
         )
         GlassOver(behind) {
@@ -418,7 +418,7 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
         return
     }
     // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
-    if (morph != null) TopVeil(WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 58.dp, morph)
+    if (morph != null) TopVeil(app.parley.android.ui.components.pageTop() + 58.dp, morph)
     Box(modifier.fillMaxWidth().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             val back = !app.parley.android.ui.nav.LocalNoBack.current
@@ -477,7 +477,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     val density = androidx.compose.ui.platform.LocalDensity.current
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     // In a drawer the name stands on the drawer itself, with no glass of its own, so what scrolls is gone by its foot.
-    val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val status = app.parley.android.ui.components.pageTop()
     val fade = if (app.parley.android.ui.nav.LocalInSheet.current) Modifier.fadeUnder { headH } else Modifier.edgeTop(status)
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().ground(P.colors)) {

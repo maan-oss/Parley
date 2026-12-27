@@ -171,7 +171,6 @@ export const si: Translation<typeof en> = {
   "insights.top": "වැඩිපුරම බැලූ පළ කිරීම්, පසුගිය දින 30",
   "insights.noPosts": "පසුගිය දින 30 තුළ කිසිවක් පළ කර නැත.",
   "native.createSub": "එය අනුගමනය කරන සැමට පළ කරන්න",
-  "native.createNote": "Parley හි ඕනෑම කෙනෙකුට එය සොයාගෙන අනුගමනය කළ හැක. අනුගාමිකයින් ඔබේ පළ කිරීම් දකී, ඔබේ අංකය හෝ පැතිකඩ නොවේ.",
   "native.making": "සාදමින්…",
   "info.similar": "සමාන නාලිකා",
   "info.calendar": "දින දර්ශනය",

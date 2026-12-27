@@ -1346,7 +1346,7 @@ object PlanComposer {
         val d = s.d
         val c = P.colors
         val scope = rememberCoroutineScope()
-        val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val top = app.parley.android.ui.components.pageTop()
         val context = androidx.compose.ui.platform.LocalContext.current
         val me = ParleyApp.instance.repo.me.value
         val accent = PlanTint.accent(PlanTint.of(d.cover, d.photo))
@@ -1495,7 +1495,7 @@ object PlanComposer {
     private fun Preview(s: Session) {
         val d = s.d
         val scope = rememberCoroutineScope()
-        val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val top = app.parley.android.ui.components.pageTop()
         val me = ParleyApp.instance.repo.me.value
         val plan = remember(d) { draftPlan(d) }
         val going = remember(d) { JSONObject().put("name", me?.name.orEmpty()).put("choice", "yes").put("can", JSONArray(d.times.indices.toList())).put("bring", JSONArray()) }
@@ -1519,7 +1519,7 @@ object PlanComposer {
     /** Made: the invitation as a card, and the ways to send its link (Apple Invites' Invite Guests). */
     @Composable
     private fun Ready(m: PlanSheet.Made, nav: Navigator?) {
-        val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+        val top = app.parley.android.ui.components.pageTop()
         Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(top = top + 62.dp, bottom = 32.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                 // The card lands with a little spring, as the plan is made.

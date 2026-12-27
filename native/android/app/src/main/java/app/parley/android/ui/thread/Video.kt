@@ -75,7 +75,7 @@ import java.io.File
 /** A video full screen: opened (decrypted) on the phone, then played with Media3. Tap to pause, X to close. */
 @OptIn(UnstableApi::class)
 @Composable
-fun VideoViewer(id: String, src: String, onClose: () -> Unit) {
+fun VideoViewer(id: String, src: String, who: ViewerWho? = null, more: List<app.parley.android.ui.components.MenuItem> = emptyList(), onClose: () -> Unit) {
     val context = LocalContext.current
     var file by remember(src) { mutableStateOf<File?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -116,8 +116,10 @@ fun VideoViewer(id: String, src: String, onClose: () -> Unit) {
                 Icon(LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 30.dp, filled = true)
             }
         }
-        Box(Modifier.align(Alignment.TopStart).statusBarsPadding().padding(12.dp).size(44.dp).glassDark(CircleShape).press(onClick = onClose), contentAlignment = Alignment.Center) {
-            Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
+        app.parley.android.ui.components.BarMarks(false)
+        // On its own black, in glass for the dark whatever the page is.
+        androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark) {
+            ViewerTop(who, more, Modifier.align(Alignment.TopCenter), onClose)
         }
     }
 }

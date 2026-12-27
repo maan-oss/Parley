@@ -75,7 +75,7 @@ export const de: Translation<typeof en> = {
   "favorites.removed": "{name} aus Favoriten entfernt",
   "favorites.full": "Die Favoriten sind voll ({max}). Entfernen Sie zuerst einen.",
   "favorites.edit": "Favoriten bearbeiten",
-  "favorites.editNote": "Die Personen und Gruppen, die Sie auswählen, in Ihrer Reihenfolge. Sie erscheinen unter Favoriten in Chats, und die Personen oben in Anrufe. Ziehen Sie einen Eintrag am Griff, um ihn zu verschieben.",
+  "favorites.editNote": "Die Personen und Gruppen, die Sie auswählen, in Ihrer Reihenfolge.",
   "favorites.none": "Noch keine Favoriten",
   "favorites.noneHint": "Fügen Sie die Personen und Gruppen hinzu, mit denen Sie am meisten schreiben, um sie mit einem Tippen zu erreichen.",
   "favorites.emptyAction": "Favoriten hinzufügen",
@@ -324,10 +324,8 @@ export const de: Translation<typeof en> = {
   "feedback.category": "Worum geht es?",
   "feedback.optional": "Optional", // en
   "feedback.label": "Was ist passiert?",
-  "feedback.placeholder": "Zum Beispiel: Nachdem ich einen Chat archiviert habe, lässt sich die Liste nicht mehr scrollen.",
   "feedback.tooShort": "Schreiben Sie ein paar Worte dazu, was passiert ist.",
   "feedback.limit": "Sie haben in der letzten Stunde mehrere Meldungen gesendet. Versuchen Sie es etwas später noch einmal.",
-  "feedback.note": "Auf dem Weg zu uns verschlüsselt. Ihre Nachrichten sind nie dabei.",
   "feedback.send": "Meldung senden",
   "feedback.sending": "Wird gesendet…",
   "feedback.thanksTitle": "Danke für Ihre Rückmeldung",
@@ -394,7 +392,7 @@ export const de: Translation<typeof en> = {
   "reminder.remove": "Erinnerung entfernen",
   "reminder.removed": "Erinnerung entfernt",
   "reminder.badTime": "Wählen Sie eine Zeit zwischen einer Minute ab jetzt und einem Jahr.",
-  "reminder.note": "Nur Sie sehen diese Erinnerung. Worum es geht, ist auf Ihren Geräten verschlüsselt: Der Parley-Server speichert nur, wann er Sie erinnern soll.",
+  "reminder.note": "Nur Sie sehen diese Erinnerung.",
   "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} in {chat}: {text}", // en
   "reminder.from": "Eine Nachricht von {name}",

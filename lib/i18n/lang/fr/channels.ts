@@ -176,7 +176,6 @@ export const fr: Translation<typeof en> = {
   "insights.top": "Publications les plus vues, 30 derniers jours",
   "insights.noPosts": "Rien n’a été publié ces 30 derniers jours.",
   "native.createSub": "Publiez pour tous ceux qui la suivent",
-  "native.createNote": "Tout le monde sur Parley peut la trouver et la suivre. Les abonnés voient vos publications, pas votre numéro ni votre profil.",
   "native.making": "Création…",
   "info.similar": "Chaînes similaires",
   "info.calendar": "Calendrier",

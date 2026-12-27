@@ -82,32 +82,35 @@ fun callBarShown(): Boolean {
 fun CallBarHost() {
     val group by GroupCalls.view.collectAsStateWithLifecycle()
     val view by Calls.view.collectAsStateWithLifecycle()
-    AnimatedVisibility(CallUi.minimised && (view != null || group != null), enter = fadeIn(tween(220)) + slideInVertically(tween(260)) { -it / 2 }, exit = fadeOut(tween(180)) + slideOutVertically(tween(220)) { -it / 2 }) {
-        val v = view
-        val g = group
+    // A call that has just ended keeps its words while the frame goes.
+    var lastView by remember { mutableStateOf<Calls.View?>(null) }
+    var lastGroup by remember { mutableStateOf<GroupCalls.View?>(null) }
+    if (view != null || group != null) { lastView = view; lastGroup = group }
+    val v = view ?: lastView.takeIf { group == null }
+    val g = group ?: lastGroup
+    val ended = view == null && group == null
         if (v != null) {
-            val now = rememberNow(v.phase == Calls.Phase.Live)
+            val now = rememberNow(!ended && v.phase == Calls.Phase.Live)
             val status = when {
                 v.phase == Calls.Phase.Live && v.note.isEmpty() -> clock(now - v.since)
                 v.note.isNotEmpty() -> v.note
                 else -> t("calls.mini.label")
             }
-            CallBar(v.name, v.hue, v.photo, status, v.muted, onOpen = { CallUi.minimised = false },
+            CallBar(v.name, status, v.muted, onOpen = { CallUi.minimised = false },
                 onMute = if (v.phase == Calls.Phase.Ended) null else ({ Calls.toggleMute() }), onEnd = { Calls.hangUp() },
                 endLabel = t("calls.control.end"), muteLabel = if (v.muted) t("calls.control.unmute") else t("calls.control.mute"))
         } else if (g != null) {
-            val now = rememberNow(g.phase == GroupCalls.Phase.Live)
+            val now = rememberNow(!ended && g.phase == GroupCalls.Phase.Live)
             val status = when {
                 g.note.isNotEmpty() -> g.note
                 g.phase == GroupCalls.Phase.Live && g.members.isNotEmpty() -> clock(now - g.since) + ", " + t("group-call.banner.count", "count" to g.members.size + 1)
                 g.phase == GroupCalls.Phase.Live -> t("calls.room.waiting")
                 else -> t("calls.status.joining")
             }
-            CallBar(g.chatName, g.chatHue, "", status, g.muted, onOpen = { CallUi.minimised = false },
+            CallBar(g.chatName, status, g.muted, onOpen = { CallUi.minimised = false },
                 onMute = if (g.phase == GroupCalls.Phase.Ended) null else ({ GroupCalls.toggleMute() }), onEnd = { GroupCalls.leave() },
                 endLabel = t("calls.control.leave"), muteLabel = if (g.muted) t("calls.control.unmute") else t("calls.control.mute"))
         }
-    }
 }
 
 @Composable

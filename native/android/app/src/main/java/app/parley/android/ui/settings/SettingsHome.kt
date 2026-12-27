@@ -107,8 +107,8 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
     val density = LocalDensity.current
     val state = rememberLazyListState()
     state.StartsOver()
-    val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    val foot = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val top = app.parley.android.ui.components.pageTop()
+    val foot = app.parley.android.ui.components.pageFoot()
     val behind = rememberGlassSource(c.background)
     var searching by rememberSaveable { mutableStateOf(false) }
     val open = remember { Animatable(if (searching) 1f else 0f) }

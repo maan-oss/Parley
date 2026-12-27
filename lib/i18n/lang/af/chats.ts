@@ -75,7 +75,7 @@ export const af: Translation<typeof en> = {
   "favorites.removed": "{name} uit Gunstelinge verwyder",
   "favorites.full": "Gunstelinge is vol ({max}). Verwyder eers een.",
   "favorites.edit": "Wysig Gunstelinge",
-  "favorites.editNote": "Die mense en groepe wat u kies, in u volgorde. Hulle wys onder Gunstelinge in Klets, en die mense boaan Oproepe. Sleep een aan sy handvatsel om dit te skuif.",
+  "favorites.editNote": "Die mense en groepe wat u kies, in u volgorde.",
   "favorites.none": "Nog geen gunstelinge nie",
   "favorites.noneHint": "Voeg die mense en groepe by met wie u die meeste praat, om hulle met een tik te bereik.",
   "favorites.emptyAction": "Voeg gunstelinge by",
@@ -324,10 +324,8 @@ export const af: Translation<typeof en> = {
   "feedback.category": "Waaroor gaan dit?",
   "feedback.optional": "Opsioneel",
   "feedback.label": "Wat het gebeur?",
-  "feedback.placeholder": "Byvoorbeeld: nadat ek ’n klets geargiveer het, het die lys opgehou rol.",
   "feedback.tooShort": "Voeg ’n paar woorde oor wat gebeur het, by.",
   "feedback.limit": "U het die afgelope uur verskeie verslae gestuur. Probeer weer ’n bietjie later.",
-  "feedback.note": "Geënkripteer op pad na ons. Jou boodskappe word nooit saamgestuur nie.",
   "feedback.send": "Stuur verslag",
   "feedback.sending": "Stuur…",
   "feedback.thanksTitle": "Dankie dat u ons laat weet het",
@@ -394,7 +392,7 @@ export const af: Translation<typeof en> = {
   "reminder.remove": "Verwyder herinnering",
   "reminder.removed": "Herinnering verwyder",
   "reminder.badTime": "Kies ’n tyd vanaf een minuut van nou af tot ’n jaar vooruit.",
-  "reminder.note": "Net u sien hierdie herinnering. Waaroor dit gaan, is op u toestelle geënkripteer: Parley se bediener hou net wanneer om u te herinner.",
+  "reminder.note": "Net u sien hierdie herinnering.",
   "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} in {chat}: {text}", // en
   "reminder.from": "’n Boodskap van {name}",

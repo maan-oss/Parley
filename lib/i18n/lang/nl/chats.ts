@@ -75,7 +75,7 @@ export const nl: Translation<typeof en> = {
   "favorites.removed": "{name} verwijderd uit favorieten",
   "favorites.full": "Favorieten zijn vol ({max}). Verwijder er eerst een.",
   "favorites.edit": "Favorieten bewerken",
-  "favorites.editNote": "De mensen en groepen die u kiest, in uw volgorde. Ze staan onder Favorieten in Chats, en de mensen bovenaan bij Oproepen. Sleep er een aan de greep om hem te verplaatsen.",
+  "favorites.editNote": "De mensen en groepen die u kiest, in uw volgorde.",
   "favorites.none": "Nog geen favorieten",
   "favorites.noneHint": "Voeg de mensen en groepen toe met wie u het meest praat, om ze met één tik te bereiken.",
   "favorites.emptyAction": "Favorieten toevoegen",
@@ -324,10 +324,8 @@ export const nl: Translation<typeof en> = {
   "feedback.category": "Waar gaat het over?",
   "feedback.optional": "Optioneel",
   "feedback.label": "Wat is er gebeurd?",
-  "feedback.placeholder": "Bijvoorbeeld: nadat ik een chat had gearchiveerd, stopte de lijst met scrollen.",
   "feedback.tooShort": "Voeg een paar woorden toe over wat er is gebeurd.",
   "feedback.limit": "U heeft het afgelopen uur meerdere meldingen verstuurd. Probeer het later nog eens.",
-  "feedback.note": "Versleuteld onderweg naar ons. Je berichten worden nooit meegestuurd.",
   "feedback.send": "Melding versturen",
   "feedback.sending": "Versturen…",
   "feedback.thanksTitle": "Bedankt voor uw melding",
@@ -394,7 +392,7 @@ export const nl: Translation<typeof en> = {
   "reminder.remove": "Herinnering verwijderen",
   "reminder.removed": "Herinnering verwijderd",
   "reminder.badTime": "Kies een tijdstip tussen over een minuut en over een jaar.",
-  "reminder.note": "Alleen u ziet deze herinnering. Waar het over gaat, is versleuteld op uw apparaten: de server van Parley bewaart alleen wanneer u herinnerd moet worden.",
+  "reminder.note": "Alleen u ziet deze herinnering.",
   "reminder.body": "{name}: {text}", // en
   "reminder.bodyIn": "{name} in {chat}: {text}", // en
   "reminder.from": "Een bericht van {name}",

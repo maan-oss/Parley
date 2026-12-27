@@ -5,7 +5,9 @@
 // The same words sealed twice give two different ciphertexts, so each opened or sealed value is remembered against its
 // ciphertext: sealing words this device already holds sealed gives the same ciphertext back, and a list that didn't change
 // compares equal to the server's (lib/sync-hash.ts).
+import { mediaKey, mediaRecordOf, payloadMediaOf, rememberMediaKey } from "./media";
 import { openWith, sealWith } from "./secret";
+import { photoFileId } from "../photo-path";
 import type { BroadcastList, ChatFolder, Settings } from "../types";
 import type { ChatLabel } from "../labels";
 import type { QuickReply } from "../business";
@@ -77,7 +79,15 @@ export async function sealQuickReplies(list: QuickReply[]): Promise<string> {
 // ----- Contact cards (lib/contact-cards.ts) -----
 
 export async function sealContacts(cards: ContactCards): Promise<string> {
-  return Object.keys(cards).length ? seal(cards) : "";
+  const out: ContactCards = {};
+  for (const [id, card] of Object.entries(cards)) {
+    // A photo chosen here: its file's key goes with it, for the person's other devices.
+    const file = card.photo && !card.k ? photoFileId(card.photo) : null;
+    const record = file ? await mediaKey(file) : undefined;
+    const media = record && payloadMediaOf(record, false);
+    out[id] = media ? { ...card, k: media.k, t: media.t } : card;
+  }
+  return Object.keys(out).length ? seal(out) : "";
 }
 
 export async function openSettings(settings: Settings): Promise<Settings> {
@@ -89,7 +99,15 @@ export async function openSettings(settings: Settings): Promise<Settings> {
   }
   if (settings.contactsCipher) {
     const cards = await open<ContactCards>(settings.contactsCipher);
-    out = { ...out, contactCards: cleanCards(cards) };
+    const clean = cleanCards(cards);
+    // The keys of the photos chosen for people go where files are opened from.
+    for (const c of Object.values(clean)) {
+      const file = c.k && c.t ? photoFileId(c.photo) : null;
+      if (!file || (await mediaKey(file))) continue;
+      const record = mediaRecordOf({ k: c.k!, t: c.t! });
+      if (record) await rememberMediaKey(file, record);
+    }
+    out = { ...out, contactCards: clean };
   }
   return out;
 }

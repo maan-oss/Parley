@@ -171,7 +171,6 @@ export const de: Translation<typeof en> = {
   "insights.top": "Meistgesehene Beiträge, letzte 30 Tage",
   "insights.noPosts": "In den letzten 30 Tagen wurde nichts gepostet.",
   "native.createSub": "Poste für alle, die ihm folgen",
-  "native.createNote": "Jeder auf Parley kann ihn finden und ihm folgen. Follower sehen deine Beiträge, nicht deine Nummer oder dein Profil.",
   "native.making": "Wird erstellt …",
   "info.similar": "Ähnliche Kanäle",
   "info.calendar": "Kalender",

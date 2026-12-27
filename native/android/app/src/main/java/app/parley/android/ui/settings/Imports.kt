@@ -688,14 +688,6 @@ private fun ImportedLines(chat: JSONObject, messages: List<JSONObject>) {
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val bubbleMax = (maxWidth - 24.dp) * 0.84f
         LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 32.dp)) {
-            item(key = "note") {
-                Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
-                    Row(Modifier.widthIn(max = 420.dp).fillMaxWidth(0.92f).glass(c, RoundedCornerShape(14.dp)).padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Icon(Lucide.lock, c.mutedForeground, Modifier.padding(top = 2.dp), size = 13.dp)
-                        Txt(t("settings.import.viewer.note"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground)
-                    }
-                }
-            }
             itemsIndexed(lines, key = { i, _ -> i }) { _, line ->
                 when (line) {
                     is Line.Day -> Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) { DayPill(Fmt.dayLabel(line.at)) }

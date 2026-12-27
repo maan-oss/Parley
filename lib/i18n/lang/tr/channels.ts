@@ -171,7 +171,6 @@ export const tr: Translation<typeof en> = {
   "insights.top": "En çok görülen gönderiler, son 30 gün",
   "insights.noPosts": "Son 30 günde hiçbir şey paylaşılmadı.",
   "native.createSub": "Onu takip eden herkes için paylaş",
-  "native.createNote": "Parley’de herkes onu bulup takip edebilir. Takipçiler numaranı veya profilini değil, gönderilerini görür.",
   "native.making": "Oluşturuluyor…",
   "info.similar": "Benzer kanallar",
   "info.calendar": "Takvim",

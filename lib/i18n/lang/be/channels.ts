@@ -185,7 +185,6 @@ export const be: Translation<typeof en> = {
   "insights.top": "Самыя папулярныя допісы за 30 дзён",
   "insights.noPosts": "За апошнія 30 дзён нічога не апублікавана.",
   "native.createSub": "Публікуйце для ўсіх, хто на яго падпісаны",
-  "native.createNote": "Любы ў Parley можа знайсці яго і падпісацца. Падпісчыкі бачаць вашы допісы, а не ваш нумар ці профіль.",
   "native.making": "Ствараецца…",
   "info.similar": "Падобныя каналы",
   "info.calendar": "Каляндар",

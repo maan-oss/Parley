@@ -11,6 +11,11 @@ export interface ContactCard {
   email?: string;
   address?: string;
   note?: string;
+  // A photo of the person's own for them: an encrypted file's path, with its key and type (filled in as the set is sealed,
+  // lib/e2e/own.ts). The server keeps a file it can't open.
+  photo?: string;
+  k?: string;
+  t?: string;
   // When it was last changed here (ms).
   at?: number;
 }
@@ -52,6 +57,13 @@ export function cleanCard(raw: unknown): ContactCard | null {
   if (address) out.address = address;
   const note = clean(r.note, CARD_LIMITS.note, true);
   if (note) out.note = note;
+  if (typeof r.photo === "string" && /^\/media\/[A-Za-z0-9_-]{8,64}$/.test(r.photo)) {
+    out.photo = r.photo;
+    if (typeof r.k === "string" && r.k.length <= 100 && typeof r.t === "string" && r.t.startsWith("image/") && r.t.length <= 40) {
+      out.k = r.k;
+      out.t = r.t;
+    }
+  }
   if (!Object.keys(out).length) return null;
   if (typeof r.at === "number" && Number.isFinite(r.at)) out.at = Math.round(r.at);
   return out;
@@ -78,24 +90,29 @@ export const phoneOk = (v: string) => !v.trim() || PHONE.test(v.trim());
 export const emailOk = (v: string) => !v.trim() || EMAIL.test(v.trim());
 
 // The app as the person sees it: someone they gave a name of their own shows by it, in their chat and everywhere else, with
-// their own name kept beside it (profileName) for their profile. The same state back when there are no names to show.
+// their own name kept beside it (profileName) for their profile, and by the photo chosen for them (theirs: profilePhoto). The
+// same state back when there are none to show.
 export function withCards<S extends { users: Record<Id, User>; chats: Chat[]; me: { id: Id }; settings: { contactCards?: ContactCards } }>(state: S): S {
   const cards = state.settings.contactCards;
   if (!cards) return state;
-  const named = Object.entries(cards).filter(([id, c]) => c.nickname && state.users[id] && id !== state.me.id);
+  const named = Object.entries(cards).filter(([id, c]) => (c.nickname || c.photo) && state.users[id] && id !== state.me.id);
   if (!named.length) return state;
   const users = { ...state.users };
-  const names = new Map<Id, string>();
+  const shown = new Map<Id, ContactCard>();
   for (const [id, c] of named) {
     const u = users[id];
-    names.set(id, c.nickname!);
-    users[id] = { ...u, name: c.nickname!, profileName: u.profileName ?? u.name };
+    shown.set(id, c);
+    users[id] = {
+      ...u,
+      ...(c.nickname ? { name: c.nickname, profileName: u.profileName ?? u.name } : {}),
+      ...(c.photo ? { photo: c.photo, profilePhoto: u.profilePhoto ?? u.photo } : {}),
+    };
   }
   const chats = state.chats.map((chat) => {
     if (chat.kind !== "direct") return chat;
     const other = chat.memberIds.find((m) => m !== state.me.id);
-    const name = other ? names.get(other) : undefined;
-    return name ? { ...chat, name } : chat;
+    const card = other ? shown.get(other) : undefined;
+    return card ? { ...chat, ...(card.nickname ? { name: card.nickname } : {}), ...(card.photo ? { photo: card.photo } : {}) } : chat;
   });
   return { ...state, users, chats };
 }

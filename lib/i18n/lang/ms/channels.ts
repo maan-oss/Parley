@@ -171,7 +171,6 @@ export const ms: Translation<typeof en> = {
   "insights.top": "Hantaran paling banyak dilihat, 30 hari lepas",
   "insights.noPosts": "Tiada hantaran dibuat dalam 30 hari lepas.",
   "native.createSub": "Siarkan kepada semua yang mengikutinya",
-  "native.createNote": "Sesiapa di Parley boleh menemui dan mengikutinya. Pengikut melihat siaran anda, bukan nombor atau profil anda.",
   "native.making": "Mencipta…",
   "info.similar": "Saluran serupa",
   "info.calendar": "Kalendar",

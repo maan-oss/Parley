@@ -171,7 +171,6 @@ export const hu: Translation<typeof en> = {
   "insights.top": "Legnézettebb bejegyzések, elmúlt 30 nap",
   "insights.noPosts": "Az elmúlt 30 napban nem tettek közzé semmit.",
   "native.createSub": "Közzététel mindenkinek, aki követi",
-  "native.createNote": "A Parley-n bárki megtalálhatja és követheti. A követők a bejegyzéseidet látják, nem a számodat vagy a profilodat.",
   "native.making": "Létrehozás…",
   "info.similar": "Hasonló csatornák",
   "info.calendar": "Naptár",

@@ -171,7 +171,6 @@ export const mk: Translation<typeof en> = {
   "insights.top": "Најгледани објави, последните 30 дена",
   "insights.noPosts": "Во последните 30 дена не е објавено ништо.",
   "native.createSub": "Објавувајте за сите што го следат",
-  "native.createNote": "Секој на Parley може да го најде и следи. Следбениците ги гледаат вашите објави, не вашиот број или профил.",
   "native.making": "Се создава…",
   "info.similar": "Слични канали",
   "info.calendar": "Календар",

@@ -520,12 +520,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
           {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} />}
           {chat && (
             <ol role="list" className="mx-auto flex w-full max-w-[860px] flex-col px-3 pt-3 pb-8 md:px-6">
-              <li ref={top} className="flex justify-center pb-3">
-                <p className="glass flex max-w-[min(92%,420px)] items-start gap-2 rounded-[14px] px-3 py-2 text-[12.5px] leading-snug text-muted-foreground">
-                  <Lock size={13} className="mt-[2px] shrink-0" aria-hidden />
-                  {t("settings.import.viewer.note")}
-                </p>
-              </li>
+              <li ref={top} aria-hidden />
               {days.map((day) => (
                 <li key={`${day.at}-${offset + day.from}`}>
                   <section>

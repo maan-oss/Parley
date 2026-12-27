@@ -62,6 +62,9 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     private val motion = PressMotion()
     private var run: Job? = null
     private var still = false
+    /** While a menu this key opened is up: pulled into it (MenuMorph.key), and back out as it closes. */
+    var into: MenuMorph.Key? = null
+        set(v) { if (field !== v) { field = v; if (isAttached) invalidateDraw() } }
 
     /** A finger is on this piece, at `at` in px from its corner. */
     fun press(at: Offset) {
@@ -74,6 +77,9 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     }
 
     fun release() { motion.release(); go() }
+
+    /** Its box in the window, at rest. */
+    fun box(): androidx.compose.ui.geometry.Rect = requireLayoutCoordinates().let { it.localToWindow(Offset.Zero).let { o -> androidx.compose.ui.geometry.Rect(o.x, o.y, o.x + it.size.width, o.y + it.size.height) } }
 
     private fun requireDensityOf() = currentValueOf(androidx.compose.ui.platform.LocalDensity).density
 
@@ -109,6 +115,18 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     override fun onCancelPointerInput() { if (motion.held) release() }
 
     override fun ContentDrawScope.draw() {
+        val gone = into
+        if (gone != null) {
+            if (gone.scale < 0.02f || gone.alpha < 0.02f) return
+            val canvas = drawContext.canvas
+            canvas.save()
+            canvas.translate(center.x + gone.dx, center.y + gone.dy)
+            canvas.scale(gone.scale, gone.scale)
+            canvas.translate(-center.x, -center.y)
+            piece()
+            canvas.restore()
+            return
+        }
         val sx = motion.sx
         val sy = motion.sy
         val moved = !still && (abs(sx - 1f) > 1e-4f || abs(sy - 1f) > 1e-4f || abs(motion.dx) > 0.01f || abs(motion.dy) > 0.01f)

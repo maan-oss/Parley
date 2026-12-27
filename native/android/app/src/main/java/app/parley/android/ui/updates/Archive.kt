@@ -84,7 +84,6 @@ internal fun archiveSettings() = Sheets.show(t("status.archive.settings")) { clo
             }
         }
     }
-    Txt(t("status.archive.settingNote", "max" to 300), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 24.dp).offset(y = (-12).dp))
 }
 
 /** status-archive.tsx: the kept updates in a grid by month, newest first, each with its day. */
@@ -100,7 +99,7 @@ fun ArchiveScreen(nav: Navigator) {
     PillPage(header = { BackHeader(t("status.archive.title"), onBack = { nav.pop() }) { CircleButton(Lucide.settings2, t("status.archive.settings")) { archiveSettings() } } }) { top, fade ->
         LazyVerticalGrid(
             GridCells.Fixed(3), Modifier.fillMaxSize().then(fade),
-            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = top + 4.dp, bottom = 28.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
+            contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = top + 4.dp, bottom = 28.dp + app.parley.android.ui.components.pageFoot()),
             horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             if (!on) item(key = "off", span = { GridItemSpan(maxLineSpan) }) {

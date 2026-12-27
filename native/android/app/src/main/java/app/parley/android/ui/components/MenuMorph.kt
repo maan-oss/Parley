@@ -19,6 +19,8 @@ internal class MenuMorph {
     private val round = GlassSpring(1f)
     private val label = GlassSpring()
     private val veil = GlassSpring()
+    private val trigger = GlassSpring(1f)
+    private val tug = GlassSpring()
     private var opening = true
     private var since = 0f
 
@@ -26,7 +28,9 @@ internal class MenuMorph {
         opening = on
         since = 0f
         val end = if (on) 1f else 0f
-        if (still) { open.set(end); kick.set(0f); swell.set(1f); round.set(1f - end); label.set(end); veil.set(end); return }
+        if (still) { open.set(end); kick.set(0f); swell.set(1f); round.set(1f - end); label.set(end); veil.set(end); trigger.set(1f - end); tug.set(0f); return }
+        main(trigger, 1f - end)
+        if (on) tug.to(0f, 0.49f, 0.8f) else tug.to(1f, 0.49f, 0.8f)
         main(open, end)
         veil.to(end, 0.17f, 1f)
         kick.to(1f, 0.14f, 1f)
@@ -43,6 +47,8 @@ internal class MenuMorph {
         var m = open.step(dt)
         m = label.step(dt) || m
         m = veil.step(dt) || m
+        m = trigger.step(dt) || m
+        m = later(tug, was, dt, 0.105f) { tug.to(0f, 0.49f, 0.8f) } || m
         m = later(kick, was, dt, 0.07f) { main(kick, 0f) } || m
         m = later(swell, was, dt, if (opening) 0.084f else 0.07f) { swell.to(1f, 0.315f, 0.8f) } || m
         return later(round, was, dt, 0.07f) { main(round, if (opening) 0f else 1f) } || m
@@ -96,6 +102,38 @@ internal class MenuMorph {
             if (still) Offset.Zero else Offset(x + w / 2f - p.center.x, y + tall / 2f - p.center.y),
             smooth((h - 0.05f) / 0.5f),
         )
+    }
+
+    /** Where the key itself is while its menu is up: pulled along by the drop, shrinking into it until it is gone, and out of it again. */
+    class Key(val dx: Float, val dy: Float, val scale: Float, val alpha: Float)
+
+    fun key(p: Rect, b: Rect, d: Float): Key {
+        val h = max(0f, open.value)
+        val seed = b.height * 0.5f / max(1f, max(p.width, p.height))
+        val k = mix(seed, 1f, h)
+        val w = p.width * k
+        val tall = mix(p.width, p.height, h) * k
+        val down = p.center.y >= b.center.y
+        val throws = (if (down) 1f else -1f) * max(0.5f, ((p.height / d - 60f) / 140f).coerceIn(0f, 1f))
+        val dx = p.center.x - b.center.x
+        val dy = p.center.y - b.center.y
+        val x = b.center.x + dx * h - w / 2f
+        val y = b.center.y + dy * h + 80f * d * throws * kick.value * k * (1f - smooth((h - 0.35f) / 0.6f)) - tall / 2f
+        val flight = smooth((h - 0.06f) / 0.2f)
+        val left = mix(1f, max(0f, trigger.value), flight)
+        val radius = max(0f, min(w, tall) / 2f)
+        var tx = dx * 0.25f * h
+        var ty = dy * 0.25f * h - 40f * d * throws * tug.value * left
+        // It keeps touching the rounded end of the drop.
+        if (left > 0f) {
+            val vx = x + w / 2f - b.center.x - tx
+            val vy = y + radius + (tall - 2 * radius) * (if (down) 0f else 1f) - b.center.y - ty
+            val reach = 0.86f * (radius + min(b.width, b.height) * left / 2f)
+            val join = (1f - reach / max(1f, kotlin.math.hypot(vx, vy))).coerceIn(0f, 1f) * (kotlin.math.abs(open.velocity) / 3f).coerceIn(0f, 1f)
+            tx += vx * join
+            ty += vy * join
+        }
+        return Key(tx * flight, ty * flight, left, left.coerceIn(0f, 1f))
     }
 
     private fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t

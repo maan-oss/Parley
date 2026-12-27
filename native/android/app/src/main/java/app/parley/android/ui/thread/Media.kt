@@ -116,47 +116,6 @@ fun Modifier.viewerSource(src: String, corner: androidx.compose.ui.unit.Dp): Mod
 /** Who sent the photo being looked at, and when: shown along the viewer's top. */
 class ViewerWho(val name: String, val hue: Int, val photo: String, val at: Long)
 
-/**
- * The viewer's top: back, the sender's picture, their name and when it was sent. Its ink follows what's under it, dark on a light
- * photo and white on a dark one or on the black around a photo.
- */
-@Composable
-fun ViewerHeader(who: ViewerWho?, ink: Color, modifier: Modifier = Modifier, title: String? = null, actions: @Composable () -> Unit = {}, onBack: () -> Unit) {
-    val back = Modifier.viewerGlass(ink)
-    Row(modifier.statusBarsPadding().padding(start = 10.dp, end = 12.dp, top = 8.dp, bottom = 8.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(44.dp).then(back).semantics { contentDescription = app.parley.android.data.t("common.back"); role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
-            contentAlignment = Alignment.Center,
-        ) { Icon(Lucide.arrowLeft, ink, size = 20.dp, stroke = 2f) }
-        if (who != null) {
-            Spacer(Modifier.width(8.dp))
-            Box(Modifier.weight(1f)) { Row(Modifier.height(44.dp).viewerGlass(ink).padding(start = 5.dp, end = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-            app.parley.android.ui.components.Avatar(who.name, who.hue, who.photo, 34.dp)
-            Spacer(Modifier.width(9.dp))
-            androidx.compose.foundation.layout.Column(Modifier.weight(1f, fill = false)) {
-                Txt(who.name, P.type.body.copy(fontSize = 15.5.sp), color = ink, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
-                Txt((if (title != null) "$title · " else "") + "${app.parley.android.ui.components.When.day(who.at)}, ${app.parley.android.ui.components.When.clock(who.at)}", P.type.caption.copy(fontSize = 12.5.sp), color = ink.copy(alpha = 0.75f), maxLines = 1)
-            } } }
-        } else Spacer(Modifier.weight(1f))
-        if (title != null && who == null) Box(Modifier.padding(start = 8.dp).height(44.dp).viewerGlass(ink).padding(horizontal = 14.dp), contentAlignment = Alignment.Center) { Txt(title, P.type.subhead, color = ink, maxLines = 1) }
-        actions()
-    }
-}
-
-/** The one glass of a viewer's keys and its sender's pill: smoked, or light over a light photo. */
-private fun Modifier.viewerGlass(ink: Color): Modifier =
-    if (ink.luminance() > 0.5f) this.glassDark(CircleShape) else this.liquidGlass(app.parley.android.ui.theme.Light, CircleShape, lifted = false)
-
-/** A round key in the viewer's top bar (back, share, save), on a light wash that reads over the photo. */
-@Composable
-internal fun ViewerKey(icon: app.parley.android.ui.icons.LineIcon, label: String, ink: Color, onClick: () -> Unit) {
-    val back = Modifier.viewerGlass(ink)
-    Box(
-        Modifier.padding(start = 8.dp).size(44.dp).then(back).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) { Icon(icon, ink, size = 19.dp, stroke = 2f) }
-}
-
 /** What kind of picture these bytes are, for the file a save or a share makes. */
 private fun pictureType(b: ByteArray): Pair<String, String> = when {
     b.size > 3 && b[0] == 0x89.toByte() && b[1] == 'P'.code.toByte() -> "image/png" to "png"
@@ -204,24 +163,12 @@ internal suspend fun sharePhoto(context: android.content.Context, src: String) {
 /** Block screenshots (Privacy) as last set: a view once photo leaves the window secure when it closes if this is on. */
 object ScreenSecurity { @Volatile var on = false }
 
-/** How light the top of a picture is (0 dark, 1 light), read from a small copy of its top band. */
-internal fun topLightness(b: Bitmap, band: Float): Float = runCatching {
-    val h = (b.height * band.coerceIn(0.02f, 1f)).toInt().coerceAtLeast(1)
-    val small = Bitmap.createScaledBitmap(Bitmap.createBitmap(b, 0, 0, b.width, h), 24, 6, true)
-    var sum = 0f
-    for (y in 0 until small.height) for (x in 0 until small.width) {
-        val px = small.getPixel(x, y)
-        sum += (0.2126f * android.graphics.Color.red(px) + 0.7152f * android.graphics.Color.green(px) + 0.0722f * android.graphics.Color.blue(px)) / 255f
-    }
-    sum / (small.width * small.height)
-}.getOrDefault(0f)
-
 /**
  * A photo full screen. It grows out of where it was in the chat, its corners squaring off, and goes back into it when put away.
  * Pinch or double-tap to zoom, drag down to put it away, a tap to hide or show the top.
  */
 @Composable
-fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
+fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerActs(), onClose: () -> Unit) {
     val repo = ParleyApp.instance.repo
     var bmp by remember(src) { mutableStateOf<Bitmap?>(repo.cachedPicture(src)) }
     LaunchedEffect(src) { if (bmp == null) bmp = repo.picture(src, maxSide = 4096) }
@@ -255,33 +202,35 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
     androidx.activity.compose.BackHandler(onBack = close)
     val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * grow.value.coerceIn(0f, 1f)
     val density = androidx.compose.ui.platform.LocalDensity.current
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black.copy(alpha = fade))) {
+    val c = P.colors
+    val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome) 1f else 0f, androidx.compose.animation.core.tween(240), label = "chrome")
+    val barsShown by androidx.compose.animation.core.animateFloatAsState(if (chrome && !leaving) 1f else 0f, androidx.compose.animation.core.tween(180), label = "bars")
+    // The page's own ground behind it with the bars up; the photo alone is on black.
+    val ground = androidx.compose.ui.graphics.lerp(Color.Black, if (c.dark) Color.Black else c.background, chromeShown)
+    app.parley.android.ui.components.BarMarks(!c.dark && chrome)
+    val (roomTop, roomFoot) = viewerRoom(false)
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(ground.copy(alpha = fade))) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
         var here by remember { mutableStateOf(Offset.Zero) }
         val b = bmp
-        // Where the photo stands when open: fitted to the screen.
-        val fit = remember(b, w, h) {
-            if (b == null) androidx.compose.ui.geometry.Rect(0f, 0f, w, h) else {
-                val k = minOf(w / b.width, h / b.height)
+        // Where the photo stands when open: between the bars, or in the whole window once they are put away.
+        val fit = remember(b, w, h, chromeShown, roomTop, roomFoot) {
+            val top = roomTop * chromeShown
+            val tall = h - top - roomFoot * chromeShown
+            if (b == null) androidx.compose.ui.geometry.Rect(0f, top, w, top + tall) else {
+                val k = minOf(w / b.width, tall / b.height)
                 val fw = b.width * k
                 val fh = b.height * k
-                androidx.compose.ui.geometry.Rect((w - fw) / 2f, (h - fh) / 2f, (w + fw) / 2f, (h + fh) / 2f)
+                androidx.compose.ui.geometry.Rect((w - fw) / 2f, top + (tall - fh) / 2f, (w + fw) / 2f, top + (tall + fh) / 2f)
             }
         }
         // Out of the photo tapped; where that isn't on screen (a photo opened from a search, say), out of the middle.
         val seen = from?.translate(-here.x, -here.y)?.takeIf { it.width > 4f && it.height > 4f && it.overlaps(androidx.compose.ui.geometry.Rect(0f, 0f, w, h)) }
         val start = seen ?: androidx.compose.ui.geometry.Rect(fit.center.x - fit.width * 0.42f, fit.center.y - fit.height * 0.42f, fit.center.x + fit.width * 0.42f, fit.center.y + fit.height * 0.42f)
-        // The header's ink: dark on a light photo under it, white on a dark one or on the black around the photo.
-        val bars = androidx.compose.foundation.layout.WindowInsets.statusBars
-        val headerBottom = with(density) { (bars.getTop(this) + 56.dp.roundToPx()).toFloat() }
-        val ink = remember(b, fit, headerBottom) {
-            if (b == null || fit.top > headerBottom) Color.White
-            else if (topLightness(b, ((headerBottom - fit.top) / fit.height).coerceIn(0.02f, 1f)) > 0.62f) Color(0xFF111111) else Color.White
-        }
         Box(Modifier.fillMaxSize().onGloballyPositioned { here = it.positionInWindow() })
         // The photo, seen through the glass of the keys over it.
-        val behind = app.parley.android.ui.components.rememberGlassSource(Color.Black)
+        val behind = app.parley.android.ui.components.rememberGlassSource(ground)
         Box(Modifier.fillMaxSize().glassSource(behind)) { if (b != null) {
             val k = grow.value
             val r = androidx.compose.ui.geometry.Rect(
@@ -337,18 +286,11 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, onClose: () -> Unit) {
                     },
             )
         } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) } }
-        val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome && !leaving) 1f else 0f, androidx.compose.animation.core.tween(180), label = "chrome")
-        val inkNow by androidx.compose.animation.animateColorAsState(ink, androidx.compose.animation.core.tween(220), label = "ink")
-        val context = LocalContext.current
-        app.parley.android.ui.components.GlassOver(behind) { ViewerHeader(who, inkNow, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * chromeShown }, actions = {
-            // Share it on, or keep it in the phone's gallery.
-            if (b != null) {
-                ViewerKey(Lucide.share2, app.parley.android.data.t("common.share"), inkNow) { scope.launch { sharePhoto(context, src) } }
-                ViewerKey(Lucide.download, app.parley.android.data.t("media.viewer.save"), inkNow) {
-                    scope.launch { app.parley.android.ui.components.Toasts.show(app.parley.android.data.t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
-                }
-            }
-        }, onBack = close) }
+        val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * barsShown }
+        if (barsShown > 0f) app.parley.android.ui.components.GlassOver(behind) {
+            ViewerTop(who, acts.more, bars, close)
+            Box(Modifier.align(Alignment.BottomCenter)) { ViewerFoot(acts, src.takeIf { b != null }, bars) }
+        }
     }
 }
 

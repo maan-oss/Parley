@@ -290,7 +290,7 @@ fun ChatBackupScreen(nav: Navigator) {
             GroupTitle(t("settings.chatBackup.protection"))
             Group {
                 val passkey = backup?.optString("mode") == "passkey"
-                SettingRow(if (passkey) Lucide.fingerprint else Lucide.keyRound, if (passkey) t("settings.chatBackup.byPasskey") else t("settings.chatBackup.byKey"), if (passkey) t("settings.chatBackup.byPasskeySub") else t("settings.chatBackup.byKeySub"), last = true) {
+                SettingRow(if (passkey) Lucide.fingerprint else Lucide.keyRound, if (passkey) t("settings.chatBackup.byPasskey") else t("settings.chatBackup.byKey"), null, last = true) {
                     Sheets.show(t("settings.chatBackup.changeTitle")) { close ->
                         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp)) {
                             Group { SettingRow(if (passkey) Lucide.keyRound else Lucide.rotateCcw, if (passkey) t("settings.chatBackup.useKey") else t("settings.chatBackup.changeKey"), last = true) { close(); protectSheet(change = true) { run() } } }
@@ -302,7 +302,7 @@ fun ChatBackupScreen(nav: Navigator) {
             if (backup != null) Group { SettingRow(Lucide.archiveRestore, t("settings.chatBackup.restoreRow"), last = true) { unlockSheet(backup, restoring = true) {} } }
             Box(Modifier.height(16.dp))
             Group {
-                SettingRow(Lucide.trash2, t("settings.chatBackup.turnOff"), t("settings.chatBackup.turnOffSub"), danger = true, chevron = false, last = true) {
+                SettingRow(Lucide.trash2, t("settings.chatBackup.turnOff"), null, danger = true, chevron = false, last = true) {
                     Confirm.show(t("settings.chatBackup.turnOffTitle"), t("settings.chatBackup.turnOffBody"), t("settings.chatBackup.turnOffAction"), danger = true) {
                         scope.launch {
                             try {

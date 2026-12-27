@@ -2304,7 +2304,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           if (!m) return;
           setViewer(null);
           replyWith(m, part);
-        } : undefined} onShowInChat={(messageId, index) => {
+        } : undefined} starred={(messageId) => !!(state.messages[chatId] ?? []).find((x) => x.id === messageId)?.starred} onStar={(messageId) => {
+          const m = (state.messages[chatId] ?? []).find((x) => x.id === messageId);
+          if (m) act({ type: "star", messageId, value: !m.starred });
+        }} onForward={chat.advancedPrivacy ? undefined : (messageId) => {
+          const m = (state.messages[chatId] ?? []).find((x) => x.id === messageId);
+          if (!m || !forwardable(m)) return;
+          setViewer(null);
+          setForwardMsgs([m]);
+        }} onShowInChat={(messageId, index) => {
           setReturnTo({ chatId, items: viewer?.items ?? [], start: index, scrollTop: scrollRef.current?.scrollTop ?? 0 });
           setViewer(null);
           requestAnimationFrame(() => requestAnimationFrame(() => jumpTo(messageId)));

@@ -97,7 +97,7 @@ export const en = {
   "speak.remove": "Remove {language}",
   "speak.limit": "You can add up to {max} languages.",
   "speak.noMatch": "No language matches “{query}”. Try its name in English or in its own script.",
-  "speak.interests.text": "Pick a few things you enjoy. People who share them are easier to start talking with.",
+  "speak.interests.text": "Pick a few things you enjoy.",
   "speak.interests.count": "{count} of {max} picked",
   "speak.interests.upTo": "Pick up to {max}.",
   "speak.interests.search": "Search interests",
@@ -152,7 +152,7 @@ export const en = {
   "people.languages": "Languages",
   "people.interests": "Interests",
   "people.interestPick": "Choose an interest",
-  "people.intro": "People who speak your languages, live close by or share your interests. Each suggestion says why it’s here.",
+  "people.intro": "People who speak your languages, live close by or share your interests.",
   "people.setupTitle": "Find people you can talk with",
   "people.setupButton": "Set up Connect",
   "people.emptyTitle": "No suggestions yet",
@@ -180,7 +180,7 @@ export const en = {
 
   // Saying hi.
   "sayHi.title": "Say hi to {name}",
-  "sayHi.text": "Add a short note if you like. {name} can accept or decline. If they say no, nobody else is told, and you can ask again after {days} days.",
+  "sayHi.text": "Add a short note if you like.",
   "sayHi.noteLabel": "Add a short note if you like",
   "sayHi.note": "Your note",
   "sayHi.notePlaceholder": "What would you like to talk about?",

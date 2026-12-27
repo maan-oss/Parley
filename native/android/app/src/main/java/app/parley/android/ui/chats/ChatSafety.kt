@@ -117,16 +117,16 @@ fun ClosedBar(chat: ChatRow) {
     }
 }
 
-private class Reason(val value: String, val icon: LineIcon, val title: String, val text: String)
+private class Reason(val value: String, val icon: LineIcon, val title: String)
 
 private val REASONS get() = listOf(
-    Reason("spam", Lucide.ban, t("info.report.reason.spam"), t("info.report.reason.spamText")),
-    Reason("scam", Lucide.badgeAlert, t("info.report.reason.scam"), t("info.report.reason.scamText")),
-    Reason("harassment", Lucide.messageSquareWarning, t("info.report.reason.harassment"), t("info.report.reason.harassmentText")),
-    Reason("violence", Lucide.shieldAlert, t("info.report.reason.violence"), t("info.report.reason.violenceText")),
-    Reason("hate", Lucide.heartCrack, t("info.report.reason.hate"), t("info.report.reason.hateText")),
-    Reason("sexual", Lucide.flag, t("info.report.reason.sexual"), t("info.report.reason.sexualText")),
-    Reason("other", Lucide.ellipsis, t("info.report.reason.other"), t("info.report.reason.otherText")),
+    Reason("spam", Lucide.ban, t("info.report.reason.spam")),
+    Reason("scam", Lucide.badgeAlert, t("info.report.reason.scam")),
+    Reason("harassment", Lucide.messageSquareWarning, t("info.report.reason.harassment")),
+    Reason("violence", Lucide.shieldAlert, t("info.report.reason.violence")),
+    Reason("hate", Lucide.heartCrack, t("info.report.reason.hate")),
+    Reason("sexual", Lucide.flag, t("info.report.reason.sexual")),
+    Reason("other", Lucide.ellipsis, t("info.report.reason.other")),
 )
 
 /**
@@ -160,7 +160,7 @@ fun ReportScreen(nav: Navigator, chatId: String) {
                 if (direct) t("info.report.introContact", "name" to name) else t("info.report.introGroup"),
                 P.type.subhead, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp),
             )
-            Group { REASONS.forEachIndexed { k, r -> SettingRow(r.icon, r.title, r.text, last = k == REASONS.lastIndex) { reason = r } } }
+            Group { REASONS.forEachIndexed { k, r -> SettingRow(r.icon, r.title, null, last = k == REASONS.lastIndex) { reason = r } } }
             Row(Modifier.padding(horizontal = 22.dp, vertical = 6.dp)) {
                 Icon(Lucide.shieldCheck, P.colors.mutedForeground, size = 14.dp, modifier = Modifier.padding(top = 2.dp))
                 Spacer(Modifier.width(8.dp))
@@ -178,8 +178,8 @@ fun ReportScreen(nav: Navigator, chatId: String) {
             SectionLabel(t("info.report.noteLabel"))
             Field(note, { if (it.length <= 1000) note = it }, t("info.report.notePlaceholder"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), lines = 3)
             if (also != null) Group {
-                if (also == "block") ToggleRow(t("info.report.alsoBlock", "name" to name), t("info.report.alsoBlockText"), alsoOn, last = true) { alsoOn = it }
-                else ToggleRow(t("info.report.alsoExit"), t("info.report.alsoExitText"), alsoOn, last = true) { alsoOn = it }
+                if (also == "block") ToggleRow(t("info.report.alsoBlock", "name" to name), null, alsoOn, last = true) { alsoOn = it }
+                else ToggleRow(t("info.report.alsoExit"), null, alsoOn, last = true) { alsoOn = it }
             }
             PrimaryButton(t("info.report.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = !busy, busy = busy) {
                 busy = true

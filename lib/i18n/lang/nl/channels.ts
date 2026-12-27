@@ -171,7 +171,6 @@ export const nl: Translation<typeof en> = {
   "insights.top": "Meest bekeken posts, afgelopen 30 dagen",
   "insights.noPosts": "In de afgelopen 30 dagen is er niets geplaatst.",
   "native.createSub": "Post voor iedereen die het volgt",
-  "native.createNote": "Iedereen op Parley kan het vinden en volgen. Volgers zien je posts, niet je nummer of profiel.",
   "native.making": "Bezig met maken…",
   "info.similar": "Vergelijkbare kanalen",
   "info.calendar": "Kalender",

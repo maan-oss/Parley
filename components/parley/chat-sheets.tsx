@@ -581,7 +581,7 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
             maxLength={FEEDBACK_MAX}
             dir="auto"
             aria-label={t("chats.feedback.label")}
-            placeholder={t("chats.feedback.placeholder")}
+            placeholder={t("chats.feedback.label")}
             aria-invalid={problem === "chats.feedback.tooShort" || undefined}
             data-invalid={problem === "chats.feedback.tooShort" || undefined}
             onChange={(e) => {
@@ -596,8 +596,6 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
             }}
             className="field-many min-h-[224px] w-full resize-none px-5 py-4 text-[15.5px] leading-relaxed outline-none"
           />
-          {/* What goes with the report, under the box; what to write is the box's own placeholder. */}
-          <p className="flex items-center gap-1.5 px-2 text-[13px] leading-snug text-muted-foreground"><Lock size={14} strokeWidth={2} aria-hidden className="shrink-0" />{t("chats.feedback.note")}</p>
           {problem && (
             <p role="alert" className="-mt-2 px-1 text-[13px] leading-snug text-(--danger)">
               {t(problem)}
@@ -622,14 +620,14 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
 
 const NOTE_MAX = 1000;
 
-const REASONS: { value: ReportReason; icon: LucideIcon; title: Key; text: Key }[] = [
-  { value: "spam", icon: Ban, title: "info.report.reason.spam", text: "info.report.reason.spamText" },
-  { value: "scam", icon: BadgeAlert, title: "info.report.reason.scam", text: "info.report.reason.scamText" },
-  { value: "harassment", icon: MessageSquareWarning, title: "info.report.reason.harassment", text: "info.report.reason.harassmentText" },
-  { value: "violence", icon: ShieldAlert, title: "info.report.reason.violence", text: "info.report.reason.violenceText" },
-  { value: "hate", icon: HeartCrack, title: "info.report.reason.hate", text: "info.report.reason.hateText" },
-  { value: "sexual", icon: Flag, title: "info.report.reason.sexual", text: "info.report.reason.sexualText" },
-  { value: "other", icon: MoreHorizontal, title: "info.report.reason.other", text: "info.report.reason.otherText" },
+const REASONS: { value: ReportReason; icon: LucideIcon; title: Key }[] = [
+  { value: "spam", icon: Ban, title: "info.report.reason.spam" },
+  { value: "scam", icon: BadgeAlert, title: "info.report.reason.scam" },
+  { value: "harassment", icon: MessageSquareWarning, title: "info.report.reason.harassment" },
+  { value: "violence", icon: ShieldAlert, title: "info.report.reason.violence" },
+  { value: "hate", icon: HeartCrack, title: "info.report.reason.hate" },
+  { value: "sexual", icon: Flag, title: "info.report.reason.sexual" },
+  { value: "other", icon: MoreHorizontal, title: "info.report.reason.other" },
 ];
 
 
@@ -678,9 +676,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
     delete: chat.kind === "direct" ? t("info.report.alsoDelete") : t("info.report.alsoLeaveDelete"),
     clear: t("info.report.alsoClear"),
   };
-  const alsoText: Record<ReportThen, string> = {
-    block: t("info.report.alsoBlockText"),
-    exit: t("info.report.alsoExitText"),
+  const alsoText: Partial<Record<ReportThen, string>> = {
     delete: t("info.report.alsoDeleteText"),
     clear: t("info.report.alsoClearText"),
   };
@@ -724,7 +720,6 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15px] leading-snug font-medium">{t(r.title)}</span>
-                    <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{t(r.text)}</span>
                   </span>
                   <ChevronRight size={18} aria-hidden className="-me-1 shrink-0 text-muted-foreground/60 rtl:-scale-x-100" />
                 </button>
@@ -770,7 +765,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
             <div className="glass flex items-center gap-3.5 rounded-[20px] py-3 ps-4 pe-3">
               <span className="min-w-0 flex-1">
                 <span className="block text-[15px] leading-snug font-medium">{alsoTitle[also]}</span>
-                <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{alsoText[also]}</span>
+                {alsoText[also] && <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{alsoText[also]}</span>}
               </span>
               <Switch checked={alsoOn} onChange={setAlsoOn} label={alsoTitle[also]} />
             </div>
@@ -942,7 +937,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
           <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
             {lines.length > 0 && first && last
               ? `${t("info.export.count", { count: lines.length })} · ${t("info.export.range", { from: format.date(first.createdAt), to: format.date(last.createdAt) })}`
-              : t("info.export.intro")}
+              : null}
           </span>
         </span>
       </div>

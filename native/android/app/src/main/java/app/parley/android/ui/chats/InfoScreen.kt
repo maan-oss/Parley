@@ -306,7 +306,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     // opens as wide as the screen. The banner (or the chat's own colour) lies behind the top and fades into the page.
     val pageScroll = rememberScrollState()
     val density = androidx.compose.ui.platform.LocalDensity.current
-    val top = androidx.compose.foundation.layout.WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val top = app.parley.android.ui.components.pageTop()
     val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
     val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
     fun scrolled() = pageScroll.value.toFloat()
@@ -998,9 +998,7 @@ object ChatNotify {
                     set(JSONObject().put("vibrate", v))
                     if (v == "short" || v == "long") buzz(context, v)
                 }
-                Txt(t("info.notify.vibrateHint"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
             }
-            Txt(t("info.notify.note"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
         }
     }
 

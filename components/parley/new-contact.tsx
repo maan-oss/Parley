@@ -89,7 +89,7 @@ export function NewContact() {
         <FormBar title={t("chats.newContact.title")} onClose={back} onDone={d.valid && !busy ? () => void save() : null} />
       </header>
       <div data-new-contact className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+28px)] md:px-6">
-        <ContactFields d={d} username picture={<ContactPicture name={d.name || d.who?.name || ""} hue={d.who?.hue} photo={d.who?.photo} />}>
+        <ContactFields d={d} username picture={<ContactPicture d={d} name={d.name || d.who?.name || ""} hue={d.who?.hue} photo={d.who?.photo} />}>
           <FormRow icon={ScanQrCode} label={t("chats.new.scanQr")} onClick={() => setScan(true)} />
           {canPick && <FormRow icon={ContactRound} label={t("chats.new.fromContacts")} onClick={() => void pick()} />}
         </ContactFields>
