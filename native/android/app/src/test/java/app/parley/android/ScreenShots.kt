@@ -581,7 +581,7 @@ class ScreenShots {
         compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(900)
         compose.onAllNodesWithText("Edit contact").onLast().performClick(); settle(1800)
         shot("196-contact-photo-edit")
-        compose.onAllNodesWithContentDescription("Edit photo").onLast().performClick(); settle(900)
+        compose.onAllNodesWithContentDescription("Change profile photo").onLast().performClick(); settle(900)
         shot("197-contact-photo-menu")
         compose.onAllNodesWithText("Remove photo").onLast().performClick(); settle(900)
         compose.onAllNodesWithContentDescription("Save").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
@@ -2578,7 +2578,7 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Mute").assertExists()
         compose.onNodeWithContentDescription("End call").assertExists()
         // The call's own menu, out of its key, inside the frame; the key goes into it.
-        compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(140)
+        compose.onAllNodesWithContentDescription("More", useUnmergedTree = true).onLast().performClick(); settle(140)
         shot("24g-menu-coming"); settle(900)
         shot("24h-menu-open")
         compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }; settle(900)
