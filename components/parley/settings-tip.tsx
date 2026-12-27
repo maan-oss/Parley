@@ -118,14 +118,14 @@ function Card() {
             animate={{ opacity: 1, height: "auto", marginBottom: 20 }}
             exit={{ opacity: 0, height: 0, marginBottom: 0, transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] } }}
             transition={spring}
-            className="overflow-hidden rounded-[24px]"
+            className="-mx-2 overflow-hidden px-2"
           >
-            <div className="tip-card relative flex items-center gap-4 rounded-[24px] py-4 ps-4 pe-4">
+            <div className="tip-card glass relative flex items-center gap-4 rounded-[24px] py-4 ps-4 pe-3">
               <span className="size-[84px] shrink-0">
                 <StepScene name={PICTURE[tip]} />
               </span>
               <div className="min-w-0 flex-1">
-                <h2 className="pe-8 text-[16px] leading-snug font-semibold tracking-tight">{w.title}</h2>
+                <h2 className="pe-6 text-[16px] leading-snug font-semibold tracking-tight">{w.title}</h2>
                 <p className="mt-0.5 text-[13.5px] leading-[1.4] text-muted-foreground">{w.text}</p>
                 <Button size="sm" className="mt-2.5" onClick={w.run}>
                   {w.action}

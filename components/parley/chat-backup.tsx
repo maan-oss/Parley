@@ -706,7 +706,7 @@ function ProtectSheet({ state, support, onClose, onProtected }: { state: null | 
                     maxLength={8}
                     autoFocus={i === 0}
                     aria-invalid={wrong || undefined}
-                    className={cn("field h-14 rounded-2xl px-4 text-center text-[22px] font-semibold tracking-[0.18em] tabular-nums outline-none", wrong && "ring-2 ring-(--danger)/60")}
+                    className={cn("field h-[50px] px-5 text-center text-[22px] font-semibold tracking-[0.18em] tabular-nums outline-none", wrong && "ring-2 ring-(--danger)/60")}
                   />
                 </label>
               ))}
@@ -907,7 +907,7 @@ function UnlockSheet({
                 aria-invalid={!!refusal || undefined}
                 disabled={busy}
                 className={cn(
-                  "field resize-none rounded-2xl px-4 py-3 text-[17px] leading-[1.6] font-medium tracking-[0.06em] [word-spacing:0.25em] tabular-nums outline-none placeholder:tracking-normal placeholder:[word-spacing:normal] placeholder:text-muted-foreground",
+                  "field-many resize-none px-5 py-4 text-[17px] leading-[1.6] font-medium tracking-[0.06em] [word-spacing:0.25em] tabular-nums outline-none placeholder:tracking-normal placeholder:[word-spacing:normal] placeholder:text-muted-foreground",
                   refusal && "ring-2 ring-(--danger)/60",
                 )}
               />

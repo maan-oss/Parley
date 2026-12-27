@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.moves
@@ -297,7 +298,7 @@ fun textSheet(title: String, initial: String, max: Int, onSave: (String) -> Unit
         val ok = clean.isNotEmpty() && clean != initial.trim()
         val focus = remember { FocusRequester() }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Row(Modifier.fillMaxWidth().height(56.dp).glass(c, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().height(app.parley.android.ui.components.FIELD_PLAIN).fieldGlass(c).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 BasicTextField(
                     value, { if (it.text.length <= max) value = it },
                     singleLine = true,
@@ -443,22 +444,9 @@ internal fun PickHeader(title: String, sub: String?, morph: (() -> Float)? = nul
 internal fun NameRow(picture: @Composable () -> Unit, value: String, onValue: (String) -> Unit, placeholder: String, max: Int, ring: Boolean = false) {
     val c = P.colors
     val focus = remember { FocusRequester() }
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(16.dp)
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         picture()
-        Box(
-            Modifier.weight(1f).height(56.dp).glass(c, shape).then(if (ring && focused) Modifier.border(2.dp, if (c.dark) androidx.compose.ui.graphics.Color(0xFF958E80) else androidx.compose.ui.graphics.Color(0xFF8A8373), shape) else Modifier).padding(horizontal = 16.dp),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            val hint = app.parley.android.ui.components.rememberHint()
-            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground, maxLines = 1) }
-            BasicTextField(
-                value, { if (it.length <= max) onValue(it) }, singleLine = true, textStyle = P.type.body.copy(fontSize = 16.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                modifier = Modifier.hinted(hint).fillMaxWidth().focusRequester(focus).onFocusChanged { focused = it.isFocused },
-            )
-        }
+        app.parley.android.ui.components.NamedField(value, { if (it.length <= max) onValue(it) }, placeholder, Modifier.weight(1f), capitalize = true, focus = focus, ime = ImeAction.Done)
     }
 }
 

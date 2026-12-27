@@ -41,7 +41,7 @@ fun AppRoot() {
     val repo = ParleyApp.instance.repo
     val signedIn by repo.signedIn.collectAsStateWithLifecycle()
     // Each account starts on Chats: the tab kept across pages is let go when the account is.
-    androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)); app.parley.android.ui.chats.PlanOverlay.close()
+    androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { app.parley.android.ui.chats.ListFilter.now = ""; Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)); app.parley.android.ui.chats.PlanOverlay.close()
             app.parley.android.ui.chats.BoardOverlay.close() } }
     // A menu's glass looks through to the whole app; kept only while one is up, so nothing is drawn twice otherwise.
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
@@ -90,26 +90,12 @@ private fun SignedIn() {
     val nav = rememberNavigator()
     val repo = ParleyApp.instance.repo
     val open by repo.openRequest.collectAsStateWithLifecycle()
-    // Closed and opened again, Parley comes back where it was: the tab, and the chat that was open (within a day, and only on a
-    // cold start: a notification or a shared file that opens something says where to go instead).
+    // Closed and opened again, Parley starts on Chats, as it is meant to: what was open the last time isn't kept (and what an older
+    // version kept is let go).
     androidx.compose.runtime.LaunchedEffect(Unit) {
-        val prefs = ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE)
-        if (Resume.fresh && open == null) {
-            Resume.fresh = false
-            val at = prefs.getLong("resume-at", 0L)
-            if (System.currentTimeMillis() - at < 24 * 3_600_000L) {
-                prefs.getString("resume-tab", null)?.let { k -> app.parley.android.ui.Tab.entries.firstOrNull { it.name == k }?.let { app.parley.android.ui.Tabs.current = it } }
-                prefs.getString("resume-chat", null)?.takeIf { id -> repo.chats.value.any { it.id == id } || repo.engine.chats().any { it.id == id } }?.let { id -> nav.stack.add(Route.Thread(id)) }
-            }
-        }
-        Resume.fresh = false
-        // Made here if nothing has made it yet: made inside the flow's own read-only look, its state can't be read (a crash).
+        ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE).let { p -> if (p.contains("resume-at")) p.edit().remove("resume-tab").remove("resume-at").remove("resume-chat").apply() }
+        // Made here if nothing has made it yet: made inside a read-only look, its state can't be read (a crash).
         app.parley.android.ui.Tabs.current
-        androidx.compose.runtime.snapshotFlow { (nav.stack.lastOrNull() as? Route.Thread)?.chatId to app.parley.android.ui.Tabs.current.name }.collect { (chat, tab) ->
-            prefs.edit().putString("resume-tab", tab).putLong("resume-at", System.currentTimeMillis()).apply {
-                if (chat != null) putString("resume-chat", chat) else remove("resume-chat")
-            }.apply()
-        }
     }
     // Bump to share sits under the profile card on the account page (bump.tsx BumpButton).
     androidx.compose.runtime.LaunchedEffect(Unit) { app.parley.android.ui.settings.AccountExtras.bump = { app.parley.android.ui.settings.Bump.open() } }
@@ -214,4 +200,4 @@ private fun SignedIn() {
 
 
 /** Whether this is the app's first screen since it started (the only time Parley goes back to where it was). */
-object Resume { var fresh = true }
+

@@ -93,7 +93,7 @@ export function MoneySheet({ chip, who, name, onClose }: { chip: MoneyChip | nul
         type="button"
         data-chip-copy
         onClick={() => void copyToClipboard(String(chip.rupees)).then((ok) => toast(ok ? t("thread.chip.copied") : t("common.copyFailed")))}
-        className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-medium transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
+        className="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-medium transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
       >
         <Copy size={16} aria-hidden /> {t("thread.chip.copyAmount")}
       </button>

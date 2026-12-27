@@ -395,7 +395,7 @@ private fun MusicSheetBody(initial: MusicPick?, placeable: Boolean, close: () ->
                 val played = if (playing) ((at - p.start) / MUSIC_SECONDS).toFloat().coerceIn(0f, 1f) else 0f
                 val playedOn by animateFloatAsState(if (playing) 1f else 0f, tween(160), label = "playhead")
                 Box(
-                    Modifier.fillMaxWidth().height(68.dp).clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.05f))
+                    Modifier.fillMaxWidth().height(68.dp).glass(c, RoundedCornerShape(20.dp), shadow = false)
                         .semantics { contentDescription = t("status.music.part") }
                         .pointerInput(p.file) {
                             detectHorizontalDragGestures(onDragStart = { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove) }) { ch, dx ->
@@ -428,7 +428,7 @@ private fun MusicSheetBody(initial: MusicPick?, placeable: Boolean, close: () ->
                 }
                 // Its record on the update, or the song with only its name in the top bar.
                 if (placeable) Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.99f) { pick = p.copy(shown = !p.shown) }.padding(horizontal = 16.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp), shadow = false).press(scaleTo = 0.99f) { pick = p.copy(shown = !p.shown) }.padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Txt(t("status.music.show"), P.type.bodyMedium.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))

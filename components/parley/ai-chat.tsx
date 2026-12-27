@@ -229,7 +229,7 @@ export function AiChatView({ turns, busyId, ready, name, chats, people, download
           >
             <Sparkles size={20} strokeWidth={2} />
           </button>
-          <div className="flex min-h-[52px] min-w-0 flex-1 items-end gap-1.5 rounded-[26px] bg-surface p-1.5 ps-4 shadow-[inset_0_0_0_1px_rgb(127_127_127/0.14),0_10px_28px_-18px_rgb(0_0_0/0.5)]">
+          <div className="flex min-h-[52px] min-w-0 flex-1 items-end gap-1.5 field-many p-1.5 ps-5">
             <textarea
               ref={boxRef}
               value={text}

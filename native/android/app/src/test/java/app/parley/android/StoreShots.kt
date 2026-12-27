@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onNodeWithText
@@ -26,7 +27,6 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.swipeLeft
@@ -258,7 +258,10 @@ c.commit(); print(json.dumps(kept))
     private fun app() {
         compose.setContent {
             val settings by ParleyApp.instance.repo.settings.collectAsState()
-            ParleyTheme(dark, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+            ParleyTheme(dark, false, false, app.parley.android.ui.theme.PlusColours.live.value ?: settings.optString("plusTheme").ifEmpty { null }) {
+                // As MainActivity has it: Parley's own text size over the phone's.
+                app.parley.android.ui.theme.TextSized(androidx.compose.ui.platform.LocalDensity.current, settings.optDouble("textScale", 1.0).toFloat()) { app.parley.android.ui.theme.RevealHost { AppRoot() } }
+            }
         }
         settle(2500)
     }
@@ -638,6 +641,88 @@ c.commit(); print(json.dumps(kept))
         androidx.test.espresso.Espresso.pressBack(); settle(900); androidx.test.espresso.Espresso.pressBack(); settle(1200)
         for (t in app.parley.android.ui.Tab.entries) { compose.runOnUiThread { app.parley.android.ui.Tabs.current = t }; settle(1800); shot("night-" + t.name) }
         act("Account"); settle(1500); shot("night-account")
+    }
+
+    /** Every place words are typed into (components/FieldGlass.kt): at rest, given the cursor, filled in, and refused; day and night. */
+    @Test fun fields() {
+        size = "fd"
+        val d = seed(); val repo = ParleyApp.instance.repo
+        app()
+        val nav = app.parley.android.ui.nav.Navigator.here!!.get()!!
+        fun type(n: Int, words: String) { compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[n].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetText) { it(androidx.compose.ui.text.AnnotatedString(words)) }; settle(500) }
+        fun wake(n: Int) { compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction())[n].performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.RequestFocus); settle(700) }
+        fun call(file: String, name: String, vararg a: Any?) = Class.forName("app.parley.android.ui.$file").declaredMethods.first { it.name == name || it.name.startsWith("$name-") }.apply { isAccessible = true }.invoke(null, *a)
+        fun sheet(name: String, first: String? = null, open: () -> Unit) {
+            compose.runOnUiThread { open() }; settle(1500); shot(name)
+            // The chats' own search is the first field on the screen, under the drawer.
+            if (first != null) { type(1, first); wake(1); shot("$name-in") }
+            app.parley.android.ui.components.Sheets.clear(); settle(800)
+        }
+        fun page(name: String, r: app.parley.android.ui.nav.Route, first: String? = null) {
+            compose.runOnUiThread { nav.push(r) }; settle(1600); shot(name)
+            if (first != null) { type(0, first); wake(0); shot("$name-in") }
+            compose.runOnUiThread { nav.pop() }; settle(1300)
+        }
+        for (night in listOf(false, true)) {
+            compose.runOnUiThread { dark = night }; settle(900)
+            val n = if (night) "n" else "d"
+            sheet("$n-feedback", "The new menus feel great. Could photos open faster?") { app.parley.android.ui.chats.FeedbackSheet.open() }
+            sheet("$n-event", "Dinner at ours") { app.parley.android.ui.thread.eventSheet(d.mum) }
+            sheet("$n-board", "Tent") { app.parley.android.ui.chats.composeSheet(d.group, "list", null) }
+            sheet("$n-hours") { call("settings.BusinessScreenKt", "hoursSheet", null) }
+            sheet("$n-rename", "Trail friends") { app.parley.android.ui.chats.textSheet("Name", "Trail", 40) {} }
+            sheet("$n-sticker", "Where next?") { app.parley.android.ui.updates.stickerSheet(null, "poll", {}, {}) }
+            sheet("$n-family", "123") { app.parley.android.ui.settings.joinSheet(null) }
+            sheet("$n-language", "Gu") { app.parley.android.ui.settings.pickLanguage() }
+            sheet("$n-bill") { app.parley.android.ui.thread.billSheet(d.group, listOf(repo.chats.value.first { it.id == d.mum }.otherId!!)) }
+            page("$n-poll", app.parley.android.ui.nav.Route.NewPoll(d.group), "Where should we go in March?")
+            page("$n-contact", app.parley.android.ui.nav.Route.NewContact, "Aunt Rose")
+            page("$n-channel", app.parley.android.ui.nav.Route.NewChannel, "Trail notes")
+            page("$n-account", app.parley.android.ui.nav.Route.Account)
+            compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Account) }; settle(1500)
+            compose.onAllNodesWithText("Current password", substring = true).onFirst().performScrollTo(); settle(700); shot("$n-password")
+            compose.runOnUiThread { nav.pop() }; settle(1300)
+        }
+    }
+
+    /** The app's text size: the slider held and let go keeps what it was let go on, and at the largest and smallest nothing is cut or runs over. */
+    @Test fun texts() {
+        size = "tx"
+        val d = seed(); val repo = ParleyApp.instance.repo
+        app()
+        val nav = app.parley.android.ui.nav.Navigator.here!!.get()!!
+        fun page(name: String, r: app.parley.android.ui.nav.Route) { compose.runOnUiThread { nav.push(r) }; settle(1600); shot(name); compose.runOnUiThread { nav.pop() }; settle(1300) }
+        fun sheet(name: String, open: () -> Unit) { compose.runOnUiThread { open() }; settle(1500); shot(name); app.parley.android.ui.components.Sheets.clear(); settle(800) }
+        val slider = "App text size"
+        compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Appearance) }; settle(1600); shot("look")
+        val names = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.SetProgress)).fetchSemanticsNodes().map { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription) }
+        println("SLIDERS $names")
+        val s = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsActions.SetProgress)).onLast()
+        s.performScrollTo(); settle(700)
+        s.performTouchInput { down(androidx.compose.ui.geometry.Offset(width * 0.42f, height / 2f)); for (i in 1..8) moveBy(androidx.compose.ui.geometry.Offset(width * 0.06f, 0f)) }; settle(700); shot("held")
+        val was = s.fetchSemanticsNode().boundsInRoot.top
+        s.performTouchInput { up() }; settle(1500); shot("let-go")
+        val moved = kotlin.math.abs(s.fetchSemanticsNode().boundsInRoot.top - was)
+        println("MOVED $moved"); check(moved < 60f) { "the slider went $moved from under the finger" }
+        val kept = repo.settings.value.optDouble("textScale", 1.0)
+        println("KEPT $kept")
+        check(kept > 1.2) { "the size let go on wasn't kept: $kept" }
+        compose.runOnUiThread { nav.pop() }; settle(1500)
+        check(repo.settings.value.optDouble("textScale", 1.0) == kept) { "leaving the page lost it" }
+        for ((n, k) in listOf("big" to 1.4, "small" to 0.85, "one" to 1.0)) for (night in if (n == "one") listOf(false, true) else listOf(false)) {
+            compose.runOnUiThread { dark = night; repo.changeSettings(org.json.JSONObject().put("textScale", k)) }; settle(1500)
+            val at = if (night) "$n-night" else n
+            shot("$at-chats")
+            compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Thread(d.group)) }; settle(2200); shot("$at-group"); compose.runOnUiThread { nav.pop() }; settle(1300)
+            page("$at-info", app.parley.android.ui.nav.Route.GroupInfo(d.group))
+            page("$at-look", app.parley.android.ui.nav.Route.Appearance)
+            if (n == "one") continue
+            page("$at-account", app.parley.android.ui.nav.Route.Account)
+            page("$at-poll", app.parley.android.ui.nav.Route.NewPoll(d.group))
+            sheet("$at-event") { app.parley.android.ui.thread.eventSheet(d.mum) }
+            for (tab in listOf(app.parley.android.ui.Tab.Updates, app.parley.android.ui.Tab.Calls, app.parley.android.ui.Tab.Settings)) { compose.runOnUiThread { app.parley.android.ui.Tabs.current = tab }; settle(1800); shot("$at-${tab.name}") }
+            compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats }; settle(1200)
+        }
     }
 
     @Test fun cardsPhone() { size = "phone"; cards() }

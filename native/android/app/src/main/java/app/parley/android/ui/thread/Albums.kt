@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.clearGlass
 import app.parley.android.ui.components.Stage
@@ -243,7 +244,7 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
             }
             Spacer(Modifier.size(10.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.Bottom) {
-                Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color.Black.copy(alpha = 0.3f)).fieldGlass(app.parley.android.ui.components.Stage, many = true).padding(horizontal = 18.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         val hint = app.parley.android.ui.components.rememberHint()
                         if (caption.isEmpty()) hint.Show { Txt(t("thread.tray.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f)) }

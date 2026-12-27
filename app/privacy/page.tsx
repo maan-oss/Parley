@@ -30,7 +30,7 @@ export default function PrivacyRoute() {
               </p>
               <div className="mt-5 grid gap-3 md:grid-cols-2">
                 <div className="h-full">
-                  <div className="h-full rounded-[20px] bg-foreground/[0.04] p-5">
+                  <div className="h-full rounded-[20px] glass-tile p-5">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
                       <ShieldCheck className="size-5" aria-hidden /> Encrypted end to end
                     </p>
@@ -45,7 +45,7 @@ export default function PrivacyRoute() {
                   </div>
                 </div>
                 <div className="h-full">
-                  <div className="h-full rounded-[20px] bg-foreground/[0.04] p-5">
+                  <div className="h-full rounded-[20px] glass-tile p-5">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
                       <Minus className="size-5" aria-hidden /> Kept readable, and why
                     </p>
@@ -74,7 +74,7 @@ export default function PrivacyRoute() {
               </p>
               <div className="mt-5 grid gap-3 md:grid-cols-2">
                 {PRIVACY_CONTROLS.map((control) => (
-                  <div key={control.label} className="rounded-[20px] bg-foreground/[0.04] p-5">
+                  <div key={control.label} className="rounded-[20px] glass-tile p-5">
                     <p className="text-[16.5px] font-semibold tracking-[-0.01em]">{control.label}</p>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{control.detail}</p>
                   </div>

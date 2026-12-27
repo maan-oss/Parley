@@ -368,7 +368,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
       }
     >
       <div className="flex flex-col gap-3">
-        <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("thread.poll.question")} aria-label={t("thread.poll.question")} maxLength={120} className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground" />
+        <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("thread.poll.question")} aria-label={t("thread.poll.question")} maxLength={120} className="field h-[50px] px-5 text-[15.5px] outline-none placeholder:text-muted-foreground" />
         {/* Options come in by growing open under the last one, and go by folding shut, and the rows below close up. In a quiz
             each row's circle grows in at its start and the words slide over to make room; off, they slide back. */}
         <AnimatePresence initial={false}>
@@ -383,7 +383,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
                 transition={spring}
                 className="shrink-0"
               >
-                <div className="glass flex h-12 items-center rounded-2xl ps-2 pe-2">
+                <div className="field flex h-[50px] items-center ps-2.5 pe-2">
                   <AnimatePresence initial={false}>
                     {quiz && (
                       <motion.span key="right" initial={{ width: 0, opacity: 0 }} animate={{ width: 36, opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={spring} className="flex shrink-0 justify-start overflow-hidden">
@@ -435,7 +435,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
               setOptions((arr) => [...arr, ""]);
               setOptionKeys((arr) => [...arr, uid()]);
             }}
-            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground"
+            className="flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground"
           >
             <Plus size={16} /> {t("thread.poll.addOption")}
           </button>
@@ -450,7 +450,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
               {quiz && (
                 <Unfold key="why" className="overflow-hidden">
                   <div className="pt-2.5">
-                    <input value={explain} onChange={(e) => setExplain(e.target.value)} maxLength={200} placeholder={t("thread.poll.explain")} aria-label={t("thread.poll.explain")} className="h-10 w-full rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground" />
+                    <input value={explain} onChange={(e) => setExplain(e.target.value)} maxLength={200} placeholder={t("thread.poll.explain")} aria-label={t("thread.poll.explain")} className="field h-11 w-full px-5 text-[14.5px] outline-none placeholder:text-muted-foreground" />
                   </div>
                 </Unfold>
               )}

@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glass
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.ime
 import android.graphics.Bitmap
@@ -417,7 +418,7 @@ private fun stickerItems(cell: Cell): List<StickerPeek.Item> {
 private fun CreateTile(onCreate: () -> Unit) {
     val c = P.colors
     Column(
-        Modifier.fillMaxSize().padding(3.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.05f))
+        Modifier.fillMaxSize().padding(3.dp).glass(c, RoundedCornerShape(20.dp), shadow = false)
             .semantics { contentDescription = t("thread.sticker.createLabel") }
             .press(scaleTo = 0.92f, onClick = onCreate),
         horizontalAlignment = Alignment.CenterHorizontally,

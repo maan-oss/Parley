@@ -497,7 +497,7 @@ object LinkDevice {
         Row(Modifier.fillMaxWidth().widthIn(max = 320.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (i in 0 until 6) {
                 if (i == 3) Spacer(Modifier.width(10.dp))
-                Box(Modifier.weight(1f).height(56.dp).glass(c, RoundedCornerShape(16.dp)), contentAlignment = Alignment.Center) {
+                Box(Modifier.weight(1f).height(58.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) {
                     Txt(code.getOrNull(i)?.toString() ?: "", P.type.title.copy(fontSize = 26.sp, lineHeight = 30.sp), weight = FontWeight.SemiBold)
                 }
             }

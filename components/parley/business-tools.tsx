@@ -422,7 +422,7 @@ function FieldForm({ label, hint, initial, max, multiline, type, placeholder, ch
   const field = "w-full bg-transparent text-[16px] leading-snug outline-none placeholder:text-muted-foreground";
   return (
     <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-      <label data-invalid={shown ? true : undefined} className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
+      <label data-invalid={shown ? true : undefined} className="field-many flex flex-col gap-0.5 px-[22px] pt-2.5 pb-2.5">
         <span className="flex items-center justify-between text-[12.5px] font-medium text-muted-foreground">
           {label}
           <span dir="ltr" className={cn("tabular-nums", value.length >= max && "font-semibold text-foreground")} aria-hidden>
@@ -548,7 +548,7 @@ function HoursForm({ hours, onClose, onSave }: { hours: BusinessHours | null; on
     setSaving(false);
     if (ok) onClose();
   };
-  const timeField = "h-11 rounded-xl px-3 text-[15px]";
+  const timeField = "h-11 text-[15px]";
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-hours-form>
       <div className={SHEET_CARD}>
@@ -703,7 +703,7 @@ function QuickReplyForm({ reply, onClose, onDelete }: { reply: QuickReply | null
   };
   return (
     <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-      <label data-invalid={taken || undefined} className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
+      <label data-invalid={taken || undefined} className="field-many flex flex-col gap-0.5 px-[22px] pt-2.5 pb-2.5">
         <span className="text-[12.5px] font-medium text-muted-foreground">{t("settings.business.quick.shortcut")}</span>
         <span dir="ltr" className="flex items-center gap-0.5 text-[16px]">
           <span aria-hidden className="font-mono text-muted-foreground">/</span>
@@ -722,7 +722,7 @@ function QuickReplyForm({ reply, onClose, onDelete }: { reply: QuickReply | null
         </span>
       </label>
       {taken && <p role="alert" className="px-1 text-[13px] text-(--danger)">{t("settings.business.quick.taken")}</p>}
-      <label className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
+      <label className="field-many flex flex-col gap-0.5 px-[22px] pt-2.5 pb-2.5">
         <span className="flex items-center justify-between text-[12.5px] font-medium text-muted-foreground">
           {t("settings.business.quick.text")}
           <span dir="ltr" className="tabular-nums" aria-hidden>{f.number(text.length)}/{f.number(QUICK_TEXT_MAX)}</span>
@@ -1006,7 +1006,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
 
 function Labelled({ label, count, children }: { label: string; count?: string; children: ReactNode }) {
   return (
-    <label className="field flex min-w-0 flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
+    <label className="field-many flex min-w-0 flex-col gap-0.5 px-[22px] pt-2.5 pb-2.5">
       <span className="flex items-center justify-between gap-2 text-[12.5px] font-medium text-muted-foreground">
         <span className="truncate">{label}</span>
         {count && <span dir="ltr" className="shrink-0 tabular-nums" aria-hidden>{count}</span>}

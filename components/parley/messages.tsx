@@ -1161,7 +1161,7 @@ function Content({
   const header = (
     <>
       {showName && (
-        <p className="mb-0.5 flex min-w-0 items-baseline gap-1.5 text-[12.5px]">
+        <p className="mb-0.5 flex min-w-0 items-baseline gap-1.5 text-[calc(var(--msg-text,0.9375rem)*0.87)] leading-[1.42]">
           <span className="min-w-0 shrink truncate font-semibold name-ink" style={{ "--nh": state.users[m.senderId]?.hue ?? 0 } as CSSProperties}>
             {senderName}
           </span>
@@ -2601,7 +2601,7 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
   return (
     <Sheet open={!!event} onClose={onClose} title={t("thread.event.calendar.title")}>
       <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
-        <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+        <ul className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] glass-tile">
           <li>
             <a href={event ? googleCalendarUrl(event) : undefined} target="_blank" rel="noopener noreferrer" onClick={onClose} className={row} data-calendar-google>
               <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07]">

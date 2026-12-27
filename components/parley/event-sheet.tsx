@@ -109,7 +109,7 @@ function EventForm({ onSend, draft }: { onSend: (meta: Meta, pin: boolean) => vo
           placeholder={t("thread.event.title")}
           aria-label={t("thread.event.title")}
           maxLength={120}
-          className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground"
+          className="field h-[50px] px-5 text-[15.5px] outline-none placeholder:text-muted-foreground"
         />
         <textarea
           value={details}
@@ -118,7 +118,7 @@ function EventForm({ onSend, draft }: { onSend: (meta: Meta, pin: boolean) => vo
           aria-label={t("thread.event.details")}
           maxLength={500}
           rows={2}
-          className="glass min-h-12 resize-none rounded-2xl px-4 py-3 text-[15.5px] leading-snug outline-none [field-sizing:content] placeholder:text-muted-foreground"
+          className="field-many min-h-[50px] resize-none px-5 py-3.5 text-[15.5px] leading-snug outline-none [field-sizing:content] placeholder:text-muted-foreground"
         />
         <DateTimeCard value={at} min={opened} max={opened + EVENT_AHEAD} onChange={setAt} />
         <div className="glass flex flex-col rounded-[22px]">
@@ -139,7 +139,7 @@ function EventForm({ onSend, draft }: { onSend: (meta: Meta, pin: boolean) => vo
             )}
           </AnimatePresence>
         </div>
-        <label className="glass flex h-12 items-center gap-3 rounded-2xl ps-4 pe-4">
+        <label className="field flex h-[50px] items-center gap-3 px-5">
           <MapPin size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
           <input
             value={place}

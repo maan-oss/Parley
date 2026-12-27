@@ -704,7 +704,7 @@ type FloatFieldProps = {
 export function FloatField({ id, label, value, onChange, className, inputClassName, size = "md", invalid, trailing, lifted, multiline, rows = 3, inputRef, disabled, ...rest }: FloatFieldProps) {
   const field = cn(
     "w-full min-w-0 bg-transparent text-foreground outline-none disabled:cursor-not-allowed",
-    size === "lg" ? "px-4 text-[20px] font-medium tracking-[-0.01em]" : "px-4 text-[16px]",
+    size === "lg" ? "text-[19px] font-medium tracking-[-0.01em]" : "text-[16px]",
     inputClassName,
   );
   return (
@@ -727,7 +727,7 @@ export function FloatField({ id, label, value, onChange, className, inputClassNa
           disabled={disabled}
           aria-invalid={invalid || undefined}
           onChange={(e) => onChange(e.target.value)}
-          className={cn(field, "resize-none py-3.5 leading-relaxed")}
+          className={cn(field, "resize-none leading-relaxed")}
           {...(rest as ComponentProps<"textarea">)}
         />
       ) : (

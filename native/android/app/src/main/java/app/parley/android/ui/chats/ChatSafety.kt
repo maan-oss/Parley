@@ -176,7 +176,7 @@ fun ReportScreen(nav: Navigator, chatId: String) {
                 }
             }
             SectionLabel(t("info.report.noteLabel"))
-            Field(note, { if (it.length <= 1000) note = it }, t("info.report.notePlaceholder"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
+            Field(note, { if (it.length <= 1000) note = it }, t("info.report.notePlaceholder"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), lines = 3)
             if (also != null) Group {
                 if (also == "block") ToggleRow(t("info.report.alsoBlock", "name" to name), t("info.report.alsoBlockText"), alsoOn, last = true) { alsoOn = it }
                 else ToggleRow(t("info.report.alsoExit"), t("info.report.alsoExitText"), alsoOn, last = true) { alsoOn = it }

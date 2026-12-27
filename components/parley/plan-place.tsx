@@ -132,7 +132,7 @@ export function PlaceSheet({ open, onClose, value, onPick }: { open: boolean; on
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.preview.location")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(640px,86vh)]">
       <div className="flex flex-col gap-3 px-4 pb-6 md:px-5">
-        <label className="glass flex h-[52px] items-center gap-2.5 rounded-[18px] px-3.5">
+        <label className="field flex h-[50px] items-center gap-2.5 px-5">
           <Search size={18} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
           <input
             ref={field}

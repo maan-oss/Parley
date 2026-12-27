@@ -770,9 +770,9 @@ function NewGroup() {
           <span className="metal grid size-[72px] shrink-0 place-items-center rounded-full">
             <Users size={28} />
           </span>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("chats.group.name")} aria-label={t("chats.group.name")} maxLength={60} className="glass h-14 min-w-0 flex-1 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("chats.group.name")} aria-label={t("chats.group.name")} maxLength={60} className="field h-[50px] min-w-0 flex-1 px-5 text-[16px] outline-none placeholder:text-muted-foreground" />
         </div>
-        <textarea value={about} onChange={(e) => setAbout(e.target.value)} placeholder={t("chats.group.description")} aria-label={t("chats.group.description")} rows={3} maxLength={300} className="glass resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
+        <textarea value={about} onChange={(e) => setAbout(e.target.value)} placeholder={t("chats.group.description")} aria-label={t("chats.group.description")} rows={3} maxLength={300} className="field-many resize-none px-5 py-3.5 text-[15px] outline-none placeholder:text-muted-foreground" />
         {community && <p className="px-1 text-[13px] text-muted-foreground">{t("chats.group.inCommunity", { name: community.name })}</p>}
         <div>
           <p className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("chats.group.members", { count: pickedList.length + 1 })}</p>

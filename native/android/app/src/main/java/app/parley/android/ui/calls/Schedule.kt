@@ -435,7 +435,7 @@ internal fun Pill(text: String, on: Boolean = false, onClick: () -> Unit) {
     val c = P.colors
     // schedule.tsx pillClass: lit in metal while its picker is open; the words change with a quick cross-fade.
     Box(
-        pillAt.height(36.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(11.dp)) else Modifier.glass(c, RoundedCornerShape(11.dp)))
+        pillAt.height(36.dp).then(if (on) Modifier.metal(c, CircleShape) else Modifier.glass(c, CircleShape))
             .press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp).animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f)),
         contentAlignment = Alignment.Center,
     ) {

@@ -218,9 +218,9 @@ export function MoneyShown({ text, faint, wrong = false }: { text: string; faint
 export function MoneyFields({ fields }: { fields: { id: string; value: string; set: (v: string) => void; label: string; max: number }[] }) {
   const { t } = useI18n();
   return (
-    <div className="mt-3 flex shrink-0 flex-col rounded-[20px] bg-white/[0.08]">
+    <div className="mt-3 flex shrink-0 flex-col gap-2.5">
       {fields.map(({ id, value, set, label, max }, i) => (
-        <div key={id} className={cn("flex h-[50px] items-center ps-4 pe-2", i > 0 && "shadow-[inset_0_0.5px_0_rgb(255_255_255/0.16)]")}>
+        <div key={id} className={"field flex h-[50px] items-center ps-5 pe-2"}>
           <input
             value={value}
             onChange={(e) => set(e.target.value.slice(0, max))}

@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { CheckCheck } from "lucide-react";
-import { MESSAGE_STYLES, messageFace, type MessageStyle } from "@/lib/message-style";
+import { messageFace } from "@/lib/message-face";
 import { GlassKnob, type KnobHandle } from "./glass-knob";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -158,7 +158,7 @@ export function StopSlider({
     </>
   );
   return (
-    <div className="flex items-center gap-3 py-1">
+    <div className="flex items-center gap-[22px] py-1">
       <span aria-hidden className="shrink-0 text-muted-foreground">
         {start}
       </span>
@@ -278,12 +278,11 @@ export function themeBackground(p: { mode: ThemeMode; wallpaper: string }, tile 
 }
 
 // A theme as a swatch: its background with one thick bubble received and one sent, and nothing else (Telegram's).
-export function ThemeSwatch({ preset, accent, style = "bubbles", tall = false }: { preset: ThemePreset; accent: string | null; style?: MessageStyle; tall?: boolean }) {
+export function ThemeSwatch({ preset, accent, tall = false }: { preset: ThemePreset; accent: string | null; tall?: boolean }) {
   const s = SURFACE[preset.mode];
   const out = accent ?? preset.accent ?? s.ink;
   const c = { bg: s.bg, in: s.inBg, inText: s.inText, out, outText: textOn(out) };
-  // Plain has no bubble for what comes in; a swatch has no words to show it by, so it keeps a faint one.
-  const face = (mine: boolean) => ({ ...messageFace(style === "plain" ? "bubbles" : style, mine, c), ...(style === "plain" && !mine ? { opacity: 0.55 } : null), padding: 0 });
+  const face = (mine: boolean) => ({ ...messageFace(mine, c), padding: 0 });
   return (
     <span aria-hidden className="absolute inset-0 block" style={{ background: themeBackground(preset, tall ? 220 : 120) }}>
       {tall ? (
@@ -306,12 +305,12 @@ export function ThemeSwatch({ preset, accent, style = "bubbles", tall = false }:
 
 // A chat as a theme draws it, in real words: a message in, your reply quoting it, and one more in, in the message style picked.
 // Every colour is the theme's own, so a night theme previews dark on a day page.
-export function ThemeChat({ preset, accent, style, words }: { preset: ThemePreset; accent: string | null; style: MessageStyle; words: { a: string; b: string; c: string; who: string; time: (offset: number) => string } }) {
+export function ThemeChat({ preset, accent, words }: { preset: ThemePreset; accent: string | null; words: { a: string; b: string; c: string; who: string; time: (offset: number) => string } }) {
   const s = SURFACE[preset.mode];
   const out = accent ?? preset.accent ?? s.ink;
   const c = { bg: s.bg, in: s.inBg, inText: s.inText, out, outText: textOn(out) };
-  const theirs = messageFace(style, false, c);
-  const yours = messageFace(style, true, c);
+  const theirs = messageFace(false, c);
+  const yours = messageFace(true, c);
   const base = { borderRadius: "var(--corners, 20px)", padding: "7px 12px" };
   const time = (offset: number, mine: boolean) => (
     <span suppressHydrationWarning className="ms-2 inline-flex translate-y-[3px] items-center gap-0.5 text-[11px] tabular-nums opacity-60">
@@ -368,34 +367,3 @@ export function useChosenInSight<T>(chosen: T) {
   return row;
 }
 
-// The message styles as cards to swipe through, each a received and a sent message drawn in that style.
-export function MessageStyleCards({ value, onPick, labels, label, preset, accent }: { value: MessageStyle; onPick: (v: MessageStyle) => void; labels: Record<MessageStyle, string>; label: string; preset: ThemePreset; accent: string | null }) {
-  const row = useChosenInSight(value);
-  const s = SURFACE[preset.mode];
-  const out = accent ?? preset.accent ?? s.ink;
-  const c = { bg: s.bg, in: s.inBg, inText: s.inText, out, outText: textOn(out) };
-  return (
-    <div ref={row} role="radiogroup" aria-label={label} className="no-scrollbar flex snap-x scroll-px-4 gap-3 overflow-x-auto px-4 pt-3 pb-3.5">
-      {MESSAGE_STYLES.map((o) => {
-        const on = value === o;
-        const face = (mine: boolean) => ({ borderRadius: "13px", paddingInline: "10px", paddingBlock: "4px", ...messageFace(o, mine, c) });
-        return (
-          <button key={o} type="button" role="radio" aria-checked={on} aria-label={labels[o]} data-message-style={o} onClick={() => onPick(o)} className="group flex w-[104px] shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-none">
-            <span className="relative block h-[92px] w-full">
-              <span className="absolute inset-0 flex flex-col justify-center gap-1.5 overflow-hidden rounded-[18px] px-2.5 text-[15px] leading-[1.25] font-medium ring-1 ring-foreground/[0.1] transition-transform group-active:scale-[0.96]" style={{ background: themeBackground(preset, 176) }}>
-                <span className="self-start" style={face(false)}>
-                  Aa
-                </span>
-                <span className="self-end" style={face(true)}>
-                  Aa
-                </span>
-              </span>
-              {on && <motion.span layoutId="message-style-ring" aria-hidden className="absolute -inset-[4px] rounded-[22px] border-2 border-foreground" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.2 }} />}
-            </span>
-            <span className={cn("w-full truncate text-center text-[13px]", on ? "font-semibold" : "text-muted-foreground")}>{labels[o]}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}

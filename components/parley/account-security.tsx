@@ -300,7 +300,7 @@ function TwoStepSetup({ open, onClose, onChanged }: { open: boolean; onClose: ()
         }}
         placeholder={t("settings.twoStep.codePlaceholder")}
         aria-label={t("settings.twoStep.codeLabel")}
-        className="field h-14 rounded-2xl px-4 text-center font-mono text-[22px] tracking-[0.35em] outline-none placeholder:font-sans placeholder:text-[15.5px] placeholder:tracking-normal placeholder:text-muted-foreground"
+        className="field h-[50px] px-5 text-center font-mono text-[22px] tracking-[0.35em] outline-none placeholder:font-sans placeholder:text-[15.5px] placeholder:tracking-normal placeholder:text-muted-foreground"
       />
       <ErrorLine text={error && errorText(error)} />
     </form>,
@@ -507,7 +507,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
               aria-label={t("settings.passkeys.namePlaceholder")}
               maxLength={40}
               dir="auto"
-              className="field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground"
+              className="field h-[50px] px-5 text-[15.5px] outline-none placeholder:text-muted-foreground"
             />
             <ErrorLine text={error && errorText(error)} />
             <Button type="submit" disabled={busy || list === null}>

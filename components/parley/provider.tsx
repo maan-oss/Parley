@@ -1,6 +1,5 @@
 "use client";
 
-import { isMessageStyle } from "@/lib/message-style";
 import { withCards } from "@/lib/contact-cards";
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
@@ -2156,7 +2155,6 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const savesMotion = saving && !powerKeep?.includes("motion");
   const savesGlass = saving && !powerKeep?.includes("glass");
   const powerSave = saving && !powerKeep?.includes("loops");
-  const hasPlus = !!state.plus?.plus;
   useEffect(() => {
     document.documentElement.dataset.reduceMotion = state.settings.reduceMotion || savesMotion ? "true" : "false";
     document.documentElement.dataset.powerSave = savesGlass ? "true" : "false";
@@ -2166,13 +2164,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const corners = state.settings.bubbleCorners;
     if (typeof corners === "number") document.documentElement.style.setProperty("--corners", `${corners}px`);
     else document.documentElement.style.removeProperty("--corners");
-    // Message style (Appearance): Plain draws messages in without a bubble (app/globals.css).
-    document.documentElement.dataset.messageStyle = hasPlus && isMessageStyle(state.settings.messageStyle) ? state.settings.messageStyle : "bubbles";
     // Message text size: the words in messages alone.
     const size = state.settings.messageSize;
     if (size) document.documentElement.style.setProperty("--msg-text", `${size / 16}rem`);
     else document.documentElement.style.removeProperty("--msg-text");
-  }, [hasPlus, state.settings.messageStyle, state.settings.messageSize, state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, state.settings.bubbleCorners, savesMotion, savesGlass]);
+  }, [state.settings.messageSize, state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, state.settings.bubbleCorners, savesMotion, savesGlass]);
 
   // Haptics (Settings → Appearance): on unless turned off, whatever Reduce motion and Power saving say (lib/haptics.ts). The
   // listener gives every choice in the app (a radio, a tab, a switch) its tick, so no control has to remember to.

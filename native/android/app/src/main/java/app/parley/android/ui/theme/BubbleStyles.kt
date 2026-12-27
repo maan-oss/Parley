@@ -54,28 +54,11 @@ internal data class Finish(
 private fun mixIn(a: Color, b: Color, amountOfB: Float) = lerp(a, b, amountOfB)
 
 internal fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette, look: MessageLook = MessageLook()): Finish {
-    val line = if (mine && c.bubbleLine != Color.Unspecified) c.bubbleLine else c.foreground.copy(alpha = if (c.dark) 0.3f else 0.22f)
     val r = look.corners.dp
     val own = finishOf(style, mine, tail, c)
     // The corner by its sender stays tight, and never tighter than the rest are round.
     val f = own.copy(radius = r, corner = if (own.corner < own.radius) minOf(6.dp, r) else r)
-    return when (look.style) {
-        "tail" -> f.copy(corner = if (tail) 1.5.dp else r, tail = if (tail) 1f else 0f, ring = Color.Transparent)
-        "gradient" -> f.copy(fillTo = if (mine) neighbour(f.fill) else lerp(f.fill, c.background, if (c.dark) 0.45f else 0.8f))
-        "glass" -> f.copy(ring = Color.White.copy(alpha = if (c.dark) 0.3f else if (mine) 0.42f else 0.95f), ringW = 1.dp, pane = 1f)
-        "outline" -> Finish(f.radius, f.corner, f.fill, ring = line, ringW = 1.25.dp)
-        "plain" -> Finish(f.radius, f.corner, f.fill)
-        else -> f
-    }
-}
-
-/** The colour a sent bubble turns into: a step round the wheel and a little deeper; an ink with no colour to turn opens to graphite. */
-private fun neighbour(c: Color): Color {
-    val hsv = FloatArray(3)
-    android.graphics.Color.colorToHSV(android.graphics.Color.rgb((c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt()), hsv)
-    if (hsv[1] < 0.2f || hsv[2] < 0.22f) return if (hsv[2] < 0.5f) lerp(c, Color(0xFF6E675C), 0.5f) else lerp(c, Color(0xFFC9BFAE), 0.55f)
-    hsv[0] = (hsv[0] + 38f) % 360f; hsv[2] = (hsv[2] * 0.9f).coerceIn(0f, 1f); hsv[1] = (hsv[1] * 1.04f).coerceIn(0f, 1f)
-    return Color(android.graphics.Color.HSVToColor(hsv)).copy(alpha = c.alpha)
+    return f
 }
 
 private fun finishOf(style: String, mine: Boolean, tail: Boolean, c: Palette): Finish {
@@ -191,7 +174,6 @@ private val TURN = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
 internal fun Modifier.bubbleFace(style: String, mine: Boolean, tail: Boolean, c: Palette): Modifier {
     val look = messageLook()
     val to = finishOf(style, mine, tail, c, look)
-    @Suppress("NAME_SHADOWING") val style = "$style/${look.style}"
     val state = remember { FaceState(to, style) }
     // The change is noted as the new style is composed, so the first frame already draws the old one going over.
     if (state.style != style) { state.from = state.now(); state.style = style; state.to = to; state.over = Animatable(0f) } else if (state.to != to) state.to = to

@@ -45,8 +45,7 @@ fun PollComposer(nav: Navigator, chatId: String, channelId: String? = null) {
     val filled = options.map { it.trim() }.filter { it.isNotEmpty() }
     val ready = question.isNotBlank() && filled.size >= 2 && filled.size == filled.toSet().size
     SettingsPage(nav, t("thread.poll.new")) {
-        SectionLabel(t("status.sticker.question"))
-        Field(question, { if (it.length <= 255) question = it }, t("thread.poll.question"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
+        Field(question, { if (it.length <= 255) question = it }, t("thread.poll.question"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), grows = true)
         SectionLabel(t("thread.native.pollOptions"))
         options.forEachIndexed { k, text ->
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {

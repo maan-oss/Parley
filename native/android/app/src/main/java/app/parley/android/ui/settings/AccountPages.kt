@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.redGlass
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.remembered
@@ -181,11 +182,12 @@ fun SheetField(
     focus: FocusRequester? = null,
     onDone: (() -> Unit)? = null,
 ) {
+    // By its name, as every other: only a code in the middle of its pill is written bare.
+    if (!center) return app.parley.android.ui.components.NamedField(value, onChange, placeholder, modifier, password = password, keyboard = keyboard, wrong = invalid, focus = focus, ime = ImeAction.Done, onDone = { onDone?.invoke() })
     val c = P.colors
     val style = if (big) P.type.title.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = 7.7.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace) else P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp)
     Box(
-        modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(16.dp)).background(c.card)
-            .border(1.dp, if (invalid) c.danger.copy(alpha = 0.6f) else c.foreground.copy(alpha = 0.1f), RoundedCornerShape(16.dp)).padding(horizontal = 16.dp),
+        modifier.fillMaxWidth().height(height).fieldGlass(c, wrong = invalid).padding(horizontal = 20.dp),
         contentAlignment = if (center) Alignment.Center else Alignment.CenterStart,
     ) {
         val hint = app.parley.android.ui.components.rememberHint()
@@ -202,26 +204,10 @@ fun SheetField(
     }
 }
 
-/** settings.tsx CARD_FIELD: a row of its card that is a field, 54 high with 16 words; no box inside the box. */
+/** A field in a card of settings: the same pill, set in from the card's edge. */
 @Composable
-private fun CardField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, password: Boolean = false, keyboard: KeyboardType = KeyboardType.Text, enabled: Boolean = true, lead: String? = null) {
-    val c = P.colors
-    Row(modifier.fillMaxWidth().height(54.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (lead != null) Txt(lead, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground)
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            val hint = app.parley.android.ui.components.rememberHint()
-            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground.copy(alpha = 0.8f), maxLines = 1) }
-            BasicTextField(
-                value, onChange, enabled = enabled, singleLine = true,
-                textStyle = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = c.foreground.copy(alpha = if (enabled) 1f else 0.6f)),
-                cursorBrush = SolidColor(c.foreground),
-                visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
-                keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ImeAction.Done),
-                modifier = Modifier.hinted(hint).fillMaxWidth(),
-            )
-        }
-    }
-}
+private fun CardField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, password: Boolean = false, keyboard: KeyboardType = KeyboardType.Text, enabled: Boolean = true, lead: String? = null) =
+    app.parley.android.ui.components.NamedField(value, onChange, placeholder, modifier.padding(horizontal = 10.dp, vertical = 5.dp), password = password, keyboard = keyboard, enabled = enabled, prefix = lead, ime = ImeAction.Done)
 
 /** A field's save button comes in under it once there is a change to save, and folds away again (settings.tsx SaveReveal). */
 @Composable
@@ -495,7 +481,7 @@ private fun UsernameForm(handle: String) {
     app.parley.android.ui.components.GroupTitle(t("settings.username.title"))
     Group {
         Column {
-            CardField(value, { value = it.lowercase().replace(Regex("\\s"), "").take(25); error = null }, "", enabled = wait == null, lead = "@")
+            CardField(value, { value = it.lowercase().replace(Regex("\\s"), "").take(25); error = null }, "", Modifier.padding(vertical = 5.dp), enabled = wait == null, lead = "@")
             app.parley.android.ui.components.Folds(until != null || problem != null) {
                 Txt(
                     if (until != null) t("settings.username.wait", "date" to until) else problem ?: "",
@@ -575,7 +561,7 @@ private fun PhoneForm() {
     app.parley.android.ui.components.GroupTitle(t("settings.phone.title"))
     Group {
         Column {
-            app.parley.android.ui.auth.PhoneField(country, digits, { a, b -> country = a; digits = b; error = null; sent = null }, bare = true, enabled = !busy)
+            Box(Modifier.padding(10.dp)) { app.parley.android.ui.auth.PhoneField(country, digits, { a, b -> country = a; digits = b; error = null; sent = null }, bare = true, enabled = !busy) }
             app.parley.android.ui.components.Folds(sent != null) {
                 Column {
                     Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
@@ -610,11 +596,9 @@ private fun PasswordForm() {
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val valid = current.isNotEmpty() && app.parley.android.data.PasswordRule.check(next, own).ok && next == again
-    val rule = c.foreground.copy(alpha = 0.07f)
-    val line = Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(16.dp.toPx(), size.height), androidx.compose.ui.geometry.Offset(size.width, size.height), 1.dp.toPx()) }
-    Column {
-        CardField(current, { current = it; error = null }, t("settings.password.current"), line, password = true)
-        CardField(next, { next = it; error = null }, t("settings.password.newPlaceholder", "min" to app.parley.android.data.PasswordRule.MIN), line, password = true)
+    Column(Modifier.padding(vertical = 5.dp)) {
+        CardField(current, { current = it; error = null }, t("settings.password.current"), password = true)
+        CardField(next, { next = it; error = null }, t("settings.password.newPlaceholder", "min" to app.parley.android.data.PasswordRule.MIN), password = true)
         CardField(again, { again = it; error = null }, t("settings.password.confirm"), password = true)
         SaveReveal(next.isNotEmpty()) { app.parley.android.ui.auth.PasswordChecks(next, own) }
         error?.let { Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) { ErrorLine(it) } }
@@ -842,7 +826,7 @@ object TwoStep {
                                     Icon(Lucide.externalLink, c.metalText, size = 17.dp, stroke = 2f)
                                     Txt(t("settings.twoStep.openApp"), P.type.headline.copy(fontSize = 15.5.sp), color = c.metalText, weight = FontWeight.SemiBold)
                                 }
-                                Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(16.dp)).padding(start = 14.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Row(Modifier.fillMaxWidth().glass(c, CircleShape).padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Txt(sx.optString("secret"), P.type.footnote.copy(fontSize = 13.5.sp, letterSpacing = 1.35.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace), maxLines = 1, modifier = Modifier.weight(1f))
                                     CopyKey(sx.optString("secret"))
                                 }

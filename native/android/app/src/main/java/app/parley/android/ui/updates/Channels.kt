@@ -254,7 +254,7 @@ fun NewChannelScreen(nav: Navigator) {
         BackHeader(t("channels.create.title"), onBack = { nav.pop() })
         Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Field(name, { if (it.length <= 40) name = it }, t("channels.create.name"))
-            Field(about, { if (it.length <= 240) about = it }, t("groups.community.about"))
+            Field(about, { if (it.length <= 240) about = it }, t("groups.community.about"), lines = 3)
             Txt(t("channels.native.createNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 6.dp))
             Spacer(Modifier.height(6.dp))
             PrimaryButton(if (busy) t("channels.native.making") else t("channels.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
@@ -571,7 +571,7 @@ private fun PostBox(placeholder: String = t("channels.composer.placeholder"), on
     var text by remember { mutableStateOf("") }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom) {
-        Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp), face = if (c.dark) 0.6f else 0.7f).padding(horizontal = 18.dp, vertical = 13.dp)) {
+        Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp)).padding(horizontal = 18.dp, vertical = 13.dp)) {
             val hint = app.parley.android.ui.components.rememberHint()
             if (text.isEmpty()) hint.Show { Txt(placeholder, P.type.body, color = c.mutedForeground) }
             BasicTextField(text, { if (it.length <= 500) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())

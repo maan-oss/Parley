@@ -152,7 +152,7 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
           aria-label={t("thread.poll.question")}
           maxLength={CHANNEL_POLL_QUESTION_MAX}
           dir="auto"
-          className="glass h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground"
+          className="field h-[50px] px-5 text-[15.5px] outline-none placeholder:text-muted-foreground"
         />
         <AnimatePresence initial={false}>
           {options.map((o, i) => (
@@ -160,7 +160,7 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
               key={o.key}
               className="overflow-hidden"
             >
-              <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
+              <div className="field flex h-[50px] items-center gap-2 ps-5 pe-2">
                 <input
                   value={o.text}
                   onChange={(e) => setOptions((arr) => arr.map((x) => (x.key === o.key ? { ...x, text: e.target.value } : x)))}
@@ -191,7 +191,7 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
               setOptions((arr) => [...arr, { key: nextKey, text: "" }]);
               setNextKey((k) => k + 1);
             }}
-            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground"
+            className="flex h-11 items-center justify-center gap-2 rounded-full text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground"
           >
             <Plus size={16} aria-hidden /> {t("thread.poll.addOption")}
           </button>

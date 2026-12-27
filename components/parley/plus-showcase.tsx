@@ -213,12 +213,12 @@ export function PlusHero() {
 }
 
 // One thing Plus gives, shown on the phone in its drawer: each one turning through its own choices.
-export type PhonePerk = "looks" | "wallpapers" | "colours" | "icon" | "portrait" | "moving" | "bubbles";
+export type PhonePerk = "looks" | "wallpapers" | "colours" | "icon" | "portrait" | "moving";
 export function PerkPreview({ perk }: { perk: PhonePerk }) {
   const reduce = usePrefersReducedMotion();
   const [ref, on] = useInView<HTMLDivElement>(0.4);
-  const count = perk === "looks" ? LOOKS.length : perk === "wallpapers" ? LOOKS.length : perk === "colours" ? COLOURS.length : perk === "bubbles" ? BUBBLE_STYLES.length : perk === "icon" ? 6 : 1;
-  const at = useCycle(count, perk === "bubbles" ? 2200 : 3000, on && !reduce);
+  const count = perk === "looks" ? LOOKS.length : perk === "wallpapers" ? LOOKS.length : perk === "colours" ? COLOURS.length : perk === "icon" ? 6 : 1;
+  const at = useCycle(count, 3000, on && !reduce);
   if (perk === "icon") {
     const ids = ["default", "tide", "ember", "fern", "dusk", "rose"];
     return (
@@ -238,8 +238,6 @@ export function PerkPreview({ perk }: { perk: PhonePerk }) {
         ? { ...base, wallpaper: LOOKS[at].wallpaper, head: "classic" }
         : perk === "colours"
           ? { ...base, colour: COLOURS[at], head: "classic" }
-          : perk === "bubbles"
-            ? { ...LOOKS[2], bubble: BUBBLE_STYLES[at], head: "classic" }
             : perk === "moving"
               ? { ...LOOKS[3], head: "portrait", moving: true }
               : { ...LOOKS[2], head: "portrait" };

@@ -165,7 +165,7 @@ export function BoardCompose({ chat, kind: firstKind, entry, onClose, onFailed }
             {kind === "list" && (
               <>
                 <FloatField id="board-list" label={t("groups.board.field.listTitle")} value={title} onChange={setTitle} maxLength={BOARD_TITLE_CHARS} dir="auto" />
-                <ul className="field flex flex-col rounded-[20px] px-1.5 py-1" aria-label={t("groups.board.kind.list")}>
+                <ul className="field-many flex flex-col px-2.5 py-1.5" aria-label={t("groups.board.kind.list")}>
                   {lines.map((l, i) => (
                     <li key={i} className="flex items-center gap-2 ps-2.5">
                       <span aria-hidden className="size-[17px] shrink-0 rounded-full border-[1.5px] border-foreground/30" />

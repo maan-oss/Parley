@@ -1032,6 +1032,7 @@ html[data-input="pointer"] .focus-inset:focus-visible:not([class*="rounded"]) { 
   -webkit-backdrop-filter: var(--lg-soft) var(--lg-lens,);
   backdrop-filter: var(--lg-soft) var(--lg-lens,);
   border: 1px solid transparent;
+  border-radius: 9999px;
   background-origin: border-box;
   box-shadow: var(--rim), var(--cast);
 }
@@ -1131,8 +1132,8 @@ textarea:-webkit-autofill {
 .invite-page,
 .invite-sheet,
 [data-glass-dark] {
-  --lg-face: rgb(68 63 55 / 0.5);
-  --lg-tile: rgb(255 246 230 / 0.075);
+  --lg-face: rgb(66 64 60 / 0.5);
+  --lg-tile: rgb(255 250 242 / 0.075);
   --lg-hover: rgb(255 255 255 / 0.07);
   /* No light along the edge of dark glass: any there reads as a grey line round every key. Its face alone tells it apart. */
   --lens: inset 0 0 0 0 transparent;
@@ -1481,11 +1482,17 @@ html[data-reduce-motion="true"] :is(.pick-mark, .pick-tick-only) :is(.pick-ring,
   --swipe-mute: #48433c;
 }
 
-/* The text size setting. Message text, the chat list and the composer are set in rem so they follow it. The page's own ground
-   is set on the root too, so any edge of the window the browser paints outside the page (as a keyboard comes and goes, or
-   past the end of a pull) is the app's colour, never white. */
+/* The text size setting. Every font size is multiplied by --text-grow (postcss-text-size.cjs): the words grow and the boxes they
+   are in keep their size, so nothing slips out of place. It takes a little under three quarters of the step that was picked, which is what fits. The page's
+   own ground is set on the root too, so any edge of the window the browser paints outside the page (as a keyboard comes and
+   goes, or past the end of a pull) is the app's colour, never white. */
+:root {
+  --text-grow: calc(1 + (var(--text-scale, 1) - 1) * 0.72);
+  --text-grow-large: calc(1 + (var(--text-scale, 1) - 1) * 0.2);
+}
+/* Two lines in a bar of a set height, or a name under each tab: they grow only as far as they fit. */
+.text-snug { --text-grow: min(1.08, calc(1 + (var(--text-scale, 1) - 1) * 0.72)); }
 html {
-  font-size: calc(100% * var(--text-scale, 1));
   background-color: var(--background);
 }
 
@@ -1536,6 +1543,15 @@ html[data-reduce-motion="true"] *::after {
     background-image: none;
   }
 }
+/* On a computer or a tablet a dialog is glass over the shaded page. Enough of its own colour is in it that it stays the cream
+   (or the brown) of the page and not the grey of the shade, and no words behind it can be made out. */
+@media (width >= 48rem) {
+  html:not([data-power-save="true"]) [role="dialog"].glass-strong[data-sheet-panel] {
+    background-color: color-mix(in srgb, var(--popover) 86%, transparent);
+    -webkit-backdrop-filter: blur(28px) saturate(1.8);
+    backdrop-filter: blur(28px) saturate(1.8);
+  }
+}
 /* The same for everything in a phone's sheet: its cards, fields and pills are drawn solid, in the colour their glass shows
    over the sheet, and nothing in it blurs what is behind (the sheet behind them is one flat colour, so there was nothing to
    blur). Each piece of blurring glass is a picture of its own to the phone, and so is everything drawn over or after it: a
@@ -1547,8 +1563,8 @@ html[data-reduce-motion="true"] *::after {
   --sheet-glass-strong: color-mix(in srgb, white 72%, var(--sheet-solid));
 }
 :root.dark {
-  --sheet-glass: color-mix(in srgb, white 10.5%, var(--sheet-solid));
-  --sheet-glass-strong: color-mix(in srgb, white 12%, var(--sheet-solid));
+  --sheet-glass: color-mix(in srgb, rgb(255 248 238) 10.5%, var(--sheet-solid));
+  --sheet-glass-strong: color-mix(in srgb, rgb(255 248 238) 12%, var(--sheet-solid));
 }
 :root.dark.black {
   --sheet-glass: color-mix(in srgb, white 10.5%, var(--sheet-solid));
@@ -1584,20 +1600,20 @@ html:not([data-power-save="true"]) [role="dialog"].glass-strong > * {
   --page-glass-strong: rgb(255 255 255 / 0.66);
   --page-solid: color-mix(in srgb, rgb(255 253 248) 70%, var(--background));
   /* The page itself (Ground.kt in the app): glass over one flat colour is only a paler colour, so the page has light on it:
-     three wide soft pools, warm, cool and rose, with no edge anywhere. Cards and keys are clear enough to take it on. */
+     three wide soft pools of the page's own warmth, with no edge anywhere. Cards and keys are clear enough to take it on. */
   --page-light:
-    radial-gradient(85vmax 85vmax at 2% 0%, rgb(255 224 180 / 0.44), rgb(255 224 180 / 0.2) 38%, transparent 72%),
-    radial-gradient(80vmax 80vmax at 105% 42%, rgb(211 226 238 / 0.46), rgb(211 226 238 / 0.2) 38%, transparent 72%),
-    radial-gradient(85vmax 85vmax at 10% 102%, rgb(243 211 203 / 0.24), rgb(243 211 203 / 0.1) 38%, transparent 72%);
+    radial-gradient(90vmax 90vmax at 2% 0%, rgb(255 231 198 / 0.42), rgb(255 231 198 / 0.18) 38%, transparent 74%),
+    radial-gradient(85vmax 85vmax at 105% 44%, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.14) 38%, transparent 74%),
+    radial-gradient(90vmax 90vmax at 10% 102%, rgb(241 223 200 / 0.4), rgb(241 223 200 / 0.17) 38%, transparent 74%);
 }
 :root.dark {
-  --page-glass: rgb(255 246 230 / 0.085);
-  --page-glass-strong: rgb(255 246 230 / 0.105);
+  --page-glass: rgb(255 250 242 / 0.085);
+  --page-glass-strong: rgb(255 250 242 / 0.105);
   --page-solid: color-mix(in srgb, white 10.5%, var(--background));
   --page-light:
-    radial-gradient(80vmax 80vmax at 5% 2%, rgb(90 63 40 / 0.26), rgb(90 63 40 / 0.11) 38%, transparent 72%),
-    radial-gradient(78vmax 78vmax at 102% 44%, rgb(43 66 88 / 0.28), rgb(43 66 88 / 0.12) 38%, transparent 72%),
-    radial-gradient(85vmax 85vmax at 12% 100%, rgb(75 46 58 / 0.24), rgb(75 46 58 / 0.1) 38%, transparent 72%);
+    radial-gradient(90vmax 90vmax at 5% 0%, rgb(58 56 52 / 0.24), rgb(58 56 52 / 0.1) 38%, transparent 74%),
+    radial-gradient(80vmax 80vmax at 102% 46%, rgb(51 49 46 / 0.26), rgb(51 49 46 / 0.11) 38%, transparent 74%),
+    radial-gradient(90vmax 90vmax at 12% 100%, rgb(53 51 48 / 0.22), rgb(53 51 48 / 0.09) 38%, transparent 74%);
 }
 html:is([data-contrast="high"], [data-power-save="true"]),
 :root.dark.black {
@@ -1605,6 +1621,13 @@ html:is([data-contrast="high"], [data-power-save="true"]),
 }
 :is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="max-split:bg-background"], [class~="split:bg-background"], [class~="split:bg-surface"]) {
   background-image: var(--page-light);
+}
+/* On a wide screen the panes stand side by side: one light over the whole window, so it doesn't start again in each of them. */
+@media (min-width: 48rem) and (hover: hover) {
+  :is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="split:bg-background"], [class~="split:bg-surface"]) {
+    background-color: var(--background);
+    background-attachment: fixed;
+  }
 }
 /* A bar pinned over what scrolls under it is not clear: it isn't blurred there, and its words would be lost. */
 html .overflow-y-auto :is(.sticky, .sticky *) {
@@ -1890,84 +1913,89 @@ html[data-holding] [data-toasts] {
   }
 }
 
-/* A text field: the glass surface with a lighter shadow. Focus changes the edge and nothing else: the edge darkens to
-   the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
-   data-invalid="true" turns the edge to the error colour. */
-/* A field is a pane of the same glass as the keys: a clear face, the light along its edge, a fine line round it. */
+/* Every place words are typed into is one thing (FieldGlass.kt in the app): a pill of the same glass as the keys. What is written
+   on one line is `field`; what may run on (feedback, a note, a description) is `field-many`, the same glass with room to write
+   in, its corners as round as a pill's ends. Given the cursor it brightens and its edge turns to ink; data-invalid turns the edge
+   red. No glow round it, so nothing beside a field has to leave room for one. */
 @utility field {
-  background-color: var(--field);
   border: 1px solid transparent;
+  border-radius: 9999px;
+  background-color: var(--glass);
   background-origin: border-box;
-  box-shadow: var(--lens), 0 0 0 0.75px var(--field-line);
-  transition: box-shadow var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1);
-  &:focus-within {
-    box-shadow: var(--lens), 0 0 0 1px color-mix(in oklab, var(--foreground) 42%, transparent);
-  }
-  /* An error is the border and the message under it. No halo: that read as a glow, not a warning. */
-  &[data-invalid="true"] {
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--destructive) 70%, transparent);
-  }
+  box-shadow: var(--rim), var(--cast);
 }
-/* An outlined field whose name sits inside it until it's used, then glides up onto its own border line, which opens round
-   it (FloatField and NotchedField, ui.tsx): the line is a fieldset, and its legend (the name's width at its small size,
-   hidden) cuts the gap, so whatever is behind shows through it. Emptied and left, the name glides back down as the gap
-   closes. The name and the gap move together on one curve, so it reads as the name carving its place in the line.
-   --nf is the name's size at rest; data-size="lg" is the create-account questions. The name and the gap move on the same
-   thread (both are laid out), so they stay together frame for frame even when the page is busy. */
+@utility field-many {
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background-color: var(--glass);
+  background-origin: border-box;
+  box-shadow: var(--rim), var(--cast);
+}
+/* A field that says what it is for (FloatField and NotchedField, ui.tsx): its name lies where the words go, and as the cursor
+   comes in it draws up, small, to the top of the pill and stays there, so it is still known what a field is once it is filled.
+   --nf is the name's size at rest; data-size="lg" is the create-account questions. */
 .notched {
   position: relative;
   --nf: 16px;
   --notch-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --notch-dur: 280ms;
-  interpolate-size: allow-keywords;
   isolation: isolate;
 }
-.notched[data-size="lg"] { --nf: 20px; }
+.notched[data-size="lg"] { --nf: 19px; }
 .notched > fieldset {
   position: absolute;
-  inset: calc(var(--nf) * -0.375) 0 0;
+  inset: 0;
   margin: 0;
-  padding: 0 11px;
-  border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
-  border-radius: 20px;
-  background-color: var(--field);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  background-color: var(--glass);
+  background-origin: border-box;
+  box-shadow: var(--rim), var(--cast);
   z-index: -1;
   pointer-events: none;
   min-width: 0;
-  text-align: start;
-  transition: border-color var(--notch-dur) var(--notch-ease);
 }
-.notched[data-size="lg"] > fieldset { border-radius: 22px; }
-@media (hover: hover) and (pointer: fine) {
-  .notched:hover:not(:focus-within) > fieldset { border-color: color-mix(in oklab, var(--foreground) 36%, transparent); }
+.notched[data-multiline] > fieldset { border-radius: 28px; }
+.notched > fieldset > legend { display: none; }
+/* Awake: brighter, its edge in ink. The same for every field, whatever it is made of. */
+.notched > fieldset,
+.field,
+.field-many,
+[data-search-field] {
+  transition: background-color 220ms ease, box-shadow 220ms ease;
 }
-.notched > fieldset > legend {
-  float: unset;
-  display: block;
-  padding: 0;
-  height: calc(var(--nf) * 0.75);
-  font-size: calc(var(--nf) * 0.75);
-  line-height: 1;
-  visibility: hidden;
-  width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: width var(--notch-dur) var(--notch-ease);
+.notched:focus-within > fieldset,
+.field:is(:focus, :focus-within, .field-on),
+.field-many:is(:focus, :focus-within),
+[data-search-field]:focus-within {
+  background-color: color-mix(in srgb, white 46%, var(--glass));
+  box-shadow: var(--lens), inset 0 0 0 1.25px color-mix(in oklab, var(--foreground) 58%, transparent), var(--cast);
 }
-.notched > fieldset > legend > span { display: inline-block; padding-inline: 3px; }
-/* Risen, the name stands in the line itself, which opens a gap for it: nothing is drawn behind it. */
-.notched:focus-within > fieldset > legend,
-.notched[data-filled="true"] > fieldset > legend { width: auto; }
+:root.dark :is(.notched:focus-within > fieldset, .field:is(:focus, :focus-within, .field-on), .field-many:is(:focus, :focus-within), [data-search-field]:focus-within) {
+  background-color: color-mix(in srgb, white 5%, var(--glass));
+  box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--foreground) 48%, transparent);
+}
+:is(.notched[data-invalid="true"] > fieldset, .field[data-invalid]:not([data-invalid="false"]), .field-many[data-invalid]:not([data-invalid="false"])) {
+  box-shadow: var(--lens), inset 0 0 0 1.25px color-mix(in oklab, var(--destructive) 75%, transparent) !important;
+}
+:is(.field, .field-many) { outline: none !important; }
 /* The name is moved by one transform and nothing else, so its rise is one move on the compositor: it always stands at the
    field's top edge, lowered to the middle (--rest) while the field is empty. */
-.notched { --rest: 28px; }
-.notched[data-size="lg"] { --rest: 32px; }
-.notched[data-multiline] { --rest: calc(14px + var(--nf) * 0.625); }
+/* Where the name's middle is: at rest in the pill's own (the first line's, where there are more), risen 17 from the top. */
+/* --nudge: the small name starts exactly where the words under it do. */
+.notched { --rest: 28px; --risen: 17px; --nudge: 2px; }
+[dir="rtl"] .notched { --nudge: -2px; }
+.notched[data-size="lg"] { --rest: 32px; --risen: 19px; }
+.notched[data-multiline] { --rest: 28px; }
+.notched > :is(input, textarea) { padding-inline: 22px; }
+.notched > input { padding-top: 16px; }
+.notched > textarea { padding-top: 27px; padding-bottom: 14px; }
 .notched > label {
   position: absolute;
-  inset-inline-start: 9px;
+  inset-inline-start: 15px;
   top: 0;
-  max-width: calc((100% - 32px) / 0.75);
+  max-width: calc(100% - 30px);
   transform: translateY(calc(var(--rest) - 50%));
   transform-origin: 0 50%;
   font-size: var(--nf);
@@ -1984,9 +2012,8 @@ html[data-holding] [data-toasts] {
     color var(--notch-dur) ease;
 }
 [dir="rtl"] .notched > label { transform-origin: 100% 50%; }
-.notched:focus-within > fieldset { border-color: color-mix(in oklab, var(--foreground) 70%, transparent); }
 .notched:focus-within > label,
-.notched[data-filled="true"] > label { transform: translateY(-50%) scale(0.75); }
+.notched[data-filled="true"] > label { max-width: calc((100% - 44px) / 0.72); transform: translate(var(--nudge), calc(var(--risen) - 50%)) scale(0.72); }
 .notched:focus-within > label { color: var(--foreground); }
 .notched > :is(input, textarea) { background: transparent; }
 /* A date's parts (DD / MM / YYYY) wait under the name until it's up. */
@@ -1995,7 +2022,6 @@ html[data-holding] [data-toasts] {
 /* A placeholder (an example, a rule) shows only once the name is up out of its way. */
 .notched > :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 0; transition: opacity 160ms ease; }
 .notched:focus-within > :is(input, textarea)::placeholder { opacity: 0.7; transition-delay: 120ms; }
-.notched[data-invalid="true"] > fieldset { border-color: color-mix(in oklab, var(--destructive) 75%, transparent); }
 .notched[data-invalid="true"]:focus-within > label,
 .notched[data-invalid="true"][data-filled="true"] > label { color: var(--destructive); }
 .notched[data-disabled] { opacity: 0.6; }
@@ -2019,9 +2045,8 @@ html[data-keyboard] [data-step-art] { height: 0; margin-bottom: 0; opacity: 0; }
   transition: background-color 600000s step-end, color 600000s step-end;
 }
 .notched input:autofill { filter: none; }
-.notched:has(input:-webkit-autofill) > fieldset > legend { width: auto; }
-.notched:has(input:-webkit-autofill) > label { transform: translateY(-50%) scale(0.75); }
-.notched:has(input:autofill) > label { transform: translateY(-50%) scale(0.75); }
+.notched:has(input:-webkit-autofill) > label { transform: translate(var(--nudge), calc(var(--risen) - 50%)) scale(0.72); }
+.notched:has(input:autofill) > label { transform: translate(var(--nudge), calc(var(--risen) - 50%)) scale(0.72); }
 .notched:has(input:-webkit-autofill) > [data-date-parts] { opacity: 1; }
 /* The browser's own eye in a password field (Edge) next to the field's own: only the field's own is kept. */
 .notched input::-ms-reveal,
@@ -3322,12 +3347,15 @@ button[data-ready="false"]:not([aria-busy="true"]) {
   display: none;
 }
 
-/* A primary button that can't be pressed yet is a quiet tint of the ink (as the sign-up's Next is), never a faded metal. */
+/* A primary button that can't be pressed yet is the same clear glass as the fields above it, with its words faint and no
+   shadow under it; never a faded metal or a flat grey. */
 :is(.metal-sheen, .danger-metal, button.metal):disabled {
   background-image: none;
-  background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
-  color: color-mix(in oklab, var(--foreground) 40%, transparent);
-  box-shadow: none;
+  background-color: var(--glass);
+  border: 1px solid transparent;
+  background-origin: border-box;
+  color: color-mix(in oklab, var(--foreground) 42%, transparent);
+  box-shadow: var(--rim);
   opacity: 1;
 }
 
@@ -3571,7 +3599,7 @@ html[data-power-save="true"] [data-press] { --press-glow: 0.2; }
 :root.dark { --scene-ink: #f2ede3; --scene-taupe: #8d8579; --scene-sand: #575149; --scene-paper: #201e1a; }
 /* The gap round a part that stands over another is the colour of what the picture is on: a drawer, or Settings' own card. */
 [data-sheet-panel] .step-scene { --scene-gap: var(--sheet-solid); }
-.tip-card { --tip: #eee6d8; background: var(--tip); }
+.tip-card { --tip: #faf6ee; }
 :root.dark .tip-card { --tip: #2a2722; }
 .tip-card .step-scene { --scene-gap: var(--tip); }
 .step-bar-going { animation: step-bar-going 1.5s cubic-bezier(0.5, 0, 0.5, 1) infinite alternate; }
@@ -4673,11 +4701,9 @@ html[data-reduce-motion="true"] :is(.list-drop, .rows-drop > *) { animation: non
   backdrop-filter: var(--lg-deep);
 }
 
-/* Fields drawn in glass (a name, a description) have the same solid face as every other field, in every state: nothing shows
-   through them and they don't change as things move behind them. */
+/* A field in glass doesn't blur: it lies on a page or a drawer, with nothing moving under it. */
 :is(input, textarea).glass,
 label.glass:has(> input, > textarea) {
-  background-color: var(--field);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -4773,23 +4799,23 @@ label.glass:has(> input, > textarea) {
   :is(header, .sub-header)[data-veil]::before { display: none; }
 }
 
-/* Buttons and the pills a title sits on have a solid face in every state, as fields do: at rest, under the pointer and held,
-   nothing shows through them as a list scrolls under them. Held or hovered, the face darkens a touch, still solid. */
-:is(button, a, [role="button"]).glass,
-:is(button, a, [role="button"]).glass-strong,
+/* A button of glass is the same glass as the field or the card beside it, in every state, whatever colour its own classes ask
+   for: under a pointer it takes a touch of ink, and held a touch more, still clear. (It was a flat colour of its own once,
+   #292725 at night, which read as a cold grey key among warm ones.) */
+:is(button, a, [role="button"]).glass { background-color: var(--glass); }
+:is(button, a, [role="button"]).glass-strong { background-color: var(--glass-strong); }
 .solid-face {
-  background-color: var(--field);
-  background-image: var(--sheen-glass);
+  background-color: var(--page-solid);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 @media (hover: hover) and (pointer: fine) {
   :is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled, .press-quiet):hover {
-    background-color: color-mix(in srgb, var(--foreground) 5%, var(--field));
+    background-color: color-mix(in srgb, var(--foreground) 4%, var(--glass));
   }
 }
 :is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled, .press-quiet):active {
-  background-color: color-mix(in srgb, var(--foreground) 9%, var(--field));
+  background-color: color-mix(in srgb, var(--foreground) 7%, var(--glass));
 }
 /* A round glass key over a picture or the wallpaper (the portrait chat header's): a press sinks it a little and that is all,
    no grey filling the whole disc; a pointer over it only lifts its rim. */
@@ -5853,79 +5879,6 @@ html[data-settings-search] [data-tab-bar] > div {
   background: oklch(0.75 0.13 calc(var(--nh, 0) + 25));
 }
 
-/* Message styles (Settings, Appearance; lib/message-style.ts), as the Android app draws them (BubbleStyles.kt). Tail: the bubble points
-   at whoever said it. Gradient: the colour turns into its neighbour towards the foot. Glass: a pane the wallpaper shows through.
-   Outline: paper with a line round it. Plain: theirs has no bubble, only a veil of the page; yours is a pale wash. Message corners
-   round every one. */
-html:is([data-message-style="plain"], [data-message-style="outline"]) [data-bubble-face] {
-  --bubble-tail: none;
-}
-html:is([data-message-style="plain"], [data-message-style="outline"]) [data-bubble-face][data-mine] {
-  color: var(--foreground) !important;
-  --bubble-out-text: var(--foreground);
-  --bubble-out-wash: var(--foreground);
-  --read-on-out: #2f7bf6;
-}
-html[data-message-style="plain"] [data-bubble-face] {
-  background: color-mix(in oklab, var(--background) 80%, transparent) !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-html[data-message-style="plain"] [data-bubble-face][data-mine] {
-  background: color-mix(in oklab, var(--bubble-out) 13%, var(--background)) !important;
-}
-html[data-message-style="outline"] [data-bubble-face] {
-  background: color-mix(in oklab, var(--background) 90%, transparent) !important;
-  box-shadow: inset 0 0 0 1.25px color-mix(in oklab, var(--foreground) 22%, transparent) !important;
-}
-html[data-message-style="outline"] [data-bubble-face][data-mine] {
-  background: color-mix(in oklab, var(--bubble-out) 6%, var(--background)) !important;
-  box-shadow: inset 0 0 0 1.25px var(--bubble-out) !important;
-}
-html[data-message-style="glass"] [data-bubble-face] {
-  background: linear-gradient(rgb(255 255 255 / 0.3), transparent 34px), rgb(255 255 255 / 0.58) !important;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8) !important;
-}
-html[data-message-style="glass"] [data-bubble-face][data-mine] {
-  background: linear-gradient(rgb(255 255 255 / 0.12), transparent 34px), color-mix(in srgb, var(--bubble-out) 74%, transparent) !important;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.34) !important;
-}
-html.dark[data-message-style="glass"] [data-bubble-face]:not([data-mine]) {
-  background: linear-gradient(rgb(255 255 255 / 0.07), transparent 34px), rgb(52 50 47 / 0.62) !important;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18) !important;
-}
-html[data-message-style="gradient"] [data-bubble-face] {
-  background: linear-gradient(160deg, var(--bubble-in), color-mix(in oklab, var(--bubble-in) 25%, var(--background))) !important;
-}
-html[data-message-style="gradient"] [data-bubble-face][data-mine] {
-  background: linear-gradient(160deg, var(--bubble-out), oklch(from var(--bubble-out) calc(l + 0.16 * clamp(0, (0.4 - l) * 8, 1)) c calc(h + 34 * clamp(0, (c - 0.03) * 40, 1)))) !important;
-}
-/* The tail: one curve out from the top edge to a soft point beside its sender, and back in under it. */
-html[data-message-style="tail"] [data-bubble-face][data-first-of-run] {
-  --tail-corner: 1.5px !important;
-}
-html[data-message-style="tail"] [data-bubble-face] {
-  box-shadow: none !important;
-}
-html[data-message-style="tail"] [data-bubble-face][data-first-of-run]::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline-start: -7px;
-  width: 8px;
-  height: 15px;
-  background: var(--bubble-in);
-  clip-path: path("M8 0H1.7Q-.6 0 .8 2.4Q6.6 9 8 15Z");
-  pointer-events: none;
-}
-html[data-message-style="tail"] [data-bubble-face][data-first-of-run][data-mine]::after {
-  inset-inline: auto -7px;
-  background: var(--bubble-out);
-  clip-path: path("M0 0H6.3Q8.6 0 7.2 2.4Q1.4 9 0 15Z");
-}
-html[dir="rtl"][data-message-style="tail"] [data-bubble-face][data-first-of-run]::after { scale: -1 1; }
-
 /* The iridescent sweep (components/parley/iris.tsx): a soft band of lilac, sky, peach and mint, skewed, that blurs what it
    passes over. Its colours drift along it as it goes, so the light seems to ripple rather than slide. */
 .iris-sweep {
@@ -6028,7 +5981,7 @@ html[data-power-save="true"] .act-line { animation: none; }
     to { opacity: 1; }
   }
 }
-html:is([data-power-save="true"], [data-message-style="outline"], [data-message-style="plain"], [data-message-style="glass"], [data-message-style="gradient"], [data-message-style="tail"]) [data-bubble-face][data-mine]::before { display: none; }
+html[data-power-save="true"] [data-bubble-face][data-mine]::before { display: none; }
 
 /* A ring just answered (call-answer.ts): the call's own keys wait for the one that is on its way to become End. */
 html[data-answering] [data-call-controls] > * { opacity: 0; }

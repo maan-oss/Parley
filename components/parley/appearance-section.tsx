@@ -8,10 +8,9 @@ import { useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, Clock3, Contrast, Ellipsis, LayoutGrid, MessageCircle, MessageSquareText, MoonStar, Palette, PanelTop, RotateCcw, Smartphone, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
+import { ChevronLeft, Clock3, Contrast, Ellipsis, LayoutGrid, MessageCircle, MoonStar, Palette, PanelTop, RotateCcw, Smartphone, Sun, Vibrate, Wallpaper, Zap } from "lucide-react";
 import { ACCENTS, CornerGlyph, NightKey, StopSlider, THEME_PRESETS, ThemeChat, ThemeSwatch, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
 import { MESSAGE_SIZE, MESSAGE_SIZE_MAX, MESSAGE_SIZE_MIN, TEXT_STEPS } from "@/lib/text-scale";
-import { isMessageStyle, type MessageStyle } from "@/lib/message-style";
 import { DEFAULT_DARK_HOURS, chooseTheme, revealInwardNext, setPageTextScale } from "@/lib/theme";
 import { BUBBLE_CORNERS_DEFAULT, BUBBLE_CORNERS_MAX, BUBBLE_CORNERS_MIN, DEFAULT_BUBBLE, bubbleColour } from "@/lib/bubbles";
 import { haptic } from "@/lib/haptics";
@@ -20,7 +19,7 @@ import type { Settings } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { HeaderSheet, usePlusPlace } from "./plus";
 import { PlusColourSheet } from "./plus-pages";
-import { AppearancePreview, MessageStyleSheet, presetFor, usePreviewWords, useStyleNames } from "./message-style-sheet";
+import { AppearancePreview, presetFor, usePreviewWords } from "./appearance-preview";
 import { useI18n, useT } from "./i18n";
 import { WallpaperSheet, wallpaperName } from "./pickers";
 import { LanguageSetting } from "./language-picker";
@@ -56,8 +55,8 @@ export function AppearanceNightKey() {
           set({ theme: dark ? "light" : "dark" });
         }, 220),
     },
-    ...(s.messageSize || s.bubbleCorners !== undefined || (s.messageStyle ?? "bubbles") !== "bubbles"
-      ? [{ key: "reset", label: t("settings.appearance.resetLook"), icon: RotateCcw, divider: true, onSelect: () => set({ messageSize: MESSAGE_SIZE, bubbleCorners: BUBBLE_CORNERS_DEFAULT, messageStyle: "bubbles" }) }]
+    ...(s.messageSize || s.bubbleCorners !== undefined
+      ? [{ key: "reset", label: t("settings.qr.resetAction"), icon: RotateCcw, divider: true, onSelect: () => set({ messageSize: MESSAGE_SIZE, bubbleCorners: BUBBLE_CORNERS_DEFAULT }) }]
       : []),
   ];
   return (
@@ -95,13 +94,11 @@ export function AppearanceSection() {
   const mode: ThemeMode = dark ? (s.darkBlack ? "black" : "night") : "day";
   const preset = presetFor(s.wallpaperDefault, mode);
   const accent = bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null;
-  const style: MessageStyle = plus.has && isMessageStyle(s.messageStyle) ? s.messageStyle : "bubbles";
   const words = usePreviewWords();
-  const names = useStyleNames();
   const textRow = useRef<HTMLDivElement>(null);
-  const [sheet, setSheet] = useState<"style" | "colour" | "header" | null>(null);
+  const [sheet, setSheet] = useState<"colour" | "header" | null>(null);
   // Parley Plus's own: open to an account that has it; otherwise the row says so, and goes to Plus where it is sold.
-  const plusRow = (key: "style" | "colour" | "header", value?: string) =>
+  const plusRow = (key: "colour" | "header", value?: string) =>
     plus.has ? { subtitle: value, onClick: () => setSheet(key) } : { subtitle: t("settings.plus.makeYoursLocked").replace(/[.\u3002\u0964]$/, ""), ...(plus.offered ? { href: "/settings/plus" } : { chevron: false }) };
   // The sliders: the preview follows the finger; the setting is saved where it is let go.
   const card = useRef<HTMLDivElement>(null);
@@ -206,14 +203,12 @@ export function AppearanceSection() {
       {/* Everything else about the look, a plain row each; what they look like is inside them. */}
       <Group>
         <Row icon={Palette} data-colour-theme-open title={t("settings.appearance.colourTheme")} subtitle={t(themeKey(preset.id))} onClick={() => setThemes(true)} />
-        <Row icon={MessageSquareText} title={t("settings.appearance.messageStyle")} {...plusRow("style", names[style])} />
         <Row icon={Smartphone} title={t("settings.section.plusColour")} {...plusRow("colour")} />
         <Row icon={PanelTop} title={t("settings.plus.chatStyle")} {...plusRow("header")} />
       </Group>
-      <ThemePage open={themes} onClose={() => setThemes(false)} current={preset} words={words} style={style} />
+      <ThemePage open={themes} onClose={() => setThemes(false)} current={preset} words={words} />
       {plus.has && (
         <>
-          <MessageStyleSheet open={sheet === "style"} onClose={() => setSheet(null)} />
           <PlusColourSheet open={sheet === "colour"} onClose={() => setSheet(null)} />
           <HeaderSheet open={sheet === "header"} onClose={() => setSheet(null)} style={s.chatStyle} />
         </>
@@ -283,12 +278,12 @@ function themePatch(p: ThemePreset, accent: string | null) {
   return { theme: p.mode === "day" ? ("light" as const) : ("dark" as const), darkBlack: p.mode === "black", wallpaperDefault: p.wallpaper, bubbleDefault: (accent ? `${base}@${accent}` : base) as Settings["bubbleDefault"] };
 }
 
-function ThemeCard({ preset, accent, style, on, ring, name, onPick }: { preset: ThemePreset; accent: string | null; style: MessageStyle; on: boolean; ring: string; name: string; onPick: () => void }) {
+function ThemeCard({ preset, accent, on, ring, name, onPick }: { preset: ThemePreset; accent: string | null; on: boolean; ring: string; name: string; onPick: () => void }) {
   return (
     <button type="button" role="radio" aria-checked={on} data-theme-preset={preset.id} onClick={onPick} className="group flex w-[116px] shrink-0 snap-start flex-col items-center gap-2 focus-visible:outline-none">
       <span className="relative block h-[136px] w-full">
         <span className="absolute inset-0 overflow-hidden rounded-[22px] ring-1 ring-foreground/[0.08] transition-transform group-active:scale-[0.96]">
-          <ThemeSwatch tall preset={preset} accent={accent} style={style} />
+          <ThemeSwatch tall preset={preset} accent={accent} />
         </span>
         {on && <motion.span layoutId={ring} aria-hidden className="absolute -inset-[4px] rounded-[26px] border-[2.5px] border-foreground" transition={{ type: "spring", visualDuration: 0.3, bounce: 0.22 }} />}
       </span>
@@ -300,7 +295,7 @@ function ThemeCard({ preset, accent, style, on, ring, name, onPick }: { preset: 
 // The colour themes' own page: the theme drawn large in real words, a sun or moon at the top to see the day's themes or the night's,
 // the themes to swipe through, the chat colours, and Apply. The preview floods into each theme picked; turned to night it opens
 // out of the key, and to day it closes back into it.
-function ThemePage({ open, onClose, current, words, style }: { open: boolean; onClose: () => void; current: ThemePreset; words: ReturnType<typeof usePreviewWords>; style: MessageStyle }) {
+function ThemePage({ open, onClose, current, words }: { open: boolean; onClose: () => void; current: ThemePreset; words: ReturnType<typeof usePreviewWords> }) {
   const { s, set } = useSettings();
   const t = useT();
   const reduce = useReduceMotion();
@@ -374,14 +369,14 @@ function ThemePage({ open, onClose, current, words, style }: { open: boolean; on
                   exit={{ opacity: 1, transition: { duration: 0.6 } }}
                   transition={{ duration: 0.6, ease: [0.32, 0.72, 0, 1] }}
                 >
-                  <ThemeChat preset={preset} accent={accent} words={words} style={style} />
+                  <ThemeChat preset={preset} accent={accent} words={words} />
                 </motion.div>
               </AnimatePresence>
             </div>
             <div key={night ? "night" : "day"} role="radiogroup" aria-label={t("settings.appearance.colourTheme")} className="no-scrollbar -mx-4 mt-3 flex shrink-0 snap-x scroll-px-4 gap-3 overflow-x-auto px-4 py-2">
               {list.map((p, i) => (
                 <motion.div key={p.id} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", visualDuration: 0.35, bounce: 0.2, delay: i * 0.03 }}>
-                  <ThemeCard preset={p} accent={p.id === pick ? accent : p.accent} style={style} on={p.id === pick} ring="theme-preset-ring" name={t(themeKey(p.id))} onPick={() => choose(p)} />
+                  <ThemeCard preset={p} accent={p.id === pick ? accent : p.accent} on={p.id === pick} ring="theme-preset-ring" name={t(themeKey(p.id))} onPick={() => choose(p)} />
                 </motion.div>
               ))}
             </div>

@@ -933,7 +933,7 @@ function ReplySheet({
         {askName && (
           <div className="flex flex-col gap-1.5">
             {/* Who's answering: their name, and the face it makes, as everyone will see them on the plan. */}
-            <label className={cn("flex h-14 items-center gap-3 rounded-2xl glass-tile ps-2.5 pe-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--ring)]", missing && "shadow-[0_0_0_2px_var(--danger)]")}>
+            <label className={cn("field flex h-14 items-center gap-3 ps-2.5 pe-5")} data-invalid={missing || undefined}>
               <Avatar name={who.trim() || "?"} hue={hue} size={36} glyph={who.trim() ? undefined : "?"} />
               <input
                 value={who}
@@ -977,7 +977,7 @@ function ReplySheet({
           aria-label={t("chats.plan.addMessage")}
           rows={2}
           dir="auto"
-          className="min-h-[72px] resize-none rounded-2xl glass-tile px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+          className="min-h-[72px] field-many resize-none px-5 py-3.5 text-[15px] leading-snug outline-none placeholder:text-muted-foreground"
           data-plan-note
         />
         <Button onClick={send} className="w-full" data-plan-send>
@@ -1015,7 +1015,7 @@ function NoteSheet({ open, onClose, onPost }: { open: boolean; onClose: () => vo
           aria-label={t("chats.plan.updateHint")}
           rows={3}
           dir="auto"
-          className="min-h-[96px] resize-none rounded-2xl glass-tile px-4 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+          className="min-h-[96px] field-many resize-none px-5 py-3.5 text-[15px] leading-snug outline-none placeholder:text-muted-foreground"
           data-plan-news-text
         />
         {failed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
@@ -1130,7 +1130,7 @@ function ReplyField({ value, label, placeholder, onSave }: { value: string; labe
       maxLength={160}
       enterKeyHint="done"
       dir="auto"
-      className="h-11 rounded-xl bg-foreground/[0.05] px-3.5 text-[15px] outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+      className="field h-[46px] px-5 text-[15px] outline-none placeholder:text-muted-foreground"
       data-plan-reply
     />
   );

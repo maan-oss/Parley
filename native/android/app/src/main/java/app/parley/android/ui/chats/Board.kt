@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.input.pointer.pointerInput
@@ -644,12 +645,12 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                 when (live) {
                     BoardLive.Loading -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.05f)))
-                            Box(Modifier.fillMaxWidth().height(160.dp).clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.05f)))
+                            Box(Modifier.fillMaxWidth().height(112.dp).glass(c, RoundedCornerShape(20.dp), shadow = false))
+                            Box(Modifier.fillMaxWidth().height(160.dp).glass(c, RoundedCornerShape(20.dp), shadow = false))
                         }
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Box(Modifier.fillMaxWidth().height(144.dp).clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.05f)))
-                            Box(Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.05f)))
+                            Box(Modifier.fillMaxWidth().height(144.dp).glass(c, RoundedCornerShape(20.dp), shadow = false))
+                            Box(Modifier.fillMaxWidth().height(96.dp).glass(c, RoundedCornerShape(20.dp), shadow = false))
                         }
                     }
                     BoardLive.Locked, BoardLive.Error -> Txt(
@@ -1038,7 +1039,7 @@ internal fun composeSheet(chatId: String, firstKind: String, entry: BoardEntry?)
                     }
                     "list" -> {
                         FloatField(title, { title = it.take(80) }, t("groups.board.field.listTitle"), capitalize = true)
-                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.field).padding(horizontal = 6.dp, vertical = 4.dp)) {
+                        Column(Modifier.fillMaxWidth().fieldGlass(c, many = true).padding(horizontal = 10.dp, vertical = 6.dp)) {
                             lines.forEachIndexed { i, l ->
                                 Row(Modifier.fillMaxWidth().height(44.dp).padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     Box(Modifier.size(17.dp).border(1.5.dp, c.foreground.copy(alpha = 0.3f), CircleShape))
@@ -1070,7 +1071,7 @@ internal fun composeSheet(chatId: String, firstKind: String, entry: BoardEntry?)
                         FloatField(url, { url = it.take(600) }, t("groups.board.field.url"), keyboard = androidx.compose.ui.text.input.KeyboardType.Uri)
                         if (badUrl) Txt(t("groups.board.badUrl"), P.type.subhead.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 8.dp))
                         FloatField(title, { title = it.take(80) }, t("groups.board.field.linkTitle"), capitalize = true)
-                        FloatField(text, { text = it.take(1000) }, t("groups.board.field.about"), capitalize = true)
+                        FloatField(text, { text = it.take(1000) }, t("groups.board.field.about"), grows = true, capitalize = true)
                     }
                     else -> {
                         FloatField(title, { title = it.take(80) }, t("groups.board.field.whatsOn"), capitalize = true)
@@ -1196,7 +1197,7 @@ internal fun settingsSheet(chatId: String, name: String, about: String) {
                 app.parley.android.ui.components.Folds(board?.open == true) {
                     val link = board?.link.orEmpty()
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Row(Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).padding(start = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Row(Modifier.fillMaxWidth().height(44.dp).fieldGlass(c, lit = false).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Icon(Lucide.link2, c.mutedForeground, size = 15.dp)
                             Txt(link, P.type.subhead.copy(fontSize = 13.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
                             Button(t("common.copy"), small = true, icon = Lucide.copy) {
@@ -1214,7 +1215,7 @@ internal fun settingsSheet(chatId: String, name: String, about: String) {
                             }
                         }
                         if (rights.invite) Row(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.04f)).semantics { role = Role.Switch }
+                            Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp), shadow = false).semantics { role = Role.Switch }
                                 .press(scaleTo = 0.99f, enabled = !busy) {
                                     val joined = board?.meta?.optString("join").orEmpty().isNotEmpty()
                                     if (joined) run(meta(join = ""), -1, false)

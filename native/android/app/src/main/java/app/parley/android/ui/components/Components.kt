@@ -333,11 +333,11 @@ fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean 
         modifier
             .height(52.dp)
             .press(enabled = enabled && !busy, scaleTo = 0.97f, onClick = onClick)
-            .then(if (enabled) Modifier else Modifier.clip(CircleShape).background(c.muted)),
+            .then(if (enabled) Modifier else Modifier.glass(c, CircleShape, shadow = false)),
         contentAlignment = Alignment.Center,
     ) {
         MetalFace(enabled)
-        BusySwap(busy, { Spinner(color = c.metalText, size = 20.dp) }) { Txt(text, P.type.headline.copy(fontSize = 16.5.sp, letterSpacing = (-0.17).sp), color = if (enabled) c.metalText else c.mutedForeground) }
+        BusySwap(busy, { Spinner(color = c.metalText, size = 20.dp) }) { Txt(text, P.type.headline.copy(fontSize = 16.5.sp, letterSpacing = (-0.17).sp), color = if (enabled) c.metalText else c.foreground.copy(alpha = 0.4f)) }
     }
 }
 
@@ -369,7 +369,7 @@ fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> 
     ) { Txt(text, P.type.headline) }
 }
 
-/** A text field with a solid background in every state. */
+/** A text field by its name (FieldGlass.kt). */
 @Composable
 fun Field(
     value: String,
@@ -380,40 +380,16 @@ fun Field(
     keyboard: KeyboardType = KeyboardType.Text,
     ime: ImeAction = ImeAction.Next,
     lead: LineIcon? = null,
-    height: Dp = 52.dp,
-) {
-    val c = P.colors
-    Row(
-        modifier.height(height).field(c, if (height <= 46.dp) CircleShape else RoundedCornerShape(16.dp)).padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (lead != null) {
-            Icon(lead, c.mutedForeground, size = 17.dp, stroke = 2f)
-            Spacer(Modifier.width(10.dp))
-        }
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            val hint = app.parley.android.ui.components.rememberHint()
-            if (value.isEmpty()) hint.Show { Txt(placeholder, P.type.body, color = c.mutedForeground, maxLines = 1) }
-            BasicTextField(
-                value = value,
-                onValueChange = onChange,
-                singleLine = true,
-                textStyle = P.type.body.copy(color = c.foreground),
-                cursorBrush = SolidColor(c.foreground),
-                visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
-                keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime),
-                modifier = Modifier.hinted(hint).fillMaxWidth(),
-            )
-        }
-    }
-}
+    grows: Boolean = false,
+    lines: Int = 1,
+) = NamedField(value, onChange, placeholder, modifier, password = password, keyboard = keyboard, ime = ime, icon = lead, grows = grows, lines = lines, capitalize = keyboard == KeyboardType.Text && !password)
 
 /** The search field at the top of a list. */
 @Composable
 fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
     val c = P.colors
     Row(
-        modifier.fillMaxWidth().height(SEARCH_H).liquidGlass(c, CircleShape).padding(start = 15.dp, end = 10.dp),
+        modifier.fillMaxWidth().height(SEARCH_H).fieldGlass(c).padding(start = 16.dp, end = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Lucide.search, c.mutedForeground, size = 18.dp, stroke = 2f)
@@ -749,10 +725,10 @@ fun Button(
         else -> c.foreground
     }
     val face = when {
-        !enabled && (kind == ButtonKind.Metal || kind == ButtonKind.Destructive) -> Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.08f))
+        !enabled && (kind == ButtonKind.Metal || kind == ButtonKind.Destructive) -> Modifier.glass(c, CircleShape, shadow = false)
         kind == ButtonKind.Metal -> Modifier.metal(c, CircleShape)
         kind == ButtonKind.Glass -> Modifier.glass(c, CircleShape)
-        kind == ButtonKind.Destructive -> Modifier.clip(CircleShape).background(danger.copy(alpha = if (pressed) 0.2f else 0.11f).compositeOver(c.card))
+        kind == ButtonKind.Destructive -> Modifier.redGlass(c, CircleShape)
         kind == ButtonKind.Danger -> Modifier.clip(CircleShape).background(if (pressed) danger.copy(alpha = 0.1f) else Color.Transparent)
         else -> Modifier.clip(CircleShape).background(if (pressed) c.foreground.copy(alpha = 0.06f) else Color.Transparent)
     }

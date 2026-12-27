@@ -1,5 +1,6 @@
 package app.parley.android.ai
 
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.nav.railKey
 import android.content.ClipData
@@ -254,7 +255,7 @@ fun AiChatScreen(nav: Navigator) {
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.sparkles, c.metalText, size = 20.dp, stroke = 2f) }
                 Row(
-                    Modifier.weight(1f).heightIn(min = 52.dp).glass(c, RoundedCornerShape(26.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+                    Modifier.weight(1f).heightIn(min = 52.dp).liquidGlass(c, RoundedCornerShape(26.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.Bottom,
                 ) {
                     Box(Modifier.weight(1f).heightIn(min = 40.dp).padding(vertical = 9.dp), contentAlignment = Alignment.CenterStart) {

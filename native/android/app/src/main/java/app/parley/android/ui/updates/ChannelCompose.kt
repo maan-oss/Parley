@@ -149,7 +149,7 @@ internal fun ChannelComposer(nav: Navigator, channelId: String, onPosted: () -> 
                     } else null,
                 ), anchor = plusAt))
             }
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp), face = if (c.dark) 0.6f else 0.7f).padding(horizontal = 18.dp, vertical = 13.dp)) {
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp)).padding(horizontal = 18.dp, vertical = 13.dp)) {
                 val hint = app.parley.android.ui.components.rememberHint()
                 if (text.isEmpty()) hint.Show { Txt(t("channels.composer.placeholder"), P.type.body, color = c.mutedForeground) }
                 BasicTextField(

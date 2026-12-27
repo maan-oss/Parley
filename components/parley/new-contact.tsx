@@ -146,7 +146,7 @@ export function NewContact() {
             {shown ? (
               <Avatar name={shown} hue={who?.hue ?? 210} photo={who?.photo} size={92} />
             ) : (
-              <span aria-hidden className="grid size-[92px] place-items-center rounded-full bg-foreground/[0.07] text-muted-foreground">
+              <span aria-hidden className="grid size-[92px] place-items-center rounded-full glass-tile text-muted-foreground">
                 <UserRound size={40} strokeWidth={1.5} />
               </span>
             )}

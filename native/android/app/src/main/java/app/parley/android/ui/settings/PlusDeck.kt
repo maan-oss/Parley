@@ -130,7 +130,7 @@ internal fun Ground(id: String, modifier: Modifier = Modifier) {
     img?.let { Image(it, null, modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade.value }, contentScale = ContentScale.Crop) }
 }
 
-internal val DECK = listOf("stickers", "moving", "bubbles", "colours", "portrait", "ringtones")
+internal val DECK = listOf("stickers", "moving", "colours", "portrait", "ringtones")
 private val SETS = listOf(
     Triple("ziggy", "Ziggy", "plus-"),
     Triple("bao", "Bao", "plus-bao-"),
@@ -344,7 +344,6 @@ private fun PortraitCard(on: Boolean) {
 private fun DeckCard(perk: String, on: Boolean) {
     when (perk) {
         "stickers" -> StickersCard(on)
-        "bubbles" -> BubbleCard(on)
         "colours" -> ColoursCard(on)
         "ringtones" -> RingtonesCard(on)
         "wallpapers" -> WallpapersCard(on)
@@ -415,28 +414,6 @@ private fun BubbleChat(big: Boolean, glass: Boolean = false) {
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun BubbleCard(on: Boolean) {
-    // plus-deck.tsx BubbleCard: a chat turning through the message styles on a Plus wallpaper, each easing into the next, and a
-    // dot for each at the foot, the one showing drawn out long.
-    val styles = app.parley.android.ui.theme.MESSAGE_STYLES
-    val at = cycle(styles.size, 880, on)
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalMessageLook provides app.parley.android.ui.theme.MessageLook(style = styles[at])) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        Wallpapers.Layer("plus-dawn", Modifier.fillMaxSize(), maxSide = 720)
-        Box(Modifier.fillMaxWidth().padding(start = maxWidth * 0.07f, end = maxWidth * 0.07f, top = maxHeight * 0.26f)) {
-            PlusDrawers.StyledChat("plain", "#6a5cf0", big = true, Modifier)
-        }
-        Row(Modifier.align(Alignment.BottomCenter).padding(bottom = maxHeight * 0.09f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            styles.indices.forEach { i ->
-                val k by animateFloatAsState(if (i == at) 1f else 0f, tween(500, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "b")
-                Box(Modifier.width(8.dp + 16.dp * k).height(8.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.45f + 0.5f * k)))
-            }
-        }
-    }
     }
 }
 
@@ -538,7 +515,6 @@ internal fun perkIcon(perk: String): app.parley.android.ui.icons.LineIcon = when
     "lists" -> app.parley.android.ui.icons.Lucide.folders
     "pins" -> app.parley.android.ui.icons.Lucide.pin
     "wallpapers" -> app.parley.android.ui.icons.Lucide.wallpaper
-    "bubbles" -> app.parley.android.ui.icons.Lucide.messageCircle
     "portrait" -> app.parley.android.ui.icons.Lucide.panelTop
     "moving" -> app.parley.android.ui.icons.Lucide.circleUserRound
     else -> app.parley.android.ui.icons.Lucide.sparkles

@@ -15,27 +15,50 @@ import kotlinx.coroutines.flow.map
 import org.json.JSONObject
 
 // How messages are drawn in every chat (Settings, Appearance), as the website keeps it: the size of their words (lib/text-scale.ts),
-// how round their bubbles are (lib/bubbles.ts) and their style (lib/message-style.ts).
+// and how round their bubbles are (lib/bubbles.ts).
 
 internal const val MESSAGE_SIZE = 15
 internal const val BUBBLE_CORNERS = 22
 internal val MESSAGE_SIZES = 12..30
 internal val CORNER_SIZES = 4..24
-internal val MESSAGE_STYLES = listOf("bubbles", "tail", "gradient", "glass", "outline", "plain")
 
-internal data class MessageLook(val size: Int = MESSAGE_SIZE, val corners: Int = BUBBLE_CORNERS, val style: String = "bubbles")
+internal data class MessageLook(val size: Int = MESSAGE_SIZE, val corners: Int = BUBBLE_CORNERS)
 
 internal fun messageLookOf(s: JSONObject) = MessageLook(
     s.optInt("messageSize", MESSAGE_SIZE).takeIf { it in MESSAGE_SIZES } ?: MESSAGE_SIZE,
     s.optInt("bubbleCorners", BUBBLE_CORNERS).takeIf { it in CORNER_SIZES } ?: BUBBLE_CORNERS,
-    s.optString("messageStyle").takeIf { it in MESSAGE_STYLES && (it == "bubbles" || app.parley.android.ui.settings.hasPlus()) } ?: "bubbles",
 )
+
+/**
+ * The app at another text size: Parley's own (Appearance) times the phone's. Half of it goes to the words and half to everything
+ * round them (rows, keys, pictures, gaps), so a pill or a key grows with what is written in it and nothing is cut off or runs over.
+ */
+@Composable
+internal fun TextSized(base: androidx.compose.ui.unit.Density, scale: Float, content: @Composable () -> Unit) {
+    val whole = (base.fontScale * scale).coerceIn(0.8f, 1.7f)
+    val part = kotlin.math.sqrt(whole)
+    val now = androidx.compose.ui.platform.LocalConfiguration.current
+    val sized = remember(now, part) { if (part == 1f) now else android.content.res.Configuration(now).apply { screenWidthDp = (now.screenWidthDp / part).toInt(); screenHeightDp = (now.screenHeightDp / part).toInt() } }
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density * part, part),
+        androidx.compose.ui.platform.LocalConfiguration provides sized, content = content,
+    )
+}
+
+/** What has a set place and little room (a chat's header, the tab bar): it grows with the text only a little, so its words still fit. */
+@Composable
+internal fun Snug(content: @Composable () -> Unit) {
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    val part = d.fontScale
+    if (part <= 1.05f) return content()
+    androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density / part * 1.03f, 1.05f), content = content)
+}
 
 /** What a slider under a finger says, before it is let go and saved. */
 internal object MessageLive {
     var size by mutableStateOf<Int?>(null)
     var corners by mutableStateOf<Int?>(null)
-    /** The app's own text size, while its slider is held (MainActivity). */
+    /** The app's own text size, while its slider is held: the sample over the slider shows it, and the app takes it once let go. */
     var scale by mutableStateOf<Double?>(null)
 }
 
@@ -48,15 +71,4 @@ internal fun messageLook(): MessageLook {
     val settings = ParleyApp.instance.repo.settings
     val look by remember(settings) { settings.map(::messageLookOf).distinctUntilChanged() }.collectAsState(messageLookOf(settings.value))
     return look.copy(size = MessageLive.size ?: look.size, corners = MessageLive.corners ?: look.corners)
-}
-
-/** The palette in a message style (globals.css [data-message-style]). */
-internal fun inStyleOf(p: Palette, style: String): Palette = when (style) {
-    // No bubble for theirs, only a veil of the page so it reads over a picture; a pale wash of the colour for yours.
-    "plain" -> p.copy(bubbleIn = p.background.copy(alpha = 0.8f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), if (p.dark) 0.2f else 0.13f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
-    // Paper, and a clean line in the sent colour.
-    "outline" -> p.copy(bubbleLine = p.bubbleOut, bubbleIn = p.background.copy(alpha = 0.9f), bubbleOut = lerp(p.background, p.bubbleOut.copy(alpha = 1f), 0.06f).copy(alpha = 0.92f), bubbleOutText = p.foreground, readOnOut = Color(0xFF2F7BF6))
-    // Panes the wallpaper shows through.
-    "glass" -> p.copy(bubbleOut = p.bubbleOut.copy(alpha = if (p.dark) 0.66f else 0.74f), bubbleIn = if (p.dark) Color(0xFF34322F).copy(alpha = 0.62f) else Color.White.copy(alpha = 0.58f))
-    else -> p
 }

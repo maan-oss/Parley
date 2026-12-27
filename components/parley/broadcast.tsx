@@ -233,7 +233,7 @@ export function NewBroadcast() {
       >
         <div className="flex items-center gap-4">
           <BroadcastAvatar size={72} />
-          <label className="glass flex h-14 min-w-0 flex-1 items-center rounded-2xl px-4 focus-within:shadow-[0_0_0_2px_var(--ring)]">
+          <label className="field flex h-[50px] min-w-0 flex-1 items-center px-5">
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("groups.broadcast.listName")} aria-label={t("groups.broadcast.listName")} maxLength={BROADCAST_NAME_MAX} dir="auto" className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-muted-foreground" />
           </label>
         </div>

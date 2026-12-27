@@ -11,7 +11,6 @@ import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, plusSetOf } from "@/lib/stickers";
 import { THEME_DOTS } from "@/lib/plus-colours";
 import { cn } from "@/lib/cn";
-import { MESSAGE_STYLES, messageFace } from "@/lib/message-style";
 import type { RingtoneName } from "@/lib/ringtones";
 import { useI18n, useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
@@ -24,7 +23,7 @@ import { CoverTile } from "./cover-tile";
 
 // The order of the stack: what Plus is best known for first. Only what can be shown working: the chat lists and the pins,
 // which were only a still picture each, are in the rows under it.
-export const DECK: PerkKey[] = ["stickers", "moving", "bubbles", "icon", "colours", "portrait", "ringtones"];
+export const DECK: PerkKey[] = ["stickers", "moving", "icon", "colours", "portrait", "ringtones"];
 
 // How long a card stays in front before the next one comes by itself.
 const DEAL_MS = 4200;
@@ -187,7 +186,6 @@ export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { o
 export function DeckCard({ perk, on, near }: { perk: PerkKey; on: boolean; near: boolean }) {
   if (!near) return <span className="absolute inset-0 bg-(--surface)" />;
   if (perk === "stickers") return <StickersCard on={on} />;
-  if (perk === "bubbles") return <BubbleCard on={on} />;
   if (perk === "icon") return <IconCard on={on} />;
   if (perk === "colours") return <ColoursCard on={on} />;
   if (perk === "ringtones") return <RingtonesCard on={on} />;
@@ -221,29 +219,6 @@ function StickersCard({ on }: { on: boolean }) {
       </span>
       <span key={id} className="deck-pop absolute inset-x-[12%] top-[22%] bottom-[6%] z-[2]">
         <PlusStickerArt id={id} playing={on} />
-      </span>
-    </span>
-  );
-}
-
-// A chat turning through the message styles on a Plus wallpaper, each easing into the next.
-function BubbleCard({ on }: { on: boolean }) {
-  const { t } = useI18n();
-  const at = useCycle(MESSAGE_STYLES.length, 1400, on);
-  const wall = findWallpaper("plus-dawn");
-  const c = { bg: "#f4efe5", in: "#ffffff", inText: "#1d1b18", out: "#6a5cf0", outText: "#ffffff" };
-  const plain = (s: string) => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
-  const face = (mine: boolean) => ({ borderRadius: "18px", paddingInline: "14px", paddingBlock: "8px", boxShadow: "none", transition: "all 500ms cubic-bezier(0.22,1,0.36,1)", ...messageFace(MESSAGE_STYLES[at], mine, c) });
-  return (
-    <span className="absolute inset-0" style={{ background: wall?.css }}>
-      <span className="absolute inset-x-[7%] top-[26%] flex flex-col gap-2 text-[15px] leading-[1.32]">
-        <span className="max-w-[88%] self-start" style={face(false)}>{plain(t("settings.appearance.previewIn"))}</span>
-        <span className="max-w-[88%] self-end" style={face(true)}>{plain(t("settings.appearance.previewOut"))}</span>
-      </span>
-      <span className="absolute inset-x-0 bottom-[9%] flex justify-center gap-1.5">
-        {MESSAGE_STYLES.map((b, i) => (
-          <span key={b} className={cn("size-2 rounded-full bg-white transition-all duration-500", i === at ? "w-6 opacity-95" : "opacity-45")} />
-        ))}
       </span>
     </span>
   );

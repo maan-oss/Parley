@@ -119,7 +119,7 @@ export function PlanUpdates({
                     aria-label={t("chats.plan.postUpdate")}
                     rows={2}
                     dir="auto"
-                    className="min-h-[76px] resize-none rounded-[14px] bg-foreground/[0.05] px-3.5 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+                    className="field-many min-h-[76px] resize-none px-5 py-3.5 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
                     data-plan-news-text
                   />
                   {failed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}

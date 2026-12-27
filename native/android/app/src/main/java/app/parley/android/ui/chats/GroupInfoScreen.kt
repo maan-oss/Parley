@@ -143,7 +143,7 @@ fun EditGroupScreen(nav: Navigator, chatId: String) {
         SectionLabel(t("settings.account.name"))
         Field(name, { if (it.length <= 100) name = it }, t("info.groupName"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
         SectionLabel(t("info.descriptionLabel"))
-        Field(about, { if (it.length <= 500) about = it }, t("groups.community.about"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
+        Field(about, { if (it.length <= 500) about = it }, t("groups.community.about"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), lines = 3)
         PrimaryButton(t("common.save"), Modifier.fillMaxWidth().padding(16.dp), enabled = name.isNotBlank() && !busy, busy = busy) {
             if (name.trim() != info?.name && app.parley.android.data.ReservedNames.reserved(name)) { Toasts.show(app.parley.android.data.t("errors.auth.nameReserved")); return@PrimaryButton }
             busy = true

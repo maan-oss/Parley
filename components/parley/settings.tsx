@@ -54,7 +54,7 @@ import { e164Of, sendCode, smsTrouble, type PhoneProofWeb, type SentCode } from 
 import { Logo } from "./logo";
 import { PASSWORD_MIN, passwordProblem } from "@/lib/password-rule";
 import { PasswordChecks } from "./password-checks";
-import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
+import { FloatField, Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -148,7 +148,7 @@ export { Choices, SHEET_CARD };
 
 // Every text field in the account, privacy and security forms: one height, one radius, one size.
 // A field that is a row of its card (Username, Phone number, Password): no box of its own, the card is its edge.
-const CARD_FIELD = "block h-[54px] bg-transparent px-4 text-[16px] outline-none placeholder:text-muted-foreground/80 disabled:opacity-60";
+const CARD_FIELD = "field mx-2.5 mt-2.5 mb-2.5 block h-[50px] px-5 text-[16px] outline-none placeholder:text-muted-foreground/80 disabled:opacity-60";
 
 export function Pad({ children }: { children: ReactNode }) {
   // The room at the foot is the page's own (ScrollPage). On a computer a section is one
@@ -853,8 +853,7 @@ function UsernameForm() {
   return (
     <Group title={t("settings.username.title")}>
       <form onSubmit={save} onMouseDown={keepFieldFocus}>
-        {/* A username is written left to right in every language, so its field is too. The field is a row of its card, as a
-            phone's settings have them: no box inside the box. */}
+        {/* A username is written left to right in every language, so its field is too. */}
         <label ref={field} dir="ltr" className={cn(CARD_FIELD, "flex cursor-text items-center gap-1")}>
           <span className="text-[16px] text-muted-foreground" aria-hidden>@</span>
           <input
@@ -979,7 +978,7 @@ function PhoneForm({ phone }: { phone: string }) {
           maxLength={24}
           disabled={busy}
           aria-label={t("settings.phone.title")}
-          className={cn(CARD_FIELD, "w-full rtl:text-end")}
+          className={cn(CARD_FIELD, "w-[calc(100%-1.25rem)] rtl:text-end")}
         />
         <AnimatePresence initial={false}>
           {sent && (
@@ -999,7 +998,7 @@ function PhoneForm({ phone }: { phone: string }) {
                 disabled={busy}
                 placeholder={t("auth.field.smsCode")}
                 aria-label={t("auth.field.smsCode")}
-                className={cn(CARD_FIELD, "w-full border-t border-foreground/[0.07] tabular-nums rtl:text-end")}
+                className={cn(CARD_FIELD, "mt-0 w-[calc(100%-1.25rem)] tabular-nums rtl:text-end")}
               />
               <p className="flex items-center gap-3 px-4 pb-3 text-[13px] leading-snug text-muted-foreground">
                 <span className="min-w-0 flex-1">{t("auth.code.sentTo", { number: sent.to })}</span>
@@ -1066,12 +1065,11 @@ function PasswordForm() {
   };
   return (
     <form onSubmit={save} onMouseDown={keepFieldFocus}>
-      {/* Three rows of the card, with a line between them, as a phone's settings have them. Change password comes in under
-          them once something is typed. */}
-      <div className="divide-y divide-foreground/[0.07]">
-        <input id="password-current" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={cn(CARD_FIELD, "w-full")} />
-        <input id="password-new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: PASSWORD_MIN })} aria-label={t("settings.password.new")} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
-        <input id="password-again" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.confirm")} aria-label={t("settings.password.confirm")} aria-invalid={error === "mismatch" || undefined} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
+      {/* Change password comes in under them once something is typed. */}
+      <div className="flex flex-col gap-2.5 p-2.5">
+        <FloatField id="password-current" type="password" autoComplete="current-password" value={current} onChange={setCurrent} label={t("settings.password.current")} />
+        <FloatField id="password-new" type="password" autoComplete="new-password" value={next} onChange={setNext} label={t("settings.password.newPlaceholder", { min: PASSWORD_MIN })} />
+        <FloatField id="password-again" type="password" autoComplete="new-password" value={confirm} onChange={setConfirm} label={t("settings.password.confirm")} invalid={error === "mismatch"} />
       </div>
       <SaveReveal show={!!next}>
         <PasswordChecks password={next} own={own} className="px-1 pt-1" />
@@ -1171,7 +1169,7 @@ function DeleteAccountRow() {
       <Sheet open={open} onClose={() => setOpen(false)} title={t("settings.deleteAccount.title")}>
         <form onSubmit={remove} className="flex flex-col gap-4 px-5 pb-6">
           <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.deleteAccount.body")}</p>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.deleteAccount.passwordLabel")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground" />
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.deleteAccount.passwordLabel")} className="field h-[50px] px-5 text-[15px] outline-none placeholder:text-muted-foreground" />
           <ErrorLine text={error && errorText(error)} />
           <div className="grid grid-cols-2 gap-2.5">
             <Button variant="glass" onClick={() => setOpen(false)}>{t("settings.deleteAccount.keep")}</Button>

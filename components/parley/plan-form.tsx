@@ -353,7 +353,7 @@ export function PlanForm({
     if (!ok) setFailed(true);
   };
 
-  const field = "glass h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground";
+  const field = "field h-[50px] px-5 text-[15px] outline-none placeholder:text-muted-foreground";
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-3 px-4 pb-4 md:px-5">
@@ -576,7 +576,7 @@ export function PlanForm({
                 autoCorrect="off"
                 spellCheck={false}
                 maxLength={600}
-                className="h-[50px] min-w-0 rounded-full bg-foreground/[0.08] px-[18px] text-[16px] outline-none placeholder:text-muted-foreground"
+                className="field h-[50px] min-w-0 px-5 text-[16px] outline-none placeholder:text-muted-foreground"
               />
               {typedUrl && cards[typedUrl] && <LinkPreviewCard link={typedLink(typedUrl)} card={cards[typedUrl]} shot={linkShots[typedUrl]?.url} />}
               {!!linkUrl.trim() && (
@@ -595,7 +595,7 @@ export function PlanForm({
                     maxLength={60}
                     enterKeyHint="done"
                     dir="auto"
-                    className="h-[50px] min-w-0 flex-1 rounded-full bg-foreground/[0.08] px-[18px] text-[16px] outline-none placeholder:text-muted-foreground"
+                    className="field h-[50px] min-w-0 flex-1 px-5 text-[16px] outline-none placeholder:text-muted-foreground"
                   />
                   <button type="button" aria-label={t("chats.plan.addLink")} disabled={!linkOf(linkUrl)} onClick={addLink} className="grid size-[50px] shrink-0 place-items-center rounded-full metal transition-[opacity,scale] active:scale-95 disabled:opacity-35">
                     <Plus size={20} strokeWidth={2.4} aria-hidden />
@@ -645,7 +645,7 @@ export function PlanForm({
                 {asks.map((a, i) => (
                   <Unfold as="li" key={`${i}:${a}`}>
                     {/* As each guest will meet it, with the place for their answer under it. */}
-                    <span className="relative flex flex-col gap-[9px] rounded-[20px] bg-foreground/[0.08] ps-4 pe-3 pt-[13px] pb-3">
+                    <span className="relative flex flex-col gap-[9px] rounded-[20px] glass-tile ps-4 pe-3 pt-[13px] pb-3">
                       <span className="pe-9 text-[16px] leading-[21px] font-semibold break-words" dir="auto">{a}</span>
                       <span aria-hidden className="flex h-[38px] items-center rounded-[13px] bg-foreground/[0.06] px-[13px] text-[15px] text-muted-foreground/60">{t("chats.plan.yourReply")}</span>
                       {i >= kept.asks ? (
@@ -686,7 +686,7 @@ function LinkPreviewCard({ link, card, shot, onRemove }: { link: PlanLink; card?
   const read = card && card !== "reading" ? card : null;
   const site = new URL(link.url).hostname.replace(/^www\./, "");
   return (
-    <div className="relative overflow-hidden rounded-[18px] bg-foreground/[0.07]" data-plan-link-row>
+    <div className="relative overflow-hidden rounded-[18px] glass-tile" data-plan-link-row>
       {shot ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={shot} alt="" className="aspect-[1.91] w-full object-cover" data-plan-link-shot />
@@ -713,7 +713,7 @@ function LinkPreviewCard({ link, card, shot, onRemove }: { link: PlanLink; card?
 function AddField({ value, onValue, onAdd, hint, label, max }: { value: string; onValue: (v: string) => void; onAdd: () => void; hint: string; label: string; max: number }) {
   const ready = !!value.trim();
   return (
-    <div className="flex h-[50px] items-center gap-2 rounded-full bg-foreground/[0.08] ps-[18px] pe-1.5">
+    <div className="field flex h-[50px] items-center gap-2 ps-5 pe-1.5">
       <input
         value={value}
         onChange={(e) => onValue(e.target.value)}

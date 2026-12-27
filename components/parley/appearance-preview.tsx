@@ -1,52 +1,24 @@
 "use client";
 
-// The chat a look is shown on, in real words (Settings, Appearance), and the message styles' own drawer: that chat in the style
-// chosen, and the styles to pick from under it.
+// The chat a look is shown on, in real words (Settings, Appearance).
 
 import { useState } from "react";
 import { CheckCheck } from "lucide-react";
-import { MessageStyleCards, QuoteFace, THEME_PRESETS, useIsDark, type ThemeMode, type ThemePreset } from "./appearance";
-import { AUTO_BUBBLE, DEFAULT_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
+import { QuoteFace, THEME_PRESETS, type ThemeMode, type ThemePreset } from "./appearance";
+import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { cn } from "@/lib/cn";
-import { isMessageStyle } from "@/lib/message-style";
 import { useApp } from "./provider";
-import { useI18n, useT } from "./i18n";
+import { useI18n } from "./i18n";
 import { usePhotoAccent } from "./photo-accent";
-import { Sheet } from "./ui";
 
-export function useStyleNames() {
-  const t = useT();
-  return { bubbles: t("settings.appearance.styleBubbles"), plain: t("settings.appearance.stylePlain"), outline: t("settings.appearance.styleOutline"), tail: t("thread.wallpaper.bubble.classic"), gradient: t("chats.plan.shelfGradients"), glass: t("thread.wallpaper.bubble.glass") };
-}
-
-export function MessageStyleSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const t = useT();
-  const { state, act } = useApp();
-  const s = state.settings;
-  const dark = useIsDark();
-  const words = usePreviewWords();
-  const names = useStyleNames();
-  const preset = presetFor(s.wallpaperDefault, dark ? (s.darkBlack ? "black" : "night") : "day");
-  return (
-    <Sheet open={open} onClose={onClose} title={t("settings.appearance.messageStyle")}>
-      <div className="flex flex-col gap-3 pt-1 pb-6" data-plus-sheet="bubbles">
-        <div className="mx-5 overflow-hidden rounded-[26px] ring-1 ring-foreground/[0.08] [&>div]:border-y-0">
-          <AppearancePreview words={words} />
-        </div>
-        <MessageStyleCards value={isMessageStyle(s.messageStyle) ? s.messageStyle : "bubbles"} onPick={(v) => act({ type: "settings", patch: { messageStyle: v } })} label={t("settings.appearance.messageStyle")} labels={names} preset={preset} accent={bubbleColour(s.bubbleDefault || DEFAULT_BUBBLE) ?? null} />
-      </div>
-    </Sheet>
-  );
-}
-
-// The chat the sliders and styles change, in real words on the wallpaper in use: a message in, your reply to it, and one more.
+// The chat the sliders change, in real words on the wallpaper in use: a message in, your reply to it, and one more.
 export function AppearancePreview({ words }: { words: ReturnType<typeof usePreviewWords> }) {
   const { state } = useApp();
   const wall = usePhotoAccent(findWallpaper(state.settings.wallpaperDefault));
   const choice = chatBubble(undefined, state.settings.bubbleDefault);
   const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
-  // The page's own message style and corners draw these too (app/globals.css), so they are exactly what a chat shows.
+  // The page's own corners draw these too (app/globals.css), so they are exactly what a chat shows.
   const face = "relative max-w-[82%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1.5 text-(length:--msg-text,0.9375rem) leading-[1.42] [backdrop-filter:var(--bubble-backdrop)]";
   const theirs = (text: string, at: number) => (
     <p data-bubble-face data-first-of-run="" className={cn(face, "self-start bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]")}>

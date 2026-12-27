@@ -63,7 +63,7 @@ function PackBody({ onSend }: { onSend: (stickers: Blob[], name: string) => void
           maxLength={NAME_MAX}
           dir="auto"
           aria-label={t("thread.stickerPack.name")}
-          className="glass h-11 rounded-2xl px-4 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-foreground/25"
+          className="field h-[50px] px-5 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-foreground/25"
         />
       </label>
       <div className="grid grid-cols-4 gap-2 md:grid-cols-5" role="group" aria-label={t("thread.stickerPack.pick")}>

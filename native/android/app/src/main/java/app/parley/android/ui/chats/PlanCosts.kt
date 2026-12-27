@@ -420,10 +420,9 @@ internal fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?
             else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
                 // What it was, and anything to say about it: one group, a fine line between.
-                Column(Modifier.fillMaxWidth().inviteGroup()) {
-                    InviteField(what, { what = it }, t("settings.account.name"), max = COST_CHARS, bare = true)
-                    Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
-                    InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS, bare = true)
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InviteField(what, { what = it }, t("settings.account.name"), max = COST_CHARS)
+                    InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS)
                 }
                 MoneyPad(digits, Modifier.padding(top = 10.dp, bottom = 10.dp)) { k -> feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); typed = typedMoney(typed, k, digits) }
                 InviteButton(t(if (saved) "chats.plan.saved" else "chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank()) {

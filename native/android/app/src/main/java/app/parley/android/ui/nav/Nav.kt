@@ -150,6 +150,12 @@ private enum class Move { In, Out, Swap }
 
 @Stable
 class Navigator(private val scope: CoroutineScope) {
+    companion object {
+        /** The app's one, for the picture tests to open pages with. */
+        @androidx.annotation.VisibleForTesting internal var here: java.lang.ref.WeakReference<Navigator>? = null
+    }
+    init { here = java.lang.ref.WeakReference(this) }
+
     val stack = mutableStateListOf<Route>(Route.Main)
     /** 1: the top screen fully in. 0: fully off (the one below shows). */
     val shown = Animatable(1f)

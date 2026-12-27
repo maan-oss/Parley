@@ -361,17 +361,7 @@ object ReportSheet {
                             }
                             Button(t("info.report.change"), kind = ButtonKind.Ghost, small = true) { step = "reason" }
                         }
-                        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row {
-                                Txt(t("info.report.noteLabel"), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                                Txt("${note.length}/$NOTE_MAX", P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground)
-                            }
-                            Box(Modifier.fillMaxWidth().heightIn(min = 72.dp)) {
-                                val hint = app.parley.android.ui.components.rememberHint()
-                                if (note.isEmpty()) hint.Show { Txt(t("info.report.notePlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 24.sp), color = c.mutedForeground.copy(alpha = 0.75f)) }
-                                androidx.compose.foundation.text.BasicTextField(note, { note = it.take(NOTE_MAX) }, textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 24.sp, color = c.foreground), cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth())
-                            }
-                        }
+                        app.parley.android.ui.components.NamedField(note, { note = it.take(NOTE_MAX) }, t("info.report.noteLabel"), lines = 3, capitalize = true, hint = t("info.report.notePlaceholder"), count = "${note.length}/$NOTE_MAX")
                         if (also != null) Row(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.99f) { alsoOn = !alsoOn }.padding(start = 16.dp, end = 12.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                             Column(Modifier.weight(1f)) {
                                 Txt(alsoTitle[also] ?: "", P.type.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.6.sp))

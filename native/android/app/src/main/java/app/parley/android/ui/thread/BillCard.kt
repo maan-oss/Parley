@@ -361,10 +361,9 @@ internal fun billSheet(chatId: String, others: List<String>) {
                 }
             }
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
-                Column(Modifier.fillMaxWidth().inviteGroup()) {
-                    InviteField(what, { what = it }, t("chats.plan.costWhat"), max = 60, bare = true)
-                    Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(0.5.dp).background(Color.White.copy(alpha = 0.16f)))
-                    InviteField(pay, { pay = it }, t("chats.plan.payToHint"), max = PAY_CHARS, bare = true, capitalize = false)
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InviteField(what, { what = it }, t("chats.plan.costWhat"), max = 60)
+                    InviteField(pay, { pay = it }, t("chats.plan.payToHint"), max = PAY_CHARS, capitalize = false)
                 }
                 MoneyPad(digits, Modifier.padding(top = 8.dp, bottom = 10.dp), 46.dp) { type(it) }
                 InviteButton(t("thread.composer.send"), enabled = cents > 0 && ids.size > 1 && fits && ids.drop(1).any { shareOf(it) > 0 }) {

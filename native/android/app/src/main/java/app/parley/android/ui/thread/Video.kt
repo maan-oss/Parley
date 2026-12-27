@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.Stage
 import app.parley.android.ui.components.clearGlass
@@ -206,7 +207,7 @@ fun VideoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
             }
         }
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.weight(1f).height(48.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).height(48.dp).fieldGlass(app.parley.android.ui.components.Stage).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
                     val style = P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp)
                     if (once || caption.isEmpty()) Txt(t(if (once) "media.editor.noCaption" else "media.editor.caption"), style, color = Color.White.copy(alpha = 0.5f), maxLines = 1)

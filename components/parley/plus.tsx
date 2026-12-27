@@ -13,7 +13,6 @@ import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/b
 import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, stickerSrc, type PlusSetId } from "@/lib/stickers";
-import { MessageStyleSheet } from "./message-style-sheet";
 import { cn } from "@/lib/cn";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -465,7 +464,6 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <RingtoneSheet open={open === "ringtones"} onClose={closeOpen} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
           <FoldersSheet open={open === "lists"} onClose={closeOpen} />
           <WallpaperSheet open={open === "wallpapers"} onClose={closeOpen} current={state.settings.wallpaperDefault} onPick={(id) => act({ type: "settings", patch: { wallpaperDefault: id } })} />
-          <MessageStyleSheet open={open === "bubbles"} onClose={closeOpen} />
           <HeaderSheet open={open === "portrait"} onClose={closeOpen} style={state.settings.chatStyle} />
           <PerkSheet perk={open === "pins" || open === "moving" ? open : null} onClose={closeOpen} member onOpen={() => {}} />
         </>

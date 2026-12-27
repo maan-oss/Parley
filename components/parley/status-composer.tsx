@@ -305,7 +305,7 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
     <>
       <Sheet open={open} onClose={onClose} title={t("status.share.whoTitle")} layer="z-[80]">
         <div className="flex flex-col px-4 pt-1 pb-5">
-          <div role="radiogroup" aria-label={t("status.share.whoTitle")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]">
+          <div role="radiogroup" aria-label={t("status.share.whoTitle")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] glass-tile">
             {options.map((o) => {
               const on = choice.circle === o.value && choice.scope === o.scope;
               return (

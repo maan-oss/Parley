@@ -25,7 +25,7 @@ export function CodeCells({ code, active = -1, className }: { code: string; acti
           key={i}
           style={{ gridColumn: i < 3 ? i + 1 : i + 2 }}
           className={cn(
-            "glass grid h-14 place-items-center rounded-2xl text-[26px] font-semibold tabular-nums transition-[box-shadow,transform] duration-150",
+            "field grid h-14 place-items-center text-[26px] font-semibold tabular-nums transition-[box-shadow,transform] duration-150",
             i === active && "ring-2 ring-foreground/35",
           )}
         >

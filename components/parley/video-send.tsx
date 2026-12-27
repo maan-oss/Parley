@@ -154,7 +154,7 @@ export function VideoSend({
 
       <div className="px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom))] md:px-6">
         <div className="mx-auto flex w-full max-w-[640px] items-center gap-2">
-          <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full bg-white/10 ps-4 pe-1.5 transition-colors focus-within:bg-white/[0.14]">
+          <label className="flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full glass-dark ps-4 pe-1.5">
             <input
               value={viewOnce ? "" : caption}
               onChange={(e) => setCaption(e.target.value)}

@@ -1,5 +1,6 @@
 package app.parley.android.ui.auth
 
+import app.parley.android.ui.components.fieldGlass
 import android.os.SystemClock
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -229,8 +230,7 @@ internal fun CodeBoxes(value: String, onChange: (String) -> Unit, label: String,
                         for (i in 0 until 6) {
                             val on = focused && i == value.length.coerceAtMost(5)
                             Box(
-                                Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(16.dp)).background(c.field)
-                                    .border(1.dp, if (wrong) c.destructive else c.foreground.copy(alpha = if (on) 0.7f else 0.22f), RoundedCornerShape(16.dp)),
+                                Modifier.weight(1f).height(58.dp).fieldGlass(c, wrong = wrong, lit = on),
                                 contentAlignment = Alignment.Center,
                             ) { value.getOrNull(i)?.let { Txt("$it", P.type.title.copy(fontSize = 24.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold) } }
                         }
@@ -250,26 +250,22 @@ internal fun CodeBoxes(value: String, onChange: (String) -> Unit, label: String,
 internal fun PhoneField(country: String?, digits: String, onChange: (country: String?, digits: String) -> Unit, invalid: Boolean = false, bare: Boolean = false, enabled: Boolean = true, onDone: () -> Unit = {}) {
     val c = P.colors
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(20.dp)
     var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(app.parley.android.data.Dial.spaced(country, digits))) }
     // The number changed from outside (another country picked, a whole one taken apart): written again as its country writes it.
     val written = app.parley.android.data.Dial.spaced(country, digits)
     if (field.text.filter(Char::isDigit) != digits) field = androidx.compose.ui.text.input.TextFieldValue(written, androidx.compose.ui.text.TextRange(written.length))
-    Column(
-        if (bare) Modifier.fillMaxWidth() else Modifier.fillMaxWidth().clip(shape).background(c.field).border(1.dp, if (invalid) c.destructive else c.foreground.copy(alpha = if (focused) 0.7f else 0.22f), shape),
-    ) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
-            Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 1f, enabled = enabled) {
+            Modifier.fillMaxWidth().height(if (bare) 52.dp else 58.dp).fieldGlass(c, lit = false).press(scaleTo = 1f, enabled = enabled) {
                 app.parley.android.ui.components.Sheets.show(t("auth.phone.country")) { close -> CountryList(country) { onChange(it, digits); close() } }
-            }.padding(horizontal = 16.dp),
+            }.padding(horizontal = 22.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Txt(country?.let { app.parley.android.data.Dial.name(it) } ?: t("auth.phone.pickCountry"), P.type.body.copy(fontSize = if (bare) 16.sp else 18.sp), color = if (country == null) c.mutedForeground else c.foreground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
             Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 19.dp)
         }
-        Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.09f)))
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-            Row(Modifier.fillMaxWidth().height(if (bare) 56.dp else 62.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().height(if (bare) 52.dp else 58.dp).fieldGlass(c, wrong = invalid).padding(horizontal = 22.dp), verticalAlignment = Alignment.CenterVertically) {
                 val style = P.type.body.copy(fontSize = if (bare) 17.sp else 20.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum", color = c.foreground)
                 Txt("+" + (app.parley.android.data.Dial.codes[country] ?: ""), style, maxLines = 1)
                 Box(Modifier.padding(horizontal = 14.dp).width(1.dp).height(26.dp).background(c.foreground.copy(alpha = 0.12f)))

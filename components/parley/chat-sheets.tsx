@@ -636,7 +636,7 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
                 void send();
               }
             }}
-            className="field min-h-[224px] w-full resize-none rounded-[24px] px-4 py-3.5 text-[15.5px] leading-relaxed outline-none"
+            className="field-many min-h-[224px] w-full resize-none px-5 py-4 text-[15.5px] leading-relaxed outline-none"
           />
           {/* What goes with the report, under the box; what to write is the box's own placeholder. */}
           <p className="flex items-center gap-1.5 px-2 text-[13px] leading-snug text-muted-foreground"><Lock size={14} strokeWidth={2} aria-hidden className="shrink-0" />{t("chats.feedback.note")}</p>
@@ -793,7 +793,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
               {t("info.report.change")}
             </Button>
           </div>
-          <label className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
+          <label className="field-many flex flex-col gap-0.5 px-[22px] pt-2.5 pb-2.5">
             <span className="flex items-center justify-between gap-3 text-[12.5px] font-medium text-muted-foreground">
               {t("info.report.noteLabel")}
               <CharCount value={note} max={NOTE_MAX} />

@@ -206,9 +206,7 @@ fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, cont
  */
 @Composable
 fun easedBubbles(base: app.parley.android.ui.theme.Palette, style: String? = null): app.parley.android.ui.theme.Palette {
-    // In the message style picked in Appearance.
-    val way = app.parley.android.ui.theme.messageLook().style
-    val p = remember(base, way) { app.parley.android.ui.theme.inStyleOf(base, way) }
+    val p = base
     // From light to dark they turn with the page, under its circle: only a colour or a style picked is eased.
     return androidx.compose.runtime.key(base.dark) {
         val spec: androidx.compose.animation.core.AnimationSpec<Color> = androidx.compose.animation.core.tween(520, easing = androidx.compose.animation.core.CubicBezierEasing(0.22f, 1f, 0.36f, 1f))
@@ -277,8 +275,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             if (isLocationAsk(m)) return@BubbleFace LocationAskBlock(m, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
-                val snug = app.parley.android.ui.theme.messageLook().style == "compact"
-                WideFoot(Modifier.padding(horizontal = if (snug) 10.dp else 12.dp, vertical = if (snug) 3.dp else 6.dp)) {
+                WideFoot(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
                     header?.invoke()
                     when {
                         m.waiting -> BodyWithMeta(t("thread.waiting"), c.mutedForeground, meta, time, if (mine) m.ticks else null, false, Modifier, italic = true)
@@ -312,7 +309,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             }
             if (header != null && isLocation && m.metaJson.contains("\"live\"")) DarkTop(Color(0xFF1C1E22), 262.dp, header)
             else if (header != null && isVoice && m.metaJson.contains("\"song\"")) DarkTop(Color(0xFF1A1917), SONG_WIDTH, header)
-            else if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
+            else if (header != null) Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 2.dp)) { header() }
             // The photo's corners follow the bubble's, less the 3 round it: an even frame, the tail corner included. Where words
             // sit over or under it, those corners are its own small ones.
             val outer = LocalBubbleCorners.current
@@ -371,6 +368,10 @@ private fun WideFoot(modifier: Modifier, fit: Boolean = false, content: @Composa
     }
 }
 
+/** Whose a message is: a step under its words, whatever size those are set to, so the two always go together. */
+@Composable
+internal fun senderStyle(): androidx.compose.ui.text.TextStyle = (app.parley.android.ui.theme.messageLook().size * 0.87f).let { P.type.caption.copy(fontSize = it.sp, lineHeight = (it * 1.42f).sp) }
+
 /** A group's sender name in their colour, and "Forwarded" (or "Forwarded many times") over a message's body. */
 /** Whose it is, over a card that is dark whatever the app is: one with the card. */
 @Composable
@@ -381,7 +382,7 @@ private fun DarkTop(ground: Color, width: Dp, header: @Composable () -> Unit) = 
 @Composable
 private fun BubbleHeader(m: MessageRow, showName: Boolean, mine: Boolean) {
     val c = P.colors
-    if (showName) Txt(m.senderName, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = nameInk(m.senderHue, c.dark), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(bottom = 2.dp))
+    if (showName) Txt(m.senderName, senderStyle(), color = nameInk(m.senderHue, c.dark), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(bottom = 2.dp))
     if (m.forwarded) {
         val many = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson).optInt("forwards") >= 5 } catch (e: Exception) { false } }
         val tone = (if (mine) c.bubbleOutText else c.foreground).copy(alpha = if (many) 0.75f else 0.7f)

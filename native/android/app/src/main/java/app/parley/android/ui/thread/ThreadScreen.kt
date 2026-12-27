@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.runtime.mutableIntStateOf
 import app.parley.android.ui.components.ground
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.isShiftPressed
@@ -864,8 +865,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 // The header steps aside as the search comes out of its ⋯ key, and is back as it goes in again.
                 Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - seek.floatValue * 2.4f).coerceIn(0f, 1f) }) {
                     if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
-                    else if (portraitOn) PortraitHeader(nav, chat, typing, group)
-                    else ThreadHeader(nav, chat, typing, group, wallTone)
+                    else if (portraitOn) app.parley.android.ui.theme.Snug { PortraitHeader(nav, chat, typing, group) }
+                    else app.parley.android.ui.theme.Snug { ThreadHeader(nav, chat, typing, group, wallTone) }
                 }
                 if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onStep = { seek.floatValue = it }, onLeave = { findLeaving = true }, onClose = { searching = false; findLeaving = false; query = ""; searchKind = "all" })
             }
@@ -1716,6 +1717,9 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     val call = headerCall(chat)
             val going by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
     val glassKey = Modifier.size(44.dp).liquidGlass(c, CircleShape)
+    val inIt = if (chat == null || chat.kind == "direct" || chat.kind == "announcement") null else chat.memberIds.filter { it != repo.me.value?.id }.mapNotNull { repo.person(it)?.name?.substringBefore(' ') }.let { if (it.isEmpty()) null else if (chat.exited) it else it + t("common.you") }
+    // The tile's own width at most (300), less its two sides.
+    val wide = with(androidx.compose.ui.platform.LocalDensity.current) { 270.dp.roundToPx() }
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
         if (!app.parley.android.ui.nav.LocalNoBack.current) Box(Modifier.align(Alignment.TopStart).railKey(0).morphKey("back", "arrow") { Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
             Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f)
@@ -1739,7 +1743,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.sp, lineHeight = 17.sp, letterSpacing = (-0.15).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 16.5.sp, lineHeight = 20.sp, letterSpacing = (-0.2).sp), maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                     if (chat?.kind == "announcement") Icon(Lucide.megaphone, c.mutedForeground, size = 14.dp, stroke = 1.8f)
                 }
                 if (line.isNotEmpty()) androidx.compose.animation.AnimatedContent(
@@ -1747,7 +1751,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                     transitionSpec = { (fadeIn(Motion.webSpring) + androidx.compose.animation.slideInVertically(Motion.springOf(0.28f)) { it / 2 }) togetherWith (fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.28f)) { -it / 2 }) },
                     label = "portraitLine",
                 ) { (kind, on, words) ->
-                    val quiet = P.type.caption.copy(fontSize = 12.sp, lineHeight = 14.sp)
+                    val quiet = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp)
                     Row( verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         when {
                             kind != null -> {
@@ -1758,7 +1762,7 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                                 Box(Modifier.size(7.dp).clip(CircleShape).background(c.live))
                                 Txt(app.parley.android.data.Fmt.lastSeenText(true, other?.lastSeen), quiet.copy(fontWeight = FontWeight.Medium), color = c.liveInk, maxLines = 1)
                             }
-                            else -> Txt(words, quiet, color = c.mutedForeground, maxLines = 1)
+                            else -> Txt(if (inIt != null) namesIn(inIt, wide, quiet) else words, quiet, color = c.mutedForeground, maxLines = 1)
                         }
                     }
                 }
@@ -1774,6 +1778,19 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f)
             }
         }
+    }
+}
+
+/** A group's people as many as fit in [room], each name whole, and how many more there are ("Marcus, Jack +3"); never a name cut short. */
+@Composable
+private fun namesIn(names: List<String>, room: Int, style: androidx.compose.ui.text.TextStyle): String {
+    val measure = androidx.compose.ui.text.rememberTextMeasurer(8)
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    return remember(names, room, style, density) {
+        val all = app.parley.android.ui.chats.nameList(names)
+        fun fits(s: String) = measure.measure(s, style, maxLines = 1).size.width <= room
+        if (room <= 0 || fits(all)) all
+        else (names.size - 1 downTo 1).asSequence().map { n -> app.parley.android.ui.chats.nameList(names.take(n)) + " +" + app.parley.android.data.Fmt.number(names.size - n) }.firstOrNull(::fits) ?: all
     }
 }
 
@@ -1814,6 +1831,8 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             else app.parley.android.ui.chats.nameList(if (chat.exited) others else others + t("common.you"))
         }
     }
+    // Who a group's line names, where that is what it says.
+    val inIt = if (chat == null || chat.kind == "direct" || chat.kind == "announcement") null else chat.memberIds.filter { it != repo.me.value?.id }.mapNotNull { repo.person(it)?.name?.substringBefore(' ') }.let { if (it.isEmpty()) null else if (chat.exited) it else it + t("common.you") }
     // No bar: glass keys and a pill of glass with the picture and name, the messages passing under them.
     Box(Modifier.fillMaxWidth().statusBarsPadding()) {
     Row(Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -1833,9 +1852,10 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
         ) {
             Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 36.dp, online = here, mode = if (chat?.blocked == true || selfChat) "" else chat?.mode.orEmpty())
             Spacer(Modifier.width(10.dp))
-            Column(Modifier.weight(1f)) {
+            var room by remember { mutableIntStateOf(0) }
+            Column(Modifier.weight(1f).onSizeChanged { room = it.width }) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), color = ink, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 16.5.sp, lineHeight = 20.sp, letterSpacing = (-0.2).sp), color = ink, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                     if (chat?.kind == "announcement") Icon(Lucide.megaphone, soft, size = 14.dp, stroke = 1.8f)
                     else if (partnerBusiness != null) BusinessMark()
                 }
@@ -1847,7 +1867,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                 val dotOnly = online && partnerBusiness == null
                 val key = when { live -> "a:" + activity!!.first; online -> "online"; else -> "status" }
                 app.parley.android.ui.components.Folds(status.isNotEmpty() && !dotOnly) { androidx.compose.animation.AnimatedContent(
-                    key to status, Modifier.padding(top = 1.dp).height(17.dp),
+                    key to status, Modifier,
                     transitionSpec = {
                         if (initialState.first == targetState.first) androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
                         else (fadeIn(Motion.webSpring) + androidx.compose.animation.slideInVertically(Motion.springOf(0.28f)) { it / 2 }) togetherWith (fadeOut(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.28f)) { -it / 2 })
@@ -1855,7 +1875,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                     label = "headLine",
                 ) { (k, words) ->
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        val quiet = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp)
+                        val quiet = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp)
                         val strong = quiet.copy(fontWeight = FontWeight.Medium)
                         when {
                             k.startsWith("a:") -> {
@@ -1870,7 +1890,7 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                                 Box(Modifier.size(6.dp).clip(CircleShape).background(live0))
                                 Txt(seen, strong, color = liveInk, maxLines = 1)
                             }
-                            else -> Txt(words, quiet, color = soft, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                            else -> Txt(if (inIt != null) namesIn(inIt, room, quiet) else words, quiet, color = soft, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
                         }
                     }
                 } }

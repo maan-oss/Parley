@@ -61,7 +61,6 @@ private val PERKS: List<Triple<String, LineIcon, Pair<String, String>>> = listOf
     Triple("ringtones", Lucide.bellRing, "settings.plus.row.ringtones" to "settings.plus.perkText.ringtones"),
     Triple("lists", Lucide.folders, "settings.plus.row.lists" to "settings.plus.perkText.lists"),
     Triple("pins", Lucide.pin, "settings.plus.row.pins" to "settings.plus.perkText.pins"),
-    Triple("bubbles", Lucide.messageCircle, "settings.appearance.messageStyle" to "thread.wallpaper.bubbleHint"),
     Triple("portrait", Lucide.panelTop, "settings.plus.row.portrait" to "settings.plus.perkText.portrait"),
 )
 

@@ -155,10 +155,10 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
 @Composable
 private fun Segmented(options: List<Pair<String, String>>, chosen: String, modifier: Modifier = Modifier, onChoose: (String) -> Unit) {
     val c = P.colors
-    BoxWithConstraints(modifier.fillMaxWidth().height(38.dp).clip(RoundedCornerShape(12.dp)).background(c.muted).padding(3.dp)) {
+    BoxWithConstraints(modifier.fillMaxWidth().height(40.dp).glass(c, CircleShape).padding(4.dp)) {
         val each = maxWidth / options.size
         val at = animateDpAsState(each * options.indexOfFirst { it.first == chosen }.coerceAtLeast(0), spring(dampingRatio = 0.8f, stiffness = 600f), label = "segment")
-        Box(Modifier.offset { IntOffset(at.value.roundToPx(), 0) }.width(each).height(32.dp).clip(RoundedCornerShape(10.dp)).background(c.card))
+        Box(Modifier.offset { IntOffset(at.value.roundToPx(), 0) }.width(each).height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = if (c.dark) 0.16f else 0.10f)))
         Row(Modifier.fillMaxSize()) {
             options.forEach { (value, label) ->
                 Box(

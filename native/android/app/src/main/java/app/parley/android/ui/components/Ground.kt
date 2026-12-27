@@ -12,8 +12,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.theme.Palette
 
-// The page itself. Glass over one flat colour is only a paler colour; the page has light on it instead: three wide, soft pools, warm
-// where the sun would be, cool across from it, and the app's own colour (its Plus theme) in the last. Nothing on it is an edge or a
+// The page itself. Glass over one flat colour is only a paler colour; the page has light on it instead: three wide, soft pools
+// of the page's own warmth, and the app's own colour (its Plus theme) in the last. Nothing on it is an edge or a
 // shape. Cards, fields and keys are clear enough to take it on, so each is a little different from the next, as real glass is.
 
 private class Pool(val x: Float, val y: Float, val r: Float, val colour: Color)
@@ -22,14 +22,15 @@ private fun pools(c: Palette): List<Pool> {
     // The app's colour where it has one: the plain ink of the standard look has no hue to give.
     val m = c.metalMid
     val hued = maxOf(m.red, m.green, m.blue) - minOf(m.red, m.green, m.blue) > 0.14f
+    // One family, the page's own warmth, lighter and deeper: a card is the same colour wherever on the page it lies.
     return if (c.dark) listOf(
-        Pool(0.05f, 0.02f, 0.80f, Color(0xFF5A3F28).copy(alpha = 0.26f)),
-        Pool(1.02f, 0.44f, 0.78f, Color(0xFF2B4258).copy(alpha = 0.28f)),
-        Pool(0.12f, 1.00f, 0.85f, if (hued) m.copy(alpha = 0.16f) else Color(0xFF4B2E3A).copy(alpha = 0.24f)),
+        Pool(0.05f, 0.00f, 0.90f, Color(0xFF3A3834).copy(alpha = 0.26f)),
+        Pool(1.02f, 0.46f, 0.80f, Color(0xFF33312E).copy(alpha = 0.24f)),
+        Pool(0.12f, 1.00f, 0.90f, if (hued) m.copy(alpha = 0.12f) else Color(0xFF353330).copy(alpha = 0.22f)),
     ) else listOf(
-        Pool(0.02f, 0.00f, 0.85f, Color(0xFFFFE0B4).copy(alpha = 0.44f)),
-        Pool(1.05f, 0.42f, 0.80f, Color(0xFFD3E2EE).copy(alpha = 0.46f)),
-        Pool(0.10f, 1.02f, 0.85f, if (hued) m.copy(alpha = 0.15f) else Color(0xFFF3D3CB).copy(alpha = 0.24f)),
+        Pool(0.02f, 0.00f, 0.90f, Color(0xFFFFE7C6).copy(alpha = 0.42f)),
+        Pool(1.05f, 0.44f, 0.85f, Color(0xFFFFFFFF).copy(alpha = 0.34f)),
+        Pool(0.10f, 1.02f, 0.90f, if (hued) m.copy(alpha = 0.10f) else Color(0xFFF1DFC8).copy(alpha = 0.40f)),
     )
 }
 

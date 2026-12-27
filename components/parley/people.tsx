@@ -731,7 +731,7 @@ function SayHiSheet({ open, card, onClose, onSent }: { open: boolean; card: Pers
             dir="auto"
             placeholder={t("meet.sayHi.notePlaceholder")}
             onChange={(e) => setNote(e.target.value)}
-            className="field w-full resize-none rounded-[18px] px-4 py-3 text-[16px] leading-relaxed outline-none placeholder:text-muted-foreground"
+            className="field-many w-full resize-none px-5 py-3.5 text-[16px] leading-relaxed outline-none placeholder:text-muted-foreground"
           />
           <p className="mt-1.5 px-0.5 text-end text-[12px] text-muted-foreground tabular-nums">{t("meet.sayHi.count", { count: note.length, max: NOTE_MAX })}</p>
         </div>

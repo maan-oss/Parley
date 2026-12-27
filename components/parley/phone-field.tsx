@@ -49,13 +49,12 @@ export function PhoneField({ id, value, country, onChange, error, shake }: { id:
   };
   return (
     <div className="pb-3">
-      <div ref={shaker} data-phone-field data-invalid={error ? "" : undefined} className={cn("overflow-hidden rounded-[22px] border bg-(--field) transition-colors", error ? "border-destructive" : "border-foreground/15 focus-within:border-foreground/45")}>
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" data-country={country ?? ""} className="focus-inset flex h-[58px] w-full items-center gap-3 px-5 text-start transition-colors active:bg-foreground/[0.05]">
+      <div ref={shaker} data-phone-field data-invalid={error ? "" : undefined} className="flex flex-col gap-2.5">
+        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" data-country={country ?? ""} className="field flex h-14 w-full items-center gap-3 px-[22px] text-start">
           <span className={cn("min-w-0 flex-1 truncate text-[18px] font-medium", !country && "text-muted-foreground")}>{country ? names.of(country) : t("auth.phone.pickCountry")}</span>
           <ChevronRight size={19} aria-hidden className="-me-1 shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
         </button>
-        <div aria-hidden className="ms-5 h-px bg-foreground/10" />
-        <div className="flex h-[62px] items-stretch" dir="ltr">
+        <div className="field flex h-[60px] items-stretch overflow-hidden" data-invalid={error ? true : undefined} dir="ltr">
           <label className="flex w-[92px] shrink-0 items-center ps-5 text-[21px] font-medium tabular-nums">
             <span aria-hidden>+</span>
             <input

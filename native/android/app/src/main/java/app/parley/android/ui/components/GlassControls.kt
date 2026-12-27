@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -307,18 +308,19 @@ fun GlassSlider(
     val face = if (ground == Color.Unspecified) c.glassFace() else ground
     val filled = if (fill == Color.Unspecified) c.metalMid else fill
     val rest = if (track == Color.Unspecified) c.foreground.copy(alpha = if (c.dark) 0.16f else 0.11f) else track
-    var width by remember { mutableStateOf(0f) }
+    // Its width as it is laid out, in the size things are drawn at now: at another text size the same slider is fewer steps wide.
+    var px by remember { mutableStateOf(0) }
+    val width = px / androidx.compose.ui.platform.LocalDensity.current.density
     LaunchedEffect(part, width) { if (width > 0f) { m.rail = max(1f, width - 37f); if (!m.held) m.target = part * m.rail; clock.wake() } }
     fun snap(f: Float) = if (steps > 0) round(f * steps) / steps else f
     Box(
-        modifier.fillMaxWidth().height(44.dp)
+        modifier.fillMaxWidth().height(44.dp).onSizeChanged { px = it.width }
             .semantics {
                 if (label != null) contentDescription = label
                 progressBarRangeInfo = ProgressBarRangeInfo(value, range, if (steps > 0) steps - 1 else 0)
                 setProgress { v -> if (enabled) send(range.start + snap(((v - range.start) / span).coerceIn(0f, 1f)) * span); enabled }
             }
             .pointerInput(enabled, rtl, range, steps) {
-                width = size.width / density
                 if (!enabled) return@pointerInput
                 awaitEachGesture {
                     val down = awaitFirstDown()
@@ -341,6 +343,8 @@ fun GlassSlider(
                     }
                     // Taken by its knob, it is the slider's from the first touch: a finger that strays up or down doesn't lose it to the page.
                     if (onKnob) { m.held = true; m.lift.press(); clock.wake(); down.consume() }
+                    // (A touch ended for it, by a call or the page being drawn anew, is let go too: what it was on is kept.)
+                    try {
                     while (true) {
                         val e = awaitPointerEvent()
                         val ch = e.changes.firstOrNull { it.id == down.id } ?: break
@@ -360,11 +364,13 @@ fun GlassSlider(
                         ch.consume()
                         move(x(ch.position))
                     }
+                    } finally {
                     m.held = false
                     m.excess = 0f
                     m.lift.release()
                     clock.wake()
                     done?.invoke()
+                    }
                 }
             }
             .graphicsLayer { alpha = if (enabled) 1f else 0.5f; clip = false }

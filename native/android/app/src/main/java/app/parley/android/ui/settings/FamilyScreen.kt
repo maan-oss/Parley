@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.fieldGlass
 import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -325,8 +326,7 @@ private fun CodeCells(code: String, active: Int) {
             if (i == 3) Spacer(Modifier.width(10.dp))
             val on = i == active
             Box(
-                Modifier.weight(1f).height(56.dp).glass(c, RoundedCornerShape(16.dp))
-                    .then(if (on) Modifier.background(c.foreground.copy(alpha = 0.06f), RoundedCornerShape(16.dp)) else Modifier),
+                Modifier.weight(1f).height(58.dp).fieldGlass(c, lit = on),
                 contentAlignment = Alignment.Center,
             ) {
                 val ch = code.getOrNull(i)?.toString()

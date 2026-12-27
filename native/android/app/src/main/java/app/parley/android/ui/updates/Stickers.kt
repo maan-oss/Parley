@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -132,7 +133,7 @@ fun QuestionSticker(prompt: String, mode: StickerMode, ownerName: String = "", o
     }
     StickerCard(t("status.sticker.question"), StickerSign.question) {
         Txt(prompt, P.type.title.copy(fontSize = 18.sp, lineHeight = 24.75.sp, letterSpacing = (-0.18).sp), color = STICKER_INK, weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
-        val box = Modifier.padding(top = 12.dp).fillMaxWidth().height(44.dp).clip(RoundedCornerShape(16.dp)).background(STICKER_INK.copy(alpha = 0.06f))
+        val box = Modifier.padding(top = 12.dp).fillMaxWidth().height(44.dp).clip(CircleShape).background(STICKER_INK.copy(alpha = 0.06f))
         if (mode == StickerMode.Other) {
             AnimatedContent(sent, label = "answer") { done ->
                 if (done) Row(box, horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
@@ -150,7 +151,7 @@ fun QuestionSticker(prompt: String, mode: StickerMode, ownerName: String = "", o
                         )
                     }
                     AnimatedVisibility(text.isNotBlank(), enter = fadeIn() + scaleIn(initialScale = 0.7f), exit = fadeOut() + scaleOut(targetScale = 0.7f)) {
-                        Box(Modifier.size(36.dp).metal(P.colors, RoundedCornerShape(12.dp)).press(scaleTo = 0.92f) { submit() }, contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(36.dp).metal(P.colors, CircleShape).press(scaleTo = 0.92f) { submit() }, contentAlignment = Alignment.Center) {
                             Icon(app.parley.android.ui.icons.Glyphs.send, P.colors.metalText, size = 16.dp, stroke = 2f)
                         }
                     }
@@ -231,7 +232,7 @@ fun PollResults(sticker: JSONObject, tally: List<Vote>) {
     val options = optionsOf(sticker)
     val total = tally.size
     val percent = java.text.NumberFormat.getPercentInstance(app.parley.android.data.Fmt.javaLocale).apply { maximumFractionDigits = 0 }
-    Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).clip(RoundedCornerShape(22.dp)).background(c.foreground.copy(alpha = 0.04f)).padding(14.dp)) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 16.dp).glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp)).padding(14.dp)) {
         Row(Modifier.padding(start = 2.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Lucide.barChart3, c.mutedForeground, size = 15.dp, stroke = 2f, modifier = Modifier.padding(end = 6.dp))
             Txt(sticker.optString("question"), P.type.headline.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.SemiBold)
@@ -297,7 +298,7 @@ fun stickerSheet(draft: StickerDraft?, start: String?, onDone: (StickerDraft) ->
                 close()
             }
         }
-        val field = Modifier.fillMaxWidth().height(48.dp).glass(c, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp)
+        val field = Modifier.fillMaxWidth().height(50.dp).fieldGlass(c).padding(horizontal = 20.dp)
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Segmented(listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll")), kind) { kind = it }
             AnimatedContent(kind, transitionSpec = {
@@ -316,7 +317,7 @@ fun stickerSheet(draft: StickerDraft?, start: String?, onDone: (StickerDraft) ->
                     }
                     Spacer(Modifier.height(10.dp))
                     options.forEachIndexed { i, o ->
-                        Row(Modifier.padding(bottom = 10.dp).fillMaxWidth().height(48.dp).glass(c, RoundedCornerShape(16.dp)).padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.padding(bottom = 10.dp).fillMaxWidth().height(50.dp).fieldGlass(c).padding(start = 20.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                                 val hint = app.parley.android.ui.components.rememberHint()
                                 if (o.isEmpty()) hint.Show { Txt(t("thread.poll.option", "n" to i + 1), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, maxLines = 1) }
@@ -332,7 +333,7 @@ fun stickerSheet(draft: StickerDraft?, start: String?, onDone: (StickerDraft) ->
                         }
                     }
                     app.parley.android.ui.components.Folds(options.size < POLL_OPTIONS_MAX) {
-                        Row(Modifier.fillMaxWidth().height(44.dp).clip(RoundedCornerShape(16.dp)).press(scaleTo = 0.98f) { if (options.size < POLL_OPTIONS_MAX) options.add("") }, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxWidth().height(44.dp).clip(CircleShape).press(scaleTo = 0.98f) { if (options.size < POLL_OPTIONS_MAX) options.add("") }, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2f)
                             Txt(t("thread.poll.addOption"), P.type.subhead.copy(fontSize = 14.sp), color = c.mutedForeground, weight = FontWeight.Medium)
                         }

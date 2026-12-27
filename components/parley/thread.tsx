@@ -1643,7 +1643,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className={cn("crisp-face flex h-[44px] max-w-full items-center gap-[9px] rounded-full ps-[4px] pe-[14px] text-start transition-transform duration-150 active:scale-[0.98]", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
+                  className={cn("crisp-face text-snug flex h-[44px] max-w-full items-center gap-[9px] rounded-full ps-[4px] pe-[14px] text-start transition-transform duration-150 active:scale-[0.98]", activity && !linkLine ? "min-w-[min(100%,186px)]" : "min-w-0")}
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
@@ -1654,12 +1654,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex min-w-0 items-center gap-1.5">
-                      <span className="truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em]">{chat.name}</span>
+                      <span className="truncate text-[16.5px] leading-[20px] font-semibold tracking-[-0.012em]">{chat.name}</span>
                       {chat.kind === "announcement" && <Megaphone size={14} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />}
                       {partnerBusiness && <BusinessMark />}
                     </span>
                     {/* "online", "last seen…" or the group's members, and "typing…" sliding in over it. */}
-                    <span className={cn("relative block overflow-hidden text-[12.5px] leading-[17px] transition-[height,margin,opacity] duration-300 ease-out", dotOnly ? "mt-0 h-0 opacity-0" : "mt-px h-[17px]")}>
+                    <span className={cn("relative block overflow-hidden text-[12.5px] leading-[16px] transition-[height,margin,opacity] duration-300 ease-out", dotOnly ? "h-0 opacity-0" : "h-[1lh]")}>
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.span
                           key={linkLine ? "link" : activity ? activity.kind : "status"}
@@ -1688,7 +1688,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                               <span className="shrink-0 font-medium text-(--live-ink)">{seenLine}</span>
                             </span>
                           ) : (
-                            <RevealLine text={subtitle} still={reduceMotion || covered} />
+                            groupNames(chat, state, t) ? <NamesLine names={groupNames(chat, state, t)!} /> : <RevealLine text={subtitle} still={reduceMotion || covered} />
                           )}
                           {!linkLine && activity?.kind === "typing" && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>
@@ -2403,9 +2403,47 @@ function forwardInput(m: Message): SendInput & { forwarded: true } {
 
 // Who is in a group, as its header lists them: everyone else by first name, then "You".
 function groupSubtitle(chat: Chat, state: State, t: Translate, locale: string): string {
+  const names = groupNames(chat, state, t);
+  if (!names) return chat.exited ? t("thread.noLongerIn") : t("thread.justYou");
+  return nameList(names, locale);
+}
+function groupNames(chat: Chat, state: State, t: Translate): string[] | null {
+  if (chat.kind !== "group") return null;
   const others = chat.memberIds.filter((id) => id !== state.me.id).map((id) => state.users[id]?.name.split(" ")[0]).filter((n): n is string => !!n);
-  if (others.length === 0) return chat.exited ? t("thread.noLongerIn") : t("thread.justYou");
-  return nameList(chat.exited ? others : [...others, t("common.you")], locale);
+  return others.length === 0 ? null : chat.exited ? others : [...others, t("common.you")];
+}
+
+// As many of a group's people as fit, each name whole, and how many more there are ("Marcus, Jack +3"); never a name cut short.
+function NamesLine({ names }: { names: string[] }) {
+  const { locale, format } = useI18n();
+  const ref = useRef<HTMLSpanElement>(null);
+  const [n, setN] = useState(names.length);
+  const key = names.join("\n");
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const pen = document.createElement("canvas").getContext("2d");
+    if (!el || !pen) return;
+    const all = key.split("\n");
+    const fit = () => {
+      const css = getComputedStyle(el);
+      pen.font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
+      const wide = (k: number) => pen.measureText(nameList(all.slice(0, k), locale) + (k < all.length ? ` +${format.number(all.length - k)}` : "")).width;
+      let k = all.length;
+      while (k > 1 && wide(k) > el.clientWidth - 1) k -= 1;
+      setN(k);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [key, locale, format]);
+  const shown = Math.min(n, names.length);
+  return (
+    <span ref={ref} title={nameList(names, locale)} data-names className="block w-full truncate">
+      {nameList(names.slice(0, shown), locale)}
+      {shown < names.length && ` +${format.number(names.length - shown)}`}
+    </span>
+  );
 }
 
 // "Call today at 3:00 pm", "Call tomorrow at…", "Call on Thu 16 Oct at…", for the next scheduled call.

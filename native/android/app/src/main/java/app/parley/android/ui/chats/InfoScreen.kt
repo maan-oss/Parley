@@ -660,17 +660,7 @@ object TextEdit {
                     Avatar(preview.first, preview.second, preview.third, 40.dp)
                     Txt(preview.first, P.type.bodyMedium.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, maxLines = 1)
                 }
-                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.card).border(1.dp, if (required && !valid) c.danger.copy(alpha = 0.6f) else c.foreground.copy(alpha = 0.1f), RoundedCornerShape(20.dp)).padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row {
-                        Txt(label, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                        Txt("${value.length}/$max", P.type.footnote.copy(fontSize = 12.5.sp), color = if (value.length >= max) c.foreground else c.mutedForeground, weight = if (value.length >= max) FontWeight.SemiBold else FontWeight.Medium)
-                    }
-                    BasicTextField(
-                        value, { value = it.take(max) }, singleLine = !multiline, minLines = if (multiline) 4 else 1,
-                        textStyle = P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground),
-                        modifier = Modifier.fillMaxWidth().focusRequester(focus),
-                    )
-                }
+                app.parley.android.ui.components.NamedField(value, { value = it.take(max) }, label, lines = if (multiline) 4 else 1, capitalize = true, wrong = required && !valid, focus = focus, count = "${value.length}/$max", ime = androidx.compose.ui.text.input.ImeAction.Done)
                 if (required && !valid) Txt(t("groups.admin.nameRequired"), P.type.footnote.copy(fontSize = 13.sp), color = c.danger, modifier = Modifier.padding(horizontal = 4.dp))
                 Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Button(t("common.cancel"), Modifier.weight(1f), ButtonKind.Glass) { close() }

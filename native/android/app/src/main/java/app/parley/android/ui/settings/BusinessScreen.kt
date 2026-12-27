@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
 import android.content.Context
 import android.graphics.Bitmap
@@ -329,14 +330,12 @@ private fun previewSheet(card: JSONObject) {
 private fun Labelled(label: String, count: String? = null, invalid: Boolean = false, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val c = P.colors
     Column(
-        modifier.fillMaxWidth().field(c, RoundedCornerShape(20.dp))
-            .then(if (invalid) Modifier.background(c.danger.copy(alpha = 0.05f), RoundedCornerShape(20.dp)) else Modifier)
-            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier.fillMaxWidth().fieldGlass(c, many = true, wrong = invalid).padding(start = 22.dp, end = 22.dp, top = 9.dp, bottom = 9.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Txt(label, P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-            if (count != null) Txt(count, P.type.footnote.copy(fontSize = 12.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium)
+            Txt(label, P.type.footnote.copy(fontSize = 11.5.sp, lineHeight = 15.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+            if (count != null) Txt(count, P.type.footnote.copy(fontSize = 11.5.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
         }
         content()
     }
@@ -480,7 +479,7 @@ private fun hoursSheet(hours: JSONObject?) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Txt(t("settings.business.hoursZone"), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp))
                 Row(
-                    Modifier.fillMaxWidth().height(48.dp).field(c, RoundedCornerShape(16.dp)).semantics { contentDescription = t("settings.business.hoursZone") }.press(scaleTo = 0.99f) { zoneSheet(tz) { tz = it } }.padding(horizontal = 16.dp),
+                    Modifier.fillMaxWidth().height(50.dp).fieldGlass(c, lit = false).semantics { contentDescription = t("settings.business.hoursZone") }.press(scaleTo = 0.99f) { zoneSheet(tz) { tz = it } }.padding(horizontal = 20.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Txt(tz.replace('_', ' '), P.type.body.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f), maxLines = 1)
@@ -504,8 +503,8 @@ private fun TimeBox(key: String, label: String, a11y: String, minutes: Int, modi
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Txt(label, P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.Medium, modifier = Modifier.padding(start = 4.dp))
         Box(
-            Modifier.pickerField(key).fillMaxWidth().height(44.dp).field(c, RoundedCornerShape(12.dp)).then(if (open) Modifier.border(2.dp, c.foreground.copy(alpha = 0.2f), RoundedCornerShape(12.dp)) else Modifier)
-                .semantics { contentDescription = a11y }.press(scaleTo = 0.98f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 12.dp),
+            Modifier.pickerField(key).fillMaxWidth().height(46.dp).fieldGlass(c, lit = open)
+                .semantics { contentDescription = a11y }.press(scaleTo = 0.98f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 18.dp),
             contentAlignment = Alignment.CenterStart,
         ) { Txt(minuteText(minutes), P.type.body.copy(fontSize = 15.sp, fontFeatureSettings = "tnum")) }
     }
@@ -790,7 +789,7 @@ private fun itemForm(item: JSONObject?) {
                         }
                     }
                     repeat(uploading) {
-                        Box(Modifier.size(88.dp).clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.05f)).semantics { contentDescription = t("settings.business.items.uploading") }, contentAlignment = Alignment.Center) { Spinner(c.mutedForeground) }
+                        Box(Modifier.size(88.dp).glass(c, RoundedCornerShape(20.dp), shadow = false).semantics { contentDescription = t("settings.business.items.uploading") }, contentAlignment = Alignment.Center) { Spinner(c.mutedForeground) }
                     }
                     if (photos.size + uploading < ITEM_PHOTOS) Column(
                         Modifier.size(88.dp).glass(c, RoundedCornerShape(16.dp)).semantics { contentDescription = t("settings.business.items.addPhoto") }

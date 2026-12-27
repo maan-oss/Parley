@@ -1314,7 +1314,7 @@ function CodeBoxes({ id, label, value, onChange, error, shake }: { id: string; l
     <div className="pb-3">
       <div ref={shaker} dir="ltr" className="relative mx-auto flex max-w-[360px] gap-2">
         {Array.from({ length: 6 }, (_, i) => (
-          <span key={i} aria-hidden data-on={(on && i === at) || undefined} className={cn("grid h-14 min-w-0 flex-1 place-items-center rounded-[16px] border bg-(--field) text-[24px] font-semibold tabular-nums transition-colors duration-150", error ? "border-destructive" : on && i === at ? "border-foreground/70" : "border-foreground/18")}>
+          <span key={i} aria-hidden data-on={(on && i === at) || undefined} data-invalid={error ? true : undefined} className={cn("field grid h-[58px] min-w-0 flex-1 place-items-center text-[24px] font-semibold tabular-nums", on && i === at && "field-on")}>
             {value[i] ? <span className="digit-pop">{value[i]}</span> : (on && i === at ? <span className="h-6 w-[2px] rounded-full bg-foreground [animation:caret-blink_1.1s_steps(1)_infinite]" /> : null)}
           </span>
         ))}

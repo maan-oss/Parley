@@ -122,7 +122,7 @@ class MainActivity : ComponentActivity() {
                 if (secure) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
             }
             val black = dark && settings.optBoolean("darkBlack")
-            val scale = (app.parley.android.ui.theme.MessageLive.scale ?: settings.optDouble("textScale", 1.0)).toFloat().coerceIn(0.85f, 1.4f)
+            val scale = settings.optDouble("textScale", 1.0).toFloat().coerceIn(0.85f, 1.4f)
             val base = androidx.compose.ui.platform.LocalDensity.current
             LaunchedEffect(dark) {
                 // The bars stay transparent: the app draws behind them, and their icons follow the theme.
@@ -130,7 +130,7 @@ class MainActivity : ComponentActivity() {
                 enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = if (dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, Dark.background.toArgb()))
                 if (android.os.Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
             }
-            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density, base.fontScale * scale)) {
+            app.parley.android.ui.theme.TextSized(base, scale) {
                 // Haptics (Appearance): off means no taps you can feel anywhere, so the whole app gets a quiet one.
                 val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
                 val quiet = androidx.compose.runtime.remember { object : androidx.compose.ui.hapticfeedback.HapticFeedback { override fun performHapticFeedback(hapticFeedbackType: androidx.compose.ui.hapticfeedback.HapticFeedbackType) {} } }

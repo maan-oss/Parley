@@ -162,7 +162,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
                   animate={{ opacity: 1, transform: "scale(1)" }}
                   transition={spring}
                   role="status"
-                  className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[26px] bg-foreground/[0.04] px-6 text-center ring-1 ring-foreground/[0.06] ring-inset"
+                  className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[26px] glass-tile px-6 text-center"
                 >
                   <motion.span
                     aria-hidden

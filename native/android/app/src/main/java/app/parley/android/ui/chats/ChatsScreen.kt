@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.press
@@ -64,7 +65,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -193,7 +193,9 @@ fun ChatsScreen(nav: Navigator) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
     var query by remember { mutableStateOf("") }
-    var filter by rememberSaveable { mutableStateOf(settings.optString("listFilter", "all").ifEmpty { "all" }) }
+    // Kept while the app runs (a chat opened and left again), never past it: opened afresh, the list is on what Settings says.
+    var filter by ListFilter::now
+    remember { if (filter.isEmpty()) filter = settings.optString("listFilter", "all").ifEmpty { "all" }; 0 }
     var selection by remember { mutableStateOf<Set<String>?>(null) }
     var swiped by remember { mutableStateOf<String?>(null) }
     val folders by produceState(emptyList<Folder>(), all) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { foldersOf(repo.engine.ownList("folders")) } }
@@ -673,7 +675,7 @@ fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, mod
         }
     }
     Row(
-        Modifier.padding(end = room).fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).glass(c, CircleShape).clip(CircleShape)
+        Modifier.padding(end = room).fillMaxWidth().height(app.parley.android.ui.components.SEARCH_H).fieldGlass(c)
             // Any press on the field lifts the search, focused or not.
             .pointerInput(Unit) {
                 awaitEachGesture {
@@ -1583,3 +1585,6 @@ private fun ChatFacesRow(row: List<ChatRow>, meId: String, meName: String, onOpe
         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
     }
 }
+
+/** The filter the chat list is on, for as long as the app runs. */
+object ListFilter { var now by mutableStateOf("") }

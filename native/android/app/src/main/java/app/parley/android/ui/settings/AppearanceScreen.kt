@@ -100,14 +100,12 @@ import app.parley.android.ui.theme.LocalPalette
 import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.MESSAGE_SIZE
 import app.parley.android.ui.theme.MESSAGE_SIZES
-import app.parley.android.ui.theme.MESSAGE_STYLES
 import app.parley.android.ui.theme.MessageLive
 import app.parley.android.ui.theme.MessageLook
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.theme.Palette
 import app.parley.android.ui.theme.ThemeReveal
-import app.parley.android.ui.theme.inStyleOf
 import app.parley.android.ui.theme.messageLook
 import app.parley.android.ui.theme.messageLookOf
 import app.parley.android.ui.thread.BubbleFace
@@ -120,7 +118,7 @@ import kotlin.math.hypot
 import kotlin.math.roundToInt
 
 // Appearance, part for part the website's (components/parley/appearance-section.tsx): light and dark, the size of messages over the
-// chat it changes, the colour themes, the message styles, the corners, the app's text size, motion, and the language.
+// chat it changes, the colour themes, the corners, the app's text size, motion, and the language.
 
 /** lib/text-scale.ts TEXT_STEPS. */
 private val TEXT_STEPS = listOf(0.85, 0.9, 0.95, 1.0, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4)
@@ -139,8 +137,8 @@ private fun presetFor(wall: String, mode: String) = PRESETS.firstOrNull { it.mod
 private fun nameOf(p: Preset) = t("settings.appearance.theme" + p.id.replaceFirstChar { it.uppercase() })
 private fun ground(mode: String) = when (mode) { "day" -> Light; "black" -> Black; else -> Dark }
 
-private fun paletteOf(p: Preset, accent: String?, style: String): Palette =
-    inStyleOf(if (accent == null) ground(p.mode) else Wallpapers.bubblePalette(ground(p.mode), "plain@$accent", p.wall, null), style)
+private fun paletteOf(p: Preset, accent: String?): Palette =
+    if (accent == null) ground(p.mode) else Wallpapers.bubblePalette(ground(p.mode), "plain@$accent", p.wall, null)
 
 /** themePatch: day or night, the wallpaper and the sent colour; a Plus finish on the bubbles stays. */
 private fun patchOf(p: Preset, accent: String?, bubble: String): JSONObject {
@@ -175,13 +173,13 @@ fun AppearanceScreen(nav: Navigator) {
             // appearance-section.tsx AppearanceNightKey: night or day, the themes, and the look back as it came once it was changed.
             var at by remember { mutableStateOf(Rect.Zero) }
             CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { at = it.boundsInWindow() }) {
-                val changed = (s.has("messageSize") && s.optInt("messageSize") != MESSAGE_SIZE) || (s.has("bubbleCorners") && s.optInt("bubbleCorners") != BUBBLE_CORNERS) || s.optString("messageStyle", "bubbles").ifEmpty { "bubbles" } != "bubbles"
+                val changed = (s.has("messageSize") && s.optInt("messageSize") != MESSAGE_SIZE) || (s.has("bubbleCorners") && s.optInt("bubbleCorners") != BUBBLE_CORNERS)
                 Menus.show(MenuSpec(listOfNotNull(
                     MenuItem("night", t(if (dark) "settings.appearance.toDay" else "settings.appearance.toNight"), if (dark) Lucide.sun else Lucide.moonStar) {
                         // Once the menu has gone, so it isn't in the picture the new colours open over.
                         scope.launch { kotlinx.coroutines.withTimeoutOrNull(1200) { while (Menus.spec != null) kotlinx.coroutines.delay(16) }; ThemeReveal.run(turns = true) { set(JSONObject().put("theme", if (dark) "light" else "dark")) } }
                     },
-                    if (changed) MenuItem("reset", t("settings.appearance.resetLook"), Lucide.rotateCcw, divider = true) { set(JSONObject().put("messageSize", MESSAGE_SIZE).put("bubbleCorners", BUBBLE_CORNERS).put("messageStyle", "bubbles")) } else null,
+                    if (changed) MenuItem("reset", t("settings.qr.resetAction"), Lucide.rotateCcw, divider = true) { set(JSONObject().put("messageSize", MESSAGE_SIZE).put("bubbleCorners", BUBBLE_CORNERS)) } else null,
                 ), anchor = at))
             }
         }) {
@@ -242,7 +240,6 @@ fun AppearanceScreen(nav: Navigator) {
                 @Composable fun plusRow(icon: app.parley.android.ui.icons.LineIcon, title: String, sub: String?, last: Boolean = false, open: () -> Unit) =
                     SettingRow(icon, title, if (plus) sub else locked, last = last, chevron = plus) { if (plus) open() else app.parley.android.ui.components.Toasts.show(t("settings.plus.makeYoursLocked")) }
                 SettingRow(Lucide.palette, t("settings.appearance.colourTheme"), nameOf(preset)) { themes = true }
-                plusRow(Lucide.messageSquareText, t("settings.appearance.messageStyle"), styleName(look.style)) { PlusDrawers.open("bubbles") }
                 plusRow(Lucide.smartphone, t("settings.section.plusColour"), null) { PlusDrawers.open("colours") }
                 plusRow(Lucide.panelTop, t("settings.plus.chatStyle"), null, last = true) { PlusDrawers.open("portrait") }
             }
@@ -260,24 +257,34 @@ fun AppearanceScreen(nav: Navigator) {
             }
 
             GroupTitle(t("settings.a11y.textSize"))
-            // The whole app is drawn at the size under the finger, as it moves; the page is moved along with it, so the slider stays
-            // where it is being held.
+            // While it is held only the line of words over it changes; the app takes the size when it is let go. (Drawn at each size
+            // under the finger, the page moved away from it, and the touch was ended by the change: nothing was kept.)
+            // As the app takes the new size, everything over the slider grows: the page is moved along, so it stays under the finger.
+            var place by remember { mutableStateOf(Float.NaN) }
             var stay by remember { mutableStateOf(Float.NaN) }
-            Box(Modifier.onGloballyPositioned {
-                val y = it.positionInWindow().y
-                if (MessageLive.scale == null) { stay = Float.NaN; return@onGloballyPositioned }
-                if (stay.isNaN()) stay = y else if (kotlin.math.abs(y - stay) > 1f) scroll.dispatchRawDelta(y - stay)
-            }) { Group {
-                val at = TEXT_STEPS.indices.minBy { kotlin.math.abs(TEXT_STEPS[it] - (MessageLive.scale ?: s.optDouble("textScale", 1.0))) }
+            LaunchedEffect(stay) {
+                if (stay.isNaN()) return@LaunchedEffect
+                repeat(24) { androidx.compose.runtime.withFrameNanos { }; if (kotlin.math.abs(place - stay) > 1f) scroll.dispatchRawDelta(place - stay) }
+                stay = Float.NaN
+            }
+            Box(Modifier.onGloballyPositioned { place = it.positionInWindow().y }) { Group {
+                val saved = s.optDouble("textScale", 1.0)
+                val now = MessageLive.scale ?: saved
+                val at = TEXT_STEPS.indices.minBy { kotlin.math.abs(TEXT_STEPS[it] - now) }
+                val sample = P.type.body.fontSize * kotlin.math.sqrt(now / saved).toFloat()
+                Box(Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.CenterStart) {
+                    Txt(words("settings.appearance.previewIn"), P.type.body.copy(fontSize = sample, lineHeight = sample * 1.3f), maxLines = 1)
+                }
+                Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Txt("A", P.type.body.copy(fontSize = 13.sp), weight = FontWeight.SemiBold)
-                    GlassSlider(at.toFloat(), { MessageLive.scale = TEXT_STEPS[it.roundToInt()] }, Modifier.weight(1f), 0f..TEXT_STEPS.lastIndex.toFloat(), label = t("settings.a11y.textSize"), onDone = { MessageLive.scale?.let { set(JSONObject().put("textScale", it)) }; MessageLive.scale = null })
+                    GlassSlider(at.toFloat(), { MessageLive.scale = TEXT_STEPS[it.roundToInt()] }, Modifier.weight(1f), 0f..TEXT_STEPS.lastIndex.toFloat(), label = t("settings.a11y.textSize"), onDone = { MessageLive.scale?.let { stay = place; set(JSONObject().put("textScale", it)) }; MessageLive.scale = null })
                     Txt("A", P.type.body.copy(fontSize = 21.sp), weight = FontWeight.SemiBold)
                 }
             } }
         }
         AnimatedVisibility(themes, enter = slideInHorizontally(Motion.pushOffset) { it }, exit = slideOutHorizontally(androidx.compose.animation.core.tween(Motion.PopMs, easing = Motion.Push)) { it }) {
-            ThemePage(preset, accent, look.style, bubble) { themes = false }
+            ThemePage(preset, accent, bubble) { themes = false }
         }
     }
 }
@@ -320,11 +327,10 @@ private fun CornerGlyph() {
     }
 }
 
-internal fun styleName(style: String) = t(when (style) { "tail" -> "thread.wallpaper.bubble.classic"; "gradient" -> "chats.plan.shelfGradients"; "glass" -> "thread.wallpaper.bubble.glass"; else -> "settings.appearance.style" + style.replaceFirstChar { it.uppercase() } })
 
 private fun words(key: String) = t(key).replace(Regex("\\p{So}"), "").trim()
 
-/** The chat the sliders and styles change, in real words on the wallpaper in use, drawn by the same bubbles every chat has. */
+/** The chat the sliders change, in real words on the wallpaper in use, drawn by the same bubbles every chat has. */
 @Composable
 private fun Preview(wall: String, bubble: String) {
     val base = P.colors
@@ -392,35 +398,14 @@ private fun Modifier.chosen(on: Boolean, corner: Dp): Modifier {
     }
 }
 
-/** The message styles (a drawer): the chat in the one chosen, each easing into the next, and the styles to pick from under it. */
 @Composable
-internal fun MessageStyleBody() {
-    val repo = ParleyApp.instance.repo
-    val s by repo.settings.collectAsStateWithLifecycle()
-    val c = P.colors
-    val wall = s.optString("wallpaperDefault", "default").ifEmpty { "default" }
-    val bubble = s.optString("bubbleDefault", Wallpapers.DEFAULT_BUBBLE).ifEmpty { Wallpapers.DEFAULT_BUBBLE }
-    val accent = bubble.substringAfter('@', "").takeIf { it.length == 7 }
-    val preset = presetFor(wall, if (!c.dark) "day" else if (s.optBoolean("darkBlack")) "black" else "night")
-    val look = messageLookOf(s)
-    Column(Modifier.fillMaxWidth().padding(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp).clip(RoundedCornerShape(26.dp)).border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(26.dp))) { Preview(wall, bubble) }
-        val along = rememberScrollState()
-        BringChosen(along, MESSAGE_STYLES.indexOf(look.style), 116.dp)
-        Row(Modifier.fillMaxWidth().horizontalScroll(along).padding(horizontal = 20.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (o in MESSAGE_STYLES) StyleCard(o, preset, accent, o == look.style) { repo.changeSettings(JSONObject().put("messageStyle", o)) }
-        }
-    }
-}
-
-@Composable
-private fun ThemeCard(p: Preset, accent: String?, style: String, on: Boolean, pick: () -> Unit) {
+private fun ThemeCard(p: Preset, accent: String?, on: Boolean, pick: () -> Unit) {
     val c = P.colors
     val name = nameOf(p)
     Column(Modifier.width(116.dp).semantics { selected = on; role = Role.RadioButton }.press(scaleTo = 0.96f) { pick() }, horizontalAlignment = Alignment.CenterHorizontally) {
-        val pal = remember(p, accent, style) { paletteOf(p, accent, if (style == "plain") "bubbles" else style) }
+        val pal = remember(p, accent) { paletteOf(p, accent) }
         Box(Modifier.fillMaxWidth().height(136.dp).chosen(on, 22.dp).clip(RoundedCornerShape(22.dp)).background(pal.background).border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(22.dp))) {
-            CompositionLocalProvider(LocalPalette provides pal, LocalBubbleStyle provides "plain", LocalMessageLook provides MessageLook(corners = 10, style = if (style == "plain") "bubbles" else style)) {
+            CompositionLocalProvider(LocalPalette provides pal, LocalBubbleStyle provides "plain", LocalMessageLook provides MessageLook(corners = 10)) {
                 Wallpapers.Layer(p.wall, Modifier.matchParentSize(), maxSide = 420)
                 // A little chat: two in, two out.
                 Column(Modifier.fillMaxSize().padding(11.dp), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.Bottom)) {
@@ -430,27 +415,6 @@ private fun ThemeCard(p: Preset, accent: String?, style: String, on: Boolean, pi
             }
         }
         Txt(name, P.type.subhead, color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, modifier = Modifier.padding(top = 8.dp))
-    }
-}
-
-@Composable
-private fun StyleCard(style: String, p: Preset, accent: String?, on: Boolean, pick: () -> Unit) {
-    val c = P.colors
-    val name = styleName(style)
-    Column(Modifier.width(104.dp).semantics { selected = on; role = Role.RadioButton }.press(scaleTo = 0.96f) { pick() }, horizontalAlignment = Alignment.CenterHorizontally) {
-        val pal = remember(p, accent, style) { paletteOf(p, accent, style) }
-        Box(Modifier.fillMaxWidth().height(92.dp).chosen(on, 18.dp).clip(RoundedCornerShape(18.dp)).background(pal.background).border(1.dp, c.foreground.copy(alpha = 0.1f), RoundedCornerShape(18.dp))) {
-            CompositionLocalProvider(LocalPalette provides pal, LocalBubbleStyle provides "plain", LocalMessageLook provides MessageLook(corners = 13, style = style)) {
-                Wallpapers.Layer(p.wall, Modifier.matchParentSize(), maxSide = 420)
-                Column(Modifier.fillMaxSize().padding(horizontal = 10.dp).clearAndSetSemantics {}, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
-                    val word = P.type.body.copy(fontSize = 15.sp, lineHeight = 19.sp)
-                    for (mine in listOf(false, true)) BubbleFace(mine, true, Modifier.align(if (mine) Alignment.End else Alignment.Start)) {
-                        Txt("Aa", word, color = if (mine) pal.bubbleOutText else pal.foreground, weight = FontWeight.Medium, modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp))
-                    }
-                }
-            }
-        }
-        Txt(name, P.type.footnote, color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1, modifier = Modifier.padding(top = 8.dp))
     }
 }
 
@@ -464,7 +428,7 @@ private class ThemeFlood(val preset: Preset, val accent: String?, val fromKey: B
  * swipe through, the chat colours, and Apply. The preview floods into each one picked.
  */
 @Composable
-private fun ThemePage(current: Preset, accentNow: String?, style: String, bubble: String, close: () -> Unit) {
+private fun ThemePage(current: Preset, accentNow: String?, bubble: String, close: () -> Unit) {
     val c = P.colors
     val still = LocalReduceMotion.current
     val dark = c.dark
@@ -495,7 +459,7 @@ private fun ThemePage(current: Preset, accentNow: String?, style: String, bubble
                 LaunchedEffect(f) {
                     if (f.radius.value < 1f) { f.radius.animateTo(1f, tween(600, easing = Motion.Push)); val i = floods.indexOf(f); repeat(i) { floods.removeAt(0) } }
                 }
-                val pal = remember(f, style) { paletteOf(f.preset, f.accent, style) }
+                val pal = remember(f) { paletteOf(f.preset, f.accent) }
                 Box(Modifier.fillMaxSize().drawWithContent {
                     val k = f.radius.value
                     if (k >= 1f) return@drawWithContent drawContent()
@@ -511,7 +475,7 @@ private fun ThemePage(current: Preset, accentNow: String?, style: String, bubble
             }
         }
         Row(Modifier.fillMaxWidth().padding(top = 12.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (p in PRESETS.filter { it.day == pick.day }) androidx.compose.runtime.key(p.id) { ThemeCard(p, if (p === pick) accent else p.accent, style, p === pick) { show(p, p.accent) } }
+            for (p in PRESETS.filter { it.day == pick.day }) androidx.compose.runtime.key(p.id) { ThemeCard(p, if (p === pick) accent else p.accent, p === pick) { show(p, p.accent) } }
         }
         Row(Modifier.fillMaxWidth().padding(top = 4.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             for (a in listOf(pick.accent) + ACCENTS.filter { it != pick.accent }) {

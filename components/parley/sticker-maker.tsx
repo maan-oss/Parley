@@ -833,7 +833,7 @@ function TextTools({ text, page, inputRef, onChange, onRemove }: { text: Sticker
           onKeyDown={(e) => {
             if (e.key === "Enter") e.currentTarget.blur();
           }}
-          className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.06] px-3 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-foreground/25"
+          className="field h-11 min-w-0 flex-1 px-5 text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-foreground/25"
           data-sticker-text
         />
         <button type="button" onClick={onRemove} aria-label={t("thread.stickerMaker.removeText")} title={t("thread.stickerMaker.removeText")} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground">

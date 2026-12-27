@@ -231,7 +231,7 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
                 autoComplete="name"
                 autoFocus
                 placeholder={t("calls.guest.namePlaceholder")}
-                className="glass mt-1.5 h-12 w-full rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-(--fresh-ink)/40"
+                className="field mt-1.5 h-[50px] w-full px-5 text-[16px] outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-(--fresh-ink)/40"
               />
               <p className="mt-2 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-muted-foreground">
                 <Lock size={13} strokeWidth={2.4} className="mt-[3px] shrink-0" aria-hidden />

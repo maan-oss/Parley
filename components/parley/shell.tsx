@@ -908,7 +908,7 @@ const RailView = memo(function RailView({
   const press = useAccountsPress();
 
   return (
-    <nav ref={railRef} data-hover-glide="rail" aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex touch:my-2.5 touch:ms-2.5 touch:rounded-[28px] touch:border-e-0 touch:glass-strong touch:py-2 touch:shadow-[0_14px_36px_-18px_rgb(0_0_0/0.45)]">
+    <nav ref={railRef} data-hover-glide="rail" aria-label={t("chats.nav.label")} className="text-snug no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex touch:my-2.5 touch:ms-2.5 touch:rounded-[28px] touch:border-e-0 touch:glass-strong touch:py-2 touch:shadow-[0_14px_36px_-18px_rgb(0_0_0/0.45)]">
       <span ref={pillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-[18px] glass-tile opacity-0" />
       <Tooltip text={me.name} side="end">
       <Link scroll={false} href="/settings/account" data-rail-profile data-glide-row={meActive ? "off" : ""} data-rail-tab={meActive ? "on" : ""} aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
@@ -1438,7 +1438,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
       initial="out"
       animate="in"
       exit="out"
-      className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
+      className="text-snug fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
     >
       <div
         ref={bar}

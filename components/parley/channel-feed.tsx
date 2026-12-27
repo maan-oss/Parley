@@ -670,7 +670,7 @@ export function ChannelFeed({ id }: { id: string }) {
               >
                 <Plus size={21} strokeWidth={1.9} />
               </button>
-              <div className="flex min-h-12 min-w-0 flex-1 items-end gap-0.5 rounded-[24px] bg-surface p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]">
+              <div className="flex min-h-12 min-w-0 flex-1 items-end gap-0.5 field-many p-1">
                 <textarea
                   value={text}
                   onChange={(e) => setText(e.target.value)}

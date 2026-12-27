@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.Stage
@@ -324,7 +325,7 @@ private fun Maker(uri: Uri, onClose: () -> Unit, onMade: (String) -> Unit) {
                 app.parley.android.ui.components.Folds(writing) {
                     val w = words ?: Words("", "sans", "#ffffff", 64f, SIDE / 2f, SIDE * 0.8f)
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Row(Modifier.fillMaxWidth().height(46.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.1f)).padding(start = 16.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxWidth().height(46.dp).fieldGlass(app.parley.android.ui.components.Stage).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.weight(1f)) {
                                 val hint = app.parley.android.ui.components.rememberHint()
                                 if (w.value.isEmpty()) hint.Show { Txt(t("thread.stickerMaker.textPlaceholder"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1) }
@@ -344,7 +345,7 @@ private fun Maker(uri: Uri, onClose: () -> Unit, onMade: (String) -> Unit) {
                             FACES.forEach { f ->
                                 val on = w.font == f
                                 Box(
-                                    Modifier.weight(1f).height(40.dp).clip(RoundedCornerShape(12.dp)).then(if (on) Modifier.brightMetal(RoundedCornerShape(12.dp)) else Modifier.background(Color.White.copy(alpha = 0.07f)))
+                                    Modifier.weight(1f).height(40.dp).clip(CircleShape).then(if (on) Modifier.brightMetal(CircleShape) else Modifier.background(Color.White.copy(alpha = 0.07f)))
                                         .semantics { contentDescription = t("media.editor.font.$f"); role = Role.RadioButton }.press(scaleTo = 0.95f) { words = w.copy(font = f) },
                                     contentAlignment = Alignment.Center,
                                 ) {

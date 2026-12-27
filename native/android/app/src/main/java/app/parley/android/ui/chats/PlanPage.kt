@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.redGlass
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.edgeTop
@@ -1170,7 +1171,7 @@ private fun ReplyField(value: String, onSave: (String) -> Unit) {
     var text by remember(value) { mutableStateOf(value) }
     var focused by remember { mutableStateOf(false) }
     val save = { if (text.trim() != value.trim()) onSave(text.trim()) }
-    Box(Modifier.fillMaxWidth().heightIn(min = 44.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f)).padding(horizontal = 12.dp, vertical = 11.dp)) {
+    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).fieldGlass(c, many = true).padding(horizontal = 20.dp, vertical = 13.dp)) {
         val hint = app.parley.android.ui.components.rememberHint()
         if (text.isEmpty()) hint.Show { Txt(t("chats.plan.yourReply"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground) }
         androidx.compose.foundation.text.BasicTextField(

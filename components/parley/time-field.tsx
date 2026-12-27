@@ -27,7 +27,7 @@ export function TimeField({ minutes, onChange, label, className, ...data }: { mi
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className={cn("field flex h-12 w-full min-w-0 items-center justify-between gap-2 rounded-2xl px-4 text-start text-[15.5px] tabular-nums outline-none", open && "ring-2 ring-foreground/20", className)}
+        className={cn("field flex h-[50px] w-full min-w-0 items-center justify-between gap-2 px-5 text-start text-[15.5px] tabular-nums outline-none", open && "field-on", className)}
         {...data}
       >
         <span suppressHydrationWarning className="truncate">

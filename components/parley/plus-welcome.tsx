@@ -59,7 +59,7 @@ export function PlusBackdrop({ className }: { className?: string }) {
 }
 
 // The pages after the first: the biggest things Plus adds, each shown working.
-const PAGES: PerkKey[] = ["stickers", "colours", "ringtones", "bubbles"];
+const PAGES: PerkKey[] = ["stickers", "colours", "ringtones"];
 
 const RISE = { type: "spring", visualDuration: 0.5, bounce: 0.12 } as const;
 const POP = { type: "spring", visualDuration: 0.55, bounce: 0.32 } as const;
@@ -187,7 +187,7 @@ function Gathering({ play, reduce }: { play: boolean; reduce: boolean }) {
     { x: 84, y: 18, r: 9, size: 88, delay: 0.4, float: 1.1, node: <ArtSprite art={PERK_ART.colours} playing={false} className="size-full" /> },
     { x: 16, y: 80, r: -8, size: 70, delay: 0.48, float: 2.2, node: <span className="block size-full overflow-hidden rounded-[26%] shadow-[0_12px_22px_-12px_rgb(0_0_0/0.55)]"><CoverTile id="lantern" playing={false} /></span> },
     { x: 83, y: 80, r: 8, size: 100, delay: 0.56, float: 0.6, node: <PlusStickerArt id="plus-kiko-inLove" playing={play && !reduce} /> },
-    { x: 50, y: 6, r: -5, size: 76, delay: 0.62, float: 1.7, node: <ArtSprite art={PERK_ART.bubbles} playing={false} className="size-full" /> },
+    { x: 50, y: 6, r: -5, size: 76, delay: 0.62, float: 1.7, node: <ArtSprite art={PERK_ART.portrait} playing={false} className="size-full" /> },
   ];
   const stars = [
     { x: 32, y: 9, s: 18, d: 0 },

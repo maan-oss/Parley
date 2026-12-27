@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.glass
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
@@ -158,11 +159,11 @@ internal fun SettingsTip(nav: Navigator) {
     if (tip != null) last = tip
     app.parley.android.ui.components.Folds(tip != null) {
         val k = last ?: return@Folds
-        val ground = if (c.dark) Color(0xFF2A2722) else Color(0xFFEEE6D8)
+        val ground = if (c.dark) Color(0xFF2A2722) else Color(0xFFFAF6EE)
         val title = when (k) { "storage" -> t(if (StorageLow.full) "settings.storageLow.full" else "settings.storageLow.title"); "backup" -> t("settings.chatBackup.offTitle"); "passkey" -> t("settings.tips.passkeyTitle"); "account" -> t("settings.accounts.add"); else -> t("settings.tips.protect") }
         val text = when (k) { "storage" -> t("settings.storageLow.text", "free" to StorageLow.left); else -> t("settings.tips.$k") }
         val action = when (k) { "storage" -> t("settings.storage.manage"); "twoStep" -> t("settings.strict.setUpTwoStep"); "backup" -> t("settings.chatBackup.turnOn"); "passkey" -> t("settings.passkeys.add"); else -> t("settings.accounts.add") }
-        Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 20.dp).fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(ground)) {
+        Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 20.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp))) {
             Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 Scene(when (k) { "twoStep" -> "lock"; else -> k }, Modifier.size(84.dp), gap = ground)
                 Column(Modifier.weight(1f)) {

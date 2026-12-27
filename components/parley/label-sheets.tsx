@@ -48,7 +48,7 @@ function LabelForm({ label, onClose, onDelete }: { label: ChatLabel | null; onCl
   };
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
-      <label className="field flex items-center gap-3 rounded-[20px] px-4 py-3">
+      <label className="field-many flex items-center gap-3 px-[22px] py-2.5">
         <LabelDot color={color} size={12} />
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="text-[12.5px] font-medium text-muted-foreground">{t("settings.business.labels.name")}</span>

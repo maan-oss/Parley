@@ -951,7 +951,7 @@ private fun GroupMoveBar(nav: Navigator, chat: JSONObject) {
             app.parley.android.ui.components.Sheets.show(t("settings.import.move.inviteTitle")) { close ->
                 Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Txt(t("settings.import.move.inviteText", "source" to source), P.type.body.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)
-                    Txt(text, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 21.sp), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(14.dp))
+                    Txt(text, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 21.sp), modifier = Modifier.fillMaxWidth().glass(c, RoundedCornerShape(16.dp), shadow = false).clip(RoundedCornerShape(16.dp)).padding(14.dp))
                     Button(t("info.share.section"), Modifier.fillMaxWidth().height(48.dp), icon = Lucide.share2) {
                         context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), null))
                         close()

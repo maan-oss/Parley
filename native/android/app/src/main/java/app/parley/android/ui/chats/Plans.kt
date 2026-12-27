@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.eases
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.hinted
@@ -311,9 +312,8 @@ private fun PlanField(value: String, onValue: (String) -> Unit, placeholder: Str
     val c = P.colors
     val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
-    val shape = if (flat) CircleShape else RoundedCornerShape(16.dp)
     Row(
-        Modifier.fillMaxWidth().heightIn(min = height.dp).then(if (flat) Modifier.clip(shape).background(c.foreground.copy(alpha = 0.08f)) else Modifier.glass(c, shape)).padding(horizontal = if (flat) 18.dp else 16.dp, vertical = if (multi) 12.dp else 0.dp),
+        Modifier.fillMaxWidth().heightIn(min = height.dp).fieldGlass(c, many = multi).padding(horizontal = 20.dp, vertical = if (multi) 12.dp else 0.dp),
         verticalAlignment = if (multi) Alignment.Top else Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         icon?.let { Icon(it, c.mutedForeground, size = 18.dp, stroke = 1.8f) }
@@ -357,7 +357,7 @@ private fun AddField(value: String, onValue: (String) -> Unit, hint: String, cha
     val ready = value.isNotBlank()
     val k by androidx.compose.animation.core.animateFloatAsState(if (ready) 1f else 0f, app.parley.android.ui.theme.Motion.springOf(0.28f, 0.2f), label = "add")
     val away = app.parley.android.ui.components.rememberHint()
-    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).clip(RoundedCornerShape(25.dp)).background(c.foreground.copy(alpha = 0.08f)).padding(start = 18.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).fieldGlass(c, many = true).padding(start = 20.dp, end = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Box(Modifier.weight(1f).padding(vertical = 13.dp), contentAlignment = Alignment.CenterStart) {
             val style = P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, color = c.foreground)
             if (value.isEmpty()) away.Show { Txt(hint, style, color = c.mutedForeground, maxLines = 1) }
@@ -407,10 +407,10 @@ private fun AddList(icon: LineIcon, title: String, hint: String, items: MutableL
                 }
             } else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items.forEachIndexed { i, a ->
-                    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.08f))) {
+                    Box(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp), shadow = false).clip(RoundedCornerShape(20.dp))) {
                         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = 13.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                             Txt(a, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(end = 34.dp))
-                            Box(Modifier.fillMaxWidth().padding(end = 4.dp).height(38.dp).clip(RoundedCornerShape(13.dp)).background(c.foreground.copy(alpha = 0.06f)).padding(horizontal = 13.dp), contentAlignment = Alignment.CenterStart) {
+                            Box(Modifier.fillMaxWidth().padding(end = 4.dp).height(40.dp).fieldGlass(c, lit = false).padding(horizontal = 13.dp), contentAlignment = Alignment.CenterStart) {
                                 Txt(t("chats.plan.yourReply"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground.copy(alpha = 0.5f), maxLines = 1)
                             }
                         }
@@ -458,7 +458,7 @@ private fun LinkPreview(d: PlanDraft, u: String, label: String, onRemove: (() ->
     val shot = card?.shown
     val reading = u in d.linkReading
     val breathe by androidx.compose.animation.core.rememberInfiniteTransition(label = "link").animateFloat(0.05f, 0.12f, androidx.compose.animation.core.infiniteRepeatable(tween(760), androidx.compose.animation.core.RepeatMode.Reverse), label = "link")
-    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.07f)).eases(tween(260, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))) {
+    Box(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(18.dp), shadow = false).clip(RoundedCornerShape(18.dp)).eases(tween(260, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))) {
         Column {
             if (shot != null) androidx.compose.foundation.Image(shot, null, Modifier.fillMaxWidth().aspectRatio(1.91f), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
             else if (reading) Box(Modifier.fillMaxWidth().aspectRatio(1.91f).drawBehind { drawRect(c.foreground.copy(alpha = breathe)) })
@@ -1424,7 +1424,7 @@ object PlanComposer {
                                 for (i in 0 until PLAN_FONTS) {
                                     val on = d.font == i
                                     Box(
-                                        Modifier.weight(1f).height(42.dp).then(if (on) Modifier.metal(P.colors, RoundedCornerShape(14.dp)) else Modifier.glass(P.colors, RoundedCornerShape(14.dp)))
+                                        Modifier.weight(1f).height(42.dp).then(if (on) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape))
                                             .press(scaleTo = 0.95f) { d.font = i }.semantics { contentDescription = t("chats.plan.titleStyle") + " " + Fmt.number(i + 1); selected = on },
                                         contentAlignment = Alignment.Center,
                                     ) { Txt("Aa", planTitleStyle(i, P.type.body.copy(fontSize = 17.sp, letterSpacing = (-0.4).sp)), color = if (on) P.colors.metalText else Color.White.copy(alpha = 0.88f)) }

@@ -175,11 +175,7 @@ fun NewGroupScreen(nav: Navigator) {
                     NameRow({
                         Box(Modifier.size(72.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.users, c.metalText, size = 28.dp, stroke = 1.8f) }
                     }, name, { name = it }, t("chats.group.name"), 60)
-                    Box(Modifier.fillMaxWidth().height(92.dp).glass(c, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
-                        val hint = app.parley.android.ui.components.rememberHint()
-                        if (about.isEmpty()) hint.Show { Txt(t("chats.group.description"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground) }
-                        BasicTextField(about, { if (it.length <= 300) about = it }, textStyle = P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxSize())
-                    }
+                    app.parley.android.ui.components.NamedField(about, { if (it.length <= 300) about = it }, t("chats.group.description"), lines = 3, capitalize = true)
                     val you = me
                     ChosenPills(
                         t("chats.group.members", "count" to picked.size + 1),

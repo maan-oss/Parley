@@ -102,7 +102,7 @@ export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: 
     onDone({ sticker: { kind: "poll", question: question.trim(), options: filled, pub: keys.pub, ...place }, pollKey: keys.priv });
   };
 
-  const field = "glass h-12 w-full rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";
+  const field = "field h-[50px] w-full px-5 text-[15.5px] outline-none placeholder:text-muted-foreground";
   return (
     <PickerSheet
       open={open}
@@ -165,7 +165,7 @@ export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: 
                   transition={spring}
                   className="overflow-hidden"
                 >
-                  <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
+                  <div className="field flex h-[50px] items-center gap-2 ps-5 pe-2">
                     <input
                       data-option
                       value={o}
@@ -203,7 +203,7 @@ export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: 
                 onClick={addOption}
                 disabled={options.length >= POLL_OPTIONS_MAX}
                 tabIndex={options.length >= POLL_OPTIONS_MAX ? -1 : undefined}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground disabled:pointer-events-none"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground disabled:pointer-events-none"
               >
                 <Plus size={16} /> {t("thread.poll.addOption")}
               </button>
@@ -263,7 +263,7 @@ export function QuestionSticker({ prompt, mode, ownerName, onAnswer, onTyping }:
           </motion.p>
         ) : (
           <form
-            className="mt-3 flex h-11 items-center gap-1 rounded-2xl bg-[#1d1b18]/[0.06] ps-3.5 pe-1 transition-colors focus-within:bg-[#1d1b18]/[0.09]"
+            className="mt-3 flex h-11 items-center gap-1 rounded-full bg-[#1d1b18]/[0.06] ps-3.5 pe-1 transition-colors focus-within:bg-[#1d1b18]/[0.09]"
             onSubmit={(e) => {
               e.preventDefault();
               void submit();

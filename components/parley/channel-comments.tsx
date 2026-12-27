@@ -290,7 +290,7 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
               placeholder={t("channels.comments.placeholder")}
               aria-label={t("channels.comments.placeholder")}
               dir="auto"
-              className="max-h-32 min-h-12 min-w-0 flex-1 resize-none rounded-[24px] bg-surface px-4 py-3 text-[16px] leading-snug shadow-[inset_0_0_0_1px_var(--glass-line)] outline-none [field-sizing:content] placeholder:text-muted-foreground"
+              className="max-h-32 min-h-12 min-w-0 flex-1 resize-none field-many px-5 py-3 text-[16px] leading-snug outline-none [field-sizing:content] placeholder:text-muted-foreground"
             />
             <IconButton type="submit" label={t("channels.comments.send")} icon={Send} tone="metal" iconSize={20} mirror disabled={busy || !text.trim() || wait > 0} className="size-12" />
           </div>

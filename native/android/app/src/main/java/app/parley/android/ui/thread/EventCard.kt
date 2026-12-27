@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glass
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -315,7 +316,7 @@ private fun eventReminderSheet(m: MessageRow, title: String, times: EventTimes) 
         val startsAt = times.next(now)
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp)) {
             Row(
-                Modifier.fillMaxWidth().padding(bottom = 12.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(horizontal = 14.dp, vertical = 10.dp),
+                Modifier.fillMaxWidth().padding(bottom = 12.dp).glass(c, RoundedCornerShape(18.dp), shadow = false).clip(RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Icon(Lucide.calendarDays, c.mutedForeground, size = 19.dp, stroke = 1.9f)

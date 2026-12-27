@@ -230,19 +230,14 @@ internal val ERRORS get() = mapOf(
 
 internal fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { code.startsWith(it.key) }?.value ?: t("errors.network")
 
-/**
- * The website's field (ui.tsx FloatField, globals.css .notched): an outline (ink at 22%, at 70% while typed in) with the field's
- * name inside, which glides up onto the outline, at three quarters of its size, once the field has words or the cursor. The
- * outline opens a gap round it there, so the name sits in the line, on what's behind the field, and reads clearly.
- */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+/** A field by its name, its name drawing up inside it (components/FieldGlass.kt). */
 @Composable
 fun FloatField(
     value: String,
     onChange: (String) -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    height: androidx.compose.ui.unit.Dp = 56.dp,
+    height: androidx.compose.ui.unit.Dp = app.parley.android.ui.components.FIELD_NAMED,
     big: Boolean = false,
     password: Boolean = false,
     keyboard: KeyboardType = KeyboardType.Text,
@@ -253,92 +248,7 @@ fun FloatField(
     grows: Boolean = false,
     prefix: String? = null,
     trailing: (@Composable () -> Unit)? = null,
-) {
-    val c = P.colors
-    // More than one line (a note), or [grows] (an address: one line's height to start with, more as it is written): the field
-    // grows with its words, and its name sits by the first line rather than the middle.
-    val multi = lines > 1 || grows
-    var focused by remember { mutableStateOf(false) }
-    var shown by remember { mutableStateOf(false) }
-    // Tapped, the field is brought into view once the keys are up (in a drawer or a scrolling page they come after the tap and
-    // shrink the room, which used to leave a field low down under them).
-    val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
-    val bringScope = rememberCoroutineScope()
-    val ease = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
-    val up by androidx.compose.animation.core.animateFloatAsState(if (focused || value.isNotEmpty()) 1f else 0f, tween(280, easing = ease), label = "label")
-    val line by androidx.compose.animation.animateColorAsState(c.foreground.copy(alpha = if (focused) 0.7f else 0.22f), tween(280, easing = ease), label = "line")
-    val ink by androidx.compose.animation.animateColorAsState(if (focused) c.foreground else c.mutedForeground, tween(280), label = "ink")
-    val radius = if (big) 18.dp else 16.dp
-    val labelSize = if (big) 20f else 16f
-    var labelW by remember { mutableIntStateOf(0) }
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    // The name, risen, stands half above the outline: the field keeps that room inside its own bounds, so a list or a drawer
-    // that clips at its top edge never cuts the name in half.
-    Box(modifier.fillMaxWidth().padding(top = 9.dp).bringIntoViewRequester(seen)) {
-    Box(
-        Modifier.fillMaxWidth().then(if (multi) Modifier.heightIn(min = height) else Modifier.height(height))
-            .drawBehind {
-                val r = radius.toPx()
-                val stroke = 1.dp.toPx()
-                drawRoundRect(c.field, cornerRadius = androidx.compose.ui.geometry.CornerRadius(r))
-                // The gap in the outline for the name, opening as it rises (the legend's width on the website).
-                val gapStart = 11.dp.toPx()
-                val gapW = (labelW * 0.75f + 10.dp.toPx()) * up
-                clipRect(gapStart, -stroke * 2, gapStart + gapW, stroke * 2, androidx.compose.ui.graphics.ClipOp.Difference) {
-                    drawRoundRect(line, topLeft = androidx.compose.ui.geometry.Offset(stroke / 2, stroke / 2), size = androidx.compose.ui.geometry.Size(size.width - stroke, size.height - stroke), cornerRadius = androidx.compose.ui.geometry.CornerRadius(r), style = androidx.compose.ui.graphics.drawscope.Stroke(stroke))
-                }
-            },
-    ) {
-        Txt(
-            label,
-            P.type.body.copy(fontSize = labelSize.sp, lineHeight = (labelSize * 1.25f).sp),
-            color = ink,
-            maxLines = 1,
-            modifier = Modifier.align(if (multi) Alignment.TopStart else Alignment.CenterStart).padding(start = 16.dp, end = 16.dp, top = if (multi) 16.dp else 0.dp)
-                .onSizeChanged { labelW = it.width }
-                .graphicsLayer {
-                    val k = 1f - 0.25f * up
-                    scaleX = k; scaleY = k
-                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
-                    translationY = -up * (if (multi) 16.dp.toPx() + size.height / 2f else size.height / 2f + (height.toPx() - size.height) / 2f)
-                }
-                // Risen, it is the name alone, sitting in the gap the outline opens for it: no pill or ground of its own.
-        )
-        Row(
-            Modifier.align(if (multi) Alignment.TopStart else Alignment.CenterStart).fillMaxWidth().padding(start = 16.dp, end = 12.dp, top = if (multi) 16.dp else 0.dp, bottom = if (multi) 14.dp else 0.dp),
-            verticalAlignment = if (multi) Alignment.Top else Alignment.CenterVertically,
-        ) {
-            // A username's "@", in front of what is typed once the name has risen, so the field reads as the handle it makes.
-            if (prefix != null && up > 0.01f) Txt(prefix, P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, letterSpacing = if (big) (-0.2).sp else 0.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = up }.padding(end = 1.dp))
-            androidx.compose.foundation.text.BasicTextField(
-                value = value,
-                onValueChange = onChange,
-                singleLine = !multi,
-                minLines = if (multi) lines else 1,
-                textStyle = P.type.body.copy(fontSize = if (big) 20.sp else 16.sp, fontWeight = if (big) FontWeight.Medium else FontWeight.Normal, letterSpacing = if (big) (-0.2).sp else 0.sp, color = c.foreground),
-                cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
-                visualTransformation = if (password && !shown) androidx.compose.ui.text.input.PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
-                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
-                    capitalization = if (capitalize) androidx.compose.ui.text.input.KeyboardCapitalization.Sentences else androidx.compose.ui.text.input.KeyboardCapitalization.None,
-                    keyboardType = if (password) KeyboardType.Password else keyboard,
-                    imeAction = if (multi) ImeAction.Default else ime,
-                    autoCorrectEnabled = capitalize,
-                ),
-                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { onDone() }, onGo = { onDone() }),
-                modifier = Modifier.weight(1f).onFocusChanged { f ->
-                    focused = f.isFocused
-                    if (f.isFocused) bringScope.launch { repeat(3) { delay(160); runCatching { seen.bringIntoView() } } }
-                },
-            )
-            if (password) Box(
-                Modifier.size(32.dp).semantics { contentDescription = if (shown) t("auth.field.hidePassword") else t("auth.field.showPassword") }.press { shown = !shown },
-                contentAlignment = Alignment.Center,
-            ) { app.parley.android.ui.icons.Icon(if (shown) Lucide.eye else Lucide.eyeOff, c.mutedForeground, size = 20.dp) }
-            trailing?.invoke()
-        }
-    }
-    }
-}
+) = app.parley.android.ui.components.NamedField(value, onChange, label, modifier, height, big, password, keyboard, ime, onDone, lines, capitalize, grows, prefix, trailing = trailing)
 
 @Composable
 internal fun ErrorLine(text: String?) {

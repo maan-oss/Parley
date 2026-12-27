@@ -53,7 +53,7 @@ export function SelectField({
         onClick={() => setOpen(true)}
         className={cn(
           "flex min-w-0 items-center justify-between gap-2 text-start outline-none",
-          bare ? "w-full text-[16px] leading-snug" : "field h-12 w-full rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.065]",
+          bare ? "w-full text-[16px] leading-snug" : "field h-[50px] w-full px-5 text-[15px] transition-colors hover:bg-foreground/[0.065]",
           className,
         )}
       >

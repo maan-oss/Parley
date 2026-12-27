@@ -209,7 +209,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
               placeholder={t("channels.composer.placeholder")}
               dir="auto"
               rows={4}
-              className="glass min-h-[104px] w-full resize-none rounded-[18px] px-4 py-3 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground"
+              className="field-many min-h-[104px] w-full resize-none px-5 py-3.5 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground"
             />
             <div className="flex items-center justify-between gap-3 px-1">
               <p className="text-[12.5px] text-muted-foreground">{item.media || item.poll ? undefined : ""}</p>

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.fieldGlass
 import androidx.compose.ui.graphics.Color
 import app.parley.android.ui.components.hinted
 import android.content.ClipData
@@ -324,7 +325,7 @@ fun ChatBackupScreen(nav: Navigator) {
 private fun KeyPlate(key: String) {
     val c = P.colors
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(16.dp).semantics { contentDescription = t("settings.chatBackup.keyAria") },
+        Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp), shadow = false).clip(RoundedCornerShape(20.dp)).padding(16.dp).semantics { contentDescription = t("settings.chatBackup.keyAria") },
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         key.chunked(4).chunked(4).forEach { row ->
@@ -339,7 +340,7 @@ private fun KeyPlate(key: String) {
 @Composable
 private fun DigitsField(value: String, hint: String, onChange: (String) -> Unit, modifier: Modifier = Modifier) {
     val c = P.colors
-    Box(modifier.heightIn(min = 52.dp).glass(c, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp, vertical = 14.dp)) {
+    Box(modifier.heightIn(min = 52.dp).fieldGlass(c, many = true).padding(horizontal = 20.dp, vertical = 15.dp)) {
         val away = app.parley.android.ui.components.rememberHint()
         if (value.isEmpty()) away.Show { Txt(hint, P.type.body.copy(fontSize = 16.sp), color = c.mutedForeground) }
         BasicTextField(
@@ -437,7 +438,7 @@ fun unlockSheet(meta: JSONObject, restoring: Boolean, onUnlocked: () -> Unit) {
                 Button(t("settings.chatBackup.close"), Modifier.fillMaxWidth()) { close() }
                 return@Column
             }
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.045f)).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(18.dp), shadow = false).clip(RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Txt(t("settings.chatBackup.restoreFrom", "when" to whenText(meta.optLong("madeAt"))), P.type.bodyMedium.copy(fontSize = 15.sp), weight = FontWeight.SemiBold)
                 Txt(t("settings.chatBackup.restoreSize", "size" to Fmt.bytes(meta.optLong("size")), "device" to deviceName(meta.optString("device"))), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
             }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.fieldGlass
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.IntOffset
@@ -218,7 +219,7 @@ fun ProfileScreen(nav: Navigator) {
         app.parley.android.ui.components.GroupTitle(t("settings.account.name"))
         Field(name, { if (it.length <= 40) name = it }, t("auth.field.name"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
         app.parley.android.ui.components.GroupTitle(t("settings.account.about"))
-        Field(about, { if (it.length <= 140) about = it }, "A line about you", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
+        Field(about, { if (it.length <= 140) about = it }, "A line about you", Modifier.fillMaxWidth().padding(horizontal = 16.dp), grows = true)
         Txt(t("settings.profile.sealedNote"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
         if (changed) {
             PrimaryButton(t("common.save"), Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), enabled = name.isNotBlank() && !saving, busy = saving) {
@@ -978,7 +979,7 @@ internal fun TimeRow(label: String, minutes: Int, last: Boolean, onChange: (Int)
         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(label, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
             Box(
-                Modifier.pickerField(key).height(36.dp).clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = if (open) 0.14f else 0.065f))
+                Modifier.pickerField(key).height(36.dp).fieldGlass(c, lit = open)
                     .press(scaleTo = 0.96f) { app.parley.android.ui.calls.togglePicker(key) }.padding(horizontal = 12.dp),
                 contentAlignment = Alignment.Center,
             ) { Txt(clock, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum")) }

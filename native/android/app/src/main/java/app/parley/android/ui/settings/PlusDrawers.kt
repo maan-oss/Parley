@@ -91,7 +91,7 @@ import org.json.JSONObject
 
 /**
  * With Plus, each thing it gives in its own drawer (plus.tsx, plus-pages.tsx): the sticker sets, the app's
- * colour, the ringtones, the lists, the bubbles and the chat's header. A pick shows at once and is saved to
+ * colour, the ringtones, the lists and the chat's header. A pick shows at once and is saved to
  * the account, so the website and the account's other devices take it too.
  */
 /** Whether this account has Parley Plus: the account's Plus switched on and its status saying so (usePlusPlace.has). */
@@ -110,7 +110,6 @@ object PlusDrawers {
             "lists" -> Sheets.show(null) { close -> FoldersBody(close) }
             // "Use premium chat themes": the chat themes themselves, for every chat.
             "wallpapers" -> app.parley.android.ui.thread.Wallpapers.open()
-            "bubbles" -> Sheets.show(t("settings.appearance.messageStyle")) { _ -> MessageStyleBody() }
             "portrait" -> Sheets.show(t("settings.plus.chatStyle")) { _ -> HeaderBody() }
             else -> return false
         }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.press
 import androidx.compose.foundation.layout.widthIn
@@ -390,8 +391,7 @@ object FeedbackSheet {
                 Txt(t("chats.feedback.thanksTitle"), P.type.headline.copy(fontSize = 17.sp), align = TextAlign.Center)
                 Button(t("common.done"), Modifier.fillMaxWidth(), ButtonKind.Glass) { close() }
             } else Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                val shape = RoundedCornerShape(24.dp)
-                Box(Modifier.fillMaxWidth().heightIn(min = 224.dp).clip(shape).background(c.field).border(1.dp, if (problem == "chats.feedback.tooShort") c.danger else c.glassLine, shape).padding(horizontal = 16.dp, vertical = 14.dp)) {
+                Box(Modifier.fillMaxWidth().heightIn(min = 224.dp).fieldGlass(c, many = true, wrong = problem == "chats.feedback.tooShort").padding(horizontal = 20.dp, vertical = 16.dp)) {
                     val hint = app.parley.android.ui.components.rememberHint()
                     if (text.isEmpty()) hint.Show { Txt(t("chats.feedback.placeholder"), P.type.body.copy(fontSize = 15.5.sp, lineHeight = 25.sp), color = c.mutedForeground) }
                     BasicTextField(text, { text = it.take(4000); problem = null }, textStyle = P.type.body.copy(fontSize = 15.5.sp, lineHeight = 25.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth().heightIn(min = 196.dp))

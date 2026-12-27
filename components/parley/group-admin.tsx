@@ -84,7 +84,7 @@ function TextForm({ label, initial, max, multiline, required, hint, preview, onC
           <span className="min-w-0 flex-1 truncate text-[15px] font-semibold tracking-[-0.01em]" dir="auto">{preview.name}</span>
         </div>
       )}
-      <label data-invalid={(required && !valid) || undefined} className="field flex flex-col gap-1.5 rounded-[20px] px-4 pt-3 pb-2.5">
+      <label data-invalid={(required && !valid) || undefined} className="field-many flex flex-col gap-0.5 px-[22px] pt-2.5 pb-2.5">
         <span className="flex items-center justify-between text-[12.5px] font-medium text-muted-foreground">
           {label}
           <span dir="ltr" className={cn("tabular-nums", value.length >= max && "font-semibold text-foreground")} aria-hidden>

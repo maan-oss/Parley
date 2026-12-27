@@ -1809,7 +1809,7 @@ private fun Modifier.animateContentSizeSpring(): Modifier = this.then(Modifier.a
 @Composable
 private fun Choice(on: Boolean, label: String, modifier: Modifier, onClick: () -> Unit, content: @Composable (Color) -> Unit) {
     Box(
-        modifier.height(44.dp).clip(RoundedCornerShape(14.dp)).then(if (on) Modifier.brightMetal(RoundedCornerShape(14.dp)) else Modifier.background(Color.White.copy(alpha = 0.06f)))
+        modifier.height(44.dp).clip(CircleShape).then(if (on) Modifier.brightMetal(CircleShape) else Modifier.background(Color.White.copy(alpha = 0.06f)))
             .semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.96f, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) { content(if (on) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.8f)) }

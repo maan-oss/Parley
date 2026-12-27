@@ -1,5 +1,6 @@
 package app.parley.android.ui.connect
 
+import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
 import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -425,7 +426,7 @@ private fun sentAgo(at: Long): String {
 
 @Composable
 private fun Note(text: String) {
-    Box(Modifier.padding(top = 14.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(P.colors.foreground.copy(alpha = 0.04f)).padding(horizontal = 14.dp, vertical = 10.dp)) {
+    Box(Modifier.padding(top = 14.dp).fillMaxWidth().glass(P.colors, RoundedCornerShape(20.dp), shadow = false).padding(horizontal = 14.dp, vertical = 10.dp)) {
         Txt(text, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 23.5.sp))
     }
 }
@@ -442,7 +443,7 @@ private fun sayHiSheet(card: JSONObject, onSent: () -> Unit) {
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column {
                 Txt(t("meet.sayHi.noteLabel"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.Medium, modifier = Modifier.padding(start = 2.dp, bottom = 8.dp))
-                Box(Modifier.fillMaxWidth().heightIn(min = 104.dp).clip(RoundedCornerShape(18.dp)).background(c.field).border(1.dp, c.foreground.copy(alpha = 0.08f), RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Box(Modifier.fillMaxWidth().heightIn(min = 104.dp).fieldGlass(c, many = true).padding(horizontal = 20.dp, vertical = 14.dp)) {
                     val hint = app.parley.android.ui.components.rememberHint()
                     if (note.isEmpty()) hint.Show { Txt(t("meet.sayHi.notePlaceholder"), P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp), color = c.mutedForeground) }
                     BasicTextField(note, { if (it.length <= NOTE_MAX) note = it }, textStyle = P.type.body.copy(fontSize = 16.sp, lineHeight = 26.sp, color = c.foreground), cursorBrush = SolidColor(c.foreground), modifier = Modifier.hinted(hint).fillMaxWidth().semantics { contentDescription = t("meet.sayHi.noteLabel") })

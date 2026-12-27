@@ -326,13 +326,6 @@ class SettingsScreenShots {
         drag("Message text size", 0.5f)
         println("SIZE " + repo.settings.value.opt("messageSize"))
         shot("s12-size")
-        text("Message style").performClick(); settle(1500)
-        for ((st, key) in listOf("Classic" to "tail", "Gradients" to "gradient", "Glass" to "glass", "Outline" to "outline", "Plain" to "plain", "Bubbles" to "bubbles")) {
-            compose.onAllNodesWithText(st).onLast().performScrollTo().performClick(); settle(900)
-            check(repo.settings.value.optString("messageStyle") == key) { "$st: " + repo.settings.value.optString("messageStyle") }
-            shot("s12-style-$st")
-        }
-        app.parley.android.ui.components.Sheets.clear(); settle(900)
         drag("Message corners", 0.1f)
         println("CORNERS " + repo.settings.value.opt("bubbleCorners"))
         text("Chat theme"); settle(300); shot("s12-corners")

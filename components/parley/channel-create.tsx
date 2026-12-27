@@ -251,7 +251,7 @@ export function ChannelTypeEditor({ visibility, onVisibility, link, onLink, onOk
           <Unfold key="link" className="overflow-hidden">
             <div className="pt-6">
               <h4 className="pb-2 text-[15px] font-semibold">{t("channels.create.link")}</h4>
-              <label data-search-field className="flex h-14 items-center rounded-[18px] glass-tile px-4 text-[16px]" dir="ltr">
+              <label data-search-field className="field flex h-[50px] items-center px-5 text-[16px]" dir="ltr">
                 <span className="text-muted-foreground">{typeof window === "undefined" ? "" : window.location.host}/c/</span>
                 <input
                   value={link}
