@@ -258,12 +258,8 @@ class SettingsScreenShots {
         compose.onNodeWithText("Done").performClick()
         film("s7-shrink", 12, 40); settle(400)
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
-        for (k in listOf("bubbles", "colours", "ringtones", "lists", "stickers", "portrait")) {
+        for (k in listOf("colours", "ringtones", "lists", "stickers", "portrait")) {
             compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; settle(1500); Thread.sleep(3500); settle(1500); shot("s11-$k")
-            if (k == "bubbles") for (b in listOf("Classic", "Gradients")) {
-                compose.mainClock.autoAdvance = false
-                compose.onAllNodesWithText(b).onLast().performClick(); film("s9-$b", 4, 130); settle(700); shot("s9-$b-end")
-            }
             compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
         }
     }
@@ -456,7 +452,7 @@ class SettingsScreenShots {
         check(s().optString("theme") == "dark") { "night didn't come on" }
         repo.changeSettings(org.json.JSONObject().put("messageSize", 20)); settle(500)
         compose.onAllNodesWithContentDescription("More").onLast().performClick(); settle(700); shot("p8-menu-reset")
-        words("Reset text size, style and corners").performClick(); settle(900); check(s().optInt("messageSize") == app.parley.android.ui.theme.MESSAGE_SIZE) { "the look wasn't reset" }
+        words("Reset").performClick(); settle(900); check(s().optInt("messageSize") == app.parley.android.ui.theme.MESSAGE_SIZE) { "the look wasn't reset" }
         repo.changeSettings(org.json.JSONObject().put("theme", "light")); settle(500); back()
     }
 

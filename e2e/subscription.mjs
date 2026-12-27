@@ -79,7 +79,7 @@ try {
   log(monthlyPrice, "the monthly price after the free month is shown in rupees (9900 minor units)");
   log((await page.getByText(/Save \d+%/).count()) === 0, "no plan is advertised with a saving");
   log(await page.getByRole("button", { name: /Or pay ₹499(\.00)? once/ }).isVisible(), "the one-time payment is offered beside it");
-  log((await page.locator("[data-plus-perk-row]").count()) >= 10, "every way to make Parley yours is listed, a row each");
+  log((await page.locator("[data-plus-perk-row]").count()) === 8, "every way to make Parley yours is listed, a row each");
   await shot(page, "1-plus-panel-monthly.png");
   // A row opens its drawer, with the same way in.
   await page.locator('[data-plus-perk-row="stickers"]').click();
@@ -115,7 +115,7 @@ try {
     await page.waitForTimeout(650);
     pages += 1;
   }
-  log(pages === 5, "the welcome has five pages", `pages=${pages}`);
+  log(pages === 4, "the welcome has four pages", `pages=${pages}`);
   await shot(page, "3b-welcome-last.png");
 
   await welcome.getByRole("button", { name: "Done", exact: true }).click();
