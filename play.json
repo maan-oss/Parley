@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.23.0",
-  "code": 45,
+  "name": "2.24.0",
+  "code": 46,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Menus open out of their own button, quicker and calmer\n• Glass stays glass in battery saver, with no white or dark lines\n• Split a bill: big amounts fit, and Undo stays undone\n• Clearing the status archive empties it at once\n• Tidier emoji, GIF and sticker panel\n• Your profile photo melts right around the camera\n• Clearer channel type\n• Less text and more fixes"
+    "en-GB": "• Menus: the button itself flows into the menu, and back\n• Tap a message and it comes to the middle, with reactions and options around it\n• Select all or none in chats, messages and calls, and delete calls together\n• Smoother search, chat filters and contact info\n• Your profile photo melts into the camera again\n• Deleted calls go at once\n• No more tapping twice after a menu closes"
   }
 }
