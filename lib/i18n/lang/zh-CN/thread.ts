@@ -530,7 +530,7 @@ export const zhCN: Translation<typeof en> = {
   "stickerPack.remove": "移除贴纸包",
   "stickerPack.removeNamed": "移除 {name}",
   "stickerPack.removed": "贴纸包已移除",
-  "wallpaper.title": "聊天主题",
+  "wallpaper.title": "背景",
   "wallpaper.applied": "已应用{name}",
   "wallpaper.default": "默认",
   "wallpaper.doodles": "涂鸦",

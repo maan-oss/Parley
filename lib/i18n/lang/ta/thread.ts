@@ -530,7 +530,7 @@ export const ta: Translation<typeof en> = {
   "stickerPack.remove": "தொகுப்பை நீக்கு",
   "stickerPack.removeNamed": "{name} ஐ நீக்கு",
   "stickerPack.removed": "தொகுப்பு நீக்கப்பட்டது",
-  "wallpaper.title": "உரையாடல் தீம்",
+  "wallpaper.title": "பின்னணி",
   "wallpaper.applied": "{name} பயன்படுத்தப்பட்டது",
   "wallpaper.default": "இயல்பு",
   "wallpaper.doodles": "கிறுக்கல்கள்",

@@ -632,7 +632,7 @@ export const bn: Translation<typeof en> = {
   "help.q6": "কীভাবে একটি চ্যাট লুকাব?",
   "help.a6": "এর তথ্য পর্দা খুলে চ্যাট লক চালু করুন। এটি চ্যাটসের উপরে লক করা চ্যাটে চলে যাবে, যা আপনার PIN দিয়ে খোলে।",
   "help.version": "Parley {version}", // en
-  "chats.theme": "চ্যাটের থিম",
+  "chats.theme": "ব্যাকগ্রাউন্ড",
   "wallpaper.plain": "সাদামাটা",
   "wallpaper.photo": "আপনার ছবি",
   "wallpaper.upload": "ছবি আপলোড করুন",
@@ -1154,7 +1154,7 @@ export const bn: Translation<typeof en> = {
   "plus.colourApplied": "রং লাগানো হয়েছে",
   "plus.iconApplied": "আইকন বদলানো হয়েছে",
   "plus.stickersWhere": "যেকোনো চ্যাটের স্টিকার থেকে পাঠান।",
-  "plus.listTheme": "থিম",
+  "plus.listTheme": "ব্যাকগ্রাউন্ড",
   "plus.listDefault": "ডিফল্ট",
   "plus.listNote": "এই ফোল্ডারের প্রতিটি চ্যাট এই সেটিংস ব্যবহার করে, যদি না তার নিজের থাকে।",
   "plus.colour.ocean": "সমুদ্র",

@@ -632,7 +632,7 @@ export const ja: Translation<typeof en> = {
   "help.q6": "チャットを隠すには？",
   "help.a6": "チャット情報の画面を開き、「チャットのロック」をオンにしてください。チャット一覧の上部にある「ロックされたチャット」に移動し、PIN で開けるようになります。",
   "help.version": "Parley {version}", // en
-  "chats.theme": "チャットのテーマ",
+  "chats.theme": "背景",
   "wallpaper.plain": "無地",
   "wallpaper.photo": "自分の写真",
   "wallpaper.upload": "写真をアップロード",
@@ -1154,7 +1154,7 @@ export const ja: Translation<typeof en> = {
   "plus.colourApplied": "色を変更しました",
   "plus.iconApplied": "アイコンを変更しました",
   "plus.stickersWhere": "どのチャットからでもスタンプから送れます。",
-  "plus.listTheme": "テーマ",
+  "plus.listTheme": "背景",
   "plus.listDefault": "デフォルト",
   "plus.listNote": "チャットに個別の設定がない場合、このフォルダ内のすべてのチャットでこの設定が使われます。",
   "plus.colour.ocean": "オーシャン",

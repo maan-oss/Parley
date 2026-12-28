@@ -5,11 +5,11 @@ export { useDirectory };
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { startTransition, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useMemo, startTransition, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, GLASS_WALLPAPERS, PHOTO_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
+import { isPhotoWallpaper, ARTWORK_WALLPAPERS, DOODLE_WALLPAPERS, GLASS_WALLPAPERS, PHOTO_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
 import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, bubbleShape, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
@@ -174,6 +174,22 @@ const WALLPAPER_NAMES: Record<string, Key> = {
   moss: "thread.wallpaper.moss",
 };
 
+
+// What was picked last on this device, the newest first: backgrounds and bubble colours.
+const recentLooks = (kind: "walls" | "colours"): string[] => {
+  try {
+    const kept: unknown = JSON.parse(localStorage.getItem(`parley-looks-${kind}`) ?? "[]");
+    return Array.isArray(kept) ? kept.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+};
+const usedLook = (kind: "walls" | "colours", id: string | undefined) => {
+  if (!id || id === "default") return;
+  try {
+    localStorage.setItem(`parley-looks-${kind}`, JSON.stringify([id, ...recentLooks(kind).filter((x) => x !== id)].slice(0, 8)));
+  } catch {}
+};
 
 // A chat theme's name, as a row's value (Settings → Chats, a chat's info). The built-in "default" theme is called Plain
 // there, so the row doesn't read "Chat theme: Default"; a photo is "Your photo". One not listed reads as Plain.
@@ -1019,6 +1035,7 @@ export function WallpaperSheet({
   // Picking a background changes only the background; the bubble is the person's own colour.
   const setWall = (id: string) => {
     showWall(id);
+    usedLook("walls", id);
     startTransition(() => {
       if (onPick) onPick(id);
       else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
@@ -1033,6 +1050,7 @@ export function WallpaperSheet({
   };
   const pickBubble = (id: string) => {
     showBubble(id);
+    usedLook("colours", bubbleColour(id));
     startTransition(() => {
       if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
       else act({ type: "settings", patch: { bubbleDefault: id } });
@@ -1114,6 +1132,23 @@ export function WallpaperSheet({
   // The background tab is one continuous grid: your photos, then the tile that uploads one, then the plain background and
   // the generated pictures. The select and delete controls for the photos sit on the line above the grid.
   const gridItem = "min-w-0";
+  // Beside Upload: the one in use, then the ones used lately, then the plain page, and the rest of the person's own photos.
+  const before = useMemo(() => (open ? recentLooks("walls") : []), [open]);
+  const lately = [...new Set([active, ...before.filter((id) => id !== "default")])].filter((id) => (isPhotoWallpaper(id) ? photos.includes(id) : !!findWallpaper(id))).slice(0, active === "default" ? 5 : 4);
+  const first = [...new Set([...lately, "default"]), ...photos.filter((id) => !lately.includes(id))];
+  const photoTile = (id: string) => (
+    <motion.div key={id} layout initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className={gridItem}>
+      <ThemeTile
+        label={t("settings.wallpaper.photo")}
+        ariaLabel={t("thread.wallpaper.photoN", { n: format.number(photos.indexOf(id) + 1) })}
+        on={active === id}
+        data={id}
+        picked={selecting ? picked.includes(id) : undefined}
+        background={`url("${wallpaperPhoto(id) ?? ""}") center / cover no-repeat, var(--background)`}
+        onClick={() => (selecting ? toggle(id) : setPreviewing(id))}
+      />
+    </motion.div>
+  );
   const wallTile = (w: Wallpaper) => (
     <div key={w.id} className={gridItem}>
       <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} picture={wallpaperThumb(w, dark)} data={w.id} disabled={selecting} warm={w.css} onClick={() => setPreviewing(w.id)} />
@@ -1176,24 +1211,6 @@ export function WallpaperSheet({
         </div>
       )}
       <div role="group" aria-label={t("thread.wallpaper.tabBackground")} className="grid grid-cols-3 gap-x-3 gap-y-4 pt-1">
-        <AnimatePresence initial={false}>
-          {photos.map((id, i) => {
-            const src = wallpaperPhoto(id) ?? "";
-            return (
-              <motion.div key={id} layout initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className={gridItem}>
-                <ThemeTile
-                  label={t("settings.wallpaper.photo")}
-                  ariaLabel={t("thread.wallpaper.photoN", { n: format.number(i + 1) })}
-                  on={active === id}
-                  data={id}
-                  picked={selecting ? picked.includes(id) : undefined}
-                  background={`url("${src}") center / cover no-repeat, var(--background)`}
-                  onClick={() => (selecting ? toggle(id) : setPreviewing(id))}
-                />
-              </motion.div>
-            );
-          })}
-        </AnimatePresence>
         <motion.div layout className={gridItem}>
           <ThemeTile
             label={t("thread.wallpaper.uploadTile")}
@@ -1218,7 +1235,13 @@ export function WallpaperSheet({
             )}
           </ThemeTile>
         </motion.div>
-        {ARTWORK_WALLPAPERS.slice(0, 1).map(wallTile)}
+        <AnimatePresence initial={false}>
+          {first.map((id) => {
+            if (isPhotoWallpaper(id)) return photoTile(id);
+            const w = findWallpaper(id);
+            return w ? wallTile(w) : null;
+          })}
+        </AnimatePresence>
         {/* The photographs first, then the glass, the doodles and the drawn pictures. */}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("media.attach.photos")}</p>
         {PHOTO_WALLPAPERS.map(wallTile)}
@@ -1256,6 +1279,11 @@ export function WallpaperSheet({
   const style = bubbleShape(bubbleEffective) || DEFAULT_BUBBLE;
   const defaultOn = (chat ? bubbleActive === "default" : bubbleActive === style) || bubbleHex === DEFAULT_BUBBLE_COLOUR;
   const customOn = bubbleHex !== undefined && bubbleHex !== DEFAULT_BUBBLE_COLOUR && !SET_COLOURS.includes(bubbleHex);
+  // The colour in use and the ones used lately come first, in the order they were as this opened, so nothing moves under a finger.
+  const [opened, setOpened] = useState<string[] | null>(null);
+  if (open && !opened) setOpened([...new Set([defaultOn ? undefined : bubbleHex, ...recentLooks("colours")])].filter((h): h is string => !!h && h !== DEFAULT_BUBBLE_COLOUR && bubbleColour(`plain@${h}`) === h).slice(0, 6));
+  if (!open && opened) setOpened(null);
+  const colourRow = [...(opened ?? []), ...SET_COLOURS.filter((h) => !opened?.includes(h))];
   // The preview shows the colour a finger is moving through in the mixer before it is saved.
   const previewHex = mixLive ?? bubbleHex ?? DEFAULT_BUBBLE_COLOUR;
   // One line: the default, a set of colours, then the rainbow, which opens a square for any colour at all.
@@ -1273,11 +1301,11 @@ export function WallpaperSheet({
       </span>
     </div>
     <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-x-2.5 gap-y-3 px-1 pt-2">
-      <BubbleColourTile id="default" hex={DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : style)} />
-      {SET_COLOURS.map((hex) => (
-        <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex} name={hex} onPick={() => pickBubble(`${style}@${hex}`)} />
+      <BubbleColourTile id="default" hex={(chat && bubbleColour(chatBubble(undefined, state.settings.bubbleDefault))) || DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : style)} />
+      {colourRow.map((hex) => (
+        <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex && !defaultOn} name={hex} onPick={() => pickBubble(`${style}@${hex}`)} />
       ))}
-      <CustomColourTile on={customOn} open={mixing} name={t("thread.wallpaper.customColour")} onToggle={() => setMixing((m) => !m)} />
+      <CustomColourTile on={customOn && !defaultOn && !colourRow.includes(bubbleHex ?? "")} open={mixing} name={t("thread.wallpaper.customColour")} onToggle={() => setMixing((m) => !m)} />
     </div>
     <AnimatePresence initial={false}>
       {mixing && (

@@ -632,7 +632,7 @@ export const sv: Translation<typeof en> = {
   "help.q6": "Hur döljer jag en chatt?",
   "help.a6": "Öppna dess informationsskärm och slå på Chattlås. Den flyttas till Låsta chattar överst i Chattar, som öppnas med er PIN-kod.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Chatttema",
+  "chats.theme": "Bakgrund",
   "wallpaper.plain": "Enfärgad",
   "wallpaper.photo": "Ert foto",
   "wallpaper.upload": "Ladda upp foto",
@@ -1154,7 +1154,7 @@ export const sv: Translation<typeof en> = {
   "plus.colourApplied": "Färgen används",
   "plus.iconApplied": "Ikonen ändrad",
   "plus.stickersWhere": "Skicka dem från klistermärkena i valfri chatt.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Bakgrund",
   "plus.listDefault": "Standard",
   "plus.listNote": "Alla chattar i mappen använder detta, om de inte har egna inställningar.",
   "plus.colour.ocean": "Hav",

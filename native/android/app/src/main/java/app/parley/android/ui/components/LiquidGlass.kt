@@ -230,7 +230,7 @@ internal fun Modifier.meltingOrSolid(c: Palette, source: Backdrop?, frame: () ->
         }
     }
 
-/** The page behind, frosted and washed with [wash], with no edge, light or shadow: a strip across a page's top (Header.kt TopVeil). */
+/** The page behind, frosted and washed with [wash], with no edge, light or shadow: a drawer's ground. */
 fun Modifier.frosted(source: Backdrop, wash: Color, shape: Shape = androidx.compose.ui.graphics.RectangleShape): Modifier = this.drawBackdrop(
     backdrop = source,
     shape = { shape },

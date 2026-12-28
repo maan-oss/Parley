@@ -422,7 +422,6 @@ internal fun PickHeader(title: String, sub: String?, morph: (() -> Float)? = nul
     val tm = remember { app.parley.android.ui.components.TitleMorph() }
     val k = morph ?: { 0f }
     Box(Modifier.fillMaxWidth()) {
-    if (morph != null) app.parley.android.ui.components.TopVeil(app.parley.android.ui.components.pageTop() + 62.dp, k)
     Column(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0)) { onBack() }
@@ -628,19 +627,20 @@ fun BroadcastInfoScreen(nav: Navigator, listId: String) {
     val loaded by produceState<JSONObject?>(null, me) { value = Broadcasts.of(listId) ?: JSONObject().put("gone", true) }
     val list = loaded?.takeIf { !it.has("gone") }
     val scope = rememberCoroutineScope()
-    Column(Modifier.fillMaxSize().ground(c)) {
+    app.parley.android.ui.components.PillPage(header = {
         Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("groups.broadcast.backToList"), Modifier.railKey(0)) { nav.pop() }
             Spacer(Modifier.width(4.dp))
             Txt(t("groups.broadcast.info"), P.type.headline.copy(fontSize = 17.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1)
         }
-        if (loaded == null) return@Column
+    }) { top, fade ->
+        if (loaded == null) return@PillPage
         if (list == null) {
-            Txt(t("groups.broadcast.goneText"), P.type.body, color = c.mutedForeground, modifier = Modifier.padding(32.dp))
-            return@Column
+            Txt(t("groups.broadcast.goneText"), P.type.body, color = c.mutedForeground, modifier = Modifier.padding(top = top).padding(32.dp))
+            return@PillPage
         }
         val people = Broadcasts.recipients(list).mapNotNull { repo.person(it) }.sortedBy { it.name.lowercase() }
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 40.dp)) {
+        Column(Modifier.fillMaxSize().then(fade).verticalScroll(rememberScrollState()).padding(top = top).navigationBarsPadding().padding(bottom = 40.dp)) {
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 BroadcastAvatar(112.dp)
                 Row(Modifier.padding(top = 12.dp, start = 32.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {

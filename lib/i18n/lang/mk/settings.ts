@@ -632,7 +632,7 @@ export const mk: Translation<typeof en> = {
   "help.q6": "Како да скријам разговор?",
   "help.a6": "Отворете го неговиот екран со информации и вклучете Заклучување на разговор. Се префрла во Заклучени разговори на врвот на Разговори, кои се отвораат со вашиот PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Тема на разговорот",
+  "chats.theme": "Позадина",
   "wallpaper.plain": "Едноставна",
   "wallpaper.photo": "Ваша фотографија",
   "wallpaper.upload": "Прикачи фотографија",
@@ -1154,7 +1154,7 @@ export const mk: Translation<typeof en> = {
   "plus.colourApplied": "Бојата е применета",
   "plus.iconApplied": "Иконата е сменета",
   "plus.stickersWhere": "Испратете ги од налепниците во кој било разговор.",
-  "plus.listTheme": "Тема",
+  "plus.listTheme": "Позадина",
   "plus.listDefault": "Стандардно",
   "plus.listNote": "Секој разговор во оваа папка ги користи овие поставки, освен ако нема свои.",
   "plus.colour.ocean": "Океан",

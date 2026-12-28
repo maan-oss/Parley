@@ -632,7 +632,7 @@ export const ur: Translation<typeof en> = {
   "help.q6": "میں کوئی چیٹ کیسے چھپاؤں؟",
   "help.a6": "اس کی معلومات کی اسکرین کھولیں اور چیٹ لاک آن کریں۔ یہ چیٹس کے اوپر لاک شدہ چیٹس میں چلی جائے گی، جو آپ کے PIN سے کھلتی ہیں۔",
   "help.version": "Parley {version}", // en
-  "chats.theme": "چیٹ کا تھیم",
+  "chats.theme": "بیک گراؤنڈ",
   "wallpaper.plain": "سادہ",
   "wallpaper.photo": "آپ کی تصویر",
   "wallpaper.upload": "تصویر اپ لوڈ کریں",
@@ -1154,7 +1154,7 @@ export const ur: Translation<typeof en> = {
   "plus.colourApplied": "رنگ لگا دیا گیا",
   "plus.iconApplied": "آئیکن بدل دیا گیا",
   "plus.stickersWhere": "انہیں کسی بھی چیٹ کے اسٹیکرز سے بھیجیں۔",
-  "plus.listTheme": "تھیم",
+  "plus.listTheme": "بیک گراؤنڈ",
   "plus.listDefault": "ڈیفالٹ",
   "plus.listNote": "اس فولڈر کی ہر چیٹ یہی ترتیبات استعمال کرتی ہے، جب تک اس کی اپنی نہ ہوں۔",
   "plus.colour.ocean": "سمندر",

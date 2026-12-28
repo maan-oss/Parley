@@ -578,7 +578,7 @@ export const sl: Translation<typeof en> = {
   "stickerPack.remove": "Odstrani paket",
   "stickerPack.removeNamed": "Odstrani „{name}“",
   "stickerPack.removed": "Paket odstranjen",
-  "wallpaper.title": "Tema klepeta",
+  "wallpaper.title": "Ozadje",
   "wallpaper.applied": "Uporabljena je tema: {name}",
   "wallpaper.default": "Privzeta",
   "wallpaper.doodles": "Čečkarije",

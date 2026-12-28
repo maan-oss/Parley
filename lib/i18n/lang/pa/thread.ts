@@ -530,7 +530,7 @@ export const pa: Translation<typeof en> = {
   "stickerPack.remove": "ਪੈਕ ਹਟਾਓ",
   "stickerPack.removeNamed": "{name} ਹਟਾਓ",
   "stickerPack.removed": "ਪੈਕ ਹਟਾ ਦਿੱਤਾ ਗਿਆ",
-  "wallpaper.title": "ਚੈਟ ਥੀਮ",
+  "wallpaper.title": "ਬੈਕਗ੍ਰਾਊਂਡ",
   "wallpaper.applied": "{name} ਲਾਗੂ ਹੋ ਗਿਆ",
   "wallpaper.default": "ਮੂਲ",
   "wallpaper.doodles": "ਡੂਡਲ",

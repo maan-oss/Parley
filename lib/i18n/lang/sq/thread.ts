@@ -530,7 +530,7 @@ export const sq: Translation<typeof en> = {
   "stickerPack.remove": "Hiq paketën",
   "stickerPack.removeNamed": "Hiq {name}",
   "stickerPack.removed": "Paketa u hoq",
-  "wallpaper.title": "Tema e bisedës",
+  "wallpaper.title": "Sfondi",
   "wallpaper.applied": "{name} u aplikua",
   "wallpaper.default": "Standarde",
   "wallpaper.doodles": "Shkarravina",

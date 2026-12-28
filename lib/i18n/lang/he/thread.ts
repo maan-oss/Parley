@@ -539,7 +539,7 @@ export const he: Translation<typeof en> = {
   "stickerPack.remove": "הסר חבילה",
   "stickerPack.removeNamed": "הסר את {name}",
   "stickerPack.removed": "החבילה הוסרה",
-  "wallpaper.title": "ערכת נושא לצ'אט",
+  "wallpaper.title": "רקע",
   "wallpaper.applied": "{name} הוחל",
   "wallpaper.default": "ברירת מחדל",
   "wallpaper.doodles": "שרבוטים",

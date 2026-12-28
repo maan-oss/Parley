@@ -530,7 +530,7 @@ export const ja: Translation<typeof en> = {
   "stickerPack.remove": "パックを削除",
   "stickerPack.removeNamed": "{name}を削除",
   "stickerPack.removed": "パックを削除しました",
-  "wallpaper.title": "チャットのテーマ",
+  "wallpaper.title": "背景",
   "wallpaper.applied": "{name} を適用しました",
   "wallpaper.default": "標準",
   "wallpaper.doodles": "落書き",

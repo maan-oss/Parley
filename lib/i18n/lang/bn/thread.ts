@@ -530,7 +530,7 @@ export const bn: Translation<typeof en> = {
   "stickerPack.remove": "প্যাক সরান",
   "stickerPack.removeNamed": "{name} সরান",
   "stickerPack.removed": "প্যাক সরানো হয়েছে",
-  "wallpaper.title": "চ্যাটের থিম",
+  "wallpaper.title": "ব্যাকগ্রাউন্ড",
   "wallpaper.applied": "{name} প্রয়োগ করা হয়েছে",
   "wallpaper.default": "ডিফল্ট",
   "wallpaper.doodles": "আঁকিবুঁকি",

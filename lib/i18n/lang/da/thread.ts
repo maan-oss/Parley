@@ -530,7 +530,7 @@ export const da: Translation<typeof en> = {
   "stickerPack.remove": "Fjern pakke",
   "stickerPack.removeNamed": "Fjern {name}",
   "stickerPack.removed": "Pakke fjernet",
-  "wallpaper.title": "Chattema",
+  "wallpaper.title": "Baggrund",
   "wallpaper.applied": "{name} er valgt",
   "wallpaper.default": "Standard",
   "wallpaper.doodles": "Kruseduller",

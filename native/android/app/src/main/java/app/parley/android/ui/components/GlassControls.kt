@@ -260,13 +260,17 @@ private class SliderMotion {
     var held = false
     var ready = false
     var still = false
+    /** It has caught up with the finger that called it. */
+    var near = false
+    private var quick = false
 
     val at get() = travel.value.coerceIn(0f, rail)
     val pull get() = rubberBand(travel.value - at, 12f)
 
     fun step(dt: Float): Boolean {
         val to = target + if (held && !still) excess else 0f
-        if (!ready || still) travel.set(to) else if (to != travel.target) travel.to(to, 0.4f, 1f)
+        // Under a finger it is with the finger; touched somewhere else along it, or let go between two steps, it glides there.
+        if (!ready || still) travel.set(to) else if (to != travel.target || held != quick) { quick = held; travel.to(to, if (held && near) 0.07f else 0.3f, 1f) }
         ready = true
         val a = travel.step(dt)
         lift.step(dt)
@@ -340,10 +344,12 @@ fun GlassSlider(
                         val f = snap((raw / rail).coerceIn(0f, 1f))
                         m.target = f * rail
                         m.excess = raw - raw.coerceIn(0f, rail)
+                        if (!m.near && abs(m.at - m.target) < 6f) m.near = true
                         clock.wake()
                         if (f != given) { given = f; send(range.start + f * span) }
                     }
                     // Taken by its knob, it is the slider's from the first touch: a finger that strays up or down doesn't lose it to the page.
+                    m.near = onKnob
                     if (onKnob) { m.held = true; m.lift.press(); clock.wake(); down.consume() }
                     // (A touch ended for it, by a call or the page being drawn anew, is let go too: what it was on is kept.)
                     try {
@@ -369,6 +375,8 @@ fun GlassSlider(
                     } finally {
                     m.held = false
                     m.excess = 0f
+                    // It comes to rest on what was kept (the nearest step), not wherever between two the finger left it.
+                    m.target = was * rail
                     m.lift.release()
                     clock.wake()
                     done?.invoke()
@@ -390,8 +398,9 @@ fun GlassSlider(
                 val th = 6f * thin
                 val tr = Rect(left * d, size.height / 2f - th * d / 2f, (left + w + out) * d, size.height / 2f + th * d / 2f)
                 val p = (m.at / rail).coerceIn(0f, 1f)
-                val end = 18.5f * minOf(1f, p * 50f, (1f - p) * 50f)
-                val to = left + (end + (w + out - 2f * end) * p)
+                // The filled part runs from nothing to all of the track as the knob crosses it, always ending under the knob. (It used to stay at
+                // the knob's middle and jump the rest of the way in the last fiftieth, seen through the lens.)
+                val to = left + (w + out) * p
                 fun x(v: Float) = if (rtl) size.width - v * d else v * d
                 val whole = if (rtl) Rect(size.width - tr.right, tr.top, size.width - tr.left, tr.bottom) else tr
                 val r = CornerRadius(whole.height / 2f)

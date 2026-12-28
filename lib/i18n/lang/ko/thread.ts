@@ -530,7 +530,7 @@ export const ko: Translation<typeof en> = {
   "stickerPack.remove": "팩 삭제",
   "stickerPack.removeNamed": "{name} 삭제",
   "stickerPack.removed": "팩을 삭제했어요",
-  "wallpaper.title": "채팅 테마",
+  "wallpaper.title": "배경",
   "wallpaper.applied": "{name} 적용됨",
   "wallpaper.default": "기본",
   "wallpaper.doodles": "낙서",

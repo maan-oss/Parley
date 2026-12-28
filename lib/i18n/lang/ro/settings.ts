@@ -643,7 +643,7 @@ export const ro: Translation<typeof en> = {
   "help.q6": "Cum ascund o conversație?",
   "help.a6": "Deschideți ecranul ei de informații și activați Blocarea conversației. Conversația trece în Conversații blocate, din partea de sus a Conversațiilor, care se deschide cu PIN-ul dumneavoastră.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema conversației",
+  "chats.theme": "Fundal",
   "wallpaper.plain": "Simplă",
   "wallpaper.photo": "Fotografia dumneavoastră",
   "wallpaper.upload": "Încărcați o fotografie",
@@ -1179,7 +1179,7 @@ export const ro: Translation<typeof en> = {
   "plus.colourApplied": "Culoare aplicată",
   "plus.iconApplied": "Pictogramă schimbată",
   "plus.stickersWhere": "Trimiteți-le din autocolantele din orice conversație.",
-  "plus.listTheme": "Temă",
+  "plus.listTheme": "Fundal",
   "plus.listDefault": "Implicit",
   "plus.listNote": "Fiecare conversație din acest dosar folosește aceste setări, dacă nu le are pe ale ei.",
   "plus.colour.ocean": "Ocean",

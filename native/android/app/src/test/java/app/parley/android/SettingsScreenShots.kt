@@ -244,7 +244,7 @@ class SettingsScreenShots {
         signUp(photo = false, plus = true); app()
         openRow("Appearance"); settle(1200)
         shot("s5-appearance")
-        compose.onAllNodesWithText("Chat theme").onFirst().performScrollTo().performClick()
+        compose.onAllNodesWithText("Background").onFirst().performScrollTo().performClick()
         settle(2500); shot("s5-themes")
         compose.onRoot().performTouchInput { swipeUp() }; settle(1200); shot("s5-themes-2")
         repeat(3) { compose.onRoot().performTouchInput { swipeUp() } }; settle(1200); shot("s5-themes-3")
@@ -324,7 +324,7 @@ class SettingsScreenShots {
         shot("s12-size")
         drag("Message corners", 0.1f)
         println("CORNERS " + repo.settings.value.opt("bubbleCorners"))
-        text("Chat theme"); settle(300); shot("s12-corners")
+        text("Background"); settle(300); shot("s12-corners")
         text("Colour theme").performClick(); settle(1500); shot("s12-themes")
         compose.mainClock.autoAdvance = false
         text("Sunset").performClick(); film("s12-flood", 8, 80); settle(900)

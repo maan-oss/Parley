@@ -530,7 +530,7 @@ export const hi: Translation<typeof en> = {
   "stickerPack.remove": "पैक हटाएँ",
   "stickerPack.removeNamed": "{name} हटाएँ",
   "stickerPack.removed": "पैक हटा दिया गया",
-  "wallpaper.title": "चैट थीम",
+  "wallpaper.title": "बैकग्राउंड",
   "wallpaper.applied": "{name} थीम लगा दी गई",
   "wallpaper.default": "डिफ़ॉल्ट",
   "wallpaper.doodles": "डूडल",

@@ -632,7 +632,7 @@ export const nl: Translation<typeof en> = {
   "help.q6": "Hoe verberg ik een chat?",
   "help.a6": "Open het infoscherm en zet Chatvergrendeling aan. De chat gaat naar Vergrendelde chats bovenaan in Chats, die u met uw pincode opent.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Chatthema",
+  "chats.theme": "Achtergrond",
   "wallpaper.plain": "Effen",
   "wallpaper.photo": "Uw foto",
   "wallpaper.upload": "Foto uploaden",
@@ -1154,7 +1154,7 @@ export const nl: Translation<typeof en> = {
   "plus.colourApplied": "Kleur toegepast",
   "plus.iconApplied": "Icoon gewijzigd",
   "plus.stickersWhere": "Stuur ze via de stickers in elke chat.",
-  "plus.listTheme": "Thema",
+  "plus.listTheme": "Achtergrond",
   "plus.listDefault": "Standaard",
   "plus.listNote": "Elke chat in deze map gebruikt deze instellingen, tenzij hij eigen instellingen heeft.",
   "plus.colour.ocean": "Oceaan",

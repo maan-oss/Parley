@@ -632,7 +632,7 @@ export const fi: Translation<typeof en> = {
   "help.q6": "Miten piilotan keskustelun?",
   "help.a6": "Avaa sen tietonäkymä ja kytke päälle Keskustelun lukitus. Keskustelu siirtyy Keskustelujen yläosassa oleviin lukittuihin keskusteluihin, jotka avautuvat PIN-koodillanne.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Keskustelun teema",
+  "chats.theme": "Tausta",
   "wallpaper.plain": "Yksivärinen",
   "wallpaper.photo": "Oma kuva",
   "wallpaper.upload": "Lataa kuva",
@@ -1154,7 +1154,7 @@ export const fi: Translation<typeof en> = {
   "plus.colourApplied": "Väri otettu käyttöön",
   "plus.iconApplied": "Kuvake vaihdettu",
   "plus.stickersWhere": "Lähetä niitä minkä tahansa keskustelun tarroista.",
-  "plus.listTheme": "Teema",
+  "plus.listTheme": "Tausta",
   "plus.listDefault": "Oletus",
   "plus.listNote": "Kaikki kansion keskustelut käyttävät näitä, ellei niillä ole omia.",
   "plus.colour.ocean": "Valtameri",

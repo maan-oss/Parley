@@ -530,7 +530,7 @@ export const el: Translation<typeof en> = {
   "stickerPack.remove": "Αφαίρεση πακέτου",
   "stickerPack.removeNamed": "Αφαίρεση του πακέτου {name}",
   "stickerPack.removed": "Το πακέτο αφαιρέθηκε",
-  "wallpaper.title": "Θέμα συνομιλίας",
+  "wallpaper.title": "Φόντο",
   "wallpaper.applied": "Εφαρμόστηκε το {name}",
   "wallpaper.default": "Προεπιλογή",
   "wallpaper.doodles": "Σχεδιάκια",

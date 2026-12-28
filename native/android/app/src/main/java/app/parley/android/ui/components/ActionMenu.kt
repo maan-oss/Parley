@@ -183,6 +183,10 @@ object Menus {
         item.onSelect()
     }
 
+    /** Where a menu going into another page's key has its symbol now, for the keys drawn over the two pages to go with it (KeyMorph). */
+    internal var carried by mutableStateOf<MenuMorph.Key?>(null, androidx.compose.runtime.neverEqualPolicy())
+        private set
+
     /** What is held up just now, for its own place to be empty. */
     var lifted by mutableStateOf<String?>(null)
         internal set
@@ -260,6 +264,8 @@ object Menus {
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
             if (taken && !still) { fade.animateTo(0f, tween(90)); gone(at); return@LaunchedEffect }
+            // Its choice opened a page: it draws in to the key standing there as that page slides over (Nav.push, KeyMorph).
+            m.away = app.parley.android.ui.nav.KeyMorph.nav?.busy == true
             m.go(false, still); clock.wake()
             var left = 90
             while (left-- > 0 && !m.fadedOut && !still) androidx.compose.runtime.withFrameNanos { }
@@ -292,9 +298,10 @@ object Menus {
                     if (taken) { held.keys.forEach { it.into = null }; return@collect }
                     if (held.isEmpty() || leaving) for (p in keysAt(anchor, d)) if (p !in held) held[p] = p.box()
                     held.forEach { (p, box) -> p.into = m.key(panel, box, d) }
+                    carried = if (leaving && m.away) m.key(panel, seed, d) else null
                 }
             }
-            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { held.keys.forEach { it.into = null } } }
+            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { carried = null; held.keys.forEach { it.into = null } } }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(100.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) * fade.value }

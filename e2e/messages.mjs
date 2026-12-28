@@ -593,8 +593,8 @@ try {
   await A.goto(adaChat);
   await ready(A);
   await A.getByRole("button", { name: "More options", exact: true }).first().click();
-  await A.getByRole("menuitem", { name: "Theme", exact: true }).click();
-  const themes = A.getByRole("dialog", { name: "Theme" });
+  await A.getByRole("menuitem", { name: "Background", exact: true }).click();
+  const themes = A.getByRole("dialog", { name: "Background" });
   await check("the background grid is the upload tile, then Default and the pictures, in order", (async () => {
     const all = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
     // The photographs come right after Default, then the glass, then the doodles.

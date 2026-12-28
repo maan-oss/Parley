@@ -632,7 +632,7 @@ export const zhTW: Translation<typeof en> = {
   "help.q6": "如何隱藏聊天？",
   "help.a6": "開啟其資訊畫面並開啟聊天鎖定。聊天會移到「聊天」頂端的「已鎖定的聊天」，需以你的 PIN 碼開啟。",
   "help.version": "Parley {version}", // en
-  "chats.theme": "聊天主題",
+  "chats.theme": "背景",
   "wallpaper.plain": "純色",
   "wallpaper.photo": "你的照片",
   "wallpaper.upload": "上傳照片",
@@ -1154,7 +1154,7 @@ export const zhTW: Translation<typeof en> = {
   "plus.colourApplied": "已套用顏色",
   "plus.iconApplied": "已變更圖示",
   "plus.stickersWhere": "在任何聊天的貼圖中傳送。",
-  "plus.listTheme": "主題",
+  "plus.listTheme": "背景",
   "plus.listDefault": "預設",
   "plus.listNote": "除非聊天有自己的設定，否則此資料夾中的所有聊天都會使用這些設定。",
   "plus.colour.ocean": "海洋",

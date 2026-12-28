@@ -111,20 +111,21 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
     var viewing by remember { mutableStateOf<Pair<MessageRow, MediaRef>?>(null) }
     val show = { m: MessageRow -> nav.toThread(chatId, focus = m.id) }
     Box(Modifier.fillMaxSize().ground(P.colors)) {
-        Column(Modifier.fillMaxSize()) {
+        app.parley.android.ui.components.PillPage(header = { Column {
             BackHeader(t("info.media.title"), onBack = { nav.pop() })
             Segmented(TABS, tab, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { tab = it }
+        } }) { top, fade ->
             if (loaded == null) {
                 Spacer(Modifier.height(1.dp))
             } else if (rows.isEmpty()) {
                 app.parley.android.ui.components.EmptyState(
                     when (tab) { "media" -> app.parley.android.ui.components.Art.Photos; "links" -> app.parley.android.ui.components.Art.Links; "docs" -> app.parley.android.ui.components.Art.Docs; else -> app.parley.android.ui.components.Art.Audio },
                     t(when (tab) { "media" -> "info.media.emptyMedia"; "links" -> "info.media.emptyLinks"; "docs" -> "info.media.emptyDocs"; else -> "info.media.emptyAudio" }),
-                    null, Modifier.fillMaxWidth().padding(top = 24.dp), compact = true, settled = settledEmpty,
+                    null, Modifier.fillMaxWidth().padding(top = top + 24.dp), compact = true, settled = settledEmpty,
                 )
             } else when (tab) {
-                "media" -> MediaGrid(rows, onOpen = { m, r -> viewing = m to r }, onHold = show)
-                else -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp)) {
+                "media" -> MediaGrid(rows, top, fade, onOpen = { m, r -> viewing = m to r }, onHold = show)
+                else -> LazyColumn(Modifier.fillMaxSize().then(fade), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = top + 8.dp, bottom = 28.dp)) {
                     item {
                         Column(Modifier.glass(P.colors, RoundedCornerShape(22.dp))) {
                             rows.forEachIndexed { k, m ->
@@ -193,7 +194,7 @@ private sealed interface Cell {
 }
 
 @Composable
-private fun MediaGrid(rows: List<MessageRow>, onOpen: (MessageRow, MediaRef) -> Unit, onHold: (MessageRow) -> Unit) {
+private fun MediaGrid(rows: List<MessageRow>, top: androidx.compose.ui.unit.Dp, fade: Modifier, onOpen: (MessageRow, MediaRef) -> Unit, onHold: (MessageRow) -> Unit) {
     val cells = remember(rows) {
         val out = ArrayList<Cell>()
         var last = ""
@@ -206,8 +207,8 @@ private fun MediaGrid(rows: List<MessageRow>, onOpen: (MessageRow, MediaRef) -> 
     }
     LazyVerticalGrid(
         GridCells.Fixed(3),
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 2.dp, end = 2.dp, bottom = 28.dp),
+        Modifier.fillMaxSize().then(fade),
+        contentPadding = PaddingValues(start = 2.dp, end = 2.dp, top = top, bottom = 28.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {

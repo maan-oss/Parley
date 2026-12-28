@@ -1,8 +1,9 @@
 # Draws the doodle wallpapers' tiles (public/wallpapers/doodles) from the drawn sheets in design/doodles: <set>.png, twenty doodles to
 # a sheet, five across and four down, black line on white, made for Parley with Gemini on 24 December 2026. Each drawing is cut out, its
-# line brought to one weight across the sheets, and set on a staggered grid, turned a little, no two alike side by side, with small
-# sparks between. A tile is the page's own light (white by day, black at night) with the doodles let out of it, so the set's colours,
-# which are CSS under it (lib/look.ts, DOODLE_WALLPAPERS), show through the lines in both themes. Each set gets a full tile and a small
+# line brought to one weight across the sheets, and thrown together at every size: a few large, more middling, many small, each fitted
+# into the room the ones before it left, turned any way, no two alike side by side, with sparks in the last gaps. By day a tile is a thin
+# light with dark lines, at night a deep shade with the doodles let out of it, so the set's colours, which are CSS under it
+# (lib/look.ts, DOODLE_WALLPAPERS), come through strongly in both. Each set gets a full tile and a small
 # one, fewer and bolder, for the theme sheet. Then run scripts/app-doodles.mjs for the Android app's pictures.
 # Run: python3 scripts/doodle-wallpapers.py   (pip: opencv-python, numpy, pillow)
 import math, os, random
@@ -12,8 +13,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 SRC, OUT = os.path.join(ROOT, "design", "doodles"), os.path.join(ROOT, "public", "wallpapers", "doodles")
 SETS = ["travel", "food", "music", "space", "nature", "pets", "love", "games", "sport", "school", "tech", "weather", "party", "sea", "cosy", "city"]
 DPR = 3
-# How much of the page's light lies over the colours, and how much of it is left on the lines.
-DAY, NIGHT = (255, 0.74, 0.3), (0, 0.9, 0.16)
+# What lies over the colours between the lines (its tone and how much of it), and what the lines are.
+DAY, NIGHT = ((255, 0.26), (20, 0.30)), ((0, 0.73), (0, 0.06))
 
 def cut(path):
     """The sheet's drawings, each a square mask 400 across, with the weight of its line."""
@@ -49,49 +50,70 @@ def bolder(mask, weight, want):
     k = int(round((want - weight) / 2))
     return cv2.dilate(mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * k + 1, 2 * k + 1))) if k > 0 else mask
 
-def tile(shapes, seed, size, grid, glyph, line):
-    """A square that repeats: `size` CSS pixels, `grid` doodles a side, each about `glyph` across, its line `line` pixels wide."""
-    rnd = random.Random(seed); T = size * DPR; cell = T / grid
+def tile(shapes, seed, size, tiers, line):
+    """A square that repeats: `size` CSS pixels; `tiers` (how many, from how large, to how large), the largest first; lines about `line` wide."""
+    rnd = random.Random(seed); T = size * DPR; Q = 3; S = T // Q
     sheet = np.zeros((T, T), np.float32)
-    def put(mask, x, y, across, turn):
+    taken = np.zeros((S, S), np.uint8)
+    placed = []
+    def turned(mask, across, turn):
         small = cv2.resize(mask, None, fx=across * 2 / 400, fy=across * 2 / 400, interpolation=cv2.INTER_AREA)
         side = small.shape[0]; reach = int(across * 0.75) + 2; box = 2 * reach
         m = cv2.getRotationMatrix2D((side / 2, side / 2), turn, 0.5); m[0, 2] += reach - side / 2; m[1, 2] += reach - side / 2
-        got = cv2.warpAffine(small, m, (box, box), flags=cv2.INTER_LINEAR).astype(np.float32) / 255
-        ys, xs = (np.arange(box) + int(y) - reach) % T, (np.arange(box) + int(x) - reach) % T
-        at = np.ix_(ys, xs); sheet[at] = np.maximum(sheet[at], got)
-    faces = [bolder(m, w, line * 400 / glyph) for m, w in shapes]
-    order, rows = [], []
-    for row in range(grid):
-        line_up = []
-        for col in range(grid):
-            if len(order) == 0: order = rnd.sample(range(len(faces)), len(faces))
-            near = set(line_up[-2:]) | ({v for r in rows[-2:] for k, v in enumerate(r) if min(abs(k - col), grid - abs(k - col)) <= 1})
-            if row >= grid - 2: near |= {v for r in rows[:2 - (grid - 1 - row)] for v in r}
-            pick = next((v for v in order if v not in near), order[0]); order.remove(pick); line_up.append(pick)
-        rows.append(line_up)
-    for row in range(grid):
-        for col in range(grid):
-            x = (col + 0.5 + (0.5 if row % 2 else 0)) * cell + (rnd.random() - 0.5) * cell * 0.1
-            y = (row + 0.5) * cell + (rnd.random() - 0.5) * cell * 0.1
-            put(faces[rows[row][col]], x, y, glyph * DPR * (0.94 + rnd.random() * 0.12), (rnd.random() - 0.5) * 34)
-            if rnd.random() < 0.85:
-                kind, sx, sy = rnd.randrange(3), x + cell * 0.5, y + cell * 0.5 * rnd.choice((-1, 1)) * 0.98
-                spark = np.zeros((400, 400), np.uint8); wide = int(line * 400 / 9)
-                if kind == 0: cv2.circle(spark, (200, 200), 90, 255, wide // 2 + 20, cv2.LINE_AA)
-                elif kind == 1: cv2.circle(spark, (200, 200), 95, 255, -1, cv2.LINE_AA)
-                else: cv2.fillPoly(spark, [np.array([[200 + math.cos(a * math.pi / 4) * (190 if a % 2 == 0 else 62), 200 + math.sin(a * math.pi / 4) * (190 if a % 2 == 0 else 62)] for a in range(8)], np.int32)], 255, cv2.LINE_AA)
-                put(spark, sx, sy, (8.5 if kind == 2 else 6) * DPR * glyph / 47, rnd.random() * 40)
+        return cv2.warpAffine(small, m, (box, box), flags=cv2.INTER_LINEAR)
+    def fits(got, gap, tries):
+        """The middle of a free place for it, looked for at random; its own outline, filled in, keeps `gap` from every other."""
+        low = cv2.resize(got, (got.shape[1] // Q, got.shape[0] // Q), interpolation=cv2.INTER_AREA)
+        body = np.zeros_like(low); outer, _ = cv2.findContours((low > 40).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        cv2.drawContours(body, outer, -1, 1, -1)
+        wide = cv2.dilate(np.pad(body, gap), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * gap + 1, 2 * gap + 1)))
+        h, w = wide.shape
+        for _ in range(tries):
+            x, y = rnd.randrange(S), rnd.randrange(S)
+            at = np.ix_((np.arange(h) + y - h // 2) % S, (np.arange(w) + x - w // 2) % S)
+            if not (taken[at] & wide).any(): return x * Q, y * Q, np.pad(body, gap)
+        return None
+    def put(got, x, y, body):
+        box = got.shape[0]; h, w = body.shape
+        at = np.ix_((np.arange(box) + y - box // 2) % T, (np.arange(box) + x - box // 2) % T)
+        sheet[at] = np.maximum(sheet[at], got.astype(np.float32) / 255)
+        low = np.ix_((np.arange(h) + y // Q - h // 2) % S, (np.arange(w) + x // Q - w // 2) % S)
+        taken[low] |= body
+    order = []
+    for count, big, small in tiers:
+        for _ in range(count):
+            if not order: order = rnd.sample(range(len(shapes)), len(shapes))
+            across = small + (big - small) * rnd.random()
+            for v in order[:6]:
+                mask, weight = shapes[v]
+                # A large one is drawn with a slightly heavier line than a small one, never as much heavier as it is larger.
+                want = line * (across / 48) ** 0.35
+                got = turned(bolder(mask, weight, want * 400 / across), across * DPR, (rnd.random() - 0.5) * 70)
+                place = fits(got, 3, 260)
+                if not place: continue
+                x, y, body = place
+                # Not beside another of itself.
+                if any(o == v and math.hypot(min(abs(x - a), T - abs(x - a)), min(abs(y - b), T - abs(y - b))) < T * 0.3 for a, b, o in placed): continue
+                put(got, x, y, body); placed.append((x, y, v)); order.remove(v); break
+    for _ in range(90):
+        kind = rnd.randrange(3); spark = np.zeros((400, 400), np.uint8); wide = int(line * 400 / 9)
+        if kind == 0: cv2.circle(spark, (200, 200), 90, 255, wide // 2 + 20, cv2.LINE_AA)
+        elif kind == 1: cv2.circle(spark, (200, 200), 95, 255, -1, cv2.LINE_AA)
+        else: cv2.fillPoly(spark, [np.array([[200 + math.cos(a * math.pi / 4) * (190 if a % 2 == 0 else 62), 200 + math.sin(a * math.pi / 4) * (190 if a % 2 == 0 else 62)] for a in range(8)], np.int32)], 255, cv2.LINE_AA)
+        got = turned(spark, (rnd.uniform(6, 13) if kind == 2 else rnd.uniform(4, 8.5)) * DPR, rnd.random() * 40)
+        place = fits(got, 4, 60)
+        if place: put(got, *place)
     return np.clip(sheet, 0, 1)
 
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT): os.remove(os.path.join(OUT, f))
 for i, name in enumerate(SETS):
     shapes = cut(os.path.join(SRC, f"{name}.png"))
-    for mark, args in (("", (384, 6, 49, 1.55)), ("-small", (176, 4, 36, 1.7))):
+    for mark, args in (("", (420, ((4, 118, 92), (8, 76, 58), (16, 52, 38), (34, 34, 22)), 1.6)), ("-small", (176, ((2, 66, 54), (4, 42, 34), (10, 28, 20)), 1.5))):
         lines = tile(shapes, 11 + i * 977, *args)
-        for night, (tone, cover, left) in (("", DAY), ("-night", NIGHT)):
-            alpha = (cover * (1 - lines * (1 - left)) * 255).round().astype(np.uint8)
-            alpha = (alpha // 12) * 12
-            Image.fromarray(np.dstack([np.full_like(alpha, tone)] * 3 + [alpha])).save(os.path.join(OUT, f"{name}{mark}{night}.webp"), quality=10, alpha_quality=45, method=6)
+        for night, ((tone, cover), (ink, much)) in (("", DAY), ("-night", NIGHT)):
+            alpha = ((cover + (much - cover) * lines) * 255).round().astype(np.uint8)
+            alpha = (alpha // 6) * 6
+            grey = (tone + (ink - tone) * np.clip(lines * 1.6, 0, 1)).round().astype(np.uint8)
+            Image.fromarray(np.dstack([grey] * 3 + [alpha])).save(os.path.join(OUT, f"{name}{mark}{night}.webp"), quality=30, alpha_quality=60, method=6)
     print(name, len(shapes), os.path.getsize(os.path.join(OUT, f"{name}.webp")) // 1024, "KB", flush=True)

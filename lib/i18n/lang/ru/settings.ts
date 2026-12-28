@@ -654,7 +654,7 @@ export const ru: Translation<typeof en> = {
   "help.q6": "Как скрыть чат?",
   "help.a6": "Откройте экран информации о чате и включите «Блокировку чата». Чат переместится в «Закрытые чаты» вверху «Чатов», которые открываются вашим PIN-кодом.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Тема чата",
+  "chats.theme": "Фон",
   "wallpaper.plain": "Однотонная",
   "wallpaper.photo": "Ваше фото",
   "wallpaper.upload": "Загрузить фото",
@@ -1204,7 +1204,7 @@ export const ru: Translation<typeof en> = {
   "plus.colourApplied": "Цвет применён",
   "plus.iconApplied": "Значок изменён",
   "plus.stickersWhere": "Отправляйте их из стикеров в любом чате.",
-  "plus.listTheme": "Тема",
+  "plus.listTheme": "Фон",
   "plus.listDefault": "По умолчанию",
   "plus.listNote": "Все чаты в этой папке используют эти настройки, если у них нет своих.",
   "plus.colour.ocean": "Океан",

@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.glassTop
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
 import android.icu.util.MeasureUnit
@@ -221,7 +222,7 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
             Box(Modifier.fillMaxWidth().travels({ spots.face }, { p.value }, { flies }) { Rect(Offset((wide - hero.toPx()) / 2f, photoTop.toPx()), Size(hero.toPx(), hero.toPx())) }) {
                 app.parley.android.ui.settings.MeltingPhoto(ch.optString("name"), ch.optInt("hue"), photo, hero, photoTop, ::scrolled, pull, face = { ChannelFace(ch, hero) }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             }
-            Column(Modifier.fillMaxSize().nestedScroll(pull).fadesUnder(top) { (scroll.value / 40.dp.toPx()).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }.verticalScroll(scroll).navigationBarsPadding().padding(bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize().nestedScroll(pull).glassTop(c, shown = { (scroll.value / 60.dp.toPx() - 1f).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }) { (top + 58.dp).toPx() }.verticalScroll(scroll).navigationBarsPadding().padding(bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.padding(top = photoTop).size(hero).then(if (photo.isNotEmpty()) Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) } else Modifier))
                 // The name's room; it is drawn once, over the page.
                 androidx.compose.foundation.layout.Spacer(Modifier.layout { m, k -> val h = (46.dp.toPx() + pull.room * pull.open).toInt(); val b = m.measure(k.copy(minHeight = h, maxHeight = h)); layout(b.width, h) { b.place(0, 0) } })
@@ -245,13 +246,6 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
             }
         }
     }
-}
-
-/** The page fades as it scrolls up under its keys (edgeTop), by `much`: not at all at its top, where the name and the followers fly through. */
-private fun Modifier.fadesUnder(top: Dp, much: androidx.compose.ui.unit.Density.() -> Float): Modifier = graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }.drawWithContent {
-    drawContent()
-    val clear = Color.Black.copy(alpha = 1f - much())
-    if (clear.alpha < 1f) drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to clear, ((top + 30.dp).toPx() / size.height) to clear, ((top + 63.dp).toPx() / size.height) to Color.Black, 1f to Color.Black), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
 }
 
 /**

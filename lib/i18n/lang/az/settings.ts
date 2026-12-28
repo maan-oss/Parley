@@ -632,7 +632,7 @@ export const az: Translation<typeof en> = {
   "help.q6": "Söhbəti necə gizlədim?",
   "help.a6": "Məlumat ekranını açın və Söhbət kilidini aktivləşdirin. O, Söhbətlərin yuxarısındakı Kilidli söhbətlərə keçir və PIN-inizlə açılır.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Söhbət mövzusu",
+  "chats.theme": "Fon",
   "wallpaper.plain": "Sadə",
   "wallpaper.photo": "Sizin fotoşəkiliniz",
   "wallpaper.upload": "Fotoşəkil yüklə",
@@ -1154,7 +1154,7 @@ export const az: Translation<typeof en> = {
   "plus.colourApplied": "Rəng tətbiq edildi",
   "plus.iconApplied": "Nişan dəyişdirildi",
   "plus.stickersWhere": "Onları istənilən söhbətdəki stikerlərdən göndərin.",
-  "plus.listTheme": "Mövzu",
+  "plus.listTheme": "Fon",
   "plus.listDefault": "Defolt",
   "plus.listNote": "Öz ayarı olmayan halda bu qovluqdakı hər söhbət bu ayarlardan istifadə edir.",
   "plus.colour.ocean": "Okean",

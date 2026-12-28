@@ -530,7 +530,7 @@ export const et: Translation<typeof en> = {
   "stickerPack.remove": "Eemalda pakett",
   "stickerPack.removeNamed": "Eemalda {name}",
   "stickerPack.removed": "Pakett eemaldatud",
-  "wallpaper.title": "Vestluse teema",
+  "wallpaper.title": "Taust",
   "wallpaper.applied": "{name} rakendatud",
   "wallpaper.default": "Vaikimisi",
   "wallpaper.doodles": "Kritseldused",

@@ -632,7 +632,7 @@ export const zhCN: Translation<typeof en> = {
   "help.q6": "如何隐藏聊天？",
   "help.a6": "打开其信息页面并开启“聊天锁”。它会移到“聊天”顶部的“已锁定的聊天”中，需输入 PIN 码才能打开。",
   "help.version": "Parley {version}", // en
-  "chats.theme": "聊天主题",
+  "chats.theme": "背景",
   "wallpaper.plain": "纯色",
   "wallpaper.photo": "你的照片",
   "wallpaper.upload": "上传照片",
@@ -1154,7 +1154,7 @@ export const zhCN: Translation<typeof en> = {
   "plus.colourApplied": "颜色已应用",
   "plus.iconApplied": "图标已更改",
   "plus.stickersWhere": "在任意聊天的贴纸中发送。",
-  "plus.listTheme": "主题",
+  "plus.listTheme": "背景",
   "plus.listDefault": "默认",
   "plus.listNote": "除非聊天有自己的设置，否则此文件夹中的所有聊天都使用这些设置。",
   "plus.colour.ocean": "海洋",

@@ -530,7 +530,7 @@ export const zhTW: Translation<typeof en> = {
   "stickerPack.remove": "移除貼圖包",
   "stickerPack.removeNamed": "移除 {name}",
   "stickerPack.removed": "貼圖包已移除",
-  "wallpaper.title": "聊天主題",
+  "wallpaper.title": "背景",
   "wallpaper.applied": "已套用 {name}",
   "wallpaper.default": "預設",
   "wallpaper.doodles": "塗鴉",

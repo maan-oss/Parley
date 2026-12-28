@@ -654,7 +654,7 @@ export const be: Translation<typeof en> = {
   "help.q6": "Як схаваць чат?",
   "help.a6": "Адкрыйце яго экран інфармацыі і ўключыце «Блакіроўку чата». Ён пяройдзе ў «Заблакаваныя чаты» ўверсе спісу, якія адкрываюцца вашым PIN-кодам.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Тэма чата",
+  "chats.theme": "Фон",
   "wallpaper.plain": "Аднатонная",
   "wallpaper.photo": "Ваша фота",
   "wallpaper.upload": "Загрузіць фота",
@@ -1204,7 +1204,7 @@ export const be: Translation<typeof en> = {
   "plus.colourApplied": "Колер ужыты",
   "plus.iconApplied": "Значок зменены",
   "plus.stickersWhere": "Дасылайце іх са стыкераў у любым чаце.",
-  "plus.listTheme": "Тэма",
+  "plus.listTheme": "Фон",
   "plus.listDefault": "Па змаўчанні",
   "plus.listNote": "Усе чаты ў гэтай папцы выкарыстоўваюць гэтыя налады, калі не маюць уласных.",
   "plus.colour.ocean": "Акіян",

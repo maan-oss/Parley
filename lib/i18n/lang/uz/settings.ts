@@ -632,7 +632,7 @@ export const uz: Translation<typeof en> = {
   "help.q6": "Suhbatni qanday yashiraman?",
   "help.a6": "Uning ma’lumot ekranini oching va Suhbat qulfi ni yoqing. U Suhbatlarning yuqorisidagi Qulflangan suhbatlarga o‘tadi, u esa PIN bilan ochiladi.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Suhbat mavzusi",
+  "chats.theme": "Fon",
   "wallpaper.plain": "Oddiy",
   "wallpaper.photo": "Sizning rasmingiz",
   "wallpaper.upload": "Rasm yuklash",
@@ -1154,7 +1154,7 @@ export const uz: Translation<typeof en> = {
   "plus.colourApplied": "Rang qo‘llandi",
   "plus.iconApplied": "Belgi o‘zgartirildi",
   "plus.stickersWhere": "Ularni istalgan suhbatdagi stikerlardan yuboring.",
-  "plus.listTheme": "Mavzu",
+  "plus.listTheme": "Fon",
   "plus.listDefault": "Standart",
   "plus.listNote": "O‘z sozlamasi bo‘lmasa, bu jilddagi har bir suhbat shu sozlamalardan foydalanadi.",
   "plus.colour.ocean": "Okean",

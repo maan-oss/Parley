@@ -251,8 +251,8 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
     face.current.style.opacity = String(1 - lift);
     const rail = Math.max(1, W - KNOB.w);
     const p = Math.min(1, Math.max(0, s.x.value / rail));
-    const end = (KNOB.w / 2) * Math.min(1, p * 50, (1 - p) * 50);
-    el.style.setProperty("--filled", `${(end + (W - 2 * end) * p).toFixed(2)}px`);
+    // From nothing to all of the track as the knob crosses it, always ending under the knob, so it never jumps at an end.
+    el.style.setProperty("--filled", `${(W * p).toFixed(2)}px`);
     // Held, the track is seen through the lens: larger in its middle, drawn in at its rim, and cut away under it.
     const clear = lift > 0.01;
     seen.current.style.display = clear ? "" : "none";
@@ -269,7 +269,8 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
     const s = get();
     const to = want.current * Math.max(1, el.offsetWidth - KNOB.w);
     if (!s.ready || calm()) s.x.set(to);
-    else if (s.x.target !== to) s.x.to(to, 0.4, 1);
+    // Under a finger it is with the finger; touched somewhere else along it, it glides there.
+    else if (s.x.target !== to) s.x.to(to, s.lift.raised && Math.abs(s.x.value - to) < 26 ? 0.1 : 0.3, 1);
     s.ready = el.offsetWidth > 0;
     run.current?.wake();
   };

@@ -534,7 +534,7 @@ export const ka: Translation<typeof en> = {
   "stickerPack.remove": "ნაკრების მოცილება",
   "stickerPack.removeNamed": "{name}-ის მოცილება",
   "stickerPack.removed": "ნაკრები მოცილდა",
-  "wallpaper.title": "ჩატის თემა",
+  "wallpaper.title": "ფონი",
   "wallpaper.applied": "{name} გამოყენებულია",
   "wallpaper.default": "ნაგულისხმევი",
   "wallpaper.doodles": "ჯღაბნა",

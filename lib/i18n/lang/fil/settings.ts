@@ -632,7 +632,7 @@ export const fil: Translation<typeof en> = {
   "help.q6": "Paano ko itatago ang isang chat?",
   "help.a6": "Buksan ang screen ng impormasyon nito at i-on ang Chat lock. Mapupunta ito sa Mga naka-lock na chat sa itaas ng Chats, na bumubukas gamit ang iyong PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema ng chat",
+  "chats.theme": "Background",
   "wallpaper.plain": "Simple",
   "wallpaper.photo": "Iyong larawan",
   "wallpaper.upload": "Mag-upload ng larawan",
@@ -1154,7 +1154,7 @@ export const fil: Translation<typeof en> = {
   "plus.colourApplied": "Nailapat ang kulay",
   "plus.iconApplied": "Napalitan ang icon",
   "plus.stickersWhere": "Ipadala ang mga ito mula sa mga sticker sa anumang chat.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Background",
   "plus.listDefault": "Default",
   "plus.listNote": "Ginagamit ito ng bawat chat sa folder na ito, maliban kung may sarili itong setting.",
   "plus.colour.ocean": "Karagatan",

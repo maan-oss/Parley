@@ -530,7 +530,7 @@ export const vi: Translation<typeof en> = {
   "stickerPack.remove": "Xóa bộ",
   "stickerPack.removeNamed": "Xóa {name}",
   "stickerPack.removed": "Đã xóa bộ",
-  "wallpaper.title": "Chủ đề trò chuyện",
+  "wallpaper.title": "Phông nền",
   "wallpaper.applied": "Đã áp dụng {name}",
   "wallpaper.default": "Mặc định",
   "wallpaper.doodles": "Nét vẽ",

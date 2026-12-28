@@ -632,7 +632,7 @@ export const id: Translation<typeof en> = {
   "help.q6": "Bagaimana cara menyembunyikan chat?",
   "help.a6": "Buka layar info-nya dan aktifkan Kunci chat. Chat itu pindah ke Chat terkunci di bagian atas Chat, yang dibuka dengan PIN Anda.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema chat",
+  "chats.theme": "Latar belakang",
   "wallpaper.plain": "Polos",
   "wallpaper.photo": "Foto Anda",
   "wallpaper.upload": "Unggah foto",
@@ -1154,7 +1154,7 @@ export const id: Translation<typeof en> = {
   "plus.colourApplied": "Warna diterapkan",
   "plus.iconApplied": "Ikon diubah",
   "plus.stickersWhere": "Kirim dari stiker di chat mana pun.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Latar belakang",
   "plus.listDefault": "Default",
   "plus.listNote": "Setiap chat di folder ini memakai pengaturan ini, kecuali punya pengaturan sendiri.",
   "plus.colour.ocean": "Samudra",

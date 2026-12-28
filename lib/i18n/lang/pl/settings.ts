@@ -654,7 +654,7 @@ export const pl: Translation<typeof en> = {
   "help.q6": "Jak ukryć czat?",
   "help.a6": "Otwórz jego ekran informacji i włącz Blokadę czatu. Czat trafi do Zablokowanych czatów na górze listy Czatów, które otwiera się PIN-em.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Motyw czatu",
+  "chats.theme": "Tło",
   "wallpaper.plain": "Jednolity",
   "wallpaper.photo": "Twoje zdjęcie",
   "wallpaper.upload": "Wyślij zdjęcie",
@@ -1204,7 +1204,7 @@ export const pl: Translation<typeof en> = {
   "plus.colourApplied": "Kolor zastosowany",
   "plus.iconApplied": "Ikona zmieniona",
   "plus.stickersWhere": "Wysyłaj je z naklejek w dowolnym czacie.",
-  "plus.listTheme": "Motyw",
+  "plus.listTheme": "Tło",
   "plus.listDefault": "Domyślne",
   "plus.listNote": "Każdy czat w tym folderze używa tych ustawień, chyba że ma własne.",
   "plus.colour.ocean": "Ocean",

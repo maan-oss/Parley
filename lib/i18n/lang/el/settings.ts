@@ -632,7 +632,7 @@ export const el: Translation<typeof en> = {
   "help.q6": "Πώς κρύβω μια συνομιλία;",
   "help.a6": "Ανοίξτε την οθόνη πληροφοριών της και ενεργοποιήστε το Κλείδωμα συνομιλίας. Μεταφέρεται στις Κλειδωμένες συνομιλίες στην κορυφή των Συνομιλιών, που ανοίγουν με το PIN σας.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Θέμα συνομιλίας",
+  "chats.theme": "Φόντο",
   "wallpaper.plain": "Απλό",
   "wallpaper.photo": "Η φωτογραφία σας",
   "wallpaper.upload": "Μεταφόρτωση φωτογραφίας",
@@ -1154,7 +1154,7 @@ export const el: Translation<typeof en> = {
   "plus.colourApplied": "Το χρώμα εφαρμόστηκε",
   "plus.iconApplied": "Το εικονίδιο άλλαξε",
   "plus.stickersWhere": "Στείλτε τα από τα αυτοκόλλητα σε οποιαδήποτε συνομιλία.",
-  "plus.listTheme": "Θέμα",
+  "plus.listTheme": "Φόντο",
   "plus.listDefault": "Προεπιλογή",
   "plus.listNote": "Κάθε συνομιλία σε αυτόν τον φάκελο χρησιμοποιεί αυτές τις ρυθμίσεις, εκτός αν έχει δικές της.",
   "plus.colour.ocean": "Ωκεανός",

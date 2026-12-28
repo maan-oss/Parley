@@ -632,7 +632,7 @@ export const te: Translation<typeof en> = {
   "help.q6": "చాట్‌ను ఎలా దాచాలి?",
   "help.a6": "దాని సమాచార స్క్రీన్ తెరిచి చాట్ లాక్ ఆన్ చేయండి. అది చాట్‌ల పైభాగంలో లాక్ చేసిన చాట్‌లకు వెళ్తుంది, అది మీ PINతో తెరుచుకుంటుంది.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "చాట్ థీమ్",
+  "chats.theme": "బ్యాక్‌గ్రౌండ్",
   "wallpaper.plain": "సాదా",
   "wallpaper.photo": "మీ ఫోటో",
   "wallpaper.upload": "ఫోటో అప్‌లోడ్ చేయండి",
@@ -1154,7 +1154,7 @@ export const te: Translation<typeof en> = {
   "plus.colourApplied": "రంగు వర్తింపజేయబడింది",
   "plus.iconApplied": "ఐకాన్ మార్చబడింది",
   "plus.stickersWhere": "ఏ చాట్‌లోనైనా స్టిక్కర్‌ల నుండి పంపండి.",
-  "plus.listTheme": "థీమ్",
+  "plus.listTheme": "బ్యాక్‌గ్రౌండ్",
   "plus.listDefault": "డిఫాల్ట్",
   "plus.listNote": "సొంత సెట్టింగ్‌లు లేకపోతే, ఈ ఫోల్డర్‌లోని ప్రతి చాట్ వీటినే ఉపయోగిస్తుంది.",
   "plus.colour.ocean": "సముద్రం",

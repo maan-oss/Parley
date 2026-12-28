@@ -632,7 +632,7 @@ export const hi: Translation<typeof en> = {
   "help.q6": "मैं किसी चैट को कैसे छिपाऊँ?",
   "help.a6": "उसकी जानकारी वाली स्क्रीन खोलें और “चैट लॉक” चालू करें। वह चैट सूची में सबसे ऊपर “लॉक की गई चैट” में चली जाती है, जो आपके PIN से खुलती है।",
   "help.version": "Parley {version}", // en
-  "chats.theme": "चैट थीम",
+  "chats.theme": "बैकग्राउंड",
   "wallpaper.plain": "सादा",
   "wallpaper.photo": "आपकी फ़ोटो",
   "wallpaper.upload": "फ़ोटो अपलोड करें",
@@ -1154,7 +1154,7 @@ export const hi: Translation<typeof en> = {
   "plus.colourApplied": "रंग लगाया गया",
   "plus.iconApplied": "आइकन बदला गया",
   "plus.stickersWhere": "इन्हें किसी भी चैट के स्टिकर से भेजें।",
-  "plus.listTheme": "थीम",
+  "plus.listTheme": "बैकग्राउंड",
   "plus.listDefault": "डिफ़ॉल्ट",
   "plus.listNote": "इस फ़ोल्डर की हर चैट यही सेटिंग इस्तेमाल करती है, जब तक उसकी अपनी सेटिंग न हो।",
   "plus.colour.ocean": "समंदर",

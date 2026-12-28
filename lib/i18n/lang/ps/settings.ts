@@ -632,7 +632,7 @@ export const ps: Translation<typeof en> = {
   "help.q6": "چټ څنګه پټ کړم؟",
   "help.a6": "د هغه د معلوماتو پاڼه پرانیزئ او د چټ قفل پرانیزئ. دا د چټونو پورتنۍ قفل شوي چټونو ته لاړ شي، چې ستاسو د PIN سره پرانیستل کېږي.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "د چټ بڼه",
+  "chats.theme": "شاليد",
   "wallpaper.plain": "ساده",
   "wallpaper.photo": "ستاسو عکس",
   "wallpaper.upload": "عکس پورته کړئ",
@@ -1154,7 +1154,7 @@ export const ps: Translation<typeof en> = {
   "plus.colourApplied": "رنګ ولګېد",
   "plus.iconApplied": "نښه بدله شوه",
   "plus.stickersWhere": "له هر چټ کې د سټیکرونو له لارې یې ولیږئ.",
-  "plus.listTheme": "بڼه",
+  "plus.listTheme": "شاليد",
   "plus.listDefault": "اصلي",
   "plus.listNote": "په دې فولډر کې هر چټ همدا ترتیبات کاروي، مګر دا چې خپل یې ولري.",
   "plus.colour.ocean": "سمندر",

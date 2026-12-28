@@ -560,7 +560,7 @@ export const be: Translation<typeof en> = {
   "stickerPack.remove": "Выдаліць набор",
   "stickerPack.removeNamed": "Выдаліць «{name}»",
   "stickerPack.removed": "Набор выдалены",
-  "wallpaper.title": "Тэма чата",
+  "wallpaper.title": "Фон",
   "wallpaper.applied": "{name} ужыта",
   "wallpaper.default": "Стандартная",
   "wallpaper.doodles": "Малюнкі",

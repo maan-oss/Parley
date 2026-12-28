@@ -633,7 +633,7 @@ export const gu: Translation<typeof en> = {
   "help.q6": "ચૅટ કેવી રીતે છુપાવું?",
   "help.a6": "તેની માહિતી સ્ક્રીન ખોલો અને ચૅટ લૉક ચાલુ કરો. તે ચૅટની ટોચ પર લૉક કરેલી ચૅટમાં જાય છે, જે તમારા PIN થી ખૂલે છે.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ચૅટ થીમ",
+  "chats.theme": "બૅકગ્રાઉન્ડ",
   "wallpaper.plain": "સાદું",
   "wallpaper.photo": "તમારો ફોટો",
   "wallpaper.upload": "ફોટો અપલોડ કરો",
@@ -1155,7 +1155,7 @@ export const gu: Translation<typeof en> = {
   "plus.colourApplied": "રંગ લાગુ કર્યો",
   "plus.iconApplied": "આઇકન બદલ્યો",
   "plus.stickersWhere": "કોઈ પણ ચૅટના સ્ટિકરમાંથી મોકલો.",
-  "plus.listTheme": "થીમ",
+  "plus.listTheme": "બૅકગ્રાઉન્ડ",
   "plus.listDefault": "ડિફૉલ્ટ",
   "plus.listNote": "આ ફોલ્ડરની દરેક ચૅટ આ સેટિંગ વાપરે છે, સિવાય કે તેની પોતાની હોય.",
   "plus.colour.ocean": "સમુદ્ર",

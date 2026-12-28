@@ -530,7 +530,7 @@ export const bg: Translation<typeof en> = {
   "stickerPack.remove": "Премахни пакета",
   "stickerPack.removeNamed": "Премахни „{name}“",
   "stickerPack.removed": "Пакетът е премахнат",
-  "wallpaper.title": "Тема на чата",
+  "wallpaper.title": "Фон",
   "wallpaper.applied": "Приложена е {name}",
   "wallpaper.default": "По подразбиране",
   "wallpaper.doodles": "Драсканици",

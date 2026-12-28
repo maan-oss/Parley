@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.morphBig
@@ -230,21 +231,13 @@ fun NewChatScreen(nav: Navigator) {
             Unit
         }
         // The list runs under the header (the name's pill, the close and the search float over it, with nothing behind
-        // them), fading out as it reaches the search, as the tabs' pages do.
+        // them), going into glass as it reaches the search, as the tabs' pages do.
         var headH by remember { mutableStateOf(0) }
         val density = androidx.compose.ui.platform.LocalDensity.current
         Box(Modifier.fillMaxSize()) {
         LazyColumn(
             Modifier.fillMaxSize()
-                .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-                .drawWithContent {
-                    drawContent()
-                    if (headH > 0 && size.height > 0f) {
-                        val a = (headH - 14.dp.toPx()).coerceAtLeast(0f) / size.height
-                        val b = (headH + 10.dp.toPx()) / size.height
-                        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, a to Color.Transparent, b to Color.Black, 1f to Color.Black), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
-                    }
-                },
+                .glassTop(c, shown = { tucked.value }) { headH.toFloat() },
             state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = with(density) { headH.toDp() } + 4.dp, bottom = 28.dp)) {
             if (!typing) item(key = "start") {
                 // Three ways to start something, and no more: the rest have places of their own (a broadcast list under New group's

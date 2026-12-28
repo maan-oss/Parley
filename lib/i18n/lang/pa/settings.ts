@@ -632,7 +632,7 @@ export const pa: Translation<typeof en> = {
   "help.q6": "ਕੋਈ ਚੈਟ ਕਿਵੇਂ ਲੁਕਾਵਾਂ?",
   "help.a6": "ਉਸਦੀ ਜਾਣਕਾਰੀ ਵਾਲੀ ਸਕਰੀਨ ਖੋਲ੍ਹੋ ਅਤੇ ਚੈਟ ਲੌਕ ਚਾਲੂ ਕਰੋ। ਇਹ ਚੈਟਾਂ ਦੇ ਸਿਖਰ 'ਤੇ ਲੌਕ ਕੀਤੀਆਂ ਚੈਟਾਂ ਵਿੱਚ ਚਲੀ ਜਾਂਦੀ ਹੈ, ਜੋ ਤੁਹਾਡੇ PIN ਨਾਲ ਖੁੱਲ੍ਹਦੀ ਹੈ।",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ਚੈਟ ਥੀਮ",
+  "chats.theme": "ਬੈਕਗ੍ਰਾਊਂਡ",
   "wallpaper.plain": "ਸਾਦਾ",
   "wallpaper.photo": "ਤੁਹਾਡੀ ਫ਼ੋਟੋ",
   "wallpaper.upload": "ਫ਼ੋਟੋ ਅੱਪਲੋਡ ਕਰੋ",
@@ -1154,7 +1154,7 @@ export const pa: Translation<typeof en> = {
   "plus.colourApplied": "ਰੰਗ ਲਾਗੂ ਕੀਤਾ",
   "plus.iconApplied": "ਆਈਕਨ ਬਦਲਿਆ",
   "plus.stickersWhere": "ਕਿਸੇ ਵੀ ਚੈਟ ਦੇ ਸਟਿੱਕਰਾਂ ਵਿੱਚੋਂ ਭੇਜੋ।",
-  "plus.listTheme": "ਥੀਮ",
+  "plus.listTheme": "ਬੈਕਗ੍ਰਾਊਂਡ",
   "plus.listDefault": "ਡਿਫ਼ਾਲਟ",
   "plus.listNote": "ਇਸ ਫ਼ੋਲਡਰ ਦੀ ਹਰ ਚੈਟ ਇਹ ਸੈਟਿੰਗਾਂ ਵਰਤਦੀ ਹੈ, ਜਦੋਂ ਤੱਕ ਉਸ ਦੀਆਂ ਆਪਣੀਆਂ ਨਾ ਹੋਣ।",
   "plus.colour.ocean": "ਸਮੁੰਦਰ",

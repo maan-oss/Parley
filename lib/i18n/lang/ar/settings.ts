@@ -662,7 +662,7 @@ export const ar: Translation<typeof en> = {
   "help.q6": "كيف أخفي دردشة؟",
   "help.a6": "افتح شاشة معلوماتها وفعّل «قفل الدردشة». تنتقل إلى «الدردشات المقفلة» في أعلى الدردشات، وتُفتح برمز PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "سمة الدردشة",
+  "chats.theme": "الخلفية",
   "wallpaper.plain": "سادة",
   "wallpaper.photo": "صورتك",
   "wallpaper.upload": "رفع صورة",
@@ -1224,7 +1224,7 @@ export const ar: Translation<typeof en> = {
   "plus.colourApplied": "تم تطبيق اللون",
   "plus.iconApplied": "تم تغيير الأيقونة",
   "plus.stickersWhere": "أرسلها من الملصقات في أي دردشة.",
-  "plus.listTheme": "السمة",
+  "plus.listTheme": "الخلفية",
   "plus.listDefault": "الافتراضي",
   "plus.listNote": "تستخدم كل دردشة في هذا المجلد هذه الإعدادات، ما لم تكن لها إعداداتها الخاصة.",
   "plus.colour.ocean": "محيط",

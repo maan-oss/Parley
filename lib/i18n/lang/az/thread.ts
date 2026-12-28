@@ -530,7 +530,7 @@ export const az: Translation<typeof en> = {
   "stickerPack.remove": "Paketi sil",
   "stickerPack.removeNamed": "{name} paketini sil",
   "stickerPack.removed": "Paket silindi",
-  "wallpaper.title": "Söhbət mövzusu",
+  "wallpaper.title": "Fon",
   "wallpaper.applied": "{name} tətbiq edildi",
   "wallpaper.default": "Standart",
   "wallpaper.doodles": "Cızma-qara",

@@ -537,7 +537,7 @@ export const en = {
   "stickerPack.remove": "Remove pack",
   "stickerPack.removeNamed": "Remove {name}",
   "stickerPack.removed": "Pack removed",
-  "wallpaper.title": "Theme",
+  "wallpaper.title": "Background",
   "wallpaper.applied": "{name} applied",
   "wallpaper.default": "Default",
   "wallpaper.doodles": "Doodles",

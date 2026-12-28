@@ -105,12 +105,12 @@ internal fun KeyMorphLayer(nav: Navigator, top: Route, below: Route?) {
     for (name in listOf("back", "call", "more")) {
         val info = KeyMorph.of(top.key, name) ?: continue
         val chat = KeyMorph.of(below!!.key, name) ?: continue
-        key(name) { Piece(nav, top, info, chat) }
+        key(name) { Piece(nav, top, info, chat, name == "more") }
     }
 }
 
 @Composable
-private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph.Key) {
+private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph.Key, menu: Boolean) {
     val c = P.colors
     val shape = RoundedCornerShape(22.dp)
     val density = LocalDensity.current
@@ -136,6 +136,8 @@ private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph
             val r = of.rest() ?: continue
             Box(
                 Modifier.requiredSize(with(density) { r.width.toDp() }, with(density) { r.height.toDp() }).graphicsLayer {
+                    // Its menu is still on its way into it: its symbol is in the drop, not here.
+                    if (menu) app.parley.android.ui.components.Menus.carried?.let { drop -> translationX = drop.dx; translationY = drop.dy; scaleX = drop.scale; scaleY = drop.scale; alpha = drop.alpha; return@graphicsLayer }
                     if (same) return@graphicsLayer
                     val k = nav.shownFor(top)
                     val seen = (((if (isInfo) k else 1f - k) - 0.34f) / 0.36f).coerceIn(0f, 1f)

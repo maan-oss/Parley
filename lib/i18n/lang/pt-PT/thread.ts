@@ -539,7 +539,7 @@ export const ptPT: Translation<typeof en> = {
   "stickerPack.remove": "Remover pacote",
   "stickerPack.removeNamed": "Remover {name}",
   "stickerPack.removed": "Pacote removido",
-  "wallpaper.title": "Tema da conversa",
+  "wallpaper.title": "Fundo",
   "wallpaper.applied": "{name} aplicado",
   "wallpaper.default": "Predefinido",
   "wallpaper.doodles": "Rabiscos",

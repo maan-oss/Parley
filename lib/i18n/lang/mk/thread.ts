@@ -530,7 +530,7 @@ export const mk: Translation<typeof en> = {
   "stickerPack.remove": "Отстрани пакет",
   "stickerPack.removeNamed": "Отстрани „{name}“",
   "stickerPack.removed": "Пакетот е отстранет",
-  "wallpaper.title": "Тема на разговорот",
+  "wallpaper.title": "Позадина",
   "wallpaper.applied": "{name} е применета",
   "wallpaper.default": "Стандардна",
   "wallpaper.doodles": "Цртежи",

@@ -632,7 +632,7 @@ export const bg: Translation<typeof en> = {
   "help.q6": "Как да скрия чат?",
   "help.a6": "Отворете екрана му с информация и включете Заключване на чата. Чатът се премества в Заключени чатове в горната част на Чатове, които се отварят с вашия ПИН.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Тема на чата",
+  "chats.theme": "Фон",
   "wallpaper.plain": "Еднотонна",
   "wallpaper.photo": "Ваша снимка",
   "wallpaper.upload": "Качи снимка",
@@ -1154,7 +1154,7 @@ export const bg: Translation<typeof en> = {
   "plus.colourApplied": "Цветът е приложен",
   "plus.iconApplied": "Иконата е сменена",
   "plus.stickersWhere": "Изпращайте ги от стикерите във всеки чат.",
-  "plus.listTheme": "Тема",
+  "plus.listTheme": "Фон",
   "plus.listDefault": "По подразбиране",
   "plus.listNote": "Всеки чат в тази папка използва тези настройки, освен ако няма свои.",
   "plus.colour.ocean": "Океан",

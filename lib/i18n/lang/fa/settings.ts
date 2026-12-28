@@ -632,7 +632,7 @@ export const fa: Translation<typeof en> = {
   "help.q6": "چطور یک گفتگو را پنهان کنم؟",
   "help.a6": "صفحه اطلاعات آن را باز کنید و قفل گفتگو را روشن کنید. گفتگو به گفتگوهای قفل‌شده در بالای گفتگوها می‌رود، که با PIN شما باز می‌شود.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "تم گفتگو",
+  "chats.theme": "پس‌زمینه",
   "wallpaper.plain": "ساده",
   "wallpaper.photo": "عکس شما",
   "wallpaper.upload": "بارگذاری عکس",
@@ -1154,7 +1154,7 @@ export const fa: Translation<typeof en> = {
   "plus.colourApplied": "رنگ اعمال شد",
   "plus.iconApplied": "نماد تغییر کرد",
   "plus.stickersWhere": "آن‌ها را از استیکرهای هر گفتگویی بفرستید.",
-  "plus.listTheme": "تم",
+  "plus.listTheme": "پس‌زمینه",
   "plus.listDefault": "پیش‌فرض",
   "plus.listNote": "هر گفتگو در این پوشه از این تنظیمات استفاده می‌کند، مگر اینکه تنظیمات خودش را داشته باشد.",
   "plus.colour.ocean": "اقیانوس",

@@ -530,7 +530,7 @@ export const lo: Translation<typeof en> = {
   "stickerPack.remove": "ເອົາຊຸດອອກ",
   "stickerPack.removeNamed": "ເອົາ {name} ອອກ",
   "stickerPack.removed": "ເອົາຊຸດອອກແລ້ວ",
-  "wallpaper.title": "ຮູບແບບແຊັດ",
+  "wallpaper.title": "ພື້ນຫຼັງ",
   "wallpaper.applied": "ນຳໃຊ້ {name} ແລ້ວ",
   "wallpaper.default": "ຄ່າເລີ່ມຕົ້ນ",
   "wallpaper.doodles": "ລາຍແຕ້ມ",

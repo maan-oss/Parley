@@ -530,7 +530,7 @@ export const nl: Translation<typeof en> = {
   "stickerPack.remove": "Pakket verwijderen",
   "stickerPack.removeNamed": "{name} verwijderen",
   "stickerPack.removed": "Pakket verwijderd",
-  "wallpaper.title": "Chatthema",
+  "wallpaper.title": "Achtergrond",
   "wallpaper.applied": "{name} toegepast",
   "wallpaper.default": "Standaard",
   "wallpaper.doodles": "Krabbels",

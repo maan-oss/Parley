@@ -632,7 +632,7 @@ export const kn: Translation<typeof en> = {
   "help.q6": "ಚಾಟ್ ಅನ್ನು ಹೇಗೆ ಮರೆಮಾಡುವುದು?",
   "help.a6": "ಅದರ ಮಾಹಿತಿ ಪರದೆ ತೆರೆದು ಚಾಟ್ ಲಾಕ್ ಆನ್ ಮಾಡಿ. ಅದು ಚಾಟ್‌ಗಳ ಮೇಲ್ಭಾಗದಲ್ಲಿರುವ ಲಾಕ್ ಮಾಡಿದ ಚಾಟ್‌ಗಳಿಗೆ ಹೋಗುತ್ತದೆ, ಅದು ನಿಮ್ಮ PIN ನೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ಚಾಟ್ ಥೀಮ್",
+  "chats.theme": "ಹಿನ್ನೆಲೆ",
   "wallpaper.plain": "ಸರಳ",
   "wallpaper.photo": "ನಿಮ್ಮ ಫೋಟೋ",
   "wallpaper.upload": "ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
@@ -1154,7 +1154,7 @@ export const kn: Translation<typeof en> = {
   "plus.colourApplied": "ಬಣ್ಣ ಅನ್ವಯಿಸಲಾಗಿದೆ",
   "plus.iconApplied": "ಐಕಾನ್ ಬದಲಾಗಿದೆ",
   "plus.stickersWhere": "ಯಾವುದೇ ಚಾಟ್‌ನ ಸ್ಟಿಕ್ಕರ್‌ಗಳಿಂದ ಕಳುಹಿಸಿ.",
-  "plus.listTheme": "ಥೀಮ್",
+  "plus.listTheme": "ಹಿನ್ನೆಲೆ",
   "plus.listDefault": "ಡೀಫಾಲ್ಟ್",
   "plus.listNote": "ತನ್ನದೇ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಲ್ಲದಿದ್ದರೆ, ಈ ಫೋಲ್ಡರ್‌ನ ಪ್ರತಿ ಚಾಟ್ ಇವನ್ನೇ ಬಳಸುತ್ತದೆ.",
   "plus.colour.ocean": "ಸಾಗರ",

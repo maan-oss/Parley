@@ -578,7 +578,7 @@ export const ga: Translation<typeof en> = {
   "stickerPack.remove": "Bain an pacá",
   "stickerPack.removeNamed": "Bain {name}",
   "stickerPack.removed": "Baineadh an pacá",
-  "wallpaper.title": "Téama an chomhrá",
+  "wallpaper.title": "Cúlra",
   "wallpaper.applied": "Cuireadh {name} i bhfeidhm",
   "wallpaper.default": "Réamhshocraithe",
   "wallpaper.doodles": "Scriblíní",

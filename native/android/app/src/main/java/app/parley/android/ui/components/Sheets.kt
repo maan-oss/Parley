@@ -55,6 +55,8 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.foundation.layout.offset
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -418,22 +420,8 @@ object Sheets {
             ) {
                 val under = rememberGlassSource(sheetGround(c))
                 val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
-                // Scrolled, what goes up under the pill and the close fades out before it gets there (the pages' edgeTop), so a
-                // search field or a row never shows cut through behind them. Read while drawn: scrolling composes nothing.
-                val topFade = Modifier
-                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-                    .drawWithContent {
-                        drawContent()
-                        val k = pillOn * (1f - fold.value)
-                        if (k > 0.001f && size.height > 0f) {
-                            val a = 46.dp.toPx() / size.height
-                            val b = 70.dp.toPx() / size.height
-                            drawRect(
-                                Brush.verticalGradient(0f to Color.Black.copy(alpha = 1f - k), a to Color.Black.copy(alpha = 1f - k), b to Color.Black, 1f to Color.Black),
-                                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-                            )
-                        }
-                    }
+                // Scrolled, what goes up under the name and the close goes into frosted glass (the pages' glassTop).
+                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.74f, shown = { pillOn * (1f - fold.value) }) { 62.dp.toPx() }
                 val side = DRAWER_IN * floated
                 Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
                     if (entry.spec.centred) Spacer(Modifier.height(66.dp))
@@ -444,7 +432,8 @@ object Sheets {
                                 P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
                                 // Its line in the middle of the close beside it, and 10 clear under that close: 66 in all, so nothing
                                 // that comes first in a drawer (a search, a card) stands against the X.
-                                modifier = Modifier.padding(start = 20.dp, end = 72.dp, top = 18.dp, bottom = if (entry.spec.description == null) 16.dp else 8.dp).morphBig(tm, 15.5f / 26f) { pillOn },
+                                // Only its room is kept here: the name itself is drawn over what scrolls, or it went into the glass with it.
+                                modifier = Modifier.padding(start = 20.dp, end = 72.dp, top = 18.dp, bottom = if (entry.spec.description == null) 16.dp else 8.dp).graphicsLayer { alpha = 0f }.clearAndSetSemantics { },
                             )
                         }
                         entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 16.dp)) }
@@ -464,7 +453,17 @@ object Sheets {
                 }
                 if (over) GlassOver(under) {
                     val gone by androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(300, easing = LiftCurve), label = "closeGone")
-                    TopVeil(56.dp) { pillOn * (1f - gone) * seen.value }
+                    if (!entry.spec.centred) Box(
+                        Modifier.fillMaxWidth().padding(horizontal = side).offset { androidx.compose.ui.unit.IntOffset(0, -scroll.value) }
+                            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - fold.value * 1.15f).coerceIn(0f, 1f) * seen.value; translationY = -40.dp.toPx() * fold.value },
+                    ) {
+                        androidx.compose.animation.AnimatedContent(entry.spec.title.orEmpty(), transitionSpec = { (androidx.compose.animation.fadeIn(tween(220, 60)) + androidx.compose.animation.slideInVertically { it / 4 }) togetherWith androidx.compose.animation.fadeOut(tween(120)) }, label = "name") { name ->
+                            Txt(
+                                name, P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
+                                modifier = Modifier.padding(start = 20.dp, end = 72.dp, top = 18.dp).morphBig(tm, 15.5f / 26f) { pillOn },
+                            )
+                        }
+                    }
                     if (gone < 0.99f) Box(Modifier.fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - gone) * seen.value; translationY = -24.dp.toPx() * gone }.padding(start = 12.dp + side, end = 12.dp + side, top = 12.dp, bottom = 10.dp)) {
                         if (entry.spec.centred) FormBar(entry.spec.title.orEmpty(), { entry.leaving = true }, entry.spec.done)
                         else MorphPill(entry.spec.title.orEmpty(), tm, 15.5f / 26f, { pillOn }, Modifier.align(Alignment.Center).padding(horizontal = 56.dp))

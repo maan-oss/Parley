@@ -239,11 +239,13 @@ class Navigator(private val scope: CoroutineScope) {
         soft = wide && !route.isSheet && !route.isWhole && (takes || stack.size == 1)
         val old = if (takes) stack.drop(1).map { it.key } else emptyList()
         stack.add(route)
+        // Chosen in a menu: it starts gently, so the menu is a drop on its way to the key before the page passes under it, and both arrive together.
+        val chosen = app.parley.android.ui.components.Menus.up
         play(Move.In) {
             shown.snapTo(0f)
             // The new screen is composed and laid out (off screen) before the clock starts, so its first frame costs no motion.
             withFrameNanos { }
-            shown.animateTo(1f, tween(Motion.PushMs, easing = Motion.Push))
+            shown.animateTo(1f, if (chosen) tween(460, easing = androidx.compose.animation.core.CubicBezierEasing(0.42f, 0.02f, 0.12f, 1f)) else tween(Motion.PushMs, easing = Motion.Push))
             if (old.isNotEmpty()) { while (stack.size > 2) stack.removeAt(1) }
         }
     }

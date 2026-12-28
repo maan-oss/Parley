@@ -530,7 +530,7 @@ export const zu: Translation<typeof en> = {
   "stickerPack.remove": "Susa iphakheji",
   "stickerPack.removeNamed": "Susa u-{name}",
   "stickerPack.removed": "Iphakheji lisusiwe",
-  "wallpaper.title": "Itimu yengxoxo",
+  "wallpaper.title": "Ingemuva",
   "wallpaper.applied": "{name} isetshenzisiwe",
   "wallpaper.default": "Okuzenzakalelayo",
   "wallpaper.doodles": "Imidwebo",

@@ -530,7 +530,7 @@ export const ur: Translation<typeof en> = {
   "stickerPack.remove": "پیک ہٹائیں",
   "stickerPack.removeNamed": "{name} ہٹائیں",
   "stickerPack.removed": "پیک ہٹا دیا گیا",
-  "wallpaper.title": "چیٹ کا تھیم",
+  "wallpaper.title": "بیک گراؤنڈ",
   "wallpaper.applied": "{name} لاگو ہو گیا",
   "wallpaper.default": "ڈیفالٹ",
   "wallpaper.doodles": "خاکے",

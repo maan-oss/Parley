@@ -530,7 +530,7 @@ export const ha: Translation<typeof en> = {
   "stickerPack.remove": "Cire fakitin",
   "stickerPack.removeNamed": "Cire {name}",
   "stickerPack.removed": "An cire fakitin",
-  "wallpaper.title": "Salon hira",
+  "wallpaper.title": "Bayan fage",
   "wallpaper.applied": "An yi amfani da {name}",
   "wallpaper.default": "Na asali",
   "wallpaper.doodles": "Zane-zane",

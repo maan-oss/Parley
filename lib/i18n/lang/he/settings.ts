@@ -635,7 +635,7 @@ export const he: Translation<typeof en> = {
   "help.q6": "איך מסתירים צ'אט?",
   "help.a6": "פתח את מסך המידע שלו והפעל נעילת צ'אט. הוא עובר לצ'אטים הנעולים שבראש הצ'אטים, שנפתחים עם ה-PIN שלך.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ערכת נושא לצ'אט",
+  "chats.theme": "רקע",
   "wallpaper.plain": "חלק",
   "wallpaper.photo": "התמונה שלך",
   "wallpaper.upload": "העלה תמונה",
@@ -1171,7 +1171,7 @@ export const he: Translation<typeof en> = {
   "plus.colourApplied": "הצבע הוחל",
   "plus.iconApplied": "הסמל שונה",
   "plus.stickersWhere": "אפשר לשלוח אותם מהסטיקרים בכל צ'אט.",
-  "plus.listTheme": "ערכת נושא",
+  "plus.listTheme": "רקע",
   "plus.listDefault": "ברירת מחדל",
   "plus.listNote": "כל צ'אט בתיקייה הזו משתמש בהגדרות האלה, אלא אם יש לו הגדרות משלו.",
   "plus.colour.ocean": "אוקיינוס",

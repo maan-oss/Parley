@@ -539,7 +539,7 @@ export const ca: Translation<typeof en> = {
   "stickerPack.remove": "Treure el paquet",
   "stickerPack.removeNamed": "Treu {name}",
   "stickerPack.removed": "Paquet tret",
-  "wallpaper.title": "Tema del xat",
+  "wallpaper.title": "Fons",
   "wallpaper.applied": "S’ha aplicat {name}",
   "wallpaper.default": "Per defecte",
   "wallpaper.doodles": "Gargots",

@@ -530,7 +530,7 @@ export const rw: Translation<typeof en> = {
   "stickerPack.remove": "Kuraho ipaki",
   "stickerPack.removeNamed": "Kuraho {name}",
   "stickerPack.removed": "Ipaki yakuweho",
-  "wallpaper.title": "Insanganyamatsiko y’ikiganiro",
+  "wallpaper.title": "Ishusho y’inyuma",
   "wallpaper.applied": "{name} yashyizweho",
   "wallpaper.default": "Isanzwe",
   "wallpaper.doodles": "Udushushanyo",

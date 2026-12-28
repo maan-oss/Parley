@@ -632,7 +632,7 @@ export const lo: Translation<typeof en> = {
   "help.q6": "ຈະເຊື່ອງແຊັດໄດ້ແນວໃດ?",
   "help.a6": "ເປີດໜ້າຂໍ້ມູນຂອງມັນ ແລ້ວເປີດ ການລັອກແຊັດ. ມັນຈະຍ້າຍໄປ ແຊັດທີ່ລັອກໄວ້ ເທິງສຸດຂອງແຊັດ, ເຊິ່ງເປີດດ້ວຍ PIN ຂອງທ່ານ.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ຫົວຂໍ້ແຊັດ",
+  "chats.theme": "ພື້ນຫຼັງ",
   "wallpaper.plain": "ທຳມະດາ",
   "wallpaper.photo": "ຮູບຂອງທ່ານ",
   "wallpaper.upload": "ອັບໂຫຼດຮູບ",
@@ -1154,7 +1154,7 @@ export const lo: Translation<typeof en> = {
   "plus.colourApplied": "ນຳໃຊ້ສີແລ້ວ",
   "plus.iconApplied": "ປ່ຽນໄອຄອນແລ້ວ",
   "plus.stickersWhere": "ສົ່ງພວກມັນຈາກສະຕິກເກີໃນແຊັດໃດກໍໄດ້.",
-  "plus.listTheme": "ທີມ",
+  "plus.listTheme": "ພື້ນຫຼັງ",
   "plus.listDefault": "ຄ່າເລີ່ມຕົ້ນ",
   "plus.listNote": "ທຸກແຊັດໃນໂຟນເດີນີ້ໃຊ້ການຕັ້ງຄ່ານີ້, ເວັ້ນເສຍແຕ່ມັນມີການຕັ້ງຄ່າຂອງຕົນເອງ.",
   "plus.colour.ocean": "ມະຫາສະໝຸດ",

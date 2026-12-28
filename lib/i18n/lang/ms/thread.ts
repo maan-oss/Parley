@@ -530,7 +530,7 @@ export const ms: Translation<typeof en> = {
   "stickerPack.remove": "Alih keluar pek",
   "stickerPack.removeNamed": "Alih keluar {name}",
   "stickerPack.removed": "Pek dialih keluar",
-  "wallpaper.title": "Tema sembang",
+  "wallpaper.title": "Latar belakang",
   "wallpaper.applied": "{name} digunakan",
   "wallpaper.default": "Lalai",
   "wallpaper.doodles": "Contengan",

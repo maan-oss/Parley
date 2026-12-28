@@ -632,7 +632,7 @@ export const sw: Translation<typeof en> = {
   "help.q6": "Ninafichaje mazungumzo?",
   "help.a6": "Fungua skrini yake ya taarifa, kisha uwashe Kufunga mazungumzo. Yanahamia kwenye Mazungumzo yaliyofungwa juu ya Mazungumzo, ambayo hufunguka kwa PIN yako.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Mandhari ya mazungumzo",
+  "chats.theme": "Mandharinyuma",
   "wallpaper.plain": "Rahisi",
   "wallpaper.photo": "Picha yako",
   "wallpaper.upload": "Pakia picha",
@@ -1154,7 +1154,7 @@ export const sw: Translation<typeof en> = {
   "plus.colourApplied": "Rangi imetumika",
   "plus.iconApplied": "Aikoni imebadilishwa",
   "plus.stickersWhere": "Vitume kutoka kwenye vibandiko katika gumzo lolote.",
-  "plus.listTheme": "Mandhari",
+  "plus.listTheme": "Mandharinyuma",
   "plus.listDefault": "Chaguomsingi",
   "plus.listNote": "Kila gumzo katika folda hii hutumia mipangilio hii, isipokuwa liwe na yake.",
   "plus.colour.ocean": "Bahari",

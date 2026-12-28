@@ -124,10 +124,8 @@ half4 main(float2 coord) {
   if (c <= 0.0) return outside;
   float t = within / max(f.y, 1.0);
   float along = abs(n.y);
-  float shine = along * along * along;
+  // (No light along its top and foot: it read as a white glow round the tab.)
   float white = milk * lift;
-  white += (within < 6.0 ? mix(0.099, 0.0825, dark) * shine * (1.0 - within / 6.0) : 0.0) * lift;
-  white += mix(0.165, 0.05, dark) * shine * edgeBand(within, 1.02) * lift;
   float ends = (1.0 - along) * (1.0 - smoothstep(0.16, 0.56, t));
   float black = mix(0.03, 0.06, dark) * ends * lift;
   black += edgeBand(within, 0.9 / px) * mix(0.015, 0.02 * (1.0 - along), dark) * lift;
@@ -194,9 +192,6 @@ half4 main(float2 coord) {
     }
   }
   float along = abs(facing);
-  float shine = along * along * along;
-  if (within < 6.0) seen += (1.0 - seen) * mix(0.099, 0.0825, dark) * shine * (1.0 - within / 6.0);
-  seen = min(seen + mix(0.165, 0.22, dark) * shine * edgeBand(within, 1.02), float3(1.0));
   seen *= 1.0 - edgeBand(within, 0.9 / px) * mix(0.16, (toggle > 0.5 ? 0.4 : 0.07) * (1.0 - along), dark);
   half4 body = half4(half3(clamp(seen, 0.0, 1.0)), 1.0) * half(c);
   return (body + result * half(1.0 - c)) * half(lift);
@@ -260,10 +255,9 @@ internal class LensPainter {
     }
 }
 
-/** The lens on a phone that can't bend light: clear, with its edge and its shade. */
+/** The lens on a phone that can't bend light: clear, with its shade. */
 internal fun DrawScope.plainLens(lens: Rect, lift: Float, dark: Boolean) {
     val r = androidx.compose.ui.geometry.CornerRadius(lens.height / 2f)
     drawRoundRect(Color.White.copy(alpha = (if (dark) 0.12f else 0.4f) * lift), lens.topLeft, Size(lens.width, lens.height), r)
     drawRoundRect(Color.Black.copy(alpha = 0.16f * lift), lens.topLeft - Offset(0.5f, 0.5f) * density, Size(lens.width + density, lens.height + density), r, androidx.compose.ui.graphics.drawscope.Stroke(density))
-    drawRoundRect(Color.White.copy(alpha = 0.6f * lift), lens.topLeft + Offset(0.5f, 0.5f) * density, Size(lens.width - density, lens.height - density), r, androidx.compose.ui.graphics.drawscope.Stroke(density))
 }

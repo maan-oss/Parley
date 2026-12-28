@@ -530,7 +530,7 @@ export const kn: Translation<typeof en> = {
   "stickerPack.remove": "ಪ್ಯಾಕ್ ತೆಗೆದುಹಾಕಿ",
   "stickerPack.removeNamed": "{name} ತೆಗೆದುಹಾಕಿ",
   "stickerPack.removed": "ಪ್ಯಾಕ್ ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
-  "wallpaper.title": "ಚಾಟ್ ಥೀಮ್",
+  "wallpaper.title": "ಹಿನ್ನೆಲೆ",
   "wallpaper.applied": "{name} ಅನ್ವಯಿಸಲಾಗಿದೆ",
   "wallpaper.default": "ಡೀಫಾಲ್ಟ್",
   "wallpaper.doodles": "ಡೂಡಲ್",

@@ -530,7 +530,7 @@ export const hu: Translation<typeof en> = {
   "stickerPack.remove": "Csomag eltávolítása",
   "stickerPack.removeNamed": "{name} eltávolítása",
   "stickerPack.removed": "Csomag eltávolítva",
-  "wallpaper.title": "Csevegés témája",
+  "wallpaper.title": "Háttér",
   "wallpaper.applied": "{name} alkalmazva",
   "wallpaper.default": "Alapértelmezett",
   "wallpaper.doodles": "Firkák",

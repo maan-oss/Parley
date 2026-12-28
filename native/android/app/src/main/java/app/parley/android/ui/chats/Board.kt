@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.clearGlass
 import androidx.compose.ui.draw.drawBehind
@@ -588,7 +589,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
     }
 
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+        Column(Modifier.fillMaxSize().glassTop(P.colors, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
             // The cover: the group's face and its line, Back, Share and the board's settings on it.
             Box {
                 Column(

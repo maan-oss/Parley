@@ -632,7 +632,7 @@ export const si: Translation<typeof en> = {
   "help.q6": "චැට් එකක් සඟවන්නේ කෙසේද?",
   "help.a6": "එහි තොරතුරු තිරය විවෘත කර චැට් අගුල ක්‍රියාත්මක කරන්න. එය චැට් හි මුදුනේ ඇති අගුල් දැමූ චැට් වලට යයි, එය ඔබේ PIN සමඟ විවෘත වේ.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "චැට් තේමාව",
+  "chats.theme": "පසුබිම",
   "wallpaper.plain": "සරල",
   "wallpaper.photo": "ඔබේ ඡායාරූපය",
   "wallpaper.upload": "ඡායාරූපය උඩුගත කරන්න",
@@ -1154,7 +1154,7 @@ export const si: Translation<typeof en> = {
   "plus.colourApplied": "වර්ණය යෙදුවා",
   "plus.iconApplied": "නිරූපකය වෙනස් කළා",
   "plus.stickersWhere": "ඕනෑම චැට් එකක ස්ටිකර වලින් යවන්න.",
-  "plus.listTheme": "තේමාව",
+  "plus.listTheme": "පසුබිම",
   "plus.listDefault": "පෙරනිමි",
   "plus.listNote": "තමන්ගේම සැකසුම් නොමැති නම්, මෙම ෆෝල්ඩරයේ සෑම චැට් එකක්ම මේවා භාවිත කරයි.",
   "plus.colour.ocean": "සාගරය",

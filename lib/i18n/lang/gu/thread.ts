@@ -530,7 +530,7 @@ export const gu: Translation<typeof en> = {
   "stickerPack.remove": "પૅક દૂર કરો",
   "stickerPack.removeNamed": "{name} દૂર કરો",
   "stickerPack.removed": "પૅક દૂર કર્યો",
-  "wallpaper.title": "ચૅટની થીમ",
+  "wallpaper.title": "બૅકગ્રાઉન્ડ",
   "wallpaper.applied": "{name} થીમ લાગુ થઈ",
   "wallpaper.default": "ડિફૉલ્ટ",
   "wallpaper.doodles": "ડૂડલ",

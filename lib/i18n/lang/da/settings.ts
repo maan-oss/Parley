@@ -632,7 +632,7 @@ export const da: Translation<typeof en> = {
   "help.q6": "Hvordan skjuler jeg en chat?",
   "help.a6": "Åbn dens infoskærm, og slå Chatlås til. Den flytter til Låste chats øverst i Chats, som åbnes med din pinkode.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Chattema",
+  "chats.theme": "Baggrund",
   "wallpaper.plain": "Enkel",
   "wallpaper.photo": "Dit billede",
   "wallpaper.upload": "Upload billede",
@@ -1154,7 +1154,7 @@ export const da: Translation<typeof en> = {
   "plus.colourApplied": "Farven er brugt",
   "plus.iconApplied": "Ikonet er skiftet",
   "plus.stickersWhere": "Send dem fra klistermærkerne i en hvilken som helst chat.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Baggrund",
   "plus.listDefault": "Standard",
   "plus.listNote": "Alle chats i mappen bruger disse, medmindre de har deres egne.",
   "plus.colour.ocean": "Hav",

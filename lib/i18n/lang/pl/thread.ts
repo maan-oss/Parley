@@ -574,7 +574,7 @@ export const pl: Translation<typeof en> = {
   "stickerPack.remove": "Usuń pakiet",
   "stickerPack.removeNamed": "Usuń „{name}”",
   "stickerPack.removed": "Pakiet usunięty",
-  "wallpaper.title": "Motyw czatu",
+  "wallpaper.title": "Tło",
   "wallpaper.applied": "Zastosowano: {name}",
   "wallpaper.default": "Domyślny",
   "wallpaper.doodles": "Bazgroły",

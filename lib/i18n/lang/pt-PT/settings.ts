@@ -635,7 +635,7 @@ export const ptPT: Translation<typeof en> = {
   "help.q6": "Como oculto uma conversa?",
   "help.a6": "Abra o respetivo ecrã de informações e ative o Bloqueio da conversa. Ela passa para as Conversas bloqueadas, no topo das Conversas, que se abrem com o seu PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema da conversa",
+  "chats.theme": "Fundo",
   "wallpaper.plain": "Simples",
   "wallpaper.photo": "A sua foto",
   "wallpaper.upload": "Carregar foto",
@@ -1171,7 +1171,7 @@ export const ptPT: Translation<typeof en> = {
   "plus.colourApplied": "Cor aplicada",
   "plus.iconApplied": "Ícone alterado",
   "plus.stickersWhere": "Envie-os a partir dos autocolantes de qualquer conversa.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Fundo",
   "plus.listDefault": "Predefinição",
   "plus.listNote": "Todas as conversas desta pasta usam estas definições, a não ser que tenham as suas.",
   "plus.colour.ocean": "Oceano",

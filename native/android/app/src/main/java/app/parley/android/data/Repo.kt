@@ -419,6 +419,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         synchronized(settingsLock) {
             settingsPending.keys().forEach { k -> server.put(k, settingsPending.get(k)) }
             settingsInflight.keys().forEach { k -> if (!settingsPending.has(k)) server.put(k, settingsInflight.get(k)) }
+            // One the server has taken holds until this phone's copy of it changes: a copy from a moment before it landed came in just
+            // after, and put the switch back.
+            settingsLanded.entries.removeAll { (k, v) -> server.opt(k)?.toString() != v.second }
+            settingsLanded.forEach { (k, v) -> if (!settingsPending.has(k) && !settingsInflight.has(k)) server.put(k, v.first) }
         }
         if (server.toString() != settings.value.toString()) settings.value = server
         ContactCards.refresh(server)
@@ -513,13 +517,18 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             }
         }
         settingsJob?.cancel()
-        settingsJob = scope.launch { kotlinx.coroutines.delay(350); flushSettings() }
+        // Only the wait is started over by a newer change, never a change already on its way: cancelled there, it was forgotten, and
+        // the next thing switched put the last one back (High contrast on, then Picture mode, and the contrast flipped).
+        settingsJob = scope.launch { kotlinx.coroutines.delay(350); scope.launch { settingsTurn.withLock { flushSettings() } } }
     }
 
     private val settingsLock = Any()
+    /** One send at a time, in the order they were made. */
+    private val settingsTurn = kotlinx.coroutines.sync.Mutex()
     private var settingsPending = org.json.JSONObject()
     private var settingsBefore = org.json.JSONObject()
     private var settingsInflight = org.json.JSONObject()
+    private val settingsLanded = HashMap<String, Pair<Any, String?>>()
     private var settingsJob: kotlinx.coroutines.Job? = null
 
     private suspend fun flushSettings() {
@@ -531,7 +540,15 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         }
         val sent = org.json.JSONObject(patch.toString())
         try { sendSettings(patch, before) } finally {
-            synchronized(settingsLock) { sent.keys().forEach { k -> if (settingsInflight.opt(k)?.toString() == sent.opt(k)?.toString()) settingsInflight.remove(k) } }
+            synchronized(settingsLock) {
+                val copy = readSettings()
+                sent.keys().forEach { k ->
+                    if (settingsInflight.opt(k)?.toString() == sent.opt(k)?.toString()) settingsInflight.remove(k)
+                    // (Refused, it has been put back already.)
+                    val ours = sent.opt(k)?.toString()
+                    if (settings.value.opt(k)?.toString() == ours && copy.opt(k)?.toString() != ours) settingsLanded[k] = sent.get(k) to copy.opt(k)?.toString() else settingsLanded.remove(k)
+                }
+            }
         }
     }
 

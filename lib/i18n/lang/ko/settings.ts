@@ -632,7 +632,7 @@ export const ko: Translation<typeof en> = {
   "help.q6": "채팅을 숨기려면 어떻게 하나요?",
   "help.a6": "채팅 정보 화면을 열고 채팅 잠금을 켜세요. 채팅은 채팅 목록 위의 잠긴 채팅으로 옮겨지고, PIN으로 열 수 있어요.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "채팅 테마",
+  "chats.theme": "배경",
   "wallpaper.plain": "단색",
   "wallpaper.photo": "내 사진",
   "wallpaper.upload": "사진 업로드",
@@ -1154,7 +1154,7 @@ export const ko: Translation<typeof en> = {
   "plus.colourApplied": "색상이 적용됐어요",
   "plus.iconApplied": "아이콘이 바뀌었어요",
   "plus.stickersWhere": "어느 채팅에서나 스티커에서 보낼 수 있어요.",
-  "plus.listTheme": "테마",
+  "plus.listTheme": "배경",
   "plus.listDefault": "기본값",
   "plus.listNote": "채팅에 따로 설정한 것이 없으면 이 폴더의 모든 채팅이 이 설정을 써요.",
   "plus.colour.ocean": "오션",

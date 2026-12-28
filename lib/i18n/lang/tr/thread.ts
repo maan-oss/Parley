@@ -530,7 +530,7 @@ export const tr: Translation<typeof en> = {
   "stickerPack.remove": "Paketi kaldır",
   "stickerPack.removeNamed": "{name} paketini kaldır",
   "stickerPack.removed": "Paket kaldırıldı",
-  "wallpaper.title": "Sohbet teması",
+  "wallpaper.title": "Arka plan",
   "wallpaper.applied": "{name} uygulandı",
   "wallpaper.default": "Varsayılan",
   "wallpaper.doodles": "Karalamalar",

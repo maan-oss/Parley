@@ -530,7 +530,7 @@ export const ps: Translation<typeof en> = {
   "stickerPack.remove": "بسته لرې کړئ",
   "stickerPack.removeNamed": "{name} لرې کړئ",
   "stickerPack.removed": "بسته لرې شوه",
-  "wallpaper.title": "د چټ بڼه",
+  "wallpaper.title": "شاليد",
   "wallpaper.applied": "{name} پلي شو",
   "wallpaper.default": "ډیفالټ",
   "wallpaper.doodles": "کرښې",

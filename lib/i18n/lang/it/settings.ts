@@ -634,7 +634,7 @@ export const it: Translation<typeof en> = {
   "help.q6": "Come nascondo una chat?",
   "help.a6": "Apra la Sua schermata Info e attivi Blocco chat. La chat passa tra le chat bloccate in cima all’elenco, che si apre con il Suo PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema della chat",
+  "chats.theme": "Sfondo",
   "wallpaper.plain": "Semplice",
   "wallpaper.photo": "La Sua foto",
   "wallpaper.upload": "Carica foto",
@@ -1166,7 +1166,7 @@ export const it: Translation<typeof en> = {
   "plus.colourApplied": "Colore applicato",
   "plus.iconApplied": "Icona cambiata",
   "plus.stickersWhere": "Inviali dagli sticker di qualsiasi chat.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Sfondo",
   "plus.listDefault": "Predefinito",
   "plus.listNote": "Ogni chat di questa cartella usa queste impostazioni, a meno che non abbia le sue.",
   "plus.colour.ocean": "Oceano",

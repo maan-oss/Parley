@@ -661,7 +661,7 @@ export const sl: Translation<typeof en> = {
   "help.q6": "Kako skrijem klepet?",
   "help.a6": "Odprite njegov zaslon z informacijami in vklopite Zaklep klepeta. Premakne se med Zaklenjene klepete na vrhu Klepetov, ki se odprejo s PIN-om.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema klepeta",
+  "chats.theme": "Ozadje",
   "wallpaper.plain": "Enobarvno",
   "wallpaper.photo": "Vaša fotografija",
   "wallpaper.upload": "Naložiti fotografijo",
@@ -1211,7 +1211,7 @@ export const sl: Translation<typeof en> = {
   "plus.colourApplied": "Barva uporabljena",
   "plus.iconApplied": "Ikona spremenjena",
   "plus.stickersWhere": "Pošljite jih iz nalepk v katerem koli klepetu.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Ozadje",
   "plus.listDefault": "Privzeto",
   "plus.listNote": "Vsak klepet v tej mapi uporablja te nastavitve, razen če ima svoje.",
   "plus.colour.ocean": "Ocean",

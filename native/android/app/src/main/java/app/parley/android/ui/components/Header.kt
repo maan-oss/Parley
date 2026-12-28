@@ -47,6 +47,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.boundsInRoot
@@ -71,8 +74,8 @@ import java.util.Locale
  * A tab's page as the website's PageTitle draws it on a phone: the tab's name big at the start of its row, its buttons at the
  * end, and under them what stays put (the search); the list runs up under all of it (their room is the list's own padding), so
  * what scrolls up passes beneath them with nothing behind them but each one's own face, fading out by the title row's middle.
- * Scrolled past 24, the big name glides to the middle of its row, growing small as it goes, over a strip of clear frosted glass
- * across the top ([TopVeil]), so what goes by under it never mixes with the name; back under 8, they change back.
+ * Scrolled past 24, the big name glides to the middle of its row, growing small as it goes, and what goes by under it goes into
+ * frosted glass ([glassTop]), so it never mixes with the name; back under 8, they change back.
  */
 @Composable
 fun TitledList(
@@ -142,14 +145,13 @@ fun TitledList(
             state = state,
             // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
             // screen, under the title, before its padding was known, and showed as a flash of something else.
-            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }.edgeTop(statusTop),
+            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }.glassTop(P.colors, shown = { maxOf(morph, fold.value) }) { headH.toFloat() },
             // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
             // one), with room to spare, so the last row (Sign out) scrolls fully into view.
             contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + app.parley.android.ui.components.pageFoot() + 16.dp else bottom),
             content = content,
         )
         GlassOver(behind) {
-            TopVeil(statusTop + 60.dp) { morph * (1f - fold.value) }
             androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
             Box(Modifier.fillMaxWidth().foldAway(fold, statusTop + 8.dp).onSizeChanged { titleH = it.height; if (!folded && fold.value == 0f) titleFull = it.height }) {
                 Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - overK() * 1.7f).coerceIn(0f, 1f) }) { PageTitleRow(title, { morph }, actions) }
@@ -251,19 +253,61 @@ fun Modifier.stepsAside(gone: () -> Float): Modifier = this
     }
 
 /**
- * What scrolls goes on under the floating title and keys, whole: they are glass and it shows through them. No band of the page's
- * colour stands behind them; only over the phone's own status bar does it thin out, so the clock is still read.
+ * How what scrolls goes up under a page's top, everywhere: into frosted glass. It goes out of focus little by little, with no line
+ * where that starts, and thins under a breath of the page's own colour so the name and the keys over it are read. [head]: the px from
+ * the top where the page's first thing rests; the glass has melted away just under it. [shown]: 0 to 1, how much of it is there.
  */
-fun Modifier.edgeTop(statusTop: Dp): Modifier = this
+fun Modifier.glassTop(c: app.parley.android.ui.theme.Palette, wash: Float = if (c.contrasted) 0.9f else if (c.dark) 0.58f else 0.56f, shown: androidx.compose.ui.unit.Density.() -> Float = { 1f }, head: androidx.compose.ui.unit.Density.() -> Float): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-    .drawWithContent {
-        drawContent()
-        val b = maxOf(statusTop, 14.dp).toPx()
-        if (size.height > b) drawRect(
-            androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.12f), (b / size.height) to Color.Black, 1f to Color.Black),
-            blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-        )
+    .drawWithCache {
+        val all = obtainGraphicsLayer()
+        val soft = obtainGraphicsLayer()
+        val blurs = android.os.Build.VERSION.SDK_INT >= 31
+        onDrawWithContent {
+            val k = shown().coerceIn(0f, 1f)
+            val deep = kotlin.math.min(head() + 8.dp.toPx(), size.height)
+            if (k <= 0.004f || deep <= 1f || size.width < 1f) { drawContent(); return@onDrawWithContent }
+            val from = (maxOf(deep * 0.42f, deep - 44.dp.toPx()) / deep).coerceIn(0f, 0.95f)
+            // A curve that leaves and arrives level, so neither end of it is seen.
+            fun melt(top: Float, foot: Float, colour: Color = Color.Black): androidx.compose.ui.graphics.Brush {
+                val stops = (0..8).map { i -> val t = i / 8f; val e = t * t * (3f - 2f * t); (from + (1f - from) * t) to colour.copy(alpha = (top + (foot - top) * e).coerceIn(0f, 1f)) }
+                return androidx.compose.ui.graphics.Brush.verticalGradient(0f to stops[0].second, *stops.toTypedArray(), startY = 0f, endY = deep)
+            }
+            val strip = androidx.compose.ui.geometry.Size(size.width, deep)
+            all.record { this@onDrawWithContent.drawContent() }
+            clipRect(left = -size.width, top = deep, right = size.width * 2f, bottom = size.height + 200.dp.toPx()) { drawLayer(all) }
+            fun held(mask: androidx.compose.ui.graphics.Brush, what: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit) {
+                val canvas = drawContext.canvas
+                canvas.saveLayer(Rect(Offset.Zero, strip), androidx.compose.ui.graphics.Paint())
+                clipRect(0f, 0f, strip.width, strip.height) { what() }
+                drawRect(mask, size = strip, blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+                canvas.restore()
+            }
+            // Sharp, it is gone from the glass; where it can't be blurred, only a trace of it is left there.
+            held(melt(1f - k, 1f)) { drawLayer(all) }
+            if (blurs) {
+                val r = 17.dp.toPx()
+                soft.renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
+                soft.record(size = androidx.compose.ui.unit.IntSize(strip.width.toInt(), strip.height.toInt())) { clipRect(0f, 0f, strip.width, strip.height) { drawLayer(all) } }
+                held(melt(k, 0f)) { drawLayer(soft) }
+            } else held(melt(0.16f * k, 0f)) { drawLayer(all) }
+            drawRect(melt(wash * k, 0f, c.background), size = strip)
+        }
     }
+
+/** How far something inside has been scrolled from its top, in px, whatever it is that scrolls: kept by what each scroll used. */
+@Composable
+fun rememberScrolled(): ScrolledBy = androidx.compose.runtime.remember { ScrolledBy() }
+
+class ScrolledBy : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+    var px by androidx.compose.runtime.mutableFloatStateOf(0f)
+        private set
+
+    override fun onPostScroll(consumed: Offset, available: Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): Offset {
+        px = if (available.y > 0.5f) 0f else (px - consumed.y).coerceAtLeast(0f)
+        return Offset.Zero
+    }
+}
 
 /** PageTitle's row: px 16, the status bar plus 14 over it and 12 under; the name 34 bold at -0.022em; the buttons 40 high, 8 apart. */
 @Composable
@@ -300,36 +344,6 @@ private fun SmallTitle(title: String, m: TitleMorph, modifier: Modifier) {
             title, P.type.bodyMedium.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.3).sp), weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 1,
             modifier = Modifier.onGloballyPositioned { m.small = Rect(it.positionInRoot(), it.size.toSize()) }.graphicsLayer { alpha = 0f },
         )
-    }
-}
-
-/**
- * A strip of clear frosted glass across the top of a scrolled page, [height] deep and melting away under that: no colour of its
- * own and no edge. What scrolls by is seen through it only as a blur, and the page's name reads over it.
- */
-@Composable
-fun TopVeil(height: Dp, shown: () -> Float) {
-    val c = P.colors
-    val source = LocalGlassSource.current
-    val now = androidx.compose.runtime.rememberUpdatedState(shown)
-    val on by androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { now.value() > 0.004f } }
-    if (!on) return
-    Box(
-        // It takes no room in the header it stands behind.
-        Modifier.layout { m, cons ->
-            val h = (height + 22.dp).roundToPx()
-            val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, h))
-            layout(cons.maxWidth, 0) { p.place(0, 0) }
-        }
-            .graphicsLayer { alpha = now.value().coerceIn(0f, 1f); compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-            .drawWithContent {
-                drawContent()
-                val whole = ((size.height - 30.dp.toPx()) / size.height).coerceIn(0f, 1f)
-                drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Black, whole to Color.Black, (whole + 1f) / 2f to Color.Black.copy(alpha = 0.55f), 1f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
-            },
-    ) {
-        if (source == null) Box(Modifier.fillMaxSize().background(c.background.copy(alpha = 0.94f)))
-        else Box(Modifier.fillMaxSize().frosted(source, c.background.copy(alpha = if (c.dark) 0.62f else 0.66f)))
     }
 }
 
@@ -403,7 +417,6 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
     val tm = androidx.compose.runtime.remember { TitleMorph() }
     // In a drawer (ui.tsx Sheet): the name big and plain at the start, the drawer's own keys, then the close on its round glass.
     if (app.parley.android.ui.nav.LocalInSheet.current && app.parley.android.ui.nav.LocalSheetRoot.current) {
-        if (morph != null) TopVeil(60.dp, morph)
         Box(modifier.fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 12.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
@@ -418,7 +431,6 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
         return
     }
     // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
-    if (morph != null) TopVeil(app.parley.android.ui.components.pageTop() + 58.dp, morph)
     Box(modifier.fillMaxWidth().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             val back = !app.parley.android.ui.nav.LocalNoBack.current
@@ -469,39 +481,21 @@ object When {
 
 /**
  * A page whose header floats: its name (and, scrolled, the name's pill), its keys and anything under them (a search) stand
- * over the page with nothing behind them, and what scrolls goes up under them, fading out just before it reaches them, as
- * the tabs' pages do. [body] gets the header's height to start below it, and the fade to put on its scrolling part.
+ * over the page, and what scrolls goes up under them into frosted glass, as the tabs' pages do. [body] gets the header's height to start below it, and the fade to put on its scrolling part.
  */
 @Composable
 fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body: @Composable (top: Dp, fade: Modifier) -> Unit) {
     val density = androidx.compose.ui.platform.LocalDensity.current
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    // In a drawer the name stands on the drawer itself, with no glass of its own, so what scrolls is gone by its foot.
-    val status = app.parley.android.ui.components.pageTop()
-    val fade = if (app.parley.android.ui.nav.LocalInSheet.current) Modifier.fadeUnder { headH } else Modifier.edgeTop(status)
+    val gone = rememberScrolled()
+    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }) { headH.toFloat() }
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().ground(P.colors)) {
         val composedHeadH = headH
-        Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
+        Box(Modifier.fillMaxSize().nestedScroll(gone).glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }) { body(with(density) { composedHeadH.toDp() }, fade) }
         GlassOver(behind) { AdaptiveGlass { here -> Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }.then(here)) { header() } } }
     }
 }
-
-/** What scrolls fades out under a floating header [headPx] high: gone 14 above its foot, whole 10 below it. */
-fun Modifier.fadeUnder(headPx: () -> Int): Modifier = this
-    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
-    .drawWithContent {
-        drawContent()
-        val h = headPx()
-        if (h > 0 && size.height > 0f) {
-            val a = (h - 14.dp.toPx()).coerceAtLeast(0f) / size.height
-            val b = ((h + 10.dp.toPx()) / size.height).coerceAtMost(1f)
-            drawRect(
-                androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, a to Color.Transparent, b to Color.Black, 1f to Color.Black),
-                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
-            )
-        }
-    }
 
 /**
  * For a list laid out in a column under its header: the list reaches up behind the header by [headPx] (give the header a

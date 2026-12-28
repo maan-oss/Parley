@@ -635,7 +635,7 @@ export const ca: Translation<typeof en> = {
   "help.q6": "Com amago un xat?",
   "help.a6": "Obri la seva pantalla d’informació i activi Bloqueig de xat. Es mou a Xats bloquejats, a la part superior de Xats, que s’obre amb el seu PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema del xat",
+  "chats.theme": "Fons",
   "wallpaper.plain": "Llis",
   "wallpaper.photo": "La seva foto",
   "wallpaper.upload": "Puja una foto",
@@ -1171,7 +1171,7 @@ export const ca: Translation<typeof en> = {
   "plus.colourApplied": "Color aplicat",
   "plus.iconApplied": "Icona canviada",
   "plus.stickersWhere": "Envia’ls des dels adhesius de qualsevol xat.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Fons",
   "plus.listDefault": "Per defecte",
   "plus.listNote": "Tots els xats d’aquesta carpeta fan servir aquesta configuració, tret que en tinguin una de pròpia.",
   "plus.colour.ocean": "Oceà",

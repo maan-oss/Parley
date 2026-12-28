@@ -639,7 +639,7 @@ export const lv: Translation<typeof en> = {
   "help.q6": "Kā paslēpt tērzēšanu?",
   "help.a6": "Atveriet tās informācijas ekrānu un ieslēdziet Tērzēšanas slēgšanu. Tā pārvietojas uz Slēgtajām tērzēšanām tērzēšanu sarakstā augšdaļā, un to atver ar jūsu PIN kodu.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tērzēšanas motīvs",
+  "chats.theme": "Fons",
   "wallpaper.plain": "Vienkāršs",
   "wallpaper.photo": "Jūsu fotoattēls",
   "wallpaper.upload": "Augšupielādēt fotoattēlu",
@@ -1175,7 +1175,7 @@ export const lv: Translation<typeof en> = {
   "plus.colourApplied": "Krāsa lietota",
   "plus.iconApplied": "Ikona nomainīta",
   "plus.stickersWhere": "Sūtiet tās no uzlīmēm jebkurā tērzēšanā.",
-  "plus.listTheme": "Motīvs",
+  "plus.listTheme": "Fons",
   "plus.listDefault": "Noklusējums",
   "plus.listNote": "Katra šīs mapes tērzēšana izmanto šos iestatījumus, ja tai nav savu.",
   "plus.colour.ocean": "Okeāns",

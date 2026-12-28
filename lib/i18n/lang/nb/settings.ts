@@ -632,7 +632,7 @@ export const nb: Translation<typeof en> = {
   "help.q6": "Hvordan skjuler jeg en chat?",
   "help.a6": "Åpne infoskjermen og slå på Chatlås. Den flyttes til Låste chatter øverst i Chatter, som åpnes med PIN-koden din.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Chattetema",
+  "chats.theme": "Bakgrunn",
   "wallpaper.plain": "Enkel",
   "wallpaper.photo": "Ditt bilde",
   "wallpaper.upload": "Last opp bilde",
@@ -1154,7 +1154,7 @@ export const nb: Translation<typeof en> = {
   "plus.colourApplied": "Fargen er tatt i bruk",
   "plus.iconApplied": "Ikonet er endret",
   "plus.stickersWhere": "Send dem fra klistremerkene i hvilken som helst chat.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Bakgrunn",
   "plus.listDefault": "Standard",
   "plus.listNote": "Alle chatter i mappen bruker disse, med mindre de har egne.",
   "plus.colour.ocean": "Hav",

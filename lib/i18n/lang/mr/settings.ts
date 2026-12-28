@@ -632,7 +632,7 @@ export const mr: Translation<typeof en> = {
   "help.q6": "चॅट कशी लपवायची?",
   "help.a6": "तिची माहिती स्क्रीन उघडा आणि चॅट लॉक चालू करा. ती चॅटच्या वर लॉक केलेल्या चॅटमध्ये जाते, जी तुमच्या PIN ने उघडते.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "चॅटची थीम",
+  "chats.theme": "बॅकग्राउंड",
   "wallpaper.plain": "साधी",
   "wallpaper.photo": "तुमचा फोटो",
   "wallpaper.upload": "फोटो अपलोड करा",
@@ -1154,7 +1154,7 @@ export const mr: Translation<typeof en> = {
   "plus.colourApplied": "रंग लावला",
   "plus.iconApplied": "आयकन बदलला",
   "plus.stickersWhere": "कोणत्याही चॅटमधील स्टिकरमधून पाठवा.",
-  "plus.listTheme": "थीम",
+  "plus.listTheme": "बॅकग्राउंड",
   "plus.listDefault": "डीफॉल्ट",
   "plus.listNote": "या फोल्डरमधील प्रत्येक चॅट ही सेटिंग्ज वापरते, जोपर्यंत तिची स्वतःची नसतात.",
   "plus.colour.ocean": "समुद्र",

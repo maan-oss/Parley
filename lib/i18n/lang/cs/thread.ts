@@ -561,7 +561,7 @@ export const cs: Translation<typeof en> = {
   "stickerPack.remove": "Odebrat balíček",
   "stickerPack.removeNamed": "Odebrat „{name}“",
   "stickerPack.removed": "Balíček odebrán",
-  "wallpaper.title": "Motiv chatu",
+  "wallpaper.title": "Pozadí",
   "wallpaper.applied": "Použito: {name}",
   "wallpaper.default": "Výchozí",
   "wallpaper.doodles": "Čmáranice",

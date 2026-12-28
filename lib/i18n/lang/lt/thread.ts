@@ -557,7 +557,7 @@ export const lt: Translation<typeof en> = {
   "stickerPack.remove": "Pašalinti rinkinį",
   "stickerPack.removeNamed": "Pašalinti {name}",
   "stickerPack.removed": "Rinkinys pašalintas",
-  "wallpaper.title": "Pokalbio tema",
+  "wallpaper.title": "Fonas",
   "wallpaper.applied": "Pritaikyta: {name}",
   "wallpaper.default": "Numatytoji",
   "wallpaper.doodles": "Piešinukai",

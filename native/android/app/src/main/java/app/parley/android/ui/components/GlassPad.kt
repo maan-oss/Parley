@@ -188,14 +188,14 @@ fun GlassPad(
                         hole.reset(); hole.addRoundRect(RoundRect(lens, CornerRadius(minOf(w, h) / 2f)))
                         clipPath(hole, ClipOp.Difference) { drawLayer(ground) }
                     } else drawLayer(ground)
+                    // The colour itself fills it out to its rim, where what is bent runs out: left empty there, the page showed as a white ring.
+                    if (under != null) clipPath(hole.also { it.reset(); it.addRoundRect(RoundRect(lens, CornerRadius(minOf(w, h) / 2f))) }) { translate(lens.left, lens.top) { under() } }
+                    drawRoundRect(colour, lens.topLeft, lens.size, CornerRadius(minOf(w, h) / 2f), alpha = (lift * 3f).coerceAtMost(1f) * colour.alpha)
                     with(painter) {
                         bent(ground, seen, lens, dark, lift, e, 1.18f, true)
                     }
-                    // Its edge is one fine clean line, white inside a hair of shade: no glow and no light of its own round it.
-                    val t = 1.5.dp.toPx()
-                    val round = CornerRadius(minOf(w, h) / 2f)
-                    drawRoundRect(Color.Black, lens.topLeft - Offset(t / 4f, t / 4f), Size(w + t / 2f, h + t / 2f), round, alpha = 0.16f * lift, style = androidx.compose.ui.graphics.drawscope.Stroke(t / 2f))
-                    drawRoundRect(Color.White, lens.topLeft + Offset(t / 2f, t / 2f), Size(w - t, h - t), CornerRadius(minOf(w, h) / 2f - t / 2f), alpha = 0.92f * lift, style = androidx.compose.ui.graphics.drawscope.Stroke(t))
+                    // Its edge is only the shade it casts: no line round it and no light of its own.
+                    with(painter) { shell(lens, dark, lift) }
                 }
                 if (lift < 0.999f) knobAt(lens.center, minOf(w, h) / 2f, colour, 1f - lift, under)
             },

@@ -552,7 +552,7 @@ export const ro: Translation<typeof en> = {
   "stickerPack.remove": "Eliminați pachetul",
   "stickerPack.removeNamed": "Eliminați {name}",
   "stickerPack.removed": "Pachet eliminat",
-  "wallpaper.title": "Tema conversației",
+  "wallpaper.title": "Fundal",
   "wallpaper.applied": "{name} a fost aplicată",
   "wallpaper.default": "Implicită",
   "wallpaper.doodles": "Mâzgălituri",

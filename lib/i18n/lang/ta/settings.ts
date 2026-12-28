@@ -632,7 +632,7 @@ export const ta: Translation<typeof en> = {
   "help.q6": "ஓர் உரையாடலை எப்படி மறைப்பது?",
   "help.a6": "அதன் தகவல் திரையைத் திறந்து உரையாடல் பூட்டை இயக்குங்கள். அது உரையாடல்களின் மேலே உள்ள பூட்டிய உரையாடல்களுக்குப் போகும், அது உங்கள் PIN உடன் திறக்கும்.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "உரையாடல் தீம்",
+  "chats.theme": "பின்னணி",
   "wallpaper.plain": "சாதாரணம்",
   "wallpaper.photo": "உங்கள் படம்",
   "wallpaper.upload": "படத்தைப் பதிவேற்று",
@@ -1154,7 +1154,7 @@ export const ta: Translation<typeof en> = {
   "plus.colourApplied": "நிறம் பயன்படுத்தப்பட்டது",
   "plus.iconApplied": "ஐகான் மாற்றப்பட்டது",
   "plus.stickersWhere": "எந்த உரையாடலிலும் ஸ்டிக்கர்களிலிருந்து அனுப்புங்கள்.",
-  "plus.listTheme": "தீம்",
+  "plus.listTheme": "பின்னணி",
   "plus.listDefault": "இயல்புநிலை",
   "plus.listNote": "தனக்கென அமைப்பு இல்லாவிட்டால், இந்தக் கோப்புறையிலுள்ள ஒவ்வொரு உரையாடலும் இவற்றைப் பயன்படுத்தும்.",
   "plus.colour.ocean": "கடல்",

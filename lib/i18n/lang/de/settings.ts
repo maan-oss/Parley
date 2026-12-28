@@ -632,7 +632,7 @@ export const de: Translation<typeof en> = {
   "help.q6": "Wie blende ich einen Chat aus?",
   "help.a6": "Öffnen Sie seinen Info-Bildschirm und schalten Sie Chat-Sperre ein. Er wird oben in Chats zu „Gesperrte Chats“ verschoben, die sich mit Ihrer PIN öffnen.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Chat-Design",
+  "chats.theme": "Hintergrund",
   "wallpaper.plain": "Einfarbig",
   "wallpaper.photo": "Ihr Foto",
   "wallpaper.upload": "Foto hochladen",
@@ -1154,7 +1154,7 @@ export const de: Translation<typeof en> = {
   "plus.colourApplied": "Farbe übernommen",
   "plus.iconApplied": "Symbol geändert",
   "plus.stickersWhere": "Senden Sie sie über die Sticker in jedem Chat.",
-  "plus.listTheme": "Design",
+  "plus.listTheme": "Hintergrund",
   "plus.listDefault": "Standard",
   "plus.listNote": "Jeder Chat in diesem Ordner nutzt diese Einstellungen, außer er hat eigene.",
   "plus.colour.ocean": "Ozean",

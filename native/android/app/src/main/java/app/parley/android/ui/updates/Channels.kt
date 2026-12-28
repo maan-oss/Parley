@@ -4,7 +4,8 @@ import app.parley.android.ui.components.ground
 import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
-import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.glassTop
+import app.parley.android.ui.components.PillPage
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.glassSource
 import androidx.compose.ui.layout.onSizeChanged
@@ -219,12 +220,13 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     var overview by remember { mutableStateOf<JSONObject?>(null) }
     LaunchedEffect(Unit) { overview = repo.action("channelOverview", "[]")?.optJSONObject("overview") }
-    Column(Modifier.fillMaxSize().ground(P.colors)) {
-        // Making one's own is the + at the top, as on Updates, not a card above the channels to follow.
+    // Making one's own is the + at the top, as on Updates, not a card above the channels to follow.
+    PillPage(header = {
         BackHeader(t("channels.navLabel"), onBack = { nav.pop() }) {
             app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { nav.push(Route.NewChannel) }
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+    }) { top, fade ->
+        LazyColumn(Modifier.fillMaxSize().then(fade), contentPadding = PaddingValues(top = top, bottom = 32.dp)) {
             val o = overview
             if (o == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 4) }
             else {
@@ -360,7 +362,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                 posts.isEmpty() -> ChannelNote(ch!!, following, Modifier.align(Alignment.Center))
                 else -> Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - asList }) {
                     androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.thread.LocalFind provides (find?.trim().orEmpty())) {
-                        LazyColumn(Modifier.fillMaxSize().edgeTop(top), state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 66.dp, bottom = with(density) { foot.toDp() } + 6.dp)) {
+                        LazyColumn(Modifier.fillMaxSize().glassTop(c, wash = 0.2f) { (top + 60.dp).toPx() }, state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 66.dp, bottom = with(density) { foot.toDp() } + 6.dp)) {
                             itemsIndexed(newest, key = { _, it -> it.optString("id") }) { i, p ->
                                 val before = newest.getOrNull(i + 1)
                                 val day = app.parley.android.data.Fmt.dayLabel(p.optLong("at"))
@@ -377,7 +379,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                     }
                 }
             }
-            if (ch != null && asList > 0.01f) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = asList; translationY = (1f - asList) * 12.dp.toPx() }.background(c.background.copy(alpha = 0f)).edgeTop(top)) {
+            if (ch != null && asList > 0.01f) Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = asList; translationY = (1f - asList) * 12.dp.toPx() }.background(c.background.copy(alpha = 0f)).glassTop(c) { (top + 58.dp).toPx() }) {
                 ChannelFound(ch, matches, looking, top, with(density) { foot.toDp() }) { p ->
                     matchAt = matches.indexOf(p).coerceAtLeast(0); listing = false
                     scope.launch { go(p.optString("id")) }
@@ -593,9 +595,8 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(tick) { thread = repo.action("channelComments", JSONArray().put(postId).toString())?.optJSONObject("thread") }
     val comments = thread?.list("comments").orEmpty()
-    Column(Modifier.fillMaxSize().ground(P.colors).imePadding()) {
-        BackHeader(t("channels.comments.title"), onBack = { nav.pop() })
-        LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp)) {
+    PillPage(Modifier.imePadding(), header = { BackHeader(t("channels.comments.title"), onBack = { nav.pop() }) }) { top, fade -> Column(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().then(fade), contentPadding = PaddingValues(top = top + 8.dp, bottom = 8.dp)) {
             if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 4) }
             else if (comments.isEmpty()) item(key = "none") { Txt(t("channels.comments.emptyTitle") + "\n" + t("channels.comments.emptyText"), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
             items(comments, key = { it.optString("id") }) { cm -> androidx.compose.foundation.layout.Column(moves()) {
@@ -622,7 +623,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
                 if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
             }
         }
-    }
+    } }
 }
 
 

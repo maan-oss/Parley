@@ -574,7 +574,7 @@ export const uk: Translation<typeof en> = {
   "stickerPack.remove": "Видалити набір",
   "stickerPack.removeNamed": "Видалити «{name}»",
   "stickerPack.removed": "Набір видалено",
-  "wallpaper.title": "Тема чату",
+  "wallpaper.title": "Фон",
   "wallpaper.applied": "Застосовано: {name}",
   "wallpaper.default": "Стандартна",
   "wallpaper.doodles": "Каракулі",

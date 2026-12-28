@@ -646,7 +646,7 @@ export const cs: Translation<typeof en> = {
   "help.q6": "Jak skryju chat?",
   "help.a6": "Otevřete jeho informační obrazovku a zapněte Zámek chatu. Přesune se do Zamčených chatů nahoře v Chatech, které se otevírají vaším PINem.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Motiv chatu",
+  "chats.theme": "Pozadí",
   "wallpaper.plain": "Jednobarevný",
   "wallpaper.photo": "Vaše fotka",
   "wallpaper.upload": "Nahrát fotku",
@@ -1196,7 +1196,7 @@ export const cs: Translation<typeof en> = {
   "plus.colourApplied": "Barva použita",
   "plus.iconApplied": "Ikona změněna",
   "plus.stickersWhere": "Posílejte je ze samolepek v kterémkoli chatu.",
-  "plus.listTheme": "Motiv",
+  "plus.listTheme": "Pozadí",
   "plus.listDefault": "Výchozí",
   "plus.listNote": "Každý chat v této složce používá tato nastavení, pokud nemá vlastní.",
   "plus.colour.ocean": "Oceán",

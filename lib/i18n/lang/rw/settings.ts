@@ -632,7 +632,7 @@ export const rw: Translation<typeof en> = {
   "help.q6": "Nahisha nte ikiganiro?",
   "help.a6": "Fungura urupapuro rw’amakuru yacyo, hanyuma ufungure Gufunga ikiganiro. Kizimukira mu Biganiro bifunze hejuru y’Ibiganiro, kandi gifungurwa na PIN yawe.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Insanganyamatsiko y’ikiganiro",
+  "chats.theme": "Ishusho y’inyuma",
   "wallpaper.plain": "Isanzwe",
   "wallpaper.photo": "Ifoto yawe",
   "wallpaper.upload": "Shyiraho ifoto",
@@ -1154,7 +1154,7 @@ export const rw: Translation<typeof en> = {
   "plus.colourApplied": "Ibara ryashyizweho",
   "plus.iconApplied": "Ikirango cyahinduwe",
   "plus.stickersWhere": "Bwohereze uvuye ku tumenyetso mu kiganiro icyo ari cyo cyose.",
-  "plus.listTheme": "Insanganyamatsiko",
+  "plus.listTheme": "Ishusho y’inyuma",
   "plus.listDefault": "Isanzwe",
   "plus.listNote": "Buri kiganiro kiri muri ubu bubiko gikoresha aya magenamiterere, keretse gifite ayacyo.",
   "plus.colour.ocean": "Inyanja",

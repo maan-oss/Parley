@@ -646,7 +646,7 @@ export const sk: Translation<typeof en> = {
   "help.q6": "Ako skryjem konverzáciu?",
   "help.a6": "Otvorte jej informačnú obrazovku a zapnite Zámok konverzácie. Presunie sa do Uzamknutých konverzácií na začiatku Konverzácií, ktoré sa otvárajú vaším PIN-om.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Téma konverzácie",
+  "chats.theme": "Pozadie",
   "wallpaper.plain": "Jednofarebná",
   "wallpaper.photo": "Vaša fotka",
   "wallpaper.upload": "Nahrať fotku",
@@ -1196,7 +1196,7 @@ export const sk: Translation<typeof en> = {
   "plus.colourApplied": "Farba použitá",
   "plus.iconApplied": "Ikona zmenená",
   "plus.stickersWhere": "Posielajte ich z nálepiek v ktorejkoľvek konverzácii.",
-  "plus.listTheme": "Téma",
+  "plus.listTheme": "Pozadie",
   "plus.listDefault": "Predvolené",
   "plus.listNote": "Každá konverzácia v tomto priečinku používa tieto nastavenia, ak nemá vlastné.",
   "plus.colour.ocean": "Oceán",

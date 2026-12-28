@@ -634,7 +634,7 @@ export const es: Translation<typeof en> = {
   "help.q6": "¿Cómo oculto un chat?",
   "help.a6": "Abre su pantalla de info y activa el bloqueo de chat. Pasa a Chats bloqueados, arriba de todo en Chats, que se abre con tu PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema del chat",
+  "chats.theme": "Fondo",
   "wallpaper.plain": "Liso",
   "wallpaper.photo": "Tu foto",
   "wallpaper.upload": "Subir foto",
@@ -1166,7 +1166,7 @@ export const es: Translation<typeof en> = {
   "plus.colourApplied": "Color aplicado",
   "plus.iconApplied": "Icono cambiado",
   "plus.stickersWhere": "Envíalos desde los stickers de cualquier chat.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Fondo",
   "plus.listDefault": "Predeterminado",
   "plus.listNote": "Todos los chats de esta carpeta usan estos ajustes, salvo que tengan los suyos.",
   "plus.colour.ocean": "Océano",

@@ -632,7 +632,7 @@ export const kk: Translation<typeof en> = {
   "help.q6": "Чатты қалай жасыруға болады?",
   "help.a6": "Оның ақпарат экранын ашып, Чат құлпын қосыңыз. Ол Чаттардың жоғарғы жағындағы Құлыпталған чаттарға көшеді, оны PIN-кодыңызбен ашасыз.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Чат тақырыбы",
+  "chats.theme": "Фон",
   "wallpaper.plain": "Қарапайым",
   "wallpaper.photo": "Сіздің фотоңыз",
   "wallpaper.upload": "Фото жүктеу",
@@ -1154,7 +1154,7 @@ export const kk: Translation<typeof en> = {
   "plus.colourApplied": "Түс қолданылды",
   "plus.iconApplied": "Белгіше өзгертілді",
   "plus.stickersWhere": "Оларды кез келген чаттағы стикерлерден жіберіңіз.",
-  "plus.listTheme": "Тақырып",
+  "plus.listTheme": "Фон",
   "plus.listDefault": "Әдепкі",
   "plus.listNote": "Өз параметрлері болмаса, бұл қалтадағы әр чат осы параметрлерді пайдаланады.",
   "plus.colour.ocean": "Мұхит",

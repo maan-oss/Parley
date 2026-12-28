@@ -646,7 +646,7 @@ export const lt: Translation<typeof en> = {
   "help.q6": "Kaip paslėpti pokalbį?",
   "help.a6": "Atidarykite jo informacijos ekraną ir įjunkite Pokalbio užraktą. Jis perkeliamas į Užrakintus pokalbius pokalbių viršuje, kurie atidaromi su jūsų PIN kodu.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Pokalbio tema",
+  "chats.theme": "Fonas",
   "wallpaper.plain": "Paprasta",
   "wallpaper.photo": "Jūsų nuotrauka",
   "wallpaper.upload": "Įkelti nuotrauką",
@@ -1196,7 +1196,7 @@ export const lt: Translation<typeof en> = {
   "plus.colourApplied": "Spalva pritaikyta",
   "plus.iconApplied": "Piktograma pakeista",
   "plus.stickersWhere": "Siųskite juos iš lipdukų bet kuriame pokalbyje.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Fonas",
   "plus.listDefault": "Numatytoji",
   "plus.listNote": "Kiekvienas šio aplanko pokalbis naudoja šiuos nustatymus, nebent turi savų.",
   "plus.colour.ocean": "Vandenynas",

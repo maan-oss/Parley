@@ -530,7 +530,7 @@ export const fil: Translation<typeof en> = {
   "stickerPack.remove": "Alisin ang pack",
   "stickerPack.removeNamed": "Alisin ang {name}",
   "stickerPack.removed": "Naalis ang pack",
-  "wallpaper.title": "Tema ng chat",
+  "wallpaper.title": "Background",
   "wallpaper.applied": "Nilagay ang {name}",
   "wallpaper.default": "Default", // en
   "wallpaper.doodles": "Mga guhit",

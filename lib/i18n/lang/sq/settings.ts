@@ -632,7 +632,7 @@ export const sq: Translation<typeof en> = {
   "help.q6": "Si fsheh një bisedë?",
   "help.a6": "Hapni ekranin e saj të informacionit dhe aktivizoni Kyçjen e bisedës. Ajo kalon te Bisedat e kyçura në krye të Bisedave, që hapen me PIN-in tuaj.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema e bisedës",
+  "chats.theme": "Sfondi",
   "wallpaper.plain": "E thjeshtë",
   "wallpaper.photo": "Foto juaj",
   "wallpaper.upload": "Ngarko foto",
@@ -1154,7 +1154,7 @@ export const sq: Translation<typeof en> = {
   "plus.colourApplied": "Ngjyra u aplikua",
   "plus.iconApplied": "Ikona u ndryshua",
   "plus.stickersWhere": "Dërgojini nga ngjitësit në çdo bisedë.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Sfondi",
   "plus.listDefault": "Parazgjedhje",
   "plus.listNote": "Çdo bisedë në këtë dosje përdor këto cilësime, përveç nëse ka të vetat.",
   "plus.colour.ocean": "Oqean",

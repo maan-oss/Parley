@@ -654,7 +654,7 @@ export const uk: Translation<typeof en> = {
   "help.q6": "Як приховати чат?",
   "help.a6": "Відкрийте його інформацію й увімкніть «Замок для чату». Чат перейде до «Чатів під замком» угорі списку чатів, які відкриваються вашим PIN-кодом.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Тема чату",
+  "chats.theme": "Фон",
   "wallpaper.plain": "Однотонна",
   "wallpaper.photo": "Ваше фото",
   "wallpaper.upload": "Завантажити фото",
@@ -1204,7 +1204,7 @@ export const uk: Translation<typeof en> = {
   "plus.colourApplied": "Колір застосовано",
   "plus.iconApplied": "Значок змінено",
   "plus.stickersWhere": "Надсилайте їх зі стікерів у будь-якому чаті.",
-  "plus.listTheme": "Тема",
+  "plus.listTheme": "Фон",
   "plus.listDefault": "За замовчуванням",
   "plus.listNote": "Усі чати в цій папці використовують ці налаштування, якщо не мають власних.",
   "plus.colour.ocean": "Океан",

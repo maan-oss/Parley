@@ -632,7 +632,7 @@ export const tr: Translation<typeof en> = {
   "help.q6": "Bir sohbeti nasıl gizlerim?",
   "help.a6": "Bilgi ekranını açın ve Sohbet kilidi’ni açın. Sohbet, Sohbetler’in üstündeki Kilitli sohbetler’e taşınır ve PIN’inizle açılır.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Sohbet teması",
+  "chats.theme": "Arka plan",
   "wallpaper.plain": "Düz",
   "wallpaper.photo": "Sizin fotoğrafınız",
   "wallpaper.upload": "Fotoğraf yükle",
@@ -1154,7 +1154,7 @@ export const tr: Translation<typeof en> = {
   "plus.colourApplied": "Renk uygulandı",
   "plus.iconApplied": "Simge değiştirildi",
   "plus.stickersWhere": "Bunları herhangi bir sohbetteki çıkartmalardan gönderin.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Arka plan",
   "plus.listDefault": "Varsayılan",
   "plus.listNote": "Bu klasördeki her sohbet, kendi ayarı yoksa bunları kullanır.",
   "plus.colour.ocean": "Okyanus",

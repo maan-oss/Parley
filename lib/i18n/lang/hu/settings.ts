@@ -632,7 +632,7 @@ export const hu: Translation<typeof en> = {
   "help.q6": "Hogyan rejthetek el egy csevegést?",
   "help.a6": "Nyissa meg az adatai képernyőjét, és kapcsolja be a Csevegés zárolása lehetőséget. A csevegés a Csevegések tetején lévő Zárolt csevegésekbe kerül, amelyek a PIN-kódjával nyithatók meg.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Csevegés témája",
+  "chats.theme": "Háttér",
   "wallpaper.plain": "Egyszerű",
   "wallpaper.photo": "Saját fotó",
   "wallpaper.upload": "Fotó feltöltése",
@@ -1154,7 +1154,7 @@ export const hu: Translation<typeof en> = {
   "plus.colourApplied": "Szín beállítva",
   "plus.iconApplied": "Ikon módosítva",
   "plus.stickersWhere": "Bármelyik csevegés matricái közül küldheti őket.",
-  "plus.listTheme": "Téma",
+  "plus.listTheme": "Háttér",
   "plus.listDefault": "Alapértelmezett",
   "plus.listNote": "A mappa minden csevegése ezeket használja, hacsak nincs sajátja.",
   "plus.colour.ocean": "Óceán",

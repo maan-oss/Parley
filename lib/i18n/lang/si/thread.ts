@@ -530,7 +530,7 @@ export const si: Translation<typeof en> = {
   "stickerPack.remove": "පැක් එක ඉවත් කරන්න",
   "stickerPack.removeNamed": "{name} ඉවත් කරන්න",
   "stickerPack.removed": "පැක් එක ඉවත් කරන ලදී",
-  "wallpaper.title": "චැට් තේමාව",
+  "wallpaper.title": "පසුබිම",
   "wallpaper.applied": "{name} යොදා ඇත",
   "wallpaper.default": "සාමාන්‍ය",
   "wallpaper.doodles": "ඩූඩල්",

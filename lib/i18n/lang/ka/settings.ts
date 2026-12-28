@@ -639,7 +639,7 @@ export const ka: Translation<typeof en> = {
   "help.q6": "როგორ დავმალო ჩატი?",
   "help.a6": "გახსენით მისი ინფორმაციის ეკრანი და ჩართეთ ჩატის ჩაკეტვა. ის გადავა ჩაკეტილ ჩატებში, ჩატების ზედა ნაწილში, რომელიც თქვენი PIN-კოდით იხსნება.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ჩატის თემა",
+  "chats.theme": "ფონი",
   "wallpaper.plain": "უბრალო",
   "wallpaper.photo": "თქვენი ფოტო",
   "wallpaper.upload": "ფოტოს ატვირთვა",
@@ -1161,7 +1161,7 @@ export const ka: Translation<typeof en> = {
   "plus.colourApplied": "ფერი გამოყენებულია",
   "plus.iconApplied": "ხატულა შეიცვალა",
   "plus.stickersWhere": "გაგზავნეთ ისინი ნებისმიერი ჩატის სტიკერებიდან.",
-  "plus.listTheme": "თემა",
+  "plus.listTheme": "ფონი",
   "plus.listDefault": "ნაგულისხმევი",
   "plus.listNote": "თუ საკუთარი პარამეტრები არ აქვს, ამ საქაღალდის ყველა ჩატი ამ პარამეტრებს იყენებს.",
   "plus.colour.ocean": "ოკეანე",

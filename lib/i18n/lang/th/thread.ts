@@ -530,7 +530,7 @@ export const th: Translation<typeof en> = {
   "stickerPack.remove": "นำชุดออก",
   "stickerPack.removeNamed": "นำ {name} ออก",
   "stickerPack.removed": "นำชุดออกแล้ว",
-  "wallpaper.title": "ธีมแชท",
+  "wallpaper.title": "พื้นหลัง",
   "wallpaper.applied": "ใช้ {name} แล้ว",
   "wallpaper.default": "ค่าเริ่มต้น",
   "wallpaper.doodles": "ลายวาดเล่น",

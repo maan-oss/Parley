@@ -21,6 +21,9 @@ internal class MenuMorph {
     private val label = GlassSpring()
     private val veil = GlassSpring()
     private var opening = true
+
+    /** Its choice led to another page: it draws in to the key there as that page comes, as plain milky glass, so nothing of the two pages is seen passing through it. */
+    var away = false
     private var since = 0f
 
     fun go(on: Boolean, still: Boolean) {
@@ -29,14 +32,14 @@ internal class MenuMorph {
         val end = if (on) 1f else 0f
         if (still) { open.set(end); kick.set(0f); swell.set(1f); round.set(1f - end); label.set(end); veil.set(end); return }
         main(open, end)
-        veil.to(end, 0.17f, 1f)
-        kick.to(1f, 0.11f, 1f)
+        veil.to(end, 0.2f, 1f)
+        kick.to(1f, 0.128f, 1f)
         main(round, 1f)
-        swell.to(2f, 0.14f, 1f)
-        if (on) label.to(1f, 0.14f, 1f) else label.to(0f, 0.08f, 1f)
+        swell.to(2f, 0.165f, 1f)
+        if (on) label.to(1f, 0.16f, 1f) else label.to(0f, 0.095f, 1f)
     }
 
-    private fun main(s: GlassSpring, to: Float) = if (opening) s.to(to, 0.235f, 0.74f) else s.to(to, 0.25f, 0.86f)
+    private fun main(s: GlassSpring, to: Float) = if (opening) s.to(to, 0.275f, 0.75f) else s.to(to, 0.3f, if (away) 1f else 0.86f)
 
     fun step(dt: Float): Boolean {
         val was = since
@@ -44,9 +47,9 @@ internal class MenuMorph {
         var m = open.step(dt)
         m = label.step(dt) || m
         m = veil.step(dt) || m
-        m = later(kick, was, dt, 0.055f) { main(kick, 0f) } || m
-        m = later(swell, was, dt, if (opening) 0.065f else 0.055f) { swell.to(1f, 0.21f, 0.8f) } || m
-        return later(round, was, dt, 0.055f) { main(round, if (opening) 0f else 1f) } || m
+        m = later(kick, was, dt, 0.064f) { main(kick, 0f) } || m
+        m = later(swell, was, dt, if (opening) 0.076f else 0.064f) { swell.to(1f, 0.245f, 0.8f) } || m
+        return later(round, was, dt, 0.064f) { main(round, if (opening) 0f else 1f) } || m
     }
 
     /** A spring that turns for home at its own moment, even in the middle of a long frame. */
@@ -94,7 +97,7 @@ internal class MenuMorph {
             if (still) 1f else 1f + 0.3f * (swell.value - 1f),
             if (still) 0f else 2.5f * (swell.value - 1f).coerceIn(0f, 1f) * d,
             if (still) Offset.Zero else Offset(x + w / 2f - p.center.x, y + tall / 2f - p.center.y),
-            smooth((h - 0.05f) / 0.5f),
+            if (away && !opening) 1f else smooth((h - 0.05f) / 0.5f),
         )
     }
 
@@ -111,7 +114,7 @@ internal class MenuMorph {
     fun key(p: Rect, b: Rect, d: Float): Key {
         val h = max(0f, open.value)
         val c = middle(p, b, h, mix(b.width, p.width, h), mix(b.height, p.height, h), d, false)
-        return Key(c.x - b.center.x, c.y - b.center.y, 1f + 0.5f * h.coerceIn(0f, 1f), 1f - smooth((h - 0.02f) / 0.22f))
+        return Key(c.x - b.center.x, c.y - b.center.y, 1f + 0.5f * h.coerceIn(0f, 1f), 1f - smooth((h - 0.02f) / (if (away && !opening) 0.5f else 0.22f)))
     }
 
     private fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t

@@ -632,7 +632,7 @@ export const ms: Translation<typeof en> = {
   "help.q6": "Bagaimana saya menyembunyikan sembang?",
   "help.a6": "Buka skrin maklumatnya dan hidupkan Kunci sembang. Ia berpindah ke Sembang berkunci di bahagian atas Sembang, yang dibuka dengan PIN anda.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema sembang",
+  "chats.theme": "Latar belakang",
   "wallpaper.plain": "Biasa",
   "wallpaper.photo": "Foto anda",
   "wallpaper.upload": "Muat naik foto",
@@ -1154,7 +1154,7 @@ export const ms: Translation<typeof en> = {
   "plus.colourApplied": "Warna digunakan",
   "plus.iconApplied": "Ikon ditukar",
   "plus.stickersWhere": "Hantar daripada pelekat dalam mana-mana sembang.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Latar belakang",
   "plus.listDefault": "Lalai",
   "plus.listNote": "Setiap sembang dalam folder ini menggunakan tetapan ini, melainkan ia mempunyai tetapan sendiri.",
   "plus.colour.ocean": "Lautan",

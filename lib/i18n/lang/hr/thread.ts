@@ -556,7 +556,7 @@ export const hr: Translation<typeof en> = {
   "stickerPack.remove": "Ukloni paket",
   "stickerPack.removeNamed": "Ukloni „{name}“",
   "stickerPack.removed": "Paket je uklonjen",
-  "wallpaper.title": "Tema razgovora",
+  "wallpaper.title": "Pozadina",
   "wallpaper.applied": "Primijenjeno: {name}",
   "wallpaper.default": "Zadano",
   "wallpaper.doodles": "Škrabotine",

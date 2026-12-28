@@ -401,7 +401,7 @@ export function ProfileHero({ name: who, line: lineText, avatar, badge, cover, c
           page softens under them once the name has gone up, and the small name stands between them. */}
       <div ref={bar} className="pointer-events-none sticky top-0 z-40 -mb-px flex h-[calc(env(safe-area-inset-top)+58px)] w-full shrink-0 items-end justify-between px-4 pb-1.5 md:px-4">
         {/* What passes under the keys is only a blur, through a strip of clear frosted glass that melts away at its foot. */}
-        <span ref={soft} aria-hidden data-hero-veil className="absolute inset-x-0 top-0 -bottom-5 -z-10 bg-[color-mix(in_srgb,var(--background)_64%,transparent)] opacity-0 [-webkit-backdrop-filter:blur(16px)_saturate(1.6)] [backdrop-filter:blur(16px)_saturate(1.6)] [-webkit-mask-image:linear-gradient(to_bottom,#000_calc(100%-28px),rgb(0_0_0/0.55)_calc(100%-14px),transparent)] [mask-image:linear-gradient(to_bottom,#000_calc(100%-28px),rgb(0_0_0/0.55)_calc(100%-14px),transparent)]" />
+        <span ref={soft} aria-hidden data-hero-veil className="glass-melt absolute inset-x-0 top-0 -bottom-6 -z-10 opacity-0" />
         {start}
         <span ref={small} aria-hidden dir="auto" className="absolute top-1/2 left-1/2 !my-0 max-w-[88%] truncate px-2 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] whitespace-nowrap opacity-0 will-change-transform">
           <bdi>{who}</bdi>

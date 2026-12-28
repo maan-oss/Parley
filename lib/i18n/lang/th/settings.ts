@@ -632,7 +632,7 @@ export const th: Translation<typeof en> = {
   "help.q6": "ฉันจะซ่อนแชทได้อย่างไร?",
   "help.a6": "เปิดหน้าข้อมูลของแชทแล้วเปิดการล็อกแชท แชทจะย้ายไปอยู่ในแชทที่ล็อกที่ด้านบนของแชท ซึ่งเปิดได้ด้วยรหัส PIN ของคุณ",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ธีมแชท",
+  "chats.theme": "พื้นหลัง",
   "wallpaper.plain": "พื้นเรียบ",
   "wallpaper.photo": "รูปของคุณ",
   "wallpaper.upload": "อัปโหลดรูปภาพ",
@@ -1154,7 +1154,7 @@ export const th: Translation<typeof en> = {
   "plus.colourApplied": "ใช้สีแล้ว",
   "plus.iconApplied": "เปลี่ยนไอคอนแล้ว",
   "plus.stickersWhere": "ส่งได้จากสติกเกอร์ในทุกแชท",
-  "plus.listTheme": "ธีม",
+  "plus.listTheme": "พื้นหลัง",
   "plus.listDefault": "ค่าเริ่มต้น",
   "plus.listNote": "ทุกแชทในโฟลเดอร์นี้จะใช้การตั้งค่าเหล่านี้ เว้นแต่จะมีการตั้งค่าของตัวเอง",
   "plus.colour.ocean": "มหาสมุทร",

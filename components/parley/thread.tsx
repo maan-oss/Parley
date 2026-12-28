@@ -1544,6 +1544,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       >
         <StageWallpaper id={wall?.id ?? "default"} css={wall && wall.id !== "default" ? onPage(wall.css, "transparent") : "none"} reduce={reduceMotion} />
         <div ref={headRef} data-glass-dark={glassTone.top ? "" : undefined} data-searching={search !== null && !picked ? "" : undefined} className="group/head absolute inset-x-0 top-0 z-20 [&>header]:transition-[opacity,filter] [&>header]:duration-200 data-searching:[&>header]:pointer-events-none data-searching:[&>header]:opacity-0! data-searching:[&>header]:blur-[6px]">
+          {/* What goes up under the name and the keys goes into frosted glass there, with no line where it starts. */}
+          <span aria-hidden className="glass-melt pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(var(--head-h,64px)+14px)] [--head-h:inherit] [background-color:color-mix(in_srgb,var(--background)_16%,transparent)]" />
           {/* Choosing: the header gives way where it stands to a close, how many, and the rest of what one message offers; what can
               be done to them is at the foot, over the message box (select-foot.tsx). */}
           <AnimatePresence initial={false}>

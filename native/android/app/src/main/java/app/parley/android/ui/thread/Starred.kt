@@ -70,13 +70,12 @@ fun StarredScreen(nav: Navigator, chatId: String?) {
         rows = withContext(Dispatchers.Default) { repo.engine.starred(chatId) }.filter { chatId != null || it.chatId !in locked }
     }
     var held by remember { mutableStateOf<MessageRow?>(null) }
-    Column(Modifier.fillMaxSize().ground(P.colors)) {
-        BackHeader(t("chats.starred"), onBack = { nav.pop() })
+    app.parley.android.ui.components.PillPage(header = { BackHeader(t("chats.starred"), onBack = { nav.pop() }) }) { top, fade ->
         val list = rows
         if (list != null && list.isEmpty()) {
-            app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Starred, t("chats.starredEmpty.title"), t("chats.starredEmpty.text"), Modifier.fillMaxWidth().padding(top = 24.dp))
+            app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Starred, t("chats.starredEmpty.title"), t("chats.starredEmpty.text"), Modifier.fillMaxWidth().padding(top = top + 24.dp))
         } else {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+            LazyColumn(Modifier.fillMaxSize().then(fade), contentPadding = PaddingValues(top = top, bottom = 24.dp)) {
                 items(list.orEmpty(), key = { it.id }) { m -> androidx.compose.foundation.layout.Column(moves()) {
                     FoundMessageRow(m, null, showChat = chatId == null, onHold = { held = m }) { nav.toThread(m.chatId, focus = m.id) }
                 } }

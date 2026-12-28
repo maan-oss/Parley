@@ -632,7 +632,7 @@ export const ml: Translation<typeof en> = {
   "help.q6": "ഒരു ചാറ്റ് എങ്ങനെ മറയ്ക്കാം?",
   "help.a6": "അതിന്റെ വിവര സ്ക്രീൻ തുറന്ന് ചാറ്റ് ലോക്ക് ഓൺ ചെയ്യുക. അത് ചാറ്റുകളുടെ മുകളിലുള്ള ലോക്ക് ചെയ്ത ചാറ്റുകളിലേക്ക് മാറും, അത് നിങ്ങളുടെ PIN ഉപയോഗിച്ചാണ് തുറക്കുന്നത്.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "ചാറ്റ് തീം",
+  "chats.theme": "പശ്ചാത്തലം",
   "wallpaper.plain": "സാധാരണ",
   "wallpaper.photo": "നിങ്ങളുടെ ഫോട്ടോ",
   "wallpaper.upload": "ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക",
@@ -1154,7 +1154,7 @@ export const ml: Translation<typeof en> = {
   "plus.colourApplied": "നിറം പ്രയോഗിച്ചു",
   "plus.iconApplied": "ഐക്കൺ മാറ്റി",
   "plus.stickersWhere": "ഏത് ചാറ്റിലെയും സ്റ്റിക്കറുകളിൽ നിന്ന് അയയ്ക്കുക.",
-  "plus.listTheme": "തീം",
+  "plus.listTheme": "പശ്ചാത്തലം",
   "plus.listDefault": "ഡിഫോൾട്ട്",
   "plus.listNote": "സ്വന്തം ക്രമീകരണം ഇല്ലെങ്കിൽ, ഈ ഫോൾഡറിലെ ഓരോ ചാറ്റും ഇവ ഉപയോഗിക്കും.",
   "plus.colour.ocean": "സമുദ്രം",

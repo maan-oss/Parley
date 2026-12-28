@@ -442,26 +442,27 @@ export const onPage = (css: string, under = "var(--background)"): string => (/(^
 // ----- Doodle wallpapers -----
 // Telegram's best-loved backgrounds: a pattern of small line drawings over a soft three-colour wash. Each set's tile is a
 // file (public/wallpapers/doodles, drawn by scripts/doodle-wallpapers.py from the sheets in design/doodles), so no pattern weighs on
-// the app's code; the wash is CSS from the theme's doodle tokens (app/globals.css: --doodle-l, --doodle-c), and it shows in full
-// through the lines and only faintly between them, by day and at night alike.
+// the app's code; the wash is CSS from the theme's doodle tokens (app/globals.css: --doodle-l, --doodle-c), and it comes
+// through strongly by day and glows out of the dark at night.
 export const DOODLE_SETS = ["travel", "food", "music", "space", "nature", "pets", "love", "games", "sport", "school", "tech", "weather", "party", "sea", "cosy", "city"] as const;
 export const DOODLE_HUES: Record<(typeof DOODLE_SETS)[number], [number, number, number]> = {
-  travel: [185, 165, 140], food: [40, 25, 10], music: [310, 290, 270], space: [280, 300, 255], nature: [140, 120, 100], pets: [60, 45, 30],
-  love: [350, 10, 330], games: [270, 300, 240], sport: [25, 45, 60], school: [95, 75, 55], tech: [255, 235, 280], weather: [235, 215, 255],
-  party: [330, 290, 30], sea: [215, 200, 180], cosy: [55, 35, 20], city: [240, 265, 220],
+  travel: [215, 165, 95], food: [75, 25, 340], music: [345, 290, 230], space: [240, 300, 0], nature: [185, 120, 85], pets: [95, 45, 5],
+  love: [45, 10, 310], games: [235, 300, 350], sport: [95, 45, 5], school: [145, 75, 30], tech: [195, 235, 310], weather: [180, 215, 290],
+  party: [5, 290, 60], sea: [155, 200, 265], cosy: [95, 35, 350], city: [205, 265, 335],
 };
-// Telegram's four-point wash: soft pools of the set's three colours (and a fourth between them) in the corners, over the middle one.
-const wash = ([a, b, c]: [number, number, number]) => {
-  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(calc(var(--doodle-l) + ${dl}) calc(var(--doodle-c) + 0.012) ${h}) 0, transparent 58%)`;
-  return `${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(var(--doodle-l) var(--doodle-c) ${b})`;
+// Telegram's four-point wash, laid on heavily: deep pools of the set's three far-apart colours in the corners, one light and one dark,
+// over the middle one.
+export const doodleWash = ([a, b, c]: [number, number, number], l: string | number = "var(--doodle-l)", c0: string | number = "var(--doodle-c)") => {
+  const pool = (x: number, y: number, dl: number, dc: number, h: number, far: number) => `radial-gradient(at ${x}% ${y}%, oklch(calc(${l} + ${dl}) calc(${c0} + ${dc}) ${h}) 0, transparent ${far}%)`;
+  return `${pool(8, 6, 0.09, 0.01, a, 62)}, ${pool(94, 34, -0.03, 0.04, b, 50)}, ${pool(10, 94, -0.11, 0.04, c, 64)}, ${pool(96, 98, 0.03, 0.02, (b + a) / 2 + (Math.abs(b - a) > 180 ? 180 : 0), 50)}, oklch(${l} ${c0} ${b})`;
 };
 const doodles = (set: string, size: string, px: number) =>
-  `url("/wallpapers/doodles/${set}${size}.webp?v=4") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.webp?v=4") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
+  `url("/wallpapers/doodles/${set}${size}.webp?v=5") 0 0 / calc(var(--doodle-day) * ${px}px) calc(var(--doodle-day) * ${px}px), url("/wallpapers/doodles/${set}${size}-night.webp?v=5") 0 0 / calc(var(--doodle-night) * ${px}px) calc(var(--doodle-night) * ${px}px)`;
 export const DOODLE_WALLPAPERS: Wallpaper[] = DOODLE_SETS.map((set) => ({
   id: `doodle-${set}`,
   label: set,
-  css: `${doodles(set, "", 384)}, ${wash(DOODLE_HUES[set])}`,
-  preview: `${doodles(set, "-small", 176)}, ${wash(DOODLE_HUES[set])}`,
+  css: `${doodles(set, "", 420)}, ${doodleWash(DOODLE_HUES[set])}`,
+  preview: `${doodles(set, "-small", 176)}, ${doodleWash(DOODLE_HUES[set])}`,
   accent: tint(DOODLE_HUES[set][1]),
 }));
 

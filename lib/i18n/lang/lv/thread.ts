@@ -549,7 +549,7 @@ export const lv: Translation<typeof en> = {
   "stickerPack.remove": "Noņemt pakotni",
   "stickerPack.removeNamed": "Noņemt {name}",
   "stickerPack.removed": "Pakotne noņemta",
-  "wallpaper.title": "Tērzēšanas motīvs",
+  "wallpaper.title": "Fons",
   "wallpaper.applied": "Lietots: {name}",
   "wallpaper.default": "Noklusējums",
   "wallpaper.doodles": "Zīmējumi",

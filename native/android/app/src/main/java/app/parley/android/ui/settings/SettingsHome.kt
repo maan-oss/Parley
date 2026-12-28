@@ -79,7 +79,7 @@ import app.parley.android.ui.components.Menus
 import app.parley.android.ui.components.ModePicker
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
-import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.press
@@ -155,7 +155,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
             }
             LazyColumn(
                 state = state,
-                modifier = Modifier.fillMaxSize().nestedScroll(pull).edgeTop(top),
+                modifier = Modifier.fillMaxSize().nestedScroll(pull).glassTop(c, shown = { scrolled() / 60.dp.toPx() - 1f }) { (top + 58.dp).toPx() },
                 contentPadding = PaddingValues(top = top + 58.dp, bottom = foot + 88.dp),
             ) {
                 item(key = "me") {
@@ -200,7 +200,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
 
 /**
  * A profile's name: large under the photo, it goes up with the page, growing small all the way, and slows into its place between the
- * keys. One piece of text that stands on nothing; what passes under it is behind the page's own strip of frosted glass (TopVeil).
+ * keys. One piece of text that stands on nothing; what passes under it goes into the page's own frosted glass (glassTop).
  * Where it is depends only on how far the page is scrolled, so it comes back exactly as it went.
  */
 @Composable
@@ -219,7 +219,6 @@ internal fun HeroName(name: String, restTop: androidx.compose.ui.unit.Dp, dockTo
         return dockMid + if (x > 12f) above else if (x < -12f) 0f else ease * kotlin.math.ln(1f + kotlin.math.exp(x))
     }
     fun docked(): Float { val p = (1f - (mid() - dockMid) / (restMid - dockMid).coerceAtLeast(1f)).coerceIn(0f, 1f); return p * p * (3 - 2 * p) }
-    app.parley.android.ui.components.TopVeil(dockTop + 50.dp) { ((docked() - 0.86f) / 0.14f).coerceIn(0f, 1f) * seen() }
     val tall = 44.dp
     Box(Modifier.fillMaxWidth().height(tall).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = mid() - tall.toPx() / 2f; alpha = seen() }, contentAlignment = Alignment.Center) {
         Txt(name, P.type.title.copy(fontSize = 28.sp, lineHeight = 32.sp, letterSpacing = (-0.56).sp), weight = FontWeight.SemiBold, maxLines = 1, align = TextAlign.Center,

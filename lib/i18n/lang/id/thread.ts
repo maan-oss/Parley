@@ -530,7 +530,7 @@ export const id: Translation<typeof en> = {
   "stickerPack.remove": "Hapus paket",
   "stickerPack.removeNamed": "Hapus {name}",
   "stickerPack.removed": "Paket dihapus",
-  "wallpaper.title": "Tema chat",
+  "wallpaper.title": "Latar belakang",
   "wallpaper.applied": "{name} diterapkan",
   "wallpaper.default": "Bawaan",
   "wallpaper.doodles": "Coretan",

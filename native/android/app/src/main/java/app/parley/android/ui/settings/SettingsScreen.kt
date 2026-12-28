@@ -200,9 +200,8 @@ fun PersonScreen(nav: Navigator, userId: String) {
     val blocked = chat?.blocked ?: (userId in remember(app.parley.android.ui.changedTick(), chats) { repo.engine.blocked() })
     // The website's Contact info: a banner in the person's colours with their picture over its edge, their name and handle,
     // four keys, then the chat's things in cards.
-    Column(Modifier.fillMaxSize().ground(c)) {
-        app.parley.android.ui.components.BackHeader(t("info.contactInfo"), onBack = { nav.pop() })
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    app.parley.android.ui.components.PillPage(header = { app.parley.android.ui.components.BackHeader(t("info.contactInfo"), onBack = { nav.pop() }) }) { top, fade ->
+        Column(Modifier.fillMaxSize().then(fade).verticalScroll(rememberScrollState()).padding(top = top).navigationBarsPadding().padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(172.dp)) {
                 val (a, b) = app.parley.android.ui.theme.hueColors(person?.hue ?: 0)
                 Box(

@@ -632,7 +632,7 @@ export const af: Translation<typeof en> = {
   "help.q6": "Hoe verberg ek ’n klets?",
   "help.a6": "Maak sy inligtingskerm oop en skakel Kletsslot aan. Dit skuif na Gesluite kletse bo-aan Kletse, wat met u PIN oopgaan.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Kletstema",
+  "chats.theme": "Agtergrond",
   "wallpaper.plain": "Eenvoudig",
   "wallpaper.photo": "U foto",
   "wallpaper.upload": "Laai foto op",
@@ -1154,7 +1154,7 @@ export const af: Translation<typeof en> = {
   "plus.colourApplied": "Kleur toegepas",
   "plus.iconApplied": "Ikoon verander",
   "plus.stickersWhere": "Stuur hulle vanaf die plakkers in enige klets.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Agtergrond",
   "plus.listDefault": "Verstek",
   "plus.listNote": "Elke klets in hierdie vouer gebruik hierdie instellings, tensy dit sy eie het.",
   "plus.colour.ocean": "Oseaan",

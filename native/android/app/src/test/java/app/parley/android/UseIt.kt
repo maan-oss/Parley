@@ -307,7 +307,7 @@ class UseIt {
         begin("looks"); open(); repeat(3) { if (app.parley.android.ui.Tabs.current != app.parley.android.ui.Tab.Settings) { log("tap Settings"); tap("Settings", true); settle(1500) } }; reach("Appearance"); tap(hasText("Appearance")); settle(1500); still("appearance")
         for (k in listOf("Dark", "Automatic", "Light", "Automatic", "Dark", "Light").withIndex()) step("theme") { film("theme${k.index}-${k.value}", 48, 2) { tap(k.value) } }
         step("fast") { film("fast", 60, 3) { for (k in listOf("Dark", "Automatic", "Light", "Dark", "Light", "Dark")) { tap(k); repeat(5) { compose.mainClock.advanceTimeByFrame() } } }; settle(2500); still("fast-end"); log("theme kept: " + repo.settings.value.optString("theme")); tap("Light"); settle(2000) }
-        for (n in listOf("Chat theme", "Chat colour", "Language")) step(n) {
+        for (n in listOf("Background", "Chat colour", "Language")) step(n) {
             reach(n); film(n.replace(' ', '_'), 45) { tap(hasText(n)) }; settle(1800); still(n.replace(' ', '_'))
             if (n == "Night mode") { for ((i, k) in listOf("Always on", "Automatic", "Off", "Always on", "Off").withIndex()) film("night$i-" + k.replace(' ', '_'), 48, 2) { tap(k, true) } }
             if (n == "Chat colour" && has("Custom colour")) { film("custom", 45, 2) { tap("Custom colour", true) }; still("custom") }

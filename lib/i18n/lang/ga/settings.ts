@@ -653,7 +653,7 @@ export const ga: Translation<typeof en> = {
   "help.q6": "Conas a fholaím comhrá?",
   "help.a6": "Oscail a scáileán eolais agus cas glas an chomhrá air. Bogann sé go Comhráite faoi ghlas ag barr Chomhráite, a oscalann le do PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Téama an chomhrá",
+  "chats.theme": "Cúlra",
   "wallpaper.plain": "Simplí",
   "wallpaper.photo": "Do ghrianghraf",
   "wallpaper.upload": "Uaslódáil grianghraf",
@@ -1217,7 +1217,7 @@ export const ga: Translation<typeof en> = {
   "plus.colourApplied": "Cuireadh an dath i bhfeidhm",
   "plus.iconApplied": "Athraíodh an deilbhín",
   "plus.stickersWhere": "Seol iad ó na greamáin in aon chomhrá.",
-  "plus.listTheme": "Téama",
+  "plus.listTheme": "Cúlra",
   "plus.listDefault": "Réamhshocrú",
   "plus.listNote": "Úsáideann gach comhrá san fhillteán seo na socruithe seo, mura bhfuil a chuid féin aige.",
   "plus.colour.ocean": "Aigéan",

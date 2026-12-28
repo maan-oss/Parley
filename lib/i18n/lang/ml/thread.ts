@@ -530,7 +530,7 @@ export const ml: Translation<typeof en> = {
   "stickerPack.remove": "പായ്ക്ക് നീക്കം ചെയ്യുക",
   "stickerPack.removeNamed": "{name} നീക്കം ചെയ്യുക",
   "stickerPack.removed": "പായ്ക്ക് നീക്കം ചെയ്തു",
-  "wallpaper.title": "ചാറ്റ് തീം",
+  "wallpaper.title": "പശ്ചാത്തലം",
   "wallpaper.applied": "{name} പ്രയോഗിച്ചു",
   "wallpaper.default": "സ്ഥിരം",
   "wallpaper.doodles": "കുത്തിവരകൾ",

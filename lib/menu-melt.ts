@@ -25,17 +25,17 @@ class Morph {
   private opening = true;
   private since = 0;
   private main(s: Spring, to: number) {
-    if (this.opening) s.to(to, 0.235, 0.74);
-    else s.to(to, 0.25, 0.86);
+    if (this.opening) s.to(to, 0.275, 0.75);
+    else s.to(to, 0.3, 0.86);
   }
   go(on: boolean) {
     this.opening = on;
     this.since = 0;
     this.main(this.open, on ? 1 : 0);
-    this.kick.to(1, 0.11, 1);
+    this.kick.to(1, 0.128, 1);
     this.main(this.round, 1);
-    this.swell.to(2, 0.14, 1);
-    this.label.to(on ? 1 : 0, on ? 0.14 : 0.08, 1);
+    this.swell.to(2, 0.165, 1);
+    this.label.to(on ? 1 : 0, on ? 0.16 : 0.095, 1);
   }
   // A spring that turns for home at its own moment, even in the middle of a long frame.
   private later(s: Spring, was: number, dt: number, at: number, turn: () => void): boolean {
@@ -52,9 +52,9 @@ class Morph {
     this.since += dt;
     const a = this.open.step(dt);
     const b = this.label.step(dt);
-    const c = this.later(this.kick, was, dt, 0.055, () => this.main(this.kick, 0));
-    const d = this.later(this.swell, was, dt, this.opening ? 0.065 : 0.055, () => this.swell.to(1, 0.21, 0.8));
-    const e = this.later(this.round, was, dt, 0.055, () => this.main(this.round, this.opening ? 0 : 1));
+    const c = this.later(this.kick, was, dt, 0.064, () => this.main(this.kick, 0));
+    const d = this.later(this.swell, was, dt, this.opening ? 0.076 : 0.064, () => this.swell.to(1, 0.245, 0.8));
+    const e = this.later(this.round, was, dt, 0.064, () => this.main(this.round, this.opening ? 0 : 1));
     return a || b || c || d || e;
   }
   get gone() {

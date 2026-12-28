@@ -94,10 +94,9 @@ fun LockedChatsScreen(nav: Navigator) {
     var open by rememberSaveable { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().ground(P.colors)) {
-        BackHeader(if (open) t("chats.locked") else "", onBack = { nav.pop() })
+    app.parley.android.ui.components.PillPage(header = { BackHeader(if (open) t("chats.locked") else "", onBack = { nav.pop() }) }) { top, fade ->
         if (!open) {
-            PinPad(t("info.pin.enter"), error, busy, submitLabel = t("info.lock.unlock")) { pin ->
+            Column(Modifier.fillMaxSize().padding(top = top)) { PinPad(t("info.pin.enter"), error, busy, submitLabel = t("info.lock.unlock")) { pin ->
                 busy = true
                 error = null
                 scope.launch {
@@ -106,10 +105,10 @@ fun LockedChatsScreen(nav: Navigator) {
                     val e = pinError(res)
                     if (e == null) open = true else error = e
                 }
-            }
+            } }
         } else {
             val locked = chats.filter { it.locked }
-            LazyColumn(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxSize().then(fade), contentPadding = androidx.compose.foundation.layout.PaddingValues(top = top)) {
                 items(locked, key = { it.id }) { chat -> androidx.compose.foundation.layout.Column(moves()) { ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = {}) { nav.push(Route.Thread(chat.id)) } } }
             }
         }

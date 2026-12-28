@@ -22,7 +22,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.statusBars
 import app.parley.android.ui.components.glassSource
-import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.PresenceDot
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.Image
@@ -345,7 +345,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             if (alone) Box(Modifier.padding(end = sideRoom)) { androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
                 app.parley.android.ui.settings.MeltingPhoto(faceName, chat.hue, facePhoto, hero, photoTop, ::scrolled, pull) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             } }
-            Column(Modifier.fillMaxSize().padding(end = sideRoom).nestedScroll(pull).edgeTop(top).verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
+            Column(Modifier.fillMaxSize().padding(end = sideRoom).nestedScroll(pull).glassTop(c, shown = { scrolled() / 60.dp.toPx() - 1f }) { (top + 58.dp).toPx() }.verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
             // Whoever may change the banner taps it, or picks it in ⋯.
             Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else Modifier))
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {

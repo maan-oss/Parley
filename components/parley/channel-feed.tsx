@@ -494,6 +494,7 @@ export function ChannelFeed({ id }: { id: string }) {
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: wall, opacity: listing && looking ? 0 : 1, transition: "opacity 260ms ease-out" }} />
       {/* The keys float over the posts, as a chat's do (channel-bars.tsx). */}
       <header className={HEADER}>
+        <span aria-hidden className="glass-melt pointer-events-none absolute inset-x-0 top-0 -bottom-4 -z-10 [background-color:color-mix(in_srgb,var(--background)_16%,transparent)]" />
         <ChannelTop
           channel={channel}
           search={search}

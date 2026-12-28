@@ -11,7 +11,7 @@ import { GlassKnob, type KnobHandle } from "./glass-knob";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { DEFAULT_BUBBLE_COLOUR, textOn } from "@/lib/bubbles";
-import { DOODLE_HUES } from "@/lib/look";
+import { DOODLE_HUES, doodleWash } from "@/lib/look";
 import { useI18n } from "./i18n";
 
 // ----- Colour themes -----
@@ -72,8 +72,8 @@ export const ACCENTS = ["#0a84ff", "#2aabee", "#0e9f9a", "#34c759", "#5856d6", "
 
 // ----- Sliders -----
 
-// Telegram's slider: a thin track, filled up to a round knob, with a dot at each stop it snaps to. Dragging anywhere on it
-// moves the knob there; it ticks as it passes each stop. `onSlide` follows the finger (for a live preview); `onChange` has
+// Telegram's slider: a thin track, filled up to a round knob, with a dot at each stop. The knob goes with the finger all the way along,
+// from where it was taken hold of; it ticks as it passes each stop, and let go it settles on the nearest. `onSlide` follows the finger (for a live preview); `onChange` has
 // the value it is let go at.
 export function StopSlider({
   values,
@@ -103,7 +103,10 @@ export function StopSlider({
   const [live, setLive] = useState<number | null>(null);
   const shown = live ?? value;
   const at = Math.max(0, values.indexOf(nearest(values, shown)));
-  const frac = values.length > 1 ? at / (values.length - 1) : 0;
+  // Where the finger has it, between stops too; none while it rests.
+  const [held, setHeld] = useState<number | null>(null);
+  const grab = useRef(0);
+  const frac = held ?? (values.length > 1 ? at / (values.length - 1) : 0);
   const f = dir === "rtl" ? 1 - frac : frac;
   const now = useRef(f);
   const place = (v: number, glide: boolean) => {
@@ -121,12 +124,16 @@ export function StopSlider({
     sizes.observe(el);
     return () => sizes.disconnect();
   }, []);
-  const fromX = (x: number) => {
+  const along = (x: number) => {
     const r = track.current?.getBoundingClientRect();
-    if (!r) return value;
-    let f = Math.min(1, Math.max(0, (x - r.left) / r.width));
-    if (dir === "rtl") f = 1 - f;
-    return values[Math.round(f * (values.length - 1))];
+    if (!r?.width) return frac;
+    const f = (x - r.left) / r.width;
+    return dir === "rtl" ? 1 - f : f;
+  };
+  const follow = (x: number) => {
+    const f = Math.min(1, Math.max(0, along(x) - grab.current));
+    setHeld(f);
+    move(values[Math.round(f * (values.length - 1))]);
   };
   const move = (v: number) => {
     if (v === shown) return;
@@ -145,7 +152,7 @@ export function StopSlider({
   const bar = (
     <>
         <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/[0.14]" />
-        <span className="absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground transition-[width] duration-150 ease-out" style={{ width: `${frac * 100}%` }} />
+        <span className={cn("absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground", held === null && "transition-[width] duration-200 ease-out")} style={{ width: `${frac * 100}%` }} />
         {dots &&
           values.map((v, i) => (
             <span
@@ -178,10 +185,13 @@ export function StopSlider({
           try {
             e.currentTarget.setPointerCapture(e.pointerId);
           } catch {}
-          move(fromX(e.clientX));
+          // Taken by its knob, it stays where it is under the finger; touched anywhere else, it comes to it.
+          const off = along(e.clientX) - frac;
+          grab.current = Math.abs(off) * (track.current?.clientWidth ?? 0) <= 24 ? off : 0;
+          follow(e.clientX);
         }}
         onPointerMove={(e) => {
-          if (dragging.current) move(fromX(e.clientX));
+          if (dragging.current) follow(e.clientX);
         }}
         onPointerUp={() => {
           if (!dragging.current) return;
@@ -189,12 +199,14 @@ export function StopSlider({
           knob.current?.release();
           const v = live ?? value;
           setLive(null);
+          setHeld(null);
           if (v !== value) onChange(v);
         }}
         onPointerCancel={() => {
           dragging.current = false;
           knob.current?.release();
           setLive(null);
+          setHeld(null);
           onSlide?.(value);
         }}
         onKeyDown={(e) => {
@@ -261,20 +273,18 @@ export const THEME_PRESETS: ThemePreset[] = [
 ];
 
 const SURFACE: Record<ThemeMode, { bg: string; inBg: string; inText: string; muted: string; glass: string; ink: string; l: number; c: number }> = {
-  day: { bg: "#f4efe5", inBg: "#ffffff", inText: "#1d1b18", muted: "rgb(29 27 24 / 0.5)", glass: "rgb(255 255 255 / 0.82)", ink: DEFAULT_BUBBLE_COLOUR, l: 0.74, c: 0.135 },
-  night: { bg: "#1d1c1a", inBg: "#2e2c29", inText: "#f3efe6", muted: "rgb(243 239 230 / 0.5)", glass: "rgb(46 44 41 / 0.86)", ink: "#ece6da", l: 0.66, c: 0.15 },
-  black: { bg: "#000000", inBg: "#1c1c1e", inText: "#f2f2f2", muted: "rgb(242 242 242 / 0.5)", glass: "rgb(28 28 30 / 0.9)", ink: "#ece6da", l: 0.66, c: 0.15 },
+  day: { bg: "#f4efe5", inBg: "#ffffff", inText: "#1d1b18", muted: "rgb(29 27 24 / 0.5)", glass: "rgb(255 255 255 / 0.82)", ink: DEFAULT_BUBBLE_COLOUR, l: 0.76, c: 0.15 },
+  night: { bg: "#1d1c1a", inBg: "#2e2c29", inText: "#f3efe6", muted: "rgb(243 239 230 / 0.5)", glass: "rgb(46 44 41 / 0.86)", ink: "#ece6da", l: 0.64, c: 0.18 },
+  black: { bg: "#000000", inBg: "#1c1c1e", inText: "#f2f2f2", muted: "rgb(242 242 242 / 0.5)", glass: "rgb(28 28 30 / 0.9)", ink: "#ece6da", l: 0.64, c: 0.18 },
 };
 
 // The theme's chat background: plain, or its doodles on their wash, in the theme's own day or night whatever the page is in now.
-export function themeBackground(p: { mode: ThemeMode; wallpaper: string }, tile = 384): string {
+export function themeBackground(p: { mode: ThemeMode; wallpaper: string }, tile = 420): string {
   const s = SURFACE[p.mode];
   const set = p.wallpaper.startsWith("doodle-") ? (p.wallpaper.slice(7) as keyof typeof DOODLE_HUES) : null;
   const hues = set ? DOODLE_HUES[set] : null;
   if (!set || !hues) return s.bg;
-  const [a, b, c] = hues;
-  const pool = (x: number, y: number, dl: number, h: number) => `radial-gradient(at ${x}% ${y}%, oklch(${s.l + dl} ${s.c + 0.012} ${h}) 0, transparent 58%)`;
-  return `url("/wallpapers/doodles/${set}${tile < 200 ? "-small" : ""}${p.mode === "day" ? "" : "-night"}.webp?v=4") 0 0 / ${tile}px ${tile}px, ${pool(12, 14, 0.04, a)}, ${pool(88, 26, 0.02, b)}, ${pool(22, 88, -0.02, c)}, ${pool(86, 86, 0, (a + c) / 2)}, oklch(${s.l} ${s.c} ${b})`;
+  return `url("/wallpapers/doodles/${set}${tile < 200 ? "-small" : ""}${p.mode === "day" ? "" : "-night"}.webp?v=5") 0 0 / ${tile}px ${tile}px, ${doodleWash(hues, s.l, s.c)}`;
 }
 
 // A theme as a swatch: its background with one thick bubble received and one sent, and nothing else (Telegram's).

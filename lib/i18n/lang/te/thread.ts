@@ -530,7 +530,7 @@ export const te: Translation<typeof en> = {
   "stickerPack.remove": "ప్యాక్‌ను తీసేయండి",
   "stickerPack.removeNamed": "{name}ని తీసేయండి",
   "stickerPack.removed": "ప్యాక్ తీసేయబడింది",
-  "wallpaper.title": "చాట్ థీమ్",
+  "wallpaper.title": "బ్యాక్‌గ్రౌండ్",
   "wallpaper.applied": "{name} వర్తించింది",
   "wallpaper.default": "డిఫాల్ట్",
   "wallpaper.doodles": "డూడుల్స్",

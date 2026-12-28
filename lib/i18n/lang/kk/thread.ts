@@ -530,7 +530,7 @@ export const kk: Translation<typeof en> = {
   "stickerPack.remove": "Жиынтықты алып тастау",
   "stickerPack.removeNamed": "{name} жиынтығын алып тастау",
   "stickerPack.removed": "Жиынтық алынып тасталды",
-  "wallpaper.title": "Чат тақырыбы",
+  "wallpaper.title": "Фон",
   "wallpaper.applied": "{name} қолданылды",
   "wallpaper.default": "Әдепкі",
   "wallpaper.doodles": "Шимайлар",

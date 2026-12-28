@@ -632,7 +632,7 @@ export const ha: Translation<typeof en> = {
   "help.q6": "Ta yaya zan ɓoye hira?",
   "help.a6": "Ku buɗe allon bayaninta, ku kunna Kullen hira. Za ta koma Hirarrakin da aka kulle a saman Hirarraki, wadda ake buɗewa da PIN ɗinku.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Salon hira",
+  "chats.theme": "Bayan fage",
   "wallpaper.plain": "Sauƙi",
   "wallpaper.photo": "Hotonku",
   "wallpaper.upload": "Ɗora hoto",
@@ -1154,7 +1154,7 @@ export const ha: Translation<typeof en> = {
   "plus.colourApplied": "An sa launi",
   "plus.iconApplied": "An canza alama",
   "plus.stickersWhere": "Aika su daga sitika a kowace hira.",
-  "plus.listTheme": "Jigo",
+  "plus.listTheme": "Bayan fage",
   "plus.listDefault": "Tsoho",
   "plus.listNote": "Kowace hira a wannan babban fayil tana amfani da waɗannan saituna, sai dai idan tana da nata.",
   "plus.colour.ocean": "Teku",

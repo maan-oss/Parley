@@ -1365,7 +1365,7 @@ class ScreenShots {
         shot("176-folders")
         compose.onNodeWithText("New folder").performScrollTo().performClick()
         settle(1500)
-        runCatching { compose.onNodeWithText("Theme", substring = true).performScrollTo() }
+        runCatching { compose.onNodeWithText("Background", substring = true).performScrollTo() }
         settle(400)
         shot("177-folder-new")
         compose.onAllNodesWithText("Ringtone").onFirst().performClick()
@@ -3757,7 +3757,7 @@ class ScreenShots {
             compose.mainClock.advanceTimeBy(1500)
             shot(name)
             if (row == "Appearance") {
-                compose.onAllNodesWithText("Chat theme").onFirst().performClick()
+                compose.onAllNodesWithText("Background").onFirst().performClick()
                 compose.mainClock.advanceTimeBy(1500)
                 shot("11e2-themes")
                 app.parley.android.ui.components.Sheets.close()

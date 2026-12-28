@@ -109,7 +109,7 @@ import app.parley.android.ui.components.CircleButton
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.When
 import app.parley.android.ui.components.glassSource
-import app.parley.android.ui.components.edgeTop
+import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.frosted
 import app.parley.android.ui.components.press
@@ -601,7 +601,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     reverseLayout = true,
                     // A short chat starts at the top, under the header, as the website's does; a long one is held to its foot.
                     verticalArrangement = Arrangement.Top,
-                    modifier = Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = swapIn.value }.underKeys(keysPx).then(if (portrait) Modifier.portraitFade(headH) else Modifier.edgeTop(status)),
+                    modifier = Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = swapIn.value }.underKeys(keysPx).then(if (portrait) Modifier.portraitFade(headH) else Modifier.glassTop(P.colors, wash = 0.2f) { (status + 58.dp).toPx() }),
                     contentPadding = remember(status, portraitOn, pins.isNotEmpty(), density) { FootPadding({ val k = seek.floatValue; val rest = if (portraitOn) 154f else 63f; status + (rest + (112f - rest) * k + (if (pins.isNotEmpty()) 58f * (1f - k) else 0f)).dp + with(density) { riskPx.intValue.toDp() } }, dockH, density, 12.dp) { keysPx() + dockFloor.below() } },
                 ) {
                     typer?.let { ty -> item(key = "typing", contentType = "typing") { TypingBubble(chatId, typing.isNotEmpty(), ty, typingLine, group) { if (typing.isEmpty()) typer = null } } }

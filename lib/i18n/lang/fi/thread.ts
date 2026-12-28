@@ -530,7 +530,7 @@ export const fi: Translation<typeof en> = {
   "stickerPack.remove": "Poista paketti",
   "stickerPack.removeNamed": "Poista {name}",
   "stickerPack.removed": "Paketti poistettu",
-  "wallpaper.title": "Keskustelun teema",
+  "wallpaper.title": "Tausta",
   "wallpaper.applied": "{name} otettu käyttöön",
   "wallpaper.default": "Oletus",
   "wallpaper.doodles": "Piirrokset",

@@ -632,7 +632,7 @@ export const vi: Translation<typeof en> = {
   "help.q6": "Làm sao để ẩn một trò chuyện?",
   "help.a6": "Mở màn hình thông tin của trò chuyện và bật Khóa trò chuyện. Trò chuyện sẽ chuyển đến mục Trò chuyện đã khóa ở đầu Trò chuyện, và mở bằng mã PIN của bạn.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Chủ đề trò chuyện",
+  "chats.theme": "Phông nền",
   "wallpaper.plain": "Trơn",
   "wallpaper.photo": "Ảnh của bạn",
   "wallpaper.upload": "Tải ảnh lên",
@@ -1154,7 +1154,7 @@ export const vi: Translation<typeof en> = {
   "plus.colourApplied": "Đã áp dụng màu",
   "plus.iconApplied": "Đã đổi biểu tượng",
   "plus.stickersWhere": "Gửi chúng từ mục nhãn dán trong bất kỳ trò chuyện nào.",
-  "plus.listTheme": "Chủ đề",
+  "plus.listTheme": "Phông nền",
   "plus.listDefault": "Mặc định",
   "plus.listNote": "Mọi trò chuyện trong thư mục này dùng các cài đặt này, trừ khi có cài đặt riêng.",
   "plus.colour.ocean": "Đại dương",

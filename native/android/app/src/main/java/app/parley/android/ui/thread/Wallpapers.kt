@@ -363,13 +363,23 @@ object Wallpapers {
 
     // ----- The sheet -----
 
+    /** What was picked last on this phone, the newest first: backgrounds ("walls") and bubble colours ("colours"). */
+    private fun recent(kind: String): List<String> = ParleyApp.instance.getSharedPreferences("looks", 0).getString(kind, "").orEmpty().split('|').filter { it.isNotEmpty() }
+    private fun used(kind: String, id: String) {
+        if (id.isEmpty() || id == "default") return
+        ParleyApp.instance.getSharedPreferences("looks", 0).edit().putString(kind, (listOf(id) + recent(kind).filter { it != id }).take(8).joinToString("|")).apply()
+    }
+
+    /** The chat as it is now, not as it was when a drawer was opened from it: changed in one drawer, the next one shows it. */
+    private fun rawNow(chatId: String?, raw: String?): String? = if (chatId == null) raw else ParleyApp.instance.repo.chats.value.firstOrNull { it.id == chatId }?.rawJson ?: raw
+
     /**
      * Opens the chat themes, for one chat (its id and the chat as the server keeps it) or the default for every chat; or, with
      * `startTab` "chat", the chat colours, a drawer of their own.
      */
     fun open(chatId: String? = null, raw: String? = null, backgroundOnly: Boolean = false, startTab: String = "background") {
         val colours = startTab == "chat"
-        Sheets.show(t(if (colours) "settings.appearance.chatColour" else "settings.chats.theme")) { _ -> if (colours) Colours(chatId, raw) else Body(chatId, raw, backgroundOnly) }
+        Sheets.show(t(if (colours) "settings.appearance.chatColour" else "settings.chats.theme")) { _ -> if (colours) Colours(chatId, rawNow(chatId, raw)) else Body(chatId, rawNow(chatId, raw), backgroundOnly) }
     }
 
     /** A theme picked for something else (a folder's): over the form that asked, saved by it, not here. */
@@ -397,6 +407,7 @@ object Wallpapers {
         }
         val setWall = { id: String ->
             wall = id
+            used("walls", id)
             if (onPick != null) onPick(id)
             else
             if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("wallpaper", id)).toString()) } }
@@ -433,7 +444,7 @@ object Wallpapers {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) {
             // One chat's bubble colour is a drawer of its own, over this one.
             if (chatId != null && !backgroundOnly) app.parley.android.ui.settings.SettingRow(Lucide.palette, t("settings.appearance.chatColour"), last = true) {
-                Sheets.push(t("settings.appearance.chatColour")) { _ -> Colours(chatId, raw) }
+                Sheets.push(t("settings.appearance.chatColour")) { _ -> Colours(chatId, raw, wall) }
             }
             Column {
                 Column {
@@ -449,13 +460,11 @@ object Wallpapers {
                     }
                     if (selecting || photos.isNotEmpty()) Spacer(Modifier.height(8.dp))
                     val tiles = mutableListOf<@Composable () -> Unit>()
-                    photos.forEachIndexed { i, id ->
-                        tiles += {
+                    val photoTile = { id: String -> @Composable {
                             ThemeTile(t("settings.wallpaper.photo"), wall == id, picked = if (selecting) id in picked else null, onClick = { if (selecting) { if (id in picked) picked.remove(id) else picked.add(id) } else setWall(id) }) {
                                 PhotoFill(id)
                             }
-                        }
-                    }
+                    } }
                     tiles += {
                         ThemeTile(t("thread.wallpaper.uploadTile"), false, dashed = true, disabled = selecting || busy, onClick = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
                             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -464,8 +473,17 @@ object Wallpapers {
                             }
                         }
                     }
-                    val tile = { id: String -> @Composable { ThemeTile(name(id), wall == id, disabled = selecting, onClick = { setWall(id) }) { TileFill(id) } } }
-                    tiles += tile("default")
+                    // In a chat the first is the one every chat has, drawn as that is; only where that is chosen is it the plain page.
+                    val every = if (chatId != null) settings.optString("wallpaperDefault", "default").ifEmpty { "default" } else "default"
+                    val tile = { id: String -> @Composable {
+                        if (id == "default" && chatId != null) ThemeTile(t("thread.wallpaper.default"), wall == id, disabled = selecting, onClick = { setWall(id) }) { if (PHOTO.matches(every)) PhotoFill(every) else TileFill(every) }
+                        else ThemeTile(name(id), wall == id, disabled = selecting, onClick = { setWall(id) }) { TileFill(id) }
+                    } }
+                    // Beside Upload: the one in use, then the ones used lately, then the plain page, and the rest of one's own photos.
+                    val before = remember { recent("walls") }
+                    val known = { id: String -> if (PHOTO.matches(id)) id in photos else id == "default" || id in WallData.NAMES || CUSTOM.matches(id) }
+                    val lately = (listOf(wall) + before.filter { it != "default" }).filter(known).distinct().take(if (wall == "default") 5 else 4)
+                    for (id in (lately + "default").distinct() + photos.filter { it !in lately }) tiles += if (PHOTO.matches(id)) photoTile(id) else tile(id)
                     Grid(tiles)
                     // In sections, as the website lists them: photographs, glass, doodles, pictures.
                     val rest = WallData.ARTWORK.filter { it != "default" }
@@ -487,17 +505,18 @@ object Wallpapers {
 
     /** The colour of your bubbles, for one chat or every one: the chat as it will look, the colours, and any other mixed by hand. */
     @Composable
-    private fun Colours(chatId: String?, raw: String?) {
+    private fun Colours(chatId: String?, raw: String?, wallNow: String? = null) {
         val repo = ParleyApp.instance.repo
         val c = P.colors
         val scope = rememberCoroutineScope()
         val settings by repo.settings.collectAsStateWithLifecycle()
-        val wall = raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")
+        val wall = wallNow ?: raw?.let { runCatching { JSONObject(it).optString("wallpaper") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("wallpaperDefault", "default")
         var bubble by remember { mutableStateOf(raw?.let { runCatching { JSONObject(it).optString("bubble") }.getOrNull() }?.ifEmpty { null } ?: if (chatId != null) "default" else settings.optString("bubbleDefault", DEFAULT_BUBBLE)) }
         var mixing by remember { mutableStateOf(false) }
         var mixLive by remember { mutableStateOf<String?>(null) }
         val setBubble = { id: String ->
             bubble = id
+            bubbleColour(id)?.let { used("colours", it) }
             if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("bubble", id)).toString()) } }
             else repo.changeSettings(JSONObject().put("bubbleDefault", id))
         }
@@ -528,9 +547,13 @@ object Wallpapers {
         }
         Spacer(Modifier.height(12.dp))
         val dots = mutableListOf<@Composable () -> Unit>()
-        dots += { ColourDot(DEFAULT_BUBBLE_COLOUR, defaultOn) { setBubble(if (chatId != null) "default" else style) } }
-        for (h in SET_COLOURS) dots += { ColourDot(h, bubbleHex == h) { setBubble("$style@$h") } }
-        dots += { RainbowDot(customOn) { mixing = !mixing } }
+        // In a chat the first is the colour every chat has; followed, it alone is ringed.
+        val every = if (chatId != null) bubbleColour(chatBubble(null, settings)) ?: DEFAULT_BUBBLE_COLOUR else DEFAULT_BUBBLE_COLOUR
+        dots += { ColourDot(every, defaultOn) { setBubble(if (chatId != null) "default" else style) } }
+        // The one in use and the ones used lately come first; the order is as it was when this opened, so nothing moves under a finger.
+        val lately = remember { (listOfNotNull(bubbleHex.takeIf { !defaultOn }) + recent("colours")).filter { it != DEFAULT_BUBBLE_COLOUR && COLOUR.matches(it) }.distinct().take(6) }
+        for (h in lately + SET_COLOURS.filter { it !in lately }) dots += { ColourDot(h, bubbleHex == h && !defaultOn) { setBubble("$style@$h") } }
+        dots += { RainbowDot(customOn && !defaultOn && bubbleHex !in lately) { mixing = !mixing } }
         Column(Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             dots.chunked(8).forEach { row ->
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -619,6 +642,7 @@ object Wallpapers {
         val dark = P.colors.dark
         val colour = WallData.COLOURS[id]
         if (colour != null) { Box(Modifier.matchParentSize().background(Color(if (dark) colour.second else colour.first))); return }
+        if (CUSTOM.matches(id)) { Layer(id, Modifier.matchParentSize()); return }
         val bmp by produceState<Bitmap?>(null, id, dark) { value = tileBitmap(id, dark) }
         bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
     }

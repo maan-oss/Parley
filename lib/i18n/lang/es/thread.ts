@@ -539,7 +539,7 @@ export const es: Translation<typeof en> = {
   "stickerPack.remove": "Quitar paquete",
   "stickerPack.removeNamed": "Quitar {name}",
   "stickerPack.removed": "Paquete quitado",
-  "wallpaper.title": "Tema del chat",
+  "wallpaper.title": "Fondo",
   "wallpaper.applied": "Se aplicó el tema {name}",
   "wallpaper.default": "Predeterminado",
   "wallpaper.doodles": "Garabatos",

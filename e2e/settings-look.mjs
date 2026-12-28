@@ -111,7 +111,7 @@ await step("fast", async () => {
 await step("plus", async () => { await page.goto(`${BASE}/settings/plus`); await w(2500); await shot("w11-plus"); });
 await step("drawers", async () => {
   await page.goto(`${BASE}/settings/appearance`); await w(1500);
-  await page.getByText("Chat theme", { exact: true }).or(page.getByText("Chat wallpaper", { exact: true })).first().click(); await w(3500); await shot("w5-themes");
+  await page.getByText("Background", { exact: true }).or(page.getByText("Chat wallpaper", { exact: true })).first().click(); await w(3500); await shot("w5-themes");
   const sheet = page.getByRole("dialog").last();
   console.log("broken pictures", await sheet.evaluate((el) => [...el.querySelectorAll("img")].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src).join(" ")));
   await page.keyboard.press("Escape"); await w(700);

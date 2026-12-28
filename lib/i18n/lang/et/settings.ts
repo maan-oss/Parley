@@ -632,7 +632,7 @@ export const et: Translation<typeof en> = {
   "help.q6": "Kuidas vestlust peita?",
   "help.a6": "Avage selle teabeekraan ja lülitage sisse Vestluse lukk. Vestlus liigub vestluste ülaosas olevasse jaotisse Lukustatud vestlused, mis avaneb teie PIN-koodiga.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Vestluse teema",
+  "chats.theme": "Taust",
   "wallpaper.plain": "Lihtne",
   "wallpaper.photo": "Teie foto",
   "wallpaper.upload": "Laadi foto üles",
@@ -1154,7 +1154,7 @@ export const et: Translation<typeof en> = {
   "plus.colourApplied": "Värv rakendatud",
   "plus.iconApplied": "Ikoon muudetud",
   "plus.stickersWhere": "Saatke neid mis tahes vestluse kleepsudest.",
-  "plus.listTheme": "Teema",
+  "plus.listTheme": "Taust",
   "plus.listDefault": "Vaikimisi",
   "plus.listNote": "Iga selle kausta vestlus kasutab neid seadeid, kui tal pole oma.",
   "plus.colour.ocean": "Ookean",

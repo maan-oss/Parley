@@ -634,7 +634,7 @@ export const pt: Translation<typeof en> = {
   "help.q6": "Como escondo uma conversa?",
   "help.a6": "Abra a tela de dados dela e ative Trancar conversa. Ela vai para Conversas trancadas, no topo de Conversas, que abre com seu PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema da conversa",
+  "chats.theme": "Fundo",
   "wallpaper.plain": "Liso",
   "wallpaper.photo": "Sua foto",
   "wallpaper.upload": "Enviar foto",
@@ -1166,7 +1166,7 @@ export const pt: Translation<typeof en> = {
   "plus.colourApplied": "Cor aplicada",
   "plus.iconApplied": "Ícone alterado",
   "plus.stickersWhere": "Envie pelas figurinhas de qualquer conversa.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Fundo",
   "plus.listDefault": "Padrão",
   "plus.listNote": "Todas as conversas desta pasta usam estes ajustes, a menos que tenham os seus.",
   "plus.colour.ocean": "Oceano",

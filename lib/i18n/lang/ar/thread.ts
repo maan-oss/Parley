@@ -604,7 +604,7 @@ export const ar: Translation<typeof en> = {
   "stickerPack.remove": "إزالة الحزمة",
   "stickerPack.removeNamed": "إزالة {name}",
   "stickerPack.removed": "تمت إزالة الحزمة",
-  "wallpaper.title": "سمة الدردشة",
+  "wallpaper.title": "الخلفية",
   "wallpaper.applied": "تم تطبيق سمة {name}",
   "wallpaper.default": "الافتراضية",
   "wallpaper.doodles": "خربشات",

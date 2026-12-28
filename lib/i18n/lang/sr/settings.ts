@@ -643,7 +643,7 @@ export const sr: Translation<typeof en> = {
   "help.q6": "Kako da sakrijem razgovor?",
   "help.a6": "Otvorite njegov ekran sa informacijama i uključite Zaključavanje razgovora. Prebacuje se u Zaključane razgovore na vrhu Razgovora, koji se otvaraju vašim PIN-om.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Tema razgovora",
+  "chats.theme": "Pozadina",
   "wallpaper.plain": "Obična",
   "wallpaper.photo": "Vaša fotografija",
   "wallpaper.upload": "Otpremi fotografiju",
@@ -1179,7 +1179,7 @@ export const sr: Translation<typeof en> = {
   "plus.colourApplied": "Boja primenjena",
   "plus.iconApplied": "Ikona promenjena",
   "plus.stickersWhere": "Šaljite ih iz nalepnica u bilo kom ćaskanju.",
-  "plus.listTheme": "Tema",
+  "plus.listTheme": "Pozadina",
   "plus.listDefault": "Podrazumevano",
   "plus.listNote": "Svako ćaskanje u ovoj fascikli koristi ova podešavanja, osim ako ima svoja.",
   "plus.colour.ocean": "Okean",

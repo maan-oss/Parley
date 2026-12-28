@@ -530,7 +530,7 @@ export const fa: Translation<typeof en> = {
   "stickerPack.remove": "حذف بسته",
   "stickerPack.removeNamed": "حذف {name}",
   "stickerPack.removed": "بسته حذف شد",
-  "wallpaper.title": "تم گفتگو",
+  "wallpaper.title": "پس‌زمینه",
   "wallpaper.applied": "{name} اعمال شد",
   "wallpaper.default": "پیش‌فرض",
   "wallpaper.doodles": "خط‌خطی",

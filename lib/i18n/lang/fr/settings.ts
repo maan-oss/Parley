@@ -635,7 +635,7 @@ export const fr: Translation<typeof en> = {
   "help.q6": "Comment masquer une discussion ?",
   "help.a6": "Ouvrez son écran d’infos et activez le verrouillage. Elle passe dans Discussions verrouillées, en haut de Discussions, qui s’ouvre avec votre code PIN.",
   "help.version": "Parley {version}", // en
-  "chats.theme": "Thème des discussions",
+  "chats.theme": "Fond",
   "wallpaper.plain": "Uni",
   "wallpaper.photo": "Votre photo",
   "wallpaper.upload": "Importer une photo",
@@ -1167,7 +1167,7 @@ export const fr: Translation<typeof en> = {
   "plus.colourApplied": "Couleur appliquée",
   "plus.iconApplied": "Icône modifiée",
   "plus.stickersWhere": "Envoyez-les depuis les stickers de n’importe quelle discussion.",
-  "plus.listTheme": "Thème",
+  "plus.listTheme": "Fond",
   "plus.listDefault": "Par défaut",
   "plus.listNote": "Chaque discussion de ce dossier utilise ces réglages, sauf si elle a les siens.",
   "plus.colour.ocean": "Océan",

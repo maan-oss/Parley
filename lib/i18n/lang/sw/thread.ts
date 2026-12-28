@@ -530,7 +530,7 @@ export const sw: Translation<typeof en> = {
   "stickerPack.remove": "Ondoa kifurushi",
   "stickerPack.removeNamed": "Ondoa {name}",
   "stickerPack.removed": "Kifurushi kimeondolewa",
-  "wallpaper.title": "Mandhari ya mazungumzo",
+  "wallpaper.title": "Mandharinyuma",
   "wallpaper.applied": "{name} imetumika",
   "wallpaper.default": "Chaguo-msingi",
   "wallpaper.doodles": "Michoro",

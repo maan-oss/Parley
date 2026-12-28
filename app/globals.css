@@ -464,14 +464,14 @@ html[data-theme-switch] *::after {
    the page is black and only the doodles carry the colours: the night tile is black with the doodles cut out of it, over the
    same pools turned bright. Of the two tiles one has no size, so it isn't drawn. */
 :root {
-  --doodle-l: 0.74;
-  --doodle-c: 0.135;
+  --doodle-l: 0.76;
+  --doodle-c: 0.15;
   --doodle-day: 1;
   --doodle-night: 0;
 }
 .dark {
-  --doodle-l: 0.66;
-  --doodle-c: 0.15;
+  --doodle-l: 0.64;
+  --doodle-c: 0.18;
   --doodle-day: 0;
   --doodle-night: 1;
 }
@@ -1161,29 +1161,18 @@ html[data-contrast="high"] {
   --lg-deep: blur(10px) saturate(2.1);
 }
 :root.dark, [data-glass-dark] { --lg-soft: blur(10px) saturate(1.9); --lg-deep: blur(10px) saturate(1.9); }
-/* The lens a held control lifts into (glass-controls.tsx, SlideThumb, the tab bar): clear glass, a bright edge, a hairline and
-   a ring of shade under it, by how far it has lifted (--lift). */
+/* The lens a held control lifts into (glass-controls.tsx, SlideThumb, the tab bar): clear glass, a hairline and a
+   ring of shade under it, by how far it has lifted (--lift). No light along its edge: it read as a white glow. */
 .glass-lens {
   box-shadow:
-    inset 0 1px 0.75px -0.25px rgb(255 255 255 / calc(var(--lift, 0) * 0.95)),
-    inset 0 -1px 0.75px -0.25px rgb(255 255 255 / calc(var(--lift, 0) * 0.8)),
-    inset 0 0 6px rgb(255 255 255 / calc(var(--lift, 0) * 0.35)),
     0 0 0 0.6px rgb(0 0 0 / calc(var(--lift, 0) * 0.05)),
     0 8px 8px -4px rgb(0 0 0 / calc(var(--lift, 0) * 0.1)),
     0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
   background-color: color-mix(in srgb, var(--lens-ground, transparent) calc(var(--lift, 0) * 100%), transparent);
 }
-/* Over a field of colour: one fine clean line, white inside a hair of shade, with no glow and no light of its own round it. */
+/* Over a field of colour: only its shade, with no line round it. */
 .glass-lens.lens-bright {
-  box-shadow: 0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
-}
-.lens-bright::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  opacity: var(--lift, 0);
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.92), 0 0 0 0.75px rgb(0 0 0 / 0.05);
+  box-shadow: 0 0 0 0.75px rgb(0 0 0 / calc(var(--lift, 0) * 0.1)), 0 5px 14px rgb(0 0 0 / calc(var(--lift, 0) * 0.28)), 0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
 }
 /* The rim of a held lens (glass-knob.tsx): only the outer band, where what is under it is drawn in. */
 .lens-rim {
@@ -2700,16 +2689,15 @@ body {
     mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12) 0, #000 max(env(safe-area-inset-top), 14px));
     animation: none;
   }
-  /* A sheet whose title and close float over its content: what scrolls up beside the title's pill is gone by the pill's
-     middle, not still half there next to it, and comes in over the next few rows (iOS's scroll edge under floating
-     controls). Nothing is faded with the sheet at its top. */
+  /* A sheet whose title and close float over its content: what scrolls up beside the title goes into the frosted strip there
+     ([data-veil]), thinned only at the very edge. Nothing is faded with the sheet at its top. */
   .scroll-edge.sheet-scroll[data-over]:has(.sheet-foot, [data-sheet-pinned]):not(:has(.sticky)) {
-    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2));
-    mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2));
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 calc(var(--scroll-edge) * 0.9));
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 calc(var(--scroll-edge) * 0.9));
   }
   .scroll-edge.sheet-scroll[data-over]:not(:has(.sticky, .sheet-foot, [data-sheet-pinned])) {
-    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2), #000 calc(100% - var(--scroll-more)), transparent);
-    mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2), #000 calc(100% - var(--scroll-more)), transparent);
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 calc(var(--scroll-edge) * 0.9), #000 calc(100% - var(--scroll-more)), transparent);
+    mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.5), #000 calc(var(--scroll-edge) * 0.9), #000 calc(100% - var(--scroll-more)), transparent);
   }
 }
 /* Nothing to scroll (ui.tsx Sheet marks it): no fade at either edge, whatever the scroll animation last left. */
@@ -4828,21 +4816,32 @@ label.glass:has(> input, > textarea) {
 .sub-header:has(> h1 + .big-title:last-child) > .big-title {
   inset-inline-end: 1rem;
 }
-/* Scrolled, a page's or a drawer's name stands small over a strip of clear frosted glass (ui.tsx, morphTitle): no colour of its own
-   and no edge, melting away at its foot. What goes by under it is only a blur. */
+/* Scrolled, a page's or a drawer's name stands small over a strip of clear frosted glass (ui.tsx, morphTitle): a breath of the page's
+   colour and no edge, melting away over a long way on a curve that leaves and arrives level, so no line is seen where it ends. What goes
+   by under it is only a blur. */
+:root {
+  --melt: linear-gradient(to bottom, #000 0, #000 calc(100% - 52px), rgb(0 0 0 / 0.95) calc(100% - 45px), rgb(0 0 0 / 0.84) calc(100% - 38px), rgb(0 0 0 / 0.68) calc(100% - 32px), rgb(0 0 0 / 0.5) calc(100% - 26px), rgb(0 0 0 / 0.32) calc(100% - 20px), rgb(0 0 0 / 0.16) calc(100% - 13px), rgb(0 0 0 / 0.05) calc(100% - 6px), transparent 100%);
+}
+.glass-melt {
+  background-color: color-mix(in srgb, var(--background) 54%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-mask-image: var(--melt);
+  mask-image: var(--melt);
+}
 [data-veil]::before {
   content: "";
   position: absolute;
-  inset: 0 0 -20px;
+  inset: 0 0 -26px;
   z-index: -1;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  background-color: color-mix(in srgb, var(--background) 64%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), rgb(0 0 0 / 0.55) calc(100% - 14px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), rgb(0 0 0 / 0.55) calc(100% - 14px), transparent);
+  background-color: color-mix(in srgb, var(--background) 54%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-mask-image: var(--melt);
+  mask-image: var(--melt);
   transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 280ms;
 }
 [data-veil][data-veiled]::before {
@@ -4851,7 +4850,8 @@ label.glass:has(> input, > textarea) {
   transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
 }
 [data-veil][data-veiled] { isolation: isolate; }
-[data-title-head]::before { border-radius: inherit; }
+/* (A drawer's name may stand over a dark picture: a little more of the page's colour there.) */
+[data-title-head]::before { border-radius: inherit; background-color: color-mix(in srgb, var(--background) 74%, transparent); }
 @media (width >= 48rem) {
   :is(header, .sub-header)[data-veil]::before { display: none; }
 }

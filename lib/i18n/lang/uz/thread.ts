@@ -530,7 +530,7 @@ export const uz: Translation<typeof en> = {
   "stickerPack.remove": "To‘plamni olib tashlash",
   "stickerPack.removeNamed": "{name} ni olib tashlash",
   "stickerPack.removed": "To‘plam olib tashlandi",
-  "wallpaper.title": "Suhbat mavzusi",
+  "wallpaper.title": "Fon",
   "wallpaper.applied": "{name} qo‘llandi",
   "wallpaper.default": "Standart",
   "wallpaper.doodles": "Chizgilar",
