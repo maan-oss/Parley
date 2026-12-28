@@ -109,7 +109,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
     val density = androidx.compose.ui.platform.LocalDensity.current.density
     androidx.compose.runtime.DisposableEffect(frost) { onDispose { frost?.drop(piece, density); GlassLoad.own.remove(piece) } }
     val behind = remember(frost, source) { frost?.Behind(piece) ?: source }
-    val base = this.onGloballyPositioned { if (frost != null) frost.place(piece, it, density) else if (it.isAttached) GlassLoad.own[piece] = it.boundsInWindow() }
+    val base = this.onGloballyPositioned { if (frost != null) frost.place(piece, it, density) else if (still == null && it.isAttached) GlassLoad.own[piece] = it.boundsInWindow() }
         .then(GlassPieceElement(c, shape, Face.None, Color.Transparent, lifted, deep, true, touch))
     val edge = remember { GlassEdge() }
     base.drawBackdrop(
@@ -152,7 +152,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
             } else {
                 // Android 12: the same face as near as a colour matrix and a wash can take it, without the bend.
                 colorControls(saturation = 1.9f)
-                if (frost == null) blur(blurRadius(FROST * density))
+                if (frost == null && still == null) blur(blurRadius(FROST * density))
             }
         },
         // The edge and the shadow are the piece's own, the same on glass that is solid.

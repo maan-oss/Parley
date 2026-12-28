@@ -1867,6 +1867,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   <>
                     <Icon aria-hidden size={11} strokeWidth={2.3} className="me-1 inline-block align-[-1px] text-foreground/60" />
                     <span>{words}</span>
+                    {chat.disappearing !== "off" && " "}
                     {chat.disappearing !== "off" && (
                       <span className="ms-3 inline-block text-foreground/75" title={t("thread.intro.disappearing", { length: disappearingLength(chat.disappearing, locale) })}>
                         <Timer aria-hidden size={12} strokeWidth={2.2} className="me-1 inline-block align-[-2px] text-foreground/60" />
