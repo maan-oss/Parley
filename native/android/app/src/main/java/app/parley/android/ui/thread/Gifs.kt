@@ -66,13 +66,20 @@ import java.nio.ByteBuffer
  * gives the file's bytes for `key`.
  */
 @Composable
-fun AnimatedFile(key: String, modifier: Modifier = Modifier, whole: Boolean = false, load: suspend (String) -> ByteArray?) {
-    var drawable by remember(key) { mutableStateOf<Drawable?>(null) }
-    LaunchedEffect(key) {
-        val bytes = load(key) ?: return@LaunchedEffect
-        drawable = withContext(Dispatchers.Default) { decodeAnimated(bytes) }
+fun AnimatedFile(key: String, modifier: Modifier = Modifier, whole: Boolean = false, sharp: String = "", load: suspend (String) -> ByteArray?) {
+    // Scrolled away and back it is the very one that was playing, there from the first frame (AnimatedShelf).
+    val held = remember(key, sharp) { mutableStateOf(sharp.takeIf { it.isNotEmpty() }?.let { AnimatedShelf.take(it) }?.let { sharp to it } ?: AnimatedShelf.take(key)?.let { key to it }) }
+    DisposableEffect(key, sharp) { onDispose { held.value?.let { (k, d) -> AnimatedShelf.keep(k, d) }; held.value = null } }
+    LaunchedEffect(key, sharp) {
+        suspend fun read(k: String): Pair<String, Drawable>? = load(k)?.let { b -> withContext(Dispatchers.Default) { decodeAnimated(b) } }?.let { k to it }
+        if (held.value == null) held.value = read(key)
+        // The small one plays while the full one is fetched, and hands over to it: a tile is never blank in between.
+        if (sharp.isNotEmpty() && sharp != key && held.value?.first != sharp) {
+            kotlinx.coroutines.delay(260)
+            read(sharp)?.let { full -> val was = held.value; held.value = full; was?.let { AnimatedShelf.keep(it.first, it.second) } }
+        }
     }
-    val d = drawable
+    val d = held.value?.second
     val rest = app.parley.android.ui.theme.PowerSave.loops
     if (d is android.graphics.drawable.BitmapDrawable) {
         androidx.compose.foundation.Image(d.bitmap.remembered(), null, contentScale = if (whole) androidx.compose.ui.layout.ContentScale.Fit else androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier)
@@ -83,10 +90,28 @@ fun AnimatedFile(key: String, modifier: Modifier = Modifier, whole: Boolean = fa
                 if (view.drawable !== d) view.setImageDrawable(d)
                 if (Build.VERSION.SDK_INT >= 28 && d is AnimatedImageDrawable) { if (rest) d.stop() else if (!d.isRunning) d.start() }
             },
+            // Let go of whole, or the view it left behind would still be the one it tells to draw.
+            onRelease = { it.setImageDrawable(null) },
             modifier = modifier,
         )
         DisposableEffect(d) { onDispose { if (Build.VERSION.SDK_INT >= 28 && d is AnimatedImageDrawable) d.stop() } }
     }
+}
+
+/** The animated pictures seen lately, still decoded: one going out of a list is put here, and taken back as its place comes in again. */
+internal object AnimatedShelf {
+    private const val MOST = 48L * 1024 * 1024
+    private val kept = LinkedHashMap<String, Drawable>()
+    private var size = 0L
+    private fun weight(d: Drawable) = 8L * d.intrinsicWidth.coerceAtLeast(1) * d.intrinsicHeight.coerceAtLeast(1)
+    /** Out of the shelf: one drawable plays in one place only. */
+    @Synchronized fun take(key: String): Drawable? = kept.remove(key)?.also { size -= weight(it) }
+    @Synchronized fun keep(key: String, d: Drawable) {
+        take(key)
+        kept[key] = d; size += weight(d)
+        while (size > MOST && kept.isNotEmpty()) take(kept.keys.first())
+    }
+    @Synchronized fun clear() { kept.clear(); size = 0 }
 }
 
 private fun decodeAnimated(bytes: ByteArray): Drawable? {

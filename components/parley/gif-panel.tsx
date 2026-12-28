@@ -573,12 +573,30 @@ interface Handlers {
 const tileClass =
   "group/gif relative block w-full touch-manipulation overflow-hidden rounded-[12px] bg-foreground/[0.06] transition-transform duration-150 select-none [-webkit-touch-callout:none] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-foreground/40";
 
+// The full-size animation, once it has loaded behind the preview: the tile is never blank while it comes.
+function useSharp(item: GifItem, on: boolean) {
+  const [ready, setReady] = useState<string | null>(null);
+  const want = item.sharp;
+  useEffect(() => {
+    if (!on || !want || ready === want) return;
+    const img = new Image();
+    img.onload = () => setReady(want);
+    const wait = setTimeout(() => (img.src = want), 260);
+    return () => {
+      clearTimeout(wait);
+      img.onload = null;
+    };
+  }, [on, want, ready]);
+  return ready === want ? (want ?? null) : null;
+}
+
 function GiphyTile({ item, still, handlers, active }: { item: GifItem; still: boolean; handlers: Handlers; active: boolean }) {
   const { t } = useI18n();
   const [ref, on] = useOnScreen<HTMLButtonElement>();
   const [loaded, setLoaded] = useState(false);
   // The animation only while it can be seen; its first frame otherwise, and always under reduced motion.
-  const src = still || !on ? item.still : item.preview;
+  const sharp = useSharp(item, on && !still);
+  const src = still || !on ? item.still : (sharp ?? item.preview);
   return (
     <button
       ref={ref}
@@ -603,7 +621,7 @@ function GiphyTile({ item, still, handlers, active }: { item: GifItem; still: bo
         alt=""
         draggable={false}
         decoding="async"
-        data-playing={src === item.preview ? "" : undefined}
+        data-playing={src !== item.still ? "" : undefined}
         onLoad={() => setLoaded(true)}
         className={cn("absolute inset-0 size-full object-cover transition-opacity duration-200 group-hover/gif:scale-[1.03]", loaded ? "opacity-100" : "opacity-0")}
       />

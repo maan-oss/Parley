@@ -677,7 +677,6 @@ c.commit(); print(json.dumps(kept))
             sheet("$n-bill") { app.parley.android.ui.thread.billSheet(d.group, listOf(repo.chats.value.first { it.id == d.mum }.otherId!!)) }
             page("$n-poll", app.parley.android.ui.nav.Route.NewPoll(d.group), "Where should we go in March?")
             page("$n-contact", app.parley.android.ui.nav.Route.NewContact, "Aunt Rose")
-            page("$n-channel", app.parley.android.ui.nav.Route.NewChannel, "Trail notes")
             page("$n-account", app.parley.android.ui.nav.Route.Account)
             compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Account) }; settle(1500)
             compose.onAllNodesWithText("Current password", substring = true).onFirst().performScrollTo(); settle(700); shot("$n-password")

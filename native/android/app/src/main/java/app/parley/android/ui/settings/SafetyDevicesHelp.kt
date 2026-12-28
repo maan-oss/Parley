@@ -1,6 +1,7 @@
 package app.parley.android.ui.settings
 
 import android.content.Intent
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.graphics.graphicsLayer
 import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
@@ -261,19 +262,20 @@ private fun deviceSheet(d: JSONObject, last: String, onChanged: () -> Unit) = Sh
                 board?.show()
             }, contentAlignment = Alignment.Center) { Icon(Lucide.pencil, c.mutedForeground, size = 16.dp, stroke = 2f) }
         }
-        Group {
+        // As wide as the drawer allows: the group's own margins are taken back.
+        Box(Modifier.layout { m, cons -> val by = 20.dp.roundToPx(); val p = m.measure(cons.copy(minWidth = 0, maxWidth = cons.maxWidth + 2 * by)); layout(cons.maxWidth, p.height) { p.place((cons.maxWidth - p.width) / 2, 0) } }) { Group {
             val facts = listOfNotNull(
-                t("settings.devices.platform") to own, t("settings.devices.lastUsed") to last, t("settings.devices.signedIn") to app.parley.android.data.Fmt.dateTime(d.optLong("createdAt")),
+                t("settings.devices.platform") to own, t("settings.devices.lastUsed") to last, t("settings.devices.signedIn") to app.parley.android.data.Fmt.dayTime(d.optLong("createdAt")),
                 d.optString("ip").takeIf { it.isNotEmpty() && it != "null" }?.let { t("settings.devices.address") to it },
             )
             facts.forEachIndexed { i, (label, value) ->
                 if (i > 0) Box(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Txt(label, P.type.body.copy(fontSize = 15.5.sp))
-                    Txt(value, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.End, modifier = Modifier.weight(1f))
+                    Txt(label, P.type.body.copy(fontSize = 15.5.sp), maxLines = 1)
+                    Txt(value, P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.End, maxLines = 1, modifier = Modifier.weight(1f))
                 }
             }
-        }
+        } }
         if (!d.optBoolean("current")) Button(t("settings.home.signOut"), Modifier.fillMaxWidth(), app.parley.android.ui.components.ButtonKind.Danger) {
             close()
             repo.scope.launch {
@@ -317,13 +319,13 @@ fun DevicesScreen(nav: Navigator) {
             if (!loaded) app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 2)
             devices.forEachIndexed { k, d ->
                 val seen = d.optLong("lastSeen")
-                val last = if (d.optBoolean("current")) t("settings.mode.online").replaceFirstChar { it.titlecase(app.parley.android.data.Fmt.javaLocale) } else if (android.text.format.DateUtils.isToday(seen)) clock(seen) else dateTime(seen)
+                val last = if (d.optBoolean("current")) t("settings.mode.online").replaceFirstChar { it.titlecase(app.parley.android.data.Fmt.javaLocale) } else if (android.text.format.DateUtils.isToday(seen)) clock(seen) else app.parley.android.data.Fmt.dayTime(seen)
                 val rule = c.foreground.copy(alpha = 0.07f)
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 64.dp)
                         .then(if (k == devices.lastIndex) Modifier else Modifier.drawBehind { drawLine(rule, Offset(70.dp.toPx(), size.height - 0.5.dp.toPx()), Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
-                        .press(scaleTo = 0.99f) { deviceSheet(d, last) { scope.launch { reload() } } }.padding(horizontal = 16.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        .press(scaleTo = 0.99f) { deviceSheet(d, last) { scope.launch { reload() } } }.padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     DeviceLogo(d.optString("device"))
                     Column(Modifier.weight(1f)) {

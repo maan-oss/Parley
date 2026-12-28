@@ -16,6 +16,8 @@ export interface GifItem {
   // An animated tile about 200 pixels wide, and its first frame (for reduced motion and power saving).
   preview: string;
   still: string;
+  // The GIF at its own size, for a tile already showing the preview; not there when that is a heavy file.
+  sharp?: string;
   // The file that goes into a chat: a muted MP4 where GIPHY has one (a fraction of the GIF's size), else WebP or GIF.
   send: { src: string; type: GifFileType; bytes: number };
 }

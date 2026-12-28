@@ -123,18 +123,22 @@ function stickerFile(id: string, images: Record<string, Rendition | undefined>):
   return null;
 }
 
+const SHARP_MAX_BYTES = 2 * 1024 * 1024;
 function itemOf(g: GiphyGif, sticker = false): GifItem | null {
   const id = g.id ?? "";
   const images = g.images;
   if (!ID.test(id) || !images) return null;
   const fw = images.fixed_width;
   const preview = proxied(id, fw?.webp) ?? proxied(id, fw?.url) ?? proxied(id, images.preview_gif?.url);
+  // The preview is 200 across, soft on a phone's screen: a fuller one follows it into a tile, where it isn't a heavy file.
+  const o = images.original;
+  const full = !sticker && num(o?.webp_size) > 0 && num(o?.webp_size) <= SHARP_MAX_BYTES ? proxied(id, o?.webp) : null;
   const still = proxied(id, images.fixed_width_still?.url) ?? proxied(id, images.original_still?.url) ?? preview;
   const send = sticker ? stickerFile(id, images) : sendFile(id, images);
   if (!preview || !still || !send) return null;
   const w = num(images.original?.width) || num(fw?.width) || 200;
   const h = num(images.original?.height) || num(fw?.height) || 150;
-  return { id, title: (g.title ?? "").slice(0, 120), w, h, preview, still, send };
+  return { id, title: (g.title ?? "").slice(0, 120), w, h, preview, still, send, ...(full && full !== preview ? { sharp: full } : {}) };
 }
 
 // ----- Asking GIPHY -----

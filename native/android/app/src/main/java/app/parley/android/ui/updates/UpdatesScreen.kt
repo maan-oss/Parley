@@ -125,7 +125,7 @@ fun UpdatesScreen(nav: Navigator) {
                     app.parley.android.ui.components.MenuSpec(
                         listOf(
                             app.parley.android.ui.components.MenuItem("privacy", t("status.privacyButton"), Lucide.lock) { nav.push(Route.Privacy) },
-                            app.parley.android.ui.components.MenuItem("channel", t("channels.create.title"), Lucide.plus) { nav.push(Route.NewChannel) },
+                            app.parley.android.ui.components.MenuItem("channel", t("channels.create.title"), Lucide.plus) { newChannel(nav) },
                         ),
                         anchor = moreAt,
                     ),

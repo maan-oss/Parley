@@ -76,6 +76,8 @@ object PlusColours {
     fun apply(base: Palette, theme: String?): Palette {
         var p = base
         if (theme != null && theme.startsWith("c-") && theme.length == 8) return custom(p, theme.substring(2))
+        // The app's own ink is what pure black already wears, in plain white.
+        if (theme == "ink" && base.pure) return p
         THEMES[theme]?.let { (light, dark) -> p = p.with(if (base.dark) dark else light) }
         return p
     }

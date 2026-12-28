@@ -428,9 +428,37 @@ html[data-keyboard] [data-status-foot] {
 }
 
 /* Pure black at night (Settings → Appearance): the page and the bars true black, which an OLED screen leaves unlit, and the
-   raised surfaces a few steps above it, neutral rather than warm, so cards still read as cards. The words keep their ivory. */
+   raised surfaces a few steps above it, neutral rather than warm, so cards still read as cards. The words and the filled keys are plain white: ivory beside true
+   black read as green. */
 :root.dark.black {
   --background: #000000;
+  --foreground: #ffffff;
+  --card-foreground: #ffffff;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --secondary-foreground: #ffffff;
+  --accent-foreground: #ffffff;
+  --dusk: #ffffff;
+  --chart-1: #ffffff;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-accent-foreground: #ffffff;
+  --logo: #ffffff;
+  --primary-foreground: #111111;
+  --sidebar-primary-foreground: #111111;
+  --muted-foreground: #a0a0a0;
+  --chart-2: #a0a0a0;
+  --chart-3: #767676;
+  --chart-4: #4a4a4a;
+  --ring: #8f8f8f;
+  --sidebar-ring: #8f8f8f;
+  --glass-edge: rgb(255 255 255 / 0.07);
+  --glass-line: rgb(255 255 255 / 0.09);
+  --metal-top: #ffffff;
+  --metal-mid: #f4f4f4;
+  --metal-bottom: #dedede;
+  --metal-text: #111111;
+  --ribbon-turn: #888888;
   --card: #0b0b0b;
   --popover: #161616;
   --secondary: #171717;
@@ -587,6 +615,7 @@ html[data-theme-switch] *::after {
 .dark.black,
 .dark.black [data-chat-bubble] {
   --bubble-in: #1b1b1b;
+  --ink-bubble: #f4f4f4;
 }
 .dark [data-chat-bubble="outline"] {
   --bubble-in: var(--background);
@@ -600,7 +629,7 @@ html[data-theme-switch] *::after {
   --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.14);
 }
 .dark [data-chat-bubble="plain"] {
-  --bubble-out: #f2ede3;
+  --bubble-out: var(--foreground);
   --bubble-out-text: #1f1d1a;
   --read-on-out: #1f5fd8;
   --bubble-out-shadow: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent, 0 1px 2px rgb(0 0 0 / 0.3);
@@ -640,7 +669,7 @@ html[data-theme-switch] *::after {
 .dark [data-chat-bubble="pill"],
 .dark [data-chat-bubble="sticker"],
 .dark [data-chat-bubble="pop"] {
-  --bubble-out: #f2ede3;
+  --bubble-out: var(--foreground);
   --bubble-out-text: #1f1d1a;
   --read-on-out: #1f5fd8;
 }

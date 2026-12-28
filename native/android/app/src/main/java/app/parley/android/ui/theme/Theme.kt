@@ -71,6 +71,8 @@ data class Palette(
 ) {
     /** High contrast is on (Appearance). */
     val contrasted: Boolean get() = glassLine.alpha > 0.49f
+    /** Pure black: true black under plain greys. */
+    val pure: Boolean get() = dark && background == Color.Black && !contrasted
     /** The dark look as it comes (not high contrast): its fields and keys are told apart by their face alone, with no line round them. */
     val plainDark: Boolean get() = dark && glassLine.alpha < 0.3f
 }
@@ -243,7 +245,13 @@ object Motion {
 }
 
 /** globals.css .dark.black: Pure black (Appearance), the page black and the surfaces a near-black. */
-val Black = Dark.copy(background = Color(0xFF000000), card = Color(0xFF121212), surface = Color(0xFF121212), bubbleIn = Color(0xFF1B1B1B))
+/** Every warm tone of the dark look is a plain grey or white here: beside true black, cream read as green. */
+val Black = Dark.copy(
+    background = Color(0xFF000000), foreground = Color(0xFFFFFFFF), card = Color(0xFF121212), surface = Color(0xFF141414), muted = Color(0xFF1F1F1F), mutedForeground = Color(0xFFA0A0A0),
+    border = Color(0xFF2E2E2E), primary = Color(0xFFFFFFFF), onPrimary = Color(0xFF111111), bubbleIn = Color(0xFF1C1C1C), bubbleOut = Color(0xFFF4F4F4), bubbleOutText = Color(0xFF111111),
+    field = Color(0xFF171717), glass = Color(0xB81C1C1C), glassLine = Color(0x17FFFFFF), metalTop = Color(0xFFFFFFFF), metalMid = Color(0xFFF4F4F4), metalBottom = Color(0xFFDEDEDE), metalText = Color(0xFF111111),
+    chrome = Color(0xFF1C1C1C), fresh = Color(0xFFFFFFFF), freshInk = Color(0xFFFFFFFF), badge = Color(0xFFFFFFFF), badgeText = Color(0xFF111111), swipePin = Color(0xFF5A5A5A), swipeMute = Color(0xFF444444),
+)
 
 val LocalPalette = androidx.compose.runtime.compositionLocalOf { Light }
 

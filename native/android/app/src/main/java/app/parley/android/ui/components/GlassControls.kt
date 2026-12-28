@@ -173,7 +173,7 @@ fun GlassSwitch(on: Boolean, onChange: ((Boolean) -> Unit)? = null, modifier: Mo
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val painter = remember { if (lensAble) LensPainter() else null }
     val face = if (ground == Color.Unspecified) c.glassFace() else ground
-    val offTrack = if (c.contrasted) lerp(face, c.foreground, 0.5f) else if (c.dark) Color(0xFF524E48).copy(alpha = 0.9f).let { lerp(it, c.foreground, 0.08f) } else lerp(face, c.foreground, 0.14f)
+    val offTrack = if (c.contrasted) lerp(face, c.foreground, 0.5f) else if (c.dark) (if (c.pure) Color(0xFF4C4C4C) else Color(0xFF524E48)).copy(alpha = 0.9f).let { lerp(it, c.foreground, 0.08f) } else lerp(face, c.foreground, 0.14f)
     val onTrack = c.metalMid
     val knobOn = if (c.dark) c.metalText else Color.White
     var hit = modifier.size(63.dp, 28.dp)

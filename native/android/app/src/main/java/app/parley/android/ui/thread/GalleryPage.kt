@@ -101,28 +101,13 @@ object StagedMedia {
     fun remove(chatId: String, uri: Uri) { val left = of(chatId) - uri; if (left.isEmpty()) byChat.remove(chatId) else byChat[chatId] = left }
 }
 
-/**
- * Whether the picker's grid can be scrolled while it is collapsed. Android added it (setCollapsedModeScrollingEnabled) in a late
- * update of the picker, and off unless asked for; it is looked for by name, as the app is also built for phones without it.
- */
-@RequiresApi(34)
-private object GalleryScroll {
-    private val setter = runCatching { android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder::class.java.getMethod("setCollapsedModeScrollingEnabled", Boolean::class.javaPrimitiveType) }.getOrNull()
-        ?.takeIf { runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 23 }.getOrDefault(false) }
-    val whileCollapsed: Boolean get() = setter != null
-    fun allow(b: android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder): android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder {
-        setter?.let { m -> runCatching { m.invoke(b, true) } }
-        return b
-    }
-}
-
 object EmbeddedGallery {
     val available: Boolean by lazy {
         Build.VERSION.SDK_INT >= 34 && runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 15 }.getOrDefault(false)
     }
 
-    /** Where each tile of the + menu is on the screen, so the gallery can grow out of the one tapped. */
-    val tiles = HashMap<String, Rect>()
+    /** The Gallery key in the + menu, itself: where it is is asked as the gallery is drawn, as the dock may have grown since. */
+    var key: androidx.compose.ui.layout.LayoutCoordinates? = null
 }
 
 /**
@@ -133,7 +118,7 @@ object EmbeddedGallery {
 @OptIn(ExperimentalPhotoPickerComposeApi::class)
 @RequiresApi(34)
 @Composable
-internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, onBack: () -> Unit, onSend: (List<Uri>) -> Unit, onFail: () -> Unit, onAll: () -> Unit = {}, onCount: (Int) -> Unit = {}, tall: Boolean = false, onTall: (Boolean) -> Unit = {}) {
+internal fun GalleryPage(tint: Color, progress: MutableFloatState, onBack: () -> Unit, onLeave: () -> Unit = {}, onSend: (List<Uri>) -> Unit, onFail: () -> Unit, onAll: () -> Unit = {}, onCount: (Int) -> Unit = {}, tall: Boolean = false, onTall: (Boolean) -> Unit = {}) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     var picked by remember { mutableStateOf<List<Uri>>(emptyList()) }
@@ -148,10 +133,8 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
         onSelectionComplete = { if (picked.isNotEmpty()) onSend(picked) },
     )
     LaunchedEffect(Unit) {
-        // Collapsed, the phone's picker is a plain grid with no tabs over it, but on most phones it then doesn't scroll at all:
-        // only newer ones can be told to let it (GalleryScroll). Everywhere else it is opened whole, tabs and search with it,
-        // so all the photos can always be reached.
-        state.isExpanded = !GalleryScroll.whileCollapsed
+        // Always opened whole: collapsed, the phone's picker shows the latest few photos and its grid doesn't scroll.
+        state.isExpanded = true
         grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 340f)) { progress.floatValue = value.coerceIn(0f, 1f) }
     }
     // Shown once it has grown into place, and kept until it leaves: the picker is drawn by the phone over the app, so it can't
@@ -162,6 +145,8 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
         if (!leaving) {
             leaving = true
             ready = false
+            // The dock comes down with it, not after it.
+            onLeave()
             scope.launch {
                 grow.animateTo(0f, spring(dampingRatio = 1f, stiffness = 520f)) { progress.floatValue = value.coerceIn(0f, 1f) }
                 onBack()
@@ -169,16 +154,24 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
         }
     }
     androidx.activity.compose.BackHandler { back() }
-    var here by remember { mutableStateOf(Offset.Zero) }
-    BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { here = it.positionInWindow() }) {
+    val here = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+    BoxWithConstraints(Modifier.fillMaxSize().onGloballyPositioned { here[0] = it }) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
-        val start = from?.translate(-here.x, -here.y) ?: Rect(w / 2 - 80f, h / 2 - 80f, w / 2 + 80f, h / 2 + 80f)
+        val middle = Rect(w / 2 - 80f, h / 2 - 80f, w / 2 + 80f, h / 2 + 80f)
+        fun start(): Rect {
+            val key = EmbeddedGallery.key?.takeIf { it.isAttached } ?: return middle
+            val page = here[0]?.takeIf { it.isAttached } ?: return middle
+            val o = page.localPositionOf(key, Offset.Zero)
+            val z = page.localPositionOf(key, Offset(key.size.width.toFloat(), key.size.height.toFloat()))
+            return Rect(o.x, o.y, z.x, z.y)
+        }
         // The sheet: the tile's circle opening into the dock.
         Box(
             Modifier.fillMaxSize().drawBehind {
                 val k = grow.value
                 val kk = k.coerceIn(0f, 1f)
+                val start = start()
                 val r = Rect(
                     androidx.compose.ui.util.lerp(start.left, 0f, k), androidx.compose.ui.util.lerp(start.top, 0f, k),
                     androidx.compose.ui.util.lerp(start.right, w, k), androidx.compose.ui.util.lerp(start.bottom, h, k),
@@ -269,11 +262,11 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                             // The app's colour on the picker's ticks; a colour it won't take (too light or too dark) leaves its own.
                             runCatching {
                                 android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).let(GalleryScroll::allow)
+                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night)
                                     .setAccentColor(android.graphics.Color.pack(accent)).build()
                             }.getOrElse {
                                 android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).let(GalleryScroll::allow).build()
+                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).build()
                             }
                         },
                     )

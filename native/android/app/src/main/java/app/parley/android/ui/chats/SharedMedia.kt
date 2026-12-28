@@ -113,7 +113,7 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
     Box(Modifier.fillMaxSize().ground(P.colors)) {
         app.parley.android.ui.components.PillPage(header = { Column {
             BackHeader(t("info.media.title"), onBack = { nav.pop() })
-            Segmented(TABS, tab, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { tab = it }
+            app.parley.android.ui.components.Segmented(TABS, tab, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { tab = it }
         } }) { top, fade ->
             if (loaded == null) {
                 Spacer(Modifier.height(1.dp))
@@ -155,27 +155,6 @@ fun SharedMediaScreen(nav: Navigator, chatId: String) {
                     photos.map { it.second }, photos.indexOfFirst { it.second.src == r.src }.coerceAtLeast(0), { k -> photos.getOrNull(k)?.first?.let(whoOf) },
                     { k -> app.parley.android.ui.thread.ViewerActs(keep = keep, more = photos.getOrNull(k)?.first?.let(inChat).orEmpty()) },
                 ) { viewing = null }
-            }
-        }
-    }
-}
-
-/** Tabs drawn as one pill with a card that slides to the chosen one (iOS's segmented control). */
-@Composable
-private fun Segmented(options: List<Pair<String, String>>, chosen: String, modifier: Modifier = Modifier, onChoose: (String) -> Unit) {
-    val c = P.colors
-    BoxWithConstraints(modifier.fillMaxWidth().height(40.dp).glass(c, CircleShape).padding(4.dp)) {
-        val each = maxWidth / options.size
-        val at = animateDpAsState(each * options.indexOfFirst { it.first == chosen }.coerceAtLeast(0), spring(dampingRatio = 0.8f, stiffness = 600f), label = "segment")
-        Box(Modifier.offset { IntOffset(at.value.roundToPx(), 0) }.width(each).height(32.dp).clip(CircleShape).background(c.foreground.copy(alpha = if (c.dark) 0.16f else 0.10f)))
-        Row(Modifier.fillMaxSize()) {
-            options.forEach { (value, label) ->
-                Box(
-                    Modifier.weight(1f).height(32.dp).semantics { role = Role.Tab; selected = value == chosen }.press(scaleTo = 0.97f) { onChoose(value) },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Txt(label, P.type.subhead, weight = if (value == chosen) FontWeight.SemiBold else FontWeight.Medium, color = if (value == chosen) c.foreground else c.mutedForeground)
-                }
             }
         }
     }

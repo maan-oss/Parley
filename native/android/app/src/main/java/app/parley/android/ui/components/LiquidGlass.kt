@@ -192,7 +192,7 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
             setFloatUniform("tone", t[0], t[1], t[2], t[3])
             setFloatUniform("lights", if (c.dark) 0f else 0.03f, if (c.dark) 0f else 0.045f, 0f)
             setFloatUniform("paper", 0f)
-            veilOf(c.dark).let { v -> setFloatUniform("veil", if (c.dark) v[0] else 0.95f, (if (c.dark) 0.45f else 0.52f) * f.thick) }
+            veilOf(c.dark).let { v -> setFloatUniform("veil", if (c.dark) v[0] else 1f, (if (c.dark) 0.26f else 0.26f) * f.thick) }
             setFloatUniform("reach", 40f)
             setFloatUniform("tint", 0f, 0f, 0f, 0f)
             setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)

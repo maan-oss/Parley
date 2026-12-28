@@ -152,9 +152,9 @@ object GifShelf {
         val send = g.optJSONObject("send")
         val src = send?.optString("src") ?: g.optString("src")
         if (src.isNullOrEmpty()) return null
-        return Repo.Gif(g.optString("id"), g.optString("title"), g.optInt("w"), g.optInt("h"), g.optString("preview"), g.optString("still"), src, send?.optString("type") ?: g.optString("type"))
+        return Repo.Gif(g.optString("id"), g.optString("title"), g.optInt("w"), g.optInt("h"), g.optString("preview"), g.optString("still"), src, send?.optString("type") ?: g.optString("type"), g.optString("sharp"))
     }
-    private fun jsonOf(g: Repo.Gif) = JSONObject().put("id", g.id).put("title", g.title).put("w", g.w).put("h", g.h).put("preview", g.preview).put("still", g.still).put("src", g.src).put("type", g.type)
+    private fun jsonOf(g: Repo.Gif) = JSONObject().put("id", g.id).put("title", g.title).put("w", g.w).put("h", g.h).put("preview", g.preview).put("still", g.still).put("src", g.src).put("type", g.type).put("sharp", g.sharp)
 }
 
 /** What /api/gifs answered: no GIF search on this server, couldn't be reached, a page of GIFs, or GIPHY's categories. */
@@ -234,18 +234,15 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
         loadingMore = false
         if (more is GifAnswer.Page) GifSearch.lists[key] = GifAnswer.Page((page.gifs + more.gifs).distinctBy { it.id }, more.next)
     }
-    Column(Modifier.fillMaxSize()) {
-        if (giphy) {
-            Column(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                PanelSearch(q, { q = it }, t("thread.gif.search"), Modifier)
-                ViewChips(if (words.isNotEmpty()) null else shown) { v -> GifSearch.view = v; q = "" }
-            }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-        }
-        Box(Modifier.weight(1f).fillMaxWidth()) {
+    app.parley.android.ui.components.GlassHead(c.surface, 64.dp, Modifier.fillMaxSize(), key = key, head = {
+        if (giphy) Column(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            PanelSearch(q, { q = it }, t("thread.gif.search"), Modifier)
+            if (words.isEmpty()) ViewChips(shown) { v -> GifSearch.view = v; q = "" }
+        } else Spacer(Modifier.height(4.dp))
+    }) { top ->
             val onGiphy = giphy && (words.isNotEmpty() || shown != "yours")
             when {
-                !onGiphy -> YourGifs(onPick, onMake)
+                !onGiphy -> YourGifs(top, onPick, onMake)
                 current is GifAnswer.Error || current is GifAnswer.Off -> Column(Modifier.fillMaxSize().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Txt(t("thread.gif.unreachable"), P.type.footnote.copy(fontSize = 13.5.sp), color = c.mutedForeground, align = TextAlign.Center)
                     Spacer(Modifier.height(12.dp))
@@ -259,7 +256,8 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                 }
                 // While the results come, the area is simply empty: nothing pulses on open.
                 current == null -> Box(Modifier.fillMaxSize())
-                current is GifAnswer.Categories -> LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 64.dp)) {
+                current is GifAnswer.Categories -> LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top + 2.dp, bottom = 64.dp)) {
+                    item(key = "by") { By() }
                     current.list.chunked(2).forEachIndexed { r, row ->
                         item(key = "c$r") {
                             Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -279,10 +277,12 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                         columns = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells.Fixed(2),
                         state = grid,
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 64.dp),
+                        contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top + 2.dp, bottom = 64.dp),
                         verticalItemSpacing = 6.dp,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
+                        // GIPHY's terms ask for its name wherever its GIFs are searched and shown.
+                        item(key = "by", span = androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan.FullLine) { By() }
                         items(current.gifs.size, key = { current.gifs[it].id }) { i ->
                             val g = current.gifs[i]
                             GiphyTile(g, Modifier.fillMaxWidth().aspectRatio(1f / shapeOf(g.w, g.h)), onPick)
@@ -290,51 +290,20 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                     }
                 }
             }
-        }
-        if (giphy && (words.isNotEmpty() || shown != "yours")) {
-            // GIPHY's terms ask for its name wherever its GIFs are searched and shown.
-            Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-            Box(Modifier.fillMaxWidth().height(28.dp), contentAlignment = Alignment.Center) {
-                Txt(t("thread.gif.powered").uppercase(), P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 12.sp, letterSpacing = 0.6.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
-            }
-        }
     }
 }
+
+@Composable
+private fun By() = Txt(t("thread.gif.powered"), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp, top = 2.dp, bottom = 4.dp))
 
 /** A tile's height for its width, kept between a wide strip and a tall card so the columns stay even. */
 private fun shapeOf(w: Int, h: Int): Float = (if (w > 0 && h > 0) h.toFloat() / w else 0.75f).coerceIn(0.5f, 1.5f)
 
-/** Your GIFs, Trending and Categories, a metal pill under the one shown (gif-panel.tsx ViewChip). */
+/** Your GIFs, Trending and Categories: the app's one row of tabs, its lens held and slid as anywhere. */
 @Composable
-private fun ViewChips(shown: String?, onView: (String) -> Unit) {
-    val c = P.colors
-    val views = listOf(Triple("yours", Lucide.heart, "thread.gif.yours"), Triple("trending", Lucide.flame, "thread.gif.trending"), Triple("categories", Lucide.layoutGrid, "thread.gif.categories"))
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val gap = 4.dp
-        val w = (maxWidth - gap * 2) / 3
-        val at = views.indexOfFirst { it.first == shown }
-        val slide = remember { Animatable(at.coerceAtLeast(0).toFloat()) }
-        val show = remember { Animatable(if (at >= 0) 1f else 0f) }
-        LaunchedEffect(at) {
-            if (at >= 0) { launch { show.animateTo(1f, androidx.compose.animation.core.tween(120)) }; slide.animateTo(at.toFloat(), androidx.compose.animation.core.tween(160, easing = Motion.Ease)) }
-            else show.animateTo(0f, androidx.compose.animation.core.tween(120))
-        }
-        Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value).roundToInt(), 0) }.width(w).height(32.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value }.metal(c, CircleShape, lifted = false))
-        Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
-            for ((id, icon, label) in views) {
-                val on = id == shown
-                Row(
-                    Modifier.width(w).height(32.dp).clip(CircleShape).press(scaleTo = 0.96f) { onView(id) }.padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
-                ) {
-                    Icon(icon, if (on) c.metalText else c.mutedForeground, size = 14.dp, stroke = 2f)
-                    Spacer(Modifier.width(6.dp))
-                    Txt(t(label), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = if (on) c.metalText else c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
-                }
-            }
-        }
-    }
-}
+private fun ViewChips(shown: String?, onView: (String) -> Unit) = app.parley.android.ui.components.Segmented(
+    listOf("yours" to t("thread.gif.yours"), "trending" to t("thread.gif.trending"), "categories" to t("thread.gif.categories")), shown ?: "", Modifier.fillMaxWidth(), tall = 36.dp, onChoose = onView,
+)
 
 /** The handlers every tile shares: a tap sends, a long press opens its menu (gif-panel.tsx tileHandlers). */
 @OptIn(ExperimentalFoundationApi::class)
@@ -365,7 +334,7 @@ private fun GiphyTile(g: Repo.Gif, modifier: Modifier, onPick: (GifSend) -> Unit
     val repo = ParleyApp.instance.repo
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     Box(modifier.gifTile(if (g.title.isNotBlank()) t("thread.gif.sendNamed", "title" to g.title) else t("thread.gif.send"), { onPick(GifSend.Giphy(g)) }) { rect -> giphyMenu(g, rect) }) {
-        AnimatedFile(if (still) g.still else g.preview, Modifier.matchParentSize()) { repo.gifBytes(it) }
+        AnimatedFile(if (still) g.still else g.preview, Modifier.matchParentSize(), sharp = if (still) "" else g.sharp) { repo.gifBytes(it) }
     }
 }
 
@@ -382,7 +351,7 @@ private fun CategoryTile(name: String, gif: Repo.Gif?, modifier: Modifier, onOpe
     val repo = ParleyApp.instance.repo
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     Box(modifier.aspectRatio(16f / 10f).clip(RoundedCornerShape(12.dp)).background(P.colors.foreground.copy(alpha = 0.06f)).semantics { contentDescription = t("thread.gif.categoryLabel", "name" to name) }.press(scaleTo = 0.96f, onClick = onOpen)) {
-        if (gif != null) AnimatedFile(if (still) gif.still else gif.preview, Modifier.matchParentSize()) { repo.gifBytes(it) }
+        if (gif != null) AnimatedFile(if (still) gif.still else gif.preview, Modifier.matchParentSize(), sharp = if (still) "" else gif.sharp) { repo.gifBytes(it) }
         Box(Modifier.matchParentSize().background(Brush.verticalGradient(0f to Color.Transparent, 0.5f to Color.Black.copy(alpha = 0.2f), 1f to Color.Black.copy(alpha = 0.7f))))
         Txt(name.replaceFirstChar { it.titlecase() }, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.align(Alignment.BottomStart).padding(horizontal = 8.dp, vertical = 6.dp))
     }
@@ -390,7 +359,7 @@ private fun CategoryTile(name: String, gif: Repo.Gif?, modifier: Modifier, onOpe
 
 /** Your GIFs (gif-panel.tsx YourGifs): Recent (one row of three), Favourites, and Made by you, which starts with Make a GIF. */
 @Composable
-private fun YourGifs(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
+private fun YourGifs(top: androidx.compose.ui.unit.Dp, onPick: (GifSend) -> Unit, onMake: () -> Unit) {
     val c = P.colors
     val version = GifShelf.version
     val recent = remember(version) { GifShelf.recent() }
@@ -398,7 +367,7 @@ private fun YourGifs(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
     val heading = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp)
     @Composable
     fun title(key: String) = Txt(t(key), heading, color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 6.dp))
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = 10.dp)) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top, bottom = 64.dp)) {
         if (recent.isNotEmpty()) item(key = "recent") {
             Column {
                 title("thread.gif.recent")

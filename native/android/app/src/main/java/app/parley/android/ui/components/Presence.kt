@@ -185,7 +185,7 @@ internal fun BoxScope.ModePicker(size: Dp, grown: (Float) -> Unit = {}) {
             },
     ) {
         // The tray, grown out of the dot: a white pill the keys sit in. Folded, it is the ring round the dot.
-        val trayFace = if (c.dark) Color(0xFF2B2925) else Color.White
+        val trayFace = if (c.pure) Color(0xFF242424) else if (c.dark) Color(0xFF2B2925) else Color.White
         Box(
             Modifier.align(Alignment.Center).wrapContentSize(Alignment.CenterStart, unbounded = true)
                 .layout { m, _ ->

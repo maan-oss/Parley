@@ -114,6 +114,13 @@ object Fmt {
     }
 
     fun date(ts: Long): String { ready(); return fullDate.format(ts) }
+    /** A day and a time, short enough for one line: the year only where it isn't this one. */
+    fun dayTime(ts: Long): String {
+        ready()
+        val a = java.util.Calendar.getInstance(); val b = java.util.Calendar.getInstance().apply { timeInMillis = ts }
+        val skeleton = if (a.get(java.util.Calendar.YEAR) == b.get(java.util.Calendar.YEAR)) "d MMM" else "d MMM y"
+        return java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(javaLocale, skeleton.replace(" ", "")), javaLocale).format(java.util.Date(ts)) + ", " + clock(ts)
+    }
     fun dateTime(ts: Long): String { ready(); return fullDateTime.format(ts) }
     fun number(n: Number): String { ready(); return count.format(n) }
 

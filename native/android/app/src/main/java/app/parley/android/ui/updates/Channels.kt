@@ -114,9 +114,10 @@ fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
     // The website's Channels part: a heading with a + to make one, the ones followed (or a card saying they show here), then
     // Discover, a card of channels to follow.
     item(key = "channels-label") {
-        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 18.dp, top = 22.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Its + stands under the one on My updates' card: 16 for the card, 12 inside it.
+        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 28.dp, top = 22.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("channels.navLabel"), P.type.title.copy(fontSize = 19.sp, lineHeight = 28.5.sp, letterSpacing = 0.sp), modifier = Modifier.weight(1f))
-            app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { nav.push(Route.NewChannel) }
+            app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { newChannel(nav) }
         }
     }
     val following = overview?.list("following").orEmpty()
@@ -226,7 +227,7 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
     // Making one's own is the + at the top, as on Updates, not a card above the channels to follow.
     PillPage(header = {
         BackHeader(t("channels.navLabel"), onBack = { nav.pop() }) {
-            app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { nav.push(Route.NewChannel) }
+            app.parley.android.ui.components.CircleButton(Lucide.plus, t("channels.create.title")) { newChannel(nav) }
         }
     }) { top, fade ->
         LazyColumn(Modifier.fillMaxSize().then(fade), contentPadding = PaddingValues(top = top, bottom = 32.dp)) {
@@ -247,28 +248,25 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
     }
 }
 
-/** A new channel: its name and what it's about. Anyone can find and follow it. */
-@Composable
-fun NewChannelScreen(nav: Navigator) {
+/** A new channel: its name and what it's about, in a drawer no taller than that. Anyone can find and follow it. */
+fun newChannel(nav: Navigator) = app.parley.android.ui.components.Sheets.show(t("channels.create.title")) { close ->
     val repo = ParleyApp.instance.repo
-    val scope = rememberCoroutineScope()
     var name by remember { mutableStateOf("") }
     var about by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().ground(P.colors).imePadding()) {
-        BackHeader(t("channels.create.title"), onBack = { nav.pop() })
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Field(name, { if (it.length <= 40) name = it }, t("channels.create.name"))
-            Field(about, { if (it.length <= 240) about = it }, t("groups.community.about"), lines = 3)
-            Spacer(Modifier.height(6.dp))
-            PrimaryButton(if (busy) t("channels.native.making") else t("channels.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
-                busy = true
-                scope.launch {
-                    val res = repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", name.trim()).put("description", about.trim()).put("visibility", "discoverable")).toString())
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Field(name, { if (it.length <= 40) name = it }, t("channels.create.name"))
+        Field(about, { if (it.length <= 240) about = it }, t("groups.community.about"), lines = 2)
+        Spacer(Modifier.height(2.dp))
+        PrimaryButton(if (busy) t("channels.native.making") else t("channels.create"), Modifier.fillMaxWidth(), enabled = name.isNotBlank() && !busy) {
+            busy = true
+            repo.scope.launch {
+                val res = repo.action("createChannelAction", JSONArray().put(JSONObject().put("name", name.trim()).put("description", about.trim()).put("visibility", "discoverable")).toString())
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                     busy = false
                     val id = res?.optString("channelId").orEmpty()
                     if (res?.optBoolean("ok") == true && id.isNotEmpty()) {
-                        nav.pop()
+                        close()
                         nav.push(Route.Channel(id))
                     } else Toasts.show(app.parley.android.ui.settings.failText(res))
                 }

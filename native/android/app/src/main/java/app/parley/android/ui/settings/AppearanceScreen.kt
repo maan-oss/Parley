@@ -179,7 +179,7 @@ fun AppearanceScreen(nav: Navigator) {
                         // Once the menu has gone, so it isn't in the picture the new colours open over.
                         scope.launch { kotlinx.coroutines.withTimeoutOrNull(1200) { while (Menus.spec != null) kotlinx.coroutines.delay(16) }; ThemeReveal.run(turns = true) { set(JSONObject().put("theme", if (dark) "light" else "dark")) } }
                     },
-                    if (changed) MenuItem("reset", t("settings.qr.resetAction"), Lucide.rotateCcw, divider = true) { set(JSONObject().put("messageSize", MESSAGE_SIZE).put("bubbleCorners", BUBBLE_CORNERS)) } else null,
+                    if (changed) MenuItem("reset", t("settings.qr.resetAction"), Lucide.rotateCcw, divider = true, danger = true) { set(JSONObject().put("messageSize", MESSAGE_SIZE).put("bubbleCorners", BUBBLE_CORNERS)) } else null,
                 ), anchor = at))
             }
         }) {

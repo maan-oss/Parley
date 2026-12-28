@@ -147,10 +147,19 @@ object Menus {
         awaitPointerEventScope {
             while (true) {
                 val e = awaitPointerEvent(androidx.compose.ui.input.pointer.PointerEventPass.Initial)
-                e.changes.firstOrNull { it.pressed && !it.previousPressed }?.let { touch = it.position; touchAt = android.os.SystemClock.uptimeMillis() }
+                val ch = e.changes.firstOrNull() ?: continue
+                if (ch.pressed && !ch.previousPressed) {
+                    touch = ch.position; touchAt = android.os.SystemClock.uptimeMillis(); finger = true
+                    slide?.press(ch.position, true)
+                } else if (ch.pressed) { touch = ch.position; slide?.move(ch.position, viewConfiguration.touchSlop) }
+                else if (ch.previousPressed) { finger = false; slide?.release(ch.position) }
             }
         }
     }
+
+    /** A finger is down now, and the menu that follows it. */
+    private var finger = false
+    private var slide: MenuSlide? = null
 
     private var seq = 0
     var shownSeq by mutableStateOf(0)
@@ -516,7 +525,25 @@ object Menus {
     private fun CardBody(spec: MenuSpec) {
         val c = P.colors
         var open by remember(spec) { mutableStateOf<String?>(null) }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(6.dp)) {
+        val hand = androidx.compose.ui.platform.LocalHapticFeedback.current
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val touchy = remember(spec) { MenuSlide { hand.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove) } }
+        val clock = remember(touchy) { Clock(scope) { touchy.step(it) } }
+        androidx.compose.runtime.DisposableEffect(touchy, leaving) {
+            touchy.wake = { clock.wake() }
+            if (!leaving) { slide = touchy; if (finger) touchy.press(touch, false) } else touchy.cancel()
+            onDispose { if (slide === touchy) slide = null }
+        }
+        val scroll = rememberScrollState()
+        val scrolls = scroll.maxValue in 1 until Int.MAX_VALUE
+        touchy.scrolls = scrolls
+        androidx.compose.runtime.CompositionLocalProvider(LocalMenuSlide provides touchy) { Column(
+            Modifier.verticalScroll(scroll, enabled = scrolls).padding(6.dp).onGloballyPositioned { touchy.column = it }
+                .drawBehind {
+                    clock.tick
+                    touchy.pill(size.width)?.let { (r, a) -> drawRoundRect(c.foreground.copy(alpha = (if (c.dark) 0.14f else 0.09f) * a), r.topLeft, r.size, androidx.compose.ui.geometry.CornerRadius(minOf(26.dp.toPx(), r.height / 2f))) }
+                },
+        ) {
             // What is being picked, over a few to pick from.
             if (spec.title != null && spec.items.any { it.checked != null }) Txt(spec.title, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.foreground.copy(alpha = 0.73f), weight = FontWeight.Medium, maxLines = 2, modifier = Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 9.dp, bottom = 7.dp))
             spec.note?.let {
@@ -546,7 +573,7 @@ object Menus {
                     }
                 } else CardRow(item) { pick(item) }
             }
-        }
+        } }
     }
 
     @Composable
@@ -583,15 +610,20 @@ object Menus {
         val pressed by source.collectIsPressedAsState()
         val color = if (item.danger) c.danger else c.foreground
         val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
-        val lit by androidx.compose.animation.core.animateFloatAsState(if (pressed) 1f else 0f, tween(if (pressed) 60 else 180), label = "lit")
+        val touchy = LocalMenuSlide.current
+        val me = remember { Any() }
+        val choose by androidx.compose.runtime.rememberUpdatedState { if (chevron < 0) feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); onClick() }
+        if (touchy != null) androidx.compose.runtime.DisposableEffect(touchy) { touchy.rows[me] = MenuSlide.Row { choose() }; onDispose { touchy.rows.remove(me) } }
+        val lit by androidx.compose.animation.core.animateFloatAsState(if (pressed && touchy == null) 1f else 0f, tween(if (pressed) 60 else 180), label = "lit")
         Row(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 44.dp)
+                .onGloballyPositioned { touchy?.rows?.get(me)?.at = it }
                 .clip(RoundedCornerShape(22.dp))
                 .background(tint)
                 .drawBehind { if (lit > 0f) drawRect(c.foreground.copy(alpha = 0.1f * lit)) }
-                .clickable(interactionSource = source, indication = null) { if (chevron < 0) feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); onClick() }
+                .clickable(interactionSource = source, indication = null) { choose() }
                 .semantics { role = if (item.checked != null) Role.RadioButton else Role.Button; item.checked?.let { selected = it } }
                 .padding(horizontal = 14.dp, vertical = 5.dp),
             verticalAlignment = Alignment.CenterVertically,

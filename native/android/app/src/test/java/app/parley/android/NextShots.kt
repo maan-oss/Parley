@@ -280,4 +280,59 @@ class NextShots {
         tap(compose.onAllNodesWithContentDescription(t("thread.schedule.nextMonth")).onLast()); step("ev-mon", 8, 48)
         compose.mainClock.autoAdvance = true
     }
+
+    // ----- 29 December: tabs held, a finger down a menu, panels that go under glass, pure black -----
+
+    private fun look(dark: Boolean, black: Boolean) { compose.runOnUiThread { repo.changeSettings(org.json.JSONObject().put("theme", if (dark) "dark" else "light").put("darkBlack", black)) }; settle(900) }
+
+    @Test fun tabsHeld() {
+        chat(); compose.setContent { Dressed() }; compose.waitForIdle(); keys(0); settle(2500)
+        for ((i, l) in listOf(false to false, true to true).withIndex()) {
+            look(l.first, l.second)
+            compose.mainClock.autoAdvance = false
+            val y = 852f * 3 - 120f - 90f
+            compose.onRoot().performTouchInput { down(Offset(width * 0.2f, y)) }; step("tb-$i-dn", 6, 48)
+            for (k in 1..6) { compose.onRoot().performTouchInput { moveTo(Offset(width * (0.2f + 0.09f * k), y)) }; settle(50); if (k % 2 == 0) shot("tb-$i-mv$k") }
+            settle(600); shot("tb-$i-over"); compose.onRoot().performTouchInput { up() }; step("tb-$i-up", 8, 48)
+            compose.mainClock.autoAdvance = true
+            compose.runOnUiThread { Tabs.current = Tab.Chats }; settle(700)
+        }
+    }
+
+    @Test fun menuFinger() {
+        chat(); compose.runOnUiThread { }; Tabs.current = Tab.Updates; Tabs.opened.add(Tab.Updates); compose.setContent { Dressed() }; compose.waitForIdle(); keys(0); settle(3000); shot("mf-page")
+        compose.mainClock.autoAdvance = false
+        fun more() = tap(compose.onAllNodesWithContentDescription(t("common.more")).onFirst())
+        more(); step("mf-in", 12, 32); settle(700); shot("mf-up")
+        val a = compose.onAllNodesWithText(t("status.privacyButton"), useUnmergedTree = true).onLast().fetchSemanticsNode().boundsInRoot
+        val b = compose.onAllNodesWithText(t("channels.create.title"), useUnmergedTree = true).onLast().fetchSemanticsNode().boundsInRoot
+        compose.onRoot().performTouchInput { down(a.center) }; settle(150); shot("mf-on1")
+        for (k in 1..5) { compose.onRoot().performTouchInput { moveTo(a.center + (b.center - a.center) * (k / 5f)) }; settle(50); shot("mf-sl$k") }
+        settle(400); shot("mf-on2"); compose.onRoot().performTouchInput { up() }; step("mf-out", 10, 32)
+        compose.mainClock.autoAdvance = true
+        waitFor("the new channel drawer") { Sheets.open }; settle(1200); shot("mf-channel")
+    }
+
+    @Test fun panels() {
+        val r = chat(); app.parley.android.ui.thread.EmojiSet.tab = "emoji"; open(r)
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.emoji")).onLast()); settle(3000); shot("pn-emoji")
+        fun up(by: Float = 0.2f) { compose.onRoot().performTouchInput { swipe(Offset(width * 0.5f, height * 0.85f), Offset(width * 0.5f, height * (0.85f - by)), 300) }; settle(900) }
+        fun down(by: Float = 0.2f) { compose.onRoot().performTouchInput { swipe(Offset(width * 0.5f, height * 0.65f), Offset(width * 0.5f, height * (0.65f + by)), 300) }; settle(200) }
+        up(); up(); shot("pn-emoji-s")
+        tap(compose.onAllNodesWithText(t("thread.emoji.stickers"), useUnmergedTree = true).onLast()); settle(9000); shot("pn-stick"); up(); shot("pn-stick-s")
+        tap(compose.onAllNodesWithText(t("thread.emoji.gifs"), useUnmergedTree = true).onLast()); settle(1500)
+        tap(compose.onAllNodesWithText(t("thread.gif.trending"), useUnmergedTree = true).onLast()); settle(4500); shot("pn-gif"); up(); up(); shot("pn-gif-s"); down(); shot("pn-gif-b1"); down(); shot("pn-gif-b2")
+        look(true, true); settle(500); shot("pn-gif-black")
+    }
+
+    @Test fun black() {
+        chat(); compose.setContent { Dressed() }; compose.waitForIdle(); keys(0); settle(2000); look(true, true); shot("bk-chats")
+        compose.runOnUiThread { Tabs.current = Tab.Settings; Tabs.opened.add(Tab.Settings) }; settle(1500); shot("bk-settings")
+        val nav = app.parley.android.ui.nav.Navigator.here!!.get()!!
+        compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Devices) }; settle(2500); shot("bk-devices")
+        tap(compose.onAllNodesWithText(t("settings.mode.online").replaceFirstChar { it.titlecase() }, substring = true, useUnmergedTree = true).onFirst()); settle(1500); shot("bk-device")
+        compose.runOnUiThread { Sheets.close() }; settle(800); look(false, false); shot("bk-devices-day")
+        compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Appearance); repo.changeSettings(org.json.JSONObject().put("messageSize", 19)) }; settle(1500)
+        tap(compose.onAllNodesWithContentDescription(t("common.more")).onLast()); settle(1200); shot("bk-reset")
+    }
 }

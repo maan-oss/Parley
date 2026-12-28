@@ -188,7 +188,7 @@ private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: 
         // color-mix(in oklab, tone 13%, transparent) on the dock's surface, and the icon in tone 92% with the ink.
         Box(
             Modifier.size(tile)
-                .then(if (item.key == "gallery") Modifier.androidxOnPlaced { EmbeddedGallery.tiles[item.key] = it } else Modifier)
+                .then(if (item.key == "gallery") Modifier.onGloballyPositioned { EmbeddedGallery.key = it } else Modifier)
                 .clip(CircleShape).background(lerp(c.surface, tone, 0.13f)),
             contentAlignment = Alignment.Center,
         ) {
@@ -256,6 +256,8 @@ internal fun ComposerDock(
     // The gallery's own height: a little over half the screen, as a drawer of photos opens, and pulled up by its bar, the whole of
     // it under the status bar. Its photos scroll at either.
     var galleryTall by remember { mutableStateOf(false) }
+    var galleryGoes by remember { mutableStateOf(false) }
+    if (!gallery && galleryGoes) galleryGoes = false
     if (!gallery && galleryTall) galleryTall = false
     val galleryH = if (galleryTall) win.height - (app.parley.android.ui.components.pageTop() + app.parley.android.ui.components.framedRoom()).let { with(density) { (it + 72.dp).roundToPx() } } else maxOf(base, (win.height * 0.58f).toInt())
     // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
@@ -277,8 +279,8 @@ internal fun ComposerDock(
     // The keys coming up in its place, what is in it goes down out of their way at once, rather than standing over them as they rise.
     val sink = remember { Animatable(0f) }
     // One sequence for every move, so two can never pull against each other.
-    androidx.compose.runtime.LaunchedEffect(open, kind == "emoji", tall, gallery, galleryH) {
-        val want = if (!open) 0 else if (gallery) galleryH else if (tall) tallH else if (kind == "emoji") emojiH else base
+    androidx.compose.runtime.LaunchedEffect(open, kind == "emoji", tall, gallery && !galleryGoes, galleryH) {
+        val want = if (!open) 0 else if (gallery && !galleryGoes) galleryH else if (tall) tallH else if (kind == "emoji") emojiH else base
         if (open) { laidOut = maxOf(laidOut, want); sink.snapTo(0f) }
         val keysNow = ime.getBottom(density)
         when {
@@ -427,10 +429,10 @@ internal fun ComposerDock(
                     }
                     if (gallery && galleryItem != null && android.os.Build.VERSION.SDK_INT >= 34) {
                         GalleryPage(
-                            from = EmbeddedGallery.tiles["gallery"],
                             tint = lerp(c.surface, TONES["gallery"] ?: c.foreground, 0.13f),
                             progress = galleryK,
-                            onBack = { gallery = false; tall = false; galleryK.floatValue = 0f },
+                            onBack = { gallery = false; galleryGoes = false; tall = false; galleryK.floatValue = 0f },
+                            onLeave = { galleryTall = false; galleryGoes = true },
                             onSend = { uris -> onClose(); galleryItem.onPicked?.invoke(uris) },
                             onFail = { gallery = false; tall = false; galleryK.floatValue = 0f; onRunAttach(galleryItem) },
                             onAll = { onClose(); onRunAttach(galleryItem) },

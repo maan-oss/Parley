@@ -307,7 +307,7 @@ internal object StickerTrends {
 
 /** One of GIPHY's tabs: four across, more coming as its end nears; a tap sends one, a hold shows it large with Save. */
 @Composable
-private fun TrendPage(topic: String, onPick: (StickerPick) -> Unit, onBrowse: (() -> Unit)?, modifier: Modifier) {
+private fun TrendPage(topic: String, top: androidx.compose.ui.unit.Dp, onPick: (StickerPick) -> Unit, onBrowse: (() -> Unit)?, modifier: Modifier) {
     val c = P.colors
     val words = StickerTrends.wordsOf(topic)
     var retry by remember { mutableIntStateOf(0) }
@@ -322,7 +322,7 @@ private fun TrendPage(topic: String, onPick: (StickerPick) -> Unit, onBrowse: ((
         Box(Modifier.weight(1f).fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }) {
             if (now is GifAnswer.Page) androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
                 androidx.compose.foundation.lazy.grid.GridCells.Fixed(4), Modifier.fillMaxSize().browses(onBrowse), state = grid,
-                contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 64.dp),
+                contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top, bottom = 64.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 // GIPHY's terms ask for its name wherever its stickers are shown.
@@ -405,7 +405,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     val tick = stickerClock(playing)
     // The section the list is on, unless a tap on the bar is still taking it to the one picked.
     var jumping by remember { mutableStateOf<String?>(null) }
-    val scrolled by remember(sections) { derivedStateOf { sections.getOrElse((list.firstVisibleItemIndex - 1).coerceAtLeast(0)) { sections.last() } } }
+    val scrolled by remember(sections) { derivedStateOf { sections.getOrElse(((list.under()?.index ?: 0) - 1).coerceAtLeast(0)) { sections.last() } } }
     val active = topic ?: jumping ?: scrolled
     // The bar: the recent ones and yours, then what is trending and its topics, then the packs.
     val tabs = if (!giphy) sections else sections.filter { it == RECENT || it == YOURS } + StickerTrends.topics + sections.filter { it != RECENT && it != YOURS }
@@ -416,7 +416,8 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     val searchRow: @Composable () -> Unit = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 2.dp, end = 2.dp, top = 8.dp, bottom = 2.dp)) }
     val tiles = remember { PeekTiles() }
     androidx.compose.runtime.CompositionLocalProvider(LocalPeekTiles provides tiles) {
-    Column(Modifier.fillMaxSize().peeks(tiles)) {
+    val stuck by remember(sections) { derivedStateOf { val u = list.under(); if (u == null || u.index < 1 || u.offset > -4) null else sections.getOrNull(u.index - 1) } }
+    app.parley.android.ui.components.GlassHead(c.surface, foot, Modifier.fillMaxSize().peeks(tiles), key = topic to (results == null), under = if (topic == null && results == null) 14.dp else 0.dp, head = { Column {
         if (results == null) {
             SectionBar(tabs, active, Modifier.padding(top = 6.dp, bottom = 6.dp)) { s ->
                 if (s in StickerTrends.topics) { topic = s; return@SectionBar }
@@ -428,11 +429,12 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     try { list.scrollToItem(at + 1) } finally { delay(60); jumping = null }
                 }
             }
-            Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+            SectionHeading(if (topic == null) stuck?.let { sectionName(it) } else null)
         }
+    } }) { top ->
         val heading = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp)
         if (results != null) {
-            LazyColumn(Modifier.fillMaxWidth().weight(1f).browses(onBrowse), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
+            LazyColumn(Modifier.fillMaxSize().browses(onBrowse), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top, bottom = foot)) {
                 item(key = "search") { searchRow() }
                 item {
                     if (results.isEmpty()) Box(Modifier.fillMaxWidth().height(120.dp).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
@@ -440,12 +442,10 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     } else Box(Modifier.padding(top = 6.dp)) { Grid(results.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, onPick) } }
                 }
             }
-            return@Column
+            return@GlassHead
         }
-        topic?.let { k -> TrendPage(k, onPick, onBrowse, Modifier.fillMaxWidth().weight(1f)); return@Column }
-        val stuck by remember(sections) { derivedStateOf { if (list.firstVisibleItemIndex < 1 || list.firstVisibleItemScrollOffset < 4) null else sections.getOrNull(list.firstVisibleItemIndex - 1) } }
-        Box(Modifier.fillMaxWidth().weight(1f)) {
-        LazyColumn(Modifier.fillMaxSize().browses(onBrowse), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
+        topic?.let { k -> TrendPage(k, top, onPick, onBrowse, Modifier.fillMaxSize()); return@GlassHead }
+        LazyColumn(Modifier.fillMaxSize().browses(onBrowse), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top, bottom = foot)) {
             // The search is the first thing in the list, and goes up with it.
             item(key = "search") { searchRow() }
             for (s in sections) item(key = s) {
@@ -467,8 +467,6 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     }
                 }
             }
-        }
-        SectionHeading(stuck?.let { sectionName(it) })
         }
     }
     }

@@ -134,6 +134,7 @@ fun TitledList(
         }
     }
     KeepPlace(state, folded)
+    val low = pageFoot()
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().nestedScroll(connection)) {
         val padTop = with(density) {
@@ -145,7 +146,7 @@ fun TitledList(
             state = state,
             // Not drawn until the header has been measured: on a tab's first open the list was drawn for a frame from the top of the
             // screen, under the title, before its padding was known, and showed as a flash of something else.
-            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }.glassTop(P.colors, shown = { maxOf(morph, fold.value) }) { headH.toFloat() },
+            modifier = Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (composedHeadH > 0) 1f else 0f }.glassTop(P.colors, shown = { maxOf(morph, fold.value) }, foot = if (bottom > 0.dp) ({ (bottom + low - 22.dp).toPx() }) else null) { headH.toFloat() },
             // A tab's list clears the floating tab bar and the phone's own navigation bar under it (3-button phones have a tall
             // one), with room to spare, so the last row (Sign out) scrolls fully into view.
             contentPadding = PaddingValues(top = padTop, bottom = if (bottom > 0.dp) bottom + app.parley.android.ui.components.pageFoot() + 16.dp else bottom),
@@ -257,43 +258,85 @@ fun Modifier.stepsAside(gone: () -> Float): Modifier = this
  * where that starts, and thins under a breath of the page's own colour so the name and the keys over it are read. [head]: the px from
  * the top where the page's first thing rests; the glass has melted away just under it. [shown]: 0 to 1, how much of it is there.
  */
-fun Modifier.glassTop(c: app.parley.android.ui.theme.Palette, wash: Float = if (c.contrasted) 0.9f else if (c.dark) 0.58f else 0.56f, shown: androidx.compose.ui.unit.Density.() -> Float = { 1f }, head: androidx.compose.ui.unit.Density.() -> Float): Modifier = this
+fun Modifier.glassTop(
+    c: app.parley.android.ui.theme.Palette, wash: Float = if (c.contrasted) 0.9f else if (c.dark) 0.58f else 0.56f, shown: androidx.compose.ui.unit.Density.() -> Float = { 1f },
+    /** What the page is on, where that isn't the page's own colour (a drawer, a panel). */
+    ground: Color = c.background,
+    /** The same at the foot: how tall it is there, and how much of it. */
+    foot: (androidx.compose.ui.unit.Density.() -> Float)? = null, footShown: androidx.compose.ui.unit.Density.() -> Float = { 1f },
+    head: androidx.compose.ui.unit.Density.() -> Float,
+): Modifier = this
     .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
     .drawWithCache {
         val all = obtainGraphicsLayer()
         val soft = obtainGraphicsLayer()
+        val softFoot = if (foot == null) null else obtainGraphicsLayer()
         val blurs = android.os.Build.VERSION.SDK_INT >= 31
         onDrawWithContent {
             val k = shown().coerceIn(0f, 1f)
-            val deep = kotlin.math.min(head() + 8.dp.toPx(), size.height)
-            if (k <= 0.004f || deep <= 1f || size.width < 1f) { drawContent(); return@onDrawWithContent }
-            val from = (maxOf(deep * 0.42f, deep - 44.dp.toPx()) / deep).coerceIn(0f, 0.95f)
-            // A curve that leaves and arrives level, so neither end of it is seen.
-            fun melt(top: Float, foot: Float, colour: Color = Color.Black): androidx.compose.ui.graphics.Brush {
-                val stops = (0..8).map { i -> val t = i / 8f; val e = t * t * (3f - 2f * t); (from + (1f - from) * t) to colour.copy(alpha = (top + (foot - top) * e).coerceIn(0f, 1f)) }
-                return androidx.compose.ui.graphics.Brush.verticalGradient(0f to stops[0].second, *stops.toTypedArray(), startY = 0f, endY = deep)
-            }
-            val strip = androidx.compose.ui.geometry.Size(size.width, deep)
+            val fk = if (foot == null) 0f else footShown().coerceIn(0f, 1f)
+            val deep = if (k <= 0.004f) 0f else kotlin.math.min(head() + 8.dp.toPx(), size.height)
+            val low = if (fk <= 0.004f || foot == null) 0f else kotlin.math.min(foot() + 8.dp.toPx(), size.height - deep)
+            if (size.width < 1f || (deep <= 1f && low <= 1f)) { drawContent(); return@onDrawWithContent }
             all.record { this@onDrawWithContent.drawContent() }
-            clipRect(left = -size.width, top = deep, right = size.width * 2f, bottom = size.height + 200.dp.toPx()) { drawLayer(all) }
-            fun held(mask: androidx.compose.ui.graphics.Brush, what: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit) {
-                val canvas = drawContext.canvas
-                canvas.saveLayer(Rect(Offset.Zero, strip), androidx.compose.ui.graphics.Paint())
-                clipRect(0f, 0f, strip.width, strip.height) { what() }
-                drawRect(mask, size = strip, blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
-                canvas.restore()
+            clipRect(left = -size.width, top = if (deep > 1f) deep else -200.dp.toPx(), right = size.width * 2f, bottom = if (low > 1f) size.height - low else size.height + 200.dp.toPx()) { drawLayer(all) }
+            /** One strip of it, [tall] high: [up] at the foot, where all of it is turned over. */
+            fun strip(tall: Float, k: Float, up: Boolean, layer: androidx.compose.ui.graphics.layer.GraphicsLayer) {
+                val y = if (up) size.height - tall else 0f
+                val from = (maxOf(tall * 0.42f, tall - 44.dp.toPx()) / tall).coerceIn(0f, 0.95f)
+                // A curve that leaves and arrives level, so neither end of it is seen.
+                fun melt(top: Float, end: Float, colour: Color = Color.Black): androidx.compose.ui.graphics.Brush {
+                    val stops = (0..8).map { i -> val t = i / 8f; val e = t * t * (3f - 2f * t); (from + (1f - from) * t) to colour.copy(alpha = (top + (end - top) * e).coerceIn(0f, 1f)) }
+                    return androidx.compose.ui.graphics.Brush.verticalGradient(0f to stops[0].second, *stops.toTypedArray(), startY = if (up) size.height else 0f, endY = if (up) y else tall)
+                }
+                val at = Offset(0f, y)
+                val box = androidx.compose.ui.geometry.Size(size.width, tall)
+                fun held(mask: androidx.compose.ui.graphics.Brush, what: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit) {
+                    val canvas = drawContext.canvas
+                    canvas.saveLayer(Rect(at, box), androidx.compose.ui.graphics.Paint())
+                    clipRect(0f, y, box.width, y + tall) { what() }
+                    drawRect(mask, at, box, blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
+                    canvas.restore()
+                }
+                // Sharp, it is gone from the glass; where it can't be blurred, only a trace of it is left there.
+                held(melt(1f - k, 1f)) { drawLayer(all) }
+                if (blurs) {
+                    val r = 17.dp.toPx()
+                    layer.renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
+                    layer.record(size = androidx.compose.ui.unit.IntSize(box.width.toInt(), box.height.toInt())) { clipRect(0f, 0f, box.width, box.height) { drawContext.transform.translate(0f, -y); drawLayer(all); drawContext.transform.translate(0f, y) } }
+                    held(melt(k, 0f)) { drawContext.transform.translate(0f, y); drawLayer(layer); drawContext.transform.translate(0f, -y) }
+                } else held(melt(0.16f * k, 0f)) { drawLayer(all) }
+                drawRect(melt(wash * k, 0f, ground), at, box)
             }
-            // Sharp, it is gone from the glass; where it can't be blurred, only a trace of it is left there.
-            held(melt(1f - k, 1f)) { drawLayer(all) }
-            if (blurs) {
-                val r = 17.dp.toPx()
-                soft.renderEffect = androidx.compose.ui.graphics.BlurEffect(r, r, androidx.compose.ui.graphics.TileMode.Clamp)
-                soft.record(size = androidx.compose.ui.unit.IntSize(strip.width.toInt(), strip.height.toInt())) { clipRect(0f, 0f, strip.width, strip.height) { drawLayer(all) } }
-                held(melt(k, 0f)) { drawLayer(soft) }
-            } else held(melt(0.16f * k, 0f)) { drawLayer(all) }
-            drawRect(melt(wash * k, 0f, c.background), size = strip)
+            if (deep > 1f) strip(deep, k, false, soft)
+            if (low > 1f && softFoot != null) strip(low, fk, true, softFoot)
         }
     }
+
+/** A list with nothing standing over it (inside a card or a drawer): what goes out at its top and its foot goes into the same glass, only where there is more that way. */
+@Composable
+fun Modifier.glassEnds(list: androidx.compose.foundation.gestures.ScrollableState, ground: Color = sheetGround(P.colors), tall: Dp = 26.dp): Modifier {
+    val up = androidx.compose.animation.core.animateFloatAsState(if (list.canScrollBackward) 1f else 0f, androidx.compose.animation.core.tween(200), label = "up")
+    val down = androidx.compose.animation.core.animateFloatAsState(if (list.canScrollForward) 1f else 0f, androidx.compose.animation.core.tween(200), label = "down")
+    return glassTop(P.colors, wash = 0.5f, shown = { up.value }, ground = ground, foot = { tall.toPx() }, footShown = { down.value }) { tall.toPx() }
+}
+
+/**
+ * A panel with a bar of its own along its top (the emoji, the GIFs, the stickers): the bar stands over what scrolls, which goes up
+ * under it into glass, and out at the foot the same way under whatever floats there. [under]: how much further down the glass goes, for a
+ * section's name that stands just under the bar. [body] is given the room to keep clear of the bar.
+ */
+@Composable
+fun GlassHead(ground: Color, foot: Dp, modifier: Modifier = Modifier, key: Any? = null, under: Dp = 0.dp, head: @Composable () -> Unit, body: @Composable (top: Dp) -> Unit) {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val gone = androidx.compose.runtime.remember(key) { ScrolledBy() }
+    val shown = { (gone.px / with(density) { 24.dp.toPx() }).coerceIn(0f, 1f) }
+    Box(modifier) {
+        Box(Modifier.fillMaxSize().nestedScroll(gone).glassTop(P.colors, shown = { shown() }, ground = ground, foot = { foot.toPx() }) { headH + under.toPx() }) { if (headH > 0) body(with(density) { headH.toDp() }) }
+        Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { head() }
+    }
+}
 
 /** How far something inside has been scrolled from its top, in px, whatever it is that scrolls: kept by what each scroll used. */
 @Composable
@@ -488,7 +531,8 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     val density = androidx.compose.ui.platform.LocalDensity.current
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val gone = rememberScrolled()
-    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }) { headH.toFloat() }
+    val low = pageFoot()
+    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }, foot = { (low + 10.dp).toPx() }) { headH.toFloat() }
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().ground(P.colors)) {
         val composedHeadH = headH

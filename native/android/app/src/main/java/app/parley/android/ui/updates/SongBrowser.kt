@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.components.glassEnds
 import app.parley.android.ui.components.moves
 import android.Manifest
 import android.content.ContentUris
@@ -136,7 +137,8 @@ fun SongBrowser(onSong: (PhoneSong) -> Unit, onFile: () -> Unit, busy: Uri?) {
         if (all == null) { Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Spinner(c.foreground, 22.dp) }; return@Column }
         val q = needle.trim()
         val shown = if (q.isEmpty()) all else all.filter { it.title.contains(q, true) || it.artist.contains(q, true) }
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
+        val list = androidx.compose.foundation.lazy.rememberLazyListState()
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp).glassEnds(list), state = list) {
             if (all.isEmpty()) item(key = "none") {
                 Txt(t("status.music.noneOnPhone"), P.type.subhead, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 28.dp))
             } else if (shown.isEmpty()) item(key = "nomatch") {

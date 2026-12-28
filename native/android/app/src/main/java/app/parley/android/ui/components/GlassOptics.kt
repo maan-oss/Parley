@@ -41,7 +41,7 @@ internal const val PAPER = 0.42f
 internal fun faceTone(dark: Boolean) = if (dark) floatArrayOf(19f / 255f, 0.83f, 0.405f, 1.7f) else floatArrayOf(128f / 255f, 0.55f, 0.06f, 1.2f)
 
 /** A menu's: a step less bright than a key, so it reads as glass over a light page and not as a white card. */
-internal fun menuTone(dark: Boolean) = if (dark) faceTone(true) else floatArrayOf(0.45f, 0.53f, 0.06f, 1.35f)
+internal fun menuTone(dark: Boolean) = if (dark) faceTone(true) else floatArrayOf(0.5f, 0.52f, 0.06f, 1.4f)
 
 /** The colour glass has over a flat ground: the same sum as the shader's, for the pieces that lie on one. */
 fun glassOn(ground: Color, dark: Boolean): Color {
@@ -359,7 +359,7 @@ internal class GlassEdge {
 internal fun veilOf(dark: Boolean) = if (dark) floatArrayOf(0.1f, 0.34f) else floatArrayOf(1f, 0.2f)
 
 /** The frost behind words is a little deeper too (the reference's tinted end). */
-internal const val FROST_WORDS = 14f
+internal const val FROST_WORDS = 11f
 
 /** What a piece of glass casts. Small pieces cast a close one, what floats over the page (a menu, a dialog) a wide one. */
 internal fun glassShadows(c: Palette, floating: Boolean, card: Boolean = false): Array<androidx.compose.ui.graphics.shadow.Shadow> {

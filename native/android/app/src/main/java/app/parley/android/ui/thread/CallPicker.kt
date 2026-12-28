@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import app.parley.android.ui.components.glassEnds
 import app.parley.android.ui.components.moves
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -114,7 +115,8 @@ private fun selectPeople(chat: ChatRow) {
                     Txt(t("calls.start.picked", "count" to picked.size, "max" to minOf(MOST, people.size)), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
                 }
             }
-            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp)) {
+            val list = androidx.compose.foundation.lazy.rememberLazyListState()
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 400.dp).glassEnds(list), state = list) {
                 items(people.size, key = { people[it].id }) { i -> androidx.compose.foundation.layout.Column(moves()) {
                     val u = people[i]
                     val on = u.id in picked

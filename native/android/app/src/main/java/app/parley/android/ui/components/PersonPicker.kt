@@ -128,7 +128,7 @@ object PersonPicker {
             }
             if (shown.isEmpty()) {
                 Txt(emptyText, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp))
-            } else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp)) {
+            } else { val list = androidx.compose.foundation.lazy.rememberLazyListState(); LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp).glassEnds(list), state = list) {
                 items(shown, key = { it.id }) { p -> androidx.compose.foundation.layout.Column(moves()) {
                     Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { onPick(p) }.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Avatar(p.name, p.hue, p.photo, 44.dp)
@@ -140,7 +140,7 @@ object PersonPicker {
                         if (picked != null) PickMark(p.id in picked)
                     }
                 } }
-            }
+            } }
         }
     }
 }

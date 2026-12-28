@@ -245,7 +245,7 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
     Box(modifier.size(size)) {
     Box(Modifier.size(size).clip(shape)) {
         if (waiting) {
-            Box(Modifier.size(size).background(if (P.colors.dark) Color(0x1AF3EFE6) else Color(0x171F1D1A)))
+            Box(Modifier.size(size).background(if (P.colors.dark) P.colors.foreground.copy(alpha = 0.1f) else Color(0x171F1D1A)))
             bmp?.let { b -> Image(b.remembered(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = reveal.value }) }
         } else {
             val (a, b) = hueColors(hue)

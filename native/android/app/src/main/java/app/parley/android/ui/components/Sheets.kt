@@ -125,7 +125,7 @@ internal class DrawerShape(private val floated: Float) : androidx.compose.ui.gra
 }
 
 /** A drawer's own ground. */
-internal fun sheetGround(c: app.parley.android.ui.theme.Palette) = if (c.dark) Color(0xFF191714) else Color(0xFFF0EDE7)
+internal fun sheetGround(c: app.parley.android.ui.theme.Palette) = if (c.pure) Color(0xFF161616) else if (c.dark) Color(0xFF191714) else Color(0xFFF0EDE7)
 
 object Sheets {
     /** `parked`: stepped down out of view under a drawer opened over it (push), kept alive, and back up when that one goes. */
@@ -424,7 +424,10 @@ object Sheets {
                 val under = rememberGlassSource(sheetGround(c))
                 val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
                 // Scrolled, what goes up under the name and the close goes into frosted glass (the pages' glassTop).
-                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.74f, shown = { pillOn * (1f - fold.value) }) { 62.dp.toPx() }
+                // And out at the foot the same way, while there is more under it.
+                val more by androidx.compose.animation.core.animateFloatAsState(if (scroll.canScrollForward && scroll.maxValue > 24) 1f else 0f, tween(200), label = "more")
+                val scrollFoot = WindowInsets.navigationBars.getBottom(density).toFloat()
+                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.6f, shown = { pillOn * (1f - fold.value) }, ground = sheetGround(c), foot = { 30.dp.toPx() + scrollFoot }, footShown = { more }) { 62.dp.toPx() }
                 val side = DRAWER_IN * floated
                 Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
                     if (entry.spec.centred) Spacer(Modifier.height(66.dp))

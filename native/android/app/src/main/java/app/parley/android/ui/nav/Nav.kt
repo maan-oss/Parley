@@ -108,7 +108,6 @@ sealed interface Route {
     data class Channel(val id: String) : Route { override val key = "channel:$id" }
     data object ChannelsDirectory : Route { override val key = "channels" }
     data object NewContact : Route { override val key = "new-contact" }
-    data object NewChannel : Route { override val key = "new-channel" }
     data class ChannelComments(val postId: String) : Route { override val key = "channel-comments:$postId" }
     data class LockChat(val chatId: String, val lock: Boolean) : Route { override val key = "lock-chat:$chatId" }
     data class Report(val chatId: String) : Route { override val key = "report:$chatId" }
@@ -518,7 +517,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
         val sheetY = if (form.two) (height + statusTop - cardH) / 2f else (statusTop + 8 * density.density)
         val sheetFoot = if (form.two) with(density) { (height - sheetY - cardH).coerceAtLeast(0f).toDp() } else 0.dp
         val sheetShape = remember { app.parley.android.ui.components.ContinuousShape(androidx.compose.foundation.shape.RoundedCornerShape(topStart = 34.dp, topEnd = 34.dp)) }.let { if (form.two) app.parley.android.ui.components.ContinuousShape(androidx.compose.foundation.shape.RoundedCornerShape(34.dp)) else it }
-        val sheetBg = if (c.dark) Color(0xFF191714) else c.background
+        val sheetBg = if (c.pure) Color(0xFF161616) else if (c.dark) Color(0xFF191714) else c.background
         // A small drawer opened from this one takes its shape (Sheets): it needs the height, and this one hides under it.
         val routeHNow = if (sheetTop) (if (form.two) cardH else height - sheetY).toInt() else 0
         androidx.compose.runtime.DisposableEffect(Unit) { onDispose { WindowForm.now = Form.Phone } }
@@ -635,7 +634,7 @@ val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGro
     // channel-comments.tsx, channel-create.tsx, event-sheet.tsx), drawn as the same tall drawer here.
     this is Route.Forward || this is Route.NewPoll || this is Route.MessageInfo || this is Route.Timer ||
     this is Route.SharedMedia || this is Route.AddMembers || this is Route.Report || this is Route.LockChat || this is Route.SafetyNumber ||
-    this is Route.ChannelComments || this is Route.EditGroup || this is Route.NewChannel
+    this is Route.ChannelComments || this is Route.EditGroup
 
 /** Screens that take the whole window whatever is beside them: updates being looked at or made. */
 val Route.isWhole: Boolean get() = this is Route.Status || this is Route.NewTextStatus || this is Route.NewPhotoStatus || this is Route.NewVideoStatus || this is Route.NewCollage || this is Route.ArchivedUpdate

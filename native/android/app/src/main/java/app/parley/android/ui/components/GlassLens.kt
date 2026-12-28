@@ -66,8 +66,8 @@ float ringOf(float2 p, float strength) {
 float hair(float2 n, float d, float under) {
   float band = edgeBand(d, 0.85);
   float flank = 1.0 - abs(n.y);
-  // (Only a trace: any darker and it read as a black line drawn round the lens.)
-  float s = 0.05 * mix(mix(0.3, 0.0, dark), 1.0, flank);
+  // (Under half of the source's: at its full strength it read as a black line drawn round the lens.)
+  float s = 0.14 * mix(mix(0.3, 0.0, dark), 1.0, flank);
   return min((1.45 + 0.6 * abs(n.y)) * band * min(s / max(under, 0.35), 0.9), 0.95);
 }
 """
@@ -101,8 +101,24 @@ half4 main(float2 coord) {
     q = lensBox.xy + (p - n * (material + inside) - lensBox.xy) / max(magnify, 1e-3);
   }
   half4 base = at(q);
-  // Bent into its rim, the words ran round it as black dashes: they are gone before they get there.
-  float clear = kind < 0.5 ? 1.0 : mix(1.0, smoothstep(1.0, 9.0, within), lift);
+  // The rim splits the light it lets through (tab-dispersion.frag.glsl): seven images a hair apart, warm on one side and cool on
+  // the other, all the way out at the edge and gone 14 in.
+  float band = min(14.0, 0.5 * f.y);
+  if (kind > 0.5 && within < band && lift > 0.01) {
+    float2 axis = float2(-0.258819 * n.x + 0.965926 * n.y, 0.965926 * n.x + 0.258819 * n.y);
+    float2 st = axis * (size * lift / 57.0);
+    half4 w1 = at(q + st); half4 c1 = at(q - st);
+    half4 w2 = at(q + 2.0 * st); half4 c2 = at(q - 2.0 * st);
+    half4 w3 = at(q + 3.0 * st); half4 c3 = at(q - 3.0 * st);
+    half4 sum;
+    sum.r = (w1.r + 2.0 * w2.r + 3.0 * w3.r) / 6.0;
+    sum.g = (3.0 * base.g + 2.0 * (w1.g + c1.g) + (w2.g + c2.g)) / 9.0;
+    sum.b = (c1.b + 2.0 * c2.b + 3.0 * c3.b) / 6.0;
+    sum.a = max(max((w1.a + 2.0 * w2.a + 3.0 * w3.a) / 6.0, (c1.a + 2.0 * c2.a + 3.0 * c3.a) / 6.0), (3.0 * base.a + 2.0 * (w1.a + c1.a) + w2.a + c2.a) / 9.0);
+    base = mix(base, half4(min(sum.rgb, half3(sum.a)), sum.a), half((1.0 - within / band) * lift));
+  }
+  // Words bent right into the rim ran round it as black dashes: they thin out over its last few points.
+  float clear = kind < 0.5 ? 1.0 : mix(1.0, smoothstep(0.0, 5.0, within), lift);
   return base * half(c * clear);
 }
 """
@@ -118,17 +134,20 @@ half4 main(float2 coord) {
   float d = f.x;
   float c = cover(d);
   float within = max(-d, 0.0);
-  float shade = c < 1.0 ? ringOf(p, 0.07) : 0.0;
+  float shade = c < 1.0 ? ringOf(p, 0.1) : 0.0;
   shade += hair(n, d, mix(0.95, 0.1, dark)) * lift * (1.0 - c) * (1.0 - shade);
   half4 outside = half4(0.0, 0.0, 0.0, half(shade * (1.0 - c)));
   if (c <= 0.0) return outside;
   float t = within / max(f.y, 1.0);
   float along = abs(n.y);
-  // (No light along its top and foot: it read as a white glow round the tab.)
+  float shine = along * along * along;
   float white = milk * lift;
   float ends = (1.0 - along) * (1.0 - smoothstep(0.16, 0.56, t));
-  float black = mix(0.03, 0.06, dark) * ends * lift;
-  black += edgeBand(within, 0.9 / px) * mix(0.015, 0.02 * (1.0 - along), dark) * lift;
+  // lighting.glsl finish: a sheen just inside its top and foot, and a hair of light on the bevel itself.
+  white += (within < 6.0 ? mix(0.099, 0.0825, dark) * shine * (1.0 - within / 6.0) : 0.0) * lift;
+  white += mix(0.3, 0.26, dark) * shine * edgeBand(within, 1.02) * lift;
+  float black = mix(0.05, 0.1, dark) * ends * lift;
+  black += edgeBand(within, 0.9 / px) * mix(0.05, 0.05 * (1.0 - along), dark) * lift;
   float a = 1.0 - (1.0 - white) * (1.0 - black);
   return half4(half3(half(white * (1.0 - black))), half(a)) * half(c) + outside;
 }

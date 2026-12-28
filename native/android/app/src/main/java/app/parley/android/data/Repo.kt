@@ -752,7 +752,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     // ----- GIFs (Parley's GIPHY proxy, /api/gifs; nothing is asked of GIPHY by the phone) -----
 
-    class Gif(val id: String, val title: String, val w: Int, val h: Int, val preview: String, val still: String, val src: String, val type: String)
+    class Gif(val id: String, val title: String, val w: Int, val h: Int, val preview: String, val still: String, val src: String, val type: String, /** A fuller preview, for a tile that has settled ("" where there is none). */ val sharp: String = "")
 
     /** A page of GIFs: trending when `query` is blank, else a search. Null when this server has no GIF search or can't reach it. */
     suspend fun gifPage(query: String, offset: Int): Pair<List<Gif>, Int?>? = withContext(Dispatchers.IO) {
@@ -775,9 +775,30 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         override fun sizeOf(key: String, value: ByteArray) = value.size
     }
 
+    private var gifWrites = 0
+    /** No more than 60 MB of them, and none older than a week. */
+    private fun trimGifs(dir: java.io.File) {
+        val old = System.currentTimeMillis() - 7L * 86_400_000
+        var left = 60L * 1024 * 1024
+        dir.listFiles().orEmpty().sortedByDescending { it.lastModified() }.forEach { f -> left -= f.length(); if (left < 0 || f.lastModified() < old) f.delete() }
+    }
+
     /** A GIF tile's or still's bytes, kept a while. */
     suspend fun gifBytes(path: String): ByteArray? = gifFiles.get(path) ?: withContext(Dispatchers.IO) {
-        try { engine.gifFile(path).also { gifFiles.put(path, it) } } catch (e: EngineException) { null }
+        // On the phone too, a week: seen once, a GIF isn't fetched again.
+        val file = java.io.File(app.parley.android.ParleyApp.instance.cacheDir, "gifs/" + java.security.MessageDigest.getInstance("SHA-256").digest(path.toByteArray()).joinToString("") { "%02x".format(it) }.take(40))
+        val had = runCatching { file.takeIf { it.length() > 0 }?.readBytes() }.getOrNull()
+        if (had != null) { gifFiles.put(path, had); return@withContext had }
+        try {
+            engine.gifFile(path).also { b ->
+                gifFiles.put(path, b)
+                runCatching {
+                    val dir = file.parentFile!!.apply { mkdirs() }
+                    java.io.File(dir, file.name + ".part").let { it.writeBytes(b); it.renameTo(file) }
+                    if (gifWrites++ % 24 == 0) trimGifs(dir)
+                }
+            }
+        } catch (e: EngineException) { null }
     }
 
     /** Sends a GIF as the website does: its file fetched through Parley, sealed and uploaded, marked gif inside the message. */
