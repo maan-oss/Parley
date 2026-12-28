@@ -197,7 +197,7 @@ fun PersonScreen(nav: Navigator, userId: String) {
     val first = person?.name?.substringBefore(' ')?.ifEmpty { null } ?: person?.name ?: ""
     val starred by androidx.compose.runtime.produceState(0, chat?.id, chat?.lastAt) { value = chat?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.starred(it.id).size } } ?: 0 }
     val shared by androidx.compose.runtime.produceState(0, chat?.id, chat?.lastAt) { value = chat?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sharedCount(it.id) } } ?: 0 }
-    val blocked = chat?.blocked ?: (userId in remember(chats) { repo.engine.blocked() })
+    val blocked = chat?.blocked ?: (userId in remember(app.parley.android.ui.changedTick(), chats) { repo.engine.blocked() })
     // The website's Contact info: a banner in the person's colours with their picture over its edge, their name and handle,
     // four keys, then the chat's things in cards.
     Column(Modifier.fillMaxSize().ground(c)) {

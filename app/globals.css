@@ -1168,7 +1168,7 @@ html[data-contrast="high"] {
     inset 0 1px 0.75px -0.25px rgb(255 255 255 / calc(var(--lift, 0) * 0.95)),
     inset 0 -1px 0.75px -0.25px rgb(255 255 255 / calc(var(--lift, 0) * 0.8)),
     inset 0 0 6px rgb(255 255 255 / calc(var(--lift, 0) * 0.35)),
-    0 0 0 0.6px rgb(0 0 0 / calc(var(--lift, 0) * 0.3)),
+    0 0 0 0.6px rgb(0 0 0 / calc(var(--lift, 0) * 0.05)),
     0 8px 8px -4px rgb(0 0 0 / calc(var(--lift, 0) * 0.1)),
     0 1px 4px rgb(0 0 0 / calc((1 - var(--lift, 0)) * 0.12));
   background-color: color-mix(in srgb, var(--lens-ground, transparent) calc(var(--lift, 0) * 100%), transparent);
@@ -1183,7 +1183,7 @@ html[data-contrast="high"] {
   inset: 0;
   border-radius: inherit;
   opacity: var(--lift, 0);
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.92), 0 0 0 0.75px rgb(0 0 0 / 0.16);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.92), 0 0 0 0.75px rgb(0 0 0 / 0.05);
 }
 /* The rim of a held lens (glass-knob.tsx): only the outer band, where what is under it is drawn in. */
 .lens-rim {
@@ -1464,8 +1464,8 @@ html[data-reduce-motion="true"] :is(.pick-mark, .pick-tick-only) :is(.pick-ring,
   --lens-glass: linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3));
   /* Its shadow and the light along its top edge: a bright rim on white glass. On the dark glass the rim is all but gone, as a
      white line across the top of a held control read as a strip of light, not an edge. */
-  --lens-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.8), inset 0 0 6px rgb(255 255 255 / 0.4), 0 0 0 0.6px rgb(0 0 0 / 0.22), 0 8px 10px -4px rgb(0 0 0 / 0.12);
-  --lens-shadow-sm: 0 8px 20px -8px rgb(0 0 0 / 0.34), 0 1px 4px -1px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.07), inset 0 1px 0.5px rgb(255 255 255 / 0.9), inset 0 -1px 1px rgb(0 0 0 / 0.05);
+  --lens-shadow: inset 0 1px 0.75px -0.25px rgb(255 255 255 / 0.95), inset 0 -1px 0.75px -0.25px rgb(255 255 255 / 0.8), inset 0 0 6px rgb(255 255 255 / 0.4), 0 0 0 0.6px rgb(0 0 0 / 0.05), 0 8px 10px -4px rgb(0 0 0 / 0.12);
+  --lens-shadow-sm: 0 8px 20px -8px rgb(0 0 0 / 0.34), 0 1px 4px -1px rgb(0 0 0 / 0.14), 0 0 0 0.5px rgb(0 0 0 / 0.03), inset 0 1px 0.5px rgb(255 255 255 / 0.9), inset 0 -1px 1px rgb(0 0 0 / 0.05);
   --lens-pill-rim: rgb(255 255 255 / 0.12);
   /* The quiet actions behind a swiped chat row (pin, mute), each its own grey under white words. */
   --swipe-pin: #77716a;

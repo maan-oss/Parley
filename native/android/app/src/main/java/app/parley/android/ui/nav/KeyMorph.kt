@@ -7,7 +7,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -58,8 +57,19 @@ object KeyMorph {
 
     private val keys = mutableStateMapOf<String, Key>()
 
-    /** The two screens moving, the one on top first; null while nothing moves between a chat and its info. */
-    var pair by mutableStateOf<Pair<String, String>?>(null)
+    internal var nav by mutableStateOf<Navigator?>(null)
+
+    /** The keys over the screens have been laid out and drawn once. */
+    internal var set by mutableStateOf(false)
+
+    /** The two screens moving, the one on top first; null while nothing moves between a chat and its info. Read from the move itself, so a key leaves its page in the very frame it is drawn over it, and is back in the frame it isn't. */
+    val pair: Pair<String, String>? get() {
+        // Not before they stand over the screens, laid out: gone from their pages a frame early, back and the ⋯ blinked.
+        val n = nav?.takeIf { it.busy && set } ?: return null
+        val top = n.stack.lastOrNull() ?: return null
+        val below = n.stack.getOrNull(n.stack.size - 2) as? Route.Thread ?: return null
+        return if (top is Route.Person || top is Route.GroupInfo) top.key to below.key else null
+    }
 
     fun put(name: String, key: Key) { keys["${key.root.key}|$name"] = key }
     fun drop(name: String, key: Key) { if (keys["${key.root.key}|$name"] === key) keys.remove("${key.root.key}|$name") }
@@ -88,9 +98,10 @@ fun Modifier.morphKey(name: String, symbol: Any, face: @Composable () -> Unit): 
 @Composable
 internal fun KeyMorphLayer(nav: Navigator, top: Route, below: Route?) {
     val on = nav.busy && below is Route.Thread && (top is Route.Person || top is Route.GroupInfo)
-    SideEffect { KeyMorph.pair = if (on) top.key to below!!.key else null }
-    DisposableEffect(Unit) { onDispose { KeyMorph.pair = null } }
+    DisposableEffect(nav) { KeyMorph.nav = nav; onDispose { if (KeyMorph.nav === nav) KeyMorph.nav = null } }
     if (!on) return
+    androidx.compose.runtime.LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; androidx.compose.runtime.withFrameNanos { }; KeyMorph.set = true }
+    DisposableEffect(Unit) { onDispose { KeyMorph.set = false } }
     for (name in listOf("back", "call", "more")) {
         val info = KeyMorph.of(top.key, name) ?: continue
         val chat = KeyMorph.of(below!!.key, name) ?: continue
@@ -105,7 +116,7 @@ private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph
     val density = LocalDensity.current
     val same = info.symbol == chat.symbol
     Box(
-        Modifier.clearAndSetSemantics { }.layout { m, _ ->
+        Modifier.clearAndSetSemantics { }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (KeyMorph.pair != null) 1f else 0f }.layout { m, _ ->
             val k = nav.shownFor(top)
             val a = chat.rest()
             val b = info.rest()
@@ -117,8 +128,9 @@ private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph
         contentAlignment = Alignment.Center,
     ) {
         // Each screen's glass bends what is behind it there; the one gives way to the other.
-        CompositionLocalProvider(LocalGlassSource provides chat.glass) { Box(Modifier.fillMaxSize().liquidGlass(c, shape)) }
-        CompositionLocalProvider(LocalGlassSource provides info.glass) { Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = nav.shownFor(top) }.liquidGlass(c, shape, lifted = false)) }
+        // (One over the other whole was twice as white as either, and jumped as the move ended.)
+        CompositionLocalProvider(LocalGlassSource provides chat.glass) { Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - over(nav.shownFor(top) - 0.18f) }.liquidGlass(c, shape)) }
+        CompositionLocalProvider(LocalGlassSource provides info.glass) { Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = over(nav.shownFor(top) + 0.1f) }.liquidGlass(c, shape)) }
         for ((of, isInfo) in listOf(chat to false, info to true)) {
             if (same && !isInfo) continue
             val r = of.rest() ?: continue
@@ -136,3 +148,5 @@ private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph
         }
     }
 }
+
+private fun over(k: Float) = ((k - 0.34f) / 0.3f).coerceIn(0f, 1f)

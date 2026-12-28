@@ -155,7 +155,7 @@ fun ConnectScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
     var meetTick by remember { mutableIntStateOf(0) }
-    val meet = remember(chats, meetTick) { meetOf() }
+    val meet = remember(app.parley.android.ui.changedTick(), chats, meetTick) { meetOf() }
     val hasProfile = meet.optJSONObject("area") != null || meet.strings("languages").isNotEmpty() || meet.strings("interests").isNotEmpty()
     var tab by rememberSaveable { mutableStateOf("for-you") }
     var filter by rememberSaveable { mutableStateOf("all") }

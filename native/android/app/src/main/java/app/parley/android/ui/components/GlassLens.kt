@@ -66,7 +66,8 @@ float ringOf(float2 p, float strength) {
 float hair(float2 n, float d, float under) {
   float band = edgeBand(d, 0.85);
   float flank = 1.0 - abs(n.y);
-  float s = 0.34 * mix(mix(0.3, 0.0, dark), 1.0, flank);
+  // (Only a trace: any darker and it read as a black line drawn round the lens.)
+  float s = 0.05 * mix(mix(0.3, 0.0, dark), 1.0, flank);
   return min((1.45 + 0.6 * abs(n.y)) * band * min(s / max(under, 0.35), 0.9), 0.95);
 }
 """
@@ -100,7 +101,9 @@ half4 main(float2 coord) {
     q = lensBox.xy + (p - n * (material + inside) - lensBox.xy) / max(magnify, 1e-3);
   }
   half4 base = at(q);
-  return base * half(c);
+  // Bent into its rim, the words ran round it as black dashes: they are gone before they get there.
+  float clear = kind < 0.5 ? 1.0 : mix(1.0, smoothstep(1.0, 9.0, within), lift);
+  return base * half(c * clear);
 }
 """
 
@@ -115,7 +118,7 @@ half4 main(float2 coord) {
   float d = f.x;
   float c = cover(d);
   float within = max(-d, 0.0);
-  float shade = c < 1.0 ? ringOf(p, 0.1) : 0.0;
+  float shade = c < 1.0 ? ringOf(p, 0.07) : 0.0;
   shade += hair(n, d, mix(0.95, 0.1, dark)) * lift * (1.0 - c) * (1.0 - shade);
   half4 outside = half4(0.0, 0.0, 0.0, half(shade * (1.0 - c)));
   if (c <= 0.0) return outside;
@@ -126,8 +129,8 @@ half4 main(float2 coord) {
   white += (within < 6.0 ? mix(0.099, 0.0825, dark) * shine * (1.0 - within / 6.0) : 0.0) * lift;
   white += mix(0.165, 0.05, dark) * shine * edgeBand(within, 1.02) * lift;
   float ends = (1.0 - along) * (1.0 - smoothstep(0.16, 0.56, t));
-  float black = mix(0.05, 0.1, dark) * ends * lift;
-  black += edgeBand(within, 0.9 / px) * mix(0.16, 0.07 * (1.0 - along), dark) * lift;
+  float black = mix(0.03, 0.06, dark) * ends * lift;
+  black += edgeBand(within, 0.9 / px) * mix(0.015, 0.02 * (1.0 - along), dark) * lift;
   float a = 1.0 - (1.0 - white) * (1.0 - black);
   return half4(half3(half(white * (1.0 - black))), half(a)) * half(c) + outside;
 }

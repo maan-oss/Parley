@@ -1,6 +1,7 @@
-// How every menu comes and goes, as an iPhone's do and as the Android app's (MenuMorph.kt): the key itself is the glass, and opens
-// out into the card where it stood, its symbol going as the words come into focus; closing, the card draws in to the key. Quick,
-// with the least give at the end. One outline cuts a pane of glass, written once a frame.
+// How every menu comes and goes, as in the Android app (MenuMorph.kt): motion/menu.ts of @moerat/liquid-glass (MIT, unzoid), its
+// moments and its shapes, its springs a fifth quicker. A drop of glass leaves the middle of the key, is thrown a little past its place, and swells
+// into the card, the words coming into focus on it, and the key is pulled along and goes into it; closing, the key comes out of the
+// glass again. One outline cuts a pane of glass, written once a frame.
 
 import { Spring, runner } from "./glass-motion";
 
@@ -12,52 +13,104 @@ const smooth = (x: number) => {
   const t = clamp(x);
   return t * t * (3 - 2 * t);
 };
+const mid = (b: Box) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
 
 class Morph {
-  // How far it has come out: across, and down, which comes a moment behind.
+  // How far it has come out.
   open = new Spring(0);
-  private tall = new Spring(0);
+  private kick = new Spring(0);
+  private swell = new Spring(1);
+  private round = new Spring(1);
   private label = new Spring(0);
+  private trigger = new Spring(1);
+  private tug = new Spring(0);
   private opening = true;
+  private since = 0;
+  private main(s: Spring, to: number) {
+    if (this.opening) s.to(to, 0.3, 0.75);
+    else s.to(to, 0.36, 0.82);
+  }
   go(on: boolean) {
     this.opening = on;
-    const to = on ? 1 : 0;
-    this.open.to(to, on ? 0.25 : 0.22, on ? 0.82 : 1);
-    this.tall.to(to, on ? 0.285 : 0.2, on ? 0.8 : 1);
-    this.label.to(to, on ? 0.2 : 0.1, 1);
+    this.since = 0;
+    this.main(this.open, on ? 1 : 0);
+    this.kick.to(1, 0.14, 1);
+    this.main(this.round, 1);
+    this.swell.to(2, 0.18, 1);
+    this.label.to(on ? 1 : 0, on ? 0.18 : 0.1, 1);
+    this.main(this.trigger, on ? 0 : 1);
+    this.tug.to(on ? 0 : 1, 0.36, 0.82);
+  }
+  // A spring that turns for home at its own moment, even in the middle of a long frame.
+  private later(s: Spring, was: number, dt: number, at: number, turn: () => void): boolean {
+    if (was < at && was + dt >= at) {
+      s.step(at - was);
+      turn();
+      s.step(was + dt - at);
+      return true;
+    }
+    return s.step(dt);
   }
   step(dt: number): boolean {
+    const was = this.since;
+    this.since += dt;
     const a = this.open.step(dt);
-    const b = this.tall.step(dt);
-    const c = this.label.step(dt);
-    return a || b || c;
+    const b = this.label.step(dt);
+    const c = this.later(this.kick, was, dt, 0.07, () => this.main(this.kick, 0));
+    const d = this.later(this.swell, was, dt, this.opening ? 0.084 : 0.07, () => this.swell.to(1, 0.27, 0.8));
+    const e = this.later(this.round, was, dt, 0.07, () => this.main(this.round, this.opening ? 0 : 1));
+    const f = this.trigger.step(dt);
+    const g = this.later(this.tug, was, dt, 0.105, () => this.tug.to(0, 0.36, 0.82));
+    return a || b || c || d || e || f || g;
   }
   get gone() {
     return !this.opening && this.open.value < 0.02;
   }
-  // What is left of the key itself while its menu is up: it is the glass that opens, so its own goes at once and is back as the
-  // card has drawn in to it.
-  key(): number {
-    return 1 - smooth((this.open.value - 0.02) / 0.2);
+  // The key itself while its menu is up: pulled along by the drop, touching its rounded end, and shrinking into it until it is gone.
+  key(p: Box, b: Box, f: Frame): { x: number; y: number; scale: number } {
+    const h = Math.max(0, this.open.value);
+    const to = mid(p);
+    const from = mid(b);
+    const down = to.y >= from.y;
+    const throws = (down ? 1 : -1) * Math.max(0.5, clamp((p.h - 60) / 140));
+    const flight = smooth((h - 0.06) / 0.2);
+    const scale = mix(1, Math.max(0, this.trigger.value), flight);
+    let x = (to.x - from.x) * 0.25 * h;
+    let y = (to.y - from.y) * 0.25 * h - 40 * throws * this.tug.value * scale;
+    if (scale > 0) {
+      const { panel } = f;
+      const r = Math.min(panel.w, panel.h) / 2;
+      const vx = panel.x + panel.w / 2 - from.x - x;
+      const vy = panel.y + r + (panel.h - 2 * r) * (down ? 0 : 1) - from.y - y;
+      const reach = 0.86 * (r + (Math.min(b.w, b.h) * scale) / 2);
+      const join = clamp(1 - reach / Math.max(1, Math.hypot(vx, vy))) * clamp(Math.abs(this.open.velocity) / 3);
+      x += vx * join;
+      y += vy * join;
+    }
+    return { x: x * flight, y: y * flight, scale };
   }
   frame(p: Box, b: Box, radius: number): Frame {
     const h = Math.max(0, this.open.value);
-    const v = Math.max(0, this.tall.value);
-    const l = mix(b.x, p.x, h);
-    const r = Math.max(l + 1, mix(b.x + b.w, p.x + p.w, h));
-    const t = mix(b.y, p.y, v);
-    const f = Math.max(t + 1, mix(b.y + b.h, p.y + p.h, v));
-    const near = clamp(h);
+    const seed = (b.h * 0.5) / Math.max(1, p.w, p.h);
+    const k = mix(seed, 1, h);
+    const w = Math.max(1, p.w * k);
+    const tall = Math.max(1, mix(p.w, p.h, h) * k);
+    const to = mid(p);
+    const from = mid(b);
+    // The throw is spent on the way: it never carries the card off its place once it is there.
+    const throws = (to.y >= from.y ? 1 : -1) * Math.max(0.5, clamp((p.h - 60) / 140)) * (1 - smooth((h - 0.35) / 0.6));
+    const x = from.x + (to.x - from.x) * h - w / 2;
+    const y = from.y + (to.y - from.y) * h + 80 * throws * this.kick.value * k - tall / 2;
     return {
-      panel: { x: l, y: t, w: r - l, h: f - t },
-      corner: Math.min(Math.min(r - l, f - t) / 2, mix(Math.min(b.w, b.h) / 2, radius, smooth(near))),
+      panel: { x, y, w, h: tall },
+      corner: Math.max(0, Math.min(w / 2, tall / 2, mix(radius, p.w, clamp(this.round.value)) * k)),
       seen: smooth(h / 0.1),
-      words: clamp(this.label.value) * smooth((h - 0.2) / 0.55),
-      scale: 0.82 + 0.18 * h,
-      blur: 7 * (1 - near),
+      words: clamp(this.label.value) * clamp(h) ** 1.2,
+      scale: 1 + 0.3 * (this.swell.value - 1),
+      blur: 2.5 * clamp(this.swell.value - 1),
       // The words ride on the middle of the glass, through its give too.
-      dx: (l + r) / 2 - (p.x + p.w / 2),
-      dy: (t + f) / 2 - (p.y + p.h / 2),
+      dx: x + w / 2 - to.x,
+      dy: y + tall / 2 - to.y,
       thick: smooth((h - 0.05) / 0.5),
     };
   }
@@ -108,12 +161,14 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
   const words = [...menu.children] as HTMLElement[];
   // Every part turns about the middle of the card, so the parts keep their places in it at any scale.
   const pivot = words.map((w) => `${box.w / 2 - w.offsetLeft}px ${box.h / 2 - w.offsetTop}px`);
-  // Only a key of glass opens into its menu: a row, a message or plain words stay where they are.
+  // Only a key of glass goes into its menu: a row, a message or plain words stay where they are. Added on top of its own press.
   const goes = opener && from.width <= 120 && from.height <= 80 && opener.matches(KEYS) ? opener : null;
   let ride: Animation | null = null;
-  const carry = () => {
+  const carry = (f: Frame) => {
     if (!goes?.isConnected) return;
-    const at = { opacity: m.key().toFixed(3) };
+    const k = m.key(panel, key, f);
+    const s = Math.max(0.001, k.scale);
+    const at = { transform: `translate(${k.x.toFixed(1)}px, ${k.y.toFixed(1)}px) scale(${s.toFixed(3)})`, opacity: String(clamp(k.scale * 1.4)) };
     if (ride) (ride.effect as KeyframeEffect).setKeyframes([at, at]);
     else ride = goes.animate([at, at], { duration: 1, fill: "forwards" });
   };
@@ -140,7 +195,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
     shade.setAttribute("d", d);
     line.setAttribute("d", d);
     pane.style.setProperty("--thick", `${(f.thick * 100).toFixed(0)}%`);
-    carry();
+    carry(f);
     host.style.opacity = f.seen.toFixed(3);
     pane.style.clipPath = d ? `path("${d}")` : "";
     const inner = rounded({ x: f.panel.x - panel.x, y: f.panel.y - panel.y, w: f.panel.w, h: f.panel.h }, f.corner);

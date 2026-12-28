@@ -338,7 +338,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // Selection mode. Remembers which chat it belongs to, so it can't leak into another chat.
   const [pick, setPick] = useState<{ chatId: Id; ids: Id[] } | null>(null);
   // Everything else one picked message offers, behind ⋯ at the top while choosing.
-  const [pickMenu, setPickMenu] = useState<{ message: Message; x: number; y: number; at: number } | null>(null);
+  const [pickMenu, setPickMenu] = useState<{ message: Message | null; x: number; y: number; at: number } | null>(null);
   const [deleting, setDeleting] = useState<Deleting | null>(null);
   // The message being pinned: the sheet asks for how long.
   const [pinning, setPinning] = useState<Message | null>(null);
@@ -681,6 +681,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   }, [windowStart, windowEnd, current.extra]);
 
   const picked = pick?.chatId === chatId ? pick.ids : null;
+  // Everything that can be chosen in this chat.
+  const pickable = useMemo(() => (picked ? messages.filter((m) => !m.deleted && m.kind !== "system" && !m.meta.callLog).map((m) => m.id) : []), [picked, messages]);
   const pickedMsgs = useMemo(() => (picked ? messages.filter((m) => picked.includes(m.id) && !m.deleted) : []), [picked, messages]);
 
   useEffect(() => {
@@ -1552,7 +1554,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 closeLabel={t("thread.select.cancel")}
                 onClose={endPick}
                 more={
-                  pickedMsgs.length === 1 && !safety ? (
+                  !safety ? (
                     <IconButton
                       label={t("common.more")}
                       icon={Ellipsis}
@@ -1560,7 +1562,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       aria-haspopup="menu"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
-                        setPickMenu({ message: pickedMsgs[0], x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6, at: Date.now() });
+                        setPickMenu({ message: pickedMsgs.length === 1 ? pickedMsgs[0] : null, x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6, at: Date.now() });
                       }}
                     />
                   ) : undefined
@@ -2180,11 +2182,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         onClose={() => setPickMenu(null)}
         anchor={pickMenu}
         items={
-          pickMenu
-            ? messageItems({ ...pickMenu, showMenu: true, bubble: null, rect: null })
+          pickMenu && picked
+            ? [
+                ...(pickable.some((id) => !picked.includes(id)) ? [{ key: "all", label: t("settings.manage.selectAll"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: pickable }) }] : []),
+                ...(picked.length ? [{ key: "none", label: t("settings.manage.selectNone"), icon: X, onSelect: () => setPick({ chatId, ids: [] }) }] : []),
+                ...(pickMenu.message ? messageItems({ ...pickMenu, message: pickMenu.message, showMenu: true, bubble: null, rect: null })
                 .flatMap((i) => i.children ?? [i])
                 .filter((i) => !["reply", "forward", "copy", "star", "select", "delete"].includes(i.key))
-                .map((i) => ({ ...i, divider: false, onSelect: () => (endPick(), i.onSelect()) }))
+                .map((i, n) => ({ ...i, divider: n === 0, onSelect: () => (endPick(), i.onSelect()) })) : []),
+              ]
             : []
         }
       />

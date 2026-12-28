@@ -1,9 +1,11 @@
 "use client";
 
 import * as motion from "motion/react-m";
-import { useId, useMemo, useState, type ReactNode, type Ref } from "react";
+import { PICK_ROOM, PickSlot, pickSlide, SelectFoot, SelectTop } from "./select-foot";
+import { changeBars } from "./select-bars";
+import { useEffect, useId, useMemo, useState, type ReactNode, type Ref } from "react";
 import { AnimatePresence, useIsPresent } from "motion/react";
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, ListChecks, SquareCheck, Link2Off, MessageSquareText, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -51,6 +53,31 @@ export function CallsScreen() {
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   // Call info: the calls an entry stands for, as WhatsApp's info page for a call lists them.
   const [info, setInfo] = useState<string[] | null>(null);
+  // Choosing calls, as chats and messages are chosen (select-foot.tsx).
+  const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
+  const choosing = !!picked;
+  const [pickMenu, setPickMenu] = useState<{ x: number; y: number } | null>(null);
+  useEffect(() => {
+    if (!choosing) return;
+    changeBars(1);
+    const key = (e: KeyboardEvent) => e.key === "Escape" && !document.querySelector("[role=menu]") && setPicked(null);
+    window.addEventListener("keydown", key);
+    return () => {
+      changeBars(-1);
+      window.removeEventListener("keydown", key);
+    };
+  }, [choosing]);
+  const [pickTab, setPickTab] = useState(tab);
+  if (pickTab !== tab) {
+    setPickTab(tab);
+    setPicked(null);
+  }
+  const togglePick = (id: string) =>
+    setPicked((p) => {
+      const next = new Set(p ?? []);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
   const [reminding, setReminding] = useState<CallLog | null>(null);
   // On a computer Calls is two panes: the log, and beside it the call picked in the log (its info), who to call, or the rest.
   const split = useIsSplit();
@@ -160,6 +187,12 @@ export function CallsScreen() {
       { key: "del", label: t("calls.menu.deleteFromLog"), icon: Trash2, danger: true, onSelect: () => removeRow(c.id) },
     ];
   };
+  const pickItem = (c: CallLog): MenuItem => ({ key: "select", label: t("thread.msg.select"), icon: ListChecks, divider: true, onSelect: () => setPicked(new Set([c.id])) });
+  const everyRow = () => new Set(shownRows.map((r) => r.call.id));
+  const pickItems: MenuItem[] = [
+    ...(picked && shownRows.some((r) => !picked.has(r.call.id)) ? [{ key: "all", label: t("settings.manage.selectAll"), icon: ListChecks, onSelect: () => setPicked(everyRow()) }] : []),
+    ...(picked?.size ? [{ key: "none", label: t("settings.manage.selectNone"), icon: X, onSelect: () => setPicked(new Set()) }] : []),
+  ];
   // Deleting an entry that stands for several calls deletes them all.
   const removeRow = (id: string) => {
     for (const x of rows.find((r) => r.call.id === id)?.ids ?? [id]) act({ type: "removeCall", id: x });
@@ -170,6 +203,12 @@ export function CallsScreen() {
     { key: "link", label: t("calls.link.new"), icon: Link2, onSelect: () => openLink(null) },
     { key: "schedule", label: t("calls.header.schedule"), icon: CalendarClock, onSelect: () => openSchedule(null) },
     { key: "fav", label: t("calls.menu.manageFavorites"), icon: Star, onSelect: () => setFavPick(true), divider: true },
+    ...(shownRows.length
+      ? [
+          { key: "select", label: t("thread.msg.select"), icon: SquareCheck, divider: true, onSelect: () => setPicked(new Set()) },
+          { key: "all", label: t("settings.manage.selectAll"), icon: ListChecks, onSelect: () => setPicked(everyRow()) },
+        ]
+      : []),
     ...(state.calls.length
       ? [
           {
@@ -196,7 +235,26 @@ export function CallsScreen() {
   const menuTitle = (c: CallLog) => (c.link ? t("calls.link.title") : (c.chatId ? state.chats.find((x) => x.id === c.chatId)?.name : state.users[c.userId]?.name) ?? undefined);
 
   const log = (
-    <>
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      <AnimatePresence initial={false}>
+        {picked && (
+          <SelectTop
+            key="select"
+            count={t("chats.selected", { count: picked.size })}
+            closeLabel={t("chats.select.cancel")}
+            onClose={() => setPicked(null)}
+            more={<IconButton label={t("common.more")} icon={Ellipsis} tone="bar" aria-haspopup="menu" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setPickMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />}
+          />
+        )}
+        {picked && (
+          <SelectFoot
+            key="foot"
+            label={t("chats.select.bar")}
+            keys={[{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, disabled: !picked.size, run: () => { for (const id of picked) removeRow(id); setPicked(null); } }]}
+          />
+        )}
+      </AnimatePresence>
+      <div inert={choosing || undefined} className={cn("transition-opacity duration-200", choosing && "opacity-0")}>
       <FoldTitle fold={fold}>
         <PageTitle
           title={t("calls.title")}
@@ -208,6 +266,7 @@ export function CallsScreen() {
           }
         />
       </FoldTitle>
+      </div>
       <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} />
       <div data-search-moves className="flex min-h-0 flex-1 flex-col">
       <ScrollPage drop="calls">
@@ -300,7 +359,11 @@ export function CallsScreen() {
             if (link) {
               return (
                 <motion.li key={c.id} layout="position" layoutDependency={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
+                  <div className="relative" data-call-row={c.id} style={pickPad(choosing, 0)}>
+                  <PickSlot on={choosing} picked={!!picked?.has(c.id)} className="start-4" />
+                  {choosing && <button type="button" role="checkbox" aria-checked={!!picked?.has(c.id)} aria-label={t("calls.link.title")} onClick={() => togglePick(c.id)} className="absolute inset-0 z-[2] rounded-2xl" />}
                   <CallLinkEntry call={{ ...c, link }} onOpen={() => openLink(link.id)} onMenu={(x, y) => setMenu({ call: c, x, y })} />
+                  </div>
                 </motion.li>
               );
             }
@@ -323,16 +386,21 @@ export function CallsScreen() {
             return (
               <motion.li key={c.id} layout="position" layoutDependency={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
+                  data-call-row={c.id}
+                  style={pickPad(choosing)}
                   className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.1] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
                   // Under the pointer: the list's one card, which glides from row to row (useHoverGlide).
                   data-glide-row={split && info?.[0] === c.id ? "off" : ""}
                   onContextMenu={(e) => {
                     e.preventDefault();
+                    if (choosing) return;
                     setMenu({ call: c, x: e.clientX, y: e.clientY });
                   }}
                 >
                   {/* On a computer the open call sits on a raised card, as the open chat does. */}
                   <RowCard on={split && info?.[0] === c.id} />
+                  <PickSlot on={choosing} picked={!!picked?.has(c.id)} className="start-4" />
+                  {choosing && <button type="button" role="checkbox" aria-checked={!!picked?.has(c.id)} aria-label={who.name} onClick={() => togglePick(c.id)} className="absolute inset-0 z-[2] rounded-2xl" />}
                   {/* The row opens the call's menu (call back, video, favourite, delete); the button at the end calls back at once. On a
                       computer it opens the call's info beside the log, and the menu is a right-click. */}
                   <button
@@ -401,7 +469,7 @@ export function CallsScreen() {
         {!looking && calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />}
       </ScrollPage>
       </div>
-    </>
+    </div>
   );
   const onInfoCall = (c: CallLog, media: CallMedia) => (c.chatId ? router.push(groupCallHref(c.chatId, media, group.live[c.chatId])) : void dial(c.userId, media));
 
@@ -455,7 +523,8 @@ export function CallsScreen() {
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       <RemindSheet call={reminding} open={!!reminding} onClose={() => setReminding(null)} />
       <CallInfoSheet ids={split ? null : info} onClose={() => setInfo(null)} onCall={onInfoCall} />
-      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? callItems(menu.call) : []} title={menu ? menuTitle(menu.call) : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? [...callItems(menu.call).slice(0, -1), pickItem(menu.call), ...callItems(menu.call).slice(-1)] : []} title={menu ? menuTitle(menu.call) : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
+      <ActionMenu open={!!pickMenu} onClose={() => setPickMenu(null)} items={pickItems} anchor={pickMenu} />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
       <ActionMenu
         open={!!favMenu}
@@ -484,6 +553,9 @@ export function CallsScreen() {
 // The ref is passed on to the moving element: AnimatePresence's popLayout lifts the one going out of the layout through it, so
 // the one coming in takes the whole space from its first frame (without it both shared the space, the new one starting in
 // the lower half and jumping to the top as the old one went). A plain crossfade: neither moves.
+// The row moves over for the circle, on the one curve all of choosing has.
+const pickPad = (on: boolean, base = 12): React.CSSProperties => ({ paddingInlineStart: on ? base + PICK_ROOM + 4 : undefined, transition: pickSlide(on).transition });
+
 function PaneSwap({ children, ref }: { children: ReactNode; ref?: Ref<HTMLDivElement> }) {
   const present = useIsPresent();
   return (

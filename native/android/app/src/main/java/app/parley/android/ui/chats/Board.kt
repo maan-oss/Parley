@@ -481,9 +481,9 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
     val scope = rememberCoroutineScope()
     val chats by repo.chats.collectAsStateWithLifecycle()
     val chat = chats.firstOrNull { it.id == chatId } ?: repo.chat(chatId)
-    val info = remember(chats, chatId) { runCatching { repo.engine.groupInfo(chatId) }.getOrNull() }
+    val info = remember(app.parley.android.ui.changedTick(), chats, chatId) { runCatching { repo.engine.groupInfo(chatId) }.getOrNull() }
     val me = repo.me.value?.id.orEmpty()
-    val rights = remember(chats, chatId) { rightsIn(chatId) }
+    val rights = remember(app.parley.android.ui.changedTick(), chats, chatId) { rightsIn(chatId) }
     val live = BoardStore.live[chatId] ?: BoardLive.Loading
     var copied by remember { mutableStateOf(false) }
     val now = remember { System.currentTimeMillis() }

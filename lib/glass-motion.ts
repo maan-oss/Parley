@@ -187,7 +187,8 @@ export function runner(step: (dt: number) => boolean): { wake: () => void; stop:
   let raf = 0;
   let last = 0;
   const frame = (now: number) => {
-    const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 120;
+    // A frame that took long moves things on by two frames at most: more, and a quick movement was over before it had been seen.
+    const dt = last ? Math.min(0.034, (now - last) / 1000) : 1 / 120;
     last = now;
     if (step(dt)) raf = requestAnimationFrame(frame);
     else raf = 0;

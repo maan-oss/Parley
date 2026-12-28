@@ -539,14 +539,16 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 admin = iAmAdmin,
             )
         }
-        // Tapped: its menu, hanging from the bubble, with the quick reactions over it.
-        val tapMessage = { m: MessageRow, at: androidx.compose.ui.geometry.Rect ->
+        // Tapped: it comes to the middle of the screen over the chat out of focus, its quick reactions over it and its menu under it.
+        val tapMessage = { m: MessageRow, home: () -> androidx.compose.ui.geometry.Rect?, face: @Composable () -> Unit ->
+            chatFocus.clearFocus()
+            chatKeys?.hide()
             val quiet = listMode || chat?.exited == true || m.ticks == "sending" || m.ticks == "failed"
             app.parley.android.ui.components.Menus.show(
                 app.parley.android.ui.components.MenuSpec(
                     itemsOf(m),
-                    anchor = at,
-                    fromStart = !m.mine,
+                    anchor = home(),
+                    lift = app.parley.android.ui.components.Lift(m.id, home, face),
                     top = if (quiet) null else ({
                         val live = latest.value[m.id] ?: m
                         val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
@@ -575,7 +577,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // The Plus "Portrait" chat style (portrait-head.tsx): the header as a portrait over the wallpaper, taller than the bar.
         // Coming back out of a search it is already the header that fades in: it was the ordinary one until the search had gone.
         val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && (!searching || findLeaving)
-        val headH = status + if (searching) 112.dp else if (portrait) 154.dp else 63.dp
+        val headH = status + if (searching) 114.dp else if (portrait) 154.dp else 63.dp
         // The list's own room at the top goes with the search as it opens and shuts, frame by frame.
         val portraitOn = themeSettings.optString("chatStyle") == "portrait" && !listMode
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
@@ -632,7 +634,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     item, group, bubbleMax, flash == item.m.id, pins.any { it.id == item.m.id },
                                     quoteHue = when { r == null -> 0; r.mine -> 0; quoted != null -> quoted.senderHue; else -> chat?.hue ?: 0 },
                                     quoteThumb = quoted,
-                                    onReply = { replyTo = item.m }, onHold = { holdMessage(item.m) }, onTap = { tapMessage(item.m, it) }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
+                                    onReply = { replyTo = item.m }, onHold = { holdMessage(item.m) }, onTap = { home, face -> tapMessage(item.m, home, face) }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
                                     quick = quickFor(quickChoice, item.m, chat, listMode), onQuick = { quickOn(item.m) },
                                     onJump = { r?.let { jumpTo(it.messageId) } },
                                     onPerson = { nav.push(Route.Person(item.m.senderId)) },
@@ -864,9 +866,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - selK() * 1.7f).coerceIn(0f, 1f) }) {
                 // The header steps aside as the search comes out of its ⋯ key, and is back as it goes in again.
                 Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - seek.floatValue * 2.4f).coerceIn(0f, 1f) }) {
-                    if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
-                    else if (portraitOn) app.parley.android.ui.theme.Snug { PortraitHeader(nav, chat, typing, group) }
-                    else app.parley.android.ui.theme.Snug { ThreadHeader(nav, chat, typing, group, wallTone) }
+                    // Its ⋯ key is the search's own while that is up: two of them, one over the other, came and went at once.
+                    androidx.compose.runtime.CompositionLocalProvider(LocalMoreAway provides searching) {
+                        if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
+                        else if (portraitOn) app.parley.android.ui.theme.Snug { PortraitHeader(nav, chat, typing, group) }
+                        else app.parley.android.ui.theme.Snug { ThreadHeader(nav, chat, typing, group, wallTone) }
+                    }
                 }
                 if (searching) SearchHeader(query, { query = it }, searchKind, { searchKind = it }, if (filtering) shownMessages.size else null, onStep = { seek.floatValue = it }, onLeave = { findLeaving = true }, onClose = { searching = false; findLeaving = false; query = ""; searchKind = "all" })
             }
@@ -875,11 +880,16 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 app.parley.android.ui.chats.SelectTop(picksNow.size, { choosing = null }) {
                     val one = picksNow.singleOrNull()?.let { byId[it] }
                     var box by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-                    if (one == null) Spacer(Modifier.size(44.dp))
-                    else app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { box = it.boundsInWindow() }) {
+                    app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { box = it.boundsInWindow() }) {
                         // Everything its menu has that the bar at the foot hasn't; choosing ends as one is picked.
-                        val rest = itemsOf(one).flatMap { if (it.children.isEmpty()) listOf(it) else it.children }.filter { it.key !in setOf("reply", "copy", "forward", "star", "select", "delete", "del") }
-                        app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(rest.map { i -> app.parley.android.ui.components.MenuItem(i.key, i.label, i.icon, hint = i.hint) { choosing = null; i.onSelect() } }, anchor = box))
+                        val able = shownMessages.filter { it.kind != "system" && it.kind != "call" }.map { it.id }
+                        val every = able.isNotEmpty() && able.all { it in picksNow }
+                        val all = buildList {
+                            if (!every) add(app.parley.android.ui.components.MenuItem("all", t("settings.manage.selectAll"), Lucide.listChecks) { choosing = able })
+                            if (picksNow.isNotEmpty()) add(app.parley.android.ui.components.MenuItem("none", t("settings.manage.selectNone"), Lucide.x) { choosing = emptyList() })
+                        }
+                        val rest = if (one == null) emptyList() else itemsOf(one).flatMap { if (it.children.isEmpty()) listOf(it) else it.children }.filter { it.key !in setOf("reply", "copy", "forward", "star", "select", "delete", "del") }
+                        app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(all + rest.mapIndexed { n, i -> app.parley.android.ui.components.MenuItem(i.key, i.label, i.icon, hint = i.hint, divider = n == 0) { choosing = null; i.onSelect() } }, anchor = box))
                     }
                 }
             }
@@ -1057,7 +1067,7 @@ private fun MessageLine(
     quoteThumb: MessageRow?,
     onReply: () -> Unit,
     onHold: () -> Unit,
-    onTap: (androidx.compose.ui.geometry.Rect) -> Unit,
+    onTap: (() -> androidx.compose.ui.geometry.Rect?, @Composable () -> Unit) -> Unit,
     onRetry: () -> Unit,
     onOpenMedia: (String) -> Unit,
     onJump: () -> Unit,
@@ -1080,6 +1090,9 @@ private fun MessageLine(
     val holdNow = androidx.compose.runtime.rememberUpdatedState(onHold)
     val replyNow = androidx.compose.runtime.rememberUpdatedState(onReply)
     val tapNow = androidx.compose.runtime.rememberUpdatedState(onTap)
+    // It as it is drawn while it is held up: with everything the chat gives it (its colours, its bills), kept current.
+    val around = androidx.compose.runtime.rememberUpdatedState(androidx.compose.runtime.currentCompositionLocalContext)
+    val faceNow = androidx.compose.runtime.rememberUpdatedState<@Composable () -> Unit> { MessageColumn(m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, {}, {}, {}, {}, Modifier, item.time) }
     // Where the bubble is, read when it's held or flown to (kept out of state: it changes on every frame of a scroll).
     val at = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     val c = P.colors
@@ -1177,7 +1190,7 @@ private fun MessageLine(
                     .graphicsLayer {
                         translationX = -drag.value * sign
                         val r = rise.value
-                        alpha = if (flight != null && !flight.done) 0f else r.coerceIn(0f, 1f)
+                        alpha = if ((flight != null && !flight.done) || app.parley.android.ui.components.Menus.lifted == m.id) 0f else r.coerceIn(0f, 1f)
                         val out = entrance == Entrance.Out
                         translationY = (1f - r) * (if (out) 12f else 10f) * density.density
                         if (growing && grow != null) {
@@ -1199,7 +1212,7 @@ private fun MessageLine(
                         }
                     }
                     // A tap that nothing inside takes (a photo opens, a link opens, a voice message plays) opens its menu.
-                    .pointerInput(m.id) { detectTapGestures { if (!inertNow.value) at[0]?.takeIf { it.isAttached }?.let { tapNow.value(it.boundsInWindow()) } } }
+                    .pointerInput(m.id) { detectTapGestures { if (!inertNow.value) tapNow.value({ at[0]?.takeIf { it.isAttached }?.let { l -> l.positionInWindow().let { p -> androidx.compose.ui.geometry.Rect(p, androidx.compose.ui.geometry.Size(l.size.width.toFloat(), l.size.height.toFloat())) } } }) { androidx.compose.runtime.CompositionLocalProvider(around.value) { faceNow.value() } } } }
                     .then(if (inert) Modifier else Modifier.pointerInput(m.id) {
                         // Seen before what's inside (a photo, a video, a card), so the pull works over any message.
                         swipeOver(
@@ -1499,6 +1512,9 @@ internal fun Modifier.noticeFace(c: app.parley.android.ui.theme.Palette, shape: 
 internal fun Modifier.wallGlass(c: app.parley.android.ui.theme.Palette, shape: androidx.compose.ui.graphics.Shape): Modifier =
     this.composed { liquidGlass(c, shape, solid = (if (c.dark) c.surface else Color.White).copy(alpha = if (c.dark) 0.74f else 0.76f), lifted = false, still = LocalWall.current) }
 
+/** The header's ⋯ key is out of the way: the search has it. */
+private val LocalMoreAway = androidx.compose.runtime.compositionLocalOf { false }
+
 /** The chat's wallpaper, for the glass that lies on it among the messages. */
 private val LocalWall = androidx.compose.runtime.staticCompositionLocalOf<com.kyant.backdrop.Backdrop?> { null }
 
@@ -1637,8 +1653,9 @@ private fun WaitingCard(count: Int) {
 private fun SearchHeader(query: String, onQuery: (String) -> Unit, kind: String, onKind: (String) -> Unit, count: Int?, onStep: (Float) -> Unit, onLeave: () -> Unit, onClose: () -> Unit) {
     val c = P.colors
     var come by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
-    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 6.dp)) {
-        app.parley.android.ui.components.MorphSearch(query, onQuery, t("thread.search.placeholder"), t("thread.search.close"), Modifier.padding(horizontal = 12.dp), onStep = { come = it; onStep(it) }, onLeave = onLeave, onClose = onClose) {
+    // Its key stands exactly where the header's own ⋯ does.
+    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(top = 8.dp)) {
+        app.parley.android.ui.components.MorphSearch(query, onQuery, t("thread.search.placeholder"), t("thread.search.close"), Modifier.padding(horizontal = 10.dp), onStep = { come = it; onStep(it) }, onLeave = onLeave, onClose = onClose) {
             androidx.compose.animation.AnimatedVisibility(
                 count != null,
                 enter = fadeIn(androidx.compose.animation.core.tween(160)) + androidx.compose.animation.scaleIn(Motion.webSpring, initialScale = 0.8f),
@@ -1786,7 +1803,8 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
                 Icon(Lucide.folder, c.foreground, size = 19.dp, stroke = 1.8f)
             }
             var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-            Box(Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.then(glassKey).onGloballyPositioned { moreAt = it.boundsInWindow() }.semantics { contentDescription = t("thread.moreOptions"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { chat?.let { threadMore(nav, it, moreAt) } }, contentAlignment = Alignment.Center) {
+            val moreAway = LocalMoreAway.current
+            Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (moreAway) 0f else 1f }.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.then(glassKey).onGloballyPositioned { moreAt = it.boundsInWindow() }.semantics { contentDescription = t("thread.moreOptions"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { chat?.let { threadMore(nav, it, moreAt) } }, contentAlignment = Alignment.Center) {
                 Icon(Lucide.ellipsis, c.foreground, size = 20.dp, stroke = 1.9f)
             }
         }
@@ -1918,7 +1936,8 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             CallPicker(chat, chat.kind == "group" && going.containsKey(chat.id), call)
         }
         var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) { chat?.let { threadMore(nav, it, moreAt) } }
+        val moreAway = LocalMoreAway.current
+        CircleButton(Lucide.ellipsis, t("thread.moreOptions"), Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (moreAway) 0f else 1f }.morphKey("more", "ellipsis") { Icon(Lucide.ellipsis, c.foreground, size = 23.dp, stroke = 2f) }.onGloballyPositioned { moreAt = it.boundsInWindow() }, size = 44.dp) { chat?.let { threadMore(nav, it, moreAt) } }
         }
     }
     }
@@ -1954,7 +1973,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
     }
     val dis = if (chat.disappearing.isEmpty() || chat.disappearing == "off") null else disappearingLengthOf(chat.disappearing)
     val items = buildList {
-        add(app.parley.android.ui.components.MenuItem("search", t("common.search"), Lucide.search, strip = true) { nav.toThread(chat.id, find = true) })
+        add(app.parley.android.ui.components.MenuItem("search", t("common.search"), Lucide.search, strip = true, takes = true) { nav.toThread(chat.id, find = true) })
         add(app.parley.android.ui.components.MenuItem("mute", if (muted) t("chats.select.unmute") else t("chats.select.mute"), if (muted) Lucide.bell else Lucide.bellOff, strip = true) {
             if (muted) { patch(org.json.JSONObject().put("mutedUntil", 0)); app.parley.android.ui.components.Toasts.show(t("info.mute.unmuted")) } else app.parley.android.ui.chats.askMute(chat)
         })

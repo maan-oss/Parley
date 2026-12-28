@@ -87,7 +87,7 @@ fun UpdatesScreen(nav: Navigator) {
     val others = people.filter { !it.mine }
     // updates.tsx muted: the people whose updates are folded away under Muted updates (their rows dimmed, no thumb).
     var mutedTick by remember { mutableStateOf(0) }
-    val muted = remember(chats, mutedTick) { runCatching { org.json.JSONArray(repo.engine.single("mutedUpdates")) }.getOrNull()?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() } ?: emptySet() }
+    val muted = remember(app.parley.android.ui.changedTick(), chats, mutedTick) { runCatching { org.json.JSONArray(repo.engine.single("mutedUpdates")) }.getOrNull()?.let { a -> (0 until a.length()).map { a.optString(it) }.toSet() } ?: emptySet() }
     MutedTick.bump = { mutedTick++ }
     val myLatest by androidx.compose.runtime.produceState<uniffi.parley_core.StatusView?>(null, mine?.latestAt) { value = mine?.let { m -> repo.engine.statusesOf(m.userId).maxByOrNull { it.at } } }
     val archived = rememberArchive().size

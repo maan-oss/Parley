@@ -167,4 +167,64 @@ class FixShots {
         compose.onAllNodesWithText(t("channels.create.type"), useUnmergedTree = true).onLast().performScrollTo().performClick(); settle(1200); shot("type-private")
         compose.onAllNodesWithText(t("channels.create.public"), useUnmergedTree = true).onLast().performClick(); settle(900); shot("type-public")
     }
+
+    private fun step(name: String, n: Int, ms: Long = 16) { for (i in 0 until n) { compose.mainClock.advanceTimeBy(ms, ignoreFrameDuration = true); org.robolectric.shadows.ShadowLooper.idleMainLooper(); Thread.sleep(4); shot("$name-%02d".format(i)) } }
+
+    @Test fun moves() {
+        val (r, _) = chat()
+        open(r)
+        compose.mainClock.autoAdvance = false
+        // The menu, out and back.
+        tap(compose.onAllNodesWithContentDescription(t("thread.moreOptions")).onLast())
+        step("mv-open", 26); settle(700)
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }; step("mv-shut", 26); settle(700)
+        // Contact info and back: every frame of the keys.
+        tap(compose.onAllNodesWithText("Hitarth Shah").onFirst()); step("mv-info", 34); settle(900)
+        tap(compose.onAllNodesWithContentDescription("Back", substring = true).onLast()); step("mv-back", 30); settle(900)
+        // Search out of the menu, and back.
+        tap(compose.onAllNodesWithContentDescription(t("thread.moreOptions")).onLast()); settle(900)
+        tap(compose.onAllNodesWithText(t("common.search"), useUnmergedTree = true).onLast()); step("mv-find", 26); settle(900)
+        tap(compose.onAllNodesWithContentDescription(t("thread.search.close")).onLast()); step("mv-found", 26); settle(900); shot("mv-found-end")
+        // A message tapped.
+        tap(compose.onAllNodesWithText("Message 5 with a few more words in it", useUnmergedTree = true).onLast()); step("mv-msg", 26); settle(900); shot("mv-msg-end")
+        compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }; step("mv-msgout", 20); settle(700); shot("mv-msgout-end")
+        // Chosen, all of them, then none.
+        compose.onAllNodesWithText("Message 5 with a few more words in it", useUnmergedTree = true).onLast().performTouchInput { down(center) }; settle(900); compose.onRoot().performTouchInput { up() }; settle(900)
+        tap(compose.onAllNodesWithContentDescription(t("common.more")).onLast()); settle(900); shot("mv-pick-1")
+        tap(compose.onAllNodesWithText(t("settings.manage.selectAll"), useUnmergedTree = true).onLast()); settle(900); shot("mv-pick-2")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun lists() {
+        val (r, f) = chat()
+        compose.setContent { ParleyTheme(false) { AppRoot() } }; settle(3500)
+        compose.mainClock.autoAdvance = false
+        tap(compose.onAllNodesWithText(t("chats.filter.unread")).onFirst()); step("ls-unread", 26); settle(600)
+        tap(compose.onAllNodesWithText(t("chats.filter.all")).onFirst()); step("ls-all", 26); settle(600)
+        tap(compose.onAllNodesWithText(t("chats.search.placeholder")).onFirst()); step("ls-find", 26); settle(700); compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; step("ls-found", 26); settle(700)
+        // A tab held.
+        val bar = compose.onAllNodesWithText(t("chats.nav.updates")).onLast()
+        bar.performTouchInput { down(center) }; step("ls-tab", 3, 120); bar.performTouchInput { up() }; settle(900)
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test fun callsPick() {
+        begin(Tab.Calls)
+        for (n in listOf("Ana Silva", "Ravi Kumar", "Leo Grant")) {
+            val f = friend(n); val me = repo.me.value!!.id
+            runBlocking { f.openDirect(me); repo.engine.openDirect(f.me()!!.id) }
+            val c = runBlocking { repo.engine.placeCall(f.me()!!.id, "voice") }
+            runBlocking { runCatching { f.answerCall(c.callId, false, null) } }
+            repo.engine.hangUp(c.callId); Thread.sleep(700)
+        }
+        waitFor("three calls") { runBlocking { repo.refresh() }; repo.engine.calls().size >= 3 }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }; settle(3500); shot("cp-0")
+        tap(compose.onAllNodesWithContentDescription(t("calls.header.options")).onLast()); settle(900); shot("cp-1")
+        tap(compose.onAllNodesWithText(t("settings.manage.selectAll"), useUnmergedTree = true).onLast()); settle(1200); shot("cp-2")
+        tap(compose.onAllNodesWithContentDescription(t("common.more")).onLast()); settle(900); shot("cp-3")
+        tap(compose.onAllNodesWithText(t("settings.manage.selectNone"), useUnmergedTree = true).onLast()); settle(900); shot("cp-4")
+        tap(compose.onAllNodesWithContentDescription("Ravi Kumar").onLast()); settle(700); shot("cp-5")
+        tap(compose.onAllNodesWithContentDescription(t("common.delete")).onLast())
+        waitFor("two left") { runBlocking { repo.refresh() }; repo.engine.calls().size == 2 }; settle(1200); shot("cp-6"); check(compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isEmpty()) { "still shown" }
+    }
 }

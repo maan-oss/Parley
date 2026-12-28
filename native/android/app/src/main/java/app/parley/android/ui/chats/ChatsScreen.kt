@@ -208,8 +208,8 @@ fun ChatsScreen(nav: Navigator) {
     val broadcastLists by produceState(emptyList<JSONObject>(), all, me) { value = Broadcasts.all() }
     val labelsOf = { chatId: String -> labels.filter { l -> l.optJSONArray("chatIds")?.let { ids -> (0 until ids.length()).any { ids.optString(it) == chatId } } == true } }
     val business = remember(me) { runCatching { JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
-    val shortcutIds = remember(all) { stringsOf(repo.engine.single("shortcuts")) }
-    val calls = remember(all) { lastCalls(repo.engine.calls()) }
+    val shortcutIds = remember(app.parley.android.ui.changedTick(), all) { stringsOf(repo.engine.single("shortcuts")) }
+    val calls = remember(app.parley.android.ui.changedTick(), all) { lastCalls(repo.engine.calls()) }
     val rings = app.parley.android.ui.rememberRead(all, app.parley.android.ui.updates.StatusSeen.tick) { repo.engine.statusPeople().filter { !it.mine }.associateBy { it.userId } }
 
     val lockedChats = all.filter { it.locked }
@@ -231,7 +231,10 @@ fun ChatsScreen(nav: Navigator) {
     val folder = folders.firstOrNull { filter == "folder:${it.id}" }
     val label = labels.firstOrNull { filter == "label:${it.optString("id")}" }
     val liveFilter = if (folder != null || label != null || FILTERS.any { it.first == filter }) filter else "all"
-    val activeFilter = if (view == "chats") liveFilter else "all"
+    val wanted = if (view == "chats") liveFilter else "all"
+    // The one whose chats are listed: the pill goes to the one picked at once, the list follows as soon as the old one has faded.
+    var listed by remember { mutableStateOf(wanted) }
+    val activeFilter = if (view == "chats") listed else "all"
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     // The list just swapped for another (a filter, a view, a search): its rows are there at once, not slid into place.
     var swapping by remember { mutableStateOf(true) }
@@ -244,16 +247,19 @@ fun ChatsScreen(nav: Navigator) {
     val swapX = remember { Animatable(0f) }
     val swapA = remember { Animatable(1f) }
     val order = listOf("all") + FILTERS.map { it.first }.filter { it != "all" } + folders.map { "folder:${it.id}" } + labels.map { "label:${it.optString("id")}" }
-    var swapFrom by remember { mutableStateOf(activeFilter) }
     val swapped = remember { Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationX = swapX.value * density; alpha = swapA.value } }
-    LaunchedEffect(activeFilter) {
-        if (swapFrom == activeFilter) return@LaunchedEffect
-        val way = if (order.indexOf(activeFilter) > order.indexOf(swapFrom)) 1 else -1
-        swapFrom = activeFilter
-        if (still) return@LaunchedEffect
-        swapX.snapTo(22f * way); swapA.snapTo(0f)
-        launch { swapA.animateTo(1f, tween(220, easing = Motion.Ease)) }
-        swapX.animateTo(0f, Motion.springOf(0.34f))
+    LaunchedEffect(wanted) {
+        if (listed == wanted) { launch { swapX.animateTo(0f, Motion.springOf(0.3f)) }; swapA.animateTo(1f, tween(120)); return@LaunchedEffect }
+        if (still) { listed = wanted; return@LaunchedEffect }
+        val way = if (order.indexOf(wanted) > order.indexOf(listed)) 1 else -1
+        launch { swapX.animateTo(-18f * way, tween(110, easing = androidx.compose.animation.core.FastOutLinearInEasing)) }
+        swapA.animateTo(0f, tween(110))
+        listed = wanted
+        swapX.snapTo(26f * way)
+        // Laid out unseen first, so that a long list costs the movement nothing.
+        repeat(2) { androidx.compose.runtime.withFrameNanos { } }
+        launch { swapA.animateTo(1f, tween(200, easing = Motion.Ease)) }
+        swapX.animateTo(0f, Motion.springOf(0.36f, 0.08f))
     }
     LaunchedEffect(Unit) { delay(1600); ChatsDrop.played = true }
     // Leaving the view, the filter or a search ends select mode.
@@ -413,6 +419,7 @@ fun ChatsScreen(nav: Navigator) {
         onMute = { chat -> selection = null; actions.mute(chat) },
         onDelete = { list -> if (list.size == 1) { selection = null; askDelete(list[0], nav) } else askDeleteMany(list) { selection = null } },
         onSelectAll = { selection = chats.map { it.id }.toSet() },
+        onSelectNone = { selection = emptySet() },
         onFolder = { chat -> selection = null; addToFolder(chat, folders, scope) },
         onShortcut = { chat -> selection = null; toggleShortcut(chat) },
         onLabels = if (business) ({ chat -> selection = null; labelChatSheet(chat.id) { labelsTick++ } }) else null,
@@ -1208,6 +1215,7 @@ private class ChatPicks(
     /** One chat's own drawer (for how long); several are muted for good. */
     val onMute: (ChatRow) -> Unit,
     val onDelete: (List<ChatRow>) -> Unit, val onSelectAll: () -> Unit, val onFolder: (ChatRow) -> Unit, val onShortcut: (ChatRow) -> Unit,
+    val onSelectNone: () -> Unit,
     val onLabels: ((ChatRow) -> Unit)?, val shortcutOn: (ChatRow) -> Boolean, val nav: Navigator,
 ) {
     val none = picked.isEmpty()
@@ -1283,6 +1291,7 @@ private fun SelectMore(p: ChatPicks) {
             if (one != null) add(MenuItem("shortcut", if (p.shortcutOn(one)) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.squarePlus) { p.onShortcut(one) })
             if (partner != null) add(MenuItem("contact", t("info.contactInfo"), Lucide.userRound) { onExit(); nav.push(Route.Person(partner)) })
             if (!p.allPicked) add(MenuItem("all", t("settings.manage.selectAll"), Lucide.listChecks) { p.onSelectAll() })
+            if (picked.isNotEmpty()) add(MenuItem("none", t("settings.manage.selectNone"), Lucide.x) { p.onSelectNone() })
             if (toLock.isNotEmpty()) add(MenuItem("lock", t("info.lock.lockAction"), Lucide.lock) { lock() })
             if (favouritable.isNotEmpty()) add(MenuItem("favourite", if (allFavourite) t("chats.favorites.remove") else t("chats.favorites.add"), if (allFavourite) Lucide.heartOff else Lucide.heart) {
                 val on = !allFavourite

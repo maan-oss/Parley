@@ -3,6 +3,8 @@ package app.parley.android.ui.calls
 import app.parley.android.ui.components.arrive
 import app.parley.android.ui.components.moves
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.semantics.selected
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,6 +64,7 @@ import app.parley.android.ui.components.boundsInto
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
 import app.parley.android.ui.components.press
+import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -86,13 +89,13 @@ fun CallsScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val chats by repo.chats.collectAsStateWithLifecycle()
-    val calls = app.parley.android.ui.rememberRead(chats) { repo.engine.calls() }
+    val calls = app.parley.android.ui.rememberRead(app.parley.android.ui.changedTick()) { repo.engine.calls() }
     var tab by rememberSaveable { mutableStateOf("all") }
     var needle by rememberSaveable { mutableStateOf("") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
     val looking = needle.isNotBlank()
-    val favorites = remember(chats) {
+    val favorites = remember(app.parley.android.ui.changedTick(), chats) {
         val arr = runCatching { JSONArray(repo.engine.single("favorites")) }.getOrNull()
         (0 until (arr?.length() ?: 0)).mapNotNull { arr!!.optString(it).takeIf { s -> s.isNotEmpty() } }.mapNotNull { repo.person(it) }
     }
@@ -120,6 +123,27 @@ fun CallsScreen(nav: Navigator) {
         app.parley.android.ui.components.knownPeople().filter { it.id !in inLog && (it.name.contains(needle.trim(), true) || it.handle.startsWith(needle.trim().removePrefix("@"), true)) }.take(12)
     } else emptyList()
 
+    // Choosing calls, as chats are chosen (SelectBar.kt): one clock for the circles, the title giving way and the bar at the foot.
+    var picked by remember { mutableStateOf<Set<String>?>(null) }
+    val choosing = picked != null
+    androidx.activity.compose.BackHandler(choosing) { picked = null }
+    val pick = androidx.compose.animation.core.animateFloatAsState(if (choosing) 1f else 0f, app.parley.android.ui.theme.Motion.springOf(0.32f), label = "pick")
+    val pickK = remember(pick) { { pick.value.coerceIn(0f, 1f) } }
+    val pickShown by remember(pick) { androidx.compose.runtime.derivedStateOf { pick.value > 0.002f } }
+    LaunchedEffect(choosing) { app.parley.android.ui.TabBarAway.choosing = choosing }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { app.parley.android.ui.TabBarAway.choosing = false } }
+    LaunchedEffect(tab) { picked = null }
+    // As it was while it goes away, so its count leaves as it was.
+    val last = remember { arrayOf(emptySet<String>()) }
+    picked?.let { last[0] = it }
+    val toggle = { id: String -> picked = (picked ?: emptySet()).let { if (id in it) it - id else it + id } }
+    val pickedNow = last[0]
+    val remove = {
+        val ids = shown.filter { it.call.id in pickedNow }.flatMap { it.ids }
+        picked = null
+        for (id in ids) act(JSONObject().put("type", "removeCall").put("id", id))
+    }
+
     var moreAt by remember { mutableStateOf(Rect.Zero) }
     val startCall = { PersonPicker.show(t("calls.pick.title")) { p -> dial(p.id, false) } }
     // The chats search exactly: lifted to the top while focused or holding words, the title and its buttons folded away.
@@ -133,18 +157,37 @@ fun CallsScreen(nav: Navigator) {
             lifted = lifted || looking, label = t("common.search"), onLift = { lifted = true }, onDrop = { lifted = false },
         )
     }
-    TitledList(
+    val behind = app.parley.android.ui.components.rememberGlassSource(c.background)
+    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().glassSource(behind)) { TitledList(
         t("calls.title"),
         bottom = TabBarClearance,
         under = header,
         folded = lifted || looking,
         clock = fold,
+        over = if (choosing || pickShown) ({
+            app.parley.android.ui.chats.SelectTop(pickedNow.size, { picked = null }) {
+                var box by remember { mutableStateOf(Rect.Zero) }
+                CircleButton(Lucide.ellipsis, t("common.more"), Modifier.boundsInto { box = it }) {
+                    val every = shown.map { it.call.id }.toSet()
+                    Menus.show(MenuSpec(buildList {
+                        if (!pickedNow.containsAll(every)) add(MenuItem("all", t("settings.manage.selectAll"), Lucide.listChecks) { picked = every })
+                        if (pickedNow.isNotEmpty()) add(MenuItem("none", t("settings.manage.selectNone"), Lucide.x) { picked = emptySet() })
+                    }, anchor = box))
+                }
+            }
+        }) else null,
+        overK = pickK,
         actions = {
             CircleButton(Lucide.ellipsis, t("calls.header.options"), Modifier.boundsInto { moreAt = it }) {
                 val items = buildList {
                     add(MenuItem("link", t("calls.link.new"), Lucide.link2) { callLinkSheet(null) })
                     add(MenuItem("schedule", t("calls.header.schedule"), Lucide.calendarClock) { scheduleSheet(null) })
                     add(MenuItem("fav", t("calls.menu.manageFavorites"), Lucide.star, divider = true) { manageFavorites(favorites.map { it.id }) })
+                    if (shown.isNotEmpty()) {
+                        add(MenuItem("select", t("thread.msg.select"), Lucide.checkSquare, divider = true) { picked = emptySet() })
+                        add(MenuItem("all", t("settings.manage.selectAll"), Lucide.listChecks) { picked = shown.map { it.call.id }.toSet() })
+                    }
                     if (calls.isNotEmpty()) add(MenuItem("clear", t("calls.menu.clearLog"), Lucide.trash2, danger = true, divider = true) {
                         Confirm.show(t("calls.clear.title"), t("calls.clear.body"), t("calls.menu.clearLog"), danger = true) {
                             act(JSONObject().put("type", "clearCalls"))
@@ -204,7 +247,7 @@ fun CallsScreen(nav: Navigator) {
         }
         // No heading over nothing: with no calls the empty picture says it.
         if (shown.isNotEmpty()) item(key = "recent") { Heading(t("calls.recent")) }
-        for (e in shown) item(key = e.call.id) { Column(moves()) { LogRow(e, nav, rows, needle) } }
+        for (e in shown) item(key = e.call.id) { Column(moves()) { LogRow(e, nav, rows, needle, if (choosing || pickShown) CallPick(e.call.id in pickedNow, choosing, pickK) { toggle(e.call.id) } else null) { toggle(e.call.id) } } }
         if (callable.isNotEmpty()) {
             item(key = "people") { Heading(t("thread.contactSheet.contacts")) }
             for (u in callable) item(key = "p:" + u.id) {
@@ -228,8 +271,15 @@ fun CallsScreen(nav: Navigator) {
         if (!searching && rows.isEmpty()) item(key = "empty") {
             app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Calls, if (tab == "missed") t("calls.empty.missed") else t("calls.empty.all"), if (tab == "missed") null else t("calls.empty.text"))
         }
+    } }
+        if (choosing || pickShown) app.parley.android.ui.components.GlassOver(behind) {
+            app.parley.android.ui.chats.SelectFoot(listOf(app.parley.android.ui.chats.SelectKey(t("common.delete"), Lucide.trash2, on = pickedNow.isNotEmpty(), danger = true) { remove() }), pickK, Modifier.align(Alignment.BottomCenter))
+        }
     }
 }
+
+/** How a call stands while calls are chosen: whether it is one of them, whether choosing is still on (it may be going away), how far in, and a tap. */
+private class CallPick(val on: Boolean, val live: Boolean, val k: () -> Float, val tap: () -> Unit)
 
 private fun act(op: JSONObject) {
     val repo = ParleyApp.instance.repo
@@ -284,7 +334,18 @@ private fun CallKey(icon: LineIcon, label: String, onClick: () -> Unit) {
 
 /** One row of the log: the picture, the name (red for a missed call that came in), which way, the outcome, how long and when; a key to call back. */
 @Composable
-private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = null) {
+private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = null, pick: CallPick? = null, onSelect: () -> Unit) {
+    if (pick != null) {
+        // While choosing, the whole row is one thing to tap; the circle comes in at its start.
+        Box {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.padding(start = 16.dp)) { app.parley.android.ui.chats.PickSlot(pick.k) { app.parley.android.ui.components.PickMark(pick.on) } }
+                Box(Modifier.weight(1f)) { LogRow(e, nav, rows, mark, null, onSelect) }
+            }
+            if (pick.live) Box(Modifier.matchParentSize().semantics { contentDescription = e.call.name; selected = pick.on; role = androidx.compose.ui.semantics.Role.Checkbox }.press(scaleTo = 0.99f) { pick.tap() })
+        }
+        return
+    }
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val call = e.call
@@ -349,7 +410,7 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = 
                     MenuItem("fav", if (isFav) t("calls.menu.removeFavorite") else t("calls.menu.addFavorite"), Lucide.star, divider = true) { act(JSONObject().put("type", "favorite").put("userId", call.userId).put("value", !isFav)) },
                     MenuItem("del", t("calls.menu.deleteFromLog"), Lucide.trash2, danger = true) { removeRow() },
                 )
-                Menus.show(MenuSpec(items, title = call.name, anchor = at))
+                Menus.show(MenuSpec(items.dropLast(1) + MenuItem("select", t("thread.msg.select"), Lucide.checkSquare, divider = true) { onSelect() } + items.last(), title = call.name, anchor = at))
             }).padding(horizontal = 8.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, ArchiveRestore, Ban, Bell, BellOff, Ellipsis, Eye, EyeOff, FolderPlus, Heart, HeartOff, ListChecks, Lock, Pin, PinOff, SquarePlus, Tags, Trash2, UserRound } from "lucide-react";
+import { Archive, ArchiveRestore, Ban, Bell, BellOff, Ellipsis, Eye, EyeOff, FolderPlus, Heart, HeartOff, ListChecks, Lock, Pin, PinOff, SquarePlus, Tags, Trash2, UserRound, X } from "lucide-react";
 import { chatLockStatus, lockChat } from "@/app/actions";
 import { MAX_FAVORITES, canFavorite, isFavorite, withFavorite } from "@/lib/favorites";
 import { isMuted } from "@/lib/mute";
@@ -70,6 +70,7 @@ interface MoreProps {
   chats: Chat[];
   onExit: () => void;
   onSelectAll: () => void;
+  onSelectNone: () => void;
   // One chat picked: the list's own sheets and actions for it.
   onFolder: (chat: Chat) => void;
   onShortcut: (chat: Chat) => void;
@@ -78,7 +79,7 @@ interface MoreProps {
   allPicked: boolean;
 }
 
-export function ChatSelectMore({ chats, onExit, onSelectAll, onFolder, onShortcut, onLabels, onConfirm, allPicked }: MoreProps) {
+export function ChatSelectMore({ chats, onExit, onSelectAll, onSelectNone, onFolder, onShortcut, onLabels, onConfirm, allPicked }: MoreProps) {
   const { t, dir, errorText } = useI18n();
   const { state, act, toast, sync } = useApp();
   const router = useRouter();
@@ -140,6 +141,7 @@ export function ChatSelectMore({ chats, onExit, onSelectAll, onFolder, onShortcu
     ...(one ? [{ key: "shortcut", label: state.shortcuts.includes(one.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: SquarePlus, onSelect: () => onShortcut(one) }] : []),
     ...(one && partner ? [{ key: "contact", label: t("info.contactInfo"), icon: UserRound, onSelect: () => router.push(`/chats/${one.id}/info`) }] : []),
     ...(allPicked ? [] : [{ key: "all", label: t("settings.manage.selectAll"), icon: ListChecks, onSelect: onSelectAll }]),
+    ...(chats.length ? [{ key: "none", label: t("settings.manage.selectNone"), icon: X, onSelect: onSelectNone }] : []),
     ...(toLock.length ? [{ key: "lock", label: t("info.lock.lockAction"), icon: Lock, onSelect: () => void lock() }] : []),
     ...(favouritable.length ? [{ key: "favourite", label: allFavourite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: allFavourite ? HeartOff : Heart, onSelect: () => (favourite(), onExit()) }] : []),
     ...(one && !one.locked && !one.exited ? [{ key: "folder", label: t("chats.folders.addTo"), icon: FolderPlus, onSelect: () => onFolder(one) }] : []),

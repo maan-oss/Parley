@@ -240,6 +240,20 @@ fun Modifier.frosted(source: Backdrop, wash: Color, shape: Shape = androidx.comp
     onDrawSurface = { drawRect(wash) },
 )
 
+/** The page behind out of focus and a little dimmed, for what is held up over it; where nothing behind can be blurred, a thick shade. */
+internal fun Modifier.outOfFocus(source: Backdrop?, c: Palette): Modifier {
+    val wash = if (c.dark) Color.Black.copy(alpha = 0.42f) else Color(0xFF8E8A82).copy(alpha = 0.2f)
+    if (source == null) return this.background(if (c.dark) Color.Black.copy(alpha = 0.72f) else Color(0xFF6E6A62).copy(alpha = 0.55f))
+    return this.drawBackdrop(
+        backdrop = source,
+        shape = { androidx.compose.ui.graphics.RectangleShape },
+        effects = { if (size.isSpecified && size.width > 0f && size.height > 0f) blur(blurRadius(22f * density)) },
+        highlight = null,
+        shadow = null,
+        onDrawSurface = { drawRect(wash) },
+    )
+}
+
 /** globals.css glass-clear: clear glass over a picture or a video (a play key, a photo's time): a breath of shade and the same rim. */
 fun Modifier.clearGlass(shape: Shape): Modifier = this
     .clip(shape)

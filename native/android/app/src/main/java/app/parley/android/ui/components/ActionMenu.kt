@@ -58,7 +58,9 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import kotlin.math.max
 import androidx.compose.foundation.layout.size
@@ -94,6 +96,8 @@ class MenuItem(
     val app: String? = null,
     /** One of a few to pick from: whether it is the one picked now (a tick at its end). */
     val checked: Boolean? = null,
+    /** What it opens grows out of the very key the menu hangs from (a search): the card fades where it is, and leaves the key to it. */
+    val takes: Boolean = false,
     val onSelect: () -> Unit,
 )
 
@@ -111,7 +115,12 @@ class MenuSpec(
     val top: (@Composable () -> Unit)? = null,
     /** The card hangs from the anchor's start and grows to the right, rather than from its end. */
     val fromStart: Boolean = false,
+    /** A thing held up in the middle of the screen, over the page out of focus, with `top` over it and the card under it (a message). */
+    val lift: Lift? = null,
 )
+
+/** [home]: where the thing is now, in the window; [face]: it, drawn again; [id]: which one it is, for it to be out of its own place meanwhile. */
+class Lift(val id: String, val home: () -> Rect?, val face: @Composable () -> Unit)
 
 /** Inside a menu: its own pieces of glass are none of the page's keys. */
 internal val LocalInMenu = androidx.compose.runtime.staticCompositionLocalOf { false }
@@ -153,11 +162,12 @@ object Menus {
         if (spec.anchor == null) {
             val recent = android.os.SystemClock.uptimeMillis() - touchAt < 1500
             val at = if (!recent) last else last?.takeIf { it.inflate(40f).contains(touch) } ?: Rect(touch.x - 24f, touch.y - 24f, touch.x + 24f, touch.y + 24f)
-            if (at != null) return show(MenuSpec(spec.items, spec.title, at, spec.note, spec.top, spec.fromStart))
+            if (at != null) return show(MenuSpec(spec.items, spec.title, at, spec.note, spec.top, spec.fromStart, spec.lift))
         }
         last = null
         this.spec = short(spec)
         leaving = false
+        taken = false
         shownSeq = ++seq
     }
 
@@ -165,12 +175,24 @@ object Menus {
         if (spec != null) leaving = true
     }
 
+    /** The card fades where it is rather than going back to its key. */
+    private var taken by mutableStateOf(false)
+    private fun pick(item: MenuItem) {
+        taken = item.takes
+        close()
+        item.onSelect()
+    }
+
+    /** What is held up just now, for its own place to be empty. */
+    var lifted by mutableStateOf<String?>(null)
+        internal set
+
     /** A menu too long for a card keeps its first rows there, and the rest behind More, which opens in place. */
     private fun short(spec: MenuSpec): MenuSpec {
         val rows = spec.items.filter { !it.strip }
         if (rows.size <= 7 || rows.any { it.children.isNotEmpty() }) return spec
         val more = MenuItem("more", app.parley.android.data.t("common.more"), app.parley.android.ui.icons.Lucide.ellipsis, divider = true, children = rows.drop(5)) {}
-        return MenuSpec(spec.items.filter { it.strip } + rows.take(5) + more, spec.title, spec.anchor, spec.note, spec.top, spec.fromStart)
+        return MenuSpec(spec.items.filter { it.strip } + rows.take(5) + more, spec.title, spec.anchor, spec.note, spec.top, spec.fromStart, spec.lift)
     }
 
     /** Takes the menu away at once (a fresh start). */
@@ -197,9 +219,9 @@ object Menus {
     fun Host() {
         val spec = spec ?: return
         val at = shownSeq
-        BackHandler { close() }
+        BackHandler(!leaving) { close() }
         val source = LocalGlassSource.current
-        androidx.compose.runtime.CompositionLocalProvider(LocalInMenu provides true) { androidx.compose.runtime.key(at) { Melt(spec, at, source.takeIf { lensAble }) } }
+        androidx.compose.runtime.CompositionLocalProvider(LocalInMenu provides true) { androidx.compose.runtime.key(at) { if (spec.lift != null) Held(spec, spec.lift, at, source) else Melt(spec, at, source.takeIf { lensAble }) } }
     }
 
     /** The shade: only a press that starts on it closes the menu (the finger that held something lifts over it). */
@@ -210,7 +232,8 @@ object Menus {
                 .fillMaxSize()
                 .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; this.alpha = alpha() }
                 .background(color)
-                .pointerInput(Unit) { detectTapGestures { close() } },
+                // On its way out it is only something to look at: a tap goes to what is under it, or everything needed tapping twice.
+                .then(if (leaving) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } }),
         )
     }
 
@@ -231,9 +254,12 @@ object Menus {
         // The quick reactions over it, a piece of glass of their own.
         var over by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
         val ready = tall > 0 && (spec.top == null || over.height > 0)
-        LaunchedEffect(ready) { if (ready && !leaving) { m.go(true, still); clock.wake() } }
+        // The card is laid out before anything moves, so what that takes is not taken out of the movement.
+        LaunchedEffect(ready) { if (ready && !leaving) { if (!still) androidx.compose.runtime.withFrameNanos { }; m.go(true, still); clock.wake() } }
+        val fade = remember { androidx.compose.animation.core.Animatable(1f) }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
+            if (taken && !still) { fade.animateTo(0f, tween(90)); gone(at); return@LaunchedEffect }
             m.go(false, still); clock.wake()
             var left = 90
             while (left-- > 0 && !m.fadedOut && !still) androidx.compose.runtime.withFrameNanos { }
@@ -256,22 +282,22 @@ object Menus {
             val y = if (up) max(ceiling + bar, foot - tall) else from.coerceAtMost(max(ceiling + bar, floor - tall))
             val panel = Rect(x, y, x + w, y + max(1, tall))
             val seed = MenuMorph.seed(anchor, panel, d)
-            val now = { clock.tick; if (this@Menus.spec !== spec || !ready) MenuMorph.NOTHING else m.frame(panel, seed, CARD_R.dp.toPx(), d) }
-            // The key is the glass that opens: its own is out of sight while the card is up, and back as the card has drawn in to it.
+            val now = { clock.tick; if (this@Menus.spec !== spec || !ready) MenuMorph.NOTHING else m.frame(panel, seed, CARD_R.dp.toPx(), d).let { f -> if (fade.value >= 1f) f else f.faded(fade.value) } }
+            // The key is pulled along and goes into its card, and comes out of it again as that closes.
             // Gone to another page meanwhile, the key standing there now is the one it draws in to.
-            val held = remember { ArrayList<GlassPieceNode>() }
-            LaunchedEffect(ready) {
+            val held = remember { HashMap<GlassPieceNode, Rect>() }
+            LaunchedEffect(panel, ready) {
                 if (!ready || still) return@LaunchedEffect
                 androidx.compose.runtime.snapshotFlow { clock.tick }.collect {
-                    if (held.isEmpty() || leaving) for (p in keysAt(anchor, d)) if (p !in held) held.add(p)
-                    val k = m.key()
-                    held.forEach { it.into = k }
+                    if (taken) { held.keys.forEach { it.into = null }; return@collect }
+                    if (held.isEmpty() || leaving) for (p in keysAt(anchor, d)) if (p !in held) held[p] = p.box()
+                    held.forEach { (p, box) -> p.into = m.key(panel, box, d) }
                 }
             }
-            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { held.forEach { it.into = null } } }
+            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { held.keys.forEach { it.into = null } } }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(100.dp.toPx())
             Box(Modifier.fillMaxSize()) {
-                Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) }
+                Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) * fade.value }
                 if (tall > 0) Box(
                     Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }
                         // Wider than the screen beside a wide row: kept whole, or the glass stopped short of the card's far edge.
@@ -322,6 +348,112 @@ object Menus {
         }
     }
 
+    /**
+     * A thing held up: the page goes out of focus, the thing glides to the middle of the screen, and as it gets there its quick
+     * reactions open over it and its card under it. Closing, those go first and it glides back to its place.
+     */
+    @Composable
+    private fun Held(spec: MenuSpec, lift: Lift, at: Int, source: com.kyant.backdrop.Backdrop?) {
+        val c = P.colors
+        val density = LocalDensity.current
+        val window = LocalWindowInfo.current.containerSize
+        val still = app.parley.android.ui.theme.LocalReduceMotion.current
+        val home = remember { mutableStateOf(lift.home() ?: Rect(Offset(window.width / 2f - 1f, window.height / 2f), 1f)) }
+        val go = remember { androidx.compose.animation.core.Animatable(0f) }
+        val come = remember { androidx.compose.animation.core.Animatable(0f) }
+        var card by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+        var over by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+        val ready = card.height > 0 && (spec.top == null || over.height > 0)
+        LaunchedEffect(ready) {
+            if (!ready || leaving) return@LaunchedEffect
+            if (still) { go.snapTo(1f); come.snapTo(1f); lifted = lift.id; return@LaunchedEffect }
+            androidx.compose.runtime.withFrameNanos { }
+            lifted = lift.id
+            launch { go.animateTo(1f, Motion.springOf(0.36f, 0.16f)) }
+            kotlinx.coroutines.delay(190)
+            come.animateTo(1f, Motion.springOf(0.32f, 0.2f))
+        }
+        LaunchedEffect(leaving) {
+            if (!leaving) return@LaunchedEffect
+            if (!still) {
+                // Moved meanwhile (the keys went, a message came): it goes back to where it is now.
+                lift.home()?.let { home.value = it }
+                launch { come.animateTo(0f, tween(130)) }
+                go.animateTo(0f, Motion.springOf(0.3f, 0f))
+            }
+            lifted = null
+            gone(at)
+        }
+        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (lifted == lift.id) lifted = null } }
+        with(density) {
+            val gap = 10.dp.toPx()
+            val side = 12.dp.toPx()
+            val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + gap
+            val floor = window.height - gap - navBar()
+            val h = home.value
+            val bar = if (spec.top == null) 0f else over.height + gap
+            // A long one is made smaller to leave room for the rest, and past half its size it is cut at its foot.
+            val room = (floor - ceiling - bar - gap - card.height).coerceAtLeast(60.dp.toPx())
+            val z = (room / max(1f, h.height)).coerceIn(0.5f, 1f)
+            val tall = minOf(h.height * z, room)
+            val all = bar + tall + gap + card.height
+            val top = ceiling + ((floor - ceiling - all) / 2f).coerceAtLeast(0f)
+            val face = Rect(Offset(window.width / 2f - h.width * z / 2f, top + bar), androidx.compose.ui.geometry.Size(h.width * z, tall))
+            Box(Modifier.fillMaxSize()) {
+                Box(
+                    Modifier.fillMaxSize()
+                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (go.value * 1.5f).coerceIn(0f, 1f) }
+                        .outOfFocus(source, c)
+                        .then(if (leaving) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } })
+                        .semantics { contentDescription = app.parley.android.data.t("common.close") },
+                )
+                // The thing itself, in its own size, moved and made smaller as one picture.
+                Box(
+                    Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).width(h.width.toDp())
+                        .graphicsLayer {
+                            val k = go.value
+                            transformOrigin = TransformOrigin(0f, 0f)
+                            val s = 1f + (z - 1f) * k
+                            scaleX = s; scaleY = s
+                            translationX = h.left + (face.left - h.left) * k
+                            translationY = h.top + (face.top - h.top) * k
+                            alpha = if (lifted == lift.id) 1f else 0f
+                        }
+                        .drawWithContent {
+                            if (h.height * z <= tall + 1f) drawContent()
+                            else drawContext.canvas.let { cv -> cv.save(); cv.clipRect(-40f, -40f, size.width + 40f, size.height + (tall / z - size.height) * go.value.coerceIn(0f, 1f)); drawContent(); cv.restore() }
+                        }
+                        .androidx_clear(),
+                ) { lift.face() }
+                spec.top?.let { bubble ->
+                    Box(
+                        Modifier.offset { IntOffset(((window.width - over.width) / 2f).coerceAtLeast(side).toInt(), (top).toInt()) }.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { over = it }
+                            .graphicsLayer {
+                                compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+                                val k = come.value.coerceAtLeast(0f)
+                                alpha = (k * 1.5f).coerceIn(0f, 1f); scaleX = 0.5f + 0.5f * k; scaleY = scaleX
+                                transformOrigin = TransformOrigin(0.5f, 1f)
+                            },
+                    ) { if (ready || over.height == 0) bubble() }
+                }
+                Box(
+                    Modifier.offset { IntOffset(((window.width - CARD_W.dp.toPx()) / 2f).toInt(), (top + bar + tall + gap).toInt()) }.width(CARD_W.dp)
+                        .graphicsLayer {
+                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+                            val k = come.value.coerceAtLeast(0f)
+                            alpha = (k * 1.5f).coerceIn(0f, 1f); scaleX = 0.6f + 0.4f * k; scaleY = scaleX
+                            transformOrigin = TransformOrigin(0.5f, 0f)
+                        }
+                        .heightIn(max = (floor - ceiling - bar - gap - 60.dp.toPx()).coerceAtLeast(160.dp.toPx()).toDp())
+                        .onSizeChanged { card = it }
+                        .glass(c, RoundedCornerShape(CARD_R.dp), floating = true),
+                ) { CardBody(spec) }
+            }
+        }
+    }
+
+    private fun Modifier.androidx_clear() = this.clearAndSetSemantics { }
+
     @Composable
     private fun navBar(): Float = with(LocalDensity.current) {
         androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.getBottom(this).toFloat()
@@ -356,11 +488,11 @@ object Menus {
                         Column {
                             item.children.forEachIndexed { n, child ->
                                 if (child.divider && n > 0) Box(Modifier.padding(horizontal = 18.dp, vertical = 6.dp).fillMaxWidth().height(0.75.dp).background(c.foreground.copy(alpha = 0.12f)))
-                                CardRow(child) { close(); child.onSelect() }
+                                CardRow(child) { pick(child) }
                             }
                         }
                     }
-                } else CardRow(item) { close(); item.onSelect() }
+                } else CardRow(item) { pick(item) }
             }
         }
     }
@@ -377,7 +509,7 @@ object Menus {
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .clip15()
                 .background(c.foreground.copy(alpha = if (pressed) 0.1f else 0.045f))
-                .clickable(interactionSource = source, indication = null) { close(); item.onSelect() }
+                .clickable(interactionSource = source, indication = null) { pick(item) }
                 .semantics { role = Role.Button }
                 .padding(vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,

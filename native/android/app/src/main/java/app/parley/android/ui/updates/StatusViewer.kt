@@ -213,7 +213,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
     val pressed = remember { androidx.compose.runtime.mutableStateMapOf<String, String>() }
     val myReaction = (current?.id?.let { pressed[it] } ?: meta.optString("_myReaction")).takeIf { it.isNotEmpty() }
     val hearted = myReaction == "❤️"
-    val mutedPerson = remember(chats, userId) { runCatching { JSONArray(repo.engine.single("mutedUpdates")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == userId } } == true }
+    val mutedPerson = remember(app.parley.android.ui.changedTick(), chats, userId) { runCatching { JSONArray(repo.engine.single("mutedUpdates")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == userId } } == true }
 
     val react = { emoji: String ->
         current?.let { c -> val was = myReaction.orEmpty(); pressed[c.id] = emoji; scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "statusReact").put("statusId", c.id).put("userId", repo.me.value?.id ?: "").put("emoji", emoji).put("at", System.currentTimeMillis()).toString()) }.onFailure { if (pressed[c.id] == emoji) pressed[c.id] = was; Toasts.show(t("errors.network")) } } }

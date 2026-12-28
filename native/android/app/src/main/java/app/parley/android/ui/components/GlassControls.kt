@@ -71,6 +71,8 @@ import kotlin.math.round
 internal class Clock(private val scope: CoroutineScope, private val step: (Float) -> Boolean) {
     var tick by mutableIntStateOf(0)
         private set
+    // (A frame that took long, as the first of a menu does while its card is laid out, moves things on by two frames at most: more
+    // and a quick movement was over before any of it had been seen.)
     private var run: Job? = null
     fun wake() {
         if (run?.isActive == true) return
@@ -78,7 +80,7 @@ internal class Clock(private val scope: CoroutineScope, private val step: (Float
             var last = -1L
             var moving = true
             while (moving) withFrameNanos { now ->
-                val dt = if (last < 0) 1f / 120f else ((now - last) / 1e9f).coerceIn(0f, 0.1f)
+                val dt = if (last < 0) 1f / 120f else ((now - last) / 1e9f).coerceIn(0f, 0.034f)
                 last = now
                 moving = step(dt)
                 tick++

@@ -795,6 +795,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                 chats={pickedChats}
                 onExit={exitSelect}
                 allPicked={chats.length > 0 && chats.every((c) => picked.has(c.id))}
+                onSelectNone={() => setSelection({ key: selectKey, picked: new Set() })}
                 onSelectAll={() => setSelection({ key: selectKey, picked: new Set(chats.map((c) => c.id)) })}
                 onFolder={(c) => {
                   setFolderFor(c.id);

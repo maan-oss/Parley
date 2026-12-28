@@ -1,5 +1,6 @@
 package app.parley.android.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -31,3 +32,7 @@ fun <T> rememberRead(vararg keys: Any?, read: () -> T): T {
  */
 @Composable
 fun android.graphics.Bitmap.remembered(): androidx.compose.ui.graphics.ImageBitmap = remember(this) { this.asImageBitmap() }
+
+/** Goes up at every change the engine tells of. What is read from the engine beside the chats (calls, favourites, who is muted) is keyed on this: the chats' own list is the same as before when none of them changed, and those were left as they had been. */
+@androidx.compose.runtime.Composable
+internal fun changedTick(): Int = app.parley.android.ParleyApp.instance.repo.changed.collectAsStateWithLifecycle().value

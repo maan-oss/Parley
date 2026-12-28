@@ -183,7 +183,7 @@ fun MainScreen(nav: Navigator) {
         // Read as a yes or no, so the keyboard sliding up doesn't compose the tabs again on each of its frames.
         val typing by remember(d) { androidx.compose.runtime.derivedStateOf { ime.getBottom(d) > 0 } }
         // Choosing chats, it steps down too: the choosing bar comes up in its place.
-        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || (TabBarAway.choosing && tab == Tab.Chats) || (TabBarAway.searching && tab == Tab.Settings)) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
+        val away by androidx.compose.animation.core.animateFloatAsState(if (typing || (TabBarAway.choosing && (tab == Tab.Chats || tab == Tab.Calls)) || (TabBarAway.searching && tab == Tab.Settings)) 1f else 0f, androidx.compose.animation.core.tween(280, easing = androidx.compose.animation.core.CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar-away")
         if (nav.form == app.parley.android.ui.nav.Form.Phone) app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.components.AdaptiveGlass { here -> app.parley.android.ui.theme.Snug { TabBar(tab, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = away * (size.height + 16.dp.toPx()) }.then(here)) {
             if (it !in opened) opened.add(it)
             tab = it

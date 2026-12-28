@@ -176,8 +176,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val business = remember(partner?.id) { partner?.takeIf { !it.isMe }?.let { app.parley.android.ui.thread.businessOf(it.id) } }
     val shareUser: Person? = partner ?: if (selfChat) meP else null
     val blocked = chat.blocked
-    val removed = remember(settings, partner, chats) { partner != null && runCatching { JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == partner.id } } == true }
-    val info = remember(chats, chatId) { if (isGroup) repo.engine.groupInfo(chatId) else null }
+    val removed = remember(app.parley.android.ui.changedTick(), settings, partner, chats) { partner != null && runCatching { JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == partner.id } } == true }
+    val info = remember(app.parley.android.ui.changedTick(), chats, chatId) { if (isGroup) repo.engine.groupInfo(chatId) else null }
     val admins = strings(raw, "admins")
     val amAdmin = isGroup && !chat.exited && me in admins
     val canSetPrivacy = !chat.exited && (chat.kind == "direct" || amAdmin)
@@ -189,10 +189,10 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val privacy = raw.optBoolean("advancedPrivacy")
     val canExport = !privacy
     val first = partner?.name?.substringBefore(' ')?.ifEmpty { null } ?: chat.name
-    val tags = remember(chats, chatId) { if (isGroup) runCatching { JSONObject(repo.engine.memberTags(chatId)) }.getOrDefault(JSONObject()) else JSONObject() }
+    val tags = remember(app.parley.android.ui.changedTick(), chats, chatId) { if (isGroup) runCatching { JSONObject(repo.engine.memberTags(chatId)) }.getOrDefault(JSONObject()) else JSONObject() }
     val canTagSelf = chat.kind == "group" && !chat.exited && encrypted && (me in admins || (raw.optJSONObject("permissions")?.optString("tags", "all") ?: "all") == "all")
     val mayTag = { target: String -> chat.kind == "group" && !chat.exited && encrypted && (me in admins || (target == me && canTagSelf)) }
-    val shortcuts = remember(chats) { runCatching { JSONArray(repo.engine.single("shortcuts")).let { a -> (0 until a.length()).map { a.optString(it) } } }.getOrDefault(emptyList()) }
+    val shortcuts = remember(app.parley.android.ui.changedTick(), chats) { runCatching { JSONArray(repo.engine.single("shortcuts")).let { a -> (0 until a.length()).map { a.optString(it) } } }.getOrDefault(emptyList()) }
     val isShortcut = chat.id in shortcuts
     val banner by produceState(if (isGroup) "" else partner?.banner ?: (if (selfChat) meP?.banner else "") ?: "", chat.rawJson, partner?.banner) {
         value = if (isGroup) withContext(Dispatchers.IO) { repo.engine.chatBanner(chatId) } else (partner?.banner ?: if (selfChat) meP?.banner ?: "" else "")

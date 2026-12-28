@@ -65,7 +65,7 @@ fun MorphSearch(value: String, onChange: (String) -> Unit, placeholder: String, 
     val leave = {
         keys?.hide()
         onLeave()
-        scope.launch { if (still) p.animateTo(0f, tween(120)) else p.animateTo(0f, Motion.springOf(0.3f, 0f)); onStep(0f); onClose() }
+        scope.launch { if (still) p.animateTo(0f, tween(120)) else p.animateTo(0f, tween(260, easing = androidx.compose.animation.core.CubicBezierEasing(0.3f, 0.1f, 0.1f, 1f))); onStep(0f); onClose() }
         Unit
     }
     BackHandler { leave() }
@@ -76,7 +76,8 @@ fun MorphSearch(value: String, onChange: (String) -> Unit, placeholder: String, 
         // Beside the key once there is room for both; it comes out from behind it.
         Box(Modifier.align(Alignment.CenterEnd).padding(end = lerp(0.dp, 52.dp, (k / 0.3f).coerceAtMost(1f))).width(lerp(44.dp, wide, m).coerceIn(44.dp, wide + 4.dp)).height(44.dp)) {
             // The glass on its own under the words, so what it does as it stretches never touches them.
-            Box(Modifier.matchParentSize().liquidGlass(c, CircleShape))
+            // Close to the key it goes into it, rather than standing by it as a second one.
+            Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (p.value / 0.22f).coerceIn(0f, 1f) }.liquidGlass(c, CircleShape))
             // Faded piece by piece: a layer made as a fade began was drawn empty for its first frame.
             Row(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = ((k - 0.15f) / 0.5f).coerceIn(0f, 1f) }.padding(start = 15.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Lucide.search, c.mutedForeground, size = 18.dp, stroke = 2f)

@@ -59,8 +59,8 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 
-// The photo at the top of a profile page. Scrolled up, it goes in behind the phone's camera: it reaches for it, stands round it on every
-// side, and is drawn in until it is gone. Pulled down, it opens into a picture as wide as the screen.
+// The photo at the top of a profile page. Scrolled up, it is drawn into the phone's camera as a drop is: it blurs, darkens from the
+// camera's side, a neck of ink joins the two, and it is gone. Pulled down, it opens into a picture as wide as the screen.
 
 /** The camera's hole, in window px. */
 internal class CameraHole(val x: Float, val y: Float, val halfW: Float, val halfH: Float, val real: Boolean) { val round get() = min(halfW, halfH) }
@@ -147,11 +147,9 @@ private fun dropAt(hole: CameraHole, restY: Float, restR: Float, scroll: Float, 
     // It follows the page until the camera has hold of it, then is taken in a little quicker than the page moves.
     val far = (restY - hole.y) * 0.94f
     val p = ramp(scroll, 0f, far)
-    // It comes up behind the camera and stands round it, a ring of the photo all about the hole, and only then is drawn in.
-    val pull = smooth(ramp(p, 0.42f, 0.8f))
+    val pull = smooth(ramp(p, 0.55f, 1f))
     val y = mix(restY - scroll, hole.y, pull)
-    val round = mix(restR, hole.round * 2.1f, ramp(p, 0.1f, 0.8f).pow(1.15f))
-    val r = mix(round, hole.round * 0.4f, smooth(ramp(p, 0.8f, 1f)))
+    val r = mix(restR, hole.round * 0.5f, ramp(p, 0.12f, 1f).pow(1.35f))
     return Drop(mix(restX(hole), hole.x, pull), y, r, p, 30f * dp)
 }
 
@@ -253,9 +251,9 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
             val held = smooth(ramp(d.p, 0.25f, 0.7f))
             compositingStrategy = CompositingStrategy.Offscreen
             renderEffect = melt.effect(
-                d, cam, blur = smooth(ramp(d.p, 0.4f, 0.9f)) * 5f * density,
+                d, cam, blur = smooth(ramp(d.p, 0.28f, 0.8f)) * 9f * density,
                 join = held * 22f * density * (1f - 0.75f * smooth(ramp(d.p, 0.82f, 1f))),
-                ink = ramp(d.p, 0.56f, 1f), shadeTo = mix(22f, 10f, ramp(d.p, 0.5f, 0.85f)) * density,
+                ink = ramp(d.p, 0.3f, 0.94f), shadeTo = 46f * density,
                 // The camera never changes size: the photo goes in behind it. With no hole, the drop grows out of the edge.
                 grown = if (cam.real) 1f else smooth(ramp(d.p, 0.2f, 0.6f)) * (1f - smooth(ramp(d.p, 0.9f, 1f))) + 0.01f,
                 corner = cornerAt(corner, d),
