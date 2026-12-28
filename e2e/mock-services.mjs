@@ -31,6 +31,8 @@ const FIXTURES = path.join(path.dirname(new URL(import.meta.url).pathname), "fix
 const GIPHY_FILES = {
   "giphy.mp4": { type: "video/mp4", body: fs.readFileSync(path.join(FIXTURES, "giphy.mp4")) },
   "200w.webp": { type: "image/webp", body: fs.readFileSync(path.join(FIXTURES, "200w.webp")) },
+  // The same picture at full size, which is what a sticker is sent as.
+  "giphy.webp": { type: "image/webp", body: fs.readFileSync(path.join(FIXTURES, "200w.webp")) },
   "200w_s.gif": { type: "image/gif", body: fs.readFileSync(path.join(FIXTURES, "200w_s.gif")) },
 };
 const giphyLog = [];

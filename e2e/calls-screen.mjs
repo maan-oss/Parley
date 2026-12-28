@@ -148,6 +148,41 @@ try {
   await B.waitForTimeout(1500);
   await shot(B, "12-b-ended");
   log(true, "call ends from Ada's side");
+
+  // The call in the log, pulled a little (it goes back) and then far (it is deleted).
+  await A.goto(`${BASE}/calls`);
+  const row = A.locator("[data-call-row]").first();
+  await row.waitFor({ timeout: T });
+  await A.waitForTimeout(1200);
+  const pull = (far, up) => row.evaluate(async (el, [far, up]) => {
+    const r = el.getBoundingClientRect();
+    const y = r.top + r.height / 2;
+    const x0 = r.right - 40;
+    const box = el.parentElement.parentElement;
+    const send = (type, x) => {
+      const t = new Touch({ identifier: 1, target: el, clientX: x, clientY: y });
+      el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === "touchend" ? [] : [t], changedTouches: [t] }));
+    };
+    send("touchstart", x0);
+    for (let i = 1; i <= 12; i++) {
+      send("touchmove", x0 - (r.width * far * i) / 12);
+      await new Promise((ok) => setTimeout(ok, 24));
+    }
+    const pill = box.querySelector("[data-swipe-pill]");
+    const seen = { armed: pill.dataset.armed === "true", w: pill.getBoundingClientRect().width };
+    await new Promise((ok) => setTimeout(ok, 250));
+    if (up) send("touchend", x0 - r.width * far);
+    return seen;
+  }, [far, up]);
+  const calls = await A.locator("[data-call-row]").count();
+  const little = await pull(0.25, true);
+  await A.waitForTimeout(600);
+  log(little.w > 20 && !little.armed && (await A.locator("[data-call-row]").count()) === calls, "a short pull shows the bin and lets the call go back", JSON.stringify(little));
+  const far = await pull(0.6, false);
+  await shot(A, "13-a-pulled");
+  await row.evaluate((el) => el.dispatchEvent(new TouchEvent("touchend", { bubbles: true, cancelable: true, touches: [], changedTouches: [] })));
+  await A.waitForTimeout(1500);
+  log(far.armed && (await A.locator("[data-call-row]").count()) === calls - 1, "pulled far, the call is deleted", JSON.stringify(far));
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
   await A.screenshot({ path: path.join(OUT, "fail-a.png") }).catch(() => {});

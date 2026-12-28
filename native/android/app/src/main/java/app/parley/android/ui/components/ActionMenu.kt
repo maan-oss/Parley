@@ -449,13 +449,14 @@ object Menus {
                 val a = if (k <= 0f) Spot(home.left, home.top, 1f, h.height) else Spot(home.left, home.top, 1f, h.height).to(middle(), k)
                 return if (on.value == 0f) a else a.to(next(), on.value)
             }
+            // Once the card and the reactions have faded they are gone, not only unseen: left there over a drawer they took its taps.
+            val open by remember { androidx.compose.runtime.derivedStateOf { !leaving || come.value > 0.01f } }
             Box(Modifier.fillMaxSize()) {
                 Box(
                     Modifier.fillMaxSize()
                         .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (go.value * 1.5f).coerceIn(0f, 1f) * (1f - on.value.coerceIn(0f, 1f)) * (1f - away.value) }
                         .outOfFocus(source, c)
-                        .then(if (leaving) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } })
-                        .semantics { contentDescription = app.parley.android.data.t("common.close") },
+                        .then(if (leaving) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } }.semantics { contentDescription = app.parley.android.data.t("common.close") }),
                 )
                 // The thing itself, in its own size, moved and made smaller as one picture.
                 Box(
@@ -476,7 +477,7 @@ object Menus {
                         }
                         .androidx_clear(),
                 ) { lift.face() }
-                spec.top?.let { bubble ->
+                if (open) spec.top?.let { bubble ->
                     Box(
                         Modifier.offset { val s = middle(); IntOffset(((window.width - over.width) / 2f).coerceAtLeast(side).toInt(), (s.top - bar()).toInt()) }.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { over = it }
                             .graphicsLayer {
@@ -487,7 +488,7 @@ object Menus {
                             },
                     ) { bubble() }
                 }
-                Box(
+                if (open) Box(
                     Modifier.offset { val s = middle(); IntOffset(((window.width - CARD_W.dp.toPx()) / 2f).toInt(), (s.top + s.tall + gap).toInt()) }.width(CARD_W.dp)
                         .graphicsLayer {
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha

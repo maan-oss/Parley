@@ -98,7 +98,7 @@ async function openPanel(page, tab) {
     await page.locator("[data-emoji-panel]").waitFor({ timeout: 5000 });
   }
   await page.getByRole("tab", { name: tab, exact: true }).click();
-  await page.locator(tab === "GIFs" ? "[data-gif-panel]" : "[data-section=yours]").waitFor({ timeout: 8000 });
+  await page.locator(tab === "GIFs" ? "[data-gif-panel]" : "[data-sticker-create]").waitFor({ timeout: 8000 });
 }
 
 async function gifView(page, name) {
@@ -392,6 +392,22 @@ try {
   }
   await B.waitForTimeout(600);
   await shot(B, "10-b-moving-stickers.png");
+
+  // ----- 7b. GIPHY's own stickers: what is trending, and a topic -----
+  await openPanel(A, "Stickers");
+  const bar = A.getByRole("toolbar", { name: "Sticker packs" });
+  await bar.getByRole("button", { name: "Trending", exact: true }).click();
+  await check("Trending stickers show", A.locator("[data-giphy-sticker]").nth(8).waitFor({ timeout: 8000 }));
+  await shot(A, "10b-trending.png");
+  const had = await B.locator("[data-sticker-message=custom] img").count();
+  await A.locator("[data-giphy-sticker]").first().click();
+  await check("one of them reaches Ben as a sticker", B.waitForFunction((n) => document.querySelectorAll("[data-sticker-message=custom] img").length > n, had, { timeout: T }));
+  // The panel opens again on the tab it was left on; Recent is one tap away.
+  await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
+  await bar.getByRole("button", { name: "Recent", exact: true }).click();
+  await check("and is first in Recent", A.locator('[data-section=recent] [data-sticker^="img:g-"]').first().waitFor({ timeout: 5000 }));
+  await A.keyboard.press("Escape");
+  await A.waitForTimeout(700);
 
   // ----- 8. Your stickers as one pack -----
   await openPanel(A, "Stickers");
