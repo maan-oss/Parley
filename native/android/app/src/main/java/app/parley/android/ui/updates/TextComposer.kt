@@ -89,6 +89,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -677,55 +678,67 @@ internal fun scheduleWhen(at: Long, short: Boolean = false): String {
     return if (short && Fmt.dayLabel(at) == Fmt.dayLabel(System.currentTimeMillis())) Fmt.clock(at) else t("status.time.dayAt", "day" to day, "time" to Fmt.clock(at))
 }
 
+private var channelsKnown: List<Triple<String, String, Int>> = emptyList()
+
 /** AudienceSheet: the status privacy as it stands, close friends, the groups one is in and the channels one runs. */
-private fun audienceSheet(choice: ShareChoice) {
+internal fun audienceSheet(choice: ShareChoice) {
     val repo = ParleyApp.instance.repo
     Sheets.show(t("status.share.whoTitle")) { close ->
         val s = repo.settings.collectAsStateValue()
-        var channels by remember { mutableStateOf<List<Triple<String, String, Int>>>(emptyList()) }
+        // As last known at once, so the drawer comes up in its full height rather than growing once they have come.
+        var channels by remember { mutableStateOf(channelsKnown) }
         LaunchedEffect(Unit) {
-            repo.action("postingChannels", "[]")?.optJSONArray("channels")?.let { a -> channels = (0 until a.length()).map { i -> a.getJSONObject(i).let { Triple(it.optString("id"), it.optString("name"), it.optInt("hue")) } } }
+            repo.action("postingChannels", "[]")?.optJSONArray("channels")?.let { a -> channels = (0 until a.length()).map { i -> a.getJSONObject(i).let { Triple(it.optString("id"), it.optString("name"), it.optInt("hue")) } }; channelsKnown = channels }
         }
         val closeIds = s.optJSONArray("statusClose")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty()
         val groups = repo.chats.value.filter { it.kind == "group" && !it.locked && !it.archived }
-        class Option(val key: String, val value: String, val scope: String?, val label: String, val sub: String? = null, val edit: String? = null, val onEdit: (() -> Unit)? = null)
-        val options = buildList {
-            add(Option("rule", "rule", null, t("status.share.rule"), audienceText(), t("status.audience.change")) { app.parley.android.ui.settings.pickStatusAudience(s) })
-            add(Option("close", "close", null, t("status.close.title"), if (closeIds.isEmpty()) t("status.close.empty") else app.parley.android.ui.settings.peopleWords(closeIds), t("status.close.editShort")) { editCloseFriends(closeIds) {} })
-            groups.forEach { add(Option("group:${it.id}", "group", it.id, it.name)) }
-            channels.forEach { add(Option("channel:${it.first}", "channel", it.first, it.second)) }
-        }
         val c = P.colors
-        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 20.dp).clip(RoundedCornerShape(20.dp)).border(1.dp, c.foreground.copy(alpha = 0.07f), RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))) {
-            options.forEachIndexed { i, o ->
-                if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
-                val on = choice.circle == o.value && choice.scope == o.scope
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = 64.dp).semantics { role = Role.RadioButton; contentDescription = if (o.sub != null) "${o.label}, ${o.sub}" else o.label }
-                        .press(scaleTo = 1f) {
-                            if (o.value == "close" && closeIds.isEmpty()) {
-                                editCloseFriends(closeIds) { ids -> if (ids.isNotEmpty()) { choice.circle = "close"; choice.scope = null; choice.label = null; close() } }
-                                return@press
-                            }
-                            if (o.value == "group" || o.value == "channel") { choice.circle = o.value; choice.scope = o.scope; choice.label = o.label; choice.at = null }
-                            else { choice.circle = o.value; choice.scope = null; choice.label = null }
-                            close()
-                        }
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
-                ) {
-                    if (o.value == "close") CloseMark(26.dp)
-                    else Box(Modifier.size(26.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(Lucide.lock, c.foreground, size = 13.dp, stroke = 2f) }
-                    Column(Modifier.weight(1f)) {
-                        Txt(o.label, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 21.sp), weight = FontWeight.Medium)
-                        o.sub?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = 2, modifier = Modifier.padding(top = 2.dp)) }
-                        if (o.onEdit != null && o.edit != null) Box(
-                            Modifier.padding(top = 8.dp).height(28.dp).glass(c, CircleShape).press(scaleTo = 0.97f, onClick = o.onEdit).padding(horizontal = 12.dp),
-                            contentAlignment = Alignment.Center,
-                        ) { Txt(o.edit, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 16.sp), weight = FontWeight.SemiBold) }
-                    }
-                    PickMark(on)
+        fun choose(circle: String, scope: String?, label: String?) {
+            choice.circle = circle; choice.scope = scope; choice.label = label
+            if (scope != null) choice.at = null
+            close()
+        }
+        // Each row the same: its picture, its name with one line under it, what changes it, and the mark of the one chosen.
+        @Composable
+        fun Line(label: String, sub: String?, on: Boolean, edit: Pair<String, () -> Unit>?, first: Boolean, pick: () -> Unit, face: @Composable () -> Unit) {
+            if (!first) Box(Modifier.fillMaxWidth().padding(start = 68.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+            Row(
+                Modifier.fillMaxWidth().height(64.dp).semantics { role = Role.RadioButton; selected = on; contentDescription = if (sub != null) "$label, $sub" else label }
+                    .press(scaleTo = 1f, onClick = pick).padding(start = 14.dp, end = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { face() }
+                Column(Modifier.weight(1f).padding(start = 14.dp, end = 10.dp)) {
+                    Txt(label, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp), weight = FontWeight.Medium, maxLines = 1)
+                    sub?.let { Txt(it, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, maxLines = 1) }
                 }
+                edit?.let { (word, does) ->
+                    Box(Modifier.padding(end = 12.dp).height(30.dp).glass(c, CircleShape).press(scaleTo = 0.97f, onClick = does).padding(horizontal = 13.dp), contentAlignment = Alignment.Center) {
+                        Txt(word, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                }
+                PickMark(on)
+            }
+        }
+        val card = Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).border(1.dp, c.foreground.copy(alpha = 0.07f), RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))
+        @Composable
+        fun Name(words: String) = Txt(words, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 18.dp, bottom = 8.dp))
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 20.dp)) {
+            Column(card) {
+                Line(audienceText(), null, choice.circle == "rule", t("status.audience.change") to { app.parley.android.ui.settings.pickStatusAudience(s) }, true, { choose("rule", null, null) }) {
+                    Box(Modifier.size(40.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(Lucide.users, c.foreground, size = 19.dp, stroke = 1.9f) }
+                }
+                Line(t("status.close.title"), if (closeIds.isEmpty()) null else app.parley.android.ui.settings.peopleWords(closeIds), choice.circle == "close", t("status.close.editShort") to { editCloseFriends(closeIds) {} }, false, {
+                    if (closeIds.isEmpty()) editCloseFriends(closeIds) { ids -> if (ids.isNotEmpty()) choose("close", null, null) } else choose("close", null, null)
+                }) { CloseMark(40.dp) }
+            }
+            if (groups.isNotEmpty()) {
+                Name(t("chats.filter.groups"))
+                Column(card) { groups.forEachIndexed { i, g -> Line(g.name, null, choice.circle == "group" && choice.scope == g.id, null, i == 0, { choose("group", g.id, g.name) }) { Avatar(g.name, g.hue, g.photo, 40.dp) } } }
+            }
+            if (channels.isNotEmpty()) {
+                Name(t("channels.title"))
+                Column(card) { channels.forEachIndexed { i, ch -> Line(ch.second, null, choice.circle == "channel" && choice.scope == ch.first, null, i == 0, { choose("channel", ch.first, ch.second) }) { Avatar(ch.second, ch.third, "", 40.dp) } } }
             }
         }
     }
@@ -903,7 +916,7 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
                 is app.parley.android.ui.thread.StickerPick.Pack -> { close(); onPick("#" + pick.id) }
                 is app.parley.android.ui.thread.StickerPick.Plus -> { close(); onPick("#" + pick.id) }
                 // One's own stickers live only on this phone, so they can't be drawn on others' screens.
-                is app.parley.android.ui.thread.StickerPick.Picture -> app.parley.android.ui.components.Toasts.show(t("status.native.ownSticker").let { it })
+                is app.parley.android.ui.thread.StickerPick.Picture, is app.parley.android.ui.thread.StickerPick.Giphy -> app.parley.android.ui.components.Toasts.show(t("status.native.ownSticker").let { it })
             }
         } else null, height = 380.dp)
     }

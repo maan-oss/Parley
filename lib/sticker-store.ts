@@ -20,6 +20,8 @@ const STORE = "pictures";
 const RECENT_KEY = "parley.stickers.recent";
 const FAVOURITES_KEY = "parley.stickers.favourites";
 const PACKS_KEY = "parley.stickers.packs";
+// The order things were kept in, the latest first: the stickers made here and the ones saved, together.
+const SAVED_KEY = "parley.stickers.saved";
 const MAX_PACKS = 20;
 const MAX_OWN = 60;
 const MAX_RECENT = 12;
@@ -50,6 +52,8 @@ export interface Shelf {
   favourites: string[];
   // The pictures made here, newest first.
   own: string[];
+  // What is kept, as refs, the latest first: the ones made here and the favourites, together.
+  saved: string[];
   // Each kept picture's address on this page (an object URL), by picture id.
   urls: Record<string, string>;
   // The pictures that are looping clips rather than pictures, by picture id.
@@ -122,9 +126,15 @@ function writeList(key: string, list: string[]) {
 
 // ----- The snapshot the panel reads -----
 
-const EMPTY: Shelf = { recent: [], favourites: [], own: [], urls: {}, clips: {}, packs: [], loaded: false };
+const EMPTY: Shelf = { recent: [], favourites: [], own: [], saved: [], urls: {}, clips: {}, packs: [], loaded: false };
 let shelf: Shelf = EMPTY;
 let started = false;
+let savedOrder: string[] = [];
+// Goes to the front of what is kept.
+function saveFirst(ref: string) {
+  savedOrder = [ref, ...savedOrder.filter((r) => r !== ref)].slice(0, 400);
+  writeList(SAVED_KEY, savedOrder);
+}
 const pictures = new Map<string, { own: boolean; added: number; url: string; blob: Blob }>();
 const listeners = new Set<() => void>();
 
@@ -149,10 +159,14 @@ function publish(lists?: { recent?: string[]; favourites?: string[]; packs?: Add
     urls[id] = p.url;
     if (p.blob.type.startsWith("video/")) clips[id] = true;
   }
+  const favourites = lists?.favourites ?? shelf.favourites;
+  const all = new Set([...own.map(pictureRef), ...favourites]);
+  const known = savedOrder.filter((r) => all.has(r));
   shelf = {
     recent: lists?.recent ?? shelf.recent,
-    favourites: lists?.favourites ?? shelf.favourites,
+    favourites,
     own,
+    saved: [...new Set([...known, ...all])],
     urls,
     clips,
     packs: lists?.packs ?? shelf.packs,
@@ -165,6 +179,7 @@ function publish(lists?: { recent?: string[]; favourites?: string[]; packs?: Add
 function start() {
   if (started || typeof window === "undefined") return;
   started = true;
+  savedOrder = readList(SAVED_KEY);
   shelf = { ...EMPTY, recent: readList(RECENT_KEY), favourites: readList(FAVOURITES_KEY), packs: readPacks() };
   if (typeof indexedDB === "undefined") {
     publish();
@@ -230,6 +245,7 @@ export function isFavourite(ref: string): boolean {
 
 export function setFavourite(ref: string, on: boolean) {
   start();
+  if (on) saveFirst(ref);
   const favourites = on ? [ref, ...shelf.favourites.filter((r) => r !== ref)].slice(0, MAX_FAVOURITES) : shelf.favourites.filter((r) => r !== ref);
   writeList(FAVOURITES_KEY, favourites);
   publish({ favourites });
@@ -258,12 +274,13 @@ export async function addOwnSticker(blob: Blob): Promise<string> {
   const added = Math.max(Date.now(), (kept.at(-1)?.[1].added ?? 0) + 1);
   await putPicture({ id, added, blob, own: true });
   for (const [old] of kept.slice(0, Math.max(0, kept.length - (MAX_OWN - 1)))) await deletePicture(old);
+  saveFirst(pictureRef(id));
   publish();
   return id;
 }
 
-// Keeps a sticker from a chat (someone's own picture) under a stable id, so keeping it twice keeps it once.
-async function keepPicture(id: string, blob: Blob): Promise<void> {
+// Keeps a sticker from a chat (someone's own picture) or from GIPHY under a stable id, so keeping it twice keeps it once.
+export async function keepPicture(id: string, blob: Blob): Promise<void> {
   start();
   if (pictures.has(id)) return;
   await putPicture({ id, added: Date.now(), blob, own: false });
@@ -396,7 +413,8 @@ function writePacks(packs: AddedPack[]) {
 
 // Forgets everything (signing out of this browser).
 export async function clearStickers(): Promise<void> {
-  for (const key of [RECENT_KEY, FAVOURITES_KEY, PACKS_KEY]) {
+  savedOrder = [];
+  for (const key of [RECENT_KEY, FAVOURITES_KEY, PACKS_KEY, SAVED_KEY]) {
     try {
       localStorage.removeItem(spaced(key));
     } catch {

@@ -101,7 +101,7 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
     val pickOver = { runCatching { over.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
     // With no picker to set inside, the phone's opens at once: Add photos was the ask.
     LaunchedEffect(inside) { if (!inside && picked.isEmpty()) pickOver() }
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 20.dp).testTag("plan-album-picker"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 20.dp).testTag("plan-album-picker"), gap = 12.dp) {
         Txt(
             t("chats.plan.photosRoom", "count" to (room - picked.size).coerceAtLeast(0)),
             P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.68f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),

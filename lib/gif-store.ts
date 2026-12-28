@@ -40,6 +40,8 @@ export interface KeptGif {
   h: number;
   thumb?: string;
   own: boolean;
+  // When it was kept.
+  added?: number;
 }
 
 export interface GifShelf {

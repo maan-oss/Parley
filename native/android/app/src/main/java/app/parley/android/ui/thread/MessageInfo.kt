@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
 import app.parley.android.data.t
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -59,7 +61,27 @@ fun MessageInfoScreen(nav: Navigator, chatId: String, messageId: String) {
             return@SettingsPage
         }
         BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), contentAlignment = Alignment.CenterEnd) {
-            Bubble(m, Run(true, true), false, When.clock(m.createdAt), maxWidth * 0.86f)
+            // In the chat's own colours: its background's and its bubble's, as it is there.
+            val settings by repo.settings.collectAsStateWithLifecycle()
+            val wall = Wallpapers.chatWallpaper(chat?.rawJson, settings)
+            val choice = Wallpapers.chatBubble(chat?.rawJson, settings)
+            val hue by androidx.compose.runtime.produceState<Int?>(null, wall, choice) { value = if (choice == "auto") Wallpapers.photoHue(wall) else null }
+            val style = bubbleShapeOf(choice)
+            androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides bubbleStyled(Wallpapers.bubblePalette(P.colors, choice, wall, hue), style), LocalBubbleStyle provides style) {
+                // Come here from its menu, it glides into this very place (Menus.landings).
+                val root = app.parley.android.ui.nav.LocalScreenRoot.current
+                val sheet = app.parley.android.ui.nav.LocalInSheet.current
+                val windowH = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height
+                val spot = remember { arrayOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
+                androidx.compose.runtime.DisposableEffect(m.id) {
+                    // The drawer it is in rests on the screen's foot, still on its way up as this is asked.
+                    val rest = { spot[0]?.takeIf { it.isAttached }?.let { k -> root?.at?.takeIf { it.isAttached }?.let { r -> r.localBoundingBoxOf(k, clipBounds = false).translate(0f, if (sheet) (windowH - r.size.height).coerceAtLeast(0).toFloat() else 0f) } } }
+                    app.parley.android.ui.components.Menus.landings[m.id] = rest
+                    onDispose { app.parley.android.ui.components.Menus.landings.remove(m.id, rest) }
+                }
+                val most = maxWidth * 0.86f
+                Box(Modifier.onGloballyPositioned { spot[0] = it }.graphicsLayer { alpha = if (app.parley.android.ui.components.Menus.lifted == m.id) 0f else 1f }) { Bubble(m, Run(true, true), false, When.clock(m.createdAt), most) }
+            }
         }
         val sending = m.ticks == "sending"
         val read = m.ticks == "read" || m.readAt > 0

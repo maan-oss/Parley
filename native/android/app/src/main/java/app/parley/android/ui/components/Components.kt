@@ -544,9 +544,12 @@ object Toasts {
     fun Host() {
         val density = androidx.compose.ui.platform.LocalDensity.current
         val nav = WindowInsets.navigationBars.getBottom(density).toFloat()
-        val lift = maxOf(lifts.values.maxOrNull() ?: 0f, nav)
+        val any = list.isNotEmpty()
+        // How high the bar under it stands is followed only while a notice is up: read always, this was composed again on every frame of
+        // the emoji panel's and the keys' way.
+        val lift = if (any) maxOf(lifts.values.maxOrNull() ?: 0f, nav) else nav
         // Where it stands glides when it moves while one is showing (a bar coming or going), on iOS's curve.
-        val bottom by animateFloatAsState(lift, tween(280, easing = Motion.Push), label = "toast-lift")
+        val bottom by androidx.compose.runtime.key(any) { animateFloatAsState(lift, tween(280, easing = Motion.Push), label = "toast-lift") }
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         // Where each notice stands above the foot of the stack: one already showing glides up as a new one comes in under it
         // (and down as one goes), on the spring, as the website's do (layout="position").
@@ -555,7 +558,6 @@ object Toasts {
         // as the first one comes, from one small look at the page; the ones after it keep it company.
         val source = LocalGlassSource.current
         val screen = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toFloat()
-        val any = list.isNotEmpty()
         LaunchedEffect(any) {
             if (!any) { high = null; return@LaunchedEffect }
             val seen = GlassReading.behind(source)
@@ -752,7 +754,14 @@ fun Button(
     ) {
         BusySwap(busy, { Spinner(ink, size = 16.dp) }) { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!iconAfter) icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = if (small) 15.dp else 17.dp, stroke = 1.9f) }
-            Txt(text, P.type.body.copy(fontSize = if (small) 14.sp else 15.sp, lineHeight = 20.sp), color = ink, weight = if (kind == ButtonKind.Destructive) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
+            val size = if (small) 14.sp else 15.sp
+            // Words too long for the button are drawn smaller, down to 11, before any of them is cut off.
+            BasicText(
+                text, Modifier.weight(1f, fill = false),
+                style = P.type.body.copy(fontSize = size, lineHeight = 20.sp, color = ink, fontWeight = if (kind == ButtonKind.Destructive) FontWeight.SemiBold else FontWeight.Medium),
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                autoSize = if (text.length > 14) androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = size, stepSize = 0.5.sp) else null,
+            )
             if (iconAfter) icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = 16.dp, stroke = 1.9f, modifier = Modifier.graphicsLayer { if (rtl) scaleX = -1f }) }
         } }
     }

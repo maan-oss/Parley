@@ -164,11 +164,11 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
         // The day as a calendar's own tile beside its name, when and where: read at a glance, as a phone's calendar shows it.
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(
-                Modifier.size(width = 52.dp, height = 56.dp).clip(RoundedCornerShape(14.dp)).background(fg.copy(alpha = 0.08f)),
+                Modifier.size(width = 52.dp, height = 56.dp).clip(RoundedCornerShape(14.dp)).background(app.parley.android.ui.theme.shade(fg, 0.08f)),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Txt(java.text.SimpleDateFormat("MMM", loc).format(day.time), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 13.sp), color = if (past) fg.copy(alpha = 0.6f) else P.colors.danger, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(java.text.SimpleDateFormat("MMM", loc).format(day.time), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 13.sp), color = if (past) fg.copy(alpha = 0.6f) else app.parley.android.ui.theme.readable(P.colors.danger, if (fg == P.colors.bubbleOutText) P.colors.bubbleOut else P.colors.bubbleIn, fg), weight = FontWeight.SemiBold, maxLines = 1)
                 Txt(day.get(Calendar.DAY_OF_MONTH).toString(), P.type.title.copy(fontSize = 22.sp, lineHeight = 25.sp, letterSpacing = (-0.4).sp), color = fg, weight = FontWeight.SemiBold)
             }
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
@@ -202,7 +202,7 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
         if (ev.details.isNotBlank()) Txt(ev.details, P.type.body.copy(fontSize = 14.sp, lineHeight = 19.sp), color = fg.copy(alpha = 0.92f), modifier = Modifier.padding(top = 10.dp, start = 2.dp))
 
         // Going, Maybe, Can't go as one control: the answer given is the filled part; tapping it again takes it back.
-        if (!past) Row(Modifier.padding(top = 12.dp).fillMaxWidth().height(38.dp).clip(CircleShape).background(fg.copy(alpha = 0.07f)).padding(3.dp)) {
+        if (!past) Row(Modifier.padding(top = 12.dp).fillMaxWidth().height(38.dp).clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.07f)).padding(3.dp)) {
             listOf(Triple("yes", "thread.event.going", ev.going.size), Triple("maybe", "thread.event.maybe", ev.maybe.size), Triple("no", "thread.event.cantGo", ev.notGoing.size)).forEach { (choice, label, count) ->
                 val on = ev.mine == choice
                 val face by animateColorAsState(if (on) fg else Color.Transparent, label = "rsvp")
@@ -211,6 +211,8 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
                     Modifier.weight(1f).fillMaxWidth().height(32.dp).clip(CircleShape).background(face)
                         .press(enabled = !sending, scaleTo = 0.96f, haptic = true) {
                             val next = if (on) null else choice
+                            // Shown at once; the server's word follows (or puts it back).
+                            e = ev.copy(mine = next.orEmpty(), going = ev.going - me.orEmpty() + listOfNotNull(me.takeIf { next == "yes" }), maybe = ev.maybe - me.orEmpty() + listOfNotNull(me.takeIf { next == "maybe" }), notGoing = ev.notGoing - me.orEmpty() + listOfNotNull(me.takeIf { next == "no" }))
                             scope.launch {
                                 try { repo.engine.rsvp(m.id, next) } catch (x: Exception) { Toasts.show(t("errors.network")) }
                                 e = repo.engine.event(m.id)

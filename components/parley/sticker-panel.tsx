@@ -8,15 +8,17 @@
 // Add to favourites, and Delete for one's own, under it (sticker-peek.tsx). The lists live on this device only (lib/sticker-store.ts).
 
 import * as motion from "motion/react-m";
-import { useRef, useState, useSyncExternalStore } from "react";
-import { Clock3, Gem, Heart, HeartOff, ImagePlus, Lock, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Clock3, Flame, Gem, Hand, Heart, HeartOff, Leaf, ImagePlus, Lock, PackagePlus, Pizza, Search, Smile, Sticker as StickerIcon, Trash2, Trophy, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ALL_PACK_STICKERS, PLUS_SETS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type PlusSetId, type StickerPackId } from "@/lib/stickers";
 import { pictureIdOf, pictureRef, removeOwnSticker, removePack, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
 import { useI18n } from "./i18n";
 import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
-import { useApp } from "./provider";
-import { spring } from "./ui";
+import { useApp, useCalmMotion } from "./provider";
+import { spring, useReduceMotion } from "./ui";
+import { useFeatures } from "./features";
+import { StickerTrends, TREND_TABS, keepGiphySticker } from "./sticker-trends";
 import { useTuck } from "./panel-tuck";
 import { OwnSticker, PackStickerImage, PlusSticker, stickerName } from "./sticker-art";
 import { StickerPeek, useStickerPeek, type PeekItem } from "./sticker-peek";
@@ -36,9 +38,11 @@ function held(hold: { current: number }): boolean {
 export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string } | { kind: "plus"; id: string };
 
 // An added pack's section is "added-<its id>".
-type Section = "recent" | "favourites" | "yours" | `plus-${PlusSetId}` | StickerPackId | `added-${string}`;
+type Section = "recent" | "yours" | `plus-${PlusSetId}` | StickerPackId | `added-${string}`;
 
-const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon };
+const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, yours: StickerIcon };
+// GIPHY's tabs (sticker-trends.tsx): trending, and a topic under each of the emoji sections it shares a name and an icon with.
+const TREND_ICONS: Record<string, LucideIcon> = { trending: Flame, smileys: Smile, hearts: Heart, gestures: Hand, nature: Leaf, food: Pizza, activities: Trophy };
 const plusSetFor = (s: Section) => PLUS_SETS.find((set) => `plus-${set.id}` === s);
 
 // A sticker as the panel lists it: a built-in one, or a picture kept on this device (a looping clip when `clip`).
@@ -96,14 +100,14 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   const { peek, over, close } = useStickerPeek(rootRef, (ref) => !!cellOf(ref, shelf));
 
   const recent = cellsOf(shelf.recent, shelf);
-  const favourites = cellsOf(shelf.favourites, shelf);
+  // What is kept, the latest first: the ones made here and the ones saved, together, after the tile that makes one.
+  const saved = cellsOf(shelf.saved, shelf);
   const own = shelf.own.map((id) => cellOf(pictureRef(id), shelf)).filter((c): c is Cell => !!c);
   const added = shelf.packs
     .map((p) => ({ pack: p, cells: p.pictures.map((id) => cellOf(pictureRef(id), shelf)).filter((c): c is Cell => !!c) }))
     .filter((p) => p.cells.length > 0);
   const sections: Section[] = [
     ...(recent.length ? (["recent"] as const) : []),
-    ...(favourites.length ? (["favourites"] as const) : []),
     "yours",
     ...added.map((p) => `added-${p.pack.id}` as const),
     ...STICKER_PACKS.map((p) => p.id),
@@ -113,6 +117,21 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   // The list always opens at its top, so Recent is the first thing seen.
   const [active, setActive] = useState<Section>(sections[0]);
   const shownActive = sections.includes(active) ? active : sections[0];
+  const { giphy } = useFeatures();
+  const reduce = useReduceMotion();
+  const calm = useCalmMotion();
+  const [trend, setTrend] = useState<string | null>(null);
+  const sendGiphy = (g: Parameters<typeof keepGiphySticker>[0]) =>
+    void keepGiphySticker(g).then((id) => (id ? onPick({ kind: "picture", id }) : toast(t("thread.gif.unreachable"))));
+  const goTo = useRef<Section | null>(null);
+  // Back from one of GIPHY's tabs to a section: the list is on the page again, and goes there at once.
+  useLayoutEffect(() => {
+    const s = goTo.current;
+    if (trend || !s) return;
+    goTo.current = null;
+    const el = listRef.current?.querySelector<HTMLElement>(`[data-section="${s}"]`);
+    if (listRef.current && el) listRef.current.scrollTop = offsetIn(listRef.current, el);
+  }, [trend]);
 
   const needle = q.trim().toLocaleLowerCase();
   const results = needle
@@ -124,6 +143,13 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   // A finger or wheel on the list lets go of it.
   const holdUntil = useRef(0);
   const jump = (s: Section) => {
+    if (trend) {
+      goTo.current = s;
+      setTrend(null);
+      setActive(s);
+      holdFor(holdUntil, 300);
+      return;
+    }
     const list = listRef.current;
     const el = list?.querySelector<HTMLElement>(`[data-section="${s}"]`);
     if (!list || !el) return;
@@ -189,9 +215,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
   const sectionName = (s: Section): string =>
     s === "recent"
       ? t("thread.sticker.recent")
-      : s === "favourites"
-        ? t("thread.sticker.favourites")
-        : s === "yours"
+      : s === "yours"
           ? t("thread.sticker.yours")
           : plusSetFor(s)
             ? plusSetFor(s)!.title
@@ -276,6 +300,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
         </div>
       </section>
     ));
+  const bar: (Section | (string & {}))[] = giphy ? [...sections.filter((s) => s === "recent" || s === "yours"), ...TREND_TABS, ...sections.filter((s) => s !== "recent" && s !== "yours")] : sections;
   return (
     <div
       ref={rootRef}
@@ -288,8 +313,21 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
           // With added packs the bar can hold more than fits: it then scrolls sideways, each button keeping its size.
           className="flex items-center justify-between gap-0.5 overflow-x-auto overscroll-x-contain border-b border-foreground/[0.07] px-1.5 py-1.5 [scrollbar-width:none]"
         >
-          {sections.map((s) => {
-            const on = shownActive === s;
+          {bar.map((key) => {
+            if (TREND_TABS.includes(key)) {
+              const s: string = key;
+              const on = trend === s;
+              const Icon = TREND_ICONS[s];
+              const name = s === "trending" ? t("thread.gif.trending") : t(`thread.emoji.${s}` as Parameters<typeof t>[0]);
+              return (
+                <button key={s} type="button" onClick={() => setTrend(s)} aria-label={name} aria-pressed={on} title={name} className={cn("relative grid h-8 min-w-[38px] flex-1 shrink-0 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}>
+                  {on && <motion.span layoutId="sticker-section" className="absolute inset-y-0 left-1/2 -ml-4 size-8 rounded-full bg-foreground/[0.08]" transition={spring} />}
+                  <Icon size={17} strokeWidth={1.9} className="relative" />
+                </button>
+              );
+            }
+            const s = key as Section;
+            const on = !trend && shownActive === s;
             const Icon = SECTION_ICONS[s];
             const pack = STICKER_PACKS.find((p) => p.id === s) ?? plusSetFor(s);
             const mine = s.startsWith("added-") ? added.find((p) => `added-${p.pack.id}` === s)?.cells[0] : undefined;
@@ -301,7 +339,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                 aria-label={sectionName(s)}
                 aria-pressed={on}
                 title={sectionName(s)}
-                className={cn("relative grid h-8 min-w-[32px] flex-1 shrink-0 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={cn("relative grid h-8 min-w-[38px] flex-1 shrink-0 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
                 {on && <motion.span layoutId="sticker-section" className="absolute inset-y-0 left-1/2 -ml-4 size-8 rounded-full bg-foreground/[0.08]" transition={spring} />}
                 {Icon ? (
@@ -328,7 +366,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
         </div>
       )}
 
-      <div className="relative flex min-h-0 flex-1 flex-col">
+      {trend && <StickerTrends key={trend} tab={trend} onPick={sendGiphy} still={reduce || calm} onScroll={(el) => el.scrollTop > 40 && onBrowse?.()} />}
+      <div className={cn("relative flex min-h-0 flex-1 flex-col", trend && "hidden")}>
       <SectionHeading state={floating} className="px-3 pt-2.5 pb-1.5" />
       <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5" dir={dir} style={floating.on ? FADE_TOP : undefined}>
         {/* The search is the first thing in the list, and goes up with it, as in the emoji. */}
@@ -374,12 +413,6 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                 <div className={grid}>{recent.slice(0, 5).map((c, i) => cellButton(c, `r-${c.ref}`, i === 4 ? "max-md:hidden" : undefined))}</div>
               </section>
             )}
-            {favourites.length > 0 && (
-              <section data-section="favourites" aria-label={sectionName("favourites")}>
-                <h4 className={heading}>{sectionName("favourites")}</h4>
-                <div className={grid}>{favourites.map((c) => cellButton(c, `f-${c.ref}`))}</div>
-              </section>
-            )}
             <section data-section="yours" aria-label={sectionName("yours")}>
               <h4 className={cn(heading, "flex items-center justify-between gap-2")}>
                 {sectionName("yours")}
@@ -409,7 +442,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                   <ImagePlus size={26} strokeWidth={1.6} className="transition-transform duration-200 group-hover/create:scale-[1.06]" />
                   <span className="text-[11.5px] leading-none font-medium">{t("thread.sticker.create")}</span>
                 </button>
-                {own.map((c) => cellButton(c, `o-${c.ref}`))}
+                {saved.map((c) => cellButton(c, `o-${c.ref}`))}
               </div>
             </section>
             {added.map(({ pack, cells }) => (

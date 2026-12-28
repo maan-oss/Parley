@@ -522,6 +522,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         settingsJob = scope.launch { kotlinx.coroutines.delay(350); scope.launch { settingsTurn.withLock { flushSettings() } } }
     }
 
+    /** Votes go one after another, so the last one made is the last one counted. */
+    private val votes = kotlinx.coroutines.sync.Mutex()
     private val settingsLock = Any()
     /** One send at a time, in the order they were made. */
     private val settingsTurn = kotlinx.coroutines.sync.Mutex()
@@ -597,9 +599,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     /** Votes in a poll (all the choices at once; none takes the vote back). */
-    fun vote(messageId: String, choices: List<Int>) {
+    /** [failed]: it didn't go, for what was shown at once to be put back. */
+    fun vote(messageId: String, choices: List<Int>, failed: () -> Unit = {}) {
         scope.launch {
-            try { engine.vote(messageId, choices.map { it.toUInt() }) } catch (e: EngineException) {
+            try { votes.withLock { engine.vote(messageId, choices.map { it.toUInt() }) } } catch (e: EngineException) {
+                failed()
                 app.parley.android.ui.components.Toasts.show(t("thread.native.voteFailed"))
             }
         }
@@ -688,7 +692,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         app.parley.android.push.ChatAlert.clear(app.parley.android.ParleyApp.instance, chatId)
     }
     fun typing(chatId: String, on: Boolean) = engine.typing(chatId, if (on) "typing" else null)
-    fun delete(messageId: String, everyone: Boolean) = engine.deleteMessage(messageId, everyone)
+    /** Gone from the screen in the same moment: held up in its menu it goes from there, and the engine's part is off the main thread. */
+    fun delete(messageId: String, everyone: Boolean) {
+        app.parley.android.ui.components.Menus.vanish(messageId)
+        scope.launch { engine.deleteMessage(messageId, everyone) }
+    }
     fun star(messageId: String, value: Boolean) = engine.star(messageId, value)
     fun retry(messageId: String) = engine.retry(messageId)
     suspend fun findPeople(q: String): List<Person> = engine.findPeople(q)

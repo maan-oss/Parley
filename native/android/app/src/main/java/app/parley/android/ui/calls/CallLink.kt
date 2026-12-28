@@ -66,12 +66,13 @@ fun callLinkSheet(linkId: String? = null, media: String = "video", expiresAt: Lo
         val c = P.colors
         var made by remember { mutableStateOf(linkId?.let { Triple(it, media, expiresAt) }) }
         val scope = rememberCoroutineScope()
-        val shown = made
-        if (shown != null) return@show LinkMade(shown.first, shown.second, shown.third)
         var kind by remember { mutableStateOf("video") }
         var lasts by remember { mutableStateOf("day") }
         var approval by remember { mutableStateOf(false) }
         var creating by remember { mutableStateOf(false) }
+        // Made, the form gives way to the link in the same drawer, which goes to its new height after it rather than jumping.
+        androidx.compose.animation.Crossfade(made, animationSpec = androidx.compose.animation.core.tween(180), label = "link") { shown ->
+        if (shown != null) { LinkMade(shown.first, shown.second, shown.third); return@Crossfade }
         val card = RoundedCornerShape(22.dp)
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Segmented(listOf("video" to t("calls.video"), "voice" to t("calls.voice")), kind) { kind = it }
@@ -112,6 +113,7 @@ fun callLinkSheet(linkId: String? = null, media: String = "video", expiresAt: Lo
                     made = Triple(id, kind, res!!.optLong("expiresAt"))
                 }
             }
+        }
         }
     }
 }

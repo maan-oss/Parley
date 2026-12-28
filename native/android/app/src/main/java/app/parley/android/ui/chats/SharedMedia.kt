@@ -232,7 +232,7 @@ private fun Tile(m: MessageRow, r: MediaRef, onOpen: () -> Unit, onHold: () -> U
         if (value == null) value = if (video) poster.takeIf { it.isNotEmpty() }?.let { repo.picture(it, 480) } else repo.picture(r.src, 480)
     }
     Box(
-        Modifier.aspectRatio(1f).viewerSource(r.src, 0.dp).background(P.colors.muted)
+        Modifier.aspectRatio(1f).viewerSource(r.src, 2.dp).background(P.colors.muted)
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onHold, onClick = onOpen),
         contentAlignment = Alignment.Center,
     ) {

@@ -101,9 +101,8 @@ fun Modifier.fieldGlass(c: Palette, many: Boolean = false, wrong: Boolean = fals
 }
 
 /**
- * A field that says what it is for. Its name lies where the words go, and as the cursor comes in it draws up, small, to the top of
- * the pill and stays there, so it is still known what a field is once it is filled. [hint] is an example, shown under the risen
- * name until something is typed.
+ * A field that says what it is for. Its name lies where the words go, as a hint does, and is simply gone once something is typed; nothing
+ * in the field ever moves. [hint] is an example, in the name's place while the cursor is in an empty field.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -138,9 +137,7 @@ fun NamedField(
     // Tapped, the field is brought into view once the keys are up: in a drawer they come after the tap and shrink the room.
     val seen = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
-    val ease = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
-    val up by animateFloatAsState(if (focused || value.isNotEmpty()) 1f else 0f, if (LocalReduceMotion.current) tween(1) else tween(280, easing = ease), label = "name")
-    val ink by animateColorAsState(if (wrong) c.danger else if (focused) c.foreground.copy(alpha = 0.78f) else c.mutedForeground, tween(240), label = "ink")
+    val ink by animateColorAsState(if (wrong) c.danger else c.mutedForeground, tween(240), label = "ink")
     val size = if (big) 19f else 16f
     val side = 22.dp
     Box(
@@ -149,32 +146,19 @@ fun NamedField(
     ) {
         val lead = if (icon != null) side + 28.dp else side
         if (icon != null) Icon(icon, c.mutedForeground, Modifier.align(if (many) Alignment.TopStart else Alignment.CenterStart).padding(start = side - 2.dp, top = if (many) 20.dp else 0.dp), size = 19.dp, stroke = 1.8f)
-        Txt(
-            label, P.type.body.copy(fontSize = size.sp, lineHeight = (size * 1.25f).sp), color = ink, maxLines = 1,
-            modifier = Modifier.align(Alignment.TopStart).padding(start = lead, end = side + if (trailing != null || password) 30.dp else 0.dp)
-                .graphicsLayer {
-                    val s = 1f - (if (big) 0.36f else 0.28f) * up
-                    scaleX = s; scaleY = s
-                    transformOrigin = TransformOrigin(0f, 0.5f)
-                    // At rest in the middle (of the first line, where there are more); risen, its middle 17 from the top.
-                    val rest = (if (many) FIELD_NAMED else height).toPx() / 2f
-                    translationY = rest + (17.dp.toPx() - rest) * up - this.size.height / 2f
-                },
-        )
         Row(
             Modifier.align(if (many) Alignment.TopStart else Alignment.CenterStart).fillMaxWidth()
-                .padding(start = lead, end = if (trailing != null || password) 14.dp else side, top = if (label.isEmpty()) (if (many) 18.dp else 0.dp) else if (many) 27.dp else 15.dp, bottom = if (many) 14.dp else 0.dp),
+                .padding(start = lead, end = if (trailing != null || password) 14.dp else side, top = if (many) 17.dp else 0.dp, bottom = if (many) 14.dp else 0.dp),
             verticalAlignment = if (many) Alignment.Top else Alignment.CenterVertically,
         ) {
             val style = P.type.body.copy(
                 fontSize = size.sp, lineHeight = (size * 1.4f).sp, fontWeight = if (big) FontWeight.Medium else FontWeight.Normal, letterSpacing = if (big) (-0.2).sp else 0.sp, color = c.foreground,
                 fontFamily = if (mono) androidx.compose.ui.text.font.FontFamily.Monospace else P.type.body.fontFamily,
             )
-            val soft = Modifier.graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = ((up - 0.4f) / 0.6f).coerceIn(0f, 1f) }
-            // A username's "@": in front of what is typed, once the name is out of its way.
-            if (prefix != null && up > 0.01f) Txt(prefix, style, color = c.mutedForeground, modifier = soft.padding(end = 1.dp))
+            // A username's "@": in front of what is typed.
+            if (prefix != null && (focused || value.isNotEmpty())) Txt(prefix, style, color = c.mutedForeground, modifier = Modifier.padding(end = 1.dp))
             Box(Modifier.weight(1f)) {
-                if (value.isEmpty() && hint.isNotEmpty() && focused) Txt(hint, style, color = c.mutedForeground.copy(alpha = 0.7f), maxLines = if (many) 3 else 1, modifier = soft)
+                if (value.isEmpty()) Txt(if (hint.isNotEmpty() && focused) hint else label, style, color = ink, maxLines = if (many) 3 else 1)
                 BasicTextField(
                     value, onChange, enabled = enabled, singleLine = !many, minLines = if (many) lines else 1, textStyle = style, cursorBrush = SolidColor(c.foreground),
                     visualTransformation = if (password && !shown) PasswordVisualTransformation() else VisualTransformation.None,
@@ -191,10 +175,10 @@ fun NamedField(
             }
             // The eye and a key of its own stand in the pill's middle, not on the words' line.
             if (password) Box(
-                Modifier.graphicsLayer { translationY = if (label.isEmpty()) 0f else -7.5.dp.toPx() }.size(36.dp).semantics { contentDescription = if (shown) t("auth.field.hidePassword") else t("auth.field.showPassword") }.press { shown = !shown },
+                Modifier.size(36.dp).semantics { contentDescription = if (shown) t("auth.field.hidePassword") else t("auth.field.showPassword") }.press { shown = !shown },
                 contentAlignment = Alignment.Center,
             ) { Icon(if (shown) Lucide.eye else Lucide.eyeOff, c.mutedForeground, size = 20.dp) }
-            if (trailing != null) Box(if (many) Modifier else Modifier.graphicsLayer { translationY = if (label.isEmpty()) 0f else -7.5.dp.toPx() }) { trailing() }
+            if (trailing != null) trailing()
         }
         if (count != null && (focused || value.isNotEmpty())) Txt(count, P.type.caption.copy(fontSize = 11.5.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = side))
     }

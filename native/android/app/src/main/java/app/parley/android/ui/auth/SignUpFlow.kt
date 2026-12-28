@@ -454,7 +454,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         bot.reset()
     }
     // On to the next screen: with the keyboard up it stays up, for the next screen's first field; otherwise it isn't raised.
-    val keysUp = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val keysUp = app.parley.android.ui.components.keysAreUp()
     var keep by remember { mutableStateOf(false) }
     val opening = remember { FocusRequester() }
     LaunchedEffect(step) { if (keep) { delay(60); runCatching { opening.requestFocus() }; keep = false } }

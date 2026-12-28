@@ -226,7 +226,7 @@ try {
   // ----- 4. Favourites: from the panel (right click) and from a chat (long press on the phone) -----
   await A.locator('[data-section=pip] [data-sticker="pip-redHeart"]').click({ button: "right" });
   await A.getByRole("menuitem", { name: "Add to favourites" }).click();
-  await check("a right click adds a sticker to the favourites", A.locator('[data-section=favourites] [data-sticker="pip-redHeart"]').waitFor({ timeout: 3000 }));
+  await check("a right click adds a sticker to the favourites", A.locator('[data-section=yours] [data-sticker="pip-redHeart"]').waitFor({ timeout: 3000 }));
   await check("and its menu closes", A.locator("[data-sticker-menu]").waitFor({ state: "detached", timeout: 3000 }));
   await A.keyboard.press("Escape");
   await check("Escape closes the panel", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
@@ -248,7 +248,7 @@ try {
   await B.locator("[data-bubble]").filter({ hasText: "Filler message 8" }).waitFor({ timeout: T });
   await B.getByLabel("Message", { exact: true }).click();
   await openStickers(B);
-  await check("Favourites has its own row", B.locator('[data-section=favourites] [data-sticker="mochi-laughing"]').waitFor({ timeout: 3000 }));
+  await check("it is among Your stickers", B.locator('[data-section=yours] [data-sticker="mochi-laughing"]').waitFor({ timeout: 3000 }));
   await B.waitForTimeout(600);
   await shot(B, "3-b-panel-phone.png");
   const panelBox = await B.locator("[data-emoji-panel]").boundingBox();

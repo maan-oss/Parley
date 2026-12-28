@@ -3,7 +3,7 @@ import { currentSession } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
 import { takeTurn } from "@/lib/server/security";
 import { fromOwnPage } from "@/lib/server/uploads";
-import { giphyCategories, giphyOn, searchGiphy, trendingGifs } from "@/lib/server/giphy";
+import { giphyCategories, giphyOn, giphyStickers, searchGiphy, trendingGifs } from "@/lib/server/giphy";
 import type { GifQuery } from "@/lib/gifs";
 
 // GIF search (lib/server/giphy.ts): trending GIFs, GIPHY's categories, or a search, for someone signed in. The words
@@ -28,6 +28,7 @@ export async function POST(request: Request) {
   }
   try {
     if (body.list === "categories") return Response.json({ categories: await giphyCategories() }, { headers: NO_STORE });
+    if (body.list === "stickers") return Response.json(await giphyStickers(body.q, body.offset, body.lang), { headers: NO_STORE });
     if (body.list === "search") return Response.json(await searchGiphy(body.q, body.offset, body.lang), { headers: NO_STORE });
     return Response.json(await trendingGifs(body.offset), { headers: NO_STORE });
   } catch {

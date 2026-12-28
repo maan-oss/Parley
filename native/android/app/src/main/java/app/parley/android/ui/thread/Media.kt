@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.draw.drawBehind
 import app.parley.android.ui.updates.glassDark
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.liquidGlass
@@ -93,6 +94,50 @@ import kotlin.math.abs
 object ViewerFrom {
     val rects = HashMap<String, androidx.compose.ui.geometry.Rect>()
     val corners = HashMap<String, androidx.compose.ui.unit.Dp>()
+    /** The one open in the viewer: its own place stands empty meanwhile, so there is only ever one of it. */
+    var out by mutableStateOf<String?>(null)
+}
+
+/** How round a photo's corners are once it is open between the bars. */
+internal val VIEW_CORNER = 20.dp
+
+/**
+ * A photo on its way between its place on the page and the viewer: one picture, its frame, its crop and its corners worked out as
+ * it is drawn, so nothing is laid out again on the way. [k]: 0 at its place, 1 open.
+ */
+@Composable
+internal fun FlyingPhoto(b: Bitmap, from: () -> androidx.compose.ui.geometry.Rect, to: () -> androidx.compose.ui.geometry.Rect, fromCorner: Float, toCorner: () -> Float, k: () -> Float) {
+    val img = b.remembered()
+    val path = remember { androidx.compose.ui.graphics.Path() }
+    androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+        val p = k()
+        val a = from(); val z = to()
+        val l = androidx.compose.ui.util.lerp(a.left, z.left, p); val t = androidx.compose.ui.util.lerp(a.top, z.top, p)
+        val w = androidx.compose.ui.util.lerp(a.width, z.width, p).coerceAtLeast(1f); val h = androidx.compose.ui.util.lerp(a.height, z.height, p).coerceAtLeast(1f)
+        val r = androidx.compose.ui.util.lerp(fromCorner, toCorner(), p.coerceIn(0f, 1f)).coerceAtLeast(0f)
+        path.rewind()
+        path.addRoundRect(androidx.compose.ui.geometry.RoundRect(l, t, l + w, t + h, androidx.compose.ui.geometry.CornerRadius(r)))
+        val s = maxOf(w / img.width, h / img.height)
+        val sw = (w / s).coerceAtMost(img.width.toFloat()); val sh = (h / s).coerceAtMost(img.height.toFloat())
+        drawContext.canvas.save()
+        drawContext.canvas.clipPath(path)
+        drawContext.canvas.translate(l, t)
+        drawImage(
+            img, androidx.compose.ui.unit.IntOffset(((img.width - sw) / 2f).toInt(), ((img.height - sh) / 2f).toInt()), androidx.compose.ui.unit.IntSize(sw.toInt().coerceAtLeast(1), sh.toInt().coerceAtLeast(1)),
+            androidx.compose.ui.unit.IntOffset.Zero, androidx.compose.ui.unit.IntSize(w.toInt() + 1, h.toInt() + 1), filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
+        )
+        drawContext.canvas.restore()
+    }
+}
+
+/** Where a photo of this shape stands in the viewer: between the bars by [shown], or in the whole window without them. */
+internal fun fitted(b: Bitmap?, w: Float, h: Float, top: Float, foot: Float, shown: Float): androidx.compose.ui.geometry.Rect {
+    val y = top * shown
+    val tall = (h - y - foot * shown).coerceAtLeast(1f)
+    if (b == null) return androidx.compose.ui.geometry.Rect(0f, y, w, y + tall)
+    val k = minOf(w / b.width, tall / b.height)
+    val fw = b.width * k; val fh = b.height * k
+    return androidx.compose.ui.geometry.Rect((w - fw) / 2f, y + (tall - fh) / 2f, (w + fw) / 2f, y + (tall + fh) / 2f)
 }
 
 /** Marks this as where [src] is shown, with its corners' radius, for the viewer (ViewerFrom). */
@@ -104,12 +149,13 @@ fun Modifier.viewerSource(src: String, corner: androidx.compose.ui.unit.Dp): Mod
         }
         Modifier.onGloballyPositioned {
             if (it.isAttached) {
-                val r = it.boundsInWindow()
+                // All of it, not only what of it shows: a photo half under the header isn't squeezed into the half that is seen.
+                val r = androidx.compose.ui.geometry.Rect(it.positionInWindow(), androidx.compose.ui.geometry.Size(it.size.width.toFloat(), it.size.height.toFloat()))
                 mine.value = r
                 ViewerFrom.rects[src] = r
                 ViewerFrom.corners[src] = corner
             }
-        }
+        }.graphicsLayer { alpha = if (src.isNotEmpty() && ViewerFrom.out == src) 0f else 1f }
     },
 )
 
@@ -164,7 +210,7 @@ internal suspend fun sharePhoto(context: android.content.Context, src: String) {
 object ScreenSecurity { @Volatile var on = false }
 
 /**
- * A photo full screen. It grows out of where it was in the chat, its corners squaring off, and goes back into it when put away.
+ * A photo full screen. It grows out of where it was in the chat, its corners staying round, and goes back into it when put away.
  * Pinch or double-tap to zoom, drag down to put it away, a tap to hide or show the top.
  */
 @Composable
@@ -182,16 +228,28 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     val from = remember(src) { ViewerFrom.rects[src] }
     val fromCorner = remember(src) { ViewerFrom.corners[src] ?: 15.dp }
-    LaunchedEffect(Unit) { if (still) grow.snapTo(1f) else grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 380f)) }
+    // On its way in or out, the picture is one drawing (FlyingPhoto); the one to pinch and drag stands in its place once it is there.
+    var flying by remember { mutableStateOf(!still) }
+    DisposableEffect(src) { onDispose { if (ViewerFrom.out == src) ViewerFrom.out = null } }
+    LaunchedEffect(Unit) {
+        if (still) grow.snapTo(1f) else {
+            // Read from its file first where it isn't kept, so it is the photo that grows and never a blank that fills in.
+            kotlinx.coroutines.withTimeoutOrNull(700) { while (bmp == null) kotlinx.coroutines.delay(16) }
+            androidx.compose.runtime.withFrameNanos { }
+            ViewerFrom.out = src
+            grow.animateTo(1f, spring(dampingRatio = 0.9f, stiffness = 330f))
+            flying = false
+        }
+    }
     val close: () -> Unit = {
         if (!leaving) {
             leaving = true
             scope.launch {
-                scale = 1f
-                offset = Offset.Zero
                 if (still) onClose() else {
+                    // From where it was let go: dragged or zoomed, it goes home from there.
+                    flying = true
+                    ViewerFrom.out = src
                     kotlinx.coroutines.coroutineScope {
-                        launch { drop.animateTo(0f, spring(dampingRatio = 1f, stiffness = 500f)) }
                         launch { grow.animateTo(0f, spring(dampingRatio = 1f, stiffness = 420f)) }
                     }
                     onClose()
@@ -200,7 +258,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
         }
     }
     androidx.activity.compose.BackHandler(onBack = close)
-    val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * grow.value.coerceIn(0f, 1f)
+    val fade = { (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * grow.value.coerceIn(0f, 1f) }
     val density = androidx.compose.ui.platform.LocalDensity.current
     val c = P.colors
     val chromeShown by androidx.compose.animation.core.animateFloatAsState(if (chrome) 1f else 0f, androidx.compose.animation.core.tween(240), label = "chrome")
@@ -209,22 +267,13 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
     val ground = androidx.compose.ui.graphics.lerp(Color.Black, if (c.dark) Color.Black else c.background, chromeShown)
     app.parley.android.ui.components.BarMarks(!c.dark && chrome)
     val (roomTop, roomFoot) = viewerRoom(false)
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().background(ground.copy(alpha = fade))) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().drawBehind { drawRect(ground.copy(alpha = fade())) }) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
         var here by remember { mutableStateOf(Offset.Zero) }
         val b = bmp
         // Where the photo stands when open: between the bars, or in the whole window once they are put away.
-        val fit = remember(b, w, h, chromeShown, roomTop, roomFoot) {
-            val top = roomTop * chromeShown
-            val tall = h - top - roomFoot * chromeShown
-            if (b == null) androidx.compose.ui.geometry.Rect(0f, top, w, top + tall) else {
-                val k = minOf(w / b.width, tall / b.height)
-                val fw = b.width * k
-                val fh = b.height * k
-                androidx.compose.ui.geometry.Rect((w - fw) / 2f, top + (tall - fh) / 2f, (w + fw) / 2f, top + (tall + fh) / 2f)
-            }
-        }
+        val fit = remember(b, w, h, chromeShown, roomTop, roomFoot) { fitted(b, w, h, roomTop, roomFoot, chromeShown) }
         // Out of the photo tapped; where that isn't on screen (a photo opened from a search, say), out of the middle.
         val seen = from?.translate(-here.x, -here.y)?.takeIf { it.width > 4f && it.height > 4f && it.overlaps(androidx.compose.ui.geometry.Rect(0f, 0f, w, h)) }
         val start = seen ?: androidx.compose.ui.geometry.Rect(fit.center.x - fit.width * 0.42f, fit.center.y - fit.height * 0.42f, fit.center.x + fit.width * 0.42f, fit.center.y + fit.height * 0.42f)
@@ -232,25 +281,27 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
         // The photo, seen through the glass of the keys over it.
         val behind = app.parley.android.ui.components.rememberGlassSource(ground)
         Box(Modifier.fillMaxSize().glassSource(behind)) { if (b != null) {
-            val k = grow.value
-            val r = androidx.compose.ui.geometry.Rect(
-                androidx.compose.ui.util.lerp(start.left, fit.left, k), androidx.compose.ui.util.lerp(start.top, fit.top, k),
-                androidx.compose.ui.util.lerp(start.right, fit.right, k), androidx.compose.ui.util.lerp(start.bottom, fit.bottom, k),
+            val restCorner = with(density) { VIEW_CORNER.toPx() } * chromeShown
+            if (flying) FlyingPhoto(
+                b, { start }, {
+                    val m = fit.center + offset + Offset(0f, drop.value)
+                    androidx.compose.ui.geometry.Rect(m.x - fit.width * scale / 2f, m.y - fit.height * scale / 2f, m.x + fit.width * scale / 2f, m.y + fit.height * scale / 2f)
+                }, with(density) { (if (seen != null) fromCorner else 24.dp).toPx() }, { restCorner }, { grow.value },
             )
-            val corner = with(density) { androidx.compose.ui.util.lerp((if (seen != null) fromCorner else 24.dp).toPx(), 0f, k.coerceIn(0f, 1f)) }
             Image(
-                b.asImageBitmap(),
+                b.remembered(),
                 null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .offset { androidx.compose.ui.unit.IntOffset(r.left.toInt(), r.top.toInt()) }
-                    .size(with(density) { r.width.coerceAtLeast(1f).toDp() }, with(density) { r.height.coerceAtLeast(1f).toDp() })
+                    .offset { androidx.compose.ui.unit.IntOffset(fit.left.toInt(), fit.top.toInt()) }
+                    .size(with(density) { fit.width.coerceAtLeast(1f).toDp() }, with(density) { fit.height.coerceAtLeast(1f).toDp() })
                     .graphicsLayer {
+                        alpha = if (flying) 0f else 1f
                         scaleX = scale
                         scaleY = scale
                         translationX = offset.x
                         translationY = offset.y + drop.value
-                        shape = RoundedCornerShape(corner)
+                        shape = RoundedCornerShape(restCorner)
                         clip = true
                     }
                     .pointerInput(src) {
@@ -286,7 +337,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
                     },
             )
         } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) } }
-        val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * barsShown }
+        val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade() * barsShown }
         if (barsShown > 0f) app.parley.android.ui.components.GlassOver(behind) {
             ViewerTop(who, acts.more, bars, close)
             Box(Modifier.align(Alignment.BottomCenter)) { ViewerFoot(acts, src.takeIf { b != null }, bars) }

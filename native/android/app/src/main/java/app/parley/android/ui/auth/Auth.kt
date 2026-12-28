@@ -326,7 +326,7 @@ private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Conf
 private val TITLE @Composable get() = P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.56).sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
 
 @Composable
-private fun keysUp(): Boolean = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+private fun keysUp(): Boolean = app.parley.android.ui.components.keysAreUp()
 
 /** How far along a few pages are (ui.tsx StepDots): a circle for each, the one being answered drawn out into a small pill. */
 @Composable

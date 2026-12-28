@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import androidx.compose.foundation.layout.ime
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
@@ -45,7 +46,7 @@ fun Folds(show: Boolean, modifier: Modifier = Modifier, content: @Composable () 
     }
     if (!show && !there) return
     Box(
-        modifier.then(if (show) Modifier else Modifier.clearAndSetSemantics { }).layout { m, c ->
+        modifier.then(FoldShare { k.coerceIn(0f, 1f) }).then(if (show) Modifier else Modifier.clearAndSetSemantics { }).layout { m, c ->
             val p = m.measure(c)
             val v = k.coerceIn(0f, 1f)
             // A touch past its size and back, as a menu's glass goes, but never by more than a few points.
@@ -64,4 +65,39 @@ fun Folds(show: Boolean, modifier: Modifier = Modifier, content: @Composable () 
         },
         contentAlignment = Alignment.TopStart,
     ) { content() }
+}
+
+/** How far open something that folds is, for the column it is in (FoldColumn). */
+private class FoldShare(val of: () -> Float) : androidx.compose.ui.layout.ParentDataModifier {
+    override fun androidx.compose.ui.unit.Density.modifyParentData(parentData: Any?): Any = this@FoldShare
+}
+
+/**
+ * A column with the same [gap] between its parts, for one with something that folds in it: the gap before that opens and closes with
+ * it. In an ordinary column the gap stood until the thing had gone, and then everything under it jumped up by it.
+ */
+@Composable
+fun FoldColumn(modifier: Modifier = Modifier, gap: androidx.compose.ui.unit.Dp, content: @Composable () -> Unit) {
+    androidx.compose.ui.layout.Layout(content, modifier) { ms, cons ->
+        val loose = cons.copy(minHeight = 0)
+        val ps = ms.map { it.measure(loose) }
+        var y = 0
+        val tops = IntArray(ps.size)
+        for ((i, p) in ps.withIndex()) {
+            if (i > 0) y += (gap.toPx() * ((ms[i].parentData as? FoldShare)?.of?.invoke() ?: 1f)).toInt()
+            tops[i] = y
+            y += p.height
+        }
+        val w = (ps.maxOfOrNull { it.width } ?: 0).coerceIn(cons.minWidth, cons.maxWidth)
+        layout(w, y.coerceIn(cons.minHeight, cons.maxHeight)) { ps.forEachIndexed { i, p -> p.placeRelative(0, tops[i]) } }
+    }
+}
+
+/** Whether the phone's keys are up. Only their coming and going draws again what asks, never each frame of their way. */
+@Composable
+fun keysAreUp(): Boolean {
+    val ime = androidx.compose.foundation.layout.WindowInsets.ime
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    val up by androidx.compose.runtime.remember(ime, d) { androidx.compose.runtime.derivedStateOf { ime.getBottom(d) > 0 } }
+    return up
 }

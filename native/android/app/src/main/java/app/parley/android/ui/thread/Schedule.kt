@@ -94,8 +94,11 @@ private fun scheduleSheet(chatId: String, words: String, direct: Boolean, replyT
         var at by remember { mutableLongStateOf(Math.ceil((opened + 60 * MIN) / (5.0 * MIN)).toLong() * 5 * MIN) }
         var busy by remember { mutableStateOf(false) }
         val waiting = at == WHEN_ONLINE
+        // The day and time stay as they were while they fold away for "When online", and are there again when it is taken back.
+        var timed by remember { mutableLongStateOf(at) }
+        if (!waiting && timed != at) timed = at
         val bad = !waiting && (at < now + MIN || at > now + YEAR)
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 16.dp), gap = 12.dp) {
             // The words, as they will go: in the chat's own sent bubble, the first lines of a long message.
             Box(Modifier.fillMaxWidth().padding(end = 10.dp), contentAlignment = Alignment.CenterEnd) {
                 Box(Modifier.widthIn(max = 280.dp).clip(RoundedCornerShape(topStart = 20.dp, topEnd = 6.dp, bottomEnd = 20.dp, bottomStart = 20.dp)).background(c.bubbleOut).padding(horizontal = 12.dp, vertical = 7.dp)) {
@@ -104,11 +107,11 @@ private fun scheduleSheet(chatId: String, words: String, direct: Boolean, replyT
             }
             app.parley.android.ui.updates.QuickTimes(at, now, if (direct) waiting else null, compact = true) { at = it }
             app.parley.android.ui.components.Folds(!waiting) {
-                app.parley.android.ui.updates.DateTimeCard(if (waiting) now + 60 * MIN else at, now, now + YEAR) { at = it }
+                app.parley.android.ui.updates.DateTimeCard(timed, now, now + YEAR) { at = it }
             }
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (bad) Txt(t("errors.schedule.badTime"), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp, fontWeight = FontWeight.Normal), color = c.destructive, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth())
-                val label = if (waiting) t("thread.schedule.actionOnline") else t("thread.schedule.actionAt", "when" to "${Fmt.date(at)}, ${Fmt.clock(at)}")
+                val label = if (waiting) t("thread.schedule.actionOnline") else t("thread.schedule.actionAt", "when" to app.parley.android.ui.updates.scheduleWhen(at))
                 Button(label, Modifier.fillMaxWidth(), icon = if (waiting) Lucide.wifi else Lucide.calendarClock, enabled = !bad, busy = busy) {
                     if (busy || bad) return@Button
                     busy = true

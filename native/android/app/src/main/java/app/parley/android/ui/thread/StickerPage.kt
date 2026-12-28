@@ -11,6 +11,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -90,6 +91,8 @@ sealed class StickerPick {
     data class Pack(val id: String) : StickerPick()
     data class Picture(val id: String) : StickerPick()
     data class Plus(val id: String) : StickerPick()
+    /** One of GIPHY's, kept on this phone as it is sent (StickerShelf.keep). */
+    class Giphy(val gif: app.parley.android.data.Repo.Gif) : StickerPick()
 }
 
 /**
@@ -112,8 +115,50 @@ object StickerShelf {
     fun pictureIdOf(ref: String): String? = ref.removePrefix("pic:").takeIf { ref.startsWith("pic:") }
     fun file(id: String) = File(ParleyApp.instance.filesDir, "stickers/own/$id.webp")
 
-    fun noteSent(ref: String) = put("recent", (listOf(ref) + recent().filter { it != ref }).take(24))
-    fun setFavourite(ref: String, on: Boolean) = put("favourites", if (on) listOf(ref) + favourites().filter { it != ref } else favourites().filter { it != ref })
+    fun noteSent(ref: String) { put("recent", (listOf(ref) + recent().filter { it != ref }).take(24)); tidy() }
+    fun setFavourite(ref: String, on: Boolean) {
+        if (on) saveFirst(ref)
+        put("favourites", if (on) listOf(ref) + favourites().filter { it != ref } else favourites().filter { it != ref })
+    }
+
+    /** What is kept, the latest first: the ones made here and the ones saved, together. */
+    fun saved(): List<String> {
+        val all = own().map(::pictureRef) + favourites()
+        val have = all.toSet()
+        val known = list("saved").filter { it in have }
+        return (known + all.filter { it !in known }).distinct()
+    }
+    private fun saveFirst(ref: String) { prefs.edit().putString("saved", (listOf(ref) + list("saved").filter { it != ref }).take(400).joinToString("\n")).apply() }
+
+    /** A sticker from elsewhere (GIPHY's, or one somebody sent) as a file of this phone's; answers what it is known by. */
+    fun keep(name: String, bytes: ByteArray): String {
+        val id = "g" + name.filter { it.isLetterOrDigit() }.take(40)
+        val f = file(id)
+        if (!f.exists()) { f.parentFile?.mkdirs(); f.writeBytes(bytes) }
+        return id
+    }
+    suspend fun keepGiphy(g: app.parley.android.data.Repo.Gif): String? = withContext(Dispatchers.IO) { ParleyApp.instance.repo.gifBytes(g.src)?.let { keep(g.id, it) } }
+    suspend fun saveGiphy(g: app.parley.android.data.Repo.Gif) {
+        val id = keepGiphy(g)
+        withContext(Dispatchers.Main) { if (id == null) Toasts.show(t("errors.network")) else { setFavourite(pictureRef(id), true); Toasts.show(t("thread.sticker.favourited")) } }
+    }
+
+    /** One somebody sent, saved: one of Parley's by its id, a picture by its file. */
+    fun saveSent(m: uniffi.parley_core.MessageRow) {
+        val repo = ParleyApp.instance.repo
+        val pack = runCatching { org.json.JSONObject(m.metaJson).optString("sticker") }.getOrDefault("")
+        if (pack.isNotBlank()) { setFavourite(pack, true); Toasts.show(t("thread.sticker.favourited")); return }
+        val src = m.media.firstOrNull()?.src ?: return
+        repo.scope.launch {
+            val id = withContext(Dispatchers.IO) { runCatching { keep(m.id, repo.engine.media(src)) }.getOrNull() }
+            withContext(Dispatchers.Main) { if (id == null) Toasts.show(t("errors.network")) else { setFavourite(pictureRef(id), true); Toasts.show(t("thread.sticker.favourited")) } }
+        }
+    }
+    /** Of those, the ones neither saved nor among the recent go. */
+    private fun tidy() {
+        val used = (recent() + favourites()).mapNotNull(::pictureIdOf).toSet()
+        file("x").parentFile?.listFiles()?.forEach { f -> if (f.name.startsWith("g") && f.nameWithoutExtension !in used && System.currentTimeMillis() - f.lastModified() > 3_600_000) f.delete() }
+    }
 
     /** Keeps a picture made here as one of Your stickers; answers its id. */
     fun addOwn(bytes: ByteArray): String {
@@ -121,6 +166,7 @@ object StickerShelf {
         val f = file(id)
         f.parentFile?.mkdirs()
         f.writeBytes(bytes)
+        saveFirst(pictureRef(id))
         put("own", listOf(id) + list("own"))
         return id
     }
@@ -219,6 +265,8 @@ internal fun StickerArtwork(id: String, tick: State<Int>?, modifier: Modifier, l
 /** A picture sticker of one's own (sticker-art.tsx OwnSticker). */
 @Composable
 internal fun OwnStickerArtwork(id: String, modifier: Modifier) {
+    // One from GIPHY or a chat may move.
+    if (id.startsWith("g")) return AnimatedFile(id, modifier, whole = true) { withContext(Dispatchers.IO) { runCatching { StickerShelf.file(it).readBytes() }.getOrNull() } }
     val bmp by produceState(StickerArt.cachedOwn(id), id) { if (value == null) value = StickerArt.ownPicture(id) }
     Canvas(modifier) { bmp?.let { drawImage(it, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Medium) } }
 }
@@ -233,15 +281,89 @@ internal fun stickerClock(playing: Boolean = true): State<Int>? {
 
 // The section bar's kinds: Recent, Favourites, Your stickers, then each pack and Plus's sets by id.
 private const val RECENT = "recent"
-private const val FAVOURITES = "favourites"
 private const val YOURS = "yours"
+private const val TRENDING = "trending"
+
+/** GIPHY's stickers through Parley's server (lib/server/giphy.ts giphyStickers): the trending ones and the panel's topics, as fetched this visit. */
+internal object StickerTrends {
+    /** Whether this server has them, once asked. */
+    var on by mutableStateOf<Boolean?>(null)
+    // lib/gifs.ts STICKER_TOPICS: each wears an emoji section's name and icon.
+    private val ASKS = mapOf(TRENDING to "", "smileys" to "happy", "hearts" to "love", "gestures" to "hello", "nature" to "cute animals", "food" to "food", "activities" to "party")
+    val topics = ASKS.keys.toList()
+    val lists = androidx.compose.runtime.mutableStateMapOf<String, GifAnswer>()
+    fun wordsOf(topic: String) = ASKS[topic].orEmpty()
+
+    suspend fun load(words: String, offset: Int = 0) {
+        val had = lists[words] as? GifAnswer.Page
+        if (offset == 0 && had != null) return
+        val a = askGifs(org.json.JSONObject().put("list", "stickers").put("q", words).put("lang", app.parley.android.data.Words.language).apply { if (offset > 0) put("offset", offset) })
+        if (a === GifAnswer.Off) { on = false; return }
+        if (a !is GifAnswer.Error) on = true
+        if (a is GifAnswer.Page && offset > 0) lists[words] = GifAnswer.Page((had?.gifs.orEmpty() + a.gifs).distinctBy { it.id }, a.next)
+        else if (offset == 0) lists[words] = a
+    }
+}
+
+/** One of GIPHY's tabs: four across, more coming as its end nears; a tap sends one, a hold shows it large with Save. */
+@Composable
+private fun TrendPage(topic: String, onPick: (StickerPick) -> Unit, onBrowse: (() -> Unit)?, modifier: Modifier) {
+    val c = P.colors
+    val words = StickerTrends.wordsOf(topic)
+    var retry by remember { mutableIntStateOf(0) }
+    LaunchedEffect(words, retry) { StickerTrends.load(words) }
+    val now = StickerTrends.lists[words]
+    val grid = androidx.compose.runtime.key(topic) { androidx.compose.foundation.lazy.grid.rememberLazyGridState() }
+    val near by remember(grid) { derivedStateOf { grid.layoutInfo.visibleItemsInfo.lastOrNull()?.let { it.index >= grid.layoutInfo.totalItemsCount - 9 } == true } }
+    LaunchedEffect(near, now) { val p = now as? GifAnswer.Page; val n = p?.next; if (near && n != null && p.gifs.size < 240) StickerTrends.load(words, n) }
+    val seen = remember(topic) { Animatable(0f) }
+    LaunchedEffect(topic, now != null) { if (now != null) seen.animateTo(1f, androidx.compose.animation.core.tween(160)) }
+    Column(modifier) {
+        Box(Modifier.weight(1f).fillMaxWidth().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }) {
+            if (now is GifAnswer.Page) androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                androidx.compose.foundation.lazy.grid.GridCells.Fixed(4), Modifier.fillMaxSize().browses(onBrowse), state = grid,
+                contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 64.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                // GIPHY's terms ask for its name wherever its stickers are shown.
+                item(key = "by", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                    Txt(t("thread.gif.powered"), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp, top = 4.dp, bottom = 2.dp))
+                }
+                items(now.gifs.size, key = { now.gifs[it].id }) { i -> TrendCell(now.gifs[i], onPick) }
+            }
+            else if (now is GifAnswer.Error) Column(Modifier.fillMaxSize().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                Box(Modifier.height(36.dp).glass(c, CircleShape).press(scaleTo = 0.96f) { StickerTrends.lists.remove(words); retry++ }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+                    Txt(t("thread.gif.tryAgain"), P.type.footnote.copy(fontSize = 13.5.sp), weight = FontWeight.SemiBold)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TrendCell(g: app.parley.android.data.Repo.Gif, onPick: (StickerPick) -> Unit) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val tiles = LocalPeekTiles.current
+    val spot = remember { Any() }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { tiles.all.remove(spot) } }
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val art: @Composable (Modifier) -> Unit = { m -> AnimatedFile(if (still) g.still else g.preview, m, whole = true) { repo.gifBytes(it) } }
+    Box(
+        Modifier.fillMaxWidth().aspectRatio(1f)
+            .onGloballyPositioned { at -> tiles.all[spot] = PeekTiles.Tile(at) { from -> StickerPeek.Shown(g.id, from, art, listOf(StickerPeek.Item(t("thread.sticker.addFavourite"), Lucide.heart) { repo.scope.launch { StickerShelf.saveGiphy(g) } })) } }
+            .flightTile().clip(RoundedCornerShape(18.dp)).background(if (StickerPeek.shown?.ref == g.id) c.foreground.copy(alpha = 0.07f) else Color.Transparent)
+            .semantics { contentDescription = if (g.title.isNotBlank()) t("thread.sticker.sendNamed", "name" to g.title) else t("thread.sticker.sendPicture") }
+            .press(scaleTo = 0.92f) { onPick(StickerPick.Giphy(g)) }.padding(7.dp),
+    ) { art(Modifier.fillMaxSize()) }
+}
 
 /** A sticker as the tab lists it: one of Parley's (id), or a picture of one's own (pic). */
 private class Cell(val ref: String, val pack: String?, val pic: String?)
 
-private fun cellOf(ref: String, own: Set<String>): Cell? {
+private fun cellOf(ref: String): Cell? {
     val pid = StickerShelf.pictureIdOf(ref)
-    if (pid != null) return if (pid in own) Cell(ref, null, pid) else null
+    if (pid != null) return if (StickerShelf.file(pid).exists()) Cell(ref, null, pid) else null
     return if (Stickers.of(ref) != null) Cell(ref, ref, null) else null
 }
 
@@ -257,16 +379,18 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val version = StickerShelf.version
-    val own = remember(version) { StickerShelf.own() }
-    val ownSet = remember(own) { own.toSet() }
-    val recent = remember(version) { StickerShelf.recent().mapNotNull { cellOf(it, ownSet) }.distinctBy { it.ref } }
-    val favourites = remember(version) { StickerShelf.favourites().mapNotNull { cellOf(it, ownSet) }.distinctBy { it.ref } }
+    val recent = remember(version) { StickerShelf.recent().mapNotNull { cellOf(it) }.distinctBy { it.ref } }
+    // Where one's own can't go (an update, which others' phones draw), only Parley's are offered.
+    val saved = remember(version) { StickerShelf.saved().mapNotNull { cellOf(it) }.filter { onCreate != null || it.pack != null } }
+    // GIPHY's: what is trending, and a tab for each of the panel's topics, where this server has them and a picture can go.
+    LaunchedEffect(playing) { if (playing && onCreate != null && StickerTrends.on == null) StickerTrends.load("") }
+    val giphy = onCreate != null && StickerTrends.on == true
+    var topic by remember { mutableStateOf<String?>(null) }
     val member = remember { runCatching { repo.engine.single("plusOn") == "true" && org.json.JSONObject(repo.engine.single("plus")).optBoolean("plus") }.getOrDefault(false) }
     val sections = buildList {
         if (recent.isNotEmpty()) add(RECENT)
-        if (favourites.isNotEmpty()) add(FAVOURITES)
-        // Your stickers, with Create, only where one's own can go (not on an update, which others' phones draw).
-        if (onCreate != null) add(YOURS)
+        // Yours: Create first, then every one kept, the latest first.
+        if (onCreate != null || saved.isNotEmpty()) add(YOURS)
         Stickers.free.forEach { add(it.id) }
         if (member) Stickers.plusSets.forEach { add(it.id) }
     }
@@ -282,8 +406,10 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     // The section the list is on, unless a tap on the bar is still taking it to the one picked.
     var jumping by remember { mutableStateOf<String?>(null) }
     val scrolled by remember(sections) { derivedStateOf { sections.getOrElse((list.firstVisibleItemIndex - 1).coerceAtLeast(0)) { sections.last() } } }
-    val active = jumping ?: scrolled
-    val imeUp = androidx.compose.foundation.layout.WindowInsets.Companion.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val active = topic ?: jumping ?: scrolled
+    // The bar: the recent ones and yours, then what is trending and its topics, then the packs.
+    val tabs = if (!giphy) sections else sections.filter { it == RECENT || it == YOURS } + StickerTrends.topics + sections.filter { it != RECENT && it != YOURS }
+    val imeUp = app.parley.android.ui.components.keysAreUp()
     val panelFocus = androidx.compose.ui.platform.LocalFocusManager.current
     androidx.compose.runtime.LaunchedEffect(imeUp) { if (!imeUp && DockSearch.focused) { kotlinx.coroutines.delay(120); panelFocus.clearFocus() } }
     val foot = 64.dp
@@ -292,7 +418,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     androidx.compose.runtime.CompositionLocalProvider(LocalPeekTiles provides tiles) {
     Column(Modifier.fillMaxSize().peeks(tiles)) {
         if (results == null) {
-            SectionBar(sections, active, Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 6.dp)) { s ->
+            SectionBar(tabs, active, Modifier.padding(top = 6.dp, bottom = 6.dp)) { s ->
+                if (s in StickerTrends.topics) { topic = s; return@SectionBar }
+                topic = null
                 val at = sections.indexOf(s)
                 if (at < 0) return@SectionBar
                 jumping = s
@@ -314,6 +442,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
             }
             return@Column
         }
+        topic?.let { k -> TrendPage(k, onPick, onBrowse, Modifier.fillMaxWidth().weight(1f)); return@Column }
         val stuck by remember(sections) { derivedStateOf { if (list.firstVisibleItemIndex < 1 || list.firstVisibleItemScrollOffset < 4) null else sections.getOrNull(list.firstVisibleItemIndex - 1) } }
         Box(Modifier.fillMaxWidth().weight(1f)) {
         LazyColumn(Modifier.fillMaxSize().browses(onBrowse), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = foot)) {
@@ -328,8 +457,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     }
                     when {
                         s == RECENT -> Grid(recent.take(4)) { StickerCell(it, tick, onPick) }
-                        s == FAVOURITES -> Grid(favourites) { StickerCell(it, tick, onPick) }
-                        s == YOURS -> Grid(listOf<Cell?>(null) + own.map { Cell(StickerShelf.pictureRef(it), null, it) }) { cell ->
+                        s == YOURS -> Grid((if (onCreate != null) listOf<Cell?>(null) else emptyList()) + saved) { cell ->
                             if (cell == null) CreateTile(onCreate ?: {}) else StickerCell(cell, tick, onPick)
                         }
                         plusSet != null -> Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(plusGround(plusSet.id)).padding(4.dp)) {
@@ -348,8 +476,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
 
 private fun sectionName(s: String): String = when (s) {
     RECENT -> t("thread.sticker.recent")
-    FAVOURITES -> t("thread.sticker.favourites")
     YOURS -> t("thread.sticker.yours")
+    TRENDING -> t("thread.gif.trending")
+    in StickerTrends.topics -> t("thread.emoji.$s")
     else -> Stickers.packs.firstOrNull { it.id == s }?.title ?: ""
 }
 
@@ -406,7 +535,7 @@ private fun stickerItems(cell: Cell): List<StickerPeek.Item> {
             StickerShelf.setFavourite(cell.ref, !favourite)
             Toasts.show(if (favourite) t("thread.sticker.unfavourited") else t("thread.sticker.favourited"))
         })
-        if (cell.pic != null) add(StickerPeek.Item(t("thread.sticker.delete"), Lucide.trash2, danger = true) {
+        if (cell.pic != null && !cell.pic.startsWith("g")) add(StickerPeek.Item(t("thread.sticker.delete"), Lucide.trash2, danger = true) {
             StickerShelf.removeOwn(cell.pic)
             Toasts.show(t("thread.sticker.deleted"))
         })
@@ -439,10 +568,18 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
     val c = P.colors
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val gap = 2.dp
-        val w = (maxWidth - gap * (sections.size - 1)) / sections.size
+        // Across the panel where they fit, else as wide as a finger needs, the bar going along to the one chosen.
+        val w = maxOf((maxWidth - 12.dp - gap * (sections.size - 1)) / sections.size, 42.dp)
+        val along = androidx.compose.foundation.rememberScrollState()
+        val d = LocalDensity.current
+        val seen = maxWidth
         val at = sections.indexOf(active).coerceAtLeast(0)
         val slide = remember { Animatable(at.toFloat()) }
-        LaunchedEffect(at) { slide.animateTo(at.toFloat(), Motion.webSpring) }
+        LaunchedEffect(at) {
+            launch { along.animateScrollTo(with(d) { ((w + gap) * at + w / 2 - seen / 2).toPx() }.toInt().coerceAtLeast(0), Motion.springOf(0.4f, 0f)) }
+            slide.animateTo(at.toFloat(), Motion.webSpring)
+        }
+        Box(Modifier.horizontalScroll(along).padding(horizontal = 6.dp)) {
         // The chosen one stands in a true circle, in the middle of its place.
         Box(Modifier.offset { IntOffset(((w + gap).toPx() * slide.value + (w - 34.dp).toPx() / 2f).roundToInt(), 0) }.requiredSize(34.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)))
         Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
@@ -454,7 +591,8 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
                 ) {
                     when (s) {
                         RECENT -> Icon(Lucide.clock3, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
-                        FAVOURITES -> Icon(Lucide.heart, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        TRENDING -> Icon(Lucide.flame, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+                        in StickerTrends.topics -> Icon(CATEGORY_ICONS[s]!!, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
                         YOURS -> Icon(Lucide.sticker, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
                         else -> {
                             val pack = Stickers.packs.firstOrNull { it.id == s }
@@ -469,6 +607,7 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
                     }
                 }
             }
+        }
         }
     }
 }

@@ -311,7 +311,8 @@ internal fun billSheet(chatId: String, others: List<String>) {
     var cur by mutableStateOf(deviceCurrency())
     var what by mutableStateOf("")
     var sent = false
-    InviteSheets.show(t("thread.bill.menu")) { close ->
+    InviteSheets.show(t("thread.bill.menu"), still = true) { close ->
+        val focus = androidx.compose.ui.platform.LocalFocusManager.current
         val context = androidx.compose.ui.platform.LocalContext.current
         val kept = remember { context.getSharedPreferences("parley.pay", android.content.Context.MODE_PRIVATE) }
         var pay by remember { mutableStateOf(kept.getString("to:" + mine.id, "").orEmpty()) }
@@ -341,7 +342,7 @@ internal fun billSheet(chatId: String, others: List<String>) {
             val who = target
             val typed = if (who == null) total else set[who].orEmpty()
             val large = if (typed.isEmpty()) formatPrice(if (who == null) 0L else shareOf(who), cur) else app.parley.android.ui.chats.moneyWords(typed, cur)
-            Box(Modifier.semantics { role = Role.Button }.press(scaleTo = 0.98f) { target = null }) {
+            Box(Modifier.semantics { role = Role.Button }.press(scaleTo = 0.98f) { target = null; focus.clearFocus() }) {
                 RollingText(large, P.type.title.copy(fontSize = 44.sp, lineHeight = 52.sp, letterSpacing = (-1.3).sp), if (!fits) Color(0xFFFF6961) else if (typed.isEmpty()) Color.White.copy(alpha = 0.3f) else Color.White, fromLeft = true)
             }
             Crossfade(who, Modifier.height(36.dp), tween(180), label = "whose") { w ->
@@ -375,7 +376,7 @@ internal fun billSheet(chatId: String, others: List<String>) {
                         val lit = target == id
                         Box(
                             Modifier.alpha(if (on && cents > 0) 1f else 0f).height(26.dp).widthIn(max = 76.dp).semantics { role = Role.Button; contentDescription = name(id) + " " + formatPrice(shareOf(id), cur) }
-                                .press(enabled = on && cents > 0, scaleTo = 0.94f, haptic = true) { target = if (lit) null else id }.then(if (lit) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape)).padding(horizontal = 9.dp),
+                                .press(enabled = on && cents > 0, scaleTo = 0.94f, haptic = true) { target = if (lit) null else id; focus.clearFocus() }.then(if (lit) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape)).padding(horizontal = 9.dp),
                             contentAlignment = Alignment.Center,
                         ) { RollText(shortPrice(shareOf(id), cur), P.type.caption.copy(fontSize = 12.sp), color = if (lit) Stage.metalText else if (id in set) Color.White else Color.White.copy(alpha = 0.75f), weight = FontWeight.SemiBold) }
                     }

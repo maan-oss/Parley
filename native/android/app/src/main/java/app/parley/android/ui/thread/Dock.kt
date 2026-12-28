@@ -391,6 +391,7 @@ internal fun ComposerDock(
                                 is StickerPick.Pack -> { sendBuiltIn(chatId, pick.id, replyTo); StickerShelf.noteSent(pick.id) }
                                 is StickerPick.Plus -> sendBuiltIn(chatId, pick.id, replyTo)
                                 is StickerPick.Picture -> sendPicture(chatId, pick.id, replyTo)
+                                is StickerPick.Giphy -> repo.scope.launch { StickerShelf.keepGiphy(pick.gif)?.let { sendPicture(chatId, it, replyTo) } ?: app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network")) }
                             }
                             onSent()
                         },
@@ -461,6 +462,9 @@ private fun sendBuiltIn(chatId: String, id: String, replyTo: String?) {
     }
 }
 
+/** lib/stickers.ts isAnimatedWebpHead: whether a WebP holds more than one picture (its VP8X header says so). */
+private fun moves(b: ByteArray) = b.size > 20 && String(b, 12, 4, Charsets.ISO_8859_1) == "VP8X" && b[20].toInt() and 0x02 != 0
+
 /** A picture sticker of one's own (composer.tsx sendPictureSticker): sealed and uploaded, 512 square. */
 private fun sendPicture(chatId: String, id: String, replyTo: String?) {
     val repo = ParleyApp.instance.repo
@@ -468,7 +472,7 @@ private fun sendPicture(chatId: String, id: String, replyTo: String?) {
     repo.scope.launch(kotlinx.coroutines.Dispatchers.IO) {
         val f = StickerShelf.file(id)
         val bytes = runCatching { f.readBytes() }.getOrNull() ?: return@launch
-        try { repo.engine.sendMedia(chatId, "sticker", bytes, "image/webp", org.json.JSONObject().put("w", 512).put("h", 512).toString(), "", replyTo) } catch (e: Exception) {
+        try { repo.engine.sendMedia(chatId, "sticker", bytes, "image/webp", org.json.JSONObject().put("w", 512).put("h", 512).apply { if (moves(bytes)) put("anim", true) }.toString(), "", replyTo) } catch (e: Exception) {
             app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network"))
         }
     }

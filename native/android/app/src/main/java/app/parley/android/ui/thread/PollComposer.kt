@@ -67,8 +67,6 @@ fun PollComposer(nav: Navigator, chatId: String, channelId: String? = null) {
         }
         Spacer(Modifier.height(8.dp))
         Group { ToggleRow(t("thread.native.pollMulti"), on = multi, last = true) { multi = it } }
-        // A channel is public: only a chat's poll is sealed.
-        if (channelId == null) Txt(t("thread.native.pollPrivate"), P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp))
         PrimaryButton(t("thread.poll.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = ready) {
             // In a channel it is a post, which its followers vote in (channel-actions.ts postToChannel).
             if (channelId != null) return@PrimaryButton run { scope.launch {

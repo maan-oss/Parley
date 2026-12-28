@@ -300,16 +300,17 @@ private fun Maker(uri: Uri, onClose: () -> Unit, onMade: (String) -> Unit) {
                 ) {
                     if (p == null) { if (failed) Txt(t("errors.media.photoUnreadableTry"), P.type.callout, color = Color.White) else Spinner(Color.White) }
                     else {
+                        // Drawn as it will be made, at its own size, once for each change of it; the frame growing or shrinking only shows it again.
+                        val drawn = remember(p, view, outline, words) { render(ACanvas(out), context, p, view, outline, words); Any() }
                         Canvas(Modifier.fillMaxSize()) {
-                            // Drawn as it will be made, at its own size, then shown at the frame's.
-                            render(ACanvas(out), context, p, view, outline, words)
+                            drawn.hashCode()
                             drawIntoCanvas { cv -> cv.nativeCanvas.drawBitmap(out, null, android.graphics.Rect(0, 0, size.width.toInt(), size.height.toInt()), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)) }
                         }
                     }
                 }
             }
             // The tools: the zoom, the outline, the words.
-            Column(Modifier.fillMaxWidth().widthIn(max = 520.dp).align(Alignment.CenterHorizontally).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().widthIn(max = 520.dp).align(Alignment.CenterHorizontally).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 12.dp), gap = 12.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Chip(Lucide.zoomOut, t("thread.stickerMaker.zoomOut")) { photo?.let { view = clampView(view.copy(zoom = (view.zoom - 0.2f).coerceAtLeast(MIN_ZOOM)), it) } }
                     Slide(t("thread.stickerMaker.zoom"), (view.zoom - MIN_ZOOM) / (MAX_ZOOM - MIN_ZOOM), Modifier.weight(1f)) { f -> photo?.let { view = clampView(view.copy(zoom = MIN_ZOOM + f * (MAX_ZOOM - MIN_ZOOM)), it) } }

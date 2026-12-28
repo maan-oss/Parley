@@ -1138,7 +1138,7 @@ private fun MessageLine(
     val entrance = remember(m.id) { arrivals?.entranceOf(m) ?: Entrance.None }
     val flight = remember(m.id) {
         if (entrance == Entrance.Out && arrivals != null && !still) SendFlight.take(m.chatId)?.let { o ->
-            Flight(m.id, m.chatId, o, at)
+            Flight(m.id, m.chatId, o, at, bare = jumboCount(m) > 0)
         } else null
     }
     // It grows out of the bubble its sender was typing in, unless it has no plain bubble of its own to grow into.
@@ -2447,6 +2447,7 @@ private fun messageItems(
     if (m.kind == "text") add("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) }
     val forwardable = forwardable(m, chat)
     if (forwardable && !m.waiting) add("forward", t("thread.msg.forward"), Lucide.forward, run = forward)
+    if (m.kind == "sticker" && !m.waiting) add("keep", t("thread.sticker.addFavourite"), Lucide.heart) { StickerShelf.saveSent(m) }
     if (!m.viewOnce) add("star", if (m.starred) t("thread.msg.unstar") else t("thread.msg.star"), Lucide.star) { repo.star(m.id, !m.starred) }
     // Remind me about this message, sealed for this person's devices (reminders.tsx). An event has its own on its card.
     if (m.kind != "event" && chat != null && !m.metaJson.contains("\"undecryptable\":true")) add("remind", reminderMenuLabel(m.id), Lucide.alarmClock) { remindSheet(m, chat) }

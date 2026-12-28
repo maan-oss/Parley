@@ -177,6 +177,8 @@ fun Modifier.flightTile(): Modifier {
 class FlightProbe {
     var words: LayoutCoordinates? = null
     var stamp = 0
+    /** How far in its time is, 0 to 1, as it goes up. */
+    var rise: () -> Float = { 1f }
 }
 
 /** Set inside a flying copy: the bubble reports where its words are. */
@@ -193,6 +195,8 @@ class Flight(
     val origin: SendFlight.Origin,
     /** The real bubble, wherever it is now. */
     val target: Array<LayoutCoordinates?>,
+    /** It lands with no bubble round it (emoji alone): none is poured on the way either. */
+    val bare: Boolean = false,
 ) {
     /** The copy: the bubble as the chat draws it. */
     var look: @Composable () -> Unit by mutableStateOf({})
@@ -275,10 +279,11 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
     // The chat's own move to its foot, worked out on the flight's first frame (the box has shrunk by then, so measuring
     // after it keeps the chat where it is on screen: it only ever moves up).
     LaunchedEffect(f) {
-        val sy = Sp(224f, 24.5f)
-        val sx = Sp(158f, 22.6f)
-        val ss = Sp(247f, 31.4f)
-        val sf = Sp(150f, 21.5f)
+        // One soft move: it leaves the box, draws in to its own width and settles all together, its foot a breath behind its top.
+        val sy = Sp(196f, 25.2f)
+        val sx = Sp(182f, 26f)
+        val ss = Sp(214f, 29.3f)
+        val sf = Sp(168f, 24.6f)
         var fromFoot = -1f
         val t0 = withFrameNanos { it }
         var last = t0
@@ -321,33 +326,9 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
         SendFlight.quiet.remove(f.chatId)
         flights.finish(f)
     }
-    val field = words != null
-    // The message box itself lets go as the bubble: its shape, in the bubble's colour, draws in from the box to where the message
-    // stands, the top first and the foot after it, so for a moment it is stretched between the two like something poured.
-    val box = words?.box
-    val plain = LocalBubbleStyle.current == "plain"
-    val face = P.colors.bubbleOut
-    if (box != null && plain) Canvas(Modifier.fillMaxSize()) {
-        val h = host[0]
-        val t = f.target[0]
-        val px = f.px.floatValue
-        val py = f.py.floatValue
-        val pf = f.pf.floatValue
-        val gap = gapOf(list) ?: 0f
-        if (h == null || t == null || !t.isAttached || !h.isAttached) return@Canvas
-        val d = h.localBoundingBoxOf(t, clipBounds = false)
-        val o = Rect(h.windowToLocal(box.topLeft), box.size)
-        val left = o.left + (d.left - o.left) * px
-        val right = o.right + (d.right - o.right) * px
-        val top = o.top + (d.top - gap - o.top) * py
-        val foot = max(top + 24.dp.toPx(), o.bottom + (d.bottom - gap - o.bottom) * pf)
-        val r = min(24.dp.toPx(), (foot - top) / 2f) + (18.dp.toPx() - 24.dp.toPx()) * clamp01(px)
-        val round = CornerRadius(max(0f, r))
-        val tail = CornerRadius(max(0f, r) * (1f - clamp01((px - 0.7f) / 0.3f)))
-        val path = Path()
-        path.addRoundRect(RoundRect(left, top, max(left + 1f, right), foot, topLeftCornerRadius = round, topRightCornerRadius = tail, bottomRightCornerRadius = round, bottomLeftCornerRadius = round))
-        drawPath(path, face)
-    }
+    // The bubble itself leaves the box, in its own shape and width from the first frame, with the words where they were typed; its time
+    // comes in on the way up. (Poured out of the whole width of the box, it stood over the box as a dark slab first.)
+    probe.rise = { clamp01((f.py.floatValue - 0.35f) / 0.45f) }
     Box(
         Modifier
             .wrapContentSize(Alignment.TopStart, unbounded = true)
@@ -379,7 +360,8 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
                     val o = h.windowToLocal(Offset(words.x, words.y))
                     scale0 = words.fontPx / fontPx
                     val at = probe.words?.takeIf { it.isAttached }?.let { self.localPositionOf(it, Offset.Zero) } ?: Offset(12.dp.toPx(), 6.dp.toPx())
-                    x0 = o.x - at.x * scale0
+                    // Never further to the side than where it lands: a wide one goes straight up, all of it on the screen.
+                    x0 = if (d.left + d.width / 2f > h.size.width / 2f) minOf(o.x - at.x * scale0, d.left) else maxOf(o.x - at.x * scale0, d.left)
                     y0 = o.y - (at.y + linePx / 2f) * scale0
                 } else {
                     val r = (f.origin as SendFlight.Place).rect
@@ -396,14 +378,6 @@ private fun Ghost(f: Flight, flights: Flights, list: LazyListState, host: Array<
                 scaleX = s
                 scaleY = s
                 alpha = 1f
-            }
-            .drawWithContent {
-                // The bubble's time sits past the words; while the words are still in the box, the copy is cut off before it,
-                // so nothing lands on the box's buttons. The cut opens as the bubble rises.
-                if (field && probe.stamp > 0) {
-                    val cut = (probe.stamp + 12.dp.toPx()) * (1f - clamp01(f.py.floatValue / 0.45f))
-                    if (cut > 0.5f) clipRect(right = size.width - cut) { this@drawWithContent.drawContent() } else drawContent()
-                } else drawContent()
             }
             // Inside the copy's own layer, so where its words sit is read without the move it is making.
             .onPlaced { me[0] = it },

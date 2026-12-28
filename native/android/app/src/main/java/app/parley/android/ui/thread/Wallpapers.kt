@@ -182,7 +182,8 @@ object Wallpapers {
             hue ?: return base
             val dark = base.dark
             return base.copy(
-                bubbleOut = oklch(if (dark) 0.4 else 0.9, if (dark) 0.05 else 0.06, hue.toDouble()),
+                // Enough of its hue that one theme's is told from another's, and from the messages that come in.
+                bubbleOut = oklch(if (dark) 0.42 else 0.865, if (dark) 0.082 else 0.08, hue.toDouble()),
                 bubbleOutText = if (dark) Color(0xFFF2EDE3) else base.foreground,
                 readOnOut = if (dark) Color(0xFF7AB2FF) else Color(0xFF1F5FD8),
             )

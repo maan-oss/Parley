@@ -147,7 +147,7 @@ internal class ContactDraft(card: ContactCards.Card, shownAs: String, private va
 internal fun ContactFields(d: ContactDraft, picture: @Composable () -> Unit, username: Boolean, onInvite: (() -> Unit)? = null, more: @Composable () -> Unit = {}) {
     val c = P.colors
     d.Look()
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth(), gap = 12.dp) {
         Box(Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 8.dp), contentAlignment = Alignment.Center) { picture() }
         FloatField(d.first, { d.first = it.take(ContactCards.NICKNAME_MAX) }, t("auth.field.firstName"), capitalize = true)
         FloatField(d.last, { d.last = it.take(ContactCards.NICKNAME_MAX) }, t("auth.field.lastName"), capitalize = true)

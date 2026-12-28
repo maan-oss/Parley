@@ -406,7 +406,7 @@ internal fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?
     var note by mutableStateOf("")
     var saved by mutableStateOf(false)
     var currency by mutableStateOf(startCurrency)
-    InviteSheets.show(t("chats.plan.addExpense")) { close ->
+    InviteSheets.show(t("chats.plan.addExpense"), still = true) { close ->
         val digits = minor(currency)
         val feel = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()

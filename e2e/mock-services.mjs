@@ -134,6 +134,8 @@ const server = http.createServer(async (req, res) => {
     giphyLog.length = 0;
     return json(res, 200, { ok: true });
   }
+  // Its stickers answer as its GIFs do, under their own address.
+  if (url.pathname.startsWith("/v1/stickers/")) url.pathname = url.pathname.replace("/v1/stickers/", "/v1/gifs/");
   if (req.method === "GET" && url.pathname.startsWith("/v1/gifs/")) {
     if (!url.searchParams.get("api_key")) return json(res, 401, { message: "No API key found in request" });
     const limit = Math.min(50, Number(url.searchParams.get("limit")) || 25);
