@@ -118,9 +118,12 @@ try {
   const longBubble = thread().getByText("line 14", { exact: false }).last();
   const lbox = await longBubble.boundingBox();
   const lat = { pointerType: "touch", isPrimary: true, clientX: lbox.x + lbox.width / 2, clientY: lbox.y + lbox.height / 2 };
-  await longBubble.dispatchEvent("pointerdown", lat);
-  await A.waitForTimeout(80);
-  await longBubble.dispatchEvent("pointerup", lat);
+  for (const wait of [80, 0]) {
+    await longBubble.dispatchEvent("pointerdown", lat);
+    await A.waitForTimeout(40);
+    await longBubble.dispatchEvent("pointerup", lat);
+    await A.waitForTimeout(wait);
+  }
   await A.waitForTimeout(400);
   await A.getByText("Edit", { exact: true }).last().click({ timeout: T });
   const longText = lines.join("\n");

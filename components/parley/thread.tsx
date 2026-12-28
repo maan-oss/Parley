@@ -2651,6 +2651,10 @@ function FocusLayer({
   }, [cardKey]);
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, cardH?.key === cardKey ? cardH.h : guessH, canReact) : null;
 
+  // More opening in the card can send the card up, for room: the reactions over it go up with it, never left lying on its top row.
+  const [cardTop, setCardTop] = useState<{ key: string; y: number } | null>(null);
+  const onTop = useCallback((y: number) => setCardTop({ key: cardKey, y }), [cardKey]);
+
   // Escape closes the reaction row on its own too (the menu handles its own).
   useEffect(() => {
     if (!focus || focus.showMenu) return;
@@ -2673,7 +2677,7 @@ function FocusLayer({
                 role="toolbar"
                 aria-label={t("thread.react.bar")}
                 initial={{ opacity: 0, scale: 0.7, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                animate={{ opacity: 1, scale: 1, y: !desktop && place.card.y > place.barTop && cardTop?.key === cardKey ? Math.min(0, cardTop.y - BAR_H - 8 - place.barTop) : 0 }}
                 exit={{ opacity: 0, scale: 0.82, transition: { opacity: { duration: 0.14, ease: [0, 0, 0.2, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } } }}
                 transition={spring}
                 className="menu-glass fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
@@ -2722,7 +2726,7 @@ function FocusLayer({
           </>
         )}
       </AnimatePresence>
-      <ActionMenu open={!!focus && focus.showMenu} onClose={onClose} items={items} anchor={place ? place.card : null} />
+      <ActionMenu open={!!focus && focus.showMenu} onClose={onClose} items={items} anchor={place ? place.card : null} roof={!desktop && canReact ? 12 + BAR_H + 8 : 12} onTop={onTop} />
     </>
   );
 }

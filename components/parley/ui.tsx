@@ -3741,9 +3741,14 @@ function ActionMenuView({
   travel = 0,
   under = false,
   className,
+  roof = 12,
+  onTop,
 }: {
   open: boolean;
   onClose: () => void;
+  // The highest a card made taller by More may go, and where its top is, told each time: what stands over it goes up with it.
+  roof?: number;
+  onTop?: (y: number) => void;
   items: MenuItem[];
   title?: string;
   // The menu's own look, for one opened over a page that isn't the app's colours (a plan's page: globals.css .invite-sheet).
@@ -3872,7 +3877,7 @@ function ActionMenuView({
   // scrolling inside itself.
   const extra = mode === "pull" ? (every.find((i) => i.key === expanded)?.children?.length ?? list.find((i) => i.key === expanded)?.children?.length ?? 0) * 44 : 0;
   const hung = at ? Math.max(12, key ? (up ? key.bottom - tall : key.top) : up ? foot - tall : at.y) : 0;
-  const y = extra ? Math.max(12, up ? hung - extra : Math.min(hung, floor - tall - extra)) : hung;
+  const y = extra ? Math.max(roof, up ? hung - extra : Math.min(hung, floor - tall - extra)) : hung;
   // Its edge on the key's: the nearer side of the window's.
   const x = at ? Math.max(8, Math.min(key ? (key.left + key.width / 2 > window.innerWidth / 2 ? key.right - width : key.left) : ax, window.innerWidth - width - 8)) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
@@ -3893,6 +3898,7 @@ function ActionMenuView({
           onClose={onClose}
           preview={preview}
           onPreview={onPreview}
+          onTop={onTop}
           // A held thing's menu blurs the page; any other puts a breath of shade on it (LiquidDroid's: NiladriHazra/LiquidDroid,
           // Apache 2.0).
           backdrop={mode === "context" ? "held-veil" : "bg-black/[0.055]"}
@@ -4099,6 +4105,7 @@ function MenuLayer({
   backdrop,
   label,
   menuStyle,
+  onTop,
   className,
   children,
 }: {
@@ -4116,6 +4123,7 @@ function MenuLayer({
   backdrop?: string;
   label: string;
   menuStyle?: CSSProperties;
+  onTop?: (y: number) => void;
   children: ReactNode;
 }) {
   const shade = useRef<HTMLDivElement>(null);
@@ -4226,6 +4234,9 @@ function MenuLayer({
   // same spring, through `translate`, which leaves its coming and going (on `transform`) alone.
   const atTop = typeof menuStyle?.top === "number" ? menuStyle.top : null;
   const wasTop = useRef(atTop);
+  useLayoutEffect(() => {
+    if (atTop !== null) onTop?.(atTop);
+  }, [atTop, onTop]);
   useLayoutEffect(() => {
     const el = menu.current;
     const before = wasTop.current;
