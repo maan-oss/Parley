@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.24.0",
-  "code": 46,
+  "name": "2.25.0",
+  "code": 47,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Menus: the button itself flows into the menu, and back\n• Tap a message and it comes to the middle, with reactions and options around it\n• Select all or none in chats, messages and calls, and delete calls together\n• Smoother search, chat filters and contact info\n• Your profile photo melts into the camera again\n• Deleted calls go at once\n• No more tapping twice after a menu closes"
+    "en-GB": "• Tap a message twice for its reactions and options\n• Sliders follow your finger all the way\n• New doodle backgrounds\n• The background you use now, and your recent ones, come first\n• Switches in Settings no longer change each other\n• The + menu always shows its options\n• Chats stay still when the keyboard, + or emoji open\n• Softer glass at the top of every screen"
   }
 }
