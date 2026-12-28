@@ -605,12 +605,12 @@ try {
     const rest = ids.join().slice(want.length).split(",").filter(Boolean);
     if (!ids.join().startsWith(want) || !rest.every((id) => id.startsWith("plus-"))) throw new Error(ids.join());
   })());
-  await themes.locator('[data-theme-tile="misty-pines"]').click();
+  await themes.locator('[data-theme-tile="misty-pines"]').first().click();
   // The tile opens the picture over the whole screen, with Set wallpaper under it.
   await A.locator("[data-wallpaper-set]").click();
   await A.locator("[data-wallpaper-preview]").waitFor({ state: "detached", timeout: T });
   await check("picking Misty pines marks it and says so", (async () => {
-    await themes.locator('[data-theme-tile="misty-pines"][aria-pressed="true"]').waitFor({ timeout: T });
+    await themes.locator('[data-theme-tile="misty-pines"][aria-pressed="true"]').first().waitFor({ timeout: T });
     await A.getByText("Misty pines applied", { exact: true }).waitFor({ timeout: T });
   })());
   await A.keyboard.press("Escape");
@@ -624,7 +624,7 @@ try {
   await ready(A);
   await check("after a reload the chat still has the picture", drawsPicture());
   await A.goto(`${adaChat}/info`);
-  await check("Chat info names the theme Misty pines", A.getByRole("button", { name: /^Theme\s*Misty pines/ }).first().waitFor({ timeout: T }));
+  await check("Chat info names the background Misty pines", A.getByRole("button", { name: /^Background\s*Misty pines/ }).first().waitFor({ timeout: T }));
 } catch (err) {
   log(false, "stopped", String(err?.message ?? err).split("\n")[0]);
   await shot(A, "fail-a.png");

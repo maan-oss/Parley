@@ -1,5 +1,8 @@
 package app.parley.android.ui.updates
 
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.input.pointer.pointerInput
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.nav.railKey
 import app.parley.android.ui.components.moves
@@ -490,7 +493,8 @@ private fun PostCard(p: JSONObject, ch: JSONObject, nav: Navigator, role: String
     val staff = role == "owner" || role == "admin" || role == "editor"
     val full = media != null || poll != null
     Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 44.dp, top = if (first) 6.dp else 1.5.dp, bottom = 1.5.dp)) {
-        Column(Modifier.widthIn(max = 460.dp).then(if (full) Modifier.fillMaxWidth() else Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)).onGloballyPositioned { at = it.boundsInWindow() }.press(scaleTo = 0.99f) { menu() }.clip(RoundedCornerShape(20.dp)).background(c.bubbleIn).border(0.5.dp, c.border, RoundedCornerShape(20.dp))) {
+        val menuNow = androidx.compose.runtime.rememberUpdatedState { menu() }
+        Column(Modifier.widthIn(max = 460.dp).then(if (full) Modifier.fillMaxWidth() else Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)).onGloballyPositioned { at = it.boundsInWindow() }.semantics { onClick { menu(); true } }.pointerInput(id) { detectTapGestures(onLongPress = { menuNow.value() }, onDoubleTap = { menuNow.value() }) }.clip(RoundedCornerShape(20.dp)).background(c.bubbleIn).border(0.5.dp, c.border, RoundedCornerShape(20.dp))) {
             if (media != null) {
                 var bmp by remember(media) { mutableStateOf<Bitmap?>(repo.cachedPicture("/media/$media")) }
                 LaunchedEffect(media) { if (bmp == null) bmp = repo.picture("/media/$media") }

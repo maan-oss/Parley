@@ -579,6 +579,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val portrait = themeSettings.optString("chatStyle") == "portrait" && !listMode && (!searching || findLeaving)
         val headH = status + if (searching) 114.dp else if (portrait) 154.dp else 63.dp
         // The list's own room at the top goes with the search as it opens and shuts, frame by frame.
+        // Whether a message has just come or gone, for the rest to close round it.
+        val closing = remember { androidx.compose.runtime.mutableStateOf(false) }
+        val keysNow = remember(items) { items.map { it.key } }
+        val keysWere = remember { arrayOf(keysNow) }
+        if (keysWere[0] != keysNow) { keysWere[0] = keysNow; closing.value = true }
+        LaunchedEffect(keysNow) { delay(480); closing.value = false }
         val portraitOn = themeSettings.optString("chatStyle") == "portrait" && !listMode
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
         val keysInsets = androidx.compose.foundation.layout.WindowInsets.Companion.ime
@@ -621,11 +627,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         // A card that grows where it stands (a song played, a bill paid) isn't slid as it does: in a list built from its
                         // foot its own growth reads as a move, and it went over the message above it.
                         val grows = item is Item.Msg && (item.m.metaJson.contains("\"song\"") || item.m.metaJson.contains("\"bill\""))
-                        Box(Modifier.animateItem(
-                            fadeInSpec = null,
-                            placementSpec = if (searching || grows) null else androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
-                            fadeOutSpec = androidx.compose.animation.core.tween(180),
-                        )) {
+                        Slot(still = searching || grows, closing = closing) {
                         when (item) {
                             is Item.Msg -> if (item.m.kind == "system" && boardLine(item.m) && chat?.let { hasBoard(it) } == true) BoardLine(item.m) { app.parley.android.ui.chats.BoardOverlay.show(item.m.chatId) } else if (item.m.kind == "system") SystemLine(item.m.body) else if (item.m.kind == "pin") PinLine(item.m) { jumpTo(it) } else {
                                 val r = item.m.reply
@@ -1041,6 +1043,17 @@ private class FootPadding(private val top: () -> Dp, private val foot: androidx.
 }
 
 /**
+ * One line of the chat. The others slide to close round one that comes or goes, only then ([closing]): the box, the keys and the menu
+ * under the chat change its room too, and slid for those, everything in a short chat jumped each time the + menu opened.
+ */
+@Composable
+private fun androidx.compose.foundation.lazy.LazyItemScope.Slot(still: Boolean, closing: androidx.compose.runtime.State<Boolean>, content: @Composable () -> Unit) = Box(Modifier.animateItem(
+    fadeInSpec = null,
+    placementSpec = if (still || !closing.value) null else androidx.compose.animation.core.spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = androidx.compose.ui.unit.IntOffset.VisibilityThreshold),
+    fadeOutSpec = androidx.compose.animation.core.tween(180),
+)) { content() }
+
+/**
  * The list keeps its full height while the keyboard comes and goes: it reaches down behind the keys, and the keys' height is
  * added to its foot padding instead. A short chat therefore never moves at all, and a long one rides up and down with the keys
  * frame by frame, with nothing laid out twice in different places on the way.
@@ -1211,8 +1224,8 @@ private fun MessageLine(
                             holdNow.value()
                         }
                     }
-                    // A tap that nothing inside takes (a photo opens, a link opens, a voice message plays) opens its menu.
-                    .pointerInput(m.id) { detectTapGestures { if (!inertNow.value) tapNow.value({ at[0]?.takeIf { it.isAttached }?.let { l -> l.positionInWindow().let { p -> androidx.compose.ui.geometry.Rect(p, androidx.compose.ui.geometry.Size(l.size.width.toFloat(), l.size.height.toFloat())) } } }) { androidx.compose.runtime.CompositionLocalProvider(around.value) { faceNow.value() } } } }
+                    // Tapped twice, its menu; once does only what is under the finger (a photo opens, a link opens, a voice message plays).
+                    .pointerInput(m.id) { detectTapGestures(onDoubleTap = { if (!inertNow.value) tapNow.value({ at[0]?.takeIf { it.isAttached }?.let { l -> l.positionInWindow().let { p -> androidx.compose.ui.geometry.Rect(p, androidx.compose.ui.geometry.Size(l.size.width.toFloat(), l.size.height.toFloat())) } } }) { androidx.compose.runtime.CompositionLocalProvider(around.value) { faceNow.value() } } }) }
                     .then(if (inert) Modifier else Modifier.pointerInput(m.id) {
                         // Seen before what's inside (a photo, a video, a card), so the pull works over any message.
                         swipeOver(

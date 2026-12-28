@@ -645,7 +645,7 @@ class XScreenShots {
         val M = app.parley.android.ui.components.Menus
         for (w in listOf("Swim at 7am.", "Bring fins.", "Kiosk is shut on Sunday.")) {
             val post = compose.onAllNodesWithText(w).onLast().fetchSemanticsNode().boundsInRoot
-            tap(compose.onAllNodesWithText(w, useUnmergedTree = true).onLast()); val a = M.spec?.anchor
+            compose.onAllNodesWithText(w, useUnmergedTree = true).onLast().performTouchInput { doubleClick() }; val a = M.spec?.anchor
             println("ANCHOR $w post=$post anchor=$a")
             compose.mainClock.autoAdvance = false
             for (i in 0 until 8) { compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeByFrame(); shot("x-menu-${w.take(4).trim()}-$i") }

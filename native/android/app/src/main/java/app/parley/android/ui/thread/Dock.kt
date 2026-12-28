@@ -241,8 +241,11 @@ internal fun ComposerDock(
     var tall by remember { mutableStateOf(false) }
     // The gallery in the dock, grown out of its tile in the + menu; it goes with the menu.
     var gallery by remember { mutableStateOf(false) }
-    if (kind != "attach" && gallery) gallery = false
     val galleryK = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    // It stays as it falls away with the menu, and the menu always opens again on its own tiles. (Gone at once, it left the dock empty
+    // as it fell; and the tiles, faded out behind it, stayed so the next time.)
+    if (kind == "emoji" && gallery) { gallery = false; galleryK.floatValue = 0f }
+    remember(kind == "attach") { if (kind == "attach") { gallery = false; galleryK.floatValue = 0f } }
     // With the photo picker in it, the + menu opens straight onto the photos at their own height and keeps it, so the dock
     // never grows or shrinks under them. Otherwise a grown dock goes back to the keys' height for the + menu (composer.tsx
     // shrinkDock), and the gallery grows it.
@@ -307,7 +310,7 @@ internal fun ComposerDock(
             else -> hold.animateTo(want.toFloat(), tween(320, easing = KEYS_EASE))
         }
         laidOut = if (open) want else base
-        if (!open) tall = false
+        if (!open) { tall = false; gallery = false; galleryK.floatValue = 0f }
     }
     // The keys' height, kept once they have settled, so the dock opens at it next time.
     androidx.compose.runtime.LaunchedEffect(Unit) {

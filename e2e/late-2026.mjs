@@ -110,7 +110,7 @@ await check("A poll's question can be changed after it is sent, and Ben's follow
   await sheet.getByRole("button", { name: "Send poll", exact: true }).tap();
   await B.getByRole("group", { name: "Pizza or tacoss?", exact: true }).waitFor({ timeout: T });
   await A.waitForTimeout(1500);
-  await A.getByRole("group", { name: "Pizza or tacoss?", exact: true }).locator("..").locator("p").first().tap();
+  await A.getByRole("group", { name: "Pizza or tacoss?", exact: true }).locator("..").locator("p").first().dblclick();
   await A.getByRole("menuitem", { name: "Edit", exact: true }).or(A.getByRole("button", { name: "Edit", exact: true })).first().tap();
   must((await composer(A).inputValue()) === "Pizza or tacoss?", `box: ${await composer(A).inputValue()}`);
   await composer(A).fill("Pizza or tacos?");

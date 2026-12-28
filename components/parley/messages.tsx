@@ -368,7 +368,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
   // A swipe that can't reply (a chat you can't write in, a broadcast list) doesn't pull the bubble at all.
   const quicks = quick !== "off" && !!onQuick;
   const noSwipe = !replyable && !quicks;
-  // Held: picking starts with this message (a menu is a tap away instead). Tapped: its menu.
+  // Held: picking starts with this message (a menu is two taps away instead). Tapped twice: its menu.
   const press = useLongPress(
     () => onPick(),
     (x0, y0) => onFocus(x0, y0, true, bubbleRef.current),
@@ -3590,11 +3590,12 @@ function HoverTools({ onReact, onMenu }: { onReact: (r: DOMRect) => void; onMenu
 }
 
 // A finger on a message, as Telegram's Android app has it: held (a third of a second), it starts picking messages with this one
-// picked; a tap on the bubble (not on a photo, a link or a button in it) opens its menu, the message lifting out with its
+// picked; two taps on the bubble (not on a photo, a link or a button in it) open its menu, the message lifting out with its
 // reactions. With a mouse neither: the right button and the hover keys do that.
 const PRESSABLE = "a, button, input, textarea, select, video, audio, [role=button], [role=slider], [role=link], [data-chip], [contenteditable]";
 function useLongPress(onLong: (x: number, y: number) => void, onTap: ((x: number, y: number) => void) | null, disabled: boolean) {
   const timer = useRef<number | undefined>(undefined);
+  const once = useRef({ x: 0, y: 0, at: -1000 });
   const start = useRef<{ x: number; y: number; at: number; long: boolean; moved: boolean; target: EventTarget | null } | null>(null);
   return {
     onPointerDown: (e: ReactPointerEvent) => {
@@ -3621,6 +3622,13 @@ function useLongPress(onLong: (x: number, y: number) => void, onTap: ((x: number
       if (s.target instanceof Element && s.target.closest(PRESSABLE)) return;
       // Words being picked out are the browser's.
       if (window.getSelection()?.toString()) return;
+      const now = performance.now();
+      const last = once.current;
+      if (now - last.at > 320 || Math.hypot(s.x - last.x, s.y - last.y) > 32) {
+        once.current = { x: s.x, y: s.y, at: now };
+        return;
+      }
+      once.current.at = -1000;
       // The menu opens under the finger; the click that follows must not tap one of its rows.
       swallowNextClick(true);
       onTap(s.x, s.y);

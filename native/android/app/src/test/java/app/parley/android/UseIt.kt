@@ -184,7 +184,7 @@ class UseIt {
         open(); step("open") { film("open", 45) { tap("Ben Ortiz") }; settle(1500); still("thread") }
         step("attach") { film("attach", 45, 2) { tap("Attach", sub = true) }; still("attach-open"); back(); still("attach-back") }
         step("emoji") { film("emoji", 45, 2) { tap("Emoji", sub = true) }; still("emoji-open"); back() }
-        step("tapmsg") { film("tapmsg", 30) { tap("Nine works", sub = true) }; still("msg-tapped"); back() }
+        step("tapmsg") { film("tapmsg", 30) { compose.onAllNodes(words("Nine works", true)).onFirst().performTouchInput { doubleClick() } }; still("msg-tapped"); back() }
         runCatching { thread() }; step("holdmsg") { film("holdmsg", 40, 2, mapOf("msg" to hasText("Nine works", true))) { hold(hasText("Nine works", true)) }; still("msg-held"); film("unhold", 40, 2, mapOf("msg" to hasText("Nine works", true))) { leaveSelect() }; still("msg-unheld") }
         runCatching { thread() }; step("holdalbum") { val m = hasText("Three from the ferry", true); film("holdalbum", 40, 2) { hold(m) }; still("album-held"); back() }
         runCatching { thread() }; step("delete") { hold(hasText("Delete me")); settle(); tap("Delete", true); settle(); still("delete-ask"); film("delete", 45, 2) { tap(if (has("Delete for everyone")) "Delete for everyone" else "Delete for me", true) }; settle(1500); still("deleted"); log("deleted words here: " + texts().filter { it.contains("delet", true) }) }

@@ -51,6 +51,7 @@ class FixShots {
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
     }
     private fun tap(n: SemanticsNodeInteraction) = n.performTouchInput { down(center); advanceEventTime(40); up() }
+    private fun twice(n: SemanticsNodeInteraction) = n.performTouchInput { doubleClick() }
     private fun keys(px: Int) = compose.runOnUiThread {
         val v = compose.activity.window.decorView
         val i = androidx.core.view.WindowInsetsCompat.Builder()
@@ -186,7 +187,7 @@ class FixShots {
         tap(compose.onAllNodesWithText(t("common.search"), useUnmergedTree = true).onLast()); step("mv-find", 26); settle(900)
         tap(compose.onAllNodesWithContentDescription(t("thread.search.close")).onLast()); step("mv-found", 26); settle(900); shot("mv-found-end")
         // A message tapped.
-        tap(compose.onAllNodesWithText("Message 5 with a few more words in it", useUnmergedTree = true).onLast()); step("mv-msg", 26); settle(900); shot("mv-msg-end")
+        twice(compose.onAllNodesWithText("Message 5 with a few more words in it", useUnmergedTree = true).onLast()); step("mv-msg", 26); settle(900); shot("mv-msg-end")
         compose.runOnUiThread { app.parley.android.ui.components.Menus.close() }; step("mv-msgout", 20); settle(700); shot("mv-msgout-end")
         // Chosen, all of them, then none.
         compose.onAllNodesWithText("Message 5 with a few more words in it", useUnmergedTree = true).onLast().performTouchInput { down(center) }; settle(900); compose.onRoot().performTouchInput { up() }; settle(900)

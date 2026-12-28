@@ -242,4 +242,29 @@ class LookShots {
         for (k in keys) check(kept.optBoolean(k) == repo.settings.value.optBoolean(k)) { "$k not kept" }
     }
 
+
+    /** His recording of 28 December: a short chat stands still while the + menu, the keys and the emoji panel come and go, and the + menu always has its tiles. */
+    @Test fun still() {
+        val (r, _) = chat(); open(r)
+        val short = runBlocking { repo.engine.openDirect(friendId("Quiet Person")) }; compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(900)
+        compose.runOnUiThread { repo.openRequest.value = short }; settle(2500)
+        fun pill() = compose.onAllNodes(hasContentDescription(t("thread.intro.disappearing", "length" to "@").substringBefore("@").trim(), substring = true), useUnmergedTree = true).onLast().fetchSemanticsNode().positionInRoot.y
+        val at = pill(); compose.mainClock.autoAdvance = false
+        fun watch(what: String, n: Int) { for (i in 0 until n) { compose.mainClock.advanceTimeByFrame(); org.robolectric.shadows.ShadowLooper.idleMainLooper(); check(kotlin.math.abs(pill() - at) < 1.5f) { "$what: frame $i moved the pill ${pill() - at}" } } }
+        for (round in 0..2) {
+            tap(compose.onAllNodesWithContentDescription(t("thread.composer.attach")).onLast()); watch("+ menu up", 40); settle(400)
+            check(has(t("media.attach.gallery")) && has(t("media.attach.camera"))) { "the + menu came up empty" }; if (round == 1) shot("st-tray")
+            tap(compose.onAllNodesWithContentDescription(t("thread.composer.emoji")).onLast()); watch("emoji panel", 40); settle(400)
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; watch("away", 40); settle(400)
+        }
+        compose.mainClock.autoAdvance = true
+    }
+
+    /** Once does nothing, twice opens its menu. */
+    @Test fun twice() {
+        val (r, _) = chat(); open(r)
+        val m = compose.onAllNodesWithText("Message 2 with a few more words in it", useUnmergedTree = true).onLast()
+        tap(m); settle(900); check(app.parley.android.ui.components.Menus.spec == null) { "one tap opened it" }
+        m.performTouchInput { doubleClick() }; settle(1200); check(app.parley.android.ui.components.Menus.spec != null) { "two taps did not" }; shot("tw-open")
+    }
 }

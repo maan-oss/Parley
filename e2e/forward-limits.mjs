@@ -95,9 +95,12 @@ const row = (page, name) => sheet(page).locator("button[role=checkbox], button[r
 async function tap(page, locator) {
   const box = await locator.boundingBox();
   const at = { clientX: box.x + box.width / 2, clientY: box.y + box.height / 2 };
-  await locator.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, ...at });
-  await page.waitForTimeout(80);
-  await locator.dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true, ...at });
+  for (let i = 0; i < 2; i++) {
+    await locator.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, ...at });
+    await page.waitForTimeout(40);
+    await locator.dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true, ...at });
+    await page.waitForTimeout(60);
+  }
   await page.waitForTimeout(400);
 }
 async function longPress(page, locator, ms = 700) {

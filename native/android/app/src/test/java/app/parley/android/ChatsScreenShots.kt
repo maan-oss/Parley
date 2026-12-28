@@ -1,5 +1,6 @@
 package app.parley.android
 
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
@@ -375,8 +376,8 @@ class ChatsScreenShots {
             val at = find { it.config.getOrNull(SemanticsProperties.TestTag) == "bubble:$id" } ?: error("no $what bubble")
             chosen(what, at, "c4-held-$what")
         }
-        // A tap: the menu, with the reactions over it.
-        tap(text("Dinner at eight?")); settle(800)
+        // Two taps: the menu, with the reactions over it.
+        val at8 = text("Dinner at eight?")!!.boundsInRoot.center; compose.onRoot().performTouchInput { doubleClick(at8) }; settle(800)
         shot("c4-tapped")
         check(y(text("Delete")) + 20 < 852f - 12f) { "all of the menu is on the screen: Delete at ${y(text("Delete"))}" }
         for (w in listOf("Reply", "Copy", "Forward", "Star", "Select", "Delete")) check(text(w) != null) { "$w in a tapped message's menu" }

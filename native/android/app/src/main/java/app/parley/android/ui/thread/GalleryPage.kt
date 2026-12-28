@@ -157,7 +157,7 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
     // Shown once it has grown into place, and kept until it leaves: the picker is drawn by the phone over the app, so it can't
     // be part of the morph itself.
     var ready by remember { mutableStateOf(false) }
-    if (!ready && !leaving && grow.value > 0.97f) ready = true
+    if (!ready && !leaving && grow.value > 0.6f) ready = true
     val back = {
         if (!leaving) {
             leaving = true
@@ -255,8 +255,10 @@ internal fun GalleryPage(from: Rect?, tint: Color, progress: MutableFloatState, 
                 }
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                // While the phone gets its picker ready there is something to see, never a bare drawer.
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(c.mutedForeground, 22.dp) }
+                // Should the phone take long to get its picker ready there is something to see, never a bare drawer.
+                val slow = remember { Animatable(0f) }
+                LaunchedEffect(Unit) { kotlinx.coroutines.delay(1100); slow.animateTo(1f, tween(260)) }
+                Box(Modifier.fillMaxSize().graphicsLayer { alpha = slow.value }, contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(c.mutedForeground, 22.dp) }
                 if (ready) {
                     val accent = c.primary.toArgb()
                     EmbeddedPhotoPicker(

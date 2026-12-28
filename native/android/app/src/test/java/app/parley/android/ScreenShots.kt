@@ -1,5 +1,6 @@
 package app.parley.android
 
+import androidx.compose.ui.test.doubleClick
 import androidx.compose.foundation.layout.size
 import app.parley.android.data.LiveLocationService as LiveShareService
 import app.parley.android.ui.thread.locationSheet as openLocationSheet
@@ -3004,7 +3005,7 @@ class ScreenShots {
         // Select: from a tapped message's menu, then a tap on another; the header turns into what can be done to both.
         androidx.test.espresso.Espresso.pressBack()
         compose.waitForIdle()
-        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { click() }
+        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { doubleClick() }
         compose.mainClock.advanceTimeBy(900)
         shot("38a-menu-select")
         compose.onNodeWithText("Select").performClick()
