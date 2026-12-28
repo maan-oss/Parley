@@ -1482,7 +1482,7 @@ class ScreenShots {
         repo.openRequest.value = chat
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1200)
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { doubleClick() }
         repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         // Taken in, and drawn, before the clock is held.
         compose.waitForIdle()
@@ -1497,7 +1497,7 @@ class ScreenShots {
         shot("153-held-settled")
         // Tapped, then Delete: the message stays up over the delete drawer too, never sinking over it.
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { doubleClick() }
         // The clock is held here: the tap is taken in before time moves on.
         compose.waitForIdle()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -1510,7 +1510,7 @@ class ScreenShots {
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         shot("155-held-delete-settled")
         // Deleted for me from the message's menu: the copy goes where it stands (no ghost flying back), the row folds away.
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { doubleClick() }
         // The clock is held here: the tap is taken in before time moves on.
         compose.waitForIdle()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
@@ -1627,7 +1627,9 @@ class ScreenShots {
         frames(20)
         shot("164-dock-closed")
         // Tapped (clear of the day in it, which is a link), then More reactions: the message right on the sheet's top.
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click(androidx.compose.ui.geometry.Offset(width * 0.3f, height * 0.85f)) }
+        compose.mainClock.autoAdvance = true; compose.waitForIdle()
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { doubleClick(androidx.compose.ui.geometry.Offset(width * 0.3f, height * 0.5f)) }
+        compose.waitForIdle(); compose.mainClock.advanceTimeBy(900); compose.mainClock.autoAdvance = false
         frames(20)
         compose.onAllNodesWithContentDescription("More reactions").onFirst().performClick()
         frames(30)
@@ -1670,7 +1672,7 @@ class ScreenShots {
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
         shot("170-stamps")
         // Tapped, then React in its menu: the emoji drawer.
-        compose.onAllNodesWithText("weekend", substring = true).onFirst().performTouchInput { click() }
+        compose.onAllNodesWithText("weekend", substring = true).onFirst().performTouchInput { doubleClick() }
         repeat(20) { compose.mainClock.advanceTimeBy(40); Thread.sleep(15) }
         compose.onAllNodesWithText("React").onFirst().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(40); Thread.sleep(20) }
@@ -1899,7 +1901,7 @@ class ScreenShots {
         compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }
         repo.openRequest.value = chat
         compose.waitUntil(15_000) { compose.onAllNodesWithText("Saturday", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { click() }
+        compose.onAllNodesWithText("Saturday", substring = true).onFirst().performTouchInput { doubleClick() }
         compose.mainClock.advanceTimeBy(900)
         compose.onAllNodesWithText("More").onFirst().performClick()
         compose.mainClock.advanceTimeBy(600)
@@ -2996,7 +2998,7 @@ class ScreenShots {
         }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
-        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { click() }
+        compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { doubleClick() }
         compose.waitForIdle()
         if (compose.onAllNodesWithText("Message info").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
         compose.onNodeWithText("Message info").performClick()
@@ -4059,7 +4061,7 @@ class ScreenShots {
         compose.onNodeWithText("Ravi Kumar").performClick()
         pumpUntil("bar") { compose.onAllNodesWithContentDescription("Pinned message").fetchSemanticsNodes().isNotEmpty() }
         shot("65-pinned")
-        compose.onAllNodesWithText("Bring the tickets", substring = true).onLast().performTouchInput { click() }
+        compose.onAllNodesWithText("Bring the tickets", substring = true).onLast().performTouchInput { doubleClick() }
         compose.waitForIdle()
         // Pin is folded under More on a phone, with the other choices used less often.
         if (compose.onAllNodesWithText("Pin").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
