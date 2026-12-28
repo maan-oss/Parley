@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.25.0",
-  "code": 47,
+  "name": "2.26.0",
+  "code": 48,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Tap a message twice for its reactions and options\n• Sliders follow your finger all the way\n• New doodle backgrounds\n• The background you use now, and your recent ones, come first\n• Switches in Settings no longer change each other\n• The + menu always shows its options\n• Chats stay still when the keyboard, + or emoji open\n• Softer glass at the top of every screen"
+    "en-GB": "• Smoother menus on messages\n• Deleting, starring, votes and event answers show at once\n• Save stickers people send you; recent and saved come first\n• Photos open out of the chat with round corners\n• Pull a call to the side to delete it\n• Polls, links and events stand out in every chat colour\n• Simpler text fields, and a steadier Split a bill\n• Nothing cut off in the photo editor or Schedule message"
   }
 }
