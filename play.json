@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.22.0",
-  "code": 44,
+  "name": "2.23.0",
+  "code": 45,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• New photo viewer with a strip of small previews\n• Set your own photo for a contact; only you see it\n• New contact and Edit contact work with usernames, numbers and people not on Parley yet\n• A minimised call sits across the top, with mute and end call\n• One liquid glass look for menus, buttons and fields\n• Text size stays where you set it\n• Plain dark mode\n• Opens on your chats\n• Less text everywhere, and lots of fixes"
+    "en-GB": "• Menus open out of their own button, quicker and calmer\n• Glass stays glass in battery saver, with no white or dark lines\n• Split a bill: big amounts fit, and Undo stays undone\n• Clearing the status archive empties it at once\n• Tidier emoji, GIF and sticker panel\n• Your profile photo melts right around the camera\n• Clearer channel type\n• Less text and more fixes"
   }
 }
