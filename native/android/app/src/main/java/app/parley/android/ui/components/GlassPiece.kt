@@ -119,9 +119,11 @@ internal class GlassPieceNode(var of: GlassPieceElement) : Modifier.Node(), Draw
     override fun ContentDrawScope.draw() {
         val gone = into
         if (gone != null) {
-            if (gone.scale < 0.02f || gone.alpha < 0.02f) return
+            if (gone.alpha < 0.02f) return
             val canvas = drawContext.canvas
-            canvas.save()
+            val by = 24f * density
+            if (gone.alpha < 0.98f) canvas.saveLayer(androidx.compose.ui.geometry.Rect(-by - size.width + gone.dx, -by - size.height + gone.dy, 2f * size.width + by + gone.dx, 2f * size.height + by + gone.dy), androidx.compose.ui.graphics.Paint().apply { alpha = gone.alpha })
+            else canvas.save()
             canvas.translate(center.x + gone.dx, center.y + gone.dy)
             canvas.scale(gone.scale, gone.scale)
             canvas.translate(-center.x, -center.y)

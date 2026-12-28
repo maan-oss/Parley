@@ -7,9 +7,10 @@ import kotlin.math.min
 import kotlin.math.pow
 
 /**
- * How every menu and pop-over comes and goes, as the website's (lib/menu-melt.ts): motion/menu.ts of @moerat/liquid-glass (MIT,
- * unzoid), its moments and its shapes, its springs a fifth quicker. A drop of glass leaves the middle of the key, is thrown a little past its
- * place, and swells into the card, the words coming into focus on it; closing, it is drawn back into the key. In px.
+ * How every menu and pop-over comes and goes, as the website's (lib/menu-melt.ts): the key itself is the drop of glass. It swells out
+ * of its own shape, stays round and runs a little past its place as a liquid does, and settles into the card, its symbol carried
+ * along in it and going as the words come into focus; closing, the card runs back together into the key. The moments are from
+ * motion/menu.ts of @moerat/liquid-glass (MIT, unzoid). In px.
  */
 internal class MenuMorph {
     /** How far it has come out. */
@@ -19,8 +20,6 @@ internal class MenuMorph {
     private val round = GlassSpring(1f)
     private val label = GlassSpring()
     private val veil = GlassSpring()
-    private val trigger = GlassSpring(1f)
-    private val tug = GlassSpring()
     private var opening = true
     private var since = 0f
 
@@ -28,18 +27,16 @@ internal class MenuMorph {
         opening = on
         since = 0f
         val end = if (on) 1f else 0f
-        if (still) { open.set(end); kick.set(0f); swell.set(1f); round.set(1f - end); label.set(end); veil.set(end); trigger.set(1f - end); tug.set(0f); return }
-        main(trigger, 1f - end)
-        if (on) tug.to(0f, 0.36f, 0.82f) else tug.to(1f, 0.36f, 0.82f)
+        if (still) { open.set(end); kick.set(0f); swell.set(1f); round.set(1f - end); label.set(end); veil.set(end); return }
         main(open, end)
         veil.to(end, 0.17f, 1f)
-        kick.to(1f, 0.14f, 1f)
+        kick.to(1f, 0.11f, 1f)
         main(round, 1f)
-        swell.to(2f, 0.18f, 1f)
-        if (on) label.to(1f, 0.18f, 1f) else label.to(0f, 0.114f, 1f)
+        swell.to(2f, 0.14f, 1f)
+        if (on) label.to(1f, 0.14f, 1f) else label.to(0f, 0.08f, 1f)
     }
 
-    private fun main(s: GlassSpring, to: Float) = if (opening) s.to(to, 0.3f, 0.75f) else s.to(to, 0.36f, 0.82f)
+    private fun main(s: GlassSpring, to: Float) = if (opening) s.to(to, 0.235f, 0.74f) else s.to(to, 0.25f, 0.86f)
 
     fun step(dt: Float): Boolean {
         val was = since
@@ -47,11 +44,9 @@ internal class MenuMorph {
         var m = open.step(dt)
         m = label.step(dt) || m
         m = veil.step(dt) || m
-        m = trigger.step(dt) || m
-        m = later(tug, was, dt, 0.105f) { tug.to(0f, 0.36f, 0.82f) } || m
-        m = later(kick, was, dt, 0.07f) { main(kick, 0f) } || m
-        m = later(swell, was, dt, if (opening) 0.084f else 0.07f) { swell.to(1f, 0.27f, 0.8f) } || m
-        return later(round, was, dt, 0.07f) { main(round, if (opening) 0f else 1f) } || m
+        m = later(kick, was, dt, 0.055f) { main(kick, 0f) } || m
+        m = later(swell, was, dt, if (opening) 0.065f else 0.055f) { swell.to(1f, 0.21f, 0.8f) } || m
+        return later(round, was, dt, 0.055f) { main(round, if (opening) 0f else 1f) } || m
     }
 
     /** A spring that turns for home at its own moment, even in the middle of a long frame. */
@@ -84,19 +79,16 @@ internal class MenuMorph {
     /** From the key at [b] to its place [p]. [still]: what is in it keeps its place and only comes up (a pop-over's wheels and days). */
     fun frame(p: Rect, b: Rect, radius: Float, d: Float, still: Boolean = false): Frame {
         val h = max(0f, open.value)
-        val seed = b.height * 0.5f / max(1f, max(p.width, p.height))
-        val k = mix(seed, 1f, h)
-        val w = p.width * k
-        val tall = if (still) mix(p.width * seed, p.height, h) else mix(p.width, p.height, h) * k
-        val down = p.center.y >= b.center.y
-        val throws = if (still) 0f else (if (down) 1f else -1f) * max(0.5f, ((p.height / d - 60f) / 140f).coerceIn(0f, 1f))
-        // The throw is spent on the way: it never carries the card off its place once it is there.
-        val x = b.center.x + (p.center.x - b.center.x) * h - w / 2f
-        val y = b.center.y + (p.center.y - b.center.y) * h + 80f * d * throws * kick.value * k * (1f - smooth((h - 0.35f) / 0.6f)) - tall / 2f
+        // From the key's own size and place. As it grows it keeps nearly as tall as it is wide, a drop, until it is most of the way.
+        val w = mix(b.width, p.width, h)
+        val tall = mix(b.height, if (still) p.height else mix(p.width, p.height, h.coerceAtMost(1.2f)), h)
+        val c = middle(p, b, h, w, tall, d, still)
+        val x = c.x - w / 2f
+        val y = c.y - tall / 2f
         val there = h.coerceIn(0f, 1f).pow(1.2f)
         return Frame(
             Rect(x, y, x + max(1f, w), y + max(1f, tall)),
-            max(0f, min(min(w, tall) / 2f, mix(radius, p.width, round.value.coerceIn(0f, 1f)) * k)),
+            max(0f, min(min(w, tall) / 2f, mix(radius, max(p.width, p.height), round.value.coerceIn(0f, 1f)))),
             Rect.Zero, 0f, 0f, smooth(h / 0.1f), 0f,
             label.value.coerceIn(0f, 1f) * (if (still) smooth((h - 0.5f) / 0.45f) else there),
             if (still) 1f else 1f + 0.3f * (swell.value - 1f),
@@ -106,36 +98,20 @@ internal class MenuMorph {
         )
     }
 
-    /** Where the key itself is while its menu is up: pulled along by the drop, shrinking into it until it is gone, and out of it again. */
+    /** Where the middle of the glass is: on its way to the card's, thrown a little past it; the throw is spent on the way. */
+    private fun middle(p: Rect, b: Rect, h: Float, w: Float, tall: Float, d: Float, still: Boolean): Offset {
+        val throws = if (still) 0f else (if (p.center.y >= b.center.y) 1f else -1f) * max(0.5f, ((p.height / d - 60f) / 140f).coerceIn(0f, 1f))
+        val run = 26f * d * throws * kick.value * h.coerceIn(0f, 1f) * (1f - smooth((h - 0.35f) / 0.6f))
+        return Offset(mix(b.center.x, p.center.x, h), mix(b.center.y, p.center.y, h) + run)
+    }
+
+    /** The key's symbol while its menu is up: it goes along in the glass, a little larger with it, and is gone early; back as the glass is the key again. */
     class Key(val dx: Float, val dy: Float, val scale: Float, val alpha: Float)
 
     fun key(p: Rect, b: Rect, d: Float): Key {
         val h = max(0f, open.value)
-        val seed = b.height * 0.5f / max(1f, max(p.width, p.height))
-        val k = mix(seed, 1f, h)
-        val w = p.width * k
-        val tall = mix(p.width, p.height, h) * k
-        val down = p.center.y >= b.center.y
-        val throws = (if (down) 1f else -1f) * max(0.5f, ((p.height / d - 60f) / 140f).coerceIn(0f, 1f))
-        val dx = p.center.x - b.center.x
-        val dy = p.center.y - b.center.y
-        val x = b.center.x + dx * h - w / 2f
-        val y = b.center.y + dy * h + 80f * d * throws * kick.value * k * (1f - smooth((h - 0.35f) / 0.6f)) - tall / 2f
-        val flight = smooth((h - 0.06f) / 0.2f)
-        val left = mix(1f, max(0f, trigger.value), flight)
-        val radius = max(0f, min(w, tall) / 2f)
-        var tx = dx * 0.25f * h
-        var ty = dy * 0.25f * h - 40f * d * throws * tug.value * left
-        // It keeps touching the rounded end of the drop.
-        if (left > 0f) {
-            val vx = x + w / 2f - b.center.x - tx
-            val vy = y + radius + (tall - 2 * radius) * (if (down) 0f else 1f) - b.center.y - ty
-            val reach = 0.86f * (radius + min(b.width, b.height) * left / 2f)
-            val join = (1f - reach / max(1f, kotlin.math.hypot(vx, vy))).coerceIn(0f, 1f) * (kotlin.math.abs(open.velocity) / 3f).coerceIn(0f, 1f)
-            tx += vx * join
-            ty += vy * join
-        }
-        return Key(tx * flight, ty * flight, left, left.coerceIn(0f, 1f))
+        val c = middle(p, b, h, mix(b.width, p.width, h), mix(b.height, p.height, h), d, false)
+        return Key(c.x - b.center.x, c.y - b.center.y, 1f + 0.5f * h.coerceIn(0f, 1f), 1f - smooth((h - 0.02f) / 0.22f))
     }
 
     private fun mix(a: Float, b: Float, t: Float) = a + (b - a) * t

@@ -1,7 +1,7 @@
-// How every menu comes and goes, as in the Android app (MenuMorph.kt): motion/menu.ts of @moerat/liquid-glass (MIT, unzoid), its
-// moments and its shapes, its springs a fifth quicker. A drop of glass leaves the middle of the key, is thrown a little past its place, and swells
-// into the card, the words coming into focus on it, and the key is pulled along and goes into it; closing, the key comes out of the
-// glass again. One outline cuts a pane of glass, written once a frame.
+// How every menu comes and goes, as in the Android app (MenuMorph.kt): the key itself is the drop of glass. It swells out of its own
+// shape, stays round and runs a little past its place as a liquid does, and settles into the card, its symbol carried along in it
+// and going as the words come into focus; closing, the card runs back together into the key. The moments are from motion/menu.ts of
+// @moerat/liquid-glass (MIT, unzoid). One outline cuts a pane of glass, written once a frame.
 
 import { Spring, runner } from "./glass-motion";
 
@@ -22,24 +22,20 @@ class Morph {
   private swell = new Spring(1);
   private round = new Spring(1);
   private label = new Spring(0);
-  private trigger = new Spring(1);
-  private tug = new Spring(0);
   private opening = true;
   private since = 0;
   private main(s: Spring, to: number) {
-    if (this.opening) s.to(to, 0.3, 0.75);
-    else s.to(to, 0.36, 0.82);
+    if (this.opening) s.to(to, 0.235, 0.74);
+    else s.to(to, 0.25, 0.86);
   }
   go(on: boolean) {
     this.opening = on;
     this.since = 0;
     this.main(this.open, on ? 1 : 0);
-    this.kick.to(1, 0.14, 1);
+    this.kick.to(1, 0.11, 1);
     this.main(this.round, 1);
-    this.swell.to(2, 0.18, 1);
-    this.label.to(on ? 1 : 0, on ? 0.18 : 0.1, 1);
-    this.main(this.trigger, on ? 0 : 1);
-    this.tug.to(on ? 0 : 1, 0.36, 0.82);
+    this.swell.to(2, 0.14, 1);
+    this.label.to(on ? 1 : 0, on ? 0.14 : 0.08, 1);
   }
   // A spring that turns for home at its own moment, even in the middle of a long frame.
   private later(s: Spring, was: number, dt: number, at: number, turn: () => void): boolean {
@@ -56,54 +52,40 @@ class Morph {
     this.since += dt;
     const a = this.open.step(dt);
     const b = this.label.step(dt);
-    const c = this.later(this.kick, was, dt, 0.07, () => this.main(this.kick, 0));
-    const d = this.later(this.swell, was, dt, this.opening ? 0.084 : 0.07, () => this.swell.to(1, 0.27, 0.8));
-    const e = this.later(this.round, was, dt, 0.07, () => this.main(this.round, this.opening ? 0 : 1));
-    const f = this.trigger.step(dt);
-    const g = this.later(this.tug, was, dt, 0.105, () => this.tug.to(0, 0.36, 0.82));
-    return a || b || c || d || e || f || g;
+    const c = this.later(this.kick, was, dt, 0.055, () => this.main(this.kick, 0));
+    const d = this.later(this.swell, was, dt, this.opening ? 0.065 : 0.055, () => this.swell.to(1, 0.21, 0.8));
+    const e = this.later(this.round, was, dt, 0.055, () => this.main(this.round, this.opening ? 0 : 1));
+    return a || b || c || d || e;
   }
   get gone() {
     return !this.opening && this.open.value < 0.02;
   }
-  // The key itself while its menu is up: pulled along by the drop, touching its rounded end, and shrinking into it until it is gone.
-  key(p: Box, b: Box, f: Frame): { x: number; y: number; scale: number } {
-    const h = Math.max(0, this.open.value);
+  // Where the middle of the glass is: on its way to the card's, thrown a little past it; the throw is spent on the way.
+  private middle(p: Box, b: Box, h: number): { x: number; y: number } {
     const to = mid(p);
     const from = mid(b);
-    const down = to.y >= from.y;
-    const throws = (down ? 1 : -1) * Math.max(0.5, clamp((p.h - 60) / 140));
-    const flight = smooth((h - 0.06) / 0.2);
-    const scale = mix(1, Math.max(0, this.trigger.value), flight);
-    let x = (to.x - from.x) * 0.25 * h;
-    let y = (to.y - from.y) * 0.25 * h - 40 * throws * this.tug.value * scale;
-    if (scale > 0) {
-      const { panel } = f;
-      const r = Math.min(panel.w, panel.h) / 2;
-      const vx = panel.x + panel.w / 2 - from.x - x;
-      const vy = panel.y + r + (panel.h - 2 * r) * (down ? 0 : 1) - from.y - y;
-      const reach = 0.86 * (r + (Math.min(b.w, b.h) * scale) / 2);
-      const join = clamp(1 - reach / Math.max(1, Math.hypot(vx, vy))) * clamp(Math.abs(this.open.velocity) / 3);
-      x += vx * join;
-      y += vy * join;
-    }
-    return { x: x * flight, y: y * flight, scale };
+    const throws = (to.y >= from.y ? 1 : -1) * Math.max(0.5, clamp((p.h - 60) / 140));
+    return { x: mix(from.x, to.x, h), y: mix(from.y, to.y, h) + 26 * throws * this.kick.value * clamp(h) * (1 - smooth((h - 0.35) / 0.6)) };
+  }
+  // The key's symbol while its menu is up: it goes along in the glass and is gone early; back as the glass is the key again.
+  key(p: Box, b: Box): { x: number; y: number; scale: number; alpha: number } {
+    const h = Math.max(0, this.open.value);
+    const at = this.middle(p, b, h);
+    const from = mid(b);
+    return { x: at.x - from.x, y: at.y - from.y, scale: 1 + 0.5 * clamp(h), alpha: 1 - smooth((h - 0.02) / 0.22) };
   }
   frame(p: Box, b: Box, radius: number): Frame {
     const h = Math.max(0, this.open.value);
-    const seed = (b.h * 0.5) / Math.max(1, p.w, p.h);
-    const k = mix(seed, 1, h);
-    const w = Math.max(1, p.w * k);
-    const tall = Math.max(1, mix(p.w, p.h, h) * k);
+    // From the key's own size and place. As it grows it keeps nearly as tall as it is wide, a drop, until it is most of the way.
+    const w = Math.max(1, mix(b.w, p.w, h));
+    const tall = Math.max(1, mix(b.h, mix(p.w, p.h, Math.min(1.2, h)), h));
+    const at = this.middle(p, b, h);
     const to = mid(p);
-    const from = mid(b);
-    // The throw is spent on the way: it never carries the card off its place once it is there.
-    const throws = (to.y >= from.y ? 1 : -1) * Math.max(0.5, clamp((p.h - 60) / 140)) * (1 - smooth((h - 0.35) / 0.6));
-    const x = from.x + (to.x - from.x) * h - w / 2;
-    const y = from.y + (to.y - from.y) * h + 80 * throws * this.kick.value * k - tall / 2;
+    const x = at.x - w / 2;
+    const y = at.y - tall / 2;
     return {
       panel: { x, y, w, h: tall },
-      corner: Math.max(0, Math.min(w / 2, tall / 2, mix(radius, p.w, clamp(this.round.value)) * k)),
+      corner: Math.max(0, Math.min(w / 2, tall / 2, mix(radius, Math.max(p.w, p.h), clamp(this.round.value)))),
       seen: smooth(h / 0.1),
       words: clamp(this.label.value) * clamp(h) ** 1.2,
       scale: 1 + 0.3 * (this.swell.value - 1),
@@ -164,11 +146,10 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
   // Only a key of glass goes into its menu: a row, a message or plain words stay where they are. Added on top of its own press.
   const goes = opener && from.width <= 120 && from.height <= 80 && opener.matches(KEYS) ? opener : null;
   let ride: Animation | null = null;
-  const carry = (f: Frame) => {
+  const carry = () => {
     if (!goes?.isConnected) return;
-    const k = m.key(panel, key, f);
-    const s = Math.max(0.001, k.scale);
-    const at = { transform: `translate(${k.x.toFixed(1)}px, ${k.y.toFixed(1)}px) scale(${s.toFixed(3)})`, opacity: String(clamp(k.scale * 1.4)) };
+    const k = m.key(panel, key);
+    const at = { transform: `translate(${k.x.toFixed(1)}px, ${k.y.toFixed(1)}px) scale(${k.scale.toFixed(3)})`, opacity: k.alpha.toFixed(3) };
     if (ride) (ride.effect as KeyframeEffect).setKeyframes([at, at]);
     else ride = goes.animate([at, at], { duration: 1, fill: "forwards" });
   };
@@ -195,7 +176,7 @@ export function meltMenu(menu: HTMLElement, from: DOMRect, opener?: HTMLElement 
     shade.setAttribute("d", d);
     line.setAttribute("d", d);
     pane.style.setProperty("--thick", `${(f.thick * 100).toFixed(0)}%`);
-    carry(f);
+    carry();
     host.style.opacity = f.seen.toFixed(3);
     pane.style.clipPath = d ? `path("${d}")` : "";
     const inner = rounded({ x: f.panel.x - panel.x, y: f.panel.y - panel.y, w: f.panel.w, h: f.panel.h }, f.corner);

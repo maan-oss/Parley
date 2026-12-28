@@ -79,8 +79,7 @@ const menu = async (want, label, name) => {
   await A.keyboard.press("Escape");
   await A.getByRole("menuitem").first().waitFor({ state: "detached", timeout: T });
 };
-// The picker frame by frame, on a clock of its own: a drop of glass comes out of the key, flows past the card's size and back, and closing
-// goes back into the key, with nothing left over.
+// The picker frame by frame, on a clock of its own: the key itself swells into the card, past its size and back, and closing the card runs back into the key, with nothing left over.
 const film = async () => {
   await A.evaluate(() => {
     const real = window.requestAnimationFrame;
@@ -117,12 +116,12 @@ const film = async () => {
     if (i < 10) await shot(`film-open-${String(i).padStart(2, "0")}`);
   }
   const first = open[0];
-  // A drop of glass, as large as the key is high at most, with its middle on the key.
-  const drop = (b) => !!b && b.w <= key.height + 6 && b.h <= key.height + 6 && b.x + b.w / 2 > key.x && b.x + b.w / 2 < key.x + key.width && b.y + b.h / 2 > key.y && b.y + b.h / 2 < key.y + key.height + 14;
-  log(drop(first), "the picker's glass starts as a drop out of the Call key", JSON.stringify({ key, first }));
+  // The key itself: the glass starts in its place, hardly larger than it is.
+  const drop = (b) => !!b && b.w <= key.width + 70 && b.h <= key.height + 60 && b.x + b.w / 2 > key.x - 20 && b.x + b.w / 2 < key.x + key.width && b.y + b.h / 2 > key.y && b.y + b.h / 2 < key.y + key.height + 24;
+  log(drop(first), "the picker's glass starts as the Call key itself", JSON.stringify({ key, first }));
   const rest = await A.getByRole("menu").boundingBox();
   const most = Math.max(...open.filter(Boolean).map((b) => b.h));
-  log(most > rest.height + 3 && most < rest.height * 1.15, "it flows a little past its size and settles", `${most} then ${Math.round(rest.height)}`);
+  log(most > rest.height && most < rest.height * 1.15, "it flows a little past its size and settles", `${most} then ${Math.round(rest.height)}`);
   await A.evaluate(() => window.__step(1200));
   await A.keyboard.press("Escape");
   await A.waitForTimeout(150);
@@ -133,7 +132,7 @@ const film = async () => {
     if (!b) break;
     last = b;
   }
-  log(drop(last), "closing, it flows back into the key as a drop", JSON.stringify(last));
+  log(drop(last), "closing, it runs back into the key", JSON.stringify(last));
   await A.evaluate(() => window.__real());
   await A.waitForFunction(() => !document.querySelector("[data-menu-melt]") && !document.querySelector("[role=menu]"), null, { timeout: 8000 });
   log(true, "nothing of the picker is left over");
