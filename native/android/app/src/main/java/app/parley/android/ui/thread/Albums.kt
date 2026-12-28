@@ -1,5 +1,8 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.draw.drawBehind
 import app.parley.android.ui.updates.glassDark
 import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.fieldGlass
@@ -96,7 +99,7 @@ private fun AlbumTile(m: MessageRow, r: MediaRef, modifier: Modifier, more: Int,
     val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src, gate.waits) { if (value == null && !gate.waits) value = repo.picture(r.src, 900) }
     // Read as it is when tapped: the gesture below is set up once, before it is known whether the photo waits.
     val tap by androidx.compose.runtime.rememberUpdatedState({ if (gate.waits && !gate.asking && bmp == null) m.media.forEach { gate.load(it.src) } else onOpen() })
-    Box(modifier.clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { tap() }) }, contentAlignment = Alignment.Center) {
+    Box(modifier.viewerSource(r.src, 6.dp).clip(RoundedCornerShape(4.dp)).background(P.colors.muted).pointerInput(r.src) { detectTapGestures(onTap = { tap() }) }, contentAlignment = Alignment.Center) {
         val b = bmp
         if (b != null) Image(b.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else if (thumb != null) Image(thumb.remembered(), null, Modifier.fillMaxSize().blur(12.dp), contentScale = ContentScale.Crop)
@@ -144,6 +147,12 @@ fun AlbumBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     }
 }
 
+/** The part of a page's picture that is the photo itself, its corners round. */
+private class PhotoShape(val at: androidx.compose.ui.geometry.Rect, val r: Float) : androidx.compose.ui.graphics.Shape {
+    override fun createOutline(size: androidx.compose.ui.geometry.Size, layoutDirection: androidx.compose.ui.unit.LayoutDirection, density: androidx.compose.ui.unit.Density) =
+        androidx.compose.ui.graphics.Outline.Rounded(androidx.compose.ui.geometry.RoundRect(at, androidx.compose.ui.geometry.CornerRadius(r)))
+}
+
 /**
  * Photos full screen, laid out as Apple's Photos is: the photo between the bars, which of how many in plain words, and the strip of
  * them under it. Swipe between them, pinch or double-tap to zoom, tap for the photo alone on black, drag down to put it away.
@@ -155,15 +164,47 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
     val scope = rememberCoroutineScope()
     var zoomed by remember { mutableStateOf(false) }
     var chrome by remember { mutableStateOf(true) }
-    BackHandler(onBack = onClose)
+    val repo = ParleyApp.instance.repo
+    // It grows out of the one tapped, and whichever is showing goes back into its own place (FlyingPhoto), as one photo alone does.
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val grow = remember { Animatable(if (still) 1f else 0f) }
+    var flying by remember { mutableStateOf<Pair<String, Bitmap>?>(null) }
+    var leaving by remember { mutableStateOf(false) }
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    LaunchedEffect(Unit) {
+        val src = items.getOrNull(pager.currentPage)?.src ?: return@LaunchedEffect grow.snapTo(1f)
+        if (!still) {
+            val b = repo.cachedPicture(src) ?: kotlinx.coroutines.withTimeoutOrNull(700) { repo.picture(src, 1600) }
+            if (b != null) { flying = src to b; androidx.compose.runtime.withFrameNanos { }; ViewerFrom.out = src }
+            grow.animateTo(1f, spring(dampingRatio = 0.9f, stiffness = 330f))
+            flying = null
+            ViewerFrom.out = null
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { ViewerFrom.out = null } }
+    val shut: () -> Unit = {
+        if (!leaving) {
+            leaving = true
+            val src = items.getOrNull(pager.currentPage)?.src.orEmpty()
+            val b = repo.cachedPicture(src)
+            if (still) onClose() else scope.launch {
+                if (b != null) { flying = src to b; ViewerFrom.out = src }
+                grow.animateTo(0f, spring(dampingRatio = 1f, stiffness = 420f))
+                onClose()
+            }
+        }
+    }
+    BackHandler(onBack = shut)
     val c = P.colors
-    val fade = (1f - abs(drop.value) / 900f).coerceIn(0f, 1f)
+    val fade = { (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * grow.value.coerceIn(0f, 1f) }
     val shown by androidx.compose.animation.core.animateFloatAsState(if (chrome) 1f else 0f, androidx.compose.animation.core.tween(240), label = "chrome")
     val ground = androidx.compose.ui.graphics.lerp(Color.Black, if (c.dark) Color.Black else c.background, shown)
     app.parley.android.ui.components.BarMarks(!c.dark && chrome)
     val strip = items.size > 1
     val (top, foot) = viewerRoom(strip)
-    Box(Modifier.fillMaxSize().background(ground.copy(alpha = fade))) {
+    var here by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    val round = with(density) { VIEW_CORNER.toPx() }
+    Box(Modifier.fillMaxSize().onGloballyPositioned { here = androidx.compose.ui.geometry.Rect(it.positionInWindow(), androidx.compose.ui.geometry.Size(it.size.width.toFloat(), it.size.height.toFloat())) }.drawBehind { drawRect(ground.copy(alpha = fade())) }) {
         // The photo, seen through the glass of the keys over it.
         val behind = app.parley.android.ui.components.rememberGlassSource(ground)
         HorizontalPager(
@@ -171,16 +212,15 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
             Modifier.fillMaxSize().glassSource(behind).pointerInput(Unit) {
                 detectVerticalDragGestures(onDragEnd = {
                     scope.launch {
-                        if (abs(drop.value) > 180f) { drop.animateTo(drop.value * 4f); onClose() } else drop.animateTo(0f, spring(dampingRatio = 0.75f, stiffness = 500f))
+                        if (abs(drop.value) > 180f) shut() else drop.animateTo(0f, spring(dampingRatio = 0.75f, stiffness = 500f))
                     }
                 }) { change, dy -> if (!zoomed) { change.consume(); scope.launch { drop.snapTo(drop.value + dy) } } }
-            }.graphicsLayer { translationY = drop.value },
+            }.graphicsLayer { translationY = drop.value; compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (flying != null) 0f else if (leaving) grow.value.coerceIn(0f, 1f) else 1f },
             userScrollEnabled = !zoomed,
             beyondViewportPageCount = 1,
             pageSpacing = 20.dp,
         ) { page ->
             val r = items[page]
-            val repo = ParleyApp.instance.repo
             val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) { value = repo.picture(r.src, 4096) ?: value }
             var scale by remember { mutableFloatStateOf(1f) }
             var pan by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
@@ -199,22 +239,33 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
                 val b = bmp
                 if (b == null) Spinner(if (c.dark || !chrome) Color.White else c.foreground)
                 else Image(
-                    b.asImageBitmap(), null, contentScale = ContentScale.Fit,
+                    b.remembered(), null, contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize().layout { m, cons ->
                         // Between the bars while they show, the whole window once they are put away.
                         val a = (top * shown).toInt()
                         val z = (foot * shown).toInt()
                         val p = m.measure(androidx.compose.ui.unit.Constraints.fixed(cons.maxWidth, (cons.maxHeight - a - z).coerceAtLeast(1)))
                         layout(cons.maxWidth, cons.maxHeight) { p.place(0, a) }
-                    }.graphicsLayer { scaleX = scale; scaleY = scale; translationX = pan.x; translationY = pan.y },
+                    }.graphicsLayer {
+                        scaleX = scale; scaleY = scale; translationX = pan.x; translationY = pan.y
+                        // Its own corners round, as the photo it grew from had, square only alone on black.
+                        val f = fitted(b, size.width, size.height, 0f, 0f, 0f)
+                        shape = PhotoShape(f, round * shown); clip = true
+                    },
                 )
             }
         }
+        flying?.let { (src, b) ->
+            val at = ViewerFrom.rects[src]?.translate(-here.left, -here.top)?.takeIf { it.width > 4f && it.overlaps(androidx.compose.ui.geometry.Rect(0f, 0f, here.width, here.height)) }
+            val corner = with(density) { (if (at != null) ViewerFrom.corners[src] ?: 15.dp else 24.dp).toPx() }
+            val rest = { fitted(b, here.width, here.height, top, foot, shown).translate(0f, drop.value) }
+            FlyingPhoto(b, { at ?: rest().let { f -> androidx.compose.ui.geometry.Rect(f.center.x - f.width * 0.42f, f.center.y - f.height * 0.42f, f.center.x + f.width * 0.42f, f.center.y + f.height * 0.42f) } }, rest, corner, { round * shown }, { grow.value })
+        }
         val at = pager.currentPage
-        val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade * shown }
+        val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade() * shown }
         if (shown > 0f) app.parley.android.ui.components.GlassOver(behind) {
             val acts = actsAt(at)
-            ViewerTop(whoAt(at), acts.more, bars, onClose)
+            ViewerTop(whoAt(at), acts.more, bars, shut)
             Box(Modifier.align(Alignment.BottomCenter)) {
                 ViewerFoot(acts, items.getOrNull(at)?.src, bars, count = if (strip) t("media.viewer.position", "index" to at + 1, "count" to items.size) else null, strip = if (strip) ({ FilmStrip(items, pager) }) else null)
             }

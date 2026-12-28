@@ -3829,6 +3829,18 @@ impl Inner {
     /// Messages on their way into the store that were deleted here meanwhile: deleted they stay (or out of it, for one deleted
     /// for this person only), so undoing something still being sent never flashes it back.
     fn keep_erased(&self, batch: &mut Vec<(Value, Option<Value>)>) {
+        // A star just put on or taken off, still on its way: the server's copy from before it would flick it back.
+        let stars: HashMap<String, bool> = self.ops.lock().unwrap().iter().filter(|e| s(&e["op"], "type") == "star").map(|e| (s(&e["op"], "messageId").to_string(), b(&e["op"], "value"))).collect();
+        if !stars.is_empty() {
+            for (raw, opened) in batch.iter_mut() {
+                if let Some(on) = stars.get(s(raw, "id")).copied() {
+                    raw["starred"] = json!(on);
+                    if let Some(o) = opened {
+                        o["starred"] = json!(on);
+                    }
+                }
+            }
+        }
         let mut erased = self.erased.lock().unwrap().clone();
         for e in self.ops.lock().unwrap().iter().filter(|e| s(&e["op"], "type") == "delete") {
             erased.insert(s(&e["op"], "messageId").to_string(), b(&e["op"], "forEveryone"));

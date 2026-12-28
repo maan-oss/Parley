@@ -388,7 +388,8 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = 
         else dial(call.userId, call.media == "video")
     }
     val removeRow = { for (id in e.ids) act(JSONObject().put("type", "removeCall").put("id", id)) }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).boundsInto { at = it }, verticalAlignment = Alignment.CenterVertically) {
+    // Pulled to the start it is deleted (SwipeAway).
+    app.parley.android.ui.components.SwipeAway(enabled = true, onGone = removeRow) { Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).boundsInto { at = it }, verticalAlignment = Alignment.CenterVertically) {
         Row(
             // A tap opens the call's info (who, Message, Voice, Video, each call it stands for), as WhatsApp does; holding the row
             // opens its few actions on the row itself, where the finger is, instead of a long list popping up from its edge.
@@ -432,7 +433,7 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = 
             }
         }
         CallKey(if (call.media == "video") Glyphs.video else Glyphs.phone, if (call.media == "video") t("calls.log.callVideo", "name" to call.name) else t("calls.log.callVoice", "name" to call.name)) { callBack() }
-    }
+    } }
 }
 
 /** calls.tsx CallInfoSheet: who, Message, Voice and Video, then each call the entry stands for. */
@@ -441,7 +442,7 @@ private fun callInfo(e: Entry, nav: Navigator) {
     Sheets.show(t("calls.info.title")) { close ->
         val c = P.colors
         val call = e.call
-        val all = repo.engine.calls().filter { it.id in e.ids }
+        val all = remember(e) { repo.engine.calls().filter { it.id in e.ids } }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Avatar(call.name, call.hue, call.photo, 56.dp)

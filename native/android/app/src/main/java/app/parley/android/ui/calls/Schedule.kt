@@ -1,5 +1,6 @@
 package app.parley.android.ui.calls
 
+import androidx.compose.ui.draw.clipToBounds
 import app.parley.android.ui.components.moves
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -443,18 +444,13 @@ internal fun withDay(value: Long, day: Long): Long {
 fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
     val c = P.colors
     var month by remember { mutableLongStateOf(Calendar.getInstance().apply { timeInMillis = startOfDay(value); set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis) }
-    val cal = Calendar.getInstance().apply { timeInMillis = month }
     val firstDay = Calendar.getInstance(Fmt.javaLocale).firstDayOfWeek
-    val lead = (cal.get(Calendar.DAY_OF_WEEK) - firstDay + 7) % 7
-    val daysIn = cal.getActualMaximum(Calendar.DAY_OF_MONTH)
     val earliest = startOfDay(min)
     val last = startOfDay(max)
     val chosen = startOfDay(value)
     val minMonth = Calendar.getInstance().apply { timeInMillis = earliest; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
     val maxMonth = Calendar.getInstance().apply { timeInMillis = last; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
-    val fresh = remember { androidx.compose.animation.core.Animatable(1f) }
     var way by remember { androidx.compose.runtime.mutableIntStateOf(0) }
-    LaunchedEffect(month) { if (way != 0) { fresh.snapTo(0f); fresh.animateTo(1f, tween(240, easing = app.parley.android.ui.theme.Motion.Ease)) } }
     val shift = { n: Int -> way = n; month = Calendar.getInstance().apply { timeInMillis = month; add(Calendar.MONTH, n) }.timeInMillis }
     val narrow = android.icu.text.DateFormat.getInstanceForSkeleton("EEEEE", Fmt.javaLocale)
     Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp)) {
@@ -469,10 +465,21 @@ fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
                 Txt(narrow.format(d.time), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f).padding(vertical = 6.dp))
             }
         }
-        val cells = List(lead) { null } + List(daysIn) { i -> Calendar.getInstance().apply { timeInMillis = month; set(Calendar.DAY_OF_MONTH, i + 1) }.timeInMillis }
-        // The next month comes in a short way from its side.
-        for (row in cells.chunked(7)) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fresh.value; translationX = way * (1f - fresh.value) * 14.dp.toPx() }) {
+        // The next month slides in from its side as this one slides out. Six weeks of room always, so the card never changes height.
+        androidx.compose.animation.AnimatedContent(
+            month, Modifier.fillMaxWidth().clipToBounds(),
+            transitionSpec = {
+                val move = tween<androidx.compose.ui.unit.IntOffset>(300, easing = app.parley.android.ui.theme.Motion.Push)
+                (androidx.compose.animation.slideInHorizontally(move) { it * way } + androidx.compose.animation.fadeIn(tween(220))) togetherWith (androidx.compose.animation.slideOutHorizontally(move) { -it * way } + androidx.compose.animation.fadeOut(tween(180)))
+            },
+            label = "month",
+        ) { shownMonth ->
+        val cells = remember(shownMonth) {
+            val cal = Calendar.getInstance().apply { timeInMillis = shownMonth }
+            List((cal.get(Calendar.DAY_OF_WEEK) - firstDay + 7) % 7) { null } + List(cal.getActualMaximum(Calendar.DAY_OF_MONTH)) { i -> Calendar.getInstance().apply { timeInMillis = shownMonth; set(Calendar.DAY_OF_MONTH, i + 1) }.timeInMillis }
+        }
+        Column(Modifier.height(264.dp)) { for (row in cells.chunked(7)) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
                 for (k in 0 until 7) {
                     val d = row.getOrNull(k)
                     Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
@@ -493,6 +500,7 @@ fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
                     }
                 }
             }
+        } }
         }
     }
 }

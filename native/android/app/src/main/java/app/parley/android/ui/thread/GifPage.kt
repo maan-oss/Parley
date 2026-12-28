@@ -123,12 +123,21 @@ object GifShelf {
         o.clip.parentFile?.mkdirs()
         try { clip.copyTo(o.clip, overwrite = true) } catch (e: Exception) { return }
         if (still != null) runCatching { o.still.writeBytes(still) }
+        saveFirst(id)
         val a = JSONArray().put(JSONObject().put("id", id).put("w", w).put("h", h).put("s", seconds))
         val was = array("own")
         for (k in 0 until minOf(was.length(), 47)) a.put(was.get(k))
         prefs.edit().putString("own", a.toString()).apply()
         version++
     }
+
+    /** What is kept, the latest first: those made here (Own) and those saved (Repo.Gif), together. */
+    fun saved(): List<Any> {
+        val all = own().associateBy<Any, String> { (it as Own).id } + favourites().associateBy<Any, String> { (it as Repo.Gif).id }
+        val known = prefs.getString("saved", "")!!.split('\n').filter { it in all }
+        return (known + all.keys.filter { it !in known }).distinct().map { all.getValue(it) }
+    }
+    private fun saveFirst(id: String) { prefs.edit().putString("saved", (listOf(id) + prefs.getString("saved", "")!!.split('\n').filter { it != id && it.isNotEmpty() }).take(400).joinToString("\n")).apply() }
 
     fun removeOwn(id: String) {
         Own(id, 0, 0, 0.0).let { it.clip.delete(); it.still.delete() }
@@ -149,14 +158,14 @@ object GifShelf {
 }
 
 /** What /api/gifs answered: no GIF search on this server, couldn't be reached, a page of GIFs, or GIPHY's categories. */
-private sealed class GifAnswer {
+internal sealed class GifAnswer {
     object Off : GifAnswer()
     object Error : GifAnswer()
     class Page(val gifs: List<Repo.Gif>, val next: Int?) : GifAnswer()
     class Categories(val list: List<Pair<String, Repo.Gif?>>) : GifAnswer()
 }
 
-private suspend fun askGifs(body: JSONObject): GifAnswer = withContext(Dispatchers.IO) {
+internal suspend fun askGifs(body: JSONObject): GifAnswer = withContext(Dispatchers.IO) {
     val text = try { ParleyApp.instance.repo.engine.gifs(body.toString()) } catch (e: Exception) { return@withContext GifAnswer.Error }
     if (text.isBlank()) return@withContext GifAnswer.Off
     val o = try { JSONObject(text) } catch (e: Exception) { return@withContext GifAnswer.Error }
@@ -385,8 +394,7 @@ private fun YourGifs(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
     val c = P.colors
     val version = GifShelf.version
     val recent = remember(version) { GifShelf.recent() }
-    val favourites = remember(version) { GifShelf.favourites() }
-    val own = remember(version) { GifShelf.own() }
+    val saved = remember(version) { GifShelf.saved() }
     val heading = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp)
     @Composable
     fun title(key: String) = Txt(t(key), heading, color = c.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 6.dp))
@@ -397,16 +405,10 @@ private fun YourGifs(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                 Threes(recent.take(3)) { g -> GiphyTile(g, Modifier.fillMaxSize(), onPick) }
             }
         }
-        if (favourites.isNotEmpty()) item(key = "favourites") {
-            Column {
-                title("thread.gif.favourites")
-                Threes(favourites) { g -> GiphyTile(g, Modifier.fillMaxSize(), onPick) }
-            }
-        }
         item(key = "made") {
             Column {
-                title("thread.gif.made")
-                Threes(listOf<GifShelf.Own?>(null) + own) { o ->
+                title("thread.gif.yours")
+                Threes(listOf<Any?>(null) + saved) { o ->
                     if (o == null) Column(
                         Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.05f))
                             .semantics { contentDescription = t("thread.gif.makeLabel") }.press(scaleTo = 0.92f, onClick = onMake),
@@ -415,7 +417,7 @@ private fun YourGifs(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
                         Icon(Lucide.clapperboard, c.foreground.copy(alpha = 0.75f), size = 24.dp, stroke = 1.6f)
                         Spacer(Modifier.height(6.dp))
                         Txt(t("thread.gif.make"), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 13.sp), color = c.foreground.copy(alpha = 0.75f), weight = FontWeight.Medium, align = TextAlign.Center, maxLines = 2, modifier = Modifier.padding(horizontal = 4.dp))
-                    } else OwnGifTile(o, onPick)
+                    } else if (o is GifShelf.Own) OwnGifTile(o, onPick) else GiphyTile(o as Repo.Gif, Modifier.fillMaxSize(), onPick)
                 }
             }
         }

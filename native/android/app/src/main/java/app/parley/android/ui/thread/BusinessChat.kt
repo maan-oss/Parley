@@ -286,7 +286,7 @@ internal fun ProductBlock(m: uniffi.parley_core.MessageRow, fg: Color, meta: Col
 @Composable
 internal fun AskedQuote(card: JSONObject, fg: Color) {
     Row(
-        Modifier.padding(bottom = 6.dp).fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(fg.copy(alpha = 0.07f)).padding(start = 8.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        Modifier.padding(bottom = 6.dp).fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(app.parley.android.ui.theme.shade(fg, 0.07f)).padding(start = 8.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.width(3.dp).height(34.dp).clip(CircleShape).background(fg.copy(alpha = 0.5f)))

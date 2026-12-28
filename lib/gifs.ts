@@ -36,7 +36,10 @@ export interface GifCategory {
 
 // What the browser asks /api/gifs for, as its JSON body. A search goes in the body rather than the address, so no
 // address log on the way (a proxy's, the server's) ever has the words.
-export type GifQuery = { list: "trending"; offset?: number } | { list: "search"; q: string; offset?: number; lang?: string } | { list: "categories" };
+export type GifQuery = { list: "trending"; offset?: number } | { list: "search"; q: string; offset?: number; lang?: string } | { list: "categories" } | { list: "stickers"; q?: string; offset?: number; lang?: string };
+
+// The sticker tabs beside Trending, by the emoji section whose name and icon each wears, and what each asks GIPHY for.
+export const STICKER_TOPICS: [string, string][] = [["smileys", "happy"], ["hearts", "love"], ["gestures", "hello"], ["nature", "cute animals"], ["food", "food"], ["activities", "party"]];
 
 // The longest clip "Make a GIF" and the video send screen's GIF switch take, as in WhatsApp.
 export const GIF_MAX_SECONDS = 6;

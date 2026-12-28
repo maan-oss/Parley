@@ -403,7 +403,7 @@ private fun JumboBody(m: MessageRow, n: Int, time: String, header: (@Composable 
         if (header != null) Box(Modifier.padding(bottom = 4.dp).widthIn(max = 260.dp)) { header() }
         Column(horizontalAlignment = Alignment.End) {
             BasicText(m.body.trim(), style = P.type.body.copy(fontSize = size.sp, lineHeight = (size * 1.12f).sp, letterSpacing = (size * 0.02f).sp, color = c.foreground))
-            Box(Modifier.tuckUp(10.dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
+            Box(Modifier.tuckUp(10.dp).rises().padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
         }
     }
 }
@@ -459,14 +459,31 @@ val LocalMediaShape = androidx.compose.runtime.compositionLocalOf<androidx.compo
 @Composable
 fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
     val read = LocalReadTone.current.takeOrElse { P.colors.read }
-    Row(Modifier.testTag("stamp").height(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+    Row(Modifier.testTag("stamp").rises().height(14.dp), verticalAlignment = Alignment.CenterVertically) {
         val style = P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp, lineHeight = 11.sp)
-        if (LocalPinned.current) Icon(Lucide.pin, tint.copy(alpha = tint.alpha * 0.8f), Modifier.graphicsLayer { rotationZ = 45f }, size = 10.dp, stroke = 2.2f, filled = true)
-        if (LocalStarred.current) Icon(Lucide.star, tint.copy(alpha = tint.alpha * 0.8f), size = 10.dp, stroke = 2f, filled = true)
-        if (edited) Txt(t("thread.edited"), style, color = tint)
+        StampMark(LocalPinned.current) { Icon(Lucide.pin, tint.copy(alpha = tint.alpha * 0.8f), Modifier.graphicsLayer { rotationZ = 45f }, size = 10.dp, stroke = 2.2f, filled = true) }
+        StampMark(LocalStarred.current) { Icon(Lucide.star, tint.copy(alpha = tint.alpha * 0.8f), size = 10.dp, stroke = 2f, filled = true) }
+        if (edited) Txt(t("thread.edited"), style, color = tint, modifier = Modifier.padding(end = 4.dp))
         Txt(time, style.copy(fontFeatureSettings = "tnum"), color = tint)
-        if (ticks != null && ticks != "failed" && !LocalNoTicks.current) TickMark(ticks, tint, 14.dp, read)
+        if (ticks != null && ticks != "failed" && !LocalNoTicks.current) { Spacer(Modifier.width(4.dp)); TickMark(ticks, tint, 14.dp, read) }
     }
+}
+
+/** A message's time, coming in as the message flies up from where it was sent. */
+@Composable
+private fun Modifier.rises(): Modifier { val p = LocalFlightProbe.current ?: return this; return graphicsLayer { alpha = p.rise() } }
+
+/** A small mark before the time: put on or taken off, its room opens or closes as it grows or goes, so the time slides over rather than jumping. */
+@Composable
+private fun StampMark(on: Boolean, mark: @Composable () -> Unit) {
+    val k = androidx.compose.animation.core.animateFloatAsState(if (on) 1f else 0f, app.parley.android.ui.theme.Motion.springOf(0.3f, if (on) 0.12f else 0f), label = "mark")
+    val there by remember { androidx.compose.runtime.derivedStateOf { k.value > 0.001f } }
+    if (there || on) Box(
+        Modifier.layout { m, cons ->
+            val p = m.measure(cons)
+            layout(((p.width + 4.dp.roundToPx()) * k.value).toInt().coerceAtLeast(0), p.height) { p.place(0, 0) }
+        }.graphicsLayer { val s = k.value.coerceAtLeast(0f); scaleX = s; scaleY = s; alpha = s.coerceIn(0f, 1f); transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f) },
+    ) { mark() }
 }
 
 /**
@@ -644,7 +661,7 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
     Column(Modifier.width(270.dp)) {
     Row(Modifier.padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp).width(250.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(fg.copy(alpha = 0.12f)).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(context, m.id, media.src, media.mime) }) },
+            Modifier.size(40.dp).clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.12f)).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(context, m.id, media.src, media.mime) }) },
             contentAlignment = Alignment.Center,
         ) {
             when {
@@ -687,7 +704,7 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
                     val speed by app.parley.android.data.VoicePlayer.speed.collectAsState()
                     Spacer(Modifier.width(8.dp))
                     Box(
-                        Modifier.clip(CircleShape).background(fg.copy(alpha = 0.14f)).semantics { contentDescription = "Playback speed" }.pointerInput(Unit) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
+                        Modifier.clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = "Playback speed" }.pointerInput(Unit) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
                     ) { Txt(if (speed == 1.5f) "1.5×" else "${speed.toInt()}×", P.type.caption.copy(fontSize = 11.sp), color = fg, weight = FontWeight.SemiBold) }
                 }
                 Spacer(Modifier.weight(1f))
@@ -772,7 +789,7 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
     var opening by remember { mutableStateOf(false) }
     Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 5.dp)) {
         Row(
-            Modifier.clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = !opening) {
+            Modifier.clip(RoundedCornerShape(13.dp)).background(app.parley.android.ui.theme.shade(fg, 0.07f)).press(enabled = !opening) {
                 opening = true
                 scope.launch {
                     val file = app.parley.android.data.Documents.fileFor(context, m.id, name)
@@ -789,7 +806,7 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
             }.padding(10.dp).widthIn(min = 200.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(40.dp).clip(RoundedCornerShape(9.dp)).background(fg.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(40.dp).clip(RoundedCornerShape(9.dp)).background(app.parley.android.ui.theme.shade(fg, 0.10f)), contentAlignment = Alignment.Center) {
                 val ups by repo.uploads.collectAsStateWithLifecycle()
                 val up = if (m.mine && m.ticks == "sending") ups[m.id] ?: 0f else null
                 when {
@@ -838,7 +855,12 @@ private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks
     val repo = app.parley.android.ParleyApp.instance.repo
     val c = P.colors
     val version by repo.version(m.chatId).collectAsStateWithLifecycle(0L)
-    val poll = app.parley.android.ui.rememberRead(m.id, version) { repo.engine.poll(m.id) } ?: return
+    val kept = app.parley.android.ui.rememberRead(m.id, version) { repo.engine.poll(m.id) } ?: return
+    // Chosen, it is counted at once: what was picked here stands until the server's count has it (or says it couldn't be).
+    var picks by remember(m.id) { mutableStateOf<List<Int>?>(null) }
+    val theirs = kept.options.mapIndexedNotNull { i, x -> if (x.mine) i else null }
+    LaunchedEffect(theirs, picks) { if (picks == theirs) picks = null }
+    val poll = picks?.let { p -> kept.copy(options = kept.options.mapIndexed { i, o -> val on = i in p; if (on == o.mine) o else o.copy(mine = on, count = if (on) o.count + 1u else o.count - minOf(1u, o.count)) }) } ?: kept
     val info = remember(m.metaJson) { runCatching { org.json.JSONObject(m.metaJson) }.getOrDefault(org.json.JSONObject()) }
     val hidden = info.optBoolean("hideVoters")
     val endsAt = info.optLong("endsAt", 0L)
@@ -872,7 +894,9 @@ private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks
                     ink = fg, onInk = if (m.mine) c.bubbleOut else c.bubbleIn, right = if (right) true else if (wrong) false else null, bold = (closed && !quiz && o.count > 0u && o.count.toInt() == top) || right, haptic = !quiz,
                 ) {
                     val mineNow = poll.options.mapIndexedNotNull { i, x -> if (x.mine) i else null }
-                    repo.vote(m.id, if (o.mine && poll.multi) mineNow - k else if (o.mine) emptyList() else if (poll.multi) mineNow + k else listOf(k))
+                    val next = (if (o.mine && poll.multi) mineNow - k else if (o.mine) emptyList() else if (poll.multi) mineNow + k else listOf(k)).sorted()
+                    picks = next
+                    repo.vote(m.id, next) { if (picks == next) picks = null }
                 }
             }
         }
@@ -883,7 +907,7 @@ private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks
                     append(explain)
                 },
                 style = P.type.subhead.copy(fontSize = 13.5.sp, lineHeight = 18.sp, color = fg),
-                modifier = Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.08f)).padding(horizontal = 12.dp, vertical = 8.dp),
+                modifier = Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(app.parley.android.ui.theme.shade(fg, 0.08f)).padding(horizontal = 12.dp, vertical = 8.dp),
             )
         }
         Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -996,7 +1020,7 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
                 else -> app.parley.android.ui.components.Spinner(c.mutedForeground, 20.dp)
             }
         }
-        Box(Modifier.tuckUp(10.dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, false) }
+        Box(Modifier.tuckUp(10.dp).rises().padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, false) }
       }
     }
 }
@@ -1065,7 +1089,7 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val shape = RoundedCornerShape(13.dp)
-            Box(Modifier.size(44.dp).then(if (canOpen) Modifier.metal(c, shape, lifted = false) else Modifier.clip(shape).background(fg.copy(alpha = 0.1f))), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(44.dp).then(if (canOpen) Modifier.metal(c, shape, lifted = false) else Modifier.clip(shape).background(app.parley.android.ui.theme.shade(fg, 0.1f))), contentAlignment = Alignment.Center) {
                 androidx.compose.animation.AnimatedContent(m.onceOpened, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(140)) }, label = "once") { o ->
                     Icon(if (o) Glyphs.viewOnceOpened else Glyphs.viewOnce, if (canOpen) c.metalText else fg, size = 22.dp, stroke = 1.8f)
                 }
@@ -1077,7 +1101,7 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
             }
         }
         if (wanted || (!m.mine && m.onceOpened && !sentAgain)) Row(
-            Modifier.padding(top = 9.dp).fillMaxWidth().height(40.dp).clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.1f))
+            Modifier.padding(top = 9.dp).fillMaxWidth().height(40.dp).clip(RoundedCornerShape(13.dp)).background(app.parley.android.ui.theme.shade(fg, 0.1f))
                 .semantics { role = androidx.compose.ui.semantics.Role.Button }
                 .press(scaleTo = 0.98f, enabled = !busy && !(asking && !m.mine)) {
                     if (m.mine) busy = true else asked = true
@@ -1224,7 +1248,7 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
                 Txt(if (at != null) app.parley.android.ui.chats.dayWords(at) + " · " + app.parley.android.data.Fmt.clock(at) else t("chats.plan.finding"), P.type.footnote.copy(fontSize = 12.5.sp, shadow = shade), color = Color.White.copy(alpha = 0.9f), weight = FontWeight.SemiBold, maxLines = 1)
                 Txt(plan.optString("title"), P.type.title.copy(fontSize = 20.sp, lineHeight = 22.4.sp, letterSpacing = (-0.36).sp, shadow = shade, textDecoration = if (off) androidx.compose.ui.text.style.TextDecoration.LineThrough else null), color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = FontWeight.Bold, maxLines = 2)
             }
-        } else Box(Modifier.fillMaxWidth().height(156.dp).background(fg.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
+        } else Box(Modifier.fillMaxWidth().height(156.dp).background(app.parley.android.ui.theme.shade(fg, 0.06f)), contentAlignment = Alignment.Center) {
             if (lost) Icon(Lucide.calendarOff, fg.copy(alpha = 0.5f), size = 26.dp, stroke = 1.6f)
         }
             // Open plan, at the cover's top right.

@@ -74,10 +74,10 @@ internal fun ContactCard(m: MessageRow, fg: Color, meta: Color, time: String, ti
     if (looking) {
         Column(Modifier.width(264.dp).padding(3.dp)) {
             Row(Modifier.fillMaxWidth().clip(shape).background(panel).padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(48.dp).background(fg.copy(alpha = 0.1f), CircleShape))
+                Box(Modifier.size(48.dp).background(app.parley.android.ui.theme.shade(fg, 0.1f), CircleShape))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Box(Modifier.fillMaxWidth(0.6f).height(12.dp).background(fg.copy(alpha = 0.1f), CircleShape))
-                    Box(Modifier.fillMaxWidth(0.4f).height(10.dp).background(fg.copy(alpha = 0.07f), CircleShape))
+                    Box(Modifier.fillMaxWidth(0.6f).height(12.dp).background(app.parley.android.ui.theme.shade(fg, 0.1f), CircleShape))
+                    Box(Modifier.fillMaxWidth(0.4f).height(10.dp).background(app.parley.android.ui.theme.shade(fg, 0.07f), CircleShape))
                 }
             }
             Box(Modifier.align(Alignment.End).padding(start = 8.dp, end = 8.dp, top = 5.dp, bottom = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }

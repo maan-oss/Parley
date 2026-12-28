@@ -430,10 +430,11 @@ private fun wrapText(p: Paint, text: String, max: Float): List<String> {
 internal object EditorArt {
     val kept = java.util.concurrent.ConcurrentHashMap<String, android.graphics.Bitmap>()
     suspend fun load(pick: StickerPick): String? {
-        val key = when (pick) { is StickerPick.Pack -> "p:" + pick.id; is StickerPick.Plus -> "x:" + pick.id; is StickerPick.Picture -> "o:" + pick.id }
+        val key = when (pick) { is StickerPick.Pack -> "p:" + pick.id; is StickerPick.Plus -> "x:" + pick.id; is StickerPick.Picture -> "o:" + pick.id; is StickerPick.Giphy -> "g:" + pick.gif.id }
         if (kept.containsKey(key)) return key
         val bmp = when (pick) {
             is StickerPick.Picture -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { android.graphics.BitmapFactory.decodeFile(StickerShelf.file(pick.id).path) }.getOrNull() }
+            is StickerPick.Giphy -> app.parley.android.ParleyApp.instance.repo.gifBytes(pick.gif.src)?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }
             is StickerPick.Pack -> app.parley.android.ParleyApp.instance.repo.picture(StickerArt.stillPath(pick.id), 512)
             is StickerPick.Plus -> app.parley.android.ParleyApp.instance.repo.picture(StickerArt.stillPath(pick.id), 512)
         } ?: return null
@@ -1095,7 +1096,9 @@ fun PhotoEditor(
                 ) {
                     Box(Modifier.weight(1f)) {
                         val once = st.viewOnce
-                        if (once || st.caption.isEmpty()) Txt(if (once) t("media.editor.noCaption") else t("media.editor.caption"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1)
+                        // The whole of it, on two lines where it needs them.
+                        if (once) Txt(t("media.editor.noCaption"), P.type.body.copy(fontSize = 13.sp, lineHeight = 15.5.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 2)
+                        else if (st.caption.isEmpty()) Txt(t("media.editor.caption"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.5f), maxLines = 1)
                         if (!once) BasicTextField(
                             st.caption,
                             { if (it.length <= maxCaption) st.caption = it },
@@ -1113,6 +1116,8 @@ fun PhotoEditor(
                             .press(scaleTo = 0.92f, haptic = true) { st.original = !st.original },
                         contentAlignment = Alignment.Center,
                     ) { Icon(Lucide.fileImage, if (st.original) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.75f), size = 20.dp, stroke = if (st.original) 2.1f else 1.8f) }
+                    // Two keys side by side, each its own circle: lit together they don't run into one.
+                    if (allowOriginal && allowViewOnce) Spacer(Modifier.width(6.dp))
                     if (allowViewOnce) ViewOnceKey(st.viewOnce) { st.viewOnce = !st.viewOnce }
                 }
                 if (foot == null) sendKey()
@@ -1589,19 +1594,16 @@ private fun DoneKey(onClick: () -> Unit) {
     }
 }
 
-// View once: the "1" in a ring; on, it is bright metal and its name opens out beside it.
+// View once: the "1" in a ring; on, it is bright metal, and the caption's place says what it does.
 @Composable
 private fun ViewOnceKey(on: Boolean, onClick: () -> Unit) {
-    Row(
-        Modifier.height(36.dp).clip(CircleShape).then(if (on) Modifier.brightMetal(CircleShape) else Modifier)
+    Box(
+        Modifier.size(36.dp).clip(CircleShape).then(if (on) Modifier.brightMetal(CircleShape) else Modifier)
             .semantics { contentDescription = t("media.viewOnce.title"); role = Role.Switch }
-            .press(scaleTo = 0.94f, haptic = true, onClick = onClick).padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .press(scaleTo = 0.94f, haptic = true, onClick = onClick),
+        contentAlignment = Alignment.Center,
     ) {
         Icon(Glyphs.viewOnce, if (on) Color(0xFF1F1D1A) else Color.White.copy(alpha = 0.75f), size = 20.dp, stroke = if (on) 2.1f else 1.8f)
-        AnimatedVisibility(on, enter = expandHorizontally(spring(stiffness = 500f)) + fadeIn(), exit = shrinkHorizontally(spring(stiffness = 500f)) + fadeOut()) {
-            Txt(t("media.viewOnce.title"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.sp), color = Color(0xFF1F1D1A), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(start = 6.dp, end = 4.dp))
-        }
     }
 }
 
@@ -1704,7 +1706,7 @@ private fun DrawDock(st: Editor) {
 internal fun TextWriter(ty: Typing, stageWdp: Float, barTop: Float? = null, onDone: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
-    val keysUp = WindowInsets.ime.getBottom(density) > 0
+    val keysUp = app.parley.android.ui.components.keysAreUp()
     var toolsOpen by remember { mutableStateOf(false) }
     var keysWere by remember { mutableStateOf(keysUp) }
     if (keysWere != keysUp) { keysWere = keysUp; if (!keysUp) toolsOpen = false }

@@ -680,8 +680,8 @@ export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { siz
   );
 }
 
-// A text field drawn as an outline, its name inside it until it is used, then up on the outline itself, which opens round
-// the name (globals.css, .notched); emptied and left, the name glides back in. Every labelled field in Parley is one of
+// A text field in glass, its name where the words go, gone once there are any
+// (globals.css, .notched). Every labelled field in Parley is one of
 // these. `size="lg"` is the create-account questions. `multiline` makes it a box of several lines. `trailing` sits at the
 // end inside the outline (a password's eye). Nothing takes the cursor until the field is pressed.
 type FloatFieldProps = {
@@ -711,9 +711,7 @@ export function FloatField({ id, label, value, onChange, className, inputClassNa
     <div
       className={cn("notched flex items-center", multiline ? "items-stretch" : size === "lg" ? "h-16" : "h-14", className)}
       data-size={size === "lg" ? "lg" : undefined}
-      // Up on the line while it's refused too, empty or not: a press elsewhere (Sign in) doesn't drop the name back into the
-      // field only for it to rise again as the field is given the cursor back.
-      data-filled={value || lifted || invalid ? "true" : undefined}
+      data-filled={value || lifted ? "true" : undefined}
       data-invalid={invalid ? "true" : undefined}
       data-disabled={disabled ? "" : undefined}
       data-multiline={multiline ? "" : undefined}

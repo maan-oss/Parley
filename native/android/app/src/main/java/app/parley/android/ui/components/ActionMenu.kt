@@ -355,9 +355,21 @@ object Menus {
         }
     }
 
+    /** Where a page a held message leads to has it (Message info), at rest: it glides there as the page comes over. */
+    internal val landings = HashMap<String, () -> Rect?>()
+    /** One deleted while it was held up, or from the drawer under it: it goes where it is, there is no place to go back to. */
+    private var vanished by mutableStateOf<String?>(null)
+    fun vanish(id: String) { if (lifted == id) vanished = id }
+
+    private class Spot(val left: Float, val top: Float, val z: Float, val tall: Float) {
+        fun to(b: Spot, k: Float) = Spot(left + (b.left - left) * k, top + (b.top - top) * k, z + (b.z - z) * k, tall + (b.tall - tall) * k)
+    }
+
     /**
      * A thing held up: the page goes out of focus, the thing glides to the middle of the screen, and as it gets there its quick
-     * reactions open over it and its card under it. Closing, those go first and it glides back to its place.
+     * reactions open over it and its card under it. Closing, those go first and it glides back to its place; or, where the choice
+     * opened a drawer, to just over that until it closes, as small as it takes to fit; or, where it led to a page that shows it, to its
+     * place there. Everything about where it is is worked out as it is laid out and drawn: More opening under it composes nothing.
      */
     @Composable
     private fun Held(spec: MenuSpec, lift: Lift, at: Int, source: com.kyant.backdrop.Backdrop?) {
@@ -365,51 +377,82 @@ object Menus {
         val density = LocalDensity.current
         val window = LocalWindowInfo.current.containerSize
         val still = app.parley.android.ui.theme.LocalReduceMotion.current
-        val home = remember { mutableStateOf(lift.home() ?: Rect(Offset(window.width / 2f - 1f, window.height / 2f), 1f)) }
+        val h = remember { lift.home() ?: Rect(Offset(window.width / 2f - 1f, window.height / 2f), 1f) }
         val go = remember { androidx.compose.animation.core.Animatable(0f) }
         val come = remember { androidx.compose.animation.core.Animatable(0f) }
+        // From the middle on to somewhere else: over a drawer, or into the next page.
+        val on = remember { androidx.compose.animation.core.Animatable(0f) }
+        val away = remember { androidx.compose.animation.core.Animatable(0f) }
+        val drawer = remember { androidx.compose.animation.core.Animatable(0f) }
+        var landing by remember { mutableStateOf<Rect?>(null) }
         var card by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
         var over by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
-        val ready = card.height > 0 && (spec.top == null || over.height > 0)
+        // Only its first measuring is waited for: read here at every size, More opening composed all of this again each frame.
+        val ready by remember { androidx.compose.runtime.derivedStateOf { card.height > 0 && (spec.top == null || over.height > 0) } }
         LaunchedEffect(ready) {
             if (!ready || leaving) return@LaunchedEffect
             if (still) { go.snapTo(1f); come.snapTo(1f); lifted = lift.id; return@LaunchedEffect }
             androidx.compose.runtime.withFrameNanos { }
             lifted = lift.id
             launch { go.animateTo(1f, Motion.springOf(0.36f, 0.16f)) }
-            kotlinx.coroutines.delay(190)
+            kotlinx.coroutines.delay(170)
             come.animateTo(1f, Motion.springOf(0.32f, 0.2f))
         }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
-            if (!still) {
-                // Moved meanwhile (the keys went, a message came): it goes back to where it is now.
-                lift.home()?.let { home.value = it }
-                launch { come.animateTo(0f, tween(130)) }
-                go.animateTo(0f, Motion.springOf(0.3f, 0f))
-            }
+            if (still) { lifted = null; gone(at); return@LaunchedEffect }
+            launch { come.animateTo(0f, tween(110)) }
+            if (Sheets.open) {
+                kotlinx.coroutines.withTimeoutOrNull(300) { androidx.compose.runtime.snapshotFlow { Sheets.restTop }.first { !it.isNaN() && it > 1f } }
+                drawer.snapTo(Sheets.restTop.takeIf { !it.isNaN() } ?: (window.height * 0.6f))
+                val follow = launch { androidx.compose.runtime.snapshotFlow { Sheets.restTop }.collect { y -> if (!y.isNaN() && Sheets.open && y != drawer.targetValue) launch { drawer.animateTo(y, Motion.springOf(0.34f)) } } }
+                val going = launch { on.animateTo(1f, Motion.springOf(0.38f, 0.06f)) }
+                androidx.compose.runtime.snapshotFlow { !Sheets.open || vanished == lift.id }.first { it }
+                follow.cancel(); going.cancel()
+                if (vanished != lift.id) { go.snapTo(0f); on.animateTo(0f, Motion.springOf(0.32f)) }
+            } else if (vanished != lift.id && app.parley.android.ui.nav.KeyMorph.nav?.busy == true) {
+                var tries = 0
+                while (landing == null && tries++ < 5) { androidx.compose.runtime.withFrameNanos { }; landing = landings[lift.id]?.invoke() }
+                if (landing != null) on.animateTo(1f, Motion.springOf(0.42f)) else away.animateTo(1f, tween(150, easing = Motion.Ease))
+            } else if (vanished != lift.id) go.animateTo(0f, Motion.springOf(0.3f))
+            if (vanished == lift.id) away.animateTo(1f, tween(170, easing = Motion.Ease))
             lifted = null
             gone(at)
         }
-        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (lifted == lift.id) lifted = null } }
+        androidx.compose.runtime.DisposableEffect(Unit) { onDispose { if (lifted == lift.id) lifted = null; vanished = null } }
+        val ceiling = with(density) { androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + 10.dp.toPx() }
+        val nav = navBar()
         with(density) {
             val gap = 10.dp.toPx()
             val side = 12.dp.toPx()
-            val ceiling = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density) + gap
-            val floor = window.height - gap - navBar()
-            val h = home.value
-            val bar = if (spec.top == null) 0f else over.height + gap
-            // A long one is made smaller to leave room for the rest, and past half its size it is cut at its foot.
-            val room = (floor - ceiling - bar - gap - card.height).coerceAtLeast(60.dp.toPx())
-            val z = (room / max(1f, h.height)).coerceIn(0.5f, 1f)
-            val tall = minOf(h.height * z, room)
-            val all = bar + tall + gap + card.height
-            val top = ceiling + ((floor - ceiling - all) / 2f).coerceAtLeast(0f)
-            val face = Rect(Offset(window.width / 2f - h.width * z / 2f, top + bar), androidx.compose.ui.geometry.Size(h.width * z, tall))
+            val floor = window.height - gap - nav
+            fun bar() = if (spec.top == null) 0f else over.height + gap
+            // In the middle. A long one is made smaller to leave room for the rest, and past half its size it is cut at its foot.
+            fun middle(): Spot {
+                val room = (floor - ceiling - bar() - gap - card.height).coerceAtLeast(60.dp.toPx())
+                val z = (room / max(1f, h.height)).coerceIn(0.5f, 1f)
+                val tall = minOf(h.height * z, room)
+                val all = bar() + tall + gap + card.height
+                return Spot(window.width / 2f - h.width * z / 2f, ceiling + ((floor - ceiling - all) / 2f).coerceAtLeast(0f) + bar(), z, tall)
+            }
+            fun next(): Spot {
+                landing?.let { r -> return Spot(r.left, r.top, r.width / max(1f, h.width), h.height * r.width / max(1f, h.width)) }
+                val room = (drawer.value - ceiling - gap * 1.4f).coerceAtLeast(44.dp.toPx())
+                val z = (room / max(1f, h.height)).coerceIn(0.42f, 1f)
+                val tall = minOf(h.height * z, room)
+                return Spot(window.width / 2f - h.width * z / 2f, drawer.value - gap * 1.4f - tall, z, tall)
+            }
+            fun now(): Spot {
+                // Its place in the chat is asked for as it goes back: the keys or a new message may have moved it.
+                val home = (if (leaving) lift.home() else null) ?: h
+                val k = go.value
+                val a = if (k <= 0f) Spot(home.left, home.top, 1f, h.height) else Spot(home.left, home.top, 1f, h.height).to(middle(), k)
+                return if (on.value == 0f) a else a.to(next(), on.value)
+            }
             Box(Modifier.fillMaxSize()) {
                 Box(
                     Modifier.fillMaxSize()
-                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (go.value * 1.5f).coerceIn(0f, 1f) }
+                        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (go.value * 1.5f).coerceIn(0f, 1f) * (1f - on.value.coerceIn(0f, 1f)) * (1f - away.value) }
                         .outOfFocus(source, c)
                         .then(if (leaving) Modifier else Modifier.pointerInput(Unit) { detectTapGestures { close() } })
                         .semantics { contentDescription = app.parley.android.data.t("common.close") },
@@ -418,40 +461,41 @@ object Menus {
                 Box(
                     Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).width(h.width.toDp())
                         .graphicsLayer {
-                            val k = go.value
+                            val s = now()
                             transformOrigin = TransformOrigin(0f, 0f)
-                            val s = 1f + (z - 1f) * k
-                            scaleX = s; scaleY = s
-                            translationX = h.left + (face.left - h.left) * k
-                            translationY = h.top + (face.top - h.top) * k
-                            alpha = if (lifted == lift.id) 1f else 0f
+                            val less = 1f - 0.12f * away.value
+                            scaleX = s.z * less; scaleY = s.z * less
+                            translationX = s.left + h.width * s.z * (1f - less) / 2f
+                            translationY = s.top + s.tall * (1f - less) / 2f
+                            alpha = if (lifted == lift.id) 1f - away.value else 0f
                         }
                         .drawWithContent {
-                            if (h.height * z <= tall + 1f) drawContent()
-                            else drawContext.canvas.let { cv -> cv.save(); cv.clipRect(-40f, -40f, size.width + 40f, size.height + (tall / z - size.height) * go.value.coerceIn(0f, 1f)); drawContent(); cv.restore() }
+                            val s = now()
+                            if (h.height * s.z <= s.tall + 1f) drawContent()
+                            else drawContext.canvas.let { cv -> cv.save(); cv.clipRect(-40f, -40f, size.width + 40f, s.tall / s.z); drawContent(); cv.restore() }
                         }
                         .androidx_clear(),
                 ) { lift.face() }
                 spec.top?.let { bubble ->
                     Box(
-                        Modifier.offset { IntOffset(((window.width - over.width) / 2f).coerceAtLeast(side).toInt(), (top).toInt()) }.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { over = it }
+                        Modifier.offset { val s = middle(); IntOffset(((window.width - over.width) / 2f).coerceAtLeast(side).toInt(), (s.top - bar()).toInt()) }.wrapContentSize(Alignment.TopStart, unbounded = true).onSizeChanged { over = it }
                             .graphicsLayer {
                                 compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                                 val k = come.value.coerceAtLeast(0f)
-                                alpha = (k * 1.5f).coerceIn(0f, 1f); scaleX = 0.5f + 0.5f * k; scaleY = scaleX
+                                alpha = if (ready) (k * 1.5f).coerceIn(0f, 1f) else 0f; scaleX = 0.5f + 0.5f * k; scaleY = scaleX
                                 transformOrigin = TransformOrigin(0.5f, 1f)
                             },
-                    ) { if (ready || over.height == 0) bubble() }
+                    ) { bubble() }
                 }
                 Box(
-                    Modifier.offset { IntOffset(((window.width - CARD_W.dp.toPx()) / 2f).toInt(), (top + bar + tall + gap).toInt()) }.width(CARD_W.dp)
+                    Modifier.offset { val s = middle(); IntOffset(((window.width - CARD_W.dp.toPx()) / 2f).toInt(), (s.top + s.tall + gap).toInt()) }.width(CARD_W.dp)
                         .graphicsLayer {
                             compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
                             val k = come.value.coerceAtLeast(0f)
                             alpha = (k * 1.5f).coerceIn(0f, 1f); scaleX = 0.6f + 0.4f * k; scaleY = scaleX
                             transformOrigin = TransformOrigin(0.5f, 0f)
                         }
-                        .heightIn(max = (floor - ceiling - bar - gap - 60.dp.toPx()).coerceAtLeast(160.dp.toPx()).toDp())
+                        .heightIn(max = (floor - ceiling - (if (spec.top == null) 0f else 62.dp.toPx()) - gap - 60.dp.toPx()).coerceAtLeast(160.dp.toPx()).toDp())
                         .onSizeChanged { card = it }
                         .glass(c, RoundedCornerShape(CARD_R.dp), floating = true),
                 ) { CardBody(spec) }

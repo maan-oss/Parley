@@ -128,17 +128,17 @@ fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = M
     val picture by produceState<Bitmap?>(null, card.image) { if (card.image.isNotEmpty()) value = ParleyApp.instance.repo.picture(card.image, 900) }
     val host = card.site.ifEmpty { card.url.substringAfter("://").substringBefore('/').removePrefix("www.") }
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.07f)).press(scaleTo = 0.98f) { LinkGuard.open(card.url, true) },
+        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(app.parley.android.ui.theme.shade(fg, 0.07f)).press(scaleTo = 0.98f) { LinkGuard.open(card.url, true) },
     ) {
         if (wide) {
             val ratio = (card.w.toFloat() / card.h.coerceAtLeast(1)).coerceIn(1.2f, 2f)
-            Box(Modifier.fillMaxWidth().aspectRatio(ratio).background(fg.copy(alpha = 0.06f))) {
+            Box(Modifier.fillMaxWidth().aspectRatio(ratio).background(app.parley.android.ui.theme.shade(fg, 0.06f))) {
                 picture?.let { Image(it.remembered(), null, Modifier.fillMaxWidth().aspectRatio(ratio), contentScale = ContentScale.Crop) }
             }
         }
         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (!wide && card.image.isNotEmpty()) {
-                Box(Modifier.size(58.dp).clip(RoundedCornerShape(8.dp)).background(fg.copy(alpha = 0.06f))) {
+                Box(Modifier.size(58.dp).clip(RoundedCornerShape(8.dp)).background(app.parley.android.ui.theme.shade(fg, 0.06f))) {
                     picture?.let { Image(it.remembered(), null, Modifier.size(58.dp), contentScale = ContentScale.Crop) }
                 }
                 Spacer(Modifier.width(10.dp))

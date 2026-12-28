@@ -810,7 +810,7 @@ private fun replySheet(start: String, party: Boolean, headsMax: Int, mine: Perso
     var heads by mutableIntStateOf((mine?.heads ?: 1).coerceAtMost(maxOf(1, headsMax)))
     var note by mutableStateOf(mine?.note.orEmpty())
     InviteSheets.show(t("chats.plan.question")) { closeSheet ->
-        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), gap = 12.dp) {
             // The answer, the same capsule of three as on the page: it can still be changed here.
             Row(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(32.dp)).background(Color.White.copy(alpha = 0.08f)).padding(5.dp), verticalAlignment = Alignment.CenterVertically) {
                 choices.forEach { (value, words) ->

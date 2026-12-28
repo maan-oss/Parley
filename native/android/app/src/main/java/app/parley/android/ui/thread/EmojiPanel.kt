@@ -151,7 +151,7 @@ object EmojiSet {
         set(v) = prefs.edit().putString("tab", v).apply()
 }
 
-private val CATEGORY_ICONS = mapOf(
+internal val CATEGORY_ICONS = mapOf(
     "recent" to Lucide.clock3, "smileys" to Lucide.smile, "gestures" to Lucide.hand, "hearts" to Lucide.heart, "nature" to Lucide.leaf,
     "food" to Lucide.pizza, "travel" to Lucide.plane, "activities" to Lucide.trophy, "objects" to Lucide.lightbulb,
 )
@@ -344,7 +344,7 @@ private fun EmojiGrid(onPick: (String) -> Unit, onBrowse: (() -> Unit)?) {
     }
     // The search only holds still while it is being typed in (the keys up): once they go down, a scroll tucks it away and
     // brings it back as before, words in it or not, and the field lets go so the dock settles back to its own height.
-    val imeUp = androidx.compose.foundation.layout.WindowInsets.Companion.ime.getBottom(androidx.compose.ui.platform.LocalDensity.current) > 0
+    val imeUp = app.parley.android.ui.components.keysAreUp()
     val panelFocus = androidx.compose.ui.platform.LocalFocusManager.current
     androidx.compose.runtime.LaunchedEffect(imeUp) { if (!imeUp && DockSearch.focused) { kotlinx.coroutines.delay(120); panelFocus.clearFocus() } }
     val foot = 64.dp

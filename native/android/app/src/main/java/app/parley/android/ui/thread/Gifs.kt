@@ -66,7 +66,7 @@ import java.nio.ByteBuffer
  * gives the file's bytes for `key`.
  */
 @Composable
-fun AnimatedFile(key: String, modifier: Modifier = Modifier, load: suspend (String) -> ByteArray?) {
+fun AnimatedFile(key: String, modifier: Modifier = Modifier, whole: Boolean = false, load: suspend (String) -> ByteArray?) {
     var drawable by remember(key) { mutableStateOf<Drawable?>(null) }
     LaunchedEffect(key) {
         val bytes = load(key) ?: return@LaunchedEffect
@@ -75,10 +75,10 @@ fun AnimatedFile(key: String, modifier: Modifier = Modifier, load: suspend (Stri
     val d = drawable
     val rest = app.parley.android.ui.theme.PowerSave.loops
     if (d is android.graphics.drawable.BitmapDrawable) {
-        androidx.compose.foundation.Image(d.bitmap.remembered(), null, contentScale = androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier)
+        androidx.compose.foundation.Image(d.bitmap.remembered(), null, contentScale = if (whole) androidx.compose.ui.layout.ContentScale.Fit else androidx.compose.ui.layout.ContentScale.Crop, modifier = modifier)
     } else if (d != null) {
         AndroidView(
-            factory = { ImageView(it).apply { scaleType = ImageView.ScaleType.CENTER_CROP } },
+            factory = { ImageView(it).apply { scaleType = if (whole) ImageView.ScaleType.FIT_CENTER else ImageView.ScaleType.CENTER_CROP } },
             update = { view ->
                 if (view.drawable !== d) view.setImageDrawable(d)
                 if (Build.VERSION.SDK_INT >= 28 && d is AnimatedImageDrawable) { if (rest) d.stop() else if (!d.isRunning) d.start() }

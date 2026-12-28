@@ -310,20 +310,23 @@ object Sheets {
         val imeNow = WindowInsets.ime
         val navNow = WindowInsets.navigationBars
         val keysAt = WindowInsets.imeAnimationTarget.getBottom(density)
-        val keysMoving = imeNow.getBottom(density) != keysAt
-        val keysUp = keysAt > 0 || imeNow.getBottom(density) > 0
+        // Only their starting and stopping recompose the drawer, not each frame between (the insets themselves are followed in layout).
+        val keysMoving by remember(imeNow, density, keysAt) { derivedStateOf { imeNow.getBottom(density) != keysAt } }
+        val keysUp by remember(imeNow, density, keysAt) { derivedStateOf { keysAt > 0 || imeNow.getBottom(density) > 0 } }
+        val low by remember { derivedStateOf { rise.value > 0.5f } }
+        val reshaping by remember { derivedStateOf { grow.value < 1f } }
         val topRoom = maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
         // On a big screen a drawer is a card in the middle of the window (as on an iPad), all its corners round.
         val glassUnder = LocalGlassSource.current
         val card = app.parley.android.ui.nav.WindowForm.now.two && window.height >= 560 * density.density
         val drop = { if (tall > 0) tall + (if (card) (window.height - tall) / 2f else 0f) else 3000f }
         val sheetFold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "sheetFold")
+        val folding by remember { derivedStateOf { sheetFold.value > 0f } }
         Box(Modifier.fillMaxSize().zIndex(if (entry.morphOut) 1f else 0f), contentAlignment = Alignment.BottomCenter) {
             // Pulled down, the screen behind brightens as the sheet goes.
-            val brighten = if (tall > 0) 1f - (pull.value / tall).coerceIn(0f, 1f) * 0.85f else 1f
             Box(
                 Modifier.fillMaxSize()
-                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shade.value * brighten }
+                    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shade.value * (if (tall > 0) 1f - (pull.value / tall).coerceIn(0f, 1f) * 0.85f else 1f) }
                     .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
                     .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held && !entry.parked && !entry.morphOut) entry.leaving = true } },
             )
@@ -333,7 +336,7 @@ object Sheets {
             val most = with(density) { maxH.toPx() }
             var whole by remember { mutableStateOf(false) }
             if (tall > 0) { if (tall >= most - 1f && !card) whole = true else if (tall < most * 0.94f) whole = false }
-            val floated by androidx.compose.animation.core.animateFloatAsState(if (whole) 0f else 1f, if (rise.value > 0.5f) androidx.compose.animation.core.snap() else Motion.springOf(0.34f, 0f), label = "floated")
+            val floated by androidx.compose.animation.core.animateFloatAsState(if (whole) 0f else 1f, if (low) androidx.compose.animation.core.snap() else Motion.springOf(0.34f, 0f), label = "floated")
             val scroll = rememberScrollState()
             val bigGone by remember { derivedStateOf { scroll.value > 30 } }
             // Scrolled, the drawer's name goes over onto its small pill (morphTitle: 440 ms on iOS's curve), and back at the top.
@@ -362,7 +365,7 @@ object Sheets {
                     // rather than jumping to its new height; while the keys move it follows them instead.
                     // Folding for a lifted search, it follows the fold itself (already eased): a spring on top of it overshot,
                     // and the drawer's top went up and came back.
-                    .then(if (FoldsNow.any || keysMoving || keysUp || entry.spec.folded || entry.spec.selfSized || sheetFold.value > 0f || grow.value < 1f || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
+                    .then(if (FoldsNow.any || keysMoving || keysUp || entry.spec.folded || entry.spec.selfSized || folding || reshaping || fromH >= 0) Modifier else Modifier.animateContentSize(Motion.springOf<androidx.compose.ui.unit.IntSize>(0.38f, 0f)))
                     // Reshaping: as tall as the drawer it came from at first, then its own height, on the spring.
                     .layout { m, cons ->
                         val p = m.measure(cons)

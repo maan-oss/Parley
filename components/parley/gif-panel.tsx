@@ -636,8 +636,8 @@ function YourGifs({ shelf, still, onMake, tile }: { shelf: GifShelf; still: bool
   const { t } = useI18n();
   const pick = (ids: string[]) => ids.map((id) => shelf.gifs[id]).filter((g): g is KeptGif => !!g);
   const recent = pick(shelf.recent);
-  const favourites = pick(shelf.favourites);
-  const own = pick(shelf.own);
+  // What is kept, the latest first: those made here and those saved, together, after the tile that makes one.
+  const saved = pick([...new Set([...shelf.own, ...shelf.favourites])]).sort((a, b) => (b.added ?? 0) - (a.added ?? 0));
   const grid = "grid grid-cols-3 gap-1.5 md:grid-cols-4";
   // Each section's own title scrolls away under the one over the list (section-heading.tsx), which takes its name.
   const heading = "px-1.5 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
@@ -650,14 +650,8 @@ function YourGifs({ shelf, still, onMake, tile }: { shelf: GifShelf; still: bool
           <div className={grid}>{recent.slice(0, 4).map((g, i) => <KeptTile key={`r-${g.id}`} gif={g} still={still} handlers={tile(g)} className={i === 3 ? "max-md:hidden" : undefined} />)}</div>
         </section>
       )}
-      {favourites.length > 0 && (
-        <section data-section="favourites" aria-label={t("thread.gif.favourites")}>
-          <h4 className={heading}>{t("thread.gif.favourites")}</h4>
-          <div className={grid}>{favourites.map((g) => <KeptTile key={`f-${g.id}`} gif={g} still={still} handlers={tile(g)} />)}</div>
-        </section>
-      )}
-      <section data-section="made" aria-label={t("thread.gif.made")}>
-        <h4 className={heading}>{t("thread.gif.made")}</h4>
+      <section data-section="yours" aria-label={t("thread.gif.yours")}>
+        <h4 className={heading}>{t("thread.gif.yours")}</h4>
         <div className={grid}>
           <button
             type="button"
@@ -670,7 +664,7 @@ function YourGifs({ shelf, still, onMake, tile }: { shelf: GifShelf; still: bool
             <Clapperboard size={24} strokeWidth={1.6} className="transition-transform duration-200 group-hover/make:scale-[1.06]" />
             <span className="px-1 text-center text-[11.5px] leading-tight font-medium">{t("thread.gif.make")}</span>
           </button>
-          {own.map((g) => <KeptTile key={`o-${g.id}`} gif={g} still={still} handlers={tile(g)} />)}
+          {saved.map((g) => <KeptTile key={`o-${g.id}`} gif={g} still={still} handlers={tile(g)} />)}
         </div>
       </section>
     </div>

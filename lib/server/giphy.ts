@@ -1,4 +1,4 @@
-import type { GifCategory, GifFileType, GifItem, GifPage } from "@/lib/gifs";
+import { STICKER_TOPICS, type GifCategory, type GifFileType, type GifItem, type GifPage } from "@/lib/gifs";
 
 // GIF search through GIPHY, done by Parley's server on the person's behalf (Google's Tenor API closed on 1 July 2026, so
 // GIPHY is the one there is). With PARLEY_GIPHY_KEY set, the browser asks /api/gifs for trending GIFs, GIPHY's
@@ -112,14 +112,25 @@ function sendFile(id: string, images: Record<string, Rendition | undefined>): Gi
   return null;
 }
 
-function itemOf(g: GiphyGif): GifItem | null {
+// A sticker's file keeps its clear ground, so it is only ever a WebP (an MP4 has none), and a small one: it is drawn 150 across.
+const STICKER_MAX_BYTES = 700 * 1024;
+function stickerFile(id: string, images: Record<string, Rendition | undefined>): GifItem["send"] | null {
+  for (const r of [images.original, images.fixed_height, images.fixed_width]) {
+    const src = proxied(id, r?.webp);
+    const bytes = num(r?.webp_size);
+    if (src && bytes <= STICKER_MAX_BYTES) return { src, type: "image/webp", bytes };
+  }
+  return null;
+}
+
+function itemOf(g: GiphyGif, sticker = false): GifItem | null {
   const id = g.id ?? "";
   const images = g.images;
   if (!ID.test(id) || !images) return null;
   const fw = images.fixed_width;
   const preview = proxied(id, fw?.webp) ?? proxied(id, fw?.url) ?? proxied(id, images.preview_gif?.url);
   const still = proxied(id, images.fixed_width_still?.url) ?? proxied(id, images.original_still?.url) ?? preview;
-  const send = sendFile(id, images);
+  const send = sticker ? stickerFile(id, images) : sendFile(id, images);
   if (!preview || !still || !send) return null;
   const w = num(images.original?.width) || num(fw?.width) || 200;
   const h = num(images.original?.height) || num(fw?.height) || 150;
@@ -138,9 +149,9 @@ async function ask(path: string, params: Record<string, string>): Promise<unknow
   return res.json();
 }
 
-function pageOf(json: unknown, offset: number): GifPage {
+function pageOf(json: unknown, offset: number, sticker = false): GifPage {
   const list = json as GiphyList;
-  const gifs = (list.data ?? []).map(itemOf).filter((g): g is GifItem => !!g);
+  const gifs = (list.data ?? []).map((g) => itemOf(g, sticker)).filter((g): g is GifItem => !!g);
   const count = list.pagination?.count ?? list.data?.length ?? 0;
   const total = list.pagination?.total_count ?? 0;
   const next = offset + count;
@@ -173,6 +184,19 @@ export async function searchGiphy(q: unknown, offset: unknown, lang: unknown): P
   const params: Record<string, string> = { q: words, limit: String(PAGE), offset: String(at), rating: "pg-13" };
   if (typeof lang === "string" && LANG.test(lang)) params.lang = lang;
   return pageOf(await ask("/v1/gifs/search", params), at);
+}
+
+// GIPHY's stickers: trending ones, one of the panel's own topics (the same for everyone, so kept a while), or a search (not kept).
+export async function giphyStickers(q: unknown, offset: unknown, lang: unknown): Promise<GifPage> {
+  const words = typeof q === "string" ? q.trim().slice(0, 60) : "";
+  const at = offsetOf(offset);
+  const params: Record<string, string> = { limit: String(PAGE), offset: String(at), rating: "g" };
+  if (!words) return kept(`stickers:${at}`, LIST_TTL, async () => pageOf(await ask("/v1/stickers/trending", params), at, true));
+  const search = async () => pageOf(await ask("/v1/stickers/search", params), at, true);
+  params.q = words;
+  if (STICKER_TOPICS.some(([, w]) => w === words)) return kept(`stickers:${words}:${at}`, LIST_TTL, search);
+  if (typeof lang === "string" && LANG.test(lang)) params.lang = lang;
+  return search();
 }
 
 export function giphyCategories(): Promise<GifCategory[]> {

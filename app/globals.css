@@ -644,6 +644,14 @@ html[data-theme-switch] *::after {
   --bubble-out-text: #1f1d1a;
   --read-on-out: #1f5fd8;
 }
+/* A panel in a bubble of yours (a poll's option, a link's card, an event's day) is told from the bubble whatever its colour: a step
+   darker than it, or a step lighter on a near-black one. A wash of the words' colour all but vanished on a strong colour (the
+   app's is ui/theme/Shades.kt). The soft style's faces are pastels of the colour, where that wash is right. */
+@supports (color: oklch(from red l c h)) {
+  :where([data-bubble-face][data-mine]:not([data-chat-bubble="soft"] *)) :is([class~="bg-current/[0.055]"], [class~="bg-current/[0.07]"], [class~="bg-current/[0.08]"], [class~="bg-current/[0.1]"], [class~="bg-current/10"], [class~="bg-(--bubble-out-wash)/[0.08]"], [class~="bg-(--bubble-out-wash)/[0.09]"], [class~="bg-(--bubble-out-wash)/12"]) {
+    background-color: oklch(from var(--bubble-out) calc(l + clamp(-0.085, (0.3 - l) * 100, 0.085)) c h);
+  }
+}
 /* Each style has a character of its own (the app's are ui/theme/BubbleStyles.kt). All list their shadows in the same order, so one
    eases into the next.
    Soft: a cushion, very round, a pastel of the colour, lit from above and shaded under its foot. */
@@ -907,8 +915,8 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-glass-citrus: url("/wallpapers/glass-citrus.webp");
   --wp-glass-citrus-small: url("/wallpapers/thumbs/glass-citrus.webp");
   /* A theme's tint for the sent bubbles that match it (lib/look.ts tint), and the words and read ticks on it. */
-  --tint-l: 0.9;
-  --tint-c: 0.06;
+  --tint-l: 0.865;
+  --tint-c: 0.08;
   --tint-text: var(--foreground);
   --tint-read: #1f5fd8;
   /* A custom colour's wash (lib/look.ts customWallpaper): its lightness times k, plus b, at chroma c. */
@@ -969,8 +977,8 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-glass-lagoon-small: url("/wallpapers/thumbs/glass-lagoon-night.webp");
   --wp-glass-citrus: url("/wallpapers/glass-citrus-night.webp");
   --wp-glass-citrus-small: url("/wallpapers/thumbs/glass-citrus-night.webp");
-  --tint-l: 0.4;
-  --tint-c: 0.05;
+  --tint-l: 0.42;
+  --tint-c: 0.082;
   --tint-text: #f2ede3;
   --tint-read: #7ab2ff;
   --wash-k: 0.8;
@@ -1928,14 +1936,11 @@ html[data-holding] [data-toasts] {
   background-origin: border-box;
   box-shadow: var(--rim), var(--cast);
 }
-/* A field that says what it is for (FloatField and NotchedField, ui.tsx): its name lies where the words go, and as the cursor
-   comes in it draws up, small, to the top of the pill and stays there, so it is still known what a field is once it is filled.
-   --nf is the name's size at rest; data-size="lg" is the create-account questions. */
+/* A field that says what it is for (FloatField and NotchedField, ui.tsx): its name lies where the words go until there are some.
+   --nf is the name's size; data-size="lg" is the create-account questions. */
 .notched {
   position: relative;
   --nf: 16px;
-  --notch-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --notch-dur: 280ms;
   isolation: isolate;
 }
 .notched[data-size="lg"] { --nf: 19px; }
@@ -1980,24 +1985,18 @@ html[data-contrast="high"] :is(.notched:focus-within > fieldset, .field:is(:focu
   box-shadow: var(--lens), inset 0 0 0 1.25px color-mix(in oklab, var(--destructive) 75%, transparent) !important;
 }
 :is(.field, .field-many) { outline: none !important; }
-/* The name is moved by one transform and nothing else, so its rise is one move on the compositor: it always stands at the
-   field's top edge, lowered to the middle (--rest) while the field is empty. */
-/* Where the name's middle is: at rest in the pill's own (the first line's, where there are more), risen 17 from the top. */
-/* --nudge: the small name starts exactly where the words under it do. */
-.notched { --rest: 28px; --risen: 17px; --nudge: 2px; }
-[dir="rtl"] .notched { --nudge: -2px; }
-.notched[data-size="lg"] { --rest: 32px; --risen: 19px; }
-.notched[data-multiline] { --rest: 28px; }
+/* The name is a hint and nothing more, as WhatsApp's is: it lies where the words go, on their own line, and is simply gone once
+   there are any. Nothing in the field moves. (Screen readers still have it: it stays the field's label.) */
+.notched { --rest: 28px; }
+.notched[data-size="lg"] { --rest: 32px; }
 .notched > :is(input, textarea) { padding-inline: 22px; }
-.notched > input { padding-top: 16px; }
-.notched > textarea { padding-top: 27px; padding-bottom: 14px; }
+.notched > textarea { padding-top: 17px; padding-bottom: 14px; }
 .notched > label {
   position: absolute;
   inset-inline-start: 15px;
   top: 0;
   max-width: calc(100% - 30px);
   transform: translateY(calc(var(--rest) - 50%));
-  transform-origin: 0 50%;
   font-size: var(--nf);
   line-height: 1.25;
   color: var(--muted-foreground);
@@ -2007,23 +2006,18 @@ html[data-contrast="high"] :is(.notched:focus-within > fieldset, .field:is(:focu
   text-overflow: ellipsis;
   /* Room for the parts of letters past the line (a g's tail) within the box that cuts long names short. */
   padding: 0.1em 7px;
-  transition:
-    transform var(--notch-dur) var(--notch-ease),
-    color var(--notch-dur) ease;
 }
-[dir="rtl"] .notched > label { transform-origin: 100% 50%; }
-.notched:focus-within > label,
-.notched[data-filled="true"] > label { max-width: calc((100% - 44px) / 0.72); transform: translate(var(--nudge), calc(var(--risen) - 50%)) scale(0.72); }
-.notched:focus-within > label { color: var(--foreground); }
+.notched[data-filled="true"] > label,
+.notched:focus-within:has(> [data-date-parts]) > label,
+.notched:focus-within:has(> :is(input, textarea)[placeholder]:not([placeholder=""], [placeholder=" "])) > label { opacity: 0; }
 .notched > :is(input, textarea) { background: transparent; }
 /* A date's parts (DD / MM / YYYY) wait under the name until it's up. */
-.notched > [data-date-parts] { opacity: 0; transition: opacity 160ms ease; }
-.notched:is(:focus-within, [data-filled="true"]) > [data-date-parts] { opacity: 1; transition-delay: 100ms; }
-/* A placeholder (an example, a rule) shows only once the name is up out of its way. */
-.notched > :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 0; transition: opacity 160ms ease; }
-.notched:focus-within > :is(input, textarea)::placeholder { opacity: 0.7; transition-delay: 120ms; }
-.notched[data-invalid="true"]:focus-within > label,
-.notched[data-invalid="true"][data-filled="true"] > label { color: var(--destructive); }
+.notched > [data-date-parts] { opacity: 0; }
+.notched:is(:focus-within, [data-filled="true"]) > [data-date-parts] { opacity: 1; }
+/* A placeholder (an example, a rule) takes the name's place while the cursor is in the field. */
+.notched > :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 0; }
+.notched:focus-within > :is(input, textarea)::placeholder { opacity: 0.8; }
+.notched[data-invalid="true"] > label { color: var(--destructive); }
 .notched[data-disabled] { opacity: 0.6; }
 /* Filled in by the browser (a saved username and password, a name, a birthday): the name goes up on the line and the gap
    opens, as if it had been typed, even before the page can read what was filled; and the browser's own tint (pale blue or
@@ -2045,16 +2039,12 @@ html[data-keyboard] [data-step-art] { height: 0; margin-bottom: 0; opacity: 0; }
   transition: background-color 600000s step-end, color 600000s step-end;
 }
 .notched input:autofill { filter: none; }
-.notched:has(input:-webkit-autofill) > label { transform: translate(var(--nudge), calc(var(--risen) - 50%)) scale(0.72); }
-.notched:has(input:autofill) > label { transform: translate(var(--nudge), calc(var(--risen) - 50%)) scale(0.72); }
+.notched:has(input:-webkit-autofill) > label { opacity: 0; }
+.notched:has(input:autofill) > label { opacity: 0; }
 .notched:has(input:-webkit-autofill) > [data-date-parts] { opacity: 1; }
 /* The browser's own eye in a password field (Edge) next to the field's own: only the field's own is kept. */
 .notched input::-ms-reveal,
 .notched input::-ms-clear { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .notched { --notch-dur: 1ms; }
-}
-html[data-reduce-motion="true"] .notched { --notch-dur: 1ms; }
 /* With Increase contrast on, the focused field's edge takes the ink colour at full strength. */
 html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   border-color: var(--foreground);
@@ -6182,7 +6172,7 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
 /* What an empty field says of itself goes as the field is tapped, so nothing stands under the caret, and is back if it is left
    empty. A search, and the box a message is written in, keep theirs until something is typed. */
 :is(input, textarea)::placeholder { transition: opacity 140ms ease-out; }
-:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is([data-search-field], [data-composer-root], [data-date-parts], [data-huge]) *):focus::placeholder { opacity: 0; }
+:is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is(.notched, [data-search-field], [data-composer-root], [data-date-parts], [data-huge]) *):focus::placeholder { opacity: 0; }
 /* The terms, the privacy notes and the grievance page (legal-shell.tsx): the title and its lead on the page, then each part on a
    card of its own. */
 .legal-parts { display: flex; flex-direction: column; gap: 14px; }

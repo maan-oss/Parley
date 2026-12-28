@@ -1,5 +1,9 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.layout.onGloballyPositioned
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.glass
@@ -72,16 +76,16 @@ import kotlinx.coroutines.launch
  * sit over an invitation, and rests at the height of what it holds (up to most of the screen, where it scrolls).
  */
 internal object InviteSheets {
-    private class Spec(val title: String, val done: String?, val onDone: (() -> Unit)?, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
+    private class Spec(val title: String, val done: String?, val onDone: (() -> Unit)?, val still: Boolean, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
 
     private var current by mutableStateOf<Spec?>(null)
     private var leaving by mutableStateOf(false)
     // The pages that could draw it, the newest last: only that one does (a plan being changed lies over the plan's own page).
     private val hosts = mutableStateListOf<Any>()
 
-    fun show(title: String, done: String? = null, onDone: (() -> Unit)? = null, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+    fun show(title: String, done: String? = null, onDone: (() -> Unit)? = null, still: Boolean = false, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
         leaving = false
-        current = Spec(title, done, onDone, content)
+        current = Spec(title, done, onDone, still, content)
     }
 
     /** Gone at once (a test starting afresh, an account signed out). */
@@ -103,14 +107,26 @@ internal object InviteSheets {
         }
         androidx.activity.compose.BackHandler { close() }
         val ground = androidx.compose.ui.graphics.lerp(PlanTint.deep(tint), Color(0xFF1D1D21), 0.5f)
+        val typing = remember(s) { Typing() }
+        val keys = androidx.compose.foundation.layout.WindowInsets.ime
+        val d = androidx.compose.ui.platform.LocalDensity.current
+        // `still`: the phone's keys lie over the sheet's own, and it goes up only by what the field being typed in lacks.
+        val lift = {
+            val f = typing.field; val sheet = typing.sheet
+            if (!s.still || f == null || !f.isAttached || sheet == null || !sheet.isAttached) 0f
+            else (sheet.localBoundingBoxOf(f, clipBounds = false).bottom + 14f * d.density + keys.getBottom(d) - sheet.size.height).coerceAtLeast(0f).coerceAtMost(keys.getBottom(d).toFloat())
+        }
         Box(Modifier.fillMaxSize().zIndex(6f)) {
             Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.45f)).pointerInput(Unit) { detectTapGestures { close() } })
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.92f).dp)
-                    .graphicsLayer { translationY = (1f - shown.value) * size.height + drag.value }
+                    .graphicsLayer { translationY = (1f - shown.value) * size.height + drag.value - lift() }
+                    .onGloballyPositioned { typing.sheet = it }
+                    // Lifted off the screen's foot, its ground goes on under it to there.
+                    .then(if (s.still) Modifier.drawBehind { val l = lift(); if (l > 0f) drawRect(ground, androidx.compose.ui.geometry.Offset(0f, size.height - 1f), androidx.compose.ui.geometry.Size(size.width, l + 1f)) } else Modifier)
                     .clip(RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(ground)
                     .pointerInput(Unit) { detectTapGestures { } }
-                    .imePadding().navigationBarsPadding(),
+                    .then(if (s.still) Modifier else Modifier.imePadding()).navigationBarsPadding(),
             ) {
                 // The grabber and the bar: this part pulls the sheet down.
                 Column(
@@ -135,7 +151,7 @@ internal object InviteSheets {
                         ) { Txt(s.done, P.type.subhead.copy(fontSize = 15.sp), color = P.colors.metalText, weight = FontWeight.Bold) }
                     }
                 }
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { s.content(this, close) }
+                androidx.compose.runtime.CompositionLocalProvider(LocalTyping provides typing) { Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { s.content(this, close) } }
             }
         }
     }
@@ -144,11 +160,17 @@ internal object InviteSheets {
 /** A group of rows on a sheet, as an iPhone's inset grouped list draws them: a shade lighter than the sheet, softly rounded. */
 internal fun Modifier.inviteGroup(): Modifier = this.clip(RoundedCornerShape(18.dp)).background(Color.White.copy(alpha = 0.08f))
 
+/** On a sheet with a pad of its own keys: where the field being typed in is, so the phone's keys come over that pad and nothing else moves. */
+private class Typing { var field by mutableStateOf<androidx.compose.ui.layout.LayoutCoordinates?>(null); var sheet: androidx.compose.ui.layout.LayoutCoordinates? = null }
+private val LocalTyping = androidx.compose.runtime.staticCompositionLocalOf<Typing?> { null }
+
 /** A text field on a sheet: its hint where the words will go, body size (17), in a group of its own. */
 @Composable
 internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String, lines: Int = 1, max: Int = 200, capitalize: Boolean = true, onDone: (() -> Unit)? = null) {
     val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, color = Color.White)
-    Box(Modifier.fillMaxWidth().heightIn(min = if (lines > 1) (22 * lines + 28).dp else 50.dp).fieldGlass(P.colors, many = lines > 1).padding(horizontal = 20.dp, vertical = 14.dp), contentAlignment = if (lines > 1) Alignment.TopStart else Alignment.CenterStart) {
+    val typing = LocalTyping.current
+    val here = remember { arrayOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
+    Box(Modifier.onGloballyPositioned { here[0] = it }.onFocusChanged { if (it.hasFocus) typing?.field = here[0] }.fillMaxWidth().heightIn(min = if (lines > 1) (22 * lines + 28).dp else 50.dp).fieldGlass(P.colors, many = lines > 1).padding(horizontal = 20.dp, vertical = 14.dp), contentAlignment = if (lines > 1) Alignment.TopStart else Alignment.CenterStart) {
         val away = app.parley.android.ui.components.rememberHint()
         if (value.isEmpty()) away.Show { Txt(hint, style.copy(color = Color.White.copy(alpha = 0.5f)), maxLines = lines) }
         BasicTextField(

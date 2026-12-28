@@ -98,17 +98,20 @@ fun FillBar(
     words: String, on: Boolean, share: Float?, value: String?, enabled: Boolean = true, square: Boolean = false,
     ink: Color = P.colors.foreground, onInk: Color = P.colors.background, right: Boolean? = null, bold: Boolean = on, haptic: Boolean = true, onTap: () -> Unit,
 ) {
-    val fill by animateFloatAsState(share?.coerceIn(0f, 1f) ?: 0f, Motion.springOf(0.5f, 0.1f), label = "fill")
-    val tick by animateFloatAsState(if (on || right == true) 1f else 0f, Motion.springOf(0.3f, 0.35f), label = "tick")
-    val deep by animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(220), label = "deep")
-    val round by animateDpAsState(12.dp, label = "round")
+    // Read as it is drawn: a vote is a few draws and nothing composed again.
+    val fill = animateFloatAsState(share?.coerceIn(0f, 1f) ?: 0f, Motion.springOf(0.36f, 0.08f), label = "fill")
+    val tick by animateFloatAsState(if (on || right == true) 1f else 0f, Motion.springOf(0.24f, 0.3f), label = "tick")
+    val deep = animateFloatAsState(if (on) 1f else 0f, androidx.compose.animation.core.tween(120), label = "deep")
+    val round = 12.dp
+    val c = P.colors
+    val ground = if (ink == c.bubbleOutText || ink == c.foreground) app.parley.android.ui.theme.shade(ink, 0.065f) else ink.copy(alpha = 0.06f)
     val mark = if (square) RoundedCornerShape(6.dp) else CircleShape
     val tone = when (right) { true -> Color(0xFF22A06B); false -> Color(0xFFE5484D); null -> ink }
     Row(
         Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(round)).semantics { selected = on }
             .drawBehind {
-                drawRect(ink, alpha = 0.055f)
-                if (fill > 0.001f) drawRoundRect(tone, size = Size(size.width * fill, size.height), cornerRadius = CornerRadius(round.toPx()), alpha = 0.10f + 0.10f * deep)
+                drawRect(ground)
+                if (fill.value > 0.001f) drawRoundRect(tone, size = Size(size.width * fill.value, size.height), cornerRadius = CornerRadius(round.toPx()), alpha = 0.13f + 0.12f * deep.value)
             }
             .press(enabled = enabled, scaleTo = 0.98f, haptic = haptic, onClick = onTap).heightIn(min = 42.dp).padding(horizontal = 11.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
