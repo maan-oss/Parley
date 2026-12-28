@@ -13,6 +13,7 @@ import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
+import { SwipeAway } from "./swipe-away";
 import { useApp, useGroupView } from "./provider";
 import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, useIsSplit, useHoverGlide, PickMark } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
@@ -385,6 +386,7 @@ export function CallsScreen() {
             const callBack = () => (grp ? router.push(groupCallHref(grp.id, c.media, group.live[grp.id])) : void dial(c.userId, c.media));
             return (
               <motion.li key={c.id} layout="position" layoutDependency={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
+                <SwipeAway enabled={!choosing} onGone={() => removeRow(c.id)}>
                 <div
                   data-call-row={c.id}
                   style={pickPad(choosing)}
@@ -440,6 +442,7 @@ export function CallsScreen() {
                     onClick={callBack}
                   />
                 </div>
+                </SwipeAway>
               </motion.li>
             );
           })}

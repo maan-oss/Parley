@@ -10,7 +10,7 @@
 // from the server with no cookie, referrer, account or browser in it. A GIF sent from search reaching the phone as a
 // sealed clip from /media that loops silently with GIF on it, kept under Recent, added to Your GIFs from the chat and
 // sent back from there. Make a GIF: a nine-second clip with sound cut to four seconds on its filmstrip, arriving without
-// sound, and kept under Made by you. The video send screen's GIF switch for a short clip, and none for a long one. The
+// sound, and kept under Your GIFs. The video send screen's GIF switch for a short clip, and none for a long one. The
 // sticker maker's Add text (face, colour, outline) on a photo; animated stickers from a video and from a GIF arriving as
 // animated WebP; Your stickers sent as one pack, added on the phone with one tap and sent again from the pack's section.
 // None of the GIF's GIPHY details, the pack's name or the files' plain bytes in the server's storage. Reduced motion
@@ -276,7 +276,7 @@ try {
   await B.getByLabel("Message", { exact: true }).click();
   await openPanel(B, "GIFs");
   await gifView(B, "Your GIFs");
-  const fav = B.locator('[data-section=favourites] [data-gif-tile^="m-"]').first();
+  const fav = B.locator('[data-section=yours] [data-gif-tile^="m-"]').first();
   await check("it is under Favourites, kept on the phone", fav.waitFor({ timeout: 5000 }));
   await B.waitForTimeout(400);
   await shot(B, "5-b-your-gifs.png");
@@ -314,7 +314,7 @@ try {
   log(made.duration > 3.5 && made.duration < 4.5, "four seconds of it, as cut", made.duration.toFixed(2));
   await openPanel(A, "GIFs");
   await gifView(A, "Your GIFs");
-  await check("it's kept under Made by you", A.locator("[data-section=made] [data-gif-tile]").first().waitFor({ timeout: 5000 }));
+  await check("it's kept under Your GIFs", A.locator("[data-section=yours] [data-gif-tile]").first().waitFor({ timeout: 5000 }));
   await A.keyboard.press("Escape");
 
   // ----- 5. The video send screen's GIF switch -----
