@@ -23,6 +23,8 @@ import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
 import { NightGlow, StepBars, WaveTitle } from "./night";
+import { usePathname } from "next/navigation";
+import { setPageTheme } from "@/lib/theme";
 import { InsecureBar } from "./insecure-bar";
 import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
@@ -185,6 +187,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [proving, setProving] = useState<PhoneProofConfig | null>(proof);
   // Made with Google or Apple (oauthSignIn): its proof stands in for a password, so that screen is skipped.
   const [oauth, setOauth] = useState<string | null>(null);
+  // Opened by way of another address (an old link, a page that needs signing in), the page was painted for that one first.
+  // The address turns to this page's only after it is drawn, so it is painted a moment later.
+  const path = usePathname();
+  useEffect(() => {
+    const timer = setTimeout(() => setPageTheme(), 0);
+    return () => clearTimeout(timer);
+  }, [path]);
   useEffect(() => {
     if (proving) return;
     void phoneProof().then(setProving, () => {});

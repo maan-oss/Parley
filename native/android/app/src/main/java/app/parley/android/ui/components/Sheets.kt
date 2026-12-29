@@ -444,7 +444,8 @@ object Sheets {
                         }
                         entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 16.dp)) }
                     } else Spacer(Modifier.height(16.dp))
-                    androidx.compose.runtime.CompositionLocalProvider(LocalSheet provides entry.spec) {
+                    androidx.compose.runtime.CompositionLocalProvider(LocalSheet provides entry.spec, LocalGlassSource provides null) {
+                        // (Glass in a drawer lies on the drawer's own even ground: there is nothing behind it to look through to but a stain of the page.)
                         entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
                     }
                     if (entry.spec.footer != null && !keysUp) Spacer(Modifier.height(with(density) { footH.toDp() }))

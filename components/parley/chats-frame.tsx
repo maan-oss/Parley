@@ -469,7 +469,7 @@ function SheetPages({ path, children }: { path: string; children: ReactNode }) {
         exit="out"
         // In the sheet the header has no status bar to keep clear of (its room is the sheet's own top), and the big name beside the
         // back arrow moves up with it: left at the status bar's height, it sat under the search field (globals.css, .big-title).
-        className={cn("absolute inset-0 flex min-h-0 flex-col bg-background [&_.sub-header]:min-h-[52px] [&_.sub-header]:pt-1 [&_.sub-header>.big-title]:!top-1 [&_.sub-header>.big-sub]:!top-11 [&_.sub-header[data-big-sub]]:!min-h-[70px]", forward ? "z-[1]" : "z-0")}
+        className={cn("sheet-page absolute inset-0 flex min-h-0 flex-col bg-background [&_.sub-header]:min-h-[52px] [&_.sub-header]:pt-1 [&_.sub-header>.big-title]:!top-1 [&_.sub-header>.big-sub]:!top-11 [&_.sub-header[data-big-sub]]:!min-h-[70px]", forward ? "z-[1]" : "z-0")}
       >
         {children}
       </motion.div>

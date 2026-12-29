@@ -4003,6 +4003,9 @@ function Mention({ id, label, state, mine, onOpen }: { id: Id; label: string; st
   );
 }
 
+// A home page is often titled with the site's own name: it is said once.
+const sameName = (a: string, b: string | undefined) => a.trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+
 // A link's card: the page's picture, site name, title and two lines of description. A wide picture runs
 // across the top; a small or square one sits beside the words.
 function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: boolean; className?: string }) {
@@ -4027,7 +4030,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
       )}
       <span className="flex items-start gap-3 px-3 pt-2 pb-2.5">
         <span className="min-w-0 flex-1">
-          {preview.site && <span className="block truncate text-[12px] font-medium opacity-70">{preview.site}</span>}
+          {preview.site && !sameName(preview.site, preview.title) && <span className="block truncate text-[12px] font-medium opacity-70">{preview.site}</span>}
           <span dir="auto" className="mt-0.5 line-clamp-2 text-[14px] leading-snug font-semibold">{preview.title}</span>
           {preview.description && <span dir="auto" className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug opacity-75">{preview.description}</span>}
         </span>

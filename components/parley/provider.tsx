@@ -52,7 +52,7 @@ import { toneFor, vibrationFor, silentChat } from "@/lib/chat-sound";
 import { listenForTaps, setFeelSound, setHapticsOn, vibrate } from "@/lib/haptics";
 import { openedReminders } from "./reminder-store";
 import { keepLoadedHistory } from "@/lib/message-pages";
-import { checkDevices, ownDevice, signingOut } from "@/lib/e2e/client";
+import { checkDevices, ownDevice, plainFor, signingOut } from "@/lib/e2e/client";
 import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
@@ -1185,6 +1185,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         ctime("seal-start", op.type === "insert" ? op.message.id : undefined, opKind);
         const out = await sealSeeingAll(op);
         ctime("sealed", op.type === "insert" ? op.message.id : undefined, opKind);
+        // The card of a link in it was fetched as it was sealed: the sender sees it too, not only the people it went to.
+        if (op.type === "insert" && op.message.kind === "text" && !op.message.meta.viewOnce && !op.message.meta.preview && !("ok" in out)) {
+          const card = (await plainFor(op.message.id).catch(() => undefined))?.meta.preview as Message["meta"]["preview"];
+          if (card) dispatch({ type: "linkPreview", messageId: op.message.id, preview: card });
+        }
         return out;
       });
       sealing.current = sealedEarly.catch(() => undefined);

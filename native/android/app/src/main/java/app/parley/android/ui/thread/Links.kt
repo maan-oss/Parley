@@ -146,7 +146,8 @@ fun LinkCard(card: LinkCardInfo, fg: Color, muted: Color, modifier: Modifier = M
             Column(Modifier.weight(1f)) {
                 if (card.title.isNotEmpty()) Txt(card.title, P.type.subhead, color = fg, weight = FontWeight.SemiBold, maxLines = 2)
                 if (card.description.isNotEmpty()) Txt(card.description, P.type.footnote, color = muted, maxLines = 2)
-                Txt(host, P.type.caption.copy(fontWeight = FontWeight.Normal), color = muted, maxLines = 1)
+                // A home page is often titled with the site's own name: it is said once, and the address stands in its place.
+                Txt(if (host.equals(card.title.trim(), ignoreCase = true)) card.url.substringAfter("://").substringBefore('/').removePrefix("www.") else host, P.type.caption.copy(fontWeight = FontWeight.Normal), color = muted, maxLines = 1)
             }
         }
     }

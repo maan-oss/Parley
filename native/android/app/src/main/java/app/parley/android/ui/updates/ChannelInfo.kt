@@ -573,6 +573,9 @@ private fun followers(ch: JSONObject, does: ChannelDoes?, adding: Boolean = fals
     val owner = ch.optString("role") == "owner"
     var query by remember { mutableStateOf("") }
     var people by remember { mutableStateOf<List<JSONObject>?>(null) }
+    // Whose channel it is follows it too and is counted, so they are in the list, first; nobody can take them off.
+    var boss by remember { mutableStateOf<JSONObject?>(null) }
+    if (!adding) LaunchedEffect(Unit) { boss = repo.action("channelAdmins", JSONArray().put(id).toString())?.optJSONObject("owner") }
     LaunchedEffect(query) {
         if (query.isNotBlank()) delay(220)
         people = repo.action("channelSubscribers", JSONArray().put(id).put(query.trim()).toString())?.items("people") ?: emptyList()
@@ -594,6 +597,7 @@ private fun followers(ch: JSONObject, does: ChannelDoes?, adding: Boolean = fals
         SearchField(query, { query = it }, t("channels.info.searchFollowers"))
         Spacer(Modifier.height(10.dp))
         val list = people
+        if (list != null && query.isBlank()) boss?.let { PersonLine(it, t("channels.comments.ownerTag")) }
         if (list == null) Skeleton(SkeletonKind.Rows, 4)
         else if (list.isEmpty()) Txt(t(if (query.isBlank()) "channels.info.noFollowers" else "channels.info.noFollowerMatch"), P.type.subhead, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(top = 28.dp))
         else list.forEach { p ->

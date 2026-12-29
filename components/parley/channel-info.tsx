@@ -415,6 +415,16 @@ function FollowersSheet({ open, channel, onClose, onPatch }: { open: boolean; ch
   const [query, setQuery] = useState("");
   const [people, setPeople] = useState<ChannelPerson[] | null>(null);
   const [menu, setMenu] = useState<{ person: ChannelPerson; x: number; y: number } | null>(null);
+  // Whose channel it is follows it too and is counted, so they are in the list, first; nobody can take them off.
+  const [boss, setBoss] = useState<ChannelPerson | null>(null);
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    void answered(() => channelAdmins(channel.id)).then((res) => live && res.ok && setBoss(res.owner));
+    return () => {
+      live = false;
+    };
+  }, [open, channel.id]);
   const needle = query.trim();
   useEffect(() => {
     if (!open) return;
@@ -437,6 +447,16 @@ function FollowersSheet({ open, channel, onClose, onPatch }: { open: boolean; ch
   return (
     <PickerSheet open={open} onClose={onClose} title={t("channels.insights.followers")} tall>
       <SearchField value={query} onChange={setQuery} placeholder={t("channels.info.searchFollowers")} />
+      {people !== null && !needle && boss && (
+        <div className="flex items-center gap-3.5 px-0 pt-4 pb-2">
+          <Avatar name={boss.name} hue={boss.hue} photo={boss.photo || undefined} size={44} />
+          <span className="min-w-0 flex-1">
+            <span dir="auto" className="block truncate text-[16px] font-medium">{boss.name}</span>
+            <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{boss.handle}</bdi></span>
+          </span>
+          <span className="text-[13px] text-muted-foreground">{t("channels.comments.ownerTag")}</span>
+        </div>
+      )}
       {people === null ? (
         <Skeleton kind="rows" count={4} className="pt-3" />
       ) : people.length === 0 ? (

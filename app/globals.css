@@ -1646,12 +1646,17 @@ html:is([data-contrast="high"], [data-power-save="true"]),
 :root.dark.black {
   --page-light: none;
 }
-:is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="max-split:bg-background"], [class~="split:bg-background"], [class~="split:bg-surface"]) {
+/* In a sheet the page stands under the sheet's own handle, on its flat ground: with light of its own its top edge showed as a line. */
+.sheet-page,
+.sheet-page :is(.bg-background, .bg-surface) {
+  background-image: none !important;
+}
+:is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="max-split:bg-background"], [class~="split:bg-background"], [class~="split:bg-surface"], [class~="md:bg-surface"]) {
   background-image: var(--page-light);
 }
 /* On a wide screen the panes stand side by side: one light over the whole window, so it doesn't start again in each of them. */
 @media (min-width: 48rem) and (hover: hover) {
-  :is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="split:bg-background"], [class~="split:bg-surface"]) {
+  :is(html, .app-canvas, .bg-background:is(.inset-0, .flex-1), .bg-surface:is(.inset-0, .flex-col), [class~="split:bg-background"], [class~="split:bg-surface"], [class~="md:bg-surface"]) {
     background-color: var(--background);
     background-attachment: fixed;
   }

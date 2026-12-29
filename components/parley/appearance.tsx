@@ -166,9 +166,11 @@ export function StopSlider({
   );
   return (
     <div className="flex items-center gap-[22px] py-1">
-      <span aria-hidden className="shrink-0 text-muted-foreground">
-        {start}
-      </span>
+      {start && (
+        <span aria-hidden className="shrink-0 text-muted-foreground">
+          {start}
+        </span>
+      )}
       <div
         ref={track}
         role="slider"
