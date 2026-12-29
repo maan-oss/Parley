@@ -181,6 +181,7 @@ fun ConnectScreen(nav: Navigator) {
         cardsFailed = false
         cards = (0 until list.length()).map { list.getJSONObject(it) }
     }
+    LaunchedEffect(Unit) { repo.linkEvents.collect { if (it.has("connections")) reload++ } }
     LaunchedEffect(reload) {
         val res = repo.action("meetRequests", "[]")
         if (res == null) { listsFailed = true; return@LaunchedEffect }

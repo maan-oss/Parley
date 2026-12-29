@@ -1,5 +1,6 @@
 package app.parley.android.data
 
+import kotlinx.coroutines.flow.first
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.util.LruCache
@@ -85,7 +86,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             is EngineEvent.Connection -> _online.value = event.online
             is EngineEvent.Call -> app.parley.android.calls.Calls.onEvent(event.json)
             is EngineEvent.Group -> app.parley.android.calls.GroupCalls.onEvent(event.json)
-            is EngineEvent.Link -> try { linkEvents.tryEmit(org.json.JSONObject(event.json)) } catch (e: Exception) {}
+            is EngineEvent.Link -> try { org.json.JSONObject(event.json).optString("fileBack").takeIf { it.isNotEmpty() }?.let { id -> filesBack.update { it + (id to ((it[id] ?: 0) + 1)) } }; linkEvents.tryEmit(org.json.JSONObject(event.json)) } catch (e: Exception) {}
             is EngineEvent.Upload -> {
                 val f = if (event.total > 0uL) (event.sent.toDouble() / event.total.toDouble()).toFloat() else 0f
                 uploads.update { if (f >= 1f) it - event.messageId else it + (event.messageId to f) }
@@ -929,9 +930,36 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         return try { coming.await() } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { null }
     }
 
+    /** Files that came back to the server from someone's device after it had let them go, and how many times. */
+    private val filesBack = MutableStateFlow<Map<String, Int>>(emptyMap())
+
+    /**
+     * What [get] fetches of [src]. A file the server has let go (nobody opened it for a month) is asked for in its chat by the engine,
+     * and got once somebody's device has sent it back: waited for here, for as long as whoever wants it does.
+     */
+    suspend fun <T> comingBack(src: String, onWait: () -> Unit = {}, get: suspend () -> T): T {
+        val id = src.substringAfterLast('/')
+        while (true) {
+            val seen = filesBack.value[id] ?: 0
+            try { return get() } catch (e: EngineException) {
+                if (e.code() != "media.gone") throw e
+                onWait()
+                filesBack.first { (it[id] ?: 0) > seen }
+            }
+        }
+    }
+
+    /** A file saved where it is opened from. False when it can't be had; one gone from the server is waited for some minutes, and says so. */
+    suspend fun saveFile(src: String, path: String): Boolean = try {
+        kotlinx.coroutines.withTimeoutOrNull(5 * 60_000L) {
+            comingBack(src, { app.parley.android.ui.components.Toasts.show(t("media.fromChat")) }) { engine.saveMedia(src, path) }
+            true
+        } ?: false
+    } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { false }
+
     private suspend fun loadPicture(src: String, maxSide: Int): Bitmap? {
         pictures.get(src)?.let { if (maxOf(it.width, it.height) >= maxSide || src in wholePictures) return it }
-        val bytes = try { engine.media(src) } catch (e: Exception) { return null }
+        val bytes = try { comingBack(src) { engine.media(src) } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { return null }
         Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
         val bmp = decodeAt(bytes, maxSide, src) ?: return null
         pictureLock.withLock { val kept = pictures.get(src); if (kept == null || maxOf(kept.width, kept.height) < maxOf(bmp.width, bmp.height)) pictures.put(src, bmp) }

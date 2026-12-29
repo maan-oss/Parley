@@ -818,12 +818,7 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
                 opening = true
                 scope.launch {
                     val file = app.parley.android.data.Documents.fileFor(context, m.id, name)
-                    val ok = file.exists() || try {
-                        repo.engine.saveMedia(m.media.first().src, file.absolutePath)
-                        true
-                    } catch (e: Exception) {
-                        false
-                    }
+                    val ok = file.exists() || repo.saveFile(m.media.first().src, file.absolutePath)
                     opening = false
                     if (!ok) app.parley.android.ui.components.Toasts.show(t("thread.native.docFailed"))
                     else if (!app.parley.android.data.Documents.open(context, file, m.media.first().mime)) app.parley.android.ui.components.Toasts.show(t("thread.native.noApp"))

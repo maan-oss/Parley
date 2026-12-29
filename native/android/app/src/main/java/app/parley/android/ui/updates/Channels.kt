@@ -595,6 +595,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     val scope = rememberCoroutineScope()
     var thread by remember { mutableStateOf<JSONObject?>(null) }
     var tick by remember { mutableIntStateOf(0) }
+    LaunchedEffect(postId) { repo.linkEvents.collect { if (it.optString("channelPost") == postId) tick++ } }
     LaunchedEffect(tick) { thread = repo.load("channelComments", JSONArray().put(postId).toString()).optJSONObject("thread") ?: JSONObject() }
     val comments = thread?.list("comments").orEmpty()
     PillPage(Modifier.imePadding(), header = { BackHeader(t("channels.comments.title"), onBack = { nav.pop() }) }) { top, fade -> Column(Modifier.fillMaxSize()) {

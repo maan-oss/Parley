@@ -120,7 +120,7 @@ object VoicePlayer {
                 })
                 if (!f.exists()) {
                     f.parentFile?.mkdirs()
-                    val bytes = try { ParleyApp.instance.repo.engine.media(src) } catch (e: Exception) { return@withContext null }
+                    val bytes = try { ParleyApp.instance.repo.comingBack(src, { app.parley.android.ui.components.Toasts.show(t("media.fromChat")) }) { ParleyApp.instance.repo.engine.media(src) } } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { return@withContext null }
                     app.parley.android.data.Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
                     // Whole or not at all: cut off half way, the half would be what plays from then on.
                     val part = File(f.path + ".part")

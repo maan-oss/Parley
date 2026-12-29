@@ -146,7 +146,7 @@ fun GifBlock(m: uniffi.parley_core.MessageRow, maxWidth: androidx.compose.ui.uni
                     val f = java.io.File(context.cacheDir, "gif/${m.id}.mp4")
                     if (!f.exists()) {
                         f.parentFile?.mkdirs()
-                        val ok = try { repo.engine.saveMedia(media.src, f.absolutePath); true } catch (e: Exception) { false }
+                        val ok = repo.saveFile(media.src, f.absolutePath)
                         if (!ok) { f.delete(); return@withContext null }
                     }
                     f

@@ -196,6 +196,29 @@ class FixShots {
         compose.mainClock.autoAdvance = true
     }
 
+    /** Hung up before the server had placed it, a call doesn't ring on; and one answered on another device stops ringing here. */
+    @Test fun callsLetGo() {
+        val (r, f) = chat()
+        // (Both have written: his calls and hers ring.)
+        val said = f.sendText(r, "Hi", null); waitFor("his words") { repo.engine.messages(r, null, 9).any { it.id == said } }
+        val heard = java.util.Collections.synchronizedList(ArrayList<org.json.JSONObject>())
+        f.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) { if (event is EngineEvent.Call) heard += org.json.JSONObject(event.json) } })
+        val calls = app.parley.android.calls.Calls
+        calls.start(f.me()!!.id, false); calls.hangUp()
+        waitFor("it over there") { heard.any { it.optString("kind") == "ended" } || heard.none { it.optString("kind") == "ring" } && calls.view.value.let { it == null || it.phase == app.parley.android.calls.Calls.Phase.Ended } }
+        settle(3000)
+        val rang = heard.filter { it.optString("kind") == "ring" }.map { it.optString("callId") }
+        check(rang.all { id -> heard.any { it.optString("kind") == "ended" && it.optString("callId") == id } }) { "still ringing over there: $heard" }
+        check(calls.view.value.let { it == null || it.phase == app.parley.android.calls.Calls.Phase.Ended }) { "still in a call here" }
+        settle(2000)
+        val ring = org.json.JSONObject().put("kind", "ring").put("callId", "c-1").put("media", "voice").put("from", org.json.JSONObject().put("id", f.me()!!.id).put("name", "Hitarth Shah").put("hue", 1).put("photo", ""))
+        calls.onEvent(ring.toString()); waitFor("ringing") { calls.view.value?.phase == app.parley.android.calls.Calls.Phase.Incoming }
+        calls.onEvent(org.json.JSONObject().put("kind", "live").put("callId", "c-1").put("on", "unknown").toString()); settle(500)
+        check(calls.view.value?.phase == app.parley.android.calls.Calls.Phase.Incoming) { "it stopped for a device that didn't say" }
+        calls.onEvent(org.json.JSONObject().put("kind", "live").put("callId", "c-1").put("on", "elsewhere").toString())
+        waitFor("quiet") { calls.view.value == null }
+    }
+
     /** Words typed and not sent stay in the chat, show in the list, and wait while another message is edited. */
     @Test fun drafts() {
         val (r, _) = chat()

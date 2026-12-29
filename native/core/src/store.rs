@@ -228,6 +228,14 @@ impl Store {
         self.with(|c| c.execute("UPDATE messages SET opened = ?2 WHERE id = ?1", params![id, opened.to_string()]).map(|_| ()))
     }
 
+    /// The chat a file came in: the one with a message that names it.
+    pub fn chat_of_file(&self, id: &str) -> Option<String> {
+        if id.is_empty() || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+            return None;
+        }
+        self.with(|c| c.query_row("SELECT chat_id FROM messages WHERE instr(COALESCE(opened, raw), ?1) > 0 OR instr(raw, ?1) > 0 ORDER BY created_at DESC LIMIT 1", params![id], |r| r.get::<_, String>(0)).optional()).ok().flatten()
+    }
+
     pub fn message(&self, id: &str) -> Option<(Value, Option<Value>)> {
         self.with(|c| {
             c.query_row("SELECT raw, opened FROM messages WHERE id = ?1", params![id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?))).optional()

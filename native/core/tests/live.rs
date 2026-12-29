@@ -902,6 +902,80 @@ fn a_failed_message_goes_with_try_again_after_no_signal() {
 }
 
 /// An update kept in the archive reaches the account's other device, and one deleted on either goes from both.
+/// Keeps what the engine says about calls.
+struct Hears(std::sync::Mutex<Vec<serde_json::Value>>);
+impl EngineListener for Hears {
+    fn on_event(&self, e: EngineEvent) {
+        if let EngineEvent::Call { json } | EngineEvent::Link { json } = e {
+            self.0.lock().unwrap().push(serde_json::from_str(&json).unwrap());
+        }
+    }
+}
+
+/// A file the server has let go (nobody opened it for a month) comes back from a phone that kept it when another asks. Needs the
+/// test database (PARLEY_DB), to let the file go.
+#[test]
+fn a_file_gone_from_the_server_comes_back_from_a_phone() {
+    let db = std::env::var("PARLEY_DB").unwrap_or_else(|_| "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e".into());
+    let sql = |q: &str| std::process::Command::new("psql").args([&db, "-tAc", q]).output().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string()).expect("psql");
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (a, _, _) = fresh(&rt, "ana");
+    let (b, b_handle, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb)).expect("open direct");
+    let data: Vec<u8> = (0..13 * 1024 * 1024 + 11).map(|i| ((i * 17 + i / 1000) % 253) as u8).collect();
+    let dir = std::env::temp_dir().join(format!("parley-big-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("in.mp4"), &data).unwrap();
+    let id = a.send_file(chat.clone(), "video".into(), dir.join("in.mp4").to_string_lossy().into(), "video/mp4".into(), "{\"duration\":3,\"w\":640,\"h\":360}".into(), String::new(), None, None, String::new()).unwrap();
+    wait_for(&rt, "Ben has it", || b.messages(chat.clone(), None, 9).iter().any(|m| m.id == id && !m.waiting && !m.media.is_empty()));
+    let src = b.messages(chat.clone(), None, 9).into_iter().find(|m| m.id == id).unwrap().media[0].src.clone();
+    rt.block_on(b.save_media(src.clone(), dir.join("ben.mp4").to_string_lossy().into())).expect("Ben opens it");
+    let later = second_device(&rt, &b_handle);
+    let hears = Arc::new(Hears(Default::default()));
+    later.set_listener(hears.clone());
+    wait_for(&rt, "it waits on the new device", || later.messages(chat.clone(), None, 9).iter().any(|m| m.id == id));
+    rt.block_on(later.call_action("askAgain".into(), serde_json::json!([id]).to_string())).expect("asked");
+    wait_for(&rt, "it opens there", || later.messages(chat.clone(), None, 9).iter().any(|m| m.id == id && !m.waiting && !m.media.is_empty()));
+    // The month passes.
+    let file = src.rsplit('/').next().unwrap().to_string();
+    sql(&format!("UPDATE media SET gone_at = 1 WHERE id = '{file}'"));
+    assert_eq!(sql(&format!("SELECT gone_at FROM media WHERE id = '{file}'")), "1");
+    let out = dir.join("later.mp4").to_string_lossy().to_string();
+    let first = rt.block_on(later.save_media(src.clone(), out.clone()));
+    assert!(format!("{first:?}").contains("media.gone"), "asked for, not there yet: {first:?}");
+    wait_for(&rt, "word that it is back", || hears.0.lock().unwrap().iter().any(|e| e["fileBack"] == file.as_str()));
+    assert_eq!(sql(&format!("SELECT gone_at IS NULL FROM media WHERE id = '{file}'")), "t");
+    rt.block_on(later.save_media(src, out.clone())).expect("it opens");
+    assert_eq!(std::fs::read(out).unwrap(), data, "the same bytes");
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+/// Answered on one device, a call stops ringing on this person's others: each hears that it is on elsewhere.
+#[test]
+fn a_call_answered_on_one_device_stops_ringing_on_the_other() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (a, _, _) = fresh(&rt, "ana");
+    let (b, b_handle, idb) = fresh(&rt, "ben");
+    let direct = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    a.send_text(direct.clone(), "Hello".into(), None).unwrap();
+    wait_for(&rt, "Ben has it", || !b.messages(direct.clone(), None, 5).is_empty());
+    // Someone he has answered: a contact, whose calls ring.
+    b.send_text(direct.clone(), "Hi".into(), None).unwrap();
+    wait_for(&rt, "Ana has it", || a.messages(direct.clone(), None, 5).iter().any(|m| m.body == "Hi"));
+    let tablet = second_device(&rt, &b_handle);
+    let (phone_hears, tablet_hears) = (Arc::new(Hears(Default::default())), Arc::new(Hears(Default::default())));
+    b.set_listener(phone_hears.clone());
+    tablet.set_listener(tablet_hears.clone());
+    std::thread::sleep(Duration::from_secs(1));
+    let call = rt.block_on(a.place_call(idb, "voice".into())).expect("placed").call_id;
+    let heard = |h: &Arc<Hears>, kind: &str, on: Option<&str>| h.0.lock().unwrap().iter().any(|e| e["kind"] == kind && e["callId"] == call.as_str() && on.map(|o| e["on"] == o).unwrap_or(true));
+    wait_for(&rt, "both ring", || heard(&phone_hears, "ring", None) && heard(&tablet_hears, "ring", None));
+    rt.block_on(tablet.answer_call(call.clone(), true, Some(serde_json::json!({ "kind": "answer", "sdp": "v=0\r\n" }).to_string()))).expect("answered");
+    wait_for(&rt, "the phone hears it is on elsewhere", || heard(&phone_hears, "live", Some("elsewhere")));
+    wait_for(&rt, "the tablet hears it is on there", || heard(&tablet_hears, "live", Some("here")));
+    a.hang_up(call.clone());
+}
+
 /// A message a device can't open (one from before it signed in) is asked for again, and the sender's app sends it once more for that
 /// device alone: one-to-one, and in a group with the session that opens it.
 #[test]

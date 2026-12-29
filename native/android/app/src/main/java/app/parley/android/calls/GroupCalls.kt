@@ -138,6 +138,14 @@ object GroupCalls {
         joinNow(live.callId, live.video)
     }
 
+    /** On from a one-to-one call into the room it moved to (someone was added to it), as it was: the camera, the microphone, the speaker. */
+    fun follow(linkId: String, camera: Boolean, muted: Boolean, speaker: Boolean) {
+        if (linkId.isEmpty() || _view.value.let { it != null && it.phase != Phase.Ended }) return
+        turn++
+        _view.value = View("", linkId, t("calls.log.groupCall"), 0, camera, Phase.Joining, cameraOn = camera, muted = muted, speaker = speaker)
+        joinNow("", camera) { ParleyApp.instance.repo.action("joinCallLink", org.json.JSONArray().put(linkId).put(true).put(tab).toString()) }
+    }
+
     /** Joins the group call this phone is ringing for. */
     fun accept() {
         val v = _view.value ?: return
@@ -266,13 +274,13 @@ object GroupCalls {
 
     // ----- Joining and the connections -----
 
-    private fun joinNow(callId: String, video: Boolean) {
+    private fun joinNow(callId: String, video: Boolean, ask: suspend () -> JSONObject? = { JSONObject(engine.joinGroupCall(callId, tab)) }) {
         val mine = turn
         scope.launch {
             if (turn != mine) return@launch
             open(_view.value?.cameraOn ?: video)
-            val res = try { JSONObject(engine.joinGroupCall(callId, tab)) } catch (e: Exception) { null }
-            if (turn != mine) return@launch gone(callId)
+            val res = try { ask() } catch (e: Exception) { null }
+            if (turn != mine) return@launch gone(callId.ifEmpty { res?.optString("callId").orEmpty() })
             if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantJoin"))
             update { it.copy(phase = Phase.Live, since = System.currentTimeMillis()) }
             listen()

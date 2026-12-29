@@ -111,6 +111,10 @@ pub struct Inner {
     draft_turns: std::sync::Mutex<HashMap<String, u64>>,
     drafts_due: std::sync::Mutex<HashMap<String, u64>>,
     draft_lock: tokio::sync::Mutex<()>,
+    /// Files to send back to the server ("": ask which are wanted), one at a time.
+    supply: std::sync::Mutex<Vec<String>>,
+    supply_lock: tokio::sync::Mutex<()>,
+    supplied: AtomicBool,
     typing_seq: AtomicU64,
     /// Files kept since this start, so the kept files are trimmed now and then rather than on every one.
     kept_writes: AtomicU64,
@@ -276,6 +280,9 @@ impl Engine {
             draft_turns: Default::default(),
             drafts_due: Default::default(),
             draft_lock: Default::default(),
+            supply: Default::default(),
+            supply_lock: Default::default(),
+            supplied: AtomicBool::new(false),
             typing_seq: AtomicU64::new(1),
             kept_writes: AtomicU64::new(0),
             calls: std::sync::Mutex::new(HashMap::new()),
@@ -2180,6 +2187,8 @@ impl Engine {
             "linkPreviewFor",
             // A message this phone can't open, asked for again (messages.tsx AskAgain).
             "askAgain",
+            // The room a one-to-one call moved to as the other person added someone (Calls.kt, "upgrade").
+            "joinCallLink",
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",
             "bumpKnock",
@@ -4201,6 +4210,17 @@ impl Inner {
             let handler = tokio::spawn(async move {
                 while let Some(ev) = rx.recv().await {
                     this.handle_event(ev).await;
+                    // Files to send back go on their own, so what else is heard isn't kept waiting for them.
+                    let supply: Vec<String> = this.supply.lock().unwrap().drain(..).collect();
+                    if !supply.is_empty() {
+                        let this = this.clone();
+                        tokio::spawn(async move {
+                            let _one = this.supply_lock.lock().await;
+                            for id in supply {
+                                if id.is_empty() { this.answer_wanted().await } else { this.send_file_back(&id).await }
+                            }
+                        });
+                    }
                 }
             });
             let events = self.api.events(&me, &self.client_id, self.away.load(Ordering::SeqCst), |ev| {
@@ -4241,6 +4261,10 @@ impl Inner {
     async fn handle_event(&self, ev: Value) {
         match s(&ev, "type") {
             "hello" => {
+                // What others in this person's chats were waiting for before Parley opened here, asked once a run.
+                if !self.supplied.swap(true, Ordering::SeqCst) {
+                    self.supply.lock().unwrap().push(String::new());
+                }
                 // Connected: whatever happened while away comes with one sync, and whatever was written meanwhile goes.
                 self.want_sync();
                 self.sends_wanted.notify_one();
@@ -4329,6 +4353,20 @@ impl Inner {
                     self.notify(EngineEvent::ChatsChanged);
                 }
             }
+            // A message's file whose bytes have left the server (lib/server/file-supply.ts): someone in the chat wants it, and this
+            // phone sends it back if it has it; or it is whole there again, and what waited for it opens it.
+            "file" => {
+                let id = s(&ev, "id").to_string();
+                if b(&ev, "back") {
+                    self.file_back(&id);
+                } else {
+                    self.supply.lock().unwrap().push(id);
+                }
+            }
+            // Someone said hi (or answered, or took it back), and a comment on a channel's post that is open: the screens showing them
+            // ask again.
+            "connections" => self.notify(EngineEvent::Link { json: json!({ "connections": true }).to_string() }),
+            "channel" => self.notify(EngineEvent::Link { json: json!({ "channelPost": s(&ev, "postId") }).to_string() }),
             "groupShare" => self.want_sync(),
             "vault" => {
                 self.want_sync();
@@ -4411,6 +4449,13 @@ impl Inner {
                 if let Some(with) = event.get("with").map(|w| s(w, "id").to_string()).filter(|w| !w.is_empty()) {
                     self.calls.lock().unwrap().insert(call_id.clone(), with);
                 }
+                // Whether the device the call is on is this one, or another of this person's ("unknown" from an older browser).
+                let on = match s(&event, "tab") {
+                    "" => "unknown",
+                    t if t == self.client_id => "here",
+                    _ => "elsewhere",
+                };
+                event["on"] = json!(on);
                 self.notify(EngineEvent::Call { json: event.to_string() });
             }
             "ended" | "declined" => {
@@ -5107,9 +5152,86 @@ impl Inner {
         drop(out);
         if broke || fetched.is_err() || idx != big.parts || !flushed {
             let _ = std::fs::remove_file(&tmp);
+            if let Err(ApiError::Status(202)) = fetched {
+                return Err(self.want_file(src).await);
+            }
             return Err(if broke { fail("media.badKey") } else { fetched.err().map(api_err).unwrap_or_else(|| fail("media.lost")) });
         }
-        std::fs::rename(&tmp, path).map_err(|_| fail("store"))
+        std::fs::rename(&tmp, path).map_err(|_| fail("store"))?;
+        // Where it is, to send it back from here should someone want it once the server's copy has gone.
+        let _ = self.store.set("kv", &format!("file:{id}"), &json!(path));
+        Ok(())
+    }
+
+    /// A file the server no longer holds: its chat is asked for it (askForFile), and "media.gone" says it may yet come.
+    async fn want_file(&self, src: &str) -> EngineError {
+        let id = src.rsplit('/').next().unwrap_or_default().to_string();
+        let Some(chat) = self.store.chat_of_file(&id) else { return fail("media.lost") };
+        match self.api.call("askForFile", json!([id, chat])).await {
+            Ok(res) if b(&res, "ok") => {
+                if b(&res, "back") {
+                    self.file_back(&id);
+                }
+                fail("media.gone")
+            }
+            Ok(_) => fail("media.lost"),
+            Err(e) => api_err(e),
+        }
+    }
+
+    fn file_back(&self, id: &str) {
+        self.notify(EngineEvent::Link { json: json!({ "fileBack": id }).to_string() });
+    }
+
+    /// Sends a file kept here back to the server, a part at a time, sealed exactly as it first was (the server checks each part's
+    /// hash). A large one isn't: this is a phone, on its own data.
+    async fn send_file_back(&self, id: &str) {
+        const MOST: usize = 64 * 1024 * 1024;
+        let Some(record) = self.store.get("media", id) else { return };
+        let Some(big) = crate::media::Parted::of(&record) else { return };
+        if big.size > MOST || b(&record, "once") {
+            return;
+        }
+        let sealed = {
+            use sha2::{Digest, Sha256};
+            let name: String = Sha256::digest(format!("/media/{id}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect();
+            std::fs::read(format!("{}/cache/media/{name}", self.dir.trim_end_matches('/'))).ok().filter(|f| f.len() == (0..big.parts).map(|i| big.sealed_len(i)).sum::<usize>())
+        };
+        let plain = match &sealed {
+            Some(_) => None,
+            None => self.store.get("kv", &format!("file:{id}")).and_then(|p| p.as_str().and_then(|p| std::fs::read(p).ok())).filter(|f| f.len() == big.size),
+        };
+        if sealed.is_none() && plain.is_none() {
+            return;
+        }
+        let mut at = 0usize;
+        for idx in 0..big.parts {
+            let part = match (&sealed, &plain) {
+                (Some(f), _) => f[at..at + big.sealed_len(idx)].to_vec(),
+                (None, Some(f)) => match big.seal(idx, &f[at..at + big.plain_len(idx)]) {
+                    Some(p) => p,
+                    None => return,
+                },
+                _ => return,
+            };
+            at += if sealed.is_some() { big.sealed_len(idx) } else { big.plain_len(idx) };
+            match self.api.put_bytes(&format!("/media/{id}/back/{idx}"), part).await {
+                Ok(res) if b(&res, "ok") => {
+                    if b(&res, "whole") {
+                        return;
+                    }
+                }
+                _ => return,
+            }
+        }
+    }
+
+    /// As Parley opens: files people in this person's chats are waiting for, sent back from here if this phone has them.
+    async fn answer_wanted(&self) {
+        let Ok(list) = self.api.call("wantedFiles", json!([])).await else { return };
+        for w in list.as_array().into_iter().flatten() {
+            self.send_file_back(s(w, "id")).await;
+        }
     }
 
     /// The insert as the server takes it: text and details sealed, only the clear parts of meta beside them.
@@ -6155,7 +6277,11 @@ impl Inner {
                 return Ok(b);
             }
         }
-        let bytes = self.api.get_bytes(src).await.map_err(api_err)?;
+        let bytes = match self.api.get_bytes(src).await {
+            Ok(b) => b,
+            Err(ApiError::Status(202)) => return Err(self.want_file(src).await),
+            Err(e) => return Err(api_err(e)),
+        };
         if !bytes.is_empty() {
             let _ = std::fs::create_dir_all(&dir);
             let part = format!("{path}.part");

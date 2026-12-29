@@ -297,7 +297,7 @@ private fun DocRow(m: MessageRow, onHold: () -> Unit) {
             opening = true
             scope.launch {
                 val file = Documents.fileFor(context, m.id, name)
-                val ok = file.exists() || try { repo.engine.saveMedia(media.src, file.absolutePath); true } catch (e: Exception) { false }
+                val ok = file.exists() || repo.saveFile(media.src, file.absolutePath)
                 opening = false
                 if (!ok) Toasts.show(t("thread.native.docFailed"))
                 else if (!Documents.open(context, file, media.mime)) Toasts.show(t("thread.native.noApp"))

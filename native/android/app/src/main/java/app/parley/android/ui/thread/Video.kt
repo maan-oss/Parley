@@ -85,7 +85,7 @@ fun VideoViewer(id: String, src: String, who: ViewerWho? = null, more: List<app.
             if (!f.exists()) {
                 f.parentFile?.mkdirs()
                 // Opened part by part as it arrives, straight to the file: a long clip never sits in memory whole.
-                val ok = try { ParleyApp.instance.repo.engine.saveMedia(src, f.absolutePath); true } catch (e: Exception) { false }
+                val ok = ParleyApp.instance.repo.saveFile(src, f.absolutePath)
                 if (!ok) {
                     failed = true
                     return@withContext null
@@ -129,7 +129,7 @@ internal suspend fun clipFile(context: android.content.Context, src: String): Fi
     val f = File(context.cacheDir, "video/" + src.substringAfterLast('/').filter { it.isLetterOrDigit() || it == '-' || it == '_' } + ".mp4")
     if (f.length() > 0) return@withContext f
     f.parentFile?.mkdirs()
-    try { ParleyApp.instance.repo.engine.saveMedia(src, f.absolutePath); f } catch (e: Exception) { null }
+    if (ParleyApp.instance.repo.saveFile(src, f.absolutePath)) f else null
 }
 
 /** It, playing in its place over its still: a tap pauses it and sets it going again, and at its end it gives way to the still. */

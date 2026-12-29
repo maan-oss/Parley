@@ -306,8 +306,52 @@ object Calls {
                     },
                 )
             }
+            // Answered or taken over on another device of this person's: it stops ringing here, or this side leaves without a word.
+            "live" -> if (v != null && v.callId == callId && v.phase != Phase.Ended && e.optString("on") == "elsewhere") {
+                if (v.phase == Phase.Incoming) { end("", quiet = true); _view.value = null } else end(app.parley.android.data.t("calls.native.moved"), quiet = true)
+            }
+            // The other person went on with it on another of their devices, which offers a connection of its own.
+            "handoff" -> if (v != null && v.callId == callId && (v.phase == Phase.Live || v.phase == Phase.Connecting)) scope.launch { takeHandoff(callId, turn) }
+            // The other person added someone: the call goes on in a room for all of them, and this phone goes there too.
+            "upgrade" -> if (v != null && v.callId == callId && v.phase != Phase.Ended) {
+                val room = e.optString("linkId")
+                val (muted, loud) = v.muted to v.speaker
+                end("", quiet = true)
+                _view.value = null
+                GroupCalls.follow(room, v.cameraOn, muted, loud)
+            }
             "signal" -> if (v != null && v.callId == callId) onSignal(callId, e.optJSONObject("payload") ?: return)
         }
+    }
+
+    private suspend fun takeHandoff(callId: String, mine: Int) {
+        val old = pc
+        pc = null
+        offerer = false
+        remoteSet = false
+        heldOffer = null
+        pendingIce.clear()
+        remoteVideoTrack.value = null
+        old?.close()
+        old?.dispose()
+        update { it.copy(note = app.parley.android.data.t("calls.status.reconnecting"), remoteVideo = false) }
+        val offer = withTimeoutOrNull(30_000) {
+            while (heldOffer == null && turn == mine) delay(50)
+            heldOffer
+        } ?: return fail(mine, "calls.native.cantConnect")
+        if (turn != mine) return
+        val peer = makePeer(callId, offering = false, mine) ?: return fail(mine, "calls.native.cantConnect")
+        if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, offer))) return fail(mine, "calls.native.cantConnect")
+        if (turn != mine) return
+        afterRemote(peer)
+        attachToTransceivers(peer)
+        val answer = peer.create(false, iceRestart = false) ?: return fail(mine, "calls.native.cantConnect")
+        if (turn != mine) return
+        peer.setLocal(answer)
+        signal(callId, JSONObject().put("kind", "answer").put("sdp", answer.description).put("of", originOf(offer)))
+        val v = _view.value ?: return
+        signal(callId, JSONObject().put("kind", "mic").put("muted", v.muted))
+        signal(callId, JSONObject().put("kind", "video").put("on", v.cameraOn).put("screen", false))
     }
 
     private suspend fun onSignal(callId: String, p: JSONObject) {
