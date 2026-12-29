@@ -194,8 +194,9 @@ internal fun ScamWarning(nav: Navigator, chat: ChatRow, risk: ChatRisk, onHeight
             }
             else -> {
                 if (risk is ChatRisk.Copy) Button(t("thread.scam.copyOpen", "name" to risk.name.substringBefore(' ').ifEmpty { risk.name }), half) { repo.scope.launch { runCatching { nav.toThread(repo.engine.openDirect(risk.id)) } } }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(t("thread.scam.block"), Modifier.weight(1f), ButtonKind.Glass) { repo.scope.launch { runCatching { repo.engine.block(other, true) } } }
+                // While they are still a request, Block and Report are at the foot of the chat already.
+                if (chat.screen.isEmpty()) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(t("thread.scam.block"), Modifier.weight(1f), ButtonKind.Glass) { repo.scope.launch { repo.block(other, true) } }
                     Button(t("thread.scam.report"), Modifier.weight(1f), ButtonKind.Glass) { nav.push(Route.Report(chat.id)) }
                 }
                 Button(t("thread.scam.trust"), half, ButtonKind.Ghost) { Trust.put(key) }

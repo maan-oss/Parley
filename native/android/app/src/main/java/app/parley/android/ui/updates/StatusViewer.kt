@@ -248,17 +248,14 @@ fun StatusViewer(nav: Navigator, userId: String) {
             val items = if (own) listOf(MenuItem("delete", t("status.story.delete"), Lucide.trash2) {
                 Confirm.show(t("status.story.deleteTitle"), t("status.story.deleteBody"), t("common.delete"), danger = true) {
                     scope.launch {
-                        runCatching { repo.engine.act(JSONObject().put("type", "removeStatus").put("id", c.id).toString()) }
-                        Toasts.show(t("status.story.deleted"))
+                        if (repo.tried { repo.engine.act(JSONObject().put("type", "removeStatus").put("id", c.id).toString()) }) Toasts.show(t("status.story.deleted"))
                     }
                 }
             }) else listOfNotNull(
                 if (mutedPerson) MenuItem("unmute", t("status.unmute"), Lucide.bell) {
-                    scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "muteUpdates").put("userId", userId).put("value", false).toString()) } }
-                    Toasts.show(t("status.unmutedToast", "name" to first))
+                    scope.launch { if (repo.tried { repo.engine.act(JSONObject().put("type", "muteUpdates").put("userId", userId).put("value", false).toString()) }) Toasts.show(t("status.unmutedToast", "name" to first)) }
                 } else MenuItem("mute", t("status.mute"), Lucide.bellOff) {
-                    scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "muteUpdates").put("userId", userId).put("value", true).toString()) } }
-                    Toasts.show(t("status.mutedToast", "name" to first))
+                    scope.launch { if (repo.tried { repo.engine.act(JSONObject().put("type", "muteUpdates").put("userId", userId).put("value", true).toString()) }) Toasts.show(t("status.mutedToast", "name" to first)) }
                 },
                 MenuItem("message", t("status.story.message", "name" to first), Lucide.messageCircle) {
                     scope.launch { (repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == userId }?.id ?: repo.openDirect(userId))?.let { nav.toThread(it) } }

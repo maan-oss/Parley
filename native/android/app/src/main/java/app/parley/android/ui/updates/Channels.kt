@@ -608,7 +608,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Txt(if (cm.optBoolean("mine")) "You" else who.optString("name"), P.type.subhead, weight = FontWeight.SemiBold)
+                            Txt(if (cm.optBoolean("mine")) t("common.you") else who.optString("name"), P.type.subhead, weight = FontWeight.SemiBold)
                             val role = cm.optString("role")
                             if (role == "owner" || role == "admin") { Spacer(Modifier.width(6.dp)); Txt(if (role == "owner") t("channels.comments.ownerTag") else t("channels.comments.adminTag"), P.type.caption, color = P.colors.mutedForeground) }
                             Spacer(Modifier.weight(1f))

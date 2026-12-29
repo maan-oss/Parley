@@ -101,21 +101,21 @@ object Decisions {
     private fun meId() = repo.me.value?.id ?: ""
     private fun isSelf(chat: ChatRow) = chat.kind == "direct" && chat.memberIds.all { it == meId() }
 
-    private fun op(json: JSONObject) = repo.scope.launch { runCatching { repo.engine.act(json.toString()) } }
+    private fun op(json: JSONObject, done: String) = repo.scope.launch { if (repo.tried { repo.engine.act(json.toString()) }) Toasts.show(done) }
 
     /** A group is left before it's removed, so it doesn't come back with the next message. */
     private fun removeChat(chat: ChatRow, nav: Navigator?) {
         repo.scope.launch {
-            if (chat.kind != "direct" && !chat.exited) runCatching { repo.engine.groupChange(chat.id, "exit", meId(), false) }
-            runCatching { repo.engine.chatOp(chat.id, "remove") }
+            if (repo.tried {
+                if (chat.kind != "direct" && !chat.exited) repo.engine.groupChange(chat.id, "exit", meId(), false)
+                repo.engine.chatOp(chat.id, "remove")
+            }) Toasts.show(t("info.delete.done"))
         }
-        Toasts.show(t("info.delete.done"))
         nav?.reset(Route.Main)
     }
 
     private fun archive(chat: ChatRow) = Choice("archive", Lucide.archive, t("info.decide.archive"), t("info.decide.archiveText"), t("info.decide.archiveAction")) {
-        op(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("archived", true)))
-        Toasts.show(t("info.decide.archived"))
+        op(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("archived", true)), t("info.decide.archived"))
     }
 
     private fun reportChoice(chat: ChatRow, nav: Navigator?, then: String, title: String, text: String) = Choice("report", Lucide.flag, t(title), t(text), t("info.decide.continue"), danger = true) { ReportSheet.open(chat, then, nav) }
@@ -123,8 +123,7 @@ object Decisions {
     fun clear(chat: ChatRow, nav: Navigator?, hasMessages: Boolean, privacy: Boolean) {
         val choices = mutableListOf(
             Choice("clear", Lucide.eraser, t("info.clear.all"), t("info.clear.allText"), t("info.clear.action"), danger = true) {
-                repo.scope.launch { runCatching { repo.engine.chatOp(chat.id, "clear") } }
-                Toasts.show(t("info.clear.done"))
+                repo.scope.launch { if (repo.tried { repo.engine.chatOp(chat.id, "clear") }) Toasts.show(t("info.clear.done")) }
             },
         )
         if (!privacy && hasMessages) choices += Choice("export", Lucide.download, t("info.clear.exportFirst"), t("info.clear.exportFirstText"), t("info.decide.continue")) { ExportChat.open(chat, thenClear = true) }
@@ -140,8 +139,7 @@ object Decisions {
         val intro = if (heir) (if (heirName != null) t("info.exit.bodyHeir", "name" to heirName) else t("info.exit.bodyHeirUnknown")) else t("info.exit.body")
         val choices = mutableListOf(
             Choice("exit", Lucide.logOut, t("info.exit.action"), t("info.exit.onlyText"), t("info.exit.action"), danger = true) {
-                repo.scope.launch { runCatching { repo.engine.groupChange(chat.id, "exit", me, false) } }
-                Toasts.show(t("info.exit.done", "name" to chat.name))
+                repo.scope.launch { if (repo.tried { repo.engine.groupChange(chat.id, "exit", me, false) }) Toasts.show(t("info.exit.done", "name" to chat.name)) }
             },
             Choice("exitDelete", Lucide.trash, t("info.exit.delete"), t("info.exit.deleteText"), t("info.exit.delete"), danger = true) { removeChat(chat, nav) },
             reportChoice(chat, nav, "exit", "info.exit.report", "info.exit.reportText"),
@@ -173,8 +171,8 @@ object Decisions {
             Choice("delete", Lucide.trash, t("chats.row.delete"), if (self) t("info.delete.selfText") else t("info.delete.onlyText", "name" to firstName), t("chats.row.delete"), danger = true) { removeChat(chat, nav) },
         )
         if (partner != null && !chat.blocked && !self) choices += Choice("block", Lucide.userX, t("info.delete.block"), t("info.delete.blockText", "name" to firstName), t("info.delete.block"), danger = true) {
-            repo.scope.launch { runCatching { repo.engine.block(partner, true) } }
-            removeChat(chat, nav)
+            // The chat goes only once they are blocked.
+            repo.scope.launch { if (repo.block(partner, true)) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { removeChat(chat, nav) } }
         }
         if (!self) choices += reportChoice(chat, nav, "delete", "info.delete.report", "info.delete.reportText")
         if (!chat.archived && !chat.locked) choices += archive(chat)
@@ -184,11 +182,11 @@ object Decisions {
     /** info.tsx: blocking asks first (what it does), unblocking doesn't. */
     fun block(userId: String, name: String, block: Boolean) {
         if (!block) {
-            repo.scope.launch { runCatching { repo.engine.block(userId, false) }; blockedVersion++ }
+            repo.scope.launch { repo.block(userId, false); blockedVersion++ }
             return
         }
         app.parley.android.ui.components.Confirm.show(t("info.block.title", "name" to name), t("info.block.body"), t("info.block.action"), danger = true) {
-            repo.scope.launch { runCatching { repo.engine.block(userId, true) }; blockedVersion++ }
+            repo.scope.launch { repo.block(userId, true); blockedVersion++ }
         }
     }
 }
@@ -267,8 +265,7 @@ object ExportChat {
                     runCatching { context.startActivity(android.content.Intent.createChooser(send, t("info.export")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
                     Toasts.show(t("info.exported"))
                     if (thenClear) {
-                        repo.scope.launch { runCatching { repo.engine.chatOp(chat.id, "clear") } }
-                        Toasts.show(t("info.clear.done"))
+                        repo.scope.launch { if (repo.tried { repo.engine.chatOp(chat.id, "clear") }) Toasts.show(t("info.clear.done")) }
                     }
                     close()
                 }
@@ -313,12 +310,12 @@ object ReportSheet {
             if (r != null) {
                 val done = if (alsoOn) also else null
                 repo.scope.launch {
-                    runCatching { repo.engine.chatOp(chat.id, "report") }
+                    repo.tried { repo.engine.chatOp(chat.id, "report") }
                     repo.action("sendReportReason", org.json.JSONArray().put(JSONObject().put("chatId", chat.id).put("reason", r).put("note", note).put("then", org.json.JSONArray().apply { if (done != null) put(done) })).toString())
                     when (done) {
-                        "block" -> chat.otherId?.let { runCatching { repo.engine.block(it, true) } }
-                        "exit" -> runCatching { repo.engine.groupChange(chat.id, "exit", repo.me.value?.id ?: "", false) }
-                        "clear" -> runCatching { repo.engine.chatOp(chat.id, "clear") }
+                        "block" -> chat.otherId?.let { repo.block(it, true) }
+                        "exit" -> repo.tried { repo.engine.groupChange(chat.id, "exit", repo.me.value?.id ?: "", false) }
+                        "clear" -> repo.tried { repo.engine.chatOp(chat.id, "clear") }
                     }
                 }
                 leaveAfter = done == "delete"
@@ -383,10 +380,11 @@ object ReportSheet {
                             close()
                             if (leaveAfter) {
                                 repo.scope.launch {
-                                    if (chat.kind != "direct" && !chat.exited) runCatching { repo.engine.groupChange(chat.id, "exit", repo.me.value?.id ?: "", false) }
-                                    runCatching { repo.engine.chatOp(chat.id, "remove") }
+                                    if (repo.tried {
+                                        if (chat.kind != "direct" && !chat.exited) repo.engine.groupChange(chat.id, "exit", repo.me.value?.id ?: "", false)
+                                        repo.engine.chatOp(chat.id, "remove")
+                                    }) Toasts.show(t("info.delete.done"))
                                 }
-                                Toasts.show(t("info.delete.done"))
                                 nav?.reset(Route.Main)
                             }
                         }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.nav.railKey
@@ -583,10 +584,11 @@ fun BroadcastHeader(nav: Navigator, list: JSONObject?) {
     ) {
         if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("chats.backToChats"), Modifier.railKey(0)) { nav.pop() }
         Row(
-            Modifier.weight(1f).press(scaleTo = 0.99f) { list?.let { nav.push(Route.BroadcastInfo(it.optString("id"))) } }.padding(horizontal = 6.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+            // The same pill of glass as any chat's name.
+            Modifier.weight(1f).height(44.dp).liquidGlass(c, CircleShape).press(scaleTo = 0.99f) { list?.let { nav.push(Route.BroadcastInfo(it.optString("id"))) } }.padding(start = 4.dp, end = 14.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            BroadcastAvatar(38.dp)
+            BroadcastAvatar(36.dp)
             Column(Modifier.weight(1f)) {
                 Txt(list?.optString("name").orEmpty(), P.type.headline.copy(fontSize = 15.5.sp, letterSpacing = (-0.155).sp), weight = FontWeight.SemiBold, maxLines = 1)
                 Txt(list?.let { Broadcasts.namesOf(it) }.orEmpty(), P.type.footnote.copy(fontSize = 12.5.sp), color = c.mutedForeground, maxLines = 1)
@@ -628,11 +630,7 @@ fun BroadcastInfoScreen(nav: Navigator, listId: String) {
     val list = loaded?.takeIf { !it.has("gone") }
     val scope = rememberCoroutineScope()
     app.parley.android.ui.components.PillPage(header = {
-        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (!app.parley.android.ui.nav.LocalNoBack.current) CircleButton(Lucide.chevronLeft, t("groups.broadcast.backToList"), Modifier.railKey(0)) { nav.pop() }
-            Spacer(Modifier.width(4.dp))
-            Txt(t("groups.broadcast.info"), P.type.headline.copy(fontSize = 17.sp, letterSpacing = (-0.2).sp), weight = FontWeight.SemiBold, maxLines = 1)
-        }
+        app.parley.android.ui.components.BackHeader(t("groups.broadcast.info"), onBack = { nav.pop() })
     }) { top, fade ->
         if (loaded == null) return@PillPage
         if (list == null) {

@@ -440,12 +440,13 @@ internal fun LocationCard(m: MessageRow, fg: Color, meta: Color, time: String, t
             CardMap(lat, lng, null, if (point) mapSeed(lat, lng) else m.id, false, Modifier.padding(3.dp).fillMaxWidth().height(132.dp).clip(RoundedCornerShape(19.dp)).press(enabled = point, scaleTo = 0.98f, onClick = open)) {
                 PhotoPin(who.first, who.second, who.third, 28.dp)
             }
-            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.Bottom) {
-                Column(Modifier.weight(1f)) {
-                    Txt(placeLabel(place), title, color = fg, weight = FontWeight.Medium, maxLines = 1)
-                    if (point) OpenInMaps(fg, open)
+            // The place's name has the whole width: the time stands beside the line under it.
+            Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 8.dp)) {
+                Txt(placeLabel(place), title, color = fg, weight = FontWeight.Medium, maxLines = 2)
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+                    Box(Modifier.weight(1f)) { if (point) OpenInMaps(fg, open) }
+                    MetaRow(time, meta, ticks, m.edited)
                 }
-                MetaRow(time, meta, ticks, m.edited)
             }
         }
         return

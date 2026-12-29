@@ -1,5 +1,6 @@
 package app.parley.android.calls
 
+import app.parley.android.ui.thread.takesTouches
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
@@ -58,7 +59,7 @@ import app.parley.android.ui.theme.nameInk
 /** A group call, as the website draws it (group-call-screen.tsx): its ring, then a tile for each person, and the island. */
 @Composable
 fun GroupCallScreen(v: GroupCalls.View) {
-    Box(Modifier.fillMaxSize().background(Stage)) {
+    Box(Modifier.fillMaxSize().takesTouches().background(Stage)) {
         // Answering, the ring fades into the call rather than cutting to it.
         androidx.compose.animation.AnimatedContent(
             v.phase == GroupCalls.Phase.Incoming,

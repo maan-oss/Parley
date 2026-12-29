@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -104,13 +105,13 @@ fun ClosedBar(chat: ChatRow) {
     val c = P.colors
     // thread.tsx: blocked, "You blocked {name}." with Unblock beside it; a group left, that it can't be written to any more.
     if (chat.blocked) Row(
-        Modifier.fillMaxWidth().glass(c, androidx.compose.ui.graphics.RectangleShape, floating = true).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 14.dp),
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp).glass(c, RoundedCornerShape(26.dp)).padding(start = 18.dp, end = 10.dp, top = 9.dp, bottom = 9.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Txt(t("thread.youBlocked", "name" to chat.name), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, modifier = Modifier.weight(1f))
         app.parley.android.ui.components.Button(t("thread.unblock"), small = true) { chat.otherId?.let { askBlock(it, chat.name, false) } }
     } else Box(
-        Modifier.fillMaxWidth().glass(c, androidx.compose.ui.graphics.RectangleShape, floating = true).navigationBarsPadding().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 14.dp),
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp).glass(c, RoundedCornerShape(26.dp)).padding(horizontal = 18.dp, vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
         Txt(t("thread.composer.exited"), P.type.body.copy(fontSize = 13.5.sp), color = c.mutedForeground, align = TextAlign.Center)

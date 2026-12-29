@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -117,8 +118,9 @@ object Dialogs {
                 Txt(s.title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.37).sp), modifier = Modifier.padding(horizontal = 8.dp), weight = FontWeight.SemiBold)
                 s.body?.takeIf { it.isNotBlank() }?.let { Txt(it, P.type.callout.copy(fontSize = 14.5.sp, lineHeight = 20.sp), color = c.foreground.copy(alpha = 0.84f), modifier = Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp)) }
                 Spacer(Modifier.height(20.dp))
-                if (s.actions.size == 2) Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { s.actions.forEach { Answer(it, Modifier.weight(1f)) { s.leaving = true } } }
-                else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { s.actions.forEach { Answer(it, Modifier.fillMaxWidth()) { s.leaving = true } } }
+                if (s.actions.size == 2 && s.actions.all { it.label.length <= 14 }) Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) { s.actions.forEach { Answer(it, Modifier.weight(1f).fillMaxHeight()) { s.leaving = true } } }
+                // Too long to stand side by side, each has a line of its own: what it does first, then the way out.
+                else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) { (if (s.actions.size == 2) s.actions.reversed() else s.actions).forEach { Answer(it, Modifier.fillMaxWidth()) { s.leaving = true } } }
             }
         }
     }

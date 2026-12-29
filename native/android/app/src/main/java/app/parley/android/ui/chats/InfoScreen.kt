@@ -691,8 +691,7 @@ object DisappearingSheet {
         val options = listOf("off" to t("thread.disappearing.off")) + listOf("24h", "7d", "90d").map { it to app.parley.android.ui.thread.disappearingLengthOf(it) }
         app.parley.android.ui.components.pickMenu(t("thread.disappearing.title"), options, chat.disappearing, t("thread.disappearing.note")) { v ->
             if (v != chat.disappearing) repo.scope.launch {
-                runCatching { repo.engine.setChatTimer(chat.id, v) }
-                Toasts.show(if (v == "off") t("thread.disappearing.offToast") else t("thread.disappearing.onToast", "length" to options.first { it.first == v }.second))
+                if (repo.tried { repo.engine.setChatTimer(chat.id, v) }) Toasts.show(if (v == "off") t("thread.disappearing.offToast") else t("thread.disappearing.onToast", "length" to options.first { it.first == v }.second))
             }
         }
     }

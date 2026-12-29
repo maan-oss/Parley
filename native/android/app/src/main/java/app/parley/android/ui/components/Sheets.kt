@@ -358,7 +358,7 @@ object Sheets {
                         clip = true
                     }
                     // Being reshaped into another drawer, it has no ground of its own: only its content, fading over that one.
-                    .then(if (entry.morphOut) Modifier else if (glassUnder != null && !c.contrasted) Modifier.frosted(glassUnder, sheetGround(c).copy(alpha = if (c.dark) 0.90f else 0.89f)) else Modifier.background(sheetGround(c)))
+                    .then(if (entry.morphOut) Modifier else if (glassUnder != null && !c.contrasted) Modifier.frosted(glassUnder, sheetGround(c).copy(alpha = if (c.dark) 0.95f else 0.965f)) else Modifier.background(sheetGround(c)))
                     // Inside its ground, so the ground is always as tall as the drawer is at that moment: outside it, a drawer
                     // growing smaller stood taller than its own ground and the page showed at its foot.
                     // What's in it growing or shrinking (a tab changed, a part opened), the drawer follows on a spring
@@ -427,7 +427,7 @@ object Sheets {
                 // And out at the foot the same way, while there is more under it.
                 val more by androidx.compose.animation.core.animateFloatAsState(if (scroll.canScrollForward && scroll.maxValue > 24) 1f else 0f, tween(200), label = "more")
                 val scrollFoot = WindowInsets.navigationBars.getBottom(density).toFloat()
-                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.6f, shown = { pillOn * (1f - fold.value) }, ground = sheetGround(c), foot = { 30.dp.toPx() + scrollFoot }, footShown = { more }) { 62.dp.toPx() }
+                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.6f, shown = { pillOn * (1f - fold.value) }, ground = sheetGround(c), foot = { 44.dp.toPx() + scrollFoot }, footShown = { more }) { 62.dp.toPx() }
                 val side = DRAWER_IN * floated
                 Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
                     if (entry.spec.centred) Spacer(Modifier.height(66.dp))

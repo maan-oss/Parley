@@ -125,7 +125,7 @@ fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = f
         // row as one switch.)
         Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
             role = Role.Switch
-            stateDescription = if (on) "On" else t("settings.chatBackup.rowOff")
+            stateDescription = if (on) t("settings.notify.on") else t("settings.chatBackup.rowOff")
             if (enabled) this.onClick { onChange(!on); true }
         }.heightIn(min = 60.dp)
             .then(if (last) Modifier else Modifier.drawBehind { drawLine(rule, androidx.compose.ui.geometry.Offset(start.toPx(), size.height - 0.5.dp.toPx()), androidx.compose.ui.geometry.Offset(size.width, size.height - 0.5.dp.toPx()), 1.dp.toPx()) })
@@ -382,7 +382,7 @@ fun PrivacyScreen(nav: Navigator) {
                         if (!p?.handle.isNullOrEmpty()) Txt("@" + p!!.handle, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = P.colors.mutedForeground, maxLines = 1)
                     }
                     app.parley.android.ui.components.Button(t("settings.privacy.unblock"), kind = app.parley.android.ui.components.ButtonKind.Glass, small = true) {
-                        repo.scope.launch { runCatching { repo.engine.block(id, false) }; app.parley.android.ui.components.Toasts.show(t("settings.privacy.unblocked")) }
+                        repo.scope.launch { if (repo.block(id, false)) app.parley.android.ui.components.Toasts.show(t("settings.privacy.unblocked")) }
                     }
                 }
                 if (i < blockedIds.lastIndex) Divider(start = 70.dp)
@@ -501,7 +501,7 @@ internal fun pickStatusAudience(@Suppress("UNUSED_PARAMETER") from: JSONObject) 
             Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 18.dp)
         }
         Spacer(Modifier.height(16.dp))
-        Group { SettingRow(Lucide.archive, t("status.archive.title"), last = true) { app.parley.android.ui.updates.archiveSettings() } }
+        app.parley.android.ui.components.Card(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp)) { SettingRow(Lucide.archive, t("status.archive.title"), last = true) { app.parley.android.ui.updates.archiveSettings() } }
     }
 }
 
@@ -715,7 +715,8 @@ fun NotificationsScreen(nav: Navigator) {
                                 Txt(t("settings.tone.${tone}Hint"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 19.5.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 2.dp))
                             }
                         }
-                        Box(Modifier.size(32.dp).glass(c, CircleShape).semantics { contentDescription = t("settings.notify.play", "tone" to name) }.press(scaleTo = 0.92f) { Tones.play(tone) }, contentAlignment = Alignment.Center) {
+                        // Silence has nothing to play.
+                        if (tone != "silent") Box(Modifier.size(32.dp).glass(c, CircleShape).semantics { contentDescription = t("settings.notify.play", "tone" to name) }.press(scaleTo = 0.92f) { Tones.play(tone) }, contentAlignment = Alignment.Center) {
                             Icon(Lucide.play, c.foreground, size = 14.dp, stroke = 1.8f)
                         }
                     }
@@ -813,8 +814,8 @@ fun ChatSettingsScreen(nav: Navigator) {
             SettingRow(Lucide.trash2, t("settings.chats.clearAll"), danger = true, chevron = false, last = true) {
                 app.parley.android.ui.components.Confirm.show(t("settings.chats.clearAllTitle"), t("settings.chats.clearAllBody"), t("settings.chats.clearAllAction"), danger = true) {
                     repo.scope.launch {
-                        for (c in repo.chats.value) runCatching { repo.engine.chatOp(c.id, "clear") }
-                        app.parley.android.ui.components.Toasts.show(t("settings.chats.cleared"))
+                        // One that can't be cleared stops it there: no signal for one is none for the rest.
+                        if (repo.tried { for (c in repo.chats.value) repo.engine.chatOp(c.id, "clear") }) app.parley.android.ui.components.Toasts.show(t("settings.chats.cleared"))
                     }
                 }
             }
@@ -844,7 +845,6 @@ private fun QuickSwipePicker(chosen: String, onPick: (String) -> Unit) {
             }
         }
     }
-    Spacer(Modifier.height(20.dp))
 }
 
 /** settings.tsx LockedChatsSettings: open them, show or hide their row in Chats, change the PIN, or turn chat lock off. */

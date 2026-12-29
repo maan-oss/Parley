@@ -354,7 +354,7 @@ object PlusDrawers {
             listOf("classic", "portrait").forEach { id ->
                 val on = style == id
                 val ring by animateFloatAsState(if (on) 1f else 0f, tween(200), label = "styleRing")
-                Column(Modifier.weight(1f).press(scaleTo = 0.97f) { if (style != id) { style = id; save(JSONObject().put("chatStyle", id)) } }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f).press(scaleTo = 0.97f) { if (style != id) { if (id == "classic" || hasPlus()) style = id; save(JSONObject().put("chatStyle", id)) } }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     val shape = RoundedCornerShape(24.dp)
                     Box(
                         Modifier.fillMaxWidth().height(208.dp)
@@ -386,7 +386,7 @@ object PlusDrawers {
     private fun MiniClassic(icon: String) {
         val c = P.colors
         Row(Modifier.fillMaxWidth().height(46.dp).background(c.surface.copy(alpha = 0.92f)).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Icon(Lucide.arrowLeft, c.foreground, size = 14.dp, stroke = 2.2f)
+            Icon(Lucide.chevronLeft, c.foreground, size = 16.dp, stroke = 2.2f)
             SiteArt(icon, Modifier.size(26.dp).clip(CircleShape))
             Column(Modifier.weight(1f)) {
                 Txt(t("settings.plus.iconDefault"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 13.sp), weight = FontWeight.SemiBold, maxLines = 1)
@@ -414,7 +414,7 @@ object PlusDrawers {
         val open = when { t < 0.22f -> 0f; t < 0.36f -> between(t, 0.22f, 0.36f); t < 0.72f -> 1f; t < 0.88f -> 1f - between(t, 0.72f, 0.88f); else -> 0f }
         val video = when { t < 0.26f -> 0f; t < 0.40f -> between(t, 0.26f, 0.40f); t < 0.70f -> 1f; t < 0.80f -> 1f - between(t, 0.70f, 0.80f); else -> 0f }
         Box(Modifier.fillMaxWidth().padding(8.dp)) {
-            Box(key.align(Alignment.TopStart), contentAlignment = Alignment.Center) { Icon(Lucide.arrowLeft, c.foreground, size = 12.dp, stroke = 2.2f) }
+            Box(key.align(Alignment.TopStart), contentAlignment = Alignment.Center) { Icon(Lucide.chevronLeft, c.foreground, size = 14.dp, stroke = 2.2f) }
             // In the small preview the picture and the name sit a little left of the middle, clear of the call key as it opens.
             Column(Modifier.align(Alignment.TopCenter).offset(x = (-10).dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 SiteArt(icon, Modifier.size(44.dp).clip(CircleShape))

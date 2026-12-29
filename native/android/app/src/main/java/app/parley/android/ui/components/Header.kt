@@ -283,7 +283,8 @@ fun Modifier.glassTop(
             /** One strip of it, [tall] high: [up] at the foot, where all of it is turned over. */
             fun strip(tall: Float, k: Float, up: Boolean, layer: androidx.compose.ui.graphics.layer.GraphicsLayer) {
                 val y = if (up) size.height - tall else 0f
-                val from = (maxOf(tall * 0.42f, tall - 44.dp.toPx()) / tall).coerceIn(0f, 0.95f)
+                // At the foot there is nothing standing over it, so it melts over nearly all of its height: short, its start was seen as a line.
+                val from = (if (up) tall - 60.dp.toPx() else maxOf(tall * 0.42f, tall - 44.dp.toPx())).div(tall).coerceIn(0f, 0.95f)
                 // A curve that leaves and arrives level, so neither end of it is seen.
                 fun melt(top: Float, end: Float, colour: Color = Color.Black): androidx.compose.ui.graphics.Brush {
                     val stops = (0..8).map { i -> val t = i / 8f; val e = t * t * (3f - 2f * t); (from + (1f - from) * t) to colour.copy(alpha = (top + (end - top) * e).coerceIn(0f, 1f)) }
@@ -532,7 +533,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val gone = rememberScrolled()
     val low = pageFoot()
-    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }, foot = { (low + 10.dp).toPx() }) { headH.toFloat() }
+    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }, foot = { (low + 26.dp).toPx() }) { headH.toFloat() }
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().ground(P.colors)) {
         val composedHeadH = headH

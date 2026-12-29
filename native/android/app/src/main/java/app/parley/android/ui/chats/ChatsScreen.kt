@@ -336,7 +336,8 @@ fun ChatsScreen(nav: Navigator) {
         // chat-list.tsx: Archived, Locked chats and Requests as rows under the filters, then the places to go. Channels are under Updates.
         if (archived.isNotEmpty()) add(Tile("archived", Lucide.archive, 1.8f, t("chats.archived"), null, archived.count { it.unread > 0 }.let { u -> if (u > 0) u to true else archived.size to false }) { ChatsView.view = "archived" })
         if (lockedChats.isNotEmpty() && settings.optBoolean("lockedChatsInList", true) && view == "chats" && !searching) add(Tile("locked", Lucide.lock, 1.8f, t("chats.locked"), null, dot = lockedChats.any { it.unread > 0 }) { if (ChatsView.lockedOpen) ChatsView.view = "locked" else nav.push(Route.LockedChats) })
-        if (requests.isNotEmpty() && view == "chats" && !searching) add(Tile("requests", Glyphs.requests, 1.6f, t("chats.requests.title"), t("meet.people.requests"), requests.size to true) { ChatsView.view = "requests" })
+        // With no chats yet the requests themselves are listed below, so no row to them stands over them as well.
+        if (requests.isNotEmpty() && view == "chats" && !searching && (hasChats || lockedChats.isNotEmpty() || activeFilter != "all")) add(Tile("requests", Glyphs.requests, 1.6f, t("chats.requests.title"), t("meet.people.requests"), requests.size to true) { ChatsView.view = "requests" })
         // Chats brought in from other apps, once there are some (imports.tsx).
         val imported = app.parley.android.ui.settings.Imported.list?.size ?: 0
         if (imported > 0) add(Tile("imported", Lucide.fileUp, 1.8f, t("chats.imported"), null, imported to false) { nav.push(Route.Imports) })
@@ -1296,15 +1297,14 @@ private fun SelectMore(p: ChatPicks) {
             if (favouritable.isNotEmpty()) add(MenuItem("favourite", if (allFavourite) t("chats.favorites.remove") else t("chats.favorites.add"), if (allFavourite) Lucide.heartOff else Lucide.heart) {
                 val on = !allFavourite
                 val change = favouritable.filter { it.favorite != on }
-                scope.launch { change.forEach { try { repo.engine.setFavorite(it.id, on) } catch (e: Exception) { } } }
-                if (change.isNotEmpty()) Toasts.show(t(if (on) "chats.select.favourited" else "chats.select.unfavourited", "count" to change.size))
+                if (change.isNotEmpty()) repo.scope.launch { if (repo.tried { change.forEach { repo.engine.setFavorite(it.id, on) } }) Toasts.show(t(if (on) "chats.select.favourited" else "chats.select.unfavourited", "count" to change.size)) }
                 onExit()
             })
             if (one != null && !one.locked && !one.exited) add(MenuItem("folder", t("chats.folders.addTo"), Lucide.folderInput) { p.onFolder(one) })
             if (one != null && !one.locked && !one.exited && p.onLabels != null) add(MenuItem("labels", t("chats.labels.menu"), Lucide.tags) { p.onLabels.invoke(one) })
             if (partner != null && one != null) add(MenuItem("block", t("info.block.action"), Lucide.ban, danger = true, divider = true) {
                 app.parley.android.ui.components.Confirm.show(t("info.block.title", "name" to one.name), t("info.block.body"), t("info.block.action"), danger = true) {
-                    repo.scope.launch { runCatching { repo.engine.block(partner, true) } }
+                    repo.scope.launch { repo.block(partner, true) }
                     onExit()
                 }
             })
@@ -1461,7 +1461,7 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
                     val full = !on && (l.optJSONArray("chatIds")?.length() ?: 0) >= 2000
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 44.dp).glass(c, RoundedCornerShape(18.dp)).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (full) 0.45f else 1f }
-                            .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.StateDescription] = if (on) "On" else t("info.mute.summaryOff") }.clickable(enabled = !full) { picked = if (on) picked - id else picked + id }.padding(horizontal = 16.dp, vertical = 12.dp),
+                            .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.StateDescription] = if (on) t("settings.notify.on") else t("info.mute.summaryOff") }.clickable(enabled = !full) { picked = if (on) picked - id else picked + id }.padding(horizontal = 16.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Box(Modifier.size(12.dp).clip(CircleShape).background(app.parley.android.ui.settings.labelColor(l.optInt("color"))))

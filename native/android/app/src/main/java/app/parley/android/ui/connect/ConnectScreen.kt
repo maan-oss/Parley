@@ -1,5 +1,7 @@
 package app.parley.android.ui.connect
 
+import app.parley.android.ui.components.glassEnds
+import androidx.compose.foundation.layout.fillMaxHeight
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
 import androidx.compose.ui.layout.layout
@@ -535,7 +537,7 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
                     Modifier.fillMaxWidth()
                         // A press on an open part of the drawer puts a lifted search down, what was picked kept.
                         .pointerInput(lifted) { if (lifted) detectTapGestures { focus.clearFocus(); lifted = false } }
-                        .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                        .then(rememberScrollState().let { s -> Modifier.glassEnds(s).verticalScroll(s) }).padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
                 ) {
                     Box(Modifier.foldAway(fold)) {
                         Txt(titles[s], P.type.largeTitle.copy(fontSize = 22.sp, lineHeight = 27.5.sp, letterSpacing = (-0.33).sp), weight = FontWeight.Bold, modifier = Modifier.padding(bottom = 16.dp))
@@ -783,11 +785,11 @@ private fun AreaEditor(value: JSONObject?, onChange: (JSONObject?) -> Unit) {
     val icons = mapOf<Any, LineIcon>(2 to Lucide.footprints, 10 to Lucide.bike, 25 to Lucide.building2, 50 to Lucide.carFront, "any" to Lucide.globe2)
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         reaches.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.height(androidx.compose.foundation.layout.IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 pair.forEach { (v, title, text) ->
                     val on = v == reach
                     Row(
-                        Modifier.weight(1f).heightIn(min = 78.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(20.dp)) else Modifier.glass(c, RoundedCornerShape(20.dp)))
+                        Modifier.weight(1f).fillMaxHeight().heightIn(min = 78.dp).then(if (on) Modifier.metal(c, RoundedCornerShape(20.dp)) else Modifier.glass(c, RoundedCornerShape(20.dp)))
                             .semantics { role = Role.RadioButton }.press(scaleTo = 0.98f) {
                                 if (v == "any") { want = null; editing = false; if (value != null) onChange(null) }
                                 else if (value != null) save(JSONObject(value.toString()).put("range", v as Int))
@@ -803,7 +805,6 @@ private fun AreaEditor(value: JSONObject?, onChange: (JSONObject?) -> Unit) {
                         Icon(icons.getValue(v), if (on) c.metalText else c.mutedForeground, size = 24.dp, stroke = 1.7f, modifier = Modifier.padding(top = 2.dp))
                     }
                 }
-                if (pair.size == 1) Spacer(Modifier.weight(0.0001f))
             }
         }
     }

@@ -107,7 +107,7 @@ fun FoundMessageRow(m: MessageRow, needle: String?, showChat: Boolean = true, on
     val chat = remember(chats, m.chatId) { chats.firstOrNull { it.id == m.chatId } }
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val bg by animateColorAsState(if (pressed) c.muted else c.background, label = "rowPress")
+    val bg by animateColorAsState(if (pressed) c.muted else c.muted.copy(alpha = 0f), label = "rowPress")
     val feel = LocalHapticFeedback.current
     Row(
         Modifier

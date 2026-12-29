@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glassSource
 import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.clearGlass
@@ -588,8 +589,10 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
         Menus.show(MenuSpec(items, anchor = anchor))
     }
 
+    // Back, Share and the settings stay at the top as the board goes up under them: scrolled away with its cover, there was no way out.
+    val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().glassTop(P.colors, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
+        Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
             // The cover: the group's face and its line, Back, Share and the board's settings on it.
             Box {
                 Column(
@@ -606,15 +609,6 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                             if (about.isNotEmpty()) Txt(about, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp, shadow = shade), color = Color.White.copy(alpha = 0.9f), maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                         }
                     }
-                }
-                Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
-                    Spacer(Modifier.weight(1f))
-                    if (board != null && (board.open || rights.admin)) app.parley.android.ui.components.PillKey(onClick = { share() }, padding = 14.dp) {
-                        Icon(if (copied) Lucide.check else Lucide.share2, c.foreground, size = 16.dp, stroke = 2f)
-                        Txt(t("common.share"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
-                    }
-                    if (rights.admin || rights.dress) app.parley.android.ui.components.CircleButton(Lucide.slidersHorizontal, t("groups.board.settings")) { settingsSheet(chatId, name, about) }
                 }
             }
             // Who's here: a few faces and how many.
@@ -722,6 +716,17 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                         }
                     }
                 }
+            }
+        }
+        app.parley.android.ui.components.GlassOver(behind) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
+                Spacer(Modifier.weight(1f))
+                if (board != null && (board.open || rights.admin)) app.parley.android.ui.components.PillKey(onClick = { share() }, padding = 14.dp) {
+                    Icon(if (copied) Lucide.check else Lucide.share2, c.foreground, size = 16.dp, stroke = 2f)
+                    Txt(t("common.share"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
+                }
+                if (rights.admin || rights.dress) app.parley.android.ui.components.CircleButton(Lucide.slidersHorizontal, t("groups.board.settings")) { settingsSheet(chatId, name, about) }
             }
         }
         // Add to board, over the foot of the page.

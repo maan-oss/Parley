@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glassEnds
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.role
@@ -279,7 +280,7 @@ object Earlier {
                     }
                     Box(Modifier.padding(horizontal = 20.dp).fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
                 }
-                androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f).fillMaxWidth(), list, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
+                androidx.compose.foundation.lazy.LazyColumn(Modifier.weight(1f).fillMaxWidth().glassEnds(list), list, contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
                     items(shown.size, key = { shown[it].first.id }, contentType = { "chat" }) { i ->
                         val (chat, name) = shown[i]
                         val on = chat.id in picked
@@ -310,9 +311,9 @@ object Earlier {
         val c = P.colors
         Row(
             modifier.height(52.dp).semantics { role = androidx.compose.ui.semantics.Role.RadioButton; selected = on }.press(scaleTo = 0.97f, onClick = pick).glass(c, RoundedCornerShape(18.dp)).padding(start = 13.dp, end = 10.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Txt(text, P.type.body.copy(fontSize = 14.sp, lineHeight = 17.sp, letterSpacing = (-0.1).sp), weight = if (on) FontWeight.SemiBold else FontWeight.Medium, maxLines = 2, modifier = Modifier.weight(1f))
+            Txt(text, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.5.sp, letterSpacing = (-0.15).sp), weight = if (on) FontWeight.SemiBold else FontWeight.Medium, maxLines = 2, modifier = Modifier.weight(1f))
             app.parley.android.ui.components.PickMark(on, 20.dp)
         }
     }

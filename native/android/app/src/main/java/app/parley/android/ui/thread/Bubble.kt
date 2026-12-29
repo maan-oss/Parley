@@ -340,7 +340,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                     isContact -> ContactBlock(m, fg, meta, time, if (mine) m.ticks else null)
                     isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
                     isProduct -> ProductBlock(m, fg, meta, time, if (mine) m.ticks else null) { card -> BusinessAsk.asks[m.chatId] = card }
-                    m.body.isNotEmpty() -> BodyWithMeta(m.body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 5.dp, end = 5.dp, top = 3.dp, bottom = 1.dp), mine = mine)
+                    m.body.isNotEmpty() -> BodyWithMeta(m.body, fg, meta, time, if (mine) m.ticks else null, m.edited, if (hasMedia) Modifier.padding(start = 9.dp, end = 9.dp, top = 5.dp, bottom = 5.dp) else Modifier.padding(start = 5.dp, end = 5.dp, top = 3.dp, bottom = 1.dp), mine = mine)
                     !overMedia -> Box(Modifier.padding(end = 5.dp, bottom = 3.dp, top = 5.dp), contentAlignment = Alignment.CenterEnd) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }
             }
@@ -704,7 +704,7 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
                     val speed by app.parley.android.data.VoicePlayer.speed.collectAsState()
                     Spacer(Modifier.width(8.dp))
                     Box(
-                        Modifier.clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = "Playback speed" }.pointerInput(Unit) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
+                        Modifier.clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = t("thread.voice.speed", "speed" to "").trim() }.pointerInput(Unit) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
                     ) { Txt(if (speed == 1.5f) "1.5×" else "${speed.toInt()}×", P.type.caption.copy(fontSize = 11.sp), color = fg, weight = FontWeight.SemiBold) }
                 }
                 Spacer(Modifier.weight(1f))

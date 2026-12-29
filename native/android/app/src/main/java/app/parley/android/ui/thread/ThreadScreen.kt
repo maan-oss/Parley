@@ -533,7 +533,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 forward = { nav.push(Route.Forward(m.id)) },
                 info = { nav.push(Route.MessageInfo(chatId, m.id)) },
                 privately = { scope.launch { try { nav.toThread(repo.engine.openDirect(m.senderId)) } catch (e: Exception) {} } },
-                pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
+                pin = { if (pinnedNow) { repo.scope.launch { repo.tried { repo.engine.pinMessage(chatId, m.id, false, "") } } } else askPin(chatId, m.id) { pinShown = 0 } },
                 react = { reactSheet { e -> repo.react(m.id, e) } },
                 select = { holdMessage(m) },
                 admin = iAmAdmin,
@@ -1759,8 +1759,8 @@ private fun PortraitHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, ty
     // The tile's own width at most (300), less its two sides.
     val wide = with(androidx.compose.ui.platform.LocalDensity.current) { 270.dp.roundToPx() }
     Box(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 10.dp, end = 10.dp, top = 8.dp)) {
-        if (!app.parley.android.ui.nav.LocalNoBack.current) Box(Modifier.align(Alignment.TopStart).railKey(0).morphKey("back", "arrow") { Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
-            Icon(Lucide.arrowLeft, c.foreground, size = 20.dp, stroke = 2.2f)
+        if (!app.parley.android.ui.nav.LocalNoBack.current) Box(Modifier.align(Alignment.TopStart).railKey(0).morphKey("back", "chevron") { Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f) }.then(glassKey).semantics { contentDescription = t("chats.backToChats"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f) { nav.pop() }, contentAlignment = Alignment.Center) {
+            Icon(Lucide.chevronLeft, c.foreground, Modifier.offset(x = (-1).dp), size = 26.dp, stroke = 2.1f)
         }
         Column(Modifier.align(Alignment.TopCenter).widthIn(max = 300.dp).press(scaleTo = 0.97f) { openInfo() }, horizontalAlignment = Alignment.CenterHorizontally) {
             Box {
@@ -1929,7 +1929,12 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
                                 Box(Modifier.size(6.dp).clip(CircleShape).background(live0))
                                 Txt(seen, strong, color = liveInk, maxLines = 1)
                             }
-                            else -> Txt(if (inIt != null) namesIn(inIt, room, quiet) else words, quiet, color = soft, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                            // "last seen today at 5:24 pm" is a little longer than its room on most phones: it is set smaller rather than cut at the time.
+                            else -> if (inIt != null) Txt(namesIn(inIt, room, quiet), quiet, color = soft, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                            else androidx.compose.foundation.text.BasicText(
+                                words, Modifier.weight(1f, fill = false), style = quiet.copy(color = soft), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 12.5.sp, stepSize = 0.25.sp),
+                            )
                         }
                     }
                 } }
@@ -1966,7 +1971,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
     val selfChat = direct && chat.otherId == me
     val partner = chat.otherId?.let { repo.person(it) }
     val privacy = chat.rawJson.contains("\"advancedPrivacy\":true")
-    fun patch(p: org.json.JSONObject) = repo.scope.launch { runCatching { repo.engine.act(org.json.JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", p).toString()) } }
+    fun patch(p: org.json.JSONObject, done: String? = null) = repo.scope.launch { if (repo.tried { repo.engine.act(org.json.JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", p).toString()) } && done != null) app.parley.android.ui.components.Toasts.show(done) }
     val rest = buildList {
         if (!privacy) add(app.parley.android.ui.components.MenuItem("export", t("info.export"), Lucide.download) { app.parley.android.ui.chats.ExportChat.open(chat) })
         add(app.parley.android.ui.components.MenuItem("clear", t("info.clear.action"), Lucide.eraser, danger = true) { app.parley.android.ui.chats.Decisions.clear(chat, nav, hasMessages = true, privacy = privacy) })
@@ -1984,10 +1989,10 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
     val items = buildList {
         add(app.parley.android.ui.components.MenuItem("search", t("common.search"), Lucide.search, strip = true, takes = true) { nav.toThread(chat.id, find = true) })
         add(app.parley.android.ui.components.MenuItem("mute", if (muted) t("chats.select.unmute") else t("chats.select.mute"), if (muted) Lucide.bell else Lucide.bellOff, strip = true) {
-            if (muted) { patch(org.json.JSONObject().put("mutedUntil", 0)); app.parley.android.ui.components.Toasts.show(t("info.mute.unmuted")) } else app.parley.android.ui.chats.askMute(chat)
+            if (muted) { patch(org.json.JSONObject().put("mutedUntil", 0), t("info.mute.unmuted")) } else app.parley.android.ui.chats.askMute(chat)
         })
         if (chat.screen.isEmpty() && !chat.exited && !selfChat) add(app.parley.android.ui.components.MenuItem("favorite", if (chat.favorite) t("chats.select.unfavourite") else t("chats.select.favourite"), if (chat.favorite) Lucide.heartOff else Lucide.heart, strip = true) {
-            repo.scope.launch { runCatching { repo.engine.setFavorite(chat.id, !chat.favorite) } }
+            repo.scope.launch { repo.tried { repo.engine.setFavorite(chat.id, !chat.favorite) } }
         })
         add(app.parley.android.ui.components.MenuItem("info", if (group) t("info.groupInfo") else t("info.contactInfo"), Lucide.info) { if (direct) chat.otherId?.let { nav.push(Route.Person(it)) } else nav.push(Route.GroupInfo(chat.id)) })
         if (hasBoard(chat)) add(app.parley.android.ui.components.MenuItem("board", t("groups.board.title"), Lucide.stickyNote) { app.parley.android.ui.chats.BoardOverlay.show(chat.id) })
@@ -2623,13 +2628,13 @@ internal fun reactSheet(onPick: (String) -> Unit) {
                         layout(p.width, h) { p.placeWithLayer(0, h - p.height) { alpha = (1f - k * 1.6f).coerceIn(0f, 1f) } }
                     },
                 ) {
-                    Txt(t("thread.react.more"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 0.dp, bottom = 4.dp))
+                    Txt(t("thread.react.more"), P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp), modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 0.dp, bottom = 14.dp))
                 }
                 androidx.compose.runtime.CompositionLocalProvider(LocalSearchSqueeze provides { k }) {
                     EmojiPanel(onPick = { e -> onPick(e); close() }, height = 340.dp)
                 }
             }
-            app.parley.android.ui.components.CloseX(Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = (2 - 2 * k).dp)) { close() }
+            app.parley.android.ui.components.CloseX(Modifier.align(Alignment.TopEnd).padding(end = 12.dp).offset(y = (-6 * (1 - k)).dp)) { close() }
         }
     }
 }

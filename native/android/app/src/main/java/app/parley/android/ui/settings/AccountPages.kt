@@ -619,7 +619,7 @@ private fun PasswordForm() {
     val valid = current.isNotEmpty() && app.parley.android.data.PasswordRule.check(next, own).ok && next == again
     Column(Modifier.padding(vertical = 5.dp)) {
         CardField(current, { current = it; error = null }, t("settings.password.current"), password = true)
-        CardField(next, { next = it; error = null }, t("settings.password.newPlaceholder", "min" to app.parley.android.data.PasswordRule.MIN), password = true)
+        CardField(next, { next = it; error = null }, t("settings.password.new"), password = true)
         CardField(again, { again = it; error = null }, t("settings.password.confirm"), password = true)
         SaveReveal(next.isNotEmpty()) { app.parley.android.ui.auth.PasswordChecks(next, own) }
         error?.let { Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) { ErrorLine(it) } }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.foundation.layout.Spacer
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
 import android.content.Context
@@ -262,6 +263,7 @@ fun BusinessScreen(nav: Navigator) {
                     }
                 } }
 
+                Spacer(Modifier.height(24.dp))
                 GroupTitle(t("settings.business.hoursTitle"), Modifier.fillMaxWidth())
                 Group {
                     val h = if (p.isNull("hours")) null else p.optJSONObject("hours")

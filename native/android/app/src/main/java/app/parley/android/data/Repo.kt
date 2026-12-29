@@ -622,6 +622,15 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     suspend fun setProfile(name: String, about: String): Boolean = try { engine.setProfile(name, about); true } catch (e: EngineException) { false }
 
+    /** Does something on the server, and says so when it couldn't be done: "Chat cleared" is said only of a chat that was. */
+    suspend fun tried(what: suspend () -> Unit): Boolean = try { what(); true } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) {
+        app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("errors.network"))
+        false
+    }
+
+    /** Blocks someone, or unblocks them: someone thought blocked who isn't is worse than not having tried. */
+    suspend fun block(userId: String, on: Boolean): Boolean = tried { engine.block(userId, on) }
+
     suspend fun setPhoto(jpeg: ByteArray): Boolean = try { engine.setPhoto(jpeg, "image/jpeg"); _me.value = engine.me(); true } catch (e: EngineException) { false }
 
     /** The wide banner above the profile photo (3:1), or none with empty bytes. */

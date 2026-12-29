@@ -591,23 +591,22 @@ fun ImportedChatScreen(nav: Navigator, id: String) {
 
     Column(Modifier.fillMaxSize().ground(c)) {
         // The header: back, the chat's picture and name, where it came from and how long it is, and its menu.
-        // The same bar as a chat's own (ThreadScreen ThreadHeader): the card colour with its soft shadow, 62 high, the chevron
-        // at 29, the picture at 38 and the name at 15.5 with its line under it, so an imported chat reads as a chat.
+        // Keys and a pill of glass, as a chat's own (ThreadScreen ThreadHeader), so an imported chat reads as a chat.
         Box(
             Modifier.fillMaxWidth().zIndex(1f)
-                .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-                .softShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
-                .background(c.card)
                 .statusBarsPadding(),
         ) {
         Row(Modifier.fillMaxWidth().height(62.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (!app.parley.android.ui.nav.LocalNoBack.current) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), Modifier.railKey(0)) { nav.pop() }
-            Spacer(Modifier.width(10.dp))
-            if (chat != null) { Avatar(chat.optString("title"), hueForName(chat.optString("title")), "", 38.dp); Spacer(Modifier.width(10.dp)) }
+            Spacer(Modifier.width(8.dp))
+            Row(Modifier.weight(1f).height(44.dp).glass(c, CircleShape).padding(start = 4.dp, end = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (chat != null) { Avatar(chat.optString("title"), hueForName(chat.optString("title")), "", 36.dp); Spacer(Modifier.width(10.dp)) } else Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Txt(chat?.optString("title") ?: t("settings.import.title"), P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 19.4.sp, letterSpacing = (-0.155).sp), maxLines = 1)
                 if (chat != null) Txt(listOf(Imported.SOURCE[chat.optString("source")].orEmpty(), t("settings.import.count", "count" to chat.optInt("messageCount"))).joinToString(" · "), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 1.dp))
             }
+            }
+            Spacer(Modifier.width(8.dp))
             if (chat != null) app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more"), Modifier.railKey(if (app.parley.android.ui.nav.LocalNoBack.current) 0 else 1)) {
                         val hasMedia = messages.any { it.has("mediaKey") || it.has("vault") }
                         app.parley.android.ui.components.menuCard(
@@ -895,7 +894,7 @@ private fun ContinueBar(nav: Navigator, chat: JSONObject) {
             busy = false
         }
     }
-    Column(Modifier.fillMaxWidth().background(c.surface.copy(alpha = 0.9f)).drawBehind { drawLine(c.foreground.copy(alpha = 0.07f), Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (peer != null) {
                 Button(t("settings.import.link.message", "name" to peer.name.substringBefore(' ')), Modifier.weight(1f), busy = busy, icon = Lucide.messageCircle) { open(peer.id) }
@@ -956,7 +955,7 @@ private fun GroupMoveBar(nav: Navigator, chat: JSONObject) {
             }
         }
     }
-    Column(Modifier.fillMaxWidth().background(c.surface.copy(alpha = 0.9f)).drawBehind { drawLine(c.foreground.copy(alpha = 0.07f), Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx()) }.navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (group != null) {
             val here = group.memberIds.count { it != repo.me.value?.id }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

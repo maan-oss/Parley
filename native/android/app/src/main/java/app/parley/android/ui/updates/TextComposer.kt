@@ -817,7 +817,7 @@ internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, compact
                     val tileMod = Modifier.weight(1f).then(if (on) Modifier.metal(c, shape) else Modifier.glass(c, shape))
                         .semantics { contentDescription = if (at == null) title else "$title, ${Fmt.clock(at)}"; role = Role.Button }.press(scaleTo = 0.97f) { onPick(at ?: WHEN_ONLINE) }
                     // Compact (a message booked for later): the mark beside the words, so the tiles are half as tall.
-                    if (compact) Row(tileMod.height(50.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (compact) Row(tileMod.height(50.dp).padding(horizontal = if (row.size > 2) 9.dp else 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (row.size > 2) 7.dp else 10.dp)) {
                         Icon(icon, if (on) c.metalText.copy(alpha = 0.9f) else c.mutedForeground, size = 17.dp, stroke = 1.9f)
                         Column(Modifier.weight(1f)) {
                             Txt(title, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)

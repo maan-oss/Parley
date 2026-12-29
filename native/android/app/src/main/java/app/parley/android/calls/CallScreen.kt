@@ -1,5 +1,6 @@
 package app.parley.android.calls
 
+import app.parley.android.ui.thread.takesTouches
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -140,7 +141,7 @@ private fun CallScreen(v: Calls.View) {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Stage).then(if (showRemote) Modifier.pointerInput(Unit) { detectTapGestures { chrome = !chrome } } else Modifier)) {
+    Box(Modifier.fillMaxSize().takesTouches().background(Stage).then(if (showRemote) Modifier.pointerInput(Unit) { detectTapGestures { chrome = !chrome } } else Modifier)) {
         val lightA by animateFloatAsState(if (showRemote) 0f else if (ended) 0.4f else 1f, tween(500), label = "light")
         CallLight(v.hue, Modifier.fillMaxSize().graphicsLayer { alpha = lightA })
         if (showRemote) VideoView(remote!!, Modifier.fillMaxSize(), mirror = false, cover = true)
