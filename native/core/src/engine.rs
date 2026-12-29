@@ -4299,6 +4299,11 @@ impl Inner {
                         self.copy.write().unwrap().fresh.extend(fresh);
                     }
                 }
+                // Delivered and read show as they are heard; the sync after them can wait its turn.
+                for o in ev.get("ops").and_then(|o| o.as_array()).into_iter().flatten().filter(|o| s(o, "type") == "ticks") {
+                    let ids: Vec<&str> = o.get("messageIds").and_then(|a| a.as_array()).map(|a| a.iter().filter_map(|x| x.as_str()).collect()).unwrap_or_default();
+                    touched.extend(self.mark_ticks(&ids, s(o, "ticks"), o.get("at").and_then(|a| a.as_i64())));
+                }
                 for chat in &touched {
                     self.notify(EngineEvent::MessagesChanged { chat_id: chat.clone() });
                 }
@@ -4686,6 +4691,39 @@ impl Inner {
         self.notify(EngineEvent::ChatsChanged);
     }
 
+    /// Moves messages on to a tick, never back; the chats they are in.
+    fn mark_ticks(&self, ids: &[&str], ticks: &str, at: Option<i64>) -> HashSet<String> {
+        let rank = |t: &str| match t {
+            "sent" => 1,
+            "delivered" => 2,
+            "read" => 3,
+            _ => 0,
+        };
+        let mut rows = Vec::new();
+        let mut chats = HashSet::new();
+        for id in ids {
+            let Some((mut raw, mut opened)) = self.store.message(id) else { continue };
+            if rank(s(&raw, "ticks")) >= rank(ticks) || s(&raw, "ticks") == "failed" {
+                continue;
+            }
+            for m in std::iter::once(&mut raw).chain(opened.as_mut()) {
+                m["ticks"] = json!(ticks);
+                if let (Some(at), true) = (at, rank(ticks) > 1) {
+                    if !m.get("ticksAt").is_some_and(|t| t.is_object()) {
+                        m["ticksAt"] = json!({});
+                    }
+                    m["ticksAt"][ticks] = json!(at);
+                }
+            }
+            chats.insert(s(&raw, "chatId").to_string());
+            rows.push((raw, opened));
+        }
+        if !rows.is_empty() {
+            let _ = self.store.put_messages(&rows);
+        }
+        chats
+    }
+
     async fn deliver_pending(&self) {
         let _one = self.send_lock.lock().await;
         loop {
@@ -4700,7 +4738,10 @@ impl Inner {
             };
             match self.deliver(&message).await {
                 Ok(()) => {
+                    // The server has it: its tick shows now, not with the sync after, which waits its turn in a fast conversation.
+                    self.mark_ticks(&[id.as_str()], "sent", None);
                     self.drop_outbox(&id);
+                    self.notify(EngineEvent::MessagesChanged { chat_id: s(&message, "chatId").to_string() });
                     self.want_sync_paced();
                     *self.talked.lock().unwrap() = Some(std::time::Instant::now());
                 }

@@ -55,7 +55,11 @@ async function signIn(page, who) {
 // The backup file's sheet, from the Chat backup page. Its two forms are told apart by their order inside the sheet.
 // A click that lands before the page has loaded its scripts does nothing, so the row is clicked again until the sheet opens.
 async function openBackup(page) {
+  // A new browser is offered the messages from before it first; not this time, as the backup brings them.
+  const later = page.getByRole("button", { name: "Not now", exact: true });
+  await later.waitFor({ timeout: 9000 }).then(() => later.click(), () => undefined);
   await page.goto(`${BASE}/settings/chat-backup`);
+  await later.waitFor({ timeout: 4000 }).then(() => later.click(), () => undefined);
   const row = page.getByRole("button", { name: /Backup file/ });
   const heading = page.getByRole("heading", { name: "Save a backup", exact: true });
   await row.waitFor({ timeout: T });

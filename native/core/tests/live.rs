@@ -1086,3 +1086,33 @@ fn what_a_message_costs() {
     println!("DONE {} ms a message", t.elapsed().as_millis() as usize / (2 * count));
     std::thread::sleep(Duration::from_secs(4));
 }
+
+/// In a fast conversation every tick shows at once: sent as the server has it, read as the other side reads.
+#[test]
+fn ticks_show_at_once_in_a_fast_conversation() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (a, _, _) = fresh(&rt, "ana");
+    let (b, _, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb)).expect("open direct");
+    let is = |id: &str, t: &[&str]| a.messages(chat.clone(), None, 40).iter().any(|m| m.id == id && t.contains(&m.ticks.as_str()));
+    let hello = a.send_text(chat.clone(), "Hello".into(), None).unwrap();
+    wait_for(&rt, "Ben has it", || b.messages(chat.clone(), None, 5).iter().any(|m| m.id == hello));
+    b.send_text(chat.clone(), "Hi".into(), None).unwrap();
+    wait_for(&rt, "Ana has his", || a.messages(chat.clone(), None, 5).iter().any(|m| m.body == "Hi"));
+    let (mut sent, mut read) = (vec![], vec![]);
+    for i in 0..10 {
+        let t = Instant::now();
+        let id = a.send_text(chat.clone(), format!("Quick {i}"), None).unwrap();
+        wait_for(&rt, "sent", || is(&id, &["sent", "delivered", "read"]));
+        sent.push(t.elapsed().as_millis());
+        wait_for(&rt, "it there", || b.messages(chat.clone(), None, 40).iter().any(|m| m.id == id));
+        let t = Instant::now();
+        b.mark_read(chat.clone());
+        wait_for(&rt, "read", || is(&id, &["read"]));
+        read.push(t.elapsed().as_millis());
+    }
+    println!("sent {sent:?} read {read:?}");
+    sent.sort();
+    read.sort();
+    assert!(sent[8] < 600 && read[8] < 600, "a tick waited: sent {sent:?}, read {read:?}");
+}
