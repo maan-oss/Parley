@@ -30,6 +30,11 @@ const nextConfig: NextConfig = {
   // Pages are never shown inside another site, and the browser keeps what it sends and asks for to Parley's own
   // address. Camera and microphone are for Parley's own pages (calls and voice notes); nothing else is asked for.
   // The files that let the Parley app open Parley's links (app/api/app-links).
+  // The pages that described Parley from outside are gone (app/features/page.tsx): an old link to one is sent on before anything
+  // is drawn, so the page it ends on is painted as itself.
+  async redirects() {
+    return ["features", "how-it-works", "faq", "contact", "languages", "get"].map((p) => ({ source: `/${p}`, destination: "/", permanent: false }));
+  },
   async rewrites() {
     return [
       { source: "/.well-known/assetlinks.json", destination: "/api/app-links/android" },

@@ -1,6 +1,6 @@
 package app.parley.android.ui.connect
 
-import app.parley.android.ui.components.glassEnds
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.foundation.layout.fillMaxHeight
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.hinted
@@ -528,7 +528,13 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
             layout(p.width, h) { p.place(0, 0) }
         }) {
             Box(Modifier.fillMaxWidth().foldAway(fold).padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) { app.parley.android.ui.auth.StepDots(step, 4) }
-            AnimatedContent(step, Modifier.weight(1f), transitionSpec = {
+            // What runs on under the keys goes out softly, over all the steps at once: glass of its own on a step that slides in drew it empty.
+            val ground = app.parley.android.ui.components.sheetGround(P.colors)
+            AnimatedContent(step, Modifier.weight(1f).drawWithContent {
+                drawContent()
+                val tall = 28.dp.toPx()
+                drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground), size.height - tall, size.height), androidx.compose.ui.geometry.Offset(0f, size.height - tall))
+            }, transitionSpec = {
                 val way = if (targetState > initialState) 1 else -1
                 (androidx.compose.animation.slideInHorizontally(tween(360)) { it * way }) togetherWith (androidx.compose.animation.slideOutHorizontally(tween(360)) { -it * way })
             }, label = "step") { s ->
@@ -537,7 +543,7 @@ private fun meetSetupSheet(onChanged: () -> Unit) {
                     Modifier.fillMaxWidth()
                         // A press on an open part of the drawer puts a lifted search down, what was picked kept.
                         .pointerInput(lifted) { if (lifted) detectTapGestures { focus.clearFocus(); lifted = false } }
-                        .then(rememberScrollState().let { s -> Modifier.glassEnds(s).verticalScroll(s) }).padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
+                        .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 16.dp),
                 ) {
                     Box(Modifier.foldAway(fold)) {
                         Txt(titles[s], P.type.largeTitle.copy(fontSize = 22.sp, lineHeight = 27.5.sp, letterSpacing = (-0.33).sp), weight = FontWeight.Bold, modifier = Modifier.padding(bottom = 16.dp))
