@@ -92,3 +92,13 @@ internal fun FetchAhead(m: MessageRow) {
     val context = LocalContext.current
     LaunchedEffect(m.id, m.ticks == "sending", m.waiting) { DeviceMedia.fetchAhead(context, m) }
 }
+
+/** A photo in a list of a chat's media: its tiny picture alone while it waits for a tap in the chat, so a list never fetches what
+ *  "Media auto-download" holds back. */
+@Composable
+internal fun gatedPicture(m: MessageRow, r: uniffi.parley_core.MediaRef, px: Int): android.graphics.Bitmap? {
+    val repo = ParleyApp.instance.repo
+    val gate = rememberGate(m, r.src, "photos")
+    val bmp by produceState(repo.cachedPicture(r.src), r.src, gate.waits) { if (value == null && !gate.waits) value = repo.picture(r.src, px) }
+    return bmp ?: remember(r.thumb) { if (r.thumb.isEmpty()) null else Photos.fromDataUrl(r.thumb) }
+}

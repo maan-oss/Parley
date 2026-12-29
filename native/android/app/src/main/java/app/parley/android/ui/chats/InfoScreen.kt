@@ -200,8 +200,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val bandHue = if (isGroup) raw.optInt("bannerHue", chat.hue).let { if (raw.isNull("bannerHue") || !raw.has("bannerHue")) chat.hue else it } else chat.hue
     val starred by produceState(0, chat.id, chat.lastAt) { value = withContext(Dispatchers.IO) { runCatching { repo.engine.starred(chat.id).size }.getOrDefault(0) } }
     val shared by produceState(0, chat.id, chat.lastAt) { value = withContext(Dispatchers.IO) { runCatching { repo.engine.sharedCount(chat.id) }.getOrDefault(0) } }
-    val strip by produceState(emptyList<String>(), chat.id, chat.lastAt) {
-        value = withContext(Dispatchers.IO) { runCatching { repo.engine.shared(chat.id, "media").filter { it.kind == "image" || it.kind == "album" }.flatMap { m -> m.media.map { it.src } }.takeLast(4).reversed() }.getOrDefault(emptyList()) }
+    val strip by produceState(emptyList<Pair<uniffi.parley_core.MessageRow, uniffi.parley_core.MediaRef>>(), chat.id, chat.lastAt) {
+        value = withContext(Dispatchers.IO) { runCatching { repo.engine.shared(chat.id, "media").filter { it.kind == "image" || it.kind == "album" }.flatMap { m -> m.media.map { m to it } }.takeLast(4).reversed() }.getOrDefault(emptyList()) }
     }
     val hasMessages = chat.lastAt > 0
     val now = System.currentTimeMillis()
@@ -431,8 +431,8 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                         SettingRow(Lucide.images, t("info.media.title"), value = if (shared > 0) app.parley.android.data.Fmt.number(shared) else null, last = strip.isEmpty()) { nav.push(Route.SharedMedia(chat.id)) }
                         if (strip.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(start = 52.dp, end = 16.dp, top = 2.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             for (i in 0 until 4) Box(Modifier.weight(1f).aspectRatio(1f)) {
-                                strip.getOrNull(i)?.let { src ->
-                                    val bmp by produceState<Bitmap?>(repo.cachedPicture(src), src) { if (value == null) value = repo.picture(src, maxSide = 240) }
+                                strip.getOrNull(i)?.let { (m, r) ->
+                                    val bmp = app.parley.android.ui.thread.gatedPicture(m, r, 240)
                                     Box(Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)).background(c.foreground.copy(alpha = 0.06f)).press(scaleTo = 0.96f) { nav.push(Route.SharedMedia(chat.id)) }) {
                                         bmp?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                                     }

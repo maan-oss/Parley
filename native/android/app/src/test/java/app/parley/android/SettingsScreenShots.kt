@@ -542,7 +542,15 @@ class SettingsScreenShots {
         until("photos arrive") { repo.engine.shared(chat, "media").size == 4 }
         repo.openRequest.value = chat; settle(3000); shot("t1-held")
         check(runBlocking { media.list(ctx) }.none { it.chatId == chat }) { "a photo loaded by itself" }
-        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Tap to load", substring = true)).onLast().performTouchInput { down(center); up() }
+        // Nor do the lists of them: the contact's page, and all that was shared.
+        val held = androidx.compose.ui.test.hasContentDescription("Tap to load", substring = true)
+        compose.onAllNodesWithText("Ravi Kumar", useUnmergedTree = true).onFirst().performTouchInput { down(center); up() }; settle(3000); Thread.sleep(1500); settle(600); shot("t1-page")
+        compose.onAllNodesWithText(app.parley.android.data.t("info.media.title"), useUnmergedTree = true).onFirst().performTouchInput { down(center); up() }; settle(3000); Thread.sleep(1500); settle(600); shot("t1-all")
+        check(runBlocking { media.list(ctx) }.none { it.chatId == chat }) { "a list of shared photos loaded them" }
+        repeat(2) { androidx.test.espresso.Espresso.pressBack(); settle(1200) }
+        // One well inside the page: the first may lie under the header.
+        val at = compose.onAllNodes(held).fetchSemanticsNodes().let { l -> val mid = l.map { it.boundsInRoot.center.y }.sorted().let { it[it.size / 2] }; l.indexOfFirst { it.boundsInRoot.center.y == mid } }
+        compose.onAllNodes(held)[at].performTouchInput { down(center); up() }
         until("the tapped photo loads") { runBlocking { media.list(ctx) }.count { it.chatId == chat } == 1 }
         settle(900); shot("t1-one")
         // Allowed again, the rest load as they are seen.

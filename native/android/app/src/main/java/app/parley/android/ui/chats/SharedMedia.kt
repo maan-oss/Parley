@@ -208,9 +208,9 @@ private fun Tile(m: MessageRow, r: MediaRef, onOpen: () -> Unit, onHold: () -> U
     val video = m.kind == "video" || r.mime.startsWith("video/")
     val poster = remember(m.metaJson) { runCatching { JSONObject(m.metaJson).optString("poster", "") }.getOrDefault("") }
     val thumb = remember(r.thumb) { if (r.thumb.isNotEmpty()) app.parley.android.data.Photos.fromDataUrl(r.thumb) else null }
-    val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) {
-        if (value == null) value = if (video) poster.takeIf { it.isNotEmpty() }?.let { repo.picture(it, 480) } else repo.picture(r.src, 480)
-    }
+    // A video's still always shows (as in the chat); a photo that waits for a tap stays its tiny picture until it is opened.
+    val still by produceState<Bitmap?>(null, poster) { if (video && poster.isNotEmpty()) value = repo.picture(poster, 480) }
+    val bmp = if (video) still else app.parley.android.ui.thread.gatedPicture(m, r, 480)
     Box(
         Modifier.aspectRatio(1f).viewerSource(r.src, 2.dp).background(P.colors.muted)
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onHold, onClick = onOpen),
