@@ -1,6 +1,5 @@
 package app.parley.android.ui.components
 
-import androidx.compose.foundation.layout.ime
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -533,10 +532,7 @@ fun PillPage(modifier: Modifier = Modifier, header: @Composable () -> Unit, body
     var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val gone = rememberScrolled()
     val low = pageFoot()
-    // With the keys up the page ends at them, and only its last few dp melt away: what is being typed is just over that.
-    val keys = androidx.compose.foundation.layout.WindowInsets.ime
-    val bars = androidx.compose.foundation.layout.WindowInsets.navigationBars
-    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }, foot = { if (keys.getBottom(this) > bars.getBottom(this)) 14.dp.toPx() else (low + 10.dp).toPx() }) { headH.toFloat() }
+    val fade = Modifier.glassTop(P.colors, shown = { gone.px / with(density) { 24.dp.toPx() } }, foot = { (low + 10.dp).toPx() }) { headH.toFloat() }
     val behind = rememberGlassSource(P.colors.background)
     Box(modifier.fillMaxSize().ground(P.colors)) {
         val composedHeadH = headH

@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.underKeys
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.redGlass
 import app.parley.android.ui.components.hinted
@@ -525,7 +526,7 @@ internal fun PlanContent(
     // The keys over the page are glass over what goes by under them.
     val behind = com.kyant.backdrop.backdrops.rememberLayerBackdrop()
     PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }) { Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().imePadding().glassSource(behind).glassTop(P.colors, wash = 0f, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
+        Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, wash = 0f, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll).underKeys()) {
             // On the picture: the name, when and where.
             Box {
                 Column(

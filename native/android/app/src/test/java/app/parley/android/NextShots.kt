@@ -404,5 +404,24 @@ class NextShots {
         compose.onRoot().performTouchInput { click(f.boundsInRoot.center) }; settle(300); keys(1000); settle(1500); shot("ac-field"); compose.onRoot().performTouchInput { swipe(Offset(w / 2, h * 0.5f), Offset(w / 2, h * 0.3f), 300) }; settle(600); shot("ac-field-2")
         val on = compose.onAllNodes(androidx.compose.ui.test.isFocused()).fetchSemanticsNodes().maxByOrNull { it.boundsInRoot.top }!!.boundsInRoot
         check(on.bottom < h - 1000 && on.top > 100) { "field at $on of $h" }
+        // The keys going: what was under them is there already, all the way down.
+        for (k in listOf(1000, 700, 400, 0)) { keys(k); settle(100); shot("ac-shut-$k") }
+        // From the very foot of the page too.
+        keys(1000); settle(300)
+        repeat(6) { compose.onRoot().performTouchInput { swipe(Offset(w / 2, h * 0.5f), Offset(w / 2, h * 0.15f), 200) }; settle(400) }
+        for (k in listOf(1000, 500, 0)) { keys(k); settle(100); shot("ac-foot-$k") }
+    }
+
+    /** New contact's lowest field, over the keys; then the keys going. */
+    @Test fun contactKeys() {
+        chat(); compose.setContent { Dressed() }; compose.waitForIdle(); keys(0); settle(2000)
+        val nav = app.parley.android.ui.nav.Navigator.here!!.get()!!
+        compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.NewContact) }; settle(2500)
+        val h = compose.onRoot().fetchSemanticsNode().size.height.toFloat()
+        val f = compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).fetchSemanticsNodes().filter { it.boundsInRoot.bottom < h - 150 && it.boundsInRoot.height > 20 }.maxByOrNull { it.boundsInRoot.bottom }!!
+        shot("ck-0"); compose.onRoot().performTouchInput { click(f.boundsInRoot.center) }; settle(300); for (k in listOf(300, 700, 1000)) { keys(k); settle(60) }; settle(1500); shot("ck-1000")
+        val on = compose.onAllNodes(androidx.compose.ui.test.isFocused()).fetchSemanticsNodes().maxByOrNull { it.boundsInRoot.top }!!.boundsInRoot
+        check(on.bottom < h - 1000 && on.top > 100) { "field at $on of $h" }
+        for (k in listOf(600, 0)) { keys(k); settle(100); shot("ck-shut-$k") }
     }
 }

@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import app.parley.android.ui.components.underKeys
 import app.parley.android.ui.components.ground
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.activity.compose.BackHandler
@@ -285,7 +286,7 @@ private fun androidx.compose.foundation.layout.BoxScope.SearchMorph(nav: Navigat
         val all = remember(plus) { ALL.filter { plus || it.section != "plus" } }
         val hits = remember(query) { if (q.isEmpty()) emptyList() else all.filter { f -> val hay = words(t(f.key) + " " + (f.crumb?.let { t(it) } ?: "")); q.all { w -> hay.any { it.startsWith(w) } } }.take(60) }
         fun pick(f: Found) { keep(listOf(f.id) + recent.filter { it != f.id }); keys?.hide(); openSection(nav, f.section) }
-        LazyColumn(Modifier.fillMaxSize().ground(c).imePadding(), contentPadding = PaddingValues(top = top + 66.dp, bottom = 32.dp)) {
+        LazyColumn(Modifier.fillMaxSize().ground(c), contentPadding = underKeys(top = top + 66.dp, bottom = 32.dp)) {
             @Composable
             fun Hit(f: Found, forget: Boolean) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 58.dp).press(scaleTo = 0.985f) { pick(f) }.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {

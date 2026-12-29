@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.underKeys
 import app.parley.android.ui.components.glassTop
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
@@ -202,7 +203,7 @@ fun NewChatScreen(nav: Navigator) {
     }
     val opener: (String) -> (@Composable () -> Unit)? = { id -> if (opening == id) ({ Txt(t("chats.new.opening"), P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground) }) else null }
 
-    Column(Modifier.fillMaxSize().ground(c).statusBarsPadding().imePadding()) {
+    Column(Modifier.fillMaxSize().ground(c).statusBarsPadding()) {
         // "New chat" big and plain at the start; the close on its own round glass at the end.
         // new-chat.tsx FoldTitle: lifting the search, the title and the close go up together and fade, the field takes their
         // place and draws in for Cancel, all on one curve.
@@ -238,7 +239,7 @@ fun NewChatScreen(nav: Navigator) {
         LazyColumn(
             Modifier.fillMaxSize()
                 .glassTop(c, shown = { tucked.value }) { headH.toFloat() },
-            state = listState, contentPadding = androidx.compose.foundation.layout.PaddingValues(top = with(density) { headH.toDp() } + 4.dp, bottom = 28.dp)) {
+            state = listState, contentPadding = underKeys(top = with(density) { headH.toDp() } + 4.dp, bottom = 28.dp)) {
             if (!typing) item(key = "start") {
                 // Three ways to start something, and no more: the rest have places of their own (a broadcast list under New group's
                 // list of kinds, scanning in Settings' QR code, inviting in Settings).
