@@ -903,6 +903,35 @@ fn a_failed_message_goes_with_try_again_after_no_signal() {
 
 /// An update kept in the archive reaches the account's other device, and one deleted on either goes from both.
 #[test]
+fn a_draft_is_kept_offline_and_on_every_device() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let line = Line::new();
+    let (a, a_handle, _) = fresh_at(&rt, "ana", format!("http://localhost:{}", line.port));
+    let (_b, _, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb)).expect("open direct");
+    a.send_text(chat.clone(), "Hello".into(), None).unwrap();
+    let draft = |e: &Arc<Engine>| e.chat(chat.clone()).map(|c| c.draft).unwrap_or_default();
+    let two = second_device(&rt, &a_handle);
+    wait_for(&rt, "the chat on the second device", || two.chat(chat.clone()).is_some());
+    // Words after words: the last ones stay.
+    for w in ["Se", "See y", "See you at"] {
+        a.set_draft(chat.clone(), w.into());
+    }
+    wait_for(&rt, "the draft here", || draft(&a) == "See you at");
+    wait_for(&rt, "the draft on the other device", || draft(&two) == "See you at");
+    // Sent (or emptied) here, it goes there too.
+    a.set_draft(chat.clone(), String::new());
+    wait_for(&rt, "it gone there", || draft(&two).is_empty() && draft(&a).is_empty());
+    // With no signal it is kept, and goes when there is one.
+    line.cut();
+    a.set_draft(chat.clone(), "Written underground".into());
+    wait_for(&rt, "kept with no signal", || draft(&a) == "Written underground");
+    line.mend();
+    wait_for(&rt, "there once it is back", || draft(&two) == "Written underground");
+    assert_eq!(draft(&a), "Written underground");
+}
+
+#[test]
 fn the_archive_of_updates_is_the_same_on_two_devices() {
     let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
     let (a, handle, me) = fresh(&rt, "ana");

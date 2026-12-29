@@ -155,9 +155,11 @@ fun StatusViewer(nav: Navigator, userId: String) {
     var moreOpen by remember { mutableStateOf(false) }
     var answering by remember { mutableStateOf(false) }
     var sheetOpen by remember { mutableStateOf(false) }
-    var started by remember(current?.id) { mutableStateOf(current?.kind != "video") }
+    var started by remember(current?.id) { mutableStateOf(current?.kind != "video" && current?.kind != "photo") }
     var burst by remember { mutableStateOf<Pair<String, Long>?>(null) }
     val isVideo = current?.kind == "video"
+    // A photo's time runs from when it is there to be seen: on a slow line it used to be over before the photo came.
+    val isPhoto = current?.kind == "photo"
     val isVoice = current?.kind == "voice"
     val waiting = current?.waiting == true
     // A text or photo update with music plays it, and lasts as long as the music does (3 to 15 seconds); a voice update is
@@ -165,7 +167,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
     val musicMeta = remember(current?.id, current?.meta) { current?.takeIf { !isVideo && !isVoice }?.let { runCatching { JSONObject(it.meta) }.getOrNull() }?.takeIf { !it.optBoolean("undecryptable") }?.optJSONObject("music") }
     val music = remember(musicMeta) { StatusMusic.of(musicMeta) }
     var muted by remember { mutableStateOf(false) }
-    val holding = held || stopped || replying || typing || reactOpen || moreOpen || answering || sheetOpen || (isVideo && !started)
+    val holding = held || stopped || replying || typing || reactOpen || moreOpen || answering || sheetOpen || ((isVideo || (isPhoto && !waiting)) && !started)
     val pausedLook = stopped || reactOpen || moreOpen || (isVideo && !started)
     LaunchedEffect(Sheets.open) { if (!Sheets.open) sheetOpen = false }
 
@@ -666,7 +668,7 @@ internal fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, muted:
         else -> {
             val src = if (s.kind == "photo") s.src else s.poster
             var bmp by remember(src) { mutableStateOf<Bitmap?>(if (src.isNotEmpty()) repo.cachedPicture(src) else null) }
-            LaunchedEffect(src) { if (bmp == null && src.isNotEmpty()) bmp = repo.picture(src, maxSide = 2560) }
+            LaunchedEffect(src) { if (bmp == null && src.isNotEmpty()) bmp = repo.picture(src, maxSide = 2560); if (s.kind == "photo") onStart() }
             BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 val b = bmp
                 // object-cover when the picture is within about an eighth of the card's shape, else the whole picture.

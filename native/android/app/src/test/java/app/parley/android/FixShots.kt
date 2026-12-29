@@ -196,6 +196,36 @@ class FixShots {
         compose.mainClock.autoAdvance = true
     }
 
+    /** Words typed and not sent stay in the chat, show in the list, and wait while another message is edited. */
+    @Test fun drafts() {
+        val (r, _) = chat()
+        val mine = repo.engine.sendText(r, "Sent already", null)
+        waitFor("sent") { repo.engine.messages(r, null, 20).any { it.id == mine && it.ticks != "sending" } }
+        open(r)
+        val box = { compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast() }
+        fun boxed() = box().fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text
+        box().performTextInput("Half a thought"); settle(1500)
+        waitFor("kept") { repo.engine.chat(r)?.draft == "Half a thought" }
+        // Edit takes the box, and gives it back.
+        twice(compose.onAllNodesWithText("Sent already", useUnmergedTree = true).onLast()); settle(900)
+        tap(compose.onAllNodesWithText(t("thread.msg.edit"), useUnmergedTree = true).onLast()); settle(1500)
+        check(boxed() == "Sent already") { "editing: ${boxed()}" }; shot("dr-edit")
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.saveEdit")).onLast()); settle(1500)
+        check(boxed() == "Half a thought") { "after the edit: ${boxed()}" }
+        // Left at once after more words: they are kept too, and show in the list.
+        box().performTextInput(" and more"); settle(100)
+        val all = boxed()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(1800); shot("dr-list")
+        waitFor("kept on leaving") { repo.engine.chat(r)?.draft == all }
+        compose.onAllNodesWithText(all, useUnmergedTree = true).onFirst().assertExists()
+        // Back in, they are there; sent, they are gone.
+        tap(compose.onAllNodesWithText("Hitarth Shah", useUnmergedTree = true).onFirst()); settle(1800)
+        check(boxed() == all) { "back in: ${boxed()}" }; shot("dr-back")
+        tap(compose.onAllNodesWithContentDescription(t("thread.composer.send")).onLast()); settle(1800)
+        waitFor("gone once sent") { repo.engine.chat(r)?.draft == "" }
+        check(boxed().isEmpty()) { "after sending: ${boxed()}" }
+    }
+
     @Test fun lists() {
         val (r, f) = chat()
         compose.setContent { ParleyTheme(false) { AppRoot() } }; settle(3500)

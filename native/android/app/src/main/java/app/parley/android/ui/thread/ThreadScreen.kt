@@ -1,5 +1,7 @@
 package app.parley.android.ui.thread
 
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import androidx.compose.runtime.mutableIntStateOf
 import app.parley.android.ui.components.ground
 import androidx.compose.ui.input.key.type
@@ -345,7 +347,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val nearTop by remember { derivedStateOf { val info = list.layoutInfo; info.totalItemsCount > 0 && (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 6 } }
     LaunchedEffect(nearTop, more, messages.size >= limit) {
         if (!nearTop) return@LaunchedEffect
-        if (messages.size >= limit) limit += 300 else if (more) more = repo.engine.loadOlder(chatId)
+        if (messages.size >= limit) limit += 300
+        // Asked again while the top is still in sight: with no connection just then, the older ones come once there is one.
+        else while (more) { more = repo.engine.loadOlder(chatId); app.parley.android.data.rest(2_500) }
     }
 
     // Jumping to a message (starred, found): more history is read in until it's there, then it's brought to the middle and
@@ -2012,7 +2016,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     val repo = ParleyApp.instance.repo
     val typeHereRef = remember { arrayOfNulls<androidx.compose.ui.focus.FocusRequester>(1) }
     // The words and where the cursor is (a name picked for an @ goes in with the cursor after it).
-    var field by rememberSaveable(chatId, stateSaver = androidx.compose.ui.text.input.TextFieldValue.Saver) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
+    var field by rememberSaveable(chatId, stateSaver = androidx.compose.ui.text.input.TextFieldValue.Saver) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue(repo.chat(chatId)?.draft.orEmpty(), androidx.compose.ui.text.TextRange(repo.chat(chatId)?.draft.orEmpty().length))) }
     val text by remember { androidx.compose.runtime.derivedStateOf { field.text } }
     fun setText(v: String) { field = androidx.compose.ui.text.input.TextFieldValue(v, androidx.compose.ui.text.TextRange(v.length)) }
     // The + menu's Schedule reads the words here, and empties the box once they're booked.
@@ -2022,10 +2026,37 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         ComposerWords.focus[chatId] = { runCatching { typeHereRef[0]?.requestFocus() } }
         onDispose { ComposerWords.text.remove(chatId); ComposerWords.clear.remove(chatId); ComposerWords.focus.remove(chatId) }
     }
+    // What was typed and not sent stays the chat's draft (composer.tsx): kept a second after the last key, and at once on the way out,
+    // so leaving the chat, or the app, loses nothing; and it is there on this person's other devices. Words typed before Edit was
+    // tapped wait in `aside` and come back after it.
+    var aside by rememberSaveable(chatId) { mutableStateOf<String?>(null) }
+    val drafts by remember(chatId) { repo.chats.map { all -> all.firstOrNull { it.id == chatId }?.draft }.distinctUntilChanged() }.collectAsStateWithLifecycle(repo.chat(chatId)?.draft)
+    val kept = remember(chatId) { arrayOf(drafts.orEmpty()) }
+    val keptAt = remember(chatId) { longArrayOf(0L) }
+    val keepDraft = {
+        val words = aside ?: field.text
+        if (drafts != null && words != kept[0]) { kept[0] = words; keptAt[0] = android.os.SystemClock.uptimeMillis(); repo.engine.setDraft(chatId, words) }
+    }
+    // One written on another device comes in, and one sent from there goes, while nothing else has been typed here.
+    LaunchedEffect(drafts) {
+        val now = drafts ?: return@LaunchedEffect
+        // An echo of what was kept here a moment ago, with newer words kept since, is not one from elsewhere.
+        if (android.os.SystemClock.uptimeMillis() - keptAt[0] < 4_000) return@LaunchedEffect
+        if (now != kept[0]) { if (aside == null && field.text == kept[0]) setText(now); kept[0] = now }
+    }
+    LaunchedEffect(text, aside) { delay(1000); keepDraft() }
+    androidx.compose.runtime.DisposableEffect(chatId) { onDispose { keepDraft() } }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { keepDraft() }
+    /** The box after a send (its draft goes with it), or after an edit (what was there before comes back). */
+    fun emptied(edited: Boolean) {
+        setText(if (edited) aside.orEmpty() else "")
+        aside = null
+        keepDraft()
+    }
     val focus = LocalFocusManager.current
     // Photos waiting in the box for their words (StagedMedia): small tiles over the words, sent with them.
     val staged = StagedMedia.of(chatId)
-    LaunchedEffect(editing?.id) { if (editing != null) setText(editing.body) }
+    LaunchedEffect(editing?.id) { if (editing != null) { if (aside == null) aside = field.text; setText(editing.body) } }
     val context = LocalContext.current
     val density = androidx.compose.ui.platform.LocalDensity.current
     // Where a send leaves from (SendFlight): the words' field, the pill around it, the recording bar.
@@ -2119,7 +2150,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             if (done != null) {
                 // A voice note leaves the pill it was recorded in.
                 SendFlight.armNext(chatId, pillAt[0]?.takeIf { it.isAttached }?.let { SendFlight.Place(it.boundsInWindow(), false) })
-                repo.sendVoice(chatId, done, replyTo?.id)
+                if (!repo.sendVoice(chatId, done, replyTo?.id)) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
             }
             onCancelReply()
         }
@@ -2144,7 +2175,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                 app.parley.android.ui.components.Folds(quoted != null) {
                     var last by remember { mutableStateOf(quoted) }
                     if (quoted != null) last = quoted
-                    last?.let { q -> ComposerQuote(q, editing != null, replyHue, onCancel = { if (editing != null) { onCancelEdit(); setText("") } else onCancelReply() }) }
+                    last?.let { q -> ComposerQuote(q, editing != null, replyHue, onCancel = { if (editing != null) { onCancelEdit(); emptied(true) } else onCancelReply() }) }
                 }
                 app.parley.android.ui.components.Folds(staged.isNotEmpty()) {
                     var last by remember { mutableStateOf(staged) }
@@ -2165,14 +2196,14 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     if (staged.isNotEmpty() && editing == null) {
                         StagedMedia.send[chatId]?.invoke(staged, text.trim())
                         StagedMedia.byChat.remove(chatId)
-                        setText("")
+                        emptied(false)
                         return@sendWords
                     }
                     if (text.isBlank()) return@sendWords
                     val e = editing
                     // A card number, a code, a password or an ID number is asked about first; the words stay in the box.
                     val words0 = text.trim()
-                    if (e == null && guard(words0) { onSend(words0); setText(""); focus.clearFocus() }) return@sendWords
+                    if (e == null && guard(words0) { onSend(words0); emptied(false); focus.clearFocus() }) return@sendWords
                     if (e != null) onEdit(e.id, text.trim()) else {
                         // The words leave from where their first line sits in the box.
                         val f = fieldAt[0]?.takeIf { it.isAttached }
@@ -2182,7 +2213,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         }
                         onSend(text.trim())
                     }
-                    setText("")
+                    emptied(e != null)
                     focus.clearFocus()
                 }
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {

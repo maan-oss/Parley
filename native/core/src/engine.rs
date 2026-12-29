@@ -107,6 +107,10 @@ pub struct Inner {
     sync_gap: AtomicU64,
     /// When a message last came in or went out: in a conversation, what follows it (ticks, reads) keeps its pace too.
     talked: std::sync::Mutex<Option<std::time::Instant>>,
+    /// Each chat's newest draft written here, by number; those the server doesn't have yet; and one sent at a time.
+    draft_turns: std::sync::Mutex<HashMap<String, u64>>,
+    drafts_due: std::sync::Mutex<HashMap<String, u64>>,
+    draft_lock: tokio::sync::Mutex<()>,
     typing_seq: AtomicU64,
     /// Files kept since this start, so the kept files are trimmed now and then rather than on every one.
     kept_writes: AtomicU64,
@@ -269,6 +273,9 @@ impl Engine {
             parked_changed: Notify::new(),
             sync_gap: AtomicU64::new(u64::MAX),
             talked: std::sync::Mutex::new(None),
+            draft_turns: Default::default(),
+            drafts_due: Default::default(),
+            draft_lock: Default::default(),
             typing_seq: AtomicU64::new(1),
             kept_writes: AtomicU64::new(0),
             calls: std::sync::Mutex::new(HashMap::new()),
@@ -278,6 +285,14 @@ impl Engine {
             earlier_offer: std::sync::Mutex::new(None),
         });
         inner.load_copy();
+        // Drafts an earlier run couldn't send.
+        for (k, v) in inner.store.entries_page("kv", None, 2000, "draft:") {
+            if b(&v, "due") {
+                let id = k.trim_start_matches("draft:").to_string();
+                inner.draft_turns.lock().unwrap().insert(id.clone(), 1);
+                inner.drafts_due.lock().unwrap().insert(id, 1);
+            }
+        }
         Arc::new(Engine { rt, inner })
     }
 
@@ -552,7 +567,14 @@ impl Engine {
     /// website and their other phones show the draft too. "" clears it.
     pub fn set_draft(&self, chat_id: String, text: String) {
         let inner = self.inner.clone();
-        self.rt.spawn(async move { inner.set_draft(&chat_id, &text).await });
+        // The newest words win, however long an earlier draft takes to seal: one cleared by sending must not come back.
+        let turn = {
+            let mut turns = inner.draft_turns.lock().unwrap();
+            let t = turns.entry(chat_id.clone()).or_insert(0);
+            *t += 1;
+            *t
+        };
+        self.rt.spawn(async move { inner.set_draft(&chat_id, &text, turn).await });
     }
 
     /// Starts on the card for the first link in words being written, so the message doesn't wait for it when it's sent.
@@ -4492,31 +4514,67 @@ impl Inner {
         .clone()
     }
 
-    async fn set_draft(&self, chat_id: &str, text: &str) {
-        let me = self.copy.read().unwrap().me_id();
+    fn draft_is_newest(&self, chat_id: &str, turn: u64) -> bool {
+        self.draft_turns.lock().unwrap().get(chat_id).copied() == Some(turn)
+    }
+
+    /// Keeps a chat's draft: here at once (so it is there with no connection too), then on the server, sealed. `due` marks one the
+    /// server doesn't have yet; it is sent again after a sync.
+    async fn set_draft(&self, chat_id: &str, text: &str, turn: u64) {
         let key = format!("draft:{chat_id}");
+        if !self.draft_is_newest(chat_id, turn) {
+            return;
+        }
+        let _ = self.store.set("kv", &key, &json!({ "cipher": "", "body": text, "due": true }));
+        self.notify(EngineEvent::ChatsChanged);
+        self.send_draft(chat_id, text, turn).await;
+    }
+
+    async fn send_draft(&self, chat_id: &str, text: &str, turn: u64) {
+        let _one = self.draft_lock.lock().await;
+        if !self.draft_is_newest(chat_id, turn) {
+            return;
+        }
+        self.drafts_due.lock().unwrap().insert(chat_id.to_string(), turn);
+        let me = self.copy.read().unwrap().me_id();
         let cipher = if text.trim().is_empty() {
-            let _ = self.store.delete("kv", &key);
             String::new()
         } else {
             let payload = json!({ "v": ENVELOPE_VERSION, "body": text, "meta": {} });
             let Ok(cipher) = self.e2e.seal_for(&payload, &[me], true).await else { return };
-            // This device can't open what it sealed for the others, so it keeps the words with the envelope.
-            let _ = self.store.set("kv", &key, &json!({ "cipher": cipher, "body": text }));
             cipher
         };
+        let sent = self.api.commit(&json!({ "type": "chat", "chatId": chat_id, "patch": { "draftCipher": cipher } }), &self.client_id).await.is_ok();
+        if !self.draft_is_newest(chat_id, turn) {
+            return;
+        }
+        if !sent {
+            return;
+        }
         {
             let mut c = self.copy.write().unwrap();
             if let Some(chat) = c.chats.iter_mut().find(|x| s(x, "id") == chat_id) {
                 chat["draftCipher"] = json!(cipher);
             }
         }
+        // This device can't open what it sealed for the others, so it keeps the words with the envelope.
+        let _ = if cipher.is_empty() { self.store.delete("kv", &format!("draft:{chat_id}")) } else { self.store.set("kv", &format!("draft:{chat_id}"), &json!({ "cipher": cipher, "body": text })) };
+        self.drafts_due.lock().unwrap().remove(chat_id);
         self.notify(EngineEvent::ChatsChanged);
-        let _ = self.api.commit(&json!({ "type": "chat", "chatId": chat_id, "patch": { "draftCipher": cipher } }), &self.client_id).await;
+    }
+
+    /// Drafts the server couldn't be given when they were written, sent now.
+    async fn send_due_drafts(&self) {
+        let due: Vec<(String, u64)> = self.drafts_due.lock().unwrap().iter().map(|(k, t)| (k.clone(), *t)).collect();
+        for (id, turn) in due {
+            let Some(kept) = self.store.get("kv", &format!("draft:{id}")) else { continue };
+            self.send_draft(&id, s(&kept, "body"), turn).await;
+        }
     }
 
     /// Opens drafts written on this person's other devices (each envelope once; the words are kept with it).
     async fn open_drafts(&self) {
+        self.send_due_drafts().await;
         let me = self.copy.read().unwrap().me_id();
         let waiting: Vec<(String, String)> = {
             let c = self.copy.read().unwrap();
@@ -4529,7 +4587,7 @@ impl Inner {
                     }
                     let id = s(chat, "id").to_string();
                     let kept = self.store.get("kv", &format!("draft:{id}"));
-                    if kept.map(|k| s(&k, "cipher") == cipher).unwrap_or(false) { None } else { Some((id, cipher.to_string())) }
+                    if kept.map(|k| b(&k, "due") || s(&k, "cipher") == cipher).unwrap_or(false) { None } else { Some((id, cipher.to_string())) }
                 })
                 .collect()
         };
@@ -5848,7 +5906,7 @@ impl Inner {
 
     async fn load_older(&self, chat_id: &str) -> bool {
         let oldest = self.store.chat_messages(chat_id, None, 1_000_000).first().map(|(r, _)| i(r, "createdAt")).unwrap_or_else(|| self.server_now());
-        let Ok(res) = self.api.call("olderMessages", json!([chat_id, oldest])).await else { return false };
+        let Ok(res) = self.api.call("olderMessages", json!([chat_id, oldest])).await else { return true };
         if failure_code(&res).is_some() {
             return false;
         }
@@ -6218,7 +6276,8 @@ impl Inner {
                     // The draft as this device opened it (open_drafts), if it is the one the chat holds now.
                     draft: {
                         let cipher = s(c, "draftCipher");
-                        if cipher.is_empty() { String::new() } else { self.store.get("kv", &format!("draft:{id}")).filter(|k| s(k, "cipher") == cipher).map(|k| s(&k, "body").to_string()).unwrap_or_default() }
+                        let due = self.draft_turns.lock().unwrap().contains_key(&id);
+                        if cipher.is_empty() && !due { String::new() } else { self.store.get("kv", &format!("draft:{id}")).filter(|k| b(k, "due") || (!cipher.is_empty() && s(k, "cipher") == cipher)).map(|k| s(&k, "body").to_string()).unwrap_or_default() }
                     },
                     disappearing: { let t = s(c, "disappearing"); if t.is_empty() { "off".to_string() } else { t.to_string() } },
                     exited: b(c, "exited"),

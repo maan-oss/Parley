@@ -46,7 +46,7 @@ object Photos {
             context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
             var sample = 1
             while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
-            val raw = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) } ?: null
+            val raw = context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }?.let { upright(context, uri, it) }
             raw?.let {
                 val scale = minOf(1f, maxSide.toFloat() / max(it.width, it.height))
                 if (scale < 1f) Bitmap.createScaledBitmap(it, (it.width * scale).roundToInt(), (it.height * scale).roundToInt(), true) else it
@@ -54,6 +54,23 @@ object Photos {
         }
     } catch (e: Exception) {
         null
+    }
+
+    /** Turned as the camera was held: BitmapFactory leaves that to whoever reads the picture, and a portrait photo went out on its side. */
+    private fun upright(context: Context, uri: Uri, b: Bitmap): Bitmap {
+        val how = runCatching { context.contentResolver.openInputStream(uri)?.use { android.media.ExifInterface(it).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1) } }.getOrNull() ?: 1
+        val m = android.graphics.Matrix()
+        when (how) {
+            2 -> m.setScale(-1f, 1f)
+            3 -> m.setRotate(180f)
+            4 -> m.setScale(1f, -1f)
+            5 -> { m.setRotate(90f); m.postScale(-1f, 1f) }
+            6 -> m.setRotate(90f)
+            7 -> { m.setRotate(-90f); m.postScale(-1f, 1f) }
+            8 -> m.setRotate(-90f)
+            else -> return b
+        }
+        return Bitmap.createBitmap(b, 0, 0, b.width, b.height, m, true)
     }
 
     /** The tiny preview: 28 pixels on the longer side, as a data: URL (lib/media/image.ts tinyThumb). */

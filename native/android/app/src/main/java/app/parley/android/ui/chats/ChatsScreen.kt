@@ -1014,6 +1014,13 @@ private fun RowLine(chat: ChatRow, meId: String, meName: String, now: Long, type
             Txt(activity.second, style, color = c.freshInk, weight = FontWeight.Medium, maxLines = 1)
         }
     }
+    // Words written here and not sent yet: a pencil and the words, as they are what the chat is waiting for.
+    if (chat.draft.isNotBlank() && chat.unread == 0) {
+        return Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Icon(Lucide.pencil, c.freshInk, size = 14.dp, stroke = 2f)
+            Txt(chat.draft.replace(Regex("\\s+"), " ").trim(), style, color = c.mutedForeground, maxLines = 1)
+        }
+    }
     val p = chat.preview
     val callLast = call != null && (p == null || call.at > p.at)
     if (p == null && !callLast) {

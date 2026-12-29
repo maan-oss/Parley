@@ -53,6 +53,17 @@ object Videos {
         null
     }
 
+    /** H.264 in an MP4, which every phone and browser plays. A small clip in anything else (HEVC, which many phones record in) is made again too. */
+    private fun playsAnywhere(context: Context, uri: Uri): Boolean {
+        val x = android.media.MediaExtractor()
+        return try {
+            x.setDataSource(context, uri, null)
+            val picture = (0 until x.trackCount).mapNotNull { x.getTrackFormat(it).getString(android.media.MediaFormat.KEY_MIME) }.firstOrNull { it.startsWith("video/") }
+            val kind = context.contentResolver.getType(uri)
+            picture == "video/avc" && (kind == null || kind == "video/mp4")
+        } catch (e: Exception) { true } finally { x.release() }
+    }
+
     /** The clip ready to send, in this app's cache: made smaller when it needs to be, else copied as it is. */
     /** For a video update: at most a minute, kept under 16 MB (about 1.6 Mbit/s). */
     const val STATUS_BITRATE = 1_600_000
@@ -62,7 +73,7 @@ object Videos {
         val dir = File(context.cacheDir, "outgoing").apply { mkdirs() }
         val out = File(dir, "clip-${System.nanoTime()}.mp4")
         val short = minOf(info.width, info.height)
-        val needs = short > SHORT_SIDE || info.bitrate > bitrate * 3 / 2
+        val needs = short > SHORT_SIDE || info.bitrate > bitrate * 3 / 2 || withContext(Dispatchers.IO) { !playsAnywhere(context, uri) }
         val made = needs && short > 0 && compress(context, uri, info, out, bitrate)
         if (!made) {
             val copied = withContext(Dispatchers.IO) {
