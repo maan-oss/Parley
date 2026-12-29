@@ -263,6 +263,27 @@ try {
   const photoSize = Number((await placeholder.getAttribute("data-media-size")) || 0);
   log(blurred === 1 && photoSize > 0, "the waiting photo shows its blurred picture and its size", JSON.stringify({ blurred, photoSize }));
 
+  // Nor do the lists of what was shared fetch it: Chat info's latest photos, and Media, links and docs.
+  const fetched = [];
+  const listen = (r) => r.resourceType() === "image" && /\/media\//.test(r.url()) && fetched.push(r.url());
+  B.on("request", listen);
+  await B.goto(`${BASE}/chats/${benChat}/info`);
+  await B.locator("[data-media-block] [data-blur-thumb]").first().waitFor({ timeout: T });
+  await B.waitForTimeout(1500);
+  await B.screenshot({ path: path.join(OUT, "info-waiting.png") });
+  await B.locator("[data-media-block]").getByText("Media, links and docs", { exact: true }).click();
+  const all = B.getByRole("dialog", { name: "Media, links and docs" });
+  await all.locator("[data-blur-thumb]").first().waitFor({ timeout: T });
+  await B.waitForTimeout(1500);
+  // The video's still, in the chat beside it, may load: videos do here.
+  const stills = await B.evaluate(() => [...document.querySelectorAll("[aria-label='Play video'] img")].map((e) => e.src));
+  const loadedInLists = await B.locator("[data-media-block] img[src*='/media/'], [role=dialog] img[src*='/media/']").count();
+  B.off("request", listen);
+  const others = fetched.filter((u) => !stills.includes(u));
+  log(loadedInLists === 0 && others.length === 0, "Chat info and Media, links and docs show it blurred too, and fetch nothing", JSON.stringify({ loadedInLists, others }));
+  await B.goto(`${BASE}/chats/${benChat}`);
+  await placeholder.waitFor({ timeout: T });
+
   // A tap loads the photo, and play loads the voice message.
   await placeholder.click();
   await B.locator("img[src^='/media/']").first().waitFor({ state: "visible", timeout: T });

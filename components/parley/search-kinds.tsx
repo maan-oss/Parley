@@ -35,7 +35,7 @@ export function SearchKinds({ kind, query, chatIds }: { kind: MediaTab; query: s
   const voices = all.filter((m) => m.kind === "voice" && m.meta.src && hit(m));
   return (
     <>
-      <MediaBody bare shown={kind} initial={kind} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={(start) => setViewer({ items: photos, start })} />
+      <MediaBody bare shown={kind} initial={kind} photoMessages={photoMessages} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={(start) => setViewer({ items: photos, start })} />
       {viewer && <PhotoViewer key={viewer.items[viewer.start]?.key} items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} />}
     </>
   );

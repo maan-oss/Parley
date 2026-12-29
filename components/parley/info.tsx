@@ -12,7 +12,8 @@ import { HERO_FADE, HERO_KEY, ProfileHero } from "./settings-hero";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
-import { MediaFrom, mediaSourceOf } from "./media-gate";
+import { MediaFrom, mediaSourceOf, useMediaGate } from "./media-gate";
+import { BlurThumb } from "./media-preview";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { AddPersonSheet } from "./add-person";
@@ -664,17 +665,16 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 onClick={(e) => e.target === e.currentTarget && setGallery("media")}
               >
                 {strip.map((p) => (
-                  <button
+                  <SharedPhoto
                     key={p.key}
-                    role="listitem"
-                    onClick={() => setViewer({ items: photos, start: photos.findIndex((x) => x.key === p.key) })}
-                    data-photo={gallery ? undefined : p.key}
-                    className="aspect-square overflow-hidden rounded-[14px] glass-tile transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.96]"
-                    aria-label={t("media.openPhoto")}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img ref={revealWhenLoaded} src={p.src} alt="" className="size-full object-cover" loading="lazy" decoding="async" draggable={false} onError={retrySealedImage} />
-                  </button>
+                    item={p}
+                    message={photoMessages.find((m) => m.id === p.messageId)}
+                    state={state}
+                    listed
+                    tagged={!gallery}
+                    onOpen={() => setViewer({ items: photos, start: photos.findIndex((x) => x.key === p.key) })}
+                    className="rounded-[14px] glass-tile"
+                  />
                 ))}
               </div>
             )}
@@ -890,7 +890,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         </Group>
       </div>
 
-      <MediaSheet tab={gallery} onClose={() => setGallery(null)} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={(start) => setViewer({ items: photos, start })} />
+      <MediaSheet tab={gallery} onClose={() => setGallery(null)} photoMessages={photoMessages} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={(start) => setViewer({ items: photos, start })} />
       <Sheet open={starredOpen} onClose={() => setStarredOpen(false)} title={t("chats.starred")} className="md:max-w-[560px]">
         <div className="pb-5">
           <StarredList chatId={chat.id} onOpen={() => setStarredOpen(false)} />
@@ -1233,6 +1233,7 @@ function MediaSheet({
   onClose,
   voices,
   state,
+  photoMessages,
   photos,
   photoDates,
   docs,
@@ -1241,6 +1242,7 @@ function MediaSheet({
 }: {
   tab: MediaTab | null;
   onClose: () => void;
+  photoMessages: Message[];
   photos: ViewerItem[];
   photoDates: number[];
   docs: Message[];
@@ -1252,14 +1254,75 @@ function MediaSheet({
   const { t } = useI18n();
   return (
     <Sheet open={!!tab} onClose={onClose} title={t("info.media.title")} className="md:h-[min(720px,82vh)] md:max-w-[600px]" bodyClassName="flex flex-col">
-      <MediaBody initial={tab ?? "media"} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={onOpenPhoto} />
+      <MediaBody initial={tab ?? "media"} photoMessages={photoMessages} photos={photos} photoDates={photoDates} docs={docs} voices={voices} state={state} links={links} onOpenPhoto={onOpenPhoto} />
     </Sheet>
+  );
+}
+
+interface SharedPhotoProps {
+  item: ViewerItem;
+  message: Message | undefined;
+  state: State;
+  onOpen: () => void;
+  className?: string;
+  // In a list of its own (the latest photos under the row).
+  listed?: boolean;
+  // Marked as the picture the viewer grows out of: only one place at a time.
+  tagged?: boolean;
+}
+
+// A photo in a list of what was shared. One that waits for a tap in the chat waits here too (media-gate.ts): its tiny blurred
+// picture shows, nothing is downloaded for it, and opening it loads it.
+function SharedPhoto(props: SharedPhotoProps) {
+  const { message, state } = props;
+  if (!message) return <PhotoTile {...props} show />;
+  return (
+    <MediaFrom value={mediaSourceOf(state, message.chatId, message.senderId)}>
+      <GatedPhoto {...props} message={message} />
+    </MediaFrom>
+  );
+}
+
+function GatedPhoto(props: SharedPhotoProps & { message: Message }) {
+  const { message: m, item, state, onOpen } = props;
+  const gate = useMediaGate(m, m.senderId === state.me.id, "photos");
+  const thumb = m.kind === "album" ? m.meta.thumbs?.[item.part ?? 0] : m.meta.thumb;
+  return (
+    <PhotoTile
+      {...props}
+      show={gate.show}
+      thumb={thumb || undefined}
+      onOpen={() => {
+        gate.load();
+        onOpen();
+      }}
+    />
+  );
+}
+
+function PhotoTile({ item, onOpen, className, listed, tagged = true, show, thumb }: SharedPhotoProps & { show: boolean; thumb?: string }) {
+  const { t } = useI18n();
+  return (
+    <button
+      role={listed ? "listitem" : undefined}
+      onClick={onOpen}
+      data-photo={tagged ? item.key : undefined}
+      className={cn("relative aspect-square overflow-hidden transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.96]", className)}
+      aria-label={t("media.openPhoto")}
+    >
+      {show ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img ref={revealWhenLoaded} src={item.src} alt="" className="size-full object-cover" loading="lazy" decoding="async" draggable={false} onError={retrySealedImage} />
+      ) : (
+        thumb && <BlurThumb src={thumb} />
+      )}
+    </button>
   );
 }
 
 // `shown` and `bare`: the tab is chosen outside (the chat list's search, search-kinds.tsx), which draws its own tabs and scrolls
 // the page itself.
-export function MediaBody({ initial, photos, photoDates, docs, voices, state, links, onOpenPhoto, shown, bare = false }: { initial: MediaTab; photos: ViewerItem[]; photoDates: number[]; docs: Message[]; voices: Message[]; state: State; links: SharedLink[]; onOpenPhoto: (index: number) => void; shown?: MediaTab; bare?: boolean }) {
+export function MediaBody({ initial, photoMessages, photos, photoDates, docs, voices, state, links, onOpenPhoto, shown, bare = false }: { initial: MediaTab; photoMessages: Message[]; photos: ViewerItem[]; photoDates: number[]; docs: Message[]; voices: Message[]; state: State; links: SharedLink[]; onOpenPhoto: (index: number) => void; shown?: MediaTab; bare?: boolean }) {
   const { t, locale, format } = useI18n();
   const [own, setTab] = useState<MediaTab>(initial);
   const tab = shown ?? own;
@@ -1272,6 +1335,7 @@ export function MediaBody({ initial, photos, photoDates, docs, voices, state, li
     if (last && last.label === label) last.items.push({ item: photos[i], index: i });
     else months.push({ label, items: [{ item: photos[i], index: i }] });
   }
+  const byId = new Map(photoMessages.map((m) => [m.id, m]));
   const newestDocs = [...docs].reverse();
   const newestVoices = [...voices].reverse();
   return (
@@ -1302,16 +1366,7 @@ export function MediaBody({ initial, photos, photoDates, docs, voices, state, li
                 </h3>
                 <div className="grid grid-cols-3 gap-1 md:grid-cols-4">
                   {m.items.map(({ item, index }) => (
-                    <button
-                      key={item.key}
-                      data-photo={item.key}
-                      onClick={() => onOpenPhoto(index)}
-                      className="aspect-square overflow-hidden rounded-[10px] bg-foreground/[0.06] transition-[transform,filter] duration-150 hover:brightness-95 active:scale-[0.96]"
-                      aria-label={t("media.openPhoto")}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img ref={revealWhenLoaded} src={item.src} alt="" className="size-full object-cover" loading="lazy" draggable={false} />
-                    </button>
+                    <SharedPhoto key={item.key} item={item} message={byId.get(item.messageId ?? "")} state={state} onOpen={() => onOpenPhoto(index)} className="rounded-[10px] bg-foreground/[0.06]" />
                   ))}
                 </div>
               </section>
