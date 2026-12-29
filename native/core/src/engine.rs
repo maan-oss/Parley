@@ -105,6 +105,8 @@ pub struct Inner {
     parked_changed: Notify,
     /// How long (ms) after the last sync the next one asked for may wait: the shortest of what was asked (want_sync_after).
     sync_gap: AtomicU64,
+    /// When a message last came in or went out: in a conversation, what follows it (ticks, reads) keeps its pace too.
+    talked: std::sync::Mutex<Option<std::time::Instant>>,
     typing_seq: AtomicU64,
     /// Files kept since this start, so the kept files are trimmed now and then rather than on every one.
     kept_writes: AtomicU64,
@@ -266,6 +268,7 @@ impl Engine {
             parked: AtomicBool::new(false),
             parked_changed: Notify::new(),
             sync_gap: AtomicU64::new(u64::MAX),
+            talked: std::sync::Mutex::new(None),
             typing_seq: AtomicU64::new(1),
             kept_writes: AtomicU64::new(0),
             calls: std::sync::Mutex::new(HashMap::new()),
@@ -3653,6 +3656,12 @@ impl Inner {
         self.want_sync_after(0);
     }
 
+    /// For what the server says has changed: at once, or about one each second while messages go back and forth.
+    fn want_sync_paced(&self) {
+        let talking = self.talked.lock().unwrap().is_some_and(|t| t.elapsed() < Duration::from_secs(2));
+        self.want_sync_after(if talking { 900 } else { 0 });
+    }
+
     fn want_sync_after(&self, gap_ms: u64) {
         self.sync_gap.fetch_min(gap_ms, Ordering::SeqCst);
         self.sync_wanted.notify_one();
@@ -4217,9 +4226,12 @@ impl Inner {
                 if !touched.is_empty() {
                     self.notify(EngineEvent::ChatsChanged);
                 }
-                self.want_sync_after(if calm { 900 } else { 0 });
+                if calm {
+                    *self.talked.lock().unwrap() = Some(std::time::Instant::now());
+                }
+                self.want_sync_paced();
             }
-            "rev" => self.want_sync(),
+            "rev" => self.want_sync_paced(),
             "typing" => {
                 let on = ev.get("on").and_then(|x| x.as_bool()).unwrap_or(false);
                 self.notify(EngineEvent::Typing { chat_id: s(&ev, "chatId").to_string(), user_id: s(&ev, "userId").to_string(), kind: if on { Some(s(&ev, "kind").to_string()) } else { None } });
@@ -4537,7 +4549,8 @@ impl Inner {
             match self.deliver(&message).await {
                 Ok(()) => {
                     self.drop_outbox(&id);
-                    self.want_sync();
+                    self.want_sync_paced();
+                    *self.talked.lock().unwrap() = Some(std::time::Instant::now());
                 }
                 Err(code) if not_now(&code) => {
                     // No connection: tried again when it comes back, and every so often until then (sends_worker).
