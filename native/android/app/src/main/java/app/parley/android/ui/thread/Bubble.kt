@@ -398,12 +398,12 @@ private fun BubbleHeader(m: MessageRow, showName: Boolean, mine: Boolean) {
 @Composable
 private fun JumboBody(m: MessageRow, n: Int, time: String, header: (@Composable () -> Unit)?, modifier: Modifier) {
     val c = P.colors
-    val size = when (n) { 1 -> 52f; 2 -> 44f; else -> 36f }
+    val size = when (n) { 1 -> 40f; 2 -> 34f; else -> 29f }
     Column(modifier, horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start) {
         if (header != null) Box(Modifier.padding(bottom = 4.dp).widthIn(max = 260.dp)) { header() }
         Column(horizontalAlignment = Alignment.End) {
             BasicText(m.body.trim(), style = P.type.body.copy(fontSize = size.sp, lineHeight = (size * 1.12f).sp, letterSpacing = (size * 0.02f).sp, color = c.foreground))
-            Box(Modifier.tuckUp(10.dp).rises().padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
+            Box(Modifier.tuckUp(3.dp).rises().padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
         }
     }
 }

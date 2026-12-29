@@ -243,6 +243,14 @@ internal suspend fun sharePhoto(context: android.content.Context, src: String) {
 /** Block screenshots (Privacy) as last set: a view once photo leaves the window secure when it closes if this is on. */
 object ScreenSecurity { @Volatile var on = false }
 
+/** Something over the whole screen: no touch on it, wherever it lands, reaches what is behind; and whatever was being typed there is let go. */
+@Composable
+internal fun Modifier.takesTouches(): Modifier {
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    LaunchedEffect(Unit) { focus.clearFocus() }
+    return pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+}
+
 /**
  * A photo full screen. It grows out of where it was in the chat, its corners staying round, and goes back into it when put away.
  * Pinch or double-tap to zoom, drag down to put it away, a tap to hide or show the top.
@@ -251,7 +259,8 @@ object ScreenSecurity { @Volatile var on = false }
 fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerActs(), onClose: () -> Unit) {
     val repo = ParleyApp.instance.repo
     var bmp by remember(src) { mutableStateOf<Bitmap?>(repo.cachedPicture(src)) }
-    LaunchedEffect(src) { if (bmp == null) bmp = repo.picture(src, maxSide = 4096) }
+    // The copy kept from the page is small (an avatar's, a tile's): it opens at once with that, and the whole picture takes its place.
+    LaunchedEffect(src) { repo.picture(src, maxSide = 4096)?.let { bmp = it } }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     val drop = remember { Animatable(0f) }
@@ -301,7 +310,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
     val ground = androidx.compose.ui.graphics.lerp(Color.Black, if (c.dark) Color.Black else c.background, chromeShown)
     app.parley.android.ui.components.BarMarks(!c.dark && chrome)
     val (roomTop, roomFoot) = viewerRoom(false)
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().drawBehind { drawRect(ground.copy(alpha = fade())) }) {
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize().takesTouches().drawBehind { drawRect(ground.copy(alpha = fade())) }) {
         val w = constraints.maxWidth.toFloat()
         val h = constraints.maxHeight.toFloat()
         var here by remember { mutableStateOf(Offset.Zero) }
@@ -337,7 +346,11 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
                         translationY = offset.y + drop.value
                         shape = RoundedCornerShape(restCorner)
                         clip = true
-                    }
+                    },
+            )
+            // Tapped, pinched and pulled anywhere on the screen, not only on the picture itself: a wide one is a thin strip to aim at.
+            Box(
+                Modifier.fillMaxSize()
                     .pointerInput(src) {
                         detectTapGestures(
                             onTap = { chrome = !chrome },

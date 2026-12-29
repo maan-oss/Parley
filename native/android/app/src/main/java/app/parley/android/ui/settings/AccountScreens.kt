@@ -105,7 +105,8 @@ fun SettingsPage(nav: Navigator, title: String, scroll: androidx.compose.foundat
     // Scrolled, the page's name goes over onto a small pill in the middle of its row (morphTitle), as every tab's does.
     val morph = app.parley.android.ui.components.rememberTitleMorph(scroll)
     app.parley.android.ui.components.PillPage(header = { BackHeader(title, onBack = { nav.pop() }, morph = { morph.value }, actions = actions) }) { top, fade ->
-        Column(Modifier.fillMaxSize().then(fade).verticalScroll(scroll).navigationBarsPadding().imePadding().padding(top = top + 4.dp, bottom = 28.dp)) { content() }
+        // The page ends where the keys begin, so the field being typed in is scrolled up clear of them.
+        Column(Modifier.fillMaxSize().imePadding().then(fade).verticalScroll(scroll).navigationBarsPadding().padding(top = top + 4.dp, bottom = 28.dp)) { content() }
     }
 }
 

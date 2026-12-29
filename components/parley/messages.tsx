@@ -192,7 +192,7 @@ function emojiCount(m: Message): number {
 }
 // A message going out rises and fades in quickly: short, with the same soft landing as the rest of the app.
 const SEND_RISE = { duration: 0.22, ease: [0.22, 1, 0.36, 1] } as const;
-const JUMBO: Record<number, string> = { 1: "text-[3.25rem]", 2: "text-[2.75rem]", 3: "text-[2.25rem]" };
+const JUMBO: Record<number, string> = { 1: "text-[2.5rem]", 2: "text-[2.125rem]", 3: "text-[1.8125rem]" };
 
 interface MessageRowProps {
   message: Message;
@@ -1239,7 +1239,7 @@ function Content({
             {hasHeader && <div className="mb-1 max-w-[260px]">{header}</div>}
             <div className="flex flex-col items-end">
               <p dir="auto" className={cn("emoji-text leading-[1.12] tracking-[0.02em]", JUMBO[jumbo])}>{m.body.trim()}</p>
-              <BareStamp m={m} mine={mine} />
+              <BareStamp m={m} mine={mine} low />
             </div>
           </div>
         );
@@ -1538,9 +1538,10 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
 // The time and ticks of a message with no bubble (a sticker, one to three emoji): one small pill at the end corner under the
 // art, tucked a little into it, in the same place for every such message and on both sides of the chat, as a text bubble
 // keeps its time at its own end corner.
-function BareStamp({ m, mine }: { m: Message; mine: boolean }) {
+// Large emoji are smaller than a sticker: under them it tucks in only a little, so as not to stand on them.
+function BareStamp({ m, mine, low }: { m: Message; mine: boolean; low?: boolean }) {
   return (
-    <span data-bare-stamp className="relative z-[1] -mt-2.5 me-0.5 flex">
+    <span data-bare-stamp className={cn("relative z-[1] me-0.5 flex", low ? "-mt-0.5" : "-mt-2.5")}>
       <Stamp m={m} mine={mine} soft />
     </span>
   );

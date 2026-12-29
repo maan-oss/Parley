@@ -27,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
@@ -138,10 +139,12 @@ fun NamedField(
     val seen = remember { BringIntoViewRequester() }
     val scope = rememberCoroutineScope()
     val ink by animateColorAsState(if (wrong) c.danger else c.mutedForeground, tween(240), label = "ink")
+    val room = with(androidx.compose.ui.platform.LocalDensity.current) { 30.dp.toPx() }
+    var box by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
     val size = if (big) 19f else 16f
     val side = 22.dp
     Box(
-        modifier.fillMaxWidth().bringIntoViewRequester(seen).then(if (many) Modifier.heightIn(min = maxOf(height, FIELD_NAMED)) else Modifier.height(height))
+        modifier.fillMaxWidth().bringIntoViewRequester(seen).onSizeChanged { box = it }.then(if (many) Modifier.heightIn(min = maxOf(height, FIELD_NAMED)) else Modifier.height(height))
             .graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = if (enabled) 1f else 0.6f }.fieldGlass(c, many, wrong),
     ) {
         val lead = if (icon != null) side + 28.dp else side
@@ -168,7 +171,7 @@ fun NamedField(
                     ),
                     keyboardActions = KeyboardActions(onDone = { onDone() }, onGo = { onDone() }),
                     modifier = Modifier.fillMaxWidth().then(if (focus != null) Modifier.focusRequester(focus) else Modifier).semantics { contentDescription = label }.onFocusEvent { f ->
-                        if (f.isFocused && !focused) scope.launch { repeat(3) { delay(160); runCatching { seen.bringIntoView() } } }
+                        if (f.isFocused && !focused) scope.launch { repeat(3) { delay(160); runCatching { seen.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, box.width.toFloat(), box.height + room)) } } }
                         focused = f.isFocused
                     },
                 )

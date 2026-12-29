@@ -1383,7 +1383,7 @@ object PlanComposer {
         val center = androidx.compose.ui.text.style.TextAlign.Center
         val pageScroll = rememberScrollState()
         PlanStage(d.cover, d.photo, { (pageScroll.value / 700f).coerceIn(0f, 0.7f) }) { Box(Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().verticalScroll(pageScroll).imePadding()) {
+            Column(Modifier.fillMaxSize().imePadding().verticalScroll(pageScroll)) {
                 // The background is the page's own; on it, the button that adds or changes it.
                 Box {
                     Column(

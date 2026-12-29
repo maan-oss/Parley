@@ -360,4 +360,49 @@ class NextShots {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(1500)
         compose.onRoot().performTouchInput { click(Offset(width * 0.7f, height * 0.5f)) }; settle(2500); shot("mx-open")
     }
+
+    /** The account page: its pictures open whole, nothing behind them answers, and a field stays clear of the keys. */
+    @Test fun account() {
+        chat { _, r -> run { listOf("\uD83D\uDE02", "\uD83D\uDE02\u2764\uFE0F", "\uD83D\uDE02\u2764\uFE0F\uD83D\uDD25").forEach { repo.send(r, it, null) } } }.let { open(it); shot("ac-jumbo") }
+        val nav = app.parley.android.ui.nav.Navigator.here!!.get()!!
+        compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Account) }; settle(2500); shot("ac-page")
+        val w = compose.onRoot().fetchSemanticsNode().size.width.toFloat(); val h = compose.onRoot().fetchSemanticsNode().size.height.toFloat()
+        val cams = compose.onAllNodesWithContentDescription(t("media.photo.take"))
+        val cam = cams[1].fetchSemanticsNode().boundsInRoot
+        val band = cams[0].fetchSemanticsNode().boundsInRoot
+        val face = Offset(w / 2, cam.top - 60f)
+        compose.onRoot().performTouchInput { click(face) }; settle(900); shot("ac-face-menu")
+        check(app.parley.android.ui.components.Menus.spec != null) { "no menu from the empty photo" }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(900)
+        // A picture that isn't three to one, as a phone takes them.
+        val pic = File.createTempFile("pic", ".jpg"); val b = android.graphics.Bitmap.createBitmap(3000, 2250, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(b).apply {
+            val p = android.graphics.Paint(3); p.shader = android.graphics.LinearGradient(0f, 0f, 0f, 2250f, -0xe0a060, -0x204070, android.graphics.Shader.TileMode.CLAMP); drawPaint(p); p.shader = null
+            p.color = -1; drawCircle(2300f, 500f, 220f, p); p.color = -0xd0b090; drawPath(android.graphics.Path().apply { moveTo(0f, 2250f); lineTo(900f, 900f); lineTo(1600f, 1800f); lineTo(2200f, 1200f); lineTo(3000f, 2250f); close() }, p)
+            p.color = -1; p.textSize = 60f; drawText("fine print to stay sharp", 200f, 2150f, p); drawText("top edge", 200f, 90f, p)
+        }
+        pic.outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 95, it) }
+        val uri = android.net.Uri.fromFile(pic)
+        val wide = app.parley.android.ui.settings.widePhoto(compose.activity, uri)!!; val face2 = app.parley.android.ui.settings.squarePhotoOf(compose.activity, uri)!!
+        fun dim(x: ByteArray) = android.graphics.BitmapFactory.decodeByteArray(x, 0, x.size).let { it.width to it.height }
+        check(dim(wide) == (2048 to 1536) && wide.size <= 512 * 1024) { "banner ${dim(wide)} ${wide.size}" }
+        check(dim(face2) == (1080 to 1080) && face2.size <= 512 * 1024) { "photo ${dim(face2)} ${face2.size}" }
+        check(runBlocking { repo.setBanner(wide) && repo.setPhoto(face2) }) { "not taken by the server" }
+        settle(2500); shot("ac-set")
+        compose.onRoot().performTouchInput { click(Offset(w * 0.3f, band.top - 20f)) }; settle(2500); shot("ac-banner")
+        check(app.parley.android.ui.components.Overlays.current != null) { "banner not opened" }
+        compose.onRoot().performTouchInput { click(cam.center) }; settle(700)
+        compose.onRoot().performTouchInput { click(Offset(w / 2, h * 0.72f)) }; settle(900); shot("ac-banner-after")
+        check(app.parley.android.ui.components.Menus.spec == null) { "the camera behind answered" }
+        check(app.parley.android.ui.components.Overlays.current != null) { "closed by a tap" }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(1200)
+        compose.onRoot().performTouchInput { click(face) }; settle(2000); shot("ac-photo")
+        check(app.parley.android.ui.components.Overlays.current != null) { "photo not opened" }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(1200)
+        // The lowest field in sight, then the keys over where it was.
+        val f = compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).fetchSemanticsNodes().filter { it.boundsInRoot.bottom < h - 150 && it.boundsInRoot.height > 20 }.maxByOrNull { it.boundsInRoot.bottom } ?: error("no field")
+        compose.onRoot().performTouchInput { click(f.boundsInRoot.center) }; settle(300); keys(1000); settle(1500); shot("ac-field"); compose.onRoot().performTouchInput { swipe(Offset(w / 2, h * 0.5f), Offset(w / 2, h * 0.3f), 300) }; settle(600); shot("ac-field-2")
+        val on = compose.onAllNodes(androidx.compose.ui.test.isFocused()).fetchSemanticsNodes().maxByOrNull { it.boundsInRoot.top }!!.boundsInRoot
+        check(on.bottom < h - 1000 && on.top > 100) { "field at $on of $h" }
+    }
 }

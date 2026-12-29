@@ -1,5 +1,9 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.redGlass
 import app.parley.android.ui.components.hinted
@@ -315,12 +319,15 @@ fun ProfileCard() {
         took.value = uri
         try { camera.launch(uri) } catch (e: Exception) { Toasts.show(t("errors.network")) }
     }
-    // The picture opened whole: from its own Preview, or a tap on it anywhere but the camera. What can be done to it comes only from the camera.
+    // The picture opened whole: from its own Preview, or a tap on it anywhere but the camera. With none there yet, a tap asks for one, as
+    // the camera does.
     val look = { field: String ->
         val src = (if (field == "banner") me?.banner else me?.photo).orEmpty()
         app.parley.android.ui.components.Overlays.show { app.parley.android.ui.thread.PhotoViewer(src) { app.parley.android.ui.components.Overlays.close() } }
     }
-    val menu = { field: String ->
+    // Asked for by the photo itself, its menu hangs from the photo.
+    var face by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    val menu = { field: String, from: androidx.compose.ui.geometry.Rect? ->
         target = field
         val has = if (field == "banner") !me?.banner.isNullOrEmpty() else !me?.photo.isNullOrEmpty()
         app.parley.android.ui.components.Menus.show(
@@ -335,19 +342,20 @@ fun ProfileCard() {
                     } else null,
                 ),
                 title = t(if (field == "banner") "media.banner.title" else "media.photo.profile"),
+                anchor = from,
             ),
         )
     }
     Column(Modifier.fillMaxWidth()) {
         // The banner: three to one, rounded 22, its own picture or the person's colours; its camera key at the end corner.
-        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(me?.banner.orEmpty(), 22.dp).then(if (me?.banner.isNullOrEmpty()) Modifier else Modifier.press(scaleTo = 0.99f) { look("banner") })) {
+        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(me?.banner.orEmpty(), 22.dp).press(scaleTo = 0.99f) { if (me?.banner.isNullOrEmpty()) menu("banner", null) else look("banner") }) {
             val banner = me?.banner ?: ""
             var bmp by remember(banner) { mutableStateOf<Bitmap?>(if (banner.isNotEmpty()) repo.cachedPicture(banner) else null) }
             LaunchedEffect(banner) { if (banner.isNotEmpty() && bmp == null) bmp = repo.picture(banner, maxSide = 1500) }
             bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
             Box(Modifier.align(Alignment.BottomEnd).padding(10.dp), contentAlignment = Alignment.Center) {
                 if (busy == "banner") Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) }
-                else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("banner") }
+                else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("banner", null) }
             }
         }
         // The photo comes up over the banner's foot by 42, in a ring of the page's colour.
@@ -357,12 +365,12 @@ fun ProfileCard() {
         ) {
             // ring-[5px] ring-background: drawn outside the photo, taking no room.
             Box(Modifier.size(100.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
-                Box(Modifier.size(100.dp).viewerSource(me?.photo.orEmpty(), 50.dp).then(if (me?.photo.isNullOrEmpty()) Modifier else Modifier.press(scaleTo = 0.96f) { look("photo") })) {
+                Box(Modifier.size(100.dp).onGloballyPositioned { face = it.boundsInWindow() }.viewerSource(me?.photo.orEmpty(), 50.dp).press(scaleTo = 0.96f) { if (me?.photo.isNullOrEmpty()) menu("photo", face) else look("photo") }) {
                     app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
                 }
                 Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) {
                     if (busy == "photo") Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) }
-                    else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("photo") }
+                    else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("photo", null) }
                 }
             }
             Spacer(Modifier.height(14.dp))
@@ -413,7 +421,14 @@ private fun EditableLine(value: String, label: String, placeholder: String?, sty
         }
     } else {
         val keys = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
-        LaunchedEffect(Unit) { androidx.compose.runtime.withFrameNanos { }; runCatching { focus.requestFocus() }; keys?.show() }
+        val seen = remember { androidx.compose.foundation.relocation.BringIntoViewRequester() }
+        var box by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
+        val room = with(androidx.compose.ui.platform.LocalDensity.current) { 30.dp.toPx() }
+        LaunchedEffect(Unit) {
+            androidx.compose.runtime.withFrameNanos { }; runCatching { focus.requestFocus() }; keys?.show()
+            // As the keys come up the page gets shorter: kept clear of them, with a little under it.
+            repeat(3) { kotlinx.coroutines.delay(160); runCatching { seen.bringIntoView(androidx.compose.ui.geometry.Rect(0f, 0f, box.width.toFloat(), box.height + room)) } }
+        }
         BasicTextField(
             typed, { if (it.text.length <= max) typed = it }, singleLine = true,
             textStyle = style.copy(color = color, fontWeight = weight, textAlign = TextAlign.Center),
@@ -421,21 +436,21 @@ private fun EditableLine(value: String, label: String, placeholder: String?, sty
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { finish() }),
             decorationBox = { inner -> Box(contentAlignment = Alignment.Center) { if (draft.isEmpty() && placeholder != null) Txt(placeholder, style, color = c.mutedForeground, align = TextAlign.Center); inner() } },
-            modifier = Modifier.widthIn(max = 340.dp).fillMaxWidth().focusRequester(focus).onFocusChanged { f -> if (focused && !f.isFocused && editing) finish(); focused = f.isFocused },
+            modifier = Modifier.widthIn(max = 340.dp).fillMaxWidth().bringIntoViewRequester(seen).onSizeChanged { box = it }.focusRequester(focus).onFocusChanged { f -> if (focused && !f.isFocused && editing) finish(); focused = f.isFocused },
         )
     }
 }
 
-/** A picked or taken picture as a profile photo: the middle square, 640, a JPEG under about 500 KB. */
-fun squarePhotoOf(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 1f, 640)
+/** A picked or taken picture as a profile photo: the middle square, 1080, as sharp as fits what the server takes (512 KB). */
+fun squarePhotoOf(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 1f, 1080)
 
-/** A picked or taken picture as a banner: the middle three to one, at most 1500 wide (profile-photo.tsx BANNER_*). */
-fun widePhoto(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 3f, 1500)
+/** A picked or taken picture as a banner: all of it, its longer side 2048 at most. The page shows its middle, three to one; opened, it is whole. */
+fun widePhoto(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 0f, 2048, most = 500_000)
 
 /** A picked picture whole, for a channel's post: at most 1600 wide. */
 fun wholePhoto(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 0f, 1600)
 
-private fun cropTo(context: android.content.Context, uri: Uri, aspect: Float, width: Int): ByteArray? = try {
+private fun cropTo(context: android.content.Context, uri: Uri, aspect: Float, width: Int, most: Int = 0): ByteArray? = try {
     val src: Bitmap = if (android.os.Build.VERSION.SDK_INT >= 28) {
         android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(context.contentResolver, uri)) { d, info, _ ->
             d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
@@ -447,17 +462,23 @@ private fun cropTo(context: android.content.Context, uri: Uri, aspect: Float, wi
     val h: Int
     @Suppress("NAME_SHADOWING") val aspect = if (aspect > 0f) aspect else src.width / src.height.toFloat()
     if (src.width / src.height.toFloat() > aspect) { h = src.height; w = (h * aspect).toInt() } else { w = src.width; h = (w / aspect).toInt() }
-    val cut = Bitmap.createBitmap(src, (src.width - w) / 2, (src.height - h) / 2, w, h)
-    val outW = minOf(width, w)
-    val out = Bitmap.createScaledBitmap(cut, outW, (outW / aspect).toInt(), true)
-    var q = 88
+    var cut = Bitmap.createBitmap(src, (src.width - w) / 2, (src.height - h) / 2, w, h)
+    // [most] given, [width] is the longer side's.
+    var outW = if (most > 0) (w * minOf(1f, width / maxOf(w, h).toFloat())).toInt() else minOf(width, w)
+    // Down by halves first: one long step would skip rows and leave fine detail jagged.
+    while (cut.width > outW * 2) cut = Bitmap.createScaledBitmap(cut, cut.width / 2, (cut.height / 2).coerceAtLeast(1), true)
+    val limit = if (most > 0) most else if (aspect > 1f) 900_000 else 500_000
+    var q = 90
     var bytes: ByteArray
-    do {
+    while (true) {
+        val out = Bitmap.createScaledBitmap(cut, outW.coerceAtLeast(1), (outW / aspect).toInt().coerceAtLeast(1), true)
         val b = java.io.ByteArrayOutputStream()
         out.compress(Bitmap.CompressFormat.JPEG, q, b)
         bytes = b.toByteArray()
-        q -= 8
-    } while (bytes.size > (if (aspect > 1f) 900_000 else 500_000) && q > 40)
+        if (bytes.size <= limit) break
+        // Still too heavy at a fair quality: a little smaller rather than visibly rougher.
+        if (q > 68) q -= 6 else if (outW > 480) outW = (outW * 0.85f).toInt() else break
+    }
     bytes
 } catch (e: Exception) {
     null

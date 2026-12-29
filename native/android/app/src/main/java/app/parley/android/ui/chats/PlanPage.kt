@@ -19,6 +19,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.border
@@ -524,7 +525,7 @@ internal fun PlanContent(
     // The keys over the page are glass over what goes by under them.
     val behind = com.kyant.backdrop.backdrops.rememberLayerBackdrop()
     PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }) { Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, wash = 0f, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
+        Column(Modifier.fillMaxSize().imePadding().glassSource(behind).glassTop(P.colors, wash = 0f, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
             // On the picture: the name, when and where.
             Box {
                 Column(

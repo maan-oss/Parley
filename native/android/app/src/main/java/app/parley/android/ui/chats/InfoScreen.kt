@@ -347,7 +347,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
             } }
             Column(Modifier.fillMaxSize().padding(end = sideRoom).nestedScroll(pull).glassTop(c, shown = { scrolled() / 60.dp.toPx() - 1f }) { (top + 58.dp).toPx() }.verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
             // Whoever may change the banner taps it, or picks it in ⋯.
-            Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else Modifier))
+            Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else if (banner.isNotEmpty()) Modifier.press(scaleTo = 1f) { app.parley.android.ui.components.Overlays.show { app.parley.android.ui.thread.PhotoViewer(banner) { app.parley.android.ui.components.Overlays.close() } } } else Modifier))
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.size(hero).then(
                     when {

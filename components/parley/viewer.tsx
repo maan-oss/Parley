@@ -1502,6 +1502,11 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
                         height={box.height}
                         draggable={false}
                         onError={retrySealedImage}
+                        // Its own shape, where the size given for it was only a guess (a banner, kept whole or cut to its band).
+                        onLoad={(e) => {
+                          const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+                          if (w && h && Math.abs(w / h / (item.w / item.h) - 1) > 0.02) setNatural({ key: item.key, w, h });
+                        }}
                         className="block max-w-none rounded-[6px] select-none"
                         style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
                       />

@@ -1,5 +1,6 @@
 package app.parley.android.ui
 
+import app.parley.android.ui.thread.takesTouches
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.glassSource
 import androidx.compose.animation.AnimatedContent
@@ -63,7 +64,7 @@ fun AppRoot() {
         }
         }
         }
-        app.parley.android.ui.components.Overlays.current?.invoke()
+        app.parley.android.ui.components.Overlays.current?.let { over -> androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().takesTouches()) { over() } }
         if (signedIn) app.parley.android.ui.chats.PlanOverlay.Host()
         if (signedIn) app.parley.android.ui.chats.PlanComposer.Host()
         if (signedIn) app.parley.android.ui.chats.BoardOverlay.Host()
