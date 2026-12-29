@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.26.0",
-  "code": 48,
+  "name": "2.27.0",
+  "code": 49,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Smoother menus on messages\n• Deleting, starring, votes and event answers show at once\n• Save stickers people send you; recent and saved come first\n• Photos open out of the chat with round corners\n• Pull a call to the side to delete it\n• Polls, links and events stand out in every chat colour\n• Simpler text fields, and a steadier Split a bill\n• Nothing cut off in the photo editor or Schedule message"
+    "en-GB": "• Photos and videos picked together go as one gallery\n• Emoji, GIFs and stickers keep to your keyboard's height\n• GIFs stay put as you scroll, and look sharper\n• The gallery scrolls all the way\n• Hold and slide along tabs, or down a menu\n• Lists fade into glass at the top and bottom\n• Pure black is black and white\n• A smaller Create channel, and tidier Linked devices"
   }
 }
