@@ -47,6 +47,7 @@ object DeviceMedia {
     private fun opened(c: Context, m: MessageRow): List<File> = when (m.kind) {
         "video" -> listOf(File(c.cacheDir, "video/${m.id}.mp4"), File(c.cacheDir, "gif/${m.id}.mp4"))
         "voice" -> voices(c, m.id)
+        "album" -> m.media.filter { it.clip.isNotEmpty() }.map { File(c.cacheDir, "video/" + it.clip.substringAfterLast('/') + ".mp4") }
         "document" -> File(c.cacheDir, "docs/${m.id}").listFiles()?.toList().orEmpty()
         else -> emptyList()
     }

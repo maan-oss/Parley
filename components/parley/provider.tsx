@@ -162,7 +162,7 @@ export interface Outgoing {
 // The files a message's meta points to (/media/<id>): its own, its still frame, a motion photo's clip, an album's photos.
 const MEDIA_SRC = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 function fileIdsOf(meta: Meta): string[] {
-  const srcs = [meta.src, meta.poster, meta.motionClip, ...(meta.items ?? []).map((i) => i.src)];
+  const srcs = [meta.src, meta.poster, meta.motionClip, ...(meta.items ?? []).map((i) => i.src), ...(meta.clips ?? []).map((c) => c.src)];
   return [...new Set(srcs.map((src) => MEDIA_SRC.exec(src ?? "")?.[1]).filter((id): id is string => !!id))];
 }
 

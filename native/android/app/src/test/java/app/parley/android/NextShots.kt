@@ -335,4 +335,29 @@ class NextShots {
         compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Appearance); repo.changeSettings(org.json.JSONObject().put("messageSize", 19)) }; settle(1500)
         tap(compose.onAllNodesWithContentDescription(t("common.more")).onLast()); settle(1200); shot("bk-reset")
     }
+
+    /** Photos and videos picked together: one album, there and back, its video whole at the other end. */
+    @Test fun mixed() {
+        val clip = File("/tmp/clip-test.mp4").readBytes()
+        fun part(k: Int, video: Boolean): uniffi.parley_core.AlbumPhoto {
+            val (b, th) = shade(900, 900, -0x8b5cf6 + k * 0x3020, -0x22d3ee * (k + 1) or -0x1000000)
+            val f = if (video) File.createTempFile("clip", ".mp4").apply { writeBytes(clip) } else null
+            return uniffi.parley_core.AlbumPhoto(b, "image/jpeg", 900, 900, th, f?.absolutePath ?: "", if (video) 4.0 else 0.0)
+        }
+        val r = chat { e, r -> e.sendAlbum(r, listOf(part(0, false), part(1, true), part(2, false), part(3, true)), "Saturday", null) }
+        val back = runBlocking { pal.openDirect(repo.me.value!!.id) }
+        waitFor("it at the other end") { pal.messages(back, null, 20).any { it.kind == "album" } }
+        val got = pal.messages(back, null, 20).single { it.kind == "album" }
+        check(got.media.map { it.clip.isNotEmpty() } == listOf(false, true, false, true)) { "clips ${got.media}" }
+        check(pal.messages(back, null, 20).none { it.kind == "video" }) { "a video of its own" }
+        val out = File.createTempFile("got", ".mp4"); runBlocking { pal.saveMedia(got.media[1].clip, out.absolutePath) }
+        check(out.readBytes().contentEquals(clip)) { "not the same video" }
+        pal.sendAlbum(back, listOf(part(4, true), part(5, false)), "", null)
+        waitFor("the other's album") { rows(r).any { it.kind == "album" && !it.mine } }
+        open(r); settle(3000); shot("mx-chat")
+        compose.onAllNodesWithContentDescription(t("thread.composer.emoji")).onLast().let { tap(it) }; settle(2500); shot("mx-panel")
+        compose.onRoot().performTouchInput { swipe(Offset(width * 0.5f, height * 0.85f), Offset(width * 0.5f, height * 0.6f), 300) }; settle(1200); shot("mx-panel-s")
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle(1500)
+        compose.onRoot().performTouchInput { click(Offset(width * 0.7f, height * 0.5f)) }; settle(2500); shot("mx-open")
+    }
 }

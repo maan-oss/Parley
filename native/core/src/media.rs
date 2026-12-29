@@ -136,6 +136,7 @@ pub fn refs_of(kind: &str, meta: &Value, plain: Option<&Value>) -> Vec<MediaRef>
             duration_ms: (get_i(meta, "duration") * 1000.0) as i64,
             thumb: thumb.to_string(),
             size: get_i(meta, "size") as i64,
+            clip: String::new(),
         }
     };
     match kind {
@@ -145,10 +146,23 @@ pub fn refs_of(kind: &str, meta: &Value, plain: Option<&Value>) -> Vec<MediaRef>
             // An album's first four photos have tiny previews (meta.thumbs), in order.
             .map(|items| {
                 let thumbs = meta.get("thumbs").and_then(|t| t.as_array());
+                // Its videos (meta.clips): each stands in `items` as its still, the clip itself named by which one it is.
+                let clips = meta.get("clips").and_then(|c| c.as_array());
                 items
                     .iter()
                     .enumerate()
                     .filter_map(|(k, it)| Some(one(it.get("src")?.as_str()?, get_i(it, "w"), get_i(it, "h"), thumbs.and_then(|t| t.get(k)).and_then(|t| t.as_str()).unwrap_or(""))))
+                    .enumerate()
+                    .map(|(k, mut r)| {
+                        if let Some(c) = clips.and_then(|c| c.iter().find(|c| c.get("i").and_then(|i| i.as_u64()) == Some(k as u64))) {
+                            if let Some(src) = c.get("src").and_then(|x| x.as_str()).filter(|x| media_id(x).is_some()) {
+                                r.clip = src.to_string();
+                                r.duration_ms = (get_i(c, "duration") * 1000.0) as i64;
+                                r.size = get_i(c, "size") as i64;
+                            }
+                        }
+                        r
+                    })
                     .collect()
             })
             .unwrap_or_default(),

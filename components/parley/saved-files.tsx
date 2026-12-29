@@ -41,7 +41,7 @@ function isSelfChat(chat: Chat, me: Id): boolean {
 
 // The message's own file (or, for an album, each of its photos), named by its /media/ path.
 function mediaIdsOf(m: Message): string[] {
-  const srcs = m.kind === "album" ? (m.meta.items ?? []).map((i) => i.src) : [m.meta.src];
+  const srcs = m.kind === "album" ? [...(m.meta.items ?? []), ...(m.meta.clips ?? [])].map((i) => i.src) : [m.meta.src];
   return srcs.map((s) => MEDIA_PATH.exec(s ?? "")?.[1]).filter((id): id is string => !!id);
 }
 

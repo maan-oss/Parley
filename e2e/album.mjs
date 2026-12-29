@@ -3,6 +3,7 @@
 import { chromium } from "playwright-core";
 import os from "node:os";
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
@@ -187,6 +188,28 @@ try {
   log(true, "Ben receives the album with the same count");
   await B.waitForTimeout(800);
   await B.screenshot({ path: path.join(OUT, "4-b-album.png") });
+
+  // Photos and videos picked together go as one album, the videos playing in it.
+  const clip = path.join(OUT, "clip.webm");
+  execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "testsrc2=duration=3:size=640x480:rate=24", "-c:v", "libvpx", "-b:v", "1M", clip]);
+  await A.locator('input[type=file][accept="image/*,video/*"]').first().setInputFiles([files[0], clip, files[1]]);
+  await A.locator("[data-tray-clip]").waitFor({ timeout: 30000 });
+  log((await A.locator("[data-tray-id]").count()) === 3 && (await A.getByRole("dialog", { name: "Send video" }).count()) === 0, "a video picked with photos waits in the box beside them");
+  await A.screenshot({ path: path.join(OUT, "5-a-mixed-tray.png") });
+  await A.getByRole("button", { name: "Send", exact: true }).last().click();
+  await B.locator("[data-album-clip]").waitFor({ timeout: T });
+  await B.waitForTimeout(1500);
+  const tilesIn = await B.locator("[data-album-clip]").evaluate((e) => e.closest(".grid.w-\\[272px\\]")?.querySelectorAll("button").length);
+  log(tilesIn === 3, "Ben gets one album of three, the video among them", String(tilesIn));
+  log((await B.getByRole("button", { name: "Play video" }).count()) === 0, "and no video of its own");
+  log((await B.locator("[data-album-clip]").evaluate((e) => [...e.closest(".grid.w-\\[272px\\]").querySelectorAll("button")].indexOf(e.closest("button")))) === 1, "the play mark is on the video, second as it was picked");
+  await B.screenshot({ path: path.join(OUT, "6-b-mixed.png") });
+  await B.locator("[data-album-clip]").click();
+  const video = B.getByRole("dialog").locator("video");
+  await video.first().waitFor({ timeout: 10000 });
+  const playable = await video.first().evaluate((v) => new Promise((r) => { const t = setTimeout(() => r(0), 15000); const ok = () => { clearTimeout(t); r(v.videoWidth); }; if (v.videoWidth) ok(); else v.addEventListener("loadeddata", ok); void v.play?.().catch(() => {}); }));
+  log(playable > 0 && /2 of 3/.test(await B.getByRole("dialog").innerText()), "it opens in its place and plays there", `${playable} wide`);
+  await B.screenshot({ path: path.join(OUT, "7-b-playing.png") });
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
   await A.screenshot({ path: path.join(OUT, "fail-a.png") }).catch(() => {});

@@ -203,8 +203,7 @@ private fun AttachTile(item: AttachItem, tile: Dp, modifier: Modifier, onClick: 
  * stand, at their height, along the foot of the chat, and the box sits on it as on the keys. Switched from the keys it is there
  * as they go down, and the box doesn't move; switched back (the keyboard key, or a tap in the box), the keys come up over it as
  * it holds its place under them. From one to the other, only what is in it changes. Opened or closed on its own, it rises and
- * falls on the keys' curve with the box riding it. Browsed on down through the emoji or stickers, it grows to about half the
- * screen; it is back at the keys' height the next time it opens. With the keys up for a search in it, it stands on them, lower.
+ * falls on the keys' curve with the box riding it. It keeps to the keys' height however far what is in it is scrolled. With the keys up for a search in it, it stands on them, lower.
  *
  * Its height is read where it is laid out, not where it is composed: the keys and the dock moving lay the foot out again, frame
  * by frame, and draw nothing else anew.
@@ -250,9 +249,10 @@ internal fun ComposerDock(
     // never grows or shrinks under them. Otherwise a grown dock goes back to the keys' height for the + menu (composer.tsx
     // shrinkDock), and the gallery grows it.
     if (kind == "attach" && tall && !gallery) tall = false
-    // The emoji panel has a height of its own, more than the keys': about half the screen as it opens, two thirds once browsed.
-    val emojiH = maxOf(base, (win.height * 0.52f).toInt())
-    val tallH = maxOf(base, (win.height * 0.66f).toInt())
+    // The emoji panel stands exactly where the keys stand, at their height, and stays at it however far it is scrolled, so the chat over
+    // it keeps its room (WhatsApp).
+    val emojiH = base
+    val tallH = base
     // The gallery's own height: a little over half the screen, as a drawer of photos opens, and pulled up by its bar, the whole of
     // it under the status bar. Its photos scroll at either.
     var galleryTall by remember { mutableStateOf(false) }
@@ -410,7 +410,6 @@ internal fun ComposerDock(
                             onSent()
                         },
                         onMakeGif = { makeGif.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) },
-                        onBrowse = { if (!tall) tall = true },
                         live = live && emojiOn,
                         modifier = Modifier.fillMaxSize(),
                     )

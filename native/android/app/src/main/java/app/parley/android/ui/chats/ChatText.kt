@@ -89,7 +89,7 @@ fun previewOf(kind: String, body: String, meta: JSONObject, mine: Boolean, sende
             PreviewLine(text = plainMarks(PlanNames.words(body)), you = if (direct && body.contains(tag)) tag else null)
         }
         "image" -> PreviewLine(Lucide.image, caption.ifEmpty { if (gif) t("thread.preview.gif") else t("thread.preview.photo") })
-        "album" -> PreviewLine(Lucide.image, caption.ifEmpty { t("thread.preview.photos", "count" to (meta.optJSONArray("items")?.length() ?: 0)) })
+        "album" -> PreviewLine(Lucide.image, caption.ifEmpty { albumWords(meta) })
         "video" -> when {
             meta.optBoolean("videoNote") -> PreviewLine(Glyphs.videoNote, t("thread.preview.videoNote"))
             gif -> PreviewLine(Glyphs.video, caption.ifEmpty { t("thread.preview.gif") })
@@ -183,3 +183,10 @@ fun muteLeftShort(mutedUntil: Long, now: Long): String? {
 }
 
 val currentLanguage: String get() = Words.language
+
+/** What an album holds, in words: so many photos, and a video where there is one. */
+internal fun albumWords(meta: JSONObject): String {
+    val clips = meta.optJSONArray("clips")?.length() ?: 0
+    val photos = (meta.optJSONArray("items")?.length() ?: 0) - clips
+    return listOfNotNull(if (photos > 0) t("thread.preview.photos", "count" to photos) else null, if (clips > 0) t("thread.preview.video") else null).joinToString(", ")
+}

@@ -116,6 +116,13 @@ export interface AlbumItem {
   h: number;
 }
 
+export interface AlbumClip {
+  i: number;
+  src: string;
+  duration?: number;
+  size?: number;
+}
+
 // A group event's answer: going, maybe, or not going.
 export type RsvpChoice = "yes" | "maybe" | "no";
 
@@ -158,6 +165,9 @@ export interface Meta {
   caption?: string;
   // albums: two to one hundred photos sent together
   items?: AlbumItem[];
+  // The videos of an album: each stands in `items` as its still frame, at place `i`, and its clip is named here, sealed with the
+  // rest, so the server sees only photos and an app from before albums held videos shows the still.
+  clips?: AlbumClip[];
   // A tiny picture of a photo or a video's still frame (a data: URL of a few hundred bytes, lib/media/image.ts), and of an
   // album's first four photos. Sealed in the message like the caption, so media that waits for a tap shows blurred, with
   // nothing downloaded. Not in AlbumItem: an album's items travel in the clear for the server.

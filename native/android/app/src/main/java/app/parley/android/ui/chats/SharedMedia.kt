@@ -204,6 +204,7 @@ private fun MediaGrid(rows: List<MessageRow>, top: androidx.compose.ui.unit.Dp, 
 @Composable
 private fun Tile(m: MessageRow, r: MediaRef, onOpen: () -> Unit, onHold: () -> Unit) {
     val repo = ParleyApp.instance.repo
+    val clip = r.clip.isNotEmpty()
     val video = m.kind == "video" || r.mime.startsWith("video/")
     val poster = remember(m.metaJson) { runCatching { JSONObject(m.metaJson).optString("poster", "") }.getOrDefault("") }
     val thumb = remember(r.thumb) { if (r.thumb.isNotEmpty()) app.parley.android.data.Photos.fromDataUrl(r.thumb) else null }
@@ -218,7 +219,7 @@ private fun Tile(m: MessageRow, r: MediaRef, onOpen: () -> Unit, onHold: () -> U
         val shown = bmp ?: thumb
         if (shown != null) Image(shown.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         else Icon(if (video) Lucide.video else Lucide.image, P.colors.mutedForeground, size = 24.dp)
-        if (video) Row(
+        if (video || clip) Row(
             Modifier.align(Alignment.BottomStart).padding(6.dp).clip(RoundedCornerShape(8.dp)).background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

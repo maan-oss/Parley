@@ -1,3 +1,4 @@
+import { albumWords } from "./album";
 import { DEFAULT_LANG, t, type Lang } from "./i18n";
 import { plainMarks } from "./format-text";
 import { systemText } from "./notices";
@@ -19,7 +20,7 @@ export function messagePreview(m: Message, lang: Lang = DEFAULT_LANG): string {
       // A GIF's mark is sealed: an open tab says "GIF", the server's push says "Photo".
       return m.meta.viewOnce ? t(lang, "media.viewOnce.photoTitle") : isGif(m) ? t(lang, "thread.preview.gif") : t(lang, "thread.preview.photo");
     case "album":
-      return t(lang, "thread.preview.photos", { count: m.meta.items?.length ?? 0 });
+      return albumWords(m.meta, (key, vars) => t(lang, key, vars));
     case "video":
       if (m.meta.viewOnce) return t(lang, "media.viewOnce.videoTitle");
       return isVideoNote(m) ? t(lang, "thread.preview.videoNote") : isGif(m) ? t(lang, "thread.preview.gif") : t(lang, "thread.preview.video");

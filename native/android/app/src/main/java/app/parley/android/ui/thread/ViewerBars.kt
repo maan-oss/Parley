@@ -124,7 +124,7 @@ fun ViewerTop(who: ViewerWho?, more: List<MenuItem>, modifier: Modifier = Modifi
 
 /** The viewer's foot: which of how many in plain words, the strip of small pictures, and the keys. */
 @Composable
-fun ViewerFoot(acts: ViewerActs, src: String?, modifier: Modifier = Modifier, count: String? = null, strip: (@Composable () -> Unit)? = null) {
+fun ViewerFoot(acts: ViewerActs, src: String?, modifier: Modifier = Modifier, count: String? = null, /** The video this is the still of, for saving and sharing. */ clip: String = "", strip: (@Composable () -> Unit)? = null) {
     val c = P.colors
     val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
@@ -132,7 +132,7 @@ fun ViewerFoot(acts: ViewerActs, src: String?, modifier: Modifier = Modifier, co
         if (count != null) Txt(count, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
         if (strip != null) { Spacer(Modifier.height(8.dp)); strip(); Spacer(Modifier.height(4.dp)) }
         Row(Modifier.fillMaxWidth().height(76.dp).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            if (acts.keep && src != null) CircleButton(Lucide.share2, t("common.share")) { scope.launch { sharePhoto(context, src) } } else Box(Modifier.size(44.dp))
+            if (acts.keep && src != null) CircleButton(Lucide.share2, t("common.share")) { scope.launch { if (clip.isEmpty()) sharePhoto(context, src) else shareClip(context, clip) } } else Box(Modifier.size(44.dp))
             val keys = listOfNotNull(
                 acts.reply?.let { Triple(Lucide.reply, t("thread.msg.reply"), it) },
                 acts.star?.let { Triple(if (acts.starred) Lucide.starOff else Lucide.star, t(if (acts.starred) "thread.msg.unstar" else "thread.msg.star"), it) },
@@ -142,7 +142,7 @@ fun ViewerFoot(acts: ViewerActs, src: String?, modifier: Modifier = Modifier, co
                 keys.forEach { (icon, label, act) -> FootKey(icon, label, act) }
             }
             if (acts.keep && src != null) CircleButton(Lucide.download, t("media.viewer.save")) {
-                scope.launch { app.parley.android.ui.components.Toasts.show(t(if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
+                scope.launch { app.parley.android.ui.components.Toasts.show(t(if (clip.isEmpty()) (if (savePhoto(context, src)) "media.viewer.savedPhoto" else "media.viewer.saveFailed") else if (saveClip(context, clip)) "media.viewer.savedPhoto" else "media.viewer.saveFailed")) }
             } else Box(Modifier.size(44.dp))
         }
     }

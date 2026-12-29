@@ -562,6 +562,10 @@ impl Engine {
         }
         if photos.len() == 1 {
             let p = photos.into_iter().next().unwrap();
+            if !p.clip_path.is_empty() {
+                let meta = json!({ "duration": p.duration, "w": p.width, "h": p.height, "thumb": p.thumb });
+                return self.send_file(chat_id, "video".into(), p.clip_path, "video/mp4".into(), meta.to_string(), caption, reply_to, Some(p.bytes), p.mime);
+            }
             return self.send_photo(chat_id, p.bytes, p.mime, p.width, p.height, p.thumb, caption, reply_to);
         }
         let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
@@ -569,6 +573,7 @@ impl Engine {
         let mut items = Vec::new();
         let mut thumbs = Vec::new();
         let mut files = Vec::new();
+        let mut clips = Vec::new();
         for (k, p) in photos.iter().enumerate() {
             let (sealed, record) = crate::media::seal_file(&p.bytes, &p.mime).ok_or_else(|| fail("media.seal"))?;
             let media_id = crate::b64::random_id(16);
@@ -579,8 +584,22 @@ impl Engine {
                 thumbs.push(p.thumb.clone());
             }
             files.push(json!({ "id": media_id }));
+            // A video goes as its still, in the clear like any photo, and its clip named inside the sealed part: an app from before
+            // albums held videos shows the still.
+            if !p.clip_path.is_empty() {
+                let size = std::fs::metadata(&p.clip_path).map_err(|_| fail("media.lost"))?.len() as usize;
+                if size == 0 {
+                    return Err(fail("media.uploadEmpty"));
+                }
+                let (clip, file) = self.inner.seal_out(&dir, &p.clip_path, "video/mp4", size)?;
+                clips.push(json!({ "i": k, "src": format!("/media/{clip}"), "duration": p.duration, "size": size }));
+                files.push(file);
+            }
         }
         let mut meta = json!({ "items": items });
+        if !clips.is_empty() {
+            meta["clips"] = json!(clips);
+        }
         if thumbs.iter().all(|t| !t.is_empty()) {
             meta["thumbs"] = json!(thumbs);
         }
@@ -1993,22 +2012,8 @@ impl Engine {
             meta["poster"] = json!(format!("/media/{pid}"));
             files.push(json!({ "id": pid }));
         }
-        let media_id = crate::b64::random_id(16);
-        if size <= crate::media::SINGLE_FILE_BYTES {
-            let bytes = std::fs::read(&path).map_err(|_| fail("media.lost"))?;
-            let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or_else(|| fail("media.seal"))?;
-            std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
-            self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
-            files.push(json!({ "id": media_id }));
-        } else {
-            let (_, record) = crate::media::Parted::new(size, &mime);
-            let kept = format!("{dir}/{media_id}.plain");
-            if std::fs::rename(&path, &kept).is_err() {
-                std::fs::copy(&path, &kept).map_err(|_| fail("store"))?;
-            }
-            self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
-            files.push(json!({ "id": media_id, "big": true }));
-        }
+        let (media_id, file) = self.inner.seal_out(&dir, &path, &mime, size)?;
+        files.push(file);
         meta["src"] = json!(format!("/media/{media_id}"));
         meta["size"] = json!(size);
         let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, files)?;
@@ -4257,6 +4262,26 @@ impl Inner {
         self.queue_message_with(chat_id, kind, body, meta, reply_to, Vec::new())
     }
 
+    /// A file on this phone sealed into the outbox (whole, or kept to be sealed in parts as it goes up): its media id, and its place in
+    /// a message's list of files.
+    fn seal_out(&self, dir: &str, path: &str, mime: &str, size: usize) -> Result<(String, Value), EngineError> {
+        let media_id = crate::b64::random_id(16);
+        if size <= crate::media::SINGLE_FILE_BYTES {
+            let bytes = std::fs::read(path).map_err(|_| fail("media.lost"))?;
+            let (sealed, record) = crate::media::seal_file(&bytes, mime).ok_or_else(|| fail("media.seal"))?;
+            std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
+            self.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+            return Ok((media_id.clone(), json!({ "id": media_id })));
+        }
+        let (_, record) = crate::media::Parted::new(size, mime);
+        let kept = format!("{dir}/{media_id}.plain");
+        if std::fs::rename(path, &kept).is_err() {
+            std::fs::copy(path, &kept).map_err(|_| fail("store"))?;
+        }
+        self.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+        Ok((media_id.clone(), json!({ "id": media_id, "big": true })))
+    }
+
     fn queue_message_with(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>, files: Vec<Value>) -> Result<String, EngineError> {
         self.queue_message_full(chat_id, kind, body, meta, reply_to, files, false)
     }
@@ -4898,6 +4923,9 @@ impl Inner {
             if let Some(v) = meta.get(k).and_then(|x| x.as_str()) {
                 srcs.push(v.to_string());
             }
+        }
+        if let Some(Value::Array(clips)) = meta.get("clips") {
+            srcs.extend(clips.iter().filter_map(|c| c.get("src").and_then(|x| x.as_str()).map(|s| s.to_string())));
         }
         if let Some(Value::Array(items)) = meta.get("items") {
             srcs.extend(items.iter().filter_map(|it| it.get("src").and_then(|x| x.as_str()).map(|s| s.to_string())));

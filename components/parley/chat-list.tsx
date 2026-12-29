@@ -17,6 +17,7 @@ import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Arch
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
+import { albumWords } from "@/lib/album";
 import type { strangerWarning } from "@/lib/scam";
 import type { copiedName } from "@/lib/identity-guard";
 import { useRequestActions } from "./requests";
@@ -116,7 +117,7 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
     case "image":
       return { icon: ImageIcon, text: m.meta.caption || (isGif(m) ? t("thread.preview.gif") : t("thread.preview.photo")) };
     case "album":
-      return { icon: ImageIcon, text: m.meta.caption || t("thread.preview.photos", { count: m.meta.items?.length ?? 0 }) };
+      return { icon: ImageIcon, text: m.meta.caption || albumWords(m.meta, t) };
     case "video":
       // A video message, round in the chat, has the round mark and no caption.
       if (isVideoNote(m)) return { icon: VideoNoteIcon, text: t("thread.preview.videoNote") };

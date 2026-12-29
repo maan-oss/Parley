@@ -10,7 +10,7 @@ import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffec
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, Ellipsis, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ReceiptText, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, LocateFixed, BarChart3, Camera, CalendarDays, Check, Clock3, Contact, Ellipsis, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ReceiptText, ScanLine, ShoppingBag, Smile, Tag, VideoOff, X, Zap, type LucideIcon, Video } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -20,7 +20,7 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
 import { warmLinkCard } from "@/lib/e2e/flow";
 import { pinChange } from "@/lib/pins";
-import type { AlbumItem, Bill, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
+import type { AlbumClip, AlbumItem, Bill, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
 import { EVERYONE, UNTIL_ARRIVAL_MS, findMentions, isVideoNote } from "@/lib/message-meta";
@@ -311,9 +311,10 @@ function dockHeight() {
   return Math.round(Math.min(Math.max(h, 220), ih * 0.6));
 }
 
-// How much of the screen the emoji panel stands on: as it opens, and once it is browsed on down (Dock.kt has the same).
-const EMOJI_OPEN = 0.52;
-const EMOJI_BROWSED = 0.66;
+// How much of the screen the emoji panel stands on at the least: none of its own. It keeps to the keys' height, as it opens and
+// however far it is browsed, so the chat over it keeps its room (Dock.kt has the same).
+const EMOJI_OPEN = 0;
+const EMOJI_BROWSED = 0;
 
 // The look of the + menu's card and the emoji panel's: plain and solid (globals.css, menu-surface).
 const PANEL_CARD = "menu-surface";
@@ -1245,6 +1246,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     typingNow(null);
     if (tray && !editing) {
       // The photos go with the words under them as their caption. One to be seen once goes by the editor, which seals it so.
+      if (once && tray.length === 1 && tray[0].clip) return openClip(tray[0]);
       if (once && tray.length === 1) return setEditor({ file: tray[0].file, viewOnce: true, seed: text });
       sendPhotos(tray, body, hd ? "hd" : "standard");
       setTray(null);
@@ -1394,12 +1396,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     setPanel("attach");
   };
 
-  // The gallery, as in WhatsApp: photos and videos together. The photos go on as below; each video opens VideoSend (a
-  // caption, view once), one after another. A video over the size limit is refused at once, before anything is read.
+  // The gallery, as in WhatsApp: photos and videos together, as one album; a video on its own opens VideoSend (a caption, view
+  // once). A video over the size limit is refused at once, before anything is read.
   const onGallery = (files: FileList) => {
     const all = Array.from(files);
     const images = all.filter((f) => f.type.startsWith("image/"));
     const videos = all.filter((f) => f.type.startsWith("video/"));
+    // Several together, or more for the ones already waiting, go in the message box as one album, in the order they were picked.
+    if (videos.length && !broadcast && (images.length + videos.length > 1 || tray)) return void onMixed(all.filter((f) => /^(image|video)\//.test(f.type)));
     if (images.length) onImages(images);
     const fit = videos.filter((f) => f.size <= MAX_UPLOAD_BYTES);
     if (fit.length < videos.length) toast(t("errors.media.videoTooBig", { size: sizeLimit }));
@@ -1430,28 +1434,85 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     setTray((items) => [...(items ?? []), ...added]);
   };
 
+  // Photos and videos picked together: each video waits as its still frame. One whose still can't be made here is shown on its own.
+  const onMixed = async (files: File[]) => {
+    setPanel(null);
+    const room = Math.max(0, MAX_PHOTOS - (tray?.length ?? 0));
+    if (files.length > room) toast(t("errors.media.tooManyPhotos", { max: MAX_PHOTOS }));
+    if (files.some((f) => f.type.startsWith("video/") && f.size > MAX_UPLOAD_BYTES)) toast(t("errors.media.videoTooBig", { size: sizeLimit }));
+    const fit = files.filter((f) => !f.type.startsWith("video/") || f.size <= MAX_UPLOAD_BYTES).slice(0, room);
+    await primeImageFormats();
+    const added = await mapLimit(fit, 2, async (file): Promise<TrayPhoto | null> => {
+      const id = `${file.name}-${file.size}-${file.lastModified}-${Math.random().toString(36).slice(2, 8)}`;
+      if (!file.type.startsWith("video/")) return { id, file, url: URL.createObjectURL(file), w: 4, h: 3 };
+      try {
+        const g = await grabFrame(file);
+        const still = await canvasToJpeg(g.canvas, 0.82);
+        return { id, file, url: URL.createObjectURL(still), w: g.w, h: g.h, clip: { still, seconds: g.duration, thumb: tinyThumb(g.canvas, g.canvas.width, g.canvas.height) } };
+      } catch {
+        return null;
+      }
+    });
+    const good = added.filter((p): p is TrayPhoto => p !== null);
+    if (good.length) setTray((items) => [...(items ?? []), ...good]);
+    const alone = fit.filter((_, i) => added[i] === null);
+    if (alone.length) setClips((list) => [...list, ...alone.map((file, i) => ({ id: `${file.name}-${file.size}-${file.lastModified}-${list.length + i}`, file, src: URL.createObjectURL(file) }))]);
+  };
+
   // The tray's photos as one message: an album, or a photo when one is left. It shows at once from this device while
   // the photos upload, at their real shapes.
   const sendPhotos = (picked: TrayPhoto[], caption: string, quality: MediaQuality) => {
     if (!picked.length) return;
+    if (picked.length === 1 && picked[0].clip) return void sendVideo(picked[0].file, false, caption, quality);
     if (state.settings.fullQualityPhotos && picked.some((p) => p.file.size > MAX_UPLOAD_BYTES)) return toast(t("errors.media.fileTooBig", { size: sizeLimit }));
     const cap = caption.trim() || undefined;
     const previews = picked.map((p) => p.url);
     const shown = picked.map((p) => ({ src: p.url, w: p.w, h: p.h }));
+    // Its videos play from this device while they go up.
+    const playing = picked.flatMap((p, i) => (p.clip ? [{ i, src: URL.createObjectURL(p.file), duration: p.clip.seconds, size: p.file.size }] : []));
+    // Videos are made smaller one at a time, whatever goes up beside them.
+    let turn: Promise<unknown> = Promise.resolve();
+    const inTurn = <T,>(work: () => Promise<T>): Promise<T> => {
+      const next = turn.then(work, work);
+      turn = next.catch(() => null);
+      return next;
+    };
     sendFiles(
       picked.length === 1
         ? { kind: "image", body: "", meta: { ...shown[0], ...(cap ? { caption: cap } : {}) }, replyToId: reply }
-        : { kind: "album", body: "", meta: { items: shown, ...(cap ? { caption: cap } : {}) }, replyToId: reply },
+        : { kind: "album", body: "", meta: { items: shown, ...(playing.length ? { clips: playing } : {}), ...(cap ? { caption: cap } : {}) }, replyToId: reply },
       async (report, signal) => {
+        const videos = new Array<AlbumClip | undefined>(picked.length).fill(undefined);
         const done = new Array<number>(picked.length).fill(0);
         const tick = () => report(done.reduce((a, b) => a + b, 0) / picked.length);
         let problem: Failure | null = null;
         // The first four photos are the ones an album shows, so they each get a tiny picture for the message.
-        const thumbs = new Array<string | undefined>(picked.length);
+        const thumbs = new Array<string | undefined>(picked.length).fill(undefined);
         await primeImageFormats();
-        const results = await mapLimit(picked, 3, async ({ file: f }, i): Promise<AlbumItem | null> => {
+        const results = await mapLimit(picked, 3, async ({ file: f, clip, w: cw, h: ch }, i): Promise<AlbumItem | null> => {
           if (signal.aborted) return null;
           try {
+            if (clip) {
+              thumbs[i] = clip.thumb;
+              const plan = planVideo({ bytes: f.size, seconds: clip.seconds, width: cw, height: ch }, quality);
+              const made = plan.compress
+                ? await inTurn(async () => (signal.aborted ? null : await compressVideo(f, quality, { signal, onProgress: (p) => { done[i] = 0.45 * p; tick(); } })))
+                : null;
+              if (signal.aborted) return null;
+              const file = made?.blob ?? f;
+              const sid = mediaIdFor(clip.still);
+              const vid = mediaIdFor(file);
+              const still = await uploadMessageBlob(sid, clip.still, { signal });
+              const res = still.ok ? await uploadMessageBlob(vid, file, { signal, onProgress: (p) => { done[i] = 0.45 + 0.55 * p; tick(); } }) : still;
+              if (!res.ok) {
+                if (problem === null) problem = res;
+                return null;
+              }
+              done[i] = 1;
+              tick();
+              videos[i] = { i, src: `/media/${vid}`, duration: clip.seconds, size: file.size };
+              return { src: `/media/${sid}`, w: cw, h: ch };
+            }
             const { blob, w, h, thumb } = await imageToBlob(f, state.settings.fullQualityPhotos, quality, i < 4);
             thumbs[i] = thumb;
             done[i] = 0.15;
@@ -1481,6 +1542,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         if (items.length < picked.length) toast(t("errors.media.someSkipped"));
         const withCaption = cap ? { caption: cap } : {};
         const kept = thumbs.filter((_, i) => results[i] !== null);
+        const clips = videos.filter((_, i) => results[i] !== null).flatMap((c, at) => (c ? [{ ...c, i: at }] : []));
+        if (items.length === 1 && clips[0]) return { ok: true, kind: "video", meta: { ...items[0], src: clips[0].src, poster: items[0].src, duration: clips[0].duration, size: clips[0].size, ...withCaption, ...(kept[0] ? { thumb: kept[0] } : {}) } };
         if (items.length === 1) {
           // A motion photo sent straight from the box takes its clip along, as it does from the editor with Motion on. A clip
           // that can't go leaves a plain photo.
@@ -1494,10 +1557,17 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           return { ok: true, kind: "image", meta: { ...items[0], ...withCaption, ...(kept[0] ? { thumb: kept[0] } : {}), ...clip } };
         }
         const first = kept.slice(0, 4);
-        return { ok: true, kind: "album", meta: { items, ...withCaption, ...(first.every(Boolean) ? { thumbs: first as string[] } : {}) } };
+        return { ok: true, kind: "album", meta: { items, ...(clips.length ? { clips } : {}), ...withCaption, ...(first.every(Boolean) ? { thumbs: first as string[] } : {}) } };
       },
-      () => previews.forEach((u) => URL.revokeObjectURL(u)),
+      () => [...previews, ...playing.map((c) => c.src)].forEach((u) => URL.revokeObjectURL(u)),
     );
+  };
+
+  // A video left on its own in the box opens as one picked alone does.
+  const openClip = (p: TrayPhoto) => {
+    letGo([p.url]);
+    setTray(null);
+    setClips([{ id: p.id, file: p.file, src: URL.createObjectURL(p.file) }]);
   };
 
   // Previews are let go once the tray has faded away, so nothing on it blanks while it goes.
@@ -2424,7 +2494,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                     hd={hd}
                     onHd={() => setTrayHd(!hd)}
                     onAdd={() => gallery.open()}
-                    onOpen={(p) => setEditor({ file: p.file, viewOnce: false, seed: text })}
+                    onOpen={(p) => (p.clip ? openClip(p) : setEditor({ file: p.file, viewOnce: false, seed: text }))}
                     onMeasure={(id, w, h) => setTray((items) => items?.map((p) => (p.id === id && (p.w !== w || p.h !== h) ? { ...p, w, h } : p)) ?? null)}
                     onRemove={(id) => {
                       const gone = tray.find((p) => p.id === id);
@@ -2842,6 +2912,8 @@ export interface TrayPhoto {
   url: string;
   w: number;
   h: number;
+  // A video: `url` is its still frame, and this is what goes with it.
+  clip?: { still: Blob; seconds: number; thumb?: string };
 }
 
 // The photos in the message box, over the words: one large, as it will go (a tap opens the editor), or several in a row to
@@ -2883,6 +2955,12 @@ function InlinePhotos({ items, max, hd, onHd, onAdd, onOpen, onMeasure, onRemove
                   className={cn("block object-cover", one ? "h-[min(34dvh,300px)] w-full" : "h-full w-auto max-w-[190px] min-w-[84px]")}
                   style={one ? undefined : { aspectRatio: `${p.w} / ${p.h}` }}
                 />
+                {p.clip && (
+                  <span data-tray-clip aria-hidden className="absolute start-1.5 bottom-1.5 flex items-center gap-1 rounded-[8px] bg-black/50 px-1.5 py-0.5 text-[12px] font-medium text-white tabular-nums" dir="ltr">
+                    <Video size={12} strokeWidth={2} />
+                    {`${Math.floor(p.clip.seconds / 60)}:${String(Math.max(1, Math.round(p.clip.seconds % 60))).padStart(2, "0")}`}
+                  </span>
+                )}
               </button>
               <button type="button" onClick={() => onRemove(p.id)} aria-label={t("thread.tray.remove")} className="hit-area absolute end-2 top-2 grid size-7 place-items-center rounded-full glass-clear text-white active:scale-90">
                 <X size={16} strokeWidth={2.2} />

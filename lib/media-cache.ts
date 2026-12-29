@@ -45,7 +45,7 @@ const MEDIA_PATH = /^\/media\/([A-Za-z0-9_-]{8,64})$/;
 
 // The files a message points to: its own file, its still frame, a motion photo's clip, and each photo of an album.
 export function mediaIdsOf(m: Pick<Message, "meta">): string[] {
-  const srcs = [m.meta.src, m.meta.poster, m.meta.motionClip, ...(m.meta.items ?? []).map((i) => i.src)];
+  const srcs = [m.meta.src, m.meta.poster, m.meta.motionClip, ...(m.meta.items ?? []).map((i) => i.src), ...(m.meta.clips ?? []).map((c) => c.src)];
   const ids: string[] = [];
   for (const s of srcs) {
     const id = MEDIA_PATH.exec(s ?? "")?.[1];

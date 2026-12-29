@@ -241,6 +241,48 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         true
     }
 
+    /**
+     * Photos and videos picked together, as the one album they were picked as, in that order; returns at once. The videos are made
+     * smaller one after another first, the chat saying so meanwhile, as for one alone. One that can't be read is left out.
+     */
+    fun startAlbum(context: android.content.Context, chatId: String, uris: List<android.net.Uri>, caption: String, replyTo: String?) {
+        val ctx = context.applicationContext
+        val video = uris.associateWith { ctx.contentResolver.getType(it)?.startsWith("video/") == true }
+        if (video.values.none { it }) {
+            scope.launch { if (!sendAlbum(ctx, chatId, uris, caption, replyTo)) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) }
+            return
+        }
+        preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 0) + 1))
+        scope.launch(Dispatchers.Default) {
+            val side = if (settings.value.optBoolean("fullQualityPhotos", false)) 4096 else Photos.STANDARD
+            val shown = HashMap<Int, android.graphics.Bitmap>()
+            val clips = ArrayList<java.io.File>()
+            val items = ArrayList<uniffi.parley_core.AlbumPhoto>()
+            val ok = try {
+                for (u in uris) {
+                    if (video[u] == true) {
+                        val v = Videos.prepare(ctx, u) ?: continue
+                        clips += v.file
+                        val still = v.poster ?: continue
+                        items += uniffi.parley_core.AlbumPhoto(still, "image/jpeg", v.width, v.height, v.thumb, v.file.absolutePath, v.durationS)
+                    } else Photos.prepare(ctx, u, side)?.let { shown[items.size] = it.bitmap; items += uniffi.parley_core.AlbumPhoto(it.bytes, it.mime, it.width, it.height, it.thumb) }
+                }
+                if (items.isEmpty()) false else {
+                    Usage.mediaOut(ctx, items.sumOf { it.bytes.size.toLong() } + clips.sumOf { it.length() })
+                    val id = engine.sendAlbum(chatId, items, caption, replyTo)
+                    engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.forEachIndexed { k, m -> shown[k]?.let { pictures.put(m.src, it) } }
+                    versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+                    true
+                }
+            } catch (e: EngineException) { false } finally {
+                clips.forEach { it.delete() }
+                preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
+            }
+            if (!ok) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
+            else if (items.size < uris.size) app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent"))
+        }
+    }
+
     /** Sends a photo picked from the phone: sized and sealed off the main thread; it shows in the chat at once. */
     suspend fun sendPhoto(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?): Boolean = withContext(Dispatchers.Default) {
         val p = Photos.prepare(context, uri) ?: return@withContext false

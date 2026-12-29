@@ -192,6 +192,40 @@ internal suspend fun savePhoto(context: android.content.Context, src: String): B
     }.getOrDefault(false)
 }
 
+/** Save, for a video of an album: into the phone's Movies/Parley. */
+internal suspend fun saveClip(context: android.content.Context, src: String): Boolean {
+    val file = clipFile(context, src) ?: return false
+    return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching {
+            val values = android.content.ContentValues().apply {
+                put(android.provider.MediaStore.Video.Media.DISPLAY_NAME, "Parley_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ROOT).format(java.util.Date()) + ".mp4")
+                put(android.provider.MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    put(android.provider.MediaStore.Video.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_MOVIES + "/Parley")
+                    put(android.provider.MediaStore.Video.Media.IS_PENDING, 1)
+                }
+            }
+            val resolver = context.contentResolver
+            val uri = resolver.insert(android.provider.MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values) ?: return@runCatching false
+            resolver.openOutputStream(uri)?.use { out -> file.inputStream().use { it.copyTo(out) } } ?: return@runCatching false
+            if (android.os.Build.VERSION.SDK_INT >= 29) resolver.update(uri, android.content.ContentValues().apply { put(android.provider.MediaStore.Video.Media.IS_PENDING, 0) }, null, null)
+            true
+        }.getOrDefault(false)
+    }
+}
+
+/** Share, for a video of an album. */
+internal suspend fun shareClip(context: android.content.Context, src: String) {
+    val from = clipFile(context, src) ?: return app.parley.android.ui.components.Toasts.show(app.parley.android.data.t("media.viewer.saveFailed"))
+    val file = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        val dir = java.io.File(context.cacheDir, "docs/share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
+        from.copyTo(java.io.File(dir, "Parley video.mp4"), overwrite = true)
+    }
+    val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("video/mp4").putExtra(android.content.Intent.EXTRA_STREAM, uri).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
 /** Share: the photo as it was sent, to another app, through the phone's share sheet. */
 internal suspend fun sharePhoto(context: android.content.Context, src: String) {
     val file = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {

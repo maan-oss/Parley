@@ -124,6 +124,40 @@ fun VideoViewer(id: String, src: String, who: ViewerWho? = null, more: List<app.
     }
 }
 
+/** A video of an album, opened to a file of its own as it arrives and kept there. */
+internal suspend fun clipFile(context: android.content.Context, src: String): File? = withContext(Dispatchers.IO) {
+    val f = File(context.cacheDir, "video/" + src.substringAfterLast('/').filter { it.isLetterOrDigit() || it == '-' || it == '_' } + ".mp4")
+    if (f.length() > 0) return@withContext f
+    f.parentFile?.mkdirs()
+    try { ParleyApp.instance.repo.engine.saveMedia(src, f.absolutePath); f } catch (e: Exception) { null }
+}
+
+/** It, playing in its place over its still: a tap pauses it and sets it going again, and at its end it gives way to the still. */
+@OptIn(UnstableApi::class)
+@Composable
+internal fun AlbumClip(src: String, modifier: Modifier, onEnd: () -> Unit) {
+    val context = LocalContext.current
+    var file by remember(src) { mutableStateOf<File?>(null) }
+    var going by remember(src) { mutableStateOf(true) }
+    var drawn by remember(src) { mutableStateOf(false) }
+    val end by androidx.compose.runtime.rememberUpdatedState(onEnd)
+    LaunchedEffect(src) { file = clipFile(context, src); if (file == null) { app.parley.android.ui.components.Toasts.show(t("thread.native.videoFailed")); end() } }
+    val player = remember(src) { ExoPlayer.Builder(context).build() }
+    DisposableEffect(player) {
+        val hear = object : Player.Listener {
+            override fun onPlaybackStateChanged(state: Int) { if (state == Player.STATE_ENDED) end() }
+            override fun onRenderedFirstFrame() { drawn = true }
+        }
+        player.addListener(hear)
+        onDispose { player.removeListener(hear); player.release() }
+    }
+    LaunchedEffect(file) { file?.let { player.setMediaItem(MediaItem.fromUri(Uri.fromFile(it))); player.prepare(); player.playWhenReady = going } }
+    Box(modifier.pointerInput(src) { detectTapGestures(onTap = { going = !going; player.playWhenReady = going }) }, contentAlignment = Alignment.Center) {
+        if (file != null) PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
+        if (file == null || !drawn) Spinner(Color.White) else if (!going) PlayDisc(64.dp)
+    }
+}
+
 /**
  * video-send.tsx: a clip picked to send, playing on a loop (quiet until the speaker is turned on), with its length and about
  * how big it will go at the top, HD, a caption, view once, and, for six seconds or less, Send as GIF.

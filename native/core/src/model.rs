@@ -106,6 +106,8 @@ pub struct MediaRef {
     /// A tiny blurred preview (thumbhash, base64) when the sender made one.
     pub thumb: String,
     pub size: i64,
+    /// In an album, a video's own file ("/media/<id>"), `src` being its still; "" for anything else.
+    pub clip: String,
 }
 
 #[derive(uniffi::Record, Clone, Debug)]
@@ -325,6 +327,11 @@ pub struct AlbumPhoto {
     pub width: i32,
     pub height: i32,
     pub thumb: String,
+    /// A video among them: its file on this phone ("" for a photo), `bytes` being its still; and how long it is, in seconds.
+    #[uniffi(default = "")]
+    pub clip_path: String,
+    #[uniffi(default = 0.0)]
+    pub duration: f64,
 }
 
 /// A community this person is in: its name (opened with its announcements' key when sealed), and its chats.

@@ -71,7 +71,7 @@ async function mediaKeysOf(srcs: unknown[], once: boolean): Promise<NonNullable<
 
 // The keys of the files a message points to, so the people it is sent to can open them.
 function mediaKeysFor(meta: Meta): Promise<Payload["media"]> {
-  const srcs = [meta.src, meta.poster, meta.motionClip, ...((meta.items as { src?: string }[] | undefined) ?? []).map((i) => i.src)];
+  const srcs = [meta.src, meta.poster, meta.motionClip, ...((meta.items as { src?: string }[] | undefined) ?? []).map((i) => i.src), ...(meta.clips ?? []).map((c) => c.src)];
   return mediaKeysOf(srcs, !!meta.viewOnce);
 }
 

@@ -724,24 +724,20 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }
             }
 
-            // Photos and videos sent straight from the dock's gallery: photos as one picture or an album, each video on its own.
+            // Photos and videos sent straight from the dock's gallery: one on its own as what it is, several together as one album. (A
+            // broadcast list takes photos only.)
             val sendPicked: (List<android.net.Uri>, String) -> Unit = { uris, caption ->
                 val reply = replyTo?.id
                 replyTo = null
-                val kinds = uris.associateWith { context.contentResolver.getType(it)?.startsWith("video/") == true }
-                val photos = uris.filter { kinds[it] != true }
-                val videos = uris.filter { kinds[it] == true }
-                if (videos.isNotEmpty() && listMode) app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds"))
-                repo.scope.launch {
-                    val ok = when {
-                        photos.size == 1 -> repo.sendPhoto(context, chatId, photos[0], caption, reply)
-                        photos.size > 1 -> repo.sendAlbum(context, chatId, photos, caption, reply)
-                        else -> true
-                    }
-                    if (!ok) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
+                val isVideo = { u: android.net.Uri -> context.contentResolver.getType(u)?.startsWith("video/") == true }
+                val go = if (listMode) uris.filterNot(isVideo) else uris
+                if (go.size < uris.size) app.parley.android.ui.components.Toasts.show(t("groups.broadcast.kinds"))
+                when {
+                    go.size > 1 -> repo.startAlbum(context, chatId, go, caption, reply)
+                    go.isEmpty() -> {}
+                    isVideo(go[0]) -> repo.startVideo(context, chatId, go[0], caption, reply)
+                    else -> repo.scope.launch { if (!repo.sendPhoto(context, chatId, go[0], caption, reply)) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) }
                 }
-                // The words go with the photos; with none, with the first video.
-                if (!listMode) videos.forEachIndexed { i, v -> repo.startVideo(context, chatId, v, if (photos.isEmpty() && i == 0) caption else "", reply) }
                 if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
             }
             androidx.compose.runtime.DisposableEffect(chatId) {

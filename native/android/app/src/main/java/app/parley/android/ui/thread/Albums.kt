@@ -105,10 +105,27 @@ private fun AlbumTile(m: MessageRow, r: MediaRef, modifier: Modifier, more: Int,
         else if (thumb != null) Image(thumb.remembered(), null, Modifier.fillMaxSize().blur(12.dp), contentScale = ContentScale.Crop)
         else Icon(Lucide.image, P.colors.mutedForeground, size = 22.dp)
         if (gate.waits && !gate.asking && bmp == null && more == 0) LoadDisc(34.dp)
+        else if (r.clip.isNotEmpty() && more == 0) PlayDisc(40.dp)
+        if (r.clip.isNotEmpty() && more == 0) ClipLength(r.durationMs, Modifier.align(Alignment.BottomStart).padding(6.dp))
         if (more > 0) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
             Txt("+$more", P.type.title.copy(fontSize = 26.sp), color = Color.White, weight = FontWeight.SemiBold)
         }
     }
+}
+
+/** The play mark over a video's still. */
+@Composable
+internal fun PlayDisc(size: Dp) = Box(Modifier.size(size).clip(CircleShape).background(Color.Black.copy(alpha = 0.42f)), contentAlignment = Alignment.Center) {
+    Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = size * 0.48f, filled = true)
+}
+
+/** How long a video among photos is, at the corner of its still. */
+@Composable
+internal fun ClipLength(ms: Long, modifier: Modifier) = Row(
+    modifier.clip(RoundedCornerShape(8.dp)).background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 6.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+) {
+    Icon(Lucide.video, Color.White, size = 12.dp, stroke = 2f)
+    if (ms > 0) (ms / 1000).toInt().coerceAtLeast(1).let { Txt("%d:%02d".format(it / 60, it % 60), P.type.caption.copy(fontFeatureSettings = "tnum"), color = Color.White) }
 }
 
 /**
@@ -195,6 +212,11 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
         }
     }
     BackHandler(onBack = shut)
+    // The page whose video plays: the one opened, at once; another once its mark is tapped. Swiped away from, it stops.
+    var playing by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(flying == null) { if (flying == null && grow.value > 0.5f && !leaving && items.getOrNull(pager.currentPage)?.clip?.isNotEmpty() == true) playing = pager.currentPage }
+    LaunchedEffect(pager.settledPage) { if (playing != null && playing != pager.settledPage) playing = null }
+    if (leaving && playing != null) playing = null
     val c = P.colors
     val fade = { (1f - abs(drop.value) / 900f).coerceIn(0f, 1f) * grow.value.coerceIn(0f, 1f) }
     val shown by androidx.compose.animation.core.animateFloatAsState(if (chrome) 1f else 0f, androidx.compose.animation.core.tween(240), label = "chrome")
@@ -253,6 +275,11 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
                         shape = PhotoShape(f, round * shown); clip = true
                     },
                 )
+                if (r.clip.isNotEmpty() && b != null) {
+                    if (playing == page) Box(Modifier.fillMaxSize().padding(top = with(density) { (top * shown).toDp() }, bottom = with(density) { (foot * shown).toDp() }), contentAlignment = Alignment.Center) {
+                        AlbumClip(r.clip, Modifier.aspectRatio(b.width.toFloat() / b.height.coerceAtLeast(1)).clip(RoundedCornerShape(VIEW_CORNER * shown))) { playing = null }
+                    } else Box(Modifier.semantics { contentDescription = t("media.playVideo") }.press(scaleTo = 0.9f) { playing = page }) { PlayDisc(64.dp) }
+                }
             }
         }
         flying?.let { (src, b) ->
@@ -267,7 +294,7 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
             val acts = actsAt(at)
             ViewerTop(whoAt(at), acts.more, bars, shut)
             Box(Modifier.align(Alignment.BottomCenter)) {
-                ViewerFoot(acts, items.getOrNull(at)?.src, bars, count = if (strip) t("media.viewer.position", "index" to at + 1, "count" to items.size) else null, strip = if (strip) ({ FilmStrip(items, pager) }) else null)
+                ViewerFoot(acts, items.getOrNull(at)?.src, bars, clip = items.getOrNull(at)?.clip.orEmpty(), count = if (strip) t("media.viewer.position", "index" to at + 1, "count" to items.size) else null, strip = if (strip) ({ FilmStrip(items, pager) }) else null)
             }
         }
     }
@@ -275,7 +302,7 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
 
 /**
  * Several photos and videos picked together, before they go: the one chosen large, the rest in a strip under it (tap one to see
- * it, the x on it to leave it out), and a caption. The photos go as one album; each video goes as a video of its own.
+ * it, the x on it to leave it out), and a caption. They go as one album.
  */
 @Composable
 fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> Unit) {
@@ -339,13 +366,10 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                 Box(
                     Modifier.size(48.dp).metal(Stage, CircleShape).semantics { contentDescription = t("thread.composer.send") }.press(enabled = !sending && picked.isNotEmpty(), haptic = true) {
                         sending = true
-                        val photos = picked.filter { kinds[it] != true }
-                        val videos = picked.filter { kinds[it] == true }
+                        val go = picked
+                        if (go.size > 1) { repo.startAlbum(context, chatId, go, caption.trim(), replyTo); onDone(); return@press }
                         scope.launch {
-                            var ok = true
-                            if (photos.isNotEmpty()) ok = repo.sendAlbum(context, chatId, photos, caption.trim(), replyTo)
-                            // Each video goes on its own, the caption with the first when there are no photos to carry it.
-                            videos.forEachIndexed { k, v -> ok = repo.sendVideo(context, chatId, v, if (photos.isEmpty() && k == 0) caption.trim() else "", if (photos.isEmpty() && k == 0) replyTo else null) && ok }
+                            val ok = if (kinds[go[0]] == true) repo.sendVideo(context, chatId, go[0], caption.trim(), replyTo) else repo.sendPhoto(context, chatId, go[0], caption.trim(), replyTo)
                             if (!ok) Toasts.show(t("thread.native.someNotSent"))
                             onDone()
                         }

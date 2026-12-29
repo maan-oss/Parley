@@ -35,7 +35,8 @@ import { plainMarks } from "@/lib/format-text";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { ADDED_OPTIONS_MAX, EMPTY_BALLOT, OPTION_TEXT_MAX, addedId, addedOptions, castBallot, openBallots, sealBallot, type Ballot } from "@/lib/e2e/poll";
 import { MotionGlyph } from "./motion-glyph";
-import type { AlbumItem, Chat, Id, LinkPreview, Message, QuickSwipe, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
+import { albumWords } from "@/lib/album";
+import type { AlbumClip, AlbumItem, Chat, Id, LinkPreview, Message, QuickSwipe, RsvpChoice, State, StatusQuote, User } from "@/lib/types";
 import { EVERYONE, firstLink, isVideoNote, liveState, mentionLabels, metersBetween } from "@/lib/message-meta";
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -116,7 +117,7 @@ export function previewBody(m: Message, t: Translate = ENGLISH) {
     case "image":
       return m.meta.gif ? t("thread.preview.gif") : t("thread.preview.photo");
     case "album":
-      return t("thread.preview.photos", { count: m.meta.items?.length ?? 0 });
+      return albumWords(m.meta, t);
     case "video":
       return isVideoNote(m) ? t("thread.preview.videoNote") : isGif(m) ? t("thread.preview.gif") : t("thread.preview.video");
     case "document":
@@ -158,11 +159,17 @@ export function captionOf(m: Message): string {
 
 
 // Photos a viewer can step through, from one message.
+// A photo of an album, or, where a video stands, its clip with its still for a poster.
+const clipOr = (clips: AlbumClip[] | undefined, i: number, src: string): Pick<ViewerItem, "src" | "kind" | "poster"> => {
+  const clip = clips?.find((c) => c.i === i);
+  return clip ? { src: clip.src, kind: "video", poster: src } : { src };
+};
+
 export function mediaItems(m: Message, senderName: string, lang: Lang = "en"): ViewerItem[] {
   if (m.meta.viewOnce) return [];
   const sub = `${senderName} · ${clock(m.createdAt, lang)}`;
   if (m.kind === "album") {
-    return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, messageId: m.id, part: i, src: it.src, w: it.w, h: it.h, caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
+    return (m.meta.items ?? []).map((it, i) => ({ key: `${m.id}-${i}`, messageId: m.id, part: i, w: it.w, h: it.h, ...clipOr(m.meta.clips, i, it.src), caption: i === 0 ? m.meta.caption || undefined : undefined, sub }));
   }
   if (m.kind === "video" && m.meta.src) {
     return [{ key: `${m.id}-0`, messageId: m.id, src: m.meta.src, w: m.meta.w ?? 16, h: m.meta.h ?? 9, kind: "video", poster: m.meta.poster, caption: m.meta.caption || m.body || undefined, sub, ...(isGif(m) ? { gif: true } : {}) }];
@@ -1303,7 +1310,7 @@ function Content({
               {m.meta.gif && <GifBadge />}
             </>
           }
-          veil={<UploadVeil label={m.kind === "album" ? t("media.sending.photos", { count: items.length }) : undefined} />}
+          veil={<UploadVeil label={m.kind === "album" && !m.meta.clips ? t("media.sending.photos", { count: items.length }) : undefined} />}
         />
       );
     }
@@ -1733,7 +1740,7 @@ function PhotoMedia({ m, items, mine, onOpen }: { m: Message; items: AlbumItem[]
   return items.length === 1 ? (
     <Photo item={items[0]} thumb={thumbs?.[0]} layoutKey={`${m.id}-0`} motion={typeof m.meta.motionClip === "string"} onOpen={() => onOpen(0)} />
   ) : (
-    <Album items={items} thumbs={thumbs} layoutKey={m.id} mine={mine} onOpen={onOpen} />
+    <Album items={items} clips={m.meta.clips} thumbs={thumbs} layoutKey={m.id} mine={mine} onOpen={onOpen} />
   );
 }
 
@@ -1954,8 +1961,24 @@ function AlbumTile({ it, thumb }: { it: AlbumItem; thumb?: string }) {
   );
 }
 
+// Over a video's still among photos: the play mark, and how long it is at the corner.
+function ClipMark({ seconds }: { seconds?: number }) {
+  const s = Math.max(1, Math.round(seconds ?? 0));
+  return (
+    <span data-album-clip aria-hidden className="absolute inset-0 z-[2] grid place-items-center">
+      <span className="grid size-10 place-items-center rounded-full bg-black/45 text-white">
+        <Play size={18} fill="currentColor" strokeWidth={0} className="ms-0.5" />
+      </span>
+      <span className="absolute start-1.5 bottom-1.5 flex items-center gap-1 rounded-[8px] bg-black/50 px-1.5 py-0.5 text-[12px] font-medium text-white tabular-nums" dir="ltr">
+        <Video size={12} strokeWidth={2} />
+        {seconds ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : null}
+      </span>
+    </span>
+  );
+}
+
 // Two to a hundred photos: a grid like the one in the chat list. The fourth tile says how many are left.
-function Album({ items, thumbs, layoutKey, mine, onOpen }: { items: AlbumItem[]; thumbs?: string[]; layoutKey: string; mine: boolean; onOpen: (index: number) => void }) {
+function Album({ items, clips, thumbs, layoutKey, mine, onOpen }: { items: AlbumItem[]; clips?: AlbumClip[]; thumbs?: string[]; layoutKey: string; mine: boolean; onOpen: (index: number) => void }) {
   const { t, format } = useI18n();
   const n = items.length;
   const more = n - 4;
@@ -1974,6 +1997,7 @@ function Album({ items, thumbs, layoutKey, mine, onOpen }: { items: AlbumItem[];
           className={cn("relative min-h-0 overflow-hidden bg-foreground/[0.08]", n === 3 && i === 0 && "row-span-2")}
         >
           <AlbumTile it={it} thumb={thumbs?.[i]} />
+          {!(i === 3 && more > 0) && clips?.some((c) => c.i === i) && <ClipMark seconds={clips.find((c) => c.i === i)?.duration} />}
           {i === 3 && more > 0 && (
             <span className="absolute inset-0 z-[2] grid place-items-center bg-black/50 text-[24px] font-semibold text-white" dir="ltr">+{format.number(more)}</span>
           )}
