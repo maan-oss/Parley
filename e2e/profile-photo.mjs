@@ -153,13 +153,13 @@ async function setPhoto(page, subject, file, { phone = false, shot } = {}) {
   await dialog.waitFor({ state: "detached", timeout: T });
 }
 
-// Each privacy choice is a row that opens its own sheet of radio choices, named after the row.
+// Each privacy choice is a row that opens a menu of its choices, named after the row.
 async function setPrivacy(page, row, choice) {
   if (!page.url().endsWith("/settings/privacy")) await page.goto(`${BASE}/settings/privacy`);
   await page.getByRole("button", { name: new RegExp(`^${row}\\b`) }).first().click();
   // A choice's name carries its one-line description, so match its start.
-  await page.getByRole("radiogroup", { name: row, exact: true }).getByRole("radio", { name: new RegExp(`^${choice}\\b`) }).click();
-  await page.getByRole("radiogroup", { name: row, exact: true }).waitFor({ state: "detached", timeout: T }).catch(() => {});
+  await page.getByRole("menuitemradio", { name: new RegExp(`^${choice}\\b`) }).click();
+  await page.getByRole("menuitemradio").first().waitFor({ state: "detached", timeout: T }).catch(() => {});
 }
 
 const desk = { viewport: { width: 1280, height: 820 } };
@@ -227,11 +227,11 @@ try {
   await A.reload();
   await A.goto(`${BASE}/settings/privacy`);
   await A.getByRole("button", { name: /^About\b/ }).first().click();
-  const aboutNobody = A.getByRole("radiogroup", { name: "About", exact: true }).getByRole("radio", { name: /^Nobody\b/ });
+  const aboutNobody = A.getByRole("menuitemradio", { name: /^Nobody\b/ });
   await aboutNobody.waitFor({ timeout: T });
   log((await aboutNobody.getAttribute("aria-checked")) === "true", "Ada's About choice reads back as Nobody after a reload");
   await A.keyboard.press("Escape");
-  await A.getByRole("radiogroup", { name: "About", exact: true }).waitFor({ state: "detached", timeout: T }).catch(() => {});
+  await A.getByRole("menuitemradio").first().waitFor({ state: "detached", timeout: T }).catch(() => {});
   await A.waitForTimeout(400);
   await A.screenshot({ path: path.join(OUT, "3b-ada-privacy.png") });
 

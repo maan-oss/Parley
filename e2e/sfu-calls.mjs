@@ -12,7 +12,7 @@ fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
 const T = 45000;
 const FIRST = ["Ada", "Ben", "Cy", "Dot", "Eve", "Fin", "Gia"];
-const PEOPLE = FIRST.map((first, i) => ({ name: `${first} Sfu`, handle: `${first.toLowerCase()}${R}`, pw: `sfu-pass-${i + 1}` }));
+const PEOPLE = FIRST.map((first, i) => ({ name: `${first} Sfu`, handle: `${first.toLowerCase()}${R}`, pw: `sfu-Pass-${i + 1}` }));
 const [ADA, BEN] = PEOPLE;
 const OTHERS = PEOPLE.slice(1);
 const GROUP = `Crew ${R}`;

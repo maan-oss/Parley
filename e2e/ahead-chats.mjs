@@ -225,19 +225,16 @@ try {
   // ===== Appearance =====
   await check("Pure black at night puts the page on true black", (async () => {
     await A.goto(`${BASE}/settings/appearance`);
-    // Pure black is one of the colour themes, on their own page: the moon, then Pure black, then Apply.
-    await A.locator("[data-colour-theme-open]").click();
-    const page = A.getByRole("dialog", { name: "Colour theme" });
-    await page.locator("[data-night-key]").click();
-    await page.locator('[data-theme-preset="black"]').click();
-    await page.locator("[data-theme-apply]").click();
+    // Dark brings its own rows in under it, Pure black among them.
+    await A.getByRole("tab", { name: "Dark", exact: true }).click();
+    await A.getByRole("switch", { name: /black/i }).click();
     await A.waitForFunction(() => document.documentElement.classList.contains("black") && getComputedStyle(document.body).backgroundColor === "rgb(0, 0, 0)", null, { timeout: T });
   })());
   await shot(A, "5-black.png");
   await check("Automatic can follow a schedule of your own, with its hours", (async () => {
     // Night mode, a row that opens its choices (Telegram's): Scheduled names its hours ("Dark from 10:00 pm to 7:00 am"), and
     // its From and To rows come in under the choices.
-    await A.getByRole("radio", { name: "Automatic", exact: true }).click();
+    await A.getByRole("tab", { name: "Automatic", exact: true }).click();
     const own = A.getByRole("switch", { name: /schedule/i });
     if ((await own.getAttribute("aria-checked")) !== "true") await own.click();
     await A.getByText(/^Dark from /).first().waitFor({ timeout: T });

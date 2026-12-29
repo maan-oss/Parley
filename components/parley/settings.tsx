@@ -271,7 +271,10 @@ function SettingsHome({ selected }: { selected?: string }) {
         {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
 
         <div className="flex flex-col px-4 md:px-5">
-          <SettingsTip />
+          {/* The room the card had last time is held from the first drawing (lib/tip-room.ts), so the rows never move for it. */}
+          <div style={{ minHeight: "var(--tip-room, 0px)" }}>
+            <SettingsTip />
+          </div>
           <Group>
             {row("account", User)}
             {plus.shown && row("plus", Gem, plus.has ? t("settings.plus.rowActive") : undefined)}

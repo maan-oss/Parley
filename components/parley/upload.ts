@@ -157,6 +157,17 @@ export function cancelUpload(id: string): Promise<void> {
   );
 }
 
+// A file that won't go after all: the server clears its parts, and the sealed copy kept here for the sender's own message goes
+// too, or it would stay on the device with no message to show it ("Other files" in Manage storage). Not while a send of the
+// same file is on its way, and not once it has gone.
+export async function dropUpload(id: string): Promise<void> {
+  if (finished.has(id)) return;
+  await cancelUpload(id);
+  await going.get(id)?.catch(() => undefined);
+  if (finished.has(id) || going.has(id)) return;
+  await (await import("@/lib/media-cache")).dropFromDevice([id]).catch(() => 0);
+}
+
 // A part read from a file that is no longer what was chosen: changed on the disk (NotReadableError), or gone from it.
 function readFailure(err: unknown): Failure {
   return err instanceof DOMException && err.name === "NotFoundError" ? failure("media.fileGone") : failure("media.fileChanged");
@@ -345,7 +356,7 @@ export function uploadAhead(id: string, blob: Blob): () => void {
   void uploadBlob(id, blob, { encrypt: true, forMessage: true, ahead: true, signal: ctl.signal });
   return () => {
     ctl.abort();
-    if (!finished.has(id)) void cancelUpload(id);
+    void dropUpload(id);
   };
 }
 

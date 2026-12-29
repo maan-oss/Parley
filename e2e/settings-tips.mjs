@@ -49,7 +49,13 @@ const shown = async (wait = 6000) => {
   await tip.waitFor({ timeout: wait }).catch(() => undefined);
   return (await tip.count()) ? tip.getAttribute("data-settings-tip") : null;
 };
-const visit = () => page.goto(`${BASE}/settings`);
+// A card is chosen for the next time Settings opens, so it never pushes the rows down while someone is looking: one opening
+// to choose, one to see.
+const visit = async () => {
+  await page.goto(`${BASE}/settings`);
+  await page.waitForTimeout(2500);
+  await page.goto(`${BASE}/settings`);
+};
 const age = (k) =>
   page.evaluate((key) => {
     for (const name of Object.keys(localStorage).filter((n) => n.startsWith("parley.settingsTips"))) {

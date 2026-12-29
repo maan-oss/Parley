@@ -125,7 +125,7 @@ try {
   const deskChats1 = await sampleLoad(d, `${BASE}/chats`);
   log(deskChats1.worst <= MAX_MOVE, "desktop chats: nothing jumps at load", `biggest move ${deskChats1.worst}px over ${deskChats1.frames} frames`);
   const deskAcc1 = await sampleLoad(d, `${BASE}/settings/account`);
-  log(deskAcc1.worst <= MAX_MOVE, "desktop account screen: nothing jumps at load", `biggest move ${deskAcc1.worst}px over ${deskAcc1.frames} frames`);
+  log(deskAcc1.worst <= MAX_MOVE, "desktop account screen: nothing jumps at load", `biggest move ${deskAcc1.worst}px over ${deskAcc1.frames} frames ${deskAcc1.why}`);
   log(deskAcc1.grow <= GROW_MAX, "desktop account screen: the whole page keeps its height as its rows load", `biggest change ${deskAcc1.grow}px`);
   const deskChats2 = await sampleLoad(d, `${BASE}/chats`);
   log(deskChats2.worst <= MAX_MOVE, "desktop chats, again: nothing jumps at load", `biggest move ${deskChats2.worst}px over ${deskChats2.frames} frames`);
@@ -139,7 +139,7 @@ try {
   const m = await mid.newPage();
   await sampleLoad(m, `${BASE}/chats`);
   const midSecond = await sampleLoad(m, `${BASE}/settings/account`);
-  log(midSecond.worst <= MAX_MOVE, "a 1000 px window: after its first visit, nothing jumps at load", `biggest move ${midSecond.worst}px over ${midSecond.frames} frames`);
+  log(midSecond.worst <= MAX_MOVE, "a 1000 px window: after its first visit, nothing jumps at load", `biggest move ${midSecond.worst}px over ${midSecond.frames} frames ${midSecond.why}`);
   log(midSecond.grow <= GROW_MAX, "a 1000 px window: the whole account page keeps its height on a later visit", `biggest change ${midSecond.grow}px`);
   const midThird = await sampleLoad(m, `${BASE}/chats`);
   log(midThird.worst <= MAX_MOVE, "a 1000 px window: chats on a later visit, nothing jumps at load", `biggest move ${midThird.worst}px over ${midThird.frames} frames`);
@@ -150,9 +150,9 @@ try {
   const p = await phone.newPage();
   await signUp(p, BEN);
   const phoneChats = await sampleLoad(p, `${BASE}/chats`);
-  log(phoneChats.worst <= MAX_MOVE, "phone chats: nothing jumps at load", `biggest move ${phoneChats.worst}px over ${phoneChats.frames} frames`);
+  log(phoneChats.worst <= MAX_MOVE, "phone chats: nothing jumps at load", `biggest move ${phoneChats.worst}px over ${phoneChats.frames} frames ${phoneChats.why}`);
   const phoneAcc = await sampleLoad(p, `${BASE}/settings/account`);
-  log(phoneAcc.worst <= MAX_MOVE, "phone account screen: nothing jumps at load", `biggest move ${phoneAcc.worst}px over ${phoneAcc.frames} frames`);
+  log(phoneAcc.worst <= MAX_MOVE, "phone account screen: nothing jumps at load", `biggest move ${phoneAcc.worst}px over ${phoneAcc.frames} frames ${phoneAcc.why}`);
   log(phoneAcc.grow <= GROW_MAX, "phone account screen: the whole page keeps its height as its rows load", `biggest change ${phoneAcc.grow}px`);
   await phone.close();
 } catch (err) {

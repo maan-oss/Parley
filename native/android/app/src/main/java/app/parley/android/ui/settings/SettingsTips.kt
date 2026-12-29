@@ -122,6 +122,10 @@ internal fun SheetArt(name: String, size: androidx.compose.ui.unit.Dp = 132.dp, 
 /** Off for the tests of other pages, which count on where Settings' rows are. */
 internal var settingsTipsOn = true
 
+// The card for the next time Settings opens; and none decided yet, as the answers aren't in.
+private const val NEXT = "next"
+private const val UNDECIDED = "?"
+
 /**
  * settings-tip.tsx: the card at the top of Settings, for the one thing most worth doing next. Storage running out comes first, then a
  * second code at sign-in, a chat backup, a passkey and another account. Only what is really missing is offered, one at a time. Put
@@ -141,17 +145,35 @@ internal fun SettingsTip(nav: Navigator) {
         if (listOf("twoStep", "backup", "passkey").any { !prefs.contains(it) }) { Security.load(); if (Backup.status == null) Backup.refresh() }
     }
     val now = remember(tick) { System.currentTimeMillis() }
-    val tip = remember(tick, me, StorageLow.free, Security.twoStep, Security.passkeys, Backup.status) {
-        val gone = { k: String -> prefs.getLong(k, 0L) }
-        val s = Backup.status
-        val backed = s != null && (s.optJSONObject("backup") != null || s.optJSONObject("settings")?.optString("frequency").let { !it.isNullOrEmpty() && it != "off" })
+    val gone = { k: String -> prefs.getLong(k, 0L) }
+    val s = Backup.status
+    val backed = s != null && (s.optJSONObject("backup") != null || s.optJSONObject("settings")?.optString("frequency").let { !it.isNullOrEmpty() && it != "off" })
+    // The answers take a moment to come, and a card arriving then would push the rows down under a finger. So the card is
+    // chosen for the next time Settings opens (NEXT), and the one chosen before is there from the first frame.
+    val next = remember(tick, me, StorageLow.free, Security.twoStep, Security.passkeys, Backup.status) {
         when {
             StorageLow.low && now - gone("storage") > 7 * DAY -> "storage"
             // Nothing is chosen until every answer is in, so one card never turns into another.
-            Security.twoStep == null || Security.passkeys == null || (s == null && gone("backup") == 0L) -> null
+            Security.twoStep == null || Security.passkeys == null || (s == null && gone("backup") == 0L) -> UNDECIDED
             now - listOf("twoStep", "backup", "passkey", "account").maxOf(gone) < DAY -> null
             else -> listOf("twoStep" to (Security.twoStep == false), "backup" to !backed, "passkey" to Security.passkeys.isNullOrEmpty(), "account" to (Accounts.list(context).size < 2))
                 .firstOrNull { (k, missing) -> missing && gone(k) == 0L }?.first
+        }
+    }
+    LaunchedEffect(next) { if (next != UNDECIDED && next != prefs.getString(NEXT, null)) prefs.edit().putString(NEXT, next).apply() }
+    var chosen by remember(me) { mutableStateOf(prefs.getString(NEXT, null)) }
+    // Settings is made ready before it is first opened, and stays made: out of sight, the card can change freely.
+    val shown = app.parley.android.ui.components.LocalTabShown.current
+    LaunchedEffect(shown, next) { if (!shown && next != UNDECIDED) { kotlinx.coroutines.delay(400); chosen = next } }
+    // It stands while nothing says it has been seen to since.
+    val tip = chosen?.takeIf { k ->
+        when {
+            k == "storage" -> now - gone(k) > 7 * DAY && StorageLow.low
+            gone(k) != 0L || now - listOf("twoStep", "backup", "passkey", "account").maxOf(gone) < DAY -> false
+            k == "twoStep" -> Security.twoStep != true
+            k == "backup" -> !backed
+            k == "passkey" -> Security.passkeys.isNullOrEmpty()
+            else -> Accounts.list(context).size < 2
         }
     }
     // The card keeps its words while it folds away.

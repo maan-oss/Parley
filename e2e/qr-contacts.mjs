@@ -88,7 +88,7 @@ const directChat = (a, b) => withDb(async (db) => !!(await db.one("SELECT 1 FROM
 async function chooseMessages(page, userId, option, value) {
   await page.goto(`${BASE}/settings/privacy`);
   await page.getByRole("button", { name: /Who can message you/ }).click();
-  await page.getByRole("radiogroup", { name: "Who can message you" }).getByRole("radio", { name: new RegExp(`^${option}`) }).click();
+  await page.getByRole("menuitemradio", { name: new RegExp(`^${option}`) }).click();
   for (let i = 0; i < 60; i++) {
     const same = await withDb(async (db) => {
       const row = await db.one("SELECT json FROM docs WHERE user_id = ?", userId);

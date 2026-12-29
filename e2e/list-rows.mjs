@@ -73,21 +73,21 @@ try {
   await B.locator("a[data-row]").first().waitFor({ timeout: T });
   await B.screenshot({ path: path.join(OUT, "1-chats.png") });
 
-  // Pick Ann's chat: the top bar.
+  // Pick Ann's chat: the bar at the bottom, where the tabs were.
   await B.getByRole("button", { name: "More", exact: true }).first().click();
   await B.getByRole("menuitem", { name: "Select chats" }).click();
   await B.locator("a[data-select-id]").first().click();
   const bar = B.getByRole("toolbar", { name: "Actions for the selected chats" });
   await bar.waitFor({ timeout: T });
   const barTop = await bar.evaluate((e) => e.getBoundingClientRect().top);
-  log(barTop < 120, "the selection's actions are at the top", `${Math.round(barTop)}px`);
+  log(barTop > 700, "the selection's actions are at the bottom, within reach of the thumb", `${Math.round(barTop)}px`);
   const names = await bar.locator("button").evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label")));
-  log(["Pin", "Delete", "Mute", "Archive", "More"].every((n, i) => names[i] === n), "Pin, Delete, Mute, Archive, More", names.join(", "));
-  log((await B.locator("header h1").first().innerText()).trim() === "1", "the count reads 1");
+  log(["Pin", "Mute", "Unread", "Archive", "Delete"].every((n, i) => names[i] === n), "Pin, Mute, Unread, Archive, Delete", names.join(", "));
+  log(await B.getByText("1 selected").first().waitFor({ timeout: 5000 }).then(() => true, () => false), "the count reads 1 selected");
   await B.screenshot({ path: path.join(OUT, "2-selecting.png") });
-  await bar.getByRole("button", { name: "More", exact: true }).click();
+  await B.getByRole("button", { name: "More", exact: true }).first().click();
   const items = await B.getByRole("menuitem").evaluateAll((ms) => ms.map((m) => m.textContent.trim()));
-  log(["Add shortcut", "Contact info", "Mark as unread", "Lock chat", "Add to Favourites", "Add to folder", "Block"].every((n) => items.some((i) => i.startsWith(n))), "the More menu", items.join(" | "));
+  log(["Add shortcut", "Contact info", "Lock chat", "Add to Favourites", "Add to folder", "Block"].every((n) => items.some((i) => i.startsWith(n))), "the More menu", items.join(" | "));
   await B.screenshot({ path: path.join(OUT, "3-more.png") });
   await B.keyboard.press("Escape");
   await bar.getByRole("button", { name: "Archive", exact: true }).click();

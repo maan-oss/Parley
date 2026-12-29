@@ -106,6 +106,12 @@ async function signIn(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 const sheet = (page) => page.getByRole("dialog", { name: "Safety number" });
+// The contact's page holds it, under More.
+const openSafety = async (page) => {
+  await page.goto(`${page.url().replace(/\/info$/, "")}/info`);
+  await page.getByRole("button", { name: "More", exact: true }).last().click();
+  await page.getByRole("menuitem", { name: "Check safety number", exact: true }).click();
+};
 
 try {
   await check("Ada signs up", signUp(A, ADA));
@@ -120,7 +126,7 @@ try {
   await check("Ben gets Ada's first message", B.getByText(FIRST, { exact: false }).first().waitFor({ timeout: T }));
 
   await check("the safety number shows as a QR code and as digits, and Ada marks it verified", (async () => {
-    await A.locator("[data-chat-intro]").click();
+    await openSafety(A);
     await sheet(A).locator("[data-safety-qr] svg").waitFor({ timeout: T });
     const digits = (await sheet(A).locator("[data-safety-digits] > span").allInnerTexts()).join("");
     if (!/^\d{60}$/.test(digits)) throw new Error(`digits "${digits}"`);
@@ -133,6 +139,7 @@ try {
     await sheet(A).getByText(/Point at the code|The camera isn’t available|Starting/).first().waitFor({ timeout: T });
     await A.keyboard.press("Escape");
     await sheet(A).waitFor({ state: "hidden", timeout: T });
+    await A.goto(A.url().replace(/\/info$/, ""));
   })());
 
   // ===== Ben signs in on a new browser: his safety number changes =====

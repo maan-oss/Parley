@@ -142,6 +142,8 @@ async function attach(page, label) {
   const item = page.getByRole("button", { name: label, exact: true });
   for (let i = 0; i < 6; i++) {
     await page.getByRole("button", { name: "Attach", exact: true }).click();
+    // The sheet's second page holds the rest.
+    if (!(await item.first().waitFor({ timeout: 800 }).then(() => true, () => false))) await page.locator("[data-attach=more]").click({ timeout: 1500 }).catch(() => {});
     if (await item.first().waitFor({ timeout: 1500 }).then(() => true, () => false)) break;
   }
   await item.first().click();
@@ -465,8 +467,8 @@ try {
     await pollOf(B).getByRole("checkbox").filter({ hasText: W.optB }).click();
     const until = Date.now() + T;
     for (;;) {
-      const text = (await pollOf(A).getByRole("checkbox").filter({ hasText: W.optB }).innerText()).replace(/\s+/g, " ").trim();
-      if (text.endsWith(" 1")) break;
+      const text = (await pollOf(A).getByRole("checkbox").filter({ hasText: W.optB }).locator(".sr-only").last().textContent() ?? "").trim();
+      if (text === "1") break;
       if (Date.now() > until) throw new Error(`Ada's poll shows "${text}"`);
       await A.waitForTimeout(300);
     }

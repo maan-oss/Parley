@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import { browserSupportsWebAuthn } from "@simplewebauthn/browser";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { spaced } from "@/lib/account-space";
+import { keepTipRoom, releaseTipRoom } from "@/lib/tip-room";
 import { openAccounts, useOtherAccounts } from "./accounts-store";
 import { PasskeysSheet, TwoStepSheet, useSecurityStatus } from "./account-security";
 import { useI18n } from "./i18n";
@@ -18,16 +19,18 @@ import { Button, IconButton, spring } from "./ui";
 // The card at the top of Settings: the one thing most worth doing next, with its picture and its button. Storage running out
 // comes first, then a second code at sign-in, a chat backup, a passkey and another account. Only what is really missing is
 // offered, one at a time. Put away, a card doesn't come back (storage does after a week), and the next waits a day.
+// The answers take a moment to come, and a card arriving then would push the rows down under a finger. So the card is chosen
+// for the next time Settings opens, and one chosen before is there from the first drawing.
 type Tip = "storage" | "twoStep" | "backup" | "passkey" | "account";
 const PICTURE: Record<Tip, SceneName> = { storage: "storage", twoStep: "lock", backup: "backup", passkey: "passkey", account: "account" };
 const KEY = "parley.settingsTips";
 const DAY = 86_400_000;
-type Kept = { gone: Partial<Record<Tip, number>>; backup?: boolean };
+type Kept = { gone: Partial<Record<Tip, number>>; backup?: boolean; next?: Tip | null };
 
 function read(): Kept {
   try {
     const v = JSON.parse(localStorage.getItem(spaced(KEY)) ?? "{}") as Partial<Kept>;
-    return { gone: v.gone && typeof v.gone === "object" ? v.gone : {}, backup: v.backup === true };
+    return { gone: v.gone && typeof v.gone === "object" ? v.gone : {}, backup: v.backup === true, next: v.next && v.next in PICTURE ? v.next : null };
   } catch {
     return { gone: {} };
   }
@@ -58,6 +61,8 @@ function Card() {
   const passkeysWork = useSyncExternalStore(never, browserSupportsWebAuthn, () => false);
   const [kept, setKept] = useState(read);
   const [now] = useState(() => Date.now());
+  const [chosen] = useState(() => read().next ?? null);
+  const card = useRef<HTMLElement>(null);
   const [backup, setBackup] = useState<boolean | null>(() => (read().backup ? true : null));
   const [open, setOpen] = useState<null | "twoStep" | "passkeys">(null);
 
@@ -91,10 +96,25 @@ function Card() {
     ["passkey", passkeysWork && sec.passkeys?.length === 0],
     ["account", alone],
   ];
-  const tip: Tip | null = low ? "storage" : !known || resting ? null : (missing.find(([k, yes]) => yes && !kept.gone[k])?.[0] ?? null);
+  const next: Tip | null | undefined = low ? "storage" : !known ? undefined : resting ? null : (missing.find(([k, yes]) => yes && !kept.gone[k])?.[0] ?? null);
+  useEffect(() => {
+    if (next !== undefined && read().next !== next) keep({ ...read(), next });
+  }, [next]);
+  // The one chosen last time stands while nothing says it has been seen to since.
+  const done: Record<Tip, boolean> = { storage: room !== null && !low, twoStep: sec.twoStep === true, backup: backup === true, passkey: !passkeysWork || !!sec.passkeys?.length, account: !alone };
+  const away = chosen === "storage" ? now - (kept.gone.storage ?? 0) <= 7 * DAY : resting || (!!chosen && !!kept.gone[chosen]);
+  // The storage card says how much is left: its room is held for the moment it takes to ask.
+  const asking = chosen === "storage" && !away && room === null;
+  const tip: Tip | null = chosen && !away && !asking && !done[chosen] ? chosen : null;
+  useLayoutEffect(() => {
+    if (asking) return;
+    releaseTipRoom();
+    // With its margin, as it takes up in the page.
+    keepTipRoom(state.me.id, tip && card.current ? card.current.offsetHeight + 20 : 0);
+  }, [tip, asking, state.me.id]);
 
   const dismiss = (k: Tip) => {
-    const next = { ...read(), gone: { ...read().gone, [k]: Date.now() } };
+    const next = { ...read(), gone: { ...read().gone, [k]: Date.now() }, next: null };
     keep(next);
     setKept(next);
   };
@@ -112,6 +132,7 @@ function Card() {
         {tip && w && (
           <motion.section
             key={tip}
+            ref={card}
             aria-label={w.title}
             data-settings-tip={tip}
             initial={{ opacity: 0, height: 0, marginBottom: 0 }}

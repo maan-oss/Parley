@@ -144,8 +144,9 @@ async function drawn(page) {
   const out = [];
   const n = await rows.count();
   for (let i = 0; i < n; i++) {
-    const text = (await rows.nth(i).innerText()).replace(/\s+/g, " ").trim();
-    out.push({ count: Number(text.split(" ").pop()), picked: (await rows.nth(i).getAttribute("aria-checked")) === "true" });
+    // The figure rolls to its number; what it says to a screen reader is the number itself.
+    const said = (await rows.nth(i).locator(".sr-only").last().textContent()) ?? "";
+    out.push({ count: Number(said.trim()), picked: (await rows.nth(i).getAttribute("aria-checked")) === "true" });
   }
   return out;
 }
@@ -329,14 +330,14 @@ try {
   })());
   await check("Ben votes before it closes", (async () => {
     await closing(B).getByRole("radio").first().click();
-    await closing(A).getByRole("radio").first().filter({ hasText: /1$/ }).waitFor({ timeout: T });
+    await closing(A).getByRole("radio").first().filter({ has: A.locator(".sr-only", { hasText: /^1$/ }) }).waitFor({ timeout: T });
   })());
   // Ben's own copy is brought up to date first: with the clock held still below, the app's timed work (saving its copy,
   // syncing) doesn't move on, so the copy it opens with is the one it has.
   await check("Ben's screen counts his vote after a reload", (async () => {
     await B.reload();
     await composer(B).waitFor({ timeout: T });
-    await closing(B).getByRole("radio").first().filter({ hasText: /1$/ }).waitFor({ timeout: T });
+    await closing(B).getByRole("radio").first().filter({ has: B.locator(".sr-only", { hasText: /^1$/ }) }).waitFor({ timeout: T });
     await B.waitForTimeout(1500);
   })());
   await check("two hours on, the poll shows it has closed and takes no more votes", (async () => {
@@ -347,7 +348,7 @@ try {
     await thread(B).getByText("Voting closed", { exact: true }).last().waitFor({ timeout: T });
     if (!(await closing(B).getByRole("radio").first().isDisabled())) throw new Error("the options can still be picked");
     // Ben's vote, taken before the end, still counts.
-    const text = (await closing(B).getByRole("radio").first().innerText()).trim();
+    const text = ((await closing(B).getByRole("radio").first().locator(".sr-only").last().textContent()) ?? "").trim();
     if (!/1$/.test(text)) throw new Error(`the first option shows "${text}"`);
   })());
   await shot(B, "polls-closed.png");

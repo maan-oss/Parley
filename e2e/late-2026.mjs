@@ -174,7 +174,7 @@ await check("Two channels' posts come together under All posts, with marks, reac
   await B.waitForURL("**/channels/all");
   const posts = B.locator("[data-channel-news] [data-channel-post]");
   await posts.nth(2).waitFor({ timeout: T });
-  const names = await B.locator("[data-news-channel]").allInnerTexts();
+  const names = await B.locator("[data-news-channel]").allTextContents();
   must(names[0].includes("Bread") && names[2].includes("Tide"), names.join(", "));
   must((await posts.nth(2).locator("strong").innerText()) === "six", "no bold");
   await B.waitForTimeout(700);

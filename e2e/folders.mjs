@@ -59,7 +59,10 @@ async function listed(page) {
 }
 async function openMenu(page, item) {
   await page.getByRole("button", { name: "More", exact: true }).first().click();
-  await page.getByRole("menuitem", { name: item, exact: true }).click();
+  // Some of it waits behind the menu's own More.
+  const wanted = page.getByRole("menuitem", { name: item, exact: true });
+  if (!(await wanted.waitFor({ timeout: 1500 }).then(() => true, () => false))) await page.getByRole("menuitem", { name: "More", exact: true }).click();
+  await wanted.click();
 }
 const storedFolders = (userId) =>
   withDb(async (db) => {

@@ -118,7 +118,7 @@ try {
   await nextA();
   await A.getByLabel("यूज़रनेम", { exact: true }).fill(ASHA.handle);
   await nextA();
-  log((await A.getByLabel("पासवर्ड", { exact: true }).getAttribute("placeholder")) === "पासवर्ड (कम से कम 8 अक्षर)", "the password hint is Hindi, with its number filled in");
+  log(await A.getByText("कम से कम 8 अक्षर").first().waitFor({ timeout: 5000 }).then(() => true, () => false), "the password rule is Hindi, with its number filled in");
   await A.getByLabel("पासवर्ड", { exact: true }).fill(ASHA.pw);
   await nextA();
   await check("the recovery code screen is in Hindi", A.getByRole("heading", { name: "अपना रिकवरी कोड सेव करें" }).waitFor({ timeout: T }));

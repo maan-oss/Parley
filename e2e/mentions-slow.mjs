@@ -175,11 +175,11 @@ try {
 
   await composer(B).fill("second, too soon");
   await B.getByRole("button", { name: "Send", exact: true }).click();
-  const pill = B.getByText(/You can send again in \d+:\d\d/);
+  const pill = B.getByText(/Slow mode is on, wait \d+:\d\d/);
   await pill.waitFor({ timeout: T });
   log((await countFrom(gid, benId)) === 2, "Ben's second message waits: nothing new is sent");
   log((await composer(B).inputValue()) === "second, too soon", "the words stay in the box while the wait runs");
-  log(/You can send again in 0:\d\d/.test(await pill.innerText()), "the countdown reads the time left", await pill.innerText());
+  log(/wait 0:\d\d/.test(await pill.innerText()), "the countdown reads the time left", await pill.innerText());
   await shot(B, "3-ben-countdown.png");
 
   // The server refuses the same send in the wait, whatever the browser does.

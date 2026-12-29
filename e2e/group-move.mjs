@@ -63,6 +63,7 @@ try {
   await A.locator('input[type=file][accept*=".zip"]').first().setInputFiles(fixture);
   const row = A.getByRole("link", { name: /Sunday Cricket/ });
   await row.waitFor({ timeout: T });
+  await A.getByRole("dialog", { name: "Chats imported" }).getByRole("button", { name: "Done", exact: true }).click();
   await row.click();
   await A.waitForURL(/\/imports\/[^/]+$/, { timeout: T });
   const importUrl = A.url();
@@ -96,7 +97,7 @@ try {
   log((await earlier.count()) > 0, "the group opens with the chat from before at its top");
   await A.screenshot({ path: path.join(OUT, "group.png") });
 } catch (e) {
-  log(false, "group move run", String(e.message).split("\n")[0]);
+  log(false, "group move run", String(e.message).split("\n").slice(0, 4).join(" | "));
 } finally {
   await browser.close();
 }

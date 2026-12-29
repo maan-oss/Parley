@@ -327,12 +327,16 @@ try {
   await check("Ada marks Ben verified", (async () => {
     await A.goto(`${BASE}/chats/${dm}`);
     await composer(A).waitFor({ timeout: T });
-    await A.locator("[data-chat-intro]").click();
+    await A.goto(`${BASE}/chats/${dm}/info`);
+    await A.getByRole("button", { name: "More", exact: true }).last().click();
+    await A.getByRole("menuitem", { name: "Check safety number", exact: true }).click();
     const sheet = A.getByRole("dialog", { name: "Safety number" });
     await sheet.getByRole("button", { name: "Mark as verified", exact: true }).click();
     await sheet.getByText("Verified", { exact: true }).waitFor({ timeout: T });
     await A.keyboard.press("Escape");
     await sheet.waitFor({ state: "hidden", timeout: T });
+    await A.goto(`${BASE}/chats/${dm}`);
+    await composer(A).waitFor({ timeout: T });
   })());
   await check("strict mode lists the hold and two-step verification before it turns on", (async () => {
     await A.goto(`${BASE}/settings/privacy`);

@@ -1698,9 +1698,14 @@ class ScreenShots {
         compose.setContent { ParleyTheme(dark) { val scope = androidx.compose.runtime.rememberCoroutineScope(); nav = androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) }; androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().background(app.parley.android.ui.theme.P.colors.background)) { if (storage) app.parley.android.ui.settings.ManageStorageScreen(nav, "") else if (show) app.parley.android.ui.settings.SettingsScreen(nav) }; app.parley.android.ui.components.Sheets.Host() } }
         compose.mainClock.autoAdvance = false
         fun settle(ms: Long = 1600) { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications(); repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(12) } }
-        fun again() { compose.runOnUiThread { show = false }; settle(200); compose.runOnUiThread { show = true }; settle(2600) }
+        fun once() { compose.runOnUiThread { show = false }; settle(200); compose.runOnUiThread { show = true }; settle(2600) }
+        // A card is chosen for the next time Settings opens: one opening to choose, one to see.
+        fun again() { once(); once() }
         val order = listOf("twoStep" to "Add a second code", "backup" to "Back up your chats", "passkey" to "Use your fingerprint or face", "account" to "Keep work and personal apart")
         settle(4000)
+        // Nothing comes in while the page is being looked at.
+        for ((_, w) in order) org.junit.Assert.assertEquals(0, compose.onAllNodesWithText(w, substring = true).fetchSemanticsNodes().size)
+        again()
         for ((k, words) in order) {
             compose.onNodeWithText(words, substring = true).assertExists()
             for ((other, w) in order) if (other != k) compose.onAllNodesWithText(w, substring = true).fetchSemanticsNodes().let { org.junit.Assert.assertEquals(0, it.size) }

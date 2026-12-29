@@ -2593,8 +2593,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       // The server clears what it has of the files now, rather than keeping their parts for a day.
       const media = job.spec?.files.map((f) => f.media) ?? [];
       const cleared = [...new Set([...media, ...(job.files ?? [])])];
-      if (cleared.length) void uploadCode().then(async ({ cancelUpload }) => {
-        for (const m of cleared) await cancelUpload(m);
+      if (cleared.length) void uploadCode().then(async ({ cancelUpload, dropUpload }) => {
+        // The ones that waited here (job.files) are taken off below, once nothing marks them as waiting.
+        for (const m of cleared) await (job.files?.includes(m) ? cancelUpload(m) : dropUpload(m));
       });
       if (job.kept) void (job.keeping ?? Promise.resolve()).then(() => forgetSend(id, media)).finally(() => job.release?.());
       // Files that waited here to be sent are the only copy, and nothing needs them now.

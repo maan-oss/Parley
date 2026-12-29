@@ -274,10 +274,16 @@ try {
     await tap(A.getByRole("button", { name: "Cancel selection" }).last());
     oneMove("closing: one move", await seen);
     await wait(300);
+    // Two taps open the menu; one alone does nothing.
+    await tap(A.getByText("Yes, see you there").last());
+    await wait(600);
+    log((await A.locator("[role=menu]").count()) === 0, "one tap opens nothing");
+    await tap(A.getByText("Yes, see you there").last());
+    await wait(60);
     await tap(A.getByText("Yes, see you there").last());
     await wait(800);
     await shot("c4-tapped");
-    log((await A.getByRole("menuitem", { name: "Reply", exact: true }).count()) > 0, "a tap opens its menu");
+    log((await A.getByRole("menuitem", { name: "Reply", exact: true }).count()) > 0, "two taps open its menu");
     const menuAt = await box(A.locator("[role=menu]").first());
     const saidAt = await box(A.locator("[data-bubble-face]:has-text('Yes, see you there')").last());
     log(Math.abs(menuAt.x - saidAt.x) < 14 && menuAt.y > saidAt.y + saidAt.height, "hanging from the message, at its own side", `menu ${menuAt.x},${menuAt.y} message ${saidAt.x},${saidAt.y + saidAt.height}`);
