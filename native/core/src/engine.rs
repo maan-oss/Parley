@@ -4204,18 +4204,24 @@ impl Inner {
                 let mut touched = HashSet::new();
                 // Only messages, in chats held here: they show from this, and the sync can wait a little if one has just been.
                 let mut calm = false;
+                // Only messages in chats held here, and their ticks, keep a conversation's pace. Anything else (a chat not known yet,
+                // a change to one, a reaction) is got at once.
+                let mut other = true;
                 if let Some(Value::Array(ops)) = ev.get("ops") {
-                    calm = {
+                    {
                         let copy = self.copy.read().unwrap();
-                        !ops.is_empty() && ops.iter().all(|o| s(o, "type") == "insert" && o.get("message").is_some_and(|m| copy.chats.iter().any(|c| s(c, "id") == s(m, "chatId"))))
-                    };
+                        let known = |id: &str| copy.chats.iter().any(|c| s(c, "id") == id);
+                        let said = |o: &Value| s(o, "type") == "insert" && o.get("message").is_some_and(|m| known(s(m, "chatId")));
+                        calm = !ops.is_empty() && ops.iter().all(said);
+                        other = !ops.iter().all(|o| said(o) || matches!(s(o, "type"), "ticks" | "read"));
+                    }
                     if ops.iter().any(|o| s(o, "type") == "profileKeys") {
                         self.keep_profile_keys().await;
                     }
                     let inserts: Vec<Value> = ops.iter().filter(|o| s(o, "type") == "insert").filter_map(|o| o.get("message").cloned()).collect();
                     if !inserts.is_empty() {
                         let me = self.copy.read().unwrap().me_id();
-                        let fresh: Vec<String> = inserts.iter().filter(|m| s(m, "senderId") != me && s(m, "kind") != "system" && !b(m, "deleted")).map(|m| s(m, "chatId").to_string()).collect();
+                        let fresh: Vec<String> = ops.iter().filter(|o| s(o, "type") == "insert" && b(o, "bumpUnread")).filter_map(|o| o.get("message")).filter(|m| s(m, "senderId") != me && s(m, "kind") != "system" && !b(m, "deleted")).map(|m| s(m, "chatId").to_string()).collect();
                         touched = self.open_and_store(inserts).await;
                         self.copy.write().unwrap().fresh.extend(fresh);
                     }
@@ -4229,7 +4235,11 @@ impl Inner {
                 if calm {
                     *self.talked.lock().unwrap() = Some(std::time::Instant::now());
                 }
-                self.want_sync_paced();
+                if other {
+                    self.want_sync();
+                } else {
+                    self.want_sync_paced();
+                }
             }
             "rev" => self.want_sync_paced(),
             "typing" => {
