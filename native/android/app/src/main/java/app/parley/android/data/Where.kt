@@ -26,6 +26,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
@@ -81,10 +82,11 @@ object Where {
  * key by the engine. A notification says it is sharing, with Stop. Ends by itself when the last share does.
  */
 class LiveLocationService : Service(), LocationListener {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + app.parley.android.data.steady)
     private var listening = false
     private var best: Location? = null
     private var sending: kotlinx.coroutines.Job? = null
+    private var ending: kotlinx.coroutines.Job? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -119,6 +121,7 @@ class LiveLocationService : Service(), LocationListener {
             return START_NOT_STICKY
         }
         listen()
+        endInTime()
         return START_STICKY
     }
 
@@ -129,6 +132,26 @@ class LiveLocationService : Service(), LocationListener {
         // Satellites and the network both: indoors, or on a phone without Google's services, only one of them may ever answer.
         for (p in listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER)) runCatching { lm.requestLocationUpdates(p, 15_000L, 10f, this, Looper.getMainLooper()) }.onSuccess { listening = true }
     }
+
+    /** It ends when the last share does, by the clock: a phone lying still hears of no new place that would say so. */
+    private fun endInTime() {
+        ending?.cancel()
+        ending = scope.launch(Dispatchers.Main) {
+            while (true) {
+                val left = (shares.value.values.maxOrNull() ?: 0L) - System.currentTimeMillis()
+                if (left <= 0) break
+                kotlinx.coroutines.delay(left.coerceAtMost(60_000L))
+            }
+            shares.value = emptyMap()
+            keep(this@LiveLocationService)
+            finish()
+        }
+    }
+
+    // Android 10 and older call these, and have nothing of their own for them: without them, location switched off closed the app.
+    override fun onProviderEnabled(provider: String) {}
+    override fun onProviderDisabled(provider: String) {}
+    @Deprecated("Android 9 and older call it") override fun onStatusChanged(provider: String?, status: Int, extras: android.os.Bundle?) {}
 
     override fun onLocationChanged(location: Location) {
         val now = System.currentTimeMillis()
@@ -147,7 +170,10 @@ class LiveLocationService : Service(), LocationListener {
                 // Within reach of where it was going, by a fix sharp enough to say so (lib/message-meta.ts): arrived.
                 val trip = trips(this@LiveLocationService).optJSONObject(id) ?: continue
                 val away = FloatArray(1).also { Location.distanceBetween(location.latitude, location.longitude, trip.optDouble("lat"), trip.optDouble("lng"), it) }[0]
-                if (away <= ARRIVE_WITHIN_M && (!location.hasAccuracy() || location.accuracy <= ARRIVE_ACCURACY_M)) arrive(this@LiveLocationService, id, trip)
+                if (away <= ARRIVE_WITHIN_M && (!location.hasAccuracy() || location.accuracy <= ARRIVE_ACCURACY_M)) {
+                    // Seen through to its end, whatever newer place comes meanwhile: cut off half way, a check in's "late" would still go.
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { arrive(this@LiveLocationService, id, trip) }
+                }
             }
         }
     }
@@ -160,6 +186,7 @@ class LiveLocationService : Service(), LocationListener {
     }
 
     override fun onDestroy() {
+        ending?.cancel()
         runCatching { getSystemService(LocationManager::class.java)?.removeUpdates(this) }
         super.onDestroy()
     }
@@ -198,7 +225,7 @@ class LiveLocationService : Service(), LocationListener {
         /** Stopped by hand or arrived: a check in's message is taken back before it goes, so nobody is told they're late. */
         private fun takeBack(context: Context, id: String) {
             val held = setTrip(context, id, null)?.optString("held").orEmpty()
-            if (held.isNotEmpty()) CoroutineScope(Dispatchers.IO).launch { runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
+            if (held.isNotEmpty()) CoroutineScope(Dispatchers.IO + app.parley.android.data.steady).launch { runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
         }
 
         /** Arrived (live-location.tsx arrive): the note in the chat, then the stop, so those watching see Arrived. */
@@ -217,22 +244,22 @@ class LiveLocationService : Service(), LocationListener {
         /** A check in's message (its id on the server) goes with the share it is about. */
         fun checkIn(context: Context, messageId: String, held: String) {
             val trip = trips(context).optJSONObject(messageId)
-            if (trip == null) CoroutineScope(Dispatchers.IO).launch { runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
+            if (trip == null) CoroutineScope(Dispatchers.IO + app.parley.android.data.steady).launch { runCatching { ParleyApp.instance.repo.action("cancelScheduledMessage", org.json.JSONArray().put(held).toString()) } }
             else setTrip(context, messageId, trip.put("held", held))
         }
 
         fun start(context: Context, messageId: String, until: Long, trip: org.json.JSONObject? = null) {
             if (trip != null) setTrip(context, messageId, trip)
-            shares.value = shares.value + (messageId to until)
+            shares.update { it + (messageId to until) }
             keep(context)
             ContextCompat.startForegroundService(context, Intent(context, LiveLocationService::class.java))
         }
 
         fun stop(context: Context, messageId: String) {
-            shares.value = shares.value - messageId
+            shares.update { it - messageId }
             keep(context)
             takeBack(context, messageId)
-            CoroutineScope(Dispatchers.IO).launch { runCatching { ParleyApp.instance.repo.engine.stopLive(messageId) } }
+            CoroutineScope(Dispatchers.IO + app.parley.android.data.steady).launch { runCatching { ParleyApp.instance.repo.engine.stopLive(messageId) } }
             if (shares.value.isEmpty()) context.startService(Intent(context, LiveLocationService::class.java).setAction(ACTION_STOP))
         }
     }

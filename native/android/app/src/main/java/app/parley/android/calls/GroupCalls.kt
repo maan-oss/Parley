@@ -70,6 +70,9 @@ object GroupCalls {
     data class Live(val callId: String, val video: Boolean, val count: Int)
 
     private val _view = MutableStateFlow<View?>(null)
+    // Which call this is, as in Calls: work that waited looks again, as the call may be over by then.
+    @Volatile
+    private var turn = 0
     val view: StateFlow<View?> = _view
     private val _live = MutableStateFlow<Map<String, Live>>(emptyMap())
     val live: StateFlow<Map<String, Live>> = _live
@@ -82,7 +85,7 @@ object GroupCalls {
     val speaking: StateFlow<Set<String>> = _speaking
 
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1) + app.parley.android.data.steady)
     private val engine get() = ParleyApp.instance.repo.engine
     private val context: Context get() = ParleyApp.instance
     // This install's "tab" for the server: one id per app run, so a join from here is told apart from the website's.
@@ -99,17 +102,22 @@ object GroupCalls {
     private var listenJob: Job? = null
     /** A group call taken from the ring while Parley was closed: joined as soon as its call shows as live. */
     private var joinOnLive: String? = null
+    private var joinOnLiveAt = 0L
 
     // ----- What the screens call -----
 
     /** Starts a call in a group. The caller has the microphone (and camera) permission already. `ring`: only these people; empty, everyone. */
     fun start(chatId: String, video: Boolean, ring: List<String> = emptyList()) {
         if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
+        val mine = ++turn
         val chat = ParleyApp.instance.repo.chat(chatId)
         _view.value = View("", chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, video, Phase.Joining, cameraOn = video, speaker = video, since = System.currentTimeMillis())
         scope.launch {
+            if (turn != mine) return@launch
             open(video)
             val res = try { JSONObject(engine.startGroupCall(chatId, if (video) "video" else "voice", ring, tab)) } catch (e: Exception) { null }
+            // Left before the server had started it.
+            if (turn != mine) return@launch gone(res?.optString("callId").orEmpty())
             if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantStart"))
             val callId = res.optString("callId")
             update { it.copy(callId = callId, phase = Phase.Live) }
@@ -122,7 +130,9 @@ object GroupCalls {
     /** Joins the group's call that is going on (from the chat's Join bar). */
     fun join(chatId: String) {
         val live = _live.value[chatId] ?: return
-        if (_view.value.let { it != null && it.phase != Phase.Ended && it.phase != Phase.Incoming }) return
+        if (_view.value.let { it != null && it.phase != Phase.Ended && it.phase != Phase.Incoming } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
+        stopRinging()
+        turn++
         val chat = ParleyApp.instance.repo.chat(chatId)
         _view.value = View(live.callId, chatId, chat?.name ?: t("chats.favorites.group"), chat?.hue ?: 0, live.video, Phase.Joining, cameraOn = live.video, speaker = live.video)
         joinNow(live.callId, live.video)
@@ -141,13 +151,17 @@ object GroupCalls {
     }
 
     fun decline() {
+        turn++
         stopRinging()
         _view.value = null
     }
 
     /** A group's ring tapped while Parley was closed: the call is joined once the app hears it is live. */
     fun joinWhenLive(chatId: String) {
-        if (_live.value.containsKey(chatId)) CallPermissions.ask(_live.value[chatId]!!.video) { ok -> if (ok) join(chatId) } else joinOnLive = chatId
+        if (_live.value.containsKey(chatId)) CallPermissions.ask(_live.value[chatId]!!.video) { ok -> if (ok) join(chatId) } else {
+            joinOnLive = chatId
+            joinOnLiveAt = android.os.SystemClock.elapsedRealtime()
+        }
     }
 
     fun leave() {
@@ -172,6 +186,7 @@ object GroupCalls {
         update { it.copy(cameraOn = on) }
         scope.launch {
             if (on) startCamera() else stopCamera()
+            if (on && _view.value?.phase == Phase.Live) CallService.start(context)
             sendState()
         }
     }
@@ -207,12 +222,15 @@ object GroupCalls {
                 _live.value = if (e.isNull("callId") || count == 0) _live.value - chatId else _live.value + (chatId to Live(callId, e.optString("media") == "video", count))
                 if (joinOnLive == chatId && _live.value.containsKey(chatId)) {
                     joinOnLive = null
+                    // A ring tapped once its call was over must not join a later one by itself.
+                    if (android.os.SystemClock.elapsedRealtime() - joinOnLiveAt > 60_000) return
                     val video = _live.value[chatId]!!.video
                     CallPermissions.ask(video) { ok -> if (ok) join(chatId) }
                 }
             }
             "invite" -> {
                 if (_view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
+                turn++
                 val from = e.optJSONObject("from")
                 _view.value = View(callId, e.optString("chatId"), e.optString("chatName").ifBlank { app.parley.android.data.t("calls.log.groupCall") }, e.optInt("chatHue"), e.optString("media") == "video", Phase.Incoming, speaker = e.optString("media") == "video", from = from?.optString("name").orEmpty())
                 ring()
@@ -249,15 +267,24 @@ object GroupCalls {
     // ----- Joining and the connections -----
 
     private fun joinNow(callId: String, video: Boolean) {
+        val mine = turn
         scope.launch {
+            if (turn != mine) return@launch
             open(_view.value?.cameraOn ?: video)
             val res = try { JSONObject(engine.joinGroupCall(callId, tab)) } catch (e: Exception) { null }
+            if (turn != mine) return@launch gone(callId)
             if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantJoin"))
             update { it.copy(phase = Phase.Live, since = System.currentTimeMillis()) }
             listen()
             CallService.start(context)
             seatAndConnect(res.optString("callId").ifBlank { callId }, res)
         }
+    }
+
+    /** Out of a call that was left while it was still being joined: the server is told once more, as this phone was let in after. */
+    private suspend fun gone(callId: String) {
+        val back = _view.value.let { it != null && it.callId == callId && (it.phase == Phase.Joining || it.phase == Phase.Live) }
+        if (callId.isNotEmpty() && !back) try { engine.leaveGroupCall(callId) } catch (e: Exception) {}
     }
 
     /** The people already in the call: seated, and connected to (this phone joined later, so it offers to each). */
@@ -299,8 +326,10 @@ object GroupCalls {
             link.pc.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO, RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV)).sender.setTrack(videoTrack, false)
         }
         val offer = with(Calls) { link.pc.create(true, restart) } ?: return
-        if (!with(Calls) { link.pc.setLocal(offer) }) return
+        if (links[userId] !== link || !with(Calls) { link.pc.setLocal(offer) }) return
         gathered(link.pc)
+        // They left (or this phone did) while it was made: that connection is closed and freed.
+        if (links[userId] !== link) return
         val sdp = link.pc.localDescription?.description ?: return
         send(callId, userId, JSONObject().put("kind", "offer").put("sdp", sdp))
         // An offer can reach someone before they're ready for it, and the server doesn't send it again: sent again while unanswered.
@@ -325,7 +354,7 @@ object GroupCalls {
                     pc.localDescription?.takeIf { it.type == SessionDescription.Type.ANSWER }?.let { send(callId, from, JSONObject().put("kind", "answer").put("sdp", it.description)) }
                     return
                 }
-                if (!with(Calls) { pc.setRemote(SessionDescription(SessionDescription.Type.OFFER, sdp)) }) return
+                if (!with(Calls) { pc.setRemote(SessionDescription(SessionDescription.Type.OFFER, sdp)) } || links[from] !== link) return
                 // This side's tracks go on the transceivers the offer made, so the answer sends them.
                 for (t in pc.transceivers) {
                     t.direction = RtpTransceiver.RtpTransceiverDirection.SEND_RECV
@@ -336,8 +365,9 @@ object GroupCalls {
                     }
                 }
                 val answer = with(Calls) { pc.create(false, false) } ?: return
-                if (!with(Calls) { pc.setLocal(answer) }) return
+                if (links[from] !== link || !with(Calls) { pc.setLocal(answer) }) return
                 gathered(pc)
+                if (links[from] !== link) return
                 pc.localDescription?.description?.let { send(callId, from, JSONObject().put("kind", "answer").put("sdp", it)) }
             }
             "answer" -> if (link.offerer && pc.signalingState() == PeerConnection.SignalingState.HAVE_LOCAL_OFFER) {
@@ -350,9 +380,14 @@ object GroupCalls {
 
     private suspend fun linkTo(userId: String): Link? {
         links[userId]?.let { return it }
-        val ice = Calls.iceServers()
+        val mine = turn
+        val ice = Calls.freshIce()
+        if (turn != mine) return null
+        // Made while this one waited for the relay's addresses (their offer and ours at once).
+        links[userId]?.let { return it }
         val config = PeerConnection.RTCConfiguration(ice).apply {
             sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
+            iceTransportsType = CallTuning.transport(ice)
             bundlePolicy = PeerConnection.BundlePolicy.MAXBUNDLE
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_ONCE
         }
@@ -509,10 +544,14 @@ object GroupCalls {
     // ----- Ending -----
 
     private fun update(change: (View) -> View) {
-        _view.value?.let { _view.value = change(it) }
+        while (true) {
+            val was = _view.value ?: return
+            if (_view.compareAndSet(was, change(was))) return
+        }
     }
 
     private fun end(note: String, quiet: Boolean = false) {
+        turn++
         stopRinging()
         listenJob?.cancel()
         listenJob = null

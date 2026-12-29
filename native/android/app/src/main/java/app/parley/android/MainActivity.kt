@@ -1,5 +1,8 @@
 package app.parley.android
 
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import androidx.lifecycle.lifecycleScope
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -31,6 +34,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
+        // The newest is the one kept, so Android doesn't hand an old one back when it makes the window again.
+        setIntent(android.content.Intent())
         handle(intent)
     }
 
@@ -49,7 +54,7 @@ class MainActivity : ComponentActivity() {
         intent?.getStringExtra("ringCall")?.let { callId ->
             androidx.core.app.NotificationManagerCompat.from(this).cancel("call-$callId", 1)
             intent.getStringExtra("acceptCall")?.let { app.parley.android.calls.Calls.acceptWhenRung(it) }
-            if (android.os.Build.VERSION.SDK_INT >= 27) { setShowWhenLocked(true); setTurnScreenOn(true) }
+            overLock(true)
             return
         }
         intent?.getStringExtra("joinGroup")?.let { chatId ->
@@ -67,6 +72,24 @@ class MainActivity : ComponentActivity() {
         val chat = url.removePrefix("/chats/").takeIf { url.startsWith("/chats/") && it.isNotEmpty() } ?: return
         ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat.substringBefore('#')) + chat.substringAfter("#m-", "").let { if (it.isEmpty()) "" else "#$it" }
     }
+
+    /**
+     * Over the phone's lock screen while a call answered or ringing from there goes on, and no longer: kept, whoever picked up the
+     * locked phone afterwards had Parley, and its chats, open in front of them.
+     */
+    private fun overLock(on: Boolean) {
+        if (android.os.Build.VERSION.SDK_INT < 27) return
+        setShowWhenLocked(on)
+        setTurnScreenOn(on)
+        lockWatch?.cancel()
+        lockWatch = if (!on) null else lifecycleScope.launch {
+            // The ring reaches the app a moment after it opens; with none (it was over already) there is nothing to show.
+            kotlinx.coroutines.withTimeoutOrNull(15_000) { app.parley.android.calls.Calls.view.first { it != null } }
+            app.parley.android.calls.Calls.view.first { it == null || it.phase == app.parley.android.calls.Calls.Phase.Ended }
+            overLock(false)
+        }
+    }
+    private var lockWatch: kotlinx.coroutines.Job? = null
 
     override fun onStart() {
         super.onStart()
@@ -91,7 +114,9 @@ class MainActivity : ComponentActivity() {
         app.parley.android.data.AppLock.load(this)
         // With app lock on, the recent apps screen shows no chats.
         if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!app.parley.android.data.AppLock.enabled)
-        handle(intent)
+        // Once: the window made again (or opened again from the recent apps) comes with the same alert, already seen to. It would open
+        // its chat again, or join its call again.
+        if (savedInstanceState == null && (intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handle(intent)
         setContent {
             // The account's Appearance (as on the website): light by default, dark, or the phone's own; and the text size.
             val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()

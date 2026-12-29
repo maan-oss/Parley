@@ -74,10 +74,14 @@ object Calls {
     private val ANSWER_GATHER_MS = 300L
 
     private val _view = MutableStateFlow<View?>(null)
+    // Which call this is: a new number when one starts, rings or ends. Work that waited (the server, the relay's addresses, WebRTC)
+    // looks again before it goes on, as the call may be over by then, its connection closed and freed.
+    @Volatile
+    private var turn = 0
     val view: StateFlow<View?> = _view
     // Everything about the call runs one step at a time, in the order it came: signals, taps and WebRTC's callbacks never race.
     @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1) + app.parley.android.data.steady)
     private val engine get() = ParleyApp.instance.repo.engine
     private val context: Context get() = ParleyApp.instance
 
@@ -114,11 +118,17 @@ object Calls {
 
     /** Calls someone. The caller of this has the microphone (and for video, the camera) permission already. */
     fun start(otherId: String, video: Boolean) {
-        if (_view.value?.phase.let { it != null && it != Phase.Ended }) return
+        if (_view.value?.phase.let { it != null && it != Phase.Ended } || GroupCalls.view.value.let { it != null && it.phase != GroupCalls.Phase.Ended }) return
+        val mine = ++turn
         val p = ParleyApp.instance.repo.person(otherId)
         _view.value = View("", otherId, p?.name ?: "", p?.hue ?: 0, p?.photo ?: "", video, incoming = false, phase = Phase.Outgoing, cameraOn = video, speaker = video)
         scope.launch {
             val start = try { engine.placeCall(otherId, if (video) "video" else "voice") } catch (e: Exception) { null }
+            // Hung up before the server had placed it: it must not go on ringing over there.
+            if (turn != mine) {
+                if (start != null && start.callId.isNotEmpty()) engine.hangUp(start.callId)
+                return@launch
+            }
             if (start == null || start.callId.isEmpty() || (start.status != "ringing" && start.status != "waiting")) {
                 end(
                     when (start?.status) {
@@ -135,9 +145,11 @@ object Calls {
             audio(true)
             ringback(true)
             offerer = true
-            val peer = makePeer(start.callId, offering = true) ?: return@launch end(app.parley.android.data.t("calls.native.cantStart"))
-            val offer = peer.create(true, iceRestart = false) ?: return@launch end(app.parley.android.data.t("calls.native.cantStart"))
+            val peer = makePeer(start.callId, offering = true, mine) ?: return@launch fail(mine, "calls.native.cantStart")
+            val offer = peer.create(true, iceRestart = false) ?: return@launch fail(mine, "calls.native.cantStart")
+            if (turn != mine) return@launch
             peer.setLocal(offer)
+            if (turn != mine) return@launch
             signal(start.callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
             if (video) signal(start.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
         }
@@ -150,33 +162,39 @@ object Calls {
     fun accept() {
         val v = _view.value ?: return
         if (v.phase != Phase.Incoming) return
+        val mine = turn
         stopRinging()
         update { it.copy(phase = Phase.Connecting, note = app.parley.android.data.t("calls.status.connecting")) }
         CallService.start(context)
         audio(true)
         scope.launch {
             val offer = withTimeoutOrNull(8_000) {
-                while (heldOffer == null) delay(50)
+                while (heldOffer == null && turn == mine) delay(50)
                 heldOffer
-            } ?: return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
+            } ?: return@launch fail(mine, "calls.native.cantConnect")
+            if (turn != mine) return@launch
             offerer = false
-            val peer = makePeer(v.callId, offering = false) ?: return@launch end(app.parley.android.data.t("calls.native.cantStart"))
-            if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, offer))) return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
+            val peer = makePeer(v.callId, offering = false, mine) ?: return@launch fail(mine, "calls.native.cantStart")
+            if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, offer))) return@launch fail(mine, "calls.native.cantConnect")
+            if (turn != mine) return@launch
             afterRemote(peer)
             attachToTransceivers(peer)
-            val answer = peer.create(false, iceRestart = false) ?: return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
+            val answer = peer.create(false, iceRestart = false) ?: return@launch fail(mine, "calls.native.cantConnect")
+            if (turn != mine) return@launch
             peer.setLocal(answer)
             // A moment for this side's first addresses to go inside the answer; the rest follow one at a time as they are found.
             // (Gathering never reports itself complete here, since it goes on for the whole call: waiting for that held every
             // answer back 1.2 seconds.)
-            withTimeoutOrNull(ANSWER_GATHER_MS) { while (peer.localDescription?.description?.contains("a=candidate") != true) delay(20) }
+            withTimeoutOrNull(ANSWER_GATHER_MS) { while (turn == mine && peer.localDescription?.description?.contains("a=candidate") != true) delay(20) }
+            if (turn != mine) return@launch
             val sdp = peer.localDescription?.description ?: answer.description
             val payload = JSONObject().put("kind", "answer").put("sdp", sdp).put("of", originOf(offer))
             try {
                 engine.answerCall(v.callId, true, payload.toString())
             } catch (e: Exception) {
-                return@launch end(app.parley.android.data.t("calls.native.cantConnect"))
+                return@launch fail(mine, "calls.native.cantConnect")
             }
+            if (turn != mine) return@launch
             if (v.video) signal(v.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
         }
     }
@@ -221,6 +239,8 @@ object Calls {
         scope.launch {
             if (on) startCamera() else stopCamera()
             update { it.copy(cameraOn = on) }
+            // The call's notification says to Android that the camera is in use too, or it is cut off once Parley is out of sight.
+            if (on && v.callId.isNotEmpty()) CallService.start(context)
             if (v.callId.isNotEmpty()) signal(v.callId, JSONObject().put("kind", "video").put("on", on).put("screen", false))
         }
     }
@@ -252,8 +272,10 @@ object Calls {
         val v = _view.value
         when (e.optString("kind")) {
             "ring" -> {
-                if (v != null && v.phase != Phase.Ended) return // already in a call: the server answers busy for us
+                // Already in a call, a group's too: it isn't rung over (the caller hears it ring, then it shows here as missed).
+                if (v != null && v.phase != Phase.Ended || GroupCalls.view.value.let { it != null && it.phase != GroupCalls.Phase.Ended && it.phase != GroupCalls.Phase.Incoming }) return
                 val from = e.optJSONObject("from") ?: return
+                turn++
                 heldOffer = null
                 pendingIce.clear()
                 remoteSet = false
@@ -270,7 +292,8 @@ object Calls {
             }
             "accepted" -> if (v != null && v.callId == callId) {
                 ringback(false)
-                update { it.copy(phase = Phase.Connecting, note = app.parley.android.data.t("calls.status.connecting")) }
+                // Heard after the answer itself has connected it: it stays live.
+                if (v.phase == Phase.Outgoing) update { it.copy(phase = Phase.Connecting, note = app.parley.android.data.t("calls.status.connecting")) }
             }
             "declined" -> if (v != null && v.callId == callId) end(app.parley.android.data.t("calls.end.declined"))
             "ended" -> if (v != null && v.callId == callId) {
@@ -299,8 +322,10 @@ object Calls {
                 // A fresh route from the caller (an ICE restart), or the same offer again: answered once.
                 if (peer.remoteDescription?.type == SessionDescription.Type.OFFER && originOf(peer.remoteDescription.description) == originOf(sdp)) return
                 if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, sdp))) return
+                if (pc !== peer) return
                 afterRemote(peer)
                 val answer = peer.create(false, iceRestart = false) ?: return
+                if (pc !== peer) return
                 peer.setLocal(answer)
                 signal(callId, JSONObject().put("kind", "answer").put("sdp", answer.description).put("of", originOf(sdp)))
             }
@@ -308,7 +333,7 @@ object Calls {
                 if (peer == null || peer.signalingState() != PeerConnection.SignalingState.HAVE_LOCAL_OFFER) return
                 val of = p.optString("of")
                 if (of.isNotEmpty() && of != originOf(peer.localDescription?.description)) return
-                if (peer.setRemote(SessionDescription(SessionDescription.Type.ANSWER, p.optString("sdp")))) afterRemote(peer)
+                if (peer.setRemote(SessionDescription(SessionDescription.Type.ANSWER, p.optString("sdp"))) && pc === peer) afterRemote(peer)
             }
             "ice" -> {
                 val c = p.optJSONObject("candidate") ?: return
@@ -319,6 +344,7 @@ object Calls {
             "mic" -> update { it.copy(remoteMuted = p.optBoolean("muted")) }
             "restart" -> if (offerer && peer != null) {
                 val offer = peer.create(true, iceRestart = true) ?: return
+                if (pc !== peer) return
                 peer.setLocal(offer)
                 signal(callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
             }
@@ -345,10 +371,11 @@ object Calls {
     private var iceKept: List<PeerConnection.IceServer>? = null
     private var iceAt = 0L
 
-    private suspend fun freshIce(): List<PeerConnection.IceServer> {
+    internal suspend fun freshIce(): List<PeerConnection.IceServer> {
         iceKept?.let { if (System.currentTimeMillis() - iceAt < 4 * 60 * 60_000L) return it }
         val ice = iceServers()
-        if (ice.isNotEmpty()) {
+        // Only the real ones: what stands in for them when they couldn't be had would leave the next hours' calls without a relay.
+        if (CallTuning.hasRelay(ice.map { it.urls })) {
             iceKept = ice
             iceAt = System.currentTimeMillis()
         }
@@ -365,10 +392,12 @@ object Calls {
         }
     }
 
-    private suspend fun makePeer(callId: String, offering: Boolean): PeerConnection? {
+    private suspend fun makePeer(callId: String, offering: Boolean, mine: Int): PeerConnection? {
         val ice = freshIce()
+        if (turn != mine) return null
         val config = PeerConnection.RTCConfiguration(ice).apply {
             sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
+            iceTransportsType = CallTuning.transport(ice)
             continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
             bundlePolicy = PeerConnection.BundlePolicy.MAXBUNDLE
         }
@@ -381,20 +410,7 @@ object Calls {
                 }
             }
             override fun onConnectionChange(state: PeerConnection.PeerConnectionState) {
-                when (state) {
-                    PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(phase = Phase.Live, since = if (it.since > 0) it.since else System.currentTimeMillis(), note = "") }
-                    PeerConnection.PeerConnectionState.DISCONNECTED -> update { if (it.phase == Phase.Live) it.copy(note = app.parley.android.data.t("calls.status.reconnecting")) else it }
-                    PeerConnection.PeerConnectionState.FAILED -> scope.launch {
-                        update { it.copy(note = app.parley.android.data.t("calls.status.reconnecting")) }
-                        if (offerer) {
-                            val p = pc ?: return@launch
-                            val offer = p.create(true, iceRestart = true) ?: return@launch
-                            p.setLocal(offer)
-                            signal(callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
-                        } else signal(callId, JSONObject().put("kind", "restart"))
-                    }
-                    else -> {}
-                }
+                scope.launch { if (turn == mine) connection(callId, state) }
             }
             override fun onTrack(transceiver: RtpTransceiver) {
                 val track = transceiver.receiver.track()
@@ -421,6 +437,23 @@ object Calls {
             peer.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO, RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV)).sender.setTrack(videoTrack, false)
         }
         return peer
+    }
+
+    private suspend fun connection(callId: String, state: PeerConnection.PeerConnectionState) {
+        when (state) {
+            PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(phase = Phase.Live, since = if (it.since > 0) it.since else System.currentTimeMillis(), note = "") }
+            PeerConnection.PeerConnectionState.DISCONNECTED -> update { if (it.phase == Phase.Live) it.copy(note = app.parley.android.data.t("calls.status.reconnecting")) else it }
+            PeerConnection.PeerConnectionState.FAILED -> {
+                update { it.copy(note = app.parley.android.data.t("calls.status.reconnecting")) }
+                if (!offerer) return signal(callId, JSONObject().put("kind", "restart"))
+                val p = pc ?: return
+                val offer = p.create(true, iceRestart = true) ?: return
+                if (pc !== p) return
+                p.setLocal(offer)
+                signal(callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
+            }
+            else -> {}
+        }
     }
 
     /** The answering side sends on the transceivers the offer brought, rather than adding its own (see the website's sendOn). */
@@ -501,10 +534,21 @@ object Calls {
     private fun originOf(sdp: String?): String = sdp?.lineSequence()?.firstOrNull { it.startsWith("o=") }?.trim() ?: ""
 
     private fun update(change: (View) -> View) {
-        _view.value?.let { _view.value = change(it) }
+        while (true) {
+            val was = _view.value ?: return
+            if (_view.compareAndSet(was, change(was))) return
+        }
+    }
+
+    /** This side couldn't go on with the call: the other side is told, or it would ring (or wait) for nobody. */
+    private fun fail(mine: Int, note: String) {
+        if (turn != mine) return
+        _view.value?.callId?.takeIf { it.isNotEmpty() }?.let { engine.hangUp(it) }
+        end(app.parley.android.data.t(note))
     }
 
     private fun end(note: String, quiet: Boolean = false) {
+        turn++
         stopRinging()
         ringback(false)
         try { capturer?.stopCapture() } catch (e: Exception) {}

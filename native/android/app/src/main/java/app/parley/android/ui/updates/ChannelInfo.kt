@@ -575,10 +575,10 @@ private fun followers(ch: JSONObject, does: ChannelDoes?, adding: Boolean = fals
     var people by remember { mutableStateOf<List<JSONObject>?>(null) }
     // Whose channel it is follows it too and is counted, so they are in the list, first; nobody can take them off.
     var boss by remember { mutableStateOf<JSONObject?>(null) }
-    if (!adding) LaunchedEffect(Unit) { boss = repo.action("channelAdmins", JSONArray().put(id).toString())?.optJSONObject("owner") }
+    if (!adding) LaunchedEffect(Unit) { boss = repo.load("channelAdmins", JSONArray().put(id).toString()).optJSONObject("owner") }
     LaunchedEffect(query) {
         if (query.isNotBlank()) delay(220)
-        people = repo.action("channelSubscribers", JSONArray().put(id).put(query.trim()).toString())?.items("people") ?: emptyList()
+        people = repo.load("channelSubscribers", JSONArray().put(id).put(query.trim()).toString()).items("people")
     }
     fun promote(p: JSONObject) = repo.scope.launch {
         val res = repo.action("setChannelAdmin", JSONArray().put(id).put(p.optString("id")).put(true).toString())
@@ -619,7 +619,7 @@ private fun admins(ch: JSONObject): Unit = Sheets.show(t("channels.info.admins")
     val owner = ch.optString("role") == "owner"
     var team by remember { mutableStateOf<JSONObject?>(null) }
     var tick by remember { mutableIntStateOf(0) }
-    LaunchedEffect(tick) { team = repo.action("channelAdmins", JSONArray().put(id).toString()) }
+    LaunchedEffect(tick) { team = repo.load("channelAdmins", JSONArray().put(id).toString()) }
     fun change(p: JSONObject, on: Boolean, role: String = "admin") = repo.scope.launch {
         val res = repo.action("setChannelAdmin", JSONArray().put(id).put(p.optString("id")).put(on).put(role).toString())
         if (res?.optBoolean("ok") != true) Toasts.show(failText(res)) else if (!on) Toasts.show(t("channels.info.adminRemoved", "name" to p.optString("name")))

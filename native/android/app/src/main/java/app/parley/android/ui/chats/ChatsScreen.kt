@@ -1278,8 +1278,8 @@ private fun SelectMore(p: ChatPicks) {
     // Locking needs the PIN set once (Lock chat's own screen sets it); after that the picked chats lock straight away.
     val lock: () -> Unit = {
         scope.launch {
-            val hasPin = repo.action("chatLockStatus", "[]")?.optBoolean("hasPin") == true
-            if (!hasPin) { onExit(); nav.push(Route.LockChat(toLock.first().id, true)); return@launch }
+            val status = repo.action("chatLockStatus", "[]") ?: return@launch Toasts.show(t("errors.network"))
+            if (!status.optBoolean("hasPin")) { onExit(); nav.push(Route.LockChat(toLock.first().id, true)); return@launch }
             var done = 0
             for (chat in toLock) if (repo.action("lockChat", JSONArray().put(chat.id).toString())?.optBoolean("ok") == true) done++
             if (done > 0) { runCatching { repo.refresh() }; Toasts.show(t("info.lock.done")) }

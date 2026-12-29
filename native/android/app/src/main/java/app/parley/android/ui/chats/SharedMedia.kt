@@ -164,7 +164,7 @@ private fun monthOf(ms: Long): String {
     val now = Calendar.getInstance()
     val at = Calendar.getInstance().apply { timeInMillis = ms }
     if (now.get(Calendar.YEAR) == at.get(Calendar.YEAR) && now.get(Calendar.MONTH) == at.get(Calendar.MONTH)) return t("info.native.thisMonth")
-    return SimpleDateFormat(if (now.get(Calendar.YEAR) == at.get(Calendar.YEAR)) "MMMM" else "MMMM yyyy", Locale.getDefault()).format(Date(ms))
+    return SimpleDateFormat(if (now.get(Calendar.YEAR) == at.get(Calendar.YEAR)) "MMMM" else "MMMM yyyy", app.parley.android.data.Fmt.javaLocale).format(Date(ms))
 }
 
 private sealed interface Cell {

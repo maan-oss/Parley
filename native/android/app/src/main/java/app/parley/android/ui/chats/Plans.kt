@@ -697,8 +697,8 @@ internal object PlanPhotos {
     /** The photo and its small copy, as plan-photos.tsx prepare makes them: 2560 across at most, and 360 for the small one. */
     suspend fun prepare(context: android.content.Context, uri: android.net.Uri): Pick? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
         runCatching {
-            val src = android.graphics.ImageDecoder.createSource(context.contentResolver, uri)
-            val big = android.graphics.ImageDecoder.decodeBitmap(src) { dec, info, _ ->
+            // Android 8 has no ImageDecoder: the photo is read as one for a chat is.
+            val big = if (android.os.Build.VERSION.SDK_INT < 28) app.parley.android.data.Photos.decode(context, uri, 2560)!! else android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(context.contentResolver, uri)) { dec, info, _ ->
                 val side = maxOf(info.size.width, info.size.height)
                 if (side > 2560) { val k = 2560f / side; dec.setTargetSize((info.size.width * k).toInt().coerceAtLeast(1), (info.size.height * k).toInt().coerceAtLeast(1)) }
                 dec.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE

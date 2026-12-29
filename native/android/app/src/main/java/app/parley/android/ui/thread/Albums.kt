@@ -388,11 +388,11 @@ fun AlbumSend(uris: List<Uri>, chatId: String, replyTo: String?, onDone: () -> U
                         sending = true
                         val go = picked
                         if (go.size > 1) { repo.startAlbum(context, chatId, go, caption.trim(), replyTo); onDone(); return@press }
-                        scope.launch {
-                            val ok = if (kinds[go[0]] == true) repo.sendVideo(context, chatId, go[0], caption.trim(), replyTo) else repo.sendPhoto(context, chatId, go[0], caption.trim(), replyTo)
-                            if (!ok) Toasts.show(t("thread.native.someNotSent"))
-                            onDone()
-                        }
+                        // It goes on if this is closed meanwhile (a video is made smaller first, which takes a while).
+                        val words = caption.trim()
+                        if (kinds[go[0]] == true) repo.startVideo(context, chatId, go[0], words, replyTo)
+                        else repo.scope.launch { if (!repo.sendPhoto(context, chatId, go[0], words, replyTo)) Toasts.show(t("thread.native.someNotSent")) }
+                        onDone()
                     },
                     contentAlignment = Alignment.Center,
                 ) { app.parley.android.ui.components.BusySwap(sending, { Spinner(Stage.metalText, 20.dp) }) { Icon(Lucide.arrowUp, Stage.metalText, size = 22.dp, stroke = 2.2f) } }

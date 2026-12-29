@@ -24,12 +24,46 @@ import kotlin.math.min
 /** One voice message playing at a time: which, how far along (0..1), and whether it is loading. */
 data class Playing(val id: String, val progress: Float, val playing: Boolean, val loading: Boolean, val positionMs: Int)
 
+/**
+ * The phone's sound while a voice message plays or is recorded: music and videos elsewhere pause for it and go on after, and it
+ * stops itself when something else (a call, another app) takes the sound.
+ */
+internal class SoundTurn(private val gain: Int, private val lost: () -> Unit) {
+    private var held: android.media.AudioFocusRequest? = null
+    private val am get() = ParleyApp.instance.getSystemService(android.media.AudioManager::class.java)
+
+    fun take() {
+        if (held != null) return
+        val attrs = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+        val ask = android.media.AudioFocusRequest.Builder(gain).setAudioAttributes(attrs).setWillPauseWhenDucked(true)
+            .setOnAudioFocusChangeListener({ c -> if (c < 0) lost() }, android.os.Handler(android.os.Looper.getMainLooper())).build()
+        held = ask
+        runCatching { am.requestAudioFocus(ask) }
+    }
+
+    fun give() {
+        held?.let { h -> runCatching { am.abandonAudioFocusRequest(h) } }
+        held = null
+    }
+}
+
 object VoicePlayer {
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main + app.parley.android.data.steady)
     private val _now = MutableStateFlow<Playing?>(null)
     val now: StateFlow<Playing?> = _now.asStateFlow()
     private var player: MediaPlayer? = null
     private var ticker: Job? = null
+    private var loading: Job? = null
+    private val sound = SoundTurn(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT) { pause() }
+
+    /** Paused where it is, by something else that needs the sound. */
+    private fun pause() {
+        val p = player ?: return stop()
+        runCatching { if (p.isPlaying) p.pause() }
+        sound.give()
+        _now.value = _now.value?.copy(playing = false)
+    }
+
     /** How fast voice messages play: 1, 1.5 or 2 times, kept for the next one too (as WhatsApp does). */
     private val _speed = MutableStateFlow(1f)
     val speed: StateFlow<Float> = _speed.asStateFlow()
@@ -63,18 +97,21 @@ object VoicePlayer {
         if (cur?.id == id && player != null) {
             val p = player!!
             if (p.isPlaying) {
-                p.pause()
-                _now.value = cur.copy(playing = false)
+                pause()
             } else {
+                sound.take()
                 p.start()
                 _now.value = cur.copy(playing = true)
                 tick()
             }
             return
         }
+        // Tapped again while it is still being fetched: not played after all. (It used to be fetched twice, and played twice at once.)
+        val again = cur?.id == id
         stop()
+        if (again) return
         _now.value = Playing(id, 0f, false, true, 0)
-        scope.launch {
+        loading = scope.launch {
             val file = withContext(Dispatchers.IO) {
                 val f = File(context.cacheDir, "voice/$id" + when {
                     mime.contains("mp4") || mime.contains("aac") -> ".m4a"
@@ -85,7 +122,10 @@ object VoicePlayer {
                     f.parentFile?.mkdirs()
                     val bytes = try { ParleyApp.instance.repo.engine.media(src) } catch (e: Exception) { return@withContext null }
                     app.parley.android.data.Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
-                    f.writeBytes(bytes)
+                    // Whole or not at all: cut off half way, the half would be what plays from then on.
+                    val part = File(f.path + ".part")
+                    part.writeBytes(bytes)
+                    if (!part.renameTo(f)) return@withContext null
                 }
                 f
             }
@@ -96,9 +136,12 @@ object VoicePlayer {
             val p = MediaPlayer()
             try {
                 p.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+                // It goes on with the screen off.
+                p.setWakeMode(context.applicationContext, android.os.PowerManager.PARTIAL_WAKE_LOCK)
                 p.setDataSource(file.absolutePath)
                 p.setOnCompletionListener { stop() }
                 p.prepare()
+                sound.take()
                 p.start()
                 if (_speed.value != 1f) applySpeed(p)
                 player = p
@@ -106,6 +149,7 @@ object VoicePlayer {
                 tick()
             } catch (e: Exception) {
                 p.release()
+                sound.give()
                 _now.value = null
             }
         }
@@ -126,7 +170,10 @@ object VoicePlayer {
     }
 
     fun stop() {
+        loading?.cancel()
+        loading = null
         ticker?.cancel()
+        sound.give()
         player?.run {
             try { stop() } catch (_: Exception) {}
             release()
@@ -141,13 +188,17 @@ class VoiceRecorder(private val context: Context) {
     private var recorder: MediaRecorder? = null
     private var file: File? = null
     private val levels = ArrayList<Float>()
+    // Music stops while it records, so it isn't heard in it; and so does a voice message being played.
+    private val sound = SoundTurn(android.media.AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_EXCLUSIVE) {}
     private var started = 0L
     private var sampler: Job? = null
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main + app.parley.android.data.steady)
     val level = MutableStateFlow(0f)
     val elapsedMs = MutableStateFlow(0L)
 
     fun start(): Boolean {
+        VoicePlayer.stop()
+        sound.take()
         val f = File(context.cacheDir, "voice-out/${System.currentTimeMillis()}.m4a").apply { parentFile?.mkdirs() }
         val r = if (Build.VERSION.SDK_INT >= 31) MediaRecorder(context) else @Suppress("DEPRECATION") MediaRecorder()
         return try {
@@ -177,6 +228,7 @@ class VoiceRecorder(private val context: Context) {
             true
         } catch (e: Exception) {
             r.release()
+            sound.give()
             false
         }
     }
@@ -185,6 +237,7 @@ class VoiceRecorder(private val context: Context) {
 
     fun finish(): Done? {
         sampler?.cancel()
+        sound.give()
         val r = recorder ?: return null
         val ms = System.currentTimeMillis() - started
         try { r.stop() } catch (e: Exception) { r.release(); recorder = null; return null }
@@ -202,6 +255,7 @@ class VoiceRecorder(private val context: Context) {
 
     fun cancel() {
         sampler?.cancel()
+        sound.give()
         recorder?.run {
             try { stop() } catch (_: Exception) {}
             release()

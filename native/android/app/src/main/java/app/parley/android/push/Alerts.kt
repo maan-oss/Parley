@@ -58,7 +58,7 @@ object Alerts {
 
     fun send(context: Context, token: String) {
         val key = sealKey(context)
-        CoroutineScope(Dispatchers.IO).launch { app.parley.android.data.Front.alerted = ParleyApp.instance.repo.engine.registerPush("android", token, key) }
+        CoroutineScope(Dispatchers.IO + app.parley.android.data.steady).launch { app.parley.android.data.Front.alerted = ParleyApp.instance.repo.engine.registerPush("android", token, key) }
     }
 
     fun open(context: Context, sealed: String): JSONObject? = try {
@@ -184,7 +184,7 @@ class CallActions : android.content.BroadcastReceiver() {
         val callId = intent.getStringExtra("callId") ?: return
         NotificationManagerCompat.from(context).cancel(intent.getStringExtra("tag"), 1)
         val done = goAsync()
-        CoroutineScope(Dispatchers.IO).launch {
+        CoroutineScope(Dispatchers.IO + app.parley.android.data.steady).launch {
             try { ParleyApp.instance.repo.engine.answerCall(callId, false, null) } catch (e: Exception) {}
             done.finish()
         }

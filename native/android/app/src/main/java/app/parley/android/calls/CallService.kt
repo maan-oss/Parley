@@ -24,16 +24,17 @@ class CallService : Service() {
         val nm = getSystemService(NotificationManager::class.java)
         if (nm.getNotificationChannel(CHANNEL) == null) nm.createNotificationChannel(NotificationChannel(CHANNEL, app.parley.android.data.t("calls.native.channel"), NotificationManager.IMPORTANCE_LOW))
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE)
-        val view = Calls.view.value
+        val view = Calls.view.value?.takeIf { it.phase != Calls.Phase.Ended }
+        val group = if (view == null) GroupCalls.view.value else null
         val n: Notification = NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(view?.name?.ifBlank { null } ?: t("settings.plus.iconDefault"))
-            .setContentText(app.parley.android.data.t(if (view?.video == true) "calls.native.ongoingVideo" else "calls.native.ongoingVoice"))
+            .setContentTitle((view?.name ?: group?.chatName)?.ifBlank { null } ?: t("settings.plus.iconDefault"))
+            .setContentText(app.parley.android.data.t(if ((view?.video ?: group?.video) == true) "calls.native.ongoingVideo" else "calls.native.ongoingVoice"))
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_CALL)
             .setContentIntent(open)
             .build()
-        val camera = view?.cameraOn == true && ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        val camera = (view?.cameraOn ?: group?.cameraOn) == true && ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED
         try {
             if (Build.VERSION.SDK_INT >= 30) {
                 val type = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE or (if (camera) ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA else 0)

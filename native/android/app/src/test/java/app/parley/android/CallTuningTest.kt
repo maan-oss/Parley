@@ -28,4 +28,14 @@ class CallTuningTest {
         assertEquals("only one line added", offer.split("\r\n").size + 1, lines.size)
         assertEquals("tuning twice changes nothing", out, CallTuning.tuned(out))
     }
+
+    @Test
+    fun protectedCallsGoOnlyThroughTheRelay() {
+        val all = org.webrtc.PeerConnection.IceTransportsType.ALL
+        val relay = org.webrtc.PeerConnection.IceTransportsType.RELAY
+        val servers = listOf(listOf("stun:relay.example:3478"), listOf("turn:relay.example:3478?transport=udp", "turns:relay.example:5349"))
+        assertEquals("protected", relay, CallTuning.transport(servers, protect = true))
+        assertEquals("not asked for", all, CallTuning.transport(servers, protect = false))
+        assertEquals("no relay to be had", all, CallTuning.transport(listOf(listOf("stun:relay.example:3478")), protect = true))
+    }
 }

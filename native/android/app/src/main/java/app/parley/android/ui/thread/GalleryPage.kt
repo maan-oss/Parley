@@ -282,7 +282,7 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     val context = LocalContext.current
     val bmp by produceState<android.graphics.Bitmap?>(null, uri) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { context.contentResolver.loadThumbnail(uri, android.util.Size(180, 180), null) }.getOrNull()
+            pickedThumb(context, uri, 180)
         }
     }
     val pop = remember { Animatable(0f) }
@@ -305,13 +305,21 @@ private fun PickedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
 
 
 
+/** A picked photo or video, small. Android 9 and older can't make one, so it is made here. */
+private fun pickedThumb(context: android.content.Context, uri: Uri, side: Int): android.graphics.Bitmap? = runCatching {
+    if (Build.VERSION.SDK_INT >= 29) return@runCatching context.contentResolver.loadThumbnail(uri, android.util.Size(side, side), null)
+    if (context.contentResolver.getType(uri)?.startsWith("video/") != true) return@runCatching app.parley.android.data.Photos.decode(context, uri, side)
+    val r = android.media.MediaMetadataRetriever()
+    try { r.setDataSource(context, uri); r.frameAtTime } finally { r.release() }
+}.getOrNull()
+
 /** A photo waiting in the chat's box (StagedMedia): small, with its × to take it out again. */
 @Composable
 internal fun StagedThumb(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     val context = LocalContext.current
     val bmp by produceState<android.graphics.Bitmap?>(null, uri) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { context.contentResolver.loadThumbnail(uri, android.util.Size(144, 144), null) }.getOrNull()
+            pickedThumb(context, uri, 144)
         }
     }
     val c = P.colors

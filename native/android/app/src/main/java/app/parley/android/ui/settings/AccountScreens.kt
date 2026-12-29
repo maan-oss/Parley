@@ -417,7 +417,7 @@ private fun PhotoViewsRow(s: JSONObject) {
     val repo = ParleyApp.instance.repo
     val on = s.optBoolean("photoViews")
     var seen by remember { mutableStateOf<JSONObject?>(null) }
-    LaunchedEffect(on) { if (on) seen = repo.action("myPhotoViews", "[]")?.takeIf { it.has("count") } }
+    LaunchedEffect(on) { if (on) seen = repo.load("myPhotoViews").takeIf { it.has("count") } }
     val line = seen.let { r -> if (!on || r == null) t("settings.privacy.photoViewsSub") else if (r.isNull("count")) t("settings.privacy.photoViewsFew") else t("settings.privacy.photoViewsCount", "count" to r.optInt("count")) }
     ToggleRow(t("settings.privacy.photoViews"), line, on = on, icon = Lucide.eye) { repo.changeSettings(JSONObject().put("photoViews", it)) }
 }
@@ -854,7 +854,7 @@ private fun LockedChatsSettings(nav: Navigator, s: JSONObject) {
     val chats by repo.chats.collectAsStateWithLifecycle()
     val count = chats.count { it.locked }
     var hasPin by remember { mutableStateOf<Boolean?>(null) }
-    LaunchedEffect(Unit) { hasPin = repo.action("chatLockStatus", "[]")?.optBoolean("hasPin") }
+    LaunchedEffect(Unit) { hasPin = repo.load("chatLockStatus").optBoolean("hasPin") }
     app.parley.android.ui.components.GroupTitle(t("chats.locked"))
     Group {
         SettingRow(Lucide.lock, t("chats.locked"), if (count > 0) t("settings.locked.count", "count" to count) else if (hasPin == true) t("settings.locked.none") else null, chevron = count > 0) { if (count > 0) nav.push(Route.LockedChats) }

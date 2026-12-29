@@ -49,6 +49,9 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     /** Every chat's change count: changes when any chat's messages do (lists across chats, like Starred). */
     val versionsFlow: kotlinx.coroutines.flow.StateFlow<Map<String, Long>> get() = versions
 
+    /** Counted from several threads at once (the engine's, and each thing being sent): a count lost would leave a message undrawn. */
+    private fun touched(chatId: String) = versions.update { it + (chatId to ((it[chatId] ?: 0L) + 1)) }
+
     fun version(chatId: String): kotlinx.coroutines.flow.Flow<Long> = versions.map { it[chatId] ?: 0L }.distinctUntilChanged()
     /** A chat to open, from an alert that was tapped. */
     val openRequest = MutableStateFlow<String?>(null)
@@ -71,12 +74,13 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         if (event is EngineEvent.ChatsChanged || event is EngineEvent.MeChanged || event is EngineEvent.MessagesChanged || event is EngineEvent.SignedOut) forgetPeople()
         when (event) {
             is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); changed.update { it + 1 }; importsTick.update { it + 1 }; app.parley.android.ui.chats.FolderLooks.forget() }
-            is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
+            is EngineEvent.MessagesChanged -> touched(event.chatId)
             is EngineEvent.Typing -> {
-                val now = _typing.value[event.chatId].orEmpty()
                 val kind = event.kind
-                val next = if (kind == null) now - event.userId else now + (event.userId to kind)
-                _typing.value = _typing.value + (event.chatId to next)
+                _typing.update { all ->
+                    val now = all[event.chatId].orEmpty()
+                    all + (event.chatId to if (kind == null) now - event.userId else now + (event.userId to kind))
+                }
             }
             is EngineEvent.Connection -> _online.value = event.online
             is EngineEvent.Call -> app.parley.android.calls.Calls.onEvent(event.json)
@@ -84,7 +88,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             is EngineEvent.Link -> try { linkEvents.tryEmit(org.json.JSONObject(event.json)) } catch (e: Exception) {}
             is EngineEvent.Upload -> {
                 val f = if (event.total > 0uL) (event.sent.toDouble() / event.total.toDouble()).toFloat() else 0f
-                uploads.value = if (f >= 1f) uploads.value - event.messageId else uploads.value + (event.messageId to f)
+                uploads.update { if (f >= 1f) it - event.messageId else it + (event.messageId to f) }
             }
             is EngineEvent.MeChanged -> {
                 _me.value = engine.me()
@@ -109,6 +113,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             _me.value = engine.me()
             _chats.value = named(engine.chats())
             loadReminders()
+            resumeWaiting()
             app.parley.android.push.Alerts.register(app.parley.android.ParleyApp.instance)
         } catch (e: EngineException) {
             if (e.code() == "session.signInAgain") _signedIn.value = false
@@ -211,6 +216,15 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             if (was.has("darkHours")) put("darkHours", was.optJSONObject("darkHours"))
         }
         app.parley.android.ui.theme.PlusColours.live.value = null
+        // Nor is anything it was still changing carried over to whoever signs in next.
+        settingsJob?.cancel()
+        synchronized(settingsLock) {
+            settingsPending = org.json.JSONObject()
+            settingsBefore = org.json.JSONObject()
+            settingsInflight = org.json.JSONObject()
+            settingsLanded.clear()
+            keepWaiting()
+        }
     }
 
     /** The account's own phone number, as Settings → Account shows it. */
@@ -222,14 +236,18 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         null
     }
 
+    /** How large a photo goes: as Settings says (full quality, or HD), one alone as well as several together. */
+    private fun photoSide(): Int = if (settings.value.optBoolean("fullQualityPhotos", false)) 4096 else if (hdByDefault()) Photos.HD else Photos.STANDARD
+    private fun hdByDefault() = settings.value.optString("mediaQuality", "standard") == "hd"
+
     /**
      * Sends photos picked together as one album (one photo goes as a photo): each sized off the main thread, three at a time,
      * then sealed and sent. It shows in the chat at once. False when none could be read.
      */
     suspend fun sendAlbum(context: android.content.Context, chatId: String, uris: List<android.net.Uri>, caption: String, replyTo: String?): Boolean = withContext(Dispatchers.Default) {
-        val full = settings.value.optBoolean("fullQualityPhotos", false)
+        val side = photoSide()
         val prepared = kotlinx.coroutines.coroutineScope {
-            uris.chunked(3).flatMap { batch -> batch.map { u -> async { Photos.prepare(context, u, if (full) 4096 else Photos.STANDARD) } }.map { it.await() } }
+            uris.chunked(3).flatMap { batch -> batch.map { u -> async { Photos.prepare(context, u, side) } }.map { it.await() } }
         }.filterNotNull()
         if (prepared.isEmpty()) return@withContext false
         val id = try {
@@ -237,7 +255,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         } catch (e: EngineException) { return@withContext false }
         // The pictures just made are the ones the album shows: kept, so it draws at once without opening them again.
         engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.forEachIndexed { k, m -> prepared.getOrNull(k)?.let { pictures.put(m.src, it.bitmap) } }
-        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        touched(chatId)
         true
     }
 
@@ -252,9 +270,9 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             scope.launch { if (!sendAlbum(ctx, chatId, uris, caption, replyTo)) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) }
             return
         }
-        preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 0) + 1))
+        preparing.update { it + (chatId to ((it[chatId] ?: 0) + 1)) }
         scope.launch(Dispatchers.Default) {
-            val side = if (settings.value.optBoolean("fullQualityPhotos", false)) 4096 else Photos.STANDARD
+            val side = photoSide()
             val shown = HashMap<Int, android.graphics.Bitmap>()
             val clips = ArrayList<java.io.File>()
             val items = ArrayList<uniffi.parley_core.AlbumPhoto>()
@@ -271,12 +289,12 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                     Usage.mediaOut(ctx, items.sumOf { it.bytes.size.toLong() } + clips.sumOf { it.length() })
                     val id = engine.sendAlbum(chatId, items, caption, replyTo)
                     engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.forEachIndexed { k, m -> shown[k]?.let { pictures.put(m.src, it) } }
-                    versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+                    touched(chatId)
                     true
                 }
             } catch (e: EngineException) { false } finally {
                 clips.forEach { it.delete() }
-                preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
+                preparing.update { it + (chatId to ((it[chatId] ?: 1) - 1)) }
             }
             if (!ok) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
             else if (items.size < uris.size) app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent"))
@@ -285,11 +303,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     /** Sends a photo picked from the phone: sized and sealed off the main thread; it shows in the chat at once. */
     suspend fun sendPhoto(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?): Boolean = withContext(Dispatchers.Default) {
-        val p = Photos.prepare(context, uri) ?: return@withContext false
+        val p = Photos.prepare(context, uri, photoSide()) ?: return@withContext false
         val id = try { engine.sendPhoto(chatId, p.bytes, p.mime, p.width, p.height, p.thumb, caption, replyTo) } catch (e: EngineException) { return@withContext false }
         Usage.mediaOut(app.parley.android.ParleyApp.instance, p.bytes.size.toLong())
         engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.firstOrNull()?.let { pictures.put(it.src, p.bitmap) }
-        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        touched(chatId)
         true
     }
 
@@ -308,7 +326,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                     engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.firstOrNull()?.let { pictures.put(it.src, p.bitmap) }
                 }
                 Usage.mediaOut(app.parley.android.ParleyApp.instance, p.bytes.size.toLong())
-                versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+                touched(chatId)
                 true
             } catch (e: EngineException) {
                 false
@@ -319,11 +337,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     /** Sends a photo that opens once: no thumbnail or caption travels with it, so nothing of it shows until it is opened. */
     suspend fun sendPhotoOnce(context: android.content.Context, chatId: String, uri: android.net.Uri): Boolean = withContext(Dispatchers.Default) {
-        val p = Photos.prepare(context, uri) ?: return@withContext false
+        val p = Photos.prepare(context, uri, photoSide()) ?: return@withContext false
         val meta = org.json.JSONObject().put("w", p.width).put("h", p.height).put("viewOnce", true)
         try { engine.sendMedia(chatId, "image", p.bytes, p.mime, meta.toString(), "", null) } catch (e: EngineException) { return@withContext false }
         Usage.mediaOut(app.parley.android.ParleyApp.instance, p.bytes.size.toLong())
-        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        touched(chatId)
         true
     }
 
@@ -334,12 +352,12 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     val preparing = MutableStateFlow<Map<String, Int>>(emptyMap())
 
     /** Starts a video on its way and returns at once; the work goes on if the chat is closed. */
-    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false, hd: Boolean = false, gif: Boolean = false) {
+    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false, hd: Boolean = hdByDefault(), gif: Boolean = false) {
         val appContext = context.applicationContext
-        preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 0) + 1))
+        preparing.update { it + (chatId to ((it[chatId] ?: 0) + 1)) }
         scope.launch {
             val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo, once, hd, gif) } finally {
-                preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
+                preparing.update { it + (chatId to ((it[chatId] ?: 1) - 1)) }
             }
             if (!ok) app.parley.android.ui.components.Toasts.show(t("thread.native.videoFailed"))
         }
@@ -347,7 +365,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     /** Sends a video picked from the phone: made smaller on the phone when it is larger than a chat needs, then sealed and sent
      * in parts. */
-    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false, hd: Boolean = false, gif: Boolean = false): Boolean {
+    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false, hd: Boolean = hdByDefault(), gif: Boolean = false): Boolean {
         val v = when {
             gif || hd -> {
                 val dur = withContext(Dispatchers.IO) { Videos.info(context, uri) }?.durationS ?: return false
@@ -366,7 +384,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                 // A GIF made here is kept under Made by you, to send again from the GIF tab.
                 if (gif) app.parley.android.ui.thread.GifShelf.addOwn(v.file, v.poster, v.width, v.height, v.durationS)
                 v.file.delete()
-                versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+                touched(chatId)
                 true
             } catch (e: EngineException) {
                 v.file.delete()
@@ -558,10 +576,30 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                 settingsPending.put(k, patch.get(k))
             }
         }
+        keepWaiting()
         settingsJob?.cancel()
         // Only the wait is started over by a newer change, never a change already on its way: cancelled there, it was forgotten, and
         // the next thing switched put the last one back (High contrast on, then Picture mode, and the contrast flipped).
         settingsJob = scope.launch { kotlinx.coroutines.delay(350); scope.launch { settingsTurn.withLock { flushSettings() } } }
+    }
+
+    /** The changes not on the server yet, kept on the phone: made without a connection, they still go after the app was closed. */
+    private val waitingPrefs by lazy { app.parley.android.ParleyApp.instance.getSharedPreferences("settings-waiting", android.content.Context.MODE_PRIVATE) }
+    private fun keepWaiting() = synchronized(settingsLock) {
+        val all = org.json.JSONObject()
+        settingsInflight.keys().forEach { all.put(it, settingsInflight.get(it)) }
+        settingsPending.keys().forEach { all.put(it, settingsPending.get(it)) }
+        val me = _me.value?.id.orEmpty()
+        runCatching { waitingPrefs.edit().apply { if (all.length() == 0 || me.isEmpty()) clear() else putString("for", me).putString("patch", all.toString()) }.apply() }
+        Unit
+    }
+
+    /** What an earlier run of the app couldn't send, sent now (only for the account that made it). */
+    private fun resumeWaiting() {
+        val me = _me.value?.id.orEmpty()
+        val patch = runCatching { if (me.isNotEmpty() && waitingPrefs.getString("for", "") == me) org.json.JSONObject(waitingPrefs.getString("patch", "").orEmpty()) else null }.getOrNull() ?: return
+        if (synchronized(settingsLock) { settingsPending.length() > 0 || settingsInflight.length() > 0 }) return
+        changeSettings(patch)
     }
 
     /** Votes go one after another, so the last one made is the last one counted. */
@@ -592,6 +630,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                     val ours = sent.opt(k)?.toString()
                     if (settings.value.opt(k)?.toString() == ours && copy.opt(k)?.toString() != ours) settingsLanded[k] = sent.get(k) to copy.opt(k)?.toString() else settingsLanded.remove(k)
                 }
+                keepWaiting()
             }
         }
     }
@@ -599,7 +638,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private suspend fun sendSettings(patch: org.json.JSONObject, before: org.json.JSONObject) {
         if (patch.length() == 0) return
         var wait = 1500L
-        repeat(8) {
+        val whose = _me.value?.id
+        while (_me.value?.id == whose && _signedIn.value) {
             val code = try { engine.setSettings(patch.toString()); null } catch (e: EngineException) { e.code() } catch (e: Exception) { "network" }
             if (code == null) return
             val passing = code == "network" || code == "engine.stopped" || code.startsWith("server.") || code == "session.moved"
@@ -612,7 +652,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                 app.parley.android.ui.components.Toasts.show(if (words != "errors.$code") words else app.parley.android.data.t("errors.network"))
                 return
             }
-            kotlinx.coroutines.delay(wait)
+            // For as long as it takes (it used to be given up after some minutes, still showing as changed), and not while out of sight.
+            rest(wait)
             wait = (wait * 2).coerceAtMost(30_000L)
             // A newer change of the same keys takes over from this one.
             synchronized(settingsLock) { patch.keys().asSequence().toList().forEach { if (settingsPending.has(it)) patch.remove(it) } }
@@ -647,6 +688,18 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     /** The same, for a function whose answer is a list rather than a result (meetPeople). Null when it couldn't be asked. */
     suspend fun actionList(name: String, argsJson: String): org.json.JSONArray? = withContext(Dispatchers.IO) {
         try { org.json.JSONArray(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
+    }
+
+    /** What a screen needs to show anything at all: asked for until it comes, so one opened without a connection fills in by itself. */
+    suspend fun load(name: String, argsJson: String = "[]"): org.json.JSONObject = untilHere { action(name, argsJson) }
+    suspend fun loadList(name: String, argsJson: String = "[]"): org.json.JSONArray = untilHere { actionList(name, argsJson) }
+    private suspend fun <T : Any> untilHere(ask: suspend () -> T?): T {
+        var wait = 2_000L
+        while (true) {
+            ask()?.let { return it }
+            rest(wait)
+            wait = (wait * 3 / 2).coerceAtMost(20_000L)
+        }
     }
 
     /** Votes in a poll (all the choices at once; none takes the vote back). */
@@ -811,7 +864,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         if (query.isNotBlank()) q.put("q", query.trim())
         val text = try { engine.gifs(q.toString()) } catch (e: EngineException) { return@withContext null }
         if (text.isBlank()) return@withContext null
-        val o = org.json.JSONObject(text)
+        val o = try { org.json.JSONObject(text) } catch (e: org.json.JSONException) { return@withContext null }
         if (o.has("configured") && !o.optBoolean("configured")) return@withContext null
         val arr = o.optJSONArray("gifs") ?: org.json.JSONArray()
         val list = (0 until arr.length()).mapNotNull { k ->
@@ -859,7 +912,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         val meta = org.json.JSONObject().put("w", gif.w).put("h", gif.h).put("gif", true)
         try { engine.sendMedia(chatId, kind, bytes, gif.type, meta.toString(), "", replyTo) } catch (e: EngineException) { return@withContext false }
         Usage.mediaOut(app.parley.android.ParleyApp.instance, bytes.size.toLong())
-        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        touched(chatId)
         true
     }
 

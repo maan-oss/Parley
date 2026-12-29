@@ -20,7 +20,7 @@ object Front {
     /** This phone's alerts are registered with the server: messages and calls reach it with no connection held open. */
     @Volatile var alerted = false
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + app.parley.android.data.steady)
     private var leaving: Job? = null
     /** Long enough to copy a code from another app and come back to a connection still open. */
     private const val STAY_MS = 60_000L
@@ -58,3 +58,9 @@ suspend fun rest(ms: Long) {
     delay(ms)
     if (!Front.on.value) Front.on.first { it }
 }
+
+/**
+ * For work that goes on behind the screens: something unforeseen there (an answer in a shape not known, a file that went away)
+ * ends that piece of work, and not the whole app.
+ */
+internal val steady = kotlinx.coroutines.CoroutineExceptionHandler { _, e -> android.util.Log.e("Parley", "background work", e) }

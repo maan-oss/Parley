@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 internal object PlanNames {
     private val names = mutableStateMapOf<String, String>()
     private val asked = ConcurrentHashMap<String, Long>()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + app.parley.android.data.steady)
 
     /** The words with the plan's name where its link was ("Plans" until it has been read, or when it can't be). */
     fun words(body: String): String {

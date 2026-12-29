@@ -1,5 +1,6 @@
 package app.parley.android.ai
 
+import app.parley.android.data.steady
 import android.app.ActivityManager
 import android.content.Context
 import kotlinx.coroutines.CoroutineScope
@@ -54,7 +55,7 @@ object AiEngine {
 
     // One worker thread for load, generate and unload, as the engine wants; downloads on the IO pool.
     private val worker = Executors.newSingleThreadExecutor { r -> Thread(r, "parley-ai").apply { priority = Thread.NORM_PRIORITY - 1 } }.asCoroutineDispatcher()
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO + steady)
     private lateinit var app: Context
     @Volatile private var handle = 0L
     private var loadedFile: String? = null

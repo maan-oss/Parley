@@ -127,7 +127,12 @@ fun LockChatScreen(nav: Navigator, chatId: String, lock: Boolean) {
     var first by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { hasPin = repo.action("chatLockStatus", "[]")?.optBoolean("hasPin") }
+    LaunchedEffect(Unit) {
+        var status = repo.action("chatLockStatus", "[]")
+        // No connection: it says so, and goes on once there is one.
+        if (status == null) { error = pinError(null); status = repo.load("chatLockStatus"); error = null }
+        hasPin = status.optBoolean("hasPin")
+    }
     val done = { what: String ->
         Toasts.show(what)
         nav.pop()

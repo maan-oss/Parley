@@ -141,7 +141,7 @@ object QrCodeSheet {
 
     /** Whether the screen is up. */
     private var up = false
-    private val background = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate)
+    private val background = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + Dispatchers.Main.immediate + app.parley.android.data.steady)
 
     /** Settings, while it is on screen: keeps a code no one has seen waiting, so each opening shows a new one at once. */
     internal suspend fun warm() {

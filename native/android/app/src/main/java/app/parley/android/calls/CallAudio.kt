@@ -105,8 +105,8 @@ object CallAudio {
         }
         if (device == null || runCatching { am.setCommunicationDevice(device) }.getOrDefault(false) != true) {
             // A phone without that device (a tablet has no earpiece): the speaker, which every one has.
-            find(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)?.let { runCatching { am.setCommunicationDevice(it) } }
-            return if (device == null) Out.Speaker else out
+            val loud = find(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)?.let { runCatching { am.setCommunicationDevice(it) }.getOrDefault(false) } == true
+            return if (device == null || loud) Out.Speaker else out
         }
         return out
     }

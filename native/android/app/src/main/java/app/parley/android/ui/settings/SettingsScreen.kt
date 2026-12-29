@@ -140,7 +140,7 @@ internal fun newSignIn(): org.json.JSONObject? {
     val repo = ParleyApp.instance.repo
     val seen by app.parley.android.ui.chats.SignInNotices.seenIds.collectAsStateWithLifecycle()
     var list by remember { mutableStateOf(emptyList<org.json.JSONObject>()) }
-    LaunchedEffect(Unit) { list = repo.actionList("recentSignIns", "[]")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty() }
+    LaunchedEffect(Unit) { list = repo.loadList("recentSignIns").let { a -> (0 until a.length()).map { a.getJSONObject(it) } } }
     return list.firstOrNull { it.optString("id") !in seen }
 }
 

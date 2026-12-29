@@ -493,7 +493,7 @@ private fun UsernameForm(handle: String) {
     var wait by remember { mutableStateOf<Long?>(null) }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(Unit) { wait = repo.action("usernameStatus", "[]")?.optLong("nextChangeAt")?.takeIf { it > System.currentTimeMillis() } }
+    LaunchedEffect(Unit) { wait = repo.load("usernameStatus").optLong("nextChangeAt").takeIf { it > System.currentTimeMillis() } }
     val clean = value.trim().removePrefix("@")
     val dirty = clean != handle
     val valid = Regex("^[a-z0-9]{3,24}$").matches(clean)

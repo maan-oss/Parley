@@ -223,7 +223,7 @@ private fun FollowButton(following: Boolean, onClick: () -> Unit) {
 fun ChannelsDirectoryScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     var overview by remember { mutableStateOf<JSONObject?>(null) }
-    LaunchedEffect(Unit) { overview = repo.action("channelOverview", "[]")?.optJSONObject("overview") }
+    LaunchedEffect(Unit) { overview = repo.load("channelOverview").optJSONObject("overview") ?: JSONObject() }
     // Making one's own is the + at the top, as on Updates, not a card above the channels to follow.
     PillPage(header = {
         BackHeader(t("channels.navLabel"), onBack = { nav.pop() }) {
@@ -236,7 +236,7 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
             else {
                 val following = o.list("following")
                 if (following.isNotEmpty()) {
-                    item(key = "f-label") { SectionLabel("Following") }
+                    item(key = "f-label") { SectionLabel(t("channels.following")) }
                     items(following, key = { "f:" + it.optString("id") }) { c -> androidx.compose.foundation.layout.Column(moves()) { ChannelRow(c, nav, showFollow = false) } }
                 }
                 item(key = "d-label") { SectionLabel(t("channels.discover")) }
@@ -288,7 +288,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(channelId, tick) {
         val since = ReactLines.moves
-        val res = repo.action("channelView", JSONArray().put(channelId).toString())
+        val res = repo.load("channelView", JSONArray().put(channelId).toString())
         if (res?.optBoolean("ok") == true) {
             view = res.optJSONObject("view")?.also { v -> v.list("posts").forEach { p -> p.put("reactions", JSONArray(ReactLines.held(p.optString("id"), p.list("reactions"), since))) } }
             repo.action("markChannelSeen", JSONArray().put(channelId).toString())
@@ -595,7 +595,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     val scope = rememberCoroutineScope()
     var thread by remember { mutableStateOf<JSONObject?>(null) }
     var tick by remember { mutableIntStateOf(0) }
-    LaunchedEffect(tick) { thread = repo.action("channelComments", JSONArray().put(postId).toString())?.optJSONObject("thread") }
+    LaunchedEffect(tick) { thread = repo.load("channelComments", JSONArray().put(postId).toString()).optJSONObject("thread") ?: JSONObject() }
     val comments = thread?.list("comments").orEmpty()
     PillPage(Modifier.imePadding(), header = { BackHeader(t("channels.comments.title"), onBack = { nav.pop() }) }) { top, fade -> Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f).fillMaxWidth().then(fade), contentPadding = PaddingValues(top = top + 8.dp, bottom = 8.dp)) {

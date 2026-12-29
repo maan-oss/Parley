@@ -294,7 +294,7 @@ fun DevicesScreen(nav: Navigator) {
     val devices = remember { mutableStateListOf<JSONObject>() }
     var loaded by remember { mutableStateOf(false) }
     suspend fun reload() {
-        val arr = repo.action("getDevices", "[]")?.optJSONArray("devices") ?: return
+        val arr = repo.load("getDevices").optJSONArray("devices") ?: return
         devices.clear()
         for (k in 0 until arr.length()) devices.add(arr.getJSONObject(k))
         loaded = true

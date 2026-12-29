@@ -27,6 +27,18 @@ internal object CallTuning {
     private val voice = linkedMapOf("useinbandfec" to "1", "usedtx" to "0", "stereo" to "0", "sprop-stereo" to "0", "maxaveragebitrate" to "$VOICE_BPS", "maxplaybackrate" to "48000")
     private val picture = linkedMapOf("x-google-start-bitrate" to "$START_KBPS", "x-google-min-bitrate" to "$MIN_KBPS", "x-google-max-bitrate" to "$MAX_KBPS")
 
+    /**
+     * How a call may connect: with "Protect IP address in calls" on, only through the relay, so the other side sees its address and
+     * not this phone's (call-controller.ts, hasRelay). With no relay to be had, any way there is, as on the website.
+     */
+    fun transport(servers: List<List<String>>, protect: Boolean): PeerConnection.IceTransportsType =
+        if (protect && hasRelay(servers)) PeerConnection.IceTransportsType.RELAY else PeerConnection.IceTransportsType.ALL
+
+    fun hasRelay(servers: List<List<String>>): Boolean = servers.any { urls -> urls.any { it.startsWith("turn:") || it.startsWith("turns:") } }
+
+    fun transport(ice: List<PeerConnection.IceServer>): PeerConnection.IceTransportsType =
+        transport(ice.map { it.urls }, app.parley.android.ParleyApp.instance.repo.settings.value.optBoolean("protectCallIp"))
+
     /** An offer or answer with those settings on its Opus and picture codecs (tuned). */
     fun tuned(sdp: String): String {
         val nl = if (sdp.contains("\r\n")) "\r\n" else "\n"
