@@ -66,7 +66,7 @@ object ContactEdit {
             !outside && runCatching { org.json.JSONArray(repo.engine.single("removedContacts")) }.getOrNull()?.let { a -> (0 until a.length()).any { a.optString(it) == id } } ?: false
         }
         var added by remember { mutableStateOf(false) }
-        fun take(value: Boolean) { scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "removeContact").put("userId", id).put("value", value).toString()) } } }
+        fun take(value: Boolean) { scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "removeContact").put("userId", id).put("value", value).toString()) } } }
         fun save() {
             if (!d.valid || busy) return
             busy = true

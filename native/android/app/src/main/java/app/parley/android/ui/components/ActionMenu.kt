@@ -318,7 +318,7 @@ object Menus {
                     Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }
                         // Wider than the screen beside a wide row: kept whole, or the glass stopped short of the card's far edge.
                         .wrapContentSize(androidx.compose.ui.Alignment.TopStart, unbounded = true).size(room.width.toDp(), room.height.toDp())
-                        .meltingOrSolid(c, source, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
+                        .meltingOrSolid(c, source, 0.26f, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
                 )
                 val path = remember { androidx.compose.ui.graphics.Path() }
                 Box(

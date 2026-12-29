@@ -189,7 +189,7 @@ fun BusinessScreen(nav: Navigator) {
                             val starters = listOf("newCustomer" to 1, "newOrder" to 2, "pendingPayment" to 3, "paid" to 0, "orderComplete" to 4)
                             val arr = JSONArray()
                             starters.forEach { (key, color) -> arr.put(JSONObject().put("id", uid()).put("name", t("settings.business.labels.default.$key")).put("color", color).put("chatIds", JSONArray())) }
-                            runCatching { repo.engine.setOwnList("labels", arr.toString()) }
+                            repo.tried { repo.engine.setOwnList("labels", arr.toString()) }
                             labelsTick++
                         }
                         if ((settings.optJSONArray("quickReplies")?.length() ?: 0) == 0) {

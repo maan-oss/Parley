@@ -362,7 +362,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     }
     val change = { next: JSONObject, title: String, body: String ->
         scope.launch {
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planChange(id, key, next.toString(), title, body) } }
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.tried { repo.engine.planChange(id, key, next.toString(), title, body) } }
             tick++
         }
         Unit
@@ -448,7 +448,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                                 if (isMaker && !off) PlanAct(Lucide.ban, t("chats.plan.callOff"), danger = true) {
                                     planConfirm(t("chats.plan.callOffTitle"), t("chats.plan.callOffText"), t("chats.plan.callOff")) {
                                         scope.launch {
-                                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planCallOff(id, key, plan.optString("title"), t("chats.plan.off")) } }
+                                            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.tried { repo.engine.planCallOff(id, key, plan.optString("title"), t("chats.plan.off")) } }
                                             tick++
                                         }
                                     }

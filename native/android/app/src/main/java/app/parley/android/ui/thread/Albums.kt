@@ -90,6 +90,15 @@ import uniffi.parley_core.MediaRef
 import uniffi.parley_core.MessageRow
 import kotlin.math.abs
 
+/** A photo whole, for the viewer: tried again twice where the network drops it. Null where it can't be had. */
+internal suspend fun wholePicture(src: String): Bitmap? {
+    for (wait in longArrayOf(0L, 900L, 2500L)) {
+        kotlinx.coroutines.delay(wait)
+        ParleyApp.instance.repo.picture(src, maxSide = 4096)?.let { return it }
+    }
+    return null
+}
+
 /** One photo of an album in its bubble: its tiny preview at once, then the picture. */
 @Composable
 private fun AlbumTile(m: MessageRow, r: MediaRef, modifier: Modifier, more: Int, onOpen: () -> Unit) {
@@ -243,7 +252,11 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
             pageSpacing = 20.dp,
         ) { page ->
             val r = items[page]
-            val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) { value = repo.picture(r.src, 4096) ?: value }
+            // Not here yet: its small blurred preview stands in its place, as in the chat. One that can't come says so and stops turning.
+            var lost by remember(r.src) { mutableStateOf(false) }
+            val bmp by produceState<Bitmap?>(repo.cachedPicture(r.src), r.src) { value = wholePicture(r.src) ?: value; lost = value == null }
+            val soft = remember(r.thumb) { if (r.thumb.isNotEmpty()) Photos.fromDataUrl(r.thumb) else null }
+            LaunchedEffect(lost, pager.settledPage) { if (lost && pager.settledPage == page) app.parley.android.ui.components.Toasts.show(t("errors.network")) }
             var scale by remember { mutableFloatStateOf(1f) }
             var pan by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
             LaunchedEffect(pager.currentPage) { if (pager.currentPage != page) { scale = 1f; pan = androidx.compose.ui.geometry.Offset.Zero } }
@@ -259,8 +272,15 @@ fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, a
                 contentAlignment = Alignment.Center,
             ) {
                 val b = bmp
-                if (b == null) Spinner(if (c.dark || !chrome) Color.White else c.foreground)
-                else Image(
+                if (b == null) {
+                    if (soft != null) Image(
+                        soft.remembered(), null, contentScale = ContentScale.Crop,
+                        modifier = Modifier.padding(top = with(density) { (top * shown).toDp() }, bottom = with(density) { (foot * shown).toDp() })
+                            .aspectRatio(soft.width.toFloat() / soft.height.coerceAtLeast(1)).clip(RoundedCornerShape(VIEW_CORNER * shown)).blur(18.dp),
+                    )
+                    if (!lost) Spinner(if (soft != null || c.dark || !chrome) Color.White else c.foreground)
+                    else if (soft == null) Icon(Lucide.image, if (c.dark || !chrome) Color.White.copy(alpha = 0.6f) else c.mutedForeground, size = 34.dp)
+                } else Image(
                     b.remembered(), null, contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize().layout { m, cons ->
                         // Between the bars while they show, the whole window once they are put away.

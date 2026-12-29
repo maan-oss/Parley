@@ -566,8 +566,10 @@ object Toasts {
             kotlinx.coroutines.withTimeoutOrNull(240) { androidx.compose.runtime.snapshotFlow { seen.map { it.tick } }.first { now -> now.indices.all { now[it] != before[it] } } }
             seen.forEach { it.users-- }
             val foot = screen - lift - with(density) { 12.dp.toPx() }
-            high = seen.any { it.stir(foot - with(density) { 48.dp.toPx() }, foot) > 0.035f }
+            high = Sheets.open || seen.any { it.stir(foot - with(density) { 48.dp.toPx() }, foot) > 0.035f }
         }
+        // A drawer that comes up while one shows has its own words at the foot: the notice goes to the top rather than over them.
+        LaunchedEffect(any, Sheets.open) { if (any && Sheets.open && high == false) high = true }
         if (list.isEmpty()) { ys.clear(); return }
         val up = high ?: return
         val under = WindowInsets.statusBars.getTop(density)

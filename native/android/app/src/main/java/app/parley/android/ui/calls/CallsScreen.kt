@@ -283,7 +283,7 @@ private class CallPick(val on: Boolean, val live: Boolean, val k: () -> Float, v
 
 private fun act(op: JSONObject) {
     val repo = ParleyApp.instance.repo
-    repo.scope.launch { runCatching { repo.engine.act(op.toString()) } }
+    repo.scope.launch { repo.tried { repo.engine.act(op.toString()) } }
 }
 
 /** Dialling: the call screen takes it from there (as the website's /call page). */

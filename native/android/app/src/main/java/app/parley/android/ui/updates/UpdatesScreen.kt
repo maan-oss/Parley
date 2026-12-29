@@ -277,7 +277,7 @@ private object MutedTick { var bump: () -> Unit = {} }
 
 private fun setMuted(p: StatusPerson, value: Boolean) {
     val repo = ParleyApp.instance.repo
-    repo.scope.launch { runCatching { repo.engine.act(org.json.JSONObject().put("type", "muteUpdates").put("userId", p.userId).put("value", value).toString()) }; MutedTick.bump() }
+    repo.scope.launch { repo.tried { repo.engine.act(org.json.JSONObject().put("type", "muteUpdates").put("userId", p.userId).put("value", value).toString()) }; MutedTick.bump() }
     app.parley.android.ui.components.Toasts.show(t(if (value) "status.mutedToast" else "status.unmutedToast", "name" to p.name.substringBefore(' ')))
 }
 

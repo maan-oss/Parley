@@ -411,7 +411,7 @@ object Wallpapers {
             used("walls", id)
             if (onPick != null) onPick(id)
             else
-            if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("wallpaper", id)).toString()) } }
+            if (chatId != null) repo.scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("wallpaper", id)).toString()) } }
             else repo.changeSettings(JSONObject().put("wallpaperDefault", id))
         }
         // A photo of the person's own: framed the shape of this screen, sent up as a JPEG, added to the list, and chosen.
@@ -436,7 +436,7 @@ object Wallpapers {
                 val patch = JSONObject().put("wallpaperPhotos", JSONArray(photos.filter { it !in gone }))
                 if (settings.optString("wallpaperDefault") in gone) patch.put("wallpaperDefault", "default")
                 repo.changeSettings(patch)
-                for (ch in repo.chats.value) if (chatWallpaper(ch.rawJson, JSONObject()) in gone) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", ch.id).put("patch", JSONObject().put("wallpaper", "default")).toString()) } }
+                for (ch in repo.chats.value) if (chatWallpaper(ch.rawJson, JSONObject()) in gone) scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "chat").put("chatId", ch.id).put("patch", JSONObject().put("wallpaper", "default")).toString()) } }
                 if (wall in gone) wall = "default"
                 Toasts.show(t("thread.wallpaper.photosDeleted"))
                 picked.clear(); selecting = false
@@ -518,7 +518,7 @@ object Wallpapers {
         val setBubble = { id: String ->
             bubble = id
             bubbleColour(id)?.let { used("colours", it) }
-            if (chatId != null) scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("bubble", id)).toString()) } }
+            if (chatId != null) repo.scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("bubble", id)).toString()) } }
             else repo.changeSettings(JSONObject().put("bubbleDefault", id))
         }
         // The Plus style of the bubbles stays: only their colour is chosen here.

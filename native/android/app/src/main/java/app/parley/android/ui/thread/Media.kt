@@ -260,7 +260,11 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
     val repo = ParleyApp.instance.repo
     var bmp by remember(src) { mutableStateOf<Bitmap?>(repo.cachedPicture(src)) }
     // The copy kept from the page is small (an avatar's, a tile's): it opens at once with that, and the whole picture takes its place.
-    LaunchedEffect(src) { repo.picture(src, maxSide = 4096)?.let { bmp = it } }
+    var lost by remember(src) { mutableStateOf(false) }
+    LaunchedEffect(src) {
+        val whole = wholePicture(src)
+        if (whole != null) bmp = whole else if (bmp == null) { lost = true; app.parley.android.ui.components.Toasts.show(t("errors.network")) }
+    }
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     val drop = remember { Animatable(0f) }
@@ -383,7 +387,10 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
                         }
                     },
             )
-        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) } }
+        } else Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures(onTap = { chrome = !chrome }) }, contentAlignment = Alignment.Center) {
+            val ink = if (c.dark || !chrome) Color.White else c.foreground
+            if (lost) Icon(Lucide.image, ink.copy(alpha = 0.55f), size = 34.dp) else Spinner(ink)
+        } }
         val bars = Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = fade() * barsShown }
         if (barsShown > 0f) app.parley.android.ui.components.GlassOver(behind) {
             ViewerTop(who, acts.more, bars, close)

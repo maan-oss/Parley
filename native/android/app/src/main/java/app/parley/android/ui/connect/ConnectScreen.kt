@@ -145,7 +145,7 @@ private fun JSONObject.strings(k: String) = optJSONArray(k)?.let { a -> (0 until
 private fun saveMeet(patch: JSONObject, after: () -> Unit = {}) {
     val repo = ParleyApp.instance.repo
     repo.scope.launch {
-        runCatching { repo.engine.act(JSONObject().put("type", "meet").put("patch", patch).toString()) }
+        repo.tried { repo.engine.act(JSONObject().put("type", "meet").put("patch", patch).toString()) }
         after()
     }
 }

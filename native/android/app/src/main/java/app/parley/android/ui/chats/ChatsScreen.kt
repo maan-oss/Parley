@@ -1482,10 +1482,11 @@ private fun labelChatSheet(chatId: String, changed: () -> Unit) {
                         if (has(l) == want) l else JSONObject(l.toString()).put("chatIds", org.json.JSONArray(if (want) ids + chatId else ids - chatId))
                     }
                     scope.launch {
-                        runCatching { repo.engine.setOwnList("labels", org.json.JSONArray(next).toString()) }
-                        Toasts.show(t("chats.labels.saved"))
-                        changed()
-                        close()
+                        if (repo.tried { repo.engine.setOwnList("labels", org.json.JSONArray(next).toString()) }) {
+                            Toasts.show(t("chats.labels.saved"))
+                            changed()
+                            close()
+                        }
                     }
                 }
             }

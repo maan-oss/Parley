@@ -820,7 +820,9 @@ internal fun QuickTimes(value: Long, now: Long, online: Boolean? = null, compact
                     if (compact) Row(tileMod.height(50.dp).padding(horizontal = if (row.size > 2) 9.dp else 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (row.size > 2) 7.dp else 10.dp)) {
                         Icon(icon, if (on) c.metalText.copy(alpha = 0.9f) else c.mutedForeground, size = 17.dp, stroke = 1.9f)
                         Column(Modifier.weight(1f)) {
-                            Txt(title, P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
+                            // Never cut: a long word ("Tomorrow", three to a row) is drawn a little smaller.
+                            androidx.compose.foundation.text.BasicText(title, style = P.type.body.copy(fontSize = 13.5.sp, lineHeight = 16.sp, color = ink, fontWeight = FontWeight.SemiBold), maxLines = 1, softWrap = false,
+                                autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 9.5.sp, maxFontSize = 13.5.sp, stepSize = 0.25.sp))
                             if (at != null) Txt(Fmt.clock(at), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText.copy(alpha = 0.75f) else c.mutedForeground, maxLines = 1)
                         }
                     } else Column(

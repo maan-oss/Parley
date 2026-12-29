@@ -222,6 +222,12 @@ fun EmojiPanel(
                 }
             }
         }
+        // In the dock what is in it ends above the system bar: it goes out softly there, never cut in a line.
+        if (height == null) Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(40.dp).background(
+                androidx.compose.ui.graphics.Brush.verticalGradient(0f to c.surface.copy(alpha = 0f), 0.35f to c.surface.copy(alpha = 0.3f), 0.7f to c.surface.copy(alpha = 0.8f), 1f to c.surface),
+            ),
+        )
         // The tabs and the delete key stand side by side at the foot, never one over the other; the key only while there is something to
         // delete. With the phone's keys up for a search here they stay down, out of the way.
         val typing = DockSearch.focused

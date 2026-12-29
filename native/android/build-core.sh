@@ -28,4 +28,5 @@ for t in $TARGETS; do
 done
 cargo build --lib
 cargo run --quiet --features bindgen --bin uniffi-bindgen -- generate --library target/debug/libparley_core.so --language kotlin --out-dir "$HERE/app/src/main/java" --no-format
+bash "$HERE/bridge-hop.sh" "$HERE/app/src/main/java/uniffi/parley_core/parley_core.kt"
 ls -la "$HERE"/app/src/main/jniLibs/*/libparley_core.so

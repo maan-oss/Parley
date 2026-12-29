@@ -144,7 +144,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
                     setFloatUniform("tone", mid(0) + (if (short <= 50f) 0.045f * night else 0f), mid(1), mid(2), mid(3))
                     setFloatUniform("lights", 0.03f * (1f - night), 0.045f * (1f - night), lit)
                     setFloatUniform("paper", PAPER * (1f - night))
-                    veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) v[1] else face) }
+                    veilOf(c.dark).let { v -> setFloatUniform("veil", v[0], if (deep) maxOf(v[1], if (face > WORDS) face else 0f) else face) }
                     setFloatUniform("reach", reach)
                     setFloatUniform("tint", tint.red, tint.green, tint.blue, tint.alpha)
                     setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)
@@ -170,7 +170,7 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
 }
 
 /** Glass of two bodies that melt into each other, drawn over this whole area (a menu coming out of its key). Android 13 and up. */
-internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier = this.drawBackdrop(
+internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, veil: Float, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier = this.drawBackdrop(
     backdrop = source,
     shape = { androidx.compose.ui.graphics.RectangleShape },
     effects = effects@{
@@ -192,7 +192,7 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
             setFloatUniform("tone", t[0], t[1], t[2], t[3])
             setFloatUniform("lights", if (c.dark) 0f else 0.03f, if (c.dark) 0f else 0.045f, 0f)
             setFloatUniform("paper", 0f)
-            veilOf(c.dark).let { v -> setFloatUniform("veil", if (c.dark) v[0] else 1f, (if (c.dark) 0.26f else 0.26f) * f.thick) }
+            veilOf(c.dark).let { v -> setFloatUniform("veil", if (c.dark) v[0] else 1f, veil * f.thick) }
             setFloatUniform("reach", 40f)
             setFloatUniform("tint", 0f, 0f, 0f, 0f)
             setFloatUniform("ground", c.background.red, c.background.green, c.background.blue, 1f)
@@ -209,8 +209,9 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, frame: () -> Me
 )
 
 /** [meltingGlass], or, where nothing behind can be bent, the same shapes in solid glass with its edge and shadow. */
-internal fun Modifier.meltingOrSolid(c: Palette, source: Backdrop?, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier =
-    if (source != null) this.meltingGlass(c, source, frame, origin) else this.drawBehind {
+// veil: how far its face hides what is behind it (a calendar full of small figures hides more than a menu).
+internal fun Modifier.meltingOrSolid(c: Palette, source: Backdrop?, veil: Float, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier =
+    if (source != null) this.meltingGlass(c, source, veil, frame, origin) else this.drawBehind {
         val f = frame()
         if (f.alpha <= 0f || f.panel.isEmpty) return@drawBehind
         val o = origin()

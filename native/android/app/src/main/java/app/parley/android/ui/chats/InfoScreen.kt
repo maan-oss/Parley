@@ -214,7 +214,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val toggleShortcut = {
         if (!isShortcut && shortcuts.size >= SHORTCUT_LIMIT) Toasts.show(t("errors.chats.shortcutsFull", "max" to SHORTCUT_LIMIT))
         else {
-            scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "shortcut").put("chatId", chat.id).put("value", !isShortcut).toString()) } }
+            scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "shortcut").put("chatId", chat.id).put("value", !isShortcut).toString()) } }
             Toasts.show(if (isShortcut) t("chats.shortcut.removed") else t("info.shortcutAdded"))
         }
     }
@@ -892,7 +892,7 @@ object Permissions {
         val chat = chats.firstOrNull { it.id == chatId } ?: return@show
         val raw = runCatching { JSONObject(chat.rawJson) }.getOrDefault(JSONObject())
         val rules = raw.optJSONObject("permissions") ?: JSONObject()
-        val act = { op: JSONObject -> repo.scope.launch { runCatching { repo.engine.act(op.toString()) } }; Unit }
+        val act = { op: JSONObject -> repo.scope.launch { repo.tried { repo.engine.act(op.toString()) } }; Unit }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             RULES.filter { it.first != "tags" || raw.has("nameCipher") }.forEach { (action, key, icon) ->
                 Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp)).padding(16.dp)) {
@@ -972,7 +972,7 @@ object ChatNotify {
         val settings by repo.settings.collectAsStateWithLifecycle()
         val chat = chats.firstOrNull { it.id == chatId } ?: return@show
         val raw = runCatching { JSONObject(chat.rawJson) }.getOrDefault(JSONObject())
-        val set = { patch: JSONObject -> repo.scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", patch).toString()) } }; Unit }
+        val set = { patch: JSONObject -> repo.scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", patch).toString()) } }; Unit }
         val appTone = settings.optString("tone", "glass")
         val plain = appTone == "glass"
         val choices = buildList {
@@ -1004,7 +1004,7 @@ object ChatNotify {
     fun media(chatId: String, now: String) {
         val repo = ParleyApp.instance.repo
         app.parley.android.ui.components.pickMenu(t("info.mediaDownload.title"), listOf("default", "always", "never").map { it to t("info.mediaDownload.$it") }, now) { v ->
-            if (v != now) repo.scope.launch { runCatching { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("mediaDownload", v)).toString()) } }
+            if (v != now) repo.scope.launch { repo.tried { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chatId).put("patch", JSONObject().put("mediaDownload", v)).toString()) } }
         }
     }
 

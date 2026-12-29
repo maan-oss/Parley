@@ -47,6 +47,7 @@ import app.parley.android.data.Fmt
 import app.parley.android.data.LiveLocationService
 import app.parley.android.data.Where
 import app.parley.android.data.t
+import app.parley.android.ui.components.glassEnds
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.PrimaryButton
 import app.parley.android.ui.components.SearchField
@@ -212,7 +213,7 @@ internal fun locationSheet(context: Context, chatId: String, answers: String? = 
                             val list = found
                             if (failed) Txt(t("thread.location.searchFailed"), small, color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
                             else if (list != null && list.isEmpty()) Txt(t("thread.location.searchEmpty", "query" to query.trim()), small, color = c.mutedForeground, modifier = Modifier.padding(horizontal = 4.dp))
-                            if (!list.isNullOrEmpty()) Column(Modifier.heightIn(max = 190.dp).verticalScroll(rememberScrollState())) {
+                            if (!list.isNullOrEmpty()) Column(rememberScrollState().let { s -> Modifier.heightIn(max = 190.dp).glassEnds(s).verticalScroll(s) }) {
                                 list.forEach { p -> PlaceRow(p.name, p.detail, Modifier.clip(RoundedCornerShape(16.dp)).press(scaleTo = 0.98f) { dest = p }) {} }
                             }
                         }
