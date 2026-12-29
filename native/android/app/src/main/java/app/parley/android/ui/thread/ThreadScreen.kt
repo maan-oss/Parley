@@ -651,7 +651,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 )
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
-                            is Item.Waiting -> WaitingCard(item.count)
+                            is Item.Waiting -> WaitingCard(item.count) { messages.filter { it.waiting && !it.mine }.takeLast(20).map { it.id } }
                             is Item.Unread -> UnreadLine(item.count, if (item.count >= SUMMARY_FROM) ({ showSummary(item.count, messages, unreadAnchor, meNow?.name ?: "", chat?.kind != "direct", jumpTo) }) else null)
                             Item.Lock -> if (listMode) Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
                                 app.parley.android.ui.chats.BroadcastNote(blist)
@@ -813,7 +813,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     onCancelReply = { replyTo = null },
                     editing = editing,
                     onCancelEdit = { editing = null },
-                    onEdit = { id, text -> repo.engine.editMessage(id, text); editing = null },
+                    onEdit = { id, text -> if (text != editing?.body?.trim()) repo.engine.editMessage(id, text); editing = null },
                     onAttach = if (listMode) ({ pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }) else ({ attachOpen = !attachOpen }),
                     attachOpen = attachOpen,
                     plusAt = plusAt,
@@ -1635,7 +1635,7 @@ private fun disappearingLength(value: String): String = disappearingNames.getOrP
 
 /** Messages from before this phone joined the account, or ones whose key hasn't reached it: one card, with a way to ask again. */
 @Composable
-private fun WaitingCard(count: Int) {
+private fun WaitingCard(count: Int, which: () -> List<String>) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     val scope = rememberCoroutineScope()
@@ -1649,7 +1649,7 @@ private fun WaitingCard(count: Int) {
                 align = androidx.compose.ui.text.style.TextAlign.Center,
             )
             Spacer(Modifier.height(10.dp))
-            Box(Modifier.glass(c, CircleShape).press(enabled = !asked) { asked = true; scope.launch { repo.engine.askForEarlier() } }.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Box(Modifier.glass(c, CircleShape).press(enabled = !asked) { asked = true; scope.launch { repo.engine.askForEarlier(); askForAgain(which()) } }.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 Txt(if (asked) t("thread.native.asked") else t("thread.askAgain"), P.type.subhead, weight = FontWeight.SemiBold)
             }
         }

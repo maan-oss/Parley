@@ -2178,6 +2178,8 @@ impl Engine {
             "findDestination",
             "placeMap",
             "linkPreviewFor",
+            // A message this phone can't open, asked for again (messages.tsx AskAgain).
+            "askAgain",
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",
             "bumpKnock",
@@ -4043,6 +4045,31 @@ impl Inner {
 
     /// Messages that couldn't be opened, tried again (keys may have arrived since), newest first, a page at a time until a page
     /// opens nothing more (a batch of earlier messages can bring thousands).
+    async fn answer_asked_again(&self, event: &Value) {
+        let message_id = s(event, "messageId");
+        let Some(mut kept) = self.e2e.plain_for(message_id) else { return };
+        if let Some(gk) = self.e2e.group_key_for(message_id).await {
+            kept["gk"] = gk;
+        }
+        if let Ok(cipher) = self.e2e.seal_for_device(&kept, s(event, "requester"), s(event, "device")).await {
+            let _ = self.api.call("answerAgain", json!([s(event, "id"), cipher])).await;
+        }
+    }
+
+    /// Whether the answer could be read.
+    async fn take_answer(&self, event: &Value) -> bool {
+        let Ok(res) = self.api.call("fetchResend", json!([s(event, "id")])).await else { return false };
+        if failure_code(&res).is_some() {
+            return false;
+        }
+        let sender = s(&res, "sender");
+        let Some(payload) = self.e2e.open_envelope(s(&res, "messageId"), sender, s(&res, "cipher"), true).await else { return false };
+        if let Some(gk) = payload.get("gk") {
+            self.e2e.import_group_key(gk, sender).await;
+        }
+        true
+    }
+
     async fn reopen_waiting(&self) {
         let mut touched = HashSet::new();
         let mut tried: HashSet<String> = HashSet::new();
@@ -4288,6 +4315,18 @@ impl Inner {
                         self.open_group_names().await;
                         self.notify(EngineEvent::ChatsChanged);
                     }
+                }
+            }
+            // Someone couldn't open a message of this person's and asked for it again, or the answer to such an ask from here came
+            // (lib/e2e/resend.ts). Any device that holds the words answers; without this one, an ask to someone who only has the
+            // app was never answered.
+            "resend" => {
+                let Some(event) = ev.get("event") else { return };
+                if s(event, "kind") == "request" {
+                    self.answer_asked_again(event).await;
+                } else if self.take_answer(event).await {
+                    self.reopen_waiting().await;
+                    self.notify(EngineEvent::ChatsChanged);
                 }
             }
             "groupShare" => self.want_sync(),

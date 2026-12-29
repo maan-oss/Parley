@@ -902,6 +902,27 @@ fn a_failed_message_goes_with_try_again_after_no_signal() {
 }
 
 /// An update kept in the archive reaches the account's other device, and one deleted on either goes from both.
+/// A message a device can't open (one from before it signed in) is asked for again, and the sender's app sends it once more for that
+/// device alone: one-to-one, and in a group with the session that opens it.
+#[test]
+fn a_message_asked_for_again_is_sent_again() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (a, _, _) = fresh(&rt, "ana");
+    let (b, b_handle, idb) = fresh(&rt, "ben");
+    let direct = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let one = a.send_text(direct.clone(), "Before you came".into(), None).unwrap();
+    let group = rt.block_on(a.new_group("Ask".into(), String::new(), vec![idb])).expect("group");
+    let two = a.send_text(group.clone(), "Said to the group".into(), None).unwrap();
+    wait_for(&rt, "Ben reads both", || b.messages(direct.clone(), None, 20).iter().any(|m| m.id == one && !m.waiting) && b.messages(group.clone(), None, 20).iter().any(|m| m.id == two && !m.waiting));
+    let later = second_device(&rt, &b_handle);
+    for (chat, id, words) in [(&direct, &one, "Before you came"), (&group, &two, "Said to the group")] {
+        wait_for(&rt, "it waits on the new device", || later.messages(chat.clone(), None, 20).iter().any(|m| &m.id == id));
+        assert!(later.messages(chat.clone(), None, 20).iter().any(|m| &m.id == id && m.waiting), "{words} should not open yet");
+        rt.block_on(later.call_action("askAgain".into(), serde_json::json!([id]).to_string())).expect("asked");
+        wait_for(&rt, words, || later.messages(chat.clone(), None, 20).iter().any(|m| &m.id == id && m.body == words && !m.waiting));
+    }
+}
+
 #[test]
 fn a_draft_is_kept_offline_and_on_every_device() {
     let rt = tokio::runtime::Runtime::new().unwrap();

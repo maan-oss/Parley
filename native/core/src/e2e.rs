@@ -612,6 +612,13 @@ impl E2e {
         self.seal(&mut st, &payload.to_string(), user_ids, None, false, no_others, None, None, 0).await
     }
 
+    /// One message again, for the one device that asked for it (lib/e2e/client.ts sealForDevice), with a fresh session: whatever
+    /// pairing failed is replaced.
+    pub async fn seal_for_device(&self, payload: &Value, user_id: &str, device_id: &str) -> R<String> {
+        let mut st = self.lock.lock().await;
+        self.seal(&mut st, &payload.to_string(), &[user_id.to_string()], Some(device_id), true, false, None, None, 0).await
+    }
+
     /// Seals a payload for the devices the server listed for it (a status update's audience): an entry for each but this one.
     pub async fn seal_to_devices(&self, payload: &Value, devices: Vec<Device>) -> R<String> {
         let mut st = self.lock.lock().await;

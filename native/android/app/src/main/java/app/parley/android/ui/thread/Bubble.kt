@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -278,7 +279,10 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 WideFoot(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
                     header?.invoke()
                     when {
-                        m.waiting -> BodyWithMeta(t("thread.waiting"), c.mutedForeground, meta, time, if (mine) m.ticks else null, false, Modifier, italic = true)
+                        m.waiting -> Column {
+                            BodyWithMeta(t("thread.waiting"), c.mutedForeground, meta, time, if (mine) m.ticks else null, false, Modifier, italic = true)
+                            AskAgain(m.id, fg)
+                        }
                         else -> {
                             val body0 = if (m.kind == "text") m.body else previewText(m.kind, m.body)
                             // A plan's link is drawn as the plan itself (plan-card.tsx); the link alone needs no words under it.
@@ -490,6 +494,27 @@ private fun StampMark(on: Boolean, mark: @Composable () -> Unit) {
  * The words with the stamp floated at the end of the last line, as CSS floats it (float-end, ms 10, mt 6, h 14, nudged 3
  * down): on the last line when it fits there, otherwise on a line of its own drawn close under the words.
  */
+/** messages.tsx AskAgain: the devices of whoever sent it are asked for a message this phone can't open; once asked, the line says so. */
+@Composable
+private fun AskAgain(id: String, ink: Color) {
+    var state by androidx.compose.runtime.saveable.rememberSaveable(id) { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
+    val small = P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 17.sp)
+    if (state == "asked") return Txt(t("thread.askedAgain"), small, color = P.colors.mutedForeground, modifier = Modifier.padding(top = 2.dp))
+    Txt(t("thread.askAgain"), small, color = ink, weight = FontWeight.SemiBold, modifier = Modifier.press(enabled = state != "asking") {
+        state = "asking"
+        scope.launch { state = if (askForAgain(listOf(id))) "asked" else "failed" }
+    }.padding(vertical = 6.dp))
+    if (state == "failed") Txt(t("thread.askAgainFailed"), small, color = P.colors.danger)
+}
+
+/** Asks for messages again; true when any ask was taken. */
+internal suspend fun askForAgain(ids: List<String>): Boolean {
+    var any = false
+    for (id in ids) if (app.parley.android.ParleyApp.instance.repo.action("askAgain", org.json.JSONArray().put(id).toString())?.optBoolean("ok") == true) any = true
+    return any
+}
+
 @Composable
 internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null, chips: List<Chip> = emptyList(), onChip: (Chip) -> Unit = {}) {
     val info = remember { arrayOf<TextLayoutResult?>(null) }

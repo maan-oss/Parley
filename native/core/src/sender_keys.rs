@@ -320,6 +320,36 @@ impl E2e {
         }
     }
 
+    /// The key to send with an answer to Ask again (sender-keys.ts groupKeyFor): this device's session for the message, from that
+    /// message on, never before it. None when this device has none.
+    pub async fn group_key_for(&self, message_id: &str) -> Option<Value> {
+        let me = {
+            let mut st = self.lock.lock().await;
+            self.identity(&mut st).await.ok()?
+        };
+        let placed = self.store.get("kv", &place_key(message_id)).and_then(|v| serde_json::from_value::<Placed>(v).ok())?;
+        let owner = self.store.get_str("kv", "owner")?;
+        let held = self.store.get("sessions", &in_key(&owner, &placed.sd, &placed.s)).and_then(|v| serde_json::from_value::<Inbound>(v).ok())?;
+        let pickle = InboundGroupSessionPickle::from_encrypted(&held.pickle, &pk(&me.pickle_key)).ok()?;
+        let mut session = InboundGroupSession::from_pickle(pickle);
+        if session.first_known_index() > placed.i {
+            return None;
+        }
+        let k = session.export_at(placed.i)?.to_base64();
+        Some(json!({ "c": held.chat, "s": placed.s, "sd": placed.sd, "k": k, "x": true, "i": placed.i }))
+    }
+
+    /// Keeps the session an answer to Ask again carried (importGroupKey). `sender`: whose device answered, which the server checked
+    /// is the message's sender.
+    pub async fn import_group_key(&self, gk: &Value, sender: &str) -> bool {
+        let g = |k: &str| gk.get(k).and_then(|v| v.as_str()).unwrap_or_default().to_string();
+        let (c, s, sd, k) = (g("c"), g("s"), g("sd"), g("k"));
+        if c.is_empty() || k.is_empty() || !is_session_id(&s) || !is_device_id(&sd) || gk.get("x").and_then(|x| x.as_bool()) != Some(true) {
+            return false;
+        }
+        self.import_inbound(&[json!({ "sender": sender, "sd": sd, "chat": c, "s": s, "k": k })]).await > 0
+    }
+
     /// Keeps the sessions some shares carry (rows the server listed, or that came live). Returns (stored, taken).
     pub async fn store_group_keys(&self, rows: &[Value]) -> (usize, usize) {
         let mut st = self.lock.lock().await;
