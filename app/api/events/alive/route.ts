@@ -1,8 +1,9 @@
 import { checkIn, isAttentive } from "@/lib/server/bus";
 import { sessionForCheckIn, touchLastSeen } from "@/lib/server/accounts";
 import { broadcastPresence } from "@/lib/server/engine";
+import { releaseWhenOnline } from "@/lib/server/scheduled";
 
-// Each open tab checks in here about every 20 seconds, and at once when it goes out of sight or comes back. The server uses it
+// Each open tab checks in here every 20 to 45 seconds, and at once when it goes out of sight or comes back. The server uses it
 // to tell a tab that is still there from one whose network dropped without its stream closing, and `away=1` says the tab is
 // out of sight and can't alert by itself (the app in the background), so its person's devices are alerted instead
 // (lib/server/bus.ts, isAttentive). 204 while the tab's stream is open, 404 once it is not.
@@ -18,6 +19,8 @@ export async function GET(request: Request) {
   if ((await isAttentive(session.userId)) !== before) {
     if (before) await touchLastSeen(session.userId);
     void broadcastPresence(session.userId).catch(() => {});
+    // Back on a stream that stayed open: messages booked "send when online" to this person go now, as they do on a new one.
+    if (!before) void releaseWhenOnline(session.userId).catch(() => {});
   }
   return new Response(null, { status: open ? 204 : 404, headers: { "Cache-Control": "no-store" } });
 }

@@ -260,10 +260,10 @@ impl Api {
     }
 
     /// The live stream of events (Server-Sent Events). Calls `each` with every event until the stream ends or fails.
-    pub async fn events(&self, as_user: &str, client: &str, mut each: impl FnMut(Value)) -> Result<(), ApiError> {
+    pub async fn events(&self, as_user: &str, client: &str, away: bool, mut each: impl FnMut(Value)) -> Result<(), ApiError> {
         let res = self
             .http
-            .get(self.url(&format!("/api/events?as={as_user}&client={client}")))
+            .get(self.url(&format!("/api/events?as={as_user}&client={client}{}", if away { "&away=1" } else { "" })))
             .header("Accept", "text/event-stream")
             .send()
             .await

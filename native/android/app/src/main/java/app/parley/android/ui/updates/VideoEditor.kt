@@ -635,7 +635,7 @@ private fun ClipTrimmer(duration: Double, maxS: Double, start: Double, end: Doub
     val holdNow by rememberUpdatedState(onHold)
     val changeNow by rememberUpdatedState(onChange)
     // Read about as often as the screen draws, so the line moves with the picture rather than in steps.
-    LaunchedEffect(Unit) { while (true) { now = playhead().toFloat(); delay(16) } }
+    LaunchedEffect(Unit) { while (true) { now = playhead().toFloat(); app.parley.android.data.rest(16) } }
     val length = Math.round((end - start) * 10) / 10.0
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {

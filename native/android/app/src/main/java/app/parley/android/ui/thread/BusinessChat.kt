@@ -214,7 +214,7 @@ private val hiddenAway = mutableStateMapOf<String, String>()
 internal fun AwayBar(chatId: String, partnerName: String, card: JSONObject?) {
     val c = P.colors
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
+    LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(30_000); now = System.currentTimeMillis() } }
     val showing = card != null && awayNow(card, now)
     val sign = card?.let { "${it.optString("away")}|${it.optBoolean("awayNow")}|$showing" } ?: ""
     val hidden = hiddenAway[chatId] == sign

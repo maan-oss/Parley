@@ -1,7 +1,7 @@
 import { isMode } from "../presence";
 import type { PresenceMode } from "../types";
 import { callAtOf } from "./db";
-import { all, ifRolledBack, one, run, tx } from "./pg";
+import { all, ifRolledBack, one, run, tx, txVersions } from "./pg";
 import { DAY, normaliseState } from "../defaults";
 import { TIMER_MS, keptCallLogs } from "./retention";
 import { isLive } from "../status";
@@ -141,6 +141,7 @@ async function copyWithoutLegacy(userId: string): Promise<string | null> {
       let rev = 0;
       for (const [chatId, list] of Object.entries(legacy)) for (const m of list) rev = Math.max(rev, await upsertMessage(userId, chatId, m));
       await run("UPDATE docs SET json = ?, rev = GREATEST(rev, ?) WHERE user_id = ?", [JSON.stringify(rest), rev, userId]);
+      txVersions()?.map.delete(userId);
     }
     return JSON.stringify(rest);
   });
@@ -231,11 +232,23 @@ async function persist(userId: string, e: Entry, messages: State["messages"]): P
 }
 
 async function entryOf(userId: string): Promise<Entry | null> {
+  // Asked again within one transaction (a message goes over its sender's and each reader's copy a dozen times), the version is
+  // the one already read, or the one its own save made: under a serializable transaction, or with the row locked, nothing else can
+  // change it.
+  const versions = txVersions();
+  const known = versions?.map.get(userId);
+  const held = known === undefined ? undefined : copies.get(userId);
+  if (held && held.version === known) {
+    keep(userId, held);
+    return held;
+  }
   const current = await one<{ version: string }>("SELECT xmin::text AS version FROM docs WHERE user_id = ?", [userId]);
   if (!current) {
     copies.delete(userId);
+    versions?.map.delete(userId);
     return null;
   }
+  if (versions && (versions.still || versions.locked.has(userId))) versions.map.set(userId, current.version);
   const hit = copies.get(userId);
   if (hit && hit.version === current.version) {
     keep(userId, hit);
@@ -283,6 +296,8 @@ export async function writeDoc(userId: string, state: State): Promise<RevSpan> {
       [userId, JSON.stringify(rest), callAtOf(state), rev],
     );
     keep(userId, { ...e, state, version: saved?.version ?? "", rev });
+    // Its own save holds the row until the end.
+    if (saved) txVersions()?.map.set(userId, saved.version);
     return [from, rev] as RevSpan;
   });
 }
@@ -357,6 +372,7 @@ export async function thawMessages(userId: string, ids: readonly string[]): Prom
       if (!e) return;
       const saved = await one<{ version: string }>("UPDATE docs SET rev = GREATEST(rev, ?) WHERE user_id = ? RETURNING xmin::text AS version", [e.rev, userId]);
       e.version = saved?.version ?? "";
+      txVersions()?.map.delete(userId);
     },
     { readCommitted: true },
   );
@@ -366,6 +382,7 @@ async function mutateDoc(userId: string, fn: (s: State) => State, ids: readonly 
   return tx(
     async () => {
       if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return null;
+      txVersions()?.locked.add(userId);
       await thawInto(userId, ids);
       const current = await readDoc(userId);
       if (!current) return null;
@@ -395,6 +412,7 @@ export async function applyOpsWhen(userId: string, when: (s: State) => boolean, 
   return tx(
     async () => {
       if (!(await one("SELECT 1 FROM docs WHERE user_id = ? FOR UPDATE", [userId]))) return null;
+      txVersions()?.locked.add(userId);
       await thawInto(userId, messageIdsOf(ops));
       const current = await readDoc(userId);
       if (!current) return null;

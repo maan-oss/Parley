@@ -252,9 +252,9 @@ private fun codeSheet() {
             if (arrived != null) used = true
         }
         // The family is asked for again while the code waits, so a teen joining shows here without waiting for sync.
-        LaunchedEffect(Unit) { while (true) { delay(4000); if (arrived == null) FamilyState.changed() } }
+        LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(4000); if (arrived == null) FamilyState.changed() } }
         var now by remember { mutableStateOf(System.currentTimeMillis()) }
-        LaunchedEffect(Unit) { while (true) { delay(1000); now = System.currentTimeMillis() } }
+        LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(1000); now = System.currentTimeMillis() } }
         androidx.compose.runtime.DisposableEffect(Unit) {
             onDispose {
                 // A code nobody used stops working when the sheet closes.

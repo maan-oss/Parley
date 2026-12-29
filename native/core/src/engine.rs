@@ -93,6 +93,9 @@ pub struct Inner {
     live: AtomicBool,
     started: AtomicBool,
     away: AtomicBool,
+    /// The app is out of sight and what comes will come as an alert: no stream is held, so the phone's radio can sleep.
+    parked: AtomicBool,
+    parked_changed: Notify,
     typing_seq: AtomicU64,
     /// Files kept since this start, so the kept files are trimmed now and then rather than on every one.
     kept_writes: AtomicU64,
@@ -251,6 +254,8 @@ impl Engine {
             live: AtomicBool::new(false),
             started: AtomicBool::new(false),
             away: AtomicBool::new(false),
+            parked: AtomicBool::new(false),
+            parked_changed: Notify::new(),
             typing_seq: AtomicU64::new(1),
             kept_writes: AtomicU64::new(0),
             calls: std::sync::Mutex::new(HashMap::new()),
@@ -401,8 +406,20 @@ impl Engine {
     }
 
     /// The app moved to the background (true) or came back (false).
+    /// Lets the live stream go (the app has been out of sight a while, and alerts reach this phone), or opens it again. What
+    /// came meanwhile comes with one sync when it opens.
+    pub fn park(&self, on: bool) {
+        if self.inner.parked.swap(on, Ordering::SeqCst) != on {
+            self.inner.parked_changed.notify_one();
+        }
+    }
+
     pub fn set_away(&self, away: bool) {
         self.inner.away.store(away, Ordering::SeqCst);
+        if !away {
+            // Back in sight: a wait between two tries to connect ends now.
+            self.inner.parked_changed.notify_one();
+        }
         let inner = self.inner.clone();
         self.rt.spawn(async move {
             let _ = inner.api.alive(&inner.client_id, away).await;
@@ -3613,21 +3630,33 @@ impl Inner {
     }
 
     async fn sync_worker(self: Arc<Self>) {
+        let mut last: Option<std::time::Instant> = None;
         loop {
             self.sync_wanted.notified().await;
-            // A burst of events makes one sync.
-            tokio::time::sleep(Duration::from_millis(60)).await;
-            self.sync().await;
+            // A burst of events makes one sync; in a fast conversation, one about each second, as every message has shown already
+            // by then (handle_event "ops") and each sync goes over the whole account. The first after a quiet moment goes at once.
+            let since = last.map(|t| t.elapsed()).unwrap_or(Duration::MAX);
+            tokio::time::sleep(Duration::from_millis(900).saturating_sub(since).max(Duration::from_millis(60))).await;
+            // One the line or the server dropped is asked for again: what it would have brought isn't said twice.
+            let mut wait = 2;
+            while !self.sync().await {
+                if !self.started.load(Ordering::SeqCst) || !self.live.load(Ordering::SeqCst) {
+                    break; // Asked for again when the stream opens ("hello").
+                }
+                tokio::time::sleep(Duration::from_secs(wait)).await;
+                wait = (wait * 2).min(30);
+            }
+            last = Some(std::time::Instant::now());
         }
     }
 
     /// Asks the server for what changed since this copy's cursor, and folds it in.
-    pub async fn sync(&self) {
+    /// False when it didn't get through (no connection, a busy server).
+    pub async fn sync(&self) -> bool {
         let _one = self.sync_lock.lock().await;
         let cursor = self.copy.read().unwrap().cursor.clone();
         if cursor.is_empty() {
-            let _ = self.full_reload().await;
-            return;
+            return self.full_reload().await.is_ok();
         }
         let me = self.copy.read().unwrap().me_id();
         let have = self.have();
@@ -3638,8 +3667,9 @@ impl Inner {
             }
             SyncAnswer::SignedOut => self.forget_account().await,
             SyncAnswer::Moved => {}
-            SyncAnswer::Failed => {}
+            SyncAnswer::Failed => return false,
         }
+        true
     }
 
     async fn apply_delta(&self, delta: Value) {
@@ -4030,14 +4060,23 @@ impl Inner {
 
     // ----- The live connection -----
 
+    /// Until the stream is to be let go.
+    async fn until_parked(&self) {
+        while !self.parked.load(Ordering::SeqCst) {
+            self.parked_changed.notified().await;
+        }
+    }
+
     async fn live_loop(self: Arc<Self>) {
         let mut backoff = 1u64;
+        // What the app was last told: parked, it isn't told of a connection let go on purpose.
+        let mut told = false;
         let me = self.copy.read().unwrap().me_id();
-        // Says the device is still here every 30 seconds (the server lets a quiet stream go after two minutes).
+        // Says the device is still here every 45 seconds (the server lets a quiet stream go after two minutes).
         let this = self.clone();
         tokio::spawn(async move {
             loop {
-                tokio::time::sleep(Duration::from_secs(30)).await;
+                tokio::time::sleep(Duration::from_secs(45)).await;
                 if !this.started.load(Ordering::SeqCst) {
                     return;
                 }
@@ -4050,6 +4089,10 @@ impl Inner {
             if !self.started.load(Ordering::SeqCst) {
                 return;
             }
+            while self.parked.load(Ordering::SeqCst) {
+                self.parked_changed.notified().await;
+                backoff = 1;
+            }
             let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<Value>();
             let this = self.clone();
             let handler = tokio::spawn(async move {
@@ -4057,19 +4100,24 @@ impl Inner {
                     this.handle_event(ev).await;
                 }
             });
-            let result = self
-                .api
-                .events(&me, &self.client_id, |ev| {
-                    if !self.live.swap(true, Ordering::SeqCst) {
-                        self.notify(EngineEvent::Connection { online: true });
-                        backoff = 1;
-                    }
-                    let _ = tx.send(ev);
-                })
-                .await;
+            let events = self.api.events(&me, &self.client_id, self.away.load(Ordering::SeqCst), |ev| {
+                if !self.live.swap(true, Ordering::SeqCst) {
+                    self.notify(EngineEvent::Connection { online: true });
+                    told = true;
+                    backoff = 1;
+                }
+                let _ = tx.send(ev);
+            });
+            let result = tokio::select! {
+                r = events => Some(r),
+                _ = self.until_parked() => None,
+            };
             drop(tx);
             let _ = handler.await;
-            if self.live.swap(false, Ordering::SeqCst) {
+            self.live.store(false, Ordering::SeqCst);
+            let Some(result) = result else { continue };
+            if told {
+                told = false;
                 self.notify(EngineEvent::Connection { online: false });
             }
             match result {
@@ -4080,8 +4128,10 @@ impl Inner {
                 Err(ApiError::Moved) => return,
                 _ => {}
             }
-            tokio::time::sleep(Duration::from_secs(backoff)).await;
-            backoff = (backoff * 2).min(15);
+            tokio::select! {
+                _ = tokio::time::sleep(Duration::from_secs(backoff)) => backoff = (backoff * 2).min(15),
+                _ = self.parked_changed.notified() => backoff = 1,
+            }
         }
     }
 

@@ -1,6 +1,6 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { brotliCompressSync, brotliDecompressSync, constants as zlib } from "node:zlib";
-import { all, one, run, tx } from "./pg";
+import { all, one, run, tx, txVersions } from "./pg";
 import { deleteBlob, putColdBlob, readBlob } from "./blobs";
 import { TIMER_MS } from "./retention";
 import { GROUP_STUB, holdsEntries } from "../e2e/envelope";
@@ -424,6 +424,7 @@ export async function archiveUser(userId: string, now = Date.now(), afterMs = ar
       );
       // A new version of the copy's row: every server holding the copy in memory reads it again, without these rows.
       await run("UPDATE docs SET rev = rev WHERE user_id = ?", [userId]);
+      txVersions()?.map.delete(userId);
       return gone;
     },
     { readCommitted: true },
@@ -479,11 +480,15 @@ export async function sweepArchive(now = Date.now(), budgetMs = 4000): Promise<n
     if (Date.now() - started > budgetMs) return moved;
   }
   const cursor = (await one<{ value: string }>("SELECT value FROM config WHERE key = 'archive_cursor'"))?.value ?? "";
-  const users = await all<{ user_id: string }>("SELECT user_id FROM docs WHERE user_id > ? ORDER BY user_id LIMIT 200", [cursor]);
+  const users = await all<{ user_id: string; next_at: number | null }>(
+    "SELECT d.user_id, a.next_at FROM (SELECT user_id FROM docs WHERE user_id > ? ORDER BY user_id LIMIT 200) d LEFT JOIN archive_state a ON a.user_id = d.user_id ORDER BY d.user_id",
+    [cursor],
+  );
   let last = cursor;
-  for (const { user_id } of users) {
+  for (const { user_id, next_at } of users) {
     try {
-      await visit(user_id);
+      // Most aren't due: said by the one query above, not by one for each.
+      if (next_at === null || Number(next_at) <= now) await visit(user_id);
     } catch (err) {
       console.error("archive", user_id, err);
     }

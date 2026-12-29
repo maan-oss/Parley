@@ -110,7 +110,9 @@ try {
   // The phone asks for the earlier messages by itself, and the first device shares them without a question.
   await C.goto(`${BASE}/chats/${chatId}`);
   await composer(C).waitFor({ timeout: T });
-  await check("the phone gets the earlier note by itself", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));
+  // It is offered first, all of it unless some is chosen (sync-pick.mjs).
+  await C.getByRole("button", { name: "Bring them here", exact: true }).click({ timeout: T });
+  await check("the phone gets the earlier note once it says yes", thread(C).getByText(NOTE, { exact: false }).first().waitFor({ timeout: 60_000 }));
   log((await asked(B).count()) === 0, "the first device isn't asked: its own new device is given the note");
 
   // The phone's network drops without the connection closing, for longer than the server's stale window, and a second

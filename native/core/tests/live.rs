@@ -26,7 +26,7 @@ fn fresh_at(rt: &tokio::runtime::Runtime, name: &str, server: String) -> (Arc<En
     e.set_listener(Arc::new(Quiet));
     let handle = format!("{}{}", name, &uuid::Uuid::new_v4().simple().to_string()[..8]);
     let code = rt
-        .block_on(e.sign_up(format!("Native {name}"), handle.clone(), "correct horse battery".into(), String::new(), "1990-01-01".into(), Some("AU".into()), Some("en".into()), None))
+        .block_on(e.sign_up(format!("Native {name}"), handle.clone(), "Correct-Horse-9".into(), String::new(), "1990-01-01".into(), Some("AU".into()), Some("en".into()), None))
         .expect("sign up");
     assert!(!code.is_empty());
     rt.block_on(e.start()).expect("start");
@@ -642,7 +642,7 @@ fn album_natively() {
     let (a, _ha, _ida) = fresh(&rt, "ana");
     let (b, _hb, idb) = fresh(&rt, "ben");
     let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
-    let photos: Vec<AlbumPhoto> = (0..3u8).map(|k| AlbumPhoto { bytes: vec![k; 4000 + k as usize], mime: "image/jpeg".into(), width: 800, height: 600, thumb: format!("data:image/webp;base64,AAA{k}") }).collect();
+    let photos: Vec<AlbumPhoto> = (0..3u8).map(|k| AlbumPhoto { clip_path: Default::default(), duration: Default::default(), bytes: vec![k; 4000 + k as usize], mime: "image/jpeg".into(), width: 800, height: 600, thumb: format!("data:image/webp;base64,AAA{k}") }).collect();
     let sent = a.send_album(chat.clone(), photos, "Saturday at the falls".into(), None).unwrap();
     wait_for(&rt, "Ana's album sent", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks != "sending" && m.ticks != "failed"));
     wait_for(&rt, "Ben's album", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.kind == "album" && m.media.len() == 3 && m.body == "Saturday at the falls"));
@@ -692,7 +692,7 @@ fn safety_number_changes_natively() {
     std::fs::create_dir_all(&dir).unwrap();
     let b2 = Engine::new(dir.to_string_lossy().to_string(), server());
     b2.set_listener(Arc::new(Quiet));
-    rt.block_on(b2.sign_in(hb.clone(), "correct horse battery".into(), None, None)).expect("second phone signs in");
+    rt.block_on(b2.sign_in(hb.clone(), "Correct-Horse-9".into(), None, None)).expect("second phone signs in");
     rt.block_on(b2.start()).expect("start");
     wait_for(&rt, "Ana notes the change", || {
         rt.block_on(a.check_devices(vec![idb.clone()]));
@@ -705,6 +705,9 @@ struct Line {
     port: u16,
     up: Arc<std::sync::atomic::AtomicBool>,
     open: Arc<std::sync::Mutex<Vec<std::net::TcpStream>>>,
+    /// How often something was said on it, either way, and how much.
+    said: Arc<std::sync::atomic::AtomicUsize>,
+    bytes: Arc<std::sync::atomic::AtomicUsize>,
 }
 
 impl Line {
@@ -716,6 +719,8 @@ impl Line {
         let up = Arc::new(AtomicBool::new(true));
         let open: Arc<std::sync::Mutex<Vec<std::net::TcpStream>>> = Default::default();
         let (up2, open2) = (up.clone(), open.clone());
+        let (said, bytes) = (Arc::new(std::sync::atomic::AtomicUsize::new(0)), Arc::new(std::sync::atomic::AtomicUsize::new(0)));
+        let (said2, bytes2) = (said.clone(), bytes.clone());
         std::thread::spawn(move || {
             for near in listener.incoming().flatten() {
                 if !up2.load(Ordering::SeqCst) {
@@ -729,14 +734,23 @@ impl Line {
                     held.push(far.try_clone().unwrap());
                 }
                 for (mut from, mut into) in [(near.try_clone().unwrap(), far.try_clone().unwrap()), (far, near)] {
+                    let (said, bytes) = (said2.clone(), bytes2.clone());
                     std::thread::spawn(move || {
-                        let _ = std::io::copy(&mut from, &mut into);
+                        use std::io::{Read, Write};
+                        let mut buf = [0u8; 16 * 1024];
+                        while let Ok(n @ 1..) = from.read(&mut buf) {
+                            said.fetch_add(1, Ordering::SeqCst);
+                            bytes.fetch_add(n, Ordering::SeqCst);
+                            if into.write_all(&buf[..n]).is_err() {
+                                break;
+                            }
+                        }
                         let _ = into.shutdown(std::net::Shutdown::Both);
                     });
                 }
             }
         });
-        Line { port, up, open }
+        Line { port, up, open, said, bytes }
     }
 
     fn cut(&self) {
@@ -762,6 +776,48 @@ fn on_a_bad_line(rt: &tokio::runtime::Runtime) -> (Line, Arc<Engine>, Arc<Engine
     let his = b.send_text(chat.clone(), "From Ben".into(), None).unwrap();
     wait_for(rt, "Ana reads his", || a.messages(chat.clone(), None, 50).iter().any(|m| m.body == "From Ben"));
     (line, a, b, chat, hers, his)
+}
+
+/// Out of sight with its stream let go, a phone says nothing at all; what came is fetched when an alert wakes it (refresh), and
+/// everything flows again at once when Parley is opened.
+#[test]
+fn out_of_sight_the_phone_is_quiet_and_misses_nothing() {
+    use std::sync::atomic::Ordering::SeqCst;
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (line, a, b, chat, hers, _) = on_a_bad_line(&rt);
+    let ticks = |id: &str| a.messages(chat.clone(), None, 50).iter().find(|m| m.id == id).map(|m| m.ticks.clone()).unwrap_or_default();
+    let _ = hers;
+    let count = |what: &str, secs: u64| {
+        let (n, m) = (line.said.load(SeqCst), line.bytes.load(SeqCst));
+        std::thread::sleep(Duration::from_secs(secs));
+        let (n, m) = (line.said.load(SeqCst) - n, line.bytes.load(SeqCst) - m);
+        println!("  {what}, {secs} s: {n} times, {m} bytes");
+        n
+    };
+    b.set_away(true);
+    std::thread::sleep(Duration::from_secs(3));
+    let held = count("stream held open", 120);
+    b.park(true);
+    std::thread::sleep(Duration::from_secs(3));
+    let let_go = count("stream let go", 120);
+    assert!(held >= 8 && let_go == 0, "held {held}, let go {let_go}");
+    // Not delivered while he hears nothing; an alert fetches it, and Ana sees that.
+    let sent = a.send_text(chat.clone(), "While you were out".into(), None).unwrap();
+    wait_for(&rt, "it is sent", || ticks(&sent) == "sent");
+    std::thread::sleep(Duration::from_secs(2));
+    assert_eq!(ticks(&sent), "sent");
+    rt.block_on(b.refresh());
+    assert!(b.messages(chat.clone(), None, 50).iter().any(|m| m.body == "While you were out"));
+    wait_for(&rt, "Ana sees it delivered", || ticks(&sent) == "delivered");
+    // Opened again: what came with no alert is there, and the next one arrives by itself.
+    a.send_text(chat.clone(), "And another".into(), None).unwrap();
+    std::thread::sleep(Duration::from_secs(1));
+    b.park(false);
+    b.set_away(false);
+    wait_for(&rt, "opened, it is there", || b.messages(chat.clone(), None, 50).iter().any(|m| m.body == "And another"));
+    std::thread::sleep(Duration::from_secs(1));
+    a.send_text(chat.clone(), "Live again".into(), None).unwrap();
+    wait_for(&rt, "the stream is back", || b.messages(chat.clone(), None, 50).iter().any(|m| m.body == "Live again"));
 }
 
 #[test]
@@ -876,7 +932,33 @@ fn second_device(rt: &tokio::runtime::Runtime, handle: &str) -> Arc<Engine> {
     std::fs::create_dir_all(&dir).unwrap();
     let e = Engine::new(dir.to_string_lossy().to_string(), server());
     e.set_listener(Arc::new(Quiet));
-    rt.block_on(e.sign_in(handle.to_string(), "correct horse battery".into(), None, None)).expect("the second device signs in");
+    rt.block_on(e.sign_in(handle.to_string(), "Correct-Horse-9".into(), None, None)).expect("the second device signs in");
     rt.block_on(e.start()).expect("start");
     e
+}
+
+/// What a message costs the server: `COUNT` of them each way between two phones, for reading the database's own counts beside it.
+/// cargo test --test live -- --ignored what_a_message_costs --nocapture
+#[test]
+#[ignore]
+fn what_a_message_costs() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (_line, a, b, chat, _, _) = on_a_bad_line(&rt);
+    std::thread::sleep(Duration::from_secs(4));
+    println!("READY");
+    std::thread::sleep(Duration::from_secs(3));
+    let count: usize = std::env::var("COUNT").ok().and_then(|c| c.parse().ok()).unwrap_or(50);
+    let t = Instant::now();
+    for n in 0..count {
+        for (from, to, who) in [(&a, &b, "a"), (&b, &a, "b")] {
+            let id = from.send_text(chat.clone(), format!("{who}{n}"), None).unwrap();
+            let start = Instant::now();
+            while !to.messages(chat.clone(), None, 5).iter().any(|m| m.id == id && !m.body.is_empty()) {
+                assert!(start.elapsed() < Duration::from_secs(20));
+                std::thread::sleep(Duration::from_millis(3));
+            }
+        }
+    }
+    println!("DONE {} ms a message", t.elapsed().as_millis() as usize / (2 * count));
+    std::thread::sleep(Duration::from_secs(4));
 }

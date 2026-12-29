@@ -1177,7 +1177,7 @@ fun YourDataScreen(nav: Navigator) {
         app.parley.android.ui.components.GroupTitle(t("settings.storage.usage"))
         Group {
             val usage = app.parley.android.data.Usage
-            LaunchedEffect(Unit) { while (true) { usage.refresh(context); kotlinx.coroutines.delay(5000) } }
+            LaunchedEffect(Unit) { while (true) { usage.refresh(context); app.parley.android.data.rest(5000) } }
             val rows = listOf(
                 t("settings.storage.sent") to usage.sent, t("settings.storage.received") to usage.received,
                 t("settings.storage.mediaSent") to usage.mediaSent, t("settings.storage.mediaReceived") to usage.mediaReceived,

@@ -1651,7 +1651,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         () => {},
       );
     };
-    const pinger = setInterval(checkIn, 20_000);
+    const pinger = setInterval(checkIn, 30_000);
     document.addEventListener("visibilitychange", checkIn);
     window.addEventListener("online", checkIn);
     es.onopen = () => {

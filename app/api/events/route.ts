@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { addConnection, forgetConnection, isOnline, isOnlineHere, keptPosition, missedSince, remoteSeen, removeConnection, sessionOnline, type Connection } from "@/lib/server/bus";
+import { addConnection, forgetConnection, isOnline, isAttentiveHere, keptPosition, missedSince, remoteSeen, removeConnection, sessionOnline, type Connection } from "@/lib/server/bus";
 import { currentSession, sessionAliveCached, touchLastSeen } from "@/lib/server/accounts";
 import { broadcastPresence, markDeliveredFor } from "@/lib/server/engine";
 import { releaseWhenOnline } from "@/lib/server/scheduled";
@@ -42,11 +42,14 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const as = url.searchParams.get("as");
   if (as && as !== userId) return new Response(null, { status: 409, headers: { "Cache-Control": "no-store" } });
+  // A phone's app connecting again while it is out of sight: it isn't its person coming online (Connection.away).
+  const away = url.searchParams.get("away") === "1";
   const clientId = (url.searchParams.get("client") ?? "").slice(0, 64) || randomUUID();
   const connId = randomUUID();
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   let closed = false;
   let controllerRef: ReadableStreamDefaultController<Uint8Array> | undefined;
+  let conn: Connection | undefined;
 
   const close = () => {
     if (closed) return;
@@ -61,8 +64,11 @@ export async function GET(request: Request) {
       // The device that asked for earlier messages can't take them once it stops listening.
       if (requesterGone) await requesterLeft(userId, sessionId);
       if (lastTab) {
-        await touchLastSeen(userId);
-        await broadcastPresence(userId);
+        // Put away before it closed: their contacts saw them go then (../alive), and that is when they were last seen.
+        if (!conn?.away) {
+          await touchLastSeen(userId);
+          await broadcastPresence(userId);
+        }
         await connectionLost(userId);
       }
     })().catch((err: unknown) => console.error("events: closing a tab failed", err));
@@ -83,9 +89,10 @@ export async function GET(request: Request) {
         if (id) controller.enqueue(encoder.encode(`id: ${id}\n`));
         controller.enqueue(frame(event));
       };
-      const wasOnline = isOnlineHere(userId);
-      const conn: Connection = { id: connId, userId, clientId, sessionId, send: push, end: close, seen: Date.now() };
-      addConnection(conn);
+      const wasOnline = isAttentiveHere(userId);
+      const opened: Connection = { id: connId, userId, clientId, sessionId, send: push, end: close, seen: Date.now(), away };
+      conn = opened;
+      addConnection(opened);
       // A dropped stream is opened again after a second, not the browser's usual three, so a short drop (a phone's network
       // changing, an idle connection closed on the way) is over before "Connecting…" would show.
       controller.enqueue(encoder.encode("retry: 1000\n\n"));
@@ -105,7 +112,7 @@ export async function GET(request: Request) {
         await reopenEarlier(userId, sessionId);
         for (const event of await openRequestsFor(userId, sessionId)) push({ type: "history", event });
         for (const event of await openResendsFor(userId, sessionId)) push({ type: "resend", event });
-        if (!wasOnline) {
+        if (!wasOnline && !away) {
           await broadcastPresence(userId);
           // Messages booked "send when online" to this person go now (lib/server/scheduled.ts).
           await releaseWhenOnline(userId);
@@ -118,7 +125,7 @@ export async function GET(request: Request) {
           if (closed) return;
           // The latest check-in may have reached another machine, so the time is the newer of the two.
           void (async () => {
-            const seen = Math.max(conn.seen, await remoteSeen(userId, connId));
+            const seen = Math.max(opened.seen, await remoteSeen(userId, connId));
             if (Date.now() - seen > STALE_MS) return close();
             const alive = await sessionAliveCached(sessionId);
             if (closed) return;

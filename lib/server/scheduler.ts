@@ -33,7 +33,7 @@ import type { State } from "../types";
 // Scheduled messages, channel posts and status updates booked for later go on their own tick, every five seconds, so each goes
 // within about that of its time. The 30-second tick also drops the channel comment sheets that have stopped saying they are open.
 
-type Globals = typeof globalThis & { __parleyScheduler?: ReturnType<typeof setInterval>; __parleyDue?: ReturnType<typeof setInterval> };
+type Globals = typeof globalThis & { __parleyScheduler?: ReturnType<typeof setInterval>; __parleyDue?: ReturnType<typeof setInterval>; __parleyNextDue?: Map<string, { version: string; next: number }> };
 const g = globalThis as Globals;
 
 // A timer's job runs to its end before the next one starts, as each did when the database was synchronous.
@@ -48,10 +48,35 @@ function once(job: () => Promise<void>): () => void {
   };
 }
 
+// When a copy next has something to say: the first of its reminders, calls (five minutes before) and call-backs still to come,
+// or within their ten minutes now.
+export function nextDue(doc: Pick<State, "reminders" | "scheduled" | "callbacks">, now: number): number {
+  let next = Infinity;
+  const at = (time: number, ahead = 0) => {
+    if (time >= now - 10 * 60_000) next = Math.min(next, time - ahead);
+  };
+  for (const r of doc.reminders ?? []) at(r.at);
+  for (const c of doc.scheduled ?? []) at(c.at, 5 * 60_000);
+  for (const r of doc.callbacks ?? []) at(r.at);
+  return next;
+}
+
 async function tick() {
   const now = Date.now();
   // Only the saved copies whose latest scheduled call is not yet 10 minutes past (docs.call_at, kept by writeDoc).
-  const rows = await all<{ user_id: string; json: string }>("SELECT user_id, json FROM docs WHERE call_at IS NOT NULL AND call_at >= ?", [now - 10 * 60_000]);
+  const waiting = await all<{ user_id: string; version: string }>("SELECT user_id, xmin::text AS version FROM docs WHERE call_at IS NOT NULL AND call_at >= ?", [now - 10 * 60_000]);
+  const looked = (g.__parleyNextDue ??= new Map());
+  const there = new Set(waiting.map((w) => w.user_id));
+  for (const id of looked.keys()) if (!there.has(id)) looked.delete(id);
+  // A copy unchanged since it was last read, with nothing due before its next time, isn't read again: a call booked for next
+  // week had its person's whole copy read twice a minute until then.
+  const ids = waiting.filter((w) => {
+    const known = looked.get(w.user_id);
+    return !known || known.version !== w.version || known.next <= now;
+  });
+  const versions = new Map(ids.map((w) => [w.user_id, w.version]));
+  const rows: { user_id: string; json: string }[] = [];
+  for (let i = 0; i < ids.length; i += 200) rows.push(...(await all<{ user_id: string; json: string }>("SELECT user_id, json FROM docs WHERE user_id = ANY(?::text[])", [ids.slice(i, i + 200).map((w) => w.user_id)])));
   for (const row of rows) {
     // One copy that doesn't read must not stop the others from being checked.
     let doc: State;
@@ -60,6 +85,7 @@ async function tick() {
     } catch {
       continue;
     }
+    looked.set(row.user_id, { version: versions.get(row.user_id) ?? "", next: nextDue(doc, now) });
     // Reminders about messages and events: the alert's words are sealed for the person's own devices (Reminder in
     // lib/types.ts), so the push carries them sealed, with a plain "Reminder" for a device that can't open them. The service
     // worker opens them on the device (public/sw.js).

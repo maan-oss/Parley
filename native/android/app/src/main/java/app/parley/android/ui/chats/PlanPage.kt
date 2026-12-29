@@ -295,7 +295,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         while (true) {
             val got = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planPage(id, key) }.getOrDefault("") }
             if (got.isNotEmpty()) { page = got; mineNow = null }
-            kotlinx.coroutines.delay(30_000)
+            app.parley.android.data.rest(30_000)
         }
     }
     val top = app.parley.android.ui.components.pageTop()

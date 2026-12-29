@@ -356,7 +356,7 @@ internal fun BusinessDetails(userId: String, card: JSONObject, preview: Boolean,
     var week by remember { mutableStateOf(false) }
     var tries by remember { mutableStateOf(0) }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(30_000); now = System.currentTimeMillis() } }
+    LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(30_000); now = System.currentTimeMillis() } }
     val count = card.optInt("items")
     var failedLoad by remember { mutableStateOf(false) }
     val items by produceState<List<JSONObject>?>(null, userId, count, tries) {

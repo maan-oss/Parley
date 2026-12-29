@@ -420,7 +420,7 @@ fun BoardTile(chatId: String) {
     LaunchedEffect(chatId) {
         while (true) {
             BoardStore.refresh(chatId)
-            delay(15_000)
+            app.parley.android.data.rest(15_000)
         }
     }
     val board = (live as? BoardLive.Ready)?.board
@@ -492,7 +492,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
     LaunchedEffect(chatId) {
         while (true) {
             BoardStore.refresh(chatId)
-            delay(8_000)
+            app.parley.android.data.rest(8_000)
         }
     }
     val board = (live as? BoardLive.Ready)?.board
@@ -969,7 +969,7 @@ internal fun StartHere(chatId: String, modifier: Modifier = Modifier) {
     val c = P.colors
     val prefs = remember { ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE) }
     var gone by remember(chatId) { mutableStateOf(prefs.getString("start-here:$chatId", null)) }
-    LaunchedEffect(chatId) { while (true) { BoardStore.refresh(chatId); delay(20_000) } }
+    LaunchedEffect(chatId) { while (true) { BoardStore.refresh(chatId); app.parley.android.data.rest(20_000) } }
     val board = (BoardStore.live[chatId] as? BoardLive.Ready)?.board
     val me = ParleyApp.instance.repo.me.value?.id.orEmpty()
     val first = board?.entries?.firstOrNull { it.id == board.start }?.takeIf { it.by != me && it.id != gone && me !in it.seen }

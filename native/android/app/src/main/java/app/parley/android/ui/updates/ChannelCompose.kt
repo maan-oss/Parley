@@ -262,7 +262,7 @@ private fun whenSheet(title: String, words: String, item: JSONObject?, id: Strin
         val scope = rememberCoroutineScope()
         val opened = remember { System.currentTimeMillis() }
         var now by remember { mutableLongStateOf(opened) }
-        LaunchedEffect(Unit) { while (true) { delay(15_000); now = System.currentTimeMillis() } }
+        LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(15_000); now = System.currentTimeMillis() } }
         // An hour on, on the next five minutes; a booked post opens on its own time.
         var at by remember { mutableLongStateOf(item?.optLong("sendAt")?.takeIf { it > opened + MINUTE } ?: (Math.ceil((opened + 60 * MINUTE) / (5.0 * MINUTE)).toLong() * 5 * MINUTE)) }
         var body by remember { mutableStateOf(words) }

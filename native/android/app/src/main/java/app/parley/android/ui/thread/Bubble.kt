@@ -1221,7 +1221,7 @@ internal fun PlanCardBlock(id: String, key: String, link: String, mine: Boolean,
         while (true) {
             val got = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.openPlan(id, key) }
             if (got.isNotEmpty()) value = got
-            kotlinx.coroutines.delay(30_000)
+            app.parley.android.data.rest(30_000)
         }
     }
     val ready = live?.takeIf { it.startsWith("{") }?.let { runCatching { org.json.JSONObject(it) }.getOrNull() }

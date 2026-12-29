@@ -89,7 +89,7 @@ private fun scheduleSheet(chatId: String, words: String, direct: Boolean, replyT
         val scope = rememberCoroutineScope()
         val opened = remember { System.currentTimeMillis() }
         var now by remember { mutableLongStateOf(opened) }
-        LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(15_000); now = System.currentTimeMillis() } }
+        LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(15_000); now = System.currentTimeMillis() } }
         // Opens on an hour from now, on the next five minutes.
         var at by remember { mutableLongStateOf(Math.ceil((opened + 60 * MIN) / (5.0 * MIN)).toLong() * 5 * MIN) }
         var busy by remember { mutableStateOf(false) }

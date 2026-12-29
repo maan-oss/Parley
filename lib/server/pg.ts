@@ -52,7 +52,10 @@ function connect(): Sql {
 // The transaction this code runs inside, if any. Statements inside tx() use it without being passed it. The scope ends when
 // the function given to tx() finishes. Work that outlives it (a timer set inside, or a call made without await) carries the
 // scope along, but by then its connection has been returned to the pool, so it must go back to the pool too.
-type Scope = { sql: Sql; open: boolean };
+// `versions`: each copy's version as this transaction has read it (docs.ts entryOf), kept where it can't change under it: any copy
+// under a serializable transaction (`still`), and one whose row this transaction has locked.
+type Versions = { map: Map<string, string>; still: boolean; locked: Set<string> };
+type Scope = { sql: Sql; open: boolean; versions: Versions };
 const inTransaction = new AsyncLocalStorage<Scope>();
 // The sends waiting for the enclosing transaction to commit. Set while a top-level transaction runs.
 const pendingSends = new AsyncLocalStorage<(() => void)[]>();
@@ -63,6 +66,12 @@ const pendingUndos = new AsyncLocalStorage<(() => void)[]>();
 function openScope(): Sql | undefined {
   const scope = inTransaction.getStore();
   return scope?.open ? scope.sql : undefined;
+}
+
+// The versions this transaction has read. Undefined outside one.
+export function txVersions(): Versions | undefined {
+  const scope = inTransaction.getStore();
+  return scope?.open ? scope.versions : undefined;
 }
 
 // True inside tx(), where effects must wait for the commit (see afterCommit).
@@ -150,7 +159,7 @@ export async function tx<T>(fn: () => Promise<T>, options: { readCommitted?: boo
     try {
       const out = await pendingSends.run(sends, () =>
         pendingUndos.run(undos, () => connect().begin(level, (trx) => {
-          const scope: Scope = { sql: trx as unknown as Sql, open: true };
+          const scope: Scope = { sql: trx as unknown as Sql, open: true, versions: { map: new Map(), still: !options.readCommitted, locked: new Set() } };
           return inTransaction.run(scope, async () => {
             try {
               return await fn();

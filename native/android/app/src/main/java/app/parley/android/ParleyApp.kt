@@ -32,11 +32,13 @@ class ParleyApp : Application() {
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 foreground = true
+                app.parley.android.data.Front.shown(true)
                 repo.foreground(true)
             }
             override fun onStop(owner: LifecycleOwner) {
                 foreground = false
                 repo.foreground(false)
+                app.parley.android.data.Front.shown(false)
             }
         })
     }

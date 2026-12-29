@@ -174,7 +174,7 @@ export function addConnection(c: Connection) {
   link(bySession, c.sessionId, c);
   const n = net();
   if (!n) return;
-  const entry: Entry = { n: NODE, c: c.clientId, s: c.sessionId, u: c.userId, t: c.seen };
+  const entry: Entry = { n: NODE, c: c.clientId, s: c.sessionId, u: c.userId, t: c.seen, ...(c.away ? { a: 1 } : {}) };
   const value = JSON.stringify(entry);
   listen(n)
     .then(() =>
@@ -290,6 +290,12 @@ export async function remoteSeen(userId: string, connId: string): Promise<number
 // Whether a person has a tab open on this machine (no waiting; for decisions that are local by nature).
 export function isOnlineHere(userId: string): boolean {
   return (byUser.get(userId)?.size ?? 0) > 0;
+}
+
+// The same, for a tab that is in sight (not Connection.away).
+export function isAttentiveHere(userId: string): boolean {
+  for (const c of byUser.get(userId) ?? []) if (!c.away) return true;
+  return false;
 }
 
 // Whether a person has a tab open anywhere.

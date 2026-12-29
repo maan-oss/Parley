@@ -275,7 +275,7 @@ internal fun OwnStickerArtwork(id: String, modifier: Modifier) {
 @Composable
 internal fun stickerClock(playing: Boolean = true): State<Int>? {
     val still = app.parley.android.ui.theme.LocalReduceMotion.current || app.parley.android.ui.theme.PowerSave.loops || !playing
-    val tick = produceState(0, still) { if (!still) while (true) { delay(83); value = value + 1 } }
+    val tick = produceState(0, still) { if (!still) while (true) { app.parley.android.data.rest(83); value = value + 1 } }
     return if (still) null else tick
 }
 

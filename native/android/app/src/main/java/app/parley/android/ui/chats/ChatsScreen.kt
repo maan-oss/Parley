@@ -191,7 +191,7 @@ fun ChatsScreen(nav: Navigator) {
     val meId = me?.id.orEmpty()
     val scope = rememberCoroutineScope()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
+    LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(30_000); now = System.currentTimeMillis() } }
     var query by remember { mutableStateOf("") }
     // Kept while the app runs (a chat opened and left again), never past it: opened afresh, the list is on what Settings says.
     var filter by ListFilter::now
@@ -321,7 +321,7 @@ fun ChatsScreen(nav: Navigator) {
     LaunchedEffect(Unit) {
         while (true) {
             signInList = repo.actionList("recentSignIns", "[]")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }.orEmpty()
-            delay(120_000)
+            app.parley.android.data.rest(120_000)
         }
     }
     val signIns = signInList.filter { it.optString("id") !in seenSignIns }

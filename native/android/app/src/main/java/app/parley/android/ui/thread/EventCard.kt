@@ -148,7 +148,7 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
     val info = remember(m.metaJson) { runCatching { JSONObject(m.metaJson) }.getOrDefault(JSONObject()) }
     val times = EventTimes(ev.startsAt, ev.endsAt, info.optString("repeat"))
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { kotlinx.coroutines.delay(60_000); now = System.currentTimeMillis() } }
+    LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(60_000); now = System.currentTimeMillis() } }
     val startsAt = times.next(now)
     val endsAt = startsAt + times.length
     val past = times.past(now)

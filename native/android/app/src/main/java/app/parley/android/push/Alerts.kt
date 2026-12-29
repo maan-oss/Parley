@@ -58,7 +58,7 @@ object Alerts {
 
     fun send(context: Context, token: String) {
         val key = sealKey(context)
-        CoroutineScope(Dispatchers.IO).launch { ParleyApp.instance.repo.engine.registerPush("android", token, key) }
+        CoroutineScope(Dispatchers.IO).launch { app.parley.android.data.Front.alerted = ParleyApp.instance.repo.engine.registerPush("android", token, key) }
     }
 
     fun open(context: Context, sealed: String): JSONObject? = try {
@@ -242,9 +242,11 @@ class ParleyMessaging : FirebaseMessagingService() {
         // With the app open, the chat itself shows the message (and rings for a call); an alert is only for when it's away.
         if (ParleyApp.instance.foreground) return
         val ring = fields.opt("ring")
-        if (ring == true || ring == "1" || ring == "true") return Ring.show(this, fields)
+        if (ring == true || ring == "1" || ring == "true") { app.parley.android.data.Front.ringing(); return Ring.show(this, fields) }
         // A chat's message: opened here, then shown with its words and the face of who wrote it. What can't be is as the server said it.
         val chat = ChatAlert.chatOf(fields)
+        // With alerts off it is still fetched, so it is here when Parley opens and its sender sees it was delivered.
+        if (chat != null && !Alerts.allowed(this)) { runCatching { kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(7_000) { ParleyApp.instance.repo.engine.refresh() } } }; return }
         val shown = chat != null && Alerts.allowed(this) && runCatching { kotlinx.coroutines.runBlocking { ChatAlert.show(this@ParleyMessaging, chat) } }.onFailure { android.util.Log.w("Alerts", "not opened: $it") }.getOrDefault(false)
         if (!shown) Alerts.show(this, fields)
     }

@@ -474,7 +474,7 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
             if (ageCodeForTest) { ageCodeForTest = false; code = code?.let { Code(it.token, 0) } }
             val c = code
             if (c != null && c.ends - System.currentTimeMillis() <= 1000) next(c.ends == 0L)
-            delay(250)
+            app.parley.android.data.rest(250)
         }
     }
     // The lasting link, for a picture, Copy link and Share link: a code that ends in two minutes is no use in a photo.

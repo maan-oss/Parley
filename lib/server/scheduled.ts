@@ -6,7 +6,7 @@ import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { clearMeta } from "../e2e/envelope";
 import type { Op } from "../ops";
 import { isWhenOnline, WHEN_ONLINE } from "../when-online";
-import { isOnline } from "./bus";
+import { isAttentive } from "./bus";
 import { isRepeat, MAX_SERIES, SERIES_AHEAD, type Repeat } from "../repeat";
 
 // Scheduled messages (text only). The browser seals the text when it is booked, so the server keeps only the sealed
@@ -221,7 +221,7 @@ export async function releaseWhenOnline(userId: string): Promise<void> {
 async function releaseIfSomeoneOnline(id: string, chatId: string, senderId: string): Promise<void> {
   const others = await all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND user_id <> ?", [chatId, senderId]);
   for (const other of others) {
-    if (!(await isOnline(other.user_id))) continue;
+    if (!(await isAttentive(other.user_id))) continue;
     await run("UPDATE scheduled_messages SET send_at = ? WHERE id = ? AND send_at = ?", [Date.now(), id, WHEN_ONLINE]);
     return;
   }

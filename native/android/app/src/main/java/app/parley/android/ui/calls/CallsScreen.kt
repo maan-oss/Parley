@@ -93,7 +93,7 @@ fun CallsScreen(nav: Navigator) {
     var tab by rememberSaveable { mutableStateOf("all") }
     var needle by rememberSaveable { mutableStateOf("") }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
+    LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(30_000); now = System.currentTimeMillis() } }
     val looking = needle.isNotBlank()
     val favorites = remember(app.parley.android.ui.changedTick(), chats) {
         val arr = runCatching { JSONArray(repo.engine.single("favorites")) }.getOrNull()

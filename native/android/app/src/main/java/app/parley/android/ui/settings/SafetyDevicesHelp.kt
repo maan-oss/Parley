@@ -374,7 +374,7 @@ object LinkDevice {
         var round by remember { mutableStateOf(0) }
         val current = remember { mutableStateOf<String?>(null) }
         var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-        LaunchedEffect(Unit) { while (true) { delay(1000); now = System.currentTimeMillis() } }
+        LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(1000); now = System.currentTimeMillis() } }
         LaunchedEffect(round) {
             phase = "loading"
             val res = repo.action("startDeviceLink", "[]")

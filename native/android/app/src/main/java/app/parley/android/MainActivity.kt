@@ -98,7 +98,7 @@ class MainActivity : ComponentActivity() {
             val system = isSystemInDarkTheme()
             // On a schedule: dark between its two times (minutes into the day), on this phone's clock.
             val minuteState = androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
-            LaunchedEffect(Unit) { while (true) { val c = java.util.Calendar.getInstance(); minuteState.intValue = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE); kotlinx.coroutines.delay(30_000) } }
+            LaunchedEffect(Unit) { while (true) { val c = java.util.Calendar.getInstance(); minuteState.intValue = c.get(java.util.Calendar.HOUR_OF_DAY) * 60 + c.get(java.util.Calendar.MINUTE); app.parley.android.data.rest(30_000) } }
             // Signed out, everything is the first run's black (ui/auth/Night.kt), drawers and the phone's bars too.
             val inside by app.parley.android.ParleyApp.instance.repo.signedIn.collectAsStateWithLifecycle()
             val dark = !inside || when (settings.optString("theme", "light")) {

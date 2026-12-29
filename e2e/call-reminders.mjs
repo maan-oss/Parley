@@ -107,14 +107,14 @@ try {
     await A.getByRole("heading", { name: "Call info", exact: true }).waitFor({ timeout: T });
     await A.getByRole("button", { name: "Message", exact: true }).click();
     await A.waitForURL(/\/chats\//, { timeout: T });
-    await A.locator("[data-call-row]").getByText(/^Reminder · /).waitFor({ timeout: T });
+    await A.locator("[data-call-row]").getByText(/^Reminder · /).filter({ visible: true }).last().waitFor({ timeout: T });
     await A.waitForTimeout(400);
     await shot(A, "3-bubble-reminder");
   });
 
   let due = 0;
   await check("tapping it moves the reminder to a day and time picked", async () => {
-    await A.locator("[data-call-row]").getByText(/^Reminder · /).click();
+    await A.locator("[data-call-row]").getByText(/^Reminder · /).filter({ visible: true }).last().click();
     const sheet = A.getByRole("dialog", { name: "Remind me to call Ben back" });
     await sheet.getByText(/^Reminder set for /).waitFor({ timeout: T });
     await sheet.getByRole("button", { name: "Remove reminder", exact: true }).waitFor({ timeout: T });
