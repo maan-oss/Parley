@@ -108,6 +108,8 @@ try {
   await A.reload();
   await A.goto(`${BASE}/chats`);
   await A.getByRole("button", { name: "More", exact: true }).first().click();
+  await A.waitForTimeout(500);
+  await A.getByRole("menuitem", { name: "More", exact: true }).click();
   await A.getByText("Starred messages", { exact: true }).click();
   await A.getByRole("heading", { name: "Starred messages" }).waitFor({ timeout: T });
   let starred = 0;

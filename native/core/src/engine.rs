@@ -35,6 +35,8 @@ struct Copy {
     singles: HashMap<String, Value>,
     presence: HashMap<String, (bool, Value)>,
     cursor: String,
+    /// Chats a message has come in that the last sync didn't know of: not read yet, whatever the server's count here says.
+    fresh: HashSet<String>,
     /// Opened names of encrypted groups, by chat id.
     names: HashMap<String, String>,
     /// Opened photos of encrypted groups (their sealed references, as paths whose file keys are kept), by chat id.
@@ -47,6 +49,11 @@ impl Copy {
     fn user(&self, id: &str) -> Option<&Value> {
         self.users.iter().find(|u| u.get("id").and_then(|x| x.as_str()) == Some(id))
     }
+    /// How many wait to be read in a chat: at least one when a message has come that the last sync didn't know of.
+    fn unread(&self, chat: &Value) -> i64 {
+        i(chat, "unread").max(self.fresh.contains(s(chat, "id")) as i64)
+    }
+
     fn chat(&self, id: &str) -> Option<&Value> {
         self.chats.iter().find(|c| c.get("id").and_then(|x| x.as_str()) == Some(id))
     }
@@ -96,6 +103,8 @@ pub struct Inner {
     /// The app is out of sight and what comes will come as an alert: no stream is held, so the phone's radio can sleep.
     parked: AtomicBool,
     parked_changed: Notify,
+    /// How long (ms) after the last sync the next one asked for may wait: the shortest of what was asked (want_sync_after).
+    sync_gap: AtomicU64,
     typing_seq: AtomicU64,
     /// Files kept since this start, so the kept files are trimmed now and then rather than on every one.
     kept_writes: AtomicU64,
@@ -256,6 +265,7 @@ impl Engine {
             away: AtomicBool::new(false),
             parked: AtomicBool::new(false),
             parked_changed: Notify::new(),
+            sync_gap: AtomicU64::new(u64::MAX),
             typing_seq: AtomicU64::new(1),
             kept_writes: AtomicU64::new(0),
             calls: std::sync::Mutex::new(HashMap::new()),
@@ -3016,12 +3026,26 @@ impl Engine {
     pub fn mark_read(&self, chat_id: String) {
         let inner = self.inner.clone();
         self.rt.spawn(async move {
-            let unread = inner.copy.read().unwrap().chat(&chat_id).map(|c| i(c, "unread")).unwrap_or(0);
+            let unread = {
+                let copy = inner.copy.read().unwrap();
+                copy.chat(&chat_id).map(|c| copy.unread(c)).unwrap_or(0)
+            };
             if unread == 0 {
                 return;
             }
-            let _ = inner.api.commit(&json!({ "type": "read", "chatId": chat_id }), &inner.client_id).await;
-            inner.want_sync();
+            inner.copy.write().unwrap().fresh.remove(&chat_id);
+            if inner.api.commit(&json!({ "type": "read", "chatId": chat_id }), &inner.client_id).await.is_err() {
+                inner.want_sync();
+                return;
+            }
+            // Read, on the server too: it shows now, and the sync that says the same can wait a little.
+            if !inner.copy.read().unwrap().fresh.contains(&chat_id) {
+                if let Some(c) = inner.copy.write().unwrap().chats.iter_mut().find(|c| s(c, "id") == chat_id) {
+                    c["unread"] = json!(0);
+                }
+            }
+            inner.notify(EngineEvent::ChatsChanged);
+            inner.want_sync_after(900);
         });
     }
 
@@ -3626,6 +3650,11 @@ impl Inner {
     }
 
     fn want_sync(&self) {
+        self.want_sync_after(0);
+    }
+
+    fn want_sync_after(&self, gap_ms: u64) {
+        self.sync_gap.fetch_min(gap_ms, Ordering::SeqCst);
         self.sync_wanted.notify_one();
     }
 
@@ -3633,10 +3662,23 @@ impl Inner {
         let mut last: Option<std::time::Instant> = None;
         loop {
             self.sync_wanted.notified().await;
-            // A burst of events makes one sync; in a fast conversation, one about each second, as every message has shown already
-            // by then (handle_event "ops") and each sync goes over the whole account. The first after a quiet moment goes at once.
-            let since = last.map(|t| t.elapsed()).unwrap_or(Duration::MAX);
-            tokio::time::sleep(Duration::from_millis(900).saturating_sub(since).max(Duration::from_millis(60))).await;
+            // A burst of events makes one sync. Messages in a fast conversation, which have shown already (handle_event "ops"),
+            // make one about each second, as each goes over the whole account; anything else asks for it sooner.
+            loop {
+                let since = last.map(|t| t.elapsed()).unwrap_or(Duration::MAX);
+                // None said (it was taken by the sync before, just as this was asked for): now.
+                let gap = self.sync_gap.load(Ordering::SeqCst);
+                let left = Duration::from_millis(if gap == u64::MAX { 0 } else { gap }).saturating_sub(since);
+                if left.is_zero() {
+                    break;
+                }
+                tokio::select! {
+                    _ = tokio::time::sleep(left) => {}
+                    _ = self.sync_wanted.notified() => {}
+                }
+            }
+            tokio::time::sleep(Duration::from_millis(60)).await;
+            self.sync_gap.store(u64::MAX, Ordering::SeqCst);
             // One the line or the server dropped is asked for again: what it would have brought isn't said twice.
             let mut wait = 2;
             while !self.sync().await {
@@ -3660,8 +3702,11 @@ impl Inner {
         }
         let me = self.copy.read().unwrap().me_id();
         let have = self.have();
+        let fresh = self.copy.read().unwrap().fresh.clone();
         match self.api.sync(&cursor, &have, &me).await {
             SyncAnswer::Delta(delta) => {
+                // The server's count of what waits says it from here.
+                self.copy.write().unwrap().fresh.retain(|c| !fresh.contains(c));
                 self.apply_delta(delta).await;
                 self.open_drafts().await;
             }
@@ -4148,13 +4193,22 @@ impl Inner {
             "ops" => {
                 // New messages open and show at once; everything else (and the cursor) comes with the sync that follows.
                 let mut touched = HashSet::new();
+                // Only messages, in chats held here: they show from this, and the sync can wait a little if one has just been.
+                let mut calm = false;
                 if let Some(Value::Array(ops)) = ev.get("ops") {
+                    calm = {
+                        let copy = self.copy.read().unwrap();
+                        !ops.is_empty() && ops.iter().all(|o| s(o, "type") == "insert" && o.get("message").is_some_and(|m| copy.chats.iter().any(|c| s(c, "id") == s(m, "chatId"))))
+                    };
                     if ops.iter().any(|o| s(o, "type") == "profileKeys") {
                         self.keep_profile_keys().await;
                     }
                     let inserts: Vec<Value> = ops.iter().filter(|o| s(o, "type") == "insert").filter_map(|o| o.get("message").cloned()).collect();
                     if !inserts.is_empty() {
+                        let me = self.copy.read().unwrap().me_id();
+                        let fresh: Vec<String> = inserts.iter().filter(|m| s(m, "senderId") != me && s(m, "kind") != "system" && !b(m, "deleted")).map(|m| s(m, "chatId").to_string()).collect();
                         touched = self.open_and_store(inserts).await;
+                        self.copy.write().unwrap().fresh.extend(fresh);
                     }
                 }
                 for chat in &touched {
@@ -4163,7 +4217,7 @@ impl Inner {
                 if !touched.is_empty() {
                     self.notify(EngineEvent::ChatsChanged);
                 }
-                self.want_sync();
+                self.want_sync_after(if calm { 900 } else { 0 });
             }
             "rev" => self.want_sync(),
             "typing" => {
@@ -6117,7 +6171,7 @@ impl Inner {
                 let favorite = favorites.contains(&favorite_id.as_str());
                 let screen = c.get("screen").map(|x| s(x, "kind").to_string()).unwrap_or_default();
                 // Whether one of the unread messages names this person (the chat list marks it with @).
-                let unread = i(c, "unread");
+                let unread = copy.unread(c);
                 let mentioned = kind != "direct"
                     && unread > 0
                     && self.store.chat_messages(&id, None, unread.min(200)).iter().any(|(raw, opened)| {
@@ -6131,7 +6185,7 @@ impl Inner {
                     other_id: other,
                     online,
                     mode,
-                    unread: i(c, "unread") as i32,
+                    unread: unread as i32,
                     pinned: b(c, "pinned"),
                     archived: b(c, "archived"),
                     muted,
