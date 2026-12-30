@@ -1251,7 +1251,7 @@ html[data-scene-slow] .invite-page:has([data-invite-scene]) .plan-glass {
   background-color: color-mix(in oklab, var(--plan-deep) 72%, transparent);
 }
 /* The inks an invite's name can be written in. Gold is lit from above and has a light pass over it now and then. */
-.invite-gold, .invite-rose { padding-block: 0.14em; margin-block: -0.14em; background-clip: text; -webkit-background-clip: text; color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 8px rgb(0 0 0 / 0.42)); padding-inline: 0.12em; margin-inline: -0.12em; }
+.invite-gold, .invite-rose { padding-block: 0.14em; margin-block: -0.14em; background-clip: text; -webkit-background-clip: text; color: transparent !important; text-shadow: none !important; filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.5)) drop-shadow(0 1px 8px rgb(0 0 0 / 0.42)); padding-inline: 0.12em; margin-inline: -0.12em; }
 .invite-gold { background-image: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%), linear-gradient(180deg, #fff3cf 8%, #f0cd7b 42%, #c9943a 74%, #f3d48b 100%); background-size: 320% 100%, 100% 100%; background-repeat: no-repeat; background-position: 130% 0, 0 0; animation: invite-shine 6.5s ease-in-out 1.6s infinite; }
 .invite-rose { background-image: linear-gradient(180deg, #ffe9ee 10%, #ffb3c4 55%, #ff8ba6 100%); }
 .invite-cream { color: #fbeed3 !important; }

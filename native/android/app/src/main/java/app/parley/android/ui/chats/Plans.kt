@@ -269,7 +269,9 @@ internal fun PlanStage(cover: Int, photo: androidx.compose.ui.graphics.ImageBitm
         Box(Modifier.fillMaxSize().glassSource(source)) {
             Box(Modifier.fillMaxSize().inviteBack(invite).planCover(cover, photo, small = false))
             Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = away() }.planBackdrop(cover, photo))
-            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = 0.16f), 0.16f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.1f), 1f to PlanTint.deep(tint).copy(alpha = 0.55f))))
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = if (invite != null) 0.4f else 0.16f), 0.16f to Color.Transparent, 0.4f to Color.Black.copy(alpha = 0.1f), 1f to PlanTint.deep(tint).copy(alpha = 0.55f))))
+            // One long fade under an invite's words, with no edge to be seen, so they read on a bright picture as on a dark one.
+            if (invite != null) InviteFade(tint) { if (invite.shown) 1f else 0f }
         }
         // Over the picture and under the page. The tiles' glass is of the picture alone: what falls goes behind them and out again, and
         // their frost isn't worked out afresh for every frame of it.
@@ -855,6 +857,7 @@ internal class PlanDraft {
     var cardNew by mutableStateOf<ByteArray?>(null)
     /** The tune just chosen is to play as soon as it is the one there. */
     var playNext = false
+    fun wearAll(r: InviteDraw.Ready) { fx = r.fx; open = r.open; shade = r.shade; much = 1; font = r.font; ink = r.ink; if (tune != "own") tune = r.tune; wear(r.cover) }
     val style get() = InviteDraw.style(cover, photo != null || photoId != null, fx, open, shade, much)
     val tuneNow get() = InviteDraw.tune(cover, photo != null || photoId != null, tune, songNew?.name ?: songId)
     /** What is worn made to follow what was chosen, its clock going on. */
@@ -1218,11 +1221,11 @@ object PlanComposer {
      * it off.
      */
     private fun pickBackground(d: PlanDraft, onCamera: () -> Unit, onPhotos: () -> Unit) {
-        InviteSheets.show(t("chats.plan.addBackground")) { closeSheet -> Backgrounds(d, onCamera, onPhotos, closeSheet) }
+        InviteSheets.show(t("chats.plan.addBackground")) { closeSheet -> Backgrounds(d, onCamera, onPhotos, closeSheet = closeSheet) }
     }
     /** The backgrounds to choose from: in the sheet a new plan's first is added from, and in the studio. */
     @Composable
-    internal fun Backgrounds(d: PlanDraft, onCamera: () -> Unit, onPhotos: () -> Unit, closeSheet: () -> Unit) {
+    internal fun Backgrounds(d: PlanDraft, onCamera: () -> Unit, onPhotos: () -> Unit, onReady: () -> Unit = {}, closeSheet: () -> Unit) {
             val choose = { i: Int -> d.wear(i); closeSheet() }
             Column(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
                 // Your own first: white rounds with the picture inside in colour, named under, as Apple Invites has them.
@@ -1237,6 +1240,27 @@ object PlanComposer {
                     if (d.photo != null) Column(Modifier.widthIn(min = 68.dp).press(scaleTo = 0.94f) { choose(d.cover) }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(Modifier.size(66.dp).glass(P.colors, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.trash, Color(0xFFFF6B60), size = 26.dp, stroke = 1.9f) }
                         Txt(t("media.photo.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, maxLines = 1)
+                    }
+                }
+                // Whole designs, each alive with its own name on it: one tap wears all of it.
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Txt(t("settings.search.suggested"), P.type.headline.copy(fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp), color = Color.White, weight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 20.dp))
+                    androidx.compose.foundation.lazy.LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 20.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        items(InviteDraw.READY.size) { k ->
+                            val r = InviteDraw.READY[k]
+                            val on = d.chosen && d.photo == null && d.cover == r.cover && d.fx == r.fx && d.open == r.open
+                            val live = remember(k) { Invite(InviteStyle(InviteDraw.sceneOf(r.cover), r.fx, "none", r.shade), opened = true) }
+                            Box(
+                                Modifier.size(width = 150.dp, height = 236.dp)
+                                    .drawBehind { if (on) drawRoundRect(Color.White, topLeft = Offset(-4.dp.toPx(), -4.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width + 8.dp.toPx(), size.height + 8.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(26.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx())) }
+                                    .clip(RoundedCornerShape(22.dp)).planCover(r.cover, small = true).press(scaleTo = 0.97f, haptic = true) { d.wearAll(r); closeSheet(); onReady() }
+                                    .semantics { contentDescription = t("settings.search.suggested") + " " + Fmt.number(k + 1); selected = on },
+                            ) {
+                                InviteLayer(live, small = true)
+                                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.4f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.62f))))
+                                InkTxt(d.title.trim().ifEmpty { t("chats.plan.name") }, planTitleStyle(r.font, P.type.headline.copy(fontSize = 19.sp, lineHeight = 22.sp, letterSpacing = (-0.3).sp)), r.ink, Modifier.align(Alignment.BottomCenter).padding(start = 10.dp, end = 10.dp, bottom = 14.dp), maxLines = 3)
+                            }
+                        }
                     }
                 }
                 // The animated ones first, each alive on its tile.

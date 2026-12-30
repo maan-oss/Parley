@@ -1024,7 +1024,7 @@ private fun PanelSwitch(options: List<Pair<String, String>>, value: String, ligh
 
 /** ColourPicker: the colour itself, how dark it is, and (with `alpha`) how see-through, each slider drawn in what it changes. */
 @Composable
-internal fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, onMix: (String) -> Unit) {
+internal fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, room: Boolean = true, onMix: (String) -> Unit) {
     var mix by remember { mutableStateOf(toMix(inkOf(hex) ?: Color.White)) }
     var seen by remember { mutableStateOf(hex) }
     var ownDark by remember { mutableStateOf(false) }
@@ -1042,7 +1042,8 @@ internal fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, onMix: (S
             ownDark = true
             change(mix.copy(l = lightnessAt(v)))
         }
-        Box(Modifier.alpha(if (alpha) 1f else 0f)) {
+        // (`room`: the place is kept while there is none, where the colour picked can be of either kind.)
+        if (alpha || room) Box(Modifier.alpha(if (alpha) 1f else 0f)) {
             ColourSlider(t("media.editor.transparency"), ((1 - mix.a) / MOST_CLEAR).coerceIn(0f, 1f), Brush.horizontalGradient(listOf(mixColour(mix, 1f), mixColour(mix, 1 - MOST_CLEAR))), mixColour(mix), light, enabled = alpha) { v ->
                 change(mix.copy(a = 1 - v * MOST_CLEAR))
             }

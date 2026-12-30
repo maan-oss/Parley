@@ -260,6 +260,8 @@ export const PLAN_FONT_CLASS = [
   "font-[family-name:invite-10,serif] font-normal tracking-[-0.005em]",
   "font-[family-name:invite-11,serif] font-normal tracking-[0.005em]",
 ] as const;
+// A long name is set smaller, so it stays a name over the picture and not a wall in front of it.
+export const titleSize = (title: string): string => { const n = [...title].length; return n > 70 ? "text-[24px]" : n > 40 ? "text-[29px]" : "text-[34px]"; };
 // What its name is written in (PlanBody.ink): white, gold with a light that passes over it, rose, cream (globals.css).
 export const inkClass = (ink?: number): string => ["", "invite-gold", "invite-rose", "invite-cream"][ink ?? 0] ?? "";
 export const planFontClass = (font?: number): string => PLAN_FONT_CLASS[font && font > 0 && font < PLAN_FONT_CLASS.length ? font : 0];

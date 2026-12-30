@@ -17,7 +17,7 @@ import { InviteCountdown, InviteScene, InviteSeal, InviteWords, MusicBars, useIn
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
-import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, inkClass, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
+import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, inkClass, planFontClass, titleSize, usePlanPhoto, whenWords } from "./plan-parts";
 import { callOffPlan, changePlan, dropAnswer, letIn, makePlan, placeShots, removePhoto, sendAnswer, planSong } from "./plan-api";
 import { PlaceGlyph, PlaceMap } from "./plan-place";
 import type { PlanShots } from "./plan-form";
@@ -394,7 +394,9 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
       </div>
       {scene && <div className="pointer-events-none fixed inset-0 -z-10">
         <InviteScene look={scene} cover={plan.cover} photo={own.url} openedAt={unsealed ?? null} still={reduce} tosses={tosses} />
-        <div className={cn("absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-deep)_72%,transparent))] transition-opacity duration-700", !shown && "opacity-0")} />
+        <div className={cn("absolute inset-x-0 bottom-0 h-[82%] bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-deep)_30%,transparent)_14%,color-mix(in_oklab,var(--plan-deep)_60%,transparent)_30%,color-mix(in_oklab,var(--plan-deep)_76%,transparent)_52%,color-mix(in_oklab,var(--plan-deep)_86%,transparent))] transition-opacity duration-700", !shown && "opacity-0")} />
+        {/* And for the keys at the top, over a bright picture as over the night. */}
+        <div className={cn("absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgb(0_0_0/0.4),transparent)] transition-opacity duration-700", !shown && "opacity-0")} />
       </div>}
       {scene && (sealed || unsealed === null) && (
         <InviteSeal
@@ -414,14 +416,14 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
       )}
       {burst > 0 && <Confetti key={burst} />}
       {shown && <>
-      <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
-        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] max-md:opacity-0 md:min-h-[400px] md:rounded-[28px]", off && "md:opacity-85", scene && "min-h-[min(560px,64dvh)] opacity-0 md:min-h-[min(560px,64dvh)]")}>
+      <div className="relative mx-auto grid w-full max-w-[560px] md:px-4 md:pt-6">
+        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] [grid-area:1/1] max-md:opacity-0 md:min-h-[400px] md:rounded-[28px]", off && "md:opacity-85", scene && "min-h-[min(560px,64dvh)] opacity-0 md:min-h-[min(560px,64dvh)]")}>
           <span />
         </PlanCover>
         {/* A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one. */}
-        <span aria-hidden className="pointer-events-none absolute -inset-x-[5%] -bottom-[52px] h-[210px] bg-[radial-gradient(closest-side,rgb(0_0_0/0.46),rgb(0_0_0/0.3)_45%,transparent)]" />
-        <motion.div {...enter(0)} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
-          <h1 className={cn("pb-[5px] text-[34px] leading-[1.08] text-balance break-words", planFontClass(plan.font), !unsealed && inkClass(plan.ink), off && "line-through decoration-2 opacity-80")} dir="auto">
+        <motion.div {...enter(0)} className="relative z-0 flex flex-col self-end pt-[84px] [grid-area:1/1] items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.3),0_2px_22px_rgb(0_0_0/0.45)] md:px-10">
+          {!scene && <span aria-hidden className="pointer-events-none absolute inset-x-[-5%] top-[30px] -bottom-[52px] -z-10 bg-[radial-gradient(closest-side,rgb(0_0_0/0.46),rgb(0_0_0/0.3)_45%,transparent)]" />}
+          <h1 className={cn("pb-[5px] leading-[1.08]", titleSize(plan.title), " text-balance break-words", planFontClass(plan.font), !unsealed && inkClass(plan.ink), off && "line-through decoration-2 opacity-80")} dir="auto">
             {scene && unsealed ? <InviteWords text={plan.title} go ink={inkClass(plan.ink)} /> : plan.title}
           </h1>
           <span className="text-[16px] leading-snug opacity-95" suppressHydrationWarning>

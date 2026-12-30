@@ -48,6 +48,21 @@ internal object InviteDraw {
     val OPENINGS = listOf("envelope", "doors", "curtain", "lamp", "spin", "balloons", "dusk", "none")
     private val OWN = mapOf("palace" to ("wedding" to "doors"), "haldi" to ("garlands" to "curtain"), "diwali" to ("lamps" to "lamp"), "garba" to ("mandala" to "spin"), "eid" to ("lanterns" to "dusk"), "party" to ("fireworks" to "dusk"), "birthday" to ("balloons" to "balloons"))
 
+    /** Whole designs to start from, each a background with everything that suits it (invite-scenes.ts READY). */
+    class Ready(val cover: Int, val fx: String, val open: String, val shade: String?, val font: Int, val ink: Int, val tune: String)
+    val READY = listOf(
+        Ready(52, "wedding", "envelope", "#8c2440", 4, 1, "palace"),
+        Ready(24, "petals", "envelope", "#eab3c2", 6, 3, "palace"),
+        Ready(47, "stars", "envelope", "#23232a", 5, 1, "eid"),
+        Ready(53, "garlands", "curtain", null, 8, 0, "haldi"),
+        Ready(20, "sky", "lamp", null, 11, 3, "diwali"),
+        Ready(44, "confetti", "balloons", null, 2, 0, "party"),
+        Ready(25, "fireworks", "dusk", null, 10, 1, "party"),
+        Ready(17, "hearts", "doors", null, 6, 2, "palace"),
+        Ready(30, "snow", "envelope", "#2f5d48", 11, 1, "birthday"),
+        Ready(58, "balloons", "balloons", "#2f6fe0", 9, 0, "birthday"),
+    )
+
     /** What a plan says of its look, and the look that makes; null for a plain one: a picture that nothing moves over, and no seal. */
     fun style(cover: Int, own: Boolean, fx: String?, open: String?, shade: String?, much: Int): InviteStyle? {
         val scene = if (own) null else sceneOf(cover)
@@ -152,7 +167,7 @@ internal object InviteDraw {
                 "balloons" -> bunch()
                 "envelope" -> envelope()
                 // The wheel alone, whirled away to nothing.
-                "spin" -> if (s.fx != "mandala" && o < 1.6) { val k = inOut(max(0.0, o) / 1.4); val d = min(w * 1.22, h * 0.72) * (1 + k * 1.1); put("mandala", w / 2, h * 0.47, d, d, t * 0.1 + k * 4, 1.0, 1 - smooth((k - 0.35) / 0.65)) }
+                "spin" -> if (s.fx != "mandala" && o < 1) { val k = inOut(max(0.0, o)); val d = min(w * 1.22, h * 0.72) * (1 + k * 1.1); put("mandala", w / 2, h * 0.47, d, d, t * 0.1 + k * 4, 1.0, 1 - smooth((k - 0.35) / 0.65)) }
             }
         }
     }
@@ -215,6 +230,9 @@ internal object InviteDraw {
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
     private val at = Matrix()
     private val box = RectF()
+    private val from = android.graphics.Rect()
+    private val TAIL = doubleArrayOf(0.95, 0.5, 0.2)
+    private val THIN = doubleArrayOf(1.0, 0.75, 0.5)
     private val shape = Path()
     private val FIRE = intArrayOf(0xFFD166, 0xFF6F91, 0x7EC8FF, 0xFFF4E0, 0xBE8CFF, 0x78F0BE)
     private val WARM = 0xFFA446
@@ -222,6 +240,21 @@ internal object InviteDraw {
     private val THREADS = intArrayOf(0xFF4D8D, 0xFFB02E, 0x4096FF, 0xFFFFFF)
     private val PAPERS = intArrayOf(0xE92D5C, 0xFFF7E0, 0x205CE0, 0xFFC43D)
     private val HEARTS = intArrayOf(0xFF5C82, 0xFF96B0, 0xE0285C, 0xFFE2E8)
+    /** Each colour of heart painted once: lit from its upper left, deep at its foot, with a soft shine. */
+    private val hearts = HashMap<Int, Bitmap>()
+    private fun heartOf(rgb: Int): Bitmap = synchronized(hearts) {
+        hearts.getOrPut(rgb) {
+            Bitmap.createBitmap(144, 144, Bitmap.Config.ARGB_8888).also { b ->
+                fun at(q: Double): Int {
+                    fun c(v: Int): Int = (if (q > 0) v + (255 - v) * q else v * (1 + q)).roundToInt().coerceIn(0, 255)
+                    return (0xFF shl 24) or (c(rgb shr 16 and 255) shl 16) or (c(rgb shr 8 and 255) shl 8) or c(rgb and 255) }
+                val g = Canvas(b); g.translate(72f, 74f); g.scale(116f, 116f)
+                g.drawPath(HEART, Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = RadialGradient(-0.12f, -0.16f, 0.78f, intArrayOf(at(0.5), at(0.06), at(-0.42)), floatArrayOf(0f, 0.36f, 1f), Shader.TileMode.CLAMP) })
+                g.clipPath(HEART)
+                g.drawCircle(-0.3f, -0.3f, 0.2f, Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = RadialGradient(-0.3f, -0.3f, 0.2f, 0xCCFFFFFF.toInt(), 0x00FFFFFF, Shader.TileMode.CLAMP) })
+            }
+        }
+    }
     private val HEART = Path().apply { moveTo(0f, 0.46f); cubicTo(-0.16f, 0.3f, -0.56f, 0.06f, -0.56f, -0.2f); cubicTo(-0.56f, -0.52f, -0.16f, -0.58f, 0f, -0.26f); cubicTo(0.16f, -0.58f, 0.56f, -0.52f, 0.56f, -0.2f); cubicTo(0.56f, 0.06f, 0.16f, 0.3f, 0f, 0.46f); close() }
 
     private class Frame(val g: Canvas, val art: Map<String, Bitmap>, val w: Double, val h: Double, val u: Double, val t: Double, val o: Double, val m: Double, val shade: String?) {
@@ -363,9 +396,9 @@ internal object InviteDraw {
             val beat = 60.0 / 132
             val k = if (spins) spring(o, 4.6, 3.6) else 1.0
             val step = if (o > 0) max(0.0, 1 - ((o / beat) % 3) * 1.4) else 0.0
-            val s = mix(min(w * 1.22, h * 0.72), minOf(w * 0.86, h * 0.44, 460 * u), k) * (1 + step * 0.022)
+            val s = mix(min(w * 1.22, h * 0.72), minOf(w * 0.7, h * 0.31, 380 * u), k) * (1 + step * 0.022)
             val x = w / 2
-            val y = mix(h * 0.47, min(h * 0.235, 230 * u), k)
+            val y = mix(h * 0.47, min(h * 0.2, 180 * u), k)
             val turn = t * 0.1 + (if (o > 0) (if (spins) 5.2 * (1 - exp(-1.7 * o)) else 0.0) + o * 0.12 else 0.0)
             val there = if (spins) 1.0 else smooth((o - 0.4) / 1.1)
             light(x, y, s * 0.86, 0xFF603C, (0.3 + step * 0.12) * there)
@@ -458,25 +491,35 @@ internal object InviteDraw {
         }
 
         fun burst(x: Double, y: Double, r: Double, k: Double, i: Int, fire: IntArray) {
-            if (k < 0 || k > 2.2) return
+            if (k < 0 || k > 2.4) return
             val colour = fire[i % fire.size]
             val other = fire[(i * 5 + 2) % fire.size]
-            light(x, y, r * 1.3, colour, 0.5 * exp(-k * 5))
+            light(x, y, r * 2.1, colour, 0.5 * exp(-k * 4.2))
+            light(x, y, r * 0.5, 0xFFFAF0, 0.95 * exp(-k * 9))
             line.xfermode = glow.xfermode
-            line.strokeWidth = (mix(2.1, 0.9, clamp(k / 1.8)) * u).toFloat()
-            for (j in 0 until 58) {
-                val ring = if (j % 3 == 0) 0.55 else 1.0
-                val a = j / 58.0 * TAU + i
-                val f = r * ring * mix(0.86, 1.08, chance(i * 61 + j, 1))
-                val q = max(0.0, k - 0.09 - k * 0.05)
-                val d1 = f * (1 - exp(-3.1 * k)); val d0 = f * (1 - exp(-3.1 * q))
-                val x1 = x + cos(a) * d1; val y1 = y + sin(a) * d1 + 34 * u * k * k
-                val fade = clamp(1.25 - k / 1.7) * (if (k > 0.9) 0.55 + 0.45 * sin(k * 40 + j * 9) else 1.0)
+            for (j in 0 until 88) {
+                val ring = if (j % 4 == 0) 0.5 else 1.0
+                val c = if (ring < 1) other else colour
+                val a = j / 88.0 * TAU + i + (chance(i * 61 + j, 2) - 0.5) * 0.1
+                val f = r * (if (ring < 1) mix(0.2, 0.62, chance(i * 61 + j, 1)) else mix(0.55, 1.12, kotlin.math.sqrt(chance(i * 61 + j, 1))))
+                val fade = clamp(1.3 - k / 1.65) * (if (k > 1) 0.45 + 0.55 * max(0.0, sin(k * 46 + j * 9)) else 1.0)
                 if (fade <= 0.01) continue
-                val rgb = if (ring < 1) other else colour
-                line.color = ((fade * 0.9 * 255).toInt() shl 24) or rgb
-                g.drawLine((x + cos(a) * d0).toFloat(), (y + sin(a) * d0 + 34 * u * q * q).toFloat(), x1.toFloat(), y1.toFloat(), line)
-                if (j % 2 == 0) light(x1, y1, 4.4 * u, rgb, fade * 0.8)
+                val ca = cos(a); val sa = sin(a)
+                fun px(q: Double) = x + ca * f * (1 - exp(-3.1 * q))
+                fun py(q: Double) = y + sa * f * (1 - exp(-3.1 * q)) + 38 * u * q * q
+                // Its tail in three lengths, each fainter and finer than the one before it.
+                val long = 0.1 + k * 0.13
+                var lx = px(k); var ly = py(k)
+                val hx = lx; val hy = ly
+                for (q in 1..3) {
+                    val at = max(0.0, k - long * q / 3)
+                    val nx = px(at); val ny = py(at)
+                    line.color = ((fade * TAIL[q - 1] * 255).toInt().coerceIn(0, 255) shl 24) or c
+                    line.strokeWidth = (mix(2.3, 1.0, clamp(k / 1.8)) * THIN[q - 1] * u).toFloat()
+                    g.drawLine(lx.toFloat(), ly.toFloat(), nx.toFloat(), ny.toFloat(), line)
+                    lx = nx; ly = ny
+                }
+                if (j % 2 == 0) light(hx, hy, mix(7.0, 4.5, clamp(k)) * u, c, fade * 0.85)
             }
             line.xfermode = null
         }
@@ -490,10 +533,10 @@ internal object InviteDraw {
         fun fireworks() {
             if (o < 0) return
             val fire = fire()
-            val wait = 1.15 / m
+            val wait = 0.7 / m
             val shots = arrayListOf(doubleArrayOf(0.0, 0.5, 0.3, 190.0), doubleArrayOf(0.75, 0.2, 0.2, 120.0), doubleArrayOf(1.05, 0.8, 0.17, 130.0), doubleArrayOf(1.7, 0.46, 0.13, 110.0), doubleArrayOf(2.3, 0.74, 0.3, 120.0))
             val turn = floor((o - 2.9) / wait).toInt()
-            for (i in max(0, turn - 5)..turn) shots.add(doubleArrayOf(2.9 + i * wait + chance(i, 41) * 0.6, mix(0.12, 0.88, chance(i, 42)), mix(0.08, 0.27, chance(i, 43)), mix(70.0, 128.0, chance(i, 44))))
+            for (i in max(0, turn - 6)..turn) shots.add(doubleArrayOf(2.9 + i * wait + chance(i, 41) * 0.6, mix(0.12, 0.88, chance(i, 42)), mix(0.08, 0.27, chance(i, 43)), mix(84.0, 156.0, chance(i, 44))))
             shots.forEachIndexed { n, (at, fx, fy, r) ->
                 val k = o - at
                 val i = if (n < 5) n else (at * 7).roundToInt()
@@ -539,16 +582,16 @@ internal object InviteDraw {
         }
         fun heart(x: Double, y: Double, s: Double, turn: Double, rgb: Int, alpha: Double) {
             if (alpha <= 0.003) return
-            g.save()
-            g.translate(x.toFloat(), y.toFloat()); g.rotate(Math.toDegrees(turn).toFloat()); g.scale(s.toFloat(), s.toFloat())
-            ink.color = ((min(1.0, alpha) * 255).toInt() shl 24) or rgb
-            g.drawPath(HEART, ink)
-            g.restore()
+            val b = heartOf(rgb)
+            val wide = s * 144 / 116
+            picture.alpha = (min(1.0, alpha) * 255).toInt()
+            at.setScale((wide / 144).toFloat(), (wide / 144).toFloat()); at.postTranslate((-wide / 2).toFloat(), (-wide / 2).toFloat()); at.postRotate(Math.toDegrees(turn).toFloat()); at.postTranslate(x.toFloat(), y.toFloat())
+            g.drawBitmap(b, at, picture)
         }
         fun hearts() {
             val c = inks(HEARTS)
-            for (i in 0 until (20 * m * clamp(w / 420, 1.0, 2.0)).roundToInt()) {
-                val near = mix(0.5, 1.2, chance(i, 1))
+            for (i in 0 until (26 * m * clamp(w / 420, 1.0, 2.0)).roundToInt()) {
+                val near = mix(0.45, 1.5, chance(i, 1).pow(1.6))
                 val life = mix(8.0, 14.0, chance(i, 2)) / near
                 val p = ((t + chance(i, 3) * life) % life) / life
                 val beat = 1 + 0.09 * max(0.0, sin(t * 5 + i))
@@ -556,7 +599,7 @@ internal object InviteDraw {
             }
         }
         fun snow() {
-            for (i in 0 until (80 * m * clamp(w / 420, 1.0, 2.2)).roundToInt()) {
+            for (i in 0 until (150 * m * clamp(w / 420, 1.0, 2.2)).roundToInt()) {
                 val near = chance(i, 1).pow(1.6)
                 val span = h + 40 * u
                 val wide = w + 60 * u
@@ -564,12 +607,12 @@ internal object InviteDraw {
                 val x = ((chance(i, 3) * wide + sin(t * mix(0.4, 0.9, chance(i, 4)) + i) * mix(8.0, 26.0, near) * u + t * 5 * u * near) % wide + wide) % wide - 30 * u
                 val a = mix(0.45, 0.95, near) * smooth(o / 1.5)
                 // The nearest are soft, as out of focus; the rest are points.
-                if (near > 0.72) light(x, y, mix(7.0, 12.0, near) * u, 0xFFFFFF, a * 0.62)
-                else { ink.color = ((a * 255).toInt() shl 24) or 0xFFFFFF; g.drawCircle(x.toFloat(), y.toFloat(), (mix(0.9, 2.5, near) * u).toFloat(), ink) }
+                if (near > 0.72) light(x, y, mix(8.0, 15.0, near) * u, 0xFFFFFF, a * 0.55)
+                else { ink.color = ((a * 255).toInt() shl 24) or 0xFFFFFF; g.drawCircle(x.toFloat(), y.toFloat(), (mix(1.0, 3.1, near) * u).toFloat(), ink) }
             }
         }
         fun stars() {
-            twinkle(64 * clamp(w / 420, 1.0, 2.0), 0.72)
+            twinkle(120 * clamp(w / 420, 1.0, 2.0), 0.8)
             // One going across every few seconds.
             val i = floor(t / 4.6).toInt()
             val k = (t % 4.6) / 0.95
@@ -606,18 +649,58 @@ internal object InviteDraw {
         }
 
         fun envelope() {
-            if (o > 2.2) return
-            val lift = inOut((o - 0.34) / 0.85)
-            val gone = inOut((o - 1.05) / 1.0) * h * 1.16
+            if (o > 2.45) return
+            // The flap turns up on its fold while the envelope comes down the screen to make room for it; then all of it goes.
+            val turn = inOut((o - 0.3) / 1.0) * PI
+            val top = inOut((o - 0.36) / 1.05) * h * 0.36 + max(0.0, (o - 1.25) / 1.1).pow(2.4) * h * 1.2
+            if (top > h * 1.15) return
+            val flap = tall("env-front", h)
             picture.alpha = 255
-            fun lay(name: String, top: Double, tall: Double) { art[name]?.let { box.set(0f, top.toFloat(), w.toFloat(), (top + tall).toFloat()); g.drawBitmap(it, null, box, picture) } }
-            if (gone < h) lay("env-body", gone, tall("env-body", h))
-            if (lift >= 1) return
-            // The flap is hinged along the top of the screen: past upright it shows its lining, and is carried up out of sight.
-            val c = cos(lift * PI)
-            val leaf = tall("env-front", h) * max(0.004, abs(c))
-            if (c > 0) lay("env-front", 0.0, leaf)
-            else { g.save(); g.translate(0f, (gone + 60 * u).toFloat()); g.scale(1f, -1f); lay("env-lining", 0.0, leaf); g.restore() }
+            // In slices from the fold to the tip, each as near as it has come: the tip swings out towards whoever is looking.
+            fun leaf(name: String, dim: Double) {
+                val b = art[name] ?: return
+                val n = 44; val far = h * 1.5
+                fun near(d: Double) = far / (far - sin(turn) * d * flap)
+                fun y(d: Double) = cos(turn) * d * flap * near(d)
+                for (q in 0 until n) {
+                    val y0 = y(q / n.toDouble()); val y1 = y((q + 1.0) / n)
+                    val ww = w * near((q + 1.0) / n); val up = y1 < y0
+                    from.set(0, q * b.height / n, b.width, (q + 1) * b.height / n)
+                    // (Standing up, a slice is upside down too: its own top is nearer the fold.)
+                    g.save()
+                    g.translate(((w - ww) / 2).toFloat(), (top + y0 + if (up) 0.3 else -0.3).toFloat())
+                    if (up) g.scale(1f, -1f)
+                    box.set(0f, 0f, ww.toFloat(), (abs(y1 - y0) + 0.6).toFloat())
+                    g.drawBitmap(b, from, box, picture)
+                    g.restore()
+                }
+                // Its shade as it turns from the light, as one shape: down one side to the tip and up the other.
+                if (dim <= 0.01) return
+                shape.rewind()
+                for (q in 0..40) {
+                    val e = 1 - abs(q - 20) / 20.0
+                    val d = e * (FLAP / (FLAP + 0.06))
+                    val half = w * near(d) * 0.5 * (1 - e * 0.985)
+                    val x = (w / 2 + if (q < 20) -half else half).toFloat(); val yy = (top + y(d)).toFloat()
+                    if (q == 0) shape.moveTo(x, yy) else shape.lineTo(x, yy)
+                }
+                shape.close()
+                ink.color = ((dim * 255).toInt() shl 24) or 0x180A04
+                g.drawPath(shape, ink)
+            }
+            val out = smooth((o - 0.62) / 0.4) * (1 - smooth((o - 1.5) / 0.7))
+            if (turn > PI / 2) leaf("env-lining", 0.34 * sin(turn))
+            // What is inside lights the lining, and gets out as the mouth opens.
+            if (out > 0) { light(w / 2, top, w * 1.15, 0xFFCC8C, 0.5 * out); light(w / 2, top - 10 * u, w * 0.62, 0xFFE2B4, 0.22 * out) }
+            picture.alpha = 255
+            art["env-body"]?.let { box.set(0f, top.toFloat(), w.toFloat(), (top + tall("env-body", h)).toFloat()); g.drawBitmap(it, null, box, picture) }
+            if (out > 0) light(w / 2, top + 12 * u, w * 0.6, 0xFFD696, 0.3 * out)
+            if (turn <= PI / 2) leaf("env-front", 0.4 * sin(turn))
+            for (i in 0 until 34) {
+                val k = o - 0.7 - chance(i, 71) * 0.65
+                if (k <= 0 || k > 1.5) continue
+                glint(w / 2 + (chance(i, 72) - 0.5) * w * 0.62 * (0.5 + k) + sin(k * 4 + i) * 8 * u, top - (120 + 330 * chance(i, 73)) * u * (1 - exp(-1.7 * k)), mix(3.0, 9.0, chance(i, 74)) * u, sin(clamp(k / 1.5) * PI) * (0.6 + 0.4 * sin(t * 9 + i * 2)))
+            }
         }
     }
     private val PAPER = android.graphics.LinearGradient(0f, -0.72f, 0f, 0.66f, intArrayOf(0xFFC4551D.toInt(), 0xFFF39A3D.toInt(), 0xFFFFE3A1.toInt()), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)

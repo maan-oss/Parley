@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   const me = await currentUserId();
   if (!me || isGuestId(me)) return answer({ error: "session.signInAgain" }, 401);
-  if (!takeTurn(`plan:look:${me}`, 120, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
+  if (!takeTurn(`plan:look:${me}`, 240, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
   const body = (await jsonBody(req, Math.ceil(PLAN_CARD_BYTES * 1.4) + 4096)) as { look?: unknown; picture?: unknown; plan?: unknown } | null;
   const look = planLookFrom(body?.look);
   const who = await accountCard(me);

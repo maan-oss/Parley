@@ -12,7 +12,7 @@ import { PLAN_SCENE_FIRST } from "@/lib/plan-rules";
 import { useI18n } from "./i18n";
 import { Button, Segmented, Sheet, Spinner, Switch, useReduceMotion } from "./ui";
 import { InviteCountdown, InviteScene, InviteSeal, InviteWords, MusicBars, artFile, useInviteMusic, waxOf, type Tosses } from "./invite-scene";
-import { inkClass, planFontClass } from "./plan-parts";
+import { inkClass, planFontClass, titleSize } from "./plan-parts";
 
 // The design of an invite, all of it in one place: a small copy of the invite itself at the top, alive, and under it what can be changed,
 // a kind at a time. Everything is seen (or heard) the moment it is chosen; Done keeps it with the plan being made.
@@ -85,7 +85,7 @@ export interface StudioPlan {
   readSong?: () => Promise<ArrayBuffer | null>;
 }
 
-export function InviteStudio({ open, onClose, plan, design, onDesign, backgrounds }: { open: boolean; onClose: () => void; plan: StudioPlan; design: InviteDesign; onDesign: (change: Partial<InviteDesign>) => void; backgrounds: ReactNode }) {
+export function InviteStudio({ open, onClose, plan, design, onDesign, backgrounds }: { open: boolean; onClose: () => void; plan: StudioPlan; design: InviteDesign; onDesign: (change: Partial<InviteDesign>) => void; backgrounds: (replay: () => void) => ReactNode }) {
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [tab, setTab] = useState<Tab>("background");
@@ -129,13 +129,13 @@ export function InviteStudio({ open, onClose, plan, design, onDesign, background
       bodyClassName="flex! flex-col overflow-hidden!"
     >
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-      <div className="flex shrink-0 items-center justify-center pt-0.5 pb-3 md:w-[430px] md:pb-6" data-invite-studio={tab}>
+      <div className="flex shrink-0 items-center justify-center pt-0.5 pb-3 md:w-[440px] md:pe-14 md:pb-6" data-invite-studio={tab}>
         {tab === "link" ? (
           <LinkPicture plan={plan} design={design} />
         ) : (
           <div className="relative">
             <Phone>{full ? null : stage}</Phone>
-            <div className="absolute start-[calc(100%+12px)] bottom-1 flex flex-col gap-2.5 md:start-auto md:end-4 md:bottom-4">
+            <div className="absolute start-[calc(100%+12px)] bottom-1 flex flex-col gap-2.5">
               {tune && (
                 <button type="button" onClick={() => (music.on ? music.stop() : music.play())} aria-label={t("status.music.title")} aria-pressed={music.on} className="plan-glass grid size-11 place-items-center rounded-full transition-transform active:scale-90">
                   <MusicBars on={music.on} />
@@ -159,7 +159,7 @@ export function InviteStudio({ open, onClose, plan, design, onDesign, background
         <div ref={panel} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-1.5 pb-6 md:ps-1 md:pe-6" role="tabpanel" data-studio-panel>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ type: "spring", stiffness: 320, damping: 32 }} className="flex flex-col gap-5">
-              {tab === "background" && backgrounds}
+              {tab === "background" && backgrounds(() => setRun((r) => ({ n: r.n + 1, at: null })))}
               {tab === "effects" && <Effects cover={body.cover} photo={photo} design={design} look={look} still={reduce} onDesign={onDesign} />}
               {tab === "opening" && (
                 <Openings
@@ -265,10 +265,10 @@ function Stage({ plan, look, design, at, onOpened, still, by }: { plan: StudioPl
       }}
     >
       <InviteScene look={look ?? plain} cover={body.cover} photo={plan.photo} openedAt={at} still={still} tosses={tosses} />
-      <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-sheet,#000)_40%,rgb(0_0_0/0.62)))] transition-opacity duration-700", !shown && "opacity-0")} />
+      <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-[74%] bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,color-mix(in_oklab,var(--plan-sheet,#222)_46%,black)_16%,transparent)_16%,color-mix(in_oklab,color-mix(in_oklab,var(--plan-sheet,#222)_46%,black)_44%,transparent)_34%,color-mix(in_oklab,color-mix(in_oklab,var(--plan-sheet,#222)_46%,black)_70%,transparent)_52%,color-mix(in_oklab,color-mix(in_oklab,var(--plan-sheet,#222)_46%,black)_86%,transparent))] transition-opacity duration-700", !shown && "opacity-0")} />
       {shown && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-12 text-center [text-shadow:0_1px_14px_rgb(0_0_0/0.35)]">
-          <span className={cn("block max-w-full pb-[5px] text-[34px] leading-[1.08] font-bold text-balance break-words", planFontClass(design.font), !at && inkClass(design.ink))} dir="auto">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex flex-col items-center gap-[5px] px-6 pb-12 text-center [text-shadow:0_1px_14px_rgb(0_0_0/0.35)]">
+          <span className={cn("block max-w-full pb-[5px] leading-[1.08] font-bold text-balance break-words", titleSize(body.title), planFontClass(design.font), !at && inkClass(design.ink))} dir="auto">
             {at ? <InviteWords text={body.title || t("chats.plan.name")} go ink={inkClass(design.ink)} /> : body.title || t("chats.plan.name")}
           </span>
           {plan.when && <span className="text-[16px] leading-snug opacity-95">{plan.when}</span>}
@@ -513,9 +513,9 @@ function SongCutter({ file, onCut, onCancel }: { file: File; onCut: (song: OwnSo
   const cut = async () => {
     setBusy(true);
     setPlaying(false);
-    const { cutSong } = await import("@/lib/media/music");
+    const { cutPlain, cutSong } = await import("@/lib/media/music");
     const made = await cutSong(file, start, span);
-    const blob = made?.blob ?? (file.size <= SONG_MAX ? file : null);
+    const blob = made?.mime === "audio/mp4" ? made.blob : await cutPlain(file, start, span, SONG_MAX);
     if (!blob || blob.size > SONG_MAX) {
       setBusy(false);
       return setProblem(t("status.music.unreadable"));

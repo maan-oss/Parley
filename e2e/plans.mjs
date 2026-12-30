@@ -158,8 +158,8 @@ try {
   const grounds = A.getByRole("dialog", { name: /^(Add|Edit) background$/ });
   await check("Add background opens over the plan, the backgrounds shelved by kind", grounds.getByRole("radiogroup", { name: "Colours", exact: true }).waitFor({ timeout: 5000 }));
   await check("photographs are shelved first, by the sort of plan they suit", grounds.getByRole("radiogroup", { name: "Celebrations", exact: true }).getByRole("radio").nth(9).waitFor({ state: "attached", timeout: 5000 }));
-  log((await grounds.getByRole("radiogroup").count()) === 7, "the animated ones, four shelves of photographs, one of gradients and one of colours");
-  log((await grounds.getByRole("radiogroup").getByRole("radio").count()) === 51, "seven animated, twenty-eight photographs, eight gradients and eight colours");
+  log((await grounds.getByRole("radiogroup").count()) === 8, "whole designs, the animated ones, four shelves of photographs, one of gradients and one of colours");
+  log((await grounds.getByRole("radiogroup").getByRole("radio").count()) === 61, "ten whole designs, seven animated, twenty-eight photographs, eight gradients and eight colours");
   await A.waitForTimeout(500);
   await shot(A, "0a-backgrounds.png");
   await grounds.getByRole("radio", { name: "Cover 18", exact: true }).click();

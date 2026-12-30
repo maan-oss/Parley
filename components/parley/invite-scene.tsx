@@ -141,13 +141,15 @@ export function InviteScene({ look, cover, photo, openedAt, still, small, tosses
     const tick = (now: number) => {
       raf = 0;
       if (gone) return;
+      // A tile on a shelf of a dozen is drawn at half the rate: they are small, and all alive at once.
+      if (small && last && now - last < 30) { raf = requestAnimationFrame(tick); return; }
       const dt = last ? (now - last) / 1000 : 1 / 60;
       last = now;
       t += Math.min(0.1, dt);
       if (!small) for (const [i, to] of [lean.x, lean.y].entries()) tilt[i] += (to - tilt[i]) * Math.min(1, dt * 5);
       paint(now);
       // A phone that can't keep up is given fewer dots to draw, not fewer frames.
-      slow = dt > 0.024 && dt < 0.2 ? slow + 1 : Math.max(0, slow - 0.5);
+      slow = !small && dt > 0.024 && dt < 0.2 ? slow + 1 : Math.max(0, slow - 0.5);
       if (slow > 24) {
         slow = 0;
         // And the frost of the tiles over it, which is worked out again for every frame, goes first (globals.css).
@@ -252,6 +254,8 @@ export function InviteSeal({ look, name, hue, photo, hello, wax, font, after, on
             <span className={cn("absolute inset-y-0 w-7", side === "l" ? "right-0 bg-[linear-gradient(270deg,rgb(0_0_0/0.5),transparent)]" : "left-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.5),transparent)]")} />
           </motion.span>
         ))}
+      {/* The whole of it darker towards the middle, with no edge to be seen, so the words read over flowers and balloons as over the night. */}
+      {!letter && <motion.span aria-hidden className="absolute inset-0 bg-[radial-gradient(130%_62%_at_50%_50%,rgb(0_0_0/0.66),rgb(0_0_0/0.5)_34%,rgb(0_0_0/0.26)_68%,rgb(0_0_0/0.12))]" initial={{ opacity: 0 }} animate={{ opacity: open ? 0 : 1 }} transition={{ duration: open ? 0.45 : 0.6 }} />}
       {letter ? (
         <>
           {/* The wax, broken in two by the tap: each half falls its own way. */}
@@ -290,8 +294,6 @@ export function InviteSeal({ look, name, hue, photo, hello, wax, font, after, on
           animate={open ? { opacity: 0, scale: 1.16, filter: "blur(10px)" } : { opacity: 1, scale: 1, filter: "blur(0px)" }}
           transition={open ? { duration: 0.42, ease: [0.3, 0, 0.7, 1] } : { type: "spring", stiffness: 210, damping: 24, delay: 0.15 }}
         >
-          {/* A soft dark behind the words, so they read over flowers and balloons as over the night. */}
-          <span aria-hidden className="absolute top-1/2 left-1/2 -z-10 h-[430px] w-[min(560px,140vw)] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgb(0_0_0/0.72),rgb(0_0_0/0.5)_46%,transparent)]" />
           <span className={cn("invite-beat relative grid place-items-center rounded-full", look.open === "lamp" && "mt-[136px]")}>
             <PlanFace name={name} hue={hue} photo={photo} size={92} />
           </span>
@@ -324,7 +326,7 @@ export function InviteCountdown({ to, className }: { to: number; className?: str
         return (
           <span key={unit} className="plan-glass flex min-w-[62px] flex-col items-center rounded-[16px] px-2 pt-[7px] pb-[8px]">
             <span className="relative block h-[25px] overflow-hidden text-[21px] leading-[25px] font-semibold tabular-nums">
-              <motion.span key={n} className="block" initial={{ y: -13, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ type: "spring", stiffness: 420, damping: 32 }}>{figure}</motion.span>
+              <motion.span key={n} className="block" initial={{ y: -7, opacity: 0.25 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}>{figure}</motion.span>
             </span>
             <span className="text-[11.5px] leading-[14px] opacity-80">{said.filter((p) => p.type === "unit").map((p) => p.value).join(" ").trim()}</span>
           </span>

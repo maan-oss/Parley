@@ -29,8 +29,27 @@ internal object InviteSong {
         val out = File(ParleyApp.instance.cacheDir, "audio/invite-new-${System.currentTimeMillis()}.m4a").apply { parentFile?.mkdirs() }
         val made = runCatching { if (transcode(src, start, seconds, out)) out else null }.getOrNull()
             ?: runCatching { app.parley.android.ui.updates.cutAac(ParleyApp.instance, src, start, seconds) }.getOrNull()
-            ?: src
-        made.takeIf { it.length() in 32..MOST }
+            ?: runCatching { plain(src, start, seconds, File(out.path.removeSuffix("m4a") + "wav")) }.getOrNull()
+        made?.takeIf { it.length() in 32..MOST }
+    }
+
+    /** As plain samples, where the phone can read the song but not make AAC of it (and a WAV, which needs no reading). */
+    private fun plain(src: File, start: Double, seconds: Double, out: File): File? {
+        val b = src.inputStream().use { it.readNBytesSafe(12) }
+        val own = if (String(b.copyOfRange(0, 4)) == "RIFF" && String(b.copyOfRange(8, 12)) == "WAVE") ownSamples(src) else null
+        val rate = app.parley.android.ui.settings.OwnSounds.RATE
+        val s = own?.takeIf { it.rate == rate } ?: app.parley.android.calls.Decode.read({ it.setDataSource(src.absolutePath) }, rate, start + seconds) ?: return null
+        val from = (start * s.rate).toInt().coerceIn(0, s.data.size); val to = ((start + seconds) * s.rate).toInt().coerceIn(from, s.data.size)
+        if (to == from) return null
+        out.writeBytes(app.parley.android.ui.settings.OwnSounds.wav(s.data.copyOfRange(from, to)))
+        return out
+    }
+    private fun java.io.InputStream.readNBytesSafe(n: Int): ByteArray { val b = ByteArray(n); var k = 0; while (k < n) { val r = read(b, k, n - k); if (r < 0) break; k += r }; return b }
+    private fun ownSamples(f: File): app.parley.android.calls.Decode.Sound? {
+        val b = java.nio.ByteBuffer.wrap(f.readBytes()).order(ByteOrder.LITTLE_ENDIAN)
+        if (b.capacity() < 46 || b.getShort(20).toInt() != 1 || b.getShort(22).toInt() != 1 || b.getShort(34).toInt() != 16) return null
+        val data = FloatArray((b.capacity() - 44) / 2) { b.getShort(44 + it * 2) / 32768f }
+        return app.parley.android.calls.Decode.Sound(b.getInt(24), data)
     }
 
     private fun transcode(src: File, start: Double, seconds: Double, out: File): Boolean {
@@ -50,6 +69,7 @@ internal object InviteSong {
             d.configure(format, null, null, 0); d.start()
             var rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
             var channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+            var float = false // some decoders give each sample as a fraction, not a whole number
             val m = MediaMuxer(out.absolutePath, MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4).also { mux = it }
             var line = -1
             val info = MediaCodec.BufferInfo()
@@ -70,14 +90,15 @@ internal object InviteSong {
                 }
                 if (spare == null && !read) {
                     val o = d.dequeueOutputBuffer(info, 2_000)
-                    if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { rate = d.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE); channels = d.outputFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT) }
+                    if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) { rate = d.outputFormat.getInteger(MediaFormat.KEY_SAMPLE_RATE); channels = d.outputFormat.getInteger(MediaFormat.KEY_CHANNEL_COUNT); float = d.outputFormat.containsKey(MediaFormat.KEY_PCM_ENCODING) && d.outputFormat.getInteger(MediaFormat.KEY_PCM_ENCODING) == android.media.AudioFormat.ENCODING_PCM_FLOAT }
                     else if (o >= 0) {
-                        val b = d.getOutputBuffer(o)!!.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
-                        val frames = b.remaining() / channels
+                        val raw = d.getOutputBuffer(o)!!.order(ByteOrder.nativeOrder()).apply { position(info.offset); limit(info.offset + info.size) }
+                        val frames = info.size / (channels * if (float) 4 else 2)
                         // Only what is inside the stretch.
                         val skip = ((from - info.presentationTimeUs) * rate / 1_000_000).coerceIn(0, frames.toLong()).toInt()
                         val keep = ((to - info.presentationTimeUs) * rate / 1_000_000).coerceIn(0, frames.toLong()).toInt()
-                        if (keep > skip) { val a = ShortArray((keep - skip) * channels); b.position(skip * channels); b.get(a); spare = a; at = 0 }
+                        if (keep > skip) { val a = ShortArray((keep - skip) * channels); if (float) { val b = raw.asFloatBuffer(); b.position(skip * channels); for (k in a.indices) a[k] = (b.get().coerceIn(-1f, 1f) * 32767).toInt().toShort() } else { val b = raw.asShortBuffer(); b.position(skip * channels); b.get(a) }
+                            spare = a; at = 0 }
                         d.releaseOutputBuffer(o, false)
                         if (info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0) read = true
                     }
@@ -95,7 +116,7 @@ internal object InviteSong {
                         val time = sent * 1_000_000 / rate
                         if (a == null) { e.queueInputBuffer(i, 0, 0, time, MediaCodec.BUFFER_FLAG_END_OF_STREAM); read = false; spare = null; fed = true; drain(e, m, info, line) { line = it }.also { done = true } }
                         else {
-                            val room = e.getInputBuffer(i)!!.order(ByteOrder.LITTLE_ENDIAN).asShortBuffer()
+                            val room = e.getInputBuffer(i)!!.order(ByteOrder.nativeOrder()).asShortBuffer()
                             val wide = channels.coerceAtMost(2)
                             val n = minOf(room.remaining() / wide, (a.size - at) / channels)
                             for (k in 0 until n) for (c in 0 until wide) room.put(a[at + k * channels + c])

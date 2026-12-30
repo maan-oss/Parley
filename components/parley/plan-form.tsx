@@ -13,7 +13,7 @@ import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { InviteScene } from "./invite-scene";
 import { InviteStudio, designBody, designOf, type InviteDesign } from "./invite-studio";
-import { inviteStyle, sceneOf, sceneStyle } from "@/lib/invite-scenes";
+import { READY, inviteStyle, sceneOf, sceneStyle, type ReadyLook } from "@/lib/invite-scenes";
 import { readInvite } from "@/lib/invite-words";
 import { haptic } from "@/lib/haptics";
 import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, inkClass, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
@@ -386,7 +386,12 @@ export function PlanForm({
   };
 
   // The backgrounds to choose from: in the sheet a new plan's first is added from, and in the studio.
-  const backgrounds = (
+  const wear = (look: ReadyLook) => {
+    haptic("success");
+    chooseCover(look.cover);
+    change({ fx: look.fx, open: look.open, shade: look.shade, much: undefined, font: look.font, ink: look.ink || undefined, ...(design.tune === "own" ? {} : { tune: look.tune }) });
+  };
+  const backgrounds = (replay?: () => void) => (
     <div className="flex flex-col gap-6" data-plan-backgrounds>
       {/* Your own first: a white round with the picture inside in colour, named under. */}
       <div className="flex gap-5 px-1">
@@ -405,6 +410,28 @@ export function PlanForm({
           </button>
         )}
         <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
+      </div>
+      {/* Whole designs, each alive with its own name on it: one tap wears all of it. */}
+      <div className="flex flex-col gap-2.5" data-plan-ready>
+        <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t("settings.search.suggested")}</h3>
+        <div role="radiogroup" aria-label={t("settings.search.suggested")} className="-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5" style={{ gridAutoColumns: "150px" }}>
+          {READY.map((look, i) => (
+            <button
+              key={look.cover}
+              type="button"
+              role="radio"
+              aria-checked={chosen && !photoUrl && cover === look.cover && design.fx === look.fx && design.open === look.open}
+              aria-label={`${t("settings.search.suggested")} ${format.number(i + 1)}`}
+              data-plan-look={i}
+              onClick={() => { wear(look); replay?.(); }}
+              className={cn("relative h-[236px] w-full overflow-hidden rounded-[22px] text-white transition-[scale,box-shadow] duration-200 active:scale-[0.96]", chosen && !photoUrl && cover === look.cover && design.fx === look.fx && design.open === look.open && "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]")}
+            >
+              <InviteScene look={{ scene: sceneOf(look.cover), fx: look.fx, open: "none", much: 1, ...(look.shade ? { shade: look.shade } : {}) }} cover={look.cover} openedAt={0} still={reduce} small />
+              <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-[linear-gradient(180deg,transparent,rgb(0_0_0/0.62))]" />
+              <span className={cn("absolute inset-x-2.5 bottom-3.5 line-clamp-3 pb-0.5 text-center text-[19px] leading-[1.16]! break-words", planFontClass(look.font), inkClass(look.ink))} dir="auto">{title.trim() || t("chats.plan.name")}</span>
+            </button>
+          ))}
+        </div>
       </div>
       <div className="flex flex-col gap-2.5" data-plan-scenes>
         <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t("thread.stickerMaker.moving")}</h3>
@@ -454,7 +481,7 @@ export function PlanForm({
         </PlanCover>
         {/* Add background: a sheet of its own over this one. Choosing puts it away, and the plan takes the picture and its colour. */}
         <Sheet open={picking} onClose={() => setPicking(false)} title={t("chats.plan.addBackground")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(720px,86vh)]">
-          <div className="px-4 pb-8 md:px-5">{backgrounds}</div>
+          <div className="px-4 pb-8 md:px-5">{backgrounds()}</div>
         </Sheet>
         <InviteStudio
           open={studio}

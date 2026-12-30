@@ -68,6 +68,18 @@ await A.locator("[data-plan-background]").click();
 await A.locator("[data-invite-studio]").waitFor({ timeout: T });
 await A.waitForTimeout(1300);
 await shot(A, "01-background");
+// A whole design in one tap: its background, effect, opening, face, ink and tune.
+await A.locator('[data-plan-look="2"]').scrollIntoViewIfNeeded();
+await A.waitForTimeout(500);
+await shot(A, "01b-ready");
+await A.locator('[data-plan-look="2"]').click();
+await A.waitForTimeout(700);
+await shot(A, "01c-worn");
+is(await A.locator('[data-invite-studio] [data-invite-fx="stars"][data-invite-open="envelope"]').count() === 1, "a ready-made design is worn whole");
+await A.waitForTimeout(3800);
+await shot(A, "01d-worn-open");
+await A.locator('[data-plan-look="0"]').click();
+await A.waitForTimeout(4500);
 const tab = async (n) => { await A.locator(`[data-studio-tab="${n}"]`).click(); await A.waitForTimeout(700); };
 await tab("effects");
 await A.waitForTimeout(700);

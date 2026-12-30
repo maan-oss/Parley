@@ -145,12 +145,13 @@ internal fun InviteLayer(invite: Invite, modifier: Modifier = Modifier, small: B
                     lean.follow(dt.toFloat())
                     if (invite.tosses.isNotEmpty()) invite.tosses.removeAll { invite.clock - it.at > 2.7 }
                     // A phone that can't keep up draws it every other frame from then on, evenly, and has the rest of its time for the page.
-                    slow = if (dt > 0.024 && dt < 0.2) slow + 1f else (slow - 0.5f).coerceAtLeast(0f)
+                    slow = if (!small && dt > 0.024 && dt < 0.2) slow + 1f else (slow - 0.5f).coerceAtLeast(0f)
                     if (slow > 24f) halved = true
                 }
                 last = now
             }
-            if (halved) withFrameNanos { }
+            // (And a tile on a shelf of a dozen always: they are small, and all alive at once.)
+            if (halved || small) withFrameNanos { }
         }
     }
     androidx.compose.foundation.Canvas(modifier.fillMaxSize().onSizeChanged { room = it }.clipToBounds().graphicsLayer { alpha = 1f - away() * 0.75f }) {
@@ -240,6 +241,11 @@ internal fun InviteSeal(invite: Invite, name: String, face: @Composable () -> Un
             .then(if (opening) Modifier else Modifier.semantics(mergeDescendants = true) { contentDescription = "$said. $tap"; role = Role.Button; onClick { go(); true } }.pointerInput(Unit) { detectTapGestures { go() } }),
     ) {
         if (open == "doors") Doors { part.value }
+        // The whole of it darker towards the middle, with no edge to be seen, so the words read over flowers and balloons as over the night.
+        if (open != "envelope") Box(Modifier.fillMaxSize().graphicsLayer { alpha = came.value.coerceIn(0f, 1f) * (1f - words.value) }.drawBehind {
+            val r = size.width * 1.3f
+            withTransform({ scale(1f, size.height * 0.62f / r, center) }) { drawRect(Brush.radialGradient(0f to Color.Black.copy(alpha = 0.66f), 0.34f to Color.Black.copy(alpha = 0.5f), 0.68f to Color.Black.copy(alpha = 0.26f), 1f to Color.Black.copy(alpha = 0.12f), center = center, radius = r), Offset(-size.width, -size.height * 3), androidx.compose.ui.geometry.Size(size.width * 3, size.height * 7)) }
+        })
         if (open == "envelope") Letter(said, tap, waxOf(wax, name), font, invite.style.shade, { came.value }, { words.value })
         else Column(
             Modifier.align(Alignment.Center).padding(horizontal = 24.dp).graphicsLayer {
@@ -248,10 +254,6 @@ internal fun InviteSeal(invite: Invite, name: String, face: @Composable () -> Un
                 val s = (0.94f + 0.06f * came.value) * (1f + 0.16f * k)
                 scaleX = s; scaleY = s
                 clip = false
-            }.drawBehind {
-                // A soft dark behind the words, so they read over flowers and balloons as over the night.
-                val r = 300.dp.toPx()
-                withTransform({ scale(1f, 0.78f, center) }) { drawCircle(Brush.radialGradient(0f to Color.Black.copy(alpha = 0.72f), 0.46f to Color.Black.copy(alpha = 0.5f), 1f to Color.Transparent, center = center, radius = r), r, center) }
             },
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -316,10 +318,11 @@ internal fun InviteCountdown(to: Long, modifier: Modifier = Modifier) {
     val left = (to - now) / 1000
     if (left <= 0) return
     val parts = listOf(android.icu.util.MeasureUnit.DAY to left / 86_400, android.icu.util.MeasureUnit.HOUR to left / 3600 % 24, android.icu.util.MeasureUnit.MINUTE to left / 60 % 60, android.icu.util.MeasureUnit.SECOND to left % 60)
-    Row(modifier.semantics(mergeDescendants = true) { }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    val slim = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp < 360
+    Row(modifier.semantics(mergeDescendants = true) { }, horizontalArrangement = Arrangement.spacedBy(if (slim) 6.dp else 8.dp)) {
         (if (left >= 86_400) parts else parts.drop(1)).forEach { (unit, n) ->
             val (figure, word) = app.parley.android.data.Fmt.unit(unit, n)
-            Column(Modifier.tile(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(horizontal = 8.dp).padding(top = 7.dp, bottom = 8.dp).widthIn(min = 46.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.weight(1f, fill = false).tile(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(horizontal = if (slim) 5.dp else 8.dp).padding(top = 7.dp, bottom = 8.dp).widthIn(min = 46.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 androidx.compose.animation.AnimatedContent(figure, transitionSpec = { (androidx.compose.animation.slideInVertically { -it / 2 } + androidx.compose.animation.fadeIn()).togetherWith(androidx.compose.animation.fadeOut(tween(90))) }, label = "left") {
                     Txt(it, P.type.headline.copy(fontSize = 21.sp, lineHeight = 25.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold)
                 }

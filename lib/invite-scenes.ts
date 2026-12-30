@@ -52,6 +52,21 @@ export function tuneOf(plan: { cover: number; photo?: string; tune?: string; son
 }
 export const sceneStyle = (scene: Scene): { fx: Effect; open: Opening } => OWN[scene];
 
+// Whole designs to start from, each a background with everything that suits it: one tap, and then as much changed as wanted.
+export interface ReadyLook { cover: number; fx: Effect; open: Opening; shade?: string; font: number; ink: number; tune: Tune }
+export const READY: readonly ReadyLook[] = [
+  { cover: 52, fx: "wedding", open: "envelope", shade: "#8c2440", font: 4, ink: 1, tune: "palace" },
+  { cover: 24, fx: "petals", open: "envelope", shade: "#eab3c2", font: 6, ink: 3, tune: "palace" },
+  { cover: 47, fx: "stars", open: "envelope", shade: "#23232a", font: 5, ink: 1, tune: "eid" },
+  { cover: 53, fx: "garlands", open: "curtain", font: 8, ink: 0, tune: "haldi" },
+  { cover: 20, fx: "sky", open: "lamp", font: 11, ink: 3, tune: "diwali" },
+  { cover: 44, fx: "confetti", open: "balloons", font: 2, ink: 0, tune: "party" },
+  { cover: 25, fx: "fireworks", open: "dusk", font: 10, ink: 1, tune: "party" },
+  { cover: 17, fx: "hearts", open: "doors", font: 6, ink: 2, tune: "palace" },
+  { cover: 30, fx: "snow", open: "envelope", shade: "#2f5d48", font: 11, ink: 1, tune: "birthday" },
+  { cover: 58, fx: "balloons", open: "balloons", shade: "#2f6fe0", font: 9, ink: 0, tune: "birthday" },
+];
+
 // The small paintings each needs in front of the large one (public/invites/<name>.webp).
 const FX_ART: Partial<Record<Effect, readonly string[]>> = {
   wedding: ["flower-o", "flower-y", "tassel", "rose"],
@@ -295,12 +310,12 @@ function mandala(f: Frame, spins: boolean) {
   const beat = 60 / 132;
   const k = spins ? spring(o, 4.6, 3.6) : 1;
   const big = Math.min(w * 1.22, h * 0.72);
-  const small = Math.min(w * 0.86, h * 0.44, 460 * u);
+  const small = Math.min(w * 0.7, h * 0.31, 380 * u);
   // Turning slowly, whirled round as it opens, then going round with the music, a small push on every third beat.
   const step = o > 0 ? Math.max(0, 1 - ((o / beat) % 3) * 1.4) : 0;
   const s = mix(big, small, k) * (1 + step * 0.022);
   const x = w / 2;
-  const y = mix(h * 0.47, Math.min(h * 0.235, 230 * u), k);
+  const y = mix(h * 0.47, Math.min(h * 0.2, 180 * u), k);
   const turn = t * 0.1 + (o > 0 ? (spins ? 5.2 * (1 - Math.exp(-1.7 * o)) : 0) + o * 0.12 : 0);
   const there = spins ? 1 : smooth((o - 0.4) / 1.1);
   light(g, x, y, s * 0.86, "255 96 60", (0.3 + step * 0.12) * there);
@@ -405,32 +420,42 @@ function lanterns(f: Frame) {
 }
 
 const FIRE = ["255 209 102", "255 111 145", "126 200 255", "255 244 224", "190 140 255", "120 240 190"];
+// A shell opening: every spark is a bright head with a tail that thins and cools behind it, slowing in the air and falling; at the end they
+// crackle. A flash where it broke lights the sky for a moment.
 function burst(g: G, x: number, y: number, r: number, k: number, i: number, u: number, fire: readonly string[]) {
-  if (k < 0 || k > 2.2) return;
+  if (k < 0 || k > 2.4) return;
   const colour = fire[i % fire.length];
   const other = fire[(i * 5 + 2) % fire.length];
-  const n = 58;
-  light(g, x, y, r * 1.3, colour, 0.5 * Math.exp(-k * 5));
+  const n = 88;
+  light(g, x, y, r * 2.1, colour, 0.5 * Math.exp(-k * 4.2));
+  light(g, x, y, r * 0.5, "255 250 240", 0.95 * Math.exp(-k * 9));
   g.lineCap = "round";
   for (let j = 0; j < n; j++) {
-    const ring = j % 3 === 0 ? 0.55 : 1;
-    const a = (j / n) * TAU + i;
-    const f = r * ring * mix(0.86, 1.08, chance(i * 61 + j, 1));
-    const at = (q: number): [number, number] => { const d = f * (1 - Math.exp(-3.1 * q)); return [x + Math.cos(a) * d, y + Math.sin(a) * d + 34 * u * q * q]; };
-    const [x1, y1] = at(k);
-    const [x0, y0] = at(Math.max(0, k - 0.09 - k * 0.05));
-    const fade = clamp(1.25 - k / 1.7) * (k > 0.9 ? 0.55 + 0.45 * Math.sin(k * 40 + j * 9) : 1);
+    const ring = j % 4 === 0 ? 0.5 : 1;
+    const c = ring < 1 ? other : colour;
+    const a = (j / n) * TAU + i + (chance(i * 61 + j, 2) - 0.5) * 0.1;
+    const f = r * (ring < 1 ? mix(0.2, 0.62, chance(i * 61 + j, 1)) : mix(0.55, 1.12, Math.sqrt(chance(i * 61 + j, 1))));
+    const at = (q: number): [number, number] => { const d = f * (1 - Math.exp(-3.1 * q)); return [x + Math.cos(a) * d, y + Math.sin(a) * d + 38 * u * q * q]; };
+    const fade = clamp(1.3 - k / 1.65) * (k > 1 ? 0.45 + 0.55 * Math.max(0, Math.sin(k * 46 + j * 9)) : 1);
     if (fade <= 0.01) continue;
     g.globalCompositeOperation = "lighter";
-    g.globalAlpha = fade * 0.9;
-    g.strokeStyle = `rgb(${ring < 1 ? other : colour})`;
-    g.lineWidth = mix(2.1, 0.9, clamp(k / 1.8)) * u;
-    g.beginPath();
-    g.moveTo(x0, y0);
-    g.lineTo(x1, y1);
-    g.stroke();
+    g.strokeStyle = `rgb(${c})`;
+    // Its tail in three lengths, each fainter and finer than the one before it.
+    const long = 0.1 + k * 0.13;
+    let [px, py] = at(k);
+    const [hx, hy] = [px, py];
+    for (let q = 1; q <= 3; q++) {
+      const [nx, ny] = at(Math.max(0, k - (long * q) / 3));
+      g.globalAlpha = fade * [0.95, 0.5, 0.2][q - 1];
+      g.lineWidth = mix(2.3, 1, clamp(k / 1.8)) * [1, 0.75, 0.5][q - 1] * u;
+      g.beginPath();
+      g.moveTo(px, py);
+      g.lineTo(nx, ny);
+      g.stroke();
+      [px, py] = [nx, ny];
+    }
     g.globalCompositeOperation = "source-over";
-    if (j % 2 === 0) light(g, x1, y1, 4.4 * u, ring < 1 ? other : colour, fade * 0.8);
+    if (j % 2 === 0) light(g, hx, hy, mix(7, 4.5, clamp(k)) * u, c, fade * 0.85);
   }
   g.globalAlpha = 1;
 }
@@ -446,11 +471,11 @@ function fireworks(f: Frame) {
   const { g, w, h, u, o, m } = f;
   if (o < 0) return;
   const fire = f.shade ? [rgb(rgbOf(f.shade, 0.25)), "255 244 224", rgb(rgbOf(f.shade, 0.6))] : FIRE;
-  const wait = 1.15 / m;
+  const wait = 0.7 / m;
   // The first goes up from the middle and opens it; three follow, then one every so often for as long as the page is open.
   const shots: [number, number, number, number][] = [[0, 0.5, 0.3, 190], [0.75, 0.2, 0.2, 120], [1.05, 0.8, 0.17, 130], [1.7, 0.46, 0.13, 110], [2.3, 0.74, 0.3, 120]];
   const turn = Math.floor((o - 2.9) / wait);
-  for (let i = Math.max(0, turn - 5); i <= turn; i++) shots.push([2.9 + i * wait + chance(i, 41) * 0.6, mix(0.12, 0.88, chance(i, 42)), mix(0.08, 0.27, chance(i, 43)), mix(70, 128, chance(i, 44))]);
+  for (let i = Math.max(0, turn - 6); i <= turn; i++) shots.push([2.9 + i * wait + chance(i, 41) * 0.6, mix(0.12, 0.88, chance(i, 42)), mix(0.08, 0.27, chance(i, 43)), mix(84, 156, chance(i, 44))]);
   for (const [n, [at, fx, fy, r]] of shots.entries()) {
     const rise = 0.55;
     const k = o - at;
@@ -483,29 +508,48 @@ function paperFall({ g, w, u, o, m }: Frame, ink: readonly string[]) {
     bit(g, chance(i, 23) * w + Math.sin(k * 2.4 + i) * 20 * u, -20 * u + (70 + 190 * chance(i, 22)) * u * k + 26 * u * k * k, mix(5, 9, chance(i, 24)) * u, k * mix(-4, 4, chance(i, 25)) + i, Math.cos(k * mix(4, 8, chance(i, 26)) + i), ink[i % ink.length], clamp(4.8 - k));
   }
 }
+const heartOf = new Map<string, HTMLCanvasElement>();
 function heart(g: G, x: number, y: number, s: number, turn: number, colour: string, alpha: number) {
   if (alpha <= 0.003) return;
-  g.save();
-  g.globalAlpha = alpha;
-  g.translate(x, y);
-  g.rotate(turn);
-  g.scale(s, s);
-  g.fillStyle = `rgb(${colour})`;
-  g.beginPath();
-  g.moveTo(0, 0.46);
-  g.bezierCurveTo(-0.16, 0.3, -0.56, 0.06, -0.56, -0.2);
-  g.bezierCurveTo(-0.56, -0.52, -0.16, -0.58, 0, -0.26);
-  g.bezierCurveTo(0.16, -0.58, 0.56, -0.52, 0.56, -0.2);
-  g.bezierCurveTo(0.56, 0.06, 0.16, 0.3, 0, 0.46);
-  g.fill();
-  g.restore();
+  // Each colour painted once: lit from its upper left, deep at its foot, with a soft shine, so it is a thing and not a sign.
+  let c = heartOf.get(colour);
+  if (!c) {
+    c = document.createElement("canvas");
+    c.width = c.height = 144;
+    const k = c.getContext("2d");
+    if (!k) return;
+    const at = (q: number) => colour.split(" ").map((v) => Math.round(q > 0 ? Number(v) + (255 - Number(v)) * q : Number(v) * (1 + q))).join(" ");
+    k.translate(72, 74);
+    k.scale(116, 116);
+    k.beginPath();
+    k.moveTo(0, 0.46);
+    k.bezierCurveTo(-0.16, 0.3, -0.56, 0.06, -0.56, -0.2);
+    k.bezierCurveTo(-0.56, -0.52, -0.16, -0.58, 0, -0.26);
+    k.bezierCurveTo(0.16, -0.58, 0.56, -0.52, 0.56, -0.2);
+    k.bezierCurveTo(0.56, 0.06, 0.16, 0.3, 0, 0.46);
+    const body = k.createRadialGradient(-0.22, -0.26, 0.02, 0, 0, 0.78);
+    body.addColorStop(0, `rgb(${at(0.5)})`);
+    body.addColorStop(0.34, `rgb(${at(0.06)})`);
+    body.addColorStop(1, `rgb(${at(-0.42)})`);
+    k.fillStyle = body;
+    k.fill();
+    k.clip();
+    const shine = k.createRadialGradient(-0.3, -0.3, 0, -0.3, -0.3, 0.2);
+    shine.addColorStop(0, "rgb(255 255 255 / 0.8)");
+    shine.addColorStop(1, "rgb(255 255 255 / 0)");
+    k.fillStyle = shine;
+    k.fillRect(-1, -1, 2, 2);
+    heartOf.set(colour, c);
+  }
+  const wide = (s * 144) / 116;
+  put(g, c, x, y, wide, wide, turn, 1, alpha);
 }
 const HEARTS = ["255 92 130", "255 150 176", "224 40 92", "255 226 232"];
 function hearts(f: Frame) {
   const { g, w, h, u, t, o, m } = f;
   const ink = inks(f, HEARTS);
-  for (let i = 0; i < Math.round(20 * m * clamp(w / 420, 1, 2)); i++) {
-    const near = mix(0.5, 1.2, chance(i, 1));
+  for (let i = 0; i < Math.round(26 * m * clamp(w / 420, 1, 2)); i++) {
+    const near = mix(0.45, 1.5, chance(i, 1) ** 1.6);
     const life = mix(8, 14, chance(i, 2)) / near;
     const p = ((t + chance(i, 3) * life) % life) / life;
     const beat = 1 + 0.09 * Math.max(0, Math.sin(t * 5 + i));
@@ -513,7 +557,7 @@ function hearts(f: Frame) {
   }
 }
 function snow({ g, w, h, u, t, o, m }: Frame) {
-  const n = Math.round(80 * m * clamp(w / 420, 1, 2.2));
+  const n = Math.round(150 * m * clamp(w / 420, 1, 2.2));
   g.fillStyle = "#fff";
   for (let i = 0; i < n; i++) {
     const near = chance(i, 1) ** 1.6;
@@ -522,11 +566,11 @@ function snow({ g, w, h, u, t, o, m }: Frame) {
     const x = (((chance(i, 3) * (w + 60 * u) + Math.sin(t * mix(0.4, 0.9, chance(i, 4)) + i) * mix(8, 26, near) * u + t * 5 * u * near) % (w + 60 * u)) + (w + 60 * u)) % (w + 60 * u) - 30 * u;
     const a = mix(0.45, 0.95, near) * smooth(o / 1.5);
     // The nearest are soft, as out of focus; the rest are points.
-    if (near > 0.72) light(g, x, y, mix(7, 12, near) * u, "255 255 255", a * 0.62);
+    if (near > 0.72) light(g, x, y, mix(8, 15, near) * u, "255 255 255", a * 0.55);
     else {
       g.globalAlpha = a;
       g.beginPath();
-      g.arc(x, y, mix(0.9, 2.5, near) * u, 0, TAU);
+      g.arc(x, y, mix(1, 3.1, near) * u, 0, TAU);
       g.fill();
     }
   }
@@ -534,7 +578,7 @@ function snow({ g, w, h, u, t, o, m }: Frame) {
 }
 function stars(f: Frame) {
   const { g, w, h, u, t, o } = f;
-  twinkle(f, 64 * clamp(w / 420, 1, 2), 0.72);
+  twinkle(f, 120 * clamp(w / 420, 1, 2), 0.8);
   // One going across every few seconds.
   const every = 4.6;
   const i = Math.floor(t / every);
@@ -617,6 +661,14 @@ export const WAX_AT = 0.487;
 const FLAP = 0.503;
 export const envelopeTall = (part: EnvelopePart, h: number) => (part === "body" ? h * 1.02 : h * (FLAP + 0.06));
 export const PAPER = "#f1e7d4";
+// A small picture over and over, as one fill: laid side by side, two that met by a hair showed as a line.
+function tiled(g: G, picture: CanvasImageSource, side: number, w: number, h: number) {
+  const p = g.createPattern(picture, "repeat");
+  if (!p) return;
+  p.setTransform(new DOMMatrix().scale(side / Number((picture as HTMLImageElement).naturalWidth || (picture as HTMLCanvasElement).width)));
+  g.fillStyle = p;
+  g.fillRect(0, 0, w, h);
+}
 export function envelopePart(g: G, art: Art, w: number, h: number, part: EnvelopePart, shade?: string) {
   const u = clamp(Math.min(w, h * 0.62) / 393, 0.2, 1.35);
   const paper = rgbOf(shade ?? PAPER);
@@ -642,8 +694,7 @@ export function envelopePart(g: G, art: Art, w: number, h: number, part: Envelop
     g.stroke();
     if (art.paper) {
       g.globalCompositeOperation = "multiply";
-      const s = 420 * u;
-      for (let x = 0; x < w; x += s) for (let y = 0; y < h * 1.02; y += s) g.drawImage(art.paper, x, y, s + 1, s + 1);
+      tiled(g, art.paper, 420 * u, w, h * 1.02);
     }
     g.restore();
   };
@@ -666,35 +717,64 @@ export function envelopePart(g: G, art: Art, w: number, h: number, part: Envelop
     g.fillStyle = `rgb(${(lightOf(shade ?? PAPER) > 170 ? rgbOf("#8a2a42") : rgbOf(shade as string, -0.38)).join(" ")})`;
     g.fillRect(0, 0, w, tip);
     g.globalCompositeOperation = "soft-light";
-    const s = 300 * u;
-    for (let x = 0; x < w; x += s) for (let y = 0; y < tip; y += s) g.drawImage(art.liner, x, y, s + 1, s + 1);
+    tiled(g, art.liner, 300 * u, w, tip);
     g.restore();
   }
 }
-function envelope({ g, art, w, h, u, o }: Frame) {
-  if (o > 2.2) return;
-  const lift = inOut((o - 0.34) / 0.85);
-  const gone = inOut((o - 1.05) / 1.0) * h * 1.16;
-  const body = art["env-body"];
-  if (body && gone < h) g.drawImage(body, 0, gone, w, envelopeTall("body", h));
-  // The flap is hinged along the top of the screen: past upright it shows its lining, and is carried up out of sight.
-  const c = Math.cos(lift * Math.PI);
-  const leaf = art[c > 0 ? "env-front" : "env-lining"];
-  if (!leaf || lift >= 1) return;
-  const tall = envelopeTall("front", h) * Math.max(0.004, Math.abs(c));
-  g.save();
-  if (c > 0) {
-    g.drawImage(leaf, 0, 0, w, tall);
-    // It darkens as it turns from the light.
-    g.globalAlpha = lift * 0.5;
-    g.globalCompositeOperation = "source-atop";
-  } else {
-    // Seen from inside, standing up behind the envelope's mouth, which has begun to go down.
-    g.translate(0, gone + 60 * u);
-    g.scale(1, -1);
-    g.drawImage(leaf, 0, 0, w, tall);
+function envelope({ g, art, w, h, u, t, o }: Frame) {
+  if (o > 2.45) return;
+  // The flap turns up on its fold while the envelope comes down the screen to make room for it; then all of it goes.
+  const lift = inOut((o - 0.3) / 1.0);
+  const top = inOut((o - 0.36) / 1.05) * h * 0.36 + Math.max(0, (o - 1.25) / 1.1) ** 2.4 * h * 1.2;
+  if (top > h * 1.15) return;
+  const turn = lift * Math.PI;
+  const flap = envelopeTall("front", h);
+  // In slices from the fold to the tip, each as near as it has come: the tip swings out towards whoever is looking, as a real one does.
+  const leaf = (picture: CanvasImageSource | undefined, dim: number) => {
+    if (!picture) return;
+    const n = 44;
+    const tall = Number((picture as HTMLCanvasElement).height);
+    const wide = Number((picture as HTMLCanvasElement).width);
+    const far = h * 1.5;
+    const at = (d: number): [number, number] => { const near = far / (far - Math.sin(turn) * d * flap); return [Math.cos(turn) * d * flap * near, near]; };
+    for (let q = 0; q < n; q++) {
+      const [y0] = at(q / n);
+      const [y1, near] = at((q + 1) / n);
+      const ww = w * near;
+      // (Standing up, a slice is upside down too: its own top is nearer the fold.)
+      const up = y1 < y0;
+      g.save();
+      g.translate((w - ww) / 2, top + y0 + (up ? 0.3 : -0.3));
+      if (up) g.scale(1, -1);
+      g.drawImage(picture, 0, (q / n) * tall, wide, tall / n, 0, 0, ww, Math.abs(y1 - y0) + 0.6);
+      g.restore();
+    }
+    // Its shade as it turns from the light, as one shape: down one side to the tip and up the other.
+    if (dim <= 0.01) return;
+    g.fillStyle = `rgb(24 10 4 / ${dim.toFixed(3)})`;
+    g.beginPath();
+    for (let q = 0; q <= 40; q++) {
+      const d = (1 - Math.abs(q - 20) / 20) * (FLAP / (FLAP + 0.06));
+      const [y, near] = at(d);
+      const half = w * near * 0.5 * (1 - Math.abs(1 - Math.abs(q - 20) / 20) * 0.985);
+      const x = w / 2 + (q < 20 ? -half : half);
+      if (q) g.lineTo(x, top + y); else g.moveTo(x, top + y);
+    }
+    g.fill();
+  };
+  const out = smooth((o - 0.62) / 0.4) * (1 - smooth((o - 1.5) / 0.7));
+  if (turn > Math.PI / 2) leaf(art["env-lining"], 0.34 * Math.sin(turn));
+  // What is inside lights the lining, and gets out as the mouth opens.
+  if (out > 0) { light(g, w / 2, top, w * 1.15, "255 204 140", 0.5 * out); light(g, w / 2, top - 10 * u, w * 0.62, "255 226 180", 0.22 * out); }
+  if (art["env-body"]) g.drawImage(art["env-body"], 0, top, w, envelopeTall("body", h));
+  if (out > 0) light(g, w / 2, top + 12 * u, w * 0.6, "255 214 150", 0.3 * out);
+  if (turn <= Math.PI / 2) leaf(art["env-front"], 0.4 * Math.sin(turn));
+  for (let i = 0; i < 34; i++) {
+    const k = o - 0.7 - chance(i, 71) * 0.65;
+    if (k <= 0 || k > 1.5) continue;
+    const x = w / 2 + (chance(i, 72) - 0.5) * w * 0.62 * (0.5 + k) + Math.sin(k * 4 + i) * 8 * u;
+    glint(g, x, top - (120 + 330 * chance(i, 73)) * u * (1 - Math.exp(-1.7 * k)), mix(3, 9, chance(i, 74)) * u, Math.sin(clamp(k / 1.5) * Math.PI) * (0.6 + 0.4 * Math.sin(t * 9 + i * 2)));
   }
-  g.restore();
 }
 function curtain({ g, art, w, h, u, t, o }: Frame, stays: boolean) {
   const size = 25 * u;
@@ -774,9 +854,9 @@ export function drawInvite(g: G, s: InviteStyle, art: Art, w: number, h: number,
   else if (s.open === "lamp") heldLamp(f);
   else if (s.open === "balloons") bunch(f);
   else if (s.open === "envelope") envelope(f);
-  else if (s.open === "spin" && s.fx !== "mandala" && o < 1.6) {
+  else if (s.open === "spin" && s.fx !== "mandala" && o < 1) {
     // The wheel alone, whirled away to nothing.
-    const k = inOut(Math.max(0, o) / 1.4);
+    const k = inOut(Math.max(0, o));
     const d = Math.min(w * 1.22, h * 0.72) * (1 + k * 1.1);
     put(g, art.mandala, w / 2, h * 0.47, d, d, t * 0.1 + k * 4, 1, 1 - smooth((k - 0.35) / 0.65));
   }

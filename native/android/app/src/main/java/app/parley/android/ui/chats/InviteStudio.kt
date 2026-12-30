@@ -104,6 +104,7 @@ internal object InviteStudio {
     private var full by mutableStateOf<Pair<PlanDraft, InviteMusic>?>(null)
 
     fun open(d: PlanDraft, id: String?, key: String?, onCamera: () -> Unit, onPhotos: () -> Unit) {
+        full = null
         InviteSheets.show(t("chats.plan.design"), done = t("common.done"), onDone = {}, fixed = true) { _ -> Studio(d, id, key, onCamera, onPhotos) }
     }
 
@@ -143,7 +144,7 @@ internal object InviteStudio {
                 val pad = if (at == "background") Modifier else Modifier.padding(horizontal = 16.dp)
                 Column(Modifier.fillMaxWidth().then(pad), verticalArrangement = Arrangement.spacedBy(18.dp)) {
                     when (at) {
-                        "background" -> PlanComposer.Backgrounds(d, onCamera, onPhotos) {}
+                        "background" -> PlanComposer.Backgrounds(d, onCamera, onPhotos, onReady = { run++ }) {}
                         "effects" -> Effects(d)
                         "opening" -> Openings(d) { run++ }
                         "music" -> Tunes(d, music)
@@ -182,11 +183,12 @@ internal object InviteStudio {
         Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { invite.toss(it.x / density, it.y / density) } }) {
             Box(Modifier.fillMaxSize().inviteBack(invite).planCover(d.cover, d.photo, small = false))
             InviteLayer(invite)
+            InviteFade(tint, 0.74f) { if (invite.shown) 1f else 0f }
             if (invite.shown) {
-                Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).align(Alignment.BottomCenter).background(Brush.verticalGradient(0f to Color.Transparent, 1f to PlanTint.deep(tint).copy(alpha = 0.8f))))
                 Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 48.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
-                    val title = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 39.sp, letterSpacing = (-0.9).sp, shadow = shade))
+                    val size = titleSize(d.title.trim())
+                    val title = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = size.sp, lineHeight = (size * 1.15f).sp, letterSpacing = (-0.9).sp, shadow = shade))
                     val said = d.title.trim().ifEmpty { t("chats.plan.name") }
                     if (invite.fresh) InviteWords(said, title, Modifier.padding(bottom = 5.dp), d.ink) else InkTxt(said, title, d.ink, Modifier.padding(bottom = 5.dp))
                     val line = P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade)
@@ -240,14 +242,20 @@ internal object InviteStudio {
 
     @Composable
     private fun Shades(d: PlanDraft) {
+        var mixing by remember { mutableStateOf(false) }
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val none = d.shade == null
             Box(Modifier.size(36.dp).ring(none, 18.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("calls.effects.none"); selected = none }.press(scaleTo = 0.9f, haptic = true) { d.shade = null; d.restyle() }, contentAlignment = Alignment.Center) { Icon(Lucide.ban, Color.White.copy(alpha = 0.75f), size = 17.dp, stroke = 1.8f) }
-            // One chosen on a computer that isn't of the row stands at its end.
-            (SHADES + listOfNotNull(d.shade?.takeIf { it !in SHADES })).forEachIndexed { i, hex ->
+            SHADES.forEachIndexed { i, hex ->
                 val on = d.shade == hex
                 Box(Modifier.size(36.dp).ring(on, 18.dp).clip(CircleShape).background(Color(InviteDraw.rgbOf(hex) or (0xFF shl 24))).semantics { contentDescription = t("media.editor.colour") + " " + Fmt.number(i + 1); selected = on }.press(scaleTo = 0.9f, haptic = true) { d.shade = hex; d.restyle() })
             }
+            // Any other: mixed on two sliders that open under the row.
+            val own = d.shade?.takeIf { it !in SHADES }
+            Box(Modifier.size(36.dp).ring(own != null, 18.dp).then(if (own != null) Modifier.clip(CircleShape).background(Color(InviteDraw.rgbOf(own) or (0xFF shl 24))) else Modifier.glass(P.colors, CircleShape)).semantics { contentDescription = t("media.editor.colour"); selected = mixing }.press(scaleTo = 0.9f, haptic = true) { mixing = !mixing }, contentAlignment = Alignment.Center) { Icon(Lucide.pipette, Color.White, size = 16.dp, stroke = 1.9f) }
+        }
+        app.parley.android.ui.components.Folds(mixing) { app.parley.android.ui.updates.ColourPicker(d.shade ?: "#d81e3a", alpha = false, light = false, room = false) { d.shade = it.take(7).lowercase(); d.restyle() } }
         }
     }
 

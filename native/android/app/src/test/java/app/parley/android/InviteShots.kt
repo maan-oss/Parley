@@ -156,4 +156,45 @@ class InviteShots {
         compose.onRoot().performTouchInput { down(Offset(center.x, height * 0.22f)); advanceEventTime(30); up() }
         settle(450); shot("studio-19-toss")
     }
+
+    /** Invites as awkward as they come: a bright photo, a name far too long, other scripts; sealed and open. */
+    private fun looks(size: String, cases: List<Pair<String, org.json.JSONObject>>, photo: Boolean) {
+        compose.mainClock.autoAdvance = false
+        begin(Tab.Chats)
+        // A test before this one may have left the form open over everything.
+        app.parley.android.ui.chats.PlanComposer::class.java.getDeclaredMethod("setCurrent", *app.parley.android.ui.chats.PlanComposer::class.java.declaredMethods.first { it.name == "setCurrent" }.parameterTypes).apply { isAccessible = true }.invoke(app.parley.android.ui.chats.PlanComposer, null)
+        val f = friend("Hitarth Shah")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(600)
+        for ((name, body) in cases) {
+            val plan = org.json.JSONObject(body.toString()).put("v", 1).put("place", "Umaid Bhawan Palace, Circuit House Road, Jodhpur").put("tz", "Australia/Sydney").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", System.currentTimeMillis() + 9 * 86_400_000L))).put("fixed", 0).put("bring", org.json.JSONArray())
+            val made = org.json.JSONObject(runBlocking { f.makePlan(plan.toString(), "Hitarth Shah") })
+            val id = made.getString("id"); val key = made.getString("key")
+            if (photo) {
+                val b = android.graphics.Bitmap.createBitmap(900, 1500, android.graphics.Bitmap.Config.ARGB_8888).apply { eraseColor(0xFFFDF6EA.toInt()); android.graphics.Canvas(this).drawCircle(450f, 520f, 260f, android.graphics.Paint().apply { color = -1 }) }
+                fun jpeg(x: android.graphics.Bitmap) = java.io.ByteArrayOutputStream().also { x.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
+                plan.put("photo", org.json.JSONObject(runBlocking { f.planPhotoAdd(id, key, jpeg(b), jpeg(android.graphics.Bitmap.createScaledBitmap(b, 360, 600, true))) }).getString("id"))
+                runBlocking { f.planChange(id, key, plan.toString(), "", "") }
+            }
+            compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+            val tap = hasContentDescription("Tap to open", substring = true)
+            waitFor("$name sealed") { compose.onAllNodes(tap).fetchSemanticsNodes().isNotEmpty() }
+            settle(4000); shot("look-$size-$name-1")
+            tap(compose.onNode(tap)); settle(900); shot("look-$size-$name-2"); settle(4000); shot("look-$size-$name-3")
+            compose.onNodeWithText("Going").assertExists()
+            compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.close() }
+            settle(300)
+        }
+    }
+    private fun j(s: String) = org.json.JSONObject(s)
+    @Test fun brightPhoto() = looks("phone", listOf(
+        "envelope" to j("""{"title":"Asha & Dev","cover":8,"fx":"petals","open":"envelope","font":10,"ink":1}"""),
+        "balloons" to j("""{"title":"Zoya turns 5","cover":8,"fx":"balloons","open":"balloons","shade":"#1f9aa8","font":9}"""),
+        "lamp" to j("""{"title":"Diwali at ours","cover":8,"fx":"sky","open":"lamp","font":8,"ink":1}"""),
+    ), true)
+    @Test @Config(sdk = [35], qualifiers = "w320dp-h568dp-xhdpi") fun smallPhone() = looks("small", listOf(
+        "long" to j("""{"title":"Annual general meeting, awards night and farewell dinner for everyone in the Brisbane office","cover":47,"fx":"confetti","open":"envelope","shade":"#23232a","hello":"You are warmly invited to the best night of the year, really","wax":"AGMX","font":2}"""),
+        "hindi" to j("""{"title":"माया और अर्जुन की शादी में आपका स्वागत है","cover":30,"fx":"mandala","open":"spin","font":7,"ink":1,"hello":"आप सादर आमंत्रित हैं"}"""),
+        "gujarati" to j("""{"title":"મહેંદી રાત","cover":12,"fx":"wedding","open":"curtain","shade":"#7a48d6","font":9,"ink":3}"""),
+    ), false)
 }

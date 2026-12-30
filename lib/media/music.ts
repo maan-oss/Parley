@@ -65,6 +65,33 @@ export async function cutSong(file: Blob, start: number, seconds = MUSIC_SECONDS
   }
 }
 
+// The picked stretch as plain samples in a WAV, which every browser and phone plays: for a song others will hear from a browser that can't make
+// AAC (Firefox), as the Opus it makes instead is silence on many an iPhone. One channel, at the highest rate that fits `most` bytes.
+export async function cutPlain(file: Blob, start: number, seconds: number, most: number): Promise<Blob | null> {
+  try {
+    const ctx = new OfflineAudioContext(1, 1, 44_100);
+    const song = await ctx.decodeAudioData(await file.arrayBuffer());
+    const length = Math.min(seconds, song.duration - start);
+    if (length <= 0) return null;
+    const rate = Math.min(44_100, Math.floor((most - 44) / 2 / length));
+    const out = new OfflineAudioContext(1, Math.floor(length * rate), rate);
+    const src = out.createBufferSource();
+    src.buffer = song;
+    src.connect(out.destination);
+    src.start(0, start, length);
+    const data = (await out.startRendering()).getChannelData(0);
+    const b = new DataView(new ArrayBuffer(44 + data.length * 2));
+    const word = (at: number, s: string) => [...s].forEach((c, i) => b.setUint8(at + i, c.charCodeAt(0)));
+    word(0, "RIFF"); b.setUint32(4, 36 + data.length * 2, true); word(8, "WAVEfmt ");
+    b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true);
+    word(36, "data"); b.setUint32(40, data.length * 2, true);
+    for (let i = 0; i < data.length; i++) b.setInt16(44 + i * 2, Math.max(-1, Math.min(1, data[i])) * 32_767, true);
+    return new Blob([b.buffer], { type: "audio/wav" });
+  } catch {
+    return null;
+  }
+}
+
 // The song's cover art, from its own tags (ID3, MP4, Vorbis), as a small square JPEG data URL to show as its sleeve: about
 // 6 KB (`side` 120), or as large and as good as fits a message (`side` 480), sealed in the update or the message with the song's name. Also its title and artist as tagged. Null pieces when the file has none.
 export async function songTags(file: Blob, side = 120): Promise<{ art: string | null; title: string | null; artist: string | null }> {

@@ -554,25 +554,23 @@ internal fun PlanContent(
             // On the picture: the name, when and where.
             Box {
                 Column(
-                    Modifier.fillMaxWidth().then(if (live != null && !off) Modifier.pointerInput(live) { detectTapGestures { live.toss(it.x / density, it.y / density) } } else Modifier).heightIn(min = (if (live != null) 500.dp else 440.dp) + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
-                        // A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one.
-                        .drawBehind {
-                            val w = size.width * 1.1f; val h = 210.dp.toPx()
-                            val at = Offset(size.width / 2, size.height - 52.dp.toPx())
-                            withTransform({ scale(1f, h / w, at) }) {
-                                drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(0f to Color.Black.copy(alpha = 0.46f), 0.45f to Color.Black.copy(alpha = 0.3f), 1f to Color.Transparent, center = at, radius = w / 2), w / 2, at)
-                            }
-                        },
-
-                    verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.Bottom), horizontalAlignment = Alignment.CenterHorizontally,
+                    Modifier.fillMaxWidth().then(if (live != null && !off) Modifier.pointerInput(live) { detectTapGestures { live.toss(it.x / density, it.y / density) } } else Modifier).heightIn(min = (if (live != null) 500.dp else 440.dp) + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0),
+                    verticalArrangement = Arrangement.Bottom, horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                // A soft shade behind the words, as tall as they are and with no edge to it, so they read on a bright picture as on a dark one.
+                Column(
+                    Modifier.fillMaxWidth().then(if (live == null) Modifier.plainShade() else Modifier),
+                    verticalArrangement = Arrangement.spacedBy(5.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
-                    val titleStyle = planTitleStyle(plan.optInt("font"), P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 39.sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null))
+                    val size = titleSize(plan.optString("title"))
+                    val titleStyle = planTitleStyle(plan.optInt("font"), P.type.largeTitle.copy(fontSize = size.sp, lineHeight = (size * 1.15f).sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null))
                     if (invite?.fresh == true) InviteWords(plan.optString("title"), titleStyle, Modifier.padding(bottom = 5.dp), plan.optInt("ink"))
                     else InkTxt(plan.optString("title"), titleStyle, if (off) 0 else plan.optInt("ink"), Modifier.padding(bottom = 5.dp), alpha = if (off) 0.8f else 1f)
                     Txt(if (at != null) whenWords(at.optLong("start")) + (if (at.has("end") && !at.isNull("end")) " – " + Fmt.clock(at.optLong("end")) else "") else t("chats.plan.finding"), P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade), color = Color.White.copy(alpha = 0.94f), align = TextAlign.Center)
                     plan.optString("place").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade), color = Color.White.copy(alpha = 0.94f), align = TextAlign.Center, maxLines = 2) }
                     if (live != null && at != null && plan.optBoolean("count", true) && at.optLong("start") > born) InviteCountdown(at.optLong("start"), Modifier.padding(top = 12.dp))
+                }
                 }
             }
 
@@ -1261,3 +1259,28 @@ internal fun planStyle(plan: org.json.JSONObject): InviteStyle? = InviteDraw.sty
     plan.optInt("cover"), plan.optString("photo").isNotEmpty(), plan.optString("fx").takeIf { it.isNotEmpty() }, plan.optString("open").takeIf { it.isNotEmpty() },
     plan.optString("shade").takeIf { it.matches(Regex("#[0-9a-fA-F]{6}")) }, plan.optInt("much", 1).coerceIn(0, 2),
 )
+
+/** A long name is set smaller, so it stays a name over the picture and not a wall in front of it (plan-parts.tsx titleSize). */
+internal fun titleSize(title: String): Float { val n = title.codePointCount(0, title.length); return if (n > 70) 24f else if (n > 40) 29f else 34f }
+
+/** The long fade under an invite's words (plan-view.tsx): it comes in as they do. */
+@Composable
+internal fun InviteFade(tint: Color, high: Float = 0.82f, shown: () -> Float) {
+    val deep = PlanTint.deep(tint)
+    val k by androidx.compose.animation.core.animateFloatAsState(shown(), androidx.compose.animation.core.tween(700), label = "fade")
+    Box(Modifier.fillMaxSize().drawBehind {
+        if (k <= 0f) return@drawBehind
+        val from = size.height * (1f - high)
+        fun a(x: Float) = deep.copy(alpha = x * k)
+        drawRect(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, 0.14f to a(0.3f), 0.3f to a(0.6f), 0.52f to a(0.76f), 1f to a(0.86f), startY = from, endY = size.height), Offset(0f, from))
+    })
+}
+
+/** Behind the words of a plan nothing moves over: a soft shade with no edge to it. */
+private fun Modifier.plainShade(): Modifier = drawBehind {
+    val w = size.width * 1.2f; val h = size.height + 90.dp.toPx()
+    val at = Offset(size.width / 2, size.height / 2 + 8.dp.toPx())
+    withTransform({ scale(1f, h / w, at) }) {
+        drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(0f to Color.Black.copy(alpha = 0.46f), 0.45f to Color.Black.copy(alpha = 0.3f), 1f to Color.Transparent, center = at, radius = w / 2), w / 2, at)
+    }
+}
