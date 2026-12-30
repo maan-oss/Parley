@@ -1,10 +1,10 @@
 # Parley
 
-Parley is a messenger: direct chats, groups, communities, statuses, photos and albums, video messages, voice and video calls, scheduled messages and calls, and an encrypted backup of your chats. It runs in any modern browser, and as Android and iOS apps, which are Capacitor shells around the same web app.
+Parley is a messenger: direct chats, groups, communities, statuses, photos and albums, video messages, voice and video calls, scheduled messages and calls, and an encrypted backup of your chats. It runs in any modern browser at parleymessenger.com, and as a native Android app (Kotlin and Compose over a Rust engine), which is in closed testing on Google Play. An iOS shell around the web app is in the repository but hasn't been compiled yet.
 
 Chats are end-to-end encrypted between devices. The server stores ciphertext for them, but it still sees some things; [Limits](#limits) lists them.
 
-This repository holds the code for the web app, the servers and the native shells. Start with [HANDOFF.md](HANDOFF.md): the owner's checklist, the hosting setup and the open engineering work.
+This repository holds the code for the web app, the servers, the Android app and its engine. Start with [HANDOFF.md](HANDOFF.md): the owner's checklist, the hosting setup and the open engineering work.
 
 ## Stack
 
@@ -13,7 +13,8 @@ This repository holds the code for the web app, the servers and the native shell
 - Redis, optional, carries live events between web servers.
 - Files live on the local disk or in a Cloudflare R2 bucket.
 - Calls use a mediasoup media server (SFU) on the live node, with TURN for networks that block direct media. Call media is encrypted per frame in the browser before it leaves.
-- Native apps use Capacitor 8. Push goes through Web Push, FCM (Android) and APNs (iOS).
+- The Android app is Kotlin and Jetpack Compose (`native/android`, Android 8 and later). Its encryption, sync, storage and networking are a Rust library (`native/core`), reached through UniFFI, with SQLite on the phone. Calls use WebRTC.
+- The older Android and iOS shells (`android/`, `ios/`) use Capacitor 8. Push goes through Web Push, FCM (Android) and APNs (iOS).
 - Optional services: Cloudflare Turnstile (bot check), GIPHY (GIFs), a LibreTranslate-compatible service (translation), Nominatim (place lookup) and Google Maps (map view).
 
 ## Run it locally
@@ -148,9 +149,23 @@ The body size lets imported chats and their files upload to the account's vault.
 
 Several web servers can run side by side. Each is stateless: accounts, messages and metadata are in Postgres, live events go over Redis (`REDIS_URL`), and files are in R2 (`PARLEY_BLOB_STORE=r2`). Calls, call links, live streams and bump pairing run on one live node, which the web servers forward to (`PARLEY_LIVE_URL`, `PARLEY_LIVE_SECRET`). See [Limits](#limits) for what one live node means.
 
-## Native apps
+## The Android app
 
-`android/` and `ios/` are Capacitor shells. The app is the web app in a native window, so it is the same code and the same server. The shell opens the server at `PARLEY_APP_URL`:
+The app on Google Play is `native/android`: every screen is Compose, and nothing in it is a web page of ours. It talks to the same server as the website.
+
+- `native/core/` is the engine, in Rust: encryption (`e2e.rs`, `pq.rs`, `sender_keys.rs`), sync (`sync.rs`), the phone's database (`store.rs`), files (`media.rs`), backups (`cloud_backup.rs`) and the calls the app makes on it (`engine.rs`). It uses the same vodozemac and ML-KEM versions as the website's library in `crypto/`.
+- `native/android/app/src/main/java/app/parley/android/` is the app: `ui/` the screens, `calls/` calls and ringtones, `push/` alerts, `data/` what the screens read from the engine, `ai/` the on-device assistant.
+- Its words come from the website's language files. Run `node scripts/i18n-json.mjs` before building.
+
+```bash
+cd native/android && ./dev-build.sh                              # engine, its Kotlin binding and a debug app
+cd native/core && cargo test --test live -- --test-threads=1     # the engine against a running server
+cd native/android && ./gradlew testDebugUnitTest                 # screen tests, also against a running server
+```
+
+## The Capacitor shells
+
+`android/` and `ios/` are Capacitor shells, from before the native app. Each is the web app in a native window, so it is the same code and the same server. The shell opens the server at `PARLEY_APP_URL`:
 
 ```bash
 PARLEY_APP_URL=https://<our server> npx cap sync android
