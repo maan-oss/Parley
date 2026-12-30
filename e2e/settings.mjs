@@ -395,6 +395,8 @@ try {
   const keysItem = A.getByRole("menuitem", { name: "Keyboard shortcuts", exact: true });
   await A.getByRole("menu").last().waitFor({ timeout: 5000 });
   if (!(await keysItem.isVisible().catch(() => false))) await A.getByRole("menuitem", { name: "More", exact: true }).click();
+  // The rows under More come out from behind it; a click waits for them, as a hand does.
+  await A.waitForTimeout(500);
   await keysItem.click();
   const sheet = A.getByRole("dialog", { name: "Keyboard shortcuts" });
   await check("the shortcuts sheet opens from the chat list's menu", sheet.getByText("Search chats and messages").waitFor({ timeout: T }));
