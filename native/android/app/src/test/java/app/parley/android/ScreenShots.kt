@@ -1931,17 +1931,19 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Title style 2").performClick()
         compose.mainClock.advanceTimeBy(300)
         shot("85-plan-form")
+        // (The animated ones on their shelf never come to rest, so the clock is turned by hand while they are up.)
+        compose.mainClock.autoAdvance = false
         compose.onAllNodesWithText("Add background").onLast().performClick()
         compose.mainClock.advanceTimeBy(900)
         shot("85b-plan-backgrounds")
         // The rest of the shelves: the photographs by the sort of plan they suit, then colours.
-        compose.onNodeWithText("Colours").performScrollTo()
-        compose.mainClock.advanceTimeBy(500)
+        fun turned(node: androidx.compose.ui.test.SemanticsNodeInteraction, up: Boolean) { repeat(14) { val y = runCatching { node.fetchSemanticsNode().boundsInRoot }.getOrNull(); if (y != null && y.height > 20f && y.top in 500f..2000f) return; compose.onAllNodes(androidx.compose.ui.test.isRoot()).onLast().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(centerX, if (up) 1900f else 1000f), androidx.compose.ui.geometry.Offset(centerX, if (up) 1300f else 1600f), 300) }; compose.mainClock.advanceTimeBy(700) } }
+        turned(compose.onNodeWithText("Colours"), true)
         shot("85b2-plan-backgrounds-more")
-        compose.onNodeWithText("Food and drink").performScrollTo()
-        compose.mainClock.advanceTimeBy(500)
+        turned(compose.onNodeWithContentDescription("Cover 18", substring = true), false)
         compose.onNodeWithContentDescription("Cover 18", substring = true).performClick()
         compose.mainClock.advanceTimeBy(900)
+        compose.mainClock.autoAdvance = true
         // Preview asks for what's missing: the time.
         compose.onNodeWithText("Date and time").performClick()
         compose.mainClock.advanceTimeBy(900)

@@ -107,7 +107,21 @@ internal fun InviteLayer(invite: Invite, modifier: Modifier = Modifier, away: ()
     LaunchedEffect(invite, still) {
         if (still) return@LaunchedEffect
         var last = 0L
-        while (true) withFrameNanos { now -> if (last != 0L) invite.clock += ((now - last) / 1e9).coerceIn(0.0, 0.05); last = now }
+        var slow = 0f
+        var halved = false
+        while (true) {
+            withFrameNanos { now ->
+                if (last != 0L) {
+                    val dt = (now - last) / 1e9
+                    invite.clock += dt.coerceIn(0.0, 0.1)
+                    // A phone that can't keep up draws it every other frame from then on, evenly, and has the rest of its time for the page.
+                    slow = if (dt > 0.024 && dt < 0.2) slow + 1f else (slow - 0.5f).coerceAtLeast(0f)
+                    if (slow > 24f) halved = true
+                }
+                last = now
+            }
+            if (halved) withFrameNanos { }
+        }
     }
     androidx.compose.foundation.Canvas(modifier.fillMaxSize().clipToBounds().graphicsLayer { alpha = 1f - away() * 0.75f }) {
         val pictures = art ?: return@Canvas
