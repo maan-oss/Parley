@@ -80,6 +80,7 @@ fun AppRoot() {
         if (signedIn) app.parley.android.ui.thread.StickerMaker.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()
         if (signedIn) app.parley.android.calls.CallOverlay()
+        if (signedIn && !app.parley.android.data.AppLock.locked) app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.thread.DueCallbacks(Modifier.align(androidx.compose.ui.Alignment.TopCenter)) }
         app.parley.android.calls.CallPermissions.Host()
         if (signedIn && !app.parley.android.data.AppLock.locked) AppUpdateNotice(Modifier.align(androidx.compose.ui.Alignment.TopCenter))
         app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.components.Toasts.Host() }

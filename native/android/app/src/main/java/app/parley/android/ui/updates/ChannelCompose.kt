@@ -66,6 +66,7 @@ import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.liftsToasts
 import app.parley.android.ui.components.hinted
 import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.press
@@ -127,7 +128,7 @@ internal fun ChannelComposer(nav: Navigator, channelId: String, onPosted: () -> 
         onPosted()
         return true
     }
-    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
+    Column(Modifier.fillMaxWidth().liftsToasts().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
         app.parley.android.ui.components.Folds(picture != null) {
             val shown = remember { arrayOfNulls<ByteArray>(1) }
             picture?.let { shown[0] = it }

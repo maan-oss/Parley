@@ -36,6 +36,7 @@ import app.parley.android.ui.components.EmptyState
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.menuSurface
 import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
@@ -156,7 +157,7 @@ fun RequestBar(chat: ChatRow, nav: Navigator) {
         }
         Unit
     }
-    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp).glass(c, RoundedCornerShape(22.dp)).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp).menuSurface(c, RoundedCornerShape(22.dp)).padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Txt(if (request) app.parley.android.data.t("chats.requests.notContact", "name" to first) else app.parley.android.data.t("chats.requests.reviewGroup"), P.type.headline.copy(fontSize = 15.sp), align = TextAlign.Center)
         // Someone writing from this person's link without an account (a guest chat): said plainly, as the website's card does.
         if (request && chat.otherId?.startsWith("gu_") == true) Txt(app.parley.android.data.t("chats.requests.guest"), P.type.caption.copy(fontSize = 13.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))

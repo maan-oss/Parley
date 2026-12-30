@@ -64,6 +64,12 @@ object GroupCalls {
         val cameraOn: Boolean = false,
         val members: List<Member> = emptyList(),
         val note: String = "",
+        /** A call link's room: whose link it is (chatId is the link's). "" for a group's call. */
+        val host: String = "",
+        /** Waiting for the link's maker to let this phone in. */
+        val waiting: Boolean = false,
+        /** For the link's maker: who is waiting to be let in, oldest first. */
+        val asking: List<String> = emptyList(),
     )
 
     /** A group's call that is going on, for the chat's Join bar. */
@@ -146,6 +152,26 @@ object GroupCalls {
         joinNow("", camera) { ParleyApp.instance.repo.action("joinCallLink", org.json.JSONArray().put(linkId).put(true).put(tab).toString()) }
     }
 
+    /**
+     * Joins a call link's room (ui/calls/CallLobby.kt). One that needs the maker's yes puts this phone in its waiting room first: the
+     * microphone stays ready, and the join is made again as soon as they let it in ("admission").
+     */
+    fun enterLink(linkId: String, title: String, host: String, hue: Int, video: Boolean) {
+        if (linkId.isEmpty() || _view.value.let { it != null && it.phase != Phase.Ended } || Calls.view.value.let { it != null && it.phase != Calls.Phase.Ended }) return
+        turn++
+        _view.value = View("", linkId, title, hue, video, Phase.Joining, cameraOn = video, speaker = video, host = host.ifEmpty { title })
+        joinLink(linkId, video)
+    }
+
+    private fun joinLink(linkId: String, video: Boolean) = joinNow("", video) { ParleyApp.instance.repo.action("joinCallLink", org.json.JSONArray().put(linkId).put(true).put(tab).toString()) }
+
+    /** The link's maker lets someone in, or turns them away. */
+    fun answerAsking(userId: String, allow: Boolean) {
+        val linkId = _view.value?.chatId ?: return
+        update { it.copy(asking = it.asking - userId) }
+        scope.launch { ParleyApp.instance.repo.action("answerJoinRequest", org.json.JSONArray().put(linkId).put(userId).put(allow).toString()) }
+    }
+
     /** Joins the group call this phone is ringing for. */
     fun accept() {
         val v = _view.value ?: return
@@ -174,7 +200,10 @@ object GroupCalls {
 
     fun leave() {
         val callId = _view.value?.callId.orEmpty()
+        val asked = _view.value?.takeIf { it.waiting }?.chatId
         scope.launch {
+            // Gone from the waiting room: the maker isn't left with someone who isn't there.
+            if (asked != null) ParleyApp.instance.repo.action("cancelJoinRequest", org.json.JSONArray().put(asked).toString())
             if (callId.isNotEmpty()) try { engine.leaveGroupCall(callId) } catch (e: Exception) {}
             end(app.parley.android.data.t("calls.status.ended"), quiet = true)
         }
@@ -267,6 +296,15 @@ object GroupCalls {
             "ended" -> if (callId == mine) {
                 if (_view.value?.phase == Phase.Incoming) decline() else end(app.parley.android.data.t("calls.status.ended"))
             }
+            "admission" -> if (_view.value.let { it != null && it.waiting && it.chatId == e.optString("linkId") }) when (e.optString("state")) {
+                "admitted" -> { update { it.copy(waiting = false, note = "") }; joinLink(e.optString("linkId"), _view.value?.video == true) }
+                "denied" -> end(app.parley.android.data.t("calls.waitRoom.denied", "name" to _view.value!!.host.substringBefore(' ')))
+                else -> end(app.parley.android.data.t("calls.status.ended"))
+            }
+            "lobby" -> if (_view.value.let { it != null && it.host.isNotEmpty() && it.chatId == e.optString("linkId") }) {
+                val who = e.optJSONArray("waiting")
+                update { it.copy(asking = (0 until (who?.length() ?: 0)).map { k -> who!!.getString(k) }) }
+            }
             "removed" -> if (callId == mine) end(app.parley.android.data.t("calls.native.removed"))
             "moved" -> if (callId == mine && e.optString("tab") != tab) end(app.parley.android.data.t("calls.native.moved"), quiet = true)
         }
@@ -281,6 +319,7 @@ object GroupCalls {
             open(_view.value?.cameraOn ?: video)
             val res = try { ask() } catch (e: Exception) { null }
             if (turn != mine) return@launch gone(callId.ifEmpty { res?.optString("callId").orEmpty() })
+            if (res?.optString("code") == "calls.waitApproval") return@launch update { it.copy(waiting = true, note = app.parley.android.data.t("calls.waitRoom.waiting", "name" to it.host.substringBefore(' '))) }
             if (res == null || !res.optBoolean("ok")) return@launch end(if (res?.has("code") == true) app.parley.android.ui.settings.failText(res) else app.parley.android.data.t("calls.native.cantJoin"))
             update { it.copy(phase = Phase.Live, since = System.currentTimeMillis()) }
             listen()

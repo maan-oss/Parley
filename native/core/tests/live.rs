@@ -912,6 +912,15 @@ impl EngineListener for Hears {
     }
 }
 
+struct HearsGroup(std::sync::Mutex<Vec<serde_json::Value>>);
+impl EngineListener for HearsGroup {
+    fn on_event(&self, e: EngineEvent) {
+        if let EngineEvent::Group { json } = e {
+            self.0.lock().unwrap().push(serde_json::from_str(&json).unwrap());
+        }
+    }
+}
+
 /// A file the server has let go (nobody opened it for a month) comes back from a phone that kept it when another asks. Needs the
 /// test database (PARLEY_DB), to let the file go.
 #[test]
@@ -974,6 +983,62 @@ fn a_call_answered_on_one_device_stops_ringing_on_the_other() {
     wait_for(&rt, "the phone hears it is on elsewhere", || heard(&phone_hears, "live", Some("elsewhere")));
     wait_for(&rt, "the tablet hears it is on there", || heard(&tablet_hears, "live", Some("here")));
     a.hang_up(call.clone());
+}
+
+/// Someone who asks strangers why they're calling: nothing rings until the caller has said, and the ring carries the words. The call
+/// missed can then be put down to be called back, on every device.
+#[test]
+fn a_screened_call_rings_with_its_reason_and_can_be_called_back() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (a, _, ida) = fresh(&rt, "ana");
+    let (b, b_handle, idb) = fresh(&rt, "ben");
+    rt.block_on(b.set_settings(serde_json::json!({ "callScreening": "ask", "silenceUnknownCalls": false }).to_string())).expect("asks");
+    let hears = Arc::new(Hears(Default::default()));
+    b.set_listener(hears.clone());
+    std::thread::sleep(Duration::from_secs(1));
+    let start = rt.block_on(a.place_call(idb, "voice".into())).expect("placed");
+    assert_eq!(start.status, "screen");
+    std::thread::sleep(Duration::from_secs(2));
+    assert!(!hears.0.lock().unwrap().iter().any(|e| e["kind"] == "ring"), "nothing rings before the words");
+    assert!(rt.block_on(a.screen_reason(start.call_id.clone(), "   ".into())).is_err(), "empty words go nowhere");
+    let status = rt.block_on(a.screen_reason(start.call_id.clone(), "It's Ana, about the flat".into())).expect("said");
+    assert_eq!(status, "ringing");
+    wait_for(&rt, "it rings with the words", || hears.0.lock().unwrap().iter().any(|e| e["kind"] == "ring" && e["reason"] == "It's Ana, about the flat"));
+    a.hang_up(start.call_id.clone());
+    wait_for(&rt, "Ben has it as missed", || b.calls().iter().any(|c| c.user_id == ida && c.result == "missed"));
+    let logged = b.calls().iter().find(|c| c.user_id == ida).unwrap().id.clone();
+    let at = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64 + 1_800_000;
+    let op = serde_json::json!({ "type": "remindCall", "reminder": { "id": "back-1", "callId": logged, "userId": ida, "media": "voice", "at": at } });
+    rt.block_on(b.act(op.to_string())).expect("reminder set");
+    let has = |e: &Arc<Engine>| e.single("callbacks".into()).contains("back-1");
+    wait_for(&rt, "it is kept", || has(&b));
+    let tablet = second_device(&rt, &b_handle);
+    wait_for(&rt, "the tablet has it too", || has(&tablet));
+    rt.block_on(b.act(serde_json::json!({ "type": "unremindCall", "id": "back-1" }).to_string())).expect("taken off");
+    wait_for(&rt, "it is gone from both", || !has(&b) && !has(&tablet));
+}
+
+/// A call link that needs its maker's yes, opened in the app: what it is, asking to join, and being let in.
+#[test]
+fn a_call_link_is_opened_and_its_maker_lets_someone_in() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let (a, _, _) = fresh(&rt, "ana");
+    let (b, _, idb) = fresh(&rt, "ben");
+    let go = |e: &Arc<Engine>, name: &str, args: serde_json::Value| -> serde_json::Value { serde_json::from_str(&rt.block_on(e.call_action(name.into(), args.to_string())).unwrap_or_else(|_| panic!("{name} refused"))).unwrap() };
+    let made = go(&a, "newCallLink", serde_json::json!(["voice", true, null, {}]));
+    let (token, link) = (made["token"].as_str().unwrap().to_string(), made["linkId"].as_str().unwrap().to_string());
+    assert_eq!(go(&a, "joinCallLink", serde_json::json!([link, true, "ta"]))["ok"], true);
+    let seen = go(&b, "peekCallLink", serde_json::json!([token]));
+    assert_eq!((seen["state"].as_str(), seen["approval"].as_bool(), seen["inCall"].as_array().map(|l| l.len())), (Some("open"), Some(true), Some(1)));
+    assert_eq!(go(&b, "openCallLink", serde_json::json!([token]))["linkId"], link.as_str());
+    let (hers, his) = (Arc::new(HearsGroup(Default::default())), Arc::new(HearsGroup(Default::default())));
+    a.set_listener(hers.clone());
+    b.set_listener(his.clone());
+    assert_eq!(go(&b, "joinCallLink", serde_json::json!([link, true, "tb"]))["code"], "calls.waitApproval");
+    wait_for(&rt, "she hears who is waiting", || hers.0.lock().unwrap().iter().any(|e| e["kind"] == "lobby" && e["waiting"][0] == idb.as_str()));
+    go(&a, "answerJoinRequest", serde_json::json!([link, idb, true]));
+    wait_for(&rt, "he hears he may come in", || his.0.lock().unwrap().iter().any(|e| e["kind"] == "admission" && e["state"] == "admitted"));
+    assert_eq!(go(&b, "joinCallLink", serde_json::json!([link, true, "tb"]))["ok"], true);
 }
 
 /// A message a device can't open (one from before it signed in) is asked for again, and the sender's app sends it once more for that

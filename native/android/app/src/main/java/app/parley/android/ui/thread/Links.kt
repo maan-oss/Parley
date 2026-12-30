@@ -175,6 +175,8 @@ object LinkGuard {
 
     fun open(url: String, trusted: Boolean) {
         val full = if (url.contains("://")) url else "https://$url"
+        // A Parley call link opens here, not in a browser.
+        app.parley.android.ui.calls.callLinkToken(full)?.let { return app.parley.android.ui.calls.callLobby(it) }
         val signs = LinkCheck.signals(full)
         val level = LinkCheck.verdict(signs)
         val short = signs.any { it.code == "short" }

@@ -537,8 +537,29 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         scope.launch {
             val raw = try { engine.reminders() } catch (e: Exception) { "[]" }
             val arr = try { org.json.JSONArray(raw) } catch (e: Exception) { org.json.JSONArray() }
+            loadCallbacks()
             reminders.value = (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.filter { it.optJSONObject("content")?.optInt("v") == 1 }
         }
+    }
+
+    /** call-reminders.tsx: the reminders to call someone back ({id, callId, userId, media, at}), soonest first. */
+    val callbacks = MutableStateFlow<List<org.json.JSONObject>>(emptyList())
+
+    fun loadCallbacks() {
+        val arr = try { org.json.JSONArray(engine.single("callbacks")) } catch (e: Exception) { org.json.JSONArray() }
+        callbacks.value = (0 until arr.length()).mapNotNull { arr.optJSONObject(it) }.sortedBy { it.optLong("at") }
+    }
+
+    /** One for each call: set again, it moves. It shows at once and is put back if it can't be kept. */
+    fun remindCall(call: uniffi.parley_core.CallRow, at: Long, id: String?, set: () -> Unit) {
+        val r = org.json.JSONObject().put("id", id?.ifEmpty { null } ?: java.util.UUID.randomUUID().toString()).put("callId", call.id).put("userId", call.userId).put("media", call.media).put("at", at)
+        callbacks.update { l -> (l.filter { it.optString("callId") != call.id } + r).sortedBy { it.optLong("at") } }
+        scope.launch { if (tried { engine.act(org.json.JSONObject().put("type", "remindCall").put("reminder", r).toString()) }) set() else loadCallbacks() }
+    }
+
+    fun unremindCall(id: String, gone: () -> Unit) {
+        callbacks.update { l -> l.filter { it.optString("id") != id } }
+        scope.launch { if (tried { engine.act(org.json.JSONObject().put("type", "unremindCall").put("id", id).toString()) }) gone() else loadCallbacks() }
     }
 
     /** The reminder set on one message, if any. */

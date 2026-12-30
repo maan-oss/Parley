@@ -206,7 +206,7 @@ internal fun remindSheet(m: MessageRow, chat: ChatRow, suggested: Long? = null, 
 }
 
 @Composable
-private fun TimeRow(icon: LineIcon, label: String, trailing: String?, onClick: () -> Unit) {
+internal fun TimeRow(icon: LineIcon, label: String, trailing: String?, onClick: () -> Unit) {
     val c = P.colors
     Row(
         Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics { contentDescription = listOfNotNull(label, trailing).joinToString(", ") }

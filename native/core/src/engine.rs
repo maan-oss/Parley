@@ -840,7 +840,7 @@ impl Engine {
         let kind = s(&op, "type").to_string();
         match kind.as_str() {
             // Booked calls (calls.tsx, schedule.tsx) carry no sealed note from here: the server keeps them as they are.
-            "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" | "schedule" | "reschedule" | "unschedule" => {}
+            "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" | "schedule" | "reschedule" | "unschedule" | "remindCall" | "unremindCall" => {}
             // A chat's info (info.tsx): advanced chat privacy, join approval, a group's rules, a contact taken off or put back,
             // and a member's tag (sealed here first, member_tag_cipher).
             "chatPrivacy" | "joinApproval" | "groupPermissions" | "slowMode" | "removeContact" | "memberTag" | "chatTone" => {}
@@ -2165,6 +2165,27 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    /// The caller of a screened call (place_call answered "screen") says why they're calling: the words go sealed to the devices of the
+    /// person called, whose phone rings with them. The call's status then: "ringing", "busy" and so on.
+    pub async fn screen_reason(&self, call_id: String, words: String) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let words: String = words.trim().chars().take(300).collect();
+                if words.is_empty() {
+                    return Err(fail("calls.reasonEmpty"));
+                }
+                let sealed = inner.seal_signal(&call_id, &json!({ "kind": "reason", "text": words }).to_string()).await.map_err(|c| fail(&c))?;
+                let res = inner.api.call("screenReason", json!([call_id, s(&sealed, "cipher")])).await.map_err(api_err)?;
+                match failure_code(&res) {
+                    Some(code) => Err(fail(&code)),
+                    None => Ok(s(&res, "status").to_string()),
+                }
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Ends a call (or stops it ringing).
     pub fn hang_up(&self, call_id: String) {
         let inner = self.inner.clone();
@@ -2189,6 +2210,11 @@ impl Engine {
             "askAgain",
             // The room a one-to-one call moved to as the other person added someone (Calls.kt, "upgrade").
             "joinCallLink",
+            // A call link opened in the app (CallLobby.kt): what it is, joining it, and its waiting room.
+            "peekCallLink",
+            "openCallLink",
+            "cancelJoinRequest",
+            "answerJoinRequest",
             // Bump to share (bump.tsx), Family (family.tsx), Business tools (business-tools.tsx), broadcast lists (broadcast.tsx).
             "bumpAccept",
             "bumpKnock",
@@ -3840,6 +3866,8 @@ impl Inner {
                 self.archive_wanted.notify_one();
             }
             if apply_keyed(&mut c.calls, delta.get("calls")) {
+                // A call logged, or taken off: the Calls tab, the chat it stands in and that chat's line in the list read it again.
+                chats_changed = true;
                 let _ = self.store.replace_items("calls", &c.calls);
             }
             if let Some(u) = delta.get("users") {
@@ -4434,8 +4462,15 @@ impl Inner {
                 }
                 self.calls.lock().unwrap().insert(call_id.clone(), from);
                 let early = event.get("early").and_then(|e| e.as_array()).cloned().unwrap_or_default();
+                // A screened call: what the caller said they're calling about, opened for the ring.
+                let sealed = event.get("reason").and_then(|r| r.as_str()).filter(|r| !r.is_empty()).map(|r| json!({ "kind": "sealed", "cipher": r }));
+                let reason = match sealed {
+                    Some(sealed) => self.open_signal(&call_id, &sealed).await.map(|p| s(&p, "text").chars().take(300).collect::<String>()),
+                    None => None,
+                };
                 if let Value::Object(m) = &mut event {
                     m.remove("early");
+                    m.insert("reason".into(), json!(reason.unwrap_or_default()));
                 }
                 self.notify(EngineEvent::Call { json: event.to_string() });
                 for sealed in early {

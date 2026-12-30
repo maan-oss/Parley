@@ -408,6 +408,7 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = 
                 ) else listOf(
                     MenuItem("back", t("calls.callName", "name" to call.name.substringBefore(' ').ifEmpty { t("common.unknown") }), Glyphs.phone) { dial(call.userId, false) },
                     MenuItem("video", t("calls.videoCall"), Glyphs.video) { dial(call.userId, true) },
+                    *(if (missedIn) arrayOf(MenuItem("remind", app.parley.android.data.t("calls.callback.remindLong"), Lucide.alarmClock) { app.parley.android.ui.thread.remindCallSheet(call) }) else emptyArray()),
                     MenuItem("fav", if (isFav) t("calls.menu.removeFavorite") else t("calls.menu.addFavorite"), Lucide.star, divider = true) { act(JSONObject().put("type", "favorite").put("userId", call.userId).put("value", !isFav)) },
                     MenuItem("del", t("calls.menu.deleteFromLog"), Lucide.trash2, danger = true) { removeRow() },
                 )

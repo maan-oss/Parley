@@ -51,6 +51,7 @@ import app.parley.android.ParleyApp
 import app.parley.android.data.t
 import app.parley.android.ui.components.Avatar
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
@@ -112,7 +113,8 @@ private fun Live(v: GroupCalls.View) {
             large = false,
             start = { if (!ended) TopChip(Lucide.minimize2, t("calls.control.minimise")) { CallUi.minimised = true } },
             end = {
-                if (!ended) TopChip(Lucide.messageSquareText, t("calls.more.message")) {
+                // A call link's room has no chat of its own.
+                if (!ended && v.host.isEmpty() && ParleyApp.instance.repo.chat(v.chatId) != null) TopChip(Lucide.messageSquareText, t("calls.more.message")) {
                     CallUi.minimised = true
                     ParleyApp.instance.repo.openRequest.value = v.chatId
                 }
@@ -130,6 +132,8 @@ private fun Live(v: GroupCalls.View) {
                 large = false,
             )
         }
+        // Someone asks to be let in: their name, Deny and Approve, one at a time.
+        androidx.compose.animation.AnimatedContent(v.asking.firstOrNull().takeIf { !ended }, Modifier.fillMaxWidth(), label = "asking") { who -> if (who != null) Asking(who, v.asking.size - 1) }
         // Everyone's tile, this phone's last (callTiles).
         val tiles = v.members.map { m -> Tile(m.userId, m.name.substringBefore(' '), m.name, m.hue, m.photo, videos[m.userId].takeIf { m.video }, m.muted, mirror = false, talking = m.userId in speaking && !m.muted) } +
             Tile("me", t("common.you"), me?.name ?: t("common.you"), me?.hue ?: 0, me?.photo ?: "", if (v.cameraOn) local else null, v.muted, mirror = true, talking = "me" in speaking && !v.muted)
@@ -144,6 +148,26 @@ private fun Live(v: GroupCalls.View) {
                 EndKey(t("calls.control.leave"), enabled = !ended) { GroupCalls.leave() }
             }
         }
+    }
+}
+
+@Composable
+private fun Asking(userId: String, more: Int) {
+    val p = androidx.compose.runtime.remember(userId) { ParleyApp.instance.repo.person(userId) }
+    val name = p?.name?.ifEmpty { null } ?: t("common.someone")
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(22.dp)
+    androidx.compose.foundation.layout.Row(
+        Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp).fillMaxWidth().clip(shape).background(CallCard).padding(start = 12.dp, end = 10.dp, top = 10.dp, bottom = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        app.parley.android.ui.components.Avatar(name, p?.hue ?: 210, p?.photo ?: "", 40.dp)
+        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+            Txt(name, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 20.sp), color = Color.White, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1)
+            Txt(if (more > 0) t("calls.request.more", "count" to more) else t("calls.request.line"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.sp), color = Dim, maxLines = 1)
+        }
+        for ((allow, key) in listOf(false to "calls.request.deny", true to "calls.request.approve")) Box(
+            Modifier.padding(start = 6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(if (allow) Ink else Color.White.copy(alpha = 0.1f)).press(scaleTo = 0.95f) { GroupCalls.answerAsking(userId, allow) }.padding(horizontal = 14.dp, vertical = 9.dp),
+        ) { Txt(t(key), P.type.subhead.copy(fontSize = 14.sp), color = if (allow) Stage else Color.White, weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }
     }
 }
 

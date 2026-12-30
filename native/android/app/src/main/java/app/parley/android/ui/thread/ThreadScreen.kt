@@ -152,6 +152,8 @@ private sealed interface Item {
 
     data class Msg(val m: MessageRow, val run: Run, val time: String) : Item { override val key = m.id }
     data class Day(val label: String, val at: Long) : Item { override val key = "day:$at" }
+    /** A call with this person, or in this group, where it rang among the messages (CallRows.kt). */
+    data class Call(val call: uniffi.parley_core.CallRow) : Item { override val key = "call:${call.id}" }
     data class Waiting(val count: Int, val first: String) : Item { override val key = "waiting:$first" }
     data object Lock : Item { override val key = "lock" }
     data class KeyChange(val at: Long) : Item { override val key = "keys:$at" }
@@ -331,7 +333,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         if (unreadAtOpen <= 0) null
         else messages.filter { !it.mine && it.kind != "system" && it.kind != "pin" }.let { o -> o.getOrNull((o.size - unreadAtOpen).coerceAtLeast(0))?.id }
     }
-    val items = remember(shownMessages, keyChanges, unreadAnchor, filtering) { buildItems(shownMessages, keyChanges, if (filtering) null else unreadAnchor, unreadAtOpen) }
+    // Read again when anything in the account changes; a chat with none reads as the same empty list, so nothing is laid out again.
+    val tick = app.parley.android.ui.changedTick()
+    val callsHere = app.parley.android.ui.rememberRead(tick, chat?.id) { chat?.takeIf { !listMode }?.let { callsOf(it, repo.engine.calls()) } ?: emptyList() }
+    val items = remember(shownMessages, keyChanges, unreadAnchor, filtering, callsHere) { buildItems(shownMessages, keyChanges, if (filtering) null else unreadAnchor, unreadAtOpen, if (filtering) emptyList() else callsHere, all = messages.size < limit) }
     // The messages pinned here now, newest pin first (worked out from the sealed pin messages, as every device does).
     val pins by androidx.compose.runtime.produceState(emptyList<MessageRow>(), messages) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.pinned(chatId) }
@@ -482,6 +487,14 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     var below by remember(chatId) { mutableStateOf(0) }
     val away by remember { derivedStateOf { list.firstVisibleItemIndex > 1 || list.firstVisibleItemScrollOffset > 400 } }
     LaunchedEffect(away) { if (!away) below = 0 }
+    // A call just logged comes in at the foot too: seen, unless the person has scrolled away.
+    val lastCall = callsHere.maxByOrNull { it.at }?.id
+    val callsSeen = remember(chatId) { arrayOf(lastCall) }
+    LaunchedEffect(lastCall) {
+        if (lastCall == null || lastCall == callsSeen[0]) return@LaunchedEffect
+        callsSeen[0] = lastCall
+        if (list.firstVisibleItemIndex <= 2) { delay(60); settleToFoot(list) }
+    }
     LaunchedEffect(newest) { if (away && messages.lastOrNull()?.mine == false) below += 1 }
 
     // The chat's theme (thread.tsx): its background over the paper, and its sent bubbles in their colour (bubbleColourStyle) or
@@ -651,6 +664,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 )
                             }
                             is Item.Day -> DayLabel(item.label, Modifier.onGloballyPositioned { dayTops[item.at] = it.positionInRoot().y }) { dayTops.remove(item.at) }
+                            is Item.Call -> CallLine(item.call, group)
                             is Item.Waiting -> WaitingCard(item.count) { messages.filter { it.waiting && !it.mine }.takeLast(20).map { it.id } }
                             is Item.Unread -> UnreadLine(item.count, if (item.count >= SUMMARY_FROM) ({ showSummary(item.count, messages, unreadAnchor, meNow?.name ?: "", chat?.kind != "direct", jumpTo) }) else null)
                             Item.Lock -> if (listMode) Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
@@ -994,20 +1008,29 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     }
 }
 
-private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = emptyList(), unreadAnchor: String? = null, unreadCount: Int = 0): List<Item> {
+private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = emptyList(), unreadAnchor: String? = null, unreadCount: Int = 0, calls: List<uniffi.parley_core.CallRow> = emptyList(), all: Boolean = false): List<Item> {
     val out = ArrayList<Item>(messages.size + 8)
     var lastDay = -1L
     var k = 0
     // Only the changes from the oldest message shown on, each where it happened among the messages.
     val oldest = messages.firstOrNull()?.createdAt ?: Long.MAX_VALUE
     val changes = keyChanges.filter { it >= oldest }.sorted()
-    for ((i, m) in messages.withIndex()) {
-        while (k < changes.size && changes[k] <= m.createdAt) out.add(Item.KeyChange(changes[k++]))
-        val day = When.dayKey(m.createdAt)
+    fun dayAt(at: Long): Long {
+        val day = When.dayKey(at)
         if (day != lastDay) {
-            out.add(Item.Day(When.day(m.createdAt), day))
+            out.add(Item.Day(When.day(at), day))
             lastDay = day
         }
+        return day
+    }
+    // The calls from the oldest message shown on; every one of them once the chat is here from its start.
+    val rang = (if (all) calls else calls.filter { it.at >= oldest }).sortedBy { it.at }
+    var r = 0
+    for ((i, m) in messages.withIndex()) {
+        while (k < changes.size && changes[k] <= m.createdAt) out.add(Item.KeyChange(changes[k++]))
+        val before = r
+        while (r < rang.size && rang[r].at <= m.createdAt) { dayAt(rang[r].at); out.add(Item.Call(rang[r++])) }
+        val day = dayAt(m.createdAt)
         if (unreadAnchor != null && m.id == unreadAnchor) out.add(Item.Unread(unreadCount))
         // A run of messages this phone can't open yet shows as one card, not a bubble each.
         if (m.waiting && !m.mine) {
@@ -1023,11 +1046,12 @@ private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = empt
         }
         val prev = messages.getOrNull(i - 1)
         val next = messages.getOrNull(i + 1)
-        val first = prev == null || m.id == unreadAnchor || prev.senderId != m.senderId || When.dayKey(prev.createdAt) != day || m.createdAt - prev.createdAt > 5 * 60_000
-        val last = next == null || next.id == unreadAnchor || next.senderId != m.senderId || When.dayKey(next.createdAt) != day || next.createdAt - m.createdAt > 5 * 60_000
+        val first = prev == null || r > before || m.id == unreadAnchor || prev.senderId != m.senderId || When.dayKey(prev.createdAt) != day || m.createdAt - prev.createdAt > 5 * 60_000
+        val last = next == null || (r < rang.size && rang[r].at <= next.createdAt) || next.id == unreadAnchor || next.senderId != m.senderId || When.dayKey(next.createdAt) != day || next.createdAt - m.createdAt > 5 * 60_000
         out.add(Item.Msg(m, Run(first, last), When.clock(m.createdAt)))
     }
     while (k < changes.size) out.add(Item.KeyChange(changes[k++]))
+    while (r < rang.size) { dayAt(rang[r].at); out.add(Item.Call(rang[r++])) }
     out.add(0, Item.Lock)
     out.reverse()
     return out

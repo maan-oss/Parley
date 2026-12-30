@@ -349,7 +349,7 @@ internal fun DoneKey(label: String, onClick: () -> Unit) {
 @Composable
 internal fun Scrims(shown: Boolean) {
     Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (shown) 1f else 0f }) {
-        Box(Modifier.fillMaxWidth().height(128.dp).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent))))
+        Box(Modifier.fillMaxWidth().height(FOOT_H).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.55f), Color.Transparent))))
         Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(176.dp).background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.55f)))))
     }
 }
@@ -386,6 +386,9 @@ private fun BarKey(label: String, fill: Color, onClick: () -> Unit, icon: @Compo
 
 enum class Foot { Ring, Live, Ended }
 
+/** The foot of a call, whatever is in it. */
+internal val FOOT_H = 128.dp
+
 /**
  * The foot of a call screen: the ring's keys, the island, or Done. One fixed height for all three, so the picture above
  * holds its place, and one changes into the next in place: the old keys shrink a little as they fade, the new grow in.
@@ -394,14 +397,14 @@ enum class Foot { Ring, Live, Ended }
 internal fun CallFoot(foot: Foot, modifier: Modifier = Modifier, content: @Composable (Foot) -> Unit) {
     androidx.compose.animation.AnimatedContent(
         foot,
-        modifier.fillMaxWidth().navigationBarsPadding().height(128.dp),
+        modifier.fillMaxWidth().navigationBarsPadding().height(FOOT_H),
         transitionSpec = {
             (androidx.compose.animation.fadeIn(tween(220, delayMillis = 80)) + androidx.compose.animation.scaleIn(androidx.compose.animation.core.spring(dampingRatio = 0.82f, stiffness = 420f), initialScale = 0.9f)) togetherWith
                 (androidx.compose.animation.fadeOut(tween(150)) + androidx.compose.animation.scaleOut(tween(180), targetScale = 0.92f)) using androidx.compose.animation.SizeTransform(clip = false)
         },
         contentAlignment = Alignment.BottomCenter,
         label = "foot",
-    ) { f -> Box(Modifier.fillMaxWidth().height(128.dp), contentAlignment = Alignment.BottomCenter) { content(f) } }
+    ) { f -> Box(Modifier.fillMaxWidth().height(FOOT_H), contentAlignment = Alignment.BottomCenter) { content(f) } }
 }
 
 /** The Speaker key's picture: the loudspeaker, or where the sound goes while it's off (a Bluetooth or wired headset). */

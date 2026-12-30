@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -160,7 +161,10 @@ private fun CallScreen(v: Calls.View) {
                     },
                 ) {
                     when {
-                        incoming -> StatusLine(t(if (v.video) "calls.incoming.video" else "calls.incoming.voice"), large = true)
+                        incoming -> {
+                            StatusLine(t(if (v.video) "calls.incoming.video" else "calls.incoming.voice"), large = true)
+                            if (v.reason.isNotEmpty()) StatusLine(t("calls.screening.ringNote"), large = false)
+                        }
                         ended -> {
                             val lasted = if (v.since > 0 && endedAt > 0) "  ·  " + clock(endedAt - v.since) else ""
                             StatusLine((v.note.ifEmpty { t("calls.status.ended") }) + lasted, large = true)
@@ -172,7 +176,7 @@ private fun CallScreen(v: Calls.View) {
                     }
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 if (!showRemote) {
                     val beat = when {
                         incoming -> Beat.Incoming
@@ -180,8 +184,20 @@ private fun CallScreen(v: Calls.View) {
                         v.phase == Calls.Phase.Outgoing -> Beat.Placing
                         else -> null
                     }
-                    CallHalo(v.name, v.hue, v.photo, 156.dp, beat) {
-                        if (v.phase == Calls.Phase.Live && v.remoteMuted) MutedPill(t("calls.tile.muted"))
+                    // A screened call: the picture steps up and gets smaller, for what is said under it.
+                    val asked = v.phase == Calls.Phase.Outgoing && v.screening == "screen"
+                    // The keys come up over the foot; on a short screen the picture gives its room to the words then.
+                    val density = androidx.compose.ui.platform.LocalDensity.current
+                    val keys = with(density) { androidx.compose.foundation.layout.WindowInsets.ime.getBottom(density).toDp() } - FOOT_H
+                    val tight = asked && maxHeight - keys.coerceAtLeast(0.dp) < 370.dp
+                    val said = v.reason.isNotEmpty() && (incoming || v.phase == Calls.Phase.Outgoing)
+                    val face by androidx.compose.animation.core.animateDpAsState(if (asked) (if (tight) 0.dp else 88.dp) else if (said) 124.dp else 156.dp, app.parley.android.ui.theme.Motion.springOf(0.42f, 0.1f), label = "face")
+                    Column(Modifier.fillMaxWidth().padding(bottom = if (asked) keys.coerceAtLeast(0.dp) else 0.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        CallHalo(v.name, v.hue, v.photo, face, if (asked) null else beat) {
+                            if (v.phase == Calls.Phase.Live && v.remoteMuted) MutedPill(t("calls.tile.muted"))
+                        }
+                        if (asked) { Spacer(Modifier.height(if (tight) 0.dp else 20.dp)); ScreeningPanel(v.name) { Calls.sayWhy(it) } }
+                        else if (said) { Spacer(Modifier.height(24.dp)); if (incoming) ScreenedWords(v.reason) else ScreeningSent(v.name, v.reason) }
                     }
                 }
             }
@@ -198,11 +214,14 @@ private fun CallScreen(v: Calls.View) {
                     )
                     Foot.Ended -> DoneKey(t("common.done")) { Calls.dismiss() }
                     Foot.Live -> Island {
-                        IslandKey(speakerIcon(v.speaker), if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker) { Calls.toggleSpeaker() }
-                        IslandKey(Glyphs.video, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn) {
-                            if (v.cameraOn) Calls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) Calls.toggleCamera() }
+                        // Not a call yet while it is being asked about: only the way out.
+                        if (v.screening != "screen") {
+                            IslandKey(speakerIcon(v.speaker), if (v.speaker) t("calls.control.speakerOff") else t("calls.control.speakerOn"), on = v.speaker) { Calls.toggleSpeaker() }
+                            IslandKey(Glyphs.video, if (v.cameraOn) t("calls.control.cameraOff") else t("calls.control.cameraOn"), on = v.cameraOn) {
+                                if (v.cameraOn) Calls.toggleCamera() else CallPermissions.ask(true) { ok -> if (ok) Calls.toggleCamera() }
+                            }
+                            IslandKey(Lucide.micOff, if (v.muted) t("calls.control.unmute") else t("calls.control.mute"), on = v.muted) { Calls.toggleMute() }
                         }
-                        IslandKey(Lucide.micOff, if (v.muted) t("calls.control.unmute") else t("calls.control.mute"), on = v.muted) { Calls.toggleMute() }
                         EndKey(t("calls.control.end")) { Calls.hangUp() }
                     }
                 }

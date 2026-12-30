@@ -219,6 +219,74 @@ class FixShots {
         waitFor("quiet") { calls.view.value == null }
     }
 
+    /** Someone who asks why: said first, then it rings with the words; missed calls stand in the chat and can be put down to be called back. */
+    @Test fun screened() {
+        val (r, f) = chat()
+        runBlocking { f.setSettings(org.json.JSONObject().put("callScreening", "ask").put("silenceUnknownCalls", false).toString()) }
+        val heard = java.util.Collections.synchronizedList(ArrayList<org.json.JSONObject>())
+        f.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) { if (event is EngineEvent.Call) heard += org.json.JSONObject(event.json) } })
+        open(r)
+        val calls = app.parley.android.calls.Calls
+        calls.start(f.me()!!.id, false)
+        waitFor("asked why") { calls.view.value?.screening == "screen" }
+        settle(1500); shot("sc-ask")
+        check(heard.none { it.optString("kind") == "ring" }) { "it rang before the words" }
+        val words = "Hi, it's Meera from the flat downstairs, about the parcel"
+        compose.onAllNodes(androidx.compose.ui.test.hasContentDescription(t("calls.screening.label"))).onLast().performTextInput(words); settle(500); shot("sc-typed")
+        tap(compose.onAllNodesWithContentDescription(t("calls.screening.send")).onLast())
+        waitFor("rings with the words") { heard.any { it.optString("kind") == "ring" && it.optString("reason") == words } }
+        settle(400); calls.hangUp(); settle(2500)
+        // The call this person made, and one missed, among the messages.
+        val said = f.sendText(r, "Sorry, was in a meeting", null); waitFor("his words") { repo.engine.messages(r, null, 9).any { it.id == said } }
+        val back = runBlocking { f.placeCall(repo.engine.me()!!.id, "video") }; waitFor("it rings here") { calls.view.value?.phase == app.parley.android.calls.Calls.Phase.Incoming }
+        f.hangUp(back.callId); waitFor("missed here") { repo.engine.calls().any { it.direction == "in" && it.result == "missed" } }
+        settle(4000)
+        val missed = compose.onAllNodesWithText(t("calls.bubble.missedVideo"), useUnmergedTree = true)
+        check(missed.fetchSemanticsNodes().isNotEmpty()) { "no missed call in the chat" }
+        check(compose.onAllNodesWithText(t("calls.bubble.voice"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) { "no call of mine in the chat" }
+        shot("sc-chat")
+        tap(compose.onAllNodesWithText(t("calls.callback.remind"), useUnmergedTree = true).onLast()); settle(1500); shot("sc-remind")
+        tap(compose.onAllNodesWithText(t("calls.callback.in30"), useUnmergedTree = true).onLast()); settle(1500)
+        waitFor("kept with the account") { org.json.JSONArray(repo.engine.single("callbacks")).length() == 1 }
+        settle(800); shot("sc-set")
+        // Its time comes.
+        val due = org.json.JSONObject(repo.callbacks.value.first().toString()).put("at", System.currentTimeMillis() - 1000)
+        compose.runOnUiThread { repo.callbacks.value = listOf(due) }; settle(1500)
+        compose.onAllNodesWithText(t("calls.callback.dueTitle", "name" to "Hitarth Shah"), useUnmergedTree = true).onFirst().assertExists(); shot("sc-due")
+        tap(compose.onAllNodesWithContentDescription(t("calls.callback.dismiss")).onLast()); settle(1200)
+        waitFor("taken off") { org.json.JSONArray(repo.engine.single("callbacks")).length() == 0 }
+        // The other side of it: their words on the ring here.
+        val ring = org.json.JSONObject().put("kind", "ring").put("callId", "c-2").put("media", "voice").put("reason", words).put("from", org.json.JSONObject().put("id", "nobody").put("name", "Meera Iyer").put("hue", 210))
+        calls.onEvent(ring.toString()); waitFor("ringing") { calls.view.value?.phase == app.parley.android.calls.Calls.Phase.Incoming }
+        settle(1500); shot("sc-ring")
+        calls.onEvent(org.json.JSONObject().put("kind", "ended").put("callId", "c-2").put("reason", "missed").toString()); settle(2500)
+    }
+
+    /** A call link tapped in a chat opens here: whose it is, who is in it, Join; and a link that no longer works says so. */
+    @Test fun callLinks() {
+        val (r, f) = chat()
+        fun by(name: String, vararg a: Any) = org.json.JSONObject(runBlocking { f.callAction(name, org.json.JSONArray(a.toList()).toString()) })
+        val made = by("newCallLink", "video", true, org.json.JSONObject.NULL, org.json.JSONObject())
+        val (token, id) = made.getString("token") to made.getString("linkId")
+        check(by("joinCallLink", id, true, "t-friend").optBoolean("ok")) { "he isn't in his own call" }
+        val url = app.parley.android.ui.calls.callLinkUrl(token)
+        check(app.parley.android.ui.calls.callLinkToken(url) == token); check(app.parley.android.ui.calls.callLinkToken("https://parleymessenger.com.evil.io/call-link/x") == null)
+        open(r)
+        compose.runOnUiThread { app.parley.android.ui.thread.LinkGuard.open(url, true) }; settle(2500); shot("cl-lobby")
+        compose.onAllNodesWithText(t("calls.lobby.theirs", "name" to "Hitarth Shah"), useUnmergedTree = true).onFirst().assertExists()
+        compose.onAllNodesWithText(t("calls.lobby.one", "name" to "Hitarth"), useUnmergedTree = true).onFirst().assertExists()
+        compose.onAllNodesWithText(t("calls.lobby.askToJoin"), useUnmergedTree = true).onFirst().assertExists()
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        compose.runOnUiThread { app.parley.android.ui.calls.callLobby("nothing-like-it") }; settle(2500); shot("cl-invalid")
+        compose.onAllNodesWithText(t("calls.lobby.invalidTitle"), useUnmergedTree = true).onFirst().assertExists()
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        val g = app.parley.android.calls.GroupCalls
+        val v = app.parley.android.calls.GroupCalls.View("", id, t("calls.lobby.theirs", "name" to "Hitarth Shah"), 280, true, app.parley.android.calls.GroupCalls.Phase.Joining, host = "Hitarth Shah", waiting = true, note = t("calls.waitRoom.waiting", "name" to "Hitarth"))
+        g.preview(v); settle(1200); shot("cl-waiting")
+        g.preview(v.copy(callId = "g", chatName = t("calls.lobby.yours"), phase = app.parley.android.calls.GroupCalls.Phase.Live, since = System.currentTimeMillis() - 65_000, waiting = false, note = "", asking = listOf(f.me()!!.id, "someone"))); settle(1200); shot("cl-asking")
+        g.preview(null); settle(800)
+    }
+
     /** Words typed and not sent stay in the chat, show in the list, and wait while another message is edited. */
     @Test fun drafts() {
         val (r, _) = chat()

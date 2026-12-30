@@ -8,6 +8,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import app.parley.android.ParleyApp
+import app.parley.android.data.code
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -68,6 +69,10 @@ object Calls {
         val remoteVideo: Boolean = false,
         val remoteMuted: Boolean = false,
         val note: String = "",
+        /** Call filtering: the person called has this caller say why they're calling first ("screen"), and it has gone ("sent"). */
+        val screening: String = "",
+        /** Why the caller says they're calling: on the ring of a screened call, and for the caller once sent. */
+        val reason: String = "",
     )
 
     // How long an answer waits for this side's first addresses before it goes.
@@ -129,33 +134,58 @@ object Calls {
                 if (start != null && start.callId.isNotEmpty()) engine.hangUp(start.callId)
                 return@launch
             }
-            if (start == null || start.callId.isEmpty() || (start.status != "ringing" && start.status != "waiting")) {
-                end(
-                    when (start?.status) {
-                        "busy" -> app.parley.android.data.t("calls.end.busy")
-                        "unavailable" -> app.parley.android.data.t("calls.end.unavailable")
-                        "screen" -> app.parley.android.data.t("calls.native.unreachable")
-                        else -> app.parley.android.data.t("calls.native.cantCall")
-                    },
-                )
+            // They ask strangers why they're calling: nothing rings until this person has said (sayWhy).
+            if (start != null && start.callId.isNotEmpty() && start.status == "screen") {
+                update { it.copy(callId = start.callId, screening = "screen", note = app.parley.android.data.t("calls.screening.status")) }
                 return@launch
             }
-            update { it.copy(callId = start.callId, note = if (start.status == "waiting") app.parley.android.data.t("calls.status.calling") else app.parley.android.data.t("calls.status.ringing")) }
-            CallService.start(context)
-            audio(true)
-            ringback(true)
-            offerer = true
-            val peer = makePeer(start.callId, offering = true, mine) ?: return@launch fail(mine, "calls.native.cantStart")
-            val offer = peer.create(true, iceRestart = false) ?: return@launch fail(mine, "calls.native.cantStart")
-            if (turn != mine) return@launch
-            peer.setLocal(offer)
-            if (turn != mine) return@launch
-            signal(start.callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
-            if (video) signal(start.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
+            ringOut(start?.callId.orEmpty(), start?.status.orEmpty(), mine)
         }
         // WebRTC and the relay's addresses get ready while the call is being placed (after it has gone out, on this one line
         // of work), so the offer follows the ring at once.
         warmUp()
+    }
+
+    /** A call just placed: it rings over there and the connection is offered, or it ends with why it doesn't ring. */
+    private suspend fun ringOut(callId: String, status: String, mine: Int) {
+        if (callId.isEmpty() || (status != "ringing" && status != "waiting")) {
+            end(
+                when (status) {
+                    "busy" -> app.parley.android.data.t("calls.end.busy")
+                    "unavailable" -> app.parley.android.data.t("calls.end.unavailable")
+                    else -> app.parley.android.data.t("calls.native.cantCall")
+                },
+            )
+            return
+        }
+        update { it.copy(callId = callId, note = if (status == "waiting") app.parley.android.data.t("calls.status.calling") else app.parley.android.data.t("calls.status.ringing")) }
+        CallService.start(context)
+        audio(true)
+        ringback(true)
+        offerer = true
+        val peer = makePeer(callId, offering = true, mine) ?: return fail(mine, "calls.native.cantStart")
+        val offer = peer.create(true, iceRestart = false) ?: return fail(mine, "calls.native.cantStart")
+        if (turn != mine) return
+        peer.setLocal(offer)
+        if (turn != mine) return
+        signal(callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
+        if (_view.value?.cameraOn == true) signal(callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
+    }
+
+    /** The caller of a screened call says why they're calling; then it rings, with the words on the ring. What went wrong, in words, or null. */
+    suspend fun sayWhy(words: String): String? {
+        val v = _view.value?.takeIf { it.phase == Phase.Outgoing && it.screening == "screen" } ?: return null
+        val mine = turn
+        val status = try { engine.screenReason(v.callId, words) } catch (e: uniffi.parley_core.EngineException) {
+            val code = e.code()
+            return app.parley.android.data.t(if (code.contains('.')) "errors.$code" else "errors.network")
+        } catch (e: Exception) { return app.parley.android.data.t("errors.network") }
+        scope.launch {
+            if (turn != mine) return@launch
+            update { it.copy(screening = "sent", reason = words) }
+            ringOut(v.callId, status, mine)
+        }
+        return null
     }
 
     /** Takes a call that rings here. */
@@ -282,7 +312,7 @@ object Calls {
                 _view.value = View(
                     callId, from.optString("id"), from.optString("name"), from.optInt("hue"), from.optString("photo"),
                     video = e.optString("media") == "video", incoming = true, phase = Phase.Incoming, cameraOn = e.optString("media") == "video",
-                    speaker = e.optString("media") == "video", note = app.parley.android.data.t(if (e.optString("media") == "video") "calls.videoCall" else "calls.voiceCall"),
+                    speaker = e.optString("media") == "video", reason = e.optString("reason"), note = app.parley.android.data.t(if (e.optString("media") == "video") "calls.videoCall" else "calls.voiceCall"),
                 )
                 warmUp()
                 if (acceptOnRing == callId) {
