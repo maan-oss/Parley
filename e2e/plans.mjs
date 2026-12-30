@@ -164,13 +164,17 @@ try {
   await shot(A, "0a-backgrounds.png");
   await grounds.getByRole("radio", { name: "Cover 18", exact: true }).click();
   await check("choosing puts the sheet away", grounds.waitFor({ state: "hidden", timeout: 5000 }));
-  await check("a photograph is worn as the background", sheet.locator("[data-plan-background]", { hasText: "Edit background" }).waitFor({ timeout: 5000 }));
+  await check("a photograph is worn as the background", sheet.locator("[data-plan-background]", { hasText: "Design" }).waitFor({ timeout: 5000 }));
   await A.waitForTimeout(500);
   await shot(A, "0a2-photograph.png");
   await sheet.locator("[data-plan-background]").click();
-  await grounds.locator('input[type="file"][accept="image/*"]').first().setInputFiles({ name: "rooftop.jpg", mimeType: "image/jpeg", buffer: photo });
-  await check("choosing a photo puts the sheet away too", grounds.waitFor({ state: "hidden", timeout: 8000 }));
-  await check("the photo becomes the background", sheet.locator("[data-plan-background]", { hasText: "Edit background" }).waitFor({ timeout: 8000 }));
+  // Once there is a background, the same key opens the whole design (invite-studio.tsx), the backgrounds first in it.
+  const studio = A.getByRole("dialog", { name: "Design", exact: true });
+  await studio.locator('[data-plan-backgrounds] input[type="file"][accept="image/*"]').first().setInputFiles({ name: "rooftop.jpg", mimeType: "image/jpeg", buffer: photo });
+  await A.waitForTimeout(1500);
+  await studio.locator("[data-studio-done]").click();
+  await check("Done puts the design away", studio.waitFor({ state: "hidden", timeout: 8000 }));
+  await check("the photo becomes the background", sheet.locator("[data-plan-background]", { hasText: "Design" }).waitFor({ timeout: 8000 }));
   await sheet.getByLabel("What’s the plan?", { exact: true }).focus();
   await sheet.getByRole("radio", { name: "Title style 2", exact: true }).click();
   await sheet.getByLabel("Paste a link: playlist, tickets, registry", { exact: true }).fill("open.spotify.com/playlist/rooftop");

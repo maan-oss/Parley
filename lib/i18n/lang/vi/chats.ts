@@ -573,4 +573,11 @@ export const vi: Translation<typeof en> = {
   "plan.tapOpen": "Nhấn để mở",
   "plan.describe": "Mô tả sự kiện của bạn",
   "alert.onceAsked": "Muốn xem lại",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

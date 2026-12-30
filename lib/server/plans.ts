@@ -40,6 +40,7 @@ export interface PlanRow {
   expires_at: number;
   cancelled_at: number | null;
   approve: boolean;
+  look?: string | null;
 }
 
 export interface PlanView {
@@ -81,7 +82,7 @@ function keepUntil(expiresAt: unknown, now: number): number | null {
 
 async function live(id: string): Promise<PlanRow | undefined> {
   if (!PLAN_ID_RE.test(id)) return undefined;
-  const row = await one<PlanRow>("SELECT id, creator_id, body, version, updated_at, expires_at, cancelled_at, approve FROM plans WHERE id = ?", [id]);
+  const row = await one<PlanRow>("SELECT id, creator_id, body, version, updated_at, expires_at, cancelled_at, approve, look FROM plans WHERE id = ?", [id]);
   if (!row || Number(row.expires_at) < Date.now()) return undefined;
   return row;
 }
@@ -144,7 +145,11 @@ export async function updatePlan(userId: string, id: string, body: unknown, expi
     look === undefined
       ? await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, id])
       : await one<{ version: number }>("UPDATE plans SET body = ?, expires_at = ?, updated_at = ?, look = ?, version = version + 1 WHERE id = ? RETURNING version", [body, until, now, lookText(look), id]);
-  if (look !== undefined) warmCard(id);
+  if (look !== undefined) {
+    warmCard(id);
+    // A picture given up goes.
+    if (row.look?.includes('"pic"') && !planLookFrom(look)?.pic) void deleteBlob(cardKey(id)).catch(() => undefined);
+  }
   // (An app from before approving leaves it as it was.) Turned off, everyone waiting is let in.
   if (typeof approve === "boolean" && approve !== row.approve) {
     await run("UPDATE plans SET approve = ? WHERE id = ?", [approve, id]);
@@ -246,6 +251,32 @@ export async function readPlan(id: string, viewerId: string | null, guest: strin
   };
 }
 
+// The picture a plan's maker chose for its link in other apps: kept as it is (it is there to be seen by whoever is sent the link), made the
+// card's size here, with nothing of the file it came from but the picture.
+const cardKey = (id: string) => `pc${id}`;
+export async function setPlanCardPicture(userId: string, id: string, bytes: Uint8Array): Promise<PlanResult<{ at: number }>> {
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  if (row.creator_id !== userId) return fail(403, "forbidden");
+  if (row.cancelled_at) return fail(410, "gone");
+  const { framed } = await import("../og-plan");
+  const picture = await framed(Buffer.from(bytes));
+  if (!picture) return fail(400, "badRequest");
+  await putBlob(cardKey(id), new Uint8Array(picture));
+  return { ok: true, value: { at: Date.now() } };
+}
+export async function planCardPicture(id: string): Promise<Buffer | null> {
+  const b = PLAN_ID_RE.test(id) ? await readBlob(cardKey(id)).catch(() => null) : null;
+  return b ? Buffer.from(b) : null;
+}
+export async function planMakerIs(id: string, userId: string): Promise<boolean> {
+  return (await live(id))?.creator_id === userId;
+}
+export async function accountCard(userId: string): Promise<{ name: string; hue: number } | null> {
+  const u = await one<{ name: string; hue: number }>("SELECT name, hue FROM users WHERE id = ?", [userId]);
+  return u ? { name: u.name, hue: Number(u.hue) } : null;
+}
+
 // For a link's preview (app/plan/[id]): only who made it, never what it is.
 export async function planHost(id: string): Promise<{ name: string; userId: string; cancelled: boolean } | null> {
   const row = await live(id);
@@ -260,6 +291,8 @@ export async function sweepPlans(): Promise<void> {
   const now = Date.now();
   const photos = await all<{ id: string }>("SELECT ph.id FROM plan_photos ph JOIN plans p ON p.id = ph.plan_id WHERE p.expires_at < ? LIMIT 2000", [now]);
   for (const p of photos) await dropPhotoBytes(p.id);
+  const pictured = await all<{ id: string }>("SELECT id FROM plans WHERE expires_at < ? AND look LIKE '%\"pic\"%' LIMIT 2000", [now]);
+  for (const p of pictured) await deleteBlob(cardKey(p.id)).catch(() => undefined);
   await run("DELETE FROM plans WHERE expires_at < ?", [now]);
 }
 

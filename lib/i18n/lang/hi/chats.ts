@@ -573,4 +573,11 @@ export const hi: Translation<typeof en> = {
   "plan.tapOpen": "खोलने के लिए टैप करें",
   "plan.describe": "अपने इवेंट के बारे में लिखें",
   "alert.onceAsked": "इसे फिर से देखना चाहते हैं",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

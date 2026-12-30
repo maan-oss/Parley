@@ -573,4 +573,11 @@ export const ps: Translation<typeof en> = {
   "plan.tapOpen": "د خلاصولو لپاره ټک وکړئ",
   "plan.describe": "خپله غونډه تشریح کړئ",
   "alert.onceAsked": "غواړي بیا یې وویني",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

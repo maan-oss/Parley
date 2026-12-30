@@ -14,6 +14,12 @@ import java.util.TimeZone
  * "9 Nov"): a chat's time in the list, a day's label in a chat, last seen, a call's length, a file's size, dates and counts.
  */
 object Fmt {
+    /** An amount of time as its figure and its unit's word ("46", "days"), in the app's language, the word as that number wants it. */
+    fun unit(unit: android.icu.util.MeasureUnit, n: Long, short: Boolean = false): Pair<String, String> {
+        val figure = number(n.toInt())
+        val said = android.icu.text.MeasureFormat.getInstance(locale, if (short) android.icu.text.MeasureFormat.FormatWidth.NARROW else android.icu.text.MeasureFormat.FormatWidth.WIDE).formatMeasures(android.icu.util.Measure(n, unit))
+        return figure to said.replace(figure, "").replace(n.toString(), "").trim()
+    }
     private var built: String? = null
     private lateinit var time: DateFormat
     private lateinit var weekday: DateFormat

@@ -573,4 +573,11 @@ export const ko: Translation<typeof en> = {
   "plan.tapOpen": "탭하여 열기",
   "plan.describe": "이벤트를 설명해 주세요",
   "alert.onceAsked": "다시 보고 싶어해요",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

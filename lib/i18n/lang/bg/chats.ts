@@ -573,4 +573,11 @@ export const bg: Translation<typeof en> = {
   "plan.tapOpen": "Докоснете, за да отворите",
   "plan.describe": "Опишете събитието си",
   "alert.onceAsked": "Иска да го види отново",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

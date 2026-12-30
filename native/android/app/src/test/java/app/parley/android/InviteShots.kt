@@ -106,6 +106,54 @@ class InviteShots {
         compose.onAllNodesWithContentDescription("Done").onFirst().performTouchInput { down(center); advanceEventTime(40); up() }
         settle(2600); shot("line-2")
         compose.onNodeWithText("Green Park").assertExists()
-        tap(compose.onNodeWithText("Edit background")); settle(1600); shot("line-3-shelf")
+        tap(compose.onNodeWithText("Design")); settle(1600); shot("line-3-studio")
+    }
+
+    /** The design of an invite (InviteStudio.kt): each kind of thing chosen, the invite made with it, and met by a guest. */
+    @Test fun studio() {
+        compose.mainClock.autoAdvance = false
+        begin(Tab.Chats)
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(600)
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanSheet.open(app.parley.android.ui.nav.Navigator.here!!.get()!!) }
+        settle(1200)
+        compose.onNodeWithContentDescription("Describe your event").performTextInput("Maya and Arjun's wedding, 14 February 6pm, at Umaid Bhawan Palace, Jodhpur")
+        settle(300)
+        tap(compose.onAllNodesWithContentDescription("Done").onFirst()); settle(1600)
+        tap(compose.onNodeWithText("Design")); settle(1600); shot("studio-01-background")
+        fun tab(name: String) { compose.onNodeWithText(name).performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); settle(1100) }
+        fun pick(name: String) { compose.onAllNodesWithContentDescription(name).onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) }
+        tab("Effects"); shot("studio-02-effects")
+        pick("Effects 10"); pick("Colour 2"); settle(1400); shot("studio-03-effect")
+        tab("Opening"); shot("studio-04-openings")
+        pick("Opening 1"); settle(800); shot("studio-05-envelope")
+        settle(700); shot("studio-05b-breaking"); settle(500); shot("studio-05c-flap"); settle(3000)
+        compose.onNodeWithContentDescription("Maya invited you").performTextInput("Maya & Arjun are getting married"); pick("Colour 10"); settle(900)
+        pick("Opening 1"); settle(900); shot("studio-06-words"); settle(4200)
+        tab("Music"); shot("studio-07-music")
+        val song = File.createTempFile("song", ".wav").apply { writeBytes(app.parley.android.ui.settings.OwnSounds.wav(FloatArray(22_050 * 70) { i -> (0.4 * kotlin.math.sin(i * 0.08) * (0.4 + 0.6 * kotlin.math.abs(kotlin.math.sin(i / 60000.0)))).toFloat() })) }
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteStudio.testSong = Triple(song, "Our song", 70.0) }
+        settle(1500); shot("studio-08-cutting")
+        tap(compose.onNodeWithText("Add music")); waitFor("the song kept") { compose.onAllNodesWithText("Choose another").fetchSemanticsNodes().isNotEmpty() }
+        settle(600); shot("studio-09-song")
+        tab("Text"); pick("Colour 2"); pick("Title style 5"); settle(1200); shot("studio-10-text")
+        tab("Link preview"); compose.onNodeWithContentDescription("Show the name and time").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        pick("Link preview 3")
+        settle(400); waitFor("the link's picture") { compose.onAllNodesWithContentDescription("Link preview").fetchSemanticsNodes().isNotEmpty() }
+        settle(2500); shot("studio-11-link")
+        pick("Link preview 2"); settle(3000); shot("studio-12-link")
+        tap(compose.onAllNodesWithText("Done").onFirst()); settle(900); shot("studio-13-form")
+        tap(compose.onNodeWithText("Preview")); settle(1500); shot("studio-14-preview")
+        tap(compose.onNodeWithText("Next")); waitFor("made") { compose.onAllNodesWithText("Open plan").fetchSemanticsNodes().isNotEmpty() || compose.onAllNodesWithText("Open plan").fetchSemanticsNodes().isNotEmpty() }
+        settle(900); shot("studio-15-made")
+        tap(compose.onNodeWithText("Open plan")); waitFor("sealed") { compose.onAllNodesWithContentDescription("Maya & Arjun are getting married. Tap to open").fetchSemanticsNodes().isNotEmpty() }
+        settle(1300); shot("studio-16-sealed")
+        tap(compose.onNodeWithContentDescription("Maya & Arjun are getting married. Tap to open"))
+        for (k in 0 until 5) { settle(400); shot("studio-17-open-$k") }
+        settle(3000); shot("studio-18-open")
+        compose.onNode(hasContentDescription("Music") and isSelected()).assertExists("its own song plays")
+        compose.onNodeWithContentDescription("Music").assertExists()
+        compose.onRoot().performTouchInput { down(Offset(center.x, height * 0.22f)); advanceEventTime(30); up() }
+        settle(450); shot("studio-19-toss")
     }
 }

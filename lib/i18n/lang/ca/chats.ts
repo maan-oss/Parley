@@ -583,4 +583,11 @@ export const ca: Translation<typeof en> = {
   "plan.tapOpen": "Toca per obrir",
   "plan.describe": "Descriu el teu esdeveniment",
   "alert.onceAsked": "Vol tornar-ho a veure",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

@@ -580,4 +580,11 @@ export const it: Translation<typeof en> = {
   "plan.tapOpen": "Tocca per aprire",
   "plan.describe": "Descrivi il tuo evento",
   "alert.onceAsked": "Vuole rivederlo",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

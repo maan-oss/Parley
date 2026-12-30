@@ -573,4 +573,11 @@ export const ta: Translation<typeof en> = {
   "plan.tapOpen": "திறக்க தட்டவும்",
   "plan.describe": "உங்கள் நிகழ்வை விவரிக்கவும்",
   "alert.onceAsked": "மீண்டும் பார்க்க விரும்புகிறார்",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

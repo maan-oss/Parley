@@ -573,4 +573,11 @@ export const fi: Translation<typeof en> = {
   "plan.tapOpen": "Avaa napauttamalla",
   "plan.describe": "Kuvaile tapahtumaasi",
   "alert.onceAsked": "Haluaa nähdä sen uudelleen",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

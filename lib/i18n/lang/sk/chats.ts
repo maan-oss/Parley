@@ -606,4 +606,11 @@ export const sk: Translation<typeof en> = {
   "plan.tapOpen": "Ťuknutím otvoríte",
   "plan.describe": "Opíšte svoju udalosť",
   "alert.onceAsked": "Chce to vidieť znova",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

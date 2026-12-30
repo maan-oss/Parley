@@ -573,4 +573,11 @@ export const gu: Translation<typeof en> = {
   "plan.tapOpen": "ખોલવા માટે ટૅપ કરો",
   "plan.describe": "તમારા પ્રસંગ વિશે લખો",
   "alert.onceAsked": "ફરી જોવા માંગે છે",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

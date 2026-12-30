@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const card = PLAN_ID_RE.test(id) ? await planCardOf(id).catch(() => null) : null;
   const words = card ? await planWords(card.host) : null;
   const title = card?.look.title ?? words?.invitedPlan ?? t(lang, "chats.plan.ogTitle");
-  const description = card?.look.title && words ? words.invited : t(lang, "chats.plan.ogText");
+  const description = card?.look.line ?? (card?.look.title && words ? words.invited : t(lang, "chats.plan.ogText"));
   return {
     title,
     description,

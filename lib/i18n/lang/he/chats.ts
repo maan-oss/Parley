@@ -585,4 +585,11 @@ export const he: Translation<typeof en> = {
   "plan.tapOpen": "הקישו כדי לפתוח",
   "plan.describe": "תארו את האירוע שלכם",
   "alert.onceAsked": "רוצה לראות את זה שוב",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

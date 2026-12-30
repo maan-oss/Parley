@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { ArrowUp, CalendarPlus, Music, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
+import { ArrowUp, CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
@@ -12,12 +12,14 @@ import { DateTimeCard } from "./schedule";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { InviteScene } from "./invite-scene";
-import { sceneOf } from "@/lib/invite-scenes";
+import { InviteStudio, designBody, designOf, type InviteDesign } from "./invite-studio";
+import { inviteStyle, sceneOf, sceneStyle } from "@/lib/invite-scenes";
 import { readInvite } from "@/lib/invite-words";
 import { haptic } from "@/lib/haptics";
-import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
+import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, inkClass, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
 import { PLACE_ICONS, PlaceMap, PlaceSheet } from "./plan-place";
 import { drawPlaceMap } from "./plan-map";
+import { planSong } from "./plan-api";
 import { linkPreviewFor } from "@/app/actions";
 
 // The form a plan is made and changed with (plan-sheet.tsx in the app, plan-page.tsx for its maker on its page): its cover
@@ -44,6 +46,9 @@ export interface PlanShots {
   links?: Record<string, PlanPhotoPick>;
   // The small map of where it is (plan-map.ts).
   map?: PlanPhotoPick;
+  // A song of its maker's own (the stretch they chose), and a picture for its link in other apps (that one isn't sealed).
+  song?: { bytes: Uint8Array<ArrayBuffer>; name: string };
+  card?: Uint8Array<ArrayBuffer>;
 }
 
 export function PlanForm({
@@ -113,9 +118,12 @@ export function PlanForm({
   const mapUrl = where?.map ? keptMap : mapShot && mapShot.at === mapAt ? mapShot.url : null;
   const [cover, setCover] = useState(from?.cover ?? PLAN_ART);
   const reduce = useReduceMotion();
-  // An animated background opens as it is chosen (0: it was the plan's already), and has music unless it is turned off.
+  // An animated background opens as it is chosen (0: it was the plan's already).
   const [sceneAt, setSceneAt] = useState(0);
-  const [quiet, setQuiet] = useState(!!from?.quiet);
+  // How it moves, opens, sounds and reads, and its link's picture (invite-studio.tsx).
+  const [design, setDesign] = useState<InviteDesign>(() => designOf(from, !initial));
+  const change = (c: Partial<InviteDesign>) => setDesign((d) => ({ ...d, ...c }));
+  const [studio, setStudio] = useState(false);
   // The background: its own photo (kept as it was, or a new one picked here), or one of the covers.
   const [keepPhoto, setKeepPhoto] = useState(!!initial?.photo);
   const [picked, setPicked] = useState<{ pick: PlanPhotoPick; url: string } | null>(null);
@@ -131,7 +139,7 @@ export function PlanForm({
   const pickPhoto = useRef<HTMLInputElement>(null);
   const keptUrl = usePlanPhoto(planRef?.id ?? "", planRef?.key, keepPhoto ? initial?.photo : undefined).url;
   const photoUrl = picked?.url ?? (keepPhoto ? keptUrl : null);
-  const scene = photoUrl || picked || keepPhoto ? null : sceneOf(cover);
+  const scene = inviteStyle({ cover, fx: design.fx, open: design.open, shade: design.shade, much: design.much }, !!(photoUrl || picked || keepPhoto));
   // The colour the sheet takes from the photo (the cover's own otherwise).
   const [photoTint, setPhotoTint] = useState<string | null>(null);
   useEffect(() => {
@@ -186,7 +194,7 @@ export function PlanForm({
   const keyed = (start: number) => ({ key: nextKey.current++, start });
   const [times, setTimes] = useState(() => (initial ? initial.times.map((x) => keyed(x.start)) : [keyed(Math.ceil((opened + HOUR / 2) / HOUR) * HOUR)]));
   const [bring, setBring] = useState<string[]>(from?.bring ?? []);
-  const [font, setFont] = useState(from?.font ?? 0);
+  const font = design.font;
   const [links, setLinks] = useState<PlanLink[]>(from?.links ?? []);
   const [linkUrl, setLinkUrl] = useState("");
   const [linkLabel, setLinkLabel] = useState("");
@@ -261,7 +269,6 @@ export function PlanForm({
   // Who's coming: others brought along (on for a new plan), a limit on spots, and questions for everyone.
   const [party, setParty] = useState(from ? !!from.party : true);
   const [approve, setApprove] = useState(!!from?.approve);
-  // Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook): off unless its maker says so.
   const [spots, setSpots] = useState<number | null>(from?.spots ?? null);
   const [asks, setAsks] = useState<string[]>(from?.asks ?? []);
   const [ask, setAsk] = useState("");
@@ -338,11 +345,10 @@ export function PlanForm({
       fixed: times.length === 1 ? 0 : at >= 0 ? at : null,
       bring,
       cover,
-      ...(font ? { font } : {}),
+      ...designBody(design),
       ...(keptLinks().length ? { links: keptLinks() } : {}),
       ...(party ? { party: true } : {}),
       ...(approve ? { approve: true } : {}),
-      ...(quiet && scene ? { quiet: true } : {}),
       ...(spots ? { spots } : {}),
       ...(asks.length ? { asks } : {}),
       // Its costs' currency (the device's, for a new plan), and what its maker has told everyone, as they were.
@@ -351,12 +357,12 @@ export function PlanForm({
       ...(keepPhoto && !picked && initial?.photo ? { photo: initial.photo } : {}),
       // Its own photo's colour, for its link's card (the photo itself never goes there).
       ...(photoUrl && colourHex(photoTint) ? { tint: colourHex(photoTint) } : keepPhoto && !picked && initial?.tint ? { tint: initial.tint } : {}),
-      // Its link's card says nothing of the plan (lib/plans.ts PlanLook), unless its maker had it say so before.
-      ...(initial?.preview ? { preview: true } : {}),
     };
     // The pictures that go up with it: its background, its links' cards, and its host's face (once: a plan that has one keeps it).
     const shots: PlanShots = {};
     if (picked) shots.background = picked.pick;
+    if (design.tune === "own" && design.song?.bytes) shots.song = { bytes: design.song.bytes, name: design.song.name };
+    if (design.picture) shots.card = design.picture.bytes;
     // Its map, if the place was picked a moment ago and is still being drawn: waited for, a few seconds at most.
     if (mapAt && mapDrawn.current?.at !== mapAt && mapWork.current) await Promise.race([mapWork.current, new Promise((r) => setTimeout(r, 5000))]);
     if (mapAt && mapDrawn.current?.at === mapAt) shots.map = mapDrawn.current.pick;
@@ -379,6 +385,47 @@ export function PlanForm({
     if (!ok) setFailed(true);
   };
 
+  // The backgrounds to choose from: in the sheet a new plan's first is added from, and in the studio.
+  const backgrounds = (
+    <div className="flex flex-col gap-6" data-plan-backgrounds>
+      {/* Your own first: a white round with the picture inside in colour, named under. */}
+      <div className="flex gap-5 px-1">
+        <button type="button" onClick={() => pickPhoto.current?.click()} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]" data-plan-own-photo>
+          <span className="grid size-[66px] place-items-center rounded-full bg-white text-[#1e7bf2]">
+            <Images size={28} strokeWidth={1.9} aria-hidden />
+          </span>
+          <span className="text-[15px]">{t("media.attach.photos")}</span>
+        </button>
+        {photoUrl && (
+          <button type="button" onClick={() => chooseCover(cover)} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]">
+            <span className="grid size-[66px] place-items-center rounded-full bg-foreground/[0.12] text-(--danger)">
+              <Trash2 size={26} strokeWidth={1.9} aria-hidden />
+            </span>
+            <span className="text-[15px]">{t("media.photo.remove")}</span>
+          </button>
+        )}
+        <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
+      </div>
+      <div className="flex flex-col gap-2.5" data-plan-scenes>
+        <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t("thread.stickerMaker.moving")}</h3>
+        <div role="radiogroup" aria-label={t("thread.stickerMaker.moving")} className="-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5" style={{ gridAutoColumns: "132px" }}>
+          {SCENE_COVERS.map((i) => (
+            <SceneTile key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("thread.stickerMaker.moving")} ${format.number(i - SCENE_COVERS[0] + 1)}`} onPick={() => chooseCover(i)} />
+          ))}
+        </div>
+      </div>
+      {COVER_SHELVES.map((shelf) => (
+        <div key={shelf.name} className="flex flex-col gap-2.5">
+          <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t(shelf.name)}</h3>
+          <div role="radiogroup" aria-label={t(shelf.name)} className={cn("-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5", shelf.covers.length > 5 ? "grid-rows-2" : "grid-rows-1")} style={{ gridAutoColumns: "max-content" }}>
+            {shelf.covers.map((i) => (
+              <CoverSwatch key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => chooseCover(i)} />
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
   const field = "field h-[50px] px-5 text-[15px] outline-none placeholder:text-muted-foreground";
   return (
     <div className="flex min-h-full flex-col">
@@ -394,58 +441,36 @@ export function PlanForm({
           )}
         >
           {/* An animated one is alive here too, as it will be once it is opened. */}
-          {scene && <InviteScene key={cover} cover={cover} openedAt={sceneAt} still={reduce} />}
+          {scene && !studio && <InviteScene key={cover} look={scene} cover={cover} photo={photoUrl} openedAt={sceneAt} still={reduce} />}
           {!chosen && (
             <span aria-hidden className="grid size-[62px] place-items-center rounded-full bg-black/16">
               <ImageIcon size={27} strokeWidth={1.8} />
             </span>
           )}
-          <button type="button" onClick={() => setPicking(true)} aria-haspopup="dialog" className={cn("flex h-10 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] active:scale-[0.95]", chosen ? "bg-black/34" : "bg-black/16")} data-plan-background>
-            {readying && <Spinner size={15} />}
-            {t(chosen ? "chats.plan.editBackground" : "chats.plan.addBackground")}
+          <button type="button" onClick={() => (chosen ? setStudio(true) : setPicking(true))} aria-haspopup="dialog" className={cn("flex h-10 items-center gap-2 rounded-full px-4 text-[15px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] active:scale-[0.95]", chosen ? "bg-black/34" : "bg-black/16")} data-plan-background>
+            {readying ? <Spinner size={15} /> : chosen && <Palette size={17} strokeWidth={2} aria-hidden />}
+            {t(chosen ? "chats.plan.design" : "chats.plan.addBackground")}
           </button>
         </PlanCover>
         {/* Add background: a sheet of its own over this one. Choosing puts it away, and the plan takes the picture and its colour. */}
-        <Sheet open={picking} onClose={() => setPicking(false)} title={t(chosen ? "chats.plan.editBackground" : "chats.plan.addBackground")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(720px,86vh)]">
-          <div className="flex flex-col gap-6 px-4 pb-8 md:px-5" data-plan-backgrounds>
-            {/* Your own first: a white round with the picture inside in colour, named under. */}
-            <div className="flex gap-5 px-1">
-              <button type="button" onClick={() => pickPhoto.current?.click()} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]" data-plan-own-photo>
-                <span className="grid size-[66px] place-items-center rounded-full bg-white text-[#1e7bf2]">
-                  <Images size={28} strokeWidth={1.9} aria-hidden />
-                </span>
-                <span className="text-[15px]">{t("media.attach.photos")}</span>
-              </button>
-              {photoUrl && (
-                <button type="button" onClick={() => chooseCover(cover)} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]">
-                  <span className="grid size-[66px] place-items-center rounded-full bg-foreground/[0.12] text-(--danger)">
-                    <Trash2 size={26} strokeWidth={1.9} aria-hidden />
-                  </span>
-                  <span className="text-[15px]">{t("media.photo.remove")}</span>
-                </button>
-              )}
-              <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
-            </div>
-            <div className="flex flex-col gap-2.5" data-plan-scenes>
-              <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t("thread.stickerMaker.moving")}</h3>
-              <div role="radiogroup" aria-label={t("thread.stickerMaker.moving")} className="-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5" style={{ gridAutoColumns: "132px" }}>
-                {SCENE_COVERS.map((i) => (
-                  <SceneTile key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("thread.stickerMaker.moving")} ${format.number(i - SCENE_COVERS[0] + 1)}`} onPick={() => chooseCover(i)} />
-                ))}
-              </div>
-            </div>
-            {COVER_SHELVES.map((shelf) => (
-              <div key={shelf.name} className="flex flex-col gap-2.5">
-                <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t(shelf.name)}</h3>
-                <div role="radiogroup" aria-label={t(shelf.name)} className={cn("-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5", shelf.covers.length > 5 ? "grid-rows-2" : "grid-rows-1")} style={{ gridAutoColumns: "max-content" }}>
-                  {shelf.covers.map((i) => (
-                    <CoverSwatch key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("chats.plan.cover")} ${format.number(i + 1)}`} onPick={() => chooseCover(i)} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+        <Sheet open={picking} onClose={() => setPicking(false)} title={t("chats.plan.addBackground")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(720px,86vh)]">
+          <div className="px-4 pb-8 md:px-5">{backgrounds}</div>
         </Sheet>
+        <InviteStudio
+          open={studio}
+          onClose={() => { setStudio(false); setSceneAt(0); }}
+          plan={{
+            body: { v: 1, title: title.trim(), times: times.map((x) => ({ start: x.start })), fixed: times.length === 1 ? 0 : null, bring: [], cover, ...(where ? { place: where.name } : {}), ...((initial?.tz ?? deviceZone()) ? { tz: initial?.tz ?? deviceZone() } : {}), ...(photoUrl ? { photo: "own", ...(colourHex(photoTint) ? { tint: colourHex(photoTint) } : {}) } : {}) } as PlanBody,
+            id: planRef?.id,
+            when: timeSet && times.length === 1 ? whenWords({ start: first }, locale, format) : "",
+            host: host ?? { name: "", hue: 250 },
+            photo: photoUrl,
+            readSong: async () => (planRef && design.song?.id ? planSong(planRef.id, planRef.key, design.song.id) : null),
+          }}
+          design={design}
+          onDesign={change}
+          backgrounds={backgrounds}
+        />
 
         {/* A new one can start from a line: what it is, when and where, read here into the parts below (lib/invite-words.ts), with
             the animated background that suits it. Said, it has done its work and folds away. */}
@@ -486,13 +511,13 @@ export function PlanForm({
               rows={1}
               dir="auto"
               enterKeyHint="done"
-              className={cn("w-full resize-none bg-transparent text-center text-[34px] leading-[1.12] outline-none [field-sizing:content] placeholder:text-foreground/50", planFontClass(font))}
+              className={cn("w-full resize-none bg-transparent text-center text-[34px] leading-[1.12] outline-none [field-sizing:content] placeholder:text-foreground/50", planFontClass(font), title && inkClass(design.ink))}
             />
             {/* The style the name is set in, there from the first of its letters on: each choice shows itself. */}
             <AnimatePresence initial={false}>
               {(naming || !!title.trim()) && (
                 <Unfold key="fonts">
-                  <div role="radiogroup" aria-label={t("chats.plan.titleStyle")} className="grid grid-cols-4 gap-2">
+                  <div role="radiogroup" aria-label={t("chats.plan.titleStyle")} className="-mx-[18px] flex gap-2 overflow-x-auto px-[18px] py-0.5 [scrollbar-width:none]">
                     {Array.from({ length: PLAN_FONTS }, (_, i) => (
                       <button
                         key={i}
@@ -502,8 +527,8 @@ export function PlanForm({
                         aria-label={`${t("chats.plan.titleStyle")} ${format.number(i + 1)}`}
                         // The field keeps the keys up while a style is tried.
                         onPointerDown={(e) => e.preventDefault()}
-                        onClick={() => setFont(i)}
-                        className={cn("h-[42px] rounded-[14px] text-[18px] leading-none transition-[background-color,scale] active:scale-95", planFontClass(i), font === i ? "metal" : "glass-tile")}
+                        onClick={() => change({ font: i })}
+                        className={cn("h-[42px] w-[68px] shrink-0 rounded-[14px] text-[18px] leading-none transition-[background-color,scale] active:scale-95", planFontClass(i), font === i ? "metal" : "glass-tile")}
                       >
                         Aa
                       </button>
@@ -668,16 +693,6 @@ export function PlanForm({
 
         {/* Who's coming: people bringing others along, a limit on spots, and questions everyone answers. */}
         <div className="glass flex flex-col rounded-[24px] px-4 py-1">
-          {scene && (
-            <>
-              <div className="flex min-h-[52px] items-center gap-3" data-plan-quiet>
-                <Music size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 text-[15px]">{t("status.music.title")}</span>
-                <Switch checked={!quiet} onChange={(on) => setQuiet(!on)} label={t("status.music.title")} />
-              </div>
-              <div className="h-px bg-foreground/[0.07]" />
-            </>
-          )}
           <div className="flex min-h-[52px] items-center gap-3">
             <UsersRound size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.party")}</span>
@@ -810,6 +825,8 @@ function AddField({ value, onValue, onAdd, hint, label, max }: { value: string; 
 // An animated background on its shelf: a tile of its own, moving while it is in sight.
 function SceneTile({ cover, on, label, onPick }: { cover: number; on: boolean; label: string; onPick: () => void }) {
   const reduce = useReduceMotion();
+  const scene = sceneOf(cover);
+  if (!scene) return null;
   return (
     <button
       type="button"
@@ -820,7 +837,7 @@ function SceneTile({ cover, on, label, onPick }: { cover: number; on: boolean; l
       data-plan-scene={cover}
       className={cn("relative h-[212px] w-full overflow-hidden rounded-[20px] transition-[scale,box-shadow] duration-200 active:scale-[0.96]", on && "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]")}
     >
-      <InviteScene cover={cover} openedAt={0} still={reduce} small />
+      <InviteScene look={{ scene, ...sceneStyle(scene), much: 1 }} cover={cover} openedAt={0} still={reduce} small />
     </button>
   );
 }

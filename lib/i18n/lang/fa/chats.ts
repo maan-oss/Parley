@@ -573,4 +573,11 @@ export const fa: Translation<typeof en> = {
   "plan.tapOpen": "برای باز کردن ضربه بزنید",
   "plan.describe": "رویدادتان را توصیف کنید",
   "alert.onceAsked": "می‌خواهد دوباره ببیند",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

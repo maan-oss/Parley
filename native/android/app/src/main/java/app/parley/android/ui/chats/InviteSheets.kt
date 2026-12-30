@@ -76,16 +76,17 @@ import kotlinx.coroutines.launch
  * sit over an invitation, and rests at the height of what it holds (up to most of the screen, where it scrolls).
  */
 internal object InviteSheets {
-    private class Spec(val title: String, val done: String?, val onDone: (() -> Unit)?, val still: Boolean, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
+    private class Spec(val title: String, val done: String?, val onDone: (() -> Unit)?, val still: Boolean, val fixed: Boolean, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
 
     private var current by mutableStateOf<Spec?>(null)
     private var leaving by mutableStateOf(false)
     // The pages that could draw it, the newest last: only that one does (a plan being changed lies over the plan's own page).
     private val hosts = mutableStateListOf<Any>()
 
-    fun show(title: String, done: String? = null, onDone: (() -> Unit)? = null, still: Boolean = false, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+    // `fixed`: as tall as a sheet goes, and what is in it scrolls what it wants to of itself.
+    fun show(title: String, done: String? = null, onDone: (() -> Unit)? = null, still: Boolean = false, fixed: Boolean = false, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
         leaving = false
-        current = Spec(title, done, onDone, still, content)
+        current = Spec(title, done, onDone, still, fixed, content)
     }
 
     /** Gone at once (a test starting afresh, an account signed out). */
@@ -151,7 +152,7 @@ internal object InviteSheets {
                         ) { Txt(s.done, P.type.subhead.copy(fontSize = 15.sp), color = P.colors.metalText, weight = FontWeight.Bold) }
                     }
                 }
-                androidx.compose.runtime.CompositionLocalProvider(LocalTyping provides typing) { Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { s.content(this, close) } }
+                androidx.compose.runtime.CompositionLocalProvider(LocalTyping provides typing) { Column(Modifier.weight(1f, fill = s.fixed).then(if (s.fixed) Modifier else Modifier.verticalScroll(rememberScrollState()))) { s.content(this, close) } }
             }
         }
     }

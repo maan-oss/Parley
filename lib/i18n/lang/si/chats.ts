@@ -573,4 +573,11 @@ export const si: Translation<typeof en> = {
   "plan.tapOpen": "විවෘත කිරීමට තට්ටු කරන්න",
   "plan.describe": "ඔබේ උත්සවය විස්තර කරන්න",
   "alert.onceAsked": "නැවත බැලීමට කැමතියි",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

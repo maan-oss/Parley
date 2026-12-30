@@ -573,4 +573,11 @@ export const kn: Translation<typeof en> = {
   "plan.tapOpen": "ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
   "plan.describe": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ರಮವನ್ನು ವಿವರಿಸಿ",
   "alert.onceAsked": "ಮತ್ತೆ ನೋಡಲು ಬಯಸುತ್ತಾರೆ",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

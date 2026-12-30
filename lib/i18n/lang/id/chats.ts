@@ -573,4 +573,11 @@ export const id: Translation<typeof en> = {
   "plan.tapOpen": "Ketuk untuk membuka",
   "plan.describe": "Jelaskan acara Anda",
   "alert.onceAsked": "Ingin melihatnya lagi",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

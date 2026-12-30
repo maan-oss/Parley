@@ -594,4 +594,11 @@ export const hr: Translation<typeof en> = {
   "plan.tapOpen": "Dodirnite za otvaranje",
   "plan.describe": "Opišite svoj događaj",
   "alert.onceAsked": "Želi to ponovno vidjeti",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

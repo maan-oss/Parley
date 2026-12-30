@@ -573,4 +573,11 @@ export const ja: Translation<typeof en> = {
   "plan.tapOpen": "タップして開く",
   "plan.describe": "イベントの内容を入力",
   "alert.onceAsked": "もう一度見たいそうです",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

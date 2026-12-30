@@ -573,4 +573,11 @@ export const ha: Translation<typeof en> = {
   "plan.tapOpen": "Taɓa don buɗewa",
   "plan.describe": "Bayyana taronku",
   "alert.onceAsked": "Yana son sake gani",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

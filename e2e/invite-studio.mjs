@@ -1,0 +1,228 @@
+// The design of an invite (components/parley/invite-studio.tsx): an event with an effect, an opening, a colour, words, a face and an ink of its
+// own, its maker's own song cut to a stretch, and its link's picture; a guest with only the link meets all of it; its maker changes it; and
+// the link's picture is what the maker saw. Pictures go to $SHOTS.
+import { chromium } from "playwright-core";
+import fs from "node:fs";
+import sharp from "sharp";
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.SHOTS ?? "/tmp/studio-web";
+fs.mkdirSync(OUT, { recursive: true });
+const R = Date.now().toString(36).slice(-5);
+const T = 30_000;
+let bad = 0;
+const is = (ok, what, more = "") => { console.log(`${ok ? "ok" : "FAIL"} ${what}${more ? ` (${more})` : ""}`); if (!ok) bad++; };
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox", "--autoplay-policy=user-gesture-required"] });
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "en-AU" };
+const A = await (await browser.newContext(phone)).newPage();
+A.on("pageerror", (e) => is(false, `page error: ${e.message}`));
+const shot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png` });
+// A song: three quarters of a minute of a tune anyone can tell apart from silence, as a WAV every browser reads.
+function song(seconds) {
+  const rate = 22_050;
+  const n = rate * seconds;
+  const b = Buffer.alloc(44 + n * 2);
+  b.write("RIFF", 0); b.writeUInt32LE(36 + n * 2, 4); b.write("WAVEfmt ", 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(rate, 24); b.writeUInt32LE(rate * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34); b.write("data", 36); b.writeUInt32LE(n * 2, 40);
+  for (let i = 0; i < n; i++) {
+    const s = i / rate;
+    const f = [262, 330, 392, 523][Math.floor(s * 2) % 4];
+    b.writeInt16LE(Math.round(Math.sin(2 * Math.PI * f * s) * 9000 * (0.35 + 0.65 * Math.abs(Math.sin(s * 0.21))) * Math.exp(-((s * 2) % 1) * 2)), 44 + i * 2);
+  }
+  return b;
+}
+const p = A;
+await p.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
+await p.goto(`${BASE}/welcome`);
+await p.getByRole("button", { name: "Create account", exact: true }).click();
+await p.locator("#auth-birthDate").fill("2000-01-01");
+await p.locator("form button[type=submit]").click();
+await p.getByLabel("First name", { exact: true }).fill("Maan");
+await p.locator("form button[type=submit]").click();
+await p.getByLabel("Username", { exact: true }).fill(`maan${R}`);
+await p.locator("form button[type=submit]").click();
+await p.getByLabel("Password", { exact: true }).fill("plan-Pass-1");
+await p.locator("form button[type=submit]").click();
+await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+await p.waitForURL("**/setup", { timeout: T });
+await p.getByRole("button", { name: "Skip setup", exact: true }).click();
+await p.waitForURL("**/chats", { timeout: T });
+
+await A.goto(`${BASE}/new/chat`);
+// Every face draws a name in Latin, Hindi and Gujarati letters on the link's picture.
+let drawn = 0;
+for (let font = 0; font < 12; font++)
+  for (const [k, title] of ["Maya & Arjun’s wedding", "माया और अर्जुन की शादी", "માયા અને અર્જુનના લગ્ન"].entries()) {
+    const r = await A.evaluate(async (look) => {
+      const x = await fetch("/api/plans/card", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ look }) });
+      const b = new Uint8Array(await x.arrayBuffer());
+      return { ok: x.ok, b: x.ok ? btoa(Array.from(b, (c) => String.fromCharCode(c)).join("")) : "" };
+    }, { cover: 52 + (font % 7), title, when: 1802592000000, tz: "Asia/Kolkata", font, ink: k, style: font % 3 });
+    if (r.ok) { drawn++; fs.writeFileSync(`${OUT}/f-${String(font).padStart(2, "0")}-${k}.jpg`, Buffer.from(r.b, "base64")); }
+  }
+is(drawn === 36, "every face draws every script on the link's picture", `${drawn} of 36`);
+await A.getByRole("button", { name: /^New plan/ }).click();
+await A.locator("[data-plan-say] textarea").fill("Maya and Arjun's wedding, 14 February 6pm, at Umaid Bhawan Palace, Jodhpur");
+await A.locator("[data-plan-say-go]").click();
+await A.waitForTimeout(1800);
+await A.locator("[data-plan-background]").click();
+await A.locator("[data-invite-studio]").waitFor({ timeout: T });
+await A.waitForTimeout(1300);
+await shot(A, "01-background");
+const tab = async (n) => { await A.locator(`[data-studio-tab="${n}"]`).click(); await A.waitForTimeout(700); };
+await tab("effects");
+await A.waitForTimeout(700);
+await shot(A, "02-effects");
+await A.locator('[data-invite-effect="hearts"]').click();
+await A.locator('[data-invite-shade="#f0457c"]').click();
+await A.waitForTimeout(900);
+await shot(A, "03-hearts");
+is(await A.locator('[data-invite-studio] [data-invite-fx="hearts"]').count() === 1, "the effect is on the invite as it is chosen");
+await tab("opening");
+await shot(A, "04-openings");
+await A.locator('[data-invite-opening="envelope"]').click();
+await A.waitForTimeout(700);
+await shot(A, "05-envelope");
+await A.locator('[data-invite-seal="open"]').waitFor({ timeout: 6000 }).then(() => is(true, "it opens by itself to be seen"), () => is(false, "it opens by itself to be seen"));
+await A.waitForTimeout(2600);
+await A.locator("[data-invite-hello]").fill("Maya & Arjun are getting married");
+await A.locator("[data-invite-wax]").fill("M&A");
+await A.locator('[data-studio-panel] [data-invite-shade="#f4efe6"]').click();
+await A.waitForTimeout(500);
+await shot(A, "06-words-on-it");
+await tab("music");
+await shot(A, "07-music");
+await A.locator("[data-invite-song-file]").setInputFiles({ name: "Our_song.wav", mimeType: "audio/wav", buffer: song(75) });
+await A.locator("[data-invite-cut]:not([disabled])").waitFor({ timeout: T });
+await A.waitForTimeout(700);
+const strip = A.locator("[data-invite-strip]");
+const was = await strip.getAttribute("aria-valuenow");
+const r = await strip.boundingBox();
+await A.mouse.move(r.x + r.width / 2, r.y + 30); await A.mouse.down(); await A.mouse.move(r.x + r.width / 2 - 60, r.y + 30, { steps: 5 }); await A.mouse.up();
+is(Number(await strip.getAttribute("aria-valuenow")) < Number(was), "the stretch moves with the finger", `${was} to ${await strip.getAttribute("aria-valuenow")}`);
+await shot(A, "08-cutting");
+await A.locator("[data-invite-cut]").click();
+await A.locator("[data-invite-cutter]").waitFor({ state: "detached", timeout: T });
+await A.waitForTimeout(900);
+is(await A.locator("[data-invite-own-song]").innerText() === "Our song", "the song is there by its name");
+await shot(A, "09-own-song");
+await tab("text");
+await A.locator('[data-invite-ink="1"]').click();
+await A.locator('[data-invite-font="4"]').click();
+await A.waitForTimeout(1200);
+await shot(A, "10-text");
+await tab("link");
+await A.locator('[data-link-picture="ready"]').waitFor({ timeout: T });
+await A.waitForTimeout(500);
+await shot(A, "11-link");
+await A.getByRole("switch", { name: "Show the name and time" }).click();
+await A.locator("[data-link-line]").fill("Three days in Jodhpur. Come hungry.");
+for (const s of [0, 1, 2]) {
+  await A.locator(`[data-link-style="${s}"]`).click();
+  await A.waitForTimeout(350);
+  await A.locator('[data-link-picture="ready"]').waitFor({ timeout: T });
+  await A.waitForTimeout(450);
+  await shot(A, `12-link-${s}`);
+}
+await A.locator("[data-link-file]").setInputFiles({ name: "us.jpg", mimeType: "image/jpeg", buffer: await sharp("public/plan-covers/23.webp").resize(1600, 1100).jpeg().toBuffer() });
+await A.waitForTimeout(400);
+await A.locator('[data-link-picture="ready"]').waitFor({ timeout: T });
+await A.waitForTimeout(500);
+await shot(A, "13-link-own");
+// Played at its own size.
+await tab("effects");
+await A.locator("[data-studio-play]").click();
+await A.waitForTimeout(900);
+await shot(A, "14-full-sealed");
+await A.locator('[data-studio-full] [data-invite-seal="closed"]').click();
+await A.waitForTimeout(700);
+await shot(A, "15-full-opening");
+await A.waitForTimeout(3200);
+await shot(A, "16-full");
+await A.locator("[data-studio-full-close]").click();
+await tab("text");
+await A.waitForTimeout(900);
+await shot(A, "16b-text");
+await A.locator("[data-studio-done]").click();
+await A.waitForTimeout(900);
+await shot(A, "17-form");
+await A.locator("[data-plan-submit]").click();
+await A.locator("[data-plan-made]").waitFor({ timeout: T });
+const link = (await A.locator("[data-plan-link]").textContent()) ?? "";
+is(/\/plan\/.*#k=/.test(link), "the event is made", link.replace(/#.*/, "#…"));
+
+const G = await (await browser.newContext(phone)).newPage();
+G.on("pageerror", (e) => is(false, `guest: page error: ${e.message}`));
+await G.goto(link);
+const seal = G.locator('[data-invite-seal="closed"]');
+await seal.waitFor({ timeout: T });
+await G.waitForTimeout(1300);
+await shot(G, "20-guest-sealed");
+is((await seal.innerText()).includes("Maya & Arjun are getting married"), "a guest finds its maker's own words on it");
+const songs = [];
+G.on("response", (x) => { if (/\/photos\//.test(x.url())) songs.push(x.status()); });
+await seal.tap();
+for (const [i, ms] of [250, 300, 350, 400, 500].entries()) { await G.waitForTimeout(ms); await shot(G, `21-guest-open-${i}`); }
+await G.waitForTimeout(2600);
+await shot(G, "22-guest");
+is(songs.includes(200), "its own song is fetched");
+is(await G.locator("[data-plan-music]").getAttribute("aria-pressed") === "true", "and plays");
+is(await G.locator("[data-invite-countdown]").count() === 1 && await G.locator('[data-invite-fx="hearts"]').count() === 1, "the time left and the effect are there");
+is(await G.locator("h1 .invite-gold").count() === 4, "its name is in gold");
+await G.touchscreen.tap(195, 250);
+await G.waitForTimeout(420);
+await shot(G, "23-guest-tap");
+const html = await (await fetch(link.replace(/#.*/, ""))).text();
+const og = /property="og:image" content="([^"]+)"/.exec(html)?.[1];
+is(html.includes("Three days in Jodhpur. Come hungry.") && html.includes("Maya"), "the link says what its maker chose");
+const card = Buffer.from(await (await fetch(og.replace(/^https?:\/\/[^/]+/, BASE))).arrayBuffer());
+fs.writeFileSync(`${OUT}/24-card.jpg`, card);
+const m = await sharp(card).metadata();
+is(m.width === 1200 && m.height === 630, "its picture is a card's size", `${Math.round(card.length / 1024)} KB`);
+// Its maker changes it: another way of opening, one of Parley's tunes, the picture taken off.
+await A.goto(link);
+await A.locator('[data-invite-seal="closed"]').click();
+await A.locator("[data-plan-more]").click();
+await A.getByRole("menuitem", { name: "Edit" }).first().click();
+await A.locator("[data-plan-background]").click();
+await A.locator("[data-invite-studio]").waitFor({ timeout: T });
+await A.waitForTimeout(700);
+await tab("opening");
+is(await A.locator("[data-invite-hello]").inputValue() === "Maya & Arjun are getting married" && await A.locator('[data-invite-opening="envelope"]').getAttribute("aria-checked") === "true", "opened again, the studio has what was chosen");
+await A.locator('[data-invite-opening="doors"]').click();
+await tab("music");
+await A.locator('[data-invite-tune="garba"]').click();
+await tab("link");
+await A.locator('[data-link-picture="ready"]').waitFor({ timeout: T });
+await shot(A, "30-again-link");
+await A.locator("[data-link-clear]").click();
+await A.locator("[data-studio-done]").click();
+await A.locator("[data-plan-submit]").click();
+await A.waitForTimeout(2500);
+const G2 = await (await browser.newContext(phone)).newPage();
+await G2.goto(link);
+await G2.locator('[data-invite-seal="closed"]').waitFor({ timeout: T });
+await G2.waitForTimeout(900);
+const tune = G2.waitForResponse((x) => x.url().includes("/invites/garba.m4a"), { timeout: 9000 }).then((x) => x.status(), () => 0);
+await G2.locator("[data-invite-seal]").tap();
+await G2.waitForTimeout(650);
+await shot(G2, "31-doors");
+is([200, 206].includes(await tune), "changed, it plays the other tune");
+is(await G2.locator('[data-invite-open="doors"]').count() === 1, "and opens the other way");
+const D = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await D.context().addCookies(await A.context().cookies());
+await D.goto(link);
+await D.locator('[data-invite-seal="closed"]').waitFor({ timeout: T });
+await D.keyboard.press("Enter");
+await D.waitForTimeout(3600);
+await shot(D, "40-computer");
+await D.locator("[data-plan-more]").click();
+await D.getByRole("menuitem", { name: "Edit" }).first().click();
+await D.locator("[data-plan-background]").click();
+await D.locator("[data-invite-studio]").waitFor({ timeout: T });
+await D.waitForTimeout(1500);
+await D.locator('[data-studio-tab="effects"]').click();
+await D.waitForTimeout(1500);
+await shot(D, "41-computer-studio");
+await browser.close();
+console.log(bad ? `${bad} FAILED` : "ALL PASSED");
+process.exit(bad ? 1 : 0);

@@ -573,4 +573,11 @@ export const bn: Translation<typeof en> = {
   "plan.tapOpen": "খুলতে ট্যাপ করুন",
   "plan.describe": "আপনার অনুষ্ঠানের কথা লিখুন",
   "alert.onceAsked": "আবার দেখতে চেয়েছেন",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

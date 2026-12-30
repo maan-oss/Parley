@@ -573,4 +573,11 @@ export const et: Translation<typeof en> = {
   "plan.tapOpen": "Avamiseks puuduta",
   "plan.describe": "Kirjelda oma üritust",
   "alert.onceAsked": "Soovib seda uuesti näha",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

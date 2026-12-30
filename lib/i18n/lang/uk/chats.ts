@@ -615,4 +615,11 @@ export const uk: Translation<typeof en> = {
   "plan.tapOpen": "Торкніться, щоб відкрити",
   "plan.describe": "Опишіть свою подію",
   "alert.onceAsked": "Просить показати ще раз",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

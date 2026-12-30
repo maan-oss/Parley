@@ -615,4 +615,11 @@ export const ga: Translation<typeof en> = {
   "plan.tapOpen": "Tapáil le hoscailt",
   "plan.describe": "Déan cur síos ar d’imeacht",
   "alert.onceAsked": "Ag iarraidh é a fheiceáil arís",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

@@ -573,4 +573,11 @@ export const el: Translation<typeof en> = {
   "plan.tapOpen": "Πατήστε για άνοιγμα",
   "plan.describe": "Περιγράψτε την εκδήλωσή σας",
   "alert.onceAsked": "Ζήτησε να το ξαναδεί",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

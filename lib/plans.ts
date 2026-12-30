@@ -75,11 +75,39 @@ export interface PlanBody {
   // Its maker lets each guest in before they show and can add photos. The server holds to it (lib/server/plans.ts), so what a page
   // goes by is what the server says (plan-live.ts), not this copy.
   approve?: boolean;
-  // An animated background's own music is left out (it plays unless its maker says not to).
-  quiet?: boolean;
+  // How the invite moves and opens (lib/invite-scenes.ts): what falls or flies in front of it, how it is closed until it is tapped, the
+  // colour of those things and how much of them there is (0 a little, 1, 2 a lot). Left out, each is the background's own.
+  fx?: string;
+  open?: string;
+  shade?: string;
+  much?: number;
+  // What plays once it is opened: one of Parley's tunes, "own" (a song of its maker's: `song`), or "none". Left out, the background's own.
+  tune?: string;
+  // The part of a song its maker picked, sealed as one of the plan's photos (by id), with its name.
+  song?: { id: string; name: string };
+  // The line on the closed invite, in place of "Maan invited you", and the letters on an envelope's wax.
+  hello?: string;
+  wax?: string;
+  // What its name is written in (PLAN_INKS): 0 white, 1 gold, 2 rose, 3 cream.
+  ink?: number;
+  // Whether the time left until it is shown going down (it is, unless its maker turned that off).
+  count?: boolean;
+  // Its link's picture in other apps: how it is laid out, a line of its maker's own, and whether it has a picture of its own (the time that
+  // was put there; the picture itself is public, kept by the server: app/api/plans/[id]/card).
+  card?: PlanCardLook;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
+
+export interface PlanCardLook {
+  style?: number;
+  line?: string;
+  pic?: number;
+}
+export const PLAN_CARD_STYLES = 3;
+export const PLAN_CARD_LINE = 90;
+export const PLAN_HELLO_CHARS = 60;
+export const PLAN_INKS = 4;
 
 export interface PlanLink {
   url: string;
@@ -104,7 +132,7 @@ export interface PlanPlace {
   map?: string;
 }
 
-export const PLAN_FONTS = 4;
+export const PLAN_FONTS = 12;
 export const PLAN_NOTE_CHARS = 160;
 export const PLAN_LINKS_MAX = 4;
 
@@ -253,14 +281,50 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(tint ? { tint } : {}),
     ...(v.preview === true ? { preview: true } : {}),
     ...(v.approve === true ? { approve: true } : {}),
-    ...(v.quiet === true ? { quiet: true } : {}),
+    ...looksFrom(v),
   };
 }
 
-// The plan's photos that are part of the plan itself (its background, its host's face, its links' pictures), not the album.
+const word = (value: unknown) => (typeof value === "string" && /^[a-z]{2,12}$/.test(value) ? value : undefined);
+function looksFrom(v: Record<string, unknown>): Partial<PlanBody> {
+  const fx = word(v.fx);
+  const open = word(v.open);
+  const tune = word(v.tune);
+  const shade = typeof v.shade === "string" && /^#[0-9a-f]{6}$/i.test(v.shade) ? v.shade.toLowerCase() : undefined;
+  const s = v.song && typeof v.song === "object" ? (v.song as Record<string, unknown>) : null;
+  const song = s && photoId(s.id) ? { id: photoId(s.id) as string, name: text(s.name, 80)?.replace(/\s+/g, " ") ?? "" } : undefined;
+  const hello = text(v.hello, PLAN_HELLO_CHARS)?.replace(/\s+/g, " ");
+  const wax = text(v.wax, 4)?.replace(/\s+/g, "");
+  const ink = Number.isInteger(v.ink) && (v.ink as number) > 0 && (v.ink as number) < PLAN_INKS ? (v.ink as number) : undefined;
+  const card = cardFrom(v.card);
+  return {
+    ...(fx ? { fx } : {}),
+    ...(open ? { open } : {}),
+    ...(shade ? { shade } : {}),
+    ...(v.much === 0 || v.much === 2 ? { much: v.much } : {}),
+    ...(tune ? { tune } : {}),
+    ...(song ? { song } : {}),
+    ...(hello ? { hello } : {}),
+    ...(wax ? { wax } : {}),
+    ...(ink ? { ink } : {}),
+    ...(v.count === false ? { count: false } : {}),
+    ...(card ? { card } : {}),
+  };
+}
+function cardFrom(value: unknown): PlanCardLook | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const v = value as Record<string, unknown>;
+  const style = Number.isInteger(v.style) && (v.style as number) > 0 && (v.style as number) < PLAN_CARD_STYLES ? (v.style as number) : undefined;
+  const line = text(v.line, PLAN_CARD_LINE)?.replace(/\s+/g, " ");
+  const pic = typeof v.pic === "number" && Number.isSafeInteger(v.pic) && v.pic > 0 ? v.pic : undefined;
+  return style || line || pic ? { ...(style ? { style } : {}), ...(line ? { line } : {}), ...(pic ? { pic } : {}) } : undefined;
+}
+
+// The plan's photos that are part of the plan itself (its background, its host's face, its song, its links' pictures), not the album.
 export function planOwnPhotos(plan: PlanBody): Set<string> {
   const out = new Set<string>();
   if (plan.photo) out.add(plan.photo);
+  if (plan.song) out.add(plan.song.id);
   if (plan.hostPhoto) out.add(plan.hostPhoto);
   if (plan.where?.map) out.add(plan.where.map);
   for (const l of plan.links ?? []) if (l.preview?.photo) out.add(l.preview.photo);
@@ -271,8 +335,13 @@ export function planOwnPhotos(plan: PlanBody): Set<string> {
 // What a plan's link shows in another app (WhatsApp, Messages, a feed), kept by the server in the clear, so it is only
 // what its maker lets out: the background it wears (a stock one, by number), the colour taken from its own photo, and its
 // name and first time only when they turned on "Show the name in link previews" (PlanBody.preview). Never its own photo,
-// its place, its words or who is coming.
-export interface PlanLook {
+// its place, its words or who is coming. The rest is how the picture is drawn (its style, its name's face and ink, what falls over it),
+// a line its maker wrote for it, and when they put a picture of their own there.
+export interface PlanLook extends PlanCardLook {
+  font?: number;
+  ink?: number;
+  fx?: string;
+  shade?: string;
   cover?: number;
   tint?: string;
   title?: string;
@@ -298,6 +367,7 @@ export function planLookOf(plan: PlanBody): PlanLook {
   if (!plan.photo) look.cover = plan.cover;
   const tint = colourHex(plan.tint);
   if (tint) look.tint = tint;
+  Object.assign(look, styleLook(plan));
   if (plan.preview) {
     look.title = plan.title.slice(0, 80);
     const at = plan.fixed !== null ? plan.times[plan.fixed] : plan.times.length === 1 ? plan.times[0] : undefined;
@@ -307,6 +377,12 @@ export function planLookOf(plan: PlanBody): PlanLook {
   return look;
 }
 
+// How the picture is drawn: only styles, and what its maker wrote or put there to be seen by anyone.
+function styleLook(p: Pick<PlanBody, "font" | "ink" | "fx" | "shade" | "card">): Partial<PlanLook> {
+  const font = p.font && p.font > 0 && p.font < PLAN_FONTS ? p.font : undefined;
+  return { ...(font ? { font } : {}), ...(p.ink ? { ink: p.ink } : {}), ...(p.fx ? { fx: p.fx } : {}), ...(p.shade ? { shade: p.shade } : {}), ...(p.card ?? {}) };
+}
+
 // A look as the server takes it: anything else is left out.
 export function planLookFrom(value: unknown): PlanLook | null {
   if (!value || typeof value !== "object") return null;
@@ -314,6 +390,7 @@ export function planLookFrom(value: unknown): PlanLook | null {
   const look: PlanLook = {};
   if (Number.isInteger(v.cover) && (v.cover as number) >= 0 && (v.cover as number) < PLAN_COVERS) look.cover = v.cover as number;
   if (typeof v.tint === "string" && /^#[0-9a-f]{6}$/i.test(v.tint)) look.tint = v.tint.toLowerCase();
+  Object.assign(look, styleLook({ ...looksFrom(v), font: Number.isInteger(v.font) ? (v.font as number) : undefined, card: cardFrom(v) }));
   const title = text(v.title, 80)?.replace(/\s+/g, " ");
   if (title) look.title = title;
   if (typeof v.when === "number" && Number.isFinite(v.when) && v.when > 0) look.when = Math.round(v.when);

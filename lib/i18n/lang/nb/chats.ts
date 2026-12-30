@@ -573,4 +573,11 @@ export const nb: Translation<typeof en> = {
   "plan.tapOpen": "Trykk for å åpne",
   "plan.describe": "Beskriv arrangementet ditt",
   "alert.onceAsked": "Vil gjerne se det igjen",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

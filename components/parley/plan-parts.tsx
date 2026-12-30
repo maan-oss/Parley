@@ -251,7 +251,17 @@ export const PLAN_FONT_CLASS = [
   "font-[ui-serif,'New_York','Iowan_Old_Style',Georgia,'Noto_Serif',serif] font-medium tracking-[-0.01em]",
   "font-black uppercase tracking-[-0.03em]",
   "font-mono font-semibold tracking-[-0.04em]",
+  "font-[family-name:invite-4,cursive] font-normal [font-size-adjust:0.42] leading-[1.16]!",
+  "font-[family-name:invite-5,serif] font-bold tracking-[0.01em]",
+  "font-[family-name:invite-6,serif] font-bold italic tracking-[-0.01em]",
+  "font-[family-name:invite-7,serif] font-normal tracking-[-0.005em]",
+  "font-[family-name:invite-8,serif] font-normal",
+  "font-[family-name:invite-9,system-ui] font-bold tracking-[-0.015em]",
+  "font-[family-name:invite-10,serif] font-normal tracking-[-0.005em]",
+  "font-[family-name:invite-11,serif] font-normal tracking-[0.005em]",
 ] as const;
+// What its name is written in (PlanBody.ink): white, gold with a light that passes over it, rose, cream (globals.css).
+export const inkClass = (ink?: number): string => ["", "invite-gold", "invite-rose", "invite-cream"][ink ?? 0] ?? "";
 export const planFontClass = (font?: number): string => PLAN_FONT_CLASS[font && font > 0 && font < PLAN_FONT_CLASS.length ? font : 0];
 
 // A person's face on a plan: their photo when the plan carries one, their initials on their colour, and for a name with no

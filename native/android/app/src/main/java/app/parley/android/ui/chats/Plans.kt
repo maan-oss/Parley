@@ -517,7 +517,7 @@ private fun LinksCard(d: PlanDraft) {
 
 /** A switch row inside a glass card (the plan's who's-coming settings). */
 @Composable
-private fun SwitchLine(icon: LineIcon, title: String, on: Boolean, onChange: (Boolean) -> Unit) {
+internal fun SwitchLine(icon: LineIcon, title: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Icon(icon, P.colors.mutedForeground, size = 17.dp, stroke = 1.8f)
         Txt(title, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), modifier = Modifier.weight(1f))
@@ -531,9 +531,14 @@ internal fun planTitleStyle(font: Int, base: androidx.compose.ui.text.TextStyle)
     1 -> base.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Serif, fontWeight = FontWeight.Medium, letterSpacing = base.letterSpacing * 0.4f)
     2 -> base.copy(fontWeight = FontWeight.Black, letterSpacing = base.letterSpacing * 1.2f)
     3 -> base.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, fontWeight = FontWeight.SemiBold, letterSpacing = base.letterSpacing * 1.6f)
+    // Set to look as large as the others: a script's small letters are small.
+    4 -> base.copy(fontFamily = inviteFont(4), fontWeight = FontWeight.Normal, fontSize = base.fontSize * 1.2f, lineHeight = base.lineHeight * 1.16f, letterSpacing = 0.sp)
+    5, 9 -> base.copy(fontFamily = inviteFont(font), fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+    6 -> base.copy(fontFamily = inviteFont(6), fontWeight = FontWeight.Bold, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic, letterSpacing = 0.sp)
+    7, 8, 10, 11 -> base.copy(fontFamily = inviteFont(font), fontWeight = FontWeight.Normal, letterSpacing = 0.sp)
     else -> base.copy(fontWeight = FontWeight.Bold)
 }
-internal const val PLAN_FONTS = 4
+internal const val PLAN_FONTS = 12
 internal const val PLAN_LINKS_MAX = 4
 
 /** A link as typed, made whole ("open.spotify.com/…" is https://open.spotify.com/…); null when it isn't one. */
@@ -614,6 +619,7 @@ internal fun planOwnPhotos(plan: JSONObject): Set<String> {
     plan.optString("photo").takeIf { it.isNotEmpty() }?.let { out.add(it) }
     plan.optString("hostPhoto").takeIf { it.isNotEmpty() }?.let { out.add(it) }
     plan.optJSONObject("where")?.optString("map")?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
+    plan.optJSONObject("song")?.optString("id")?.takeIf { it.isNotEmpty() }?.let { out.add(it) }
     plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.optJSONObject("preview")?.optString("photo")?.takeIf { it.isNotEmpty() }?.let { out.add(it) } }
     return out
 }
@@ -828,11 +834,54 @@ internal class PlanDraft {
     val asks = mutableStateListOf<String>()
     var party by mutableStateOf(true)
     var approve by mutableStateOf(false)
-    /** An animated background's own music left out. */
-    var quiet by mutableStateOf(false)
+    /** The design of it (InviteStudio.kt, lib/plans.ts PlanBody): how it moves and opens, its colour and amount, its words and wax, its ink. */
+    var fx by mutableStateOf<String?>(null)
+    var open by mutableStateOf<String?>(null)
+    var shade by mutableStateOf<String?>(null)
+    var much by mutableIntStateOf(1)
+    var hello by mutableStateOf("")
+    var wax by mutableStateOf("")
+    var ink by mutableIntStateOf(0)
+    var count by mutableStateOf(true)
+    /** What plays: a tune, "own" (the song: one the plan has, or one cut here waiting to go), "none", or null for the background's own. */
+    var tune by mutableStateOf<String?>(null)
+    var songId by mutableStateOf<String?>(null)
+    var songName by mutableStateOf("")
+    var songNew by mutableStateOf<java.io.File?>(null)
+    /** Its link's picture: how it is laid out, its maker's own line, and a picture of their own (when it was put there, or one waiting to go). */
+    var cardStyle by mutableIntStateOf(0)
+    var cardLine by mutableStateOf("")
+    var cardPic by mutableStateOf<Long?>(null)
+    var cardNew by mutableStateOf<ByteArray?>(null)
+    /** The tune just chosen is to play as soon as it is the one there. */
+    var playNext = false
+    val style get() = InviteDraw.style(cover, photo != null || photoId != null, fx, open, shade, much)
+    val tuneNow get() = InviteDraw.tune(cover, photo != null || photoId != null, tune, songNew?.name ?: songId)
+    /** What is worn made to follow what was chosen, its clock going on. */
+    fun restyle() { val s = style; invite = if (s == null) null else invite?.also { it.style = s } ?: Invite(s, opened = true) }
+    fun designFrom(plan: JSONObject, fresh: Boolean) {
+        fun word(k: String) = plan.optString(k).takeIf { it.isNotEmpty() }
+        fx = word("fx"); open = word("open"); shade = word("shade")?.takeIf { it.matches(Regex("#[0-9a-fA-F]{6}")) }; much = plan.optInt("much", 1).coerceIn(0, 2)
+        hello = plan.optString("hello"); wax = plan.optString("wax"); ink = plan.optInt("ink").coerceIn(0, PLAN_INKS - 1); count = plan.optBoolean("count", true)
+        tune = word("tune"); font = plan.optInt("font").coerceIn(0, PLAN_FONTS - 1); preview = plan.optBoolean("preview")
+        // (Another plan's own song and link picture stay with that plan.)
+        if (fresh) { if (tune == "own") tune = null } else plan.optJSONObject("song")?.let { songId = it.optString("id"); songName = it.optString("name") }
+        plan.optJSONObject("card")?.let { cardStyle = it.optInt("style").coerceIn(0, 2); cardLine = it.optString("line"); if (!fresh && it.has("pic")) cardPic = it.optLong("pic") }
+    }
+    fun designInto(plan: JSONObject) {
+        fun put(k: String, v: Any?) { if (v == null) plan.remove(k) else plan.put(k, v) }
+        put("fx", fx); put("open", open); put("shade", shade); put("much", much.takeIf { it != 1 }); put("hello", hello.trim().ifEmpty { null }); put("wax", wax.trim().ifEmpty { null })
+        put("ink", ink.takeIf { it > 0 }); put("count", if (count) null else false); put("font", font.takeIf { it > 0 }); put("preview", if (preview) true else null)
+        put("tune", tune?.takeIf { it != "own" || songId != null }); put("song", if (tune == "own" && songId != null) JSONObject().put("id", songId).put("name", songName) else null)
+        val card = JSONObject()
+        if (cardStyle > 0) card.put("style", cardStyle)
+        if (cardLine.isNotBlank()) card.put("line", cardLine.trim())
+        cardPic?.let { card.put("pic", it) }
+        put("card", card.takeIf { it.length() > 0 })
+    }
     /** The scene as it is worn while the plan is being made: opened as it is chosen. */
     var invite by mutableStateOf<Invite?>(null)
-    fun wear(i: Int) { cover = i; chosen = true; invite = InviteDraw.sceneOf(i)?.let { Invite(it, opened = false).apply { open(); shown = true } } }
+    fun wear(i: Int) { cover = i; chosen = true; photo = null; photoNew = null; photoId = null; invite = style?.let { Invite(it, opened = false).apply { open(); shown = true } } }
     var said by mutableStateOf("")
     /** Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook). */
     var preview by mutableStateOf(false)
@@ -910,16 +959,14 @@ object PlanComposer {
         d.timeSet = true
         d.party = plan.optBoolean("party")
         d.approve = plan.optBoolean("approve")
-        d.quiet = plan.optBoolean("quiet")
-        d.invite = InviteDraw.sceneOf(d.cover)?.let { Invite(it, opened = true) }
-        d.preview = plan.optBoolean("preview")
+        d.designFrom(plan, fresh = false)
+        d.restyle()
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         val times = plan.optJSONArray("times")
         d.times.clear()
         for (i in 0 until (times?.length() ?: 0)) d.times.add(times!!.getJSONObject(i).optLong("start"))
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
-        d.font = plan.optInt("font").coerceIn(0, PLAN_FONTS - 1)
         plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
         d.photoId = plan.optString("photo").takeIf { it.isNotEmpty() }
         d.hostPhoto = plan.optString("hostPhoto").takeIf { it.isNotEmpty() }
@@ -947,12 +994,11 @@ object PlanComposer {
         d.chosen = true
         d.party = plan.optBoolean("party")
         d.approve = plan.optBoolean("approve")
-        d.quiet = plan.optBoolean("quiet")
-        d.invite = InviteDraw.sceneOf(d.cover)?.let { Invite(it, opened = true) }
+        d.designFrom(plan, fresh = true)
+        d.restyle()
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
-        d.font = plan.optInt("font").coerceIn(0, PLAN_FONTS - 1)
         plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
         readWhere(plan, d, cards = false)
         leaving = false
@@ -976,14 +1022,21 @@ object PlanComposer {
         plan.put("cover", d.cover)
         if (d.party) plan.put("party", true)
         if (d.approve) plan.put("approve", true)
-        if (d.quiet && d.photo == null && InviteDraw.sceneOf(d.cover) != null) plan.put("quiet", true)
-        if (d.preview) plan.put("preview", true)
         d.spots?.let { plan.put("spots", it) }
         if (d.asks.isNotEmpty()) plan.put("asks", JSONArray(d.asks.toList()))
         putLooks(plan, d)
         plan.put("currency", runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode }.getOrDefault("AUD"))
         return plan
     }
+
+    /** What of the draft its link's picture is drawn from. */
+    internal fun lookPlan(d: PlanDraft): JSONObject {
+        val plan = JSONObject().put("v", 1).put("title", d.title.trim()).put("cover", d.cover).put("tz", java.util.TimeZone.getDefault().id).put("times", JSONArray(d.times.map { JSONObject().put("start", it) })).put("fixed", if (d.times.size == 1) 0 else JSONObject.NULL)
+        d.photo?.let { plan.put("photo", "own").put("tint", tintOf(d, it)) }
+        d.designInto(plan)
+        return plan
+    }
+    private fun tintOf(d: PlanDraft, photo: androidx.compose.ui.graphics.ImageBitmap): String { val c = PlanTint.of(d.cover, photo); return String.format("#%02x%02x%02x", (c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt()) }
 
     private fun create(d: PlanDraft, scope: kotlinx.coroutines.CoroutineScope) {
         val repo = ParleyApp.instance.repo
@@ -1019,7 +1072,7 @@ object PlanComposer {
     /** The name's style and the links, as the plan keeps them (lib/plans.ts planFrom). */
     private fun putLooks(plan: JSONObject, d: PlanDraft) {
         keepLink(d)
-        if (d.font > 0) plan.put("font", d.font) else plan.remove("font")
+        d.designInto(plan)
         if (d.links.isNotEmpty()) plan.put("links", JSONArray(d.links.map { (url, label) ->
             JSONObject().put("url", url).apply {
                 if (label.isNotBlank()) put("label", label)
@@ -1036,8 +1089,7 @@ object PlanComposer {
         // Its own photo's colour, for its link's card in other apps (the photo itself never goes there).
         val photo = d.photo
         if (photo != null && (d.photoNew != null || d.photoId != null)) {
-            val c = PlanTint.of(d.cover, photo)
-            plan.put("tint", String.format("#%02x%02x%02x", (c.red * 255).toInt(), (c.green * 255).toInt(), (c.blue * 255).toInt()))
+            plan.put("tint", tintOf(d, photo))
         } else plan.remove("tint")
     }
 
@@ -1101,6 +1153,18 @@ object PlanComposer {
                 PlanPhotos.send(id, key, PlanPhotos.Pick(pick.thumb, pick.thumb))?.let { d.hostPhoto = it; changed = true }
             }
         }
+        // A song has no small copy: its place holds a few empty bytes. One that couldn't go up leaves the invite its background's own tune.
+        d.songNew?.takeIf { d.tune == "own" }?.let { song ->
+            val bytes = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { song.readBytes() }.getOrNull() }
+            val up = bytes?.let { PlanPhotos.send(id, key, PlanPhotos.Pick(it, ByteArray(32))) }
+            if (up != null) { d.songId = up; d.songNew = null } else { d.tune = null; d.songId = null }
+            changed = true
+        }
+        // Its link's picture: not sealed, as it is there for whoever is sent the link.
+        d.cardNew?.let { jpeg ->
+            val at = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(repo.engine.planCardPut(id, jpeg)).optLong("at") }.getOrDefault(0L) }
+            if (at > 0) { d.cardPic = at; d.cardNew = null; changed = true }
+        }
         if (changed) { putLooks(plan, d); putWhere(plan, d) }
         return changed
     }
@@ -1114,8 +1178,6 @@ object PlanComposer {
         val next = JSONObject(plan.toString()).put("title", d.title.trim()).put("cover", d.cover).put("details", d.details.trim())
             .put("bring", JSONArray(d.bring.toList())).put("asks", JSONArray(d.asks.toList())).put("party", d.party)
             .apply { if (d.approve) put("approve", true) else remove("approve") }
-            .apply { if (d.preview) put("preview", true) else remove("preview") }
-            .apply { if (d.quiet && InviteDraw.sceneOf(d.cover) != null) put("quiet", true) else remove("quiet") }
         putWhere(next, d)
         if (d.details.isBlank()) next.remove("details")
         if (d.spots != null) next.put("spots", d.spots) else next.remove("spots")
@@ -1156,8 +1218,12 @@ object PlanComposer {
      * it off.
      */
     private fun pickBackground(d: PlanDraft, onCamera: () -> Unit, onPhotos: () -> Unit) {
-        InviteSheets.show(t(if (d.chosen) "chats.plan.editBackground" else "chats.plan.addBackground")) { closeSheet ->
-            val choose = { i: Int -> d.wear(i); d.photo = null; d.photoNew = null; d.photoId = null; closeSheet() }
+        InviteSheets.show(t("chats.plan.addBackground")) { closeSheet -> Backgrounds(d, onCamera, onPhotos, closeSheet) }
+    }
+    /** The backgrounds to choose from: in the sheet a new plan's first is added from, and in the studio. */
+    @Composable
+    internal fun Backgrounds(d: PlanDraft, onCamera: () -> Unit, onPhotos: () -> Unit, closeSheet: () -> Unit) {
+            val choose = { i: Int -> d.wear(i); closeSheet() }
             Column(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
                 // Your own first: white rounds with the picture inside in colour, named under, as Apple Invites has them.
                 Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
@@ -1180,13 +1246,13 @@ object PlanComposer {
                         items(InviteDraw.SCENES.size) { k ->
                             val i = PLAN_SCENE_FIRST + k
                             val on = d.chosen && d.photo == null && d.cover == i
-                            val live = remember(i) { Invite(InviteDraw.SCENES[k], opened = true) }
+                            val live = remember(i) { Invite(InviteDraw.style(i, false, null, null, null, 1)!!, opened = true) }
                             Box(
                                 Modifier.size(width = 132.dp, height = 212.dp)
                                     .drawBehind { if (on) drawRoundRect(Color.White, topLeft = Offset(-4.dp.toPx(), -4.dp.toPx()), size = androidx.compose.ui.geometry.Size(size.width + 8.dp.toPx(), size.height + 8.dp.toPx()), cornerRadius = androidx.compose.ui.geometry.CornerRadius(24.dp.toPx()), style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx())) }
                                     .clip(RoundedCornerShape(20.dp)).planCover(i, small = true).press(scaleTo = 0.97f) { choose(i) }
                                     .semantics { contentDescription = t("thread.stickerMaker.moving") + " " + Fmt.number(k + 1); selected = on },
-                            ) { InviteLayer(live) }
+                            ) { InviteLayer(live, small = true) }
                         }
                     }
                 }
@@ -1213,7 +1279,7 @@ object PlanComposer {
                     }
                 }
             }
-        }
+        
     }
 
     /** Date and Time: the time, or a few for people to choose between. Any change counts as its time being set, and so does Done. */
@@ -1304,10 +1370,6 @@ object PlanComposer {
         InviteSheets.show(t("chats.plan.settings"), done = t("common.done")) { _ ->
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) {
-                    if (d.photo == null && InviteDraw.sceneOf(d.cover) != null) {
-                        SwitchLine(Lucide.music, t("status.music.title"), !d.quiet) { d.quiet = !it }
-                        Box(Modifier.fillMaxWidth().padding(start = 34.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
-                    }
                     SwitchLine(Lucide.usersRound, t("chats.plan.party"), d.party) { d.party = it }
                     Box(Modifier.fillMaxWidth().padding(start = 34.dp).height(1.dp).background(Color.White.copy(alpha = 0.08f)))
                     SwitchLine(Lucide.userCheck, t("chats.plan.approve"), d.approve) { d.approve = it }
@@ -1346,6 +1408,7 @@ object PlanComposer {
                     }
                 }
                 InviteSheets.Host(PlanTint.of(s.d.cover, s.d.photo))
+                InviteStudio.Full()
             }
         }
     }
@@ -1391,7 +1454,7 @@ object PlanComposer {
         val accent = PlanTint.accent(PlanTint.of(d.cover, d.photo))
         // The plan's own photo as it has it, opened, while no other has been picked here.
         val kept = PlanPhotos.remember(s.id ?: "", s.key, if (d.photoNew == null) d.photoId else null)
-        LaunchedEffect(kept) { if (kept != null && d.photoNew == null && d.photoId != null) d.photo = kept }
+        LaunchedEffect(kept) { if (kept != null && d.photoNew == null && d.photoId != null) { d.photo = kept; d.restyle() } }
         val use = { uri: android.net.Uri ->
             d.readying = true
             scope.launch {
@@ -1400,6 +1463,7 @@ object PlanComposer {
                     d.photoNew = pick
                     d.photo = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.bitmapOf(pick.full) }
                     d.chosen = true
+                    d.restyle()
                 } else d.failed = true
                 d.readying = false
             }
@@ -1421,7 +1485,7 @@ object PlanComposer {
         val styling = naming || d.title.isNotBlank()
         val center = androidx.compose.ui.text.style.TextAlign.Center
         val pageScroll = rememberScrollState()
-        PlanStage(d.cover, d.photo, { (pageScroll.value / 700f).coerceIn(0f, 0.7f) }, if (d.photo == null) d.invite else null) { Box(Modifier.fillMaxSize()) {
+        PlanStage(d.cover, d.photo, { (pageScroll.value / 700f).coerceIn(0f, 0.7f) }, d.invite) { Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(pageScroll).underKeys()) {
                 // The background is the page's own; on it, the button that adds or changes it.
                 Box {
@@ -1436,11 +1500,11 @@ object PlanComposer {
                             Spacer(Modifier.height(12.dp))
                         }
                         Row(
-                            Modifier.height(40.dp).clearGlass(CircleShape).press(scaleTo = 0.95f) { pickBackground(d, shoot, choose) }.padding(horizontal = 16.dp),
+                            Modifier.height(40.dp).clearGlass(CircleShape).press(scaleTo = 0.95f) { if (d.chosen) InviteStudio.open(d, s.id, s.key, shoot, choose) else pickBackground(d, shoot, choose) }.padding(horizontal = 16.dp),
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            if (d.readying) Spinner(Color.White, 15.dp)
-                            Txt(t(if (d.chosen) "chats.plan.editBackground" else "chats.plan.addBackground"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
+                            if (d.readying) Spinner(Color.White, 15.dp) else if (d.chosen) Icon(Lucide.palette, Color.White, size = 17.dp, stroke = 2f)
+                            Txt(t(if (d.chosen) "chats.plan.design" else "chats.plan.addBackground"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -1476,7 +1540,7 @@ object PlanComposer {
                     // Its name, when and where: one tile, a fine line between each.
                     Column(Modifier.fillMaxWidth().tile()) {
                         Box(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 22.dp, bottom = if (styling) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
-                            val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp, color = Color.White, textAlign = center))
+                            val style = planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp, color = Color.White, textAlign = center)).let { st -> inkBrush(d.ink)?.takeIf { d.title.isNotEmpty() }?.let { st.copy(brush = it) } ?: st }
                             val hint = app.parley.android.ui.components.rememberHint()
                             if (d.title.isEmpty()) hint.Show { Txt(t("chats.plan.name"), style.copy(color = Color.White.copy(alpha = 0.4f)), align = center) }
                             BasicTextField(
@@ -1487,11 +1551,11 @@ object PlanComposer {
                         }
                         // The style the name is set in: each choice shows itself.
                         app.parley.android.ui.components.Folds(styling) {
-                            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 14.dp, end = 14.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 for (i in 0 until PLAN_FONTS) {
                                     val on = d.font == i
                                     Box(
-                                        Modifier.weight(1f).height(42.dp).then(if (on) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape))
+                                        Modifier.width(66.dp).height(42.dp).then(if (on) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape))
                                             .press(scaleTo = 0.95f) { d.font = i }.semantics { contentDescription = t("chats.plan.titleStyle") + " " + Fmt.number(i + 1); selected = on },
                                         contentAlignment = Alignment.Center,
                                     ) { Txt("Aa", planTitleStyle(i, P.type.body.copy(fontSize = 17.sp, letterSpacing = (-0.4).sp)), color = if (on) P.colors.metalText else Color.White.copy(alpha = 0.88f)) }

@@ -573,4 +573,11 @@ export const tr: Translation<typeof en> = {
   "plan.tapOpen": "Açmak için dokunun",
   "plan.describe": "Etkinliğinizi anlatın",
   "alert.onceAsked": "Tekrar görmek istiyor",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

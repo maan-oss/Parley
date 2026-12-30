@@ -63,7 +63,7 @@ export async function placeShots(
   id: string,
   key: string,
   plan: PlanBody,
-  shots: { background?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; host?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; links?: Record<string, { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }>; map?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> } },
+  shots: { background?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; host?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; links?: Record<string, { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }>; map?: { thumb: Uint8Array<ArrayBuffer>; full: Uint8Array<ArrayBuffer> }; song?: { bytes: Uint8Array<ArrayBuffer>; name: string }; card?: Uint8Array<ArrayBuffer> },
 ): Promise<PlanBody | null> {
   let next = plan;
   if (shots.background) {
@@ -83,6 +83,16 @@ export async function placeShots(
   if (shots.map && next.where) {
     const up = await addPhoto(id, key, shots.map.thumb, shots.map.full, true);
     if (up.ok) next = { ...next, where: { ...next.where, map: up.value.id } };
+  }
+  if (shots.song) {
+    // A song has no small copy: its place holds a few empty bytes. One that couldn't go up leaves the invite its own tune.
+    const up = await addPhoto(id, key, new Uint8Array(32), shots.song.bytes, true);
+    next = up.ok ? { ...next, tune: "own", song: { id: up.value.id, name: shots.song.name } } : { ...next, tune: undefined, song: undefined };
+  }
+  if (shots.card) {
+    // Its link's picture: not sealed, as it is there for whoever is sent the link.
+    const up = await call<{ at: number }>(`/api/plans/${id}/card`, { method: "PUT", body: shots.card, headers: { "Content-Type": "image/jpeg" } });
+    if (up.ok) next = { ...next, card: { ...next.card, pic: up.value.at } };
   }
   return next;
 }
@@ -138,6 +148,17 @@ export function keepPhotoUrl(photoId: string, small: boolean, url: string) {
 const kept = new Map<string, string>();
 export function keptPhotoUrl(photoId: string, small: boolean): string | null {
   return kept.get(`${photoId}:${small ? "s" : "f"}`) ?? null;
+}
+
+// The song its maker put on a plan, opened: its bytes, for the page to play.
+export async function planSong(id: string, key: string, photoId: string): Promise<ArrayBuffer | null> {
+  try {
+    const res = await fetch(`/api/plans/${id}/photos/${photoId}`, { credentials: "same-origin" });
+    const plain = res.ok ? await openBytes(key, new Uint8Array(await res.arrayBuffer())) : null;
+    return plain ? plain.slice().buffer : null;
+  } catch {
+    return null;
+  }
 }
 
 // The plan as it is now, or "same" when it hasn't changed since `tag`. "gone" when there is no such plan (or no longer).

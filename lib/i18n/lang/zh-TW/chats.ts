@@ -573,4 +573,11 @@ export const zhTW: Translation<typeof en> = {
   "plan.tapOpen": "點一下即可打開",
   "plan.describe": "描述你的活動",
   "alert.onceAsked": "想再看一次",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

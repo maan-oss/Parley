@@ -591,4 +591,11 @@ export const lv: Translation<typeof en> = {
   "plan.tapOpen": "Pieskarieties, lai atvērtu",
   "plan.describe": "Aprakstiet savu pasākumu",
   "alert.onceAsked": "Vēlas to redzēt vēlreiz",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

@@ -573,4 +573,11 @@ export const kk: Translation<typeof en> = {
   "plan.tapOpen": "Ашу үшін түртіңіз",
   "plan.describe": "Іс-шараңызды сипаттаңыз",
   "alert.onceAsked": "Қайта көргісі келеді",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

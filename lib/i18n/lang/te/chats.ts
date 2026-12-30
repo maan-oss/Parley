@@ -573,4 +573,11 @@ export const te: Translation<typeof en> = {
   "plan.tapOpen": "తెరవడానికి నొక్కండి",
   "plan.describe": "మీ ఈవెంట్‌ను వివరించండి",
   "alert.onceAsked": "మళ్లీ చూడాలనుకుంటున్నారు",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

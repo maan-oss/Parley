@@ -573,4 +573,11 @@ export const ml: Translation<typeof en> = {
   "plan.tapOpen": "തുറക്കാൻ ടാപ്പ് ചെയ്യുക",
   "plan.describe": "നിങ്ങളുടെ പരിപാടി വിവരിക്കുക",
   "alert.onceAsked": "വീണ്ടും കാണണമെന്ന് പറയുന്നു",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

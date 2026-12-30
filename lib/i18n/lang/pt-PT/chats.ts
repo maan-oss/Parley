@@ -583,4 +583,11 @@ export const ptPT: Translation<typeof en> = {
   "plan.tapOpen": "Toque para abrir",
   "plan.describe": "Descreva o seu evento",
   "alert.onceAsked": "Quer ver novamente",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

@@ -141,7 +141,7 @@ fun voiceMeta(pick: VoicePick, at: JSONObject?): JSONObject {
 }
 
 /** The picked seconds of an AAC song, copied out into an MP4 of their own. Null when the song isn't AAC or can't be read. */
-private fun cutAac(context: Context, src: File, start: Double, seconds: Double): File? {
+internal fun cutAac(context: Context, src: File, start: Double, seconds: Double): File? {
     val ex = MediaExtractor()
     try {
         ex.setDataSource(src.absolutePath)
@@ -186,7 +186,7 @@ private fun MediaFormat.getIntegerOrNull(key: String): Int? = if (containsKey(ke
  * lib/media/music.ts songShape: the loudness along a song as `bars` values from 0 to 1, decoded on the phone (a root mean
  * square over each bar, every sixteenth sample read: close enough to draw, and quick for a whole song).
  */
-private fun songPeaks(file: File, bars: Int = 96): List<Float>? {
+internal fun songPeaks(file: File, bars: Int = 96): List<Float>? {
     val ex = MediaExtractor()
     var codec: MediaCodec? = null
     try {
@@ -241,7 +241,7 @@ private fun songPeaks(file: File, bars: Int = 96): List<Float>? {
 }
 
 /** lib/media/music.ts songTags: its cover from its own tags (a small square JPEG, as a data address), its name and length. */
-private fun songTags(file: File): Triple<String?, String?, Double> {
+internal fun songTags(file: File): Triple<String?, String?, Double> {
     val r = MediaMetadataRetriever()
     return try {
         r.setDataSource(file.absolutePath)

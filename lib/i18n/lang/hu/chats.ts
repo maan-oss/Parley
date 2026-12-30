@@ -573,4 +573,11 @@ export const hu: Translation<typeof en> = {
   "plan.tapOpen": "Koppints a megnyitáshoz",
   "plan.describe": "Írd le az eseményedet",
   "alert.onceAsked": "Szeretné újra látni",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

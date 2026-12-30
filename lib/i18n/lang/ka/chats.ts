@@ -573,4 +573,11 @@ export const ka: Translation<typeof en> = {
   "plan.tapOpen": "გასახსნელად შეეხეთ",
   "plan.describe": "აღწერეთ თქვენი ღონისძიება",
   "alert.onceAsked": "ხელახლა ნახვა სურს",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

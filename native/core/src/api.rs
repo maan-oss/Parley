@@ -355,6 +355,16 @@ impl Api {
         res.json::<Value>().await.map_err(|_| ApiError::Decode)
     }
 
+    /// JSON sent for bytes back (a plan's link picture, drawn as its maker chooses how it looks).
+    pub async fn json_for_bytes(&self, path: &str, body: &Value) -> Result<Vec<u8>, ApiError> {
+        let res = self.http.post(self.url(path)).json(body).timeout(std::time::Duration::from_secs(40)).send().await.map_err(|_| ApiError::Network)?;
+        match res.status().as_u16() {
+            200 => Ok(res.bytes().await.map_err(|_| ApiError::Network)?.to_vec()),
+            401 => Err(ApiError::SignedOut),
+            s => Err(ApiError::Status(s)),
+        }
+    }
+
     /// Bytes posted to a route with headers of its own (a plan's photo: its small copy's length in X-Thumb-Bytes).
     pub async fn post_bytes_with(&self, path: &str, bytes: Vec<u8>, extra: &[(&str, String)]) -> Result<Value, ApiError> {
         let mut req = self.stream_http.post(self.url(path)).header("Content-Type", "application/octet-stream");

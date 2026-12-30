@@ -413,17 +413,18 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     )
     // An animated background comes sealed, the first time it is seen on this phone (invite-scene.tsx); asked for less motion, it is simply there.
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
-    val scene = if (off || plan.optString("photo").isNotEmpty()) null else InviteDraw.sceneOf(plan.optInt("cover"))
-    val invite = remember(id, scene) { scene?.let { Invite(it, opened = still || Invite.wasOpened(id)) } }
-    val music = rememberInviteMusic(scene)
-    val quiet = plan.optBoolean("quiet")
+    val style = if (off) null else planStyle(plan)
+    val invite = remember(id, style != null) { style?.let { Invite(it, opened = still || it.open == "none" || Invite.wasOpened(id)) } }
+    if (style != null && invite != null && invite.style != style) invite.style = style
+    val song = plan.optJSONObject("song")?.optString("id")?.takeIf { it.isNotEmpty() }
+    val music = rememberInviteMusic(if (off) null else InviteDraw.tune(plan.optInt("cover"), plan.optString("photo").isNotEmpty(), plan.optString("tune").takeIf { it.isNotEmpty() }, song)) { song?.let { InviteSong.fetch(id, key, it) } }
     Box(Modifier.fillMaxSize()) {
         val album = ready.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty()
         PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album, invite = invite) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
                 app.parley.android.ui.components.PillKey(padding = 0.dp) {
-                    if (invite != null && !quiet) Box(
+                    if (music.has) Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.92f) { if (music.on) music.stop() else music.play() },
                         contentAlignment = Alignment.Center,
                     ) { MusicBars(music.on) }
@@ -473,10 +474,10 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         if (invite != null && invite.fresh) {
             val face = PlanPhotos.rememberSmall(id, key, plan.optString("hostPhoto").takeIf { it.isNotEmpty() })
             val src = remember(makerId) { runCatching { repo.person(makerId)?.photo }.getOrNull().orEmpty() }
-            InviteSeal(invite, first(creator.optString("name")), { PlanFace(creator.optString("name"), creator.optInt("hue"), face, 92.dp, src = src) }) {
+            InviteSeal(invite, first(creator.optString("name")), { PlanFace(creator.optString("name"), creator.optInt("hue"), face, 92.dp, src = src) }, plan.optString("hello"), waxOf(plan.optString("wax"), creator.optString("name")), plan.optInt("font")) {
                 Invite.keepOpened(id)
                 invite.open()
-                if (!quiet) music.play()
+                music.play()
             }
         }
         if (burst > 0) androidx.compose.runtime.key(burst) { Confetti(Modifier.zIndex(2f)) }
@@ -546,13 +547,14 @@ internal fun PlanContent(
 
     // The keys over the page are glass over what goes by under them.
     val behind = com.kyant.backdrop.backdrops.rememberLayerBackdrop()
-    val live = invite ?: remember(cover, photo) { if (photo != null || off) null else InviteDraw.sceneOf(cover)?.let { Invite(it, opened = true) } }
+    val live = invite ?: remember(cover, photo) { if (off) null else planStyle(plan)?.let { Invite(it, opened = true) } }
+    val born = remember { System.currentTimeMillis() }
     PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }, live) { if (live?.shown != false) Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, wash = 0f, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll).underKeys()) {
             // On the picture: the name, when and where.
             Box {
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = (if (live != null) 500.dp else 440.dp) + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
+                    Modifier.fillMaxWidth().then(if (live != null && !off) Modifier.pointerInput(live) { detectTapGestures { live.toss(it.x / density, it.y / density) } } else Modifier).heightIn(min = (if (live != null) 500.dp else 440.dp) + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
                         // A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one.
                         .drawBehind {
                             val w = size.width * 1.1f; val h = 210.dp.toPx()
@@ -566,10 +568,11 @@ internal fun PlanContent(
                 ) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
                     val titleStyle = planTitleStyle(plan.optInt("font"), P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 39.sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null))
-                    if (invite?.fresh == true) InviteWords(plan.optString("title"), titleStyle, Modifier.padding(bottom = 5.dp))
-                    else Txt(plan.optString("title"), titleStyle, color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = titleStyle.fontWeight, align = TextAlign.Center, modifier = Modifier.padding(bottom = 5.dp))
+                    if (invite?.fresh == true) InviteWords(plan.optString("title"), titleStyle, Modifier.padding(bottom = 5.dp), plan.optInt("ink"))
+                    else InkTxt(plan.optString("title"), titleStyle, if (off) 0 else plan.optInt("ink"), Modifier.padding(bottom = 5.dp), alpha = if (off) 0.8f else 1f)
                     Txt(if (at != null) whenWords(at.optLong("start")) + (if (at.has("end") && !at.isNull("end")) " – " + Fmt.clock(at.optLong("end")) else "") else t("chats.plan.finding"), P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade), color = Color.White.copy(alpha = 0.94f), align = TextAlign.Center)
                     plan.optString("place").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade), color = Color.White.copy(alpha = 0.94f), align = TextAlign.Center, maxLines = 2) }
+                    if (live != null && at != null && plan.optBoolean("count", true) && at.optLong("start") > born) InviteCountdown(at.optLong("start"), Modifier.padding(top = 12.dp))
                 }
             }
 
@@ -1252,3 +1255,9 @@ internal fun TileHead(icon: app.parley.android.ui.icons.LineIcon, title: String,
         Txt(title, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 19.sp), color = accent, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
     }
 }
+
+/** How a plan moves and opens (InviteDraw.style), from what it says of itself; null for a plain one. */
+internal fun planStyle(plan: org.json.JSONObject): InviteStyle? = InviteDraw.style(
+    plan.optInt("cover"), plan.optString("photo").isNotEmpty(), plan.optString("fx").takeIf { it.isNotEmpty() }, plan.optString("open").takeIf { it.isNotEmpty() },
+    plan.optString("shade").takeIf { it.matches(Regex("#[0-9a-fA-F]{6}")) }, plan.optInt("much", 1).coerceIn(0, 2),
+)

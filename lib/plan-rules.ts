@@ -72,3 +72,6 @@ export const PLAN_COVER_COLOURS: readonly (readonly [string, string, string])[] 
 ];
 
 export { PLAN_LINK_RE } from "./small";
+
+// A picture of its maker's own for a plan's link in other apps (1200 by 630, a JPEG).
+export const PLAN_CARD_BYTES = 700_000;

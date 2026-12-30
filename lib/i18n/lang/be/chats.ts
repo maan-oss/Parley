@@ -613,4 +613,11 @@ export const be: Translation<typeof en> = {
   "plan.tapOpen": "Націсніце, каб адкрыць",
   "plan.describe": "Апішыце сваю падзею",
   "alert.onceAsked": "Просіць паказаць яшчэ раз",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

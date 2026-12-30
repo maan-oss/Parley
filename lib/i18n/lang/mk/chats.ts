@@ -573,4 +573,11 @@ export const mk: Translation<typeof en> = {
   "plan.tapOpen": "Допрете за отворање",
   "plan.describe": "Опишете го вашиот настан",
   "alert.onceAsked": "Сака да го види пак",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };

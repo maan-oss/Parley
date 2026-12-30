@@ -12,13 +12,13 @@ import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { phoneMapsLink } from "@/lib/google-maps";
-import { SCENE_OPENS, sceneOf } from "@/lib/invite-scenes";
-import { InviteScene, InviteSeal, InviteWords, MusicBars, useInviteMusic } from "./invite-scene";
+import { OPENS, inviteStyle, tuneOf } from "@/lib/invite-scenes";
+import { InviteCountdown, InviteScene, InviteSeal, InviteWords, MusicBars, useInviteMusic, waxOf, type Tosses } from "./invite-scene";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
-import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
-import { callOffPlan, changePlan, dropAnswer, letIn, makePlan, placeShots, removePhoto, sendAnswer } from "./plan-api";
+import { CLUSTER_MAX, PlanCover, PlanFace, TileHead, clusterLayout, coverStyle, coverTint, Stepper, hoursWords, hueOf, shortDay, theirTimeWords, inkClass, planFontClass, usePlanPhoto, whenWords } from "./plan-parts";
+import { callOffPlan, changePlan, dropAnswer, letIn, makePlan, placeShots, removePhoto, sendAnswer, planSong } from "./plan-api";
 import { PlaceGlyph, PlaceMap } from "./plan-place";
 import type { PlanShots } from "./plan-form";
 import { usePlan, type PlanPerson } from "./plan-live";
@@ -102,20 +102,29 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   // The small map of where it is, when its maker's app drew one.
   const placeMap = usePlanPhoto(id, planKey, ready ? live.plan.where?.map : undefined);
   useSheetTint(ready ? (live.plan.photo && own.tint) || coverTint(live.plan.cover) : null);
-  // An animated background (lib/invite-scenes.ts) comes sealed, the first time it is seen on this device: null until it is opened,
+  // An invite that moves (lib/invite-scenes.ts) comes sealed, the first time it is seen on this device: null until it is opened,
   // when it was opened, or 0 for one opened before (and for someone who asked for less motion: it is simply there).
-  const scene = ready && !live.plan.photo && !live.wire.cancelled ? sceneOf(live.plan.cover) : null;
+  const scene = ready && !live.wire.cancelled ? inviteStyle(live.plan) : null;
   const [unsealed, setUnsealed] = useState<number | null | undefined>(undefined);
-  if (ready && unsealed === undefined) setUnsealed(!scene || reduce || wasOpened(id) ? 0 : null);
-  const music = useInviteMusic(scene);
+  // The seal stays until it has finished opening (it goes of itself), so whether there was one is kept apart from when it was opened.
+  const [sealed, setSealed] = useState(false);
+  if (unsealed === null && !sealed) setSealed(true);
+  if (ready && unsealed === undefined) setUnsealed(!scene || scene.open === "none" || reduce || wasOpened(id) ? 0 : null);
+  const song = ready ? live.plan.song?.id : undefined;
+  const music = useInviteMusic(ready && !live.wire.cancelled ? tuneOf(live.plan) : null, () => (song && planKey ? planSong(id, planKey, song) : Promise.resolve(null)));
+  const tune = music.has;
+  // Handfuls thrown by a tap on the picture itself, where there is nothing else to press.
+  const tosses = useRef<Tosses>([]);
   // The words come once it is most of the way open.
   const [shown, setShown] = useState(false);
   useEffect(() => {
     if (unsealed === undefined || unsealed === null) return;
-    const wait = unsealed && scene ? SCENE_OPENS[scene] * 620 : 0;
+    const wait = unsealed && scene ? OPENS[scene.open] * 620 : 0;
     const id = window.setTimeout(() => setShown(true), wait);
     return () => window.clearTimeout(id);
-  }, [unsealed, scene]);
+    // (How it opens is settled with the plan.)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unsealed]);
   useEffect(() => {
     if (!shown) return;
     const id = window.setTimeout(() => setEntering(false), 1500);
@@ -210,7 +219,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   // Its maker's change. A new time (one picked, or moved) is told to everyone who asked to hear, in the maker's words.
   const save = async (picked: PlanBody, shots: PlanShots = {}) => {
     let next = picked;
-    if (shots.background || shots.host || shots.links || shots.map) {
+    if (Object.keys(shots).length) {
       const named = await placeShots(id, key, next, shots);
       if (!named) return false;
       next = named;
@@ -371,7 +380,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
     // As Apple Invites lays an invitation out, whatever the app's theme: the picture full and tall at the top, melting into
     // the colour the page takes from it; the name large in the middle, when and where under it; the reply as one capsule of
     // three (for its maker: Send a note and Invite guests); then tiles, each with its words in the middle.
-    <div ref={page} className="invite-page relative isolate flex min-h-dvh flex-col text-foreground" style={look} data-plan-view={id}>
+    <div ref={page} className="invite-page relative isolate flex min-h-dvh flex-col text-foreground" style={look} data-plan-view={id} onClick={(e) => { if (scene && scene.fx !== "none" && unsealed !== null && !reduce && !(e.target as Element).closest("button,a,input,textarea,[role],.glass,.plan-glass,.glass-tile,[data-sheet-panel]")) tosses.current.push({ x: e.clientX, y: e.clientY, now: performance.now() }); }}>
       {/* What the page's glass is over: on a phone the picture itself, sharp and filling the screen, staying where it is as the page
           goes up over it and growing softer and deeper as it does; on a computer, that softer picture round the page's own. */}
       <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-(--plan-tint)">
@@ -384,18 +393,21 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.16),transparent_16%,rgb(0_0_0/0.1)_40%,color-mix(in_oklab,var(--plan-deep)_55%,transparent))]" />
       </div>
       {scene && <div className="pointer-events-none fixed inset-0 -z-10">
-        <InviteScene cover={plan.cover} openedAt={unsealed ?? null} still={reduce} />
-        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-deep)_72%,transparent))]" />
+        <InviteScene look={scene} cover={plan.cover} photo={own.url} openedAt={unsealed ?? null} still={reduce} tosses={tosses} />
+        <div className={cn("absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-deep)_72%,transparent))] transition-opacity duration-700", !shown && "opacity-0")} />
       </div>}
-      {scene && unsealed === null && (
+      {scene && (sealed || unsealed === null) && (
         <InviteSeal
-          cover={plan.cover}
+          look={scene}
+          hello={plan.hello}
+          wax={waxOf(plan.wax, wire.creator.name)}
+          font={plan.font}
           name={first(wire.creator.name)}
           hue={wire.creator.hue}
           photo={face.url}
           onOpen={() => {
             keepOpened(id);
-            if (!plan.quiet) music.play();
+            music.play();
             setUnsealed(performance.now());
           }}
         />
@@ -409,18 +421,19 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         {/* A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one. */}
         <span aria-hidden className="pointer-events-none absolute -inset-x-[5%] -bottom-[52px] h-[210px] bg-[radial-gradient(closest-side,rgb(0_0_0/0.46),rgb(0_0_0/0.3)_45%,transparent)]" />
         <motion.div {...enter(0)} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
-          <h1 className={cn("pb-[5px] text-[34px] leading-[1.08] text-balance break-words", planFontClass(plan.font), off && "line-through decoration-2 opacity-80")} dir="auto">
-            {scene && unsealed ? <InviteWords text={plan.title} go /> : plan.title}
+          <h1 className={cn("pb-[5px] text-[34px] leading-[1.08] text-balance break-words", planFontClass(plan.font), !unsealed && inkClass(plan.ink), off && "line-through decoration-2 opacity-80")} dir="auto">
+            {scene && unsealed ? <InviteWords text={plan.title} go ink={inkClass(plan.ink)} /> : plan.title}
           </h1>
           <span className="text-[16px] leading-snug opacity-95" suppressHydrationWarning>
             {at ? whenWords(at, locale, format) : t("chats.plan.finding")}
           </span>
           {plan.place?.trim() && <span className="line-clamp-2 text-[16px] leading-snug opacity-95" dir="auto">{plan.place}</span>}
+          {scene && at && plan.count !== false && at.start > openedAt && <InviteCountdown to={at.start} className="mt-3" />}
         </motion.div>
         <TopBar onBack={onBack}>
           {/* Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off). */}
           <div className="flex h-11 items-center overflow-hidden rounded-full plan-glass">
-            {scene && !plan.quiet && (
+            {tune && (
               <button type="button" onClick={() => (music.on ? music.stop() : music.play())} aria-label={t("status.music.title")} aria-pressed={music.on} className={onTop} data-plan-music>
                 <MusicBars on={music.on} />
               </button>
@@ -874,7 +887,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
             const k = newPlanKey();
             const res = await makePlan(k, made);
             if (!res.ok) return false;
-            if (shots.background || shots.host || shots.links || shots.map) {
+            if (Object.keys(shots).length) {
               const named = await placeShots(res.value.id, k, made, shots);
               if (named && named !== made && (await changePlan(res.value.id, k, named)).ok) made = named;
             }

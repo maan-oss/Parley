@@ -1446,6 +1446,43 @@ impl Engine {
             .unwrap_or_default()
     }
 
+    /// The picture its maker chose for a plan's link in other apps (a JPEG, not sealed: it is there for whoever is sent the link).
+    /// JSON {at} (when it was put there, which the plan then says: PlanBody.card.pic) or {code}.
+    pub async fn plan_card_put(&self, id: String, jpeg: Vec<u8>) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                match inner.api.put_bytes(&format!("/api/plans/{id}/card"), jpeg).await {
+                    Ok(v) if v.get("at").and_then(|x| x.as_i64()).is_some() => json!({ "at": v["at"] }).to_string(),
+                    Ok(v) => json!({ "code": v.get("error").and_then(|e| e.as_str()).unwrap_or("failed") }).to_string(),
+                    Err(_) => json!({ "code": "network" }).to_string(),
+                }
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// A plan's link picture as it would be (app/api/plans/card), drawn by the server as it draws the real one: a JPEG, empty when it
+    /// can't be had. `picture`: one of its maker's own not yet saved; `id`: the plan whose saved one to use (empty for a new plan).
+    pub async fn plan_card_draw(&self, plan_json: String, picture: Vec<u8>, id: String) -> Vec<u8> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let Ok(plan) = serde_json::from_str::<Value>(&plan_json) else { return Vec::new() };
+                let mut body = json!({ "look": plan_look(&plan) });
+                if !picture.is_empty() {
+                    use base64::Engine as _;
+                    body["picture"] = json!(base64::engine::general_purpose::STANDARD.encode(&picture));
+                }
+                if !id.is_empty() {
+                    body["plan"] = json!(id);
+                }
+                inner.api.json_for_bytes("/api/plans/card", &body).await.unwrap_or_default()
+            })
+            .await
+            .unwrap_or_default()
+    }
+
     /// A plan's photo taken off by whoever added it, or by its maker (a background photo given up). JSON {ok:true} or {code}.
     pub async fn plan_photo_remove(&self, id: String, photo_id: String) -> String {
         let inner = self.inner.clone();
@@ -6720,6 +6757,24 @@ fn plan_look(plan: &Value) -> Value {
     }
     if let Some(t) = plan.get("tint").and_then(|t| t.as_str()) {
         look["tint"] = json!(t);
+    }
+    // How it is drawn: its styles, and what its maker wrote or put there to be seen by anyone.
+    for k in ["font", "ink"] {
+        if let Some(n) = plan.get(k).and_then(|n| n.as_i64()).filter(|n| *n > 0) {
+            look[k] = json!(n);
+        }
+    }
+    for k in ["fx", "shade"] {
+        if let Some(v) = plan.get(k).and_then(|v| v.as_str()).filter(|v| !v.is_empty()) {
+            look[k] = json!(v);
+        }
+    }
+    if let Some(card) = plan.get("card").and_then(|c| c.as_object()) {
+        for k in ["style", "line", "pic"] {
+            if let Some(v) = card.get(k) {
+                look[k] = v.clone();
+            }
+        }
     }
     if plan.get("preview").and_then(|p| p.as_bool()) == Some(true) {
         let title: String = plan.get("title").and_then(|t| t.as_str()).unwrap_or("").chars().take(80).collect();

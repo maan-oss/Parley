@@ -573,4 +573,11 @@ export const sw: Translation<typeof en> = {
   "plan.tapOpen": "Gusa ili kufungua",
   "plan.describe": "Eleza tukio lako",
   "alert.onceAsked": "Anataka kuiona tena",
+  "plan.design": "Design",
+  "plan.opening": "Opening",
+  "plan.linkPreview": "Link preview",
+  "plan.showName": "Show the name and time",
+  "plan.initials": "Initials",
+  "plan.countdown": "Countdown",
+  "plan.cardPublic": "Anyone who sees the link sees this picture and its words.",
 };
