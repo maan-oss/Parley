@@ -171,14 +171,18 @@ private fun pictureType(b: ByteArray): Pair<String, String> = when {
 }
 
 /** Save photo (WhatsApp's Save): the photo as it was sent, into the phone's Pictures/Parley, where the gallery finds it. */
-internal suspend fun savePhoto(context: android.content.Context, src: String): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+internal suspend fun savePhoto(context: android.content.Context, src: String): Boolean =
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.media(src) }.getOrNull() }?.let { savePicture(context, it) } ?: false
+
+/** A picture's bytes into the phone's Pictures/Parley, dated `at` when that is known. */
+internal suspend fun savePicture(context: android.content.Context, bytes: ByteArray, at: Long = 0): Boolean = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
     runCatching {
-        val bytes = ParleyApp.instance.repo.engine.media(src)
         val (mime, ext) = pictureType(bytes)
         val name = "Parley_" + java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.ROOT).format(java.util.Date()) + "." + ext
         val values = android.content.ContentValues().apply {
             put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, name)
             put(android.provider.MediaStore.Images.Media.MIME_TYPE, mime)
+            if (at > 0) put(android.provider.MediaStore.Images.Media.DATE_TAKEN, at)
             if (android.os.Build.VERSION.SDK_INT >= 29) {
                 put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, android.os.Environment.DIRECTORY_PICTURES + "/Parley")
                 put(android.provider.MediaStore.Images.Media.IS_PENDING, 1)

@@ -26,7 +26,7 @@ const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-im
 const SPACED_CACHES = ["parley-media-v1"] as const;
 // localStorage keys that belong to an account. Device preferences (theme, layout, the camera and microphone picked for
 // calls, emoji skin tone) stay shared by every account on the browser.
-const SPACED_KEYS = [
+const SPACED_KEYS = ["parley-face-me", 
   "parley.appLock",
   "parley.alerts",
   "parley.pushOff",
@@ -44,7 +44,7 @@ const SPACED_KEYS = [
   "parley.gifs.recent",
   "parley.gifs.favourites",
 ];
-const SPACED_PREFIXES = ["parley:trusted:"];
+const SPACED_PREFIXES = ["parley-face-album:", "parley-album-stars:", "parley:trusted:"];
 
 interface Registry {
   // The account whose things use the plain names; "" once that account has left this browser (then nobody's do, and they are

@@ -43,9 +43,15 @@ uuid = { version = "1", features = ["v4"] }
 thumbhash = "0.1"
 httpdate = "1"
 flate2 = "1"
+# Photos of me: faces found and told apart on the phone (native/face), shared with the website.
+parley-face = { path = "../face" }
 
 [target.'cfg(target_os = "android")'.dependencies]
 android_logger = "0.15"
+
+# The screen tests run the engine unoptimised; this part would take minutes that way.
+[profile.dev.package.parley-face]
+opt-level = 3
 
 [profile.release]
 opt-level = 3

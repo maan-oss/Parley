@@ -2,7 +2,7 @@
 
 // The browser's side of a plan: making one, changing it, calling it off, reading it, and answering it
 // (app/api/plans, lib/server/plans.ts). Everything sent is sealed with the plan's key first (lib/plans.ts).
-import { guestResponderOf, guestToken, openBytes, planKeepUntil, planLookOf, sealAnswer, sealBytes, sealNote, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import { guestResponderOf, guestToken, openBytes, planKeepUntil, planLookOf, sealAnswer, sealBytes, sealNote, sealPhotoMeta, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
 
 export interface PlanWire {
   id: string;
@@ -12,7 +12,7 @@ export interface PlanWire {
   creator: { id: string; name: string; hue: number };
   answers: { who: string; sealed: string; at: number; waiting?: true }[];
   approve?: true;
-  photos: { id: string; who: string; at: number }[];
+  photos: { id: string; who: string; at: number; meta?: string }[];
   me: { id: string; name: string } | null;
 }
 
@@ -97,17 +97,20 @@ export async function placeShots(
   return next;
 }
 
-// A photo added: its small copy and the photo, each sealed with the plan's key, as one upload.
-export async function addPhoto(id: string, key: string, thumb: Uint8Array<ArrayBuffer>, photo: Uint8Array<ArrayBuffer>, signedIn: boolean): Promise<Out<{ id: string }>> {
+// A photo added: its small copy and the photo, each sealed with the plan's key, as one upload; with the middling copy between them and
+// when it was taken, for one of the day's photos.
+export async function addPhoto(id: string, key: string, thumb: Uint8Array<ArrayBuffer>, photo: Uint8Array<ArrayBuffer>, signedIn: boolean, more: { middle?: Uint8Array<ArrayBuffer>; taken?: number } = {}): Promise<Out<{ id: string }>> {
   const small = await sealBytes(key, thumb);
+  const mid = more.middle ? await sealBytes(key, more.middle) : new Uint8Array(0);
   const full = await sealBytes(key, photo);
-  const body = new Uint8Array(small.byteLength + full.byteLength);
+  const body = new Uint8Array(small.byteLength + mid.byteLength + full.byteLength);
   body.set(small, 0);
-  body.set(full, small.byteLength);
+  body.set(mid, small.byteLength);
+  body.set(full, small.byteLength + mid.byteLength);
   return call(`/api/plans/${id}/photos`, {
     method: "POST",
     body,
-    headers: { "Content-Type": "application/octet-stream", "X-Thumb-Bytes": String(small.byteLength), ...(signedIn ? {} : { "X-Plan-Guest": guestToken() }) },
+    headers: { "Content-Type": "application/octet-stream", "X-Thumb-Bytes": String(small.byteLength), ...(mid.byteLength ? { "X-Middle-Bytes": String(mid.byteLength) } : {}), ...(more.taken ? { "X-Photo-Meta": await sealPhotoMeta(key, more.taken) } : {}), ...(signedIn ? {} : { "X-Plan-Guest": guestToken() }) },
   });
 }
 
@@ -138,6 +141,12 @@ export function photoUrl(id: string, key: string, photoId: string, small: boolea
     photos.set(at, hit);
   }
   return hit;
+}
+// A photo's bytes, opened, in the size faces are looked for in; null when it can't be had.
+export async function photoForFaces(id: string, key: string, photoId: string): Promise<Uint8Array<ArrayBuffer> | null> {
+  const res = await fetch(`/api/plans/${id}/photos/${photoId}?middle`, { credentials: "same-origin" });
+  const plain = res.ok ? await openBytes(key, new Uint8Array(await res.arrayBuffer())) : null;
+  return plain ? (plain as Uint8Array<ArrayBuffer>) : null;
 }
 // A photo this page just added, shown from what it has while the upload is on its way.
 export function keepPhotoUrl(photoId: string, small: boolean, url: string) {

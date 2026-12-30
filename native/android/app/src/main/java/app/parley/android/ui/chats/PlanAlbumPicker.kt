@@ -77,8 +77,8 @@ internal const val PLAN_PHOTOS_MAX = 600
 
 /**
  * Add photos: a drawer over the plan, in the plan's own colour, as the chat's gallery is a drawer in its dock. Where the phone
- * has a picker of its own to set inside an app (EmbeddedGallery), it is here: each photo ticked drops into the row above the
- * grid, and a tap on one in the row lets it go. On an older phone the phone's picker opens over the app, and what it hands
+ * has a picker of its own to set inside an app (EmbeddedGallery), it is here, with the camera under it (PlanCamera: it stays open for as many as wanted): each photo ticked drops into the row above the
+ * grid, and a tap on one in the row lets it go. On an older phone a key opens the phone's picker over the app, and what it hands
  * back waits in the same row, with a way to pick more. Nothing is sent until Add is pressed; it says how many more will fit.
  */
 internal fun albumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
@@ -98,9 +98,9 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
     val over = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(maxOf(2, cap))) { uris ->
         picked = (picked + uris).distinct().take(cap)
     }
+    var camera by remember { mutableStateOf(false) }
+    if (camera) PlanCamera((cap - picked.size).coerceAtLeast(1), { camera = false }) { uris -> camera = false; picked = (picked + uris).distinct().take(cap) }
     val pickOver = { runCatching { over.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
-    // With no picker to set inside, the phone's opens at once: Add photos was the ask.
-    LaunchedEffect(inside) { if (!inside && picked.isEmpty()) pickOver() }
     app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 20.dp).testTag("plan-album-picker"), gap = 12.dp) {
         Txt(
             t("chats.plan.photosRoom", "count" to (room - picked.size).coerceAtLeast(0)),
@@ -131,6 +131,13 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
                 Icon(Lucide.imagePlus, Color.White, size = 18.dp, stroke = 2f)
                 Txt(t(if (picked.isEmpty()) "media.attach.photos" else "chats.plan.photosMore"), P.type.body.copy(fontSize = 17.sp), color = Color.White)
             }
+        }
+        if (picked.size < cap) Row(
+            Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f, haptic = true) { camera = true }.testTag("plan-album-camera"),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
+        ) {
+            Icon(Lucide.camera, Color.White, size = 18.dp, stroke = 2f)
+            Txt(t("media.attach.camera"), P.type.body.copy(fontSize = 17.sp), color = Color.White)
         }
         // Add, with how many: white once there is something to add.
         val some = picked.isNotEmpty()
@@ -187,7 +194,7 @@ private fun AlbumPick(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     val bmp by produceState<android.graphics.Bitmap?>(null, uri) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             runCatching {
-                if (Build.VERSION.SDK_INT >= 29) context.contentResolver.loadThumbnail(uri, android.util.Size(240, 240), null)
+                if (Build.VERSION.SDK_INT >= 29 && uri.scheme != "file") context.contentResolver.loadThumbnail(uri, android.util.Size(240, 240), null)
                 else context.contentResolver.openInputStream(uri)?.use { android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = 8 }) }
             }.getOrNull()
         }

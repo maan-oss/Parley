@@ -536,6 +536,16 @@ export async function sealBytes(key: string, bytes: Uint8Array<ArrayBuffer>): Pr
   return out;
 }
 
+// What goes with a photo that only the plan's key opens: when it was taken.
+export const sealPhotoMeta = (key: string, taken: number): Promise<string> => seal(key, { t: Math.round(taken) });
+export async function openPhotoMeta(key: string, sealed: string): Promise<{ taken?: number }> {
+  const m = (await open(key, sealed)) as { t?: unknown } | null;
+  return typeof m?.t === "number" && Number.isFinite(m.t) ? { taken: m.t } : {};
+}
+// When a photo is from, for the album: when it was taken, unless that can't be so (a wrong clock, or an old photo that would stretch
+// the trip over years), and then when it was added.
+export const photoTime = (added: number, taken?: number): number => (taken && taken < added + 3_600_000 && taken > added - 60 * 86_400_000 ? Math.min(taken, added) : added);
+
 export async function openBytes(key: string, sealed: Uint8Array<ArrayBuffer>): Promise<Uint8Array | null> {
   if (sealed.byteLength < 29) return null;
   try {

@@ -3,12 +3,12 @@ import { isGuestId } from "@/lib/server/guests";
 import { guestResponder, planPhotoBytes, removePlanPhoto } from "@/lib/server/plans";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
 
-// A plan's photo, sealed (?small for the grid's copy). Anyone with the link may fetch it; only the key in the link opens it.
+// A plan's photo, sealed (?small for the grid's copy, ?middle for one big enough to find faces in). Anyone with the link may fetch it; only the key in the link opens it.
 // A photo never changes once added, so the browser keeps it.
 export async function GET(req: Request, { params }: { params: Promise<{ id: string; photo: string }> }) {
   const { id, photo } = await params;
-  const small = new URL(req.url).searchParams.has("small");
-  const bytes = await planPhotoBytes(id, photo, small);
+  const asked = new URL(req.url).searchParams;
+  const bytes = await planPhotoBytes(id, photo, asked.has("small") ? "small" : asked.has("middle") ? "middle" : "full");
   if (!bytes) return answer({ error: "gone" }, 404);
   return new Response(new Uint8Array(bytes), { headers: { "Content-Type": "application/octet-stream", "Cache-Control": "private, max-age=31536000, immutable" } });
 }

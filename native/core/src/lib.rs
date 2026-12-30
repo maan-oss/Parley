@@ -1,6 +1,7 @@
 //! Parley's engine for its native apps. See native/PLAN.md.
 uniffi::setup_scaffolding!();
 
+mod faces;
 pub mod api;
 pub mod archive;
 pub mod b64;

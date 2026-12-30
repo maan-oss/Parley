@@ -15,6 +15,7 @@ import {
   PLAN_NOTE_MAX,
   PLAN_NOTES_PER_DAY,
   PLAN_PEOPLE_MAX,
+  PLAN_MIDDLE_BYTES,
   PLAN_PHOTO_BYTES,
   PLAN_BYTES_PER_MAKER,
   PLAN_OWN_PHOTOS,
@@ -53,7 +54,8 @@ export interface PlanView {
   answers: { who: string; sealed: string; at: number; waiting?: true }[];
   approve?: true;
   // Its photos, oldest first: who added each, and when.
-  photos: { id: string; who: string; at: number }[];
+  // `meta`: what only its key can read (when it was taken).
+  photos: { id: string; who: string; at: number; meta?: string }[];
   // The one asking, as the answers name them: their account, when they are signed in.
   me: { id: string; name: string } | null;
 }
@@ -234,7 +236,7 @@ export async function readPlan(id: string, viewerId: string | null, guest: strin
   const creator = await one<{ id: string; name: string; hue: number }>("SELECT id, name, hue FROM users WHERE id = ?", [row.creator_id]);
   if (!creator) return null;
   const answers = await all<{ responder: string; sealed: string; at: number; waiting: boolean }>("SELECT responder, sealed, at, waiting FROM plan_answers WHERE plan_id = ? ORDER BY at", [id]);
-  const photos = await all<{ id: string; responder: string; at: number }>("SELECT id, responder, at FROM plan_photos WHERE plan_id = ? ORDER BY at, id", [id]);
+  const photos = await all<{ id: string; responder: string; at: number; meta: string | null }>("SELECT id, responder, at, meta FROM plan_photos WHERE plan_id = ? ORDER BY at, id", [id]);
   const me = viewerId ? await one<{ id: string; name: string }>("SELECT id, name FROM users WHERE id = ?", [viewerId]) : undefined;
   return {
     id: row.id,
@@ -246,7 +248,7 @@ export async function readPlan(id: string, viewerId: string | null, guest: strin
       .filter((a) => !a.waiting || viewerId === row.creator_id || a.responder === (viewerId ?? guest))
       .map((a) => ({ who: a.responder, sealed: a.sealed, at: Number(a.at), ...(a.waiting ? { waiting: true as const } : {}) })),
     ...(row.approve ? { approve: true as const } : {}),
-    photos: photos.map((p) => ({ id: p.id, who: p.responder, at: Number(p.at) })),
+    photos: photos.map((p) => ({ id: p.id, who: p.responder, at: Number(p.at), ...(p.meta ? { meta: p.meta } : {}) })),
     me: me ? { id: me.id, name: me.name } : null,
   };
 }
@@ -370,14 +372,17 @@ export async function notePlan(id: string, makerId: string, note: unknown): Prom
 // ----- Photos -----
 //
 // Anyone who has answered a plan can add photos to it, sealed in their browser with the plan's key: the photo and a small
-// copy of it for the grid, as one upload (the small copy's length first). Each comes off as the plan goes.
+// copy of it for the grid, as one upload (the small copy's length first), and between them, from newer apps, a middling copy: enough to
+// find a face in, a tenth of the photo to fetch ("Photos of me" looks through a whole album). Each comes off as the plan goes.
 
-const photoKeys = (photoId: string) => [`pp${photoId}`, `pt${photoId}`] as const;
+const photoKeys = (photoId: string) => [`pp${photoId}`, `pt${photoId}`, `pm${photoId}`] as const;
 async function dropPhotoBytes(photoId: string): Promise<void> {
   for (const key of photoKeys(photoId)) await deleteBlob(key).catch(() => undefined);
 }
 
-export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Array, photo: Uint8Array): Promise<PlanResult<{ id: string }>> {
+export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Array, photo: Uint8Array, middle: Uint8Array | null = null, meta: string | null = null): Promise<PlanResult<{ id: string }>> {
+  if (middle && (middle.byteLength < 32 || middle.byteLength > PLAN_MIDDLE_BYTES)) return fail(400, "badRequest");
+  if (meta && (meta.length > 200 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(meta))) return fail(400, "badRequest");
   if (thumb.byteLength < 32 || thumb.byteLength > PLAN_THUMB_BYTES || photo.byteLength < 32 || photo.byteLength > PLAN_PHOTO_BYTES) return fail(400, "badRequest");
   const row = await live(id);
   if (!row) return fail(404, "gone");
@@ -394,15 +399,17 @@ export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Ar
     const own = responder === row.creator_id ? PLAN_OWN_PHOTOS : 0;
     if (Number(total?.n ?? 0) >= PLAN_PHOTOS_MAX + PLAN_OWN_PHOTOS || Number(mine?.n ?? 0) >= PLAN_PHOTOS_EACH + own) return false;
     const held = await one<{ n: number }>("SELECT COALESCE(SUM(p.bytes), 0) AS n FROM plan_photos p JOIN plans q ON q.id = p.plan_id WHERE q.creator_id = ?", [row.creator_id]);
-    if (Number(held?.n ?? 0) + thumb.byteLength + photo.byteLength > PLAN_BYTES_PER_MAKER) return false;
-    await run("INSERT INTO plan_photos (plan_id, id, responder, bytes, at) VALUES (?, ?, ?, ?, ?)", [id, photoId, responder, thumb.byteLength + photo.byteLength, Date.now()]);
+    const bytes = thumb.byteLength + photo.byteLength + (middle?.byteLength ?? 0);
+    if (Number(held?.n ?? 0) + bytes > PLAN_BYTES_PER_MAKER) return false;
+    await run("INSERT INTO plan_photos (plan_id, id, responder, bytes, at, meta) VALUES (?, ?, ?, ?, ?, ?)", [id, photoId, responder, bytes, Date.now(), meta]);
     await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
     return true;
   });
   if (!placed) return fail(409, "full");
-  const [full, small] = photoKeys(photoId);
+  const [full, small, mid] = photoKeys(photoId);
   try {
     await putBlob(small, thumb);
+    if (middle) await putBlob(mid, middle);
     await putBlob(full, photo);
   } catch (err) {
     await run("DELETE FROM plan_photos WHERE plan_id = ? AND id = ?", [id, photoId]);
@@ -413,14 +420,16 @@ export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Ar
 }
 
 // A photo's sealed bytes (`small`: the grid's copy), for anyone with the link (only the key opens them).
-export async function planPhotoBytes(id: string, photoId: string, small: boolean): Promise<Uint8Array | null> {
+// `middle` falls back to the photo itself for one added before there were such copies.
+export async function planPhotoBytes(id: string, photoId: string, size: "small" | "middle" | "full"): Promise<Uint8Array | null> {
   if (!/^[A-Za-z0-9_-]{16}$/.test(photoId)) return null;
   const row = await live(id);
   if (!row) return null;
   const there = await one("SELECT 1 FROM plan_photos WHERE plan_id = ? AND id = ?", [id, photoId]);
   if (!there) return null;
-  const [full, thumb] = photoKeys(photoId);
-  return readBlob(small ? thumb : full);
+  const [full, thumb, mid] = photoKeys(photoId);
+  if (size === "middle") return (await readBlob(mid)) ?? readBlob(full);
+  return readBlob(size === "small" ? thumb : full);
 }
 
 // Taken off by whoever added it, or by the plan's maker.

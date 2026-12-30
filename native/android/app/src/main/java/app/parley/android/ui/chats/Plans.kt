@@ -705,7 +705,7 @@ internal fun planLinkHost(url: String): String = runCatching { java.net.URI(url)
  * Its maker's photo for the background is one of them (PlanBody.photo).
  */
 internal object PlanPhotos {
-    class Pick(val full: ByteArray, val thumb: ByteArray)
+    class Pick(val full: ByteArray, val thumb: ByteArray, val middle: ByteArray = ByteArray(0), val taken: Long = 0)
 
     /** The photo and its small copy, as plan-photos.tsx prepare makes them: 2560 across at most, and 360 for the small one. */
     suspend fun prepare(context: android.content.Context, uri: android.net.Uri): Pick? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
@@ -727,8 +727,25 @@ internal object PlanPhotos {
             if (full.size > 4_000_000 - 64) full = jpeg(scaled(big, 2048), 80)
             var thumb = jpeg(scaled(big, 360), 72)
             if (thumb.size > 200_000 - 64) thumb = jpeg(scaled(big, 240), 60)
-            Pick(full, thumb)
+            // Enough of it to find a face in ("Photos of me"), when that saves anything over the photo; and when it was taken.
+            val middle = if (maxOf(big.width, big.height) > 1100) jpeg(scaled(big, 1024), 74).takeIf { it.size < 400_000 - 64 && it.size < full.size * 0.7 } else null
+            Pick(full, thumb, middle ?: ByteArray(0), takenHere(uri) ?: takenAt(context, uri))
         }.getOrNull()
+    }
+
+    /** When a photo from the phone was taken: what its camera wrote in it, or what the phone knows of it; 0 when neither says. */
+    private fun takenAt(context: android.content.Context, uri: android.net.Uri): Long {
+        runCatching {
+            context.contentResolver.openInputStream(uri)?.use { s ->
+                val x = android.media.ExifInterface(s)
+                val said = x.getAttribute(android.media.ExifInterface.TAG_DATETIME_ORIGINAL)?.takeIf { it.length >= 19 } ?: return@use
+                val zone = x.getAttribute("OffsetTimeOriginal")?.takeIf { Regex("[+-]\\d\\d:\\d\\d").matches(it) }
+                val f = java.text.SimpleDateFormat("yyyy:MM:dd HH:mm:ss", java.util.Locale.ROOT)
+                if (zone != null) f.timeZone = java.util.TimeZone.getTimeZone("GMT$zone")
+                f.parse(said.take(19))?.time?.takeIf { it > 631_152_000_000 }?.let { return it }
+            }
+        }
+        return runCatching { context.contentResolver.query(uri, arrayOf("datetaken"), null, null, null)?.use { q -> if (q.moveToFirst() && !q.isNull(0)) q.getLong(0) else 0L } }.getOrNull() ?: 0L
     }
 
     fun bitmapOf(bytes: ByteArray): androidx.compose.ui.graphics.ImageBitmap? =
@@ -795,7 +812,7 @@ internal object PlanPhotos {
 
     /** A photo picked here sent to the plan, sealed with its key: its id, or null when it didn't go. */
     suspend fun send(id: String, key: String, pick: Pick): String? = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-        runCatching { JSONObject(app.parley.android.ParleyApp.instance.repo.engine.planPhotoAdd(id, key, pick.full, pick.thumb)).optString("id").takeIf { it.isNotEmpty() } }.getOrNull()
+        runCatching { JSONObject(app.parley.android.ParleyApp.instance.repo.engine.planPhotoPut(id, key, pick.full, pick.thumb, pick.middle, pick.taken)).optString("id").takeIf { it.isNotEmpty() } }.getOrNull()
     }
 }
 

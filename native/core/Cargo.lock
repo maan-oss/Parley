@@ -1599,6 +1599,7 @@ dependencies = [
  "log",
  "ml-kem",
  "p256",
+ "parley-face",
  "rand 0.9.5",
  "reqwest",
  "rusqlite",
@@ -1613,6 +1614,10 @@ dependencies = [
  "vodozemac",
  "zeroize",
 ]
+
+[[package]]
+name = "parley-face"
+version = "0.1.0"
 
 [[package]]
 name = "percent-encoding"

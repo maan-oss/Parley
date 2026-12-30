@@ -1463,6 +1463,8 @@ export const SCHEMA = `
   -- nobody is found by one, and it gives way to the person who proves it (freeNumber in lib/server/accounts.ts).
   ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_proved INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_mark TEXT;
+  -- What is known of a plan's photo beyond the picture (when it was taken), sealed with the plan's key like the picture itself.
+  ALTER TABLE plan_photos ADD COLUMN IF NOT EXISTS meta TEXT;
 
   -- How many people opened a profile photo in the last week, for people who turned that on (lib/server/photo-views.ts). The mark
   -- tells one viewer from another and can't be turned back into who.

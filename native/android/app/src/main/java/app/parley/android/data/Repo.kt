@@ -211,6 +211,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
      * screens show in Parley's own colours (they used to keep the last account's), keeping only light, dark or automatic.
      */
     private fun forgetLooks() {
+        // And the face Photos of me was shown, with what it found.
+        app.parley.android.ui.chats.FaceMatch.forget(app.parley.android.ParleyApp.instance)
         val was = settings.value
         settings.value = org.json.JSONObject().apply {
             was.optString("theme").takeIf { it.isNotEmpty() }?.let { put("theme", it) }

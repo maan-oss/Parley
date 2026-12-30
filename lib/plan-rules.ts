@@ -46,6 +46,8 @@ export const PLAN_OWN_PHOTOS = 12;
 export const PLAN_BYTES_PER_MAKER = 2_000_000_000;
 export const PLAN_PHOTO_BYTES = 4_000_000;
 export const PLAN_THUMB_BYTES = 200_000;
+// A middling copy, enough to find a face in ("Photos of me") at a tenth of the photo's size.
+export const PLAN_MIDDLE_BYTES = 400_000;
 
 // The backgrounds a plan can wear: colours (PLAN_ART and on; plan-parts.tsx COVER_COLOURS) and photographs after them. The
 // first eight numbers were drawn scenes, since taken out: a plan that still names one shows a photograph or colour in its

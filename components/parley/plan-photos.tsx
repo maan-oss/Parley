@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type TouchEvent as ReactTouchEvent } from "react";
+import dynamic from "next/dynamic";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowUp, Check, ChevronLeft, ChevronRight, Download, ImagePlus, Images, Plus, Trash2, X } from "lucide-react";
+import { ArrowUp, Camera, Check, ChevronLeft, ChevronRight, Download, ImagePlus, Images, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_PHOTOS_PICK, PLAN_THUMB_BYTES } from "@/lib/plans";
+import { PLAN_MIDDLE_BYTES, PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_PHOTOS_PICK, PLAN_THUMB_BYTES } from "@/lib/plans";
+import { takenAt } from "@/lib/media/taken";
 import { useI18n } from "./i18n";
 import { IrisSweep } from "./iris";
 import { PhotoRow } from "./photo-row";
@@ -16,6 +18,9 @@ import { TileHead, hueOf } from "./plan-parts";
 import { PlanAlbum } from "./plan-album";
 import { useAppMaybe } from "./provider";
 import type { PlanPerson } from "./plan-live";
+import type { Take } from "./plan-camera";
+
+const PlanCamera = dynamic(() => import("./plan-camera").then((m) => m.PlanCamera), { ssr: false });
 
 // A plan's photos: everyone who has answered adds theirs from the day, and everyone with the link sees them, in a grid and
 // one at a time. Photos picked wait in a drawer first (the ones chosen, each with a way to take it back out, room for more,
@@ -27,7 +32,8 @@ type Photo = { id: string; who: string; at: number };
 // A photo on its way up (`id` once the server has it, until the plan read again lists it).
 type Pending = { tmp: string; url: string; id?: string };
 // A photo picked and waiting in the drawer.
-type Picked = { key: string; file: File; url: string };
+// `taken`: when, for one just taken with the camera here (one picked says so itself).
+type Picked = { key: string; file: File; url: string; taken?: number };
 
 // The picture in `file`, opened once, the right way up. Tried three ways, as phones hand over photos in more ways than one
 // browser opens: with its own orientation read, plainly, and through an <img> (which some browsers open where the first two
@@ -76,7 +82,7 @@ async function jpegOf(canvas: HTMLCanvasElement, quality: number): Promise<Uint8
 
 // The photo and its small copy, as small as they need to be to go: opened once, the photo drawn at 2560 (a whole phone screen tall, and more) and the small copy
 // from that (a 12 or 50 megapixel camera photo was opened at full size four times over before, two at a time).
-export async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> }> {
+export async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer>; middle?: Uint8Array<ArrayBuffer> }> {
   const bitmap = await openPicture(file);
   try {
     const big = drawn(bitmap, 2560);
@@ -85,7 +91,9 @@ export async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffe
     const small = drawn(big, 360);
     let thumb = await jpegOf(small, 0.72);
     if (thumb.byteLength > PLAN_THUMB_BYTES - 64) thumb = await jpegOf(drawn(small, 240), 0.6);
-    return { full, thumb };
+    // Enough of it to find a face in ("Photos of me"), when that saves anything over the photo.
+    const middle = Math.max(big.width, big.height) > 1100 ? await jpegOf(drawn(big, 1024), 0.74) : undefined;
+    return { full, thumb, ...(middle && middle.byteLength < PLAN_MIDDLE_BYTES - 64 && middle.byteLength < full.byteLength * 0.7 ? { middle } : {}) };
   } finally {
     bitmap.close();
   }
@@ -199,13 +207,13 @@ export function PlanPhotos({
   const mine = photos.filter((p) => p.who === me).length + waiting.length;
   const room = Math.max(0, Math.min(PLAN_PHOTOS_EACH - mine, PLAN_PHOTOS_MAX - photos.length - waiting.length));
 
-  const add = async (files: File[]) => {
+  const add = async (picked: { file: File; taken?: number }[]) => {
     setProblem(null);
     // (A photo picked in the Android app can come with no type at all: it is tried, and a file that isn't a picture fails
     // to open and says so.)
-    const list = files.filter((f) => f.type.startsWith("image/") || f.type === "").slice(0, room);
-    if (files.length && !list.length) return;
-    const items = list.map((f) => ({ file: f, tmp: `t${Math.random().toString(36).slice(2)}`, url: URL.createObjectURL(f) }));
+    const list = picked.filter((p) => p.file.type.startsWith("image/") || p.file.type === "").slice(0, room);
+    if (picked.length && !list.length) return;
+    const items = list.map((p) => ({ ...p, tmp: `t${Math.random().toString(36).slice(2)}`, url: URL.createObjectURL(p.file) }));
     setPending((p) => [...p, ...items.map(({ tmp, url }) => ({ tmp, url }))]);
     setBatch((b) => (b && b.done < b.total ? { ...b, total: b.total + items.length } : { total: items.length, done: 0, shots: [] }));
     // Two at a time: quick on a good line, and kind to a slow one.
@@ -213,13 +221,13 @@ export function PlanPhotos({
     const work = async () => {
       for (let item = queue.shift(); item; item = queue.shift()) {
         const done = item;
-        let prepared: { full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> } | null = null;
+        let prepared: Awaited<ReturnType<typeof prepare>> | null = null;
         try {
           prepared = await prepare(done.file);
         } catch (err) {
           reportFailed(done.file, err);
         }
-        const out = prepared ? await addPhoto(id, planKey, prepared.thumb, prepared.full, signedIn) : null;
+        const out = prepared ? await addPhoto(id, planKey, prepared.thumb, prepared.full, signedIn, { middle: prepared.middle, taken: done.taken ?? (await takenAt(done.file)) }) : null;
         if (!prepared || !out?.ok) {
           setProblem(out && !out.ok && out.code === "full" ? t("chats.plan.photosFull") : t("chats.plan.photoFailed"));
           setPending((p) => p.filter((x) => x.tmp !== done.tmp));
@@ -255,14 +263,19 @@ export function PlanPhotos({
       return [...have, ...list.slice(0, Math.max(0, cap - have.length)).map((file) => ({ key: `p${Math.random().toString(36).slice(2)}`, file, url: URL.createObjectURL(file) }))];
     });
   };
+  const [camera, setCamera] = useState(false);
+  const takeAll = (takes: Take[]) => {
+    setCamera(false);
+    setPicks((now) => [...(now ?? []), ...takes].slice(0, cap));
+  };
   const putAway = () => {
     for (const p of picks ?? []) URL.revokeObjectURL(p.url);
     setPicks(null);
   };
   const sendPicks = () => {
-    const files = (picks ?? []).map((p) => p.file);
+    const chosen = (picks ?? []).map(({ file, taken }) => ({ file, taken }));
     putAway();
-    void add(files);
+    void add(chosen);
   };
 
   // What is going up now, for the pill: how many of how many are there. It keeps the photos a moment once the last is, then goes.
@@ -300,7 +313,10 @@ export function PlanPhotos({
           {adding && (
             <button
               type="button"
-              onClick={() => pick.current?.click()}
+              onClick={() => {
+                setProblem(null);
+                setPicks((now) => now ?? []);
+              }}
               className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[12px] bg-foreground/[0.05] text-[12.5px] font-semibold text-foreground/80 shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--foreground)_14%,transparent)] transition-[background-color,scale] hover:bg-foreground/[0.08] active:scale-[0.97]"
               data-plan-add-photos
             >
@@ -389,8 +405,19 @@ export function PlanPhotos({
                 className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-white/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-white/12 active:scale-[0.97]"
                 data-plan-pick-more
               >
-                <Plus size={22} strokeWidth={1.9} aria-hidden />
-                {t("chats.plan.photosMore")}
+                {picks?.length ? <Plus size={22} strokeWidth={1.9} aria-hidden /> : <Images size={22} strokeWidth={1.8} aria-hidden />}
+                {t(picks?.length ? "chats.plan.photosMore" : "chats.plan.photos")}
+              </button>
+            )}
+            {(picks?.length ?? 0) < cap && (
+              <button
+                type="button"
+                onClick={() => setCamera(true)}
+                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-white/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-white/12 active:scale-[0.97]"
+                data-plan-pick-camera
+              >
+                <Camera size={22} strokeWidth={1.8} aria-hidden />
+                {t("media.attach.camera")}
               </button>
             )}
           </div>
@@ -400,6 +427,7 @@ export function PlanPhotos({
           </Button>
         </div>
       </Sheet>
+      {picks !== null && <PlanCamera open={camera} room={Math.max(1, cap - picks.length)} onClose={() => setCamera(false)} onDone={takeAll} />}
       <PlanAlbum
         open={album}
         onClose={() => setAlbum(false)}

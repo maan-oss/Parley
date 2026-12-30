@@ -96,6 +96,7 @@ import app.parley.android.ui.components.CircleButton
 import app.parley.android.ui.components.PillKey
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.liquidGlass
+import app.parley.android.ui.components.metal
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
@@ -149,7 +150,7 @@ private fun seeded(id: String, n: Int): Float {
 }
 
 /** Draws a photo filling the box, cut to it; `colour` from 0 (pale, no colour) to 1, read as it is drawn. */
-private fun Modifier.filled(img: ImageBitmap?, ground: Color, colour: () -> Float = { 1f }): Modifier = drawBehind {
+internal fun Modifier.filled(img: ImageBitmap?, ground: Color, colour: () -> Float = { 1f }): Modifier = drawBehind {
     drawRect(ground)
     if (img == null) return@drawBehind
     val k = max(size.width / img.width, size.height / img.height)
@@ -167,6 +168,10 @@ private fun daysOver(l: List<AlbumPhoto>): Int = if (l.isEmpty()) 0 else max(1, 
 
 private class Closing(val who: String)
 
+/** The album of one's own among those by person, and what its page can do that the others' can't. */
+private const val ME = "\u0000me"
+private class MeActs(val notMe: (String) -> Unit, val again: () -> Unit, val forget: () -> Unit)
+
 @Composable
 private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
     val c = P.colors
@@ -179,6 +184,24 @@ private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
     val cards = remember { Animatable(if (before) 1f else 0f) }
     var cardsOn by remember { mutableStateOf(before) }
     var person by remember { mutableStateOf<String?>(null) }
+    // Photos of me: what was found of me here (kept on this phone), the selfie and the look, and the ones it asks about (PlanMe.kt).
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var mine by remember { mutableStateOf(FaceMatch.album(context, a.id)) }
+    var finding by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf(false) }
+    var fresh by remember { mutableIntStateOf(0) }
+    var catching by remember { mutableStateOf(false) }
+    val change: (FaceMatch.Mine) -> Unit = { mine = it; FaceMatch.keep(context, a.id, it) }
+    // Photos added since are looked through quietly, with the face kept from last time.
+    LaunchedEffect(cardsOn, finding) {
+        val was = mine; val me = if (cardsOn && !finding && was != null) FaceMatch.me(context) else null
+        if (me == null || was == null || a.photos.all { it.id in was.seen }) return@LaunchedEffect
+        catching = true
+        try { if (FaceMatch.open(context)) FaceMatch.look(a.id, a.key, a.photos.map { it.id }, me, was) { _, _ -> }?.let(change) } finally { catching = false }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch { FaceMatch.close() } } }
+    val myPhotos = remember(a, mine) { val own = mine?.mine?.toSet().orEmpty(); a.photos.filter { it.id in own } }
+    val maybe = remember(a, mine) { mine?.maybe.orEmpty().filter { m -> a.photos.any { it.id == m.id } } }
     var closing by remember { mutableStateOf<Closing?>(null) }
     val fans = remember { HashMap<String, Rect>() }
     LaunchedEffect(Unit) { up.animateTo(1f, spring(0.92f, 210f)) }
@@ -203,8 +226,18 @@ private fun Drawer(a: AlbumOf, onGone: () -> Unit) {
             ) {
                 val away = remember { Animatable(0f) }
                 LaunchedEffect(person, closing) { away.animateTo(if (person != null && closing == null) 1f else 0f, tween(300)) }
-                Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - away.value; scaleX = 1f + 0.02f * away.value; scaleY = scaleX }) { People(a, fans, leaveCards) { if (person == null) person = it } }
-                person?.let { w -> key(w) { OnePerson(a, w, closing != null, fans[w], leavePerson) { person = null; closing = null } } }
+                Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - away.value; scaleX = 1f + 0.02f * away.value; scaleY = scaleX }) { People(a, fans, myPhotos, maybe.size, catching, fresh, onFind = { finding = true }, onAsk = { asking = true }, onBack = leaveCards) { if (person == null) person = it } }
+                person?.let { w -> key(w) {
+                    OnePerson(a, w, if (w == ME) myPhotos else a.photos.filter { it.who == w }, closing != null, fans[w], leavePerson, if (w != ME) null else MeActs(
+                        notMe = { id -> mine?.let { m -> change(m.with(mine = m.mine - id, own = m.own - id, no = m.no - id + id)) } },
+                        again = { person = null; finding = true },
+                        forget = { FaceMatch.forget(context); person = null; mine = null },
+                    )) { person = null; closing = null }
+                } }
+                androidx.compose.animation.AnimatedVisibility(finding, enter = fadeIn(tween(260)) + androidx.compose.animation.scaleIn(spring(1f, 300f), 1.04f), exit = fadeOut(tween(300))) {
+                    MeFlow(a, onClose = { finding = false }) { m -> mine = m; finding = false; fresh++; if (m.mine.isEmpty() && m.maybe.isNotEmpty()) asking = true }
+                }
+                if (asking) MeAsk(a, maybe, { id, yes -> mine?.let { m -> change(m.with(maybe = m.maybe.filter { it.id != id }, mine = if (yes) m.mine - id + id else m.mine, no = if (yes) m.no else m.no + id)) } }) { asking = false }
             }
         }
     }
@@ -517,34 +550,51 @@ private fun Stack3(a: AlbumOf, tiles: List<AlbumPhoto>) {
 // ---------- 2. By person ----------
 
 @Composable
-private fun People(a: AlbumOf, fans: HashMap<String, Rect>, onBack: () -> Unit, onOpen: (String) -> Unit) {
+private fun People(a: AlbumOf, fans: HashMap<String, Rect>, mine: List<AlbumPhoto>, maybe: Int, catching: Boolean, fresh: Int, onFind: () -> Unit, onAsk: () -> Unit, onBack: () -> Unit, onOpen: (String) -> Unit) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     val feel = LocalHapticFeedback.current
     val groups = remember(a) { a.photos.groupBy { it.who }.map { (w, l) -> w to l.sortedByDescending { it.at } }.sortedByDescending { it.second[0].at } }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var stars by remember { mutableStateOf(FaceMatch.stars(context, a.id)) }
+    // Mine first, then those starred, then the rest, the newest first in each.
+    val shown = remember(groups, mine, stars) { (if (mine.isEmpty()) emptyList() else listOf(ME to mine.sortedByDescending { it.at })) + groups.filter { it.first in stars } + groups.filter { it.first !in stars } }
+    val list = androidx.compose.foundation.lazy.rememberLazyListState()
+    LaunchedEffect(fresh, stars) { if (fresh > 0 || stars.isNotEmpty()) list.animateScrollToItem(0) }
     val foot = app.parley.android.ui.components.pageFoot()
     Column(Modifier.fillMaxSize()) {
-        Box(Modifier.padding(start = 14.dp, top = 14.dp)) { CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack) }
+        Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
+            Spacer(Modifier.weight(1f))
+            if (mine.isEmpty()) PillKey(onClick = if (maybe > 0) onAsk else onFind) {
+                Icon(Lucide.scanFace, c.foreground, size = 20.dp, stroke = 2f)
+                Txt(t(if (maybe > 0) "chats.plan.meAsk" else "chats.plan.me"), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+            }
+        }
         Heading(a.title, t("chats.plan.albumSub", "count" to Fmt.number(a.photos.size), "people" to Fmt.number(groups.size)))
-        LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp), contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, bottom = foot + 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            itemsIndexed(groups, key = { _, g -> g.first }) { gi, (w, list) ->
+        LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp), list, contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 12.dp, end = 12.dp, bottom = foot + 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            itemsIndexed(shown, key = { _, g -> if (g.first == ME) "me$fresh" else g.first }) { gi, (w, list) ->
+                val me = w == ME
+                val lands = me && fresh > 0
                 val rise = remember { Animatable(0f) }
                 val dip = remember { Animatable(1f) }
-                LaunchedEffect(Unit) { delay(80 + min(gi, 5) * 60L); rise.animateTo(1f, spring(0.86f, 170f)) }
+                LaunchedEffect(Unit) { delay(80 + min(gi, 5) * 60L); rise.animateTo(1f, if (lands) spring(0.66f, 150f) else spring(0.86f, 170f)) }
+                Box(Modifier.animateItem()) {
                 Column(
-                    Modifier.fillMaxWidth().height(252.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = (1f - rise.value) * 46.dp.toPx(); alpha = rise.value.coerceIn(0f, 1f); scaleX = dip.value; scaleY = dip.value }
+                    Modifier.fillMaxWidth().height(252.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; translationY = (1f - rise.value) * (if (lands) -90 else 46).dp.toPx(); alpha = rise.value.coerceIn(0f, 1f); val s = dip.value * (if (lands) 0.86f + 0.14f * rise.value else 1f); scaleX = s; scaleY = s }
                         .clip(RoundedCornerShape(28.dp)).background(if (c.dark) Color.White.copy(alpha = 0.07f) else c.foreground.copy(alpha = 0.05f))
-                        .semantics { contentDescription = a.face(w).name }
+                        .irisSweep(lands).semantics { contentDescription = if (me) t("chats.plan.me") else a.face(w).name }
                         .press(scaleTo = 0.97f) { feel.performHapticFeedback(HapticFeedbackType.LongPress); scope.launch { dip.animateTo(1.02f, tween(110)); onOpen(w); dip.animateTo(1f, spring(0.8f, 300f)) } }
                         .padding(top = 14.dp),
                 ) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         val dim = c.mutedForeground
                         Icon(Lucide.clock, dim, size = 14.dp, stroke = 2.2f); Txt(Fmt.dayLabel(list[0].at), P.type.footnote.copy(fontSize = 13.5.sp), color = dim, weight = FontWeight.Medium, maxLines = 1)
-                        Spacer(Modifier.weight(1f))
+                        Spacer(Modifier.width(6.dp))
                         Icon(Lucide.images, dim, size = 14.dp, stroke = 2.2f); Txt(Fmt.number(list.size), P.type.footnote.copy(fontSize = 13.5.sp), color = dim, weight = FontWeight.Medium)
+                        if (me && catching) Icon(Lucide.loaderCircle, dim, size = 14.dp, stroke = 2.2f)
                     }
-                    Txt(a.face(w).name, P.type.title.copy(fontSize = 21.sp, lineHeight = 27.sp, letterSpacing = (-0.4).sp), weight = FontWeight.Bold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 6.dp))
+                    Txt(if (me) t("chats.plan.me") else a.face(w).name, P.type.title.copy(fontSize = 21.sp, lineHeight = 27.sp, letterSpacing = (-0.4).sp), weight = FontWeight.Bold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 6.dp))
                     Spacer(Modifier.weight(1f))
                     // Their newest three, like cards in a hand: the newest upright in front, the others leaning away behind it.
                     Box(Modifier.fillMaxWidth().height(156.dp), contentAlignment = Alignment.TopCenter) {
@@ -563,9 +613,35 @@ private fun People(a: AlbumOf, fans: HashMap<String, Rect>, onBack: () -> Unit, 
                         }
                     }
                 }
+                if (!me) {
+                    val on = w in stars
+                    val pop = remember { Animatable(1f) }
+                    Box(Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 6.dp).size(40.dp).graphicsLayer { scaleX = pop.value; scaleY = pop.value; rotationZ = (pop.value - 1f) * 60f }.semantics { contentDescription = t(if (on) "thread.msg.unstar" else "thread.msg.star") + ", " + a.face(w).name }
+                        .press(scaleTo = 0.75f) { feel.performHapticFeedback(if (on) HapticFeedbackType.TextHandleMove else HapticFeedbackType.Confirm); stars = if (on) stars - w else stars + w; FaceMatch.keepStars(context, a.id, stars); scope.launch { pop.snapTo(0.4f); pop.animateTo(1f, spring(0.42f, 380f)) } }, contentAlignment = Alignment.Center) {
+                        if (on) Star() else Icon(Lucide.star, c.foreground.copy(alpha = 0.4f), size = 20.dp, stroke = 2f)
+                    }
+                } else if (maybe > 0) Row(Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 12.dp).height(32.dp).metal(c, CircleShape).press(scaleTo = 0.95f, onClick = onAsk).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Txt(t("chats.plan.meAsk"), P.type.footnote.copy(fontSize = 13.sp), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1)
+                    Txt(Fmt.number(maybe), P.type.footnote.copy(fontSize = 13.sp), color = c.metalText.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
+                }
+                }
             }
         }
     }
+}
+
+/** A starred album's star, filled. */
+@Composable
+private fun Star() = Canvas(Modifier.size(20.dp)) {
+    val p = Path()
+    for (i in 0 until 10) {
+        val r = if (i % 2 == 0) size.width * 0.5f else size.width * 0.235f
+        val x = size.width / 2 + r * sin(i * PI / 5).toFloat(); val y = size.height * 0.53f - r * cos(i * PI / 5).toFloat()
+        if (i == 0) p.moveTo(x, y) else p.lineTo(x, y)
+    }
+    p.close()
+    drawPath(p, Color(0xFFF5A800))
+    drawPath(p, Color(0xFFF5A800), style = androidx.compose.ui.graphics.drawscope.Stroke(size.width * 0.09f, join = androidx.compose.ui.graphics.StrokeJoin.Round))
 }
 
 @Composable
@@ -581,13 +657,28 @@ private fun Heading(title: String, under: String) {
 private const val PER = 5
 
 @Composable
-private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onBack: () -> Unit, onGone: () -> Unit) {
+private fun OnePerson(a: AlbumOf, who: String, all: List<AlbumPhoto>, closing: Boolean, fan: Rect?, onBack: () -> Unit, mine: MeActs?, onGone: () -> Unit) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     val feel = LocalHapticFeedback.current
     val rtl = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
-    val photos = remember(a, who) { a.photos.filter { it.who == who }.sortedBy { it.at } }
+    val photos = remember(all) { all.sortedBy { it.at } }
     val n = photos.size
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var saving by remember { mutableStateOf(false) }
+    val saveAll: () -> Unit = {
+        saving = true
+        scope.launch {
+            var kept = 0
+            for (p in photos) {
+                val bytes = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { app.parley.android.ParleyApp.instance.repo.engine.planPhoto(a.id, a.key, p.id, false) }.getOrNull() }
+                if (bytes != null && bytes.isNotEmpty() && app.parley.android.ui.thread.savePicture(context, bytes, p.at)) kept++
+            }
+            saving = false
+            feel.performHapticFeedback(if (kept > 0) HapticFeedbackType.Confirm else HapticFeedbackType.Reject)
+            app.parley.android.ui.components.Toasts.show(t(if (kept > 0) "settings.business.saved" else "chats.plan.failed"))
+        }
+    }
     val pos = remember { Animatable(0f) }
     var at by remember { mutableIntStateOf(0) }
     val show = remember { Animatable(0f) }
@@ -629,8 +720,22 @@ private fun OnePerson(a: AlbumOf, who: String, closing: Boolean, fan: Rect?, onB
     val photoStep = with(LocalDensity.current) { (PER * 9).dp.toPx() }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
-            Box(Modifier.padding(start = 14.dp, top = 14.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }) { CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack) }
-            Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }) { Heading(a.face(who).name, t("chats.plan.albumPersonSub", "count" to Fmt.number(n), "days" to dayCount(daysOver(photos)))) }
+            Row(Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
+                Spacer(Modifier.weight(1f))
+                CircleButton(Lucide.download, t("chats.plan.saveAll"), enabled = !saving, onClick = saveAll)
+                if (mine != null) CircleButton(Lucide.ellipsis, t("common.more")) {
+                    app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOf(
+                        app.parley.android.ui.components.MenuItem("no", t("chats.plan.meNo"), Lucide.userX) {
+                            val cur = photos.getOrNull(at)
+                            if (cur != null) { if (n <= 1) onBack() else if (at == n - 1) { at = n - 2; scope.launch { pos.snapTo((n - 2).toFloat()) } }; mine.notMe(cur.id) }
+                        },
+                        app.parley.android.ui.components.MenuItem("again", t("chats.plan.meAgain"), Lucide.scanFace) { mine.again() },
+                        app.parley.android.ui.components.MenuItem("forget", t("chats.plan.meForget"), Lucide.trash2, danger = true) { mine.forget() },
+                    )))
+                }
+            }
+            Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = show.value.coerceIn(0f, 1f) }) { Heading(if (who == ME) t("chats.plan.me") else a.face(who).name, t("chats.plan.albumPersonSub", "count" to Fmt.number(n), "days" to dayCount(daysOver(photos)))) }
             BoxWithConstraints(
                 Modifier.fillMaxWidth().weight(1f).padding(top = 16.dp).onGloballyPositioned { row = it.boundsInRoot() }
                     .pulls { stepPx }

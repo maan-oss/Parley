@@ -2558,11 +2558,18 @@ function SheetView({
 }) {
   const mounted = useMounted();
   useOnFresh(open, onClose);
+  // Each opening is a panel of its own: one opened again while it was still on its way out was left there, below the screen.
+  const [times, setTimes] = useState(0);
+  const [was, setWas] = useState(open);
+  if (open !== was) {
+    setWas(open);
+    if (open) setTimes(times + 1);
+  }
   if (!mounted) return null;
   return createPortal(
     <AnimatePresence>
       {open && (
-        <SheetPanel key="sheet" onClose={onClose} title={title} description={description} className={className} bodyClassName={bodyClassName} layer={layer} bare={bare}>
+        <SheetPanel key={`sheet${times}`} onClose={onClose} title={title} description={description} className={className} bodyClassName={bodyClassName} layer={layer} bare={bare}>
           {children}
         </SheetPanel>
       )}

@@ -109,6 +109,88 @@ class InviteShots {
         tap(compose.onNodeWithText("Design")); settle(1600); shot("line-3-studio")
     }
 
+    /** Photos of me (PlanMe.kt), with real faces from outside the repo: found, asked about, kept first; stars; the camera that takes many. */
+    @Test fun photosOfMe() {
+        val from = File("/home/claude/work/face/alb")
+        org.junit.Assume.assumeTrue(File(from, "yes.txt").exists())
+        compose.mainClock.autoAdvance = false
+        begin(Tab.Chats)
+        val plan = org.json.JSONObject().put("v", 1).put("title", "Maya and Arjun's wedding").put("tz", "Australia/Sydney").put("times", org.json.JSONArray().put(org.json.JSONObject().put("start", System.currentTimeMillis() - 86_400_000L))).put("fixed", 0).put("bring", org.json.JSONArray()).put("cover", 24)
+        val made = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan.toString(), "Maya Fernandes") })
+        val id = made.getString("id"); val key = made.getString("key")
+        val friends = listOf(repo.engine, friend("Asha Patel"), friend("Rohan Mehta"))
+        runBlocking { friends.drop(1).forEachIndexed { i, e -> e.planAnswer(id, key, org.json.JSONObject().put("name", listOf("Asha Patel", "Rohan Mehta")[i]).put("choice", "yes").put("can", org.json.JSONArray()).put("bring", org.json.JSONArray()).toString()) } }
+        val count = from.listFiles()!!.count { it.name.matches(Regex("p\\d+\\.jpg")) }
+        val yes = File(from, "yes.txt").readText().trim().split(Regex("\\s+")).map { it.toInt() }.toSet()
+        val mine = HashSet<String>()
+        var last = 0L
+        from.listFiles()!!.filter { it.name.matches(Regex("p\\d+\\.jpg")) }.sorted().forEachIndexed { i, f ->
+            val b = android.graphics.BitmapFactory.decodeFile(f.path)
+            fun jpeg(edge: Int) = java.io.ByteArrayOutputStream().also { val k = edge.toFloat() / maxOf(b.width, b.height); android.graphics.Bitmap.createScaledBitmap(b, (b.width * k).toInt(), (b.height * k).toInt(), true).compress(android.graphics.Bitmap.CompressFormat.JPEG, 84, it) }.toByteArray()
+            last = System.currentTimeMillis() - (count - i) * 1_500_000L
+            val sent = org.json.JSONObject(runBlocking { friends[i % 3].planPhotoPut(id, key, f.readBytes(), jpeg(360), jpeg(1024), last) }).getString("id")
+            if (i in yes) mine += sent
+        }
+        val page = org.json.JSONObject(runBlocking { repo.engine.planPage(id, key) }).getJSONArray("photos")
+        check((0 until page.length()).any { page.getJSONObject(it).getLong("at") == last }) { "each photo stands at when it was taken" }
+        app.parley.android.ui.chats.ShotCamera.pretend = android.graphics.BitmapFactory.decodeFile(File(from, "selfie.png").path)
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        app.parley.android.ui.chats.FaceMatch.forget(context)
+        context.getSharedPreferences("albums-opened", 0).edit().putBoolean(id, true).commit()
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(600)
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        waitFor("the plan") { compose.onAllNodesWithText("Album · $count").fetchSemanticsNodes().isNotEmpty() }
+        settle(1500)
+        // Add photos: the drawer with its camera, which takes one after another.
+        compose.onAllNodesWithText("Add photos").onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(1500); shot("me-01-add")
+        compose.onNodeWithTag("plan-album-camera").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(900)
+        fun top(name: String) = compose.onAllNodes(isRoot()).onLast().captureRoboImage("$shots/iv-$name.png")
+        repeat(3) { compose.onNodeWithContentDescription("Camera").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); settle(if (it == 2) 120 else 700) }
+        top("me-02-camera"); settle(900); top("me-03-takes")
+        waitFor("the photos written") { compose.onAllNodesWithTag("plan-camera-done").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("plan-camera-done").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(1400); shot("me-04-taken")
+        compose.onNodeWithTag("plan-album-add").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        waitFor("27 photos") { compose.onAllNodesWithText("Album · ${count + 3}").fetchSemanticsNodes().isNotEmpty() }
+        settle(3200)
+        val all = org.json.JSONObject(runBlocking { repo.engine.planPage(id, key) }).getJSONArray("photos")
+        // The three just taken show the person too.
+        (0 until all.length()).map { all.getJSONObject(it) }.filter { p -> (0 until page.length()).none { page.getJSONObject(it).getString("id") == p.getString("id") } }.also { check(it.size == 3) }.forEach { check(it.has("meta")) { "when it was taken goes with it" }; mine += it.getString("id") }
+        compose.onNodeWithText("Album · ${count + 3}").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(2200); shot("me-05-people")
+        tap(compose.onNodeWithContentDescription("Star, Rohan")); settle(1500); shot("me-06-starred")
+        compose.onNodeWithContentDescription("Unstar, Rohan").assertExists()
+        compose.onNodeWithText("Photos of me").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(1300); shot("me-07-selfie")
+        compose.onNodeWithContentDescription("Take a selfie to find yourself").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        waitFor("the look") { compose.onAllNodesWithTag("me-look").fetchSemanticsNodes().isNotEmpty() }
+        for (k in 1..4) { settle(700); shot("me-08-look-$k") }
+        waitFor("my album") { app.parley.android.ui.chats.FaceMatch.album(context, id) != null && compose.onAllNodesWithTag("me-look").fetchSemanticsNodes().isEmpty() }
+        shot("me-09-landing"); settle(1800); shot("me-10-mine")
+        val got = app.parley.android.ui.chats.FaceMatch.album(context, id)!!
+        println("PHOTOS OF ME: found ${got.mine.count { it in mine }} of ${mine.size}, wrong ${got.mine.count { it !in mine }}, asks ${got.maybe.size}")
+        check(got.mine.count { it in mine } >= mine.size - 2 && got.mine.all { it in mine }) { "finds the photos they are in and no others" }
+        check(got.seen.size == count + 3)
+        if (got.maybe.isNotEmpty()) {
+            compose.onNodeWithText("Is this you?").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); settle(1500); shot("me-11-ask")
+            repeat(got.maybe.size) { i -> tap(compose.onNodeWithText(if (got.maybe[i].id in mine) "Yes" else "Not me")); settle(700) }
+            settle(900)
+            check(app.parley.android.ui.chats.FaceMatch.album(context, id)!!.maybe.isEmpty())
+        }
+        compose.onNodeWithContentDescription("Photos of me").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(1800); shot("me-12-one")
+        compose.onNodeWithContentDescription("Save all").assertExists()
+        tap(compose.onAllNodesWithContentDescription("More").onLast()); settle(900); shot("me-13-menu")
+        compose.onNodeWithText("Forget my face").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        settle(1500)
+        check(app.parley.android.ui.chats.FaceMatch.me(context) == null && app.parley.android.ui.chats.FaceMatch.album(context, id) == null) { "forgotten" }
+        compose.onNodeWithText("Photos of me").assertExists()
+        app.parley.android.ui.chats.ShotCamera.pretend = null
+    }
+
     /** The design of an invite (InviteStudio.kt): each kind of thing chosen, the invite made with it, and met by a guest. */
     @Test fun studio() {
         compose.mainClock.autoAdvance = false

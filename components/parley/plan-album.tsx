@@ -9,24 +9,52 @@
 //    to how many photos over how many days, and who shot the most.
 // 2. By person, a page that comes up over the drawer: a grey card each, newest first, with when, how many, their name, and
 //    three of their photos fanned at its foot.
+//    At the top of the page, one key: "Photos of me" (plan-me.tsx). What it makes is an album of its own that stays first; a starred
+//    album stays right after it.
 // 3. One person's: their photos big, one at a time, the ones either side pressed to slivers at its edges; the time it was taken
 //    in a black tag standing on a ruler whose ticks rise like a hill towards the middle. Closed, the photo flies back into the
 //    fan on its card.
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronLeft, ChevronRight, Clock, Images, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, Download, Ellipsis, Images, ScanFace, Star, Trash2, UserX, X } from "lucide-react";
+import { spaced } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
+import { closeMatch, forgetMyFace, keepMyAlbum, lookThrough, myAlbum, myFace, type MyAlbum } from "@/lib/face/match";
+import { FaceGlyph } from "./face-glyph";
+import { IrisSweep } from "./iris";
 import { PhotoRow } from "./photo-row";
 import { useI18n } from "./i18n";
-import { Avatar, IconButton, useLayer, useMounted, useReduceMotion } from "./ui";
-import { keptPhotoUrl, photoUrl } from "./plan-api";
+import { ActionMenu, Avatar, IconButton, Spinner, useLayer, useMounted, useReduceMotion } from "./ui";
+import { keptPhotoUrl, photoForFaces, photoUrl } from "./plan-api";
 import { RollingText } from "./plan-expense";
 
 export type AlbumPhoto = { id: string; who: string; at: number };
+
+const MeFlow = dynamic(() => import("./plan-me").then((m) => m.MeFlow), { ssr: false });
+const MeAsk = dynamic(() => import("./plan-me").then((m) => m.MeAsk), { ssr: false });
+// The album of one's own among those by person.
+const ME = "\u0000me";
+
+// The albums starred on this plan, in this browser.
+const STARS = "parley-album-stars:";
+function starsOf(plan: string): string[] {
+  try {
+    return (JSON.parse(localStorage.getItem(spaced(STARS + plan)) ?? "[]") as string[]).filter((x) => typeof x === "string");
+  } catch {
+    return [];
+  }
+}
+function keepStars(plan: string, l: string[]) {
+  try {
+    if (l.length) localStorage.setItem(spaced(STARS + plan), JSON.stringify(l));
+    else localStorage.removeItem(spaced(STARS + plan));
+  } catch {}
+}
 
 // Small copies (and, asked for, full ones), fetched once and kept for the album's life.
 function usePhotoUrls(planId: string, planKey: string, photos: AlbumPhoto[], small: boolean) {
@@ -80,6 +108,7 @@ export function PlanAlbum({
   hueOf: (who: string) => number;
   photoOf?: (who: string) => string | undefined;
 }) {
+  const { t } = useI18n();
   const mounted = useMounted();
   const reduce = useReduceMotion();
   // The page by person over the drawer, and the person open over that.
@@ -87,6 +116,12 @@ export function PlanAlbum({
   const [before, setBefore] = useState(false);
   const [cards, setCards] = useState(false);
   const [person, setPerson] = useState<{ who: string; closing: boolean } | null>(null);
+  // Photos of me: what was found of me here (kept in this browser), the selfie and the look, and the ones it asks about.
+  const [mine, setMine] = useState<MyAlbum | null>(null);
+  const [finding, setFinding] = useState(false);
+  const [asking, setAsking] = useState(false);
+  // Just made: it lands with its fan opening and a light across it.
+  const [fresh, setFresh] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -95,8 +130,60 @@ export function PlanAlbum({
       setBefore(known);
       setCards(known);
       setPerson(null);
+      setMine(myAlbum(planId));
+      setFinding(false);
+      setAsking(false);
+      setFresh(0);
     }
   }
+  // Photos added since are looked through quietly, with the face kept from last time.
+  const [catching, setCatching] = useState(false);
+  const ids = photos.map((p) => p.id).join(",");
+  useEffect(() => {
+    const face = open && cards && !finding && mine ? myFace() : null;
+    const all = ids.split(",").filter(Boolean);
+    if (!face || !mine || all.every((id) => mine.seen.includes(id))) return;
+    let live = true;
+    setCatching(true);
+    void lookThrough(all, face, mine, (id) => photoForFaces(planId, planKey, id), () => undefined, () => !live)
+      .then((next) => {
+        if (!live) return;
+        keepMyAlbum(planId, next);
+        setMine(next);
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        closeMatch();
+        if (live) setCatching(false);
+      });
+    return () => {
+      live = false;
+      setCatching(false);
+    };
+    // Once as the page comes, and again when photos do.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, cards, finding, ids, planId, planKey]);
+  const change = useCallback(
+    (to: (a: MyAlbum) => MyAlbum) =>
+      setMine((a) => {
+        if (!a) return a;
+        const next = to(a);
+        keepMyAlbum(planId, next);
+        return next;
+      }),
+    [planId],
+  );
+  const answer = (id: string, yes: boolean) => change((a) => ({ ...a, maybe: a.maybe.filter((m) => m.id !== id), mine: yes ? [...a.mine.filter((x) => x !== id), id] : a.mine, no: yes ? a.no : [...a.no, id] }));
+  const notMe = (id: string) => change((a) => {
+    const own = { ...a.own };
+    delete own[id];
+    return { ...a, own, mine: a.mine.filter((x) => x !== id), no: [...a.no.filter((x) => x !== id), id] };
+  });
+  const myPhotos = useMemo(() => {
+    const own = new Set(mine?.mine ?? []);
+    return photos.filter((p) => own.has(p.id));
+  }, [mine, photos]);
+  const maybe = useMemo(() => (mine?.maybe ?? []).filter((m) => photos.some((p) => p.id === m.id)), [mine, photos]);
   const back = () => {
     if (person) setPerson((p) => p && { ...p, closing: true });
     else if (cards && !before) setCards(false);
@@ -130,20 +217,54 @@ export function PlanAlbum({
           <AnimatePresence>
             {cards && (
               <motion.div key="cards" className={cn(sheet, "top-2.5 bg-background dark:bg-card")} initial={reduce ? { opacity: 0 } : { y: "100%" }} animate={reduce ? { opacity: 1 } : { y: 0 }} exit={reduce ? { opacity: 0 } : { y: "100%" }} transition={UP}>
-                <People planId={planId} planKey={planKey} title={title} photos={photos} who={who} away={!!person && !person.closing} onBack={() => (before ? onClose() : setCards(false))} onOpen={(w) => setPerson({ who: w, closing: false })} />
+                <People planId={planId} planKey={planKey} title={title} photos={photos} who={who} mine={myPhotos} maybe={maybe.length} catching={catching} fresh={fresh} onFind={() => setFinding(true)} onAsk={() => setAsking(true)} away={!!person && !person.closing} onBack={() => (before ? onClose() : setCards(false))} onOpen={(w) => setPerson({ who: w, closing: false })} />
                 {person && (
                   <Person
                     key={person.who}
                     planId={planId}
                     planKey={planKey}
                     who={person.who}
-                    photos={photos.filter((p) => p.who === person.who).sort((a, b) => a.at - b.at)}
-                    nameOf={nameOf}
+                    photos={(person.who === ME ? myPhotos : photos.filter((p) => p.who === person.who)).slice().sort((a, b) => a.at - b.at)}
+                    name={person.who === ME ? t("chats.plan.me") : nameOf(person.who)}
+                    mine={
+                      person.who === ME
+                        ? {
+                            notMe,
+                            again: () => {
+                              setPerson(null);
+                              setFinding(true);
+                            },
+                            forget: () => {
+                              forgetMyFace();
+                              setPerson(null);
+                              setMine(null);
+                            },
+                          }
+                        : undefined
+                    }
                     closing={person.closing}
                     onBack={() => setPerson((p) => p && { ...p, closing: true })}
                     onGone={() => setPerson(null)}
                   />
                 )}
+                <AnimatePresence>
+                  {finding && (
+                    <MeFlow
+                      key="find"
+                      planId={planId}
+                      planKey={planKey}
+                      photos={photos}
+                      onClose={() => setFinding(false)}
+                      onDone={(a) => {
+                        setMine(a);
+                        setFinding(false);
+                        setFresh((n) => n + 1);
+                        if (!a.mine.length && a.maybe.length) setAsking(true);
+                      }}
+                    />
+                  )}
+                  {asking && maybe.length > 0 && <MeAsk key="ask" planId={planId} planKey={planKey} list={maybe} onAnswer={answer} onClose={() => setAsking(false)} />}
+                </AnimatePresence>
               </motion.div>
             )}
           </AnimatePresence>
@@ -634,14 +755,31 @@ function Gather({ planId, planKey, title, photos, who, onClose, onDone }: { plan
 
 // ---------- 2. By person ----------
 
-function People({ planId, planKey, title, photos, who, away, onBack, onOpen }: { planId: string; planKey: string; title: string; photos: AlbumPhoto[]; who: Who; away: boolean; onBack: () => void; onOpen: (who: string) => void }) {
+function People({ planId, planKey, title, photos, who, mine, maybe, catching, fresh, onFind, onAsk, away, onBack, onOpen }: { planId: string; planKey: string; title: string; photos: AlbumPhoto[]; who: Who; mine: AlbumPhoto[]; maybe: number; catching: boolean; fresh: number; onFind: () => void; onAsk: () => void; away: boolean; onBack: () => void; onOpen: (who: string) => void }) {
   const { t, format } = useI18n();
   const groups = useMemo(() => {
     const by = new Map<string, AlbumPhoto[]>();
     for (const p of photos) by.set(p.who, [...(by.get(p.who) ?? []), p]);
     return [...by].map(([w, list]) => ({ who: w, list: list.sort((a, b) => b.at - a.at) })).sort((a, b) => b.list[0].at - a.list[0].at);
   }, [photos]);
-  const urls = usePhotoUrls(planId, planKey, useMemo(() => groups.flatMap((g) => g.list.slice(0, 3)), [groups]), true);
+  const [stars, setStars] = useState(() => starsOf(planId));
+  const star = (w: string) => {
+    const on = !stars.includes(w);
+    haptic(on ? "success" : "light");
+    const next = on ? [...stars, w] : stars.filter((x) => x !== w);
+    setStars(next);
+    keepStars(planId, next);
+  };
+  // Mine first, then those starred, then the rest, the newest first in each.
+  const cards = useMemo(() => {
+    const own = mine.length ? [{ who: ME, list: [...mine].sort((a, b) => b.at - a.at) }] : [];
+    return [...own, ...groups.filter((g) => stars.includes(g.who)), ...groups.filter((g) => !stars.includes(g.who))];
+  }, [groups, mine, stars]);
+  const scroll = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (fresh) scroll.current?.scrollTo({ top: 0 });
+  }, [fresh]);
+  const urls = usePhotoUrls(planId, planKey, useMemo(() => [...new Map(cards.flatMap((g) => g.list.slice(0, 3)).map((p) => [p.id, p])).values()], [cards]), true);
   // The card pressed dips, then lifts, as the page lets go of everything on it.
   const [chosen, setChosen] = useState<string | null>(null);
   const pick = (w: string) => {
@@ -651,8 +789,16 @@ function People({ planId, planKey, title, photos, who, away, onBack, onOpen }: {
   };
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex shrink-0 items-center px-3.5 pt-3.5">
+      <div className="flex shrink-0 items-center justify-between px-3.5 pt-3.5">
         <IconButton label={t("common.back")} icon={ChevronLeft} mirror onClick={onBack} />
+        <AnimatePresence initial={false} mode="popLayout">
+          {!away && mine.length === 0 && (
+            <motion.button key="find" type="button" onClick={maybe ? onAsk : onFind} className="bar-button flex h-11 items-center gap-2 rounded-full ps-3 pe-4 text-[15.5px] font-semibold active:scale-[0.96]" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }} transition={{ type: "spring", visualDuration: 0.34, bounce: 0.2 }} data-album-find>
+              <FaceGlyph state="idle" size={23} />
+              {t(maybe ? "chats.plan.meAsk" : "chats.plan.me")}
+            </motion.button>
+          )}
+        </AnimatePresence>
       </div>
       <motion.div className="flex min-h-0 flex-1 flex-col" initial={false} animate={away ? { opacity: 0, filter: "blur(8px)", scale: 1.02 } : { opacity: 1, filter: "blur(0px)", scale: 1 }} transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}>
         <div className="shrink-0 pt-0.5 pb-4 text-center">
@@ -661,33 +807,51 @@ function People({ planId, planKey, title, photos, who, away, onBack, onOpen }: {
           </p>
           <p className="mt-0.5 text-[14px] text-black/45 dark:text-white/50">{t("chats.plan.albumSub", { count: format.number(photos.length), people: format.number(groups.length) })}</p>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-[calc(env(safe-area-inset-bottom)+24px)]" data-album-people>
-          {groups.map((g, gi) => (
-            <motion.button
-              key={g.who}
-              type="button"
-              onClick={() => pick(g.who)}
-              className="group relative mb-3 flex h-[252px] w-full flex-col overflow-hidden rounded-[28px] bg-foreground/[0.05] px-4 pt-3.5 text-center dark:bg-white/[0.07]"
-              initial={{ opacity: 0, y: 46 }}
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-[calc(env(safe-area-inset-bottom)+24px)]" ref={scroll} data-album-people>
+          {cards.map((g, gi) => (
+            <motion.div
+              key={g.who === ME ? `me${fresh}` : g.who}
+              layout="position"
+              className="group relative mb-3 h-[252px] w-full overflow-hidden rounded-[28px] bg-foreground/[0.05] dark:bg-white/[0.07]"
+              initial={g.who === ME && fresh ? { opacity: 0, y: -90, scale: 0.86 } : { opacity: 0, y: 46 }}
               animate={{ opacity: 1, y: 0, scale: chosen === g.who && !away ? [null, 0.94, 1.02] : 1 }}
-              transition={{ type: "spring", visualDuration: 0.5, bounce: 0.12, delay: chosen ? 0 : 0.08 + Math.min(gi, 5) * 0.06, scale: { duration: 0.3, ease: "easeOut" } }}
+              transition={{ type: "spring", visualDuration: 0.5, bounce: 0.12, delay: chosen ? 0 : 0.08 + Math.min(gi, 5) * 0.06, scale: g.who === ME && fresh && !chosen ? { type: "spring", visualDuration: 0.6, bounce: 0.3 } : { duration: 0.3, ease: "easeOut" }, layout: { type: "spring", visualDuration: 0.5, bounce: 0.14 } }}
               whileTap={{ scale: 0.95 }}
               onAnimationComplete={() => chosen === g.who && !away && setChosen(null)}
-              data-album-person={g.who}
+              data-album-person={g.who === ME ? "me" : g.who}
             >
-              <span className="flex items-center justify-between text-[13.5px] font-medium text-black/60 dark:text-white/60">
-                <span className="flex items-center gap-1.5">
-                  <Clock size={14} strokeWidth={2.2} aria-hidden /> {format.dayLabel(g.list[0].at)}
+              <button type="button" onClick={() => pick(g.who)} className="absolute inset-0 flex w-full flex-col px-4 pt-3.5 text-center">
+                <span className="flex items-center gap-3 text-[13.5px] font-medium text-black/60 dark:text-white/60">
+                  <span className="flex items-center gap-1.5">
+                    <Clock size={14} strokeWidth={2.2} aria-hidden /> {format.dayLabel(g.list[0].at)}
+                  </span>
+                  <span className="flex items-center gap-1.5 tabular-nums">
+                    <Images size={14} strokeWidth={2.2} aria-hidden /> {format.number(g.list.length)}
+                  </span>
+                  {g.who === ME && catching && <Spinner />}
                 </span>
-                <span className="flex items-center gap-1.5 tabular-nums">
-                  <Images size={14} strokeWidth={2.2} aria-hidden /> {format.number(g.list.length)}
+                <span dir="auto" className="mt-1.5 block w-full truncate text-[21px] font-bold tracking-[-0.02em]">
+                  {g.who === ME ? t("chats.plan.me") : who.nameOf(g.who)}
                 </span>
-              </span>
-              <span dir="auto" className="mt-1.5 block truncate text-[21px] font-bold tracking-[-0.02em]">
-                {who.nameOf(g.who)}
-              </span>
-              <Fan list={g.list.slice(0, 3)} urls={urls} delay={0.2 + Math.min(gi, 5) * 0.06} />
-            </motion.button>
+                <Fan list={g.list.slice(0, 3)} urls={urls} delay={(g.who === ME && fresh ? 0.36 : 0.2) + Math.min(gi, 5) * 0.06} />
+              </button>
+              {g.who === ME ? (
+                <>
+                  {maybe > 0 && (
+                    <button type="button" onClick={onAsk} className="metal absolute end-3 top-2.5 z-[4] flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold after:absolute after:-inset-1.5 active:scale-95" data-album-ask-open>
+                      {t("chats.plan.meAsk")} <span className="tabular-nums opacity-60">{format.number(maybe)}</span>
+                    </button>
+                  )}
+                  {fresh > 0 && <IrisSweep play={fresh} duration={1.3} />}
+                </>
+              ) : (
+                <button type="button" aria-pressed={stars.includes(g.who)} aria-label={t(stars.includes(g.who) ? "thread.msg.unstar" : "thread.msg.star")} onClick={() => star(g.who)} className={cn("absolute end-1.5 top-1 z-[4] grid size-10 place-items-center rounded-full transition-[color,scale] duration-200 active:scale-75", stars.includes(g.who) ? "text-[#f5a800]" : "text-foreground/40 hover:text-foreground/70")} data-album-star>
+                  <motion.span key={String(stars.includes(g.who))} initial={stars.includes(g.who) ? { scale: 0.4, rotate: -40 } : false} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", visualDuration: 0.4, bounce: 0.5 }}>
+                    <Star size={20} strokeWidth={2} fill={stars.includes(g.who) ? "currentColor" : "none"} aria-hidden />
+                  </motion.span>
+                </button>
+              )}
+            </motion.div>
           ))}
         </div>
       </motion.div>
@@ -730,7 +894,7 @@ const TICK = 9;
 // Ticks between one photo and the next on the ruler.
 const PER = 5;
 
-function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone }: { planId: string; planKey: string; who: string; photos: AlbumPhoto[]; nameOf: (w: string) => string; closing: boolean; onBack: () => void; onGone: () => void }) {
+function Person({ planId, planKey, who, photos, name, mine, closing, onBack, onGone }: { planId: string; planKey: string; who: string; photos: AlbumPhoto[]; name: string; mine?: { notMe: (id: string) => void; again: () => void; forget: () => void }; closing: boolean; onBack: () => void; onGone: () => void }) {
   const { t, format, locale } = useI18n();
   const reduce = useReduceMotion();
   const small = usePhotoUrls(planId, planKey, photos, true);
@@ -739,6 +903,39 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
   const near = useMemo(() => photos.slice(Math.max(0, at - 1), at + 2), [photos, at]);
   const full = usePhotoUrls(planId, planKey, near, false);
   const [big, setBig] = useState<string | null>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [saving, setSaving] = useState(false);
+  // All of them at once: handed to the phone (which can keep them with its own photos), or saved one after another.
+  const saveAll = async () => {
+    setSaving(true);
+    try {
+      const files: File[] = [];
+      for (const [i, p] of photos.entries()) {
+        const u = await photoUrl(planId, planKey, p.id, false);
+        if (u) files.push(new File([await (await fetch(u)).blob()], `photo-${i + 1}.jpg`, { type: "image/jpeg", lastModified: p.at }));
+      }
+      if (!files.length) return;
+      if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files })) await navigator.share({ files }).catch(() => undefined);
+      else
+        for (const f of files) {
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(f);
+          a.download = f.name;
+          a.click();
+          await new Promise((r) => setTimeout(r, 180));
+          URL.revokeObjectURL(a.href);
+        }
+      haptic("success");
+    } finally {
+      setSaving(false);
+    }
+  };
+  // One that isn't me after all: gone from here, and the one after it takes its place.
+  const drop1 = (id: string) => {
+    if (n <= 1) onBack();
+    else if (at === n - 1) go(at - 1);
+    mine?.notMe(id);
+  };
   const root = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
   const cards = useRef(new Map<number, HTMLElement>());
@@ -898,7 +1095,7 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
     if (!closing) return;
     cancelAnimationFrame(frame.current);
     const card = cards.current.get(at);
-    const fan = root.current?.parentElement?.querySelector<HTMLElement>(`[data-album-person="${CSS.escape(who)}"] [data-album-fan]`);
+    const fan = root.current?.parentElement?.querySelector<HTMLElement>(`[data-album-person="${CSS.escape(who === ME ? "me" : who)}"] [data-album-fan]`);
     if (reduce || !card || !fan) {
       const id = window.setTimeout(onGone, 180);
       return () => window.clearTimeout(id);
@@ -925,12 +1122,42 @@ function Person({ planId, planKey, who, photos, nameOf, closing, onBack, onGone 
   const words = { initial: reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(12px)", scale: 0.97 }, animate: closing ? { opacity: 0, filter: "blur(8px)", scale: 1 } : { opacity: 1, filter: "blur(0px)", scale: 1 } };
   return (
     <div ref={root} className="absolute inset-0 flex flex-col">
-      <div className="flex shrink-0 items-center px-3.5 pt-3.5">
+      <div className="flex shrink-0 items-center justify-between px-3.5 pt-3.5">
         <IconButton label={t("common.back")} icon={ChevronLeft} mirror onClick={onBack} />
+        {!closing && (
+          <span className="flex gap-2">
+            <IconButton label={t("chats.plan.saveAll")} icon={Download} onClick={() => void saveAll()} disabled={saving} data-album-save-all />
+            {mine && (
+              <IconButton
+                label={t("common.more")}
+                icon={Ellipsis}
+                aria-haspopup="menu"
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  setMenu({ x: r.right, y: r.bottom + 6 });
+                }}
+                data-album-me-more
+              />
+            )}
+          </span>
+        )}
       </div>
+      {mine && (
+        <ActionMenu
+          layer="z-[75]"
+          open={!!menu}
+          onClose={() => setMenu(null)}
+          anchor={menu}
+          items={[
+            { key: "no", label: t("chats.plan.meNo"), icon: UserX, onSelect: () => cur && drop1(cur.id) },
+            { key: "again", label: t("chats.plan.meAgain"), icon: ScanFace, onSelect: mine.again },
+            { key: "forget", label: t("chats.plan.meForget"), icon: Trash2, danger: true, onSelect: mine.forget },
+          ]}
+        />
+      )}
       <motion.div className="shrink-0 pt-0.5 text-center" {...words} transition={{ duration: closing ? 0.2 : 0.6, delay: closing ? 0 : 0.12 }}>
         <p dir="auto" className="truncate px-6 text-[21px] font-bold tracking-[-0.02em]">
-          {nameOf(who)}
+          {name}
         </p>
         <p className="mt-0.5 text-[14px] text-black/45 dark:text-white/50">{t("chats.plan.albumPersonSub", { count: format.number(n), days: dayCount(locale, days) })}</p>
       </motion.div>

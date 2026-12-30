@@ -1332,6 +1332,15 @@ impl Engine {
                         people.push(json!({ "who": s(&a, "who"), "at": a.get("at").cloned().unwrap_or(json!(0)), "answer": answer, "waiting": b(&a, "waiting") }));
                     }
                 }
+                // Each photo stands at when it was taken, where its sealed note says so (lib/plans.ts photoTime).
+                let mut album = wire.get("photos").cloned().unwrap_or(json!([]));
+                for p in album.as_array_mut().into_iter().flatten() {
+                    let added = p.get("at").and_then(|x| x.as_i64()).unwrap_or(0);
+                    let taken = p.get("meta").and_then(|m| m.as_str()).and_then(|m| secret::open_with(&key, m)).and_then(|m| m.get("t").and_then(|t| t.as_f64())).unwrap_or(0.0) as i64;
+                    if taken > added - 60 * 86_400_000 && taken < added + 3_600_000 {
+                        p["at"] = json!(taken.min(added));
+                    }
+                }
                 json!({
                     "plan": plan,
                     "people": people,
@@ -1339,7 +1348,7 @@ impl Engine {
                     "approve": b(&wire, "approve"),
                     "creator": wire.get("creator").cloned().unwrap_or(json!({})),
                     // Its photos (each {id, who, at}): the album, and the plan's own pictures among them.
-                    "photos": wire.get("photos").cloned().unwrap_or(json!([])),
+                    "photos": album,
                     "me": wire.get("me").cloned().unwrap_or(Value::Null),
                     "cancelled": b(&wire, "cancelled"),
                     "version": wire.get("version").cloned().unwrap_or(json!(0)),
@@ -1427,6 +1436,12 @@ impl Engine {
     /// with the plan's key, sent as one with the small copy's length first. Its maker's own photo is how a plan gets a
     /// background of its own (PlanBody.photo). JSON {id} or {code}.
     pub async fn plan_photo_add(&self, id: String, key: String, photo: Vec<u8>, thumb: Vec<u8>) -> String {
+        self.plan_photo_put(id, key, photo, thumb, Vec::new(), 0).await
+    }
+
+    /// One of the day's photos: as plan_photo_add, with a middling copy (empty: none) for finding faces in, between the other two,
+    /// and when it was taken (0: not known), sealed too.
+    pub async fn plan_photo_put(&self, id: String, key: String, photo: Vec<u8>, thumb: Vec<u8>, middle: Vec<u8>, taken: i64) -> String {
         let inner = self.inner.clone();
         self.rt
             .spawn(async move {
@@ -1435,8 +1450,19 @@ impl Engine {
                 };
                 let n = small.len();
                 let mut body = small;
+                let mut extra = vec![("X-Thumb-Bytes", n.to_string())];
+                if !middle.is_empty() {
+                    let Some(mid) = secret::seal_bytes_with(&key, &middle) else { return json!({ "code": "failed" }).to_string() };
+                    extra.push(("X-Middle-Bytes", mid.len().to_string()));
+                    body.extend_from_slice(&mid);
+                }
+                if taken > 0 {
+                    if let Some(meta) = secret::seal_with(&key, &json!({ "t": taken })) {
+                        extra.push(("X-Photo-Meta", meta));
+                    }
+                }
                 body.extend_from_slice(&full);
-                match inner.api.post_bytes_with(&format!("/api/plans/{id}/photos"), body, &[("X-Thumb-Bytes", n.to_string())]).await {
+                match inner.api.post_bytes_with(&format!("/api/plans/{id}/photos"), body, &extra).await {
                     Ok(v) if v.get("id").and_then(|x| x.as_str()).is_some() => json!({ "id": s(&v, "id") }).to_string(),
                     Ok(v) => json!({ "code": v.get("error").and_then(|e| e.as_str()).unwrap_or("failed") }).to_string(),
                     Err(_) => json!({ "code": "network" }).to_string(),
@@ -1494,13 +1520,30 @@ impl Engine {
 
     /// A plan's photo opened with its key (`small`: the grid's copy); empty when it can't be had.
     pub async fn plan_photo(&self, id: String, key: String, photo_id: String, small: bool) -> Vec<u8> {
+        self.plan_photo_sized(id, key, photo_id, if small { "?small" } else { "" }).await
+    }
+
+    /// A plan's photo in the size faces are looked for in.
+    pub async fn plan_photo_middle(&self, id: String, key: String, photo_id: String) -> Vec<u8> {
+        self.plan_photo_sized(id, key, photo_id, "?middle").await
+    }
+
+    /// Fetches what one of the website's own files holds, whole (the face networks); empty when it can't be had.
+    pub async fn site_file(&self, path: String) -> Vec<u8> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.get_bytes(&path).await.unwrap_or_default() }).await.unwrap_or_default()
+    }
+}
+
+impl Engine {
+    async fn plan_photo_sized(&self, id: String, key: String, photo_id: String, size: &'static str) -> Vec<u8> {
         let inner = self.inner.clone();
         self.rt
             .spawn(async move {
                 if !photo_id.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') || photo_id.len() != 16 {
                     return Vec::new();
                 }
-                let path = format!("/api/plans/{id}/photos/{photo_id}{}", if small { "?small" } else { "" });
+                let path = format!("/api/plans/{id}/photos/{photo_id}{size}");
                 match inner.api.get_bytes(&path).await {
                     Ok(b) => secret::open_bytes_with(&key, &b).unwrap_or_default(),
                     Err(_) => Vec::new(),
@@ -1510,6 +1553,10 @@ impl Engine {
             .unwrap_or_default()
     }
 
+}
+
+#[uniffi::export]
+impl Engine {
     /// Its maker calls a plan off (plan-api.ts callOffPlan), telling everyone who asked to hear. JSON {ok:true} or {code}.
     pub async fn plan_call_off(&self, id: String, key: String, note_title: String, note_body: String) -> String {
         let inner = self.inner.clone();

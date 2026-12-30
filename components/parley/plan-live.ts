@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { openAnswer, openPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import { openAnswer, openPhotoMeta, openPlan, photoTime, type PlanAnswer, type PlanBody } from "@/lib/plans";
 import { myResponder, readPlanWire, type PlanWire } from "./plan-api";
 
 // A plan kept up to date while it's on screen: read once, then asked again every few seconds while the page is in front (an
@@ -53,6 +53,9 @@ function remember(at: string, k: Known) {
   if (known.size > KNOWN_MAX) known.delete(known.keys().next().value!);
 }
 
+// When photos were taken, opened once each.
+const times = new Map<string, number>();
+
 // Whether a first answer from this person will wait to be let in.
 const waits = (wire: PlanWire, who: string) => (wire.approve && who !== wire.creator.id ? { waiting: true as const } : {});
 
@@ -88,6 +91,13 @@ export function usePlan(
       if (got === "gone") return setLive({ status: "gone" });
       if (got === "error") return setLive((l) => (l.status === "loading" ? { status: "error" } : l));
       const { wire } = got;
+      // Each photo stands at when it was taken, where its sealed note says so.
+      for (const p of wire.photos) {
+        if (!p.meta) continue;
+        let taken = times.get(p.meta);
+        if (taken === undefined) times.set(p.meta, (taken = (await openPhotoMeta(key, p.meta)).taken ?? 0));
+        p.at = photoTime(p.at, taken || undefined);
+      }
       let plan = planOf.current?.sealed === wire.body ? planOf.current.plan : null;
       if (!plan) {
         plan = await openPlan(key, wire.body);
