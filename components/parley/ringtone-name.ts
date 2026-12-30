@@ -1,5 +1,5 @@
 import type { Key } from "@/lib/i18n";
-import { DEFAULT_RINGTONE, PLUS_RINGTONES, isSoundRingtone, type RingtoneName } from "@/lib/ringtones";
+import { DEFAULT_RINGTONE, isRingtone, isSoundRingtone, type PlusRingtone, type RingtoneName } from "@/lib/ringtones";
 import { soundName } from "@/lib/sound-shelf";
 
 export function ringtoneKey(id: RingtoneName): Key {
@@ -9,13 +9,14 @@ export function ringtoneKey(id: RingtoneName): Key {
 // The name a ring shows on a row: Parley's own, one of Plus's, or a sound of the person's own (by the name it was given).
 export function ringtoneName(id: string, t: (k: Key) => string): string {
   if (isSoundRingtone(id)) return soundName(id) ?? t("settings.ringtone.yourSound");
-  return (PLUS_RINGTONES as readonly string[]).includes(id) || id === DEFAULT_RINGTONE ? t(ringtoneKey(id as RingtoneName)) : t(ringtoneKey(DEFAULT_RINGTONE));
+  return t(ringtoneKey(isRingtone(id) ? id : DEFAULT_RINGTONE));
 }
 
 // Each ringtone's cover sits on a colour of its own, chosen against its picture (plus-art.ts): soft where the picture is
 // strong, deep where it glows. "yours" is the tile that makes one from a video or a song.
 const bg = (light: string, deep: string) => `radial-gradient(130% 110% at 28% 8%, ${light}, ${deep})`;
-export const COVER_BG: Record<RingtoneName | "yours", string> = {
+export type CoverName = typeof DEFAULT_RINGTONE | PlusRingtone | "yours";
+export const COVER_BG: Record<CoverName, string> = {
   classic: bg("#34467e", "#141c3d"),
   marimba: bg("#e2f7ec", "#94d6b8"),
   harbour: bg("#e3f4ff", "#86c6ef"),

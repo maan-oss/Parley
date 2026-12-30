@@ -349,4 +349,79 @@ class FixShots {
         tap(compose.onAllNodesWithContentDescription(t("common.delete")).onLast())
         waitFor("two left") { runBlocking { repo.refresh() }; repo.engine.calls().size == 2 }; settle(1200); shot("cp-6"); check(compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isEmpty()) { "still shown" }
     }
+
+    /** The phone's own ringtones, as its media store lists them. */
+    class Media : android.content.ContentProvider() {
+        override fun onCreate() = true
+        override fun query(u: android.net.Uri, p: Array<out String>?, s: String?, a: Array<out String>?, o: String?): android.database.Cursor =
+            android.database.MatrixCursor(arrayOf("_id", "title", "title", "title_key")).apply { (if ("internal" in u.toString()) listOf("Bright morning", "Hey hey", "Pixel dust", "Shooting star", "Zen too") else emptyList()).forEachIndexed { i, n -> addRow(arrayOf<Any>(i + 11L, n, "content://media/internal/audio/media", n)) } }
+        override fun getType(u: android.net.Uri): String? = null
+        override fun insert(u: android.net.Uri, v: android.content.ContentValues?): android.net.Uri? = null
+        override fun delete(u: android.net.Uri, s: String?, a: Array<out String>?) = 0
+        override fun update(u: android.net.Uri, v: android.content.ContentValues?, s: String?, a: Array<out String>?) = 0
+    }
+
+    // Every ringtone is there to be heard, the picker's list picks and plays, the phone's own can be used, and a call rings once.
+    @Test fun ringtones() {
+        org.robolectric.Robolectric.buildContentProvider(Media::class.java).create("media")
+        org.robolectric.Shadows.shadowOf(ParleyApp.instance as android.app.Application).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+        begin(Tab.Chats)
+        val rings = app.parley.android.calls.Rings
+        for (n in rings.NAMES) {
+            val p = rings.pcm(n) ?: error("no sound: $n")
+            check(p.data.any { kotlin.math.abs(it.toInt()) > 8000 }) { "too quiet: $n" }
+            // It goes round with no jump: from its last sample to its first is no further than between any two others.
+            check(kotlin.math.abs(p.data.last() - p.data.first()) <= (1 until p.data.size).maxOf { kotlin.math.abs(p.data[it] - p.data[it - 1]) }) { "a click at the seam: $n ${p.data.first()} ${p.data.last()}" }
+        }
+        runBlocking { app.parley.android.ui.settings.RING_COVERS.keys.forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.runOnUiThread { app.parley.android.ui.settings.RingtoneSheet.open(repo) }
+        settle(1500); shot("ring-1-list")
+        tap(compose.onNodeWithText("Ripple")); waitFor("ripple kept") { repo.settings.value.optString("ringtone") == "ripple" }
+        check(rings.chosen() == "ripple")
+        settle(300); shot("ring-2-picked")
+        fun channelSound(): android.net.Uri? {
+            val nm = compose.activity.getSystemService(android.app.NotificationManager::class.java)
+            app.parley.android.push.Ring.show(compose.activity, org.json.JSONObject().put("tag", "call-x").put("name", "Hitarth Shah").put("ring", "1"))
+            val n = nm.activeNotifications.firstOrNull { it.tag == "call-x" } ?: error("no call alert")
+            check(n.notification.flags and android.app.Notification.FLAG_INSISTENT != 0)
+            check(nm.notificationChannels.count { it.id.startsWith("calls-ring-") } == 1)
+            return nm.getNotificationChannel(n.notification.channelId).sound.also { nm.cancel("call-x", 1) }
+        }
+        channelSound().toString().let { u -> check(compose.activity.resources.getResourceEntryName(u.substringAfterLast('/').toInt()) == "ring_ripple") { u + " " + compose.activity.resources.getResourceEntryName(u.substringAfterLast('/').toInt()) } }
+        rings.stopPreview()
+        compose.onNodeWithText("From this phone").performScrollTo(); settle(300)
+        tap(compose.onNodeWithText("From this phone")); settle(1500); shot("ring-3-phone")
+        tap(compose.onNodeWithText("Pixel dust")); settle(500)
+        check(rings.chosen().startsWith("phone:content://media/internal/audio/media/13")) { rings.chosen() }
+        check(channelSound().toString().startsWith("content://media/internal/audio/media/13"))
+        check(repo.settings.value.optString("ringtone") == "ripple") { "the account's stays as it was" }
+        shot("ring-4-phone-picked")
+        tap(compose.onNodeWithText("Back")); settle(1200); compose.onNodeWithText("Pixel dust").assertExists(); shot("ring-5-back")
+        tap(compose.onNodeWithText("Telephone")); waitFor("telephone kept") { repo.settings.value.optString("ringtone") == "telephone" }
+        check(rings.chosen() == "telephone")
+
+        // A call out of sight: the alert rings and the app doesn't; on screen the app does and the alert goes.
+        val ringer = app.parley.android.calls.Ringer
+        val nm = compose.activity.getSystemService(android.app.NotificationManager::class.java)
+        // (What ParleyApp does as the app comes and goes: the test's own process has no such moments.)
+        fun onScreen(yes: Boolean) { ParleyApp::class.java.getDeclaredField("foreground").apply { isAccessible = true }.setBoolean(ParleyApp.instance, yes); if (yes) ringer.shown() }
+        onScreen(true)
+        ringer.start("call-y"); check(ringer.sounding) { "rings on screen" }
+        check(ringer.hush() && !ringer.sounding) { "a volume key silences it" }
+        ringer.stop()
+        onScreen(false)
+        app.parley.android.push.Ring.show(ParleyApp.instance, org.json.JSONObject().put("tag", "call-z").put("name", "Hitarth Shah").put("ring", "1"))
+        ringer.start("call-z"); Thread.sleep(3500); check(!ringer.sounding) { "rang twice" }
+        check(nm.activeNotifications.any { it.tag == "call-z" })
+        onScreen(true)
+        waitFor("rings on screen") { ringer.sounding }
+        check(nm.activeNotifications.none { it.tag == "call-z" }) { "the alert goes" }
+        ringer.stop(); check(!ringer.sounding)
+        // With no alert come for it, the app rings after all.
+        onScreen(false)
+        ringer.start("call-w"); check(!ringer.sounding); Thread.sleep(3500); check(ringer.sounding) { "silent without an alert" }
+        ringer.stop()
+        onScreen(true)
+    }
 }

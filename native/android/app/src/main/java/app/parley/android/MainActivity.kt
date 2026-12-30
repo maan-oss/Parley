@@ -91,6 +91,10 @@ class MainActivity : ComponentActivity() {
     }
     private var lockWatch: kotlinx.coroutines.Job? = null
 
+    /** A volume key while a call rings silences it, as with the phone's own calls. */
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent?): Boolean =
+        if ((keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP) && app.parley.android.calls.Ringer.hush()) true else super.onKeyDown(keyCode, event)
+
     override fun onStart() {
         super.onStart()
         app.parley.android.data.AppLock.back()

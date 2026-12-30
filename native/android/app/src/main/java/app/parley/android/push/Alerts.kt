@@ -110,12 +110,13 @@ object Ring {
     // One channel per ringtone, as a channel's sound is fixed once made: the one in use is made when needed and the others go.
     // A sound of one's own can't be a channel's sound, so it rings here with Parley's own.
     private fun channel(context: Context, nm: NotificationManager): String {
-        val ring = runCatching { app.parley.android.calls.Rings.chosen() }.getOrDefault("classic").takeIf { it in app.parley.android.calls.Rings.NAMES } ?: "classic"
+        val ring = runCatching { app.parley.android.calls.Rings.chosen() }.getOrDefault("classic").takeIf { it in app.parley.android.calls.Rings.NAMES || app.parley.android.calls.PhoneRings.isPhone(it) } ?: "classic"
+        val phones = app.parley.android.calls.PhoneRings.isPhone(ring)
         // Its sound's resource number in the name too: a new build can number it differently, and the channel then follows.
-        val id = "calls-ring-2-$ring-${app.parley.android.calls.Rings.rawId(ring)}"
+        val id = if (phones) "calls-ring-2-phone-${ring.hashCode()}" else "calls-ring-3-$ring-${app.parley.android.calls.Rings.rawId(ring)}"
         if (Build.VERSION.SDK_INT < 26) return id
         if (nm.getNotificationChannel(id) == null) {
-            val sound = android.net.Uri.parse("android.resource://${context.packageName}/${app.parley.android.calls.Rings.rawId(ring)}")
+            val sound = if (phones) app.parley.android.calls.PhoneRings.uriOf(ring) else android.net.Uri.parse("android.resource://${context.packageName}/${app.parley.android.calls.Rings.rawId(ring)}")
             nm.createNotificationChannel(NotificationChannel(id, t("notices.native.callsChannel"), NotificationManager.IMPORTANCE_HIGH).apply {
                 description = t("notices.native.callsChannelNote")
                 setSound(sound, android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION_RINGTONE).setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
@@ -127,10 +128,10 @@ object Ring {
         return id
     }
 
-    fun show(context: Context, fields: JSONObject) {
+    fun show(context: Context, fields: JSONObject, again: Boolean = false) {
         if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         val nm = context.getSystemService(NotificationManager::class.java)
-        val CHANNEL = channel(context, nm)
+        val CHANNEL = try { channel(context, nm) } catch (e: SecurityException) { app.parley.android.calls.PhoneRings.choose(null); channel(context, nm) }
         val tag = fields.optString("tag", "call")
         // A group's call (tag "group-call-<chat>"): Join opens the app, which joins it once it hears it is live.
         val groupChat = if (tag.startsWith("group-call-")) tag.removePrefix("group-call-") else null
@@ -174,7 +175,13 @@ object Ring {
             .build()
         // The ringtone is one short phrase: it comes round again until the call is answered, declined or over.
         n.flags = n.flags or android.app.Notification.FLAG_INSISTENT
-        NotificationManagerCompat.from(context).notify(tag, 1, n)
+        app.parley.android.calls.Ringer.alerted(tag)
+        // A ringtone of the phone's that Android won't let another app ring with: never at the cost of the call, which rings with Parley's.
+        try { NotificationManagerCompat.from(context).notify(tag, 1, n) } catch (e: SecurityException) {
+            if (again) return
+            app.parley.android.calls.PhoneRings.choose(null)
+            show(context, fields, again = true)
+        }
     }
 }
 

@@ -32,16 +32,20 @@ import kotlin.math.sqrt
  * a new one stopping the one before); an incoming call loops the chosen one until it is answered.
  */
 object Rings {
-    val NAMES = listOf("classic", "marimba", "harbour", "orbit", "pebbles", "lantern", "parade", "kite", "carnival", "murmur", "clockwork")
+    val NAMES = listOf("classic", "marimba", "harbour", "orbit", "pebbles", "lantern", "parade", "kite", "carnival", "murmur", "clockwork", "glass", "ripple", "pulse", "horizon", "telephone", "digital")
+
+    /** Everyone's, in the order the list has them; the others are Plus's. */
+    val OPEN = listOf("classic", "glass", "ripple", "pulse", "horizon", "telephone", "digital")
 
     // ringtone-sounds.ts RINGTONE_SPECS: each phrase's length, in seconds.
     private val PERIOD = mapOf(
-        "classic" to 4.285714, "marimba" to 3.809524, "harbour" to 5.000000, "orbit" to 3.870968, "pebbles" to 4.444444, "lantern" to 6.923077, "parade" to 4.000000, "kite" to 5.000000, "carnival" to 4.137931, "murmur" to 5.000000, "clockwork" to 4.000000,
+        "classic" to 4.285714, "marimba" to 3.809524, "harbour" to 5.000000, "orbit" to 3.870968, "pebbles" to 4.444444, "lantern" to 6.923077, "parade" to 4.000000, "kite" to 5.000000, "carnival" to 4.137931, "murmur" to 5.000000, "clockwork" to 4.000000, "glass" to 3.75, "ripple" to 4.8, "pulse" to 4.0, "horizon" to 5.454545, "telephone" to 4.0, "digital" to 3.6,
     )
     private val RAW = mapOf(
         "classic" to R.raw.ring_classic, "marimba" to R.raw.ring_marimba, "harbour" to R.raw.ring_harbour, "orbit" to R.raw.ring_orbit,
         "pebbles" to R.raw.ring_pebbles, "lantern" to R.raw.ring_lantern, "parade" to R.raw.ring_parade, "kite" to R.raw.ring_kite,
         "carnival" to R.raw.ring_carnival, "murmur" to R.raw.ring_murmur, "clockwork" to R.raw.ring_clockwork,
+        "glass" to R.raw.ring_glass, "ripple" to R.raw.ring_ripple, "pulse" to R.raw.ring_pulse, "horizon" to R.raw.ring_horizon, "telephone" to R.raw.ring_telephone, "digital" to R.raw.ring_digital,
     )
 
     /** A ringtone's sound file, by its resource number (the release build shortens resource names, so never by name). */
@@ -71,8 +75,8 @@ object Rings {
                 // Kept as plain one-channel WAV: read straight, nothing to decode.
                 val wav = ParleyApp.instance.resources.openRawResource(res).use { it.readBytes() }
                 val read = readWav(wav) ?: return null
-                // Exactly one phrase, so the loop has no seam.
-                val n = (PERIOD.getValue(id) * read.rate).roundToInt()
+                // Exactly one phrase, so the loop has no seam. (The file is that long; a sample over, from rounding, was a click each time round.)
+                val n = (PERIOD.getValue(id) * read.rate).roundToInt().let { if (kotlin.math.abs(it - read.data.size) <= 2) read.data.size else it }
                 Pcm(read.rate, ShortArray(n) { i -> if (i < read.data.size) read.data[i] else 0 })
             }
         }.getOrNull() ?: return null
@@ -148,10 +152,13 @@ object Rings {
         stopPreview()
         _playing.value = id
         Thread {
-            val p = pcm(id) ?: pcm("classic")
+            val p = if (PhoneRings.isPhone(id)) null else pcm(id) ?: pcm("classic")
             if (p == null) return@Thread run { if (!fallback(id, mine, loop = false)) { if (mine == seq) _playing.value = null } }
             if (mine != seq) return@Thread
-            val t = track(p, AudioAttributes.USAGE_MEDIA, false) ?: return@Thread run { if (mine == seq) _playing.value = null }
+            // A phrase is cut to go round and round, so heard once it is eased in and out over a few milliseconds (no click).
+            val ease = min(p.rate / 200, p.data.size / 2)
+            val once = Pcm(p.rate, ShortArray(p.data.size) { i -> val k = min(i, p.data.size - 1 - i); if (k >= ease) p.data[i] else (p.data[i] * k / ease).toShort() })
+            val t = track(once, AudioAttributes.USAGE_MEDIA, false) ?: return@Thread run { if (mine == seq) _playing.value = null }
             synchronized(this) {
                 if (mine != seq) return@Thread t.release()
                 preview = t
@@ -183,7 +190,8 @@ object Rings {
         val m = runCatching {
             android.media.MediaPlayer().apply {
                 setAudioAttributes(AudioAttributes.Builder().setUsage(usage).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build())
-                if (isSound(id)) setDataSource(soundPath(id) ?: return false)
+                if (PhoneRings.isPhone(id)) setDataSource(ctx, PhoneRings.uriOf(id))
+                else if (isSound(id)) setDataSource(soundPath(id) ?: return false)
                 else { val fd = ctx.resources.openRawResourceFd(RAW[id] ?: R.raw.ring_classic); setDataSource(fd.fileDescriptor, fd.startOffset, fd.length); fd.close() }
                 isLooping = loop
                 prepare()
@@ -218,6 +226,8 @@ object Rings {
         val am = ParleyApp.instance.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         if (am.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
         Thread {
+            // One of the phone's own is played by the phone; gone from it since, it rings with Parley's.
+            if (PhoneRings.isPhone(id) && fallback(id, 0, loop = true)) return@Thread
             val p = pcm(id) ?: pcm("classic") ?: return@Thread run { fallback(id, 0, loop = true) }
             val t = track(p, AudioAttributes.USAGE_NOTIFICATION_RINGTONE, true) ?: return@Thread run { fallback(id, 0, loop = true) }
             synchronized(this) {
@@ -245,6 +255,7 @@ object Rings {
                 ?.let { app.parley.android.ui.chats.FolderLooks.setting(it, "ringtone") }
         }
         if (listed != null && isChoice(listed)) return listed
+        PhoneRings.chosen.value?.let { return it }
         val app = runCatching { ParleyApp.instance.repo.settings.value.optString("ringtone", "classic") }.getOrDefault("classic")
         return if (isChoice(app)) app else "classic"
     }

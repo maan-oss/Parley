@@ -1,6 +1,6 @@
 // Parley's call ringtones, rendered offline: one phrase each that loops without a seam (the phrase is played three times
 // through the reverb and the middle one kept, so its tail wraps into its own start). Written as WAV (mono, 16-bit) for the
-// app's res/raw and for the website to encode (public/sounds/rings, AAC).
+// app's res/raw and for the website to encode (public/ringtones: 48000, then ffmpeg -c:a aac -b:a 112k; raise the ?v= in ringtone-sounds.ts).
 //
 //   gcc -O2 -o /tmp/ringtones scripts/ringtones.c -lm && /tmp/ringtones <out-dir> [rate]
 //
@@ -408,16 +408,18 @@ static void orbit(double t) {
   double s = B(124) / 4;
   int arp[16] = {69, 72, 76, 81, 76, 72, 69, 72, 65, 69, 72, 77, 72, 69, 65, 69};
   int arp2[16] = {67, 71, 74, 79, 74, 71, 67, 71, 64, 67, 72, 76, 79, 76, 72, 76};
-  for (int i = 0; i < 16; i++) synthpluck(t + i * s, arp[i], 0.2f, s * 0.8);
-  for (int i = 0; i < 16; i++) synthpluck(t + (16 + i) * s, arp2[i], 0.2f, s * 0.8);
-  for (int i = 0; i < 8; i++) kick(t + i * 4 * s, 0.55f);
+  for (int i = 0; i < 16; i++) synthpluck(t + i * s, arp[i], 0.34f, s * 0.9);
+  for (int i = 0; i < 16; i++) synthpluck(t + (16 + i) * s, arp2[i], 0.34f, s * 0.9);
+  for (int i = 0; i < 8; i++) kick(t + i * 4 * s, 0.24f);
   for (int i = 0; i < 4; i++) clap(t + (i * 8 + 4) * s, 0.32f);
   for (int i = 0; i < 16; i++) hat(t + (i * 2 + 1) * s, 0.06f, 0.025);
+  // An octave up, glassy, on the turn of the tune.
+  for (int i = 0; i < 16; i += 4) { bell(t + i * s, arp[i] + 12, 0.07f, 0.5, 2.0, 1.0, 0.4f); bell(t + (16 + i) * s, arp2[i] + 12, 0.07f, 0.5, 2.0, 1.0, 0.4f); }
   double c1[] = {57, 60, 64}, c2[] = {53, 57, 60}, c3[] = {55, 59, 62}, c4[] = {52, 55, 60};
   pad(t, c1, 3, 8 * s, 0.05f, 1200); pad(t + 8 * s, c2, 3, 8 * s, 0.05f, 1200);
   pad(t + 16 * s, c3, 3, 8 * s, 0.05f, 1200); pad(t + 24 * s, c4, 3, 8 * s, 0.05f, 1200);
   int bs[4] = {33, 29, 31, 28};
-  for (int k = 0; k < 4; k++) for (int j = 0; j < 4; j++) bass(t + (k * 8 + j * 2) * s, bs[k], j % 2 ? 0.1f : 0.16f, s * 1.5);
+  for (int k = 0; k < 4; k++) for (int j = 0; j < 4; j++) bass(t + (k * 8 + j * 2) * s, bs[k], j % 2 ? 0.05f : 0.08f, s * 1.5);
 }
 
 // Pebbles: a playful kalimba tune skipping up and down, with a soft clap on the off-beats.
@@ -495,12 +497,12 @@ static void carnival(double t) {
 static void murmur(double t) {
   double b = B(72);
   double c1[] = {50, 57, 62, 66}, c2[] = {47, 54, 59, 62}, c3[] = {43, 50, 55, 59}, c4[] = {45, 52, 57, 61};
-  pad(t, c1, 4, 1.6 * b, 0.07f, 900); pad(t + 1.5 * b, c2, 4, 1.6 * b, 0.07f, 900);
-  pad(t + 3 * b, c3, 4, 1.6 * b, 0.07f, 900); pad(t + 4.5 * b, c4, 4, 1.4 * b, 0.07f, 900);
+  pad(t, c1, 4, 1.6 * b, 0.03f, 1400); pad(t + 1.5 * b, c2, 4, 1.6 * b, 0.03f, 1400);
+  pad(t + 3 * b, c3, 4, 1.6 * b, 0.03f, 1400); pad(t + 4.5 * b, c4, 4, 1.4 * b, 0.03f, 1400);
   double mel[][2] = {{0, 78}, {0.75, 81}, {1.5, 79}, {2.25, 78}, {3, 74}, {3.75, 76}, {4.5, 73}, {5.25, 76}};
-  for (int i = 0; i < 8; i++) bell(t + mel[i][0] * b, mel[i][1], 0.09f, 1.3, 2.0, 1.0, 0.55f);
-  for (int i = 0; i < 8; i++) kalimba(t + mel[i][0] * b + 0.375 * b, mel[i][1] - 12, 0.08f);
-  bass(t, 38, 0.13f, 1.4 * b); bass(t + 1.5 * b, 35, 0.12f, 1.4 * b); bass(t + 3 * b, 31, 0.13f, 1.4 * b); bass(t + 4.5 * b, 33, 0.12f, 1.4 * b);
+  for (int i = 0; i < 8; i++) bell(t + mel[i][0] * b, mel[i][1], 0.2f, 1.3, 2.0, 1.0, 0.55f);
+  for (int i = 0; i < 8; i++) kalimba(t + mel[i][0] * b + 0.375 * b, mel[i][1] - 12, 0.12f);
+  bass(t, 38, 0.06f, 1.4 * b); bass(t + 1.5 * b, 35, 0.055f, 1.4 * b); bass(t + 3 * b, 31, 0.06f, 1.4 * b); bass(t + 4.5 * b, 33, 0.055f, 1.4 * b);
 }
 
 // Clockwork: a tick and a tock keep time while a glockenspiel winds up a tune and a chime answers.
@@ -518,6 +520,113 @@ static void clockwork(double t) {
   for (int i = 0; i < 4; i++) kick(t + i * 8 * s, 0.3f);
 }
 
+// ----- Everyone's six -----
+
+// Glass: struck glass and wood together, a quick tune that skips over the beat, as phones have rung since they went to touch.
+static void glass(double t) {
+  double s = B(128) / 4;
+  int mel[32] = {76, 0, 83, 0, 80, 0, 0, 83, 88, 0, 83, 0, 80, 83, 0, 0,
+                 73, 0, 80, 0, 76, 0, 0, 80, 85, 0, 83, 0, 80, 78, 0, 0};
+  for (int i = 0; i < 32; i++) if (mel[i]) {
+    float v = i % 8 == 0 ? 1.f : 0.8f;
+    marimba(t + i * s, mel[i], 0.34f * v);
+    glock(t + i * s, mel[i] + 12, 0.055f * v);
+    celesta(t + i * s, mel[i], 0.13f * v);
+  }
+  // The answer, softer and lower, in the gaps.
+  int low[8] = {64, 68, 71, 68, 61, 64, 69, 66};
+  for (int i = 0; i < 8; i++) marimba(t + (i * 4 + 2) * s, low[i], 0.2f);
+  int bs[4] = {40, 40, 33, 35};
+  for (int k = 0; k < 4; k++) bass(t + k * 8 * s, bs[k], 0.15f, 6 * s);
+  double c1[] = {64, 68, 71}, c2[] = {61, 64, 69}, c3[] = {59, 63, 66};
+  pad(t, c1, 3, 16 * s, 0.022f, 1900); pad(t + 16 * s, c2, 3, 8 * s, 0.022f, 1900); pad(t + 24 * s, c3, 3, 8 * s, 0.022f, 1900);
+}
+
+// Ripple: a run of notes let go upwards like rings on water, four times, each from a new place, and left to ring.
+static void ripple(double t) {
+  double bar = 1.2, d = 0.075;
+  int run[4][7] = {{62, 69, 74, 78, 81, 85, 90}, {59, 66, 71, 74, 78, 81, 86}, {55, 62, 67, 71, 74, 78, 83}, {57, 64, 69, 73, 76, 81, 85}};
+  for (int k = 0; k < 4; k++) {
+    for (int i = 0; i < 7; i++) {
+      double at = t + k * bar + i * d;
+      celesta(at, run[k][i], 0.13f + 0.018f * i);
+      kalimba(at, run[k][i], 0.13f);
+    }
+    // One drop falls back after the run.
+    bell(t + k * bar + 9.5 * d, run[k][4] + 12, 0.05f, 0.7, 2.0, 0.9, 0.6f);
+    bell(t + k * bar + 12 * d, run[k][3] + 12, 0.035f, 0.7, 2.0, 0.9, 0.6f);
+    bass(t + k * bar, run[k][0] - 24 + (run[k][0] < 58 ? 12 : 0), 0.12f, bar * 0.8);
+  }
+}
+
+// Pulse: soft synth plucks bouncing between two hands over a light kick, bright and even, as Android phones like it.
+static void pulse(double t) {
+  double s = B(120) / 4;
+  int hi[32] = {81, 0, 0, 78, 0, 0, 81, 0, 83, 0, 0, 81, 0, 78, 0, 0,
+                79, 0, 0, 74, 0, 0, 79, 0, 81, 0, 0, 79, 0, 76, 78, 0};
+  int lo[8][3] = {{62, 66, 69}, {62, 66, 69}, {59, 62, 66}, {59, 62, 66}, {55, 59, 62}, {55, 59, 62}, {57, 61, 64}, {57, 61, 64}};
+  for (int i = 0; i < 32; i++) if (hi[i]) {
+    synthpluck(t + i * s, hi[i], 0.24f, s * 1.6);
+    kalimba(t + i * s, hi[i], 0.16f);
+  }
+  for (int k = 0; k < 8; k++) for (int n = 0; n < 3; n++) synthpluck(t + (k * 4 + 2) * s, lo[k][n], 0.085f, s * 1.1);
+  for (int i = 0; i < 8; i++) kick(t + i * 4 * s, 0.4f);
+  for (int i = 0; i < 16; i++) hat(t + (i * 2 + 1) * s, 0.03f, 0.018);
+  int bs[4] = {38, 35, 31, 33};
+  for (int k = 0; k < 4; k++) { bass(t + k * 8 * s, bs[k], 0.16f, 3 * s); bass(t + (k * 8 + 5) * s, bs[k] + 12, 0.1f, 2 * s); }
+}
+
+// Horizon: an electric piano, unhurried, over open chords.
+static void horizon(double t) {
+  double b = B(88);
+  double mel[][3] = {{0, 74, 0.75}, {0.75, 76, 0.25}, {1, 78, 1}, {2, 81, 0.75}, {2.75, 78, 0.25}, {3, 76, 1},
+                     {4, 74, 0.75}, {4.75, 76, 0.25}, {5, 78, 0.5}, {5.5, 83, 0.5}, {6, 81, 1.5}, {7.5, 76, 0.5}};
+  for (int i = 0; i < 12; i++) {
+    epiano(t + mel[i][0] * b, mel[i][1], 0.26f, mel[i][2] * b);
+    bell(t + mel[i][0] * b, mel[i][1] + 12, 0.02f, 0.7, 2.0, 0.8, 0.5f);
+  }
+  double ch[4][4] = {{50, 57, 61, 66}, {47, 54, 57, 62}, {43, 50, 54, 59}, {45, 52, 59, 61}};
+  for (int k = 0; k < 4; k++) {
+    for (int n = 0; n < 4; n++) epiano(t + (k * 2 + n * 0.03) * b, ch[k][n], 0.1f, 1.8 * b);
+    pad(t + k * 2 * b, ch[k], 4, 2 * b, 0.03f, 1300);
+    bass(t + k * 2 * b, ch[k][0] - 12, 0.12f, 1.7 * b);
+  }
+}
+
+// Telephone: a real one. A clapper runs between two brass gongs, twenty-odd times a second, then the quiet before it rings again.
+static void gong(double at, double f, float v) {
+  static const Partial p[] = {{1, 1, 0.5}, {2.71, 0.6, 0.3}, {5.15, 0.32, 0.16}, {1.51, 0.18, 0.4}, {8.3, 0.1, 0.06}};
+  modal(at, f, v, p, 5, 1.4, 0.2f, 0.0006);
+}
+static void telephone(double t) {
+  for (int r = 0; r < 2; r++)
+    for (int i = 0; i < 20; i++) {
+      double at = t + r * 1.15 + i * 0.042;
+      float v = 0.2f * (0.9f + 0.1f * (float)sin(i * 2.4));
+      gong(at, i % 2 ? 1180 : 940, v);
+      int s0 = (int)(at * SR);
+      for (int k = 0; k < SR * 0.003; k++) put(s0 + k, noise() * 0.05f, 0.05f);
+    }
+}
+
+// Digital: the trill of a desk phone, two tones chasing each other, rounded so it is clear and not harsh.
+static void digital(double t) {
+  for (int r = 0; r < 2; r++) {
+    double at = t + r * 0.95;
+    int n = (int)(0.64 * SR), s0 = (int)(at * SR);
+    double ph = 0, f = 0;
+    for (int i = 0; i < n; i++) {
+      double x = (double)i / SR;
+      double want = ((int)(x / 0.04)) % 2 ? 1318.5 : 1046.5;
+      f += (want - f) * 0.02; // each tone runs into the next rather than clicking over
+      ph += 2 * PI * f / SR;
+      double env = fmin(1, x / 0.006) * fmin(1, (0.64 - x) / 0.05);
+      double within = 0.72 + 0.28 * exp(-fmod(x, 0.04) / 0.018);
+      put(s0 + i, (float)((sin(ph) + 0.22 * sin(3 * ph) + 0.07 * sin(5 * ph)) * env * within * 0.3), 0.16f);
+    }
+  }
+}
+
 static const Ring RINGS[] = {
   {"classic", 8 * 60.0 / 112, classic, 0.82f, 0.3f, 0.9f},
   {"marimba", 32 * 60.0 / 126 / 4, marimba_ring, 0.78f, 0.35f, 0.7f},
@@ -530,6 +639,12 @@ static const Ring RINGS[] = {
   {"carnival", 32 * 60.0 / 116 / 4, carnival, 0.76f, 0.35f, 0.65f},
   {"murmur", 6 * 60.0 / 72, murmur, 0.9f, 0.2f, 1.1f},
   {"clockwork", 32 * 60.0 / 120 / 4, clockwork, 0.8f, 0.3f, 0.8f},
+  {"glass", 32 * 60.0 / 128 / 4, glass, 0.8f, 0.3f, 0.75f},
+  {"ripple", 4.8, ripple, 0.86f, 0.25f, 1.0f},
+  {"pulse", 32 * 60.0 / 120 / 4, pulse, 0.78f, 0.35f, 0.7f},
+  {"horizon", 8 * 60.0 / 88, horizon, 0.85f, 0.3f, 0.9f},
+  {"telephone", 4.0, telephone, 0.7f, 0.45f, 0.4f},
+  {"digital", 3.6, digital, 0.7f, 0.45f, 0.4f},
 };
 
 static void write_wav(const char *path, const float *x, int n, int rate) {
@@ -565,10 +680,33 @@ int main(int argc, char **argv) {
       hp = a * (hp + x - lastx); lastx = x;
       if (i >= P) one[i - P] = (float)hp;
     }
-    // Loudness: every ring brought to the same RMS, then a soft limit so no peak clips.
-    double sq = 0; for (int i = 0; i < P; i++) sq += one[i] * one[i];
-    double rms = sqrt(sq / P), gain = 0.16 / (rms + 1e-9);
-    for (int i = 0; i < P; i++) { double y = one[i] * gain; one[i] = (float)(tanh(y * 1.1) / tanh(1.1) * 0.94); }
+    // Loudness as a phone's speaker gives it: what is under about 400 Hz hardly comes out of one, so it isn't counted (an even level
+    // over everything left the two with the most bass far quieter than the rest). One that rings and rests is measured where it rings.
+    double hx = 0, hy = 0, h2x = 0, h2y = 0, ha = exp(-2 * PI * 400 / SR);
+    int w = SR / 20, m = P / w;
+    double *e = calloc(m + 1, sizeof(double)), top = 0, sum = 0; int loud = 0;
+    for (int i = -SR / 2; i < m * w; i++) {
+      double x = one[((i % P) + P) % P];
+      hy = ha * (hy + x - hx); hx = x;
+      h2y = ha * (h2y + hy - h2x); h2x = hy;
+      if (i >= 0) e[i / w] += h2y * h2y / w;
+    }
+    for (int k = 0; k < m; k++) if (e[k] > top) top = e[k];
+    for (int k = 0; k < m; k++) if (e[k] > top * 0.05) { sum += e[k]; loud++; }
+    double gain = 0.2 / (sqrt(sum / loud) + 1e-9);
+    free(e);
+    // A limiter that sees a peak coming (4 ms) and lets go slowly, round the loop, so nothing clips and nothing is squashed.
+    int look = SR / 250; double g = 1, rel = 1 - exp(-1.0 / (0.09 * SR)), att = 1 - exp(-1.0 / (0.0012 * SR));
+    float *lim = malloc(P * sizeof(float));
+    double *need = malloc(P * sizeof(double));
+    for (int i = 0; i < P; i++) { double y = fabs(one[i] * gain); need[i] = y > 0.9 ? 0.9 / y : 1; }
+    for (int i = -P; i < P; i++) {
+      double want = 1;
+      for (int k = 0; k <= look; k += 4) { double q = need[((i + k) % P + P) % P]; if (q < want) want = q; }
+      g += (want - g) * (want < g ? att : rel);
+      if (i >= 0) { double y = one[i] * gain * g; lim[i] = (float)(fabs(y) > 0.95 ? copysign(0.95, y) : y); }
+    }
+    memcpy(one, lim, P * sizeof(float)); free(lim); free(need);
     // Down to the output rate: a windowed-sinc low-pass then pick (rates that divide 48k: 24000, 16000; else linear).
     int out_n = (int)((long long)P * rate / SR);
     float *out = malloc(out_n * sizeof(float));

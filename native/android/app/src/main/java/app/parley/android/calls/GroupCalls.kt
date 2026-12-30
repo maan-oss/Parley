@@ -627,15 +627,11 @@ object GroupCalls {
     }
 
     private fun ring() {
-        Rings.startRing(Rings.chosen())
-        val vib = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(VibratorManager::class.java)?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
-        vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 700, 900), 0))
+        Ringer.start("group-call-" + (_view.value?.chatId ?: return))
     }
 
     private fun stopRinging() {
-        Rings.stopRing()
+        Ringer.stop()
         ringJob?.cancel()
-        val vib = if (Build.VERSION.SDK_INT >= 31) context.getSystemService(VibratorManager::class.java)?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
-        vib?.cancel()
     }
 }

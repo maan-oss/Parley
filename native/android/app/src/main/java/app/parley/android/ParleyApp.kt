@@ -33,6 +33,7 @@ class ParleyApp : Application() {
             override fun onStart(owner: LifecycleOwner) {
                 foreground = true
                 app.parley.android.data.Front.shown(true)
+                app.parley.android.calls.Ringer.shown()
                 repo.foreground(true)
             }
             override fun onStop(owner: LifecycleOwner) {

@@ -250,7 +250,7 @@ object PlusDrawers {
     private fun RingtonesBody(close: () -> Unit) {
         val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
         val ring = settings.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
-        RingtoneWall(ring, plus = true, onLocked = {}, reopen = { open("ringtones") }) { v -> save(JSONObject().put("ringtone", v)) }
+        RingtoneWall(app.parley.android.calls.PhoneRings.chosen.value ?: ring, plus = true, onLocked = {}, reopen = { open("ringtones") }) { v -> keepRingtone(v) { save(JSONObject().put("ringtone", it)) } }
     }
 
     // ----- Lists -----

@@ -728,7 +728,8 @@ fun NotificationsScreen(nav: Navigator) {
             val ring = s.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
             val ownSounds by OwnSounds.list.collectAsStateWithLifecycle()
             LaunchedEffect(Unit) { OwnSounds.refresh() }
-            val ringName = if (app.parley.android.calls.Rings.isSound(ring)) ownSounds.firstOrNull { "sound:${it.id}" == ring }?.name?.ifBlank { null } ?: t("settings.ringtone.yourSound") else t("settings.ringtone.$ring")
+            val phones by app.parley.android.calls.PhoneRings.chosen.collectAsStateWithLifecycle()
+            val ringName = phones?.let { p -> remember(p) { app.parley.android.calls.PhoneRings.name(p) } } ?: if (app.parley.android.calls.Rings.isSound(ring)) ownSounds.firstOrNull { "sound:${it.id}" == ring }?.name?.ifBlank { null } ?: t("settings.ringtone.yourSound") else t("settings.ringtone.$ring")
             SettingRow(Lucide.phoneIncoming, t("settings.ringtone.title"), value = ringName, last = true) { RingtoneSheet.open(repo) }
         }
     }
@@ -742,7 +743,7 @@ object RingtoneSheet {
             val ring = settings.optString("ringtone", "classic").takeIf { app.parley.android.calls.Rings.isChoice(it) } ?: "classic"
             // Plus's ringtones are Plus's: the others show, chosen only with it.
             val plus = remember { app.parley.android.ui.settings.hasPlus() }
-            RingtoneWall(ring, plus, onLocked = { close(); PlusOffer.open("ringtones", plusNow = false) }, reopen = { open(repo) }) { v -> repo.changeSettings(JSONObject().put("ringtone", v)) }
+            RingtoneWall(app.parley.android.calls.PhoneRings.chosen.value ?: ring, plus, onLocked = { close(); PlusOffer.open("ringtones", plusNow = false) }, reopen = { open(repo) }) { v -> keepRingtone(v) { repo.changeSettings(JSONObject().put("ringtone", it)) } }
         }
     }
 }

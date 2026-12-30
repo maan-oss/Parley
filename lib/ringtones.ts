@@ -1,13 +1,16 @@
 // Call ringtones: the ring an incoming call plays while Parley is open (components/parley/tones.ts makes each one with the Web
-// Audio API, no sound files). "classic" is everyone's; the ten after it come with Parley Plus, as WhatsApp Plus has ten.
+// Audio API, no sound files). "classic" and six more are everyone's, in a plain list as a phone has them; ten others come with Parley Plus, as WhatsApp Plus has ten.
 // The app has one (Settings → Notifications), a chat can have its own (Chat info → Notifications), and a list can set one
 // for all its chats (lib/folders.ts, listSetting). The server and the app both read the ids here.
 
 export const DEFAULT_RINGTONE = "classic";
+export const FREE_RINGTONES = ["glass", "ripple", "pulse", "horizon", "telephone", "digital"] as const;
 export const PLUS_RINGTONES = ["marimba", "harbour", "orbit", "pebbles", "lantern", "parade", "kite", "carnival", "murmur", "clockwork"] as const;
 export type PlusRingtone = (typeof PLUS_RINGTONES)[number];
-export type RingtoneName = typeof DEFAULT_RINGTONE | PlusRingtone;
-export const RINGTONES: readonly RingtoneName[] = [DEFAULT_RINGTONE, ...PLUS_RINGTONES];
+export type RingtoneName = typeof DEFAULT_RINGTONE | (typeof FREE_RINGTONES)[number] | PlusRingtone;
+// Everyone's, Parley's own first.
+export const OPEN_RINGTONES: readonly RingtoneName[] = [DEFAULT_RINGTONE, ...FREE_RINGTONES];
+export const RINGTONES: readonly RingtoneName[] = [...OPEN_RINGTONES, ...PLUS_RINGTONES];
 
 export function isRingtone(id: unknown): id is RingtoneName {
   return typeof id === "string" && (RINGTONES as readonly string[]).includes(id);
@@ -28,5 +31,5 @@ export function isRingtoneChoice(id: unknown): id is RingtoneId {
 
 // One of Plus's, or a sound of one's own: choosing it needs Plus (a lapsed account keeps the one it has).
 export function isPremiumRingtone(id: unknown): boolean {
-  return (isRingtone(id) && id !== DEFAULT_RINGTONE) || isSoundRingtone(id);
+  return (isRingtone(id) && !OPEN_RINGTONES.includes(id)) || isSoundRingtone(id);
 }

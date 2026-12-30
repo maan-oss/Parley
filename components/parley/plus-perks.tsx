@@ -13,7 +13,7 @@ import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { PLUS_APP_ICONS } from "@/lib/billing-rules";
 import { stickerSrc } from "@/lib/stickers";
-import type { RingtoneName } from "@/lib/ringtones";
+import type { PlusRingtone as RingtoneName } from "@/lib/ringtones";
 import { inPhoneApp } from "@/lib/native/plugin";
 import { useT } from "./i18n";
 import { Button, IconButton, Sheet, usePrefersReducedMotion } from "./ui";

@@ -4,6 +4,7 @@
 // moving (plus-art.ts). A tap picks it and plays it; the cover listens back while it plays (live bars from the
 // sound itself, tones.ts `previewLevels`). Under Plus's ten, "Your ringtones": any video or song made into a ring, cut to
 // the part you choose (SoundMaker), kept on every device of the account (lib/custom-sounds.ts).
+// Over them, everyone's own seven in a plain list, as a phone's sound settings have them: a tap picks one and plays it.
 // Used for the app's ring (Settings → Notifications), a chat's and a folder's.
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
@@ -11,14 +12,14 @@ import { lazyPart } from "./lazy";
 import { AnimatePresence, motion } from "motion/react";
 import { ImagePlus, Lock, Minus, Pause, Play, Plus as PlusIcon, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { DEFAULT_RINGTONE, PLUS_RINGTONES, type RingtoneId, type RingtoneName } from "@/lib/ringtones";
+import { DEFAULT_RINGTONE, OPEN_RINGTONES, PLUS_RINGTONES, type RingtoneId } from "@/lib/ringtones";
 import { MAX_SECONDS, MAX_SOUNDS, MIN_SECONDS, addSound, cut, deleteSound, peaksOf, serverSounds, soundsSnapshot, subscribeSounds, wavOf, type SoundListing } from "@/lib/custom-sounds";
 import { useT } from "./i18n";
-import { ringtoneKey, ringtoneName } from "./ringtone-name";
+import { ringtoneKey, ringtoneName, type CoverName } from "./ringtone-name";
 import { CoverTile } from "./cover-tile";
 import { useApp } from "./provider";
 import { previewLevels, previewRingtone, stopRingtonePreview } from "./tone-preview";
-import { Button, NotchedField, Sheet, Spinner, Switch, useReduceMotion } from "./ui";
+import { Button, NotchedField, PickMark, Sheet, Spinner, Switch, useReduceMotion } from "./ui";
 import { PlusHeading } from "./plus-heading";
 import { usePlusGate } from "./plus-gate";
 
@@ -83,7 +84,7 @@ async function squareOf(file: File): Promise<string | null> {
 // loudness (five bands). Each bar rises at once with a beat and falls back slowly, so they read as a meter, not a flicker,
 // and they are drawn straight onto the page each frame, not through a render. The pill grows in as it starts and away as it
 // stops.
-function Listening({ on }: { on: boolean }) {
+function Listening({ on, bare = false }: { on: boolean; bare?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!on) return;
@@ -109,14 +110,15 @@ function Listening({ on }: { on: boolean }) {
     <span
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-x-0 bottom-2 mx-auto flex h-7 w-fit items-center gap-2 rounded-full glass-clear ps-2.5 pe-3 text-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.45)] transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]",
+        "pointer-events-none flex transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]",
+        !bare && "absolute inset-x-0 bottom-2 mx-auto h-7 w-fit items-center gap-2 rounded-full glass-clear ps-2.5 pe-3 text-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.45)]",
         on ? "scale-100 opacity-100" : "scale-75 opacity-0",
       )}
     >
-      <Pause size={10} fill="currentColor" strokeWidth={0} className="shrink-0" />
+      {!bare && <Pause size={10} fill="currentColor" strokeWidth={0} className="shrink-0" />}
       <span ref={ref} className="flex h-3.5 items-center gap-[2.5px]">
         {[0, 1, 2, 3, 4].map((i) => (
-          <i key={i} className="block h-full w-[3px] scale-y-[0.2] rounded-full bg-white will-change-transform" />
+          <i key={i} className={cn("block h-full w-[3px] scale-y-[0.2] rounded-full will-change-transform", bare ? "bg-foreground" : "bg-white")} />
         ))}
       </span>
     </span>
@@ -277,7 +279,7 @@ function Cover({
 }
 
 // A cover moves while the picker is open (still under reduced motion).
-function RenderedArt({ id }: { id: RingtoneName | "yours" }) {
+function RenderedArt({ id }: { id: CoverName }) {
   const reduce = useReduceMotion();
   return <CoverTile id={id} playing={!reduce} />;
 }
@@ -393,8 +395,23 @@ export function RingtoneSheet({
               </span>
             </button>
           )}
-          <ul role="radiogroup" aria-label={t("settings.ringtone.title")} className="grid grid-cols-3 gap-x-3 gap-y-4">
-            <Cover id={DEFAULT_RINGTONE} label={t(ringtoneKey(DEFAULT_RINGTONE))} on={current === DEFAULT_RINGTONE} playing={playing === DEFAULT_RINGTONE} onTap={() => tap(DEFAULT_RINGTONE)} art={<RenderedArt id={DEFAULT_RINGTONE} />} editing={editing} picture={pics[DEFAULT_RINGTONE]} onPicture={() => choosePicture(DEFAULT_RINGTONE)} group={group} />
+          <ul role="radiogroup" aria-label={t("settings.ringtone.title")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px] glass-tile">
+            {OPEN_RINGTONES.map((id) => (
+              <li key={id} role="none">
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={current === id}
+                  data-ringtone={id}
+                  onClick={() => tap(id)}
+                  className="focus-inset flex min-h-[54px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.08]"
+                >
+                  <PickMark on={current === id} />
+                  <span className="min-w-0 flex-1 truncate text-[15.5px] font-medium">{t(ringtoneKey(id))}</span>
+                  <Listening bare on={playing === id} />
+                </button>
+              </li>
+            ))}
           </ul>
           {showPlus && (
             <section className="flex flex-col gap-3" aria-labelledby={`${group}-plus`}>

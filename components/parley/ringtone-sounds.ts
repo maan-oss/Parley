@@ -189,7 +189,7 @@ const N = {
   C6: 1046.5, Cs6: 1108.73, D6: 1174.66, E6: 1318.51, G6: 1567.98,
 } as const;
 
-export const RINGTONE_SPECS: Record<RingtoneName, RingSpec> = {
+export const RINGTONE_SPECS: Partial<Record<RingtoneName, RingSpec>> & { classic: RingSpec } = {
   // The ring Parley always had: a soft three-note figure, twice.
   classic: {
     period: 2.6,
@@ -369,6 +369,12 @@ const RENDERED: Record<RingtoneName, { period: number; beats: readonly number[] 
   carnival: { period: 4.137931, beats: [0, 2.068966] },
   murmur: { period: 5.0, beats: [0, 2.5] },
   clockwork: { period: 4.0, beats: [0, 2.0] },
+  glass: { period: 3.75, beats: [0, 1.875] },
+  ripple: { period: 4.8, beats: [0, 1.2, 2.4, 3.6] },
+  pulse: { period: 4.0, beats: [0, 2.0] },
+  horizon: { period: 5.454545, beats: [0, 2.727273] },
+  telephone: { period: 4.0, beats: [0, 1.15] },
+  digital: { period: 3.6, beats: [0, 0.95] },
 };
 const rendered = new Map<RingtoneName, AudioBuffer>();
 const loading = new Map<RingtoneName, Promise<void>>();
@@ -380,7 +386,7 @@ export function warmRing(ringtone: RingtoneId): Promise<void> {
   if (rendered.has(name)) return Promise.resolve();
   let p = loading.get(name);
   if (!p) {
-    p = fetch(`/ringtones/${name}.m4a`)
+    p = fetch(`/ringtones/${name}.m4a?v=2`)
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
       .then((bytes) => new OfflineAudioContext(1, 1, 48000).decodeAudioData(bytes))
       .then((buf) => void rendered.set(name, buf))

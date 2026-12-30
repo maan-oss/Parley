@@ -5,7 +5,7 @@
 //   public/ringtones/<id>.webp, still/<id>.webp   the covers, 320 px frames (the cover's colour is COVER_BG, ringtone-name.ts)
 //   public/plus-art/<id>.webp, still/<id>.webp    the benefits, 448 px frames
 
-import type { RingtoneName } from "@/lib/ringtones";
+import type { CoverName } from "./ringtone-name";
 import type { StickerMotion } from "@/lib/stickers";
 import type { SpriteArt } from "./sticker-sprite";
 
@@ -15,7 +15,7 @@ import type { SpriteArt } from "./sticker-sprite";
 const art = (dir: string, id: string, motion: StickerMotion): SpriteArt => ({ key: `${dir}-${id}`, src: `/${dir}/${id}.webp`, still: `/${dir}/still/${id}.webp`, frames: 2, motion: motion === "bounce" ? "float" : motion, beat: 1500, hold: true });
 
 // "yours" is the tile that makes a ringtone from a video or a song.
-export const COVER_ART: Record<RingtoneName | "yours", SpriteArt> = {
+export const COVER_ART: Record<CoverName, SpriteArt> = {
   classic: art("ringtones", "classic", "sway"),
   marimba: art("ringtones", "marimba", "bounce"),
   harbour: art("ringtones", "harbour", "sway"),

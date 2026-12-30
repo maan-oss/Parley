@@ -11,7 +11,7 @@ import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, plusSetOf } from "@/lib/stickers";
 import { THEME_DOTS } from "@/lib/plus-colours";
 import { cn } from "@/lib/cn";
-import type { RingtoneName } from "@/lib/ringtones";
+import type { PlusRingtone as RingtoneName } from "@/lib/ringtones";
 import { useI18n, useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
 import { useCycle, useInView } from "./plus-showcase";

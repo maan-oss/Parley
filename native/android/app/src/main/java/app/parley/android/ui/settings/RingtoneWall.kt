@@ -305,7 +305,7 @@ private fun BuiltInCover(id: String) {
  * with the sound's own loudness (rising at once with a beat, falling back slowly). It grows in as it starts and away as it stops.
  */
 @Composable
-private fun Listening(on: Boolean, modifier: Modifier = Modifier) {
+private fun Listening(on: Boolean, modifier: Modifier = Modifier, bare: Color? = null) {
     val k by animateFloatAsState(if (on) 1f else 0f, tween(300, easing = CubicBezierEasing(0.34f, 1.3f, 0.64f, 1f)), label = "listen")
     if (k <= 0.001f && !on) return
     val shown = remember { FloatArray(5) { 0.2f } }
@@ -322,7 +322,8 @@ private fun Listening(on: Boolean, modifier: Modifier = Modifier) {
                 if ((length > 0 && gone > length + 0.8) || (length <= 0 && gone > 3)) Rings.stopPreview()
                 val live = Rings.levels(bands)
                 for (i in 0 until 5) {
-                    val want = if (live) 0.2f + bands[i] * 0.8f else 0.2f
+                    // One of the phone's own is played by the phone, which doesn't say how loud it is: the bars keep a time of their own.
+                    val want = if (live) 0.2f + bands[i] * 0.8f else if (bare != null) 0.45f + 0.35f * kotlin.math.sin(now / 1.6e8 + i * 1.3).toFloat() else 0.2f
                     shown[i] += (want - shown[i]) * (if (want > shown[i]) 0.55f else 0.12f)
                 }
                 frame = now
@@ -331,11 +332,11 @@ private fun Listening(on: Boolean, modifier: Modifier = Modifier) {
     }
     Row(
         modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 0.75f + 0.25f * k; scaleY = 0.75f + 0.25f * k; alpha = k.coerceIn(0f, 1f) }
-            .height(28.dp).clearGlass(CircleShape).padding(start = 10.dp, end = 12.dp),
+            .height(28.dp).then(if (bare == null) Modifier.clearGlass(CircleShape).padding(start = 10.dp, end = 12.dp) else Modifier),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Canvas(Modifier.size(10.dp)) {
+        if (bare == null) Canvas(Modifier.size(10.dp)) {
             val w = size.width * 0.3f
             drawRoundRect(Color.White, Offset(size.width * 0.08f, 0f), Size(w, size.height), CornerRadius(1.dp.toPx()))
             drawRoundRect(Color.White, Offset(size.width * 0.62f, 0f), Size(w, size.height), CornerRadius(1.dp.toPx()))
@@ -346,7 +347,7 @@ private fun Listening(on: Boolean, modifier: Modifier = Modifier) {
             val gap = (size.width - 5 * bw) / 4
             for (i in 0 until 5) {
                 val bh = size.height * shown[i]
-                drawRoundRect(Color.White, Offset(i * (bw + gap), (size.height - bh) / 2), Size(bw, bh), CornerRadius(bw / 2))
+                drawRoundRect((bare ?: Color.White), Offset(i * (bw + gap), (size.height - bh) / 2), Size(bw, bh), CornerRadius(bw / 2))
             }
         }
     }
@@ -552,9 +553,28 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
             Txt(defaultLabel, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
             app.parley.android.ui.components.RadioMark(picked == "default")
         }
-        CoverGrid(listOf("classic")) {
-            RingCover(t("settings.ringtone.classic"), picked == "classic", playing == "classic", false, Modifier.boundsAt { holdAt["classic"] = it }, editing = editing, onPicture = { pictureMenu("classic") }, onTap = { tap("classic") }) {
-                BuiltInCover("classic")
+        // Everyone's, in a plain list, as the phone's own sound settings have them: a tap picks one and plays it.
+        val phones by app.parley.android.calls.PhoneRings.chosen.collectAsStateWithLifecycle()
+        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp))) {
+            Rings.OPEN.forEachIndexed { i, id ->
+                if (i > 0) RowLine()
+                RingRow(t("settings.ringtone.$id"), picked == id, playing == id) { tap(id) }
+            }
+            // The phone's own, for the app's ring (a chat's or a folder's goes with the account to devices that don't have them).
+            if (defaultLabel == null) {
+                RowLine()
+                val on = app.parley.android.calls.PhoneRings.isPhone(picked)
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 54.dp).press(scaleTo = 0.99f) { Rings.stopPreview(); phoneRingSheet(back = reopen) { id -> onPick(id) } }.padding(horizontal = 16.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                ) {
+                    app.parley.android.ui.components.RadioMark(on)
+                    Column(Modifier.weight(1f)) {
+                        Txt(t("settings.ringtone.phone"), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1)
+                        if (on) Txt(remember(phones) { app.parley.android.calls.PhoneRings.name(picked) }, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                    }
+                    Icon(Lucide.chevronRight, c.mutedForeground, size = 17.dp, stroke = 2f)
+                }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -880,9 +900,52 @@ object SoundMaker {
     }.getOrNull().orEmpty().replace(Regex("\\.[^.]+$"), "").replace(Regex("[_-]+"), " ").take(32)
 }
 
+@Composable
+private fun RowLine() = Box(Modifier.fillMaxWidth().height(1.dp).background(P.colors.foreground.copy(alpha = 0.07f)))
+
+@Composable
+private fun RingRow(name: String, on: Boolean, playing: Boolean, tap: () -> Unit) = Row(
+    Modifier.fillMaxWidth().heightIn(min = 54.dp).semantics { role = Role.RadioButton; contentDescription = name }.press(scaleTo = 0.99f) { tap() }.padding(horizontal = 16.dp, vertical = 10.dp),
+    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+) {
+    app.parley.android.ui.components.RadioMark(on)
+    Txt(name, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+    Listening(playing, bare = P.colors.foreground)
+}
+
+/** The phone's own ringtones: whatever it rings with itself first, then each by its name. */
+internal fun phoneRingSheet(back: () -> Unit, onPick: (String) -> Unit) {
+    val rings = app.parley.android.calls.PhoneRings
+    Sheets.show(t("settings.ringtone.phone")) { _ ->
+        val c = P.colors
+        val context = androidx.compose.ui.platform.LocalContext.current
+        val playing by Rings.playing.collectAsStateWithLifecycle()
+        val picked by rings.chosen.collectAsStateWithLifecycle()
+        var list by remember { mutableStateOf<List<Pair<String, String>>?>(null) }
+        LaunchedEffect(Unit) { list = withContext(Dispatchers.IO) { rings.all(context) } }
+        DisposableEffect(Unit) { onDispose { Rings.stopPreview() } }
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp))) {
+                (listOf(rings.same to t("settings.ringtone.phoneOwn")) + list.orEmpty()).forEachIndexed { i, (id, name) ->
+                    if (i > 0) RowLine()
+                    RingRow(name, picked == id, playing == id) { if (playing == id) Rings.stopPreview() else { onPick(id); Rings.preview(id) } }
+                }
+            }
+            Button(t("common.back"), Modifier.fillMaxWidth(), app.parley.android.ui.components.ButtonKind.Glass) { back() }
+        }
+    }
+}
+
+/** Keeps a choice from the wall: one of the phone's own stays on this phone, any other goes with the account. */
+internal fun keepRingtone(id: String, save: (String) -> Unit) {
+    if (app.parley.android.calls.PhoneRings.isPhone(id)) app.parley.android.calls.PhoneRings.choose(id)
+    else { app.parley.android.calls.PhoneRings.choose(null); save(id) }
+}
+
 /** A ringtone's name: Parley's and Plus's by their own, one's own by the name it was given. */
 fun ringtoneName(id: String): String =
-    if (Rings.isSound(id)) OwnSounds.list.value.firstOrNull { "sound:${it.id}" == id }?.name ?: t("settings.ringtone.title")
+    if (app.parley.android.calls.PhoneRings.isPhone(id)) app.parley.android.calls.PhoneRings.name(id)
+    else if (Rings.isSound(id)) OwnSounds.list.value.firstOrNull { "sound:${it.id}" == id }?.name ?: t("settings.ringtone.title")
     else t("settings.ringtone.${if (id in Rings.NAMES) id else "classic"}")
 
 private fun Modifier.boundsAt(into: (androidx.compose.ui.geometry.Rect) -> Unit): Modifier =
