@@ -569,5 +569,8 @@ export const tr: Translation<typeof en> = {
   "front.past": "Geçmiş",
   "group.same": "Bu kişilerle yeni grup",
   "plan.approve": "Önce misafirleri onayla",
+  "plan.invited": "{name} sizi davet ediyor",
+  "plan.tapOpen": "Açmak için dokunun",
+  "plan.describe": "Etkinliğinizi anlatın",
   "alert.onceAsked": "Tekrar görmek istiyor",
 };

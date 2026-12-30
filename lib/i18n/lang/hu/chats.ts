@@ -569,5 +569,8 @@ export const hu: Translation<typeof en> = {
   "front.past": "Korábbi",
   "group.same": "Új csoport ezekkel az emberekkel",
   "plan.approve": "Vendégek előzetes jóváhagyása",
+  "plan.invited": "{name} meghívott",
+  "plan.tapOpen": "Koppints a megnyitáshoz",
+  "plan.describe": "Írd le az eseményedet",
   "alert.onceAsked": "Szeretné újra látni",
 };

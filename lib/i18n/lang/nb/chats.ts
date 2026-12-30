@@ -569,5 +569,8 @@ export const nb: Translation<typeof en> = {
   "front.past": "Tidligere",
   "group.same": "Ny gruppe med disse personene",
   "plan.approve": "Godkjenn gjester først",
+  "plan.invited": "{name} har invitert deg",
+  "plan.tapOpen": "Trykk for å åpne",
+  "plan.describe": "Beskriv arrangementet ditt",
   "alert.onceAsked": "Vil gjerne se det igjen",
 };

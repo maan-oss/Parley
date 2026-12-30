@@ -12,6 +12,8 @@ import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { phoneMapsLink } from "@/lib/google-maps";
+import { SCENE_OPENS, sceneOf } from "@/lib/invite-scenes";
+import { InviteScene, InviteSeal, InviteWords, MusicBars, useInviteMusic } from "./invite-scene";
 import { useI18n } from "./i18n";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, Sheet, Unfold, useReduceMotion, type MenuItem } from "./ui";
 import { copyText } from "./call-link-store";
@@ -100,11 +102,25 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
   // The small map of where it is, when its maker's app drew one.
   const placeMap = usePlanPhoto(id, planKey, ready ? live.plan.where?.map : undefined);
   useSheetTint(ready ? (live.plan.photo && own.tint) || coverTint(live.plan.cover) : null);
+  // An animated background (lib/invite-scenes.ts) comes sealed, the first time it is seen on this device: null until it is opened,
+  // when it was opened, or 0 for one opened before (and for someone who asked for less motion: it is simply there).
+  const scene = ready && !live.plan.photo && !live.wire.cancelled ? sceneOf(live.plan.cover) : null;
+  const [unsealed, setUnsealed] = useState<number | null | undefined>(undefined);
+  if (ready && unsealed === undefined) setUnsealed(!scene || reduce || wasOpened(id) ? 0 : null);
+  const music = useInviteMusic(scene);
+  // The words come once it is most of the way open.
+  const [shown, setShown] = useState(false);
   useEffect(() => {
-    if (!ready) return;
-    const id = window.setTimeout(() => setEntering(false), 900);
+    if (unsealed === undefined || unsealed === null) return;
+    const wait = unsealed && scene ? SCENE_OPENS[scene] * 620 : 0;
+    const id = window.setTimeout(() => setShown(true), wait);
     return () => window.clearTimeout(id);
-  }, [ready]);
+  }, [unsealed, scene]);
+  useEffect(() => {
+    if (!shown) return;
+    const id = window.setTimeout(() => setEntering(false), 1500);
+    return () => window.clearTimeout(id);
+  }, [shown]);
 
   // The picture behind the page grows softer as the page goes up over it.
   const page = useRef<HTMLDivElement>(null);
@@ -367,16 +383,34 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(0_0_0/0.16),transparent_16%,rgb(0_0_0/0.1)_40%,color-mix(in_oklab,var(--plan-deep)_55%,transparent))]" />
       </div>
+      {scene && <div className="pointer-events-none fixed inset-0 -z-10">
+        <InviteScene cover={plan.cover} openedAt={unsealed ?? null} still={reduce} />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[linear-gradient(180deg,transparent,color-mix(in_oklab,var(--plan-deep)_72%,transparent))]" />
+      </div>}
+      {scene && unsealed === null && (
+        <InviteSeal
+          cover={plan.cover}
+          name={first(wire.creator.name)}
+          hue={wire.creator.hue}
+          photo={face.url}
+          onOpen={() => {
+            keepOpened(id);
+            if (!plan.quiet) music.play();
+            setUnsealed(performance.now());
+          }}
+        />
+      )}
       {burst > 0 && <Confetti key={burst} />}
+      {shown && <>
       <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
-        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] max-md:opacity-0 md:min-h-[400px] md:rounded-[28px]", off && "md:opacity-85")}>
+        <PlanCover cover={plan.cover} photo={own.url} className={cn("min-h-[440px] max-md:opacity-0 md:min-h-[400px] md:rounded-[28px]", off && "md:opacity-85", scene && "min-h-[min(560px,64dvh)] opacity-0 md:min-h-[min(560px,64dvh)]")}>
           <span />
         </PlanCover>
         {/* A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one. */}
         <span aria-hidden className="pointer-events-none absolute -inset-x-[5%] -bottom-[52px] h-[210px] bg-[radial-gradient(closest-side,rgb(0_0_0/0.46),rgb(0_0_0/0.3)_45%,transparent)]" />
         <motion.div {...enter(0)} className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-[5px] px-6 pb-3.5 text-center text-white [text-shadow:0_1px_14px_rgb(0_0_0/0.35)] md:px-10">
           <h1 className={cn("pb-[5px] text-[34px] leading-[1.08] text-balance break-words", planFontClass(plan.font), off && "line-through decoration-2 opacity-80")} dir="auto">
-            {plan.title}
+            {scene && unsealed ? <InviteWords text={plan.title} go /> : plan.title}
           </h1>
           <span className="text-[16px] leading-snug opacity-95" suppressHydrationWarning>
             {at ? whenWords(at, locale, format) : t("chats.plan.finding")}
@@ -386,6 +420,11 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         <TopBar onBack={onBack}>
           {/* Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off). */}
           <div className="flex h-11 items-center overflow-hidden rounded-full plan-glass">
+            {scene && !plan.quiet && (
+              <button type="button" onClick={() => (music.on ? music.stop() : music.play())} aria-label={t("status.music.title")} aria-pressed={music.on} className={onTop} data-plan-music>
+                <MusicBars on={music.on} />
+              </button>
+            )}
             {event && !off && (
               <button type="button" onClick={openMenu("calendar")} aria-label={t("thread.event.calendar.action")} aria-haspopup="menu" className={onTop} data-plan-calendar>
                 <CalendarPlus size={19} strokeWidth={1.9} aria-hidden />
@@ -716,6 +755,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         )}
       </main>
       {footer}
+      </>}
       <ActionMenu className="invite-sheet" open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : menu?.kind === "maps" ? t("thread.location.openMaps") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ReplySheet
         open={replying !== null}
@@ -847,6 +887,24 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
       <ConfirmSheet className="invite-sheet" state={confirm} onClose={() => setConfirm(null)} />
     </div>
   );
+}
+
+// The animated invites opened on this device (the newest two hundred), so each is sealed only the first time.
+const OPENED = "parley-invites-opened";
+function wasOpened(id: string): boolean {
+  try {
+    return (JSON.parse(localStorage.getItem(OPENED) ?? "[]") as string[]).includes(id);
+  } catch {
+    return false;
+  }
+}
+function keepOpened(id: string) {
+  try {
+    const all = JSON.parse(localStorage.getItem(OPENED) ?? "[]") as string[];
+    localStorage.setItem(OPENED, JSON.stringify([...all.filter((x) => x !== id), id].slice(-200)));
+  } catch {
+    // It comes sealed again next time.
+  }
 }
 
 // The plan's colour, told to the page while the plan is open: its sheets (globals.css .invite-sheet) are drawn outside the

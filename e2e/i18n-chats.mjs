@@ -231,13 +231,16 @@ try {
   log(left.length === 0, "no English left on Omar's open chat", left.join(", "));
   await shot(B, "05-arabic-thread.png");
 
-  // The message menu: a tap on the phone (a hold picks the message instead).
+  // The message menu: two taps on the phone (a hold picks the message instead).
   const answer = B.locator("div[id^='m-']").filter({ hasText: "مرحبا آشا" }).first().getByText("مرحبا آشا");
   const ab = await box(answer);
   await B.mouse.move(ab.x + ab.width / 2, ab.y + ab.height / 2);
-  await answer.dispatchEvent("pointerdown", { pointerType: "touch", clientX: ab.x + ab.width / 2, clientY: ab.y + ab.height / 2, isPrimary: true });
-  await B.waitForTimeout(80);
-  await answer.dispatchEvent("pointerup", { pointerType: "touch", clientX: ab.x + ab.width / 2, clientY: ab.y + ab.height / 2, isPrimary: true });
+  for (let tap = 0; tap < 2; tap++) {
+    await answer.dispatchEvent("pointerdown", { pointerType: "touch", clientX: ab.x + ab.width / 2, clientY: ab.y + ab.height / 2, isPrimary: true });
+    await B.waitForTimeout(80);
+    await answer.dispatchEvent("pointerup", { pointerType: "touch", clientX: ab.x + ab.width / 2, clientY: ab.y + ab.height / 2, isPrimary: true });
+    await B.waitForTimeout(90);
+  }
   const msgMenu = B.getByRole("menu");
   await check("the message menu opens in Arabic", msgMenu.getByRole("menuitem", { name: "رد", exact: true }).waitFor({ timeout: T }));
   // Message info is folded under More (المزيد) in the short menu.

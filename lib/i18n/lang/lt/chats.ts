@@ -599,5 +599,8 @@ export const lt: Translation<typeof en> = {
   "front.past": "Praėję",
   "group.same": "Nauja grupė su šiais žmonėmis",
   "plan.approve": "Pirma patvirtinti svečius",
+  "plan.invited": "{name} jus kviečia",
+  "plan.tapOpen": "Bakstelėkite, kad atidarytumėte",
+  "plan.describe": "Aprašykite savo renginį",
   "alert.onceAsked": "Nori pamatyti dar kartą",
 };

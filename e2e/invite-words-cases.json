@@ -1,0 +1,15 @@
+{
+  "now": "2026-12-30T14:00:00",
+  "cases": [
+    { "say": "Riya's haldi on Saturday at 11am at Green Park", "title": "Riya's haldi", "start": "2027-01-02T11:00", "place": "Green Park", "scene": 1 },
+    { "say": "Maya and Arjun's wedding, 14 February 6pm, at Umaid Bhawan Palace, Jodhpur", "title": "Maya and Arjun's wedding", "start": "2027-02-14T18:00", "place": "Umaid Bhawan Palace, Jodhpur", "scene": 0 },
+    { "say": "come to my birthday party tomorrow at 7pm at our place", "title": "Birthday party", "start": "2026-12-31T19:00", "place": "Our place", "scene": 6 },
+    { "say": "Garba night Friday 8:30pm in GMDC Ground, Ahmedabad", "title": "Garba night", "start": "2027-01-01T20:30", "place": "GMDC Ground, Ahmedabad", "scene": 3 },
+    { "say": "Diwali dinner at home", "title": "Diwali dinner", "place": "Home", "scene": 2 },
+    { "say": "Iftar with the family", "title": "Iftar with the family", "scene": 4 },
+    { "say": "New Year's Eve on the rooftop tomorrow at 9pm", "title": "New Year's Eve on the rooftop", "start": "2026-12-31T21:00", "scene": 5 },
+    { "say": "रिया की शादी 14 फरवरी शाम 6 बजे", "title": "रिया की शादी", "start": "2027-02-14T18:00", "scene": 0 },
+    { "say": "પૂજા શનિવારે સાંજે 6 વાગ્યે", "title": "પૂજા", "start": "2027-01-02T18:00", "scene": 2 },
+    { "say": "Football on Sunday at 5pm", "title": "Football", "start": "2027-01-03T17:00", "scene": 5 }
+  ]
+}

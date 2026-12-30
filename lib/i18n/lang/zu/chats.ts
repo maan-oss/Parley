@@ -569,5 +569,8 @@ export const zu: Translation<typeof en> = {
   "front.past": "Okudlule",
   "group.same": "Iqembu elisha nalaba bantu",
   "plan.approve": "Vuma izivakashi kuqala",
+  "plan.invited": "U-{name} ukumemile",
+  "plan.tapOpen": "Thepha ukuze uvule",
+  "plan.describe": "Chaza umcimbi wakho",
   "alert.onceAsked": "Ufuna ukukubona futhi",
 };

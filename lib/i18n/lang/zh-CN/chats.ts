@@ -569,5 +569,8 @@ export const zhCN: Translation<typeof en> = {
   "front.past": "已结束",
   "group.same": "与这些人新建群组",
   "plan.approve": "先批准宾客",
+  "plan.invited": "{name} 邀请你",
+  "plan.tapOpen": "点按打开",
+  "plan.describe": "描述你的活动",
   "alert.onceAsked": "想再看一次",
 };

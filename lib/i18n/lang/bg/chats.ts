@@ -569,5 +569,8 @@ export const bg: Translation<typeof en> = {
   "front.past": "Минали",
   "group.same": "Нова група с тези хора",
   "plan.approve": "Първо одобрявай гостите",
+  "plan.invited": "{name} ви кани",
+  "plan.tapOpen": "Докоснете, за да отворите",
+  "plan.describe": "Опишете събитието си",
   "alert.onceAsked": "Иска да го види отново",
 };

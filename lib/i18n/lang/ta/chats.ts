@@ -569,5 +569,8 @@ export const ta: Translation<typeof en> = {
   "front.past": "முடிந்தவை",
   "group.same": "இவர்களுடன் புதிய குழு",
   "plan.approve": "முதலில் விருந்தினர்களை அங்கீகரி",
+  "plan.invited": "{name} உங்களை அழைத்துள்ளார்",
+  "plan.tapOpen": "திறக்க தட்டவும்",
+  "plan.describe": "உங்கள் நிகழ்வை விவரிக்கவும்",
   "alert.onceAsked": "மீண்டும் பார்க்க விரும்புகிறார்",
 };

@@ -569,5 +569,8 @@ export const ka: Translation<typeof en> = {
   "front.past": "წარსული",
   "group.same": "ახალი ჯგუფი ამ ადამიანებთან",
   "plan.approve": "ჯერ სტუმრების დადასტურება",
+  "plan.invited": "{name} გეპატიჟებათ",
+  "plan.tapOpen": "გასახსნელად შეეხეთ",
+  "plan.describe": "აღწერეთ თქვენი ღონისძიება",
   "alert.onceAsked": "ხელახლა ნახვა სურს",
 };

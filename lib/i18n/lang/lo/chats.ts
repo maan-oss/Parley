@@ -569,5 +569,8 @@ export const lo: Translation<typeof en> = {
   "front.past": "ຜ່ານມາແລ້ວ",
   "group.same": "ກຸ່ມໃໝ່ກັບຄົນເຫຼົ່ານີ້",
   "plan.approve": "ອະນຸມັດແຂກກ່ອນ",
+  "plan.invited": "{name} ເຊີນທ່ານ",
+  "plan.tapOpen": "ແຕະເພື່ອເປີດ",
+  "plan.describe": "ອະທິບາຍງານຂອງທ່ານ",
   "alert.onceAsked": "ຢາກເບິ່ງອີກຄັ້ງ",
 };

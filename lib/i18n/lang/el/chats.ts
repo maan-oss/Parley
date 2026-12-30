@@ -569,5 +569,8 @@ export const el: Translation<typeof en> = {
   "front.past": "Παλαιότερα",
   "group.same": "Νέα ομάδα με αυτά τα άτομα",
   "plan.approve": "Πρώτα έγκριση καλεσμένων",
+  "plan.invited": "Πρόσκληση από: {name}",
+  "plan.tapOpen": "Πατήστε για άνοιγμα",
+  "plan.describe": "Περιγράψτε την εκδήλωσή σας",
   "alert.onceAsked": "Ζήτησε να το ξαναδεί",
 };

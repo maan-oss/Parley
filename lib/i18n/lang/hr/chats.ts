@@ -590,5 +590,8 @@ export const hr: Translation<typeof en> = {
   "front.past": "Prošli",
   "group.same": "Nova grupa s ovim ljudima",
   "plan.approve": "Najprije odobri goste",
+  "plan.invited": "{name} vas poziva",
+  "plan.tapOpen": "Dodirnite za otvaranje",
+  "plan.describe": "Opišite svoj događaj",
   "alert.onceAsked": "Želi to ponovno vidjeti",
 };

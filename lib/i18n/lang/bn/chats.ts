@@ -569,5 +569,8 @@ export const bn: Translation<typeof en> = {
   "front.past": "আগের",
   "group.same": "এই মানুষদের নিয়ে নতুন গ্রুপ",
   "plan.approve": "আগে অতিথিদের অনুমোদন করুন",
+  "plan.invited": "{name} আপনাকে আমন্ত্রণ জানিয়েছেন",
+  "plan.tapOpen": "খুলতে ট্যাপ করুন",
+  "plan.describe": "আপনার অনুষ্ঠানের কথা লিখুন",
   "alert.onceAsked": "আবার দেখতে চেয়েছেন",
 };

@@ -569,5 +569,8 @@ export const mk: Translation<typeof en> = {
   "front.past": "Минати",
   "group.same": "Нова група со овие луѓе",
   "plan.approve": "Прво одобрувај ги гостите",
+  "plan.invited": "{name} ве кани",
+  "plan.tapOpen": "Допрете за отворање",
+  "plan.describe": "Опишете го вашиот настан",
   "alert.onceAsked": "Сака да го види пак",
 };

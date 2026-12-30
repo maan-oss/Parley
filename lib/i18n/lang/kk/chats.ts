@@ -569,5 +569,8 @@ export const kk: Translation<typeof en> = {
   "front.past": "Өткен",
   "group.same": "Осы адамдармен жаңа топ",
   "plan.approve": "Алдымен қонақтарды мақұлдау",
+  "plan.invited": "{name} сізді шақырады",
+  "plan.tapOpen": "Ашу үшін түртіңіз",
+  "plan.describe": "Іс-шараңызды сипаттаңыз",
   "alert.onceAsked": "Қайта көргісі келеді",
 };

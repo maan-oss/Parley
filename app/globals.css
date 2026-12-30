@@ -1224,6 +1224,18 @@ html[data-contrast="high"] {
   backdrop-filter: blur(10px) saturate(1.9) brightness(0.96) var(--lg-lens,);
   box-shadow: inset 0 1px 1px -0.5px rgb(255 255 255 / 0.2), 0 6px 18px rgb(0 0 0 / 0.16);
 }
+/* On a phone too slow for frost over a moving scene (invite-scene.tsx): the tiles take the page's own deep colour instead. */
+html[data-scene-slow] .invite-page:has([data-invite-scene]) .plan-glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background-color: color-mix(in oklab, var(--plan-deep) 72%, transparent);
+}
+/* An animated invite's music key, and the face on its seal. */
+.invite-bar { transform-origin: center; animation: invite-bar 0.9s ease-in-out infinite alternate; will-change: transform; }
+@keyframes invite-bar { 0% { transform: scaleY(0.26); } 35% { transform: scaleY(0.9); } 60% { transform: scaleY(0.45); } 100% { transform: scaleY(1); } }
+.invite-beat::before, .invite-beat::after { content: ""; position: absolute; inset: -1px; border-radius: 999px; border: 1.5px solid rgb(255 255 255 / 0.55); animation: invite-beat 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.invite-beat::after { animation-delay: 1.3s; }
+@keyframes invite-beat { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.62); opacity: 0; } }
 @utility glass-tile {
   /* On a card, a page or a sheet: the colour glass has over a flat ground. It never blurs: there is nothing under it to see. */
   background-color: var(--lg-tile);

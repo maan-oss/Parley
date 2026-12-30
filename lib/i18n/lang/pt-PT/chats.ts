@@ -579,5 +579,8 @@ export const ptPT: Translation<typeof en> = {
   "front.past": "Passados",
   "group.same": "Novo grupo com estas pessoas",
   "plan.approve": "Aprovar primeiro os convidados",
+  "plan.invited": "{name} convidou-o",
+  "plan.tapOpen": "Toque para abrir",
+  "plan.describe": "Descreva o seu evento",
   "alert.onceAsked": "Quer ver novamente",
 };

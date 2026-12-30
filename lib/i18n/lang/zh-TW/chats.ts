@@ -569,5 +569,8 @@ export const zhTW: Translation<typeof en> = {
   "front.past": "已結束",
   "group.same": "與這些人建立新群組",
   "plan.approve": "先核准賓客",
+  "plan.invited": "{name} 邀請你",
+  "plan.tapOpen": "點一下即可打開",
+  "plan.describe": "描述你的活動",
   "alert.onceAsked": "想再看一次",
 };

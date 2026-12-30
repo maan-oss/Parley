@@ -569,5 +569,8 @@ export const kn: Translation<typeof en> = {
   "front.past": "ಹಿಂದಿನವು",
   "group.same": "ಈ ಜನರೊಂದಿಗೆ ಹೊಸ ಗುಂಪು",
   "plan.approve": "ಮೊದಲು ಅತಿಥಿಗಳನ್ನು ಅನುಮೋದಿಸಿ",
+  "plan.invited": "{name} ನಿಮ್ಮನ್ನು ಆಹ್ವಾನಿಸಿದ್ದಾರೆ",
+  "plan.tapOpen": "ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ",
+  "plan.describe": "ನಿಮ್ಮ ಕಾರ್ಯಕ್ರಮವನ್ನು ವಿವರಿಸಿ",
   "alert.onceAsked": "ಮತ್ತೆ ನೋಡಲು ಬಯಸುತ್ತಾರೆ",
 };

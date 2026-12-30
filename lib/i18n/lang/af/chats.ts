@@ -569,5 +569,8 @@ export const af: Translation<typeof en> = {
   "front.past": "Verby",
   "group.same": "Nuwe groep met hierdie mense",
   "plan.approve": "Keur gaste eers goed",
+  "plan.invited": "{name} het jou genooi",
+  "plan.tapOpen": "Tik om oop te maak",
+  "plan.describe": "Beskryf jou geleentheid",
   "alert.onceAsked": "Wil dit weer sien",
 };

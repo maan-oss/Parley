@@ -602,5 +602,8 @@ export const sk: Translation<typeof en> = {
   "front.past": "Minulé",
   "group.same": "Nová skupina s týmito ľuďmi",
   "plan.approve": "Hostí najprv schvaľovať",
+  "plan.invited": "{name} vás pozýva",
+  "plan.tapOpen": "Ťuknutím otvoríte",
+  "plan.describe": "Opíšte svoju udalosť",
   "alert.onceAsked": "Chce to vidieť znova",
 };

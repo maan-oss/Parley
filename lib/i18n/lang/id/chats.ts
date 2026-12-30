@@ -569,5 +569,8 @@ export const id: Translation<typeof en> = {
   "front.past": "Sudah lewat",
   "group.same": "Grup baru dengan orang-orang ini",
   "plan.approve": "Setujui tamu dulu",
+  "plan.invited": "{name} mengundang Anda",
+  "plan.tapOpen": "Ketuk untuk membuka",
+  "plan.describe": "Jelaskan acara Anda",
   "alert.onceAsked": "Ingin melihatnya lagi",
 };

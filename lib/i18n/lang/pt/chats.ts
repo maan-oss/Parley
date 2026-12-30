@@ -570,5 +570,8 @@ export const pt: Translation<typeof en> = {
   "front.past": "Passados",
   "group.same": "Novo grupo com estas pessoas",
   "plan.approve": "Aprovar convidados antes",
+  "plan.invited": "{name} convidou você",
+  "plan.tapOpen": "Toque para abrir",
+  "plan.describe": "Descreva seu evento",
   "alert.onceAsked": "Quer ver de novo",
 };

@@ -569,5 +569,8 @@ export const pa: Translation<typeof en> = {
   "front.past": "ਬੀਤੇ",
   "group.same": "ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਨਾਲ ਨਵਾਂ ਗਰੁੱਪ",
   "plan.approve": "ਪਹਿਲਾਂ ਮਹਿਮਾਨਾਂ ਨੂੰ ਮਨਜ਼ੂਰ ਕਰੋ",
+  "plan.invited": "{name} ਵੱਲੋਂ ਤੁਹਾਨੂੰ ਸੱਦਾ",
+  "plan.tapOpen": "ਖੋਲ੍ਹਣ ਲਈ ਟੈਪ ਕਰੋ",
+  "plan.describe": "ਆਪਣੇ ਸਮਾਗਮ ਬਾਰੇ ਲਿਖੋ",
   "alert.onceAsked": "ਦੁਬਾਰਾ ਦੇਖਣਾ ਚਾਹੁੰਦੇ ਹਨ",
 };

@@ -569,5 +569,8 @@ export const uz: Translation<typeof en> = {
   "front.past": "O'tgan",
   "group.same": "Shu odamlar bilan yangi guruh",
   "plan.approve": "Avval mehmonlarni tasdiqlash",
+  "plan.invited": "{name} sizni taklif qilmoqda",
+  "plan.tapOpen": "Ochish uchun bosing",
+  "plan.describe": "Tadbiringizni tasvirlang",
   "alert.onceAsked": "Yana ko‘rmoqchi",
 };

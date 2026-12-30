@@ -609,5 +609,8 @@ export const be: Translation<typeof en> = {
   "front.past": "Мінулыя",
   "group.same": "Новая група з гэтымі людзьмі",
   "plan.approve": "Спачатку ўхваляць гасцей",
+  "plan.invited": "{name} запрашае вас",
+  "plan.tapOpen": "Націсніце, каб адкрыць",
+  "plan.describe": "Апішыце сваю падзею",
   "alert.onceAsked": "Просіць паказаць яшчэ раз",
 };

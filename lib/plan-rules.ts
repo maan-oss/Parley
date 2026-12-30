@@ -4,10 +4,10 @@ export const PLAN_ID_RE = /^[A-Za-z0-9_-]{22}$/;
 // Sealed sizes the server takes: a whole plan (its updates in it), and one person's answer (what they paid, and paid back).
 export const PLAN_BODY_MAX = 20_000;
 export const PLAN_ANSWER_MAX = 6_000;
-// A plan holds a hundred people at most: everyone going, with whoever they bring (PLAN_GOING_MAX; its maker can set fewer
+// A plan holds five hundred people at most: everyone going, with whoever they bring (PLAN_GOING_MAX; its maker can set fewer
 // spots). The server can't read an answer, so it counts everyone who answered, going or not, and stops at twice that.
-export const PLAN_GOING_MAX = 100;
-export const PLAN_PEOPLE_MAX = 200;
+export const PLAN_GOING_MAX = 500;
+export const PLAN_PEOPLE_MAX = 1000;
 // A plan is kept until a month after its last time, and never more than about thirteen months from now.
 export const PLAN_KEEP_AFTER_MS = 30 * 86_400_000;
 export const PLAN_KEEP_MAX_MS = 400 * 86_400_000;
@@ -33,7 +33,7 @@ export const PLAN_NEWS_CHARS = 280;
 export const PLAN_NOTE_MAX = 1_500;
 export const PLAN_NOTES_PER_DAY = 20;
 // Browsers that can ask to hear about one plan.
-export const PLAN_WATCHERS_MAX = 600;
+export const PLAN_WATCHERS_MAX = 1500;
 // Photos: how many one person can add, how many a plan holds, how many are picked at a time, and the sealed size of a
 // photo and of its small copy. (A plan's own pictures, its background, host's face, map and links' cards, are photos too:
 // PLAN_OWN_PHOTOS is the room the server leaves its maker for them on top of their thirty.)
@@ -54,7 +54,11 @@ export const PLAN_ART = 8;
 // Photographs come after the colours (scripts/plan-photos.mjs puts them, and a small copy of each, into public/plan-covers).
 export const PLAN_PHOTO_FIRST = 16;
 export const PLAN_PHOTOS = 36;
-export const PLAN_COVERS = PLAN_PHOTO_FIRST + PLAN_PHOTOS;
+// And after those the animated ones (lib/invite-scenes.ts): paintings kept as the photographs are, with something alive in front,
+// opened with a tap. An app from before them shows a photograph in their place.
+export const PLAN_SCENE_FIRST = PLAN_PHOTO_FIRST + PLAN_PHOTOS;
+export const PLAN_SCENES = 7;
+export const PLAN_COVERS = PLAN_SCENE_FIRST + PLAN_SCENES;
 // The colour backgrounds (covers PLAN_ART and on), each three colours from its head to its foot.
 export const PLAN_COVER_COLOURS: readonly (readonly [string, string, string])[] = [
   ["#f2385a", "#b12c9c", "#4338ca"],

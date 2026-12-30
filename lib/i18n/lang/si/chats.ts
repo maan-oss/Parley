@@ -569,5 +569,8 @@ export const si: Translation<typeof en> = {
   "front.past": "පසුගිය",
   "group.same": "මේ අය සමඟ නව සමූහයක්",
   "plan.approve": "පළමුව අමුත්තන් අනුමත කරන්න",
+  "plan.invited": "{name} ඔබට ආරාධනා කරයි",
+  "plan.tapOpen": "විවෘත කිරීමට තට්ටු කරන්න",
+  "plan.describe": "ඔබේ උත්සවය විස්තර කරන්න",
   "alert.onceAsked": "නැවත බැලීමට කැමතියි",
 };

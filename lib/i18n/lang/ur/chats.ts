@@ -569,5 +569,8 @@ export const ur: Translation<typeof en> = {
   "front.past": "گزشتہ",
   "group.same": "ان لوگوں کے ساتھ نیا گروپ",
   "plan.approve": "پہلے مہمانوں کو منظور کریں",
+  "plan.invited": "{name} کی طرف سے آپ کو دعوت",
+  "plan.tapOpen": "کھولنے کے لیے ٹیپ کریں",
+  "plan.describe": "اپنی تقریب کے بارے میں لکھیں",
   "alert.onceAsked": "دوبارہ دیکھنا چاہتے ہیں",
 };

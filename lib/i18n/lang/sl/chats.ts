@@ -611,5 +611,8 @@ export const sl: Translation<typeof en> = {
   "front.past": "Pretekli",
   "group.same": "Nova skupina s temi ljudmi",
   "plan.approve": "Najprej odobri goste",
+  "plan.invited": "{name} vas vabi",
+  "plan.tapOpen": "Tapnite za odpiranje",
+  "plan.describe": "Opišite svoj dogodek",
   "alert.onceAsked": "Želi to znova videti",
 };

@@ -611,5 +611,8 @@ export const ga: Translation<typeof en> = {
   "front.past": "Thart",
   "group.same": "Grúpa nua leis na daoine seo",
   "plan.approve": "Ceadaigh aíonna ar dtús",
+  "plan.invited": "Thug {name} cuireadh duit",
+  "plan.tapOpen": "Tapáil le hoscailt",
+  "plan.describe": "Déan cur síos ar d’imeacht",
   "alert.onceAsked": "Ag iarraidh é a fheiceáil arís",
 };

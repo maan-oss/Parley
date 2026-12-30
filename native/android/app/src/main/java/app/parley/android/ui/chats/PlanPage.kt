@@ -411,12 +411,22 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
             }
         },
     )
+    // An animated background comes sealed, the first time it is seen on this phone (invite-scene.tsx); asked for less motion, it is simply there.
+    val still = app.parley.android.ui.theme.LocalReduceMotion.current
+    val scene = if (off || plan.optString("photo").isNotEmpty()) null else InviteDraw.sceneOf(plan.optInt("cover"))
+    val invite = remember(id, scene) { scene?.let { Invite(it, opened = still || Invite.wasOpened(id)) } }
+    val music = rememberInviteMusic(scene)
+    val quiet = plan.optBoolean("quiet")
     Box(Modifier.fillMaxSize()) {
         val album = ready.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty()
-        PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album) {
+        PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album, invite = invite) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
                 app.parley.android.ui.components.PillKey(padding = 0.dp) {
+                    if (invite != null && !quiet) Box(
+                        Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.92f) { if (music.on) music.stop() else music.play() },
+                        contentAlignment = Alignment.Center,
+                    ) { MusicBars(music.on) }
                     if (at != null && !off) Box(
                         Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
                             val start = at.optLong("start")
@@ -460,6 +470,15 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                 }
             }
         }
+        if (invite != null && invite.fresh) {
+            val face = PlanPhotos.rememberSmall(id, key, plan.optString("hostPhoto").takeIf { it.isNotEmpty() })
+            val src = remember(makerId) { runCatching { repo.person(makerId)?.photo }.getOrNull().orEmpty() }
+            InviteSeal(invite, first(creator.optString("name")), { PlanFace(creator.optString("name"), creator.optInt("hue"), face, 92.dp, src = src) }) {
+                Invite.keepOpened(id)
+                invite.open()
+                if (!quiet) music.play()
+            }
+        }
         if (burst > 0) androidx.compose.runtime.key(burst) { Confetti(Modifier.zIndex(2f)) }
     }
 }
@@ -481,6 +500,8 @@ internal fun PlanContent(
     ref: Pair<String, String>? = null, album: List<JSONObject> = emptyList(),
     // The place's small map as just drawn, for a plan not yet made (a preview).
     placeMap: androidx.compose.ui.graphics.ImageBitmap? = null,
+    // An animated background, as this page is opening it; none on a preview, which has it open already.
+    invite: Invite? = null,
     bar: @Composable () -> Unit,
 ) {
     val c = P.colors
@@ -525,12 +546,13 @@ internal fun PlanContent(
 
     // The keys over the page are glass over what goes by under them.
     val behind = com.kyant.backdrop.backdrops.rememberLayerBackdrop()
-    PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }) { Box(Modifier.fillMaxSize()) {
+    val live = invite ?: remember(cover, photo) { if (photo != null || off) null else InviteDraw.sceneOf(cover)?.let { Invite(it, opened = true) } }
+    PlanStage(cover, photo, { (scroll.value / 900f).coerceIn(0f, 0.8f) }, live) { if (live?.shown != false) Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, wash = 0f, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll).underKeys()) {
             // On the picture: the name, when and where.
             Box {
                 Column(
-                    Modifier.fillMaxWidth().heightIn(min = 440.dp + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
+                    Modifier.fillMaxWidth().heightIn(min = (if (live != null) 500.dp else 440.dp) + top).padding(start = 24.dp, end = 24.dp, top = top + 68.dp, bottom = 14.dp).enter(0)
                         // A soft shade behind the words alone, with no edge to it, so they read on a bright picture as on a dark one.
                         .drawBehind {
                             val w = size.width * 1.1f; val h = 210.dp.toPx()
@@ -544,7 +566,8 @@ internal fun PlanContent(
                 ) {
                     val shade = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 1f), 18f)
                     val titleStyle = planTitleStyle(plan.optInt("font"), P.type.largeTitle.copy(fontSize = 34.sp, lineHeight = 39.sp, letterSpacing = (-0.9).sp, shadow = shade, textDecoration = if (off) TextDecoration.LineThrough else null))
-                    Txt(plan.optString("title"), titleStyle, color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = titleStyle.fontWeight, align = TextAlign.Center, modifier = Modifier.padding(bottom = 5.dp))
+                    if (invite?.fresh == true) InviteWords(plan.optString("title"), titleStyle, Modifier.padding(bottom = 5.dp))
+                    else Txt(plan.optString("title"), titleStyle, color = Color.White.copy(alpha = if (off) 0.8f else 1f), weight = titleStyle.fontWeight, align = TextAlign.Center, modifier = Modifier.padding(bottom = 5.dp))
                     Txt(if (at != null) whenWords(at.optLong("start")) + (if (at.has("end") && !at.isNull("end")) " – " + Fmt.clock(at.optLong("end")) else "") else t("chats.plan.finding"), P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade), color = Color.White.copy(alpha = 0.94f), align = TextAlign.Center)
                     plan.optString("place").takeIf { it.isNotBlank() }?.let { Txt(it, P.type.body.copy(fontSize = 16.sp, lineHeight = 21.sp, shadow = shade), color = Color.White.copy(alpha = 0.94f), align = TextAlign.Center, maxLines = 2) }
                 }

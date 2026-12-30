@@ -601,5 +601,8 @@ export const ru: Translation<typeof en> = {
   "front.past": "Прошедшие",
   "group.same": "Новая группа с этими людьми",
   "plan.approve": "Сначала одобрять гостей",
+  "plan.invited": "{name} приглашает вас",
+  "plan.tapOpen": "Нажмите, чтобы открыть",
+  "plan.describe": "Опишите своё событие",
   "alert.onceAsked": "Просит показать ещё раз",
 };

@@ -569,5 +569,8 @@ export const fil: Translation<typeof en> = {
   "front.past": "Nakaraan",
   "group.same": "Bagong grupo kasama ang mga taong ito",
   "plan.approve": "Aprubahan muna ang mga bisita",
+  "plan.invited": "Inimbitahan ka ni {name}",
+  "plan.tapOpen": "I-tap para buksan",
+  "plan.describe": "Ilarawan ang iyong event",
   "alert.onceAsked": "Gustong makita ulit",
 };

@@ -611,5 +611,8 @@ export const uk: Translation<typeof en> = {
   "front.past": "Минулі",
   "group.same": "Нова група з цими людьми",
   "plan.approve": "Спершу схвалювати гостей",
+  "plan.invited": "{name} запрошує вас",
+  "plan.tapOpen": "Торкніться, щоб відкрити",
+  "plan.describe": "Опишіть свою подію",
   "alert.onceAsked": "Просить показати ще раз",
 };

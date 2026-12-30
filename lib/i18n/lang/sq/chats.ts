@@ -569,5 +569,8 @@ export const sq: Translation<typeof en> = {
   "front.past": "Të kaluara",
   "group.same": "Grup i ri me këta persona",
   "plan.approve": "Mirato të ftuarit më parë",
+  "plan.invited": "{name} ju ka ftuar",
+  "plan.tapOpen": "Prekni për ta hapur",
+  "plan.describe": "Përshkruani ngjarjen tuaj",
   "alert.onceAsked": "Do ta shohë përsëri",
 };

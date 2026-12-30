@@ -585,5 +585,8 @@ export const sr: Translation<typeof en> = {
   "front.past": "Прошли",
   "group.same": "Нова група са овим људима",
   "plan.approve": "Прво одобри госте",
+  "plan.invited": "{name} вас позива",
+  "plan.tapOpen": "Додирните да отворите",
+  "plan.describe": "Опишите свој догађај",
   "alert.onceAsked": "Želi ponovo da vidi",
 };

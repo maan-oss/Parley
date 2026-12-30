@@ -587,5 +587,8 @@ export const lv: Translation<typeof en> = {
   "front.past": "Pagājušie",
   "group.same": "Jauna grupa ar šiem cilvēkiem",
   "plan.approve": "Vispirms apstiprināt viesus",
+  "plan.invited": "{name} jūs aicina",
+  "plan.tapOpen": "Pieskarieties, lai atvērtu",
+  "plan.describe": "Aprakstiet savu pasākumu",
   "alert.onceAsked": "Vēlas to redzēt vēlreiz",
 };

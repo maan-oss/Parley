@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { openBytes } from "@/lib/plans";
-import { PLAN_ART, PLAN_COVERS, PLAN_COVER_COLOURS, PLAN_PHOTO_FIRST } from "@/lib/plan-rules";
+import { PLAN_ART, PLAN_COVERS, PLAN_COVER_COLOURS, PLAN_PHOTO_FIRST, PLAN_SCENES, PLAN_SCENE_FIRST } from "@/lib/plan-rules";
 import { initials } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { UserRound, type LucideIcon } from "lucide-react";
@@ -26,12 +26,12 @@ export const COVER_COLOURS = PLAN_COVER_COLOURS;
 
 // The colour a plan's page takes from each cover, as Apple Invites tints an invitation from its picture: the lower part of
 // the picture averaged, a little richer, and dark enough for white words (the same sum the app does: PlanTint in Plans.kt).
-const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#177380", "#80461b", "#806241", "#806f3e", "#6a5a80", "#170e4d", "#805e41", "#543939", "#80334b", "#4d2913", "#80634d", "#3e5e33", "#788067", "#53151d", "#71331a", "#5f6180", "#806640", "#614737", "#518076", "#394d4c", "#463f79", "#464d3a", "#4d4323", "#4d403c", "#523d42", "#746345", "#803433", "#4d240e", "#561575", "#801731", "#172680", "#471780", "#6f1e14", "#115f49", "#171367", "#26364d"];
+const COVER_TINTS = ["#511780", "#173480", "#167a57", "#803517", "#801746", "#331780", "#801718", "#805417", "#177380", "#80461b", "#806241", "#806f3e", "#6a5a80", "#170e4d", "#805e41", "#543939", "#80334b", "#4d2913", "#80634d", "#3e5e33", "#788067", "#53151d", "#71331a", "#5f6180", "#806640", "#614737", "#518076", "#394d4c", "#463f79", "#464d3a", "#4d4323", "#4d403c", "#523d42", "#746345", "#803433", "#4d240e", "#561575", "#801731", "#172680", "#471780", "#6f1e14", "#115f49", "#171367", "#26364d", "#4d2126", "#804d17", "#123c4c", "#4c0e10", "#164c2f", "#351b4c", "#802d1f"];
 export const coverTint = (cover: number): string => COVER_TINTS[coverShown(cover) - PLAN_ART];
 // Whether a cover is a picture kept with the site (an illustration or a photograph), not a colour.
 export const coverIsPicture = (cover: number): boolean => coverShown(cover) >= PLAN_PHOTO_FIRST;
 // The photographs' own deep colours, shown while each loads (scripts/plan-photos.mjs prints them).
-const PHOTO_GROUNDS: readonly string[] = ["#0a5662", "#47311f", "#52463b", "#656256", "#645965", "#0d051e", "#544538", "#2e2c30", "#553541", "#342418", "#6e5e4e", "#4b5547", "#535754", "#402022", "#3c251a", "#4f505b", "#494332", "#3d342d", "#446c69", "#1b1e1f", "#373450", "#352d28", "#3b3328", "#1c1c1d", "#3d3839", "#5c584f", "#4a313e", "#1d0d05", "#432656", "#7a2d35", "#173274", "#4c2374", "#57140c", "#0f4b35", "#291f58", "#2f3640"];
+const PHOTO_GROUNDS: readonly string[] = ["#0a5662", "#47311f", "#52463b", "#656256", "#645965", "#0d051e", "#544538", "#2e2c30", "#553541", "#342418", "#6e5e4e", "#4b5547", "#535754", "#402022", "#3c251a", "#4f505b", "#494332", "#3d342d", "#446c69", "#1b1e1f", "#373450", "#352d28", "#3b3328", "#1c1c1d", "#3d3839", "#5c584f", "#4a313e", "#1d0d05", "#432656", "#7a2d35", "#173274", "#4c2374", "#57140c", "#0f4b35", "#291f58", "#2f3640", "#2c1a21", "#7b501d", "#081319", "#2d0305", "#0f251a", "#18152c", "#885c56"];
 const coverGround = (i: number): string => PHOTO_GROUNDS[i - PLAN_PHOTO_FIRST] ?? "#2a2a30";
 
 // `photo`: the address of the plan's own photo, opened in this page (a blob: address), worn in place of the cover's picture.
@@ -91,6 +91,9 @@ export const COVER_SHELVES: readonly { name: "chats.plan.shelfParty" | "chats.pl
   { name: "chats.plan.shelfGradients", covers: [44, 45, 46, 47, 48, 49, 50, 51] },
   { name: "chats.plan.colours", covers: [...Array.from({ length: COVER_COLOURS.length - 1 }, (_, i) => PLAN_ART + 1 + i), PLAN_ART] },
 ];
+
+// The animated ones (lib/invite-scenes.ts), first in a plan's Add background. A board has none: nothing on it opens.
+export const SCENE_COVERS: readonly number[] = Array.from({ length: PLAN_SCENES }, (_, i) => PLAN_SCENE_FIRST + i);
 
 // A colour for someone answering a plan, from who they are (an account or a guest's token), the same every time.
 export function hueOf(who: string): number {

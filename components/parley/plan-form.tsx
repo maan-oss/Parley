@@ -2,16 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
+import { ArrowUp, CalendarPlus, Music, Image as ImageIcon, Images, Link2, MapPin, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { Button, Sheet, Spinner, Switch, Unfold } from "./ui";
+import { Button, Sheet, Spinner, Switch, Unfold, useReduceMotion } from "./ui";
 import { DateTimeCard } from "./schedule";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
-import { COVER_SHELVES, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
+import { InviteScene } from "./invite-scene";
+import { sceneOf } from "@/lib/invite-scenes";
+import { readInvite } from "@/lib/invite-words";
+import { haptic } from "@/lib/haptics";
+import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
 import { PLACE_ICONS, PlaceMap, PlaceSheet } from "./plan-place";
 import { drawPlaceMap } from "./plan-map";
 import { linkPreviewFor } from "@/app/actions";
@@ -108,6 +112,10 @@ export function PlanForm({
   const keptMap = usePlanPhoto(planRef?.id ?? "", planRef?.key, where?.map).url;
   const mapUrl = where?.map ? keptMap : mapShot && mapShot.at === mapAt ? mapShot.url : null;
   const [cover, setCover] = useState(from?.cover ?? PLAN_ART);
+  const reduce = useReduceMotion();
+  // An animated background opens as it is chosen (0: it was the plan's already), and has music unless it is turned off.
+  const [sceneAt, setSceneAt] = useState(0);
+  const [quiet, setQuiet] = useState(!!from?.quiet);
   // The background: its own photo (kept as it was, or a new one picked here), or one of the covers.
   const [keepPhoto, setKeepPhoto] = useState(!!initial?.photo);
   const [picked, setPicked] = useState<{ pick: PlanPhotoPick; url: string } | null>(null);
@@ -123,6 +131,7 @@ export function PlanForm({
   const pickPhoto = useRef<HTMLInputElement>(null);
   const keptUrl = usePlanPhoto(planRef?.id ?? "", planRef?.key, keepPhoto ? initial?.photo : undefined).url;
   const photoUrl = picked?.url ?? (keepPhoto ? keptUrl : null);
+  const scene = photoUrl || picked || keepPhoto ? null : sceneOf(cover);
   // The colour the sheet takes from the photo (the cover's own otherwise).
   const [photoTint, setPhotoTint] = useState<string | null>(null);
   useEffect(() => {
@@ -166,6 +175,7 @@ export function PlanForm({
   }, [seedPhoto]);
   const chooseCover = (i: number) => {
     setCover(i);
+    setSceneAt(performance.now() + 250);
     setPicked(null);
     setKeepPhoto(false);
     setChosen(true);
@@ -261,6 +271,21 @@ export function PlanForm({
 
   // A time already in the plan stays where it is; one made now must not have passed.
   const past = times.some((x, i) => i >= kept.times && x.start < opened);
+  const [said, setSaid] = useState("");
+  const say = () => {
+    const read = readInvite(said, Date.now());
+    if (!read) return;
+    haptic("success");
+    setTitle(read.title);
+    if (read.place) setWhere({ name: read.place, kind: "pin" });
+    if (read.start) {
+      setTimes([keyed(read.start)]);
+      setTimeSet(true);
+    }
+    chooseCover(read.cover);
+    setSaid("");
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  };
   const valid = title.trim().length > 0 && timeSet && !past && !busy && !readying;
   // The page's sheets take the plan's colour (globals.css .invite-sheet); while this one is open, the colour of what is chosen.
   useEffect(() => {
@@ -317,6 +342,7 @@ export function PlanForm({
       ...(keptLinks().length ? { links: keptLinks() } : {}),
       ...(party ? { party: true } : {}),
       ...(approve ? { approve: true } : {}),
+      ...(quiet && scene ? { quiet: true } : {}),
       ...(spots ? { spots } : {}),
       ...(asks.length ? { asks } : {}),
       // Its costs' currency (the device's, for a new plan), and what its maker has told everyone, as they were.
@@ -367,6 +393,8 @@ export function PlanForm({
             chosen ? "h-[320px] justify-center pt-6" : "h-[250px] justify-center pb-8",
           )}
         >
+          {/* An animated one is alive here too, as it will be once it is opened. */}
+          {scene && <InviteScene key={cover} cover={cover} openedAt={sceneAt} still={reduce} />}
           {!chosen && (
             <span aria-hidden className="grid size-[62px] place-items-center rounded-full bg-black/16">
               <ImageIcon size={27} strokeWidth={1.8} />
@@ -398,6 +426,14 @@ export function PlanForm({
               )}
               <input ref={pickPhoto} type="file" accept="image/*" className="hidden" onChange={(e) => { void choosePhoto(e.target.files?.[0]); e.target.value = ""; }} />
             </div>
+            <div className="flex flex-col gap-2.5" data-plan-scenes>
+              <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t("thread.stickerMaker.moving")}</h3>
+              <div role="radiogroup" aria-label={t("thread.stickerMaker.moving")} className="-mx-4 grid grid-flow-col gap-2.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] md:-mx-5 md:px-5" style={{ gridAutoColumns: "132px" }}>
+                {SCENE_COVERS.map((i) => (
+                  <SceneTile key={i} cover={i} on={chosen && !photoUrl && cover === i} label={`${t("thread.stickerMaker.moving")} ${format.number(i - SCENE_COVERS[0] + 1)}`} onPick={() => chooseCover(i)} />
+                ))}
+              </div>
+            </div>
             {COVER_SHELVES.map((shelf) => (
               <div key={shelf.name} className="flex flex-col gap-2.5">
                 <h3 className="px-1 text-[22px] leading-7 font-bold tracking-[-0.015em]">{t(shelf.name)}</h3>
@@ -411,6 +447,30 @@ export function PlanForm({
           </div>
         </Sheet>
 
+        {/* A new one can start from a line: what it is, when and where, read here into the parts below (lib/invite-words.ts), with
+            the animated background that suits it. Said, it has done its work and folds away. */}
+        <AnimatePresence initial={false}>
+          {!from && !title && !where && !timeSet && (
+            <Unfold key="say">
+              <div className="glass mb-0 flex items-end gap-2 rounded-[28px] py-2 ps-[18px] pe-2" data-plan-say>
+                <textarea
+                  value={said}
+                  onChange={(e) => setSaid(e.target.value.replace(/\n/g, " ").slice(0, 400))}
+                  onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); say(); } }}
+                  placeholder={t("chats.plan.describe")}
+                  aria-label={t("chats.plan.describe")}
+                  rows={1}
+                  dir="auto"
+                  enterKeyHint="go"
+                  className="[field-sizing:content] max-h-28 min-h-11 min-w-0 flex-1 resize-none bg-transparent py-[11px] text-[16px] leading-[22px] outline-none placeholder:text-muted-foreground"
+                />
+                <button type="button" onClick={say} disabled={!said.trim()} aria-label={t("common.done")} className="metal grid size-11 shrink-0 place-items-center rounded-full transition-[scale,opacity] active:scale-90 disabled:opacity-40" data-plan-say-go>
+                  <ArrowUp size={20} strokeWidth={2.3} aria-hidden />
+                </button>
+              </div>
+            </Unfold>
+          )}
+        </AnimatePresence>
         {/* Its name, when and where: one tile, a fine line between each. */}
         <div className="glass flex flex-col rounded-[28px]">
           <div className={cn("flex flex-col gap-3 px-[18px] pt-[22px]", naming || title.trim() ? "pb-3.5" : "pb-[22px]")}>
@@ -608,6 +668,16 @@ export function PlanForm({
 
         {/* Who's coming: people bringing others along, a limit on spots, and questions everyone answers. */}
         <div className="glass flex flex-col rounded-[24px] px-4 py-1">
+          {scene && (
+            <>
+              <div className="flex min-h-[52px] items-center gap-3" data-plan-quiet>
+                <Music size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1 text-[15px]">{t("status.music.title")}</span>
+                <Switch checked={!quiet} onChange={(on) => setQuiet(!on)} label={t("status.music.title")} />
+              </div>
+              <div className="h-px bg-foreground/[0.07]" />
+            </>
+          )}
           <div className="flex min-h-[52px] items-center gap-3">
             <UsersRound size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.party")}</span>
@@ -734,5 +804,23 @@ function AddField({ value, onValue, onAdd, hint, label, max }: { value: string; 
         <Plus size={19} strokeWidth={2.4} aria-hidden />
       </button>
     </div>
+  );
+}
+
+// An animated background on its shelf: a tile of its own, moving while it is in sight.
+function SceneTile({ cover, on, label, onPick }: { cover: number; on: boolean; label: string; onPick: () => void }) {
+  const reduce = useReduceMotion();
+  return (
+    <button
+      type="button"
+      role="radio"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onPick}
+      data-plan-scene={cover}
+      className={cn("relative h-[212px] w-full overflow-hidden rounded-[20px] transition-[scale,box-shadow] duration-200 active:scale-[0.96]", on && "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]")}
+    >
+      <InviteScene cover={cover} openedAt={0} still={reduce} small />
+    </button>
   );
 }

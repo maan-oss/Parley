@@ -611,5 +611,8 @@ export const pl: Translation<typeof en> = {
   "front.past": "Minione",
   "group.same": "Nowa grupa z tymi osobami",
   "plan.approve": "Najpierw zatwierdzaj gości",
+  "plan.invited": "Zaproszenie od: {name}",
+  "plan.tapOpen": "Dotknij, aby otworzyć",
+  "plan.describe": "Opisz swoje wydarzenie",
   "alert.onceAsked": "Chce zobaczyć to jeszcze raz",
 };

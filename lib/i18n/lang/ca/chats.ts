@@ -579,5 +579,8 @@ export const ca: Translation<typeof en> = {
   "front.past": "Passats",
   "group.same": "Grup nou amb aquestes persones",
   "plan.approve": "Aprova abans els convidats",
+  "plan.invited": "{name} t’ha convidat",
+  "plan.tapOpen": "Toca per obrir",
+  "plan.describe": "Descriu el teu esdeveniment",
   "alert.onceAsked": "Vol tornar-ho a veure",
 };

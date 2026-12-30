@@ -569,5 +569,8 @@ export const fa: Translation<typeof en> = {
   "front.past": "گذشته",
   "group.same": "گروه جدید با همین افراد",
   "plan.approve": "ابتدا تأیید مهمانان",
+  "plan.invited": "{name} شما را دعوت کرده است",
+  "plan.tapOpen": "برای باز کردن ضربه بزنید",
+  "plan.describe": "رویدادتان را توصیف کنید",
   "alert.onceAsked": "می‌خواهد دوباره ببیند",
 };

@@ -569,5 +569,8 @@ export const nl: Translation<typeof en> = {
   "front.past": "Voorbij",
   "group.same": "Nieuwe groep met deze mensen",
   "plan.approve": "Gasten eerst goedkeuren",
+  "plan.invited": "{name} nodigt je uit",
+  "plan.tapOpen": "Tik om te openen",
+  "plan.describe": "Beschrijf je evenement",
   "alert.onceAsked": "Wil het nog eens zien",
 };

@@ -569,5 +569,8 @@ export const ps: Translation<typeof en> = {
   "front.past": "تېر",
   "group.same": "له دې خلکو سره نوې ډله",
   "plan.approve": "لومړی مېلمانه منظور کړئ",
+  "plan.invited": "{name} تاسو ته بلنه درکړې",
+  "plan.tapOpen": "د خلاصولو لپاره ټک وکړئ",
+  "plan.describe": "خپله غونډه تشریح کړئ",
   "alert.onceAsked": "غواړي بیا یې وویني",
 };

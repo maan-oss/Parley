@@ -75,6 +75,8 @@ export interface PlanBody {
   // Its maker lets each guest in before they show and can add photos. The server holds to it (lib/server/plans.ts), so what a page
   // goes by is what the server says (plan-live.ts), not this copy.
   approve?: boolean;
+  // An animated background's own music is left out (it plays unless its maker says not to).
+  quiet?: boolean;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
@@ -251,6 +253,7 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(tint ? { tint } : {}),
     ...(v.preview === true ? { preview: true } : {}),
     ...(v.approve === true ? { approve: true } : {}),
+    ...(v.quiet === true ? { quiet: true } : {}),
   };
 }
 
