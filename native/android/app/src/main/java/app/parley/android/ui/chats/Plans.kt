@@ -905,18 +905,20 @@ internal class PlanDraft {
     /** The scene as it is worn while the plan is being made: opened as it is chosen. */
     var invite by mutableStateOf<Invite?>(null)
     fun wear(i: Int) { cover = i; chosen = true; photo = null; photoNew = null; photoId = null; invite = style?.let { Invite(it, opened = false).apply { open(); shown = true } } }
-    /** Gifts of money (lib/plan-gifts.ts): whether it takes them, and where they go. */
+    /** Cards and gifts (lib/plan-gifts.ts): whether guests send them, how its maker is paid, and what gifts go towards. */
     var gifting by mutableStateOf(false)
-    var giftUpi by mutableStateOf("")
+    val giftWays = mutableStateListOf<String>()
+    val giftAims = mutableStateListOf<String>()
+    /** Typed and not yet added: it counts all the same. */
+    var giftWay by mutableStateOf("")
+    var giftAim by mutableStateOf("")
     var giftName by mutableStateOf("")
-    var giftOther by mutableStateOf("")
-    val giftUpiOk get() = giftUpi.isBlank() || UPI_ID.matches(giftUpi.trim())
-    fun giftsFrom(plan: JSONObject) { plan.optJSONObject("gifts")?.let { gifting = true; giftUpi = it.optString("upi"); giftName = it.optString("name"); giftOther = it.optString("other") } }
+    var giftCur by mutableStateOf("")
+    fun giftsFrom(plan: JSONObject) { GiftsTo.of(plan)?.let { gifting = true; giftWays.clear(); giftWays.addAll(it.ways); giftAims.clear(); giftAims.addAll(it.aims); giftName = it.name; giftCur = it.cur } }
     fun giftsInto(plan: JSONObject) {
-        val g = JSONObject()
-        if (gifting && giftUpi.isNotBlank() && giftUpiOk) g.put("upi", giftUpi.trim())
-        if (gifting && giftOther.isNotBlank()) g.put("other", giftOther.trim())
-        if (g.length() > 0) { if (giftName.isNotBlank()) g.put("name", giftName.trim()); plan.put("gifts", g) } else plan.remove("gifts")
+        if (!gifting) { plan.remove("gifts"); return }
+        val ways = (giftWays + giftWay.trim()).filter { it.isNotEmpty() }.distinct().take(GIFT_WAYS); val aims = (giftAims + giftAim.trim()).filter { it.isNotEmpty() }.distinct().take(GIFT_AIMS)
+        plan.put("gifts", JSONObject().put("cur", giftCur.ifEmpty { app.parley.android.ui.settings.deviceCurrency() }).apply { if (ways.isNotEmpty()) put("ways", JSONArray(ways)); if (aims.isNotEmpty()) put("aims", JSONArray(aims)); if (giftName.isNotBlank()) put("name", giftName.trim()) })
     }
     var said by mutableStateOf("")
     /** Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook). */
@@ -1426,25 +1428,51 @@ object PlanComposer {
         }
     }
 
-    /** Gifts of money (plan-form.tsx): on or off, and the UPI ID, the name at the bank, and details for guests abroad. */
+    /** Cards and gifts (plan-form.tsx): on or off; the ways its maker is paid, in what, and as whom; and what gifts go towards. */
     private fun pickGifts(d: PlanDraft) {
-        if (!d.gifting && d.giftUpi.isBlank() && d.giftOther.isBlank()) d.gifting = true
+        if (!d.gifting) d.gifting = true
+        if (d.giftCur.isEmpty()) d.giftCur = app.parley.android.ui.settings.deviceCurrency()
         InviteSheets.show(t("chats.plan.giftTitle"), done = t("common.done")) { _ ->
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy((-34).dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
-                    listOf(3, 0, 2).forEachIndexed { i, e -> Envelope(e, 128.dp, Modifier.zIndex(if (i == 1) 1f else 0f).graphicsLayer { rotationZ = listOf(-9f, 0f, 9f)[i]; translationY = (if (i == 1) 0f else 8f).dp.toPx() }, shine = i == 1) }
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                val ready = LetterArt.ready
+                Box(Modifier.height(112.dp).padding(top = 6.dp), contentAlignment = Alignment.Center) {
+                    Letter(ready[4].second, 118.dp, Modifier.graphicsLayer { translationX = -74.dp.toPx(); translationY = 7.dp.toPx(); rotationZ = -11f })
+                    Letter(ready[7].second, 118.dp, Modifier.graphicsLayer { translationX = 74.dp.toPx(); translationY = 5.dp.toPx(); rotationZ = 10f })
+                    Letter(ready[0].second, 136.dp, Modifier.graphicsLayer { rotationZ = -2f })
                 }
                 Txt(t("chats.plan.giftFormHint"), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.7f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
-                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) { SwitchLine(Lucide.gift, t("chats.plan.giftTitle"), d.gifting) { d.gifting = it } }
+                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) { SwitchLine(Lucide.mail, t("chats.plan.giftTitle"), d.gifting) { d.gifting = it } }
                 app.parley.android.ui.components.Folds(d.gifting) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        InviteField(d.giftUpi, { v -> d.giftUpi = v.filter { !it.isWhitespace() } }, t("thread.chip.upiId"), max = 96, capitalize = false)
-                        if (d.giftUpi.length > 5 && !d.giftUpiOk) Txt("name@bank", P.type.footnote.copy(fontSize = 13.sp), color = Color(0xFFFFB4A8), modifier = Modifier.padding(start = 20.dp))
+                        val head = P.type.body.copy(fontSize = 16.sp)
+                        Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Txt(t("chats.plan.giftWays"), head, color = Color.White, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(end = 12.dp))
+                            CurrencyPicker(d.giftCur) { d.giftCur = it }
+                        }
+                        GiftLines(d.giftWays, d.giftWay, { d.giftWay = it }, t("chats.plan.payToHint"), GIFT_WAYS, 200, "gift-way")
                         InviteField(d.giftName, { d.giftName = it }, t("chats.plan.giftBank"), max = GIFT_NAME)
-                        InviteField(d.giftOther, { d.giftOther = it }, t("chats.plan.giftAbroadTo"), max = 200, capitalize = false)
+                        Txt(t("chats.plan.giftAims"), head, color = Color.White, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp, top = 8.dp))
+                        GiftLines(d.giftAims, d.giftAim, { d.giftAim = it }, t("chats.plan.giftAimsHint"), GIFT_AIMS, 40, "gift-aim")
                     }
                 }
             }
+        }
+    }
+
+    /** What has been added, each with a way to take it out, and the field for one more. */
+    @Composable
+    private fun GiftLines(all: MutableList<String>, typed: String, onTyped: (String) -> Unit, hint: String, most: Int, max: Int, tag: String) {
+        all.toList().forEach { w ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 50.dp).inviteGroup().padding(start = 20.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                Txt(w, P.type.body.copy(fontSize = 16.sp), color = Color.White, maxLines = 2, modifier = Modifier.weight(1f).padding(vertical = 10.dp))
+                Box(Modifier.size(44.dp).semantics { contentDescription = t("common.delete") + ": " + w }.press(scaleTo = 0.9f) { all.remove(w) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, Color.White.copy(alpha = 0.7f), size = 16.dp, stroke = 2.2f) }
+            }
+        }
+        if (all.size >= most) return
+        val add = { if (typed.isNotBlank()) { if (typed.trim() !in all) all.add(typed.trim()); onTyped("") } }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(Modifier.weight(1f)) { InviteField(typed, onTyped, hint, max = max, capitalize = tag == "gift-aim", onDone = { add() }) }
+            Box(Modifier.size(50.dp).testTag(tag).semantics { contentDescription = t("chats.plan.add") }.then(if (typed.isNotBlank()) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).press(enabled = typed.isNotBlank(), scaleTo = 0.92f, haptic = true) { add() }, contentAlignment = Alignment.Center) { Icon(Lucide.plus, if (typed.isNotBlank()) P.colors.metalText else Color.White.copy(alpha = 0.5f), size = 19.dp, stroke = 2.4f) }
         }
     }
 
@@ -1672,15 +1700,15 @@ object PlanComposer {
                     LinksCard(d)
                     AddList(Lucide.shoppingBasket, t("chats.plan.bring"), t("chats.plan.bringItem"), d.bring, PLAN_BRING_MAX, 60, chips = true)
                     AddList(Lucide.messageCircleQuestion, t("chats.plan.ask"), t("chats.plan.askHint"), d.asks, PLAN_ASKS_MAX, PLAN_ASK_CHARS, chips = false)
-                    // Gifts of money: where they go, in a sheet of its own.
+                    // Cards and gifts: how its maker is paid, in a sheet of its own.
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 56.dp).tile(RoundedCornerShape(22.dp)).testTag("plan-gifts").press(scaleTo = 0.99f) { pickGifts(d) }.padding(horizontal = 18.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Icon(Lucide.gift, accent, size = 18.dp, stroke = 1.9f)
+                        Icon(Lucide.mail, accent, size = 18.dp, stroke = 1.9f)
                         Column(Modifier.weight(1f)) {
                             Txt(t("chats.plan.giftTitle"), P.type.body.copy(fontSize = 16.sp), color = Color.White)
-                            val where = if (!d.gifting) "" else if (d.giftUpi.isNotBlank() && d.giftUpiOk) d.giftUpi.trim() else d.giftOther.trim()
+                            val where = if (!d.gifting) "" else (d.giftWays + d.giftWay.trim()).filter { it.isNotEmpty() }.joinToString(", ").ifEmpty { t("chats.plan.giftJustNote") }
                             if (where.isNotEmpty()) Txt(where, P.type.footnote.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.62f), maxLines = 1)
                         }
                         Icon(Lucide.chevronRight, Color.White.copy(alpha = 0.5f), size = 17.dp, stroke = 2f)

@@ -344,7 +344,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     mineNow?.let { m -> people = people.filter { it.who != me } + Person(me, m, meWaiting || (approve && !isMaker && people.none { it.who == me })) }
     val mine = people.firstOrNull { it.who == me }
     val at = planTime(plan)
-    val link = "${(System.getProperty("parley.server") ?: app.parley.android.BuildConfig.SERVER).trimEnd('/')}/plan/$id#k=$key"
+    val link = planPageLink(id, key)
 
     // This person's answer changed: shown at once, then sent. Everything of it so far is kept, with the change over it.
     fun answer(change: JSONObject) {
@@ -705,8 +705,8 @@ internal fun PlanContent(
                     }
                 }
 
-                // Shagun: a gift of money in an envelope, given here and opened here (Gifts.kt).
-                if (ref != null && act != null && me.isNotEmpty()) GiftTile(ref.first, ref.second, GiftsTo.of(plan), gifts, me, isMaker, first(makerName), plan.optString("title"), mine?.name?.ifEmpty { null } ?: myName, off, accent, Modifier.fillMaxWidth().tile().enter(4)) { act.refresh() }
+                // Cards and gifts: an envelope sent from here, and opened here (Gifts.kt).
+                if (ref != null && act != null && me.isNotEmpty()) GiftTile(ref.first, ref.second, GiftsTo.of(plan), gifts, me, isMaker, first(makerName), plan.optString("title"), times.optJSONObject(plan.optInt("fixed"))?.optLong("start") ?: 0L, planPageLink(ref.first, ref.second), mine?.name?.ifEmpty { null } ?: myName, off, accent, Modifier.fillMaxWidth().tile().enter(4)) { act.refresh() }
 
                 // Where: the kind of place it is, its name and the rest of its address, and the way into Maps.
                 if (!off) plan.optString("place").takeIf { it.isNotBlank() }?.let { place ->
@@ -1292,3 +1292,6 @@ private fun Modifier.plainShade(): Modifier = drawBehind {
         drawCircle(androidx.compose.ui.graphics.Brush.radialGradient(0f to Color.Black.copy(alpha = 0.46f), 0.45f to Color.Black.copy(alpha = 0.3f), 1f to Color.Transparent, center = at, radius = w / 2), w / 2, at)
     }
 }
+
+/** A plan's own link, with the key that opens it. */
+internal fun planPageLink(id: String, key: String): String = "${(System.getProperty("parley.server") ?: app.parley.android.BuildConfig.SERVER).trimEnd('/')}/plan/$id#k=$key"

@@ -631,9 +631,9 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
           </button>
         </motion.section>
 
-        {/* Shagun: a gift of money in an envelope, given here and opened here (plan-gift.tsx). */}
+        {/* Cards and gifts: an envelope sent from here and opened here (plan-gift.tsx). */}
         <motion.div {...enter(4)} className="empty:hidden">
-          <PlanGift id={id} planKey={key} gifts={plan.gifts} list={live.gifts} me={me} isMaker={isMaker} host={first(wire.creator.name)} planTitle={plan.title} name={mine?.name ?? (signedIn ? (wire.me?.name ?? "") : guestName)} signedIn={signedIn} off={off} onChanged={live.refresh} />
+          <PlanGift id={id} planKey={key} gifts={plan.gifts} list={live.gifts} me={me} isMaker={isMaker} host={first(wire.creator.name)} planTitle={plan.title} at={(at ?? plan.times[0]).start} link={link} name={mine?.name ?? (signedIn ? (wire.me?.name ?? "") : guestName)} signedIn={signedIn} off={off} onChanged={live.refresh} />
         </motion.div>
 
         {/* Where: the kind of place it is, its name and the rest of its address, and the way into Maps. */}

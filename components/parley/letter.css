@@ -1,0 +1,66 @@
+/* An envelope (letter.tsx): --w wide and two thirds of that tall. How it lies is a handful of numbers set on it as it moves (letter-fx.ts):
+   --turn (0 its front, 1 its back), --flap (0 shut, 1 open), --card (0 in it, 1 drawn up; 2 over it, on its way in), --crack (the wax breaking),
+   --wax (0 not there yet, 1 pressed), --mark (the postmark). */
+.letter { --turn: 0; --flap: 0; --card: 0; --crack: 0; --wax: 1; --mark: 0; --h: calc(var(--w) * 0.6667); position: relative; width: var(--w); height: var(--h); perspective: calc(var(--w) * 4.4); user-select: none; -webkit-user-select: none; }
+.letter-turn { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--turn) * 180deg)); }
+.letter-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.letter-back { transform: rotateY(180deg); filter: drop-shadow(0 calc(var(--w) * 0.03) calc(var(--w) * 0.035) rgb(40 22 10 / 0.26)); }
+.letter-back > *, .letter-front > * { position: absolute; }
+.letter-front { overflow: hidden; border-radius: calc(var(--w) * 0.018); box-shadow: 0 calc(var(--w) * 0.035) calc(var(--w) * 0.09) rgb(40 22 10 / 0.26), 0 1px 2px rgb(40 22 10 / 0.24); }
+.letter-print { background-color: var(--paper); background-image: var(--pattern); }
+.letter-in { background-color: var(--inpaper); background-image: var(--lining); }
+.letter-grain::after { content: ""; position: absolute; inset: 0; background: url(/invites/paper.webp?v=2) center / calc(var(--w) * 1.1); mix-blend-mode: multiply; opacity: 0.5; pointer-events: none; }
+.letter-air { inset: 0; padding: calc(var(--w) * 0.028); background: repeating-linear-gradient(-45deg, var(--print) 0 calc(var(--w) * 0.027), transparent 0 calc(var(--w) * 0.054), var(--air) 0 calc(var(--w) * 0.081), transparent 0 calc(var(--w) * 0.108)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.letter-stamp { right: 5.5%; top: 7.5%; width: 20%; padding: 1.4%; background: #fffdf6; transform: rotate(2.5deg); --d: calc(var(--w) * 0.0193); -webkit-mask: radial-gradient(circle, #0000 39%, #000 41%) calc(var(--d) / -2) calc(var(--d) / -2) / var(--d) var(--d), linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat; mask: radial-gradient(circle, #0000 39%, #000 41%) calc(var(--d) / -2) calc(var(--d) / -2) / var(--d) var(--d), linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat; }
+.letter-stamp img { display: block; width: 100%; aspect-ratio: 1; }
+.letter-mark { right: 17%; top: 11.25%; width: 30%; overflow: visible; opacity: calc(var(--mark) * 0.64); transform: rotate(-7deg) scale(calc(1.7 - 0.7 * var(--mark))); transform-origin: 75% 50%; }
+.letter-label { left: 8.5%; top: 48%; max-width: 66%; font-size: calc(var(--w) * 0.066); line-height: 1.14; font-weight: 600; overflow-wrap: anywhere; }
+.letter-label[data-plate] { background: #fffaf0; color: #2c211b; padding: 0.42em 0.72em 0.46em; border-radius: calc(var(--w) * 0.012); box-shadow: 0 1px 2px rgb(40 22 10 / 0.24); transform: rotate(-1.6deg); }
+.letter-label small { display: block; font: 500 0.54em/1.45 var(--font-sans, system-ui); opacity: 0.74; }
+.letter-lining { inset: 1.5px; overflow: hidden; border-radius: calc(var(--w) * 0.018); z-index: 0; }
+.letter-lining::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(40 22 10 / 0.24), transparent 40%); z-index: 1; }
+.letter-card { left: 5%; right: 5%; top: 5%; height: 90%; z-index: 1; transform: translateY(calc(var(--card) * -62%)); }
+.letter-pocket { inset: 0; overflow: hidden; border-radius: calc(var(--w) * 0.018); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); z-index: 2; }
+.letter-pocket i { position: absolute; inset: 0; }
+.letter-pocket i:nth-of-type(1) { clip-path: polygon(0 0, 52% 58%, 0 100%); background: rgb(40 22 10 / 0.07); }
+.letter-pocket i:nth-of-type(2) { clip-path: polygon(100% 0, 48% 58%, 100% 100%); background: rgb(40 22 10 / 0.13); }
+.letter-pocket i:nth-of-type(3) { clip-path: polygon(0 100%, 50% 47%, 100% 100%); background: linear-gradient(rgb(255 255 255 / 0.28) 47%, rgb(255 255 255 / 0.04)); }
+.letter-flap { inset: 0 0 auto; height: 64%; transform-origin: 50% 0; transform: scaleY(calc(1 - 1.96 * var(--flap))); z-index: 3; filter: drop-shadow(0 calc(var(--w) * 0.006) calc(var(--w) * 0.008) rgb(40 22 10 / 0.34)); }
+.letter-flap > span { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 54% 95%, 52% 98.6%, 50% 100%, 48% 98.6%, 46% 95%); }
+.letter-flap > .letter-in { display: none; }
+.letter[data-open] .letter-flap { z-index: 0; filter: none; }
+.letter[data-open] .letter-flap > .letter-in { display: block; }
+.letter[data-open] .letter-flap > .letter-print { display: none; }
+.letter-wax { pointer-events: none; left: 50%; top: 60%; width: 25%; aspect-ratio: 1; margin: calc(var(--w) * -0.125); z-index: 4; opacity: min(1, calc(var(--wax) * 2.5)); transform: scale(calc(2.3 - 1.3 * var(--wax))) rotate(calc((1 - var(--wax)) * -20deg)); }
+.letter-wax > span { position: absolute; inset: 0; opacity: calc(2.4 - 2.4 * var(--crack)); filter: drop-shadow(0 calc(var(--w) * 0.007) calc(var(--w) * 0.008) rgb(40 14 8 / 0.42)); }
+.letter-wax > span:nth-child(1) { transform: translate(calc(var(--crack) * -46%), calc(var(--crack) * var(--crack) * 330%)) rotate(calc(var(--crack) * -74deg)); }
+.letter-wax > span:nth-child(2) { transform: translate(calc(var(--crack) * 52%), calc(var(--crack) * var(--crack) * 350%)) rotate(calc(var(--crack) * 82deg)); }
+.letter-wax b { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; }
+.letter-wax span:nth-child(1) b { clip-path: polygon(-10% -10%, 54% -10%, 46% 20%, 57% 44%, 44% 70%, 51% 110%, -10% 110%); }
+.letter-wax span:nth-child(2) b { clip-path: polygon(54% -10%, 110% -10%, 110% 110%, 51% 110%, 44% 70%, 57% 44%, 46% 20%); }
+.letter-wax i { position: absolute; inset: 0; background: url(/letters/wax.webp?v=1) center / contain, var(--waxc); background-blend-mode: multiply; -webkit-mask: url(/letters/wax.webp?v=1) center / contain; mask: url(/letters/wax.webp?v=1) center / contain; }
+.letter-wax svg { position: absolute; inset: 30%; overflow: visible; }
+
+/* The card that comes out of it. */
+.note { position: absolute; inset: 0; container-type: inline-size; background: #fffaf0; color: #2c211b; border-radius: 1.2cqw; box-shadow: 0 1px 4px rgb(40 22 10 / 0.3); overflow: hidden; }
+.note-edge { position: absolute; inset: 0; padding: 2.6%; background: var(--lining2) #fffaf0; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.note-words { position: absolute; inset: 7% 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.4cqw; }
+
+/* Where one is made and where one is opened: a light table, tinted by the paper on it. */
+.desk { --ink: #261d17; --desk: color-mix(in oklab, var(--paper) 26%, #f3eee6); background: radial-gradient(110% 62% at 50% 24%, color-mix(in oklab, var(--desk), white 46%), var(--desk) 70%); color: var(--ink); color-scheme: light; transition: --paper 0.45s; }
+@property --paper { syntax: "<color>"; inherits: true; initial-value: #f4ead6; }
+.desk-pill { background: rgb(255 255 255 / 0.72); box-shadow: 0 1px 2px rgb(60 36 16 / 0.09), 0 4px 14px rgb(60 36 16 / 0.06); }
+.desk-go { display: flex; height: 54px; width: 100%; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; transition: scale 0.2s, opacity 0.2s; }
+.desk-go:active { scale: 0.97; } .desk-go:disabled { opacity: 0.32; }
+.desk-field { display: block; border-radius: 22px; padding: 9px 18px 10px; background: rgb(255 255 255 / 0.78); box-shadow: 0 1px 2px rgb(60 36 16 / 0.09); }
+.desk-field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+.desk-field span { display: block; font-size: 12.5px; line-height: 17px; font-weight: 500; opacity: 0.66; }
+.desk-field input, .desk-field textarea { display: block; width: 100%; background: none; border: 0; outline: 0; resize: none; font-size: 17px; line-height: 23px; color: inherit; }
+.desk button:focus-visible, .desk a:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+
+/* The letterbox it is posted in: a pillar box with its host's name on it. Its slot is 97px down (gift-stage.tsx cuts the envelope off there). */
+.postbox { position: absolute; inset-inline: 0; bottom: 0; height: 48%; width: min(94vw, 520px); margin-inline: auto; background: linear-gradient(90deg, #8e1c13, #c93626 12%, #e2513d 34%, #d5402e 58%, #a92719 88%, #841810) 0 30px no-repeat; }
+.postbox::before { content: ""; position: absolute; inset: -6px -9px auto; height: 58px; border-radius: 50% 50% 12px 12px / 78% 78% 12px 12px; background: linear-gradient(rgb(255 255 255 / 0.2), transparent 55%, rgb(60 8 2 / 0.26)), linear-gradient(90deg, #9c2016, #d9432f 14%, #ee6450 36%, #dc4833 60%, #b02a1c 88%, #8c1a11); box-shadow: 0 5px 9px rgb(60 8 2 / 0.4); }
+.postbox-slot { position: absolute; left: 50%; top: 84px; width: 84%; height: 26px; translate: -50% 0; border-radius: 13px; background: #210704; box-shadow: inset 0 6px 9px rgb(0 0 0 / 0.75), 0 0 0 8px #c23525, 0 -1px 0 8.5px rgb(255 255 255 / 0.26), 0 3px 5px 8px rgb(60 8 2 / 0.36); }
+.postbox-name { position: absolute; left: 50%; top: 142px; max-width: 74%; translate: -50% 0; padding: 9px 26px 11px; border-radius: 9px; background: #fffaf0; color: #2c211b; box-shadow: inset 0 0 0 2px #fffaf0, inset 0 0 0 3px rgb(44 33 27 / 0.5), 0 2px 5px rgb(60 8 2 / 0.4); font-size: 25px; line-height: 1.25; font-weight: 600; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .desk { transition: none; } }

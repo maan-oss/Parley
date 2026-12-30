@@ -1,5 +1,13 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
 import android.graphics.Bitmap
 import android.graphics.Paint
 import androidx.compose.foundation.Image
@@ -61,17 +69,17 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-/** The book of who gave what, for the plan's maker alone (gift-book.tsx): the total, every envelope and cash gift, saved as a spreadsheet; and the card with their UPI code for a table at the venue. */
+/** The book of who gave what, for the plan's maker alone (gift-book.tsx): the total, every envelope and cash gift, saved as a spreadsheet; and the card with a code for a table at the party, to send an envelope from. */
 internal object GiftBook {
-    fun show(to: GiftsTo?, title: String, onOpen: (GiftKept) -> Unit, onAdd: suspend (JSONObject) -> Boolean, onRemove: (GiftKept) -> Unit) {
-        InviteSheets.show(t("chats.plan.giftBook")) { _ -> Book(to, title, onOpen, onAdd, onRemove) }
+    fun show(to: GiftsTo?, title: String, link: String, onOpen: (GiftKept) -> Unit, onAdd: suspend (JSONObject) -> Boolean, onRemove: (GiftKept) -> Unit) {
+        InviteSheets.show(t("chats.plan.giftBook")) { _ -> Book(to, title, link, onOpen, onAdd, onRemove) }
     }
 
     /** As a spreadsheet file (lib/plan-gifts.ts giftSheet): a cell a spreadsheet would run as a formula is kept as words. */
     internal fun sheet(list: List<GiftKept>): String {
         fun cell(s: String): String { val safe = if (s.isNotEmpty() && s[0] in "=+-@\t\r") "'$s" else s; return if (safe.any { it in "\",\n" }) "\"" + safe.replace("\"", "\"\"") + "\"" else safe }
-        val heads = listOf(t("chats.plan.giftName"), t("chats.plan.costAmount"), t("chats.plan.currency"), t("chats.plan.giftGot"), t("chats.plan.giftWish"), t("thread.schedule.date"))
-        val rows = list.map { g -> val d = minorDigits(g.cur); listOf(g.name, String.format(java.util.Locale.ROOT, "%.${d}f", g.cents / Math.pow(10.0, d.toDouble())), g.cur, t(if (g.cash) "chats.plan.giftCashWord" else if (g.got) "chats.plan.giftGot" else "thread.info.sent"), g.words, Fmt.date(g.at)) }
+        val heads = listOf(t("chats.plan.giftName"), t("chats.plan.costAmount"), t("chats.plan.currency"), t("chats.plan.giftGot"), t("chats.plan.giftNote"), t("chats.plan.giftAims"), t("thread.schedule.date"))
+        val rows = list.map { g -> val d = minorDigits(g.cur); listOf(g.name, if (g.cents > 0) String.format(java.util.Locale.ROOT, "%.${d}f", g.cents / Math.pow(10.0, d.toDouble())) else "", if (g.cents > 0) g.cur else "", t(if (g.cash) "chats.plan.giftCashWord" else if (g.got) "chats.plan.giftGot" else if (g.cents > 0) "thread.info.sent" else "chats.plan.giftJustNote"), g.words, g.aim, Fmt.date(g.at)) }
         return "\uFEFF" + (listOf(heads) + rows).joinToString("\r\n") { r -> r.joinToString(",") { cell(it) } } + "\r\n"
     }
 
@@ -85,7 +93,7 @@ internal object GiftBook {
     }
 
     @Composable
-    private fun Book(to: GiftsTo?, title: String, onOpen: (GiftKept) -> Unit, onAdd: suspend (JSONObject) -> Boolean, onRemove: (GiftKept) -> Unit) {
+    private fun Book(to: GiftsTo?, title: String, link: String, onOpen: (GiftKept) -> Unit, onAdd: suspend (JSONObject) -> Boolean, onRemove: (GiftKept) -> Unit) {
         val c = P.colors
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
@@ -93,15 +101,15 @@ internal object GiftBook {
         // Unopened ones stay a surprise: they are in neither the list nor the total until they are opened.
         val seen = list.filter { it.cash || it.opened }.sortedByDescending { it.at }
         val fresh = list.filter { !it.cash && !it.opened }
-        val totals = seen.groupBy { it.cur }.entries.sortedByDescending { it.value.size }
-        val cur = if (to?.upi?.isNotEmpty() == true) "INR" else deviceCurrency()
+        val totals = seen.filter { it.cents > 0 }.groupBy { it.cur }.entries.sortedByDescending { it.value.size }
+        val cur = to?.currency ?: deviceCurrency()
         var adding by remember { mutableStateOf(false) }
         var name by remember { mutableStateOf("") }
         var amount by remember { mutableStateOf("") }
         var busy by remember { mutableStateOf(false) }
         var asked by remember { mutableStateOf<String?>(null) }
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (totals.isNotEmpty() || to?.ways?.isNotEmpty() == true) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 val big = totals.firstOrNull()
                 RollText(giftPrice(big?.value?.sumOf { it.cents } ?: 0, big?.key ?: cur), P.type.largeTitle.copy(fontSize = 44.sp, lineHeight = 52.sp, letterSpacing = (-1.4).sp), Modifier.testTag("gift-total"), color = Color.White, weight = FontWeight.Bold)
                 totals.drop(1).forEach { Txt(giftPrice(it.value.sumOf { g -> g.cents }, it.key), P.type.body.copy(fontSize = 17.sp), color = c.mutedForeground, weight = FontWeight.SemiBold) }
@@ -109,8 +117,8 @@ internal object GiftBook {
                 if (cash > 0 && big != null && big.value.any { !it.cash }) Txt(t("chats.plan.giftCashPart", "amount" to giftPrice(cash, big.key)), P.type.footnote.copy(fontSize = 14.sp), color = c.mutedForeground)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (to != null && to.upi.isNotEmpty()) Act(Lucide.qrCode, t("chats.plan.giftCard"), Modifier.weight(1f).testTag("gift-card")) { InviteSheets.show(t("chats.plan.giftCard")) { _ -> VenueCard(to, title) } }
-                Act(Lucide.banknoteUp, t("chats.plan.giftCash"), Modifier.weight(1f).testTag("gift-cash")) { adding = !adding }
+                if (to != null) Act(Lucide.qrCode, t("chats.plan.giftCard"), Modifier.weight(1f).testTag("gift-card")) { InviteSheets.show(t("chats.plan.giftCard")) { _ -> VenueCard(to, title, link) } }
+                Act(Lucide.banknoteArrowUp, t("chats.plan.giftCash"), Modifier.weight(1f).testTag("gift-cash")) { adding = !adding }
                 Act(Lucide.download, t("chats.plan.giftSave"), Modifier.weight(1f).testTag("gift-save"), enabled = seen.isNotEmpty()) { scope.launch { share(context, fileName(title) + ".csv", "text/csv", sheet(seen).toByteArray()) } }
             }
             Folds(adding) {
@@ -120,26 +128,26 @@ internal object GiftBook {
                     val cents = typedAmount(amount)?.let { Math.round(it * Math.pow(10.0, minorDigits(cur).toDouble())) }?.takeIf { it in 1..GIFT_CENTS_MAX } ?: 0
                     Box(Modifier.testTag("gift-cash-add")) { InviteButton(t("chats.plan.giftCash"), enabled = name.isNotBlank() && cents > 0 && !busy) {
                         busy = true
-                        scope.launch { if (onAdd(giftJson(name, cents, cur, 0, "", cash = true))) { name = ""; amount = ""; adding = false } else Toasts.show(t("chats.plan.failed")); busy = false }
+                        scope.launch { if (onAdd(giftJson(name, cents, cur, LetterArt.ready[0].second, cash = true))) { name = ""; amount = ""; adding = false } else Toasts.show(t("chats.plan.failed")); busy = false }
                     } }
                 }
             }
             if (fresh.isNotEmpty()) Row(Modifier.fillMaxWidth().inviteGroup().press(scaleTo = 0.985f) { onOpen(fresh.first()) }.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                Envelope(fresh.first().env, 56.dp, pose = remember(fresh.first().id) { EnvelopePose(turn = 1f) })
+                Letter(fresh.first().look, 62.dp, pose = remember(fresh.first().id) { LetterPose(turn = 1f) })
                 Txt(t("chats.plan.giftToOpen", "count" to fresh.size), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
             }
             if (list.isEmpty()) Txt(t("chats.plan.giftNone"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp))
             seen.forEach { g ->
                 Row(Modifier.fillMaxWidth().inviteGroup().testTag("gift-row").press(enabled = !g.cash, scaleTo = 0.985f) { onOpen(g) }.padding(start = 14.dp, end = if (g.cash) 6.dp else 14.dp, top = 11.dp, bottom = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    if (g.cash) Box(Modifier.size(56.dp, 38.dp), contentAlignment = Alignment.Center) { Icon(Lucide.banknoteUp, c.mutedForeground, size = 24.dp, stroke = 1.7f) } else Envelope(g.env, 56.dp)
+                    if (g.cash) Box(Modifier.size(62.dp, 41.dp), contentAlignment = Alignment.Center) { Icon(Lucide.banknoteArrowUp, c.mutedForeground, size = 24.dp, stroke = 1.7f) } else Letter(g.look, 62.dp)
                     Column(Modifier.weight(1f)) {
                         Txt(g.name, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
                         Txt(g.words.ifEmpty { Fmt.date(g.at) }, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                     }
                     Column(horizontalAlignment = Alignment.End) {
-                        Txt(g.price, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
+                        if (g.cents > 0) Txt(g.price, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
                         Row(Modifier.height(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            if (g.thanks.isNotEmpty()) Icon(Lucide.handHeart, Color(0xFFFFD98A), size = 14.dp, stroke = 2f)
+                            if (g.thanks.isNotEmpty()) Icon(Lucide.handHeart, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2f)
                             if (g.got || g.cash) Icon(Lucide.check, Color(0xFF7EE2A0), size = 15.dp, stroke = 2.6f)
                         }
                     }
@@ -165,69 +173,74 @@ internal object GiftBook {
 
     // ----- The card for the venue -----
 
-    /** The card, at the size of a printed one (1200 by 1700): the envelope's paper stood upright, a cream plate, and the code. The same picture is shown, saved and shared. */
-    internal fun drawCard(env: Int, to: GiftsTo, title: String): Bitmap {
+    /** The card, at the size of a printed one (1200 by 1700): the paper and print of an envelope, its stamp, and the code. The same picture is shown, saved and shared. */
+    internal fun drawCard(look: LetterLook, code: String, title: String, scan: String, under: List<String>): Bitmap {
         val w = 1200; val h = 1700
-        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val g = android.graphics.Canvas(out)
-        val soft = Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG)
-        g.drawColor(android.graphics.Color.argb(255, 165, 18, 18))
-        InviteArt.open("env-" + ENVELOPES[env].id)?.let { b -> g.save(); g.translate(w / 2f, h / 2f); g.rotate(90f); g.drawBitmap(b, null, android.graphics.RectF(-h / 2f, -w / 2f, h / 2f, w / 2f), soft); g.restore() }
-        val plate = android.graphics.RectF(150f, 190f, w - 150f, h - 190f)
-        g.drawRoundRect(plate, 54f, 54f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFCF6E9.toInt(); setShadowLayer(50f, 0f, 18f, 0x66000000) })
-        g.drawRoundRect(android.graphics.RectF(plate).apply { inset(24f, 24f) }, 36f, 36f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFC79A45.toInt(); style = Paint.Style.STROKE; strokeWidth = 4f })
-        InviteArt.open("coin")?.let { g.drawBitmap(it, null, android.graphics.RectF(w / 2f - 105, 85f, w / 2f + 105, 295f), soft) }
-        val most = plate.width() - 150
-        fun words(text: String, size: Float, face: android.graphics.Typeface, y: Float, lines: Int = 1, faint: Int = 255): Float {
-            val p = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF4A2410.toInt(); alpha = faint; typeface = face; textSize = size }
-            var l: android.text.StaticLayout
+        val img = androidx.compose.ui.graphics.ImageBitmap(w, h)
+        val cream = Color(0xFFFFFAF0)
+        val left = 130f; val top = 220f; val wide = w - 260f; val tall = h - 350f
+        val shape = app.parley.android.ui.settings.qrShapeWhole(code)
+        val q = 640f
+        val most = wide - 150
+        fun layout(text: String, size: Float, weight: Int, lines: Int): android.text.StaticLayout {
+            val p = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF2C211B.toInt(); typeface = android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, weight, false); textSize = size }
             while (true) {
-                l = android.text.StaticLayout.Builder.obtain(text, 0, text.length, p, most.toInt()).setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).setIncludePad(false).build()
-                if (l.lineCount <= lines || p.textSize < 24f) break
+                val l = android.text.StaticLayout.Builder.obtain(text, 0, text.length, p, most.toInt()).setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).setIncludePad(false).build()
+                if (l.lineCount <= lines || p.textSize < 24f) return l
                 p.textSize -= 3f
             }
-            g.save(); g.translate((w - most) / 2, y); l.draw(g); g.restore()
-            return y + l.height
         }
-        val bold = android.graphics.Typeface.create(android.graphics.Typeface.SERIF, android.graphics.Typeface.BOLD)
-        val plain = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL)
-        var y = words(title, 76f, bold, plate.top + 128, 2)
-        y = words(t("chats.plan.giftTitle"), 44f, plain, y + 18)
-        val q = 580f
-        val top = maxOf(y + 44, plate.top + 390)
-        g.drawRoundRect(android.graphics.RectF(w / 2f - q / 2 - 34, top, w / 2f + q / 2 + 34, top + q + 68), 44f, 44f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE })
-        app.parley.android.ui.settings.qrShapeWhole(to.code())?.let { s ->
-            val img = androidx.compose.ui.graphics.ImageBitmap(q.toInt(), q.toInt())
-            androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr, androidx.compose.ui.graphics.Canvas(img), androidx.compose.ui.geometry.Size(q, q)) { drawQr(s, Color(0xFF1F1712), q) }
-            g.drawBitmap(img.asAndroidBitmap(), w / 2f - q / 2, top + 34, soft)
+        val name = layout(title, 80f, 800, 2)
+        val nameY = top + 172
+        val qy = maxOf(nameY + name.height + 44, top + 350)
+        androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr, androidx.compose.ui.graphics.Canvas(img), Size(w.toFloat(), h.toFloat())) {
+            drawRect(LetterArt.colour(look.paper))
+            val tile = LetterArt.tile(look.pattern, look.print, 3.4f)
+            if (tile != null) drawRect(tile)
+            else {
+                var x = -h.toFloat(); var i = 0
+                while (x < w + h) { drawLine(if (i % 2 == 0) LetterArt.colour(look.print) else Color(0xFF2B4EC2), Offset(x, h.toFloat()), Offset(x + h, 0f), 46f); x += 130f; i++ }
+                drawRect(LetterArt.colour(look.paper), Offset(52f, 52f), Size(w - 104f, h - 104f))
+            }
+            for (i in 1..9) drawRoundRect(Color(0xFF281408).copy(alpha = 0.035f), Offset(left - i * 4, top - i * 4 + 14), Size(wide + i * 8, tall + i * 8), CornerRadius(46f + i * 4))
+            drawRoundRect(cream, Offset(left, top), Size(wide, tall), CornerRadius(46f))
+            val s = 248f
+            withTransform({ translate(w / 2f - s / 2, top + 14 - s / 2); rotate(-3.4f, Offset(s / 2, s / 2)) }) { stamp(LetterArt.picture("st-" + look.stamp), stampEdge(s), s) }
+            if (shape != null) translate(w / 2f - q / 2, qy) { drawQr(shape, DESK_INK, q) }
         }
-        y = words(t("chats.plan.giftScan"), 40f, android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD), top + q + 90)
-        if (to.name.isNotEmpty()) y = words(to.name, 34f, plain, y + 12, faint = 190)
-        words(to.upi, 34f, plain, y + 4, faint = 190)
+        val out = img.asAndroidBitmap()
+        val g = android.graphics.Canvas(out)
+        fun put(l: android.text.StaticLayout, y: Float, faint: Int = 255) { l.paint.alpha = faint; g.save(); g.translate((w - most) / 2, y); l.draw(g); g.restore() }
+        put(name, nameY)
+        val say = layout(scan, 44f, 700, 2)
+        var y = qy + q + 44
+        put(say, y); y += say.height + 14
+        under.forEach { val l = layout(it, 34f, 500, 1); put(l, y, 180); y += l.height + 4 }
         return out
     }
 
     @Composable
-    private fun VenueCard(to: GiftsTo, title: String) {
+    private fun VenueCard(to: GiftsTo, title: String, link: String) {
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
-        var env by remember { mutableIntStateOf(0) }
+        var at by remember { mutableIntStateOf(0) }
+        var way by remember { mutableStateOf("invite") }
+        val upi = to.code()
+        val scan = t(if (way == "upi") "chats.plan.giftScan" else "chats.plan.giftScanInvite")
         var card by remember { mutableStateOf<Bitmap?>(null) }
-        LaunchedEffect(env) { card = withContext(Dispatchers.Default) { drawCard(env, to, title) } }
+        LaunchedEffect(at, way) { card = withContext(Dispatchers.Default) { drawCard(LetterArt.ready[at].second, if (way == "upi" && upi != null) upi else link, title, scan, if (way == "upi") listOf(to.name, to.upi.orEmpty()).filter { it.isNotEmpty() } else emptyList()) } }
         suspend fun png() = withContext(Dispatchers.Default) { card?.let { b -> java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() } }
-        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = 28.dp).testTag("gift-venue"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Box(Modifier.width(290.dp).aspectRatio(1200f / 1700f).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.06f)).semantics { contentDescription = title + ". " + t("chats.plan.giftScan") + ": " + to.upi }) {
+        Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 28.dp).testTag("gift-venue"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            if (upi != null) Box(Modifier.padding(horizontal = 20.dp)) { app.parley.android.ui.components.Segmented(listOf("invite" to t("chats.plan.giftSend"), "upi" to "UPI"), way) { way = it } }
+            Box(Modifier.width(290.dp).aspectRatio(1200f / 1700f).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.06f)).semantics { contentDescription = "$title. $scan" }) {
                 card?.let { b -> Image(remember(b) { b.asImageBitmap() }, null, Modifier.fillMaxWidth().aspectRatio(1200f / 1700f), contentScale = ContentScale.Fit) }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ENVELOPES.forEachIndexed { i, e ->
-                    val img = remember(e.id) { InviteArt.open("env-" + e.id)?.asImageBitmap() }
-                    Box(Modifier.size(44.dp).then(if (env == i) Modifier.border(2.dp, Color.White, CircleShape) else Modifier).padding(4.dp).clip(CircleShape).background(e.colour).semantics { contentDescription = t("chats.plan.giftEnvelope") + " " + Fmt.number(i + 1); selected = env == i }.press(scaleTo = 0.9f, haptic = true) { env = i }) {
-                        if (img != null) Image(img, null, Modifier.size(36.dp), contentScale = ContentScale.Crop)
-                    }
+            Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                LetterArt.ready.forEachIndexed { i, (_, e) ->
+                    Box(Modifier.size(48.dp).semantics { contentDescription = t("chats.plan.giftReady") + " " + Fmt.number(i + 1); selected = at == i }.press(scaleTo = 0.9f, haptic = true) { at = i }.then(if (at == i) Modifier.border(2.dp, Color.White, CircleShape) else Modifier).padding(5.dp).clip(CircleShape).drawBehind { drawRect(LetterArt.colour(e.paper)); LetterArt.tile(e.pattern, e.print, 0.6f * density)?.let { drawRect(it) } })
                 }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.weight(1f)) { GiftKey(t("common.share"), Lucide.share, Modifier.fillMaxWidth(), tall = 52.dp) { scope.launch { png()?.let { share(context, fileName(title) + ".png", "image/png", it) } } } }
                 Box(Modifier.weight(1f)) { InviteButton(t("common.save")) { scope.launch { val ok = png()?.let { app.parley.android.ui.thread.savePicture(context, it) } == true; Toasts.show(t(if (ok) "chats.plan.saved" else "media.viewer.saveFailed")) } } }
             }

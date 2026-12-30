@@ -1,6 +1,6 @@
-// Shagun on an invite (lib/plan-gifts.ts): its maker turns it on, a guest with no account picks an envelope, an amount and a blessing, it
-// is sealed and paid outside Parley, and the maker opens it, ticks it and says thanks. Checked too: another guest is never sent it, the
-// server's copy says nothing, the code a UPI app reads, the cash gifts, the spreadsheet and the card for the venue. Needs PARLEY_URL and
+// Cards and gifts on an invite (lib/plan-gifts.ts): its maker turns it on, a guest with no account makes an envelope, writes and draws on
+// the card, puts a gift in it, and posts it; the maker pulls it open, ticks it and says thanks. Checked too: a note with no money, another
+// guest is never sent it, the server's copy says nothing, the cash gifts, the spreadsheet and the card for the venue. Needs PARLEY_URL and
 // DATABASE_URL.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -12,7 +12,7 @@ const R = Date.now().toString(36).slice(-5);
 const T = 30_000;
 let bad = 0;
 const is = (ok, what, more = "") => { console.log(`${ok ? "ok" : "FAIL"} ${what}${more ? ` (${more})` : ""}`); if (!ok) bad++; };
-const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "en-IN", timezoneId: "Asia/Kolkata", permissions: ["clipboard-read", "clipboard-write"] };
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2, locale: "en-AU", timezoneId: "Australia/Sydney", permissions: ["clipboard-read", "clipboard-write"] };
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const page = async (o = phone) => {
   const p = await (await browser.newContext(o)).newPage();
@@ -21,8 +21,8 @@ const page = async (o = phone) => {
   return p;
 };
 const shot = (p, n) => p.screenshot({ path: `${OUT}/${n}.png` });
-// Signing up from India asks for a phone number first, so the maker signs up from Australia.
-const A = await page({ ...phone, locale: "en-AU" });
+
+const A = await page();
 await A.goto(`${BASE}/welcome`);
 await A.getByRole("button", { name: "Create account", exact: true }).click();
 await A.locator("#auth-birthDate").fill("2000-01-01");
@@ -42,19 +42,22 @@ await A.getByRole("button", { name: /^New plan/ }).click();
 await A.locator("[data-plan-say] textarea").fill("Maya and Arjun's wedding, 14 February 6pm");
 await A.locator("[data-plan-say-go]").click();
 await A.waitForTimeout(800);
-// Turned on, and nothing to pay to yet: it says so rather than making an invite nobody can give to.
 const form = A.locator("[data-plan-gifts-form]");
 await form.scrollIntoViewIfNeeded();
 await form.getByRole("switch").click();
-await A.locator("#plan-gift-upi").waitFor();
+await A.locator("#plan-gift-name").waitFor();
 await A.waitForTimeout(500);
-await A.locator("[data-plan-submit]").click();
-await A.waitForTimeout(400);
-is((await A.locator("[data-plan-link]").count()) === 0, "no invite is made while the gifts have nowhere to go");
-await A.locator("#plan-gift-upi").fill("maya.shah@okhdfc bank");
-is((await A.locator("#plan-gift-upi").inputValue()) === "maya.shah@okhdfcbank", "spaces in a pasted UPI ID are dropped");
+await form.getByRole("textbox").nth(0).fill("paypal.me/mayashah");
+await form.getByRole("textbox").nth(0).press("Enter");
+await form.getByRole("textbox").nth(0).fill("PayID 0400 000 000");
+await form.getByRole("textbox").nth(0).press("Enter");
 await A.locator("#plan-gift-name").fill("Maya R Shah");
-await A.locator("#plan-gift-other").fill("paypal.me/mayashah");
+await form.getByRole("textbox").nth(2).fill("Honeymoon in Japan");
+await form.getByRole("textbox").nth(2).press("Enter");
+await form.getByRole("textbox").nth(2).fill("New kitchen");
+await A.waitForTimeout(400);
+await form.evaluate((e) => e.scrollIntoView({ block: "center" }));
+await A.waitForTimeout(300);
 await shot(A, "01-form");
 await A.locator("[data-plan-submit]").click();
 await A.locator("[data-plan-link]").waitFor({ timeout: T });
@@ -65,118 +68,145 @@ const open = async (p) => {
   await p.locator('[data-invite-seal="closed"]').tap({ timeout: 8000 }).catch(() => p.locator('[data-invite-seal="closed"]').click({ timeout: 1000 }).catch(() => {}));
   await p.locator("[data-plan-gift]").waitFor({ timeout: T });
   await p.waitForTimeout(3200);
-  await p.locator("[data-plan-gift]").scrollIntoViewIfNeeded();
   await p.evaluate(() => document.querySelector("[data-plan-gift]").scrollIntoView({ block: "center" }));
   await p.waitForTimeout(500);
 };
-const give = async (p, { env = 0, amount, own, words, from, shots }) => {
-  await p.locator("[data-gift-give]").click();
-  await p.locator("[data-gift-stage]").waitFor();
-  await p.waitForTimeout(700);
-  if (shots) await shot(p, `${shots}-pick`);
-  await p.evaluate((i) => document.querySelector(`[data-gift-env="${i}"]`).click(), env);
-  await p.waitForFunction((i) => document.querySelector(`[data-gift-env="${i}"]`).getAttribute("aria-checked") === "true", env);
-  await p.waitForTimeout(700);
-  if (own) await p.locator("#gift-own").fill(own);
-  else await p.locator(`[data-gift-amount="${amount}"]`).click();
-  if (words) await p.locator("#gift-words").fill(words);
-  else await p.locator('[data-gift-say="1"]').click();
-  await p.locator("#gift-from").fill(from);
-  await p.waitForTimeout(700);
-  if (shots) await p.evaluate(() => document.querySelector("[data-gift-stage] .overflow-y-auto").scrollTo(0, 0));
-  if (shots) await shot(p, `${shots}-made`);
-  await p.locator("[data-gift-seal]").click();
-  if (shots) for (const [i, ms] of [420, 420, 420, 420, 300, 260].entries()) { await p.waitForTimeout(ms); await shot(p, `${shots}-seal${i}`); }
-  await p.locator("[data-gift-pay]").waitFor({ timeout: T });
-  await p.waitForTimeout(800);
-};
+const start = async (p) => { await p.locator("[data-gift-give]").click(); await p.locator("[data-gift-stage]").waitFor(); await p.waitForTimeout(800); };
 const G = await page();
 await open(G);
-is((await G.locator("[data-plan-gift]").getAttribute("data-plan-gift")) === "guest", "a guest sees how to give");
 await shot(G, "02-guest-tile");
-await give(G, { env: 2, amount: 1100, words: "May your home always be full of laughter", from: "The Patel family", shots: "03" });
-await shot(G, "04-pay");
-await G.locator('[data-gift-copy="upi"]').click();
+await start(G);
+await shot(G, "03-ready");
+// Every part of it changes what is seen.
+const looks = () => G.evaluate(() => { const l = document.querySelector("[data-gift-stage] .letter"); return ["--paper", "--print", "--pattern", "--lining", "--waxc"].map((k) => l.style.getPropertyValue(k)).join("|") + l.querySelector("img").src + l.querySelector(".letter-label")?.className; });
+let was = await looks();
+const does = async (what, sel) => { await G.locator(sel).click(); await G.waitForTimeout(250); const now = await looks(); is(now !== was, `${what} changes it`); was = now; };
+await does("one ready made", '[data-gift-ready="sea"]');
+await G.locator('[data-gift-part="paper"]').click(); await G.waitForTimeout(350);
+await does("its paper", '[data-gift-colour="paper-2"]'); await shot(G, "04-paper");
+await G.locator('[data-gift-part="pattern"]').click(); await G.waitForTimeout(350);
+await does("its pattern", '[data-gift-pattern="out-squiggles"]'); await does("its print", '[data-gift-colour="print-1"]'); await shot(G, "05-pattern");
+await G.locator('[data-gift-part="stamp"]').click(); await G.waitForTimeout(350);
+await does("its stamp", '[data-gift-stamp="cat"]'); await shot(G, "06-stamp");
+await G.locator('[data-gift-part="font"]').click(); await G.waitForTimeout(350);
+await does("its lettering", '[data-gift-font="4"]'); await shot(G, "07-font");
+await G.locator('[data-gift-part="seal"]').click(); await G.waitForTimeout(1000);
+await G.locator('[data-gift-seal-shape="paw"]').click(); await does("its wax", '[data-gift-colour="wax-3"]'); await shot(G, "08-seal");
+await G.locator('[data-gift-part="lining"]').click(); await G.waitForTimeout(350);
+await does("its lining", '[data-gift-pattern="in-dots"]'); await shot(G, "09-lining");
+await G.locator('[data-gift-part="burst"]').click(); await G.waitForTimeout(350);
+await G.locator('[data-gift-burst="hearts"]').click(); await G.waitForTimeout(650); await shot(G, "10-burst");
+await G.locator("[data-gift-write]").click();
+await G.waitForTimeout(700);
+is(await G.locator("[data-gift-seal]").isDisabled(), "nothing to send yet, so it can't be sealed");
+await G.locator("#gift-from").fill("The Lees");
+await G.locator("#gift-words").fill("Have the best day ever, you two!");
+await G.locator("[data-gift-draw]").click();
+await G.waitForTimeout(300);
+const card = await G.locator("[data-gift-card]").boundingBox();
+const line = async (ink, pts) => { await G.locator(`[data-gift-ink="${ink}"]`).click(); const at = ([x, y]) => [card.x + x * card.width, card.y + y * card.height]; await G.mouse.move(...at(pts[0])); await G.mouse.down(); for (const p of pts.slice(1)) await G.mouse.move(...at(p), { steps: 4 }); await G.mouse.up(); };
+const ring = (x, y, r, n = 22, k = 1) => Array.from({ length: n + 1 }, (_, i) => [x + Math.cos((i / n) * 6.283) * r, y + Math.sin((i / n) * 6.283) * r * 1.56 * k]);
+await line(1, ring(0.16, 0.24, 0.055)); await line(5, ring(0.235, 0.24, 0.055));
+await line(4, [[0.86, 0.92], [0.85, 0.8], [0.86, 0.7]]); for (let i = 0; i < 5; i++) await line(7, ring(0.86 + Math.cos(i * 1.257) * 0.035, 0.64 + Math.sin(i * 1.257) * 0.055, 0.018, 10));
+await line(3, ring(0.86, 0.64, 0.01, 8));
 await G.waitForTimeout(200);
-is((await G.evaluate(() => navigator.clipboard.readText())) === "maya.shah@okhdfcbank", "the UPI ID is copied");
-is((await G.locator("[data-gift-stage] a[href^='upi']").count()) === 0, "nothing offers a UPI link that UPI apps refuse");
-await G.locator("[data-gift-show-qr]").click();
+await shot(G, "11-draw");
+await line(2, [[0.4, 0.9], [0.6, 0.9]]);
+const count = () => G.locator("[data-gift-card] svg[data-gift-draw-on] path").count();
+const drawn = await count();
+await G.locator("[data-gift-undraw]").click();
+is((await count()) === drawn - 1, "a line is taken back");
+await G.locator("[data-gift-draw]").click();
+await G.locator('[data-gift-amount="150"]').click();
 await G.waitForTimeout(500);
-await shot(G, "05-qr");
+await G.locator("[data-gift-aim]").first().click();
+await G.waitForTimeout(400);
+await shot(G, "12-write");
+await G.evaluate(() => { const s = document.querySelector("[data-gift-stage] .overflow-y-auto"); s.scrollTo(0, 9999); });
+await G.waitForTimeout(300);
+await shot(G, "13-amounts");
+await G.locator("[data-gift-seal]").click();
+for (const [i, ms] of [300, 380, 300, 260, 260, 240].entries()) { await G.waitForTimeout(ms); await shot(G, `14-seal${i}`); }
+await G.locator("[data-gift-pay]").waitFor({ timeout: T });
+await G.waitForTimeout(700);
+await shot(G, "15-pay");
+is((await G.locator("[data-gift-link]").getAttribute("href")) === "https://paypal.me/mayashah/150.00AUD", "their link is opened with the amount", await G.locator("[data-gift-link]").getAttribute("href"));
+await G.locator("[data-gift-copy]").click();
+await G.waitForTimeout(150);
+is((await G.evaluate(() => navigator.clipboard.readText())) === "PayID 0400 000 000", "anything else is copied");
 await G.locator("[data-gift-sent]").click();
-await G.waitForTimeout(420);
-await shot(G, "06-away");
+for (let i = 0; i < 22; i++) { await G.waitForTimeout(60); await G.screenshot({ path: `/tmp/gifts-web/16-post${String(i).padStart(2, "0")}.jpg`, type: "jpeg", quality: 80 }).catch(() => {}); }
 await G.locator("[data-gift-stage]").waitFor({ state: "detached", timeout: T });
 await G.locator('[data-gift-mine="sent"]').waitFor({ timeout: T });
 await G.waitForTimeout(400);
-await shot(G, "07-guest-sent");
+await shot(G, "17-guest-sent");
 const body = await G.evaluate(async (at) => (await fetch(at)).text(), `/api/plans/${id}`);
-is(!/Patel|laughter|1100|110000/.test(body), "what the server sends says nothing readable");
-await withDb(async (db) => {
-  const row = await db.all("SELECT sealed FROM plan_gifts WHERE plan_id = ?", id);
-  is(row.length === 1 && !/Patel|laughter/.test(row[0].sealed), "the server's copy is sealed");
-  const keep = (await db.one("SELECT expires_at FROM plans WHERE id = ?", id)).expires_at;
-  is(Number(keep) > Date.now() + 365 * 86_400_000, "the invite is kept a year after the day");
+is(!/Lees|best day|15000|Honeymoon/.test(body), "what the server sends says nothing readable");
+const { gift, keep } = await withDb(async (db) => {
+  const rows = await db.all("SELECT id, sealed FROM plan_gifts WHERE plan_id = ?", id);
+  is(rows.length === 1 && !/Lees|best/.test(rows[0].sealed), "the server's copy is sealed");
+  return { gift: rows[0].id, keep: (await db.one("SELECT expires_at FROM plans WHERE id = ?", id)).expires_at };
 });
-// Someone else at the party, on a computer: never sent the first one's envelope.
+is(Number(keep) > Date.now() + 365 * 86_400_000, "the invite is kept a year after the day");
+// Someone else, on a computer: never sent the first one's. A note with no money goes without a pay step.
 const B = await page({ viewport: { width: 1280, height: 860 }, locale: "en-GB", timezoneId: "Europe/London", permissions: ["clipboard-read", "clipboard-write"] });
 const seen = [];
 B.on("response", async (r) => { if (r.url().includes(`/api/plans/${id}?`) && r.status() === 200) seen.push(await r.json().catch(() => ({}))); });
 await open(B);
 is(seen.length > 0 && seen.every((x) => x.gifts?.length === 0), "another guest is not sent it");
-await give(B, { env: 4, own: "2,551", from: "Tom & Priya" });
-is((await B.locator("[data-gift-qr]").count()) === 1, "a computer shows the code to scan");
-await shot(B, "08-computer-pay");
-await B.locator("[data-gift-sent]").click();
-await B.locator('[data-gift-mine="sent"]').waitFor({ timeout: T });
-// From abroad: another currency, paid by a link.
-await B.locator("[data-gift-give]").click();
-await B.waitForTimeout(700);
-await B.getByRole("tab", { name: "Outside India" }).or(B.getByRole("radio", { name: "Outside India" })).first().click();
-await B.locator('[data-gift-amount="50"]').click();
-await B.locator("#gift-from").fill("Tom");
+await start(B);
+for (let i = 0; i < 4; i++) { await B.locator("[data-gift-shuffle]").click(); await B.waitForTimeout(450); }
+await shot(B, "18-computer");
+await B.locator("[data-gift-write]").click();
+await B.locator('[data-gift-say="2"]').click();
+await B.locator("#gift-from").fill("Tom and Priya");
 await B.locator("[data-gift-seal]").click();
-await B.locator("[data-gift-link]").waitFor({ timeout: T });
-is((await B.locator("[data-gift-link]").getAttribute("href")) === "https://paypal.me/mayashah/50.00GBP", "a guest abroad pays by their link, amount and all", await B.locator("[data-gift-link]").getAttribute("href"));
-await B.locator("[data-gift-sent]").click();
-await B.waitForFunction(() => document.querySelectorAll("[data-gift-mine]").length === 2, null, { timeout: T });
-// Another guest can't answer for it, or take it out.
-const gift = await withDb(async (db) => (await db.one("SELECT id FROM plan_gifts WHERE plan_id = ? ORDER BY at LIMIT 1", id)).id);
+await B.locator("[data-gift-stage]").waitFor({ state: "detached", timeout: T });
+await B.locator('[data-gift-mine="sent"]').waitFor({ timeout: T });
+is((await B.locator('[data-gift-mine="sent"]').innerText()).includes("So happy for you"), "a note goes with no pay step");
 const tries = await B.evaluate(async ([at, g]) => {
   const go = (method, b) => fetch(at, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then((r) => r.status);
   return [await go("PATCH", { gift: g, reply: "aaaa.bbbb" }), await go("DELETE", { gift: g, guest: "x".repeat(40) })];
 }, [`/api/plans/${id}/gifts`, gift]);
 is(tries[0] === 401 && tries[1] === 403, "nobody else can tick it or remove it", tries.join());
+await start(B); await B.locator('[data-gift-ready="winter"]').click(); await B.locator("[data-gift-write]").click(); await B.locator('[data-gift-say="3"]').click(); await B.locator('[data-gift-amount="50"]').click(); await B.locator("[data-gift-seal]").click(); await B.locator("[data-gift-sent]").click({ timeout: T }); await B.waitForFunction(() => document.querySelectorAll("[data-gift-mine]").length === 2, null, { timeout: T });
 
 // ----- Its maker -----
 await open(A);
-is((await A.locator("[data-gift-fresh]").getAttribute("data-gift-fresh")) === "3", "three envelopes wait to be opened");
-is(!(await A.locator("[data-plan-gift]").innerText()).includes("1,100"), "no amount shows before it is opened");
-await shot(A, "10-maker-tile");
+is((await A.locator("[data-gift-fresh]").getAttribute("data-gift-fresh")) === "3", "three wait to be opened");
+is(!(await A.locator("[data-plan-gift]").innerText()).includes("150"), "no amount shows before it is opened");
+await shot(A, "20-maker-tile");
 await A.locator("[data-gift-fresh]").click();
-await A.locator('[data-gift-open="closed"]').waitFor();
-await A.waitForTimeout(1200);
-await shot(A, "11-envelope");
-await A.locator("[data-gift-open]").click();
-for (const [i, ms] of [380, 420, 260, 300, 320, 420].entries()) { await A.waitForTimeout(ms); await shot(A, `12-open${i}`); }
+await A.locator('[data-gift-open="come"]').waitFor();
+await A.waitForTimeout(900);
+await shot(A, "21-front");
+await A.locator('[data-gift-open="shut"]').waitFor({ timeout: T });
+await A.waitForTimeout(300);
+await shot(A, "22-back");
+const e = await A.locator("[data-gift-open]").boundingBox();
+const pull = async (to) => A.mouse.move(e.x + e.width / 2, e.y + e.height * 0.7 - to * e.width * 0.75, { steps: 6 });
+await A.mouse.move(e.x + e.width / 2, e.y + e.height * 0.7); await A.mouse.down(); await pull(0.24); await A.waitForTimeout(150); await shot(A, "23-pull1");
+await A.mouse.up(); await A.waitForTimeout(500);
+is((await A.locator("[data-gift-open]").getAttribute("data-gift-open")) === "shut", "let go early, it falls shut again");
+await A.mouse.move(e.x + e.width / 2, e.y + e.height * 0.7); await A.mouse.down(); await pull(0.45); await A.waitForTimeout(150); await shot(A, "24-pull2"); await A.mouse.up();
+for (const [i, ms] of [240, 260, 260, 300, 500].entries()) { await A.waitForTimeout(ms); await shot(A, `25-open${i}`); }
 await A.locator("[data-gift-got]").waitFor({ timeout: T });
-await A.waitForTimeout(700);
+await A.waitForTimeout(600);
 await A.locator("[data-gift-got]").click();
 await A.locator("[data-gift-thank]").click();
-is((await A.locator("#gift-thanks").inputValue()).includes("The Patel family"), "thanks are begun for them");
+is((await A.locator("#gift-thanks").inputValue()).includes("The Lees"), "thanks are begun for them");
 await A.locator("[data-gift-thank-send]").click();
 await A.locator("[data-gift-thanked]").waitFor({ timeout: T });
-await A.waitForTimeout(500);
-await shot(A, "13-thanked");
+await A.waitForTimeout(1800);
+await shot(A, "26-thanked");
 await G.locator('[data-gift-mine="got"] [data-gift-thanks]').waitFor({ timeout: T });
 await G.waitForTimeout(400);
-await shot(G, "14-guest-thanked");
-is(true, "the guest sees it was received, and the thanks");
+await shot(G, "27-guest-thanked");
 await A.locator("[data-gift-next]").click();
-await A.locator('[data-gift-open="closed"]').waitFor();
-await A.waitForTimeout(900);
+await A.locator('[data-gift-open="shut"]').waitFor({ timeout: T });
 await A.locator("[data-gift-open]").click();
 await A.locator("[data-gift-next]").waitFor({ timeout: T });
+is((await A.locator("[data-gift-got]").count()) === 0, "a note asks for no tick");
 await A.locator("[data-gift-close]").click();
 await A.locator("[data-gift-stage]").waitFor({ state: "detached" });
 await A.locator("[data-gift-book]").click();
@@ -184,25 +214,22 @@ await A.locator("[data-gift-book-sheet]").waitFor();
 await A.waitForTimeout(700);
 await A.locator("[data-gift-cash]").click();
 await A.locator("#cash-name").fill("=Nana");
-await A.locator("#cash-amount").fill("5,100");
-await A.waitForTimeout(400);
-await shot(A, "15-cash");
+await A.locator("#cash-amount").fill("200");
 await A.locator("[data-gift-cash-add]").click();
 await A.locator('[data-gift-row="cash"]').waitFor({ timeout: T });
 await A.waitForTimeout(700);
-await shot(A, "16-book");
-is((await A.locator("[data-gift-total]").innerText()).includes("8,751"), "the total counts what was opened and the cash", (await A.locator("[data-gift-total]").innerText()).replace(/\n/g, " "));
-is((await A.locator("[data-gift-row]").count()) === 3 && (await A.locator("[data-gift-waiting]").count()) === 1, "one still waits, and is not in the list");
+await shot(A, "28-book");
+is((await A.locator("[data-gift-total]").innerText()).includes("350"), "the total counts what was opened and the cash", (await A.locator("[data-gift-total]").innerText()).replace(/\n/g, " "));
 const [file] = await Promise.all([A.waitForEvent("download"), A.locator("[data-gift-save]").click()]);
 const csv = fs.readFileSync(await file.path(), "utf8");
-is(csv.includes("The Patel family,1100.00,INR,Received") && csv.includes("'=Nana,5100.00,INR,Cash"), "the spreadsheet has them, and no cell runs as a formula");
+is(/The Lees,150.00,AUD,Received,"Have the best day ever, you two!",Honeymoon in Japan/.test(csv) && csv.includes("'=Nana,200.00,AUD,Cash"), "the spreadsheet has them, and no cell runs as a formula", csv.split("\n")[1]);
 await A.locator("[data-gift-card-open]").click();
 await A.locator("canvas[data-drawn]").waitFor({ timeout: T });
 await A.waitForTimeout(700);
-await shot(A, "17-card");
+await shot(A, "29-card");
 const [png] = await Promise.all([A.waitForEvent("download"), A.locator("[data-gift-card-save]").click()]);
 fs.copyFileSync(await png.path(), `${OUT}/card.png`);
-is(fs.statSync(`${OUT}/card.png`).size > 200_000, "the card is saved as a picture");
+fs.writeFileSync(`${OUT}/link.txt`, link);
 await browser.close();
 console.log(bad ? `${bad} FAILED` : "ALL OK");
 process.exit(bad ? 1 : 0);

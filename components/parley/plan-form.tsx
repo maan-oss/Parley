@@ -2,19 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { ArrowUp, CalendarPlus, Gift, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
+import { ArrowUp, CalendarPlus, Mail, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { Button, FloatField, Sheet, Spinner, Switch, Unfold, useReduceMotion } from "./ui";
 import { DateTimeCard } from "./schedule";
-import { deviceCurrency } from "@/lib/money";
+import { CURRENCIES, deviceCurrency } from "@/lib/money";
+import { SelectField } from "./select-field";
 import { browserRegion } from "@/lib/region";
 import { InviteScene } from "./invite-scene";
 import { InviteStudio, designBody, designOf, type InviteDesign } from "./invite-studio";
 import { READY, inviteStyle, sceneOf, sceneStyle, type ReadyLook } from "@/lib/invite-scenes";
-import { GIFT_NAME, UPI_ID, giftsFrom } from "@/lib/plan-gifts";
+import { GIFT_AIMS, GIFT_NAME, GIFT_WAYS, giftsFrom, type PlanGifts } from "@/lib/plan-gifts";
 import { readInvite } from "@/lib/invite-words";
 import { haptic } from "@/lib/haptics";
 import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, inkClass, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
@@ -273,14 +274,14 @@ export function PlanForm({
   const [spots, setSpots] = useState<number | null>(from?.spots ?? null);
   const [asks, setAsks] = useState<string[]>(from?.asks ?? []);
   const [ask, setAsk] = useState("");
-  // Gifts of money (lib/plan-gifts.ts): where they go. On with neither filled in, saving asks for one.
+  // Cards and gifts (lib/plan-gifts.ts): on, guests send envelopes; and money in them once there is a way to be paid.
   const [gifting, setGifting] = useState(!!from?.gifts);
-  const [upi, setUpi] = useState(initial?.gifts?.upi ?? from?.gifts?.upi ?? "");
-  const [bankName, setBankName] = useState(from?.gifts?.name ?? "");
-  const [payOther, setPayOther] = useState(from?.gifts?.other ?? "");
-  const gifts = gifting ? giftsFrom({ upi, name: bankName, other: payOther }) : undefined;
-  const upiWrong = !!upi.trim() && !UPI_ID.test(upi.trim());
-  const [giftShort, setGiftShort] = useState(false);
+  const [giftTo, setGiftTo] = useState<PlanGifts>(from?.gifts ?? {});
+  const [way, setWay] = useState("");
+  const [aim, setAim] = useState("");
+  const giftCur = giftTo.cur ?? deviceCurrency(browserRegion());
+  // One typed and not yet added is kept with the rest.
+  const gifts = gifting ? giftsFrom({ ...giftTo, cur: giftCur, ways: [...(giftTo.ways ?? []), way], aims: [...(giftTo.aims ?? []), aim] }) : undefined;
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const kept = { times: initial?.times.length ?? 0, bring: initial?.bring.length ?? 0, asks: initial?.asks?.length ?? 0 };
@@ -336,11 +337,6 @@ export function PlanForm({
       setTimeSet(true);
       setTiming(true);
       whenRow.current?.scrollIntoView({ block: "start", behavior: "smooth" });
-      return;
-    }
-    if (gifting && (!gifts || upiWrong)) {
-      setGiftShort(true);
-      document.getElementById("plan-gift-upi")?.focus();
       return;
     }
     if (!valid) return;
@@ -761,10 +757,10 @@ export function PlanForm({
           </AnimatePresence>
         </div>
 
-        {/* Gifts of money: guests send them in an envelope from the invite (plan-gift.tsx), and pay them straight to this. */}
+        {/* Cards and gifts: guests send an envelope from the invite (plan-gift.tsx), and money in it straight to its maker. */}
         <div className="glass flex flex-col rounded-[24px] px-4 py-1" data-plan-gifts-form={gifting ? "on" : "off"}>
           <div className="flex min-h-[60px] items-center gap-3 py-2">
-            <Gift size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <Mail size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1">
               <span className="block text-[15px]">{t("chats.plan.giftTitle")}</span>
               <span className="block text-[13px] leading-snug text-muted-foreground">{t("chats.plan.giftFormHint")}</span>
@@ -774,10 +770,17 @@ export function PlanForm({
           <AnimatePresence initial={false}>
             {gifting && (
               <Unfold key="gifts">
-                <div className="flex flex-col gap-2.5 pt-1.5 pb-3">
-                <FloatField id="plan-gift-upi" label={t("thread.chip.upiId")} value={upi} onChange={(v) => { setUpi(v.replace(/\s+/g, "")); setGiftShort(false); }} inputMode="email" autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} maxLength={96} invalid={giftShort || (upi.length > 5 && upiWrong)} dir="ltr" />
-                <FloatField id="plan-gift-name" label={t("chats.plan.giftBank")} value={bankName} onChange={setBankName} maxLength={GIFT_NAME} dir="auto" autoComplete="name" />
-                <FloatField id="plan-gift-other" label={t("chats.plan.giftAbroadTo")} value={payOther} onChange={(v) => { setPayOther(v); setGiftShort(false); }} maxLength={200} autoCapitalize="none" autoComplete="off" spellCheck={false} />
+                <div className="flex flex-col gap-2.5 pt-1.5 pb-3.5">
+                  <p className="flex items-center justify-between gap-3 text-[15px] font-semibold">
+                    {t("chats.plan.giftWays")}
+                    <SelectField bare className="h-9 w-[108px] rounded-full glass-tile px-3 text-[13.5px] font-semibold" value={giftCur} onChange={(cur) => setGiftTo((g) => ({ ...g, cur }))} label={t("chats.plan.currency")} options={CURRENCIES.map((c) => ({ value: c, label: c, image: `/flags/${c.toLowerCase()}.svg` }))} />
+                  </p>
+                  {giftTo.ways?.map((w) => <GiftLine key={w} text={w} onRemove={() => setGiftTo((g) => ({ ...g, ways: g.ways?.filter((x) => x !== w) }))} />)}
+                  {(giftTo.ways?.length ?? 0) < GIFT_WAYS && <AddField value={way} onValue={setWay} onAdd={() => { if (!way.trim()) return; setGiftTo((g) => ({ ...g, ways: [...new Set([...(g.ways ?? []), way.trim()])] })); setWay(""); }} hint={t("chats.plan.payToHint")} label={t("chats.plan.giftWays")} max={200} />}
+                  <FloatField id="plan-gift-name" label={t("chats.plan.giftBank")} value={giftTo.name ?? ""} onChange={(name) => setGiftTo((g) => ({ ...g, name }))} maxLength={GIFT_NAME} dir="auto" autoComplete="name" />
+                  <p className="pt-1.5 text-[15px] font-semibold">{t("chats.plan.giftAims")}</p>
+                  {giftTo.aims?.map((a) => <GiftLine key={a} text={a} onRemove={() => setGiftTo((g) => ({ ...g, aims: g.aims?.filter((x) => x !== a) }))} />)}
+                  {(giftTo.aims?.length ?? 0) < GIFT_AIMS && <AddField value={aim} onValue={setAim} onAdd={() => { if (!aim.trim()) return; setGiftTo((g) => ({ ...g, aims: [...new Set([...(g.aims ?? []), aim.trim()])] })); setAim(""); }} hint={t("chats.plan.giftAimsHint")} label={t("chats.plan.giftAims")} max={40} />}
                 </div>
               </Unfold>
             )}
@@ -825,6 +828,17 @@ export function PlanForm({
         </Button>
       </div>
     </div>
+  );
+}
+
+// One way to be paid, or one thing gifts go towards, with a way to take it out.
+function GiftLine({ text, onRemove }: { text: string; onRemove: () => void }) {
+  const { t } = useI18n();
+  return (
+    <span className="flex min-h-[46px] items-center gap-2 rounded-[20px] glass-tile ps-4 pe-1.5 text-[15px]" data-plan-gift-line>
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]" dir="auto">{text}</span>
+      <button type="button" aria-label={`${t("common.delete")}: ${text}`} onClick={onRemove} className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-transform active:scale-90"><X size={15} strokeWidth={2.2} aria-hidden /></button>
+    </span>
   );
 }
 
