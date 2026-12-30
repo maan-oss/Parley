@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { BookHeart, Check, HandHeart, Mail, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { formatPrice } from "@/lib/money";
+import { amountFit, formatPrice } from "@/lib/money";
 import type { Gift, GiftKept, GiftReply, PlanGifts } from "@/lib/plan-gifts";
 import { LETTER_SETS } from "@/lib/letter-art";
 import { useI18n } from "./i18n";
@@ -116,7 +116,7 @@ export function PlanGift({ id, planKey, gifts, list, me, isMaker, host, planTitl
                 <div className={cn("flex items-center gap-4", g.reply.opened && "pt-14")}>
                   <Letter look={g.look} w={104} pose={g.reply.opened ? OPEN : SHUT} card={g.reply.opened ? <span className="absolute inset-0 bg-[#fdf8ee]" /> : undefined} />
                   <div className="min-w-0 flex-1">
-                    <p className={cn("truncate font-bold tracking-[-0.02em]", g.cents ? "text-[21px] leading-[26px]" : "text-[16px] leading-[22px]")} dir="auto">{g.cents ? formatPrice(g.cents, g.cur, locale) : (g.words ?? t("chats.plan.giftJustNote"))}</p>
+                    <p className={cn("truncate font-bold tracking-[-0.02em]", g.cents ? "text-[21px] leading-[26px]" : "text-[16px] leading-[22px]")} style={g.cents ? { fontSize: `${21 * amountFit(formatPrice(g.cents, g.cur, locale), 12)}px` } : undefined} dir="auto">{g.cents ? formatPrice(g.cents, g.cur, locale) : (g.words ?? t("chats.plan.giftJustNote"))}</p>
                     <p className={cn("flex items-center gap-1.5 text-[14px] leading-snug", g.reply.got ? "text-[#7ee2a0]" : "text-muted-foreground")}>
                       {g.reply.got && <Check size={15} strokeWidth={2.6} aria-hidden className="shrink-0" />}
                       {g.reply.got ? t("chats.plan.giftGotBy", { name: host }) : g.reply.opened ? t("chats.plan.giftOpenedBy", { name: host }) : t("chats.plan.giftYours", { name: host })}

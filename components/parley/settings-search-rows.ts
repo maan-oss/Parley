@@ -56,6 +56,7 @@ export const SETTINGS_ROWS: [section: string, key: string][] = [
   ["storage", "settings.storage.device"],
   ["storage", "settings.storage.manage"],
   ["storage", "settings.cleanup.title"],
+  ["storage", "settings.limit.title"],
   ["storage", "settings.autoDownload.title"],
   ["storage", "settings.autoDownload.strangers"],
   ["storage", "settings.quality.title"],

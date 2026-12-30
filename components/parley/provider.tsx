@@ -763,6 +763,17 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       window.clearInterval(hourly);
     };
   }, [mediaCleanup]);
+  // Manage storage → Storage limit (lib/media-room.ts), kept the same way: this device's own, looked at each hour.
+  useEffect(() => {
+    if (!meId) return;
+    const run = () => import("@/lib/media-room").then((m) => (m.mediaLimit() ? m.makeRoom(stateRef.current) : undefined));
+    const stop = whenIdle(run, 14_000);
+    const hourly = window.setInterval(() => void run().catch(() => undefined), 60 * 60 * 1000);
+    return () => {
+      stop();
+      window.clearInterval(hourly);
+    };
+  }, [meId]);
   // Every web link that leads out of Parley opens in the Parley browser first (link-open.ts, link-browser.tsx).
   // And rows that scroll sideways scroll with a mouse's wheel and a drag too (side-scroll.ts).
   useEffect(() => {

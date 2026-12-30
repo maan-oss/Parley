@@ -209,6 +209,15 @@ class InviteShots {
         waitFor("the cash gift") { compose.onAllNodesWithText("Grandad").fetchSemanticsNodes().size == 1 && compose.onAllNodesWithTag("gift-row").fetchSemanticsNodes().size == 3 }
         settle(1200); shot("gift-29-book")
         compose.onNodeWithContentDescription("\u20b96,200").assertExists()
+        // A very large one is written whole, and taken back out.
+        tag("gift-cash"); settle(900)
+        compose.onNodeWithContentDescription("Name").performTextInput("Grandad and everyone at the farm"); compose.onNodeWithContentDescription("Amount (INR)").performTextInput("987654321.50"); settle(300)
+        click(compose.onNode(hasText("Add a cash gift") and hasAnyAncestor(hasTestTag("gift-cash-add"))))
+        waitFor("the large gift") { compose.onAllNodesWithTag("gift-row").fetchSemanticsNodes().size == 4 }
+        settle(1200); shot("gift-29-book-big")
+        click(compose.onNodeWithText("Grandad and everyone at the farm")); settle(500); shot("gift-29-book-delete")
+        click(compose.onNodeWithContentDescription("Delete: Grandad and everyone at the farm"))
+        waitFor("taken out") { compose.onAllNodesWithTag("gift-row").fetchSemanticsNodes().size == 3 }
         tag("gift-card"); settle(1500); Thread.sleep(800); settle(600); shot("gift-30-card")
         val link = app.parley.android.ui.chats.planPageLink(oid, okey)
         val card = app.parley.android.ui.chats.GiftBook.drawCard(sets[0], link, "Maya turns thirty", "Scan to send us a card", emptyList())

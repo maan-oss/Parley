@@ -237,6 +237,9 @@ fn api_err(e: ApiError) -> EngineError {
     }
 }
 
+// The largest file sent back for someone else who asks.
+const SEND_BACK_MOST: usize = 64 * 1024 * 1024;
+
 #[uniffi::export]
 impl Engine {
     /// `data_dir`: the app's private folder; `server`: "https://parleymessenger.com".
@@ -601,17 +604,14 @@ impl Engine {
     /// Sends a photo (already sized and encoded by the app: WebP or JPEG). It is sealed here with a key of its own, which travels
     /// inside the message; the sealed file goes up before the message does. Shows at once. Returns the message's id.
     pub fn send_photo(&self, chat_id: String, bytes: Vec<u8>, mime: String, width: i32, height: i32, thumb: String, caption: String, reply_to: Option<String>) -> Result<String, EngineError> {
-        let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or_else(|| fail("media.seal"))?;
-        let media_id = crate::b64::random_id(16);
         let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
         std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
-        std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
-        self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+        let (media_id, file) = self.inner.seal_bytes(&dir, &bytes, &mime)?;
         let mut meta = json!({ "src": format!("/media/{media_id}"), "w": width, "h": height });
         if !thumb.is_empty() {
             meta["thumb"] = json!(thumb);
         }
-        let id = self.inner.queue_message_with(&chat_id, "image", caption, meta, reply_to, vec![json!({ "id": media_id })])?;
+        let id = self.inner.queue_message_with(&chat_id, "image", caption, meta, reply_to, vec![file])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
@@ -639,15 +639,12 @@ impl Engine {
         let mut files = Vec::new();
         let mut clips = Vec::new();
         for (k, p) in photos.iter().enumerate() {
-            let (sealed, record) = crate::media::seal_file(&p.bytes, &p.mime).ok_or_else(|| fail("media.seal"))?;
-            let media_id = crate::b64::random_id(16);
-            std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
-            self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+            let (media_id, file) = self.inner.seal_bytes(&dir, &p.bytes, &p.mime)?;
             items.push(json!({ "src": format!("/media/{media_id}"), "w": p.width, "h": p.height }));
             if k < 4 {
                 thumbs.push(p.thumb.clone());
             }
-            files.push(json!({ "id": media_id }));
+            files.push(file);
             // A video goes as its still, in the clear like any photo, and its clip named inside the sealed part: an app from before
             // albums held videos shows the still.
             if !p.clip_path.is_empty() {
@@ -1233,18 +1230,15 @@ impl Engine {
     /// Sends a file of any kind (a voice message, a video, a document): sealed here with a key of its own, put on the server, then
     /// the message. `meta_json` is the message's details (duration, wave, w, h, name, size...); its `src` is filled in here.
     pub fn send_media(&self, chat_id: String, kind: String, bytes: Vec<u8>, mime: String, meta_json: String, caption: String, reply_to: Option<String>) -> Result<String, EngineError> {
-        let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or_else(|| fail("media.seal"))?;
-        let media_id = crate::b64::random_id(16);
         let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
         std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
-        std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
-        self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+        let (media_id, file) = self.inner.seal_bytes(&dir, &bytes, &mime)?;
         let mut meta: Value = serde_json::from_str(&meta_json).unwrap_or(json!({}));
         if !meta.is_object() {
             meta = json!({});
         }
         meta["src"] = json!(format!("/media/{media_id}"));
-        let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, vec![json!({ "id": media_id })])?;
+        let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, vec![file])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
@@ -2020,6 +2014,14 @@ impl Engine {
             .await
             .map_err(|_| fail("failed"))?
             .map_err(|c| fail(&c))
+    }
+
+    /// Which of these files ([{id, chatId}]) this phone may let go to make room, as a list of ids: only those the server now keeps
+    /// for good. `send`: one that has left the server is sent back first (over Wi-Fi, as the app asks).
+    pub async fn files_may_go(&self, items_json: String, send: bool) -> Vec<String> {
+        let inner = self.inner.clone();
+        let items = serde_json::from_str(&items_json).unwrap_or(Value::Null);
+        self.rt.spawn(async move { inner.may_go(items, send).await }).await.unwrap_or_default()
     }
 
     /// How far a backup or a restore has got: {kind, phase, fraction, bytes, total}, or "" when none is running.
@@ -4382,7 +4384,7 @@ impl Inner {
                         tokio::spawn(async move {
                             let _one = this.supply_lock.lock().await;
                             for id in supply {
-                                if id.is_empty() { this.answer_wanted().await } else { this.send_file_back(&id).await }
+                                if id.is_empty() { this.answer_wanted().await } else { { this.send_file_back(&id, SEND_BACK_MOST).await; } }
                             }
                         });
                     }
@@ -4669,6 +4671,20 @@ impl Inner {
 
     fn queue_message(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>) -> Result<String, EngineError> {
         self.queue_message_with(chat_id, kind, body, meta, reply_to, Vec::new())
+    }
+
+    /// Bytes sealed into the outbox. More than one request may carry go as a file does, in parts.
+    fn seal_bytes(&self, dir: &str, bytes: &[u8], mime: &str) -> Result<(String, Value), EngineError> {
+        if bytes.len() > crate::media::SINGLE_FILE_BYTES {
+            let path = format!("{dir}/{}.new", crate::b64::random_id(16));
+            std::fs::write(&path, bytes).map_err(|_| fail("store"))?;
+            return self.seal_out(dir, &path, mime, bytes.len());
+        }
+        let (sealed, record) = crate::media::seal_file(bytes, mime).ok_or_else(|| fail("media.seal"))?;
+        let media_id = crate::b64::random_id(16);
+        std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
+        self.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+        Ok((media_id.clone(), json!({ "id": media_id })))
     }
 
     /// A file on this phone sealed into the outbox (whole, or kept to be sealed in parts as it goes up): its media id, and its place in
@@ -5397,53 +5413,84 @@ impl Inner {
     }
 
     /// Sends a file kept here back to the server, a part at a time, sealed exactly as it first was (the server checks each part's
-    /// hash). A large one isn't: this is a phone, on its own data.
-    async fn send_file_back(&self, id: &str) {
-        const MOST: usize = 64 * 1024 * 1024;
-        let Some(record) = self.store.get("media", id) else { return };
-        let Some(big) = crate::media::Parted::of(&record) else { return };
-        if big.size > MOST || b(&record, "once") {
-            return;
+    /// hash). Asked for by someone else, a large one isn't: this is a phone, on its own data. True once the server has it whole.
+    async fn send_file_back(&self, id: &str, most: usize) -> bool {
+        use std::io::Read;
+        let Some(record) = self.store.get("media", id) else { return false };
+        let Some(big) = crate::media::Parted::of(&record) else { return false };
+        if big.size > most || b(&record, "once") {
+            return false;
         }
+        let whole: usize = (0..big.parts).map(|i| big.sealed_len(i)).sum();
         let sealed = {
             use sha2::{Digest, Sha256};
             let name: String = Sha256::digest(format!("/media/{id}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect();
-            std::fs::read(format!("{}/cache/media/{name}", self.dir.trim_end_matches('/'))).ok().filter(|f| f.len() == (0..big.parts).map(|i| big.sealed_len(i)).sum::<usize>())
+            format!("{}/cache/media/{name}", self.dir.trim_end_matches('/'))
         };
-        let plain = match &sealed {
-            Some(_) => None,
-            None => self.store.get("kv", &format!("file:{id}")).and_then(|p| p.as_str().and_then(|p| std::fs::read(p).ok())).filter(|f| f.len() == big.size),
+        let of = |path: &str, len: usize| std::fs::File::open(path).ok().filter(|f| f.metadata().map(|m| m.len() == len as u64).unwrap_or(false));
+        // Read a part at a time: a long video is never in memory whole.
+        let (mut file, as_sent) = match of(&sealed, whole) {
+            Some(f) => (f, true),
+            None => match self.store.get("kv", &format!("file:{id}")).and_then(|p| p.as_str().and_then(|p| of(p, big.size))) {
+                Some(f) => (f, false),
+                None => return false,
+            },
         };
-        if sealed.is_none() && plain.is_none() {
-            return;
-        }
-        let mut at = 0usize;
         for idx in 0..big.parts {
-            let part = match (&sealed, &plain) {
-                (Some(f), _) => f[at..at + big.sealed_len(idx)].to_vec(),
-                (None, Some(f)) => match big.seal(idx, &f[at..at + big.plain_len(idx)]) {
-                    Some(p) => p,
-                    None => return,
-                },
-                _ => return,
-            };
-            at += if sealed.is_some() { big.sealed_len(idx) } else { big.plain_len(idx) };
+            let mut part = vec![0u8; if as_sent { big.sealed_len(idx) } else { big.plain_len(idx) }];
+            if file.read_exact(&mut part).is_err() {
+                return false;
+            }
+            if !as_sent {
+                let Some(p) = big.seal(idx, &part) else { return false };
+                part = p;
+            }
             match self.api.put_bytes(&format!("/media/{id}/back/{idx}"), part).await {
                 Ok(res) if b(&res, "ok") => {
                     if b(&res, "whole") {
-                        return;
+                        return true;
                     }
                 }
-                _ => return,
+                _ => return false,
             }
         }
+        false
+    }
+
+    /// Which of these files ([{id, chatId}]) this phone may let go to make room: the ones the server says it now keeps for good
+    /// (lib/server/file-supply.ts holdFiles). `send`: one whose bytes have left the server is sent back first, from here.
+    async fn may_go(&self, items: Value, send: bool) -> Vec<String> {
+        let ids = |v: &Value, k: &str| -> Vec<String> { v.get(k).and_then(|x| x.as_array()).into_iter().flatten().filter_map(|x| x.as_str().map(str::to_string)).collect() };
+        let list = items.as_array().cloned().unwrap_or_default();
+        let mut out = Vec::new();
+        for some in list.chunks(200) {
+            let Ok(res) = self.api.call("holdFiles", json!([some])).await else { return out };
+            out.extend(ids(&res, "held"));
+            if !send {
+                continue;
+            }
+            let mut back = Vec::new();
+            for id in ids(&res, "gone") {
+                if self.send_file_back(&id, 2 * 1024 * 1024 * 1024 - 1).await {
+                    back.push(id);
+                }
+            }
+            if back.is_empty() {
+                continue;
+            }
+            let again: Vec<&Value> = some.iter().filter(|x| back.iter().any(|id| id == s(x, "id"))).collect();
+            if let Ok(res) = self.api.call("holdFiles", json!([again])).await {
+                out.extend(ids(&res, "held"));
+            }
+        }
+        out
     }
 
     /// As Parley opens: files people in this person's chats are waiting for, sent back from here if this phone has them.
     async fn answer_wanted(&self) {
         let Ok(list) = self.api.call("wantedFiles", json!([])).await else { return };
         for w in list.as_array().into_iter().flatten() {
-            self.send_file_back(s(w, "id")).await;
+            self.send_file_back(s(w, "id"), SEND_BACK_MOST).await;
         }
     }
 

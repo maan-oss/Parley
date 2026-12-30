@@ -97,3 +97,9 @@ gilt = np.stack([np.interp(k, [s[0] for s in stops], [s[1][j] for s in stops]) f
 rgb[e < 7] = gilt[e < 7]; inn = (e >= 7) & (e < 10); rgb[inn] *= .93
 Image.fromarray(rgb.astype(np.uint8)).save(f"{OUT}/card.webp", quality=74, method=6)
 Image.open(f"{S}/desk.png").convert("RGB").resize((900, 1350), Image.LANCZOS).save(f"{OUT}/desk.webp", quality=66, method=6)
+# Cash, for a gift written in by hand (gift-book.tsx): a bundle of notes of no country, cut from white, on its own small shadow.
+im = Image.open(f"{S}/cash.png").convert("RGB"); a = np.asarray(im).astype(int); on = a.min(2) < 236
+ys = np.where(on.mean(1) > .3)[0]; xs = np.where(on.mean(0) > .15)[0]; im = im.crop((xs[0], ys[0], xs[-1] + 1, ys[-1] + 1)); N = (330, round(330 * im.height / im.width)); im = im.resize(N, Image.LANCZOS)
+q = 12; m = Image.new("L", (N[0] * 4, N[1] * 4)); ImageDraw.Draw(m).rounded_rectangle((3, 3, N[0] * 4 - 4, N[1] * 4 - 4), 14, fill=255); m = m.resize(N, Image.LANCZOS)
+full = Image.new("L", (N[0] + 2 * q, N[1] + 2 * q)); full.paste(m, (q, q)); s = np.asarray(full.filter(ImageFilter.GaussianBlur(4))).astype(np.float32) * .45
+o = Image.merge("RGBA", [Image.new("L", full.size, v) for v in (20, 12, 6)] + [Image.fromarray(np.roll(np.roll(s, 4, 0), 1, 1).astype(np.uint8))]); top = Image.new("RGBA", full.size); top.paste(im, (q, q)); top.putalpha(full); o.alpha_composite(top); o.save(f"{OUT}/cash.webp", quality=80, method=6); print("cash", o.size)

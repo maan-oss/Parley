@@ -9,6 +9,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import app.parley.android.ParleyApp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -132,15 +134,20 @@ object DeviceMedia {
 
     fun lastRun(c: Context): Run? = prefs(c).getString(own(c, "run"), null)?.let { runCatching { JSONObject(it) }.getOrNull() }?.let { Run(it.optLong("at"), it.optString("choice"), it.optInt("files"), it.optLong("freed")) }
 
+    /** Chat themes' own photos: they stay, as do starred messages' files and what is saved in Message yourself. */
+    private fun walls(c: Context): Set<String> {
+        val repo = ParleyApp.instance.repo
+        val s = repo.settings.value
+        return (s.optJSONArray("wallpaperPhotos")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty() + s.optString("wallpaperDefault") + repo.chats.value.map { runCatching { JSONObject(it.rawJson).optString("wallpaper") }.getOrDefault("") })
+            .mapNotNull { Regex("^photo:([A-Za-z0-9_-]{8,64})").find(it)?.groupValues?.get(1) }.map { sealed(c, "/media/$it").name }.toSet()
+    }
+
     suspend fun cleanUp(c: Context, choice: String): Run {
         val days = when (choice) { "30d" -> 30; "90d" -> 90; "1y" -> 365; else -> return Run(System.currentTimeMillis(), choice, 0, 0) }
         val now = System.currentTimeMillis()
-        val repo = ParleyApp.instance.repo
-        // Chat themes' own photos stay, as do starred messages' files and what is saved in Message yourself.
-        val s = repo.settings.value
-        val walls = (s.optJSONArray("wallpaperPhotos")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty() + s.optString("wallpaperDefault") + repo.chats.value.map { runCatching { JSONObject(it.rawJson).optString("wallpaper") }.getOrDefault("") })
-            .mapNotNull { Regex("^photo:([A-Za-z0-9_-]{8,64})").find(it)?.groupValues?.get(1) }.map { sealed(c, "/media/$it").name }.toSet()
-        val gone = list(c).filter { it.at in 1 until now - days * DAY && !it.kept && it.main.name !in walls }
+        val walls = walls(c)
+        // Only what the server keeps from now on goes (mayGo), so nothing is lost by it.
+        val gone = mayGo(c, list(c).filter { it.at in 1 until now - days * DAY && !it.kept && it.main.name !in walls })
         val run = Run(now, choice, gone.sumOf { it.files.size }, if (gone.isEmpty()) 0L else drop(c, gone))
         prefs(c).edit().putString(own(c, "run"), JSONObject().put("at", run.at).put("choice", choice).put("files", run.files).put("freed", run.freed).toString()).apply()
         return run
@@ -152,6 +159,74 @@ object DeviceMedia {
         val was = lastRun(c)
         if (was != null && was.choice == choice && System.currentTimeMillis() - was.at < DAY - 60 * 60_000L) return
         cleanUp(c, choice)
+    }
+
+    // ----- Storage limit (lib/media-room.ts) -----
+
+    // Over the limit, what hasn't been opened for longest leaves this phone until it is a tenth under. A file goes only once the
+    // server says it keeps its copy for good, and one that has left the server is sent back first, over Wi-Fi. What is starred,
+    // saved in Message yourself, a chat theme's, kept in the last day or not from a chat stays, whatever the limit.
+    private const val GB = 1024L * 1024 * 1024
+    val LIMITS = listOf(GB, 2 * GB, 5 * GB, 10 * GB, 20 * GB, 0L)
+
+    /** How much media this phone may keep; 0 is no limit. This phone's own, for each account on it. */
+    fun limit(c: Context): Long = prefs(c).getLong(own(c, "limit"), 0L)
+    suspend fun setLimit(c: Context, bytes: Long) { prefs(c).edit().putLong(own(c, "limit"), bytes).apply(); withContext(Dispatchers.Main) { version++ } }
+
+    /** Opened to be looked at or listened to: it is the last to go. Once a day is enough. */
+    fun opened(c: Context, src: String, more: File? = null) {
+        val now = System.currentTimeMillis()
+        for (f in listOfNotNull(if (src.startsWith("/media/")) sealed(c, src) else null, more)) if (f.exists() && now - f.lastModified() > DAY) f.setLastModified(now)
+    }
+
+    /** Which of these may leave this phone: the ones the server has for good from now on. What was never a message's (a status) it has anyway. */
+    private suspend fun mayGo(c: Context, items: List<Item>, send: Boolean = network(c) == "wifi"): List<Item> {
+        fun ids(it: Item) = it.srcs.filter { s -> s.startsWith("/media/") }.map { s -> s.removePrefix("/media/") }
+        val asked = JSONArray()
+        for (it in items) for (id in ids(it)) asked.put(JSONObject().put("id", id).put("chatId", it.chatId.orEmpty()))
+        val ok = if (asked.length() == 0) emptySet() else ParleyApp.instance.repo.engine.filesMayGo(asked.toString(), send).toSet()
+        return items.filter { it.status || (it.messageId != null && ids(it).let { l -> l.isNotEmpty() && l.all { id -> id in ok } }) }
+    }
+
+    private fun canGo(c: Context, all: List<Item>): List<Item> {
+        val walls = walls(c); val now = System.currentTimeMillis()
+        return all.filter { (it.status || it.messageId != null) && !it.kept && it.main.name !in walls && it.at in 1 until now - DAY }.sortedBy { it.at }
+    }
+
+    /** What a limit would take off this phone now. */
+    suspend fun overBy(c: Context, limit: Long): Long {
+        if (limit <= 0L) return 0L
+        val all = list(c); val total = all.sumOf { it.bytes }
+        return if (total <= limit) 0L else minOf(total - limit / 10 * 9, canGo(c, all).sumOf { it.bytes })
+    }
+
+    /** `left`: what could go too, but only once it has been sent back over Wi-Fi. */
+    class Made(val freed: Long, val left: Long)
+    private val making = kotlinx.coroutines.sync.Mutex()
+
+    suspend fun makeRoom(c: Context, send: Boolean = network(c) == "wifi"): Made = making.withLock {
+        val limit = limit(c)
+        if (limit <= 0L) return Made(0, 0)
+        val all = list(c); val total = all.sumOf { it.bytes }
+        if (total <= limit) return Made(0, 0)
+        val want = total - limit / 10 * 9
+        val line = ArrayDeque(canGo(c, all))
+        var freed = 0L; var could = 0L
+        // A few at a time, so no more is asked of the server than has to go.
+        while (line.isNotEmpty() && freed < want) {
+            val some = ArrayList<Item>(); var n = 0L
+            while (line.isNotEmpty() && some.size < 40 && freed + n < want) line.removeFirst().let { some += it; n += it.bytes }
+            could += n
+            val gone = mayGo(c, some, send)
+            if (gone.isNotEmpty()) freed += drop(c, gone)
+        }
+        Made(freed, (minOf(want, could) - freed).coerceAtLeast(0L))
+    }
+
+    /** Taken off by hand: the server keeps what it still has of them, as the words over the button say. */
+    suspend fun remove(c: Context, gone: List<Item>): Long {
+        ParleyApp.instance.repo.scope.launch { runCatching { mayGo(c, gone, send = false) } }
+        return drop(c, gone)
     }
 
     // ----- What loads by itself (lib/auto-download.ts, components/parley/media-gate.ts) -----

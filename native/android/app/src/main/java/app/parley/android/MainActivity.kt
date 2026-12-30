@@ -146,6 +146,10 @@ class MainActivity : ComponentActivity() {
                 if (cleanup == "off") return@LaunchedEffect
                 while (true) { kotlinx.coroutines.delay(20_000); runCatching { app.parley.android.data.DeviceMedia.cleanUpIfDue(applicationContext, cleanup) }; kotlinx.coroutines.delay(60 * 60_000L) }
             }
+            // Storage limit (Manage storage), looked at the same way: this phone's own.
+            LaunchedEffect(Unit) {
+                while (true) { kotlinx.coroutines.delay(26_000); runCatching { app.parley.android.data.DeviceMedia.makeRoom(applicationContext) }; kotlinx.coroutines.delay(60 * 60_000L) }
+            }
             LaunchedEffect(secure) {
                 app.parley.android.ui.thread.ScreenSecurity.on = secure
                 if (secure) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)

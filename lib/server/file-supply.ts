@@ -25,6 +25,9 @@ import { failure, type Failure } from "../i18n/errors";
 //   server again, counts as just read, and everyone waiting hears it is back; their pages open it.
 // - Someone with the file who isn't online then hears of it when Parley next opens (wantedFor), for 30 days.
 //
+// - A device that makes room (lib/media-room.ts) lets a file go only once the server has it for good (holdFiles): from then on it
+//   never leaves the server. One whose bytes have gone already is sent back first, by that device.
+//
 // The server never sees what a file holds: it keeps sealed bytes, and checks sealed bytes.
 
 const DAY = 24 * 60 * 60_000;
@@ -55,7 +58,7 @@ export async function expireFiles(now = Date.now(), budgetMs = 10_000, keepMs = 
         all<{ id: string; parts: number }>(
           `UPDATE media m SET gone_at = ? FROM (
              SELECT x.id, c.parts FROM media x JOIN media_chunks c ON c.media_id = x.id
-             WHERE x.purpose = 'message' AND x.gone_at IS NULL AND c.complete = 1
+             WHERE x.purpose = 'message' AND x.gone_at IS NULL AND x.held_at IS NULL AND c.complete = 1
                AND GREATEST(x.created_at, COALESCE(x.read_at, 0)) < ?
                AND NOT EXISTS (SELECT 1 FROM media_parts p WHERE p.media_id = x.id AND p.sha256 IS NULL)
              ORDER BY GREATEST(x.created_at, COALESCE(x.read_at, 0)) LIMIT ? FOR UPDATE OF x SKIP LOCKED
@@ -168,6 +171,27 @@ export async function storeBack(userId: string, id: string, idx: number, data: U
     }
   }
   return { ok: true, whole: true };
+}
+
+// A device is about to let these files go to make room. Those whole on the server are kept there for good from now on, and are
+// named back: only they may go. Those whose bytes have left it are named as gone, and noted as wanted in their chat so this
+// device may send them back (storeBack); nobody else is asked to.
+export async function holdFiles(userId: string, items: { id: string; chatId: string }[]): Promise<{ held: string[]; gone: string[] }> {
+  const list = items.filter((x) => typeof x?.id === "string" && x.id.length <= 100).slice(0, 200);
+  if (!list.length) return { held: [], gone: [] };
+  const now = Date.now();
+  const ids = list.map((x) => x.id);
+  const held = await all<{ id: string }>(
+    `UPDATE media m SET held_at = COALESCE(m.held_at, ?) WHERE m.id = ANY(?::text[]) AND m.gone_at IS NULL
+       AND NOT EXISTS (SELECT 1 FROM media_chunks c WHERE c.media_id = m.id AND c.complete = 0) RETURNING m.id`,
+    [now, ids],
+  );
+  const gone = new Set((await all<{ id: string }>("SELECT id FROM media WHERE id = ANY(?::text[]) AND gone_at IS NOT NULL", [ids])).map((r) => r.id));
+  if (gone.size) {
+    const mine = new Set((await all<{ chat_id: string }>("SELECT chat_id FROM chat_members WHERE user_id = ? AND chat_id = ANY(?::text[])", [userId, list.map((x) => String(x.chatId ?? ""))])).map((r) => r.chat_id));
+    for (const x of list) if (gone.has(x.id) && mine.has(x.chatId)) await run("INSERT INTO media_wanted (media_id, user_id, chat_id, at) VALUES (?, ?, ?, ?) ON CONFLICT (media_id, user_id) DO NOTHING", [x.id, userId, x.chatId, now]);
+  }
+  return { held: held.map((r) => r.id), gone: [...gone] };
 }
 
 // Requests nobody could answer in 30 days are let go: the file stays gone until someone asks again.

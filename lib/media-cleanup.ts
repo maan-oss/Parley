@@ -2,14 +2,14 @@
 // (30 days, 90 days or a year) is taken off it, as Manage storage takes a file off (lib/media-cache.ts, dropFromDevice):
 // the message stays, nothing changes on the server or anyone else's phone, and the file downloads again when it is opened.
 // It keeps the media of starred messages, the files saved in Message yourself, and the photos used as chat themes. A
-// file's age is how long ago this device kept it, so a file opened again (and so kept again) starts over.
+// file's age is how long ago this device kept it or it was last opened here.
 //
 // It runs once the app has settled after it opens and once a day while it stays open (components/parley/provider.tsx),
 // and at once when the choice changes. This device remembers when it last ran and what it freed, for the line under the
 // setting. Each device does this for its own copies, so a phone short on space can clear more than a computer.
 import type { Id, MediaCleanup, State } from "./types";
 import { spaced } from "./account-space";
-import { CLEANUP_KEY, dropFromDevice, markFreed, mediaIdsOf, mediaOwners, readDevice } from "./media-cache";
+import { CLEANUP_KEY, dropFromDevice, markFreed, mediaIdsOf, mediaOwners, openedAt, readDevice } from "./media-cache";
 
 const DAY = 24 * 60 * 60 * 1000;
 const CLEANUP_DAYS: Record<Exclude<MediaCleanup, "off">, number> = { "30d": 30, "90d": 90, "1y": 365 };
@@ -67,11 +67,11 @@ export function subscribeCleanup(listener: () => void): () => void {
   };
 }
 
-type CleanupState = Pick<State, "me" | "chats" | "messages" | "settings">;
+export type CleanupState = Pick<State, "me" | "chats" | "messages" | "settings">;
 
 // The files that stay whatever their age: starred messages' media, Message yourself, and chat-theme photos. A message this
 // screen hasn't loaded is known by the note each file got when it was shown (lib/media-cache.ts, MediaOwner.s).
-function keptFiles(state: CleanupState, owners: Record<string, { c: string; s?: 1 }>): Set<string> {
+export function keptFiles(state: CleanupState, owners: Record<string, { c: string; s?: 1 }>): Set<string> {
   const keep = new Set<string>();
   const self = new Set(state.chats.filter((c) => c.kind === "direct" && c.memberIds.every((id) => id === state.me.id)).map((c) => c.id));
   for (const [chatId, list] of Object.entries(state.messages)) {
@@ -92,11 +92,16 @@ export async function cleanUp(state: CleanupState, choice: MediaCleanup, now = D
   const [files, owners] = await Promise.all([readDevice(true), mediaOwners()]);
   const keep = keptFiles(state, owners);
   // A part kept before this device noted when (no time) has no known age, so it stays.
-  const gone = [...files].filter(([id, f]) => f.at > 0 && f.at < cutoff && !keep.has(id)).map(([id]) => id);
+  const old = [...files].filter(([id, f]) => f.at > 0 && Math.max(f.at, openedAt(id)) < cutoff && !keep.has(id)).map(([id]) => id);
+  let gone: string[] = [];
   let freed = 0;
-  if (gone.length) {
+  if (old.length) {
     const messageOf = new Map<string, Id>();
-    for (const list of Object.values(state.messages)) for (const m of list) for (const id of mediaIdsOf(m)) messageOf.set(id, m.id);
+    const chatOf = new Map<string, Id>();
+    for (const [c, list] of Object.entries(state.messages)) for (const m of list) for (const id of mediaIdsOf(m)) (messageOf.set(id, m.id), chatOf.set(id, c));
+    // Only what the server keeps from now on goes (lib/media-room.ts), so nothing is lost by it. What isn't from a chat it always has.
+    const ok = await (await import("./media-room")).mayGo(old.map((id) => ({ id, chatId: chatOf.get(id) ?? owners[id]?.c ?? "" })));
+    gone = old.filter((id) => ok.has(id));
     freed = await dropFromDevice(gone);
     // As with Manage storage, a message whose file went doesn't load it again by itself until it is tapped.
     markFreed([...new Set(gone.map((id) => messageOf.get(id) ?? owners[id]?.m).filter((m): m is string => !!m))]);

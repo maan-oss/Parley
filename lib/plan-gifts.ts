@@ -12,7 +12,7 @@ export const UPI_ID = /^[A-Za-z0-9._-]{2,64}@[A-Za-z][A-Za-z0-9]{1,30}$/;
 export const GIFT_WORDS = 240;
 export const GIFT_THANKS = 160;
 export const GIFT_NAME = 60;
-export const GIFT_CENTS_MAX = 1_000_000_000;
+export const GIFT_CENTS_MAX = 100_000_000_000;
 export const GIFT_SEALED_MAX = 9_000;
 export const GIFT_DRAWING_MAX = 4_200;
 // How many envelopes one guest can send on a plan, and how many a plan holds (its maker's cash ones among them).
@@ -104,10 +104,13 @@ export function giftReplyFrom(value: unknown): GiftReply {
   return { ...(v.opened === true ? { opened: true } : {}), ...(v.got === true ? { got: true } : {}), ...(thanks ? { thanks } : {}) };
 }
 
+// How many of a currency make about a dollar's worth of gift, where one of it is worth far less.
+const GIFT_SCALE: Record<string, number> = { KRW: 1000, VND: 10000, IDR: 5000, CLP: 500, COP: 2000, PYG: 5000, UGX: 2000, TZS: 1000, ISK: 100, XAF: 200, XOF: 200, NGN: 500, HUF: 200, LKR: 100, PKR: 100, NPR: 50, BDT: 50, KES: 50, RUB: 50, PHP: 20, THB: 20, TRY: 20, EGP: 20, MXN: 10, CZK: 20, TWD: 20, SEK: 10, NOK: 10, DKK: 10, ZAR: 10, HKD: 10, CNY: 5, UAH: 20, PLN: 5, AED: 5, QAR: 5, SAR: 5 };
 // Amounts to pick from, in whole units. A gift in rupees is given with one over, never a round number; elsewhere round ones.
 export function giftAmounts(cur: string): number[] {
   if (cur === "INR") return [101, 251, 501, 1100, 2100, 5100];
-  const by = minorDigits(cur) === 0 ? 100 : 1;
+  if (cur === "JPY") return [3000, 5000, 10000, 20000, 30000, 50000];
+  const by = GIFT_SCALE[cur] ?? (minorDigits(cur) === 0 ? 1000 : 1);
   return [20, 50, 100, 150, 200, 300].map((n) => n * by);
 }
 

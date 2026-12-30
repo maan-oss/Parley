@@ -5,6 +5,7 @@ import { memo, useEffect, useLayoutEffect, useRef, type CSSProperties, type Reac
 import { cn } from "@/lib/cn";
 import { LETTER_INKS, SEALS, inkOf, lightOf, type LetterLook } from "@/lib/letter-art";
 import { CARD_H, CARD_W, INKS, drawingLines, linePath } from "@/lib/letter-drawing";
+import { amountFit } from "@/lib/money";
 import { RollText } from "./roll-text";
 import { DUST_SECONDS, drawDust, setPose, type Pose } from "./letter-fx";
 import { letterSrc, paint, type PaperPart } from "./letter-paint";
@@ -120,7 +121,7 @@ export function Note({ look, amount, words, from, aim, drawing, edit, children }
       <div className="note-words">
         {(edit?.words ?? words) && <div className={cn("note-said", said.face)} style={{ fontSize: said.size, lineHeight: said.line }} dir="auto">{edit?.words ?? words}</div>}
         {(edit?.from ?? from) && <div className={cn("note-from", letterFont(look.font))} dir="auto">{edit?.from ?? from}</div>}
-        {amount && <div className="note-gift letter-book"><RollText text={amount} />{aim && <span dir="auto">{aim}</span>}</div>}
+        {amount && <div className="note-gift letter-book" style={{ fontSize: `${(8.4 * amountFit(amount, 17)).toFixed(2)}cqw` }}><RollText text={amount} />{aim && <span dir="auto">{aim}</span>}</div>}
       </div>
       {children}
     </div>

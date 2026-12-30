@@ -62,6 +62,9 @@ export function shortPrice(price: number, currency: string, locale: string): str
   }
 }
 
+// How much smaller an amount is written so the whole of it fits: full size up to `room` characters. An amount is never cut or rounded.
+export const amountFit = (text: string, room: number): number => Math.min(1, room / Math.max(1, text.length));
+
 // The country a device's clock is set for, where that says more than its language: someone in India often has their phone
 // in US English, and would be given dollars by its language alone. Only zones that are a single country are read.
 const ZONE_REGION: Record<string, string> = {

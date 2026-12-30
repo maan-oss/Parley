@@ -58,7 +58,7 @@ internal const val GIFT_NAME = 60
 internal const val GIFT_DRAWING = 4200
 internal const val GIFT_WAYS = 3
 internal const val GIFT_AIMS = 4
-internal const val GIFT_CENTS_MAX = 1_000_000_000L
+internal const val GIFT_CENTS_MAX = 100_000_000_000L
 
 private fun line(s: String, max: Int) = s.replace(Regex("\\s+"), " ").trim().take(max)
 internal fun JSONArray?.lines(n: Int, max: Int): List<String> = if (this == null) emptyList() else (0 until length()).map { line(optString(it), max) }.filter { it.isNotEmpty() }.distinct().take(n)
@@ -109,10 +109,17 @@ internal fun typedAmount(typed: String): Double? {
 /** A gift's amount as it is read: whole, never shortened, and rupees by their own sign wherever the phone is set for ("₹11,000", not "INR 11K"). */
 internal fun giftPrice(cents: Long, cur: String): String = formatPrice(cents, cur).let { if (cur == "INR") it.replace(Regex("INR[\\s\\u00a0]*"), "\u20b9") else it }
 
+/** How much smaller an amount is written so the whole of it fits (lib/money.ts amountFit): full size up to `room` characters. An amount is never cut or rounded. */
+internal fun amountFit(text: String, room: Int): Float = minOf(1f, room.toFloat() / maxOf(1, text.length))
+
+/** How many of a currency make about a dollar's worth of gift, where one of it is worth far less (lib/plan-gifts.ts GIFT_SCALE). */
+private val GIFT_SCALE = mapOf("KRW" to 1000, "VND" to 10000, "IDR" to 5000, "CLP" to 500, "COP" to 2000, "PYG" to 5000, "UGX" to 2000, "TZS" to 1000, "ISK" to 100, "XAF" to 200, "XOF" to 200, "NGN" to 500, "HUF" to 200, "LKR" to 100, "PKR" to 100, "NPR" to 50, "BDT" to 50, "KES" to 50, "RUB" to 50, "PHP" to 20, "THB" to 20, "TRY" to 20, "EGP" to 20, "MXN" to 10, "CZK" to 20, "TWD" to 20, "SEK" to 10, "NOK" to 10, "DKK" to 10, "ZAR" to 10, "HKD" to 10, "CNY" to 5, "UAH" to 20, "PLN" to 5, "AED" to 5, "QAR" to 5, "SAR" to 5)
+
 /** Amounts to pick from, in whole units (lib/plan-gifts.ts giftAmounts): rupees with the one over that a gift is given with, round numbers elsewhere. */
 internal fun giftAmounts(cur: String): List<Long> =
     if (cur == "INR") listOf(101, 251, 501, 1100, 2100, 5100)
-    else listOf(20L, 50, 100, 150, 200, 300).map { it * if (app.parley.android.ui.settings.minorDigits(cur) == 0) 100 else 1 }
+    else if (cur == "JPY") listOf(3000, 5000, 10000, 20000, 30000, 50000)
+    else listOf(20L, 50, 100, 150, 200, 300).map { it * (GIFT_SCALE[cur] ?: if (app.parley.android.ui.settings.minorDigits(cur) == 0) 1000 else 1) }
 
 /** How each of a few lies in the pile: across, down, and turned. */
 private val LIE = listOf(Triple(0, 0, -3f), Triple(-34, -14, 8f), Triple(38, -10, -11f), Triple(-14, -30, -6f), Triple(22, -34, 13f))
@@ -188,7 +195,7 @@ internal fun GiftTile(id: String, key: String, to: GiftsTo?, list: List<GiftKept
                 Row(Modifier.padding(top = if (g.opened) 56.dp else 0.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     Letter(g.look, 104.dp, pose = pose, opens = g.opened) { if (g.opened) Box(Modifier.matchParentSize().background(CREAM)) }
                     Column(Modifier.weight(1f)) {
-                        if (g.cents > 0) Txt(g.price, P.type.title.copy(fontSize = 21.sp, lineHeight = 26.sp, letterSpacing = (-0.4).sp), weight = FontWeight.Bold)
+                        if (g.cents > 0) Txt(g.price, P.type.title.copy(fontSize = 21.sp * amountFit(g.price, 12), lineHeight = 26.sp, letterSpacing = (-0.4).sp), weight = FontWeight.Bold)
                         else Txt(g.words.ifEmpty { t("chats.plan.giftJustNote") }, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), weight = FontWeight.Bold, maxLines = 1)
                         val green = Color(0xFF7EE2A0)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {

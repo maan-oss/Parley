@@ -227,9 +227,11 @@ export function StopSlider({
         </span>
         <GlassKnob ref={knob} copy={bar} face={<span className="block size-full rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.08),0_3px_8px_rgb(0_0_0/0.22)]" />} />
       </div>
-      <span aria-hidden className="shrink-0 text-muted-foreground">
-        {end}
-      </span>
+      {end && (
+        <span aria-hidden className="shrink-0 text-muted-foreground">
+          {end}
+        </span>
+      )}
     </div>
   );
 }

@@ -47,7 +47,7 @@ export async function moveColdMedia(now = Date.now(), budgetMs = 20_000, keepMs 
           `UPDATE media m SET cold = true FROM (
              SELECT x.id FROM media x
              WHERE NOT x.cold AND x.data IS NULL AND GREATEST(x.created_at, COALESCE(x.read_at, 0)) < ?
-               AND x.gone_at IS NULL AND (NOT ? OR x.purpose IS DISTINCT FROM 'message')
+               AND x.gone_at IS NULL AND (NOT ? OR x.purpose IS DISTINCT FROM 'message' OR x.held_at IS NOT NULL)
                AND NOT EXISTS (SELECT 1 FROM media_chunks c WHERE c.media_id = x.id AND c.complete = 0)
              ORDER BY GREATEST(x.created_at, COALESCE(x.read_at, 0)) LIMIT ? FOR UPDATE SKIP LOCKED
            ) due

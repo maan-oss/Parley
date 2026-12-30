@@ -10,7 +10,7 @@ import { all, one, run, tx } from "@/lib/server/pg";
 import { STRIP_MAX, stripOpenedBy } from "@/lib/server/envelopes";
 import { archivedPage, purgeArchive } from "@/lib/server/archive";
 import { TIMER_MS } from "@/lib/server/retention";
-import { askForFile as askFile, wantedFor } from "@/lib/server/file-supply";
+import { askForFile as askFile, holdFiles as holdAll, wantedFor } from "@/lib/server/file-supply";
 import { photoPath } from "@/lib/photo-path";
 import {
   SESSION_COOKIE,
@@ -1395,6 +1395,13 @@ export async function askForFile(id: string, chatId: string): Promise<Result<{ b
   if (!userId) return failure("session.signInAgain");
   if (!takeTurn(`file-ask:${userId}`, 120, 60_000)) return failure("media.fileGone");
   return await askFile(userId, id, chatId);
+}
+
+// Files a device is about to let go to make room (lib/media-room.ts): only the ones named as held may go.
+export async function holdFiles(items: { id: string; chatId: string }[]): Promise<{ held: string[]; gone: string[] }> {
+  const userId = await requireUser();
+  if (!userId || !Array.isArray(items) || !takeTurn(`file-hold:${userId}`, 60, 60_000)) return { held: [], gone: [] };
+  return await holdAll(userId, items);
 }
 
 // The files people in this person's chats are waiting for, so this device sends back any it has.

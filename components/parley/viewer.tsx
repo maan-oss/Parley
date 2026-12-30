@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, Ellipsis, Film, Forward, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Share2, Star, StarOff, Volume2, VolumeX, X } from "lucide-react";
 import { GlassRange } from "./glass-controls";
 import { cn } from "@/lib/cn";
+import { noteOpened } from "@/lib/media-cache";
 import { haptic } from "@/lib/haptics";
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -985,6 +986,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const { t, dir: textDir } = useI18n();
   const sign = textDir === "rtl" ? -1 : 1;
   const [index, setIndex] = useState(start);
+  // What is looked at here is the last to leave this device to make room (lib/media-room.ts).
+  useEffect(() => noteOpened(items[index]?.src), [items, index]);
   const [chrome, setChrome] = useState(true);
   const [play, setPlay] = useState<Playback>(STOPPED);
   const [natural, setNatural] = useState<{ key: string; w: number; h: number } | null>(null);

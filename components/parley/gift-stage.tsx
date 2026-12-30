@@ -12,7 +12,7 @@ import { ArrowLeft, ArrowUp, ArrowUpRight, Check, ChevronUp, Copy, Dices, Gift a
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { haptic } from "@/lib/haptics";
-import { amountFromText, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
+import { amountFit, amountFromText, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { payWay } from "@/lib/plan-costs";
 import { LETTERINGS, LETTER_INKS, LETTER_SETS, LINERS, PAPERS, SEALS, STAMPS, WAXES, dustOf, inkOf, inksFor, type LetterLook } from "@/lib/letter-art";
@@ -317,7 +317,7 @@ export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: {
                 )}
                 <div className="flex gap-2.5 pb-2.5">
                   <button type="button" className="desk-quiet flex-1" onClick={() => { haptic("light"); (document.activeElement as HTMLElement)?.blur?.(); setTool("draw"); }} data-gift-draw><Pencil size={17} strokeWidth={1.9} aria-hidden className="shrink-0" /> <span className="truncate">{t("chats.plan.giftDraw")}</span></button>
-                  {pays && <button type="button" className="desk-quiet flex-1" onClick={() => { haptic("light"); (document.activeElement as HTMLElement)?.blur?.(); setTool("gift"); }} data-gift-add><GiftIcon size={17} strokeWidth={1.9} aria-hidden className="shrink-0" /> <span className="truncate">{amount ?? t("chats.plan.giftAdd")}</span></button>}
+                  {pays && <button type="button" className="desk-quiet flex-1" onClick={() => { haptic("light"); (document.activeElement as HTMLElement)?.blur?.(); setTool("gift"); }} data-gift-add><GiftIcon size={17} strokeWidth={1.9} aria-hidden className="shrink-0" /> <span className="truncate" style={amount ? { fontSize: `${amountFit(amount, 13)}em` } : undefined}>{amount ?? t("chats.plan.giftAdd")}</span></button>}
                 </div>
                 <button type="button" className="desk-go" disabled={!ready} onClick={() => { readySounds(); haptic("light"); setStep("envelope"); }} data-gift-write>{t("common.next")}</button>
               </>
@@ -328,7 +328,7 @@ export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: {
                 <div role="radiogroup" aria-label={t("chats.plan.costAmount")} className="grid grid-cols-3 gap-2">
                   {amounts.map((n, i) => <button key={n} type="button" role="radio" aria-checked={picked === i} onClick={() => { haptic("light"); setPicked(picked === i ? -1 : i); setTyped(""); }} className={cn("h-12 rounded-full text-[16px] font-semibold tabular-nums transition-[background-color,color,scale] duration-200 active:scale-[0.95]", picked === i ? "bg-(--ink) text-[#fbf6ec]" : "bg-[#efe9de]")} data-gift-amount={n}>{formatPrice(n * unit, cur, locale)}</button>)}
                 </div>
-                <Field id="gift-own" label={`${t("chats.plan.giftOther")} (${cur})`} value={typed} onChange={(v) => { setTyped(v); setPicked(v.trim() ? -2 : -1); }} max={12} mode="decimal" />
+                <Field id="gift-own" label={`${t("chats.plan.giftOther")} (${cur})`} value={typed} onChange={(v) => { setTyped(v); setPicked(v.trim() ? -2 : -1); }} max={18} mode="decimal" />
                 {!!gifts.aims?.length && (
                   <div role="radiogroup" aria-label={t("chats.plan.giftAims")} className="-mx-6 flex gap-5 overflow-x-auto px-6 [scrollbar-width:none]">
                     {gifts.aims.map((a) => <button key={a} type="button" role="radio" aria-checked={aim === a} aria-selected={aim === a} onClick={() => { haptic("light"); setAim(a); }} className="desk-tab whitespace-nowrap" dir="auto" data-gift-aim>{a}</button>)}

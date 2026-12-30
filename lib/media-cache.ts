@@ -179,6 +179,32 @@ export async function readKeptPart(id: string, part: PartName): Promise<Uint8Arr
   }
 }
 
+// When a photo or video was last opened here, to the day: what hasn't been for longest makes room first (lib/media-room.ts).
+const OPENED_KEY = "parley.openedMedia";
+let openedDays: Record<string, number> | null = null;
+function opened(): Record<string, number> {
+  if (openedDays) return openedDays;
+  try {
+    openedDays = (JSON.parse(globalThis.localStorage?.getItem(spaced(OPENED_KEY)) ?? "{}") as Record<string, number>) ?? {};
+  } catch {
+    openedDays = {};
+  }
+  return openedDays;
+}
+export const openedAt = (id: string): number => (opened()[id] ?? 0) * 86_400_000;
+export function noteOpened(src: string | undefined): void {
+  const id = MEDIA_PATH.exec(src ?? "")?.[1];
+  const day = Math.floor(Date.now() / 86_400_000);
+  if (!id || opened()[id] === day) return;
+  const next = Object.entries(opened()).filter(([k]) => k !== id).slice(-1999);
+  openedDays = { ...Object.fromEntries(next), [id]: day };
+  try {
+    globalThis.localStorage?.setItem(spaced(OPENED_KEY), JSON.stringify(openedDays));
+  } catch {
+    // Remembered until this page is closed.
+  }
+}
+
 // Takes files off this device. Their messages stay, and they download again from the server when they are next opened.
 // Returns the bytes freed.
 export async function dropFromDevice(ids: Iterable<string>): Promise<number> {
@@ -212,7 +238,8 @@ export async function clearMediaCache(): Promise<void> {
   pausedList = [];
   downloads.clear();
   saveAs.clear();
-  for (const key of [LOADED_KEY, FREED_KEY, CLEANUP_KEY, PAUSED_KEY]) {
+  openedDays = {};
+  for (const key of [LOADED_KEY, FREED_KEY, CLEANUP_KEY, PAUSED_KEY, OPENED_KEY]) {
     try {
       localStorage.removeItem(spaced(key));
     } catch {

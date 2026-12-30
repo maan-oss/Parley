@@ -166,6 +166,7 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
             Legend(c.foreground.copy(alpha = 0.22f), t("settings.manage.legendOther"), rest, rest * 100f / whole, last = true)
         }
     }
+    LimitCard(media)
     if (list.isEmpty()) return EmptyState(Art.Storage, t("settings.manage.emptyTitle"), t("settings.manage.emptyText"), tight = true)
     val large = list.filter { it.bytes > LARGE }
     val dupes by produceState<List<List<Item>>?>(null, list) { value = DeviceMedia.duplicates(list) }
@@ -202,6 +203,53 @@ private fun Overview(nav: Navigator, list: List<Item>?) {
         }
         if (status.isNotEmpty()) PlaceRow(t("settings.manage.statuses"), t("settings.manage.files", "count" to status.size), status.sumOf { it.bytes }, other.isEmpty(), { Mark(Lucide.circleDashed) }) { nav.push(Route.ManageStorage("status")) }
         if (other.isNotEmpty()) PlaceRow(t("settings.manage.other"), null, other.sumOf { it.bytes }, true, { Mark(Lucide.fileText) }) { nav.push(Route.ManageStorage("other")) }
+    }
+}
+
+private fun gigabytes(n: Long): String = if (n % (1L shl 30) != 0L) Fmt.bytes(n) else android.icu.text.MeasureFormat.getInstance(Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.SHORT).format(android.icu.util.Measure(n shr 30, android.icu.util.MeasureUnit.GIGABYTE))
+
+/** How much this phone may keep. A lower limit than what is here now is asked about first, with what it would free. */
+@Composable
+private fun LimitCard(media: Long) {
+    val c = P.colors
+    val context = LocalContext.current.applicationContext
+    val scope = rememberCoroutineScope()
+    val limits = DeviceMedia.LIMITS
+    fun at(v: Long) = if (v <= 0L) limits.lastIndex else limits.indexOfFirst { it >= v }.let { if (it < 0) limits.lastIndex else it }
+    val limit = remember(DeviceMedia.version) { DeviceMedia.limit(context) }
+    var live by remember(limit) { mutableStateOf(at(limit).toFloat()) }
+    var busy by remember { mutableStateOf(false) }
+    var left by remember { mutableStateOf(0L) }
+    val shown = limits[Math.round(live).coerceIn(0, limits.lastIndex)]
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(horizontal = 20.dp, vertical = 18.dp)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Txt(t("settings.limit.title"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            if (busy) Spinner(c.mutedForeground, 18.dp) else Row {
+                if (shown > 0L) Txt(Fmt.bytes(media) + " / ", P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
+                Txt(if (shown > 0L) gigabytes(shown) else t("settings.limit.none"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, fontFeatureSettings = "tnum"), weight = if (shown > 0L) FontWeight.SemiBold else FontWeight.Normal, color = if (shown > 0L) c.foreground else c.mutedForeground)
+            }
+        }
+        app.parley.android.ui.components.GlassSlider(live, { live = it }, Modifier.padding(top = 6.dp), range = 0f..limits.lastIndex.toFloat(), steps = limits.lastIndex, enabled = !busy, label = t("settings.limit.title"), onDone = {
+            val to = limits[Math.round(live).coerceIn(0, limits.lastIndex)]
+            live = at(to).toFloat(); left = 0L
+            if (to != limit) scope.launch {
+                val size = DeviceMedia.overBy(context, to)
+                if (size <= 0L) return@launch DeviceMedia.setLimit(context, to)
+                live = at(limit).toFloat()
+                Confirm.show(t("settings.manage.freeUpTitle", "size" to Fmt.bytes(size)), t("settings.limit.note"), t("settings.manage.freeUp")) {
+                    busy = true
+                    // Goes on if the page is left.
+                    val work = ParleyApp.instance.repo.scope.launch {
+                        DeviceMedia.setLimit(context, to)
+                        val made = runCatching { DeviceMedia.makeRoom(context) }.getOrNull()
+                        left = made?.left ?: 0L
+                        if (made != null && made.freed > 0L) Toasts.show(t("settings.manage.freed", "size" to Fmt.bytes(made.freed)))
+                    }
+                    scope.launch { work.join(); busy = false }
+                }
+            }
+        })
+        Txt(if (left > 1024L * 1024) t("settings.limit.wifi", "size" to Fmt.bytes(left)) else t("settings.limit.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 12.dp))
     }
 }
 
@@ -365,7 +413,7 @@ private fun FileList(nav: Navigator, title: String, all: List<Item>?, freeUp: Bo
     var limit by remember { mutableIntStateOf(PAGE) }
     val list = remember(all, sort) { all?.sortedByDescending { if (sort == "largest") it.bytes else it.at } }
     val chosen = list?.filter { it.key in picked }.orEmpty()
-    val remove = { gone: List<Item> -> scope.launch { val freed = DeviceMedia.drop(context, gone); picked = emptySet(); Toasts.show(t("settings.manage.freed", "size" to Fmt.bytes(freed))) }; Unit }
+    val remove = { gone: List<Item> -> scope.launch { val freed = DeviceMedia.remove(context, gone); picked = emptySet(); Toasts.show(t("settings.manage.freed", "size" to Fmt.bytes(freed))) }; Unit }
     val toggle = { k: String -> picked = if (k in picked) picked - k else picked + k }
     Box(Modifier.fillMaxSize()) {
         SettingsPage(nav, title) {
@@ -446,7 +494,7 @@ private fun Duplicates(list: List<Item>?) {
     fun idOf(g: List<Item>) = g.minOf { it.key }
     fun keepIn(g: List<Item>) = g.firstOrNull { it.key == keep[idOf(g)] } ?: suggested(g)
     fun extra(g: List<Item>) = g.sumOf { it.bytes } - keepIn(g).bytes
-    fun one(gs: List<List<Item>>) { scope.launch { Toasts.show(t("settings.manage.freed", "size" to Fmt.bytes(DeviceMedia.drop(context, gs.flatMap { g -> g - keepIn(g) })))) } }
+    fun one(gs: List<List<Item>>) { scope.launch { Toasts.show(t("settings.manage.freed", "size" to Fmt.bytes(DeviceMedia.remove(context, gs.flatMap { g -> g - keepIn(g) })))) } }
     val sum = groups.sumOf { extra(it) }
     SumCard(t("settings.manage.dupesFree", "size" to Fmt.bytes(sum)), t("settings.manage.dupesSub", "count" to groups.sumOf { it.size - 1 }), if (groups.size > 1) t("settings.manage.dupesAll") else null) {
         Confirm.show(t("settings.manage.freeUpTitle", "size" to Fmt.bytes(sum)), t("settings.manage.dupesAllBody"), t("settings.manage.dupesAll"), danger = true) { one(groups) }

@@ -852,6 +852,8 @@ export const SCHEMA = `
   -- whose bytes have gone keeps its rows, with when they went (gone_at). Who is waiting for one, and which parts are back.
   ALTER TABLE media ADD COLUMN IF NOT EXISTS purpose TEXT;
   ALTER TABLE media ADD COLUMN IF NOT EXISTS gone_at BIGINT;
+  -- When a device let its own copy go and counts on the server's (holdFiles): such a file is never taken off the server.
+  ALTER TABLE media ADD COLUMN IF NOT EXISTS held_at BIGINT;
   ALTER TABLE media_parts ADD COLUMN IF NOT EXISTS sha256 TEXT;
   CREATE INDEX IF NOT EXISTS media_expiring ON media ((GREATEST(created_at, COALESCE(read_at, 0)))) WHERE purpose = 'message' AND gone_at IS NULL;
   CREATE TABLE IF NOT EXISTS media_wanted (

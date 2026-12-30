@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -84,12 +85,20 @@ internal object GiftBook {
     }
 
     @Composable
-    private fun Act(icon: LineIcon, label: String, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-        Column(modifier.heightIn(min = 72.dp).clip(RoundedCornerShape(22.dp)).background(Color.White.copy(alpha = if (enabled) 0.1f else 0.05f)).press(enabled = enabled, scaleTo = 0.96f, onClick = onClick).padding(horizontal = 6.dp, vertical = 10.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically)) {
+    private fun Act(icon: LineIcon, label: String, said: String, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
+        Row(modifier.height(48.dp).clip(CircleShape).background(Color.White.copy(alpha = if (enabled) 0.1f else 0.05f)).semantics(mergeDescendants = true) { contentDescription = said }.press(enabled = enabled, scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
             val ink = Color.White.copy(alpha = if (enabled) 1f else 0.4f)
-            Icon(icon, ink, size = 20.dp, stroke = 1.9f)
-            Txt(label, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.sp), color = ink, weight = FontWeight.SemiBold, align = TextAlign.Center, maxLines = 2)
+            Icon(icon, ink, size = 17.dp, stroke = 2f)
+            Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
         }
+    }
+
+    /** Whether it has come, in the ring that is ticked when an envelope is opened: empty until then. */
+    @Composable
+    private fun Got(on: Boolean) {
+        val said = t("chats.plan.giftGot")
+        if (on) Box(Modifier.size(19.dp).background(Color(0xFF7EE2A0), CircleShape).semantics { contentDescription = said }, contentAlignment = Alignment.Center) { Icon(Lucide.check, Color(0xFF10301F), size = 12.dp, stroke = 3.4f) }
+        else Box(Modifier.size(19.dp).border(1.75.dp, Color.White.copy(alpha = 0.32f), CircleShape))
     }
 
     @Composable
@@ -111,20 +120,21 @@ internal object GiftBook {
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             if (totals.isNotEmpty() || to?.ways?.isNotEmpty() == true) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 val big = totals.firstOrNull()
-                RollText(giftPrice(big?.value?.sumOf { it.cents } ?: 0, big?.key ?: cur), P.type.largeTitle.copy(fontSize = 44.sp, lineHeight = 52.sp, letterSpacing = (-1.4).sp), Modifier.testTag("gift-total"), color = Color.White, weight = FontWeight.Bold)
+                val sum = giftPrice(big?.value?.sumOf { it.cents } ?: 0, big?.key ?: cur)
+                RollText(sum, P.type.largeTitle.copy(fontSize = 44.sp * amountFit(sum, 12), lineHeight = 52.sp, letterSpacing = (-1.4).sp), Modifier.testTag("gift-total"), color = Color.White, weight = FontWeight.Bold)
                 totals.drop(1).forEach { Txt(giftPrice(it.value.sumOf { g -> g.cents }, it.key), P.type.body.copy(fontSize = 17.sp), color = c.mutedForeground, weight = FontWeight.SemiBold) }
                 val cash = big?.value?.filter { it.cash }?.sumOf { it.cents } ?: 0
                 if (cash > 0 && big != null && big.value.any { !it.cash }) Txt(t("chats.plan.giftCashPart", "amount" to giftPrice(cash, big.key)), P.type.footnote.copy(fontSize = 14.sp), color = c.mutedForeground)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (to != null) Act(Lucide.qrCode, t("chats.plan.giftCard"), Modifier.weight(1f).testTag("gift-card")) { InviteSheets.show(t("chats.plan.giftCard")) { _ -> VenueCard(to, title, link) } }
-                Act(Lucide.banknoteArrowUp, t("chats.plan.giftCash"), Modifier.weight(1f).testTag("gift-cash")) { adding = !adding }
-                Act(Lucide.download, t("chats.plan.giftSave"), Modifier.weight(1f).testTag("gift-save"), enabled = seen.isNotEmpty()) { scope.launch { share(context, fileName(title) + ".csv", "text/csv", sheet(seen).toByteArray()) } }
+                if (to != null) Act(Lucide.qrCode, t("channels.info.qr"), t("chats.plan.giftCard"), Modifier.weight(1f).testTag("gift-card")) { InviteSheets.show(t("channels.info.qr")) { _ -> VenueCard(to, title, link) } }
+                Act(Lucide.plus, t("chats.plan.giftCashWord"), t("chats.plan.giftCash"), Modifier.weight(1f).testTag("gift-cash")) { adding = !adding }
+                Act(Lucide.download, t("common.save"), t("chats.plan.giftSave"), Modifier.weight(1f).testTag("gift-save"), enabled = seen.isNotEmpty()) { scope.launch { share(context, fileName(title) + ".csv", "text/csv", sheet(seen).toByteArray()) } }
             }
             Folds(adding) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     InviteField(name, { name = it }, t("chats.plan.giftName"), max = GIFT_NAME)
-                    InviteField(amount, { v -> amount = v.filter { it.isDigit() || it == '.' || it == ',' } }, t("chats.plan.costAmount") + " (" + cur + ")", max = 12, number = true)
+                    InviteField(amount, { v -> amount = v.filter { it.isDigit() || it == '.' || it == ',' } }, t("chats.plan.costAmount") + " (" + cur + ")", max = 18, number = true)
                     val cents = typedAmount(amount)?.let { Math.round(it * Math.pow(10.0, minorDigits(cur).toDouble())) }?.takeIf { it in 1..GIFT_CENTS_MAX } ?: 0
                     Box(Modifier.testTag("gift-cash-add")) { InviteButton(t("chats.plan.giftCash"), enabled = name.isNotBlank() && cents > 0 && !busy) {
                         busy = true
@@ -138,24 +148,21 @@ internal object GiftBook {
             }
             if (list.isEmpty()) Txt(t("chats.plan.giftNone"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp))
             seen.forEach { g ->
-                Row(Modifier.fillMaxWidth().inviteGroup().testTag("gift-row").press(enabled = !g.cash, scaleTo = 0.985f) { onOpen(g) }.padding(start = 14.dp, end = if (g.cash) 6.dp else 14.dp, top = 11.dp, bottom = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    if (g.cash) Box(Modifier.size(62.dp, 41.dp), contentAlignment = Alignment.Center) { Icon(Lucide.banknoteArrowUp, c.mutedForeground, size = 24.dp, stroke = 1.7f) } else Letter(g.look, 62.dp)
+                val sure = g.cash && asked == g.id
+                val got = g.got || g.cash
+                Row(Modifier.fillMaxWidth().inviteGroup().testTag("gift-row").press(scaleTo = 0.985f) { if (g.cash) asked = if (sure) null else g.id else onOpen(g) }.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    if (g.cash) { val notes = remember { LetterArt.picture("cash") }; Box(Modifier.size(62.dp, 41.dp), contentAlignment = Alignment.Center) { if (notes != null) Image(notes, null, Modifier.requiredSize(66.dp, 35.dp), contentScale = ContentScale.Fit, filterQuality = androidx.compose.ui.graphics.FilterQuality.High) } } else Letter(g.look, 62.dp)
                     Column(Modifier.weight(1f)) {
                         Txt(g.name, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-                        Txt(g.words.ifEmpty { Fmt.date(g.at) }, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
-                    }
-                    Column(horizontalAlignment = Alignment.End) {
-                        if (g.cents > 0) Txt(g.price, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
-                        Row(Modifier.height(18.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            if (g.thanks.isNotEmpty()) Icon(Lucide.handHeart, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2f)
-                            if (g.got || g.cash) Icon(Lucide.check, Color(0xFF7EE2A0), size = 15.dp, stroke = 2.6f)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            if (g.thanks.isNotEmpty()) Icon(Lucide.handHeart, c.mutedForeground, size = 14.dp, stroke = 2f)
+                            Txt(g.words.ifEmpty { Fmt.date(g.at) }, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
                         }
                     }
-                    if (g.cash) {
-                        val sure = asked == g.id
-                        Box(Modifier.height(40.dp).clip(CircleShape).background(if (sure) c.danger else Color.Transparent).semantics { contentDescription = t("common.delete") + ": " + g.name }.press(scaleTo = 0.92f) { if (sure) { asked = null; onRemove(g) } else asked = g.id }.padding(horizontal = 11.dp), contentAlignment = Alignment.Center) {
-                            if (sure) Txt(t("common.delete"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, weight = FontWeight.SemiBold) else Icon(Lucide.trash2, c.mutedForeground, size = 17.dp, stroke = 1.9f)
-                        }
+                    if (sure) Box(Modifier.height(40.dp).clip(CircleShape).background(c.danger).semantics { contentDescription = t("common.delete") + ": " + g.name }.press(scaleTo = 0.95f) { asked = null; onRemove(g) }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) { Txt(t("common.delete"), P.type.footnote.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.SemiBold) }
+                    else if (g.cents > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Txt(g.price, P.type.body.copy(fontSize = 16.sp * amountFit(g.price, 12), fontFeatureSettings = "tnum"), color = if (got) Color.White else c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
+                        Got(got)
                     }
                 }
             }

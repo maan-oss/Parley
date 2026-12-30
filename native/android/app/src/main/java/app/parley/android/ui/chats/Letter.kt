@@ -276,7 +276,7 @@ internal fun Note(look: LetterLook, w: Dp, amount: String = "", words: String = 
             if (editFrom != null || from.isNotEmpty()) Box(Modifier.padding(top = w * 0.05f)) { if (editFrom != null) editFrom() else androidx.compose.foundation.text.BasicText(from, style = fromStyle(look.font, w), maxLines = 2) }
             if (amount.isNotEmpty()) Column(Modifier.padding(top = w * 0.055f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.padding(bottom = w * 0.04f).size(w * 0.11f, 1.dp).background(Color(0xFFB98D46)))
-                RollText(amount, letterStyle(13, w.value * 0.098f, 1.15f).copy(fontFeatureSettings = "lnum, pnum"), color = CARD_INK)
+                RollText(amount, letterStyle(13, w.value * 0.098f * amountFit(amount, 17), 1.15f).copy(fontFeatureSettings = "lnum, pnum"), color = CARD_INK)
                 if (aim.isNotEmpty()) androidx.compose.foundation.text.BasicText(aim, style = letterStyle(13, w.value * 0.063f, 1.35f).copy(color = SOFT_INK, textAlign = TextAlign.Center), maxLines = 1)
             }
         }

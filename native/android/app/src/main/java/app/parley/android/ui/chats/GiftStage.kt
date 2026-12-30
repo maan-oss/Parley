@@ -216,12 +216,12 @@ private fun DeskGo(label: String, enabled: Boolean = true, tag: String = "", mod
     }
 
 @Composable
-private fun Quiet(label: String, icon: LineIcon?, modifier: Modifier = Modifier, tall: Dp = 48.dp, on: Boolean = false, onClick: () -> Unit) {
+private fun Quiet(label: String, icon: LineIcon?, modifier: Modifier = Modifier, tall: Dp = 48.dp, on: Boolean = false, fit: Float = 1f, onClick: () -> Unit) {
     val k by animateFloatAsState(if (on) 1f else 0f, tween(180), label = "quiet")
     val ink = lerp(DESK_INK, ON_INK, k)
     Row(modifier.height(tall).semantics { selected = on }.press(scaleTo = 0.96f, haptic = true, onClick = onClick).background(lerp(TRAY, DESK_INK, k), CircleShape).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally)) {
         if (icon != null) Icon(icon, ink, size = 17.dp, stroke = 1.9f)
-        Txt(label, P.type.subhead.copy(fontSize = 15.5f.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
+        Txt(label, P.type.subhead.copy(fontSize = 15.5f.sp * fit), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
     }
 }
 
@@ -419,14 +419,14 @@ private fun GiveStage(to: GiftsTo, title: String, host: String, myName: String, 
                     }
                     Row(Modifier.padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Quiet(t("chats.plan.giftDraw"), Lucide.pencil, Modifier.weight(1f).testTag("gift-draw")) { focus.clearFocus(); tool = "draw" }
-                        if (pays) Quiet(amount.ifEmpty { t("chats.plan.giftAdd") }, Lucide.gift, Modifier.weight(1f).testTag("gift-add")) { focus.clearFocus(); tool = "gift" }
+                        if (pays) Quiet(fit = if (amount.isEmpty()) 1f else amountFit(amount, 13), label = amount.ifEmpty { t("chats.plan.giftAdd") }, icon = Lucide.gift, modifier = Modifier.weight(1f).testTag("gift-add")) { focus.clearFocus(); tool = "gift" }
                     }
                     DeskGo(t("common.next"), ready, "gift-write") { focus.clearFocus(); step = "envelope" }
                 }
                 "card-draw" -> Pencils(pen, { pen = it }, lines.isNotEmpty(), { lines = lines.dropLast(1) }) { tool = "" }
                 "card-gift" -> Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
                     amounts.chunked(3).forEachIndexed { r, row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEachIndexed { c, n -> val i = r * 3 + c; Quiet(giftPrice((n * scale).toLong(), cur), null, Modifier.weight(1f), on = picked == i) { picked = if (picked == i) -1 else i; typed = ""; focus.clearFocus() } } } }
-                    DeskField(t("chats.plan.giftOther") + " (" + cur + ")", typed, { v -> typed = v.filter { it.isDigit() || it == '.' || it == ',' }; picked = if (typed.isBlank()) -1 else -2 }, 12, number = true)
+                    DeskField(t("chats.plan.giftOther") + " (" + cur + ")", typed, { v -> typed = v.filter { it.isDigit() || it == '.' || it == ',' }; picked = if (typed.isBlank()) -1 else -2 }, 18, number = true)
                     if (to.aims.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(22.dp)) { to.aims.forEach { a -> Tab(a, aim == a, "gift-aim") { aim = a } } }
                     DeskGo(t("common.done"), !(picked == -2 && cents == 0L), "gift-tool-done") { focus.clearFocus(); tool = "" }
                     Txt(t("chats.plan.giftPrivate", "name" to host), P.type.footnote.copy(fontSize = 13.sp), color = SOFT_INK, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())

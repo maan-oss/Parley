@@ -59,6 +59,7 @@ internal val SETTINGS_ROWS: List<Pair<String, String>> = listOf(
     "storage" to "settings.storage.device",
     "storage" to "settings.storage.manage",
     "storage" to "settings.cleanup.title",
+    "storage" to "settings.limit.title",
     "storage" to "settings.autoDownload.title",
     "storage" to "settings.autoDownload.strangers",
     "storage" to "settings.quality.title",

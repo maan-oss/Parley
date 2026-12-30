@@ -10,6 +10,7 @@ import app.parley.android.ui.theme.ParleyTheme
 import app.parley.android.ui.theme.PlusColours
 import app.parley.android.ui.theme.RevealHost
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
 import org.junit.Test
@@ -662,5 +663,57 @@ class SettingsScreenShots {
         words("+2").performTouchInput { down(center); up() }
         until("the album opens") { compose.onAllNodesWithText("4 of 6", substring = true).fetchSemanticsNodes().isNotEmpty() }
         settle(900); shot("x1-open")
+    }
+
+    /** Manage storage's limit: what goes to make room, what stays, and that nothing goes that the server hasn't got. */
+    @Test
+    fun settingsLimit() {
+        fun sql(q: String) = ProcessBuilder("psql", "postgres://e2e:e2e-local-only@localhost:5432/parley_e2e", "-Atc", q).redirectErrorStream(true).start().let { p -> p.inputStream.bufferedReader().readText().trim().also { p.waitFor() } }
+        val repo = ParleyApp.instance.repo; val ctx = ParleyApp.instance; val store = app.parley.android.data.DeviceMedia
+        signUp(photo = false); val me = repo.engine.me()!!.id
+        val f = friend("Ravi Kumar"); val chat = runBlocking { f.openDirect(me) }; f.sendText(chat, "From the weekend", null); Thread.sleep(800)
+        runBlocking { repo.engine.openDirect(f.me()!!.id); repo.refresh() }
+        app()
+        // The first is large, so it goes in parts, as what can leave the server does.
+        for (k in 1..5) { val (b, bmp) = jpeg(k, 1200, 900); f.sendPhoto(chat, if (k == 1) b + ByteArray(13 shl 20) else b, "image/jpeg", 1200, 900, app.parley.android.data.Photos.thumbOf(bmp), "", null); until("photo $k arrives", 120_000) { repo.engine.shared(chat, "media").size == k } }
+        // Off the main thread, which they come back to.
+        fun <T> away(run: suspend () -> T): T { val d = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).async { runCatching { run() } }; until("done", 60_000) { org.robolectric.shadows.ShadowLooper.idleMainLooper(); d.isCompleted }; return runBlocking { d.await() }.getOrThrow() }
+        fun list(): List<app.parley.android.data.DeviceMedia.Item> = away { store.list(ctx) }.filter { it.chatId == chat }.sortedBy { it.sentAt }
+        val all = repo.engine.shared(chat, "media").sortedBy { it.createdAt }
+        until("they are sent whole") { repo.engine.shared(chat, "media").all { m -> m.media.all { it.src.startsWith("/media/") } } }
+        for (m in all) runBlocking { repo.picture(m.media[0].src, 900) }
+        until("they are kept here") { list().size == 5 }
+        val ids = all.map { it.media[0].src.removePrefix("/media/") }
+        // Kept long ago, the first longest; the third starred, the fifth from today; the first's bytes have left the server.
+        list().forEachIndexed { i, it -> if (i < 4) it.files.forEach { x -> x.setLastModified(System.currentTimeMillis() - (60 - i) * 86_400_000L) } }
+        runBlocking { repo.engine.star(all[2].id, true) }; until("starred") { list()[2].kept }
+        sql("UPDATE media SET gone_at = 1 WHERE id = '${ids[0]}'")
+        low("Your data"); settle(1500); words("Manage storage").performClick(); settle(3000); shot("y1-manage")
+        words("Storage limit").performScrollTo(); settle(500); shot("y1-limit")
+        compose.onNodeWithContentDescription("Storage limit").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(2f) }; until("it is the limit") { store.limit(ctx) == 5L shl 30 }; settle(500); shot("y1-moved")
+        org.junit.Assert.assertEquals(5, list().size)
+        val sizes = list().map { it.bytes }
+        away { store.setLimit(ctx, sizes[2] + sizes[4] + 1000) }
+        org.junit.Assert.assertTrue(away { store.overBy(ctx, store.limit(ctx)) } > 0)
+        // On mobile data nothing is sent back: the one the server hasn't got stays, and it says what more could go.
+        val first = away { store.makeRoom(ctx, send = false) }
+        org.junit.Assert.assertEquals("on mobile data", listOf(ids[0], ids[2], ids[4]), list().map { it.src.removePrefix("/media/") })
+        org.junit.Assert.assertTrue(first.freed > 0 && first.left > 0)
+        val made = away { store.makeRoom(ctx, send = true) }
+        val left = list().map { it.src.removePrefix("/media/") }
+        println("LIMIT freed ${made.freed} left ${made.left} of ${sizes.sum()}")
+        org.junit.Assert.assertEquals("the starred one and today's stay", listOf(ids[2], ids[4]), left)
+        org.junit.Assert.assertEquals("what went is the server's to keep, the first sent back to it", "3", sql("SELECT COUNT(*) FROM media WHERE id IN ('${ids[0]}','${ids[1]}','${ids[3]}') AND gone_at IS NULL AND held_at IS NOT NULL"))
+        org.junit.Assert.assertEquals("", sql("SELECT held_at FROM media WHERE id = '${ids[2]}'"))
+        settle(1500); shot("y1-after")
+        // It comes back whole from the server.
+        store.wanted(ctx, all[0].media[0].src)
+        org.junit.Assert.assertNotNull(runBlocking { repo.picture(all[0].media[0].src, 900) })
+        until("back here") { list().size == 3 }
+        // Unreachable, nothing goes.
+        list().forEach { it.files.forEach { x -> x.setLastModified(System.currentTimeMillis() - 60 * 86_400_000L) } }
+        sql("DELETE FROM media WHERE id = '${ids[4]}'")
+        away { store.setLimit(ctx, 1000); store.makeRoom(ctx, send = true) }
+        org.junit.Assert.assertEquals("a file the server hasn't got stays", listOf(ids[2], ids[4]), list().map { it.src.removePrefix("/media/") })
     }
 }

@@ -266,6 +266,7 @@ fun PhotoViewer(src: String, who: ViewerWho? = null, acts: ViewerActs = ViewerAc
     // The copy kept from the page is small (an avatar's, a tile's): it opens at once with that, and the whole picture takes its place.
     var lost by remember(src) { mutableStateOf(false) }
     LaunchedEffect(src) {
+        app.parley.android.data.DeviceMedia.opened(ParleyApp.instance, src)
         val whole = wholePicture(src)
         if (whole != null) bmp = whole else if (bmp == null) { lost = true; app.parley.android.ui.components.Toasts.show(t("errors.network")) }
     }

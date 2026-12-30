@@ -31,6 +31,8 @@ import {
   type OnDevice,
 } from "@/lib/media-cache";
 import { findDuplicates, type DupeProgress } from "@/lib/media-dupes";
+import { LIMITS, makeRoom, mayGo, mediaLimit, overBy, setMediaLimit, subscribeLimit } from "@/lib/media-room";
+import { StopSlider } from "./appearance";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Empty, Group, Row, Segmented, Spinner, fadeFast, spring, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
@@ -225,6 +227,9 @@ const extraBytes = (group: Item[], keep: Item) => group.reduce((n, it) => (it ==
 
 // Deletes things from this device, and keeps their messages from loading them again by themselves. Returns the bytes freed.
 async function removeFromDevice(gone: Item[]): Promise<number> {
+  // The server keeps what it still has of them for good, as the words over the button say.
+  const chat = (it: Item) => (it.place.kind === "chat" ? it.place.chatId : "");
+  void mayGo(gone.flatMap((it) => it.ids.map((id) => ({ id, chatId: chat(it) }))), false).catch(() => undefined);
   const freed = await dropFromDevice(gone.flatMap((it) => it.ids));
   markFreed(gone.map((it) => it.messageId).filter((x): x is string => !!x));
   return freed;
@@ -381,6 +386,8 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
         </div>
       </section>
 
+      <LimitCard media={media} />
+
       {items.length === 0 ? (
         <Empty icon={HardDrive} art="storage" title={t("settings.manage.emptyTitle")} text={t("settings.manage.emptyText")} />
       ) : (
@@ -447,6 +454,47 @@ function Overview({ items, estimate, dupes }: { items: Item[] | null; estimate: 
         </>
       )}
     </div>
+  );
+}
+
+// How much this device may keep. A lower limit than what is here now is asked about first, with what it would free.
+function LimitCard({ media }: { media: number }) {
+  const { state, toast } = useApp();
+  const { t, format: f, locale } = useI18n();
+  const limit = useSyncExternalStore(subscribeLimit, mediaLimit, () => 0);
+  const [live, setLive] = useState<number | null>(null);
+  const [ask, setAsk] = useState<{ limit: number; size: number } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [left, setLeft] = useState(0);
+  const shown = live ?? ask?.limit ?? limit;
+  const name = (v: number) => (!v ? t("settings.limit.none") : v % 1024 ** 3 ? f.bytes(v) : new Intl.NumberFormat(locale, { style: "unit", unit: "gigabyte", unitDisplay: "short" }).format(v / 1024 ** 3));
+  const pick = async (v: number) => {
+    setLive(null);
+    setLeft(0);
+    const size = await overBy(state, v);
+    if (size > 0) setAsk({ limit: v, size });
+    else setMediaLimit(v);
+  };
+  const go = async () => {
+    if (!ask) return;
+    setMediaLimit(ask.limit);
+    setAsk(null);
+    setBusy(true);
+    const made = await makeRoom(state, ask.limit).catch(() => null);
+    setBusy(false);
+    setLeft(made?.left ?? 0);
+    if (made?.freed) toast(t("settings.manage.freed", { size: f.bytes(made.freed) }));
+  };
+  return (
+    <section className="glass mb-3 rounded-[24px] p-5" data-storage-limit={limit}>
+      <div className="mb-1 flex items-center justify-between gap-3">
+        <h2 className="text-[17px] font-semibold">{t("settings.limit.title")}</h2>
+        {busy ? <Spinner size={18} /> : <span className={cn("text-[17px] tabular-nums", shown ? "font-semibold" : "text-muted-foreground")} data-storage-limit-value>{shown > 0 && <span className="font-normal text-muted-foreground">{f.bytes(media)} / </span>}{name(shown)}</span>}
+      </div>
+      <StopSlider label={t("settings.limit.title")} values={LIMITS} value={LIMITS.includes(shown) ? shown : (LIMITS.find((v) => v >= shown) ?? 0)} valueText={name} onSlide={setLive} onChange={(v) => void pick(v)} start={null} end={null} />
+      <p className="mt-3 text-[13px] leading-snug text-muted-foreground">{left > 1024 * 1024 ? t("settings.limit.wifi", { size: f.bytes(left) }) : t("settings.limit.note")}</p>
+      <ConfirmSheet state={ask ? { title: t("settings.manage.freeUpTitle", { size: f.bytes(ask.size) }), body: t("settings.limit.note"), label: t("settings.manage.freeUp"), run: () => void go() } : null} onClose={() => setAsk(null)} />
+    </section>
   );
 }
 

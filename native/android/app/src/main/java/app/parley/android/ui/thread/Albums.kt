@@ -186,6 +186,7 @@ private class PhotoShape(val at: androidx.compose.ui.geometry.Rect, val r: Float
 @Composable
 fun AlbumViewer(items: List<MediaRef>, start: Int, whoAt: (Int) -> ViewerWho?, actsAt: (Int) -> ViewerActs = { ViewerActs() }, onClose: () -> Unit) {
     val pager = rememberPagerState(initialPage = start.coerceIn(0, (items.size - 1).coerceAtLeast(0))) { items.size }
+    LaunchedEffect(pager.settledPage) { items.getOrNull(pager.settledPage)?.let { app.parley.android.data.DeviceMedia.opened(ParleyApp.instance, it.src) } }
     val drop = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     var zoomed by remember { mutableStateOf(false) }

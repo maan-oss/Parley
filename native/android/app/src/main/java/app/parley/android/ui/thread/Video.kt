@@ -82,6 +82,7 @@ fun VideoViewer(id: String, src: String, who: ViewerWho? = null, more: List<app.
     LaunchedEffect(src) {
         file = withContext(Dispatchers.IO) {
             val f = File(context.cacheDir, "video/$id.mp4")
+            app.parley.android.data.DeviceMedia.opened(context, src, f)
             if (!f.exists()) {
                 f.parentFile?.mkdirs()
                 // Opened part by part as it arrives, straight to the file: a long clip never sits in memory whole.

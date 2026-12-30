@@ -324,7 +324,7 @@ fun GlassSlider(
             .semantics {
                 if (label != null) contentDescription = label
                 progressBarRangeInfo = ProgressBarRangeInfo(value, range, if (steps > 0) steps - 1 else 0)
-                setProgress { v -> if (enabled) send(range.start + snap(((v - range.start) / span).coerceIn(0f, 1f)) * span); enabled }
+                setProgress { v -> if (enabled) { send(range.start + snap(((v - range.start) / span).coerceIn(0f, 1f)) * span); done?.invoke() }; enabled }
             }
             .pointerInput(enabled, rtl, range, steps) {
                 if (!enabled) return@pointerInput

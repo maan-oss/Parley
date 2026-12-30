@@ -3,10 +3,10 @@
 // The book of who gave what, kept for its maker alone: the total, every envelope and every cash gift written in by hand, saved as a
 // spreadsheet; and the card with their UPI code to stand on a table at the venue.
 import { useEffect, useRef, useState } from "react";
-import { BanknoteArrowUp, Check, Download, HandHeart, Printer, QrCode, Trash2 } from "lucide-react";
+import { Check, Download, HandHeart, Plus, Printer, QrCode } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
-import { amountFromText, deviceCurrency, formatPrice, shortPrice } from "@/lib/money";
+import { amountFromText, deviceCurrency, amountFit, formatPrice } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { qrShape } from "@/lib/qr-shape";
 import { GIFT_CENTS_MAX, GIFT_NAME, giftSheet, giftTotals, upiCode, upiOf, type Gift, type GiftKept, type PlanGifts } from "@/lib/plan-gifts";
@@ -39,33 +39,29 @@ export function GiftBook({ open, gifts, list, title, link, onClose, onOpen, onAd
   const waiting = list.length - seen.length;
   const totals = giftTotals(seen);
   const big = totals[0];
-  const key = "flex h-[68px] min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[22px] glass-tile px-1.5 text-[13px] leading-[16px] font-semibold transition-transform active:scale-[0.96]";
+  const sum = formatPrice(big?.cents ?? 0, big?.cur ?? cur, locale);
+  const key = "flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full glass-tile px-3 text-[15px] font-semibold transition-transform active:scale-[0.96]";
   return (
     <>
       <Sheet open={open} onClose={onClose} title={t("chats.plan.giftBook")} className="invite-sheet h-[min(92dvh,820px)] md:max-w-[480px]">
         <div className="flex flex-col gap-4 px-4 pb-6 md:px-5" data-gift-book-sheet>
           <div className={cn("flex flex-col items-center pt-1 text-center", !totals.length && !gifts?.ways?.length && "hidden")} data-gift-total>
-            <span className="text-[44px] leading-[52px] font-bold tracking-[-0.035em]"><RollText text={shortPrice(big?.cents ?? 0, big?.cur ?? cur, locale)} /></span>
+            <span className="max-w-full font-bold tracking-[-0.035em]" style={{ fontSize: `${44 * amountFit(sum, 12)}px`, lineHeight: "52px" }}><RollText text={sum} /></span>
             {totals.slice(1).map((x) => <span key={x.cur} className="text-[17px] font-semibold text-muted-foreground">{formatPrice(x.cents, x.cur, locale)}</span>)}
-            {!!big?.cash && big.cash !== big.cents && <span className="text-[14px] text-muted-foreground">{t("chats.plan.giftCashPart", { amount: shortPrice(big.cash, big.cur, locale) })}</span>}
+            {!!big?.cash && big.cash !== big.cents && <span className="text-[14px] text-muted-foreground">{t("chats.plan.giftCashPart", { amount: formatPrice(big.cash, big.cur, locale) })}</span>}
           </div>
           <div className="flex gap-2">
-            {gifts && (
-              <button type="button" onClick={() => setCard(true)} className={key} data-gift-card-open>
-                <QrCode size={20} strokeWidth={1.9} aria-hidden /> <span className="line-clamp-2 text-balance">{t("chats.plan.giftCard")}</span>
-              </button>
-            )}
-            <button type="button" onClick={() => setAdding((v) => !v)} aria-expanded={adding} className={key} data-gift-cash>
-              <BanknoteArrowUp size={20} strokeWidth={1.9} aria-hidden /> <span className="line-clamp-2 text-balance">{t("chats.plan.giftCash")}</span>
-            </button>
+            {gifts && <button type="button" onClick={() => setCard(true)} aria-label={t("chats.plan.giftCard")} className={key} data-gift-card-open><QrCode size={17} strokeWidth={2} aria-hidden className="shrink-0" /> <span className="truncate">{t("channels.info.qr")}</span></button>}
+            <button type="button" onClick={() => setAdding((v) => !v)} aria-expanded={adding} aria-label={t("chats.plan.giftCash")} className={key} data-gift-cash><Plus size={18} strokeWidth={2.1} aria-hidden className={cn("shrink-0 transition-transform duration-200", adding && "rotate-45")} /> <span className="truncate">{t("chats.plan.giftCashWord")}</span></button>
             <button
               type="button"
               disabled={!seen.length}
+              aria-label={t("chats.plan.giftSave")}
               onClick={() => save(new Blob([giftSheet(seen, [t("chats.plan.giftName"), t("chats.plan.costAmount"), t("chats.plan.currency"), t("chats.plan.giftGot"), t("chats.plan.giftNote"), t("chats.plan.giftAims"), t("thread.schedule.date")], (g) => t(g.cash ? "chats.plan.giftCashWord" : g.reply.got ? "chats.plan.giftGot" : g.cents ? "thread.info.sent" : "chats.plan.giftJustNote"), (at) => format.date(at))], { type: "text/csv;charset=utf-8" }), `${fileName(title)}.csv`)}
               className={cn(key, "disabled:opacity-40")}
               data-gift-save
             >
-              <Download size={20} strokeWidth={1.9} aria-hidden /> <span className="line-clamp-2 text-balance">{t("chats.plan.giftSave")}</span>
+              <Download size={17} strokeWidth={2} aria-hidden className="shrink-0" /> <span className="truncate">{t("common.save")}</span>
             </button>
           </div>
           <AnimatePresence initial={false}>
@@ -83,38 +79,46 @@ export function GiftBook({ open, gifts, list, title, link, onClose, onOpen, onAd
           )}
           {seen.length === 0 && waiting === 0 && <p className="py-6 text-center text-[15px] text-muted-foreground">{t("chats.plan.giftNone")}</p>}
           <ul className="flex flex-col gap-2">
-            {seen.map((g) => (
-              <li key={g.id} className="relative flex items-center rounded-[22px] glass-tile" data-gift-row={g.cash ? "cash" : g.reply.got ? "got" : "opened"}>
-                <button type="button" disabled={g.cash} onClick={() => onOpen(g.id)} className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3.5 px-3.5 py-2.5 text-start">
-                  {g.cash ? (
-                    <span aria-hidden className="grid h-[41px] w-[62px] shrink-0 place-items-center"><BanknoteArrowUp size={24} strokeWidth={1.7} className="text-muted-foreground" /></span>
-                  ) : (
-                    <Letter look={g.look} w={62} />
-                  )}
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[16px] font-semibold" dir="auto">{g.name}</span>
-                    <span className="block truncate text-[13px] text-muted-foreground" dir="auto">{g.words ?? format.date(g.at)}</span>
-                  </span>
-                  <span className="flex shrink-0 flex-col items-end">
-                    {g.cents > 0 && <span className="text-[16px] font-semibold tabular-nums">{shortPrice(g.cents, g.cur, locale)}</span>}
-                    <span className="flex h-[18px] items-center gap-1.5 text-[#7ee2a0]">
-                      {g.reply.thanks && <HandHeart size={14} strokeWidth={2} aria-hidden className="text-(--foreground) opacity-70" />}
-                      {(g.reply.got || g.cash) && <Check size={15} strokeWidth={2.6} aria-label={t("chats.plan.giftGot")} />}
+            {seen.map((g) => {
+              const amount = g.cents > 0 ? formatPrice(g.cents, g.cur, locale) : "";
+              const got = !!g.reply.got || !!g.cash;
+              return (
+                <li key={g.id} className="relative flex items-center rounded-[22px] glass-tile" data-gift-row={g.cash ? "cash" : g.reply.got ? "got" : "opened"}>
+                  <button type="button" aria-expanded={g.cash ? asked === g.id : undefined} onClick={() => (g.cash ? setAsked(asked === g.id ? null : g.id) : onOpen(g.id))} className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3.5 px-3.5 py-2.5 text-start" data-gift-row-open>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    {g.cash ? <img src="/letters/cash.webp" alt="" width={66} height={35} className="-mx-0.5 h-[35px] w-[66px] shrink-0" draggable={false} /> : <Letter look={g.look} w={62} />}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[16px] font-semibold" dir="auto">{g.name}</span>
+                      <span className="flex min-w-0 items-center gap-1.5 text-[13px] text-muted-foreground">
+                        {g.reply.thanks && <HandHeart size={14} strokeWidth={2} aria-hidden className="shrink-0" />}
+                        <span className="truncate" dir="auto">{g.words ?? format.date(g.at)}</span>
+                      </span>
                     </span>
-                  </span>
-                </button>
-                {g.cash && (
-                  <button type="button" onClick={() => (asked === g.id ? void onRemove(g) : setAsked(g.id))} onBlur={() => setAsked(null)} aria-label={`${t("common.delete")}: ${g.name}`} className={cn("me-2 grid h-10 shrink-0 place-items-center rounded-full px-3 text-[13px] font-semibold transition-colors", asked === g.id ? "bg-(--danger) text-white" : "text-muted-foreground")} data-gift-remove>
-                    {asked === g.id ? t("common.delete") : <Trash2 size={17} strokeWidth={1.9} aria-hidden />}
+                    {amount && asked !== g.id && (
+                      <span className="flex shrink-0 items-center gap-2" data-gift-row-amount>
+                        <span className={cn("font-semibold tabular-nums", !got && "text-muted-foreground")} style={{ fontSize: `${16 * amountFit(amount, 12)}px` }}>{amount}</span>
+                        <Got on={got} label={t("chats.plan.giftGot")} />
+                      </span>
+                    )}
                   </button>
-                )}
-              </li>
-            ))}
+                  {g.cash && asked === g.id && <button type="button" onClick={() => void onRemove(g)} aria-label={`${t("common.delete")}: ${g.name}`} className="me-3.5 h-10 shrink-0 rounded-full bg-(--danger) px-4 text-[14px] font-semibold text-white transition-transform active:scale-95" data-gift-remove>{t("common.delete")}</button>}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </Sheet>
       {gifts && card && <VenueCard gifts={gifts} title={title} link={link} onClose={() => setCard(false)} />}
     </>
+  );
+}
+
+// Whether it has come, in the same ring that is ticked when an envelope is opened (gift-stage.tsx): empty until then.
+function Got({ on, label }: { on: boolean; label: string }) {
+  return on ? (
+    <span role="img" aria-label={label} className="grid size-[19px] shrink-0 place-items-center rounded-full bg-[#7ee2a0] text-[#10301f]"><Check size={12} strokeWidth={3.4} aria-hidden /></span>
+  ) : (
+    <span aria-hidden className="size-[19px] shrink-0 rounded-full shadow-[inset_0_0_0_1.75px_rgb(255_255_255/0.32)]" />
   );
 }
 
@@ -128,7 +132,7 @@ function CashForm({ cur, onAdd }: { cur: string; onAdd: (g: Gift) => Promise<boo
   return (
     <form className="flex flex-col gap-2.5 pt-1" onSubmit={(e) => { e.preventDefault(); if (!ok) return; setBusy(true); void onAdd({ name: name.trim(), cents, cur, look: LETTER_SETS[0], cash: true }).then(() => setBusy(false)); }} data-gift-cash-form>
       <FloatField id="cash-name" label={t("chats.plan.giftName")} value={name} onChange={setName} maxLength={GIFT_NAME} dir="auto" autoComplete="off" />
-      <FloatField id="cash-amount" label={`${t("chats.plan.costAmount")} (${cur})`} value={amount} onChange={setAmount} inputMode="decimal" maxLength={12} autoComplete="off" />
+      <FloatField id="cash-amount" label={`${t("chats.plan.costAmount")} (${cur})`} value={amount} onChange={setAmount} inputMode="decimal" maxLength={18} autoComplete="off" />
       <Button type="submit" disabled={!ok} data-gift-cash-add>{t("chats.plan.giftCash")}</Button>
     </form>
   );
@@ -228,7 +232,7 @@ function VenueCard({ gifts, title, link, onClose }: { gifts: PlanGifts; title: s
     doc.body.append(img);
   };
   return (
-    <Sheet open onClose={onClose} title={t("chats.plan.giftCard")} className="invite-sheet md:max-w-[440px]" layer="z-[58]">
+    <Sheet open onClose={onClose} title={t("channels.info.qr")} className="invite-sheet md:max-w-[440px]" layer="z-[58]">
       <div className="flex flex-col items-center gap-4 pb-6" data-gift-venue>
         {upi && <div className="w-full px-5"><Segmented id="gift-card-way" label={t("chats.plan.giftCard")} value={way} onChange={setWay} options={[{ value: "invite", label: t("chats.plan.giftSend") }, { value: "upi", label: "UPI" }]} /></div>}
         <canvas ref={el} width={W} height={H} role="img" aria-label={`${title}. ${scan}`} className="h-[min(52dvh,480px)] w-auto rounded-[14px] shadow-[0_18px_44px_rgb(0_0_0/0.4)]" />
