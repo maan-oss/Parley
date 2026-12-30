@@ -195,8 +195,8 @@ internal fun BillCard(m: MessageRow, bill: Bill, top: (@Composable () -> Unit)? 
         }
         when (val way = payWay(bill.pay, cents, bill.cur, personOf(m.senderId).first, bill.what.ifEmpty { "Parley" })) {
             is PayWay.Link -> LinkGuard.open(way.url, true)
-            // No UPI app here: the ID is copied instead.
-            is PayWay.Upi -> try { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(way.url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { copy(bill.pay) }
+            // UPI apps refuse a payment to a person that another app starts (lib/plan-gifts.ts): the ID is copied to paste there.
+            is PayWay.Upi -> copy(bill.pay)
             is PayWay.Copy -> copy(way.text)
         }
         went = true

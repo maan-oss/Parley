@@ -104,9 +104,8 @@ export function BillCard({ m, bill, mine, top, stamp }: { m: Message; bill: Shar
     haptic("light");
     if (way.kind === "link") {
       if (PAY_PAGES.test(new URL(way.url).hostname) || !openLink(way.url)) window.open(way.url, "_blank", "noopener,noreferrer");
-    } else if (way.kind === "upi" && window.matchMedia("(pointer: coarse)").matches) window.location.href = way.url;
-    else {
-      // No UPI app on a computer: the ID is copied instead.
+    } else {
+      // A UPI ID too: UPI apps refuse a payment to a person that another app starts (lib/plan-gifts.ts), so it is copied to paste there.
       void navigator.clipboard?.writeText(bill.pay).catch(() => {});
       toast(t("chats.plan.payCopied", { name: nameOf(m.senderId), amount: money(shareOf(me)) }));
     }

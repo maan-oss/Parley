@@ -230,7 +230,10 @@ class ParleyMessaging : FirebaseMessagingService() {
         // A plan this person asked to hear about: what its maker said, opened with the plan's key this phone kept (PlanWatches).
         val planId = fields.optString("plan")
         if (planId.isNotEmpty()) {
-            val key = app.parley.android.ui.chats.PlanWatches.key(this, planId) ?: return
+            // A gift that came (its plain words, when this phone hasn't the plan's key) opens the plan it is for.
+            val gift = fields.optString("tag").startsWith("gift-")
+            val key = app.parley.android.ui.chats.PlanWatches.key(this, planId) ?: run { if (gift) Alerts.show(this, fields); return }
+            if (gift) fields.put("url", "/plan/$planId")
             val note = runCatching { JSONObject(ParleyApp.instance.repo.engine.planNote(key, fields.optString("planNote"))) }.getOrNull()
             note?.optString("title")?.takeIf { it.isNotBlank() }?.let { fields.put("title", it) }
             note?.optString("body")?.takeIf { it.isNotBlank() }?.let { fields.put("body", it) }

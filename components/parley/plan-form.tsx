@@ -2,18 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { ArrowUp, CalendarPlus, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
+import { ArrowUp, CalendarPlus, Gift, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { Button, Sheet, Spinner, Switch, Unfold, useReduceMotion } from "./ui";
+import { Button, FloatField, Sheet, Spinner, Switch, Unfold, useReduceMotion } from "./ui";
 import { DateTimeCard } from "./schedule";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { InviteScene } from "./invite-scene";
 import { InviteStudio, designBody, designOf, type InviteDesign } from "./invite-studio";
 import { READY, inviteStyle, sceneOf, sceneStyle, type ReadyLook } from "@/lib/invite-scenes";
+import { GIFT_NAME, UPI_ID, giftsFrom } from "@/lib/plan-gifts";
 import { readInvite } from "@/lib/invite-words";
 import { haptic } from "@/lib/haptics";
 import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, inkClass, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
@@ -272,6 +273,14 @@ export function PlanForm({
   const [spots, setSpots] = useState<number | null>(from?.spots ?? null);
   const [asks, setAsks] = useState<string[]>(from?.asks ?? []);
   const [ask, setAsk] = useState("");
+  // Gifts of money (lib/plan-gifts.ts): where they go. On with neither filled in, saving asks for one.
+  const [gifting, setGifting] = useState(!!from?.gifts);
+  const [upi, setUpi] = useState(initial?.gifts?.upi ?? from?.gifts?.upi ?? "");
+  const [bankName, setBankName] = useState(from?.gifts?.name ?? "");
+  const [payOther, setPayOther] = useState(from?.gifts?.other ?? "");
+  const gifts = gifting ? giftsFrom({ upi, name: bankName, other: payOther }) : undefined;
+  const upiWrong = !!upi.trim() && !UPI_ID.test(upi.trim());
+  const [giftShort, setGiftShort] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const kept = { times: initial?.times.length ?? 0, bring: initial?.bring.length ?? 0, asks: initial?.asks?.length ?? 0 };
@@ -329,6 +338,11 @@ export function PlanForm({
       whenRow.current?.scrollIntoView({ block: "start", behavior: "smooth" });
       return;
     }
+    if (gifting && (!gifts || upiWrong)) {
+      setGiftShort(true);
+      document.getElementById("plan-gift-upi")?.focus();
+      return;
+    }
     if (!valid) return;
     setBusy(true);
     setFailed(false);
@@ -351,6 +365,7 @@ export function PlanForm({
       ...(approve ? { approve: true } : {}),
       ...(spots ? { spots } : {}),
       ...(asks.length ? { asks } : {}),
+      ...(gifts ? { gifts } : {}),
       // Its costs' currency (the device's, for a new plan), and what its maker has told everyone, as they were.
       currency: initial?.currency ?? deviceCurrency(browserRegion()),
       ...(initial?.news?.length ? { news: initial.news } : {}),
@@ -741,6 +756,29 @@ export function PlanForm({
             {spots !== null && (
               <Unfold key="spots" className="flex items-center justify-end pb-3">
                 <Stepper value={spots} min={2} max={PLAN_SPOTS_MAX} onChange={setSpots} fewer={t("chats.plan.fewer")} more={t("chats.plan.more")} />
+              </Unfold>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Gifts of money: guests send them in an envelope from the invite (plan-gift.tsx), and pay them straight to this. */}
+        <div className="glass flex flex-col rounded-[24px] px-4 py-1" data-plan-gifts-form={gifting ? "on" : "off"}>
+          <div className="flex min-h-[60px] items-center gap-3 py-2">
+            <Gift size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[15px]">{t("chats.plan.giftTitle")}</span>
+              <span className="block text-[13px] leading-snug text-muted-foreground">{t("chats.plan.giftFormHint")}</span>
+            </span>
+            <Switch checked={gifting} onChange={setGifting} label={t("chats.plan.giftTitle")} />
+          </div>
+          <AnimatePresence initial={false}>
+            {gifting && (
+              <Unfold key="gifts">
+                <div className="flex flex-col gap-2.5 pt-1.5 pb-3">
+                <FloatField id="plan-gift-upi" label={t("thread.chip.upiId")} value={upi} onChange={(v) => { setUpi(v.replace(/\s+/g, "")); setGiftShort(false); }} inputMode="email" autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} maxLength={96} invalid={giftShort || (upi.length > 5 && upiWrong)} dir="ltr" />
+                <FloatField id="plan-gift-name" label={t("chats.plan.giftBank")} value={bankName} onChange={setBankName} maxLength={GIFT_NAME} dir="auto" autoComplete="name" />
+                <FloatField id="plan-gift-other" label={t("chats.plan.giftAbroadTo")} value={payOther} onChange={(v) => { setPayOther(v); setGiftShort(false); }} maxLength={200} autoCapitalize="none" autoComplete="off" spellCheck={false} />
+                </div>
               </Unfold>
             )}
           </AnimatePresence>

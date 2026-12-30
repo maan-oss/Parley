@@ -33,6 +33,14 @@
             <data android:scheme="geo" />
         </intent>
         <package android:name="com.google.android.calendar" />
+        <!-- The UPI apps a gift is paid from, opened from the invite (GiftStage.kt UPI_APPS). -->
+        <package android:name="com.google.android.apps.nbu.paisa.user" />
+        <package android:name="com.phonepe.app" />
+        <package android:name="net.one97.paytm" />
+        <package android:name="in.org.npci.upiapp" />
+        <package android:name="in.amazon.mShop.android.shopping" />
+        <package android:name="com.dreamplug.androidapp" />
+        <package android:name="money.super.payments" />
     </queries>
     <application
         android:name=".ParleyApp"

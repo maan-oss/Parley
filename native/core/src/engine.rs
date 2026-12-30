@@ -191,6 +191,11 @@ pub struct Engine {
     inner: Arc<Inner>,
 }
 
+/// How long a plan is kept past its last time (lib/plans.ts planKeepUntil): a month, or a year when it takes gifts.
+fn plan_keep(plan: &Value) -> i64 {
+    (if plan.get("gifts").is_some_and(|g| g.is_object()) { 365 } else { 30 }) * 86_400_000i64
+}
+
 /// A plan route's answer as the screens read it: {ok:true, ...} or {code}.
 fn plan_out(res: Result<Value, ApiError>) -> String {
     match res {
@@ -1263,7 +1268,7 @@ impl Engine {
                     return Err(fail("failed"));
                 }
                 let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
-                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan), "approve": b(&plan, "approve") })).await.map_err(api_err)?;
+                let res = inner.api.send_json(reqwest::Method::POST, "/api/plans", &json!({ "body": body, "expiresAt": last + plan_keep(&plan), "look": plan_look(&plan), "approve": b(&plan, "approve") })).await.map_err(api_err)?;
                 let id = s(&res, "id").to_string();
                 if id.is_empty() {
                     return Err(fail(res.get("error").and_then(|e| e.as_str()).unwrap_or("failed")));
@@ -1341,9 +1346,18 @@ impl Engine {
                         p["at"] = json!(taken.min(added));
                     }
                 }
+                // Gifts (lib/plan-gifts.ts): all of them for its maker, and only their own for anyone else, as the server sends them.
+                let mut gifts = Vec::new();
+                for g in wire.get("gifts").and_then(|x| x.as_array()).cloned().unwrap_or_default() {
+                    if let Some(gift) = secret::open_with(&key, s(&g, "sealed")) {
+                        let reply = g.get("reply").and_then(|r| r.as_str()).and_then(|r| secret::open_with(&key, r)).unwrap_or(json!({}));
+                        gifts.push(json!({ "id": s(&g, "id"), "who": s(&g, "who"), "at": g.get("at").cloned().unwrap_or(json!(0)), "gift": gift, "reply": reply }));
+                    }
+                }
                 json!({
                     "plan": plan,
                     "people": people,
+                    "gifts": gifts,
                     // Its maker lets each guest in (someone's answer is "waiting" until then).
                     "approve": b(&wire, "approve"),
                     "creator": wire.get("creator").cloned().unwrap_or(json!({})),
@@ -1354,6 +1368,45 @@ impl Engine {
                     "version": wire.get("version").cloned().unwrap_or(json!(0)),
                 })
                 .to_string()
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// An envelope sent from a plan (plan-api.ts giveGift): the gift (lib/plan-gifts.ts Gift) sealed with the plan's key, with a line for
+    /// its maker's alert when `note_title` is given. JSON {ok:true} or {code}.
+    pub async fn plan_gift(&self, id: String, key: String, gift_json: String, note_title: String, note_body: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let sealed = serde_json::from_str::<Value>(&gift_json).ok().and_then(|g| secret::seal_with(&key, &g));
+                let Some(sealed) = sealed else { return json!({ "code": "failed" }).to_string() };
+                let mut req = json!({ "sealed": sealed });
+                if !note_title.is_empty() {
+                    let note = json!({ "title": note_title.chars().take(120).collect::<String>(), "body": note_body.chars().take(400).collect::<String>() });
+                    if let Some(n) = secret::seal_with(&key, &note) {
+                        req["note"] = json!(n);
+                    }
+                }
+                plan_out(inner.api.send_json(reqwest::Method::POST, &format!("/api/plans/{id}/gifts"), &req).await)
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// What a plan's maker does with an envelope (plan-api.ts replyGift): opened, received, a note back; or, with an empty `reply_json`,
+    /// the envelope taken out (removeGift: by its maker, or whoever gave it). JSON {ok:true} or {code}.
+    pub async fn plan_gift_reply(&self, id: String, key: String, gift: String, reply_json: String) -> String {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let path = format!("/api/plans/{id}/gifts");
+                if reply_json.is_empty() {
+                    return plan_out(inner.api.send_json(reqwest::Method::DELETE, &path, &json!({ "gift": gift })).await);
+                }
+                let sealed = serde_json::from_str::<Value>(&reply_json).ok().and_then(|r| secret::seal_with(&key, &r));
+                let Some(sealed) = sealed else { return json!({ "code": "failed" }).to_string() };
+                plan_out(inner.api.send_json(reqwest::Method::PATCH, &path, &json!({ "gift": gift, "reply": sealed })).await)
             })
             .await
             .unwrap_or_default()
@@ -1419,7 +1472,7 @@ impl Engine {
                 let Some(body) = secret::seal_with(&key, &plan) else { return json!({ "code": "failed" }).to_string() };
                 let times = plan.get("times").and_then(|t| t.as_array()).cloned().unwrap_or_default();
                 let last = times.iter().map(|t| t.get("end").and_then(|e| e.as_i64()).unwrap_or(i(t, "start") + 3_600_000)).max().unwrap_or(0);
-                let mut req = json!({ "body": body, "expiresAt": last + 30 * 86_400_000i64, "look": plan_look(&plan), "approve": b(&plan, "approve") });
+                let mut req = json!({ "body": body, "expiresAt": last + plan_keep(&plan), "look": plan_look(&plan), "approve": b(&plan, "approve") });
                 if !note_title.is_empty() {
                     let note = json!({ "title": note_title.chars().take(120).collect::<String>(), "body": note_body.chars().take(400).collect::<String>() });
                     if let Some(sealed) = secret::seal_with(&key, &note) {

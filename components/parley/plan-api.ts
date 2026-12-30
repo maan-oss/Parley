@@ -2,7 +2,8 @@
 
 // The browser's side of a plan: making one, changing it, calling it off, reading it, and answering it
 // (app/api/plans, lib/server/plans.ts). Everything sent is sealed with the plan's key first (lib/plans.ts).
-import { guestResponderOf, guestToken, openBytes, planKeepUntil, planLookOf, sealAnswer, sealBytes, sealNote, sealPhotoMeta, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import { guestResponderOf, guestToken, openBytes, planKeepUntil, planLookOf, sealAnswer, sealBytes, sealGift, sealGiftReply, sealNote, sealPhotoMeta, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import type { Gift, GiftReply } from "@/lib/plan-gifts";
 
 export interface PlanWire {
   id: string;
@@ -13,6 +14,7 @@ export interface PlanWire {
   answers: { who: string; sealed: string; at: number; waiting?: true }[];
   approve?: true;
   photos: { id: string; who: string; at: number; meta?: string }[];
+  gifts: { id: string; who: string; at: number; sealed: string; reply?: string }[];
   me: { id: string; name: string } | null;
 }
 
@@ -180,10 +182,21 @@ export async function readPlanWire(id: string, tag: string | null): Promise<{ wi
     if (!res.ok) return "error";
     const wire = (await res.json()) as PlanWire;
     // A plan kept from before photos came has none.
-    return { wire: { ...wire, photos: wire.photos ?? [] }, tag: res.headers.get("ETag") };
+    return { wire: { ...wire, photos: wire.photos ?? [], gifts: wire.gifts ?? [] }, tag: res.headers.get("ETag") };
   } catch {
     return "error";
   }
+}
+
+// An envelope sent (lib/plan-gifts.ts), with a line for the plan's maker's alert; what its maker did with it; and taking it out.
+export async function giveGift(id: string, key: string, gift: Gift, signedIn: boolean, note?: PlanNote): Promise<Out<{ id: string }>> {
+  return call(`/api/plans/${id}/gifts`, { method: "POST", body: JSON.stringify({ sealed: await sealGift(key, gift), ...(note ? { note: await sealNote(key, note) } : {}), ...(signedIn ? {} : { guest: guestToken() }) }) });
+}
+export async function replyGift(id: string, key: string, gift: string, reply: GiftReply): Promise<Out<{ ok: true }>> {
+  return call(`/api/plans/${id}/gifts`, { method: "PATCH", body: JSON.stringify({ gift, reply: await sealGiftReply(key, reply) }) });
+}
+export function removeGift(id: string, gift: string, signedIn: boolean): Promise<Out<{ ok: true }>> {
+  return call(`/api/plans/${id}/gifts`, { method: "DELETE", body: JSON.stringify({ gift, ...(signedIn ? {} : { guest: guestToken() }) }) });
 }
 
 // Its maker lets in someone who was waiting.

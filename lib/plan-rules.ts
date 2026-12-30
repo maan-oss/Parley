@@ -8,9 +8,10 @@ export const PLAN_ANSWER_MAX = 6_000;
 // spots). The server can't read an answer, so it counts everyone who answered, going or not, and stops at twice that.
 export const PLAN_GOING_MAX = 500;
 export const PLAN_PEOPLE_MAX = 1000;
-// A plan is kept until a month after its last time, and never more than about thirteen months from now.
+// A plan is kept until a month after its last time (a year, when it takes gifts: lib/plan-gifts.ts), and never more than about two years
+// from now.
 export const PLAN_KEEP_AFTER_MS = 30 * 86_400_000;
-export const PLAN_KEEP_MAX_MS = 400 * 86_400_000;
+export const PLAN_KEEP_MAX_MS = 735 * 86_400_000;
 // Times to choose between while finding one, and things people can bring.
 export const PLAN_TIMES_MAX = 5;
 export const PLAN_BRING_MAX = 10;

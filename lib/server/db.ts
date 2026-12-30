@@ -567,6 +567,18 @@ export const SCHEMA = `
     created_at BIGINT NOT NULL,
     PRIMARY KEY (plan_id, endpoint)
   );
+  -- Gifts sent from a plan (lib/plan-gifts.ts): each envelope sealed with the plan's key, and what its maker did with it (reply, sealed too).
+  -- Read by nobody but whoever sent it and the plan's maker. They go with the plan.
+  CREATE TABLE IF NOT EXISTS plan_gifts (
+    plan_id TEXT NOT NULL REFERENCES plans(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    responder TEXT NOT NULL,
+    user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+    sealed TEXT NOT NULL,
+    reply TEXT,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (plan_id, id)
+  );
   -- A plan's photos (lib/server/plans.ts): each one sealed with the plan's key in the browser that added it, kept as two blobs
   -- (the photo, and a small copy for the grid). They go with the plan.
   CREATE TABLE IF NOT EXISTS plan_photos (

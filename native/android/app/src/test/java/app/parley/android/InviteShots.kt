@@ -109,6 +109,98 @@ class InviteShots {
         tap(compose.onNodeWithText("Design")); settle(1600); shot("line-3-studio")
     }
 
+    /** Shagun (Gifts.kt, GiftStage.kt, GiftBook.kt): an envelope given to a friend's plan; and three opened on one's own, ticked, thanked, and in the book. */
+    @Test fun gifts() {
+        fun click(n: SemanticsNodeInteraction) = n.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        fun reach(tag: String) {
+            val y = compose.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.y - 700f
+            compose.onAllNodes(hasAnyDescendant(hasTestTag(tag)) and hasScrollAction()).onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, y) }
+        }
+        fun obj(vararg p: Pair<String, Any>) = org.json.JSONObject().apply { p.forEach { put(it.first, it.second) } }
+        fun plan(title: String) = obj("v" to 1, "title" to title, "tz" to "Asia/Kolkata", "times" to org.json.JSONArray().put(obj("start" to System.currentTimeMillis() + 40 * 86_400_000L)), "fixed" to 0, "bring" to org.json.JSONArray(), "cover" to 24,
+            "gifts" to obj("upi" to "maya.shah@okhdfcbank", "name" to "Maya R Shah", "other" to "paypal.me/mayashah"))
+        fun page(e: Engine, id: String, key: String) = org.json.JSONObject(runBlocking { e.planPage(id, key) })
+        compose.mainClock.autoAdvance = false
+        begin(Tab.Chats)
+        val f = friend("Hitarth Shah"); val g = friend("Asha Patel")
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        settle(600)
+        // Given: to a friend's plan.
+        val made = org.json.JSONObject(runBlocking { f.makePlan(plan("Riya and Hitarth's wedding").toString(), "Hitarth Shah") })
+        val id = made.getString("id"); val key = made.getString("key")
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        waitFor("the gift tile") { compose.onAllNodesWithTag("gift-guest").fetchSemanticsNodes().isNotEmpty() }
+        settle(1400); reach("gift-guest"); settle(1600); shot("gift-01-tile")
+        click(compose.onNodeWithText("Send an envelope")); settle(1600); shot("gift-02-pick")
+        click(compose.onNodeWithContentDescription("Gift envelope 2")); settle(1200)
+        click(compose.onNodeWithText("\u20b92,100")); settle(300)
+        compose.onNodeWithContentDescription("Your blessing").performTextInput("May your home always be full of laughter"); settle(900); shot("gift-03-made")
+        click(compose.onNodeWithText("Seal the envelope"))
+        for (i in 0 until 9) { settle(300); shot("gift-04-seal$i") }
+        waitFor("the pay step") { compose.onAllNodesWithTag("gift-sent").fetchSemanticsNodes().isNotEmpty() }
+        settle(1200); click(compose.onNodeWithTag("gift-copy")); settle(300); shot("gift-05-pay")
+        val clip = compose.activity.getSystemService(android.content.ClipboardManager::class.java).primaryClip!!.getItemAt(0).text.toString()
+        check(clip == "maya.shah@okhdfcbank") { "the UPI ID is copied: $clip" }
+        click(compose.onNodeWithTag("gift-qr")); settle(900); shot("gift-06-qr")
+        click(compose.onNodeWithText("I\u2019ve sent it"))
+        waitFor("sent") { page(f, id, key).getJSONArray("gifts").length() == 1 }
+        settle(450); shot("gift-07-away")
+        waitFor("what became of it") { compose.onAllNodesWithText("Waiting for Hitarth to open it").fetchSemanticsNodes().isNotEmpty() }
+        settle(900); shot("gift-08-sent")
+        val got = page(f, id, key).getJSONArray("gifts").getJSONObject(0)
+        check(got.getJSONObject("gift").getLong("cents") == 210_000L && got.getJSONObject("gift").getInt("env") == 1) { "its maker reads it: $got" }
+        check(page(g, id, key).getJSONArray("gifts").length() == 0) { "nobody else is given it" }
+        runBlocking { f.planGiftReply(id, key, got.getString("id"), obj("opened" to true, "got" to true, "thanks" to "Thank you so much, Maya!").toString()) }
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.close() }; settle(300)
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
+        waitFor("the thanks") { compose.onAllNodesWithText("Thank you so much, Maya!").fetchSemanticsNodes().isNotEmpty() }
+        settle(1400); reach("gift-guest"); settle(900); shot("gift-09-thanked")
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.close() }; settle(300)
+        // Opened: on one's own.
+        val own = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan("Maya and Arjun's wedding").toString(), "Maya Fernandes") })
+        val oid = own.getString("id"); val okey = own.getString("key")
+        fun give(e: Engine, name: String, cents: Long, env: Int, words: String) = check(org.json.JSONObject(runBlocking { e.planGift(oid, okey, obj("name" to name, "cents" to cents, "cur" to "INR", "env" to env, "words" to words).toString(), "", "") }).optBoolean("ok"))
+        give(f, "The Patel family", 110_000, 2, "May your home always be full of laughter"); give(g, "Asha and Rohan", 251_000, 4, "Wishing you a lifetime of happiness"); give(g, "Nani", 51_00, 0, "God bless you both")
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(oid, okey, null) }
+        waitFor("envelopes to open") { compose.onAllNodesWithTag("gift-fresh").fetchSemanticsNodes().isNotEmpty() }
+        settle(1400); reach("gift-maker"); settle(1600); shot("gift-10-maker")
+        click(compose.onNodeWithTag("gift-fresh")); settle(1600); shot("gift-11-envelope")
+        click(compose.onNodeWithTag("gift-open"))
+        for (i in 0 until 9) { settle(300); shot("gift-12-open$i") }
+        waitFor("what to do with it") { compose.onAllNodesWithTag("gift-got").fetchSemanticsNodes().isNotEmpty() }
+        settle(900); click(compose.onNodeWithTag("gift-got")); settle(600)
+        click(compose.onNodeWithTag("gift-thank")); settle(500)
+        click(compose.onNodeWithText("Send"))
+        waitFor("kept") { page(f, oid, okey).getJSONArray("gifts").getJSONObject(0).getJSONObject("reply").let { it.optBoolean("got") && it.optString("thanks").contains("Patel") } }
+        settle(900); shot("gift-13-thanked")
+        click(compose.onNodeWithText("Next envelope  2")); settle(1600)
+        click(compose.onNodeWithTag("gift-open")); settle(3600); shot("gift-14-next")
+        click(compose.onNodeWithTag("gift-close")); settle(900)
+        click(compose.onNodeWithTag("gift-book")); settle(1400)
+        click(compose.onNodeWithTag("gift-cash")); settle(900)
+        compose.onNodeWithContentDescription("Name").performTextInput("Dadaji"); compose.onNodeWithContentDescription("Amount (INR)").performTextInput("5,100"); settle(300); shot("gift-15-cash")
+        click(compose.onNode(hasText("Add a cash gift") and hasAnyAncestor(hasTestTag("gift-cash-add"))))
+        waitFor("the cash gift") { compose.onAllNodesWithText("Dadaji").fetchSemanticsNodes().size == 1 && compose.onAllNodesWithTag("gift-row").fetchSemanticsNodes().size == 3 }
+        settle(1200); shot("gift-16-book")
+        compose.onNodeWithContentDescription("\u20b98,710").assertExists()
+        click(compose.onNodeWithTag("gift-card")); settle(1500); Thread.sleep(800); settle(600); shot("gift-17-card")
+        val to = app.parley.android.ui.chats.GiftsTo("maya.shah@okhdfcbank", "Maya R Shah", "")
+        val card = app.parley.android.ui.chats.GiftBook.drawCard(3, to, "Maya and Arjun's wedding")
+        File("$shots/iv-gift-18-card.png").outputStream().use { card.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        check(app.parley.android.ui.settings.QrCodeSheet.decodeQr(card) == to.code()) { "a phone's camera reads the card" }
+        val sheet = app.parley.android.ui.chats.GiftBook.sheet(app.parley.android.ui.chats.GiftStages.kept)
+        check(sheet.contains("The Patel family,1100.00,INR,Received") && sheet.contains("Dadaji,5100.00,INR,Cash")) { sheet }
+        // Set up, where the invite is made: changed there, it is what guests pay to.
+        compose.runOnUiThread { app.parley.android.ui.chats.InviteSheets.clear(); app.parley.android.ui.chats.PlanSheet.edit(oid, okey, page(repo.engine, oid, okey).getJSONObject("plan")) {} }
+        settle(1500); reach("plan-gifts"); settle(500); shot("gift-19-row")
+        click(compose.onNodeWithTag("plan-gifts")); settle(1500); shot("gift-20-setup")
+        compose.onNodeWithContentDescription("UPI ID").performTextReplacement("maya new@ybl"); settle(300)
+        click(compose.onAllNodesWithText("Done").onLast()); settle(900)
+        click(compose.onAllNodesWithText("Done").onLast())
+        waitFor("the new UPI ID") { page(f, oid, okey).getJSONObject("plan").optJSONObject("gifts")?.optString("upi") == "mayanew@ybl" }
+        compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.close() }
+    }
+
     /** Photos of me (PlanMe.kt), with real faces from outside the repo: found, asked about, kept first; stars; the camera that takes many. */
     @Test fun photosOfMe() {
         val from = File("/home/claude/work/face/alb")

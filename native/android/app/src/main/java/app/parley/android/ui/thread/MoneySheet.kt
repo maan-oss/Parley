@@ -29,7 +29,7 @@ import java.text.NumberFormat
 import java.util.Currency
 import java.util.Locale
 
-// A rupee amount in a message (Chips.kt), tapped: pay it from a UPI app with the amount filled in, or copy it, as the website's
+// A rupee amount in a message (Chips.kt), tapped: the UPI ID copied to pay in any UPI app, or the amount copied, as the website's
 // MoneySheet (chip-sheets.tsx). The UPI ID is the one in the message, or the one used for this person last time (kept on this
 // phone only). Parley never holds the money.
 
@@ -39,12 +39,6 @@ internal fun rupees(n: Double): String = NumberFormat.getCurrencyInstance(Locale
     currency = Currency.getInstance("INR")
     maximumFractionDigits = if (n % 1.0 != 0.0) 2 else 0
 }.format(n)
-
-private fun upiLink(id: String, name: String, amount: Double): String =
-    Uri.Builder().scheme("upi").authority("pay")
-        .appendQueryParameter("pa", id).appendQueryParameter("pn", name.take(40))
-        .appendQueryParameter("am", String.format(Locale.ROOT, "%.2f", amount)).appendQueryParameter("cu", "INR").appendQueryParameter("tn", t("settings.plus.iconDefault"))
-        .build().toString()
 
 internal fun moneySheet(chip: Chip.Money, who: String, name: String) {
     Sheets.show(t("thread.chip.payTitle", "amount" to rupees(chip.rupees))) { close ->
@@ -56,14 +50,12 @@ internal fun moneySheet(chip: Chip.Money, who: String, name: String) {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp)) {
             Txt(t("thread.chip.payText", "name" to name), P.type.body.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(bottom = 16.dp))
             app.parley.android.ui.auth.FloatField(upi, { upi = it.trim() }, t("thread.chip.upiId"), Modifier.fillMaxWidth(), keyboard = KeyboardType.Email, ime = ImeAction.Done)
-            Button(t("thread.chip.openUpi"), Modifier.padding(top = 16.dp).fillMaxWidth().height(48.dp), icon = Lucide.indianRupee, enabled = valid) {
+            // UPI apps refuse a payment to a person that another app starts (lib/plan-gifts.ts): the ID is copied to paste there.
+            Button(t("common.copy"), Modifier.padding(top = 16.dp).fillMaxWidth().height(48.dp), icon = Lucide.copy, enabled = valid) {
                 prefs.edit().putString(who, upi.trim()).apply()
-                try {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(upiLink(upi.trim(), name, chip.rupees))))
-                    close()
-                } catch (e: Exception) {
-                    Toasts.show(t("errors.network"))
-                }
+                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", upi.trim()))
+                Toasts.show(t("chats.plan.payCopied", "name" to name, "amount" to rupees(chip.rupees)))
+                close()
             }
             Button(t("thread.chip.copyAmount"), Modifier.padding(top = 8.dp).fillMaxWidth().height(48.dp), ButtonKind.Ghost, icon = Lucide.copy) {
                 context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", if (chip.rupees % 1.0 == 0.0) chip.rupees.toLong().toString() else chip.rupees.toString()))

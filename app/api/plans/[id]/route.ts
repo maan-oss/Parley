@@ -9,8 +9,8 @@ async function viewer(): Promise<string | null> {
   return id && !isGuestId(id) ? id : null;
 }
 
-// What a plan read sends has changed shape (photos came): kept in the ETag, so a page's copy from before is never "the same".
-const SHAPE = "w3";
+// What a plan read sends has changed shape (photos came, then gifts): kept in the ETag, so a page's copy from before is never "the same".
+const SHAPE = "w4";
 
 // A plan as its page reads it: the sealed plan and the sealed answers. Anyone who has the link may ask (they can only open it
 // with the key the link carries). A page that already has this version is told so with a 304 and nothing else.

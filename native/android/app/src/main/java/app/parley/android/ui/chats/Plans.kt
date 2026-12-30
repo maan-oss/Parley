@@ -1,5 +1,8 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.zIndex
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.style.TextAlign
 import app.parley.android.ui.components.underKeys
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.eases
@@ -902,6 +905,19 @@ internal class PlanDraft {
     /** The scene as it is worn while the plan is being made: opened as it is chosen. */
     var invite by mutableStateOf<Invite?>(null)
     fun wear(i: Int) { cover = i; chosen = true; photo = null; photoNew = null; photoId = null; invite = style?.let { Invite(it, opened = false).apply { open(); shown = true } } }
+    /** Gifts of money (lib/plan-gifts.ts): whether it takes them, and where they go. */
+    var gifting by mutableStateOf(false)
+    var giftUpi by mutableStateOf("")
+    var giftName by mutableStateOf("")
+    var giftOther by mutableStateOf("")
+    val giftUpiOk get() = giftUpi.isBlank() || UPI_ID.matches(giftUpi.trim())
+    fun giftsFrom(plan: JSONObject) { plan.optJSONObject("gifts")?.let { gifting = true; giftUpi = it.optString("upi"); giftName = it.optString("name"); giftOther = it.optString("other") } }
+    fun giftsInto(plan: JSONObject) {
+        val g = JSONObject()
+        if (gifting && giftUpi.isNotBlank() && giftUpiOk) g.put("upi", giftUpi.trim())
+        if (gifting && giftOther.isNotBlank()) g.put("other", giftOther.trim())
+        if (g.length() > 0) { if (giftName.isNotBlank()) g.put("name", giftName.trim()); plan.put("gifts", g) } else plan.remove("gifts")
+    }
     var said by mutableStateOf("")
     /** Whether its name and time show on its link's card in other apps (lib/plans.ts PlanLook). */
     var preview by mutableStateOf(false)
@@ -987,6 +1003,7 @@ object PlanComposer {
         for (i in 0 until (times?.length() ?: 0)) d.times.add(times!!.getJSONObject(i).optLong("start"))
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
+        d.giftsFrom(plan)
         plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
         d.photoId = plan.optString("photo").takeIf { it.isNotEmpty() }
         d.hostPhoto = plan.optString("hostPhoto").takeIf { it.isNotEmpty() }
@@ -1019,6 +1036,7 @@ object PlanComposer {
         d.spots = if (plan.has("spots") && !plan.isNull("spots")) plan.optInt("spots") else null
         plan.optJSONArray("bring")?.let { a -> for (i in 0 until a.length()) d.bring.add(a.optString(i)) }
         plan.optJSONArray("asks")?.let { a -> for (i in 0 until a.length()) d.asks.add(a.optString(i)) }
+        d.giftsFrom(plan)
         plan.optJSONArray("links")?.let { a -> for (i in 0 until a.length()) a.optJSONObject(i)?.let { l -> d.links.add(l.optString("url") to l.optString("label")) } }
         readWhere(plan, d, cards = false)
         leaving = false
@@ -1044,6 +1062,7 @@ object PlanComposer {
         if (d.approve) plan.put("approve", true)
         d.spots?.let { plan.put("spots", it) }
         if (d.asks.isNotEmpty()) plan.put("asks", JSONArray(d.asks.toList()))
+        d.giftsInto(plan)
         putLooks(plan, d)
         plan.put("currency", runCatching { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode }.getOrDefault("AUD"))
         return plan
@@ -1208,6 +1227,7 @@ object PlanComposer {
         next.put("fixed", when { d.times.size == 1 -> 0; keptAt != null && keptAt in d.times -> d.times.indexOf(keptAt); else -> JSONObject.NULL })
         val nowAt = if (next.isNull("fixed")) null else d.times.getOrNull(next.optInt("fixed"))
         val moved = nowAt != null && nowAt != keptAt
+        d.giftsInto(next)
         putLooks(next, d)
         scope.launch {
             // A new photo goes first; the one it replaces (or one given up for a cover) comes off once the plan is saved.
@@ -1401,6 +1421,28 @@ object PlanComposer {
                 }
                 if (had.isNotBlank()) Box(Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f) { pick("", "", "pin", null) }, contentAlignment = Alignment.Center) {
                     Txt(t("chats.plan.placeRemove"), P.type.body.copy(fontSize = 17.sp), color = Color(0xFFFF6B60))
+                }
+            }
+        }
+    }
+
+    /** Gifts of money (plan-form.tsx): on or off, and the UPI ID, the name at the bank, and details for guests abroad. */
+    private fun pickGifts(d: PlanDraft) {
+        if (!d.gifting && d.giftUpi.isBlank() && d.giftOther.isBlank()) d.gifting = true
+        InviteSheets.show(t("chats.plan.giftTitle"), done = t("common.done")) { _ ->
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy((-34).dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp)) {
+                    listOf(3, 0, 2).forEachIndexed { i, e -> Envelope(e, 128.dp, Modifier.zIndex(if (i == 1) 1f else 0f).graphicsLayer { rotationZ = listOf(-9f, 0f, 9f)[i]; translationY = (if (i == 1) 0f else 8f).dp.toPx() }, shine = i == 1) }
+                }
+                Txt(t("chats.plan.giftFormHint"), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.7f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
+                Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) { SwitchLine(Lucide.gift, t("chats.plan.giftTitle"), d.gifting) { d.gifting = it } }
+                app.parley.android.ui.components.Folds(d.gifting) {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        InviteField(d.giftUpi, { v -> d.giftUpi = v.filter { !it.isWhitespace() } }, t("thread.chip.upiId"), max = 96, capitalize = false)
+                        if (d.giftUpi.length > 5 && !d.giftUpiOk) Txt("name@bank", P.type.footnote.copy(fontSize = 13.sp), color = Color(0xFFFFB4A8), modifier = Modifier.padding(start = 20.dp))
+                        InviteField(d.giftName, { d.giftName = it }, t("chats.plan.giftBank"), max = GIFT_NAME)
+                        InviteField(d.giftOther, { d.giftOther = it }, t("chats.plan.giftAbroadTo"), max = 200, capitalize = false)
+                    }
                 }
             }
         }
@@ -1630,6 +1672,19 @@ object PlanComposer {
                     LinksCard(d)
                     AddList(Lucide.shoppingBasket, t("chats.plan.bring"), t("chats.plan.bringItem"), d.bring, PLAN_BRING_MAX, 60, chips = true)
                     AddList(Lucide.messageCircleQuestion, t("chats.plan.ask"), t("chats.plan.askHint"), d.asks, PLAN_ASKS_MAX, PLAN_ASK_CHARS, chips = false)
+                    // Gifts of money: where they go, in a sheet of its own.
+                    Row(
+                        Modifier.fillMaxWidth().heightIn(min = 56.dp).tile(RoundedCornerShape(22.dp)).testTag("plan-gifts").press(scaleTo = 0.99f) { pickGifts(d) }.padding(horizontal = 18.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Icon(Lucide.gift, accent, size = 18.dp, stroke = 1.9f)
+                        Column(Modifier.weight(1f)) {
+                            Txt(t("chats.plan.giftTitle"), P.type.body.copy(fontSize = 16.sp), color = Color.White)
+                            val where = if (!d.gifting) "" else if (d.giftUpi.isNotBlank() && d.giftUpiOk) d.giftUpi.trim() else d.giftOther.trim()
+                            if (where.isNotEmpty()) Txt(where, P.type.footnote.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.62f), maxLines = 1)
+                        }
+                        Icon(Lucide.chevronRight, Color.White.copy(alpha = 0.5f), size = 17.dp, stroke = 2f)
+                    }
                     // Who's coming (people bringing others, a limit on spots): one row into its own sheet.
                     Row(
                         Modifier.fillMaxWidth().height(56.dp).tile(RoundedCornerShape(22.dp)).press(scaleTo = 0.99f) { pickSettings(d) }.padding(horizontal = 18.dp),

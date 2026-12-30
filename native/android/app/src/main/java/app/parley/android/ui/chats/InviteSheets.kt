@@ -167,7 +167,7 @@ private val LocalTyping = androidx.compose.runtime.staticCompositionLocalOf<Typi
 
 /** A text field on a sheet: its hint where the words will go, body size (17), in a group of its own. */
 @Composable
-internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String, lines: Int = 1, max: Int = 200, capitalize: Boolean = true, onDone: (() -> Unit)? = null) {
+internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String, lines: Int = 1, max: Int = 200, capitalize: Boolean = true, number: Boolean = false, onDone: (() -> Unit)? = null) {
     val style = P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp, color = Color.White)
     val typing = LocalTyping.current
     val here = remember { arrayOf<androidx.compose.ui.layout.LayoutCoordinates?>(null) }
@@ -176,7 +176,7 @@ internal fun InviteField(value: String, onChange: (String) -> Unit, hint: String
         if (value.isEmpty()) away.Show { Txt(hint, style.copy(color = Color.White.copy(alpha = 0.5f)), maxLines = lines) }
         BasicTextField(
             value, { if (it.length <= max) onChange(if (lines > 1) it else it.replace('\n', ' ')) }, textStyle = style, cursorBrush = SolidColor(Color.White), singleLine = lines == 1,
-            keyboardOptions = KeyboardOptions(capitalization = if (capitalize) KeyboardCapitalization.Sentences else KeyboardCapitalization.None, imeAction = if (lines > 1) ImeAction.Default else ImeAction.Done),
+            keyboardOptions = KeyboardOptions(keyboardType = if (number) androidx.compose.ui.text.input.KeyboardType.Decimal else androidx.compose.ui.text.input.KeyboardType.Text, capitalization = if (capitalize) KeyboardCapitalization.Sentences else KeyboardCapitalization.None, imeAction = if (lines > 1) ImeAction.Default else ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
             modifier = Modifier.hinted(away).fillMaxWidth().semantics { contentDescription = hint },
         )

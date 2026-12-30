@@ -191,11 +191,14 @@ object QrCodeSheet {
  */
 internal class QrShape(val size: Int, val path: Path, val hole: Int, val cells: List<Pair<Int, Int>>)
 
-internal fun qrShape(value: String): QrShape? {
+/** With nothing in its middle: a code another app reads (a UPI payment). */
+internal fun qrShapeWhole(value: String): QrShape? = qrShape(value, whole = true)
+
+internal fun qrShape(value: String, whole: Boolean = false): QrShape? {
     val m = try { Encoder.encode(value, ErrorCorrectionLevel.Q, mapOf(EncodeHintType.CHARACTER_SET to "UTF-8")).matrix } catch (e: Exception) { return null }
     val n = m.width
     var hole = 0
-    if (n < 45) { hole = min(17, (n * 0.22f).roundToInt()); if (hole % 2 == 0) hole++ }
+    if (n < 45 && !whole) { hole = min(17, (n * 0.22f).roundToInt()); if (hole % 2 == 0) hole++ }
     val h0 = (n - hole) / 2
     val h1 = h0 + hole
     fun finder(x: Int, y: Int) = (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7)

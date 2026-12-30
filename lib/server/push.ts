@@ -32,6 +32,9 @@ interface PushPayload {
   silent?: boolean;
   // A chat's own vibration, as a pattern of milliseconds, where the browser vibrates for alerts (Android).
   vibrate?: number[];
+  // A plan's alert: the plan, and its line sealed with the plan's key (public/sw-core.js planOpened).
+  plan?: string;
+  planNote?: string;
 }
 
 export interface PushSubscriptionInput {

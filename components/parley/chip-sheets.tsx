@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { Copy, IndianRupee, QrCode } from "lucide-react";
+import { Copy, QrCode } from "lucide-react";
 import { copyToClipboard } from "@/lib/clipboard";
 import { payWay } from "@/lib/plan-costs";
 import type { MoneyChip } from "@/lib/chips";
@@ -12,9 +12,10 @@ import { PickerSheet } from "./pickers";
 import { Button, FloatField, Unfold } from "./ui";
 import { QrPlate } from "./qr-plate";
 
-// A rupee amount in a message (lib/chips.ts), tapped: pay it from a UPI app with the amount filled in, or copy it. The UPI ID
-// is the one written in the message, or the one used for this person last time (kept on this device only). On a phone the
-// UPI app opens; on a computer a QR code does the same for the phone's camera. Parley never holds the money.
+// A rupee amount in a message (lib/chips.ts), tapped: the UPI ID copied to pay in any UPI app, or the amount copied. The UPI ID
+// is the one written in the message, or the one used for this person last time (kept on this device only). UPI apps
+// refuse a payment to a person that another app starts (lib/plan-gifts.ts), so on a phone the ID is copied to paste there; on a
+// computer a QR code fills it in for the phone's camera. Parley never holds the money.
 
 const UPI_ID = /^[A-Za-z0-9._-]{2,64}@[A-Za-z][A-Za-z0-9]{1,30}$/;
 const kept = (who: string) => `parley.upi:${who}`;
@@ -65,10 +66,10 @@ export function MoneySheet({ chip, who, name, onClose }: { chip: MoneyChip | nul
             onClick={() => {
               if (!url) return;
               remember();
-              window.location.assign(url);
+              void copyToClipboard(upi.trim()).then((ok) => toast(ok ? t("chats.plan.payCopied", { name, amount }) : t("common.copyFailed")));
             }}
           >
-            <IndianRupee size={16} aria-hidden /> {t("thread.chip.openUpi")}
+            <Copy size={16} aria-hidden /> {t("common.copy")}
           </Button>
         ) : undefined
       }

@@ -173,6 +173,7 @@ object PlanOverlay {
 
     /** Gone at once (an account signed out, another one in). */
     fun close() {
+        GiftStages.close()
         open = null
         leaving = false
         PlanAlbumDrawer.close()
@@ -254,6 +255,8 @@ object PlanOverlay {
                     PlanView(o.id, o.key, scroll) { leaving = true }
                 }
             }
+            // A gift being given or opened, over the page (GiftStage.kt).
+            androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides invitePalette(c)) { GiftStages.Host() }
             // Its album, over the page, in the app's own light or dark.
             PlanAlbumDrawer.Host()
         }
@@ -420,7 +423,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     val music = rememberInviteMusic(if (off) null else InviteDraw.tune(plan.optInt("cover"), plan.optString("photo").isNotEmpty(), plan.optString("tune").takeIf { it.isNotEmpty() }, song)) { song?.let { InviteSong.fetch(id, key, it) } }
     Box(Modifier.fillMaxSize()) {
         val album = ready.optJSONArray("photos")?.let { a -> (0 until a.length()).mapNotNull { a.optJSONObject(it) } }.orEmpty()
-        PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album, invite = invite) {
+        PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album, invite = invite, gifts = GiftKept.list(ready), myName = myName) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
                 app.parley.android.ui.components.PillKey(padding = 0.dp) {
@@ -503,6 +506,8 @@ internal fun PlanContent(
     placeMap: androidx.compose.ui.graphics.ImageBitmap? = null,
     // An animated background, as this page is opening it; none on a preview, which has it open already.
     invite: Invite? = null,
+    /** Gifts sent from it: all of them for its maker, else this person's own. */
+    gifts: List<GiftKept> = emptyList(), myName: String = "",
     bar: @Composable () -> Unit,
 ) {
     val c = P.colors
@@ -699,6 +704,9 @@ internal fun PlanContent(
                         Txt(if (said.who == me) t("common.you") else said.name, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground)
                     }
                 }
+
+                // Shagun: a gift of money in an envelope, given here and opened here (Gifts.kt).
+                if (ref != null && act != null && me.isNotEmpty()) GiftTile(ref.first, ref.second, GiftsTo.of(plan), gifts, me, isMaker, first(makerName), plan.optString("title"), mine?.name?.ifEmpty { null } ?: myName, off, accent, Modifier.fillMaxWidth().tile().enter(4)) { act.refresh() }
 
                 // Where: the kind of place it is, its name and the rest of its address, and the way into Maps.
                 if (!off) plan.optString("place").takeIf { it.isNotBlank() }?.let { place ->

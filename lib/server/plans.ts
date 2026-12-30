@@ -4,7 +4,7 @@ import { sha256, takeTurn } from "./security";
 import { deleteBlob, putBlob, readBlob } from "./blobs";
 import { accountLanguage } from "./language";
 import { sendNative } from "./native-push";
-import { pushToBrowsers, subscriptionOk, type PushSubscriptionInput } from "./push";
+import { pushToBrowsers, pushToUser, subscriptionOk, type PushSubscriptionInput } from "./push";
 import { loadLanguage, parseLang, t } from "../i18n";
 import { planLookFrom, type PlanLook } from "../plans";
 import {
@@ -24,6 +24,7 @@ import {
   PLAN_THUMB_BYTES,
   PLAN_WATCHERS_MAX,
 } from "../plan-rules";
+import { GIFTS_EACH, GIFTS_MAX, GIFT_SEALED_MAX } from "../plan-gifts";
 
 // Plans: a plan anyone with its link can open and answer (app/plan/[id], components/parley/plan-page.tsx). The plan itself and
 // each answer are sealed in the browser with the plan's key, which travels only in the link after the "#" and so never
@@ -56,6 +57,8 @@ export interface PlanView {
   // Its photos, oldest first: who added each, and when.
   // `meta`: what only its key can read (when it was taken).
   photos: { id: string; who: string; at: number; meta?: string }[];
+  // Gifts sent from it, sealed: all of them for its maker, and for anyone else only their own.
+  gifts: { id: string; who: string; at: number; sealed: string; reply?: string }[];
   // The one asking, as the answers name them: their account, when they are signed in.
   me: { id: string; name: string } | null;
 }
@@ -237,6 +240,10 @@ export async function readPlan(id: string, viewerId: string | null, guest: strin
   if (!creator) return null;
   const answers = await all<{ responder: string; sealed: string; at: number; waiting: boolean }>("SELECT responder, sealed, at, waiting FROM plan_answers WHERE plan_id = ? ORDER BY at", [id]);
   const photos = await all<{ id: string; responder: string; at: number; meta: string | null }>("SELECT id, responder, at, meta FROM plan_photos WHERE plan_id = ? ORDER BY at, id", [id]);
+  const asker = viewerId ?? guest;
+  const gifts = !asker ? [] : asker === row.creator_id
+    ? await all<GiftRow>("SELECT id, responder, at, sealed, reply FROM plan_gifts WHERE plan_id = ? ORDER BY at, id", [id])
+    : await all<GiftRow>("SELECT id, responder, at, sealed, reply FROM plan_gifts WHERE plan_id = ? AND responder = ? ORDER BY at, id", [id, asker]);
   const me = viewerId ? await one<{ id: string; name: string }>("SELECT id, name FROM users WHERE id = ?", [viewerId]) : undefined;
   return {
     id: row.id,
@@ -249,6 +256,7 @@ export async function readPlan(id: string, viewerId: string | null, guest: strin
       .map((a) => ({ who: a.responder, sealed: a.sealed, at: Number(a.at), ...(a.waiting ? { waiting: true as const } : {}) })),
     ...(row.approve ? { approve: true as const } : {}),
     photos: photos.map((p) => ({ id: p.id, who: p.responder, at: Number(p.at), ...(p.meta ? { meta: p.meta } : {}) })),
+    gifts: gifts.map((g) => ({ id: g.id, who: g.responder, at: Number(g.at), sealed: g.sealed, ...(g.reply ? { reply: g.reply } : {}) })),
     me: me ? { id: me.id, name: me.name } : null,
   };
 }
@@ -296,6 +304,61 @@ export async function sweepPlans(): Promise<void> {
   const pictured = await all<{ id: string }>("SELECT id FROM plans WHERE expires_at < ? AND look LIKE '%\"pic\"%' LIMIT 2000", [now]);
   for (const p of pictured) await deleteBlob(cardKey(p.id)).catch(() => undefined);
   await run("DELETE FROM plans WHERE expires_at < ?", [now]);
+}
+
+// ----- Gifts (lib/plan-gifts.ts) -----
+
+type GiftRow = { id: string; responder: string; at: number; sealed: string; reply: string | null };
+const GIFT_ID = /^[A-Za-z0-9_-]{16}$/;
+
+// An envelope sent. `note`: a line for the plan's maker, sealed by whoever gave it, shown as an alert by a device that has the plan's key.
+export async function giveGift(id: string, who: string, userId: string | null, sealed: unknown, note: unknown): Promise<PlanResult<{ id: string }>> {
+  if (!sealedOk(sealed, GIFT_SEALED_MAX)) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  const own = who === row.creator_id;
+  if (row.cancelled_at && !own) return fail(410, "gone");
+  const gift = randomBytes(12).toString("base64url");
+  const out = await tx(async () => {
+    await one("SELECT id FROM plans WHERE id = ? FOR UPDATE", [id]);
+    const held = await one<{ n: number; mine: number }>("SELECT COUNT(*) AS n, COUNT(*) FILTER (WHERE responder = ?) AS mine FROM plan_gifts WHERE plan_id = ?", [who, id]);
+    if (Number(held?.n ?? 0) >= GIFTS_MAX || (!own && Number(held?.mine ?? 0) >= GIFTS_EACH)) return fail<{ id: string }>(409, "full");
+    await run("INSERT INTO plan_gifts (plan_id, id, responder, user_id, sealed, at) VALUES (?, ?, ?, ?, ?, ?)", [id, gift, who, userId, sealed, Date.now()]);
+    await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
+    return { ok: true as const, value: { id: gift } };
+  });
+  if (out.ok && !own) {
+    void (async () => {
+      const lang = parseLang(await accountLanguage(row.creator_id));
+      await loadLanguage(lang);
+      await pushToUser(row.creator_id, { title: t(lang, "chats.plan.giftEnvelope"), body: t(lang, "chats.plan.giftCame"), tag: `gift-${id}`, url: "/chats", ...(noteOk(note) ? { plan: id, planNote: note } : {}) });
+    })().catch((err) => console.error("gift alert failed", err));
+  }
+  return out;
+}
+
+// Its maker opens it, ticks it as received, or writes back: sealed, and read by whoever gave it too.
+export async function replyGift(userId: string, id: string, gift: unknown, reply: unknown): Promise<PlanResult<{ ok: true }>> {
+  if (typeof gift !== "string" || !GIFT_ID.test(gift) || !sealedOk(reply, GIFT_SEALED_MAX)) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  if (row.creator_id !== userId) return fail(403, "forbidden");
+  const there = await one("UPDATE plan_gifts SET reply = ? WHERE plan_id = ? AND id = ? RETURNING id", [reply, id, gift]);
+  if (!there) return fail(404, "gone");
+  await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
+  return { ok: true, value: { ok: true } };
+}
+
+export async function removeGift(id: string, who: string, gift: unknown): Promise<PlanResult<{ ok: true }>> {
+  if (typeof gift !== "string" || !GIFT_ID.test(gift)) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  const there = await one<{ responder: string }>("SELECT responder FROM plan_gifts WHERE plan_id = ? AND id = ?", [id, gift]);
+  if (!there) return { ok: true, value: { ok: true } };
+  if (there.responder !== who && row.creator_id !== who) return fail(403, "forbidden");
+  await run("DELETE FROM plan_gifts WHERE plan_id = ? AND id = ?", [id, gift]);
+  await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
+  return { ok: true, value: { ok: true } };
 }
 
 // ----- Hearing about a plan -----

@@ -3636,7 +3636,7 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(900)
         shot("242-chip-pay")
         compose.onAllNodesWithText("Pay ₹450").onFirst().assertExists()
-        compose.onNodeWithText("Open a UPI app").assertExists()
+        compose.onNodeWithText("Copy").assertExists()
     }
 
     @Test

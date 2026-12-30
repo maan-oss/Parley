@@ -21,6 +21,8 @@ import {
   PLAN_TIMES_MAX,
 } from "./plan-rules";
 
+import { GIFTS_KEEP_MS, giftFrom, giftReplyFrom, giftsFrom, type Gift, type GiftReply, type PlanGifts } from "./plan-gifts";
+
 export * from "./plan-rules";
 
 const TITLE_MAX = 120;
@@ -95,6 +97,8 @@ export interface PlanBody {
   // Its link's picture in other apps: how it is laid out, a line of its maker's own, and whether it has a picture of its own (the time that
   // was put there; the picture itself is public, kept by the server: app/api/plans/[id]/card).
   card?: PlanCardLook;
+  // Where a gift of money is sent, when its maker takes them (lib/plan-gifts.ts).
+  gifts?: PlanGifts;
   // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
   news?: PlanNews[];
 }
@@ -258,6 +262,7 @@ export function planFrom(value: unknown): PlanBody | null {
         .filter((n): n is PlanNews => n.at > 0 && !!n.text)
         .slice(-PLAN_NEWS_MAX)
     : [];
+  const gifts = giftsFrom(v.gifts);
   return {
     v: 1,
     title,
@@ -272,6 +277,7 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(spots ? { spots } : {}),
     ...(asks.length ? { asks } : {}),
     ...(currency ? { currency } : {}),
+    ...(gifts ? { gifts } : {}),
     ...(news.length ? { news } : {}),
     ...(font ? { font } : {}),
     ...(links.length ? { links } : {}),
@@ -457,10 +463,10 @@ export function planTime(plan: PlanBody): PlanTime | null {
   return plan.fixed === null ? null : (plan.times[plan.fixed] ?? null);
 }
 
-// When a plan may go: a month after the end of its last time.
+// When a plan may go: a month after the end of its last time, or a year when it takes gifts.
 export function planKeepUntil(plan: PlanBody): number {
   const last = Math.max(...plan.times.map((t) => t.end ?? t.start + 60 * 60_000));
-  return last + PLAN_KEEP_AFTER_MS;
+  return last + (plan.gifts ? GIFTS_KEEP_MS : PLAN_KEEP_AFTER_MS);
 }
 
 // ----- The key and the link -----
@@ -522,6 +528,10 @@ async function open(key: string, text: string): Promise<unknown> {
 }
 
 export const sealPlan = (key: string, plan: PlanBody) => seal(key, plan);
+export const sealGift = (key: string, gift: Gift) => seal(key, gift);
+export const sealGiftReply = (key: string, reply: GiftReply) => seal(key, reply);
+export const openGift = async (key: string, sealed: string): Promise<Gift | null> => giftFrom(await open(key, sealed));
+export const openGiftReply = async (key: string, sealed: string): Promise<GiftReply> => giftReplyFrom(await open(key, sealed));
 export const sealAnswer = (key: string, answer: PlanAnswer) => seal(key, answer);
 // What the browsers watching a plan are told (an update, a new time, calling it off), as their service worker shows it.
 export const sealNote = (key: string, note: { title: string; body: string }) => seal(key, { title: note.title.slice(0, 120), body: note.body.slice(0, 400) });

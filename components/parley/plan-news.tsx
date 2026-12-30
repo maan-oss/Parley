@@ -176,7 +176,7 @@ function keyBytes(base64url: string): Uint8Array<ArrayBuffer> {
 }
 
 // The plan's key, where the service worker finds it (the same store and name it reads).
-function keepKey(id: string, key: string): Promise<void> {
+export function keepKey(id: string, key: string): Promise<void> {
   return new Promise((resolve) => {
     try {
       const open = indexedDB.open("parley-plans", 1);

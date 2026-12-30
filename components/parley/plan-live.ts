@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { openAnswer, openPhotoMeta, openPlan, photoTime, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import { openAnswer, openGift, openGiftReply, openPhotoMeta, openPlan, photoTime, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import type { GiftKept } from "@/lib/plan-gifts";
 import { myResponder, readPlanWire, type PlanWire } from "./plan-api";
 
 // A plan kept up to date while it's on screen: read once, then asked again every few seconds while the page is in front (an
@@ -21,7 +22,7 @@ export type PlanLive =
   | { status: "gone" }
   | { status: "badKey" }
   | { status: "error" }
-  | { status: "ready"; wire: PlanWire; plan: PlanBody; people: PlanPerson[]; me: string };
+  | { status: "ready"; wire: PlanWire; plan: PlanBody; people: PlanPerson[]; gifts: GiftKept[]; me: string };
 
 // This person's own answer is shown at once and stays shown while it goes (`submit`): a reading of the plan that was asked
 // for before it reached the server (the regular one, already on its way) doesn't put the old answer back for a moment, and
@@ -51,6 +52,22 @@ function remember(at: string, k: Known) {
   known.delete(at);
   known.set(at, k);
   if (known.size > KNOWN_MAX) known.delete(known.keys().next().value!);
+}
+
+// Gifts as opened: each envelope and its reply once.
+const given = new Map<string, Omit<GiftKept, "id" | "who" | "at"> | null>();
+async function giftsOf(key: string, wire: PlanWire): Promise<GiftKept[]> {
+  const out: GiftKept[] = [];
+  for (const g of wire.gifts) {
+    const at = `${g.sealed}|${g.reply ?? ""}`;
+    let gift = given.get(at);
+    if (gift === undefined) {
+      const opened = await openGift(key, g.sealed);
+      given.set(at, (gift = opened && { ...opened, reply: g.reply ? await openGiftReply(key, g.reply) : {} }));
+    }
+    if (gift) out.push({ ...gift, id: g.id, who: g.who, at: g.at });
+  }
+  return out;
 }
 
 // When photos were taken, opened once each.
@@ -128,7 +145,7 @@ export function usePlan(
         }
       }
       if (!!plan.approve !== !!wire.approve) plan = { ...plan, approve: wire.approve };
-      const ready = { status: "ready" as const, wire, plan, people, me: await myResponder(wire) };
+      const ready = { status: "ready" as const, wire, plan, people, gifts: await giftsOf(key, wire), me: await myResponder(wire) };
       // Remembered as the server has it (not with an answer still on its way shown ahead of it).
       if (!ahead || !pending.current) remember(`${id}#${key}`, { live: ready, tag: tag.current, sealed: wire.body, opened: opened.current });
       setLive(ready);
