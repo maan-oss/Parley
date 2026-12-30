@@ -191,7 +191,7 @@ async function settingsTour(page, lang, prefix) {
   // Account
   await page.goto(`${BASE}/settings/account`);
   await check(`${lang}: Account heading`, sectionHeading(s.account.title).waitFor({ timeout: T }));
-  for (const name of s.account.buttons) await check(`${lang}: account button “${name}”`, page.getByRole("button", { name, exact: true }).waitFor({ timeout: T }));
+  for (const name of s.account.buttons) await check(`${lang}: account button “${name}”`, page.getByRole("button", { name, exact: true }).first().waitFor({ timeout: T }));
   await check(`${lang}: username field`, page.getByRole("textbox", { name: s.account.username, exact: true }).waitFor({ timeout: T }));
   // A Save button shows only once there is something to save: typing a new username brings it, putting it back takes it away.
   const handleField = page.getByRole("textbox", { name: s.account.username, exact: true });
