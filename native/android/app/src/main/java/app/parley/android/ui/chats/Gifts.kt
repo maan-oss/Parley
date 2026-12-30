@@ -188,7 +188,6 @@ internal fun GiftTile(id: String, key: String, to: GiftsTo?, list: List<GiftKept
                 Letter(sets[2], 150.dp, Modifier.graphicsLayer { translationX = 106.dp.toPx(); translationY = 4.dp.toPx(); rotationZ = 12f }.wrap(150.dp), to = host)
                 Letter(sets[0], 184.dp, Modifier.graphicsLayer { rotationZ = -2.5f }, to = host)
             }
-            Txt(t(if (to?.ways?.isNotEmpty() == true) "chats.plan.giftAsk" else "chats.plan.giftAskNote", "name" to host), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
         } else mine.forEach { g ->
             val pose = remember(g.id, g.opened) { if (g.opened) LetterPose(turn = 1f, flap = 1f, crack = 1f) else LetterPose(turn = 1f) }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

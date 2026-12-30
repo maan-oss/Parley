@@ -106,7 +106,6 @@ export function PlanGift({ id, planKey, gifts, list, me, isMaker, host, planTitl
               <span className="absolute translate-x-[106px] translate-y-1 rotate-[12deg]"><Letter look={LETTER_SETS[2]} w={150} to={host} /></span>
               <span className="absolute translate-y-1 rotate-[-2.5deg]"><Letter look={LETTER_SETS[0]} w={184} to={host} /></span>
             </button>
-            <p className="px-2 text-center text-[15px] leading-snug text-balance">{t(gifts?.ways?.length ? "chats.plan.giftAsk" : "chats.plan.giftAskNote", { name: host })}</p>
           </>
         ) : (
           <>

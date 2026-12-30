@@ -763,7 +763,6 @@ export function PlanForm({
             <Mail size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             <span className="min-w-0 flex-1">
               <span className="block text-[15px]">{t("chats.plan.giftTitle")}</span>
-              <span className="block text-[13px] leading-snug text-muted-foreground">{t("chats.plan.giftFormHint")}</span>
             </span>
             <Switch checked={gifting} onChange={setGifting} label={t("chats.plan.giftTitle")} />
           </div>

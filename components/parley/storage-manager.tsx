@@ -492,8 +492,8 @@ function LimitCard({ media }: { media: number }) {
         {busy ? <Spinner size={18} /> : <span className={cn("text-[17px] tabular-nums", shown ? "font-semibold" : "text-muted-foreground")} data-storage-limit-value>{shown > 0 && <span className="font-normal text-muted-foreground">{f.bytes(media)} / </span>}{name(shown)}</span>}
       </div>
       <StopSlider label={t("settings.limit.title")} values={LIMITS} value={LIMITS.includes(shown) ? shown : (LIMITS.find((v) => v >= shown) ?? 0)} valueText={name} onSlide={setLive} onChange={(v) => void pick(v)} start={null} end={null} />
-      <p className="mt-3 text-[13px] leading-snug text-muted-foreground">{left > 1024 * 1024 ? t("settings.limit.wifi", { size: f.bytes(left) }) : t("settings.limit.note")}</p>
-      <ConfirmSheet state={ask ? { title: t("settings.manage.freeUpTitle", { size: f.bytes(ask.size) }), body: t("settings.limit.note"), label: t("settings.manage.freeUp"), run: () => void go() } : null} onClose={() => setAsk(null)} />
+      {(left > 1024 * 1024 || shown > 0) && <p className="mt-3 text-[13px] leading-snug text-muted-foreground">{left > 1024 * 1024 ? t("settings.limit.wifi", { size: f.bytes(left) }) : t("settings.limit.note")}</p>}
+      <ConfirmSheet state={ask ? { title: t("settings.manage.freeUpTitle", { size: f.bytes(ask.size) }), body: t("settings.limit.back"), label: t("settings.manage.freeUp"), run: () => void go() } : null} onClose={() => setAsk(null)} />
     </section>
   );
 }

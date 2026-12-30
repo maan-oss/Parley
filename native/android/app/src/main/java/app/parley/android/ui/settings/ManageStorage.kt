@@ -236,7 +236,7 @@ private fun LimitCard(media: Long) {
                 val size = DeviceMedia.overBy(context, to)
                 if (size <= 0L) return@launch DeviceMedia.setLimit(context, to)
                 live = at(limit).toFloat()
-                Confirm.show(t("settings.manage.freeUpTitle", "size" to Fmt.bytes(size)), t("settings.limit.note"), t("settings.manage.freeUp")) {
+                Confirm.show(t("settings.manage.freeUpTitle", "size" to Fmt.bytes(size)), t("settings.limit.back"), t("settings.manage.freeUp")) {
                     busy = true
                     // Goes on if the page is left.
                     val work = ParleyApp.instance.repo.scope.launch {
@@ -249,7 +249,7 @@ private fun LimitCard(media: Long) {
                 }
             }
         })
-        Txt(if (left > 1024L * 1024) t("settings.limit.wifi", "size" to Fmt.bytes(left)) else t("settings.limit.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 12.dp))
+        if (left > 1024L * 1024 || shown > 0L) Txt(if (left > 1024L * 1024) t("settings.limit.wifi", "size" to Fmt.bytes(left)) else t("settings.limit.note"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = c.mutedForeground, modifier = Modifier.padding(top = 12.dp))
     }
 }
 

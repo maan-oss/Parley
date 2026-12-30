@@ -597,7 +597,7 @@ function OpenOne({ gift, title, host, mark, left, onReply, onNext, onClose }: { 
             {gift.cents > 0 && !gift.cash && (
               <button type="button" role="checkbox" aria-checked={!!gift.reply.got} onClick={() => { haptic(gift.reply.got ? "light" : "success"); void say({ got: gift.reply.got ? undefined : true }); }} className="flex min-h-[52px] items-center gap-3.5 text-start" data-gift-got={gift.reply.got ? "yes" : "no"}>
                 <span aria-hidden className={cn("grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300", gift.reply.got ? "bg-[#1f4636] text-white" : "shadow-[inset_0_0_0_1.5px_rgb(35_29_23/0.45)]")}>{gift.reply.got && <Check size={16} strokeWidth={2.6} />}</span>
-                <span className="min-w-0"><span className="block text-[16px] font-semibold">{t("chats.plan.giftGot")}</span><span className="block text-[13px] leading-snug text-[#6b6156]">{t("chats.plan.giftCheck")}</span></span>
+                <span className="min-w-0"><span className="block text-[16px] font-semibold">{t("chats.plan.giftGot")}</span></span>
               </button>
             )}
             {gift.cash ? next : gift.reply.thanks ? (

@@ -597,7 +597,6 @@ private fun OpenStage(first: String, title: String, host: String, mark: Postmark
                 Box(Modifier.size(28.dp).drawBehind { if (k < 1f) drawCircle(DESK_INK.copy(alpha = 0.45f * (1f - k.coerceIn(0f, 1f))), radius = size.width / 2 - 1.dp.toPx(), style = androidx.compose.ui.graphics.drawscope.Stroke(1.5.dp.toPx())); drawCircle(Color(0xFF1F4636), radius = size.width / 2 * k.coerceAtLeast(0f)) }, contentAlignment = Alignment.Center) { if (gift.got) Icon(Lucide.check, Color.White, size = 16.dp, stroke = 2.6f) }
                 Column(Modifier.weight(1f)) {
                     Txt(t("chats.plan.giftGot"), P.type.body.copy(fontSize = 16.sp), color = DESK_INK, weight = FontWeight.SemiBold)
-                    Txt(t("chats.plan.giftCheck"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = SOFT_INK)
                 }
             }
             val go = @Composable { m: Modifier -> DeskGo(t(if (left > 0) "chats.plan.giftNext" else "common.done"), tag = "gift-next", modifier = m, end = if (left > 0) Fmt.number(left) else "", onClick = next) }

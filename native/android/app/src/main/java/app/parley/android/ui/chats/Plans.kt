@@ -1440,7 +1440,6 @@ object PlanComposer {
                     Letter(sets[2], 118.dp, Modifier.graphicsLayer { translationX = 74.dp.toPx(); translationY = 5.dp.toPx(); rotationZ = 10f })
                     Letter(sets[0], 136.dp, Modifier.graphicsLayer { rotationZ = -2f })
                 }
-                Txt(t("chats.plan.giftFormHint"), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.7f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp))
                 Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp, vertical = 2.dp)) { SwitchLine(Lucide.mail, t("chats.plan.giftTitle"), d.gifting) { d.gifting = it } }
                 app.parley.android.ui.components.Folds(d.gifting) {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
