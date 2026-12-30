@@ -6,6 +6,27 @@ Chats are end-to-end encrypted between devices. The server stores ciphertext for
 
 This repository holds the code for the web app, the servers, the Android app and its engine. Start with [HANDOFF.md](HANDOFF.md): the owner's checklist, the hosting setup and the open engineering work.
 
+## What is built
+
+As of 30 December 2026. Read this before suggesting what to add. Web is `app/`, `components/parley/` and `lib/`; the Android app is `native/android/` over `native/core/`.
+
+| Area | State | Where |
+| --- | --- | --- |
+| One-to-one encryption | Built, web and Android: Olm (vodozemac), sealed again under ML-KEM-1024 | `lib/e2e/client.ts`, `lib/e2e/pq.ts`, `native/core/src/e2e.rs`, `pq.rs` |
+| Group encryption | Built, web and Android: Megolm sender keys, handed out inside the post-quantum sessions. Parley does not use MLS, and there is no mock | `lib/e2e/sender-keys.ts`, `native/core/src/sender_keys.rs` |
+| Calls | Built: one-to-one, group, call links with a waiting room, call screening | `lib/server/calls.ts`, `lib/server/sfu.ts`, `native/android/.../calls/` |
+| Event pages (plans) | Built: a public link anyone opens and answers in a browser with no account; sealed with a key that is only in the link; maps, costs, questions, a shared album | `app/plan/[id]/`, `lib/plans.ts`, `lib/server/plans.ts` |
+| Split a bill | Built: shares, and a UPI app, PayID or payment link opened with the amount. Parley moves no money | `components/parley/bill-card.tsx`, `native/android/.../BillCard.kt` |
+| On-device AI | Built: catch-ups, unread summaries and questions about your chats, with an optional model kept on the device (llama.cpp). Nothing goes to a server | `lib/assistant/`, `native/android/.../ai/` |
+| Scam and link warnings | Built, on the device, by rules | `lib/scam.ts`, `lib/link-check.ts` |
+| Paid tier (Parley Plus) | Built: Stripe on the website; the Android app never sells it | `lib/server/billing.ts` |
+| Business profiles | Built: profile, hours, catalogue, greeting and away messages. No GSTIN and no invoices | `lib/server/business.ts` |
+| Channels, communities, statuses, boards | Built. Channels are public and are not end-to-end encrypted | `lib/server/channels.ts`, `boards.ts` |
+| Files | Built: up to 4 GB each, sent in sealed parts | `lib/e2e/chunks.ts`, `app/media/` |
+| Storage on the device | Partly: a screen to see and clear it. No automatic limit yet | `components/parley/storage-manager.tsx` |
+| iOS | Not running: a shell that has not been compiled | `ios/` |
+| Not built | Face sorting of album photos, GST invoices, work channels with remote wipe, voice dubbing, any server-side AI | |
+
 ## Stack
 
 - Next.js 16 (App Router, server actions, server-sent events), React 19 and TypeScript.
