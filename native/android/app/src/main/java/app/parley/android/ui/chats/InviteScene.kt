@@ -338,7 +338,7 @@ private val faces = HashMap<Int, androidx.compose.ui.text.font.FontFamily>()
 /** The faces of lib/plans.ts PLAN_FONTS from 4 on (res/font/invite_N, SIL Open Font License): each read when first wanted. */
 internal fun inviteFont(n: Int): androidx.compose.ui.text.font.FontFamily = synchronized(faces) {
     faces.getOrPut(n) {
-        val file = when (n) { 4 -> app.parley.android.R.font.invite_4; 5 -> app.parley.android.R.font.invite_5; 6 -> app.parley.android.R.font.invite_6; 7 -> app.parley.android.R.font.invite_7; 8 -> app.parley.android.R.font.invite_8; 9 -> app.parley.android.R.font.invite_9; 10 -> app.parley.android.R.font.invite_10; else -> app.parley.android.R.font.invite_11 }
+        val file = when (n) { 4 -> app.parley.android.R.font.invite_4; 5 -> app.parley.android.R.font.invite_5; 6 -> app.parley.android.R.font.invite_6; 7 -> app.parley.android.R.font.invite_7; 8 -> app.parley.android.R.font.invite_8; 9 -> app.parley.android.R.font.invite_9; 10 -> app.parley.android.R.font.invite_10; 12 -> app.parley.android.R.font.invite_12; 13 -> app.parley.android.R.font.invite_13; else -> app.parley.android.R.font.invite_11 }
         val bold = n == 5 || n == 6 || n == 9
         androidx.compose.ui.text.font.FontFamily(androidx.compose.ui.text.font.Font(file, if (bold) FontWeight.Bold else FontWeight.Normal, if (n == 6) androidx.compose.ui.text.font.FontStyle.Italic else androidx.compose.ui.text.font.FontStyle.Normal))
     }

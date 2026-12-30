@@ -1,66 +1,92 @@
-/* An envelope (letter.tsx): --w wide and two thirds of that tall. How it lies is a handful of numbers set on it as it moves (letter-fx.ts):
-   --turn (0 its front, 1 its back), --flap (0 shut, 1 open), --card (0 in it, 1 drawn up; 2 over it, on its way in), --crack (the wax breaking),
-   --wax (0 not there yet, 1 pressed), --mark (the postmark). */
-.letter { --turn: 0; --flap: 0; --card: 0; --crack: 0; --wax: 1; --mark: 0; --h: calc(var(--w) * 0.6667); position: relative; width: var(--w); height: var(--h); perspective: calc(var(--w) * 4.4); user-select: none; -webkit-user-select: none; }
-.letter-turn { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--turn) * 180deg)); }
+@font-face { font-family: "invite-12"; src: url("/invites/fonts/12-latin.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF; }
+@font-face { font-family: "invite-12"; src: url("/invites/fonts/12-latin-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0; }
+@font-face { font-family: "invite-13"; src: url("/invites/fonts/13-latin.woff2") format("woff2"); font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF; }
+@font-face { font-family: "invite-13"; src: url("/invites/fonts/13-latin-ext.woff2") format("woff2"); font-display: swap; unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0; }
+@font-face { font-family: "invite-13"; src: url("/invites/fonts/13-cyrillic.woff2") format("woff2"); font-display: swap; unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+
+/* The hands a name or a card is written in. --k evens them out: a script's small letters are small. */
+.letter-script { font-family: "invite-12", cursive; font-weight: 400; --k: 1; }
+.letter-book { font-family: "invite-13", "Noto Serif", Georgia, serif; font-weight: 500; --k: 0.86; letter-spacing: -0.005em; }
+.letter-italic { font-family: "invite-6", Georgia, serif; font-weight: 700; font-style: italic; --k: 0.68; }
+.letter-type { font-family: ui-monospace, "SF Mono", Menlo, "Roboto Mono", monospace; font-weight: 500; --k: 0.56; letter-spacing: -0.04em; }
+.letter-plain { font-family: var(--font-sans, system-ui); font-weight: 600; --k: 0.62; letter-spacing: -0.02em; }
+.foil { color: transparent; background: linear-gradient(104deg, #94703a, #ecd498 18%, #bd9149 34%, #f7e8bd 50%, #ae833f 64%, #e5c886 82%, #96713a); -webkit-background-clip: text; background-clip: text; }
+.foil-silver { background-image: linear-gradient(104deg, #8d9298, #eceef0 18%, #a9aeb4 34%, #fafbfb 50%, #9aa0a7 64%, #dfe2e5 82%, #90959b); }
+
+/* An envelope (letter.tsx): --w wide. As it is written here it lies shut and sealed, front up; letter-fx.ts moves its parts. */
+.letter { --h: calc(var(--w) * 0.69); position: relative; width: var(--w); height: var(--h); perspective: calc(var(--w) * 4.6); user-select: none; -webkit-user-select: none; }
+.letter canvas, .letter img { display: block; }
+.letter-shadow { position: absolute; left: -17.65%; top: -17%; width: 135.3%; max-width: none; height: 161.7%; pointer-events: none; }
+.letter-turn { position: absolute; inset: 0; transform-style: preserve-3d; }
 .letter-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.letter-back { transform: rotateY(180deg); filter: drop-shadow(0 calc(var(--w) * 0.03) calc(var(--w) * 0.035) rgb(40 22 10 / 0.26)); }
-.letter-back > *, .letter-front > * { position: absolute; }
-.letter-front { overflow: hidden; border-radius: calc(var(--w) * 0.018); box-shadow: 0 calc(var(--w) * 0.035) calc(var(--w) * 0.09) rgb(40 22 10 / 0.26), 0 1px 2px rgb(40 22 10 / 0.24); }
-.letter-print { background-color: var(--paper); background-image: var(--pattern); }
-.letter-in { background-color: var(--inpaper); background-image: var(--lining); }
-.letter-grain::after { content: ""; position: absolute; inset: 0; background: url(/invites/paper.webp?v=2) center / calc(var(--w) * 1.1); mix-blend-mode: multiply; opacity: 0.5; pointer-events: none; }
-.letter-air { inset: 0; padding: calc(var(--w) * 0.028); background: repeating-linear-gradient(-45deg, var(--print) 0 calc(var(--w) * 0.027), transparent 0 calc(var(--w) * 0.054), var(--air) 0 calc(var(--w) * 0.081), transparent 0 calc(var(--w) * 0.108)); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.letter-stamp { right: 5.5%; top: 7.5%; width: 20%; padding: 1.4%; background: #fffdf6; transform: rotate(2.5deg); --d: calc(var(--w) * 0.0193); -webkit-mask: radial-gradient(circle, #0000 39%, #000 41%) calc(var(--d) / -2) calc(var(--d) / -2) / var(--d) var(--d), linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat; mask: radial-gradient(circle, #0000 39%, #000 41%) calc(var(--d) / -2) calc(var(--d) / -2) / var(--d) var(--d), linear-gradient(#000 0 0) center / calc(100% - var(--d)) calc(100% - var(--d)) no-repeat; }
-.letter-stamp img { display: block; width: 100%; aspect-ratio: 1; }
-.letter-mark { right: 17%; top: 11.25%; width: 30%; overflow: visible; opacity: calc(var(--mark) * 0.64); transform: rotate(-7deg) scale(calc(1.7 - 0.7 * var(--mark))); transform-origin: 75% 50%; }
-.letter-label { left: 8.5%; top: 48%; max-width: 66%; font-size: calc(var(--w) * 0.066); line-height: 1.14; font-weight: 600; overflow-wrap: anywhere; }
-.letter-label[data-plate] { background: #fffaf0; color: #2c211b; padding: 0.42em 0.72em 0.46em; border-radius: calc(var(--w) * 0.012); box-shadow: 0 1px 2px rgb(40 22 10 / 0.24); transform: rotate(-1.6deg); }
-.letter-label small { display: block; font: 500 0.54em/1.45 var(--font-sans, system-ui); opacity: 0.74; }
-.letter-lining { inset: 1.5px; overflow: hidden; border-radius: calc(var(--w) * 0.018); z-index: 0; }
-.letter-lining::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(40 22 10 / 0.24), transparent 40%); z-index: 1; }
-.letter-card { left: 5%; right: 5%; top: 5%; height: 90%; z-index: 1; transform: translateY(calc(var(--card) * -62%)); }
-.letter-pocket { inset: 0; overflow: hidden; border-radius: calc(var(--w) * 0.018); clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%); z-index: 2; }
-.letter-pocket i { position: absolute; inset: 0; }
-.letter-pocket i:nth-of-type(1) { clip-path: polygon(0 0, 52% 58%, 0 100%); background: rgb(40 22 10 / 0.07); }
-.letter-pocket i:nth-of-type(2) { clip-path: polygon(100% 0, 48% 58%, 100% 100%); background: rgb(40 22 10 / 0.13); }
-.letter-pocket i:nth-of-type(3) { clip-path: polygon(0 100%, 50% 47%, 100% 100%); background: linear-gradient(rgb(255 255 255 / 0.28) 47%, rgb(255 255 255 / 0.04)); }
-.letter-flap { inset: 0 0 auto; height: 64%; transform-origin: 50% 0; transform: scaleY(calc(1 - 1.96 * var(--flap))); z-index: 3; filter: drop-shadow(0 calc(var(--w) * 0.006) calc(var(--w) * 0.008) rgb(40 22 10 / 0.34)); }
-.letter-flap > span { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 54% 95%, 52% 98.6%, 50% 100%, 48% 98.6%, 46% 95%); }
-.letter-flap > .letter-in { display: none; }
-.letter[data-open] .letter-flap { z-index: 0; filter: none; }
-.letter[data-open] .letter-flap > .letter-in { display: block; }
-.letter[data-open] .letter-flap > .letter-print { display: none; }
-.letter-wax { pointer-events: none; left: 50%; top: 60%; width: 25%; aspect-ratio: 1; margin: calc(var(--w) * -0.125); z-index: 4; opacity: min(1, calc(var(--wax) * 2.5)); transform: scale(calc(2.3 - 1.3 * var(--wax))) rotate(calc((1 - var(--wax)) * -20deg)); }
-.letter-wax > span { position: absolute; inset: 0; opacity: calc(2.4 - 2.4 * var(--crack)); filter: drop-shadow(0 calc(var(--w) * 0.007) calc(var(--w) * 0.008) rgb(40 14 8 / 0.42)); }
-.letter-wax > span:nth-child(1) { transform: translate(calc(var(--crack) * -46%), calc(var(--crack) * var(--crack) * 330%)) rotate(calc(var(--crack) * -74deg)); }
-.letter-wax > span:nth-child(2) { transform: translate(calc(var(--crack) * 52%), calc(var(--crack) * var(--crack) * 350%)) rotate(calc(var(--crack) * 82deg)); }
-.letter-wax b { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 700; }
-.letter-wax span:nth-child(1) b { clip-path: polygon(-10% -10%, 54% -10%, 46% 20%, 57% 44%, 44% 70%, 51% 110%, -10% 110%); }
-.letter-wax span:nth-child(2) b { clip-path: polygon(54% -10%, 110% -10%, 110% 110%, 51% 110%, 44% 70%, 57% 44%, 46% 20%); }
-.letter-wax i { position: absolute; inset: 0; background: url(/letters/wax.webp?v=1) center / contain, var(--waxc); background-blend-mode: multiply; -webkit-mask: url(/letters/wax.webp?v=1) center / contain; mask: url(/letters/wax.webp?v=1) center / contain; }
-.letter-wax svg { position: absolute; inset: 30%; overflow: visible; }
+.letter-face > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.letter-back { transform: rotateY(180deg); }
+.letter-front { background: var(--paper); border-radius: 1px; overflow: hidden; }
+.letter-stamp { position: absolute; right: 4.4%; top: 6%; width: 20.5%; max-width: none; transform: rotate(1.2deg); }
+.letter-to { position: absolute; inset: 44% 8% 16% 8%; display: flex; align-items: center; font-size: calc(var(--w) * 0.132 * var(--k, 1) * var(--fit, 1)); line-height: 1.2; }
+.letter-name { padding: 0.18em 0.3em 0.22em 0.1em; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.letter-mark { position: absolute; right: 15.5%; top: 6.5%; width: 31%; overflow: visible; font-family: "invite-13", serif; opacity: 0; transform-origin: 75% 50%; }
+/* Struck across paper and stamp alike: dark where it is on the stamp, and what can be seen where it is on the paper. */
+.letter-struck { position: absolute; inset: 0; pointer-events: none; }
+.letter-struck-on { clip-path: polygon(76.6% 8.2%, 94.6% 8.2%, 94.6% 33.8%, 76.6% 33.8%); }
+.letter-inside, .letter-pocket { position: absolute; inset: 0; width: 100%; height: 100%; }
+.letter-pocket { z-index: 3; }
+.letter-shade { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+/* The card stands taller than its envelope: what of it is below the pocket isn't there to be seen. */
+.letter-slot { position: absolute; left: 0; right: 0; bottom: 1.5px; top: calc(var(--w) * -1.2); overflow: hidden; z-index: 2; pointer-events: none; }
+.letter-card { position: absolute; left: 6.75%; width: 86.5%; aspect-ratio: 5 / 7; top: calc(var(--w) * 1.225); will-change: transform; }
+.letter-flap { position: absolute; inset: 0; z-index: 5; transform-origin: 50% 0; transform-style: preserve-3d; }
+.letter[data-open] .letter-flap { z-index: 1; }
+.letter-flap-in, .letter-flap-out { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.letter-flap-in { transform: rotateX(180deg); }
+.letter-flap-out > canvas { width: 100%; height: 100%; }
+.letter-wax { position: absolute; left: 36.5%; top: 57%; width: 27%; aspect-ratio: 1; z-index: 6; pointer-events: none; filter: drop-shadow(1px 2px 1.5px rgb(20 10 4 / 0.45)) drop-shadow(2px 5px 6px rgb(20 10 4 / 0.3)); }
+.letter-wax > canvas { width: 100%; height: 100%; }
+/* Whole till it breaks: then one half goes with the flap and one stays. */
+.letter:not([data-broken]) .letter-wax-up { visibility: hidden; }
+.letter[data-broken] .letter-wax-up > *, .letter[data-broken] .letter-wax-down > * { clip-path: polygon(-5% -5%, 105% -5%, 105% 46%, 88% 52%, 73% 45%, 58% 54%, 44% 47%, 29% 55%, 15% 48%, -5% 53%); }
+.letter[data-broken] .letter-wax-down > * { clip-path: polygon(-5% 105%, 105% 105%, 105% 46%, 88% 52%, 73% 45%, 58% 54%, 44% 47%, 29% 55%, 15% 48%, -5% 53%); }
+.letter-wax b { position: absolute; inset: 0; display: grid; place-items: center; color: color-mix(in oklab, var(--wx), #000 24%); }
+.letter-wax i { font: 400 calc(var(--w) * 0.122) / 1 "invite-12", cursive; padding: 0 6% 1% 0; text-shadow: 0.7px 0.9px 0.5px rgb(255 255 255 / 0.55), -0.7px -0.8px 0.7px rgb(0 0 0 / 0.6); }
+.letter-wax svg { width: 36%; overflow: visible; fill: currentColor; filter: drop-shadow(0.7px 0.9px 0.4px rgb(255 255 255 / 0.5)) drop-shadow(-0.6px -0.7px 0.5px rgb(0 0 0 / 0.5)); }
 
-/* The card that comes out of it. */
-.note { position: absolute; inset: 0; container-type: inline-size; background: #fffaf0; color: #2c211b; border-radius: 1.2cqw; box-shadow: 0 1px 4px rgb(40 22 10 / 0.3); overflow: hidden; }
-.note-edge { position: absolute; inset: 0; padding: 2.6%; background: var(--lining2) #fffaf0; -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.note-words { position: absolute; inset: 7% 7%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.4cqw; }
+/* The card. */
+.note { position: absolute; inset: 0; container-type: inline-size; background: #fdf8ee url(/letters/card.webp?v=2) center / 100% 100%; color: #2b2621; box-shadow: 0 1px 1px rgb(40 28 16 / 0.3), 2px 8px 16px rgb(40 28 16 / 0.2); overflow: hidden; }
+.note-words { position: absolute; inset: 9% 9% 9%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.note-said { width: 100%; text-wrap: balance; white-space: pre-line; overflow-wrap: anywhere; }
+.note-from { margin-top: 6cqw; max-width: 100%; font-size: calc(9.6cqw * var(--k, 1)); line-height: 1.2; overflow-wrap: anywhere; color: #6a1f2b; }
+.note-gift { margin-top: 6cqw; padding-top: 4.6cqw; position: relative; display: flex; flex-direction: column; align-items: center; font-size: 8.4cqw; line-height: 1.15; font-feature-settings: "lnum", "pnum"; max-width: 100%; }
+.note-gift::before { content: ""; position: absolute; top: 0; left: calc(50% - 5.5cqw); width: 11cqw; height: 1px; background: #b98d46; }
+.note-gift > span[dir] { font-size: 5.4cqw; line-height: 1.35; color: #6b6156; }
+/* Written on where it lies: a copy of the words holds the height, and what is typed sits over it. */
+.note-type { display: grid; }
+.note-type > * { grid-area: 1 / 1; font: inherit; letter-spacing: inherit; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.1em 0.2em; margin: 0; min-width: 0; width: 100%; }
+.note-type > span { visibility: hidden; }
+.note-type > textarea, .note-type > input { background: none; border: 0; outline: 0; resize: none; overflow: hidden; color: inherit; caret-color: #7c1f29; line-height: inherit; }
+.note-type > ::placeholder { color: inherit; opacity: 0.42; }
 
-/* Where one is made and where one is opened: a light table, tinted by the paper on it. */
-.desk { --ink: #261d17; --desk: color-mix(in oklab, var(--paper) 26%, #f3eee6); background: radial-gradient(110% 62% at 50% 24%, color-mix(in oklab, var(--desk), white 46%), var(--desk) 70%); color: var(--ink); color-scheme: light; transition: --paper 0.45s; }
-@property --paper { syntax: "<color>"; inherits: true; initial-value: #f4ead6; }
-.desk-pill { background: rgb(255 255 255 / 0.72); box-shadow: 0 1px 2px rgb(60 36 16 / 0.09), 0 4px 14px rgb(60 36 16 / 0.06); }
-.desk-go { display: flex; height: 54px; width: 100%; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 17px; font-weight: 600; transition: scale 0.2s, opacity 0.2s; }
-.desk-go:active { scale: 0.97; } .desk-go:disabled { opacity: 0.32; }
-.desk-field { display: block; border-radius: 22px; padding: 9px 18px 10px; background: rgb(255 255 255 / 0.78); box-shadow: 0 1px 2px rgb(60 36 16 / 0.09); }
-.desk-field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
-.desk-field span { display: block; font-size: 12.5px; line-height: 17px; font-weight: 500; opacity: 0.66; }
+/* Where one is made and where one is opened: linen, in the light of a window. What lies on it has nothing behind it; what is pressed is on
+   the one panel at the foot. */
+.desk { overflow: clip; --ink: #231d17; background: #cdc0ae url(/letters/desk.webp?v=2) center top / cover; color: var(--ink); color-scheme: light; }
+.desk-round { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 999px; background: rgb(255 252 247 / 0.72); transition: scale 0.2s; }
+.desk-round:active { scale: 0.9; }
+.desk-panel { position: relative; z-index: 20; margin-inline: auto; width: 100%; max-width: 520px; flex-shrink: 0; background: #fbf8f2; border-radius: 28px 28px 0 0; box-shadow: 0 -14px 44px rgb(50 34 18 / 0.16); padding: 18px 0 calc(env(safe-area-inset-bottom) + 16px); }
+@media (min-width: 768px) { .desk-panel { border-radius: 28px; margin-bottom: 24px; } }
+.desk-go { display: flex; height: 54px; width: 100%; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; background: var(--ink); color: #fbf6ec; font-size: 17px; font-weight: 600; transition: scale 0.2s, opacity 0.2s; }
+.desk-go:active { scale: 0.97; } .desk-go:disabled { opacity: 0.3; }
+.desk-quiet { display: flex; height: 48px; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; background: #efe9de; font-size: 15.5px; font-weight: 600; transition: scale 0.2s, background-color 0.2s; padding-inline: 18px; min-width: 0; }
+.desk-quiet:active { scale: 0.97; }
+.desk-field { display: block; border-radius: 18px; padding: 8px 16px 9px; background: #efe9de; }
+.desk-field:focus-within { box-shadow: 0 0 0 1.5px var(--ink); }
+.desk-field span { display: block; font-size: 12.5px; line-height: 17px; color: #6b6156; }
 .desk-field input, .desk-field textarea { display: block; width: 100%; background: none; border: 0; outline: 0; resize: none; font-size: 17px; line-height: 23px; color: inherit; }
-.desk button:focus-visible, .desk a:focus-visible { outline: 2.5px solid var(--ink); outline-offset: 2px; }
-
-/* The letterbox it is posted in: a pillar box with its host's name on it. Its slot is 97px down (gift-stage.tsx cuts the envelope off there). */
-.postbox { position: absolute; inset-inline: 0; bottom: 0; height: 48%; width: min(94vw, 520px); margin-inline: auto; background: linear-gradient(90deg, #8e1c13, #c93626 12%, #e2513d 34%, #d5402e 58%, #a92719 88%, #841810) 0 30px no-repeat; }
-.postbox::before { content: ""; position: absolute; inset: -6px -9px auto; height: 58px; border-radius: 50% 50% 12px 12px / 78% 78% 12px 12px; background: linear-gradient(rgb(255 255 255 / 0.2), transparent 55%, rgb(60 8 2 / 0.26)), linear-gradient(90deg, #9c2016, #d9432f 14%, #ee6450 36%, #dc4833 60%, #b02a1c 88%, #8c1a11); box-shadow: 0 5px 9px rgb(60 8 2 / 0.4); }
-.postbox-slot { position: absolute; left: 50%; top: 84px; width: 84%; height: 26px; translate: -50% 0; border-radius: 13px; background: #210704; box-shadow: inset 0 6px 9px rgb(0 0 0 / 0.75), 0 0 0 8px #c23525, 0 -1px 0 8.5px rgb(255 255 255 / 0.26), 0 3px 5px 8px rgb(60 8 2 / 0.36); }
-.postbox-name { position: absolute; left: 50%; top: 142px; max-width: 74%; translate: -50% 0; padding: 9px 26px 11px; border-radius: 9px; background: #fffaf0; color: #2c211b; box-shadow: inset 0 0 0 2px #fffaf0, inset 0 0 0 3px rgb(44 33 27 / 0.5), 0 2px 5px rgb(60 8 2 / 0.4); font-size: 25px; line-height: 1.25; font-weight: 600; text-align: center; }
-@media (prefers-reduced-motion: reduce) { .desk { transition: none; } }
+.desk button:focus-visible, .desk a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.desk-tab { position: relative; flex-shrink: 0; height: 40px; font-size: 15.5px; font-weight: 500; color: #6b6156; transition: color 0.2s; }
+.desk-tab[aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.desk-tab[aria-selected="true"]::after { content: ""; position: absolute; inset: auto 0 3px; height: 1.5px; background: var(--ink); }
+/* Something to choose: lifted when it is chosen, with a mark under it. */
+.desk-chip { position: relative; flex-shrink: 0; transition: translate 0.28s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.desk-chip[aria-checked="true"] { translate: 0 -6px; }
+.desk-chip::after { content: ""; position: absolute; left: calc(50% - 2.5px); bottom: -13px; width: 5px; height: 5px; border-radius: 9px; background: var(--ink); scale: 0; transition: scale 0.2s; }
+.desk-chip[aria-checked="true"]::after { scale: 1; }
+.desk-cut { border-radius: 2px; box-shadow: 0 1px 1px rgb(40 28 16 / 0.3), 1px 5px 9px rgb(40 28 16 / 0.18); }

@@ -3,7 +3,7 @@
 // envelope only says what was sent. Each envelope is sealed with the plan's key, as an answer is, and the server hands it to two people
 // alone: whoever sent it, and the plan's maker (lib/server/plans.ts readPlan).
 import { isCurrency, minorDigits } from "./money";
-import { BURSTS, LETTERINGS, PATTERNS, READY_LETTERS, SEALS, STAMPS, type LetterLook } from "./letter-art";
+import { LETTERINGS, LETTER_INKS, LETTER_SETS, LINERS, SEALS, STAMPS, type LetterLook } from "./letter-art";
 
 // NPCI doesn't let a link or a button in another app start a payment to a person's own UPI ID ("intent" payments, UPI Consolidated Circular
 // 7.9), and holds a QR code picked from the gallery to ₹2,000. What works for any amount: scanning the code with a camera, or pasting the
@@ -73,21 +73,17 @@ export function giftsFrom(value: unknown): PlanGifts | undefined {
 const HEX = /^#[0-9a-f]{6}$/i;
 export function lookFrom(value: unknown): LetterLook {
   const v = value && typeof value === "object" ? (value as Record<string, unknown>) : {};
-  const d = READY_LETTERS[0];
+  const d = LETTER_SETS[0];
   const hex = (x: unknown, or: string) => (typeof x === "string" && HEX.test(x) ? x.toLowerCase() : or);
   const of = (x: unknown, all: readonly string[], or: string) => (typeof x === "string" && all.includes(x) ? x : or);
   return {
     paper: hex(v.paper, d.paper),
-    print: hex(v.print, d.print),
-    pattern: of(v.pattern, Object.keys(PATTERNS), "plain"),
-    lining: of(v.lining, Object.keys(PATTERNS), "plain"),
-    inside: hex(v.inside, d.inside),
+    liner: of(v.liner, LINERS, d.liner),
     stamp: of(v.stamp, STAMPS, d.stamp),
     seal: of(v.seal, Object.keys(SEALS), "initial"),
     wax: hex(v.wax, d.wax),
-    burst: of(v.burst, BURSTS, d.burst),
-    font: (LETTERINGS as readonly number[]).includes(v.font as number) ? (v.font as number) : 0,
-    ...(v.air === true ? { air: true } : {}),
+    font: (LETTERINGS as readonly number[]).includes(v.font as number) ? (v.font as number) : d.font,
+    ink: of(v.ink, Object.keys(LETTER_INKS), "ink"),
   };
 }
 

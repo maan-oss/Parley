@@ -10,9 +10,10 @@ import { amountFromText, deviceCurrency, formatPrice, shortPrice } from "@/lib/m
 import { browserRegion } from "@/lib/region";
 import { qrShape } from "@/lib/qr-shape";
 import { GIFT_CENTS_MAX, GIFT_NAME, giftSheet, giftTotals, upiCode, upiOf, type Gift, type GiftKept, type PlanGifts } from "@/lib/plan-gifts";
-import { PATTERNS, READY_LETTERS, tileUrl, type LetterLook } from "@/lib/letter-art";
+import { LETTER_SETS, lightOf, type LetterLook } from "@/lib/letter-art";
 import { useI18n } from "./i18n";
-import { Letter } from "./letter";
+import { Letter, Paper } from "./letter";
+import { paint, picture } from "./letter-paint";
 import { RollText } from "./roll-text";
 import { Button, FloatField, Segmented, Sheet, Unfold } from "./ui";
 import { AnimatePresence } from "motion/react";
@@ -117,7 +118,6 @@ export function GiftBook({ open, gifts, list, title, link, onClose, onOpen, onAd
   );
 }
 
-const { id: _, ...PLAIN } = READY_LETTERS[0];
 function CashForm({ cur, onAdd }: { cur: string; onAdd: (g: Gift) => Promise<boolean> }) {
   const { t } = useI18n();
   const [name, setName] = useState("");
@@ -126,7 +126,7 @@ function CashForm({ cur, onAdd }: { cur: string; onAdd: (g: Gift) => Promise<boo
   const cents = amountFromText(amount, cur) ?? 0;
   const ok = !!name.trim() && cents > 0 && cents <= GIFT_CENTS_MAX && !busy;
   return (
-    <form className="flex flex-col gap-2.5 pt-1" onSubmit={(e) => { e.preventDefault(); if (!ok) return; setBusy(true); void onAdd({ name: name.trim(), cents, cur, look: PLAIN, cash: true }).then(() => setBusy(false)); }} data-gift-cash-form>
+    <form className="flex flex-col gap-2.5 pt-1" onSubmit={(e) => { e.preventDefault(); if (!ok) return; setBusy(true); void onAdd({ name: name.trim(), cents, cur, look: LETTER_SETS[0], cash: true }).then(() => setBusy(false)); }} data-gift-cash-form>
       <FloatField id="cash-name" label={t("chats.plan.giftName")} value={name} onChange={setName} maxLength={GIFT_NAME} dir="auto" autoComplete="off" />
       <FloatField id="cash-amount" label={`${t("chats.plan.costAmount")} (${cur})`} value={amount} onChange={setAmount} inputMode="decimal" maxLength={12} autoComplete="off" />
       <Button type="submit" disabled={!ok} data-gift-cash-add>{t("chats.plan.giftCash")}</Button>
@@ -137,7 +137,6 @@ function CashForm({ cur, onAdd }: { cur: string; onAdd: (g: Gift) => Promise<boo
 // ----- The card for the venue -----
 
 const [W, H] = [1200, 1700];
-const picture = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 
 // Drawn once, at the size of a printed card (A6 at about 290 dots to the inch), so what is shown, saved and printed is one picture: the
 // paper and print of an envelope, its stamp, and the code. Phones at the party scan it to send an envelope (or, for a UPI ID, to pay).
@@ -145,50 +144,27 @@ async function drawCard(el: HTMLCanvasElement, look: LetterLook, code: string, w
   const g = el.getContext("2d");
   const shape = qrShape(code);
   if (!g || !shape) return;
-  const stamp = await picture(`/letters/st-${look.stamp}.webp?v=1`);
+  const [paper, card, stamp] = await Promise.all([paint("front", look.paper, 1050), picture("card"), picture(`st-${look.stamp}`), document.fonts.load("100px invite-12"), document.fonts.load("500 60px invite-13")]);
   el.width = W;
   el.height = H;
-  g.fillStyle = look.paper;
-  g.fillRect(0, 0, W, H);
-  const tile = PATTERNS[look.pattern];
-  const url = tileUrl(look.pattern, look.print, 3.4);
-  if (tile && url) {
-    const p = g.createPattern(await picture(url.slice(5, -2)), "repeat");
-    if (p) (g.fillStyle = p), g.fillRect(0, 0, W, H);
-  } else {
-    g.save();
-    g.lineWidth = 46;
-    for (let i = -H; i < W + H; i += 92) (g.strokeStyle = (i / 92) % 2 ? look.print : "#2b4ec2"), g.beginPath(), g.moveTo(i, H), g.lineTo(i + H, 0), g.stroke();
-    g.fillStyle = look.paper;
-    g.fillRect(52, 52, W - 104, H - 104);
-    g.restore();
-  }
-  const [px, py, pw, ph] = [130, 220, W - 260, H - 350];
+  // The paper stood on its end, larger than it is cut, so its own edges aren't seen.
   g.save();
-  g.shadowColor = "rgb(40 20 8 / 0.3)";
-  g.shadowBlur = 44;
-  g.shadowOffsetY = 14;
-  g.fillStyle = "#fffaf0";
-  g.beginPath();
-  g.roundRect(px, py, pw, ph, 46);
-  g.fill();
-  // The stamp, at a tilt over the top of it, its edge of holes.
-  g.translate(W / 2, py + 14);
-  g.rotate(-0.06);
-  g.shadowBlur = 18;
-  g.shadowOffsetY = 6;
-  g.fillStyle = "#fffdf6";
-  g.beginPath();
-  const s = 124;
-  for (let k = 0; k < 4; k++) for (let i = 0; i < 9; i++) { const a = -s + (i * 2 * s) / 9; const m = s / 9; const q = (x: number, y: number): [number, number] => (k === 0 ? [x, y] : k === 1 ? [-y, x] : k === 2 ? [-x, -y] : [y, -x]); const [x0, y0] = q(a, -s); const [x1, y1] = q(a + m * 0.6, -s); const [cx, cy] = q(a + m, -s + m * 0.55); const [x2, y2] = q(a + m * 1.4, -s); if (!k && !i) g.moveTo(x0, y0); g.lineTo(x1, y1); g.quadraticCurveTo(cx, cy, x2, y2); }
-  g.closePath();
-  g.fill();
-  g.shadowColor = "transparent";
-  g.drawImage(stamp, -s + 20, -s + 20, 2 * s - 40, 2 * s - 40);
+  g.translate(W / 2, H / 2);
+  g.rotate(Math.PI / 2);
+  g.drawImage(paper, -H * 0.54, -W * 0.54, H * 1.08, W * 1.08);
   g.restore();
+  const [px, py, pw, ph] = [120, 150, W - 240, H - 300];
+  g.save();
+  g.shadowColor = "rgb(20 12 4 / 0.42)";
+  g.shadowBlur = 40;
+  g.shadowOffsetX = 6;
+  g.shadowOffsetY = 18;
+  g.drawImage(card, px, py, pw, ph);
+  g.restore();
+  g.drawImage(stamp, W / 2 - 118, py + 64, 236, 236);
   g.textAlign = "center";
-  g.fillStyle = "#2c211b";
-  const fit = (text: string, size: number, weight: string, y: number, lines = 1, face = sans) => {
+  g.fillStyle = "#2b2621";
+  const fit = (text: string, size: number, weight: string, y: number, lines: number, face: string) => {
     let k = size;
     let rows: string[] = [];
     for (;;) {
@@ -197,25 +173,24 @@ async function drawCard(el: HTMLCanvasElement, look: LetterLook, code: string, w
       let now = "";
       for (const word of text.split(/\s+/)) { const next = now ? `${now} ${word}` : word; if (now && g.measureText(next).width > pw - 150) (rows.push(now), (now = word)); else now = next; }
       rows.push(now);
-      if ((rows.length <= lines && rows.every((r) => g.measureText(r).width <= pw - 150)) || k < 24) break;
+      if ((rows.length <= lines && rows.every((r) => g.measureText(r).width <= pw - 150)) || k < 26) break;
       k -= 3;
     }
     rows.forEach((r, i) => g.fillText(r, W / 2, y + i * k * 1.12));
     return y + (rows.length - 1) * k * 1.12;
   };
-  const y = fit(words.title, 80, "800", py + 246, 2);
-  const q = 640;
-  const qy = Math.max(y + 60, py + 350);
+  const y = fit(words.title, 104, "400", py + 430, 2, `invite-12, ${sans}`);
+  const q = 560;
+  const qy = Math.max(y + 70, py + 500);
   g.save();
   g.translate(W / 2 - q / 2, qy);
   g.scale(q / shape.size, q / shape.size);
-  g.fillStyle = "#2c211b";
+  g.fillStyle = lightOf(look.paper) < 0.42 ? look.paper : "#2b2621";
   g.fill(new Path2D(shape.path));
   g.restore();
-  fit(words.scan, 44, "700", qy + q + 86, 2);
-  g.globalAlpha = 0.7;
-  words.under.forEach((x, i) => fit(x, 34, "500", qy + q + 146 + i * 46));
-  g.globalAlpha = 1;
+  fit(words.scan, 54, "500", qy + q + 96, 2, `invite-13, ${sans}`);
+  g.fillStyle = "#6b6156";
+  words.under.forEach((x, i) => fit(x, 38, "500", qy + q + 156 + i * 46, 1, `invite-13, ${sans}`));
   el.dataset.drawn = code.slice(0, 6);
 }
 const sans = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif";
@@ -230,7 +205,7 @@ function VenueCard({ gifts, title, link, onClose }: { gifts: PlanGifts; title: s
   const scan = t(way === "upi" ? "chats.plan.giftScan" : "chats.plan.giftScanInvite");
   const said = JSON.stringify({ title, scan, under: way === "upi" ? [gifts.name, upiOf(gifts)].filter(Boolean) : [] });
   useEffect(() => {
-    if (el.current) void drawCard(el.current, READY_LETTERS[at], code, JSON.parse(said)).catch(() => undefined);
+    if (el.current) void drawCard(el.current, LETTER_SETS[at], code, JSON.parse(said)).catch(() => undefined);
   }, [at, code, said]);
   const blob = () => new Promise<Blob | null>((r) => (el.current ? el.current.toBlob(r, "image/png") : r(null)));
   const print = async () => {
@@ -257,9 +232,9 @@ function VenueCard({ gifts, title, link, onClose }: { gifts: PlanGifts; title: s
       <div className="flex flex-col items-center gap-4 pb-6" data-gift-venue>
         {upi && <div className="w-full px-5"><Segmented id="gift-card-way" label={t("chats.plan.giftCard")} value={way} onChange={setWay} options={[{ value: "invite", label: t("chats.plan.giftSend") }, { value: "upi", label: "UPI" }]} /></div>}
         <canvas ref={el} width={W} height={H} role="img" aria-label={`${title}. ${scan}`} className="h-[min(52dvh,480px)] w-auto rounded-[14px] shadow-[0_18px_44px_rgb(0_0_0/0.4)]" />
-        <div role="radiogroup" aria-label={t("chats.plan.giftReady")} className="flex w-full gap-3 overflow-x-auto px-5 py-1.5 [scrollbar-width:none]">
-          {READY_LETTERS.map((e, i) => (
-            <button key={e.id} type="button" role="radio" aria-checked={at === i} aria-label={`${t("chats.plan.giftReady")} ${i + 1}`} onClick={() => { haptic("light"); setAt(i); }} className={cn("size-11 shrink-0 rounded-full transition-[box-shadow,scale] active:scale-90", at === i ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_#fff]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)]")} style={{ backgroundColor: e.paper, backgroundImage: tileUrl(e.pattern, e.print, 0.6) ?? undefined }} data-gift-card-env={i} />
+        <div role="radiogroup" aria-label={t("chats.plan.giftPaper")} className="flex w-full gap-3 overflow-x-auto px-5 py-1.5 [scrollbar-width:none]">
+          {LETTER_SETS.map((e, i) => (
+            <button key={i} type="button" role="radio" aria-checked={at === i} aria-label={`${t("chats.plan.giftPaper")} ${i + 1}`} onClick={() => { haptic("light"); setAt(i); }} className={cn("size-11 shrink-0 overflow-hidden rounded-full transition-[box-shadow,scale] active:scale-90", at === i ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4px_#fff]" : "opacity-90")} data-gift-card-env={i}><Paper part="front" hex={e.paper} w={64} className="size-full object-cover" /></button>
           ))}
         </div>
         <div className="grid w-full grid-cols-2 gap-2.5 px-5">

@@ -52,7 +52,7 @@ import app.parley.android.ui.theme.P
 @Composable
 fun RollText(text: String, style: TextStyle, modifier: Modifier = Modifier, color: Color = P.colors.foreground, weight: FontWeight? = null) {
     val still = LocalReduceMotion.current
-    val st = style.copy(fontFeatureSettings = "tnum")
+    val st = style.copy(fontFeatureSettings = "tnum, lnum")
     Row(modifier.clearAndSetSemantics { contentDescription = text }) {
         text.forEachIndexed { i, ch ->
             key(text.length - i) {

@@ -176,17 +176,17 @@ internal fun GiftTile(id: String, key: String, to: GiftsTo?, list: List<GiftKept
         TileHead(Lucide.mail, title, accent)
         if (mine.isEmpty()) {
             Box(Modifier.fillMaxWidth().height(146.dp).press(scaleTo = 0.98f) { start() }, contentAlignment = Alignment.Center) {
-                val ready = LetterArt.ready
-                Letter(ready[2].second, 150.dp, Modifier.graphicsLayer { translationX = -104.dp.toPx(); translationY = 10.dp.toPx(); rotationZ = -13f }.wrap(150.dp), to = host)
-                Letter(ready[1].second, 150.dp, Modifier.graphicsLayer { translationX = 106.dp.toPx(); translationY = 4.dp.toPx(); rotationZ = 12f }.wrap(150.dp), to = host)
-                Letter(ready[0].second, 184.dp, Modifier.graphicsLayer { rotationZ = -2.5f }, to = host)
+                val sets = LetterArt.sets
+                Letter(sets[1], 150.dp, Modifier.graphicsLayer { translationX = -104.dp.toPx(); translationY = 10.dp.toPx(); rotationZ = -13f }.wrap(150.dp), to = host)
+                Letter(sets[2], 150.dp, Modifier.graphicsLayer { translationX = 106.dp.toPx(); translationY = 4.dp.toPx(); rotationZ = 12f }.wrap(150.dp), to = host)
+                Letter(sets[0], 184.dp, Modifier.graphicsLayer { rotationZ = -2.5f }, to = host)
             }
             Txt(t(if (to?.ways?.isNotEmpty() == true) "chats.plan.giftAsk" else "chats.plan.giftAskNote", "name" to host), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
         } else mine.forEach { g ->
-            val pose = remember(g.id, g.opened) { if (g.opened) LetterPose(turn = 1f, flap = 1f, crack = 1f, wax = 0f) else LetterPose(turn = 1f) }
+            val pose = remember(g.id, g.opened) { if (g.opened) LetterPose(turn = 1f, flap = 1f, crack = 1f) else LetterPose(turn = 1f) }
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(Modifier.padding(top = if (g.opened) 38.dp else 0.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    Letter(g.look, 104.dp, pose = pose) { if (g.opened) Box(Modifier.matchParentSize().clip(RoundedCornerShape(2.dp)).background(CREAM)) }
+                Row(Modifier.padding(top = if (g.opened) 56.dp else 0.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Letter(g.look, 104.dp, pose = pose, opens = g.opened) { if (g.opened) Box(Modifier.matchParentSize().background(CREAM)) }
                     Column(Modifier.weight(1f)) {
                         if (g.cents > 0) Txt(g.price, P.type.title.copy(fontSize = 21.sp, lineHeight = 26.sp, letterSpacing = (-0.4).sp), weight = FontWeight.Bold)
                         else Txt(g.words.ifEmpty { t("chats.plan.giftJustNote") }, P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), weight = FontWeight.Bold, maxLines = 1)

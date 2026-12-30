@@ -128,7 +128,7 @@ internal object GiftBook {
                     val cents = typedAmount(amount)?.let { Math.round(it * Math.pow(10.0, minorDigits(cur).toDouble())) }?.takeIf { it in 1..GIFT_CENTS_MAX } ?: 0
                     Box(Modifier.testTag("gift-cash-add")) { InviteButton(t("chats.plan.giftCash"), enabled = name.isNotBlank() && cents > 0 && !busy) {
                         busy = true
-                        scope.launch { if (onAdd(giftJson(name, cents, cur, LetterArt.ready[0].second, cash = true))) { name = ""; amount = ""; adding = false } else Toasts.show(t("chats.plan.failed")); busy = false }
+                        scope.launch { if (onAdd(giftJson(name, cents, cur, LetterArt.sets[0], cash = true))) { name = ""; amount = ""; adding = false } else Toasts.show(t("chats.plan.failed")); busy = false }
                     } }
                 }
             }
@@ -176,46 +176,37 @@ internal object GiftBook {
     /** The card, at the size of a printed one (1200 by 1700): the paper and print of an envelope, its stamp, and the code. The same picture is shown, saved and shared. */
     internal fun drawCard(look: LetterLook, code: String, title: String, scan: String, under: List<String>): Bitmap {
         val w = 1200; val h = 1700
-        val img = androidx.compose.ui.graphics.ImageBitmap(w, h)
-        val cream = Color(0xFFFFFAF0)
-        val left = 130f; val top = 220f; val wide = w - 260f; val tall = h - 350f
-        val shape = app.parley.android.ui.settings.qrShapeWhole(code)
-        val q = 640f
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val g = android.graphics.Canvas(out)
+        val fine = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        // The paper stood on its end, larger than it is cut, so its own edges aren't seen.
+        LetterArt.paint("front", look.paper, 1050)?.let { p -> g.save(); g.translate(w / 2f, h / 2f); g.rotate(90f); g.drawBitmap(p.asAndroidBitmap(), null, android.graphics.RectF(-h * 0.54f, -w * 0.54f, h * 0.54f, w * 0.54f), fine); g.restore() }
+        val left = 120f; val top = 150f; val wide = w - 240f; val tall = h - 300f
+        for (i in 1..12) g.drawRoundRect(android.graphics.RectF(left - i * 3 + 6, top - i * 3 + 18, left + wide + i * 3 + 6, top + tall + i * 3 + 18), i * 3f, i * 3f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x0B140C04 })
+        LetterArt.picture("card")?.let { g.drawBitmap(it.asAndroidBitmap(), null, android.graphics.RectF(left, top, left + wide, top + tall), fine) }
+        LetterArt.picture("st-" + look.stamp)?.let { g.drawBitmap(it.asAndroidBitmap(), null, android.graphics.RectF(w / 2f - 118, top + 64, w / 2f + 118, top + 300), fine) }
         val most = wide - 150
-        fun layout(text: String, size: Float, weight: Int, lines: Int): android.text.StaticLayout {
-            val p = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF2C211B.toInt(); typeface = android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, weight, false); textSize = size }
+        fun layout(text: String, size: Float, font: Int, lines: Int): android.text.StaticLayout {
+            val p = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF2B2621.toInt(); typeface = runCatching { app.parley.android.ParleyApp.instance.resources.getFont(font) }.getOrNull(); textSize = size }
             while (true) {
                 val l = android.text.StaticLayout.Builder.obtain(text, 0, text.length, p, most.toInt()).setAlignment(android.text.Layout.Alignment.ALIGN_CENTER).setIncludePad(false).build()
-                if (l.lineCount <= lines || p.textSize < 24f) return l
+                if (l.lineCount <= lines || p.textSize < 26f) return l
                 p.textSize -= 3f
             }
         }
-        val name = layout(title, 80f, 800, 2)
-        val nameY = top + 172
-        val qy = maxOf(nameY + name.height + 44, top + 350)
-        androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr, androidx.compose.ui.graphics.Canvas(img), Size(w.toFloat(), h.toFloat())) {
-            drawRect(LetterArt.colour(look.paper))
-            val tile = LetterArt.tile(look.pattern, look.print, 3.4f)
-            if (tile != null) drawRect(tile)
-            else {
-                var x = -h.toFloat(); var i = 0
-                while (x < w + h) { drawLine(if (i % 2 == 0) LetterArt.colour(look.print) else Color(0xFF2B4EC2), Offset(x, h.toFloat()), Offset(x + h, 0f), 46f); x += 130f; i++ }
-                drawRect(LetterArt.colour(look.paper), Offset(52f, 52f), Size(w - 104f, h - 104f))
-            }
-            for (i in 1..9) drawRoundRect(Color(0xFF281408).copy(alpha = 0.035f), Offset(left - i * 4, top - i * 4 + 14), Size(wide + i * 8, tall + i * 8), CornerRadius(46f + i * 4))
-            drawRoundRect(cream, Offset(left, top), Size(wide, tall), CornerRadius(46f))
-            val s = 248f
-            withTransform({ translate(w / 2f - s / 2, top + 14 - s / 2); rotate(-3.4f, Offset(s / 2, s / 2)) }) { stamp(LetterArt.picture("st-" + look.stamp), stampEdge(s), s) }
-            if (shape != null) translate(w / 2f - q / 2, qy) { drawQr(shape, DESK_INK, q) }
+        fun put(l: android.text.StaticLayout, y: Float) { g.save(); g.translate((w - most) / 2, y); l.draw(g); g.restore() }
+        val name = layout(title, 104f, app.parley.android.R.font.invite_12, 2)
+        put(name, top + 326)
+        val q = 560f; val qy = maxOf(top + 326 + name.height + 40, top + 500)
+        app.parley.android.ui.settings.qrShapeWhole(code)?.let { shape ->
+            val img = androidx.compose.ui.graphics.ImageBitmap(q.toInt(), q.toInt())
+            androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(androidx.compose.ui.unit.Density(1f), androidx.compose.ui.unit.LayoutDirection.Ltr, androidx.compose.ui.graphics.Canvas(img), Size(q, q)) { drawQr(shape, if (LetterArt.light(look.paper) < 0.42f) LetterArt.colour(look.paper) else CARD_INK, q) }
+            g.drawBitmap(img.asAndroidBitmap(), w / 2f - q / 2, qy, fine)
         }
-        val out = img.asAndroidBitmap()
-        val g = android.graphics.Canvas(out)
-        fun put(l: android.text.StaticLayout, y: Float, faint: Int = 255) { l.paint.alpha = faint; g.save(); g.translate((w - most) / 2, y); l.draw(g); g.restore() }
-        put(name, nameY)
-        val say = layout(scan, 44f, 700, 2)
-        var y = qy + q + 44
-        put(say, y); y += say.height + 14
-        under.forEach { val l = layout(it, 34f, 500, 1); put(l, y, 180); y += l.height + 4 }
+        val say = layout(scan, 54f, app.parley.android.R.font.invite_13, 2)
+        var y = qy + q + 46
+        put(say, y); y += say.height + 10
+        under.forEach { val l = layout(it, 38f, app.parley.android.R.font.invite_13, 1); l.paint.color = 0xFF6B6156.toInt(); put(l, y); y += l.height + 4 }
         return out
     }
 
@@ -228,7 +219,7 @@ internal object GiftBook {
         val upi = to.code()
         val scan = t(if (way == "upi") "chats.plan.giftScan" else "chats.plan.giftScanInvite")
         var card by remember { mutableStateOf<Bitmap?>(null) }
-        LaunchedEffect(at, way) { card = withContext(Dispatchers.Default) { drawCard(LetterArt.ready[at].second, if (way == "upi" && upi != null) upi else link, title, scan, if (way == "upi") listOf(to.name, to.upi.orEmpty()).filter { it.isNotEmpty() } else emptyList()) } }
+        LaunchedEffect(at, way) { card = withContext(Dispatchers.Default) { drawCard(LetterArt.sets[at], if (way == "upi" && upi != null) upi else link, title, scan, if (way == "upi") listOf(to.name, to.upi.orEmpty()).filter { it.isNotEmpty() } else emptyList()) } }
         suspend fun png() = withContext(Dispatchers.Default) { card?.let { b -> java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() } }
         Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 28.dp).testTag("gift-venue"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (upi != null) Box(Modifier.padding(horizontal = 20.dp)) { app.parley.android.ui.components.Segmented(listOf("invite" to t("chats.plan.giftSend"), "upi" to "UPI"), way) { way = it } }
@@ -236,8 +227,9 @@ internal object GiftBook {
                 card?.let { b -> Image(remember(b) { b.asImageBitmap() }, null, Modifier.fillMaxWidth().aspectRatio(1200f / 1700f), contentScale = ContentScale.Fit) }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                LetterArt.ready.forEachIndexed { i, (_, e) ->
-                    Box(Modifier.size(48.dp).semantics { contentDescription = t("chats.plan.giftReady") + " " + Fmt.number(i + 1); selected = at == i }.press(scaleTo = 0.9f, haptic = true) { at = i }.then(if (at == i) Modifier.border(2.dp, Color.White, CircleShape) else Modifier).padding(5.dp).clip(CircleShape).drawBehind { drawRect(LetterArt.colour(e.paper)); LetterArt.tile(e.pattern, e.print, 0.6f * density)?.let { drawRect(it) } })
+                LetterArt.sets.forEachIndexed { i, e ->
+                    val img = rememberPaper("front", e.paper, 64.dp)
+                    Box(Modifier.size(48.dp).semantics { contentDescription = t("chats.plan.giftPaper") + " " + Fmt.number(i + 1); selected = at == i }.press(scaleTo = 0.9f, haptic = true) { at = i }.then(if (at == i) Modifier.border(1.5.dp, Color.White, CircleShape) else Modifier).padding(5.dp).clip(CircleShape).drawBehind { drawRect(LetterArt.colour(e.paper)); whole(img, Size(size.height * 1.45f, size.height)) })
                 }
             }
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

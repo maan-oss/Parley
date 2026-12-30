@@ -1,6 +1,6 @@
 package app.parley.android.ui.chats
 
-import androidx.compose.ui.geometry.CornerRadius
+import android.graphics.Bitmap
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -36,81 +36,88 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /** How an envelope was made (lib/letter-art.ts LetterLook): the colours as they are written, "#rrggbb". */
-internal data class LetterLook(val paper: String, val print: String, val pattern: String, val lining: String, val inside: String, val stamp: String, val seal: String, val wax: String, val burst: String, val font: Int, val air: Boolean = false) {
-    fun json(): JSONObject = JSONObject().put("paper", paper).put("print", print).put("pattern", pattern).put("lining", lining).put("inside", inside).put("stamp", stamp).put("seal", seal).put("wax", wax).put("burst", burst).put("font", font).apply { if (air) put("air", true) }
+internal data class LetterLook(val paper: String, val liner: String, val stamp: String, val seal: String, val wax: String, val font: Int, val ink: String) {
+    fun json(): JSONObject = JSONObject().put("paper", paper).put("liner", liner).put("stamp", stamp).put("seal", seal).put("wax", wax).put("font", font).put("ink", LetterArt.ink(this))
 }
 
 /** What an envelope is made of, as the website has it: assets/letters, written by scripts/letter-art.mjs. */
 internal object LetterArt {
-    private class Shape(val path: Path, val k: Float, val w: Float)
-    private class Tile(val w: Float, val h: Float, val shapes: List<Shape>)
     private val all: JSONObject by lazy { JSONObject(ParleyApp.instance.assets.open("letters/art.json").bufferedReader().use { it.readText() }) }
     private fun JSONArray.words() = (0 until length()).map { getString(it) }
     private fun JSONArray.objects() = (0 until length()).map { getJSONObject(it) }
-    private fun path(d: String) = PathParser().parsePathString(d).toPath()
 
     val papers by lazy { all.getJSONArray("papers").words() }
+    val liners by lazy { all.getJSONArray("liners").words() }
     val stamps by lazy { all.getJSONArray("stamps").words() }
     val waxes by lazy { all.getJSONArray("waxes").words() }
     val letterings by lazy { all.getJSONArray("letterings").let { a -> (0 until a.length()).map { a.getInt(it) } } }
-    val bursts by lazy { all.getJSONArray("bursts").objects().associate { o -> o.getString("id") to o.getJSONArray("tones").words().map(::colour) } }
-    val inks by lazy { all.getJSONArray("inks").words().map(::colour) }
-    val seals: Map<String, Path> by lazy { all.getJSONArray("seals").objects().associate { it.getString("id") to path(it.getString("d").ifEmpty { "M0 0" }) } }
-    private val tiles: Map<String, Tile> by lazy {
-        all.getJSONArray("patterns").objects().associate { o ->
-            o.getString("id") to Tile(o.optDouble("w", 0.0).toFloat(), o.optDouble("h", 0.0).toFloat(), o.optJSONArray("shapes")?.objects().orEmpty().map { Shape(path(it.getString("d")), it.optDouble("k", 1.0).toFloat(), it.optDouble("w", 0.0).toFloat()) })
-        }
-    }
-    val patterns by lazy { all.getJSONArray("patterns").objects().map { it.getString("id") } }
-    val ready: List<Pair<String, LetterLook>> by lazy { all.getJSONArray("ready").objects().map { it.getString("id") to read(it) } }
+    val inks: Map<String, Color> by lazy { all.getJSONObject("inks").let { o -> o.keys().asSequence().associateWith { colour(o.getString(it)) } } }
+    val pencils by lazy { all.getJSONArray("pencils").words().map(::colour) }
+    val seals: Map<String, Path> by lazy { all.getJSONArray("seals").objects().associate { it.getString("id") to PathParser().parsePathString(it.getString("d").ifEmpty { "M0 0" }).toPath() } }
+    val sets: List<LetterLook> by lazy { all.getJSONArray("sets").objects().map(::read) }
+    /** What drifts out as it opens, by its stamp. */
+    fun dust(l: LetterLook): String = all.getJSONObject("dust").optString(l.stamp, "gold")
 
     private val HEX = Regex("^#[0-9a-fA-F]{6}$")
-    private fun read(v: JSONObject) = LetterLook(v.getString("paper"), v.getString("print"), v.getString("pattern"), v.getString("lining"), v.getString("inside"), v.getString("stamp"), v.getString("seal"), v.getString("wax"), v.getString("burst"), v.getInt("font"), v.optBoolean("air"))
+    private fun read(v: JSONObject) = LetterLook(v.getString("paper"), v.getString("liner"), v.getString("stamp"), v.getString("seal"), v.getString("wax"), v.getInt("font"), v.getString("ink"))
     /** From what someone else sent: anything it doesn't know is something plain (lib/plan-gifts.ts lookFrom). */
     fun of(v: JSONObject?): LetterLook {
-        val d = ready[0].second
+        val d = sets[0]
         if (v == null) return d
         fun hex(k: String, or: String) = v.optString(k).takeIf { HEX.matches(it) }?.lowercase() ?: or
         fun one(k: String, from: Collection<String>, or: String) = v.optString(k).takeIf { it in from } ?: or
-        return LetterLook(hex("paper", d.paper), hex("print", d.print), one("pattern", patterns, "plain"), one("lining", patterns, "plain"), hex("inside", d.inside), one("stamp", stamps, d.stamp), one("seal", seals.keys, "initial"), hex("wax", d.wax), one("burst", bursts.keys, d.burst), v.optInt("font").takeIf { it in letterings } ?: 0, v.optBoolean("air"))
+        return LetterLook(hex("paper", d.paper), one("liner", liners, d.liner), one("stamp", stamps, d.stamp), one("seal", seals.keys, "initial"), hex("wax", d.wax), v.optInt("font", -1).takeIf { it in letterings } ?: d.font, one("ink", inks.keys, "ink"))
     }
 
     fun colour(hex: String): Color = Color(hex.drop(1).toLong(16) or 0xFF000000)
     fun light(hex: String): Float = colour(hex).let { 0.299f * it.red + 0.587f * it.green + 0.114f * it.blue }
-
-    /** What tints the desk an envelope lies on: its paper, or its print when the paper is so dark that it would only make the desk grey. */
-    fun desk(l: LetterLook): String = if (light(l.paper) < 0.3f && light(l.print) > 0.3f) l.print else l.paper
-
-    /** One at random that still reads: the print never too near its paper (gift-stage.tsx shuffled). */
-    fun shuffled(): LetterLook {
-        val paper = papers.random()
-        return LetterLook(paper, papers.filter { abs(light(it) - light(paper)) > 0.24f }.random(), patterns.drop(1).random(), patterns.drop(1).random(), papers.filter { it != paper && light(it) < 0.85f }.random(), stamps.random(), seals.keys.random(), waxes.random(), bursts.keys.random(), letterings.random())
-    }
+    /** What can be read on a paper: foil and ivory on a dark one, inks on a pale one. */
+    fun inksFor(paper: String): List<String> = if (light(paper) < 0.5f) listOf("gold", "silver", "ivory") else listOf("ink", "burgundy", "navy", "gold")
+    fun ink(l: LetterLook): String = inksFor(l.paper).let { if (l.ink in it) l.ink else it[0] }
 
     private val kept = java.util.concurrent.ConcurrentHashMap<String, ImageBitmap>()
-    fun picture(name: String): ImageBitmap? = kept[name] ?: runCatching { ParleyApp.instance.assets.open("letters/$name.webp").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()?.asImageBitmap()?.also { kept[name] = it }
+    fun picture(name: String): ImageBitmap? = kept[name] ?: decode(name)?.asImageBitmap()?.also { kept[name] = it }
+    private fun decode(name: String): Bitmap? = runCatching { ParleyApp.instance.assets.open("letters/$name.webp").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
 
-    private val brushes = object : LinkedHashMap<String, Brush>(32, 0.75f, true) { override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Brush>) = size > 90 }
-    /** A pattern as paint, in one colour, each of its units `k` pixels; null for plain paper. */
-    fun tile(id: String, hex: String, k: Float): Brush? {
-        val t = tiles[id]?.takeIf { it.shapes.isNotEmpty() } ?: return null
-        val w = (t.w * k).roundToInt().coerceAtLeast(2); val h = (t.h * k).roundToInt().coerceAtLeast(2)
-        return synchronized(brushes) {
-            brushes.getOrPut("$id$hex$w") {
-                val img = ImageBitmap(w, h)
-                CanvasDrawScope().draw(Density(1f), LayoutDirection.Ltr, Canvas(img), Size(w.toFloat(), h.toFloat())) {
-                    scale(w / t.w, h / t.h, Offset.Zero) { t.shapes.forEach { s -> drawPath(s.path, colour(hex).copy(alpha = s.k), style = if (s.w > 0) Stroke(s.w, cap = StrokeCap.Round) else androidx.compose.ui.graphics.drawscope.Fill) } }
-                }
-                ShaderBrush(ImageShader(img, TileMode.Repeated, TileMode.Repeated))
+    // ----- Dyeing (letter-paint.ts) -----
+
+    /** The flap's outline, as parts of its envelope's width and height, point down. */
+    private val FLAP = listOf(0f to 0f, 1f to 0f, 0.979f to 0.104f, 0.972f to 0.117f, 0.531f to 0.74f, 0.519f to 0.757f, 0.508f to 0.763f, 0.4995f to 0.765f, 0.49f to 0.763f, 0.48f to 0.757f, 0.468f to 0.74f, 0.027f to 0.117f, 0.02f to 0.104f)
+    private val dyed = object : android.util.LruCache<String, ImageBitmap>(56 * 1024) { override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4 / 1024 }
+    private fun name(part: String, hex: String, px: Int, liner: String) = "$part|$hex|${px.coerceIn(24, 1050)}|$liner"
+    /** A part that is ready, without waiting. */
+    fun had(part: String, hex: String, px: Int, liner: String = ""): ImageBitmap? = dyed.get(name(part, hex, px, liner))
+    /** A part dyed its colour, `px` across, and kept: each is a map of light round mid grey, so every fibre stays, dark or pale. Not for the main thread at full size. */
+    fun paint(part: String, hex: String, px: Int, liner: String = ""): ImageBitmap? {
+        had(part, hex, px, liner)?.let { return it }
+        val w = px.coerceIn(24, 1050); val h = if (part == "wax") w else (w * 0.69f).roundToInt()
+        val out = if (part == "inside") Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888) else {
+            val src = decode(part) ?: return null
+            Bitmap.createScaledBitmap(src, w, h, true).copy(Bitmap.Config.ARGB_8888, true).also { b ->
+                val n = hex.drop(1).toInt(16)
+                // On pale paper the same shade shows more, so it is let in less.
+                val pale = part != "wax" && light(hex) > 0.6f
+                fun through(c: Int) = IntArray(256) { at -> val k = if (pale) 133 + ((at - 128) * 0.62f).roundToInt() else at; (if (k < 128) c * k / 128 else 255 - (255 - c) * (255 - k) / 127).coerceIn(0, 255) }
+                val r = through(n shr 16); val g = through((n shr 8) and 255); val u = through(n and 255)
+                val d = IntArray(w * h); b.getPixels(d, 0, w, 0, 0, w, h)
+                for (i in d.indices) { val p = d[i]; val k = p and 255; d[i] = (p and -0x1000000) or (r[k] shl 16) or (g[k] shl 8) or u[k] }
+                b.setPixels(d, 0, w, 0, 0, w, h)
             }
         }
+        if (part == "inside" || part == "back") {
+            val c = android.graphics.Canvas(out); val fine = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG or android.graphics.Paint.ANTI_ALIAS_FLAG)
+            if (part == "back") c.clipPath(android.graphics.Path().apply { FLAP.forEachIndexed { i, (x, y) -> val a = (0.4995f + (x - 0.4995f) * 0.956f) * w; val b = h - (if (y < 0.001f) 0f else y - 0.027f) * h; if (i == 0) moveTo(a, b) else lineTo(a, b) }; close() })
+            decode("in-$liner")?.let { c.drawBitmap(it, null, android.graphics.RectF(0f, (h - w).toFloat(), w.toFloat(), h.toFloat()), fine) }
+            if (part == "inside") c.drawRect(0f, 0f, w.toFloat(), h.toFloat(), android.graphics.Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, 0f, h * 0.7f, 0x9E180E06.toInt(), 0x42180E06, android.graphics.Shader.TileMode.CLAMP) })
+        }
+        return out.asImageBitmap().also { dyed.put(name(part, hex, px, liner), it) }
     }
 }
 
 // ----- What is drawn on a card (lib/letter-drawing.ts) -----
 
 internal const val CARD_W = 1000f
-internal const val CARD_H = 640f
+internal const val CARD_H = 1400f
 internal class CardLine(val c: Int, val w: Int, val p: List<Offset>) { val path: Path by lazy { soft(p) } }
 
 private fun soft(p: List<Offset>) = Path().apply {
@@ -139,55 +146,37 @@ internal fun thin(p: List<Offset>, near: Float = 3.2f): List<Offset> {
     for (i in 1 until p.size - 1) { val d = abs((b.x - a.x) * (a.y - p[i].y) - (a.x - p[i].x) * (b.y - a.y)) / len; if (d > far) { far = d; at = i } }
     return if (far > near) thin(p.subList(0, at + 1), near).dropLast(1) + thin(p.subList(at, p.size), near) else listOf(a, b)
 }
-internal fun DrawScope.drawing(lines: List<CardLine>) = scale(size.width / CARD_W, size.height / CARD_H, Offset.Zero) { lines.forEach { l -> drawPath(l.path, LetterArt.inks[l.c], style = Stroke(l.w.toFloat(), cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)) } }
+internal fun DrawScope.drawing(lines: List<CardLine>) = scale(size.width / CARD_W, size.height / CARD_H, Offset.Zero) { lines.forEach { l -> drawPath(l.path, LetterArt.pencils[l.c], style = Stroke(l.w.toFloat(), cap = StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round)) } }
 
-// ----- What flies out as one opens (components/parley/letter-fx.ts drawBurst: the same sums) -----
+// ----- What drifts out as one opens (components/parley/letter-fx.ts drawDust: the same sums) -----
 
-internal const val BURST_SECONDS = 4.2f
+internal const val DUST_SECONDS = 4.6f
+private val DUST = mapOf("petals" to listOf(0xFFE9BDB9, 0xFFF3D8D2, 0xFFD99A9A, 0xFFFAEAE4), "snow" to listOf(0xFFFFFFFF, 0xFFF3F6F8, 0xFFE4EBF0), "gold" to listOf(0xFFD9A441, 0xFFF0D48A, 0xFFFFF0C4, 0xFFA9803C)).mapValues { e -> e.value.map { Color(it) } }
 private fun chance(i: Int, k: Int): Float { val x = sin(i * 127.1 + k * 311.7 + 9.2) * 43758.5453; return (x - kotlin.math.floor(x)).toFloat() }
-private val HEART by lazy { Path().apply { moveTo(0f, 0.95f); cubicTo(-1.5f, -0.05f, -1.05f, -1.1f, -0.42f, -0.86f); cubicTo(-0.16f, -0.76f, 0f, -0.5f, 0f, -0.42f); cubicTo(0f, -0.5f, 0.16f, -0.76f, 0.42f, -0.86f); cubicTo(1.05f, -1.1f, 1.5f, -0.05f, 0f, 0.95f); close() } }
 private val PETAL by lazy { Path().apply { moveTo(0f, -1f); cubicTo(1f, -0.7f, 0.8f, 0.7f, 0f, 1f); cubicTo(-0.8f, 0.7f, -1f, -0.7f, 0f, -1f); close() } }
-private val STAR by lazy { Path().apply { for (k in 0 until 10) { val r = if (k % 2 == 1) 0.46f else 1.05f; val q = k * Math.PI / 5 - Math.PI / 2; val x = (cos(q) * r).toFloat(); val y = (sin(q) * r).toFloat(); if (k == 0) moveTo(x, y) else lineTo(x, y) }; close() } }
-private val BALLOON by lazy { Path().apply { moveTo(0f, 1.28f); cubicTo(-1.5f, 0.3f, -1.05f, -1.2f, 0f, -1.2f); cubicTo(1.05f, -1.2f, 1.5f, 0.3f, 0f, 1.28f); close(); moveTo(0f, 1.2f); lineTo(-0.16f, 1.46f); lineTo(0.16f, 1.46f); close() } }
-private val STRING by lazy { Path().apply { moveTo(0f, 1.3f); quadraticTo(0.4f, 2.2f, 0f, 3.1f) } }
 
-/** One moment of it, `t` seconds in, thrown from `from`, on what is drawn here. */
-internal fun DrawScope.burst(kind: String, from: Offset, t: Float) {
-    if (t <= 0f || t >= BURST_SECONDS) return
-    val tones = LetterArt.bursts[kind] ?: return
-    val n = when (kind) { "balloons" -> 16; "gold" -> 130; "bubbles" -> 46; else -> 84 }
-    val up = kind == "balloons" || kind == "bubbles"
-    val soft = kind == "snow" || kind == "petals"
-    val u = density; val w = size.width / u; val h = size.height / u
-    for (i in 0 until n) {
+/** One moment of it, `t` seconds in, let go from `from`. */
+internal fun DrawScope.dust(kind: String, from: Offset, t: Float) {
+    if (t <= 0f || t >= DUST_SECONDS) return
+    val tones = DUST[kind] ?: return
+    val gold = kind == "gold"; val u = density; val w = size.width / u; val h = size.height / u
+    for (i in 0 until if (gold) 110 else if (kind == "snow") 60 else 34) {
         val a = chance(i, 1); val b = chance(i, 2); val c = chance(i, 3); val e = chance(i, 4)
-        val s = t - a * (if (up) 0.7f else 0.12f)
+        val s = t - a * 0.35f
         if (s <= 0f) continue
-        val air = (1 - exp(-3 * s)) / 3
-        val dir = -Math.PI.toFloat() / 2 + (b - 0.5f) * (if (up) 1.7f else 2.5f)
-        val v = (if (up) 260 else 640) + c * (if (up) 260 else 820)
-        val x = from.x / u + cos(dir) * v * air + sin(s * (1.2f + 2 * e) + i) * (if (soft || up) 22 else 9) * min(1f, s)
-        val y = from.y / u + sin(dir) * v * air + (if (up) -(120 + 130 * e) * s else (if (kind == "snow") 60 else if (kind == "petals") 95 else 190) * (0.7f + 0.6f * e) * s * s * (if (soft) 0.55f else 0.62f))
-        val fade = ((BURST_SECONDS - t) / 0.9f).coerceIn(0f, 1f) * min(1f, s / 0.08f)
-        if (y > h + 60 || y < -160 || fade <= 0f) continue
-        val r = (when (kind) { "gold" -> 1.2f + 3 * e; "balloons" -> 17 + 9 * e; "bubbles" -> 6 + 15 * e; "snow" -> 2.4f + 4 * e; else -> 6 + 5 * e }) * (w / 420).coerceIn(0.8f, 1.25f)
-        piece(kind, Offset(x * u, y * u), r * u, tones[i % tones.size], i, s, fade * (if (kind == "gold") 0.6f + 0.4f * sin(i + s * 15) else 1f), a, c)
-    }
-}
-
-/** One piece, `s` seconds into its fall. */
-internal fun DrawScope.piece(kind: String, at: Offset, r: Float, tone: Color, i: Int, s: Float, alpha: Float = 1f, a: Float = chance(i, 1), c: Float = chance(i, 3)) {
-    val o = alpha.coerceIn(0f, 1f)
-    val spin = Math.toDegrees((i + s * (2 + 5 * c) * (if (i % 2 == 1) 1 else -1)).toDouble()).toFloat()
-    fun shape(turn: Float, sx: Float, sy: Float, draw: DrawScope.() -> Unit) = withTransform({ translate(at.x, at.y); rotate(turn, Offset.Zero); scale(sx, sy, Offset.Zero) }, draw)
-    when (kind) {
-        "confetti" -> shape(spin, 1f, cos(s * (5 + 6 * a) + i)) { if (i % 3 != 0) drawRect(tone, Offset(-r * 0.75f, -r * 0.42f), Size(r * 1.5f, r * 0.84f), o) else drawCircle(tone, r * 0.58f, Offset.Zero, o) }
-        "petals" -> shape(spin * 0.5f, r, r * (0.45f + 0.55f * abs(cos(s * 2.4f + i)))) { drawPath(PETAL, tone, o) }
-        "hearts" -> shape(Math.toDegrees(sin(s * 2.0 + i) * 0.5).toFloat(), r * 0.95f, r * 0.95f) { drawPath(HEART, tone, o) }
-        "stars" -> shape(spin * 0.6f, r, r) { drawPath(STAR, tone, o) }
-        "bubbles" -> { drawCircle(tone, r, at, o * 0.28f); drawCircle(tone, r, at, o * 0.9f, Stroke(1.5f * density)); drawArc(Color.White, -149f, 52f, false, at - Offset(r * 0.68f, r * 0.68f), Size(r * 1.36f, r * 1.36f), o * 0.9f, Stroke(2 * density)) }
-        "balloons" -> shape(Math.toDegrees(sin(s * 1.6 + i) * 0.12).toFloat(), r, r) { drawPath(STRING, Color(0xFF6B5A4C), o * 0.55f, Stroke(1.2f * density / r)); drawPath(BALLOON, tone, o * 0.94f); rotate(28f, Offset(-0.42f, -0.55f)) { drawOval(Color.White, Offset(-0.55f, -0.85f), Size(0.26f, 0.6f), o * 0.5f) } }
-        else -> drawCircle(tone, r, at, o)
+        val air = (1 - exp(-2.6f * s)) / 2.6f
+        val dir = -Math.PI.toFloat() / 2 + (b - 0.5f) * 2.3f
+        val v = 260 + c * 620
+        val x = from.x / u + (a - 0.5f) * w * 0.4f + cos(dir) * v * air + sin(s * (1 + 1.4f * e) + i) * (if (gold) 7 else 20) * min(1f, s)
+        val y = from.y / u + sin(dir) * v * air + (if (gold) 46 else 58) * (0.6f + 0.7f * e) * s * s * 0.6f
+        val fade = ((DUST_SECONDS - t) / 1.4f).coerceIn(0f, 1f) * min(1f, s / 0.15f)
+        val o = fade * (if (gold) 0.45f + 0.45f * sin(i + s * 9) else 0.92f)
+        if (y > h + 30 || y < -60 || o <= 0.02f) continue
+        val at = Offset(x * u, y * u); val tone = tones[i % tones.size]
+        if (kind == "petals") {
+            val r = (6 + 5 * e) * u
+            withTransform({ translate(at.x, at.y); rotate(Math.toDegrees((i + s * (0.7f + 1.6f * c) * (if (i % 2 == 1) 1 else -1)).toDouble()).toFloat(), Offset.Zero); scale(r, r * (0.35f + 0.65f * abs(cos(s * 1.9f + i))), Offset.Zero) }) { drawPath(PETAL, tone, o) }
+        } else drawCircle(tone, (if (gold) 0.7f + 1.5f * e * e else 1.5f + 2.6f * e) * u, at, o)
     }
 }
 

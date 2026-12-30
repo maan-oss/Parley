@@ -1,9 +1,9 @@
 // What is drawn on a gift's card, as one short text: lines parted by ";", each its colour and thickness and then its points, on a card 1000
-// across and 640 down. "c:w:x,y,dx,dy,…" in base 36, the first point as it is and the rest as steps from the one before ("z" in front of one
+// across and 1400 down. "c:w:x,y,dx,dy,…" in base 36, the first point as it is and the rest as steps from the one before ("z" in front of one
 // that goes back). The app writes and reads the same (LetterArt.kt).
-export const INKS = ["#2c211b", "#d5382c", "#ef7f2d", "#e9b320", "#2f8f5b", "#2b62d6", "#7a4bc2", "#e8699a"] as const;
+export const INKS = ["#2b2621", "#7c1f29", "#b5553c", "#b08a4a", "#1f4636", "#22335e", "#5b3a57", "#c98f97"] as const;
 export const CARD_W = 1000;
-export const CARD_H = 640;
+export const CARD_H = 1400;
 export interface Line {
   c: number;
   w: number;

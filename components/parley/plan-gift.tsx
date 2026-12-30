@@ -9,7 +9,7 @@ import { BookHeart, Check, HandHeart, Mail, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/money";
 import type { Gift, GiftKept, GiftReply, PlanGifts } from "@/lib/plan-gifts";
-import { READY_LETTERS } from "@/lib/letter-art";
+import { LETTER_SETS } from "@/lib/letter-art";
 import { useI18n } from "./i18n";
 import { lazyPart } from "./lazy";
 import { Letter } from "./letter";
@@ -22,7 +22,7 @@ const OpenStage = lazyPart(() => import("./gift-stage").then((m) => m.OpenStage)
 const GiftBook = lazyPart(() => import("./gift-book").then((m) => m.GiftBook));
 
 const SHUT = { turn: 1 };
-const OPEN = { turn: 1, flap: 1, crack: 1, wax: 0 };
+const OPEN = { turn: 1, flap: 1, crack: 1 };
 // How each of a few lies in the pile.
 const LIE = [[0, 0, -3], [-34, -14, 8], [38, -10, -11], [-14, -30, -6], [22, -34, 13]] as const;
 
@@ -102,9 +102,9 @@ export function PlanGift({ id, planKey, gifts, list, me, isMaker, host, planTitl
           <>
             <TileHead id="plan-gift" icon={Mail}>{title}</TileHead>
             <button type="button" onClick={() => setGiving(true)} tabIndex={-1} aria-hidden className="relative -mx-5 grid h-[150px] place-items-center overflow-hidden">
-              <span className="absolute -translate-x-[104px] translate-y-3 -rotate-[13deg]"><Letter look={READY_LETTERS[2]} w={150} to={host} /></span>
-              <span className="absolute translate-x-[106px] translate-y-1 rotate-[12deg]"><Letter look={READY_LETTERS[1]} w={150} to={host} /></span>
-              <span className="absolute translate-y-1 rotate-[-2.5deg]"><Letter look={READY_LETTERS[0]} w={184} to={host} /></span>
+              <span className="absolute -translate-x-[104px] translate-y-3 -rotate-[13deg]"><Letter look={LETTER_SETS[1]} w={150} to={host} /></span>
+              <span className="absolute translate-x-[106px] translate-y-1 rotate-[12deg]"><Letter look={LETTER_SETS[2]} w={150} to={host} /></span>
+              <span className="absolute translate-y-1 rotate-[-2.5deg]"><Letter look={LETTER_SETS[0]} w={184} to={host} /></span>
             </button>
             <p className="px-2 text-center text-[15px] leading-snug text-balance">{t(gifts?.ways?.length ? "chats.plan.giftAsk" : "chats.plan.giftAskNote", { name: host })}</p>
           </>
@@ -113,8 +113,8 @@ export function PlanGift({ id, planKey, gifts, list, me, isMaker, host, planTitl
             <TileHead id="plan-gift" icon={Mail}>{title}</TileHead>
             {mine.map((g) => (
               <div key={g.id} className="flex flex-col gap-3" data-gift-mine={g.reply.got ? "got" : g.reply.opened ? "opened" : "sent"}>
-                <div className={cn("flex items-center gap-4", g.reply.opened && "pt-9")}>
-                  <Letter look={g.look} w={104} pose={g.reply.opened ? OPEN : SHUT} card={g.reply.opened ? <span className="absolute inset-0 rounded-[2px] bg-[#fffaf0]" /> : undefined} />
+                <div className={cn("flex items-center gap-4", g.reply.opened && "pt-14")}>
+                  <Letter look={g.look} w={104} pose={g.reply.opened ? OPEN : SHUT} card={g.reply.opened ? <span className="absolute inset-0 bg-[#fdf8ee]" /> : undefined} />
                   <div className="min-w-0 flex-1">
                     <p className={cn("truncate font-bold tracking-[-0.02em]", g.cents ? "text-[21px] leading-[26px]" : "text-[16px] leading-[22px]")} dir="auto">{g.cents ? formatPrice(g.cents, g.cur, locale) : (g.words ?? t("chats.plan.giftJustNote"))}</p>
                     <p className={cn("flex items-center gap-1.5 text-[14px] leading-snug", g.reply.got ? "text-[#7ee2a0]" : "text-muted-foreground")}>

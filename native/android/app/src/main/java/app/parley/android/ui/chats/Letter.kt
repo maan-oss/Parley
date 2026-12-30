@@ -24,6 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,36 +76,39 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// An envelope as its sender made it, and the card in it (components/parley/letter.tsx, letter.css): paper and print, a stamp, an address,
-// wax. How it lies is a LetterPose, moved by a clock or by a finger.
+// An envelope as its sender made it, and the card in it (components/parley/letter.tsx, letter.css): photographs of paper, wax and stamps, dyed
+// once (LetterArt.paint) and moved as pictures. How it lies is a LetterPose, moved by a clock or by a finger.
 
-internal val DESK_INK = Color(0xFF2C211B)
-private val WARM = Color(0xFF28160A)
-internal val CREAM = Color(0xFFFFFAF0)
+internal val DESK_INK = Color(0xFF231D17)
+internal val CARD_INK = Color(0xFF2B2621)
+internal val SOFT_INK = Color(0xFF6B6156)
+internal val CREAM = Color(0xFFFDF8EE)
 
 internal class LetterPose(turn: Float = 0f, flap: Float = 0f, card: Float = 0f, crack: Float = 0f, wax: Float = 1f, mark: Float = 0f) {
     /** 0 its front, 1 its back. */
     var turn by mutableFloatStateOf(turn)
     /** 0 shut, 1 open. */
     var flap by mutableFloatStateOf(flap)
-    /** 0 in it, 1 drawn up; 2 over it, on its way in. */
+    /** 0 in it, 1 drawn up. */
     var card by mutableFloatStateOf(card)
-    /** The wax breaking. */
+    /** The wax broken across: half of it goes with the flap. */
     var crack by mutableFloatStateOf(crack)
     /** 0 not there yet, 1 pressed. */
     var wax by mutableFloatStateOf(wax)
     /** The postmark. */
     var mark by mutableFloatStateOf(mark)
+    /** 0 on the desk, 1 held over it. */
+    var lift by mutableFloatStateOf(0f)
     /** The whole of it knocked down as something lands on it: 0 to 1 and back. */
     var jolt by mutableFloatStateOf(0f)
 
-    /** Opened by how far it has been pulled: the wax goes first, then the flap, then the card (letter-fx.ts pulled). */
+    /** Opened by how far it has been pulled: the wax breaks across, the flap lifts with its half of it, then the card comes up (letter-fx.ts pulled). */
     fun pulled(x: Float) {
         fun part(a: Float, b: Float) = InOut.transform(((x - a) / (b - a)).coerceIn(0f, 1f))
-        crack = part(0.12f, 0.42f); flap = part(0.2f, 0.58f); card = part(0.5f, 1f)
+        crack = part(0.06f, 0.2f); flap = part(0.12f, 0.62f); card = part(0.5f, 1f)
     }
     suspend fun knock() { animate(0f, 1f, animationSpec = tween(90)) { v, _ -> jolt = v }; animate(1f, 0f, animationSpec = tween(170)) { v, _ -> jolt = v } }
-    suspend fun mend(from: Float) = animate(from, 0f, animationSpec = tween(240)) { v, _ -> pulled(v) }
+    suspend fun mend(from: Float) = animate(from, 0f, animationSpec = tween(340, easing = InOut)) { v, _ -> pulled(v) }
 }
 internal val InOut = Easing { x -> if (x < 0.5f) 4 * x * x * x else 1 - (-2 * x + 2).let { it * it * it } / 2 }
 internal val EaseOut = Easing { x -> 1 - (1 - x).let { it * it * it } }
@@ -111,175 +117,178 @@ internal suspend fun glide(from: Float, to: Float, ms: Int, by: Easing = InOut, 
 
 /** What the postmark says: the plan's day. */
 internal class Postmark(val day: String, val month: String)
-
 internal fun initialOf(name: String): String = name.trim().firstOrNull { it.isLetter() }?.uppercase().orEmpty()
-private fun insideGround(l: LetterLook) = if (l.lining == "plain") LetterArt.colour(l.inside) else if (LetterArt.light(l.inside) > 0.74f) Color(0xFF4F4136) else Color(0xFFFFF6E6)
 
-private fun DrawScope.paper(ground: Color, tile: Brush?, size: Size = this.size) { drawRect(ground, size = size); if (tile != null) drawRect(tile, size = size) }
-private fun DrawScope.grain(img: ImageBitmap?) {
-    if (img == null) return
-    val k = max(size.width * 1.1f / img.width, size.height / img.height)
-    val w = (size.width / k).roundToInt().coerceIn(1, img.width); val h = (size.height / k).roundToInt().coerceIn(1, img.height)
-    drawImage(img, IntOffset((img.width - w) / 2, (img.height - h) / 2), IntSize(w, h), IntOffset.Zero, IntSize(size.width.roundToInt(), size.height.roundToInt()), alpha = 0.5f, blendMode = BlendMode.Multiply)
+/** The hands a name or a card is written in, evened out: a script's small letters are small. */
+internal fun letterStyle(font: Int, size: Float, line: Float = 1.2f): TextStyle {
+    val k = when (font) { 13 -> 0.86f; 6 -> 0.68f; 3 -> 0.56f; 0 -> 0.62f; else -> 1f }
+    val base = P_BODY.copy(fontSize = (size * k).sp, lineHeight = (size * k * line).sp, letterSpacing = 0.sp)
+    return when (font) {
+        13 -> base.copy(fontFamily = inviteFont(13), fontWeight = FontWeight.Normal)
+        6 -> base.copy(fontFamily = inviteFont(6), fontWeight = FontWeight.Bold, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic)
+        3 -> base.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace, fontWeight = FontWeight.Medium, letterSpacing = (-0.03f * size * k).sp)
+        0 -> base.copy(fontFamily = P_FAMILY, fontWeight = FontWeight.SemiBold, letterSpacing = (-0.02f * size * k).sp)
+        else -> base.copy(fontFamily = inviteFont(12), fontWeight = FontWeight.Normal)
+    }
 }
-/** The stripes round an airmail envelope. */
-private fun DrawScope.airmail(print: Color, other: Color) {
-    val w = size.width; val m = w * 0.028f; val step = w * 0.0535f
-    val edge = Path.combine(PathOperation.Difference, Path().apply { addRect(Rect(Offset.Zero, size)) }, Path().apply { addRect(Rect(m, m, w - m, size.height - m)) })
-    clipPath(edge) { var x = -size.height; var i = 0; while (x < w + size.height) { drawLine(if (i % 2 == 0) print else other, Offset(x, size.height), Offset(x + size.height, 0f), w * 0.019f); x += step; i++ } }
-}
-/** A stamp's paper, its edge of holes; `s` across. */
-internal fun stampEdge(s: Float, n: Int = 9): Path {
-    val holes = Path(); val step = s / n; val r = step * 0.31f
-    for (i in 0..n) for (o in listOf(Offset(i * step, 0f), Offset(i * step, s), Offset(0f, i * step), Offset(s, i * step))) holes.addOval(Rect(o, r))
-    return Path.combine(PathOperation.Difference, Path().apply { addRect(Rect(0f, 0f, s, s)) }, holes)
-}
-internal fun DrawScope.stamp(img: ImageBitmap?, edge: Path, s: Float) {
-    translate(0f, s * 0.012f) { drawPath(edge, WARM.copy(alpha = 0.22f)) }
-    drawPath(edge, Color(0xFFFFFDF6))
-    val m = s * 0.085f
-    if (img != null) drawImage(img, IntOffset.Zero, IntSize(img.width, img.height), IntOffset(m.roundToInt(), m.roundToInt()), IntSize((s - 2 * m).roundToInt(), (s - 2 * m).roundToInt()))
+private val P_BODY = TextStyle()
+private val P_FAMILY get() = app.parley.android.ui.theme.Inter
+
+/** What a name is written with: foil is a run of light over metal, an ink one colour. */
+internal fun inkPaint(ink: String): Brush = when (ink) {
+    "gold" -> Brush.linearGradient(0f to Color(0xFF94703A), 0.18f to Color(0xFFECD498), 0.34f to Color(0xFFBD9149), 0.5f to Color(0xFFF7E8BD), 0.64f to Color(0xFFAE833F), 0.82f to Color(0xFFE5C886), 1f to Color(0xFF96713A))
+    "silver" -> Brush.linearGradient(0f to Color(0xFF8D9298), 0.18f to Color(0xFFECEEF0), 0.34f to Color(0xFFA9AEB4), 0.5f to Color(0xFFFAFBFB), 0.64f to Color(0xFF9AA0A7), 0.82f to Color(0xFFDFE2E5), 1f to Color(0xFF90959B))
+    else -> androidx.compose.ui.graphics.SolidColor(LetterArt.inks[ink] ?: CARD_INK)
 }
 
-private val POCKET = GenericShape { s, _ -> moveTo(0f, 0f); lineTo(s.width / 2, s.height * 0.56f); lineTo(s.width, 0f); lineTo(s.width, s.height); lineTo(0f, s.height); close() }
-private fun flapPath(s: Size) = Path().apply { moveTo(0f, 0f); lineTo(s.width, 0f); lineTo(s.width * 0.54f, s.height * 0.95f); quadraticTo(s.width * 0.5f, s.height * 1.02f, s.width * 0.46f, s.height * 0.95f); close() }
-/** Where the wax breaks: its left piece, and the rest. */
-private fun broken(s: Float, left: Boolean) = Path().apply {
-    val line = listOf(0.54f to -0.1f, 0.46f to 0.2f, 0.57f to 0.44f, 0.44f to 0.7f, 0.51f to 1.1f)
-    moveTo(if (left) -0.1f * s else 1.1f * s, -0.1f * s); line.forEach { lineTo(it.first * s, it.second * s) }; lineTo(if (left) -0.1f * s else 1.1f * s, 1.1f * s); close()
-}
-
-/** An envelope `w` wide and two thirds of that tall. Small ones leave out what couldn't be read. */
+/** One part of it, dyed: at once when it is small or has been before, else as soon as it is done, what was there staying till then. */
 @Composable
-internal fun Letter(look: LetterLook, w: Dp, modifier: Modifier = Modifier, to: String = "", from: String = "", mark: Postmark? = null, pose: LetterPose = remember { LetterPose() }, card: @Composable BoxScope.() -> Unit = {}) {
-    val h = w * 0.6667f
+internal fun rememberPaper(part: String, hex: String, w: Dp, liner: String = "", on: Boolean = true): ImageBitmap? {
+    val px = with(LocalDensity.current) { w.roundToPx() }
+    var last by remember { mutableStateOf<ImageBitmap?>(null) }
+    if (!on) return null
+    val now = remember(part, hex, px, liner) { if (px < 260) LetterArt.paint(part, hex, px, liner) else LetterArt.had(part, hex, px, liner) }
+    LaunchedEffect(part, hex, px, liner) { last = now ?: kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { LetterArt.paint(part, hex, px, liner) } }
+    return now ?: last
+}
+internal fun DrawScope.whole(img: ImageBitmap?, size: Size = this.size, alpha: Float = 1f) { if (img != null) drawImage(img, IntOffset.Zero, IntSize(img.width, img.height), IntOffset.Zero, IntSize(size.width.roundToInt(), size.height.roundToInt()), alpha = alpha, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium) }
+
+/** An envelope `w` wide. Small ones leave out what couldn't be read; one that `opens` has its inside too. */
+@Composable
+internal fun Letter(look: LetterLook, w: Dp, modifier: Modifier = Modifier, to: String = "", from: String = "", mark: Postmark? = null, pose: LetterPose = remember { LetterPose() }, opens: Boolean = false, card: @Composable BoxScope.() -> Unit = {}) {
+    val h = w * 0.69f
     val small = w < 130.dp
-    val paper = LetterArt.colour(look.paper)
-    val grain = remember(small) { if (small) null else InviteArt.open("paper")?.let { it.asImageBitmap() } }
-    val round = RoundedCornerShape(w * 0.018f)
-    val ink = if (LetterArt.light(look.paper) < 0.5f) CREAM else DESK_INK
     val back = pose.turn > 0.5f
-    val measure = rememberTextMeasurer()
-    Box(modifier.size(w, h).graphicsLayer { cameraDistance = 14f; translationY = pose.jolt * 5.dp.toPx(); val k = 1f - 0.012f * pose.jolt; scaleX = k; scaleY = k; val a = pose.turn; rotationY = if (a <= 0.5f) a * 180f else (a - 1f) * 180f }) {
-        if (!back) {
-            Box(Modifier.fillMaxSize().shadow(w * 0.035f, round, spotColor = WARM, ambientColor = WARM).clip(round).drawWithCache {
-                val tile = LetterArt.tile(look.pattern, look.print, size.width / 330f)
-                val s = size.width * 0.2f; val edge = stampEdge(s); val img = LetterArt.picture("st-" + look.stamp)
-                onDrawBehind {
-                    paper(paper, tile)
-                    if (look.air) airmail(LetterArt.colour(look.print), if (look.print == "#2b4ec2") Color(0xFFC8293A) else Color(0xFF2B4EC2))
-                    grain(grain)
-                    withTransform({ translate(size.width * 0.945f - s, size.height * 0.075f); rotate(2.5f, Offset(s / 2, s / 2)) }) { stamp(img, edge, s) }
+    val ground = LetterArt.colour(look.paper)
+    val shadow = remember { LetterArt.picture("shadow") }
+    val both = opens || back; val face = opens || !back
+    val front = rememberPaper("front", look.paper, w, on = face)
+    val pocket = rememberPaper("pocket", look.paper, w, on = both); val flap = rememberPaper("flap", look.paper, w, on = both)
+    val inside = rememberPaper("inside", look.paper, w, look.liner, on = opens); val lining = rememberPaper("back", look.paper, w, look.liner, on = opens)
+    Box(modifier.size(w, h).graphicsLayer { translationY = pose.jolt * 3.dp.toPx() }) {
+        Canvas(Modifier.fillMaxSize()) {
+            if (shadow == null) return@Canvas
+            // Thinner as it turns edge on; softer and further off as it is lifted.
+            val wide = abs(kotlin.math.cos(pose.turn * Math.PI)).toFloat().coerceAtLeast(0.05f); val k = 1f + pose.lift * 0.05f
+            withTransform({ scale(wide * k, k, center); translate(-size.width * 0.1765f, -size.height * 0.17f + pose.lift * size.width * 0.05f) }) { whole(shadow, Size(size.width * 1.353f, size.height * 1.617f), 1f - pose.lift * 0.45f) }
+        }
+        Box(Modifier.fillMaxSize().graphicsLayer { cameraDistance = 15f; val a = pose.turn; rotationY = if (a <= 0.5f) a * 180f else (a - 1f) * 180f }) {
+            if (!back) {
+                val stamp = remember(look.stamp) { LetterArt.picture("st-" + look.stamp) }
+                Canvas(Modifier.fillMaxSize()) {
+                    drawRect(ground); whole(front)
+                    val s = size.width * 0.205f
+                    withTransform({ translate(size.width * 0.956f - s, size.height * 0.06f); rotate(1.2f, Offset(s / 2, s / 2)) }) { whole(stamp, Size(s, s)) }
                 }
-            })
-            if (mark != null && !small) Canvas(Modifier.fillMaxSize()) {
-                if (pose.mark <= 0f) return@Canvas
-                val u = size.width * 0.3f / 150f
-                withTransform({ translate(size.width * 0.53f, size.height * 0.1125f); scale(u, u, Offset.Zero); rotate(-7f, Offset(112f, 40f)); val k = 1.7f - 0.7f * pose.mark; scale(k, k, Offset(112f, 40f)) }) {
-                    val c = ink.copy(alpha = pose.mark.coerceIn(0f, 1f) * 0.64f); val line = Stroke(1.8f)
-                    drawCircle(c, 32f, Offset(112f, 40f), style = line); drawCircle(c, 21.5f, Offset(112f, 40f), style = line)
-                    for (y in listOf(20f, 33f, 46f, 59f)) drawPath(Path().apply { moveTo(2f, y); var x = 2f; for (i in 0 until 4) { quadraticTo(x + 4.5f, y - 3.5f, x + 9f, y); quadraticTo(x + 13.5f, y + 3.5f, x + 18f, y); x += 18f } }, c, style = line)
-                    fun say(t: String, fs: Float, y: Float) { val r = measure.measure(t, TextStyle(color = c, fontSize = (fs / density / fontScale).sp, fontWeight = FontWeight.ExtraBold), maxLines = 1, softWrap = false); drawText(r, topLeft = Offset(112f - r.size.width / 2f, y - r.size.height / 2f)) }
-                    say(mark.day, 13f, 35.5f); say(mark.month, 8f, 47f)
+                if (mark != null && !small) Mark(mark, pose, LetterArt.light(look.paper) < 0.5f)
+                if (to.isNotEmpty() && !small) Box(Modifier.offset(w * 0.09f, h * 0.42f).size(w * 0.83f, h * 0.44f), contentAlignment = Alignment.CenterStart) {
+                    val fit = min(1f, 15f / to.length)
+                    androidx.compose.foundation.text.BasicText(to, style = letterStyle(look.font, w.value * 0.132f * fit).copy(brush = inkPaint(LetterArt.ink(look))), maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = w * 0.015f, vertical = w * 0.012f))
                 }
-            }
-            if (to.isNotEmpty() && !small) {
-                val plate = look.pattern != "plain"
-                val fs = w.value * 0.066f
-                Column(
-                    Modifier.offset(w * 0.085f, h * 0.48f).widthIn(max = w * 0.66f).then(if (plate) Modifier.graphicsLayer { rotationZ = -1.6f }.shadow(1.dp, RoundedCornerShape(w * 0.012f)).background(CREAM, RoundedCornerShape(w * 0.012f)).padding(horizontal = (fs * 0.72f).dp, vertical = (fs * 0.42f).dp) else Modifier),
-                ) {
-                    Txt(to, planTitleStyle(look.font, P.type.body.copy(fontSize = fs.sp, lineHeight = (fs * 1.16f).sp, letterSpacing = 0.sp)), color = if (plate) DESK_INK else ink, maxLines = 2)
-                    if (from.isNotEmpty()) Txt(from, P.type.footnote.copy(fontSize = (fs * 0.54f).sp, lineHeight = (fs * 0.78f).sp), color = (if (plate) DESK_INK else ink).copy(alpha = 0.74f), weight = FontWeight.Medium, maxLines = 1)
-                }
-            }
-        } else {
-            val open = pose.flap > 0.51f
-            Box(Modifier.fillMaxSize().padding(0.75.dp).shadow(w * 0.035f, round, spotColor = WARM, ambientColor = WARM).clip(round).drawWithCache { val tile = LetterArt.tile(look.lining, look.inside, size.width / 330f * 0.8f); onDrawBehind { paper(insideGround(look), tile); drawRect(Brush.verticalGradient(0f to WARM.copy(alpha = 0.24f), 0.4f to Color.Transparent)) } })
-            val flap = @Composable {
-                Box(Modifier.fillMaxWidth().height(h * 0.64f).graphicsLayer { transformOrigin = TransformOrigin(0.5f, 0f); scaleY = 1f - 1.96f * pose.flap }.drawWithCache {
-                    val p = flapPath(size)
-                    val out = LetterArt.tile(look.pattern, look.print, size.width / 330f); val inn = LetterArt.tile(look.lining, look.inside, size.width / 330f * 0.8f)
-                    onDrawBehind {
-                        if (!open) for (i in 1..3) translate(0f, i * 0.9.dp.toPx()) { drawPath(p, WARM.copy(alpha = 0.11f)) }
-                        clipPath(p) { if (open) paper(insideGround(look), inn) else { paper(paper, out); grain(grain); drawRect(Color.White.copy(alpha = 0.05f)) } }
+            } else {
+                val open = pose.flap > 0.5f
+                if (opens) {
+                    Canvas(Modifier.fillMaxSize()) { whole(inside) }
+                    if (open) Canvas(Modifier.fillMaxSize().offset(y = -h).graphicsLayer { transformOrigin = TransformOrigin(0.5f, 1f); cameraDistance = 12f; rotationX = (1f - pose.flap) * -180f }) { whole(lining) }
+                    // The card stands taller than its envelope: what of it is below the pocket isn't there to be seen.
+                    if (pose.flap > 0.02f) Box(Modifier.offset(y = w * -1.2f).requiredSizeTop(w, w * 1.89f - 1.5.dp).clipToBounds()) {
+                        Box(Modifier.align(Alignment.TopCenter).offset(y = w * 1.225f).size(w * 0.865f, w * 1.211f).graphicsLayer { translationY = -pose.card * w.toPx() * 1.06f }, content = card)
                     }
-                })
+                }
+                val shade = remember { LetterArt.picture("shade") }
+                Canvas(Modifier.fillMaxSize()) { whole(pocket); val o = 1f - pose.flap * 2.4f; if (o > 0f) whole(shade, alpha = o) }
+                if (!open) Box(Modifier.fillMaxSize().graphicsLayer { transformOrigin = TransformOrigin(0.5f, 0f); cameraDistance = 12f; rotationX = pose.flap * 180f }) {
+                    Canvas(Modifier.fillMaxSize()) { whole(flap) }
+                    if (pose.crack > 0f) Wax(look, w, if (small) "" else initialOf(from), small, pose, up = true)
+                }
+                Wax(look, w, if (small) "" else initialOf(from), small, pose, up = false)
             }
-            if (open) flap()
-            Box(Modifier.align(Alignment.TopCenter).offset(y = h * 0.05f).size(w * 0.9f, h * 0.9f).graphicsLayer { translationY = -pose.card * size.height * 0.62f }, content = card)
-            Box(Modifier.fillMaxSize().clip(round).clip(POCKET).drawWithCache {
-                val tile = LetterArt.tile(look.pattern, look.print, size.width / 330f)
-                val a = Path().apply { moveTo(0f, 0f); lineTo(size.width * 0.52f, size.height * 0.58f); lineTo(0f, size.height); close() }
-                val b = Path().apply { moveTo(size.width, 0f); lineTo(size.width * 0.48f, size.height * 0.58f); lineTo(size.width, size.height); close() }
-                val c = Path().apply { moveTo(0f, size.height); lineTo(size.width / 2, size.height * 0.47f); lineTo(size.width, size.height); close() }
-                onDrawBehind { paper(paper, tile); grain(grain); drawPath(a, WARM.copy(alpha = 0.07f)); drawPath(b, WARM.copy(alpha = 0.13f)); drawPath(c, Brush.verticalGradient(0.47f to Color.White.copy(alpha = 0.28f), 1f to Color.White.copy(alpha = 0.04f))) }
-            })
-            if (!open) flap()
-            if (pose.wax > 0f && pose.crack < 1f) Wax(look, w * 0.25f, if (small) "" else initialOf(from), small, pose, Modifier.align(Alignment.TopCenter).offset(y = h * 0.6f - w * 0.125f))
         }
     }
 }
+/** Its own size, laid from its top left corner whatever its place would allow. */
+private fun Modifier.requiredSizeTop(w: Dp, h: Dp): Modifier = this.wrapContentSize(Alignment.TopStart, unbounded = true).size(w, h)
 
 @Composable
-private fun Wax(look: LetterLook, s: Dp, initial: String, plain: Boolean, pose: LetterPose, modifier: Modifier) {
-    val wax = LetterArt.colour(look.wax)
-    val press = lerp(wax, Color.Black, 0.52f)
-    val img = remember { LetterArt.picture("wax") }
+private fun Mark(mark: Postmark, pose: LetterPose, dark: Boolean) {
     val measure = rememberTextMeasurer()
-    Canvas(modifier.size(s).graphicsLayer { val k = 2.3f - 1.3f * pose.wax; scaleX = k; scaleY = k; rotationZ = (1 - pose.wax) * -20f; alpha = min(1f, pose.wax * 2.5f) }) {
-        val side = size.width; val c = pose.crack
-        fun whole() {
-            if (img != null) {
-                val to = IntSize(side.roundToInt(), side.roundToInt())
-                for (i in 1..3) drawImage(img, IntOffset.Zero, IntSize(img.width, img.height), IntOffset(0, (i * side * 0.013f).roundToInt()), to, alpha = 0.13f, colorFilter = ColorFilter.tint(Color(0xFF280E08)))
-                drawImage(img, IntOffset.Zero, IntSize(img.width, img.height), IntOffset.Zero, to, colorFilter = ColorFilter.tint(wax, BlendMode.Modulate))
-            }
-            if (plain) return
-            if (look.seal == "initial") {
-                val r = measure.measure(initial, TextStyle(fontFamily = inviteFont(5), fontWeight = FontWeight.Bold, fontSize = (side * 0.37f / density / fontScale).sp))
-                val at = Offset((side - r.size.width) / 2f, (side - r.size.height) / 2f)
-                drawText(r, Color.White.copy(alpha = 0.5f), at + Offset(0f, side * 0.012f)); drawText(r, press, at)
-            } else LetterArt.seals[look.seal]?.let { p -> withTransform({ translate(side * 0.3f, side * 0.3f); scale(side * 0.4f / 24f, side * 0.4f / 24f, Offset.Zero) }) { translate(0f, 0.9f) { drawPath(p, Color.White.copy(alpha = 0.5f)) }; drawPath(p, press) } }
+    Canvas(Modifier.fillMaxSize()) {
+        if (pose.mark <= 0f) return@Canvas
+        val u = size.width * 0.31f / 150f
+        // Struck across paper and stamp alike: dark where it is on the stamp, and what can be seen where it is on the paper.
+        val stamp = Path().apply { addRect(androidx.compose.ui.geometry.Rect(size.width * 0.766f, size.height * 0.082f, size.width * 0.946f, size.height * 0.338f)) }
+        fun struck(ink: Color) = withTransform({ translate(size.width * 0.535f, size.height * 0.065f); scale(u, u, Offset.Zero); rotate(-8f, Offset(112f, 36f)); val k = 1.5f - 0.5f * pose.mark; scale(k, k, Offset(112f, 36f)) }) {
+            val c = ink.copy(alpha = pose.mark.coerceIn(0f, 1f) * 0.68f); val line = Stroke(1.15f)
+            drawCircle(c, 31f, Offset(113f, 36f), style = line); drawCircle(c, 21f, Offset(113f, 36f), style = line)
+            for (y in listOf(14f, 25f, 36f, 47f, 58f)) drawPath(Path().apply { moveTo(0f, y); for (i in 0 until 4) { quadraticTo(i * 20f + 5f, y - 3f, i * 20f + 10f, y); quadraticTo(i * 20f + 15f, y + 3f, i * 20f + 20f, y) } }, c, style = line)
+            fun say(t: String, fs: Float, y: Float) { val r = measure.measure(t, TextStyle(color = c, fontFamily = inviteFont(13), fontSize = (fs / density / fontScale).sp), maxLines = 1, softWrap = false); drawText(r, topLeft = Offset(113f - r.size.width / 2f, y - r.size.height / 2f)) }
+            say(mark.day, 17f, 32f); say(mark.month, 9.5f, 45f)
         }
-        if (c <= 0f) whole()
-        else for (left in listOf(true, false)) {
-            val dir = if (left) -1f else 1f
-            val o = (2.4f - 2.4f * c).coerceIn(0f, 1f)
-            val go: DrawScope.() -> Unit = { clipPath(broken(side, left)) { whole() } }
-            drawContext.canvas.saveLayer(Rect(-side * 2, -side, side * 3, side * 6), androidx.compose.ui.graphics.Paint().apply { alpha = o })
-            withTransform({ translate(dir * c * side * 0.49f, c * c * side * 3.4f); rotate(dir * c * 78f, Offset(side / 2, side / 2)) }, go)
-            drawContext.canvas.restore()
-        }
+        if (!dark) struck(CARD_INK) else { clipPath(stamp, androidx.compose.ui.graphics.ClipOp.Difference) { struck(Color(0xFFD9CDB4)) }; clipPath(stamp) { struck(CARD_INK) } }
     }
 }
 
-/** The card in it: what is given, the words, who it is from, and what was drawn on it. `w`: how wide it is. */
+private val BREAK = listOf(1.05f to 0.46f, 0.88f to 0.52f, 0.73f to 0.45f, 0.58f to 0.54f, 0.44f to 0.47f, 0.29f to 0.55f, 0.15f to 0.48f, -0.05f to 0.53f)
+/** The wax: whole till it breaks, then one half goes with the flap and one stays. */
 @Composable
-internal fun Note(look: LetterLook, w: Dp, amount: String = "", words: String = "", from: String = "", aim: String = "", lines: List<CardLine> = emptyList(), modifier: Modifier = Modifier, over: @Composable BoxScope.() -> Unit = {}) {
-    val k = w.value
-    val round = RoundedCornerShape(w * 0.012f)
-    Box(modifier.size(w, w * 0.64f).shadow(1.5.dp, round).clip(round).drawWithCache {
-        val m = size.width * 0.026f
-        val tile = LetterArt.tile(if (look.lining == "plain") "stripes" else look.lining, look.inside, size.width / 330f * 0.5f)
-        onDrawBehind { drawRect(CREAM); if (tile != null) drawRect(tile); drawRect(CREAM, Offset(m, m), Size(size.width - 2 * m, size.height - 2 * m)); if (lines.isNotEmpty()) drawing(lines) }
-    }, contentAlignment = Alignment.Center) {
-        Column(Modifier.padding(w * 0.06f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(w * 0.014f)) {
-            @Composable fun set(fs: Float, lh: Float) = planTitleStyle(look.font, P.type.body.copy(fontSize = fs.sp, lineHeight = (fs * lh).sp, letterSpacing = 0.sp))
-            if (amount.isNotEmpty()) { val fs = k * (if (amount.length > 8) 0.115f else 0.145f); RollText(amount, set(fs, 1.12f), color = DESK_INK, weight = if (look.font in listOf(0, 1, 3)) FontWeight.ExtraBold else null) }
-            if (aim.isNotEmpty() && amount.isNotEmpty()) Txt(aim, P.type.body.copy(fontSize = (k * 0.04f).sp, lineHeight = (k * 0.054f).sp), color = DESK_INK, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.clip(CircleShape).background(DESK_INK.copy(alpha = 0.08f)).padding(horizontal = w * 0.03f, vertical = w * 0.007f))
-            if (words.isNotEmpty()) Txt(words, set(k * (if (words.length > 110) 0.042f else if (amount.isNotEmpty()) 0.054f else 0.07f), 1.28f).let { if (look.font in listOf(0, 1, 3)) it.copy(fontWeight = FontWeight.Medium) else it }.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = DESK_INK, align = TextAlign.Center, maxLines = if (amount.isNotEmpty()) 4 else 6, modifier = Modifier.widthIn(max = w * (if (amount.isNotEmpty()) 0.7f else 0.78f)))
-            if (from.isNotEmpty()) Txt(from, P.type.body.copy(fontSize = (k * 0.041f).sp, lineHeight = (k * 0.056f).sp), color = DESK_INK.copy(alpha = 0.7f), weight = FontWeight.SemiBold, maxLines = 1)
+private fun BoxScope.Wax(look: LetterLook, w: Dp, initial: String, plain: Boolean, pose: LetterPose, up: Boolean) {
+    val s = w * 0.27f
+    val img = rememberPaper("wax", look.wax, s)
+    val face = lerp(LetterArt.colour(look.wax), Color.Black, 0.24f)
+    val measure = rememberTextMeasurer()
+    val first = remember(initial, w) { measure.measure(initial.ifEmpty { "\u2665\uFE0E" }, TextStyle(fontFamily = inviteFont(12), fontSize = (w.value * 0.122f).sp)) }
+    Canvas(Modifier.offset(w * 0.365f, w * 0.69f * 0.57f).size(s).graphicsLayer { val k = 1.7f - 0.7f * pose.wax; scaleX = k; scaleY = k; rotationZ = (1 - pose.wax) * -14f + if (up) 0f else pose.crack * 2.5f; translationY = if (up) 0f else pose.crack * size.height * 0.05f; alpha = min(1f, pose.wax * 2.5f) }) {
+        if (img == null) return@Canvas
+        val side = size.width
+        val half = Path().apply { val y = if (up) -0.3f else 1.4f; moveTo(-0.3f * side, y * side); lineTo(1.3f * side, y * side); lineTo(1.3f * side, 0.46f * side); BREAK.forEach { lineTo(it.first * side, it.second * side) }; lineTo(-0.3f * side, 0.53f * side); close() }
+        fun seal() {
+            for (i in 1..4) translate(i * side * 0.008f, i * side * 0.019f) { drawImage(img, IntOffset.Zero, IntSize(img.width, img.height), IntOffset.Zero, IntSize(side.roundToInt(), side.roundToInt()), alpha = 0.13f, colorFilter = ColorFilter.tint(Color(0xFF140A04))) }
+            whole(img)
+            if (plain) return
+            val e = side * 0.008f
+            fun three(draw: (Color) -> Unit) { translate(e, e * 1.2f) { draw(Color.White.copy(alpha = 0.5f)) }; translate(-e * 0.9f, -e) { draw(Color.Black.copy(alpha = 0.5f)) }; draw(face) }
+            if (look.seal == "initial") { val at = Offset((side - first.size.width) / 2f - side * 0.02f, (side - first.size.height) / 2f); three { drawText(first, it, at) } }
+            else LetterArt.seals[look.seal]?.let { p -> three { c -> withTransform({ translate(side * 0.32f, side * 0.32f); scale(side * 0.36f / 24f, side * 0.36f / 24f, Offset.Zero) }) { drawPath(p, c) } } }
+        }
+        if (pose.crack > 0f) clipPath(half) { seal() } else seal()
+    }
+}
+
+// ----- The card in it -----
+
+/** How large its words are, and in which hand: a line or two in the one chosen, more of them in a book face that reads at length (letter.tsx wordsStyle). `w`: the card's width. */
+internal fun wordsStyle(words: String, font: Int, w: Dp): TextStyle {
+    val n = words.length + words.count { it == '\n' } * 18
+    val size = when { n <= 44 -> 10.4f; n <= 100 -> 7.7f; n <= 170 -> 6.6f; else -> 5.8f }
+    val f = if (n <= 44 || font != 12) font else 13
+    val k = when (f) { 12 -> 1.14f; 13 -> 1f / 0.86f; 6 -> 0.8f / 0.68f; 3 -> 0.72f / 0.56f; else -> 0.74f / 0.62f }
+    return letterStyle(f, w.value / 100f * size * k, if (f == 12) 1.22f else 1.38f).copy(color = CARD_INK, textAlign = TextAlign.Center, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading)
+}
+internal fun fromStyle(font: Int, w: Dp): TextStyle = letterStyle(font, w.value * 0.096f).copy(color = Color(0xFF6A1F2B), textAlign = TextAlign.Center)
+
+/** The card: the words, who it is from, what is given, and what was drawn on it. `w`: how wide it is; seven fifths of that tall. */
+@Composable
+internal fun Note(look: LetterLook, w: Dp, amount: String = "", words: String = "", from: String = "", aim: String = "", lines: List<CardLine> = emptyList(), modifier: Modifier = Modifier, editWords: (@Composable () -> Unit)? = null, editFrom: (@Composable () -> Unit)? = null, over: @Composable BoxScope.() -> Unit = {}) {
+    val card = remember { LetterArt.picture("card") }
+    Box(modifier.size(w, w * 1.4f).shadow(5.dp, spotColor = Color(0x99281C10), ambientColor = Color(0x66281C10)).drawBehind { drawRect(CREAM); whole(card); if (lines.isNotEmpty()) drawing(lines) }, contentAlignment = Alignment.Center) {
+        Column(Modifier.fillMaxSize().padding(w * 0.09f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            if (editWords != null) editWords() else if (words.isNotEmpty()) androidx.compose.foundation.text.BasicText(words, style = wordsStyle(words, look.font, w))
+            if (editFrom != null || from.isNotEmpty()) Box(Modifier.padding(top = w * 0.05f)) { if (editFrom != null) editFrom() else androidx.compose.foundation.text.BasicText(from, style = fromStyle(look.font, w), maxLines = 2) }
+            if (amount.isNotEmpty()) Column(Modifier.padding(top = w * 0.055f), horizontalAlignment = Alignment.CenterHorizontally) {
+                Box(Modifier.padding(bottom = w * 0.04f).size(w * 0.11f, 1.dp).background(Color(0xFFB98D46)))
+                RollText(amount, letterStyle(13, w.value * 0.098f, 1.15f).copy(fontFeatureSettings = "lnum, pnum"), color = CARD_INK)
+                if (aim.isNotEmpty()) androidx.compose.foundation.text.BasicText(aim, style = letterStyle(13, w.value * 0.063f, 1.35f).copy(color = SOFT_INK, textAlign = TextAlign.Center), maxLines = 1)
+            }
         }
         over()
     }
 }
 
-/** What flies out, once, over the whole of what it is in. */
+/** What drifts out, once, over the whole of what it is in. */
 @Composable
-internal fun Burst(kind: String, x: Float = 0.5f, y: Float = 0.42f, modifier: Modifier = Modifier.fillMaxSize()) {
+internal fun Dust(kind: String, x: Float = 0.5f, y: Float = 0.42f, modifier: Modifier = Modifier.fillMaxSize()) {
     if (LocalReduceMotion.current) return
     var t by remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(Unit) { animate(0f, BURST_SECONDS, animationSpec = tween((BURST_SECONDS * 1000).toInt(), easing = LinearEasing)) { v, _ -> t = v } }
-    Canvas(modifier) { burst(kind, Offset(x * size.width, y * size.height), t) }
+    LaunchedEffect(Unit) { animate(0f, DUST_SECONDS, animationSpec = tween((DUST_SECONDS * 1000).toInt(), easing = LinearEasing)) { v, _ -> t = v } }
+    Canvas(modifier) { dust(kind, Offset(x * size.width, y * size.height), t) }
 }

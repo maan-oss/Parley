@@ -1,34 +1,34 @@
 "use client";
 
-// Making an envelope for an invite's host and opening one, each over the whole screen (lib/plan-gifts.ts, letter.tsx). Making: its paper,
-// print, stamp, wax and the rest, or one ready made; the card, with words, a drawing and a gift if they like; then it is sealed, paid in the
-// guest's own way when there is money, and posted. Opening: pulled up by a finger (or tapped), the wax breaks and the card comes out.
+// Sending a card to an invite's host and opening one, each over the whole screen (lib/plan-gifts.ts, letter.tsx). Sending is two steps: the
+// card, written on where it lies, and the envelope it goes in; then it is sealed, paid in the guest's own way when there is money, and
+// posted. Opening: the flap is lifted by a finger (or a tap), and the card comes up.
 import "./letter.css";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as Ptr, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as Ptr, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, ArrowUp, ArrowUpRight, Check, ChevronUp, Copy, Dices, Grid3x3, HandHeart, Layers, Mails, Palette, PartyPopper, Pencil, QrCode, Stamp as SealIcon, Sticker, Type, Undo2, X } from "lucide-react";
+import { ArrowLeft, ArrowUp, ArrowUpRight, Check, ChevronUp, Copy, Dices, Gift as GiftIcon, HandHeart, Pencil, QrCode, Undo2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { haptic } from "@/lib/haptics";
 import { amountFromText, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { payWay } from "@/lib/plan-costs";
-import { BURSTS, LETTERINGS, PAPERS, PATTERN_IDS, READY_LETTERS, SEALS, STAMPS, WAXES, deskOf, lightOf, tileUrl, type LetterLook } from "@/lib/letter-art";
+import { LETTERINGS, LETTER_INKS, LETTER_SETS, LINERS, PAPERS, SEALS, STAMPS, WAXES, dustOf, inkOf, inksFor, type LetterLook } from "@/lib/letter-art";
 import { CARD_H, CARD_W, INKS, drawingText, linePath, thin, type Line } from "@/lib/letter-drawing";
 import { GIFT_CENTS_MAX, GIFT_DRAWING_MAX, GIFT_NAME, GIFT_THANKS, GIFT_WORDS, UPI_ID, giftAmounts, upiCode, type Gift, type GiftKept, type GiftReply, type PlanGifts } from "@/lib/plan-gifts";
 import { useI18n } from "./i18n";
-import { Burst, Letter, Note } from "./letter";
-import { BURST_COLOURS, drawOne, ease, moveTo, pulled, readySounds, setPose, sound } from "./letter-fx";
-import { planFontClass } from "./plan-parts";
+import { Dust, Letter, Note, Paper, inkClass, initialOf, letterFont } from "./letter";
+import { letterSrc, paint, picture } from "./letter-paint";
+import { ease, moveTo, pulled, readySounds, setPose, sound } from "./letter-fx";
 import { QrPlate } from "./qr-plate";
 import { Spinner, Unfold, useReduceMotion } from "./ui";
 
 const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms));
 export type Mark = { words: string; day: string; month: string };
 
-function Desk({ paper, label, onClose, onBack, end, children, foot }: { paper: string; label: ReactNode; onClose: () => void; onBack?: () => void; end?: ReactNode; children: ReactNode; foot?: ReactNode }) {
+function Desk({ label, onClose, onBack, end, children, foot }: { label: ReactNode; onClose: () => void; onBack?: () => void; end?: ReactNode; children: ReactNode; foot?: ReactNode }) {
   const { t } = useI18n();
   const shut = useRef<HTMLButtonElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -54,212 +54,130 @@ function Desk({ paper, label, onClose, onBack, end, children, foot }: { paper: s
       was?.focus?.({ preventScroll: true });
     };
   }, []);
-  const round = "desk-pill grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-90";
   return createPortal(
-    <motion.div ref={box} role="dialog" aria-modal="true" aria-label={typeof label === "string" ? label : t("chats.plan.giftSend")} data-gift-stage className="desk fixed inset-0 z-[60] flex flex-col overflow-hidden" style={{ "--paper": paper } as CSSProperties} initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} transition={{ type: "spring", stiffness: 330, damping: 34 }}>
-      <div className="relative z-20 flex shrink-0 items-center gap-3 px-4 pt-[calc(env(safe-area-inset-top)+12px)] pb-1">
-        <button ref={shut} type="button" onClick={onBack ?? onClose} aria-label={t(onBack ? "common.back" : "common.close")} className={round} data-gift-close>
-          {onBack ? <ArrowLeft size={20} strokeWidth={2.1} aria-hidden className="rtl:-scale-x-100" /> : <X size={20} strokeWidth={2.1} aria-hidden />}
+    <motion.div ref={box} role="dialog" aria-modal="true" aria-label={typeof label === "string" && label ? label : t("chats.plan.giftSend")} data-gift-stage className="desk fixed inset-0 z-[60] flex flex-col" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }}>
+      <div className="relative z-40 flex shrink-0 items-center gap-3 px-4 pt-[calc(env(safe-area-inset-top)+12px)] pb-1">
+        <button ref={shut} type="button" onClick={onBack ?? onClose} aria-label={t(onBack ? "common.back" : "common.close")} className="desk-round" data-gift-close>
+          {onBack ? <ArrowLeft size={20} strokeWidth={1.9} aria-hidden className="rtl:-scale-x-100" /> : <X size={20} strokeWidth={1.9} aria-hidden />}
         </button>
-        <span className="min-w-0 flex-1 truncate text-center text-[17px] font-semibold" dir="auto">{label}</span>
+        <span className="min-w-0 flex-1 truncate text-center text-[16.5px] font-medium" dir="auto">{label}</span>
         {end ?? <span className="size-11 shrink-0" />}
       </div>
       {children}
-      {foot && <div className="relative z-20 mx-auto w-full max-w-[460px] shrink-0 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]">{foot}</div>}
+      <AnimatePresence mode="wait" initial={false}>
+        {foot && <motion.div key="foot" className="desk-panel" initial={{ y: "102%" }} animate={{ y: 0 }} exit={{ y: "102%" }} transition={{ type: "spring", stiffness: 300, damping: 34 }}>{foot}</motion.div>}
+      </AnimatePresence>
     </motion.div>,
     document.body,
   );
 }
 
-function useWide(most: number, across = 0.86, down = 0.5) {
-  const [w, setW] = useState(most);
+// How wide an envelope lies: room above it for the card it holds, and under it for the panel.
+function useWide() {
+  const [w, setW] = useState(356);
   useLayoutEffect(() => {
-    const read = () => setW(Math.round(Math.min(most, window.innerWidth * across, window.innerHeight * down)));
+    const read = () => setW(Math.round(Math.max(216, Math.min(420, window.innerWidth * 0.912, (window.innerHeight - 72) / 2))));
     read();
     window.addEventListener("resize", read);
     return () => window.removeEventListener("resize", read);
-  }, [most, across, down]);
+  }, []);
   return w;
 }
 
-// ----- Making one -----
+// ----- Sending one -----
 
 const PARTS = [
-  { id: "ready", icon: Mails, name: "chats.plan.giftReady", back: false },
-  { id: "paper", icon: Palette, name: "chats.plan.giftPaper", back: false },
-  { id: "pattern", icon: Grid3x3, name: "chats.plan.giftPattern", back: false },
-  { id: "stamp", icon: Sticker, name: "chats.plan.giftStamp", back: false },
-  { id: "font", icon: Type, name: "chats.plan.giftLettering", back: false },
-  { id: "seal", icon: SealIcon, name: "chats.plan.giftWax", back: true },
-  { id: "lining", icon: Layers, name: "chats.plan.giftLining", back: true },
-  { id: "burst", icon: PartyPopper, name: "chats.plan.giftBurst", back: true },
+  { id: "paper", name: "chats.plan.giftPaper", back: false },
+  { id: "liner", name: "chats.plan.giftLining", back: true },
+  { id: "stamp", name: "chats.plan.giftStamp", back: false },
+  { id: "seal", name: "chats.plan.giftWax", back: true },
+  { id: "font", name: "chats.plan.giftLettering", back: false },
 ] as const;
 type Part = (typeof PARTS)[number]["id"];
 
-const pick = <T,>(all: readonly T[]): T => all[Math.floor(Math.random() * all.length)];
-// One at random that still reads: the print never too near its paper.
-function shuffled(): LetterLook {
-  const paper = pick(PAPERS);
-  const far = PAPERS.filter((c) => Math.abs(lightOf(c) - lightOf(paper)) > 0.24);
-  const print = pick(far);
-  return { paper, print, pattern: pick(PATTERN_IDS.slice(1)), lining: pick(PATTERN_IDS.slice(1)), inside: pick(PAPERS.filter((c) => c !== paper && lightOf(c) < 0.85)), stamp: pick(STAMPS), seal: pick(Object.keys(SEALS)), wax: pick(WAXES), burst: pick(BURSTS), font: pick(LETTERINGS) };
+const strip = "flex items-center overflow-x-auto px-6 [scrollbar-width:none]";
+function Chip({ on, label, onPick, className, children, ...rest }: { on: boolean; label: string; onPick: () => void; className?: string; children: ReactNode } & Record<`data-${string}`, string>) {
+  return <button type="button" role="radio" aria-checked={on} aria-label={label} onClick={(e) => { haptic("light"); onPick(); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }} className={cn("desk-chip", className)} {...rest}>{children}</button>;
 }
 
-const swatch = "relative shrink-0 rounded-full transition-[scale,box-shadow] duration-200 active:scale-90";
-const ringed = (on: boolean) => (on ? "shadow-[0_0_0_3px_#fff,0_0_0_5.5px_var(--ink)]" : "shadow-[inset_0_0_0_1px_rgb(40_20_10/0.14)]");
-
-function Colours({ label, value, all, onPick, mark }: { label: string; value: string; all: readonly string[]; onPick: (c: string) => void; mark: string }) {
-  const own = !all.includes(value);
-  return (
-    <div role="radiogroup" aria-label={label} className="flex gap-3 overflow-x-auto px-5 py-2 [scrollbar-width:none]">
-      {all.map((c, i) => <button key={c} type="button" role="radio" aria-checked={value === c} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); onPick(c); }} className={cn(swatch, "size-11", ringed(value === c))} style={{ background: c }} data-gift-colour={`${mark}-${i}`} />)}
-      <label className={cn(swatch, "size-11 cursor-pointer bg-[conic-gradient(from_90deg,#ef5b4c,#f6c445,#37b679,#3f7ff0,#8a5ed6,#e987b6,#ef5b4c)]", ringed(own))}>
-        {own && <span className="absolute inset-[9px] rounded-full" style={{ background: value }} />}
-        <input type="color" value={value} onChange={(e) => onPick(e.target.value)} aria-label={`${label}: ${PAPERS.length + 1}`} className="absolute inset-0 size-full cursor-pointer opacity-0" />
-      </label>
-    </div>
-  );
-}
-
-function Patterns({ label, value, ground, colour, onPick, mark }: { label: string; value: string; ground: string; colour: string; onPick: (id: string) => void; mark: string }) {
-  return (
-    <div role="radiogroup" aria-label={label} className="flex gap-3 overflow-x-auto px-5 py-2 [scrollbar-width:none]">
-      {PATTERN_IDS.map((id, i) => <button key={id} type="button" role="radio" aria-checked={value === id} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); onPick(id); }} className={cn("size-[62px] shrink-0 rounded-[18px] transition-[scale,box-shadow] duration-200 active:scale-90", ringed(value === id))} style={{ backgroundColor: ground, backgroundImage: tileUrl(id, colour, 0.8) ?? undefined }} data-gift-pattern={`${mark}-${id}`} />)}
-    </div>
-  );
-}
-
-function Studio({ look, change, part, setPart, name }: { look: LetterLook; change: (l: Partial<LetterLook>) => void; part: Part; setPart: (p: Part) => void; name: string }) {
+function Studio({ look, change, part, setPart, name, from }: { look: LetterLook; change: (l: Partial<LetterLook>) => void; part: Part; setPart: (p: Part) => void; name: string; from: string }) {
   const { t } = useI18n();
-  const row = "flex gap-3 overflow-x-auto px-5 py-2 [scrollbar-width:none]";
   const label = t(PARTS.find((p) => p.id === part)!.name);
+  const own = !(PAPERS as readonly string[]).includes(look.paper);
+  const dot = "grid size-11 place-items-center rounded-full";
   return (
-    <div className="flex w-full flex-col gap-2.5">
-      <div role="tablist" aria-label={t("chats.plan.design")} className="flex gap-1.5 overflow-x-auto px-5 py-1 [scrollbar-width:none] md:justify-center">
-        {PARTS.map((p) => {
-          const on = p.id === part;
-          return (
-            <button key={p.id} type="button" role="tab" aria-selected={on} onClick={(e) => { haptic("light"); setPart(p.id); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }} className={cn("flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold transition-[background-color,color,scale] duration-200 active:scale-95", on ? "bg-(--ink) text-white" : "desk-pill")} data-gift-part={p.id}>
-              <p.icon size={17} strokeWidth={2} aria-hidden /> {t(p.name)}
-            </button>
-          );
-        })}
+    <>
+      <div role="tablist" aria-label={t("chats.plan.design")} className="flex justify-between gap-5 overflow-x-auto px-6 [scrollbar-width:none]">
+        {PARTS.map((p) => <button key={p.id} type="button" role="tab" aria-selected={p.id === part} onClick={(e) => { haptic("light"); setPart(p.id); e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }} className="desk-tab" data-gift-part={p.id}>{t(p.name)}</button>)}
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={part} role="tabpanel" aria-label={label} className="flex min-h-[136px] flex-col justify-center" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }}>
-          {part === "ready" && (
-            <div role="radiogroup" aria-label={label} className={cn(row, "gap-4 py-3")}>
-              {READY_LETTERS.map(({ id, ...l }, i) => {
-                const on = JSON.stringify(l) === JSON.stringify(look);
-                return (
-                  <button key={id} type="button" role="radio" aria-checked={on} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); change({ air: undefined, ...l }); }} className={cn("shrink-0 rounded-[7px] outline-offset-4 transition-[scale,box-shadow] duration-200 active:scale-94", on && "shadow-[0_0_0_3px_var(--desk),0_0_0_5.5px_var(--ink)]")} data-gift-ready={id}>
-                    <Letter look={l} w={124} />
-                  </button>
-                );
-              })}
+      <motion.div key={part} role="tabpanel" aria-label={label} className="flex h-[140px] flex-col justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+        {part === "paper" && (
+          <div role="radiogroup" aria-label={label} className={cn(strip, "h-full gap-3.5")}>
+            {PAPERS.map((c, i) => <Chip key={c} on={look.paper === c} label={`${label} ${i + 1}`} onPick={() => change({ paper: c })} data-gift-paper={String(i)}><Paper part="front" hex={c} w={58} h={84} className="desk-cut h-[84px] w-[58px]" /></Chip>)}
+            <label className="desk-chip" aria-checked={own}>
+              <span className="desk-cut block h-[84px] w-[58px]" style={{ background: own ? look.paper : "linear-gradient(160deg,#7c1f29,#c98f5a 28%,#e7d6a9 46%,#5f8b74 64%,#22335e 84%,#5b3a57)" }} />
+              <input type="color" value={look.paper} onChange={(e) => change({ paper: e.target.value })} aria-label={`${label} ${PAPERS.length + 1}`} className="absolute inset-0 size-full cursor-pointer opacity-0" data-gift-paper="own" />
+            </label>
+          </div>
+        )}
+        {part === "liner" && (
+          <div role="radiogroup" aria-label={label} className={cn(strip, "h-full gap-3.5")}>
+            {LINERS.map((l, i) => <Chip key={l} on={look.liner === l} label={`${label} ${i + 1}`} onPick={() => change({ liner: l })} data-gift-liner={l}><span className="desk-cut block h-[84px] w-[84px] bg-[length:168px]" style={{ backgroundImage: `url(${letterSrc(`in-${l}`)})` }} /></Chip>)}
+          </div>
+        )}
+        {part === "stamp" && (
+          <div role="radiogroup" aria-label={label} className={cn(strip, "h-full gap-1.5")}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {STAMPS.map((s, i) => <Chip key={s} on={look.stamp === s} label={`${label} ${i + 1}`} onPick={() => change({ stamp: s })} data-gift-stamp={s}><img src={letterSrc(`st-${s}`)} alt="" draggable={false} loading="lazy" className="size-[96px] max-w-none" /></Chip>)}
+          </div>
+        )}
+        {part === "seal" && (
+          <>
+            <div role="radiogroup" aria-label={label} className={cn(strip, "h-[70px] gap-2 pb-1")}>
+              {WAXES.map((c, i) => <Chip key={c} on={look.wax === c} label={`${label} ${i + 1}`} onPick={() => change({ wax: c })} data-gift-wax={String(i)}><Paper part="wax" hex={c} w={50} className="size-[50px] drop-shadow-[1px_2px_2px_rgb(40_20_8/0.4)]" /></Chip>)}
             </div>
-          )}
-          {part === "paper" && (
-            <>
-              <Colours label={label} value={look.paper} all={PAPERS} onPick={(paper) => change({ paper })} mark="paper" />
-              <div className="px-5 pt-1">
-                <button type="button" aria-pressed={!!look.air} onClick={() => { haptic("light"); change({ air: look.air ? undefined : true }); }} className={cn("h-11 rounded-full px-5 text-[14.5px] font-semibold transition-[background-color,color,scale] active:scale-95", look.air ? "bg-(--ink) text-white" : "desk-pill")} data-gift-air>{t("chats.plan.giftAir")}</button>
-              </div>
-            </>
-          )}
-          {part === "pattern" && (
-            <>
-              <Patterns label={label} value={look.pattern} ground={look.paper} colour={look.print} onPick={(pattern) => change({ pattern })} mark="out" />
-              <Colours label={t("chats.plan.colours")} value={look.print} all={PAPERS} onPick={(print) => change({ print })} mark="print" />
-            </>
-          )}
-          {part === "stamp" && (
-            <div role="radiogroup" aria-label={label} className="grid auto-cols-max grid-flow-col grid-rows-2 gap-x-3 gap-y-2.5 overflow-x-auto px-5 py-2 [scrollbar-width:none]">
-              {STAMPS.map((s, i) => (
-                <button key={s} type="button" role="radio" aria-checked={look.stamp === s} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); change({ stamp: s }); }} className={cn("size-[62px] overflow-hidden rounded-[10px] border-[3px] border-[#fffdf6] transition-[scale,box-shadow] duration-200 active:scale-90", look.stamp === s ? "shadow-[0_0_0_2.5px_var(--ink)]" : "shadow-[0_1px_3px_rgb(40_20_10/0.24)]")} data-gift-stamp={s}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/letters/st-${s}.webp?v=1`} alt="" draggable={false} className="size-full" />
-                </button>
+            <div role="radiogroup" aria-label={t("chats.plan.giftWax")} className={cn(strip, "h-[62px] gap-1")}>
+              {Object.entries(SEALS).map(([id, d], i) => (
+                <Chip key={id} on={look.seal === id} label={`${label} ${WAXES.length + i + 1}`} onPick={() => change({ seal: id })} className={dot} data-gift-seal-shape={id}>
+                  {id === "initial" ? <span className="letter-script text-[30px] leading-none">{initialOf(from) || "A"}</span> : <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden><path d={d} fill="currentColor" /></svg>}
+                </Chip>
               ))}
             </div>
-          )}
-          {part === "font" && (
-            <div role="radiogroup" aria-label={label} className={row}>
-              {LETTERINGS.map((f, i) => (
-                <button key={f} type="button" role="radio" aria-checked={look.font === f} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); change({ font: f }); }} className={cn("flex h-[62px] shrink-0 items-center rounded-[20px] px-5 text-[24px] whitespace-nowrap transition-[background-color,color,scale] active:scale-95", look.font === f ? "bg-(--ink) text-white" : "desk-pill")} data-gift-font={f}>
-                  <span className={planFontClass(f)} dir="auto">{name}</span>
-                </button>
-              ))}
+          </>
+        )}
+        {part === "font" && (
+          <>
+            <div role="radiogroup" aria-label={label} className={cn(strip, "h-[74px] gap-7")}>
+              {LETTERINGS.map((f, i) => <Chip key={f} on={look.font === f} label={`${label} ${i + 1}`} onPick={() => change({ font: f })} data-gift-font={String(f)}><span className={cn(letterFont(f), "block text-[calc(34px*var(--k))] leading-[46px] whitespace-nowrap")}>{[...name].slice(0, 12).join("")}</span></Chip>)}
             </div>
-          )}
-          {part === "seal" && (
-            <>
-              <div role="radiogroup" aria-label={label} className={row}>
-                {Object.entries(SEALS).map(([s, d], i) => (
-                  <button key={s} type="button" role="radio" aria-checked={look.seal === s} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); change({ seal: s }); }} className={cn("grid size-[62px] shrink-0 place-items-center rounded-[20px] transition-[background-color,color,scale] active:scale-90", look.seal === s ? "bg-(--ink) text-white" : "desk-pill")} data-gift-seal-shape={s}>
-                    {d ? <svg viewBox="0 0 24 24" className="size-7" fill="currentColor" aria-hidden><path d={d} /></svg> : <span className="font-[family-name:invite-5,serif] text-[27px] font-bold">A</span>}
-                  </button>
-                ))}
-              </div>
-              <Colours label={t("chats.plan.colours")} value={look.wax} all={WAXES} onPick={(wax) => change({ wax })} mark="wax" />
-            </>
-          )}
-          {part === "lining" && (
-            <>
-              <Patterns label={label} value={look.lining} ground={look.lining === "plain" ? look.inside : lightOf(look.inside) > 0.74 ? "#4f4136" : "#fff6e6"} colour={look.inside} onPick={(lining) => change({ lining })} mark="in" />
-              <Colours label={t("chats.plan.colours")} value={look.inside} all={PAPERS} onPick={(inside) => change({ inside })} mark="inside" />
-            </>
-          )}
-          {part === "burst" && (
-            <div role="radiogroup" aria-label={label} className={row}>
-              {BURSTS.map((b, i) => (
-                <button key={b} type="button" role="radio" aria-checked={look.burst === b} aria-label={`${label} ${i + 1}`} onClick={() => { haptic("light"); sound("pop", 0.35); change({ burst: b }); }} className={cn("size-[74px] shrink-0 overflow-hidden rounded-[22px] transition-[background-color,scale] active:scale-90", look.burst === b ? "bg-(--ink)" : "desk-pill", b === "snow" && look.burst !== b && "bg-[#9fb9d3]!")} data-gift-burst={b}><BurstGlyph kind={b} /></button>
-              ))}
+            <div role="radiogroup" aria-label={t("chats.plan.colours")} className={cn(strip, "h-[58px] gap-3")}>
+              {inksFor(look.paper).map((k, i) => <Chip key={k} on={inkOf(look) === k} label={`${t("chats.plan.colours")} ${i + 1}`} onPick={() => change({ ink: k })} data-gift-ink-name={k}><span className={cn("block size-[34px] rounded-full shadow-[inset_0_0_0_1px_rgb(40_20_10/0.16)]", inkClass(k))} style={{ backgroundColor: LETTER_INKS[k], backgroundClip: "border-box", WebkitBackgroundClip: "border-box" }} /></Chip>)}
             </div>
-          )}
-        </motion.div>
-      </AnimatePresence>
-    </div>
+          </>
+        )}
+      </motion.div>
+    </>
   );
 }
 
-// A still handful of each, drawn by what draws it in the air.
-function BurstGlyph({ kind }: { kind: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    const g = el?.getContext("2d");
-    if (!el || !g) return;
-    el.width = el.height = 148;
-    g.scale(2, 2);
-    const tones = BURST_COLOURS[kind];
-    const at = [[20, 22], [50, 18], [36, 38], [18, 54], [56, 52], [38, 60]];
-    at.forEach(([x, y], i) => drawOne(g, kind, x, y, kind === "gold" ? 2.6 + (i % 3) * 1.6 : kind === "balloons" ? 8.5 : kind === "bubbles" ? 5 + (i % 3) * 3 : kind === "snow" ? 3 + (i % 3) * 1.6 : 7, tones[i % tones.length], i, i * 0.9));
-  }, [kind]);
-  return <canvas ref={ref} aria-hidden className="size-full" />;
-}
-
-function Field({ id, label, value, onChange, max, rows, mode, auto }: { id: string; label: string; value: string; onChange: (v: string) => void; max: number; rows?: number; mode?: "decimal"; auto?: string }) {
-  return (
-    <label className="desk-field">
-      <span>{label}</span>
-      {rows ? <textarea id={id} value={value} rows={rows} maxLength={max} onChange={(e) => onChange(e.target.value)} dir="auto" /> : <input id={id} value={value} maxLength={max} inputMode={mode} autoComplete={auto ?? "off"} onChange={(e) => onChange(e.target.value)} dir="auto" />}
-    </label>
-  );
+function Field({ id, label, value, onChange, max, mode }: { id: string; label: string; value: string; onChange: (v: string) => void; max: number; mode?: "decimal" }) {
+  return <label className="desk-field"><span>{label}</span><input id={id} value={value} maxLength={max} inputMode={mode} autoComplete="off" onChange={(e) => onChange(e.target.value)} dir="auto" /></label>;
 }
 
 export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: { gifts: PlanGifts; title: string; host: string; name: string; mark: Mark; onGive: (g: Gift) => Promise<boolean>; onClose: () => void }) {
   const { t, locale } = useI18n();
   const reduce = useReduceMotion();
-  const w = useWide(400, 0.86, 0.46);
-  const [look, setLook] = useState<LetterLook>(() => { const { id: _, ...l } = READY_LETTERS[0]; return l; });
-  const [part, setPart] = useState<Part>("ready");
-  const [step, setStep] = useState<"design" | "write" | "seal" | "pay" | "post">("design");
+  const w = useWide();
+  const [look, setLook] = useState<LetterLook>(LETTER_SETS[0]);
+  const [part, setPart] = useState<Part>("paper");
+  const [step, setStep] = useState<"card" | "envelope" | "seal" | "pay" | "post">("card");
+  // What the panel under the card is for just now.
+  const [tool, setTool] = useState<"none" | "draw" | "gift">("none");
   const cur = gifts.cur ?? deviceCurrency(browserRegion());
   const pays = !!gifts.ways?.length;
   const amounts = giftAmounts(cur);
   const unit = 10 ** minorDigits(cur);
-  // -1: a note alone; -2: an amount of their own.
+  // -1: none; -2: an amount of their own.
   const [picked, setPicked] = useState(-1);
   const [typed, setTyped] = useState("");
   const own = amountFromText(typed, cur) ?? 0;
@@ -268,63 +186,88 @@ export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: {
   const [words, setWords] = useState("");
   const [from, setFrom] = useState(name);
   const [lines, setLines] = useState<Line[]>([]);
-  const [drawing, setDrawing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [posted, setPosted] = useState(false);
+  // While it is typed on a phone, the keyboard has the foot to itself and the whole card is seen.
+  const [typing, setTyping] = useState(false);
+  const type = useCallback((on: boolean) => setTyping(on && matchMedia("(pointer: coarse)").matches), []);
   const env = useRef<HTMLDivElement>(null);
-  const slip = useRef<HTMLDivElement>(null);
+  const place = useRef<HTMLDivElement>(null);
   const live = useRef(true);
   useEffect(() => { live.current = true; return () => { live.current = false; }; }, []);
-  const change = useCallback((l: Partial<LetterLook>) => setLook((was) => { const next = { ...was, ...l }; if (!next.air) delete next.air; return next; }), []);
+  const change = useCallback((l: Partial<LetterLook>) => setLook((was) => ({ ...was, ...l })), []);
   const drawn = useMemo(() => drawingText(lines), [lines]);
   const sender = from.trim();
-  const gift: Gift = { name: sender.slice(0, GIFT_NAME), cents, cur, look, ...(words.trim() ? { words: words.trim() } : {}), ...(cents && aim ? { aim } : {}), ...(drawn ? { drawing: drawn } : {}) };
+  const gift: Gift = { name: sender.slice(0, GIFT_NAME), cents, cur, look: { ...look, ink: inkOf(look) }, ...(words.trim() ? { words: words.trim() } : {}), ...(cents && aim ? { aim } : {}), ...(drawn ? { drawing: drawn } : {}) };
   // Something to send: words, a drawing or a gift; and an amount begun is an amount given.
   const ready = !!sender && (!!words.trim() || !!drawn || cents > 0) && !(picked === -2 && !cents);
   const amount = cents ? formatPrice(cents, cur, locale) : undefined;
+  // The envelope is got ready while the card is written.
+  useEffect(() => { const px = Math.min(1050, Math.round(w * Math.min(3, window.devicePixelRatio || 1))); for (const p of ["front", "pocket", "flap"] as const) void paint(p, look.paper, px).catch(() => undefined); void picture(`st-${look.stamp}`).catch(() => undefined); }, [w, look.paper, look.stamp]);
 
-  // The side being worked on is the side shown.
-  const back = PARTS.find((p) => p.id === part)!.back;
-  const side = useRef(false);
+  // The side being worked on is the side shown, and a tap on it turns it over. The liner is seen with the flap up.
+  const [side, setSide] = useState(false);
+  const pick = (p: Part) => { setPart(p); setSide(PARTS.find((x) => x.id === p)!.back); };
   useEffect(() => {
-    if (step !== "design" || side.current === back) return;
-    side.current = back;
-    sound("turn", 0.3);
-    void moveTo(env.current, { turn: back ? 1 : 0 }, reduce ? 0 : 560);
-  }, [back, step, reduce]);
-  const shake = () => {
-    haptic("success");
-    readySounds();
-    sound("turn", 0.35);
-    setLook(shuffled());
-    if (!reduce) env.current?.animate([{ transform: "rotate(0) scale(1)" }, { transform: "rotate(-3.5deg) scale(1.03)" }, { transform: "rotate(3deg) scale(1.02)" }, { transform: "rotate(0) scale(1)" }], { duration: 380, easing: "ease-out" });
-  };
+    if (step !== "envelope") return;
+    const el = env.current;
+    const up = part === "liner" && side ? 1 : 0;
+    void (async () => {
+      const turn = side ? 1 : 0;
+      const open = !!el?.hasAttribute("data-open");
+      if (!up) await moveTo(el, { flap: 0 }, reduce || !open ? 0 : 420);
+      // Not sealed yet, so there is no wax on a flap that is up.
+      if (!up && open) await moveTo(el, { wax: 1 }, reduce ? 0 : 200);
+      await moveTo(el, { turn }, reduce ? 0 : 620);
+      if (up) await moveTo(el, { wax: 0 }, reduce ? 0 : 160), await moveTo(el, { flap: 1 }, reduce ? 0 : 620);
+    })();
+    // The envelope sits lower while its flap is up, so all of it is seen.
+    place.current?.animate([{ translate: `0 ${up ? w * 0.25 : 0}px` }], { duration: reduce ? 0 : 620, delay: up ? 300 : 0, easing: "cubic-bezier(0.4,0,0.2,1)", fill: "forwards" });
+  }, [side, part, step, reduce, w]);
 
-  const seal = async () => {
-    if (!ready || step !== "write") return;
+  const at = useRef(0);
+  const surprise = () => {
     haptic("light");
     readySounds();
-    setDrawing(false);
-    setStep("seal");
-    await wait(30);
+    sound("turn", 0.3);
+    at.current = (at.current + 1 + Math.floor(Math.random() * (LETTER_SETS.length - 2))) % LETTER_SETS.length;
+    setLook(LETTER_SETS[at.current]);
+    if (!reduce) env.current?.animate([{ opacity: 0.2, scale: 0.97 }, { opacity: 1, scale: 1 }], { duration: 420, easing: "ease-out" });
+  };
+
+  // The card goes down into its envelope, the flap comes over, and the wax is pressed.
+  const seal = async () => {
+    if (step !== "envelope") return;
+    haptic("light");
+    readySounds();
+    place.current?.getAnimations().forEach((a) => a.cancel());
     const el = env.current;
     const go = async (...a: Parameters<typeof moveTo> extends [unknown, ...infer R] ? R : never) => { await moveTo(el, a[0], reduce ? 0 : a[1], a[2]); return live.current; };
-    setPose(el, { turn: 1, flap: 1, card: 2, wax: 0, mark: 0 });
-    if (!reduce) await wait(260);
-    sound("slide", 0.5);
-    if (!(await go({ card: 0 }, 620, ease.out))) return;
-    sound("turn", 0.35);
-    if (!(await go({ flap: 0 }, 420))) return;
-    if (!(await go({ wax: 1 }, 260, ease.in))) return;
+    setStep("seal");
+    if (!(await go({ turn: 1, flap: 0 }, 420))) return;
+    setPose(el, { wax: 0, card: 0 });
+    if (!reduce) {
+      place.current?.animate([{ translate: "0 0" }, { translate: `0 ${w * 0.42}px` }], { duration: 620, easing: "cubic-bezier(0.4,0,0.2,1)", fill: "forwards" });
+      if (!(await go({ flap: 1 }, 560))) return;
+      setPose(el, { card: 1 });
+      const slip = el?.querySelector(".letter-card");
+      await slip?.animate([{ opacity: 0, translate: `0 ${-w * 0.18}px` }, { opacity: 1, translate: "0 0" }], { duration: 420, easing: "ease-out" }).finished.catch(() => undefined);
+      await wait(420);
+      sound("slide", 0.5);
+      if (!(await go({ card: 0 }, 860))) return;
+      place.current?.animate([{ translate: `0 ${w * 0.42}px` }, { translate: "0 0" }], { duration: 700, easing: "cubic-bezier(0.4,0,0.2,1)", fill: "forwards" });
+      sound("turn", 0.35);
+      if (!(await go({ flap: 0 }, 620))) return;
+    }
+    if (!(await go({ wax: 1 }, 300, ease.in))) return;
     sound("thump", 0.55);
     haptic("success");
-    if (!reduce) el?.animate([{ transform: "none" }, { transform: "translateY(5px) scale(0.985)" }, { transform: "none" }], { duration: 260, easing: "ease-out" });
-    await wait(reduce ? 0 : 560);
+    await wait(reduce ? 0 : 640);
     if (!live.current) return;
     if (cents) setStep("pay");
     else void post();
   };
+  // Turned to its front, postmarked, picked up and gone.
   const post = async () => {
     if (busy) return;
     setBusy(true);
@@ -334,187 +277,154 @@ export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: {
     setBusy(false);
     if (!ok) {
       setFailed(true);
-      setStep((s) => (s === "seal" ? "write" : s));
+      setStep((s) => (s === "seal" ? "envelope" : s));
       return;
     }
     setStep("post");
     const el = env.current;
     if (!reduce) {
-      await wait(120);
+      await wait(160);
       sound("turn", 0.4);
-      await moveTo(el, { turn: 0 }, 520);
-      await moveTo(el, { mark: 1 }, 190, ease.in);
+      await moveTo(el, { turn: 0 }, 640);
+      await moveTo(el, { mark: 1 }, 170, ease.in);
       sound("thump", 0.8);
       haptic("success");
-      el?.animate([{ transform: "none" }, { transform: "translateY(4px) rotate(-0.8deg)" }, { transform: "none" }], { duration: 220 });
-      await wait(520);
-      setPosted(true);
-      await wait(560);
-      sound("slide", 0.6);
-      const down = slip.current;
-      if (down) {
-        const slot = down.parentElement!.getBoundingClientRect().bottom;
-        const by = slot - (el?.getBoundingClientRect().top ?? 0) + 8;
-        // Drawn in to the width of the slot, held over it, and in.
-        await down.animate([{ transform: "none", easing: "cubic-bezier(0.4,0,0.2,1)" }, { transform: `translateY(${by - w * 0.69}px) scale(0.84)`, offset: 0.46, easing: "cubic-bezier(0.5,0,0.7,0.6)" }, { transform: `translateY(${by}px) scale(0.84)` }], { duration: 1150, fill: "forwards" }).finished.catch(() => undefined);
-      }
-      sound("thump", 0.35);
-      haptic("light");
-      await wait(420);
+      await wait(620);
+      sound("slide", 0.5);
+      void moveTo(el, { lift: 1 }, 420, ease.out);
+      await place.current?.animate([{ transform: "none", easing: "cubic-bezier(0.3,0,0.3,1)" }, { transform: "translateY(10px) scale(1.03)", offset: 0.3, easing: "cubic-bezier(0.6,0,0.9,0.6)" }, { transform: "translateY(-100dvh) rotate(-5deg) scale(1.03)" }], { duration: 1050, fill: "forwards" }).finished.catch(() => undefined);
     }
     if (live.current) onClose();
   };
 
-  const making = step === "design";
-  const mail = step === "seal" || step === "pay" || step === "post";
+  const mail = step !== "card";
+  const wrong = failed && <p role="alert" className="pb-2.5 text-center text-[13.5px] font-medium text-[#9d2b22]">{t("chats.plan.failed")}</p>;
   return (
     <Desk
-      paper={deskOf(look)}
-      label={making || step === "write" ? title : ""}
+      label={step === "card" || step === "envelope" ? title : ""}
       onClose={onClose}
-      onBack={step === "write" ? () => { side.current = false; setPart("ready"); setStep("design"); } : undefined}
-      end={
-        making ? (
-          <button type="button" onClick={shake} aria-label={t("chats.plan.giftShuffle")} className="desk-pill grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-90 active:rotate-45" data-gift-shuffle><Dices size={20} strokeWidth={2} aria-hidden /></button>
-        ) : undefined
-      }
+      onBack={step === "envelope" ? () => { setStep("card"); setPart("paper"); setSide(false); } : undefined}
+      end={step === "envelope" ? <button type="button" onClick={surprise} aria-label={t("chats.plan.giftShuffle")} className="desk-round" data-gift-shuffle><Dices size={20} strokeWidth={1.8} aria-hidden /></button> : typing ? <button type="button" onClick={() => (document.activeElement as HTMLElement)?.blur?.()} aria-label={t("common.done")} className="desk-round" data-gift-typed><Check size={21} strokeWidth={2.1} aria-hidden /></button> : undefined}
       foot={
-        making ? (
-          <button type="button" className="desk-go" onClick={() => { readySounds(); haptic("light"); setStep("write"); }} data-gift-write>{t("common.next")}</button>
-        ) : step === "write" ? (
+        step === "card" ? typing ? undefined : (
+          <div className="px-6">
+            {tool === "none" && (
+              <>
+                {!words && !drawn && (
+                  <div className="-mx-6 flex gap-5 overflow-x-auto px-6 pb-3 [scrollbar-width:none]">
+                    {([1, 2, 3] as const).map((n) => <button key={n} type="button" onClick={() => { haptic("light"); setWords(t(`chats.plan.giftWish${n}`)); }} className="letter-book h-10 shrink-0 text-[19px] whitespace-nowrap underline decoration-[#b98d46]/60 decoration-1 underline-offset-[6px]" data-gift-say={n}>{t(`chats.plan.giftWish${n}`)}</button>)}
+                  </div>
+                )}
+                <div className="flex gap-2.5 pb-2.5">
+                  <button type="button" className="desk-quiet flex-1" onClick={() => { haptic("light"); (document.activeElement as HTMLElement)?.blur?.(); setTool("draw"); }} data-gift-draw><Pencil size={17} strokeWidth={1.9} aria-hidden className="shrink-0" /> <span className="truncate">{t("chats.plan.giftDraw")}</span></button>
+                  {pays && <button type="button" className="desk-quiet flex-1" onClick={() => { haptic("light"); (document.activeElement as HTMLElement)?.blur?.(); setTool("gift"); }} data-gift-add><GiftIcon size={17} strokeWidth={1.9} aria-hidden className="shrink-0" /> <span className="truncate">{amount ?? t("chats.plan.giftAdd")}</span></button>}
+                </div>
+                <button type="button" className="desk-go" disabled={!ready} onClick={() => { readySounds(); haptic("light"); setStep("envelope"); }} data-gift-write>{t("common.next")}</button>
+              </>
+            )}
+            {tool === "draw" && <Pencils lines={lines} setLines={setLines} onDone={() => setTool("none")} />}
+            {tool === "gift" && (
+              <div className="flex flex-col gap-3">
+                <div role="radiogroup" aria-label={t("chats.plan.costAmount")} className="grid grid-cols-3 gap-2">
+                  {amounts.map((n, i) => <button key={n} type="button" role="radio" aria-checked={picked === i} onClick={() => { haptic("light"); setPicked(picked === i ? -1 : i); setTyped(""); }} className={cn("h-12 rounded-full text-[16px] font-semibold tabular-nums transition-[background-color,color,scale] duration-200 active:scale-[0.95]", picked === i ? "bg-(--ink) text-[#fbf6ec]" : "bg-[#efe9de]")} data-gift-amount={n}>{formatPrice(n * unit, cur, locale)}</button>)}
+                </div>
+                <Field id="gift-own" label={`${t("chats.plan.giftOther")} (${cur})`} value={typed} onChange={(v) => { setTyped(v); setPicked(v.trim() ? -2 : -1); }} max={12} mode="decimal" />
+                {!!gifts.aims?.length && (
+                  <div role="radiogroup" aria-label={t("chats.plan.giftAims")} className="-mx-6 flex gap-5 overflow-x-auto px-6 [scrollbar-width:none]">
+                    {gifts.aims.map((a) => <button key={a} type="button" role="radio" aria-checked={aim === a} aria-selected={aim === a} onClick={() => { haptic("light"); setAim(a); }} className="desk-tab whitespace-nowrap" dir="auto" data-gift-aim>{a}</button>)}
+                  </div>
+                )}
+                <button type="button" className="desk-go" disabled={picked === -2 && !cents} onClick={() => { haptic("light"); setTool("none"); }} data-gift-tool-done>{t("common.done")}</button>
+                <p className="text-center text-[13px] leading-snug text-[#6b6156]">{t("chats.plan.giftPrivate", { name: host })}</p>
+              </div>
+            )}
+          </div>
+        ) : step === "envelope" ? (
           <>
-            {failed && <p role="alert" className="pb-2 text-center text-[13.5px] font-medium text-[#b3261e]">{t("chats.plan.failed")}</p>}
-            <button type="button" className="desk-go" disabled={!ready} onClick={() => void seal()} data-gift-seal>{t("chats.plan.giftSeal")}</button>
+            <Studio look={look} change={change} part={part} setPart={pick} name={host} from={sender} />
+            <div className="px-6 pt-1">{wrong}<button type="button" className="desk-go" onClick={() => void seal()} data-gift-seal>{t("chats.plan.giftSeal")}</button></div>
           </>
         ) : step === "pay" ? (
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-            {failed && <p role="alert" className="pb-2 text-center text-[13.5px] font-medium text-[#b3261e]">{t("chats.plan.failed")}</p>}
-            <button type="button" className="desk-go" disabled={busy} onClick={() => void post()} data-gift-sent>{busy ? <Spinner size={17} /> : t("chats.plan.giftSent")}</button>
-          </motion.div>
+          <div className="flex flex-col gap-2.5 px-6 pt-1" data-gift-pay>
+            <PayBy gifts={gifts} cents={cents} cur={cur} amount={amount ?? ""} host={host} />
+            <div className="pt-1">{wrong}<button type="button" className="desk-go" disabled={busy} onClick={() => void post()} data-gift-sent>{busy ? <Spinner size={17} /> : t("chats.plan.giftSent")}</button></div>
+          </div>
         ) : undefined
       }
     >
-      {making && (
-        <>
-          <div className="grid min-h-0 flex-1 place-items-center px-4">
-            <div className="relative">
-              <Letter at={env} look={look} w={w} to={host} from={sender || undefined} pose={undefined} />
-              {part === "burst" && <span className="pointer-events-none absolute inset-[-60%]"><Burst key={look.burst} kind={look.burst} y={0.5} /></span>}
-            </div>
+      <div className="relative min-h-0 flex-1">
+        {step === "card" && (
+          <div className="absolute inset-0 grid place-items-center overflow-y-auto overscroll-contain px-5 py-3" data-gift-paper-scroll>
+            <CardDesk look={look} amount={amount} aim={cents ? aim : undefined} words={words} setWords={setWords} from={from} setFrom={setFrom} lines={lines} setLines={setLines} onType={type} drawing={tool === "draw"} full={drawn.length > GIFT_DRAWING_MAX - 500} />
           </div>
-          <div className="shrink-0"><Studio look={look} change={change} part={part} setPart={setPart} name={host} /></div>
-        </>
-      )}
-      {step === "write" && (
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <div className="mx-auto flex w-full max-w-[460px] flex-col gap-3 px-5 pt-3 pb-3">
-            <DrawCard look={look} on={drawing} setOn={setDrawing} lines={lines} setLines={setLines} full={drawn.length > GIFT_DRAWING_MAX - 500} amount={amount} words={words.trim()} from={sender} aim={cents ? aim : undefined} />
-            <Field id="gift-words" label={t("chats.plan.giftNote")} value={words} onChange={setWords} max={GIFT_WORDS} rows={2} />
-            <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none]">
-              {([1, 2, 3] as const).map((n) => {
-                const say = t(`chats.plan.giftWish${n}`);
-                return <button key={n} type="button" onClick={() => { haptic("light"); setWords(say); }} aria-pressed={words === say} className={cn("h-10 shrink-0 rounded-full px-4 text-[14.5px] font-medium transition-[background-color,color,scale] active:scale-95", words === say ? "bg-(--ink) text-white" : "desk-pill")} data-gift-say={n}>{say}</button>;
-              })}
-            </div>
-            <Field id="gift-from" label={t("chats.plan.giftFrom")} value={from} onChange={setFrom} max={GIFT_NAME} auto="name" />
-            {pays && (
-              <div role="radiogroup" aria-label={t("chats.plan.costAmount")} className="grid grid-cols-4 gap-2 pt-1">
-                {[-1, ...amounts.keys()].map((i) => {
-                  const on = picked === i;
-                  return <button key={i} type="button" role="radio" aria-checked={on} onClick={() => { haptic("light"); setPicked(i); setTyped(""); }} className={cn(i < 0 && "col-span-2", "h-12 min-w-0 rounded-full px-1 text-[15px] font-semibold tabular-nums transition-[background-color,color,scale] duration-200 active:scale-[0.94]", on ? "bg-(--ink) text-white" : "desk-pill")} data-gift-amount={i < 0 ? 0 : amounts[i]}>{i < 0 ? t("chats.plan.giftJustNote") : formatPrice(amounts[i] * unit, cur, locale)}</button>;
-                })}
-              </div>
-            )}
-            {pays && <Field id="gift-own" label={`${t("chats.plan.giftOther")} (${cur})`} value={typed} onChange={(v) => { setTyped(v); setPicked(v.trim() ? -2 : -1); }} max={12} mode="decimal" />}
-            {pays && !!gifts.aims?.length && (
-              <AnimatePresence initial={false}>
-                {cents > 0 && (
-                  <Unfold key="aims">
-                    <div role="radiogroup" aria-label={t("chats.plan.giftAims")} className="flex flex-wrap gap-2">
-                      {gifts.aims.map((a) => <button key={a} type="button" role="radio" aria-checked={aim === a} onClick={() => { haptic("light"); setAim(a); }} className={cn("h-10 max-w-full truncate rounded-full px-4 text-[14.5px] font-medium transition-[background-color,color,scale] active:scale-95", aim === a ? "bg-(--ink) text-white" : "desk-pill")} dir="auto" data-gift-aim>{a}</button>)}
-                    </div>
-                  </Unfold>
-                )}
-              </AnimatePresence>
-            )}
-            <p className="px-3 text-center text-[13px] leading-snug opacity-70">{t("chats.plan.giftPrivate", { name: host })}</p>
-          </div>
-        </div>
-      )}
-      {mail && (
-        <div className="relative min-h-0 flex-1">
-          <div className={cn("absolute inset-0 overflow-x-hidden overscroll-contain", step === "pay" ? "overflow-y-auto" : "overflow-hidden")}>
-            <div className="flex justify-center transition-[padding] duration-500 ease-[cubic-bezier(0.4,0,0.1,1)]" style={{ paddingTop: step === "pay" ? 18 : step === "post" ? "min(12dvh, 90px)" : `calc(${Math.round(w * 0.6)}px + 2dvh)` }}>
-              {/* What has gone into the slot isn't seen: the envelope is cut off at its lip. */}
-              <div className="flex justify-center" style={posted ? { position: "absolute", inset: "0 0 calc(48% - 97px)", paddingTop: "min(12dvh, 90px)", overflow: "hidden", zIndex: 5 } : undefined}>
-                <div ref={slip}>
-                  <Letter at={env} look={look} w={w} to={host} from={sender} mark={mark} card={<Note look={look} amount={amount} words={words.trim()} from={sender} drawing={drawn || undefined} aim={gift.aim} />} />
-                </div>
-              </div>
-            </div>
-            {step === "pay" && (
-              <motion.div className="mx-auto flex w-full max-w-[460px] flex-col gap-3 px-5 pt-7 pb-3" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 240, damping: 28 }} data-gift-pay>
-                <PayBy gifts={gifts} cents={cents} cur={cur} amount={amount ?? ""} host={host} />
+        )}
+        {mail && (
+          <div className="absolute inset-0 grid place-items-center">
+            <div ref={place} className={step === "envelope" ? "cursor-pointer" : undefined} onClick={() => { if (step === "envelope") { haptic("light"); sound("turn", 0.3); setSide((v) => !v); } }} data-gift-envelope={side ? "back" : "front"}>
+              <motion.div initial={reduce ? false : { opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 210, damping: 26 }}>
+                <Letter at={env} look={look} w={w} to={host} from={sender} mark={mark} card={<Note look={look} amount={amount} words={words.trim()} from={sender} drawing={drawn || undefined} aim={gift.aim} />} />
               </motion.div>
-            )}
+            </div>
           </div>
-          <AnimatePresence>
-            {posted && (
-              <motion.div key="box" className="postbox" initial={{ y: "100%" }} animate={{ y: 0 }} transition={{ type: "spring", stiffness: 190, damping: 24 }} aria-hidden>
-                <span className="postbox-slot" />
-                <span className={cn("postbox-name truncate", planFontClass(look.font))} dir="auto">{host}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      )}
+        )}
+      </div>
     </Desk>
   );
 }
 
-// The card, drawn on with a finger: a pencil in each colour, three thicknesses, and one line back at a time.
-function DrawCard({ look, on, setOn, lines, setLines, full, ...note }: { look: LetterLook; on: boolean; setOn: (v: boolean) => void; lines: Line[]; setLines: (f: (l: Line[]) => Line[]) => void; full: boolean; amount?: string; words?: string; from?: string; aim?: string }) {
+// The card on the desk, written on where it lies: its words, who it is from, and a pencil over all of it when that is taken up.
+function CardDesk({ look, amount, aim, words, setWords, from, setFrom, lines, setLines, onType, drawing, full }: { look: LetterLook; amount?: string; aim?: string; words: string; setWords: (v: string) => void; from: string; setFrom: (v: string) => void; lines: Line[]; setLines: (f: (l: Line[]) => Line[]) => void; onType: (on: boolean) => void; drawing: boolean; full: boolean }) {
   const { t } = useI18n();
-  const [ink, setInk] = useState(1);
-  const [thick, setThick] = useState(12);
   const [now, setNow] = useState<Line | null>(null);
   const path = useRef<[number, number][]>([]);
   const at = (e: Ptr<SVGSVGElement>): [number, number] => { const r = e.currentTarget.getBoundingClientRect(); return [Math.max(0, Math.min(CARD_W, ((e.clientX - r.left) / r.width) * CARD_W)), Math.max(0, Math.min(CARD_H, ((e.clientY - r.top) / r.height) * CARD_H))]; };
   const end = () => {
     if (!path.current.length) return;
-    const l = { c: ink, w: thick, p: thin(path.current) };
+    const l = { c: pen.ink, w: pen.thick, p: thin(path.current) };
     path.current = [];
     setNow(null);
     setLines((all) => [...all, l]);
   };
-  const shown = now ? [...lines, now] : lines;
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative w-full" style={{ aspectRatio: `${CARD_W} / ${CARD_H}`, ...({ "--lining2": tileUrl(look.lining === "plain" ? "stripes" : look.lining, look.inside, 0.62) ?? "none" } as CSSProperties) }} data-gift-card>
-        <div className="absolute inset-0 drop-shadow-[0_10px_24px_rgb(60_36_16/0.18)]">
-          <Note look={look} {...note} from={note.from || undefined}>
-            <svg viewBox={`0 0 ${CARD_W} ${CARD_H}`} preserveAspectRatio="none" className={cn("absolute inset-0 size-full", on ? "cursor-crosshair touch-none" : "pointer-events-none")} data-gift-draw-on={on ? "" : undefined}
-              onPointerDown={(e) => { if (full) return; e.currentTarget.setPointerCapture(e.pointerId); path.current = [at(e)]; setNow({ c: ink, w: thick, p: [...path.current] }); }}
-              onPointerMove={(e) => { if (!path.current.length) return; const p = at(e); const z = path.current[path.current.length - 1]; if (Math.hypot(p[0] - z[0], p[1] - z[1]) < 5) return; path.current.push(p); setNow({ c: ink, w: thick, p: [...path.current] }); }}
-              onPointerUp={end} onPointerCancel={end}>
-              {shown.map((l, i) => <path key={i} d={linePath(l.p)} fill="none" stroke={INKS[l.c]} strokeWidth={l.w} strokeLinecap="round" strokeLinejoin="round" />)}
-            </svg>
-          </Note>
+    <motion.div onFocus={() => onType(true)} onBlur={() => onType(false)} className="relative aspect-[5/7] h-auto max-h-[min(100%,520px)] w-auto" style={{ width: "min(78vw, 340px, calc((100dvh - 330px) * 0.714))", minWidth: 210 }} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 210, damping: 26 }} data-gift-card>
+      <Note
+        look={look}
+        amount={amount}
+        aim={aim}
+        words={words}
+        edit={{
+          words: <span className="note-type"><span aria-hidden>{`${words || t("chats.plan.giftNote")}\u200b`}</span><textarea id="gift-words" rows={1} value={words} maxLength={GIFT_WORDS} onChange={(e) => setWords(e.target.value)} placeholder={t("chats.plan.giftNote")} aria-label={t("chats.plan.giftNote")} dir="auto" tabIndex={drawing ? -1 : 0} /></span>,
+          from: <span className="note-type"><span aria-hidden>{`${from || t("chats.plan.giftName")}\u200b`}</span><input id="gift-from" value={from} maxLength={GIFT_NAME} onChange={(e) => setFrom(e.target.value)} placeholder={t("chats.plan.giftName")} aria-label={t("chats.plan.giftFrom")} autoComplete="name" dir="auto" tabIndex={drawing ? -1 : 0} /></span>,
+        }}
+      >
+        <svg viewBox={`0 0 ${CARD_W} ${CARD_H}`} preserveAspectRatio="none" className={cn("absolute inset-0 size-full", drawing ? "cursor-crosshair touch-none" : "pointer-events-none")} data-gift-draw-on={drawing ? "" : undefined}
+          onPointerDown={(e) => { if (full) return; e.currentTarget.setPointerCapture(e.pointerId); path.current = [at(e)]; setNow({ c: pen.ink, w: pen.thick, p: [...path.current] }); }}
+          onPointerMove={(e) => { if (!path.current.length) return; const p = at(e); const z = path.current[path.current.length - 1]; if (Math.hypot(p[0] - z[0], p[1] - z[1]) < 5) return; path.current.push(p); setNow({ c: pen.ink, w: pen.thick, p: [...path.current] }); }}
+          onPointerUp={end} onPointerCancel={end}>
+          {(now ? [...lines, now] : lines).map((l, i) => <path key={i} d={linePath(l.p)} fill="none" stroke={INKS[l.c]} strokeWidth={l.w} strokeLinecap="round" strokeLinejoin="round" />)}
+        </svg>
+      </Note>
+    </motion.div>
+  );
+}
+
+// The pencil in hand, which both the card and its panel read.
+const pen = { ink: 1, thick: 9 };
+function Pencils({ lines, setLines, onDone }: { lines: Line[]; setLines: (f: (l: Line[]) => Line[]) => void; onDone: () => void }) {
+  const { t } = useI18n();
+  const [ink, setInk] = useState(pen.ink);
+  const [thick, setThick] = useState(pen.thick);
+  return (
+    <>
+      <div className="flex items-center gap-2 pb-4">
+        <button type="button" aria-label={t("chats.plan.undo")} disabled={!lines.length} onClick={() => { haptic("light"); setLines((l) => l.slice(0, -1)); }} className="grid size-11 shrink-0 place-items-center transition-[scale,opacity] active:scale-90 disabled:opacity-30" data-gift-undraw><Undo2 size={20} strokeWidth={1.9} aria-hidden /></button>
+        <div role="radiogroup" aria-label={t("chats.plan.colours")} className="flex min-w-0 flex-1 items-center justify-between overflow-x-auto px-2 py-2 [scrollbar-width:none]">
+          {INKS.map((c, i) => <button key={c} type="button" role="radio" aria-checked={ink === i} aria-label={`${t("chats.plan.colours")} ${i + 1}`} onClick={() => { haptic("light"); pen.ink = i; setInk(i); }} className={cn("size-[26px] shrink-0 rounded-full transition-[scale,box-shadow] duration-200", ink === i && "scale-110 shadow-[0_0_0_2.5px_#fbf8f2,0_0_0_4px_var(--ink)]")} style={{ background: c }} data-gift-ink={i} />)}
         </div>
+        <button type="button" aria-label={t("chats.plan.giftPencil")} onClick={() => { haptic("light"); pen.thick = pen.thick === 5 ? 9 : pen.thick === 9 ? 18 : 5; setThick(pen.thick); }} className="grid size-11 shrink-0 place-items-center transition-transform active:scale-90" data-gift-thick><span className="w-6 rounded-full transition-[height] duration-200" style={{ background: INKS[ink], height: thick === 5 ? 2 : thick === 9 ? 4 : 8 }} /></button>
       </div>
-      <div className="flex min-h-11 items-center gap-2">
-        <button type="button" aria-pressed={on} onClick={(e) => { haptic("light"); setOn(!on); if (!on) e.currentTarget.closest(".overflow-y-auto")?.scrollTo({ top: 0, behavior: "smooth" }); }} className={cn("flex h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[14.5px] font-semibold transition-[background-color,color,scale] active:scale-95", on ? "bg-(--ink) text-white" : "desk-pill")} data-gift-draw>
-          {on ? <Check size={17} strokeWidth={2.5} aria-hidden /> : <Pencil size={16} strokeWidth={2} aria-hidden />} {t(on ? "common.done" : "chats.plan.giftDraw")}
-        </button>
-        {on && (
-          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="flex min-w-0 flex-1 items-center gap-2 overflow-x-auto px-1 py-1.5 [scrollbar-width:none]" role="radiogroup" aria-label={t("chats.plan.colours")}>
-            <button type="button" aria-label={t("chats.plan.undo")} disabled={!lines.length} onClick={() => { haptic("light"); setLines((l) => l.slice(0, -1)); }} className="desk-pill grid size-10 shrink-0 place-items-center rounded-full transition-[scale,opacity] active:scale-90 disabled:opacity-40" data-gift-undraw><Undo2 size={17} strokeWidth={2} aria-hidden /></button>
-            <button type="button" aria-label={t("chats.plan.giftPencil")} onClick={() => { haptic("light"); setThick((v) => (v === 7 ? 12 : v === 12 ? 24 : 7)); }} className="desk-pill grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90" data-gift-thick><span className="rounded-full transition-[width,height]" style={{ background: INKS[ink], width: thick === 7 ? 7 : thick === 12 ? 12 : 21, height: thick === 7 ? 7 : thick === 12 ? 12 : 21 }} /></button>
-            {INKS.map((c, i) => <button key={c} type="button" role="radio" aria-checked={ink === i} aria-label={`${t("chats.plan.colours")} ${i + 1}`} onClick={() => { haptic("light"); setInk(i); }} className={cn(swatch, "size-8", ringed(ink === i))} style={{ background: c }} data-gift-ink={i} />)}
-          </motion.div>
-        )}
-      </div>
-    </div>
+      <button type="button" className="desk-go" onClick={() => { haptic("light"); onDone(); }} data-gift-tool-done>{t("common.done")}</button>
+    </>
   );
 }
 
@@ -527,13 +437,13 @@ function PayBy({ gifts, cents, cur, amount, host }: { gifts: PlanGifts; cents: n
   const code = upiCode(gifts, cents);
   return (
     <>
-      <h3 className="text-center text-[23px] leading-tight font-bold tracking-[-0.02em] text-balance">{t(code && gifts.ways!.length === 1 ? "chats.plan.giftPay" : "chats.plan.giftPayOther", { amount })}</h3>
+      <h3 className="text-center text-[20px] leading-tight font-semibold tracking-[-0.015em] text-balance">{t(code && gifts.ways!.length === 1 ? "chats.plan.giftPay" : "chats.plan.giftPayOther", { amount })}</h3>
       {gifts.ways!.map((way) => {
         const pay = payWay(way, cents, cur, minorDigits(cur), host, "Parley");
         if (pay.kind === "link") {
           return (
-            <a key={way} href={pay.url} target="_blank" rel="noopener noreferrer" className="desk-pill flex min-h-[64px] items-center gap-3 rounded-[24px] py-2 ps-5 pe-3 transition-transform active:scale-[0.985]" data-gift-link>
-              <span className="min-w-0 flex-1"><span className="block text-[17px] font-semibold">{new URL(pay.url).hostname.replace(/^www\./, "")}</span>{gifts.name && <span className="block truncate text-[13px] opacity-70" dir="auto">{gifts.name}</span>}</span>
+            <a key={way} href={pay.url} target="_blank" rel="noopener noreferrer" className="flex min-h-[64px] bg-[#efe9de] items-center gap-3 rounded-[20px] py-2 ps-5 pe-3 transition-transform active:scale-[0.985]" data-gift-link>
+              <span className="min-w-0 flex-1"><span className="block text-[17px] font-semibold">{new URL(pay.url).hostname.replace(/^www\./, "")}</span>{gifts.name && <span className="block truncate text-[13px] text-[#6b6156]" dir="auto">{gifts.name}</span>}</span>
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-(--ink) text-white"><ArrowUpRight size={19} strokeWidth={2.2} aria-hidden /></span>
             </a>
           );
@@ -542,11 +452,11 @@ function PayBy({ gifts, cents, cur, amount, host }: { gifts: PlanGifts; cents: n
       })}
       {code && (
         <>
-          {phone && <p className="text-center text-[14px] leading-snug text-balance opacity-75">{t("chats.plan.giftPayHow")}</p>}
+          {phone && <p className="text-center text-[14px] leading-snug text-balance text-[#6b6156]">{t("chats.plan.giftPayHow")}</p>}
           <AnimatePresence initial={false}>
             {showing && <Unfold key="qr" className="flex justify-center"><div className="w-[188px] py-1" data-gift-qr><QrPlate value={code} label={t("chats.plan.giftScan")} /></div></Unfold>}
           </AnimatePresence>
-          <button type="button" onClick={() => setShowing((v) => !v)} aria-expanded={showing} className="mx-auto flex h-11 items-center gap-2 rounded-full px-4 text-[14.5px] font-medium opacity-85 transition-transform active:scale-95" data-gift-show-qr><QrCode size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.giftScan")}</button>
+          <button type="button" onClick={() => setShowing((v) => !v)} aria-expanded={showing} className="mx-auto flex h-11 items-center gap-2 rounded-full px-4 text-[14.5px] font-medium transition-transform active:scale-95" data-gift-show-qr><QrCode size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.giftScan")}</button>
         </>
       )}
     </>
@@ -557,9 +467,9 @@ function CopyLine({ label, value }: { label: string; value: string }) {
   const { t } = useI18n();
   const [done, setDone] = useState(false);
   return (
-    <button type="button" onClick={() => void copyToClipboard(value).then((ok) => { if (!ok) return; haptic("success"); setDone(true); window.setTimeout(() => setDone(false), 2200); })} className="desk-pill flex min-h-[66px] items-center gap-3 rounded-[24px] py-2.5 ps-5 pe-2.5 text-start transition-transform active:scale-[0.985]" data-gift-copy>
+    <button type="button" onClick={() => void copyToClipboard(value).then((ok) => { if (!ok) return; haptic("success"); setDone(true); window.setTimeout(() => setDone(false), 2200); })} className="flex min-h-[66px] bg-[#efe9de] items-center gap-3 rounded-[20px] py-2.5 ps-5 pe-2.5 text-start transition-transform active:scale-[0.985]" data-gift-copy>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] leading-[18px] opacity-70" dir="auto">{label}</span>
+        <span className="block truncate text-[13px] leading-[18px] text-[#6b6156]" dir="auto">{label}</span>
         <span className="block text-[17px] leading-[23px] font-semibold [overflow-wrap:anywhere]" dir="auto">{value}</span>
       </span>
       <span className={cn("flex h-11 min-w-[92px] shrink-0 items-center justify-center gap-1.5 rounded-full px-3.5 text-[14.5px] font-semibold text-white transition-colors", done ? "bg-[#2f8f5b]" : "bg-(--ink)")} aria-live="polite">
@@ -573,7 +483,6 @@ function CopyLine({ label, value }: { label: string; value: string }) {
 // ----- Opening -----
 
 export function OpenStage({ list, start, title, host, mark, onReply, onClose }: { list: GiftKept[]; start: string; title: string; host: string; mark: Mark; onReply: (g: GiftKept, r: GiftReply) => Promise<boolean>; onClose: () => void }) {
-  const { t } = useI18n();
   // The ones opened in this sitting, in the order they came: fixed as it starts, so opening one doesn't move the rest.
   const [order] = useState(() => {
     const fresh = list.filter((g) => !g.reply.opened && !g.cash).map((g) => g.id);
@@ -585,58 +494,61 @@ export function OpenStage({ list, start, title, host, mark, onReply, onClose }: 
   useEffect(() => { shut.current = onClose; });
   useEffect(() => { if (!gift) shut.current(); }, [gift]);
   if (!gift) return null;
-  return (
-    <Desk paper={deskOf(gift.look)} label={title} onClose={onClose}>
-      <OpenOne key={gift.id} gift={gift} host={host} mark={mark} left={order.length - at - 1} onReply={onReply} onNext={() => (at + 1 < order.length ? setAt(at + 1) : onClose())} nextWords={at + 1 < order.length ? t("chats.plan.giftNext") : t("common.done")} />
-    </Desk>
-  );
+  return <OpenOne key={gift.id} gift={gift} title={title} host={host} mark={mark} left={order.length - at - 1} onReply={onReply} onNext={() => (at + 1 < order.length ? setAt(at + 1) : onClose())} onClose={onClose} />;
 }
 
-function OpenOne({ gift, host, mark, left, onReply, onNext, nextWords }: { gift: GiftKept; host: string; mark: Mark; left: number; onReply: (g: GiftKept, r: GiftReply) => Promise<boolean>; onNext: () => void; nextWords: string }) {
+function OpenOne({ gift, title, host, mark, left, onReply, onNext, onClose }: { gift: GiftKept; title: string; host: string; mark: Mark; left: number; onReply: (g: GiftKept, r: GiftReply) => Promise<boolean>; onNext: () => void; onClose: () => void }) {
   const { t, locale, format } = useI18n();
   const reduce = useReduceMotion();
-  const w = useWide(420, 0.88, 0.5);
+  const w = useWide();
   const env = useRef<HTMLDivElement>(null);
+  const place = useRef<HTMLButtonElement>(null);
   const [stage, setStage] = useState<"come" | "shut" | "open">("come");
   const [shown, setShown] = useState(false);
   const [counted, setCounted] = useState(false);
-  const [burst, setBurst] = useState(false);
+  const [dust, setDust] = useState(false);
   const [thanks, setThanks] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const live = useRef(true);
   const say = (r: GiftReply) => onReply(gift, { ...gift.reply, opened: true, ...r });
-  // It lands on its front, for who it is from to be read, and is turned over to be opened.
+  // It lies in the middle of the desk, and goes down it as its card comes up.
+  const lay = (x: number) => { if (place.current) place.current.style.translate = `0 ${Math.round(x * w * 0.38 * 10) / 10}px`; };
+  const [held, setHeld] = useState(false);
+  const hold = (x: number) => {
+    setHeld(x > 0.04);
+    const p = pulled(x); setPose(env.current, p); lay(Math.max(p.card ?? 0, (p.flap ?? 0) * 0.55)); };
+  // It lands on its front, for who it is for to be read, and is turned over to be opened.
   useEffect(() => {
     live.current = true;
     readySounds();
     void (async () => {
       setPose(env.current, { mark: 1 });
-      await wait(reduce ? 0 : 1250);
+      await wait(reduce ? 0 : 1350);
       if (!live.current) return;
       sound("turn", 0.4);
-      await moveTo(env.current, { turn: 1 }, reduce ? 0 : 620);
+      await moveTo(env.current, { turn: 1 }, reduce ? 0 : 700);
       if (live.current) setStage((s) => (s === "come" ? "shut" : s));
     })();
     return () => { live.current = false; };
   }, [reduce]);
 
-  // Pulled by a finger: held at how far it has come, let go past a third it goes on by itself, and before that it falls shut again.
+  // Lifted by a finger: held at how far it has come, let go past a third it goes on by itself, and before that it falls shut again.
   const hand = useRef<{ y: number; x: number; broke: boolean } | null>(null);
   const finish = async (from: number) => {
     if (stage === "open") return;
     setStage("open");
     haptic("light");
     if (!gift.reply.opened) void say({});
-    const el = env.current;
+    const all = 1700;
+    const ms = reduce ? 0 : all * (1 - from);
     const began = performance.now();
-    const ms = reduce ? 0 : 1050 * (1 - from);
-    let [broke, flew] = [from > 0.16, false];
+    let [broke, flew] = [from > 0.1, false];
     await new Promise<void>((done) => {
       const tick = (now: number) => {
-        const x = ms ? Math.min(1, from + ((now - began) / 1050)) : 1;
-        setPose(el, pulled(x));
-        if (!broke && x > 0.14) (broke = true), sound("crack", 0.6), haptic("light");
-        if (!flew && x > 0.55) (flew = true), setBurst(true), sound("pop", 0.55), sound("slide", 0.4), haptic("success");
+        const x = ms ? Math.min(1, from + (now - began) / all) : 1;
+        hold(x);
+        if (!broke && x > 0.08) (broke = true), sound("crack", 0.6), haptic("light");
+        if (!flew && x > 0.6) (flew = true), setDust(true), sound("slide", 0.5), haptic("success");
         if (x < 1 && live.current) requestAnimationFrame(tick);
         else done();
       };
@@ -644,7 +556,7 @@ function OpenOne({ gift, host, mark, left, onReply, onNext, nextWords }: { gift:
     });
     if (!live.current) return;
     setCounted(true);
-    await wait(reduce ? 0 : 480);
+    await wait(reduce ? 0 : 520);
     if (live.current) setShown(true);
   };
   const down = (e: Ptr<HTMLButtonElement>) => {
@@ -655,65 +567,76 @@ function OpenOne({ gift, host, mark, left, onReply, onNext, nextWords }: { gift:
   const move = (e: Ptr<HTMLButtonElement>) => {
     const h = hand.current;
     if (!h) return;
-    h.x = Math.max(0, Math.min(1, (h.y - e.clientY) / (w * 0.75)));
-    if (!h.broke && h.x > 0.14) (h.broke = true), sound("crack", 0.6), haptic("light");
-    setPose(env.current, pulled(h.x));
+    h.x = Math.max(0, Math.min(1, (h.y - e.clientY) / (w * 1.05)));
+    if (!h.broke && h.x > 0.08) (h.broke = true), sound("crack", 0.6), haptic("light");
+    hold(h.x);
   };
   const up = () => {
     const h = hand.current;
     hand.current = null;
     if (!h) return;
     // A tap opens it too.
-    if (h.x < 0.02 || h.x > 0.33) void finish(h.x);
+    if (h.x < 0.02 || h.x > 0.3) void finish(h.x);
     else {
       const from = h.x;
       const began = performance.now();
-      const tick = (now: number) => { const x = from * (1 - Math.min(1, (now - began) / 240)); if (hand.current) return; setPose(env.current, pulled(x)); if (x > 0) requestAnimationFrame(tick); };
+      const tick = (now: number) => { const x = from * (1 - ease.io(Math.min(1, (now - began) / 340))); if (hand.current) return; hold(x); if (x > 0) requestAnimationFrame(tick); };
       requestAnimationFrame(tick);
     }
   };
   const full = gift.cents ? formatPrice(gift.cents, gift.cur, locale) : undefined;
   const amount = full && (counted ? full : full.replace(/\p{Nd}/gu, (d) => String.fromCodePoint(d.codePointAt(0)! - digitOf(d))));
+  const next = <button type="button" className="desk-go px-3" onClick={onNext} data-gift-next>{t(left > 0 ? "chats.plan.giftNext" : "common.done")}{left > 0 && <span className="tabular-nums opacity-60">{format.number(left)}</span>}</button>;
   return (
-    <div className="relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain">
-      <div className="mx-auto flex min-h-full w-full max-w-[460px] flex-col items-center px-5 pb-[calc(env(safe-area-inset-bottom)+20px)]" style={{ paddingTop: `calc(${Math.round(w * 0.44)}px + 1dvh)` }}>
-        <motion.div initial={reduce ? false : { y: "-80dvh", rotate: -14, x: 40 }} animate={{ y: 0, rotate: 0, x: 0 }} transition={{ type: "spring", stiffness: 110, damping: 15, mass: 0.9 }}>
-          <button type="button" disabled={stage === "open"} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={(e) => { if (e.detail === 0 && stage !== "open") void (stage === "come" ? moveTo(env.current, { turn: 1 }, 0) : Promise.resolve()).then(() => finish(0)); }} aria-label={`${gift.name}. ${t("chats.plan.tapOpen")}`} className="block touch-none outline-offset-8" data-gift-open={stage}>
+    <Desk
+      label={stage === "open" ? "" : title}
+      onClose={onClose}
+      foot={
+        shown && (
+          <div className="flex flex-col gap-2.5 px-6">
+            {gift.cents > 0 && !gift.cash && (
+              <button type="button" role="checkbox" aria-checked={!!gift.reply.got} onClick={() => { haptic(gift.reply.got ? "light" : "success"); void say({ got: gift.reply.got ? undefined : true }); }} className="flex min-h-[52px] items-center gap-3.5 text-start" data-gift-got={gift.reply.got ? "yes" : "no"}>
+                <span aria-hidden className={cn("grid size-7 shrink-0 place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300", gift.reply.got ? "bg-[#1f4636] text-white" : "shadow-[inset_0_0_0_1.5px_rgb(35_29_23/0.45)]")}>{gift.reply.got && <Check size={16} strokeWidth={2.6} />}</span>
+                <span className="min-w-0"><span className="block text-[16px] font-semibold">{t("chats.plan.giftGot")}</span><span className="block text-[13px] leading-snug text-[#6b6156]">{t("chats.plan.giftCheck")}</span></span>
+              </button>
+            )}
+            {gift.cash ? next : gift.reply.thanks ? (
+              <>
+                <p className="flex items-center gap-3.5 py-1 text-[15.5px] leading-snug" data-gift-thanked><HandHeart size={22} strokeWidth={1.7} aria-hidden className="mx-[3px] shrink-0" /><span className="min-w-0 [overflow-wrap:anywhere]" dir="auto">{gift.reply.thanks}</span></p>
+                {next}
+              </>
+            ) : thanks === null ? (
+              <div className="grid grid-cols-[1fr_1.2fr] gap-2.5">
+                <button type="button" onClick={() => setThanks(t("chats.plan.giftThanks", { name: gift.name }).slice(0, GIFT_THANKS))} className="desk-quiet h-[54px]!" data-gift-thank><span className="truncate">{t("chats.plan.giftThank")}</span></button>
+                {next}
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <span className="min-w-0 flex-1"><Field id="gift-thanks" label={t("chats.plan.giftThank")} value={thanks} onChange={setThanks} max={GIFT_THANKS} /></span>
+                <button type="button" aria-label={t("thread.composer.send")} disabled={!thanks.trim() || busy} onClick={() => { setBusy(true); void say({ thanks: thanks.trim() }).then((ok) => { setBusy(false); if (ok) haptic("success"); }); }} className="grid size-[52px] shrink-0 place-items-center rounded-full bg-(--ink) text-[#fbf6ec] transition-[scale,opacity] active:scale-90 disabled:opacity-35" data-gift-thank-send><ArrowUp size={21} strokeWidth={2.2} aria-hidden /></button>
+              </div>
+            )}
+          </div>
+        )
+      }
+    >
+      {/* Over the panel's place too: the panel comes up over the foot of the envelope, and nothing moves. */}
+      <div className="pointer-events-none absolute inset-0 grid place-items-center">
+        <motion.div initial={reduce ? false : { y: "-90dvh", rotate: -9, x: 30 }} animate={{ y: 0, rotate: 0, x: 0 }} transition={{ type: "spring", stiffness: 95, damping: 18, mass: 0.9 }}>
+          <button ref={place} type="button" disabled={stage === "open"} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={(e) => { if (e.detail === 0 && stage !== "open") void (stage === "come" ? moveTo(env.current, { turn: 1 }, 0) : Promise.resolve()).then(() => finish(0)); }} aria-label={`${gift.name}. ${t("chats.plan.tapOpen")}`} className="pointer-events-auto block touch-none outline-offset-8 will-change-[translate]" data-gift-open={stage}>
             <Letter at={env} look={gift.look} w={w} to={host} from={gift.name} mark={mark} card={<Note look={gift.look} amount={amount} words={gift.words} from={gift.name} aim={gift.aim} drawing={gift.drawing} />} />
           </button>
         </motion.div>
-        {burst && <Burst kind={gift.look.burst} y={0.36} />}
-        <div className="mt-7 grid w-full flex-1 content-start">
-          {stage !== "open" && (
-            <motion.span initial={{ opacity: 0 }} animate={{ opacity: stage === "shut" ? 1 : 0 }} className="pointer-events-none mx-auto flex flex-col items-center gap-0.5 text-[16.5px] font-semibold">
-              <motion.span animate={reduce ? undefined : { y: [4, -5, 4] }} transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}><ChevronUp size={26} strokeWidth={2.4} aria-hidden /></motion.span>
-              {t("chats.plan.giftPull")}
-            </motion.span>
-          )}
-          {shown && (
-            <motion.div className="flex w-full flex-col gap-2.5" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ type: "spring", stiffness: 260, damping: 28 }}>
-              {gift.cents > 0 && !gift.cash && (
-                <button type="button" role="checkbox" aria-checked={!!gift.reply.got} onClick={() => { haptic(gift.reply.got ? "light" : "success"); void say({ got: gift.reply.got ? undefined : true }); }} className="desk-pill flex min-h-[64px] items-center gap-3.5 rounded-[24px] px-4 py-2.5 text-start transition-transform active:scale-[0.985]" data-gift-got={gift.reply.got ? "yes" : "no"}>
-                  <span aria-hidden className={cn("grid size-8 shrink-0 place-items-center rounded-full transition-[background-color,color,box-shadow] duration-300", gift.reply.got ? "bg-[#2f9e5e] text-white" : "shadow-[inset_0_0_0_2px_rgb(38_29_23/0.4)]")}>{gift.reply.got && <Check size={18} strokeWidth={2.8} />}</span>
-                  <span className="min-w-0"><span className="block text-[16px] font-semibold">{t("chats.plan.giftGot")}</span><span className="block text-[13px] leading-snug opacity-70">{t("chats.plan.giftCheck")}</span></span>
-                </button>
-              )}
-              {gift.cash ? null : gift.reply.thanks ? (
-                <p className="desk-pill flex items-center gap-3.5 rounded-[24px] px-5 py-3.5 text-[15.5px] leading-snug" data-gift-thanked><HandHeart size={21} strokeWidth={1.9} aria-hidden className="shrink-0" /><span className="min-w-0 [overflow-wrap:anywhere]" dir="auto">{gift.reply.thanks}</span></p>
-              ) : thanks === null ? (
-                <button type="button" onClick={() => setThanks(t("chats.plan.giftThanks", { name: gift.name }).slice(0, GIFT_THANKS))} className="desk-pill flex h-[52px] items-center justify-center gap-2 rounded-full text-[16px] font-semibold transition-transform active:scale-[0.97]" data-gift-thank><HandHeart size={18} strokeWidth={2} aria-hidden /> {t("chats.plan.giftThank")}</button>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <span className="min-w-0 flex-1"><Field id="gift-thanks" label={t("chats.plan.giftThank")} value={thanks} onChange={setThanks} max={GIFT_THANKS} /></span>
-                  <button type="button" aria-label={t("thread.composer.send")} disabled={!thanks.trim() || busy} onClick={() => { setBusy(true); void say({ thanks: thanks.trim() }).then((ok) => { setBusy(false); if (ok) haptic("success"); }); }} className="grid size-[52px] shrink-0 place-items-center rounded-full bg-(--ink) text-white transition-[scale,opacity] active:scale-90 disabled:opacity-35" data-gift-thank-send><ArrowUp size={21} strokeWidth={2.4} aria-hidden /></button>
-                </div>
-              )}
-              <button type="button" className="desk-go" onClick={onNext} data-gift-next>{nextWords}{left > 0 && <span className="tabular-nums opacity-60">{format.number(left)}</span>}</button>
-            </motion.div>
-          )}
-        </div>
+        {stage !== "open" && (
+          <motion.span initial={{ opacity: 0 }} animate={{ opacity: stage === "shut" && !held ? 1 : 0 }} className="absolute inset-x-0 flex flex-col items-center gap-1 text-[15.5px] font-medium" style={{ top: `calc(50% + ${Math.round(w * 0.345 + 44)}px)` }}>
+            <motion.span animate={reduce ? undefined : { y: [3, -4, 3] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}><ChevronUp size={22} strokeWidth={1.8} aria-hidden /></motion.span>
+            {t("chats.plan.giftPull")}
+          </motion.span>
+        )}
       </div>
-    </div>
+      {dust && <Dust kind={dustOf(gift.look)} y={0.42} />}
+      <div className="flex-1" />
+    </Desk>
   );
 }
 

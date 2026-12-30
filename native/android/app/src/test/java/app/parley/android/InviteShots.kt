@@ -133,18 +133,9 @@ class InviteShots {
         compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(id, key, null) }
         waitFor("the gift tile") { there("gift-guest") }
         settle(1400); reach("gift-guest"); settle(900); shot("gift-01-tile")
-        click(compose.onNodeWithText("Send an envelope")); settle(1400); shot("gift-02-ready")
-        tag("gift-ready-sea"); settle(500)
-        tag("gift-part-paper"); settle(500); tag("gift-paper-2"); settle(600); shot("gift-03-paper")
-        tag("gift-part-pattern"); settle(500); tag("gift-out-squiggles"); settle(500); shot("gift-04-pattern")
-        tag("gift-part-stamp"); settle(500); tag("gift-stamp-cat"); settle(500); shot("gift-05-stamp")
-        tag("gift-part-font"); settle(500); tag("gift-font-4"); settle(500); shot("gift-06-font")
-        tag("gift-part-seal"); settle(900); tag("gift-seal-paw"); tag("gift-wax-3"); settle(500); shot("gift-07-seal")
-        tag("gift-part-lining"); settle(500); tag("gift-in-dots"); settle(500); shot("gift-08-lining")
-        tag("gift-part-burst"); settle(500); tag("gift-burst-hearts"); settle(700); shot("gift-09-burst")
-        tag("gift-write"); settle(900)
-        compose.onNodeWithContentDescription("Your message").performTextInput("Have the best day ever, you two!")
-        tag("gift-draw"); settle(500)
+        click(compose.onNodeWithText("Send an envelope")); settle(1400); shot("gift-02-card")
+        compose.onNodeWithContentDescription("Your message").performTextInput("Have the best day ever, you two!"); settle(500); shot("gift-03-written")
+        tag("gift-draw"); settle(700)
         fun stroke(ink: Int, pts: List<Pair<Double, Double>>) {
             tag("gift-ink-$ink"); settle(100)
             compose.onNodeWithTag("gift-card-draw").performTouchInput {
@@ -155,12 +146,18 @@ class InviteShots {
             }
             settle(100)
         }
-        fun ring(x: Double, y: Double, r: Double, n: Int = 22) = (0..n).map { x + Math.cos(it * 6.283 / n) * r to y + Math.sin(it * 6.283 / n) * r * 1.56 }
-        stroke(1, ring(0.16, 0.24, 0.055)); stroke(5, ring(0.235, 0.24, 0.055)); stroke(4, listOf(0.86 to 0.92, 0.85 to 0.8, 0.86 to 0.7)); for (i in 0 until 5) stroke(7, ring(0.86 + Math.cos(i * 1.257) * 0.035, 0.64 + Math.sin(i * 1.257) * 0.055, 0.018, 10))
-        stroke(2, listOf(0.4 to 0.9, 0.6 to 0.9)); shot("gift-10-draw"); tag("gift-undraw"); settle(200)
-        tag("gift-draw"); click(compose.onNodeWithText("\$150")); settle(700); shot("gift-11-write")
+        fun ring(x: Double, y: Double, r: Double, n: Int = 22) = (0..n).map { x + Math.cos(it * 6.283 / n) * r to y + Math.sin(it * 6.283 / n) * r * 0.714 }
+        stroke(3, ring(0.46, 0.16, 0.062)); stroke(3, ring(0.54, 0.16, 0.062)); stroke(4, listOf(0.86 to 0.95, 0.85 to 0.89, 0.86 to 0.85)); for (i in 0 until 5) stroke(7, ring(0.86 + Math.cos(i * 1.257) * 0.036, 0.83 + Math.sin(i * 1.257) * 0.026, 0.02, 10))
+        stroke(2, listOf(0.4 to 0.9, 0.6 to 0.9)); shot("gift-04-draw"); tag("gift-undraw"); settle(200); tag("gift-tool-done"); settle(500)
+        tag("gift-add"); settle(500); click(compose.onNodeWithText("\$150")); settle(700); shot("gift-05-gift"); tag("gift-tool-done"); settle(500); shot("gift-06-card")
+        tag("gift-write"); Thread.sleep(600); settle(900); shot("gift-07-paper")
+        tag("gift-paper-2"); Thread.sleep(400); settle(600)
+        tag("gift-part-stamp"); settle(500); tag("gift-stamp-rings"); settle(500); shot("gift-08-stamp")
+        tag("gift-part-font"); settle(500); tag("gift-font-13"); tag("gift-ink-name-silver"); settle(500); shot("gift-09-font"); tag("gift-font-12"); tag("gift-ink-name-gold")
+        tag("gift-part-liner"); settle(900); tag("gift-liner-heavens"); Thread.sleep(400); settle(1200); shot("gift-10-liner")
+        tag("gift-part-seal"); settle(1300); tag("gift-wax-1"); tag("gift-seal-heart"); Thread.sleep(300); settle(500); shot("gift-11-seal")
         tag("gift-seal")
-        for (i in 0 until 8) { settle(280); shot("gift-12-seal$i") }
+        for (i in 0 until 16) { settle(260); shot("gift-12-seal" + "%02d".format(i)) }
         waitFor("the pay step") { there("gift-sent") }
         settle(1200); compose.onNodeWithTag("gift-copy"); tag("gift-copy"); settle(300); shot("gift-13-pay")
         val clip = compose.activity.getSystemService(android.content.ClipboardManager::class.java).primaryClip!!.getItemAt(0).text.toString()
@@ -172,7 +169,7 @@ class InviteShots {
         settle(900); shot("gift-15-sent")
         val got = page(f, id, key).getJSONArray("gifts").getJSONObject(0)
         val sent = got.getJSONObject("gift")
-        check(sent.getLong("cents") == 15_000L && sent.getString("aim") == "Honeymoon in Japan" && sent.getJSONObject("look").let { it.getString("stamp") == "cat" && it.getString("seal") == "paw" && it.getString("lining") == "dots" }) { "its maker reads it: $got" }
+        check(sent.getLong("cents") == 15_000L && sent.getString("aim") == "Honeymoon in Japan" && sent.getJSONObject("look").let { it.getString("stamp") == "rings" && it.getString("seal") == "heart" && it.getString("liner") == "heavens" && it.getString("ink") == "gold" }) { "its maker reads it: $got" }
         check(app.parley.android.ui.chats.drawingLines(sent.getString("drawing")).size == 8) { "the drawing goes with it, less the line taken back" }
         check(page(g, id, key).getJSONArray("gifts").length() == 0) { "nobody else is given it" }
         runBlocking { f.planGiftReply(id, key, got.getString("id"), obj("opened" to true, "got" to true, "thanks" to "Thank you so much, Maya!").toString()) }
@@ -184,25 +181,25 @@ class InviteShots {
         // Opened: on one's own.
         val own = org.json.JSONObject(runBlocking { repo.engine.makePlan(plan("Maya turns thirty", obj("ways" to list("maya.shah@okhdfcbank"), "name" to "Maya R Shah", "cur" to "INR")).toString(), "Maya Fernandes") })
         val oid = own.getString("id"); val okey = own.getString("key")
-        val ready = app.parley.android.ui.chats.LetterArt.ready.toMap()
-        fun give(e: Engine, name: String, cents: Long, look: String, words: String, drawing: String = "") = check(org.json.JSONObject(runBlocking { e.planGift(oid, okey, app.parley.android.ui.chats.giftJson(name, cents, "INR", ready.getValue(look), words, "", drawing).toString(), "", "") }).optBoolean("ok"))
-        give(f, "The Patel family", 110_000, "garden", "Have the best day ever", sent.getString("drawing")); give(g, "Asha and Rohan", 0, "night", "So happy for you"); give(g, "Nani", 51_00, "love", "With all my love")
+        val sets = app.parley.android.ui.chats.LetterArt.sets
+        fun give(e: Engine, name: String, cents: Long, look: Int, words: String, drawing: String = "") = check(org.json.JSONObject(runBlocking { e.planGift(oid, okey, app.parley.android.ui.chats.giftJson(name, cents, "INR", sets[look], words, "", drawing).toString(), "", "") }).optBoolean("ok"))
+        give(f, "The Patel family", 110_000, 3, "Have the best day ever", sent.getString("drawing")); give(g, "Asha and Rohan", 0, 2, "So happy for you"); give(g, "Nani", 51_00, 1, "With all my love")
         compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.show(oid, okey, null) }
         waitFor("envelopes to open") { there("gift-fresh") }
         settle(1400); reach("gift-maker"); settle(900); shot("gift-20-maker")
-        tag("gift-fresh"); settle(1100); shot("gift-21-front"); settle(1400); shot("gift-22-back")
+        tag("gift-fresh"); Thread.sleep(500); settle(1100); shot("gift-21-front"); settle(1600); shot("gift-22-back")
         // Pulled a little and let go, it falls shut; pulled further, it opens.
         val at = compose.onNodeWithTag("gift-open")
-        at.performTouchInput { down(Offset(width / 2f, height * 0.7f)); for (i in 1..6) moveTo(Offset(width / 2f, height * 0.7f - width * 0.75f * 0.24f * i / 6)) }; settle(100); shot("gift-23-pull"); at.performTouchInput { up() }; settle(500)
+        at.performTouchInput { down(Offset(width / 2f, height * 0.7f)); for (i in 1..6) moveTo(Offset(width / 2f, height * 0.7f - width * 1.05f * 0.2f * i / 6)) }; settle(100); shot("gift-23-pull"); at.performTouchInput { up() }; settle(500)
         check(!there("gift-next")) { "let go early, it falls shut again" }
-        at.performTouchInput { down(Offset(width / 2f, height * 0.7f)); for (i in 1..6) moveTo(Offset(width / 2f, height * 0.7f - width * 0.75f * 0.45f * i / 6)) }; settle(100); shot("gift-24-pull"); at.performTouchInput { up() }
-        for (i in 0 until 6) { settle(260); shot("gift-25-open$i") }
+        at.performTouchInput { down(Offset(width / 2f, height * 0.7f)); for (i in 1..6) moveTo(Offset(width / 2f, height * 0.7f - width * 1.05f * 0.4f * i / 6)) }; settle(100); shot("gift-24-pull"); at.performTouchInput { up() }
+        for (i in 0 until 8) { settle(260); shot("gift-25-open$i") }
         waitFor("what to do with it") { there("gift-got") }
         settle(900); tag("gift-got"); settle(600)
         tag("gift-thank"); settle(500); tag("gift-thank-send")
         waitFor("kept") { page(f, oid, okey).getJSONArray("gifts").getJSONObject(0).getJSONObject("reply").let { it.optBoolean("got") && it.optString("thanks").contains("Patel") } }
         settle(2500); shot("gift-26-thanked")
-        tag("gift-next"); settle(2600); tag("gift-open"); settle(2600); shot("gift-27-next")
+        tag("gift-next"); Thread.sleep(500); settle(2900); tag("gift-open"); settle(3400); shot("gift-27-next")
         check(!there("gift-got")) { "a note asks for no tick" }
         tag("gift-close"); settle(900)
         tag("gift-book"); settle(1400)
@@ -214,7 +211,7 @@ class InviteShots {
         compose.onNodeWithContentDescription("\u20b96,200").assertExists()
         tag("gift-card"); settle(1500); Thread.sleep(800); settle(600); shot("gift-30-card")
         val link = app.parley.android.ui.chats.planPageLink(oid, okey)
-        val card = app.parley.android.ui.chats.GiftBook.drawCard(ready.getValue("party"), link, "Maya turns thirty", "Scan to send us a card", emptyList())
+        val card = app.parley.android.ui.chats.GiftBook.drawCard(sets[0], link, "Maya turns thirty", "Scan to send us a card", emptyList())
         File("$shots/iv-gift-31-card.png").outputStream().use { card.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
         check(app.parley.android.ui.settings.QrCodeSheet.decodeQr(card) == link) { "a phone's camera reads the card" }
         val sheet = app.parley.android.ui.chats.GiftBook.sheet(app.parley.android.ui.chats.GiftStages.kept)
