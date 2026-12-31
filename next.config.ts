@@ -11,13 +11,28 @@ import type { NextConfig } from "next";
 const MAPS = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ? " 'unsafe-eval' blob: https://*.googleapis.com https://*.gstatic.com https://*.google.com" : "";
 // The development server evaluates its modules.
 const DEV = process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : "";
-const SCRIPT_POLICY = `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://apis.google.com${MAPS}${DEV}; worker-src 'self' blob:`;
+const SCRIPT_POLICY = `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://apis.google.com${MAPS}${DEV}; script-src-attr 'none'; worker-src 'self' blob:`;
+// Everything else a page may load or talk to. All of Parley's own goes through its own address (pictures, sound, maps, GIFs, link
+// cards), so nothing slipped into a page could send what it read anywhere else: the only others are Google's, asked as it texts a
+// sign-up code, Cloudflare's bot check, and the websites the Parley browser shows in a frame that can't reach the page round it.
+// script-src-attr: no onerror="…" or onclick="…" in markup ever runs, which is how most injected markup comes alive.
+const REST_POLICY = [
+  "default-src 'self'",
+  "style-src 'self' 'unsafe-inline'" + (MAPS ? " https://fonts.googleapis.com" : ""),
+  "img-src 'self' blob: data:" + (MAPS ? " https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.ggpht.com" : ""),
+  "media-src 'self' blob: data:",
+  "font-src 'self' data:" + (MAPS ? " https://fonts.gstatic.com" : ""),
+  "connect-src 'self' blob: data: https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com/recaptcha/ https://challenges.cloudflare.com" + (MAPS ? " https://*.googleapis.com https://*.gstatic.com https://*.google.com" : ""),
+  "frame-src 'self' blob: https:",
+  "manifest-src 'self'",
+].join("; ");
 
 const nextConfig: NextConfig = {
   // Set for a build made to test face unlock with a still photo as the camera (components/parley/face-setup.tsx); "0" in every
   // other build, so the test's hook is left out of the code entirely.
   env: { NEXT_PUBLIC_PARLEY_FACE_TEST: process.env.NEXT_PUBLIC_PARLEY_FACE_TEST === "1" ? "1" : "0" },
   cacheComponents: true,
+  poweredByHeader: false,
   // Links keep prefetching the way they have (each link its own page). Partial Prefetching would fetch one shell per route
   // instead; Parley's screens are drawn from what the device holds, so it would save little and change what is kept offline.
   partialPrefetching: false,
@@ -44,17 +59,33 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Every page but the Parley browser's copy of a website (app/api/link/frame), which is shown inside Parley's own
-        // pages and sets its own, stricter policy.
+        // Everything but the Parley browser's copy of a website (app/api/link/frame), which is shown inside Parley's own pages.
         source: "/:path((?!api/link/frame).*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "DENY" },
-          { key: "Permissions-Policy", value: "camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=()" },
-          { key: "Content-Security-Policy", value: `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; ${SCRIPT_POLICY}` },
         ],
       },
+      {
+        // A page's whole policy goes with the pages (and the service worker, which is held to it too), not with every file and
+        // answer they ask for, where it would do nothing but weigh on a slow line.
+        source: "/:path((?!api/|_next/|media/|i18n/|stickers/|plus-art/|plus-icons/|ringtones/|wallpapers/|avatar-art/|empty/).*)",
+        // (A page's data alone, fetched by the page already open, is not a page either.)
+        missing: [{ type: "header", key: "rsc" }],
+        headers: [
+          { key: "Permissions-Policy", value: "camera=(self), microphone=(self), display-capture=(self), geolocation=(self), payment=(), usb=()" },
+          { key: "Content-Security-Policy", value: `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; ${REST_POLICY}; ${SCRIPT_POLICY}` },
+          // A window another site opened, or was opened from, has no hold on this one (sign-in with Google or Apple opens its own).
+          { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+          { key: "Origin-Agent-Cluster", value: "?1" },
+        ],
+      },
+      // An answer from the server is never a page: opened as one, it can load and run nothing.
+      { source: "/api/:path((?!link/|plans/|map/).*)", headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'" }] },
+      // People's files and what the server answers are for Parley's own pages alone: another site can't so much as put one in an
+      // <img>, where a side channel could read it.
+      ...["/media/:path*", "/api/:path((?!link/frame|app-links).*)"].map((source) => ({ source, headers: [{ key: "Cross-Origin-Resource-Policy", value: "same-origin" }] })),
       {
         // Artwork (stickers, Plus's pictures, icons and covers, wallpapers, empty screens): used from the browser's own copy for
         // a day without asking, then still shown at once while a fresh copy is fetched behind it. Each used to be asked about

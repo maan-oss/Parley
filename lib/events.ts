@@ -72,10 +72,51 @@ export function eventEnd(meta: EventTimes, start: number): number {
   return meta.allDay ? addDays(start, daysOf(meta)) : start + eventLength(meta);
 }
 
+// The clock a repeating event keeps to: its maker's, when that isn't this device's. Nine every Monday in Sydney is nine there all
+// year, whatever the clocks do here. (A whole day is kept by its date instead: firstStart.)
+function zoneOf(meta: EventTimes): string | undefined {
+  return !meta.allDay && meta.tz && meta.tz !== deviceZone() ? meta.tz : undefined;
+}
+
+const clocks = new Map<string, Intl.DateTimeFormat | null>();
+// What a zone's clock reads at a moment, as if it were UTC. Null for a zone this device doesn't know.
+function reads(at: number, zone: string): number | null {
+  if (!clocks.has(zone)) {
+    try {
+      clocks.set(zone, new Intl.DateTimeFormat("en-US", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }));
+    } catch {
+      clocks.set(zone, null);
+    }
+  }
+  const p = clocks.get(zone)?.formatToParts(at);
+  if (!p) return null;
+  const n = (type: string) => Number(p.find((x) => x.type === type)?.value);
+  return Date.UTC(n("year"), n("month") - 1, n("day"), n("hour"), n("minute"), n("second"));
+}
+// The moment a zone's clock reads `wall`. (One the clocks jump over is moved on by the jump, as a clock on the wall would be.)
+function whenReads(wall: number, zone: string): number {
+  let at = wall;
+  for (let i = 0; i < 3; i++) at += wall - (reads(at, zone) ?? wall);
+  const off = (reads(at, zone) ?? wall) - wall;
+  return off < 0 ? at - off : at;
+}
+
 // The start of the n-th occurrence (0 is the first). A monthly event on the 31st falls on the last day of a shorter month, and a
 // yearly one on 29 February on the 28th.
-function occurrence(startsAt: number, repeat: EventRepeat | undefined, n: number): number {
+function occurrence(startsAt: number, repeat: EventRepeat | undefined, n: number, zone?: string): number {
   if (!repeat || n === 0) return startsAt;
+  const wall = zone ? reads(startsAt, zone) : null;
+  if (zone && wall !== null) {
+    const w = new Date(wall);
+    if (repeat === "daily" || repeat === "weekly") w.setUTCDate(w.getUTCDate() + (repeat === "daily" ? 1 : 7) * n);
+    else {
+      const day = w.getUTCDate();
+      w.setUTCDate(1);
+      w.setUTCMonth(w.getUTCMonth() + (repeat === "yearly" ? 12 : 1) * n);
+      w.setUTCDate(Math.min(day, new Date(Date.UTC(w.getUTCFullYear(), w.getUTCMonth() + 1, 0)).getUTCDate()));
+    }
+    return whenReads(w.getTime(), zone);
+  }
   if (repeat === "daily" || repeat === "weekly") return addDays(startsAt, (repeat === "daily" ? 1 : 7) * n);
   const d = new Date(startsAt);
   const day = d.getDate();
@@ -92,14 +133,14 @@ const STEP: Record<EventRepeat, number> = { daily: DAY, weekly: 7 * DAY, monthly
 // The first occurrence that ends after `from`, by its number.
 function firstAfter(meta: EventTimes, first: number, from: number): number {
   let n = from > first ? Math.max(0, Math.floor((from - first) / STEP[meta.repeat!]) - 1) : 0;
-  while (eventEnd(meta, occurrence(first, meta.repeat, n)) <= from && n < 50_000) n++;
+  while (eventEnd(meta, occurrence(first, meta.repeat, n, zoneOf(meta))) <= from && n < 50_000) n++;
   return n;
 }
 
 // When the event next starts: its start, or for one that repeats, the first occurrence that hasn't ended yet.
 export function eventStart(meta: EventTimes, now: number): number {
   const first = firstStart(meta);
-  return meta.repeat ? occurrence(first, meta.repeat, firstAfter(meta, first, now)) : first;
+  return meta.repeat ? occurrence(first, meta.repeat, firstAfter(meta, first, now), zoneOf(meta)) : first;
 }
 
 // Every time the event is on between two moments: [start, end) of each, soonest first.
@@ -108,7 +149,7 @@ export function eventTimes(meta: EventTimes, from: number, to: number): { start:
   const first = firstStart(meta);
   const out: { start: number; end: number }[] = [];
   for (let n = meta.repeat ? firstAfter(meta, first, from) : 0; out.length < 400; n++) {
-    const start = occurrence(first, meta.repeat, n);
+    const start = occurrence(first, meta.repeat, n, zoneOf(meta));
     if (start >= to) break;
     const end = eventEnd(meta, start);
     if (end > from) out.push({ start, end });

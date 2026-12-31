@@ -3,7 +3,7 @@ import QRCode from "qrcode";
 import { all, one, run, tx } from "./pg";
 import { emit } from "./bus";
 import { deviceLabel } from "./accounts";
-import { attemptAllowed, randomToken, recordAttempt, sha256 } from "./security";
+import { attemptAllowed, countedAs, randomToken, recordAttempt, sha256 } from "./security";
 import type { LinkEvent } from "../protocol";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 
@@ -107,7 +107,7 @@ export async function claimLink(input: { code?: string; token?: string }, userAg
   // One transaction: the rate limit is checked, and a wrong code counted, before the code is looked at. So a burst of
   // guesses can't all pass the check before the first one is counted.
   return tx<Claim>(async () => {
-    const sourceKey = `link:${source}`;
+    const sourceKey = `link:${countedAs(source)}`;
     if (!(await attemptAllowed(sourceKey, PER_SOURCE)) || !(await attemptAllowed("link:*", SERVER_WIDE))) return fail("device.tooManyWrong", { count: WINDOW_MINUTES });
     const token = typeof input.token === "string" ? input.token : "";
     const code = typeof input.code === "string" ? input.code.replace(/\D/g, "") : "";

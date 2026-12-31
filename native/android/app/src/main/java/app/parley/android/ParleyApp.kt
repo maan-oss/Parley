@@ -25,7 +25,7 @@ class ParleyApp : Application() {
         app.parley.android.data.Words.init(this, getSharedPreferences("words", MODE_PRIVATE).getString("lang", "en") ?: "en")
         // The engine opens its database and keeps the account's copy; the screens read from it at once.
         // Each account on this phone keeps its own folder (data/Accounts.kt); the one in use opens.
-        val engine = Engine(app.parley.android.data.Accounts.dir(this), System.getProperty("parley.server") ?: BuildConfig.SERVER)
+        val engine = Engine.withKey(app.parley.android.data.Accounts.dir(this), System.getProperty("parley.server") ?: BuildConfig.SERVER, app.parley.android.data.KeyBox.key(this, "db"))
         repo = Repo(engine, CoroutineScope(SupervisorJob() + Dispatchers.Default + app.parley.android.data.steady))
         // The emoji the phone can draw, worked out in the background before the panel first opens.
         app.parley.android.ui.thread.EmojiSet.warm()

@@ -54,7 +54,8 @@ export function useDates(state: State, only?: Id) {
   const me = state.me.id;
   const [opened, setOpened] = useState<Record<Id, OpenedPlan>>({});
   const onPlan = useCallback((id: Id, p: OpenedPlan) => setOpened((m) => (m[id] && JSON.stringify(m[id]) === JSON.stringify(p) ? m : { ...m, [id]: p })), []);
-  const chats = useMemo(() => state.chats.filter((c) => (only ? c.id === only : !c.locked)), [state.chats, only]);
+  // Nothing gets on to the calendar from someone blocked, or from a stranger or a group not said yes to yet.
+  const chats = useMemo(() => state.chats.filter((c) => !c.screen && !(c.kind === "direct" && c.memberIds.some((id) => state.blocked.includes(id))) && (only ? c.id === only : !c.locked)), [state.chats, state.blocked, only]);
   const { events, plans } = useMemo(() => {
     const events: Message[] = [];
     const plans: (ChatPlan & { chatId: Id })[] = [];

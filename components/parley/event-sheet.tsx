@@ -54,7 +54,8 @@ export function DatedEventSheet({ open, onClose, at, edit, chatId }: { open: boo
   const { act, send, sync, state, toast } = useApp();
   const { errorText } = useI18n();
   const remindEvent = useEventReminder();
-  const [picked, setPicked] = useState<Id | null>(null);
+  // Their own, until someone is picked: the form never waits for an answer it didn't ask for aloud.
+  const [picked, setPicked] = useState<Id>(ME);
   const to = chatId ?? picked;
   return (
     <Sheet open={open} onClose={onClose} title={t(edit ? "chats.calendar.edit" : "thread.event.new")}>
@@ -80,7 +81,7 @@ export function DatedEventSheet({ open, onClose, at, edit, chatId }: { open: boo
           }
           const id = chat ? send(chat, { kind: "event", meta }) : null;
           if (id && chat && typeof meta.remind === "number") void remindEvent({ id, chatId: chat, meta } as Message, meta.remind, undefined, true);
-          setPicked(null);
+          setPicked(ME);
           onClose();
         }}
       />

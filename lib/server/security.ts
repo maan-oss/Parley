@@ -1,27 +1,42 @@
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { one, run } from "./pg";
 
-// Password hashing with scrypt. The salt is stored with the hash.
-export function hashPassword(password: string): Promise<string> {
-  const salt = randomBytes(16);
-  return new Promise((resolve, reject) =>
-    scrypt(password, salt, 64, (err, key) => {
-      if (err) reject(err);
-      else resolve(`scrypt$${salt.toString("base64")}$${key.toString("base64")}`);
-    }),
-  );
+// Password hashing with scrypt. The cost and the salt are stored with the hash, so the cost can go up again later: a password
+// kept at an older cost is still checked at that one, and kept again at today's as its owner next signs in (needsRehash).
+// 32 MB and three rounds a try (OWASP's figures for scrypt): what a stolen list of hashes would cost to work through.
+const COST = { N: 32768, r: 8, p: 3 } as const;
+
+function derive(password: string, salt: Buffer, length: number, cost: { N: number; r: number; p: number }): Promise<Buffer> {
+  return new Promise((resolve, reject) => scrypt(password, salt, length, { ...cost, maxmem: 256 * cost.N * cost.r }, (err, key) => (err ? reject(err) : resolve(key))));
 }
 
-export function verifyPassword(password: string, stored: string): Promise<boolean> {
-  const [scheme, saltB64, hashB64] = stored.split("$");
-  if (scheme !== "scrypt" || !saltB64 || !hashB64) return Promise.resolve(false);
+export async function hashPassword(password: string): Promise<string> {
+  const salt = randomBytes(16);
+  const key = await derive(password, salt, 64, COST);
+  return `scrypt$${COST.N}$${COST.r}$${COST.p}$${salt.toString("base64")}$${key.toString("base64")}`;
+}
+
+export function needsRehash(stored: string): boolean {
+  return !stored.startsWith(`scrypt$${COST.N}$${COST.r}$${COST.p}$`);
+}
+
+export async function verifyPassword(password: string, stored: string): Promise<boolean> {
+  const parts = stored.split("$");
+  // The first ones were kept without their cost, at Node's own (N 16384, r 8, p 1).
+  const [N, r, p] = parts.length === 6 ? parts.slice(1, 4).map(Number) : [16384, 8, 1];
+  const [saltB64, hashB64] = parts.slice(-2);
+  if (parts[0] !== "scrypt" || (parts.length !== 3 && parts.length !== 6) || !saltB64 || !hashB64) return false;
   const expected = Buffer.from(hashB64, "base64");
-  return new Promise((resolve, reject) =>
-    scrypt(password, Buffer.from(saltB64, "base64"), expected.length, (err, key) => {
-      if (err) reject(err);
-      else resolve(key.length === expected.length && timingSafeEqual(key, expected));
-    }),
-  );
+  const key = await derive(password, Buffer.from(saltB64, "base64"), expected.length, { N, r, p });
+  return key.length === expected.length && timingSafeEqual(key, expected);
+}
+
+// The same work for a username nobody has, so how long an answer takes says nothing about who is on Parley.
+let nobody: Promise<string> | null = null;
+export async function verifyNobody(password: string): Promise<false> {
+  nobody ??= hashPassword(randomToken());
+  await verifyPassword(password, await nobody);
+  return false;
 }
 
 // Session tokens and recovery codes are random and high-entropy, so a plain SHA-256 is enough to store them.
@@ -224,13 +239,33 @@ export async function takeAttempt(key: string, max: number, windowMs: number): P
   return Number(row?.count ?? 1) <= max;
 }
 
-// The network a request came from, for limits that cover a block of addresses: an IPv4 /24. A request from this machine
-// (a loopback address, or "direct" when no address was sent: local tests and tools) has no network, so it isn't limited
+// An IPv6 address's first groups, as a network: "2001:db8:1:2::/64" for four.
+function v6Network(address: string, groups: number): string {
+  const [head, tail = ""] = address.toLowerCase().split("%")[0].split("::");
+  const first = head ? head.split(":") : [];
+  const last = address.includes("::") && tail ? tail.split(":") : [];
+  const all = address.includes("::") ? [...first, ...Array<string>(Math.max(0, 8 - first.length - last.length)).fill("0"), ...last] : first;
+  return `${all.slice(0, groups).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/${groups * 16}`;
+}
+
+// The address limits are counted by. One home or phone on IPv6 has a whole /64 to itself and can make every request from another
+// address in it, so all of it counts as one; an IPv4 address is its own.
+export function limitAddress(headers: Headers): string {
+  return countedAs(clientAddress(headers));
+}
+export function countedAs(address: string): string {
+  const v4 = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/i.exec(address)?.[1] ?? address;
+  return v4.includes(":") && !/^::1$/.test(v4) ? v6Network(v4, 4) : v4;
+}
+
+// The network a request came from, for limits that cover a block of addresses: an IPv4 /24, an IPv6 /48. A request from this
+// machine (a loopback address, or "direct" when no address was sent: local tests and tools) has no network, so it isn't limited
 // this way. Visitors reach Parley through the proxy with their own address, so no visitor is a loopback address.
 export function networkOf(address: string): string | null {
   if (address === "direct" || /^(127\.|::1$|::ffff:127\.)/.test(address)) return null;
-  const v4 = /^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/.exec(address);
-  return v4 ? v4[1] : address;
+  const plain = address.replace(/^::ffff:(?=\d+\.)/i, "");
+  const v4 = /^(\d{1,3}\.\d{1,3}\.\d{1,3})\.\d{1,3}$/.exec(plain);
+  return v4 ? v4[1] : plain.includes(":") ? v6Network(plain, 3) : plain;
 }
 
 // A limit read from the environment, with a default for when it isn't set (or isn't a positive number).

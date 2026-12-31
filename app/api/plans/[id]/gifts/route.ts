@@ -2,7 +2,7 @@ import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
 import { giveGift, guestResponder, removeGift, replyGift } from "@/lib/server/plans";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
-import { clientAddress, takeTurn } from "@/lib/server/security";
+import { limitAddress, takeTurn } from "@/lib/server/security";
 import { PLAN_NOTE_MAX } from "@/lib/plan-rules";
 import { GIFT_SEALED_MAX } from "@/lib/plan-gifts";
 
@@ -18,7 +18,7 @@ async function giver(guest: unknown): Promise<{ who: string; userId: string | nu
 // each one's own (GIFTS_EACH, in giveGift).
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
-  if (!takeTurn(`plan:gift:${clientAddress(req.headers)}`, 400, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
+  if (!takeTurn(`plan:gift:${limitAddress(req.headers)}`, 400, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
   const { id } = await params;
   const body = (await jsonBody(req, GIFT_SEALED_MAX + PLAN_NOTE_MAX + 512)) as { sealed?: unknown; guest?: unknown; note?: unknown } | null;
   const by = body && (await giver(body.guest));

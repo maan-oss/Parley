@@ -2,7 +2,7 @@ import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
 import { addPlanPhoto, guestResponder } from "@/lib/server/plans";
 import { answer, sameOrigin } from "@/lib/server/request";
-import { clientAddress, takeTurn } from "@/lib/server/security";
+import { limitAddress, takeTurn } from "@/lib/server/security";
 import { PLAN_MIDDLE_BYTES, PLAN_PHOTO_BYTES, PLAN_THUMB_BYTES } from "@/lib/plan-rules";
 
 // A photo added to a plan, sealed in the browser: the bytes are its small copy and then the photo, the small copy's length in
@@ -11,7 +11,7 @@ import { PLAN_MIDDLE_BYTES, PLAN_PHOTO_BYTES, PLAN_THUMB_BYTES } from "@/lib/pla
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   // Many guests at once stand behind one address (a venue's Wi-Fi, a phone network): it is each person who is held to sixty.
-  if (!takeTurn(`plan:photo:${clientAddress(req.headers)}`, 1200, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
+  if (!takeTurn(`plan:photo:${limitAddress(req.headers)}`, 1200, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
   const { id } = await params;
   const max = PLAN_PHOTO_BYTES + PLAN_THUMB_BYTES + PLAN_MIDDLE_BYTES;
   const declared = Number(req.headers.get("content-length") ?? "0");

@@ -41,6 +41,8 @@ object AppLock {
     private var pinHash = ""
     private var fails = 0
     private var retryAt = 0L
+    /** The same wait on the clock that only runs forward: turning the phone's time on doesn't end it. */
+    private var retryUp = 0L
     /** Whether the app is covered now, waiting for the person to unlock it. */
     var locked by mutableStateOf(false)
         private set
@@ -109,15 +111,17 @@ object AppLock {
     fun checkPin(context: Context, pin: String): String? {
         if (pinHash.isEmpty()) return t("errors.pin.wrong", "count" to 0)
         val now = System.currentTimeMillis()
-        if (retryAt > now) return t("errors.pin.wait", "count" to ((retryAt - now + 999) / 1000).toInt())
+        val left = maxOf(retryAt - now, retryUp - SystemClock.elapsedRealtime()).coerceAtMost(LONGEST_WAIT)
+        if (left > 0) return t("errors.pin.wait", "count" to ((left + 999) / 1000).toInt())
         if (!PIN.matches(pin)) return t("errors.pin.digitsPin")
-        if (derive(pin, android.util.Base64.decode(pinSalt, android.util.Base64.NO_WRAP)) == pinHash) {
-            fails = 0; retryAt = 0L; digits = pin.length; save(context)
+        if (java.security.MessageDigest.isEqual(derive(pin, android.util.Base64.decode(pinSalt, android.util.Base64.NO_WRAP)).toByteArray(), pinHash.toByteArray())) {
+            fails = 0; retryAt = 0L; retryUp = 0L; digits = pin.length; save(context)
             return null
         }
         fails += 1
         val wait = if (fails > FREE_TRIES) minOf(LONGEST_WAIT, FIRST_WAIT * (1L shl (fails - FREE_TRIES - 1))) else 0L
         retryAt = if (wait > 0) now + wait else 0L
+        retryUp = if (wait > 0) SystemClock.elapsedRealtime() + wait else 0L
         save(context)
         return if (wait > 0) t("errors.pin.wrongWait", "count" to (wait / 1000).toInt()) else t("errors.pin.wrong", "count" to (FREE_TRIES - fails))
     }

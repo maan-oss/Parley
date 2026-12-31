@@ -285,16 +285,27 @@ fn api_err(e: ApiError) -> EngineError {
 // The largest file sent back for someone else who asks.
 const SEND_BACK_MOST: usize = 64 * 1024 * 1024;
 
-#[uniffi::export]
 impl Engine {
-    /// `data_dir`: the app's private folder; `server`: "https://parleymessenger.com".
-    #[uniffi::constructor]
-    pub fn new(data_dir: String, server: String) -> Arc<Engine> {
+    fn open_up(data_dir: String, server: String, key: Vec<u8>) -> Arc<Engine> {
+        let key = zeroize::Zeroizing::new(key);
         #[cfg(target_os = "android")]
         android_logger::init_once(android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("ParleyCore"));
         let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_name("parley-core").enable_all().build().expect("a runtime");
         let path = if data_dir == ":memory:" { ":memory:".to_string() } else { format!("{}/parley.db", data_dir.trim_end_matches('/')) };
-        let store = Arc::new(Store::open(&path).expect("the device database"));
+        let store = Arc::new(match Store::open(&path, &key) {
+            Ok(s) => s,
+            // Locked with a key this phone no longer has (its key store was cleared): what is in it can't be read by anyone, this app
+            // included. It is put aside and the app starts signed out, rather than never starting again.
+            Err(e) if e.wrong_key() => {
+                log::error!("the database's key is gone: it starts again empty");
+                for end in ["", "-wal", "-shm"] {
+                    let _ = std::fs::rename(format!("{path}{end}"), format!("{path}.lost{end}"));
+                }
+                Store::open(&path, &key).expect("a new device database")
+            }
+            Err(e) => panic!("the device database: {e}"),
+        });
+        drop(key);
         let api = Arc::new(Api::new(&server, store.clone()));
         let e2e = Arc::new(E2e::new(store.clone(), api.clone()));
         let client_id = match store.meta("client") {
@@ -354,6 +365,21 @@ impl Engine {
             }
         }
         Arc::new(Engine { rt, inner })
+    }
+}
+
+#[uniffi::export]
+impl Engine {
+    /// `data_dir`: the app's private folder; `server`: "https://parleymessenger.com".
+    #[uniffi::constructor]
+    pub fn new(data_dir: String, server: String) -> Arc<Engine> {
+        Engine::open_up(data_dir, server, Vec::new())
+    }
+
+    /// The same, with the device's database locked by a 32-byte key the app keeps in the phone's own key store.
+    #[uniffi::constructor]
+    pub fn with_key(data_dir: String, server: String, key: Vec<u8>) -> Arc<Engine> {
+        Engine::open_up(data_dir, server, key)
     }
 
     pub fn set_listener(&self, listener: Arc<dyn EngineListener>) {
@@ -3422,6 +3448,20 @@ impl Engine {
             return Vec::new();
         }
         self.inner.e2e.key_notices(&user_id)
+    }
+
+    /// Whether someone's keys are in Parley's public key directory, checked now: when they were found there, 0 when the check failed
+    /// (the keys may not be theirs), None when it couldn't be made.
+    pub async fn directory_check(&self, user_id: String) -> Option<i64> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.e2e.directory_check(&user_id).await }).await.ok().flatten()
+    }
+
+    /// Reads every entry the directory holds for this account. "unknownDevice" when it lists a device this account doesn't have,
+    /// another word when the directory itself doesn't add up; None when all is well, was told already, or couldn't be asked.
+    pub async fn directory_audit(&self) -> Option<String> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.e2e.directory_audit().await }).await.ok().flatten()
     }
 
     /// Looks at someone's devices again now (as a chat with them opens), so a change of keys shows soon.

@@ -360,6 +360,7 @@ fun SafetyNumberScreen(nav: Navigator, userId: String) {
                     }
                 }
             }
+            DirectoryLine(userId, first)
             Spacer(Modifier.height(24.dp))
             app.parley.android.ui.components.PrimaryButton(if (result == null) t("info.encryption.scanCode") else t("info.encryption.scanAgain"), Modifier.fillMaxWidth(), busy = reading, enabled = digits != null) { result = null; camera.launch(null) }
             Row(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {

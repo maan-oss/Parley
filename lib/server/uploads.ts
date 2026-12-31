@@ -42,10 +42,14 @@ export function validUploadId(id: unknown): id is string {
   return typeof id === "string" && ID.test(id);
 }
 
-// Uploads come from Parley's own pages: a request from another site is refused. A request with no Origin is let through.
+// A request from Parley's own pages: one from another site is refused, and so is one from a page with no address of its own (a
+// website open in the Parley browser's frame). The apps send no Origin, and are let through. The browser's own word for where a
+// request came from is asked too, where it gives one.
 export function fromOwnPage(request: Request): boolean {
   const origin = request.headers.get("origin");
-  if (!origin || origin === "null") return true;
+  if (/^(cross-site|same-site)$/.test(request.headers.get("sec-fetch-site") ?? "")) return false;
+  if (origin === "null") return false;
+  if (!origin) return true;
   const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "").split(",")[0].trim();
   try {
     return new URL(origin).host === host;

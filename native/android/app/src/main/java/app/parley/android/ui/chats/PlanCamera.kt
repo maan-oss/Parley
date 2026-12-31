@@ -58,6 +58,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -269,6 +270,9 @@ internal fun rememberLens(front: Boolean): Pair<ShotLens?, Boolean> {
     var refused by remember { mutableStateOf(false) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> allowed = ok; refused = !ok }
     LaunchedEffect(Unit) { if (!allowed) ask.launch(android.Manifest.permission.CAMERA) }
+    // Allowed since, in the phone's own settings: it opens on the way back.
+    val here by app.parley.android.data.Front.on.collectAsStateWithLifecycle()
+    LaunchedEffect(here) { if (here && refused && ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) { allowed = true; refused = false } }
     val lens = remember(allowed) { if (allowed) ShotLens(context, front) else null }
     DisposableEffect(lens) { onDispose { lens?.close() } }
     return lens to (refused || lens?.failed == true)

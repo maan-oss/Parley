@@ -83,7 +83,8 @@ fun eventSheet(draft: EventDraft) = Sheets.show(t(if (draft.edit != null) "chats
     val opened = remember { System.currentTimeMillis() }
     val last = opened + 2L * 365 * 86_400_000 - 86_400_000
     val was = remember { draft.edit?.let { runCatching { JSONObject(it.metaJson) }.getOrNull() } }
-    var chatId by remember { mutableStateOf(draft.chatId) }
+    // (Its own, until someone is picked: the form is never waiting for an answer it didn't ask for aloud.)
+    var chatId by remember { mutableStateOf(draft.chatId ?: ME) }
     var title by remember { mutableStateOf((was?.optString("title") ?: draft.title).take(120)) }
     var place by remember { mutableStateOf(was?.optString("place").orEmpty()) }
     var details by remember { mutableStateOf(was?.optString("details").orEmpty()) }
@@ -121,7 +122,7 @@ fun eventSheet(draft: EventDraft) = Sheets.show(t(if (draft.edit != null) "chats
         }
         FloatField(place, { if (it.length <= 200) place = it }, t("thread.event.place"), capitalize = true)
         FloatField(details, { if (it.length <= 1000) details = it }, t("thread.event.details"), lines = 2, ime = ImeAction.Default, capitalize = true)
-        PrimaryButton(if (draft.edit != null) t("common.save") else t("thread.event.send"), Modifier.fillMaxWidth().padding(top = 4.dp).testTag("event-send"), enabled = title.isNotBlank() && chatId != null, busy = busy) {
+        PrimaryButton(if (draft.edit != null) t("common.save") else t("thread.event.send"), Modifier.fillMaxWidth().padding(top = 4.dp).testTag("event-send"), enabled = title.isNotBlank(), busy = busy) {
             if (busy) return@PrimaryButton
             if (repeat.isEmpty() && (if (allDay) ends else starts) < System.currentTimeMillis() && draft.edit == null) return@PrimaryButton Toasts.show(t("thread.event.past"))
             val meta = JSONObject().put("title", title.trim()).put("startsAt", starts).put("place", place.trim()).put("details", details.trim()).put("tz", java.util.TimeZone.getDefault().id)
@@ -135,7 +136,7 @@ fun eventSheet(draft: EventDraft) = Sheets.show(t(if (draft.edit != null) "chats
             scope.launch {
                 val ok = runCatching {
                     if (draft.edit != null) repo.engine.changeEvent(draft.edit.id, meta.toString())
-                    else repo.engine.sendEventWith(if (chatId == ME) repo.openDirect(repo.me.value!!.id)!! else chatId!!, meta.toString())
+                    else repo.engine.sendEventWith(if (chatId == ME) repo.openDirect(repo.me.value!!.id)!! else chatId, meta.toString())
                 }.isSuccess
                 busy = false
                 if (ok) { if (draft.edit != null) Toasts.show(t("chats.calendar.changed")); close() } else Toasts.show(t("errors.network"))
@@ -149,7 +150,7 @@ private const val ME = "me"
 
 /** Whose calendar it goes on: this person's own, or a chat's, from a row of faces. */
 @Composable
-private fun WithWho(chosen: String?, onPick: (String) -> Unit) {
+private fun WithWho(chosen: String, onPick: (String) -> Unit) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val me = repo.me.value

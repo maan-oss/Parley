@@ -76,19 +76,26 @@ object HomePhotos {
         return out
     }
 
-    /** Sends one to each of these people, in their own chats. How many it went to. */
-    suspend fun send(photo: Bitmap, line: String, to: List<String>): Int = withContext(Dispatchers.Default) {
+    /** The people chosen who can be sent one now: not anyone blocked since, or whose account is gone. */
+    fun reachable(): List<String> {
+        val repo = ParleyApp.instance.repo
+        val chats = repo.engine.chats().filter { it.kind == "direct" }.associateBy { it.otherId }
+        return load().filter { id -> repo.person(id) != null && chats[id]?.let { !it.blocked && it.screen.isEmpty() } != false }
+    }
+
+    /** Sends one to each of these people, in their own chats: it waits with the chat's other messages while there is no network. Answers those it could not be given to. */
+    suspend fun send(photo: Bitmap, line: String, to: List<String>): List<String> = withContext(Dispatchers.Default) {
         val repo = ParleyApp.instance.repo
         val out = java.io.ByteArrayOutputStream()
         val webp = android.os.Build.VERSION.SDK_INT >= 30
         @Suppress("DEPRECATION")
         photo.compress(if (webp) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.JPEG, 88, out)
         val bytes = out.toByteArray(); val thumb = Photos.thumbOf(photo)
-        var sent = 0
+        val missed = ArrayList<String>()
         for (id in to) {
-            val chat = repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == id }?.id ?: repo.openDirect(id) ?: continue
-            if (runCatching { repo.engine.sendHomePhoto(chat, bytes, if (webp) "image/webp" else "image/jpeg", photo.width, photo.height, thumb, line) }.isSuccess) sent++
+            val chat = repo.chats.value.firstOrNull { it.kind == "direct" && it.otherId == id }?.id ?: repo.openDirect(id)
+            if (chat == null || runCatching { repo.engine.sendHomePhoto(chat, bytes, if (webp) "image/webp" else "image/jpeg", photo.width, photo.height, thumb, line) }.isFailure) missed += id
         }
-        sent
+        missed
     }
 }

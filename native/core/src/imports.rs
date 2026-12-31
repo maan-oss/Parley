@@ -501,7 +501,7 @@ mod tests {
 
     #[test]
     fn save_list_remove() {
-        let store = Store::open(":memory:").unwrap();
+        let store = Store::open(":memory:", &[]).unwrap();
         let chat = json!({ "id": "c1", "source": "whatsapp", "title": "Ana", "me": "Maan", "senders": ["Ana", "Maan"], "messages": [
             { "at": 1000, "from": "Ana", "kind": "text", "text": "Hi  there" },
             { "at": 2000, "from": "Maan", "kind": "media", "text": "", "media": "IMG-1.jpg", "missing": true },

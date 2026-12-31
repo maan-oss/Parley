@@ -40,7 +40,7 @@ import { finishChunked, removeMedia, startChunked } from "@/lib/server/uploads";
 import { accountLanguage, rememberLanguage } from "@/lib/server/language";
 import { checkBot, turnstileSiteKey } from "@/lib/server/turnstile";
 import { HISTORY_PAGE, projectState } from "@/lib/server/projection";
-import { attemptAllowed, clearAttempts, clientAddress, hashPassword, newRecoveryCode, newTotpSecret, normaliseCode, recordAttempt, sha256, takeTurn, totpStep, totpUri, verifyPassword, takeAttempt, networkOf, limitFromEnv } from "@/lib/server/security";
+import { attemptAllowed, clearAttempts, clientAddress, countedAs, hashPassword, limitAddress, limitFromEnv, needsRehash, networkOf, newRecoveryCode, newTotpSecret, normaliseCode, recordAttempt, sha256, takeAttempt, takeTurn, totpStep, totpUri, verifyNobody, verifyPassword } from "@/lib/server/security";
 import { markOf, openAtRest, phoneColumns, phoneOf, sealAtRest, totpBind } from "@/lib/server/at-rest";
 import {
   commitOp,
@@ -160,6 +160,7 @@ import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib
 import { allow, allowChange } from "@/lib/server/limits";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { identityFromProof, looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
+import { alertSecurityChange } from "@/lib/server/sign-in-alert";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
 import { contactCodeFor, contactLinkCard, contactLinkFor, shortLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
 
@@ -218,6 +219,9 @@ async function requireCaller(): Promise<string | null> {
 
 // ----- Accounts -----
 
+// Longer than any password is let be: nothing that long is worth the work of checking.
+const PASSWORD_MOST = 1024;
+
 // Uses one authenticator code. It must belong to the current 30-second step (or one either side) and be later than the
 // last step used, so a code works once. The check and the record are one write, so two tries at once can't both succeed.
 async function spendTotp(userId: string, secret: string | null, code: string): Promise<boolean> {
@@ -259,13 +263,17 @@ const SIGNUP_ALL = () => limitFromEnv("PARLEY_LIMIT_SIGNUP_ALL_HOUR", 1500);
 // Sign-in tries from one network, across every username, in the same fifteen-minute window as one username's limit.
 const SIGNIN_PER_NETWORK = () => limitFromEnv("PARLEY_LIMIT_SIGNIN_PER_NETWORK_15MIN", 300);
 
+// Tries at one username from everywhere at once, in the same window.
+const SIGNIN_PER_NAME = () => limitFromEnv("PARLEY_LIMIT_SIGNIN_PER_NAME_15MIN", 60);
+const signInKey = (what: "signin" | "recover", handle: string, address: string) => (networkOf(address) === null ? `${what}:${handle}` : `${what}:${handle}:${networkOf(address)}`);
+
 // Opening an account is allowed while this address and its network are under their hourly limits. A request from this
 // machine (local tests and tools) isn't limited.
 async function admitSignUp(address: string): Promise<boolean> {
   const net = networkOf(address);
   if (net === null) return true;
-  if (!(await takeAttempt(`signup:${address}`, SIGNUP_PER_ADDRESS(), HOUR))) return false;
-  if (!(await takeAttempt(`signup-day:${address}`, SIGNUP_PER_ADDRESS_DAY(), 24 * HOUR))) return false;
+  if (!(await takeAttempt(`signup:${countedAs(address)}`, SIGNUP_PER_ADDRESS(), HOUR))) return false;
+  if (!(await takeAttempt(`signup-day:${countedAs(address)}`, SIGNUP_PER_ADDRESS_DAY(), 24 * HOUR))) return false;
   if (!(await takeAttempt(`signup-net:${net}`, SIGNUP_PER_NETWORK(), HOUR))) return false;
   return takeAttempt("signup-all", SIGNUP_ALL(), HOUR);
 }
@@ -306,7 +314,7 @@ async function browserSignInRefused(stored: string | null | undefined): Promise<
 // limited per address, like the other sign-in checks.
 export async function handleTaken(handle: string): Promise<boolean> {
   if (!HANDLE.test(handle)) return false;
-  if (!(await takeAttempt(`handle-check:${clientAddress(await headers())}`, 60, 60_000))) return false;
+  if (!(await takeAttempt(`handle-check:${limitAddress(await headers())}`, 60, 60_000))) return false;
   return !!(await userRowByHandle(handle));
 }
 
@@ -327,7 +335,7 @@ async function givenPhone(typed: string, proof: string | undefined, countries: P
 // Usernames to offer when the one typed is taken: from the name and the username typed, letters and numbers only, each free.
 export async function suggestHandles(name: string, typed: string): Promise<string[]> {
   if (typeof name !== "string" || typeof typed !== "string") return [];
-  if (!(await takeAttempt(`handle-suggest:${clientAddress(await headers())}`, 30, 60_000))) return [];
+  if (!(await takeAttempt(`handle-suggest:${limitAddress(await headers())}`, 30, 60_000))) return [];
   const plain = (s: string) => s.normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g, "");
   const words = name.normalize("NFKD").toLowerCase().split(/\s+/).map(plain).filter(Boolean);
   const base = plain(typed) || words.join("");
@@ -448,14 +456,16 @@ export async function signUp(input: { name: string; handle: string; password: st
 
 // `language` is set only when the person picked one on the sign-in screen; it then becomes the account's.
 export async function signIn(input: { handle: string; password: string; code?: string; language?: string; botToken?: string; sim?: string }): Promise<Result<{ needsCode?: boolean }>> {
+  if (typeof input?.handle !== "string" || typeof input.password !== "string" || input.password.length > PASSWORD_MOST) return failure("auth.mismatch");
   const handle = input.handle.trim().toLowerCase();
-  const key = `signin:${handle}`;
-  // Counted before the password is checked, so a burst of guesses can't all get past the limit together.
-  if (!(await countAttempt(key))) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
+  // Counted before the password is checked, so a burst of guesses can't all get past the limit together: ten from one network,
+  // and more from everywhere together, so someone guessing at a name from elsewhere can't keep its owner out.
+  const key = signInKey("signin", handle, clientAddress(await headers()));
+  if (!(await countAttempt(key)) || !(await takeAttempt(`signin-all:${handle}`, SIGNIN_PER_NAME(), ATTEMPT_WINDOW_MINUTES * 60_000))) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
   const blocked = await admitSignIn(clientAddress(await headers()), input.botToken);
   if (blocked) return blocked;
   const row = await userRowByHandle(handle);
-  if (!row || !(await verifyPassword(input.password, row.password_hash))) return failure("auth.mismatch");
+  if (!(row ? await verifyPassword(input.password, row.password_hash) : await verifyNobody(input.password)) || !row) return failure("auth.mismatch");
   if (await browserSignInRefused(phoneOf(row))) return failure("auth.linkFromApp");
   const refused = await mayJoin(row.id);
   if (refused) return refused;
@@ -464,14 +474,16 @@ export async function signIn(input: { handle: string; password: string; code?: s
     if (!(await spendTotp(row.id, openAtRest(row.totp_secret, totpBind(row.id)), input.code))) return failure("auth.codeWrong");
   }
   await clearAttempts(key);
+  if (needsRehash(row.password_hash)) await run("UPDATE users SET password_hash = ? WHERE id = ? AND password_hash = ?", [await hashPassword(input.password), row.id, row.password_hash]);
   await startSession(row.id, validSimId(input.sim) ? input.sim : null);
   await settleLanguage(row.id, input.language);
   return { ok: true };
 }
 
 export async function recoverAccount(input: { handle: string; recoveryCode: string; password: string; language?: string; botToken?: string }): Promise<Result<{ recoveryCode: string }>> {
+  if (typeof input?.handle !== "string" || typeof input.password !== "string" || typeof input.recoveryCode !== "string") return failure("auth.recoveryMismatch");
   const handle = input.handle.trim().toLowerCase();
-  const key = `recover:${handle}`;
+  const key = signInKey("recover", handle, clientAddress(await headers()));
   if (!(await countAttempt(key))) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
   const blocked = await admitSignIn(clientAddress(await headers()), input.botToken);
   if (blocked) return blocked;
@@ -565,6 +577,7 @@ export async function changePassword(input: { current: string; next: string }): 
   const hash = await hashPassword(input.next);
   await run("UPDATE users SET password_hash = ? WHERE id = ?", [hash, row.id]);
   await revokeOtherDevices(row.id, session.sessionId);
+  void alertSecurityChange(row.id, "password");
   return { ok: true };
 }
 
@@ -585,6 +598,7 @@ export async function regenerateRecoveryCode(password: string): Promise<Result<{
   if (!row || !(await verifyPassword(password, row.password_hash))) return failure("settings.passwordIncorrect");
   const code = newRecoveryCode();
   await run("UPDATE users SET recovery_hash = ? WHERE id = ?", [sha256(normaliseCode(code)), row.id]);
+  void alertSecurityChange(row.id, "recovery");
   return { ok: true, recoveryCode: code };
 }
 
@@ -626,6 +640,7 @@ export async function disableTwoStep(password: string): Promise<Result> {
   const row = await userRow(userId);
   if (!row || !(await verifyPassword(password, row.password_hash))) return failure("settings.passwordIncorrect");
   await run("UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL WHERE id = ?", [row.id]);
+  void alertSecurityChange(row.id, "twoStepOff");
   return { ok: true };
 }
 
@@ -776,6 +791,7 @@ export async function passkeyRegisterFinish(response: RegistrationResponseJSON, 
   if (!userId) return failure("session.signInAgain");
   const passkey = await finishRegistration(userId, response, typeof name === "string" ? name : "");
   if (!passkey) return failure("passkey.failed");
+  void alertSecurityChange(userId, "passkey");
   return { ok: true, passkey };
 }
 
@@ -789,7 +805,7 @@ export async function passkeyRemove(id: string): Promise<Result> {
 // The options for signing in with any passkey: none names a person, the passkey does.
 export async function passkeySignInOptions(): Promise<Result<{ options: PublicKeyCredentialRequestOptionsJSON }>> {
   // Each asks for a row of its own, and anyone can ask: limited per address.
-  if (!takeTurn(`passkey-ask:${clientAddress(await headers())}`, 60, 60_000)) return failure("auth.tooManyAttempts", { count: 1 });
+  if (!takeTurn(`passkey-ask:${limitAddress(await headers())}`, 60, 60_000)) return failure("auth.tooManyAttempts", { count: 1 });
   return { ok: true, options: await beginSignIn() };
 }
 

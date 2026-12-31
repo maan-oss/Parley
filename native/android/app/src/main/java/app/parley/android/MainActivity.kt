@@ -45,19 +45,21 @@ class MainActivity : ComponentActivity() {
         if (intent?.action == android.content.Intent.ACTION_SEND || intent?.action == android.content.Intent.ACTION_VIEW) {
             @Suppress("DEPRECATION")
             val file = (if (intent.action == android.content.Intent.ACTION_SEND) intent.getParcelableExtra<android.net.Uri>(android.content.Intent.EXTRA_STREAM) else intent.data)
-            if (file != null && file.scheme in setOf("content", "file")) {
+            if (file != null && file.scheme == "content") {
                 app.parley.android.ui.settings.ImportFlow.shared.value = file
                 return
             }
         }
         // A ring tapped from the call screen Android showed: the ring goes, and Parley answers the call once it rings here.
-        intent?.getStringExtra("ringCall")?.let { callId ->
+        // Only from Parley's own alerts: any app on the phone can open this window, and none may answer a call or join one with it.
+        val ours = intent != null && app.parley.android.data.KeyBox.signed(this, intent)
+        if (ours) intent?.getStringExtra("ringCall")?.let { callId ->
             androidx.core.app.NotificationManagerCompat.from(this).cancel("call-$callId", 1)
             intent.getStringExtra("acceptCall")?.let { app.parley.android.calls.Calls.acceptWhenRung(it) }
             overLock(true)
             return
         }
-        intent?.getStringExtra("joinGroup")?.let { chatId ->
+        if (ours) intent?.getStringExtra("joinGroup")?.let { chatId ->
             androidx.core.app.NotificationManagerCompat.from(this).cancel("group-call-$chatId", 1)
             app.parley.android.calls.GroupCalls.joinWhenLive(chatId)
         }

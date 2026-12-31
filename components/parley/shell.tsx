@@ -937,7 +937,7 @@ const RailView = memo(function RailView({
           <Tooltip key={tab.href} text={label} side="end">
           <Link scroll={false}
             href={href}
-            prefetch
+            prefetch={tab.href !== RAIL_CALENDAR.href}
             data-glide-row={active ? "off" : ""}
             data-rail-tab={active ? "on" : ""}
             aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label}

@@ -32,3 +32,21 @@ export async function alertNewSignIn(userId: string, sessionId: string, device: 
     console.error("sign-in alert failed", err);
   }
 }
+
+// Something that decides who can get into the account changed: every device it is signed in on hears of it at once, so a change
+// someone else made (at an unlocked computer, say) isn't found out about weeks later.
+export async function alertSecurityChange(userId: string, what: "passkey" | "twoStepOff" | "password" | "recovery"): Promise<void> {
+  try {
+    const doc = await readDoc(userId);
+    if (!doc || doc.settings.securityAlerts === false) return;
+    const lang = parseLang(doc.settings.language);
+    await pushEvenIfOpen(userId, {
+      title: t(lang, "settings.security.change.title"),
+      body: `${t(lang, `settings.security.change.${what}`)} ${t(lang, "settings.security.change.notYou")}`,
+      tag: `security-${what}`,
+      url: "/settings/devices",
+    });
+  } catch (err) {
+    console.error("security alert failed", err);
+  }
+}

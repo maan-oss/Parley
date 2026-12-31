@@ -1,4 +1,4 @@
-import { clientAddress, takeTurn } from "@/lib/server/security";
+import { limitAddress, takeTurn } from "@/lib/server/security";
 import { mapFont, mapStyle, mapTile } from "@/lib/server/map-tiles";
 
 // The live map's pieces, from Parley's own server (lib/server/map-tiles.ts): /api/map/style/light (or dark), /api/map/t/z/x/y,
@@ -13,7 +13,7 @@ function refuse(status: number) {
 export async function GET(req: Request, { params }: { params: Promise<{ path: string[] }> }) {
   const site = req.headers.get("sec-fetch-site");
   if (site && site !== "same-origin" && site !== "none") return refuse(403);
-  if (!takeTurn(`map:${clientAddress(req.headers)}`, PER_MINUTE, 60_000)) return refuse(429);
+  if (!takeTurn(`map:${limitAddress(req.headers)}`, PER_MINUTE, 60_000)) return refuse(429);
   const path = (await params).path ?? [];
   const [kind, ...rest] = path;
   if (kind === "style" && rest.length === 1 && (rest[0] === "light" || rest[0] === "dark")) {

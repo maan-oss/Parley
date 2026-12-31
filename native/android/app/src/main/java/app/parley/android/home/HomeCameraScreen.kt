@@ -109,6 +109,7 @@ import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -131,7 +132,7 @@ internal fun HomeCameraScreen(nav: Navigator, to: String?) = CompositionLocalPro
     val focus = LocalFocusManager.current
     val still = LocalReduceMotion.current
     val repo = ParleyApp.instance.repo
-    val people = remember { (listOfNotNull(to) + HomePhotos.load()).distinct() }
+    val people = remember { (listOfNotNull(to) + HomePhotos.reachable()).distinct() }
     var chosen by remember { mutableStateOf(if (to != null) setOf(to) else people.toSet()) }
     val (lens, refused) = rememberLens(front = true)
     var photo by remember { mutableStateOf<Bitmap?>(null) }
@@ -170,9 +171,11 @@ internal fun HomeCameraScreen(nav: Navigator, to: String?) = CompositionLocalPro
             focus.clearFocus()
             feel.performHapticFeedback(HapticFeedbackType.LongPress)
             scope.launch {
-                val going = repo.scope.launch { val n = HomePhotos.send(p, line.trim(), chosen.toList()); if (n < chosen.size) Toasts.show(t("errors.media.uploadFailed")) }
+                val going = repo.scope.async { HomePhotos.send(p, line.trim(), chosen.toList()) }
                 if (!still) fly.animateTo(1f, tween(620, easing = androidx.compose.animation.core.CubicBezierEasing(0.5f, 0f, 0.1f, 1f)))
-                going.join()
+                val missed = runCatching { going.await() }.getOrDefault(chosen.toList())
+                // The photo stays here for whoever it didn't reach, to send again: it is never lost.
+                if (missed.isNotEmpty()) { chosen = missed.toSet(); sending = false; fly.animateTo(0f, tween(320)); Toasts.show(t("errors.media.uploadFailed")); return@launch }
                 delay(180)
                 nav.pop()
             }
@@ -200,7 +203,14 @@ internal fun HomeCameraScreen(nav: Navigator, to: String?) = CompositionLocalPro
             ) {
                 val shot = photo
                 if (shot == null) LensView(lens, Modifier.fillMaxSize()) else Image(shot.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
-                if (refused && shot == null) Txt(t("media.permission.cameraBlocked"), P.type.body.copy(fontSize = 16.sp), color = Color.White.copy(alpha = 0.8f), align = TextAlign.Center, modifier = Modifier.align(Alignment.Center).padding(horizontal = 40.dp))
+                // Said no to: what to do about it is one press away. A photo from the phone can go all the same.
+                if (refused && shot == null) Column(Modifier.align(Alignment.Center).padding(horizontal = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(Lucide.cameraOff, Color.White.copy(alpha = 0.7f), size = 34.dp, stroke = 1.7f)
+                    Txt(t("media.permission.cameraBlocked"), P.type.body.copy(fontSize = 16.sp), color = Color.White.copy(alpha = 0.8f), align = TextAlign.Center, modifier = Modifier.padding(top = 12.dp, bottom = 16.dp))
+                    app.parley.android.ui.components.Button(t("chats.nav.settings"), Modifier.testTag("camera-settings"), app.parley.android.ui.components.ButtonKind.Glass, icon = Lucide.settings) {
+                        runCatching { context.startActivity(android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", context.packageName, null)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    }
+                }
                 Box(Modifier.fillMaxSize().drawBehind { if (blink.value > 0f) drawRect(Color.White, alpha = blink.value) })
                 if (shot != null) LineOn(line, Modifier.align(Alignment.BottomCenter).padding(bottom = 18.dp, start = 20.dp, end = 20.dp)) { line = it.replace('\n', ' ').take(LINE) }
             }

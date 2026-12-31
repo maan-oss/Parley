@@ -78,6 +78,7 @@ pub struct E2e {
     pub store: Arc<Store>,
     pub api: Arc<Api>,
     pub lock: Mutex<State>,
+    pub directory: Arc<crate::directory::Directory>,
 }
 
 pub fn pickle_key(key: &str) -> [u8; 32] {
@@ -195,7 +196,8 @@ pub fn plain_writes(items: &[(String, Value)]) -> Vec<Write> {
 
 impl E2e {
     pub fn new(store: Arc<Store>, api: Arc<Api>) -> E2e {
-        E2e { store, api, lock: Mutex::new(State { identity: None, devices: HashMap::new(), newly_registered: false }) }
+        let directory = Arc::new(crate::directory::Directory::new(store.clone(), api.clone()));
+        E2e { store, api, directory, lock: Mutex::new(State { identity: None, devices: HashMap::new(), newly_registered: false }) }
     }
 
     async fn call_ok(&self, name: &str, args: Value) -> R<Value> {
@@ -360,9 +362,11 @@ impl E2e {
         if !missing.is_empty() {
             let res = self.call_ok("e2eDevices", json!([missing])).await?;
             let list: Vec<Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
+            let owner = self.store.get_str("kv", "owner");
             for id in &missing {
                 let theirs: Vec<Device> = list.iter().filter(|d| &d.user_id == id).cloned().collect();
                 self.note_keys(id, &theirs);
+                self.directory.queue(owner.as_deref(), id, &theirs);
                 st.devices.insert(id.clone(), (now, theirs));
             }
         }
@@ -721,6 +725,27 @@ impl E2e {
     pub async fn take_new_registration(&self) -> bool {
         let mut st = self.lock.lock().await;
         std::mem::replace(&mut st.newly_registered, false)
+    }
+
+    /// Whether a person's keys are in the public key directory, looked at now: Some(when), Some(0) for a check that failed, None when
+    /// it couldn't be made.
+    pub async fn directory_check(&self, user_id: &str) -> Option<i64> {
+        let devices = {
+            let mut st = self.lock.lock().await;
+            self.devices(&mut st, &[user_id.to_string()], true, 0).await.ok()?
+        };
+        self.directory.check(user_id, &devices).await;
+        self.directory.state(user_id, &devices).map(|at| at.unwrap_or(0))
+    }
+
+    /// Reads this account's own entries in the directory. Some(problem) for a finding not told yet.
+    pub async fn directory_audit(&self) -> Option<String> {
+        let me = {
+            let mut st = self.lock.lock().await;
+            self.identity(&mut st).await.ok()?
+        };
+        let owner = self.store.get_str("kv", "owner")?;
+        self.directory.audit(&owner, &me.device_id, &me.curve25519, &me.ed25519).await
     }
 
     /// 60 digits both sides can work out from the same devices (the safety number).

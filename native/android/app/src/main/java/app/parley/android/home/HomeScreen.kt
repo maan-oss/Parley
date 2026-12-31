@@ -79,7 +79,28 @@ object HomeScreen {
         val h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0).takeIf { it > 0 } ?: 160
         return (w * m.density).toInt() to (h * m.density).toInt()
     }
-    private fun scaleFor(context: Context, w: Int, h: Int): Float = minOf(1f, kotlin.math.sqrt(1_100_000f / (w.toFloat() * h)))
+    /** Two pictures of it, a light and a dark, are half the room each: a launcher turns away more than a screen and a half in all. */
+    private fun scaleFor(context: Context, w: Int, h: Int, two: Boolean = false): Float {
+        val m = context.resources.displayMetrics
+        val room = minOf(1_100_000f, m.widthPixels.toFloat() * m.heightPixels * if (two) 0.55f else 1.1f)
+        return minOf(1f, kotlin.math.sqrt(room / (w.toFloat() * h)))
+    }
+
+    /** Both looks go to the home screen where it can keep them (Android 12), so it turns dark with the phone at once. */
+    private val both = android.os.Build.VERSION.SDK_INT >= 31
+    private fun RemoteViews.picture(dark: Boolean, draw: (Boolean) -> Bitmap) {
+        if (android.os.Build.VERSION.SDK_INT >= 31) setIcon(R.id.widget_picture, "setImageIcon", android.graphics.drawable.Icon.createWithBitmap(draw(false)), android.graphics.drawable.Icon.createWithBitmap(draw(true)))
+        else setImageViewBitmap(R.id.widget_picture, draw(dark))
+    }
+
+    /** The day turns, or what is next is over: drawn again then, not at Android's next half hour. */
+    private fun again(context: Context, at: Long) {
+        val turn = PendingIntent.getBroadcast(context, 7, Intent(context, NextWidget::class.java).setAction(TURN), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        runCatching { context.getSystemService(android.app.AlarmManager::class.java)?.setWindow(android.app.AlarmManager.RTC, at, 60_000L, turn) }
+    }
+    internal const val TURN = "app.parley.android.widget.TURN"
+    /** The clock, the place or the language changed under them. */
+    internal val CHANGES = setOf(TURN, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_MY_PACKAGE_REPLACED)
 
     internal suspend fun faceOf(id: String, name: String, hue: Int): Bitmap = ChatAlert.face(name, hue, ParleyApp.instance.repo.person(id)?.photo.orEmpty())
 
@@ -105,12 +126,13 @@ object HomeScreen {
             val (w, h) = sizeOf(context, id)
             val key = "$w $h $dark $people " + shots.joinToString { it.first.id + it.second.name + it.second.line }
             if (drawn[id] == key) continue
-            val k = scaleFor(context, w, h)
+            val k = scaleFor(context, w, h, both && shots.isEmpty())
             val art = WidgetArt(context, context.resources.displayMetrics.density * k)
-            val pic = if (shots.isEmpty()) art.empty((w * k).toInt(), (h * k).toInt(), dark, people.take(4).mapNotNull { p -> repo.person(p)?.let { faceOf(it.id, it.name, it.hue) } })
-            else art.photos((w * k).toInt(), (h * k).toInt(), shots.map { it.second })
             val views = RemoteViews(context.packageName, R.layout.widget_photo)
-            views.setImageViewBitmap(R.id.widget_picture, pic)
+            if (shots.isEmpty()) {
+                val faces = people.take(4).mapNotNull { p -> repo.person(p)?.let { faceOf(it.id, it.name, it.hue) } }
+                views.picture(dark) { art.empty((w * k).toInt(), (h * k).toInt(), it, faces) }
+            } else views.setImageViewBitmap(R.id.widget_picture, art.photos((w * k).toInt(), (h * k).toInt(), shots.map { it.second }))
             views.setContentDescription(R.id.widget_picture, shots.firstOrNull()?.let { listOf(it.second.name, it.second.line).filter { s -> s.isNotEmpty() }.joinToString(", ") } ?: t("chats.home.title"))
             views.setContentDescription(R.id.widget_key, t(if (people.isEmpty()) "chats.home.people" else "media.attach.camera"))
             views.setOnClickPendingIntent(R.id.widget_picture, open(context, shots.firstOrNull()?.let { "/home-photos/${it.first.id}" } ?: "/home-photos"))
@@ -139,14 +161,16 @@ object HomeScreen {
         val weekday = android.icu.text.DateFormat.getInstanceForSkeleton("EEEE", Fmt.javaLocale).format(Date(now))
         val number = Fmt.plain(Calendar.getInstance().get(Calendar.DAY_OF_MONTH))
         val lines = list.map { lineOf(it, now, dark) }
+        val other = if (both) list.map { lineOf(it, now, !dark) } else lines
+        again(context, minOf(addDays(dayOf(now), 1), list.minOfOrNull { it.end } ?: Long.MAX_VALUE) + 1_000)
         for (id in ids) {
             val (w, h) = sizeOf(context, id)
             val key = "$w $h $dark $number " + lines.joinToString { it.title + it.whenWords + it.tint }
             if (drawn[id] == key) continue
-            val k = scaleFor(context, w, h)
-            val pic = WidgetArt(context, context.resources.displayMetrics.density * k).next((w * k).toInt(), (h * k).toInt(), dark, weekday, number, lines, t("chats.calendar.free"))
+            val k = scaleFor(context, w, h, both)
+            val art = WidgetArt(context, context.resources.displayMetrics.density * k)
             val views = RemoteViews(context.packageName, R.layout.widget_next)
-            views.setImageViewBitmap(R.id.widget_picture, pic)
+            views.picture(dark) { art.next((w * k).toInt(), (h * k).toInt(), it, weekday, number, if (it == dark) lines else other, t("chats.calendar.free")) }
             views.setContentDescription(R.id.widget_picture, "$weekday $number. " + (lines.firstOrNull()?.let { it.title + ", " + it.whenWords } ?: t("chats.calendar.free")))
             views.setOnClickPendingIntent(R.id.widget_picture, open(context, list.firstOrNull()?.takeIf { it.firstDay > dayOf(now) }?.let { "/calendar/${it.start}" } ?: "/calendar"))
             AppWidgetManager.getInstance(context).updateAppWidget(id, views)
@@ -174,12 +198,14 @@ object HomeScreen {
 
 /** A friend's newest photo. */
 class PhotoWidget : AppWidgetProvider() {
+    override fun onReceive(context: Context, intent: Intent) { if (intent.action in HomeScreen.CHANGES) HomeScreen.turn(this, context, false) else super.onReceive(context, intent) }
     override fun onUpdate(context: Context, m: AppWidgetManager, ids: IntArray) = HomeScreen.turn(this, context, true)
     override fun onAppWidgetOptionsChanged(context: Context, m: AppWidgetManager, id: Int, o: Bundle) = HomeScreen.turn(this, context, false)
 }
 
 /** What's next on the calendar. */
 class NextWidget : AppWidgetProvider() {
+    override fun onReceive(context: Context, intent: Intent) { if (intent.action in HomeScreen.CHANGES) HomeScreen.turn(this, context, false) else super.onReceive(context, intent) }
     override fun onUpdate(context: Context, m: AppWidgetManager, ids: IntArray) = HomeScreen.turn(this, context, true)
     override fun onAppWidgetOptionsChanged(context: Context, m: AppWidgetManager, id: Int, o: Bundle) = HomeScreen.turn(this, context, false)
 }

@@ -331,7 +331,7 @@ try {
   step = "password change";
   await openSettings(A, "account");
   await A.getByLabel("Current password", { exact: true }).fill(ADA.pw);
-  await A.getByLabel("New password", { exact: true }).fill(ADA.pw2);
+  await A.getByLabel(/^New password/).fill(ADA.pw2);
   await A.getByLabel("Confirm new password", { exact: true }).fill(ADA.pw2);
   await A.getByRole("button", { name: "Change password" }).click();
   await see(A, "Password changed", 8000).catch(() => {});

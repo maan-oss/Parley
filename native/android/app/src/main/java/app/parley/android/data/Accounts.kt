@@ -100,7 +100,7 @@ object Accounts {
         if (account.dir == current(context)) return
         val path = if (account.dir.isEmpty()) context.filesDir.absolutePath else File(context.filesDir, account.dir).absolutePath
         runCatching {
-            val engine = uniffi.parley_core.Engine(path, server)
+            val engine = uniffi.parley_core.Engine.withKey(path, server, KeyBox.key(context, "db"))
             engine.signOut()
             engine.destroy()
         }

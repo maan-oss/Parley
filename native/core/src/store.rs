@@ -40,6 +40,10 @@ pub struct Store {
 pub enum StoreError {
     #[error("database: {0}")]
     Db(#[from] rusqlite::Error),
+    #[error("file: {0}")]
+    File(#[from] std::io::Error),
+    #[error("the locked copy did not match")]
+    Lock,
 }
 
 const SCHEMA: &str = "
@@ -60,9 +64,107 @@ CREATE INDEX IF NOT EXISTS messages_by_chat ON messages (chat_id, created_at);
 CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;
 ";
 
+/// A database that isn't locked says what it is in its first bytes; a locked one is noise from its first byte.
+fn is_plain(path: &str) -> bool {
+    use std::io::Read;
+    let mut head = [0u8; 16];
+    std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut head)).is_ok() && &head == b"SQLite format 3\0"
+}
+
+fn remove_db(path: &str) {
+    for end in ["", "-wal", "-shm", "-journal"] {
+        let _ = std::fs::remove_file(format!("{path}{end}"));
+    }
+}
+
+fn key_words(key: &[u8]) -> zeroize::Zeroizing<String> {
+    let mut out = zeroize::Zeroizing::new(String::with_capacity(8 + key.len() * 2));
+    out.push_str("raw:hex:");
+    for b in key {
+        out.push_str(&format!("{b:02x}"));
+    }
+    out
+}
+
+fn open_locked(path: &str, key: &[u8]) -> Result<Connection, StoreError> {
+    let conn = Connection::open(path)?;
+    conn.pragma_update(None, "key", key_words(key).as_str())?;
+    // The first read is what tells: a file locked with another key can't be read at all.
+    conn.query_row("SELECT COUNT(*) FROM sqlite_master", [], |r| r.get::<_, i64>(0))?;
+    Ok(conn)
+}
+
+/// How many rows each table has: what a copy is held against before it takes the original's place.
+fn counts(conn: &Connection) -> rusqlite::Result<Vec<(String, i64)>> {
+    let names: Vec<String> = conn.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")?.query_map([], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+    names.into_iter().map(|n| Ok((n.clone(), conn.query_row(&format!("SELECT COUNT(*) FROM \"{n}\""), [], |r| r.get(0))?))).collect()
+}
+
+/// Locks a database that wasn't: a copy is made and locked, read back with the key and held against the original, and only then
+/// takes its place. Stopped anywhere on the way, the original is still there and whole.
+fn lock_file(path: &str, key: &[u8]) -> Result<(), StoreError> {
+    let next = format!("{path}.new");
+    let before = {
+        let conn = Connection::open(path)?;
+        // Everything waiting beside the file goes into it, so the file alone is the whole database.
+        conn.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |_| Ok(()))?;
+        conn.pragma_update(None, "journal_mode", "DELETE")?;
+        counts(&conn)?
+    };
+    std::fs::copy(path, &next)?;
+    {
+        let conn = Connection::open(&next)?;
+        // Only a copy, thrown away if this stops: nothing is written twice for it.
+        conn.pragma_update(None, "journal_mode", "OFF")?;
+        conn.pragma_update(None, "synchronous", "OFF")?;
+        conn.pragma_update(None, "rekey", key_words(key).as_str())?;
+    }
+    {
+        let conn = open_locked(&next, key)?;
+        let sound: String = conn.query_row("PRAGMA quick_check(1)", [], |r| r.get(0))?;
+        if is_plain(&next) || sound != "ok" || counts(&conn)? != before {
+            return Err(StoreError::Lock);
+        }
+    }
+    std::fs::File::open(&next)?.sync_all()?;
+    for end in ["-wal", "-shm", "-journal"] {
+        let _ = std::fs::remove_file(format!("{path}{end}"));
+    }
+    std::fs::rename(&next, path)?;
+    if let Some(dir) = std::path::Path::new(path).parent() {
+        let _ = std::fs::File::open(dir).and_then(|d| d.sync_all());
+    }
+    Ok(())
+}
+
+impl StoreError {
+    /// The file can't be read with this key: it was locked with another, and that key is gone.
+    pub fn wrong_key(&self) -> bool {
+        matches!(self, StoreError::Db(rusqlite::Error::SqliteFailure(e, _)) if e.code == rusqlite::ErrorCode::NotADatabase)
+    }
+}
+
 impl Store {
-    pub fn open(path: &str) -> Result<Store, StoreError> {
-        let conn = if path == ":memory:" { Connection::open_in_memory()? } else { Connection::open(path)? };
+    /// `key`: 32 bytes that lock the whole file (every page sealed with ChaCha20-Poly1305: messages, names and this device's
+    /// private keys alike), or none, for a database in memory or where the phone can't keep a key. A database from before there
+    /// was a key is locked with it the first time.
+    pub fn open(path: &str, key: &[u8]) -> Result<Store, StoreError> {
+        if path == ":memory:" || key.len() != 32 {
+            let conn = if path == ":memory:" { Connection::open_in_memory()? } else { Connection::open(path)? };
+            conn.execute_batch(SCHEMA)?;
+            return Ok(Store { conn: Mutex::new(conn) });
+        }
+        // A copy that a stop in the middle left behind: the database itself is untouched until the copy is whole.
+        remove_db(&format!("{path}.new"));
+        if is_plain(path) {
+            if let Err(e) = lock_file(path, key) {
+                // No room for the copy, say. It goes on as it was, and is tried again the next time.
+                log::warn!("the database could not be locked yet: {e}");
+                remove_db(&format!("{path}.new"));
+                return Store::open(path, &[]);
+            }
+        }
+        let conn = open_locked(path, key)?;
         conn.execute_batch(SCHEMA)?;
         Ok(Store { conn: Mutex::new(conn) })
     }
@@ -148,9 +250,11 @@ impl Store {
         .unwrap_or_default()
     }
 
-    /// Everything this device keeps for an account, gone (sign-out, or another account signing in).
+    /// Everything this device keeps for an account, gone (sign-out, or another account signing in). What it knows of the public key
+    /// directory stays (directory.rs): it is about the one log, not the account, and a server can't get a fresh start by signing
+    /// someone out.
     pub fn clear_all(&self) -> Result<(), StoreError> {
-        self.with(|c| c.execute_batch("DELETE FROM kv; DELETE FROM items; DELETE FROM single; DELETE FROM messages; DELETE FROM meta;"))
+        self.with(|c| c.execute_batch("DELETE FROM kv WHERE NOT (ns = 'kv' AND k IN ('kt:key', 'kt:head')); DELETE FROM items; DELETE FROM single; DELETE FROM messages; DELETE FROM meta;"))
     }
 
     // ----- meta -----
@@ -476,7 +580,7 @@ mod last_tests {
     fn newest_not_pin() {
         let dir = std::env::temp_dir().join(format!("parley-last-{}", std::process::id()));
         let _ = std::fs::remove_file(&dir);
-        let st = Store::open(dir.to_str().unwrap()).unwrap();
+        let st = Store::open(dir.to_str().unwrap(), &[]).unwrap();
         let mut rows = Vec::new();
         for chat in 0..60 {
             for n in 0..500i64 {
@@ -499,5 +603,114 @@ mod last_tests {
         assert_eq!(st.chat_messages("c3", None, 2).last().unwrap().0["id"], "m3-499");
         assert_eq!(st.position("c3", "m3-496"), Some(1));
         let _ = std::fs::remove_file(&dir);
+    }
+}
+
+#[cfg(test)]
+mod lock_tests {
+    use super::*;
+    use serde_json::json;
+
+    fn place(name: &str) -> String {
+        let dir = std::env::temp_dir().join(format!("parley-lock-{name}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        dir.join("parley.db").to_string_lossy().into_owned()
+    }
+    fn everything(path: &str) -> Vec<u8> {
+        ["", "-wal", "-shm"].iter().flat_map(|e| std::fs::read(format!("{path}{e}")).unwrap_or_default()).collect()
+    }
+    fn holds(bytes: &[u8], words: &str) -> bool {
+        bytes.windows(words.len()).any(|w| w == words.as_bytes())
+    }
+
+    #[test]
+    fn nothing_readable_on_the_disk() {
+        let path = place("new");
+        let s = Store::open(&path, &[7; 32]).unwrap();
+        s.set("kv", "secret", &json!("meet me at the harbour at nine")).unwrap();
+        assert!(!holds(&everything(&path), "harbour"));
+        assert!(!holds(&everything(&path), "SQLite format 3"));
+        drop(s);
+        assert!(!holds(&everything(&path), "harbour"));
+        assert_eq!(Store::open(&path, &[7; 32]).unwrap().get_str("kv", "secret").as_deref(), Some("meet me at the harbour at nine"));
+    }
+
+    #[test]
+    fn an_older_one_is_locked_whole() {
+        let path = place("old");
+        {
+            let s = Store::open(&path, &[]).unwrap();
+            for i in 0..3000 {
+                s.set("plain", &format!("m{i}"), &json!({ "body": format!("harbour {i}") })).unwrap();
+            }
+        }
+        assert!(holds(&everything(&path), "harbour"));
+        // One stopped halfway before.
+        std::fs::write(format!("{path}.new"), b"half").unwrap();
+        let s = Store::open(&path, &[9; 32]).unwrap();
+        assert_eq!(s.count_prefix("plain", "m"), 3000);
+        assert_eq!(s.get("plain", "m2999"), Some(json!({ "body": "harbour 2999" })));
+        s.set("plain", "after", &json!("harbour later")).unwrap();
+        assert!(!holds(&everything(&path), "harbour"));
+        assert!(!std::path::Path::new(&format!("{path}.new")).exists());
+        drop(s);
+        assert_eq!(Store::open(&path, &[9; 32]).unwrap().count_prefix("plain", "m"), 3000);
+    }
+
+    /// How long a large one takes: cargo test --release lock_tests::large -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn large() {
+        let path = place("large");
+        let words = "a message about as long as people write them, now and then a little longer ".repeat(8);
+        {
+            let s = Store::open(&path, &[]).unwrap();
+            for page in 0..160 {
+                s.together(vec![Write::set("plain", (0..1000).map(|i| (format!("m{page}-{i}"), json!({ "body": words }))).collect())]).unwrap();
+            }
+        }
+        let size = std::fs::metadata(&path).unwrap().len() / 1_000_000;
+        let at = std::time::Instant::now();
+        let s = Store::open(&path, &[5; 32]).unwrap();
+        println!("{size} MB locked in {:?}", at.elapsed());
+        let at = std::time::Instant::now();
+        assert_eq!(s.count_prefix("plain", "m"), 160_000);
+        println!("all of it read in {:?}", at.elapsed());
+        drop(s);
+        let at = std::time::Instant::now();
+        let s = Store::open(&path, &[5; 32]).unwrap();
+        println!("opened again in {:?}", at.elapsed());
+        let at = std::time::Instant::now();
+        for i in 0..5000 {
+            s.get("plain", &format!("m{}-{}", i % 160, i % 1000));
+        }
+        println!("5000 read one by one in {:?}", at.elapsed());
+        remove_db(&path);
+    }
+
+    #[test]
+    fn another_key_opens_nothing_and_harms_nothing() {
+        let path = place("wrong");
+        Store::open(&path, &[1; 32]).unwrap().set("kv", "a", &json!("b")).unwrap();
+        assert!(Store::open(&path, &[2; 32]).err().unwrap().wrong_key());
+        assert_eq!(Store::open(&path, &[1; 32]).unwrap().get_str("kv", "a").as_deref(), Some("b"));
+    }
+
+    #[test]
+    fn a_changed_byte_is_noticed() {
+        let path = place("tamper");
+        {
+            let s = Store::open(&path, &[3; 32]).unwrap();
+            for i in 0..500 {
+                s.set("plain", &format!("m{i}"), &json!("words")).unwrap();
+            }
+        }
+        let mut b = std::fs::read(&path).unwrap();
+        let at = b.len() / 2;
+        b[at] ^= 1;
+        std::fs::write(&path, b).unwrap();
+        let bad = Store::open(&path, &[3; 32]).and_then(|s| s.with(|c| c.query_row("PRAGMA quick_check(1)", [], |r| r.get::<_, String>(0))));
+        assert!(bad.is_err() || bad.unwrap() != "ok");
     }
 }

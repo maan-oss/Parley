@@ -2,7 +2,7 @@ import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
 import { guestResponder, unwatchPlan, unwatchPlanOnPhone, watchPlan, watchPlanOnPhone } from "@/lib/server/plans";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
-import { clientAddress, takeTurn } from "@/lib/server/security";
+import { limitAddress, takeTurn } from "@/lib/server/security";
 import { vapidPublicKey } from "@/lib/server/push";
 
 // The key a browser's push subscription is made with: the same one Parley's own alerts use. Public by nature.
@@ -14,7 +14,7 @@ export async function GET() {
 // account when signed in, else as the guest token it answered with, and must have answered.
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
-  if (!takeTurn(`plan:watch:${clientAddress(req.headers)}`, 30, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
+  if (!takeTurn(`plan:watch:${limitAddress(req.headers)}`, 30, 10 * 60_000)) return answer({ error: "billing.tooMany" }, 429);
   const { id } = await params;
   const body = (await jsonBody(req, 4096)) as { endpoint?: unknown; p256dh?: unknown; auth?: unknown; lang?: unknown; guest?: unknown; phone?: unknown } | null;
   if (body?.phone === true) {

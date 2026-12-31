@@ -342,6 +342,13 @@ impl Api {
         res.json::<Value>().await.map_err(|_| ApiError::Decode)
     }
 
+    /// The same, with the status it came with, for a route where a refusal means something. None when nothing came.
+    pub async fn get_answer(&self, path: &str) -> Option<(u16, Value)> {
+        let res = self.http.get(self.url(path)).timeout(REQUEST_TIMEOUT).send().await.ok()?;
+        let status = res.status().as_u16();
+        Some((status, res.json::<Value>().await.unwrap_or(Value::Null)))
+    }
+
     /// A JSON request to one of the website's routes (POST, DELETE...), answered with JSON.
     pub async fn send_json(&self, method: reqwest::Method, path: &str, body: &Value) -> Result<Value, ApiError> {
         let res = self.http.request(method, self.url(path)).json(body).timeout(REQUEST_TIMEOUT).send().await.map_err(|_| ApiError::Network)?;

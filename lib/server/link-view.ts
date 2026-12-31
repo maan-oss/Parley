@@ -368,12 +368,29 @@ function textOf(nodes: ReaderNode[]): string {
   return nodes.map((n) => (typeof n === "string" ? n : n.c ? textOf(n.c) : "")).join(" ");
 }
 
+// A page made to stop whoever reads it: tags opened inside one another by the hundred thousand, which every step after this would
+// climb down one at a time (sixty thousand held the server for three seconds). No real page goes a fraction as deep. Counted in one
+// pass over the text, before anything is built from it.
+const DEEPEST = 1500;
+const ALONE = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr",
+  // And those a browser closes by itself when the next one opens, which older pages leave open all the way down.
+  "p", "li", "dt", "dd", "tr", "td", "th", "thead", "tbody", "tfoot", "option", "optgroup"]);
+export function tooDeep(html: string): boolean {
+  let depth = 0;
+  for (const m of html.matchAll(/<(\/?)([a-zA-Z][a-zA-Z0-9-]{0,40})/g)) {
+    if (ALONE.has(m[2].toLowerCase())) continue;
+    if (m[1]) depth = Math.max(0, depth - 1);
+    else if (++depth > DEEPEST) return true;
+  }
+  return false;
+}
+
 type Read = Omit<LinkView, "check" | "url" | "host" | "frame" | "frameRun"> & { signals: Signal[] };
 
 // What the page says about itself, and the findings on it. With `reader`, also its words for Parley's reading view (only
 // needed when the page can't be shown as the website draws it).
 function readPage(html: string, url: URL, reader: boolean): Read {
-  const { document } = parseHTML(html);
+  const { document } = parseHTML(tooDeep(html) ? "<!doctype html><html><body></body></html>" : html);
   const doc = document as unknown as Document;
   const signals = pageSignals(doc, html, url);
   const title = (meta(doc, "og:title", "twitter:title") || doc.title || "").replace(/\s+/g, " ").trim().slice(0, 300);
@@ -577,6 +594,7 @@ const RUN_SHIM = (path: string) => `(() => {
 // The page, made safe to draw, or null when it is only a shell its code would fill. `run`: the site's own code is left in.
 function snapshot(html: string, url: URL, run = false): string | null {
   let doc: Document;
+  if (tooDeep(html)) return null;
   try {
     doc = parseHTML(html).document as unknown as Document;
   } catch {

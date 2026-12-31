@@ -43,11 +43,12 @@ object Alerts {
 
     fun sealKey(context: Context): String {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        prefs.getString("key", null)?.let { return it }
-        val raw = ByteArray(32).also { SecureRandom().nextBytes(it) }
-        val key = Base64.encodeToString(raw, Base64.NO_WRAP)
-        prefs.edit().putString("key", key).apply()
-        return key
+        // Kept wrapped by the phone's key store (KeyBox); one from before that is taken over, so alerts on their way still open.
+        val old = prefs.getString("key", null)
+        val raw = app.parley.android.data.KeyBox.key(context, "push", old?.let { Base64.decode(it, Base64.NO_WRAP) })
+        if (raw.isNotEmpty() && raw.size == 32 && app.parley.android.data.KeyBox.kept(context, "push")) { if (old != null) prefs.edit().remove("key").apply(); return Base64.encodeToString(raw, Base64.NO_WRAP) }
+        // A phone without a key store.
+        return old ?: Base64.encodeToString(ByteArray(32).also { SecureRandom().nextBytes(it) }, Base64.NO_WRAP).also { prefs.edit().putString("key", it).apply() }
     }
 
     /** Asks Firebase for this install's token and gives it to the server with the seal key. */
@@ -151,6 +152,7 @@ object Ring {
                         putExtra("ringCall", callId)
                         if (accept) putExtra("acceptCall", callId)
                     }
+                    app.parley.android.data.KeyBox.sign(context, this)
                 },
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
             )

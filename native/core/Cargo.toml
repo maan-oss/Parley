@@ -59,3 +59,7 @@ lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = "symbols"
+
+# SQLite with whole-database encryption (ChaCha20-Poly1305 on every page), in place of the plain one rusqlite bundles.
+[patch.crates-io]
+libsqlite3-sys = { path = "vendor/libsqlite3-sys" }

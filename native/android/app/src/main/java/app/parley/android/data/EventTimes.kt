@@ -18,6 +18,8 @@ fun addDays(at: Long, n: Int): Long = Calendar.getInstance().apply { timeInMilli
  * its maker is ([tz]).
  */
 class EventTimes(at: Long, endsAt: Long, val repeat: String, val allDay: Boolean = false, tz: String = "") {
+    // One that repeats keeps its time where its maker is: nine every Monday in Sydney is nine there all year, whatever the clocks do here.
+    private val zone: java.time.ZoneId = if (allDay || tz.isEmpty()) java.time.ZoneId.systemDefault() else runCatching { java.time.ZoneId.of(tz) }.getOrDefault(java.time.ZoneId.systemDefault())
     private val days = if (allDay && endsAt > at) maxOf(1, Math.round((endsAt - at).toDouble() / DAY).toInt()) else 1
     val startsAt: Long = if (allDay && tz.isNotEmpty() && tz != java.util.TimeZone.getDefault().id) runCatching {
         java.time.Instant.ofEpochMilli(at).atZone(java.time.ZoneId.of(tz)).toLocalDate().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
@@ -29,13 +31,9 @@ class EventTimes(at: Long, endsAt: Long, val repeat: String, val allDay: Boolean
 
     private fun occurrence(n: Int): Long {
         if (repeat.isEmpty() || n == 0) return startsAt
-        if (repeat == "daily" || repeat == "weekly") return addDays(startsAt, (if (repeat == "daily") 1 else 7) * n)
-        val d = Calendar.getInstance().apply { timeInMillis = startsAt }
-        val day = d.get(Calendar.DAY_OF_MONTH)
-        d.set(Calendar.DAY_OF_MONTH, 1)
-        d.add(Calendar.MONTH, if (repeat == "yearly") 12 * n else n)
-        d.set(Calendar.DAY_OF_MONTH, minOf(day, d.getActualMaximum(Calendar.DAY_OF_MONTH)))
-        return d.timeInMillis
+        // (A month without that day has it on its last one.)
+        val first = java.time.Instant.ofEpochMilli(startsAt).atZone(zone)
+        return when (repeat) { "daily" -> first.plusDays(n.toLong()); "weekly" -> first.plusWeeks(n.toLong()); "yearly" -> first.plusYears(n.toLong()); else -> first.plusMonths(n.toLong()) }.toInstant().toEpochMilli()
     }
 
     /** The first time that ends after a moment, by its number: a rough jump close to it, then a step or two. */

@@ -7,6 +7,7 @@ pub mod archive;
 pub mod b64;
 pub mod cloud_backup;
 pub mod imports;
+pub mod directory;
 pub mod e2e;
 pub mod engine;
 pub mod media;

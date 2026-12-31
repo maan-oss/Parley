@@ -48,12 +48,15 @@ object Dates {
     private val LINK = Regex("/plan/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})")
     private const val PLANS = 24
 
+    /** Nothing gets on to the calendar from someone blocked, or from a stranger or a group not said yes to yet. */
+    private fun known(c: uniffi.parley_core.ChatRow) = !c.blocked && c.screen.isEmpty()
+
     class Source(val events: List<MessageRow>, val plans: List<PlanDate>, val calls: List<Booked>) {
         private val metas = events.associate { it.id to runCatching { JSONObject(it.metaJson) }.getOrDefault(JSONObject()) }
         private val times = metas.mapValues { EventTimes.of(it.value) }
 
         /** The chats that have anything here, for choosing one to look at. */
-        val chatIds: Set<String> = (events.map { it.chatId } + plans.filter { it.time != null }.map { it.chatId }).toSet()
+        val chatIds: Set<String> = (events.map { it.chatId } + plans.filter { it.time != null }.map { it.chatId }).toSet().filterTo(HashSet()) { ParleyApp.instance.repo.chat(it)?.let(::known) == true }
 
         /** What is on between two moments, soonest first, the whole days before the hours of the same day. */
         fun between(from: Long, to: Long, chat: String? = null): List<Entry> {
@@ -61,7 +64,7 @@ object Dates {
             val out = ArrayList<Entry>()
             for (m in events) {
                 if (chat != null && m.chatId != chat) continue
-                val row = repo.chat(m.chatId) ?: continue
+                val row = repo.chat(m.chatId)?.takeIf(::known) ?: continue
                 val meta = metas[m.id]!!; val tm = times[m.id]!!
                 for ((s, e) in tm.between(from, to)) out += Entry("${m.id}@$s", m.chatId, row.name, meta.optString("title"), s, e, tm.allDay, meta.optString("place"), row.hue, event = m, repeats = tm.repeat.isNotEmpty())
             }
@@ -69,7 +72,7 @@ object Dates {
                 if (chat != null && p.chatId != chat || p.off) continue
                 val (s, e) = p.time ?: continue
                 if (e <= from || s >= to) continue
-                val row = repo.chat(p.chatId) ?: continue
+                val row = repo.chat(p.chatId)?.takeIf(::known) ?: continue
                 out += Entry(p.id, p.chatId, row.name, p.title, s, e, false, p.plan?.optString("place").orEmpty(), row.hue, plan = p)
             }
             for (b in calls) {

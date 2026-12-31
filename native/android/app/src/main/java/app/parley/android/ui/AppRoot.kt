@@ -92,6 +92,7 @@ private fun SignedIn() {
     val nav = rememberNavigator()
     val repo = ParleyApp.instance.repo
     val open by repo.openRequest.collectAsStateWithLifecycle()
+    app.parley.android.ui.settings.DirectoryWatch(nav)
     // Closed and opened again, Parley starts on Chats, as it is meant to: what was open the last time isn't kept (and what an older
     // version kept is let go).
     androidx.compose.runtime.LaunchedEffect(Unit) {
