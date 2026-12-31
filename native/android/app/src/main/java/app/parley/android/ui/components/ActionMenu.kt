@@ -590,7 +590,7 @@ object Menus {
                 .background(c.foreground.copy(alpha = if (pressed) 0.1f else 0.045f))
                 .clickable(interactionSource = source, indication = null) { pick(item) }
                 .semantics { role = Role.Button }
-                .padding(vertical = 8.dp),
+                .padding(horizontal = 6.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {

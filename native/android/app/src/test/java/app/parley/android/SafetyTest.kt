@@ -85,6 +85,28 @@ class SafetyTest {
         } finally { lie.delete() }
     }
 
+    /** Five people all writing to each other at once: every message reaches who it was for (lib/server/engine.ts untilDone). */
+    @Test fun nothingIsLostInACrowd() {
+        val people = listOf("Ann", "Ben", "Cat", "Dan", "Eve").map { n -> Engine(place().absolutePath, "http://localhost:3100").apply { join(n) } }
+        val each = 12
+        val pairs = people.indices.flatMap { a -> people.indices.filter { it > a }.map { a to it } }
+        val chats = pairs.associateWith { (a, b) -> runBlocking { people[a].openDirect(people[b].me()!!.id) } }
+        for ((p, c) in chats) { people[p.first].sendText(c, "hello", null); var n = 0; while (people[p.second].messages(c, null, 5).isEmpty() && n++ < 100) Thread.sleep(100) }
+        val all = java.util.concurrent.Executors.newFixedThreadPool(20)
+        for (k in 0 until each) for ((p, c) in chats) for (x in listOf(p.first, p.second)) all.submit { people[x].sendText(c, "$x-$k", null) }
+        all.shutdown(); all.awaitTermination(60, java.util.concurrent.TimeUnit.SECONDS)
+        fun missing() = chats.entries.sumOf { (p, c) -> listOf(p.first to p.second, p.second to p.first).sumOf { (from, to) -> val got = people[to].messages(c, null, 200).map { it.body }.toSet(); (0 until each).count { "$from-$it" !in got } } }
+        var n = 0; val began = System.currentTimeMillis(); while (missing() > 0 && n++ < 900) Thread.sleep(200); java.io.File("/tmp/crowd.txt").appendText("${System.currentTimeMillis() - began} ms, missing ${missing()}\n")
+        val why = StringBuilder()
+        if (missing() > 0) for ((p, c) in chats) for ((from, to) in listOf(p.first to p.second, p.second to p.first)) {
+            val got = people[to].messages(c, null, 200); val sent = people[from].messages(c, null, 200)
+            for (k in 0 until each) if (got.none { it.body == "$from-$k" }) { val m = sent.firstOrNull { it.body == "$from-$k" }; val g = got.firstOrNull { it.id == m?.id }; why.append(" $from>$to $k sender:${m?.ticks} there:${g?.let { "waiting ${it.waiting} '${it.body}'" }};") }
+        }
+        val before = missing()
+        if (before > 0) { people.forEach { runBlocking { it.refresh() } }; Thread.sleep(3000) }
+        org.junit.Assert.assertEquals("messages that never came (after asking again: ${missing()})$why", 0, before)
+    }
+
     @Test fun safetyPage() {
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         val tom = Engine(place().absolutePath, "http://localhost:3100").apply { join("Tom") }

@@ -6,7 +6,7 @@ import { reservedName } from "../reserved-names";
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
 import { t } from "../i18n";
-import { all, one, run, tx } from "./pg";
+import { afterCommit, all, detached, inTx, one, run, tx } from "./pg";
 import { emit, isOnline } from "./bus";
 import { saveMeet } from "./meet-profile";
 import { applyOps, applyOpsAt, applyOpsWhen, readDoc, thawMessages, type RevSpan, docPrivacy } from "./docs";
@@ -661,7 +661,8 @@ async function deliverMessage(actor: string, chatId: string, message: Message, c
   // The sender's copy is kept, so the message is the server's now: the send is answered here, and the sender's screen shows
   // Sent at once, however many people the chat has. Everyone else's copy follows straight after, in the background, in the
   // order the chat's messages came (inOrder), so a quick second message never overtakes the first.
-  inOrder(chatId, () => deliverToMembers(actor, chatId, message, sent, members, held), message.id);
+  const has = new Set<string>();
+  inOrder(chatId, () => deliverToMembers(actor, chatId, message, sent, members, held, has), message.id);
 }
 
 // Each chat's deliveries, one after another: the promise of the newest, so the next one waits for it. Kept on globalThis, as
@@ -671,9 +672,27 @@ const deliveries: Map<string, Promise<void>> = ((globalThis as { __parleyDeliver
 // The same, by message: an edit, reaction, vote or delete of a message waits only for that message's delivery, not the chat's.
 const delivering: Map<string, Promise<void>> = ((globalThis as { __parleyDelivering?: Map<string, Promise<void>> }).__parleyDelivering ??= new Map());
 
+// The sender has been told Sent, so a delivery that fails (the database busy, or restarting) is tried again until it goes through: at
+// once, then further apart, for about ten minutes. `work` skips whoever already has it.
+const DELIVER_AGAIN_MS = [100, 400, 1500, 5000, 15_000, 30_000, 60_000, 120_000, 180_000, 180_000];
+async function untilDone(chatId: string, work: () => Promise<void>): Promise<void> {
+  for (let n = 0; ; n += 1) {
+    try {
+      return await work();
+    } catch (e) {
+      const wait = DELIVER_AGAIN_MS[n];
+      console.error(`delivery to a chat's members failed${wait ? ", trying again" : " for good"}`, chatId, e);
+      if (!wait) return;
+      await new Promise((done) => setTimeout(done, wait + Math.random() * 100));
+    }
+  }
+}
+
 function inOrder(chatId: string, work: () => Promise<void>, messageId?: string) {
+  // Started once what it delivers is committed, and never as part of that transaction.
+  if (inTx()) return afterCommit(() => inOrder(chatId, work, messageId));
   const before = deliveries.get(chatId) ?? Promise.resolve();
-  const done = before.then(work).catch((e) => console.error("delivery to a chat's members failed", chatId, e));
+  const done = before.then(() => detached(() => untilDone(chatId, work)));
   deliveries.set(chatId, done);
   if (messageId) delivering.set(messageId, done);
   void done.then(() => {
@@ -687,11 +706,12 @@ export async function deliveriesSettled(chatId?: string): Promise<void> {
   await Promise.all(chatId ? [deliveries.get(chatId)] : [...deliveries.values()]);
 }
 
-async function deliverToMembers(actor: string, chatId: string, message: Message, sent: Message, members: string[], held: Map<string, "held" | "declined">) {
+async function deliverToMembers(actor: string, chatId: string, message: Message, sent: Message, members: string[], held: Map<string, "held" | "declined">, has: Set<string>) {
   // A pin message (lib/pins.ts) changes what is pinned: it is not a new message to read, so it is neither counted unread nor alerted.
   const quiet = message.kind === "pin";
   let reached = false;
-  const others = members.filter((m) => m !== actor);
+  // (`has`: who has it already, from a try that failed for somebody else.)
+  const others = members.filter((m) => m !== actor && !has.has(m));
   mark("members", message.id);
   // What the alerts need to know about everyone, asked once for the whole chat rather than once for each member: who has an
   // alert to send to at all (a browser or phone set up for alerts), whose chat is on a safety card or is a request, and who
@@ -709,18 +729,22 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
     const hold = held.get(m);
     if (hold) {
       if (hold === "held" && !quiet) await (await familyHooks()).holdMessage(m, chatId, await copyFor(sent, m));
+      has.add(m);
       return;
     }
     const ops: Op[] = [...(await contactOps(m, sent)), { type: "insert", message: await copyFor(sent, m), bumpUnread: !quiet }];
     // Straight into the copy when it has the chat (nearly always); otherwise the chat comes first, as it did before.
     const saved = await applyOpsWhen(m, (s) => s.chats.some((c) => c.id === chatId), slimOps(ops));
     if (saved === null) return;
+    if (saved !== "skipped") has.add(m);
     let tabs = 0;
     mark(`saved ${m.slice(0, 4)}`, message.id);
     const online = saved !== "skipped" && (await isOnline(m));
-    if (saved === "skipped") tabs = await send(m, [...(await chatOps(m, chatId)), ...ops]);
-    // Someone with no tab open anywhere has nothing to hear it: they read it from their copy when they next open Parley.
-    else if (online) tabs = await announce(m, ops, saved.rev);
+    if (saved === "skipped") {
+      tabs = await send(m, [...(await chatOps(m, chatId)), ...ops]);
+      has.add(m);
+      // Someone with no tab open anywhere has nothing to hear it: they read it from their copy when they next open Parley.
+    } else if (online) tabs = await announce(m, ops, saved.rev);
     mark(`tabs ${m.slice(0, 4)} ${tabs}`, message.id);
     // A tab on another machine got it too (announce counts this machine's), so being online anywhere counts as delivered.
     const here = tabs > 0 || online || (saved === "skipped" && (await isOnline(m)));

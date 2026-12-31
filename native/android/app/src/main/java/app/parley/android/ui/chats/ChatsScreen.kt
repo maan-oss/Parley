@@ -382,9 +382,9 @@ fun ChatsScreen(nav: Navigator) {
         data class E(val item: MenuItem, val section: Int)
         val entries = buildList {
             if (view == "chats" && !searching) {
-                add(E(MenuItem("calendar", t("chats.calendar.title"), Lucide.calendarDays) { nav.push(Route.Calendar()) }, 0))
-                add(E(MenuItem("money", t("chats.money.title"), Lucide.receipt) { nav.push(Route.Money()) }, 0))
-                add(E(MenuItem("homePhotos", t("chats.home.title"), Lucide.images) { nav.push(Route.HomePhotos) }, 0))
+                add(E(MenuItem("calendar", t("chats.calendar.title"), Lucide.calendarDays, strip = true) { nav.push(Route.Calendar()) }, 0))
+                add(E(MenuItem("money", t("chats.money.title"), Lucide.receipt, strip = true) { nav.push(Route.Money()) }, 0))
+                add(E(MenuItem("homePhotos", t("chats.front.photos"), Lucide.images, strip = true) { nav.push(Route.HomePhotos) }, 0))
             }
             add(E(MenuItem("newFolder", t("chats.folders.new"), Lucide.folderPlus) { editFolder(null, folders, scope) }, 1))
             if (view == "chats" && !searching) add(E(MenuItem("broadcast", t("chats.menu.newBroadcast"), Lucide.megaphone) { nav.push(Route.NewBroadcast) }, 1))
@@ -399,7 +399,7 @@ fun ChatsScreen(nav: Navigator) {
             }, 2))
             add(E(MenuItem("starred", t("chats.starred"), Lucide.star) { nav.push(Route.Starred(null)) }, 2))
         }
-        return entries.mapIndexed { i, e -> MenuItem(e.item.key, e.item.label, e.item.icon, hint = e.item.hint, divider = i > 0 && entries[i - 1].section != e.section, onSelect = e.item.onSelect) }
+        return entries.mapIndexed { i, e -> MenuItem(e.item.key, e.item.label, e.item.icon, hint = e.item.hint, strip = e.item.strip, divider = i > 0 && !entries[i - 1].item.strip && entries[i - 1].section != e.section, onSelect = e.item.onSelect) }
     }
     var moreBox by remember { mutableStateOf(Rect.Zero) }
     val more: @Composable () -> Unit = {

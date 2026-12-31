@@ -88,6 +88,7 @@ pub struct Inner {
     sync_lock: AsyncMutex<()>,
     sync_wanted: Notify,
     send_lock: AsyncMutex<()>,
+    outbox_lock: std::sync::Mutex<()>,
     /// Something is waiting in the outbox, or the connection is back: the outbox is tried again.
     sends_wanted: Notify,
     /// Changes to messages and chats still to reach the server (a reaction, an edit, a star), oldest first; kept on the
@@ -328,6 +329,7 @@ impl Engine {
             sync_lock: AsyncMutex::new(()),
             sync_wanted: Notify::new(),
             send_lock: AsyncMutex::new(()),
+            outbox_lock: std::sync::Mutex::new(()),
             sends_wanted: Notify::new(),
             ops: std::sync::Mutex::new(waiting_ops),
             erased: std::sync::Mutex::new(HashMap::new()),
@@ -3337,11 +3339,7 @@ impl Engine {
                 raw["ticks"] = json!("sending");
                 let _ = inner.store.put_messages(&[(raw.clone(), Some(raw.clone()))]);
                 let _ = inner.store.set("kv", &format!("outbox:{message_id}"), &raw);
-                let mut list: Vec<String> = inner.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
-                if !list.contains(&message_id) {
-                    list.push(message_id.clone());
-                    let _ = inner.store.set_meta("outbox", &serde_json::to_string(&list).unwrap());
-                }
+                inner.change_outbox(|list| if !list.contains(&message_id) { list.push(message_id.clone()) });
                 inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
             }
             inner.deliver_pending().await;
@@ -3902,6 +3900,7 @@ impl Inner {
         let this = self.clone();
         tokio::spawn(async move { this.live_loop().await });
         let this = self.clone();
+        this.find_unsent();
         tokio::spawn(async move { this.sends_worker().await });
         let this = self.clone();
         tokio::spawn(async move { this.ops_worker().await });
@@ -4899,12 +4898,9 @@ impl Inner {
             queued["_files"] = json!(files);
         }
         self.store.set("kv", &format!("outbox:{id}"), &queued).map_err(|_| fail("store"))?;
-        let _ = self.store.set_meta("outbox", &{
-            let mut list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
-            list.push(id.clone());
-            serde_json::to_string(&list).unwrap()
-        });
         self.store.put_messages(&[(message.clone(), Some(message))]).map_err(|_| fail("store"))?;
+        // On the list last: from then on it may go at any moment, and what is kept of it must not be put back to "sending" after.
+        self.change_outbox(|list| list.push(id.clone()));
         self.notify(EngineEvent::MessagesChanged { chat_id: chat_id.to_string() });
         self.notify(EngineEvent::ChatsChanged);
         Ok(id)
@@ -5059,7 +5055,7 @@ impl Inner {
     async fn deliver_pending(&self) {
         let _one = self.send_lock.lock().await;
         loop {
-            let list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
+            let list = self.outbox();
             // In the order they were written, but a place goes ahead of a photo or a video still on its way up: it weighs nothing, and
             // where someone is now is no use once their video has gone.
             let place = list.iter().find(|id| self.store.get("kv", &format!("outbox:{id}")).is_some_and(|m| s(&m, "kind") == "location"));
@@ -5095,12 +5091,27 @@ impl Inner {
     }
 
     fn drop_outbox(&self, id: &str) {
-        let mut list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
-        list.retain(|x| x != id);
-        let _ = self.store.set_meta("outbox", &serde_json::to_string(&list).unwrap());
+        self.change_outbox(|list| list.retain(|x| x != id));
         let _ = self.store.delete("kv", &format!("outbox:{id}"));
         // A reaction to it, or an edit, may have been waiting for it to go.
         self.ops_wanted.notify_one();
+    }
+
+    /// Changes the list of what waits to go. One at a time: a message written as another finishes going would otherwise be written over
+    /// by the list without it, and stay "sending" for good.
+    fn change_outbox(&self, change: impl FnOnce(&mut Vec<String>)) {
+        let _one = self.outbox_lock.lock().unwrap_or_else(|e| e.into_inner());
+        let mut list = self.outbox();
+        change(&mut list);
+        let _ = self.store.set_meta("outbox", &serde_json::to_string(&list).unwrap());
+    }
+
+    /// Messages kept to be sent that the list has lost (an older version could, or the app stopped between the two): back on it, oldest
+    /// first. As the app starts.
+    fn find_unsent(&self) {
+        let mut lost: Vec<(i64, String)> = self.store.entries_page("kv", None, 10_000, "outbox:").into_iter().filter_map(|(k, kept)| Some((i(&kept, "createdAt"), k.strip_prefix("outbox:")?.to_string()))).collect();
+        lost.sort();
+        self.change_outbox(|list| for (_, id) in lost { if !list.contains(&id) { list.push(id) } });
     }
 
     fn outbox(&self) -> Vec<String> {

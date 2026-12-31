@@ -265,8 +265,8 @@ fun AppLockCover() {
     androidx.activity.compose.BackHandler { activity?.moveTaskToBack(true) }
     // Another app's window over this one could watch the PIN go in, or put its own keys in the way: none is let show here.
     androidx.compose.runtime.DisposableEffect(activity) {
-        if (android.os.Build.VERSION.SDK_INT >= 31) activity?.window?.setHideOverlayWindows(true)
-        onDispose { if (android.os.Build.VERSION.SDK_INT >= 31) activity?.window?.setHideOverlayWindows(false) }
+        if (android.os.Build.VERSION.SDK_INT >= 31) runCatching { activity?.window?.setHideOverlayWindows(true) }
+        onDispose { if (android.os.Build.VERSION.SDK_INT >= 31) runCatching { activity?.window?.setHideOverlayWindows(false) } }
     }
     Column(
         Modifier.fillMaxSize().ground(c).clickable(interactionSource = null, indication = null) {}.statusBarsPadding().navigationBarsPadding().padding(horizontal = 24.dp),

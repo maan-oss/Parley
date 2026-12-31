@@ -93,6 +93,12 @@ export function ifRolledBack(fn: () => void): void {
   pendingUndos.getStore()?.push(fn);
 }
 
+// Runs fn outside any transaction it was started from: work in the background that goes on after the answer. Left inside, its reads and
+// writes would share the transaction's one connection, and be undone with it.
+export function detached<T>(fn: () => T): T {
+  return inTransaction.exit(() => pendingSends.exit(() => pendingUndos.exit(fn)));
+}
+
 // Turns the `?` placeholders into Postgres's $1, $2, … Cached per statement text. A `?` inside a quoted string is left alone.
 const positional = new Map<string, string>();
 function toPositional(text: string): string {

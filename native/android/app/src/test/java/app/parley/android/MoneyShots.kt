@@ -102,6 +102,7 @@ class MoneyShots {
             val i = androidx.core.view.WindowInsetsCompat.Builder().setInsets(androidx.core.view.WindowInsetsCompat.Type.statusBars(), androidx.core.graphics.Insets.of(0, 100, 0, 0)).setInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars(), androidx.core.graphics.Insets.of(0, 0, 0, 60)).build()
             compose.activity.window.decorView.dispatchApplyWindowInsets(i.toWindowInsets()!!)
         }
+        if (!dark) { tap(compose.onAllNodes(hasContentDescription("More")).onFirst()); settle(900); shot("menu"); compose.runOnUiThread { app.parley.android.ui.components.Menus.clear() }; settle(600) }
         if (!dark) { open(Route.Money()); shot("empty"); compose.runOnUiThread { app.parley.android.ui.nav.Navigator.here!!.get()!!.pop() }; settle(900) }
         for ((k, p) in pals.withIndex()) { repo.engine.sendText(chats[k], "Hey", null); waitFor("hello $k") { p.messages(chats[k], null, 5).isNotEmpty() }; p.sendText(chats[k], "Hi Maya", null) }
         bill(repo.engine, chats[0], "Dinner at Nonna’s", 18400, listOf(me, ids[0]), listOf(9200, 9200)); settle(200)
@@ -112,7 +113,8 @@ class MoneyShots {
         waitFor("the bill at Hitarth's") { pals[0].messages(chats[0], null, 10).any { it.metaJson.contains("\"bill\"") } }
         paid(pals[0], chats[0], ids[0], me, 3000)
         app.parley.android.ui.money.Book.log("x:" + UUID.randomUUID(), null, "Ladder: \$40", JSONObject().put("bill", JSONObject().put("what", "Ladder").put("cents", 4000).put("cur", "AUD").put("ids", org.json.JSONArray(listOf(me, "x:12345678-aaaa"))).put("shares", org.json.JSONArray(listOf(0, 4000))).put("names", JSONObject().put("x:12345678-aaaa", "Uncle Ray"))))
-        waitFor("all in") { app.parley.android.ui.money.Book.read().mine.let { m -> m.size == 6 && m.first { it.id == ids[0] }.net == 6200L } }
+        fun said() = app.parley.android.ui.money.Book.read().mine
+        runCatching { waitFor("all in") { said().let { m -> m.size == 6 && m.first { it.id == ids[0] }.net == 6200L } } }.onFailure { error("never all in: " + said().map { "${repo.person(it.id)?.name} ${it.net}" } + " chats " + repo.chats.value.map { "${it.name}/${it.screen}/${it.kind}" } + " rows " + repo.engine.moneyIn(null).size + " signed in " + repo.engine.signedIn()) }
         open(Route.Money()); shot(d + "all")
         assert(words("Uncle Ray") && words("Hitarth"))
         tap(compose.onAllNodesWithTag("money-row").onFirst())
@@ -136,6 +138,7 @@ class MoneyShots {
             tap(compose.onNodeWithTag("bill-full")); tap(compose.onNodeWithTag("bill-payer")); shot("add")
             tap(compose.onAllNodes(hasContentDescription("Close")).onLast())
         }
+        if (dark) tap(compose.onAllNodes(hasContentDescription("Close")).onLast())
         compose.runOnUiThread { app.parley.android.ui.nav.Navigator.here!!.get()!!.toThread(chats[0]) }; settle(3000); shot(d + "chat")
         compose.onAllNodesWithTag("paid-card").onLast().assertExists()
     }
