@@ -5,16 +5,14 @@ import { HELLO_COOKIE } from "@/lib/first-run";
 import { haptic } from "@/lib/haptics";
 import { useT } from "./i18n";
 import { Logo } from "./logo";
-import { LightRings } from "./night";
 
 // The first run's opening, played once per browser (HELLO_COOKIE, lib/first-run.ts), on a phone, on a computer and in the Android
 // app alike (ui/auth/Night.kt):
 //
 //   1. The mark alone, large, on the app's own page. It draws in a little and goes.
-//   2. Light comes in from the top of the screen in rings, and three lines of large words stack up in the middle, each rising into
+//   2. Three lines of large words stack up in the middle, each rising into
 //      place a beat after the last.
-//   3. The two ways in spring up at the foot, one after the other, and the mark comes back small, over the words. The rings go on
-//      spreading. It rests here until a way in is chosen.
+//   3. The two ways in spring up at the foot, one after the other, and the mark comes back small, over the words. It rests here until a way in is chosen.
 //
 // Any tap or key during it goes straight to its last frame, where Enter takes the first way in. Nothing here moves under reduced
 // motion or when the phone is saving power: the first screen simply follows, as for a browser that has been here before.
@@ -109,7 +107,6 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
   const way = "inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-8 text-[17px] font-semibold tracking-[-0.01em] outline-offset-[3px] outline-foreground transition-[scale,background-color] duration-150 ease-out select-none active:scale-[0.97] focus-visible:outline-2";
   return (
     <div ref={layer} data-film-stage className="absolute inset-0 overflow-hidden bg-background text-foreground">
-      <LightRings delay={WORDS_AT - 160} />
       {/* The mark alone (in the app its launch screen has just shown it, at the launch screen's own size). */}
       <div ref={big} aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center">
         <div data-film="on" className="film-mark" style={{ width: splash ? LAUNCH_MARK : 132 }}>

@@ -257,7 +257,7 @@ class ScreenShots {
         try {
             compose.setContent {
                 ParleyTheme(night) {
-                    app.parley.android.ui.auth.NightStage(if (page == "up") 0 else 3) {
+                    app.parley.android.ui.auth.NightStage {
                     if (page == "up") app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = true), null) {}
                     else app.parley.android.ui.auth.RecoveryCode("K7QM-4XPA-9RTD-2HWE") {}
                     }
@@ -343,7 +343,7 @@ class ScreenShots {
     fun signUpSmall() {
         app.parley.android.data.PhoneProof.standIn = { app.parley.android.data.PhoneProof.Sent.Code("stand-in", null) }
         try {
-            compose.setContent { ParleyTheme(false) { app.parley.android.ui.auth.NightStage(0) { app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = false), null) {} } } }
+            compose.setContent { ParleyTheme(false) { app.parley.android.ui.auth.NightStage { app.parley.android.ui.auth.SignUp(app.parley.android.ui.auth.rememberBotCheck(), app.parley.android.data.PhoneProof.Config(required = false), null) {} } } }
             fun settle(ms: Long = 700) { repeat((ms / 50).toInt()) { compose.mainClock.advanceTimeBy(50); Thread.sleep(10) } }
             settle()
             shot("241-small-birth")

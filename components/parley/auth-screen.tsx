@@ -22,7 +22,7 @@ import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
-import { NightGlow, StepBars, WaveTitle } from "./night";
+import { StepBars, WaveTitle } from "./night";
 import { InsecureBar } from "./insecure-bar";
 import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
@@ -776,7 +776,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       // changes. Adding an account over the app has no mark, so there the screen keeps its key.
       <Shell
         intro={!adding}
-        light={3}
         stage="recovery"
         // Held, not clicked: the code is the only way back in, so going on takes a deliberate press. It is at the foot, where
         // each question's Next was.
@@ -852,7 +851,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       splash={inApp}
       onWay={chooseWay}
       stage={stepping ? "steps" : "form"}
-      light={stepping ? step + (sent ? 1 : 0) : 4}
       // The foot of the screen, as on a phone's own sign-in and sign-ups: on sign in, the way out to making an account; and
       // the language, which over the app (adding an account) is the signed-in account's.
       foot={
@@ -1825,7 +1823,7 @@ let introPlayed = false;
 
 // The screen's frame. With an intro, the mark and the name sit at the top and the form goes below them, centred at every width;
 // without one, the form sits centred alone. `launching` holds the mark alone in the middle of the screen until the intro takes it.
-function Shell({ children, intro = false, hello = false, splash = false, stage = "form", bar = null, foot = null, onWay, light = 0 }: { light?: number; children: ReactNode; intro?: boolean; hello?: boolean; splash?: boolean; stage?: "form" | "recovery" | "steps"; bar?: ReactNode; foot?: ReactNode; onWay?: (way: Way) => void }) {
+function Shell({ children, intro = false, hello = false, splash = false, stage = "form", bar = null, foot = null, onWay }: { children: ReactNode; intro?: boolean; hello?: boolean; splash?: boolean; stage?: "form" | "recovery" | "steps"; bar?: ReactNode; foot?: ReactNode; onWay?: (way: Way) => void }) {
   // A phone's keyboard covers the foot of the page without the page being told. The space it takes is left under the foot,
   // so the foot (a create-account screen's Next) rides above it.
   const page = useRef<HTMLElement>(null);
@@ -1904,9 +1902,7 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
       {!launching && <InsecureBar />}
       {intro ? (
         // While the film plays, the form under it can't be reached by a key or a screen reader.
-        <main ref={page} inert={hello && launching} onPointerDown={awayFromField} className="relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto bg-background">
-          {/* The two lights behind it, which travel at each question (night.tsx). */}
-          <NightGlow at={light} className="fixed -z-10" />
+        <main ref={page} data-plain inert={hello && launching} onPointerDown={awayFromField} className="relative isolate flex min-h-0 flex-1 flex-col overflow-y-auto bg-background">
           {/* One column, the full height of the screen: the screen's own content, then the foot. Sign in sits in the middle of
               what is left; a create-account screen starts at the top and its form reaches down to the foot. */}
           <div className={cn("mx-auto flex w-full flex-1 shrink-0 flex-col items-center px-5 md:px-10", steps ? "max-w-[440px] pt-[calc(env(safe-area-inset-top)+0.75rem)] md:max-w-[520px] md:pt-[8vh]" : "max-w-[400px]")}>
@@ -1927,7 +1923,7 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
           </div>
         </main>
       ) : (
-        <main onPointerDown={awayFromField} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10">
+        <main data-plain onPointerDown={awayFromField} className="app-canvas flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-10 md:pb-10">
           {/* Sign in is centred in the space there is; a taller screen (a phone, a small window) scrolls from its top. The
               create-account questions sit as they do on the first screen: one column from near the top, the question under
               Back and the progress, Next at the foot. */}

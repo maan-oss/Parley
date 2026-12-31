@@ -361,7 +361,7 @@ private fun Under(hint: String?, problem: String? = null) {
  * between them moves. What has been answered is kept if Android closes the app half way (not the password).
  */
 @Composable
-internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart?, onLight: (Int) -> Unit = {}, onBack: () -> Unit) {
+internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart?, onBack: () -> Unit) {
     val repo = ParleyApp.instance.repo
     val c = P.colors
     val scope = rememberCoroutineScope()
@@ -417,7 +417,6 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         }
     }
     // The lights behind go on to their next place at each question.
-    LaunchedEffect(at, sent != null, recovery != null) { onLight(if (recovery != null) 3 else at + if (sent != null) 1 else 0) }
     val r = recovery
     if (r != null) {
         RecoveryCode(r) { repo.finishSignUp(photo) }

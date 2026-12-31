@@ -53,7 +53,7 @@ try {
   const alone = await first.page.locator(FILM).boundingBox();
   log(!!alone && Math.abs(alone.x + alone.width / 2 - 195) < 3 && Math.abs(alone.y + alone.height / 2 - 422) < 3, "it opens on the mark alone, in the middle", JSON.stringify(alone));
   log((await first.page.locator(TITLE).evaluate((el) => el.inert && !el.dataset.on)) === true, "its words and buttons are not there yet, and can't be reached");
-  log((await first.page.locator("[data-light-rings]").count()) === 1, "with the rings of light behind it");
+  log(await first.page.evaluate(() => [...document.querySelectorAll("html, .app-canvas, main, [data-film-stage]")].every((n) => getComputedStyle(n).backgroundImage === "none")), "on one plain colour");
   await first.page.locator(`${TITLE}[data-on]`).waitFor({ timeout: 6000 });
   const create = first.page.locator(`${TITLE} [data-way="up"]`);
   await create.waitFor({ state: "visible", timeout: 3000 });

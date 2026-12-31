@@ -89,7 +89,6 @@ import app.parley.android.ui.components.Field
 import app.parley.android.ui.components.PrimaryButton
 import app.parley.android.ui.components.SecondaryButton
 import app.parley.android.ui.components.Txt
-import app.parley.android.ui.components.ground
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
@@ -110,9 +109,7 @@ fun AuthFlow() {
     var social by remember { mutableStateOf<SocialStart?>(null) }
     LaunchedEffect(step) { bot.use(if (step == Step.SignUp) "signup" else "signin") }
     val onSocial: (SocialStart) -> Unit = { social = it; step = Step.SignUp }
-    var light by remember { mutableIntStateOf(4) }
-    LaunchedEffect(step) { if (step != Step.SignUp) light = 4 }
-    NightStage(light) {
+    NightStage {
     AnimatedContent(
         step,
         transitionSpec = {
@@ -124,7 +121,7 @@ fun AuthFlow() {
         when (s) {
             Step.Welcome -> Welcome(bot, offer, onSocial, onSignIn = { step = Step.SignIn }, onCreate = { social = null; step = Step.SignUp })
             Step.SignIn -> SignIn(bot, offer, onSocial, onCreate = { social = null; step = Step.SignUp }, onForgot = { step = Step.Recover }, onBack = { step = Step.Welcome })
-            Step.SignUp -> SignUp(bot, offer, social, onLight = { light = it }, onBack = { social = null; step = Step.Welcome })
+            Step.SignUp -> SignUp(bot, offer, social, onBack = { social = null; step = Step.Welcome })
             Step.Recover -> Recover(bot, onBack = { step = Step.SignIn })
         }
     }
@@ -133,8 +130,8 @@ fun AuthFlow() {
 }
 
 /**
- * The opening (the website's first-run.tsx): the mark alone and large on the page, which draws in and goes; light comes in from the
- * top in rings and three lines of very large words stack up, each a beat after the last; the ways in spring up at the foot one
+ * The opening (the website's first-run.tsx): the mark alone and large on the page, which draws in and goes; three
+ * lines of very large words stack up, each a beat after the last; the ways in spring up at the foot one
  * after the other, and the mark comes back small over the words. Come back to later, it is simply there.
  */
 @Composable
@@ -151,8 +148,7 @@ private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Con
         opened = true
     }
     val words = t("auth.welcome.words").split('|')
-    Box(Modifier.fillMaxSize().ground(P.colors)) {
-        LightRings(wait = (lead - 160).coerceAtLeast(0).toLong())
+    Box(Modifier.fillMaxSize().background(P.colors.background)) {
         if (big.value < 1f) LogoMark(P.colors.foreground, 128.dp, Modifier.align(Alignment.Center).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - big.value; val k = 1f - 0.2f * big.value; scaleX = k; scaleY = k })
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-8).dp), verticalAlignment = Alignment.CenterVertically) {

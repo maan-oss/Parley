@@ -15,7 +15,7 @@ import { photoPath } from "@/lib/photo-path";
 import { takeSignupLook } from "@/lib/signup-look";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
 import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
-import { Confetti, NightGlow, StepBars, WaveTitle } from "./night";
+import { Confetti, StepBars, WaveTitle } from "./night";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
@@ -223,12 +223,12 @@ export function Setup({ next }: { next: string | null }) {
   return (
     // Motion follows the device's reduced-motion setting, and the app's own Reduce motion switch.
     <MotionConfig reducedMotion={calm ? "always" : "user"}>
-      <NightGlow at={finished ? 4 : step + 1} className="fixed" />
       {finished && <Confetti delay={260} />}
       {/* The same frame as the create-account questions before it (auth-screen.tsx), at every width: one column, the progress
           bars at the top with Back on one side and the way out on the other, the question centred under them, and one button at
           the foot. */}
       <section
+        data-plain
         aria-label={firstRun ? t("setup.label") : t("setup.labelAgain")}
         className="relative mx-auto flex min-h-0 w-full max-w-[440px] flex-1 flex-col px-5 pt-[calc(env(safe-area-inset-top)+1rem)] md:max-w-[620px] md:px-10 md:pt-[11vh]"
       >
