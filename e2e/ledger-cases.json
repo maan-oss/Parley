@@ -1,0 +1,36 @@
+[
+  { "name": "a bill split, half paid back, then the rest", "items": [
+    { "id": "1", "at": 1, "by": "me", "bill": { "what": "Dinner", "cents": 10000, "cur": "AUD", "ids": ["me", "tom"], "shares": [5000, 5000] } },
+    { "id": "2", "at": 2, "by": "tom", "paid": { "from": "tom", "to": "me", "cents": 2000, "cur": "AUD" } }
+  ], "pairs": ["me tom AUD 3000 back 2000"], "left": { "1": ["tom>me 3000/5000"] } },
+  { "name": "marked as paid takes only what was left", "items": [
+    { "id": "1", "at": 1, "by": "me", "bill": { "what": "Dinner", "cents": 10000, "cur": "AUD", "ids": ["me", "tom"], "shares": [5000, 5000] } },
+    { "id": "2", "at": 2, "by": "tom", "paid": { "from": "tom", "to": "me", "cents": 2000, "cur": "AUD" } },
+    { "id": "3", "at": 3, "by": "tom", "mark": { "bill": "1", "who": "tom" } }
+  ], "pairs": ["me tom AUD 0 back 0"], "left": { "1": ["tom>me 0/5000"] } },
+  { "name": "the oldest is paid first, through every chat", "items": [
+    { "id": "1", "at": 1, "by": "me", "bill": { "what": "Taxi", "cents": 1000, "cur": "AUD", "ids": ["me", "tom"], "shares": [0, 1000] } },
+    { "id": "2", "at": 2, "by": "me", "bill": { "what": "Food", "cents": 3000, "cur": "AUD", "ids": ["me", "tom", "lena"], "shares": [1000, 1000, 1000] } },
+    { "id": "3", "at": 3, "by": "me", "paid": { "from": "tom", "to": "me", "cents": 1500, "cur": "AUD" } }
+  ], "pairs": ["lena me AUD -1000 back 0", "me tom AUD 500 back 1500"], "left": { "1": ["tom>me 0/1000"], "2": ["tom>me 500/1000", "lena>me 1000/1000"] } },
+  { "name": "even both ways is settled", "items": [
+    { "id": "1", "at": 1, "by": "me", "bill": { "what": "A", "cents": 1000, "cur": "AUD", "ids": ["me", "tom"], "shares": [0, 1000] } },
+    { "id": "2", "at": 2, "by": "tom", "bill": { "what": "B", "cents": 1000, "cur": "AUD", "ids": ["tom", "me"], "shares": [0, 1000] } }
+  ], "pairs": ["me tom AUD 0 back 0"], "left": { "1": ["tom>me 0/1000"], "2": ["me>tom 0/1000"] } },
+  { "name": "paid too much, so it is owed the other way", "items": [
+    { "id": "1", "at": 1, "by": "me", "bill": { "what": "A", "cents": 1000, "cur": "AUD", "ids": ["me", "tom"], "shares": [0, 1000] } },
+    { "id": "2", "at": 2, "by": "tom", "paid": { "from": "tom", "to": "me", "cents": 1500, "cur": "AUD" } }
+  ], "pairs": ["me tom AUD -500 back 0"], "left": { "1": ["tom>me 0/1000"] } },
+  { "name": "taken back by who made it, and by nobody else", "items": [
+    { "id": "1", "at": 1, "by": "me", "bill": { "what": "A", "cents": 1000, "cur": "AUD", "ids": ["me", "tom"], "shares": [0, 1000] } },
+    { "id": "2", "at": 2, "by": "me", "bill": { "what": "B", "cents": 700, "cur": "AUD", "ids": ["me", "tom"], "shares": [0, 700] } },
+    { "id": "3", "at": 3, "by": "tom", "off": "1" },
+    { "id": "4", "at": 4, "by": "me", "off": "2" }
+  ], "pairs": ["me tom AUD 1000 back 0"], "left": { "1": ["tom>me 1000/1000"] } },
+  { "name": "logged by the one who owes, each currency on its own, a mark whose clock is behind", "items": [
+    { "id": "1", "at": 10, "by": "me", "bill": { "what": "A", "cents": 1000, "cur": "AUD", "ids": ["tom", "me"], "shares": [400, 600] } },
+    { "id": "2", "at": 11, "by": "me", "bill": { "what": "B", "cents": 1000, "cur": "INR", "ids": ["tom", "me"], "shares": [400, 600] } },
+    { "id": "3", "at": 5, "by": "tom", "mark": { "bill": "1", "who": "me" } },
+    { "id": "4", "at": 12, "by": "lena", "mark": { "bill": "2", "who": "me" } }
+  ], "pairs": ["me tom AUD 0 back 0", "me tom INR -600 back 0"], "left": { "1": ["me>tom 0/600"], "2": ["me>tom 600/600"] } }
+]

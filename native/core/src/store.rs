@@ -32,6 +32,14 @@ impl Write {
     }
 }
 
+/// Which messages Store::across looks for.
+#[derive(Clone, Copy)]
+pub enum Across {
+    Home,
+    Dates,
+    Money,
+}
+
 pub struct Store {
     conn: Mutex<Connection>,
 }
@@ -473,15 +481,20 @@ impl Store {
     }
 
     /// Messages from every chat (or one), newest first: the ones the calendar is made of (events, and words that carry a plan's
-    /// link) or, with `home`, the photos sent for a home screen. Not deleted ones.
-    pub fn across(&self, chat_id: Option<&str>, home: bool, limit: i64) -> Vec<(Value, Option<Value>)> {
-        let which = if home {
-            "json_extract(opened, '$.kind') = 'image' AND COALESCE(json_extract(opened, '$.meta.home'), 0) = 1"
-        } else {
-            "(json_extract(opened, '$.kind') = 'event' OR (json_extract(opened, '$.kind') = 'text' AND json_extract(opened, '$.body') LIKE '%/plan/%'))"
-        };
+    /// link), the photos sent for a home screen, or who owes who. Not deleted ones.
+    pub fn across(&self, chat_id: Option<&str>, which: Across, limit: i64) -> Vec<(Value, Option<Value>)> {
         // The words a row must hold are looked for in its text first: reading every message as JSON is what costs.
-        let quick = if home { "opened LIKE '%\"home\":true%'" } else { "(opened LIKE '%\"kind\":\"event\"%' OR opened LIKE '%/plan/%')" };
+        let (quick, which) = match which {
+            Across::Home => ("opened LIKE '%\"home\":true%'", "json_extract(opened, '$.kind') = 'image' AND COALESCE(json_extract(opened, '$.meta.home'), 0) = 1"),
+            Across::Dates => (
+                "(opened LIKE '%\"kind\":\"event\"%' OR opened LIKE '%/plan/%')",
+                "(json_extract(opened, '$.kind') = 'event' OR (json_extract(opened, '$.kind') = 'text' AND json_extract(opened, '$.body') LIKE '%/plan/%'))",
+            ),
+            Across::Money => (
+                "(opened LIKE '%\"bill\":%' OR opened LIKE '%\"billPaid\":%' OR opened LIKE '%\"paid\":%' OR opened LIKE '%\"moneyOff\":%')",
+                "json_extract(opened, '$.kind') = 'text' AND COALESCE(json_type(opened, '$.meta.bill'), json_type(opened, '$.meta.billPaid'), json_type(opened, '$.meta.paid'), json_type(opened, '$.meta.moneyOff')) IS NOT NULL",
+            ),
+        };
         let sql = format!(
             "SELECT raw, opened FROM messages WHERE (?1 IS NULL OR chat_id = ?1) AND opened IS NOT NULL AND {quick} AND {which} \
              AND COALESCE(json_extract(opened, '$.deleted'), 0) = 0 ORDER BY created_at DESC LIMIT ?2"

@@ -114,6 +114,8 @@ sealed interface Route {
     data class SharedMedia(val chatId: String) : Route { override val key = "shared:$chatId" }
     data object Blocked : Route { override val key = "blocked" }
     data object AppLock : Route { override val key = "app-lock" }
+    /** Who owes who (ui/money): everyone, one person, or what is left of a group's bills. */
+    data class Money(val with: String? = null, val chatId: String? = null) : Route { override val key = "money:${with ?: chatId ?: "all"}" }
     /** Everything with a day to it (ui/calendar), of one chat or of all; `day`: the day it opens on, or 0 for today. */
     data class Calendar(val chatId: String? = null, val day: Long = 0L) : Route { override val key = "calendar:${chatId ?: "all"}" }
     /** Photos for each other's home screen (home/HomePhotosScreen.kt), the camera they are taken with, and one looked at. */

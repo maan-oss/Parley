@@ -6,7 +6,7 @@ use crate::e2e::{E2e, ENVELOPE_VERSION};
 use crate::model::*;
 use crate::secret;
 use crate::sender_keys::is_group_cipher;
-use crate::store::Store;
+use crate::store::{Across, Store};
 use crate::sync::{self, single_hash, SINGLE_KEYS};
 use crate::util::{now_ms, uuid};
 use serde_json::{json, Map, Value};
@@ -21,7 +21,7 @@ const EVENT_KEYS: &[&str] = &["title", "startsAt", "eventEnds", "allDay", "repea
 /// Meta the server writes itself, never sealed by the sender (lib/e2e/flow.ts SERVER_META).
 const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "askedBy", "resent", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"];
 /// Meta sent in the clear beside the envelope (lib/e2e/envelope.ts CLEAR_META_KEYS).
-const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote"];
+const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote", "keep"];
 /// The server refused a message because its keys must reach more devices: sealed again, fresh, and sent again.
 const RESEAL: &[&str] = &["e2e.groupDevices", "e2e.groupRotate", "e2e.directDevices"];
 /// How many parts of a large file go up at once (upload_parted).
@@ -707,13 +707,13 @@ impl Engine {
     /// The photos sent for a home screen, to this person and by them, newest first. A locked chat's stay out of it, as do ones
     /// whose chat's timer has run out.
     pub fn home_photos(&self, limit: i64) -> Vec<MessageRow> {
-        self.inner.rows_across(None, true, limit)
+        self.inner.rows_across(None, Across::Home, limit)
     }
 
     /// What the calendar is made of, from every chat (or one): events, and words that carry a plan's link. A locked chat's are
     /// only shown for that chat.
     pub fn dates_in(&self, chat_id: Option<String>) -> Vec<MessageRow> {
-        self.inner.rows_across(chat_id.as_deref(), false, 2000)
+        self.inner.rows_across(chat_id.as_deref(), Across::Dates, 2000)
     }
 
     /// Sends several photos as one album (lib/types.ts: kind "album", meta.items in the clear for the server, the first four
@@ -3057,14 +3057,24 @@ impl Engine {
         }
         let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
         let has = |k: &str| meta.get(k).map(|p| p.is_object()).unwrap_or(false);
-        // A text with meta asks where someone is (location-ask.tsx), splits a bill or pays a share of one (bill-card.tsx), or carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
-        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention") && meta.get("locAsk").is_none() && !has("bill") && !has("billPaid")) {
+        // A text with meta asks where someone is (location-ask.tsx), says who owes who (lib/ledger.ts), or carries an item asked about, or the update it answers (status-viewer.tsx sendReply, a mention's note).
+        if (kind == "product" && !has("product")) || (kind == "text" && !has("product") && !has("status") && !has("statusMention") && meta.get("locAsk").is_none() && !is_money(&meta)) {
             return Err(fail("failed"));
+        }
+        let mut meta = meta;
+        if kind == "text" && is_money(&meta) {
+            meta["keep"] = json!(true);
         }
         let id = self.inner.queue_message_with(&chat_id, &kind, body, meta, reply_to, vec![])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
+    }
+
+    /// Who owes who, from every chat (or one): the bills, the payments and the entries taken back (data/Ledger.kt works it out). A
+    /// locked chat's are only shown for that chat.
+    pub fn money_in(&self, chat_id: Option<String>) -> Vec<MessageRow> {
+        self.inner.rows_across(chat_id.as_deref(), Across::Money, 20_000)
     }
 
     /// One tile of the map (lib/server/map-tiles.ts): streets as shapes, which the app draws itself. Through Parley's own server, so
@@ -3303,7 +3313,7 @@ impl Engine {
         }
         let mut meta = m.get("meta").cloned().unwrap_or(json!({}));
         if let Value::Object(o) = &mut meta {
-            for k in SERVER_META.iter().chain(["rk", "forwards", "viewOnce", "edited", "pinned", "locAsk", "bill", "billPaid"].iter()) {
+            for k in SERVER_META.iter().chain(["rk", "forwards", "viewOnce", "edited", "pinned", "locAsk", "bill", "billPaid", "paid", "moneyOff", "keep"].iter()) {
                 o.remove(*k);
             }
         }
@@ -6482,8 +6492,8 @@ impl Inner {
     }
 
     /// Rows from every chat (or one) for the calendar and the home screen's photos (Store::across), less what has run out.
-    fn rows_across(&self, chat_id: Option<&str>, home: bool, limit: i64) -> Vec<MessageRow> {
-        let rows = self.store.across(chat_id, home, limit);
+    fn rows_across(&self, chat_id: Option<&str>, which: Across, limit: i64) -> Vec<MessageRow> {
+        let rows = self.store.across(chat_id, which, limit);
         let copy = self.copy.read().unwrap();
         let me = copy.me_id();
         let now = self.server_now();
@@ -7042,9 +7052,20 @@ fn timer_ms(timer: &str) -> Option<i64> {
 /// event until it is over (one that repeats, until it is deleted).
 fn expired(m: &Value, ttl: Option<i64>, now: i64) -> bool {
     match ttl {
-        Some(t) => !b(m, "starred") && s(m, "ticks") != "sending" && now - i(m, "createdAt") >= t && !still_on(m, now),
+        Some(t) => !b(m, "starred") && s(m, "ticks") != "sending" && now - i(m, "createdAt") >= t && !still_on(m, now) && !kept(m),
         None => false,
     }
+}
+
+/// Meta of an entry of who owes who: a bill, a payment, or one taken back.
+fn is_money(meta: &Value) -> bool {
+    ["bill", "billPaid", "paid"].iter().any(|k| meta.get(*k).is_some_and(|v| v.is_object())) || meta.get("moneyOff").is_some_and(|v| v.is_string())
+}
+
+/// Kept past the timer (lib/sync-merge.ts): an entry of who owes who, or a message marked as one that can't be opened here. Other words
+/// sent with the mark go like the rest.
+fn kept(m: &Value) -> bool {
+    m.get("meta").is_some_and(|meta| b(meta, "keep") && (is_money(meta) || b(meta, "undecryptable") || !s(m, "cipher").is_empty()))
 }
 
 /// An event that isn't over yet (or can't be opened here, so it can't be said to be).
@@ -7058,6 +7079,21 @@ fn still_on(m: &Value, now: i64) -> bool {
 #[cfg(test)]
 mod timer_tests {
     use super::*;
+
+    #[test]
+    fn who_owes_who_outlives_the_timer_and_words_do_not() {
+        let day = 24 * 60 * 60 * 1000;
+        let (now, week) = (30 * day, Some(7 * day));
+        let m = |meta: Value| json!({ "kind": "text", "createdAt": now - 20 * day, "ticks": "read", "meta": meta });
+        assert!(!expired(&m(json!({ "keep": true, "bill": {} })), week, now));
+        assert!(!expired(&m(json!({ "keep": true, "paid": {} })), week, now));
+        assert!(!expired(&m(json!({ "keep": true, "moneyOff": "x" })), week, now));
+        assert!(expired(&m(json!({ "keep": true })), week, now));
+        assert!(expired(&m(json!({ "bill": {} })), week, now));
+        let mut shut = m(json!({ "keep": true }));
+        shut["cipher"] = json!("sealed");
+        assert!(!expired(&shut, week, now));
+    }
 
     #[test]
     fn an_event_stays_until_it_is_over() {

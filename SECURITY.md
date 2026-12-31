@@ -2,7 +2,7 @@
 
 This is the brief for the people who review Parley's encryption before launch. It says what Parley promises, what it trusts,
 how each part works and where its code is, and what is already known to be weak. It was written from the code on 17 November
-2026 (branch `polish-pass`). Nothing here has been reviewed by anyone outside the project yet.
+2026 and brought up to date on 31 December 2026 (branch `polish-pass`). Nothing here has been reviewed by anyone outside the project yet.
 
 ## What Parley promises
 
@@ -40,7 +40,7 @@ group's member list. It isn't trusted with any message text or key. A server tha
 | One-to-one messages | Olm (Double Ratchet) from vodozemac 0.11.2, through Parley's own WebAssembly binding. A message is sealed once per receiving device. One-time keys are checked against the device's Ed25519 key before use. A received message is opened only with a session from a device the server lists for its sender. | `lib/e2e/client.ts` (`sealUnlocked`, `decryptUnlocked`), `lib/e2e/envelope.ts`, `crypto/` |
 | Groups | Megolm sender keys. A device's session key reaches each member device inside its Olm session. Sessions rotate after 100 messages, 7 days, or when someone leaves. A message names its id, chat and time inside the ciphertext, so a sealed copy can't be replayed as another message. | `lib/e2e/sender-keys.ts`, `lib/server/sender-keys.ts` |
 | Post-quantum layer | Everything sealed with Olm is sealed again under ML-KEM-1024 (FIPS 203) epochs, AES-256-GCM per message, HKDF-SHA-256. Once a device has used it, it can't be dropped. | `lib/e2e/pq.ts` |
-| Key directory | Every device key goes into an append-only Merkle log (RFC 9162 shape) with signed tree heads. Browsers check inclusion and consistency proofs and pin the signing key. | `lib/key-directory.ts`, `lib/e2e/key-directory.ts`, `lib/server/key-directory.ts`, `lib/merkle.ts` |
+| Key directory | Every device key goes into an append-only Merkle log (RFC 9162 shape) with signed tree heads. Browsers and the Android app check inclusion and consistency proofs, pin the signing key, and read their own account's entries for a device nobody there added. | `native/core/src/directory.rs`, `lib/key-directory.ts`, `lib/e2e/key-directory.ts`, `lib/server/key-directory.ts`, `lib/merkle.ts` |
 | Safety numbers | A number per pair of people from all their device keys; a change shows in the chat; verified contacts can hold messages. | `lib/e2e/client.ts` (`safetyNumber`), `lib/e2e/key-notices.ts` |
 | Files | AES-256-GCM per file with a fresh key; large files in sealed parts with the part's index and count in the associated data. The key rides inside the message. The service worker decrypts and serves them only as safe types, sandboxed. | `lib/e2e/media.ts`, `lib/e2e/chunks.ts`, `public/sw-core.js` |
 | Reactions, votes, edits | Sealed with keys carried inside the message (`meta.rk`, a poll's key). | `lib/e2e/reactions.ts`, `lib/e2e/poll.ts` |
@@ -53,7 +53,10 @@ group's member list. It isn't trusted with any message text or key. A server tha
 | The person's own lists | The names of their chat folders, a business's labels and broadcast lists, and its quick replies are sealed under the account's vault key (AES-256-GCM), which only the account's own devices hold. The server keeps "" and the sealed copy. Lists an older version kept in the clear are sealed on the next load. | `lib/e2e/own.ts`, `lib/import/vault.ts` |
 | Secrets the server reads | Phone numbers, two-step (TOTP) secrets and the addresses devices sign in from are sealed at rest with AES-256-GCM under the server's data key (`PARLEY_DATA_KEY`, or a key file beside the data, never in the database), each bound to its column and row. Lookups compare HMAC marks under a second key from the same root. Cached link cards are filed under an HMAC of their address and sealed with a key made from the address itself. Rows from before are sealed at start-up. | `lib/server/at-rest.ts`, `lib/server/db.ts` (`sealOldSecrets`), `lib/server/link-preview.ts` |
 | App lock | A screen lock, not encryption. Face unlock runs on the device: face detection, a 1024-number face description, and anti-spoof and liveness models (Human 3.3.6, MIT, served from `public/face/`). Two frames in a row must match a kept look and the real-face and live scores must pass; five misses in a row leave only the way in. The looks are kept in IndexedDB, sealed with AES-256-GCM under a non-extractable Web Crypto key. The way in is the device's own lock (a platform passkey made for this, its signature, challenge, origin and user-verified flag checked on the device; or the phone's lock in the apps), or a PIN (PBKDF2-SHA-256, 210,000 rounds) where the device has none. | `lib/face/`, `lib/app-lock.ts`, `components/parley/app-lock.tsx`, `components/parley/face-setup.tsx` |
-| Accounts | Passwords with scrypt; session tokens stored as SHA-256; cookies httpOnly and SameSite=Lax; sign-in tries limited per account name, and sign-ups per address. | `lib/server/security.ts`, `lib/server/accounts.ts` |
+| The app's own database | The Android app's whole database (messages, keys, lists) is encrypted page by page with ChaCha20-Poly1305 (SQLite3 Multiple Ciphers). Its 256-bit key is made on the phone, wrapped by a key that never leaves the Android Keystore, and left out of phone backups. A database from an older version is moved over once, whole, and the plain file removed. | `native/core/src/store.rs`, `native/core/vendor/libsqlite3-sys/PARLEY.md`, `android/.../data/KeyBox.kt` |
+| The app and other apps | No clear-text traffic. Call alerts carry a signed intent, so another app can't answer or place a call; files are taken only as `content://`. The lock screen hides windows other apps draw over it, compares the PIN in constant time, and its waits can't be skipped by changing the clock. | `android/.../MainActivity.kt`, `AppLock.kt`, `AppLockPin.kt`, `AndroidManifest.xml` |
+| Accounts | Passwords with scrypt (N=32768, r=8, p=3), the cost kept with each hash and raised at the next sign-in; a name nobody has costs the same time as a wrong password. Session tokens stored as SHA-256; cookies httpOnly and SameSite=Lax. Sign-in tries are limited per name from one network and per name from everywhere; an IPv6 network counts as one address. A changed password, two-step sign-in turned off, a new passkey or a new recovery code is told to the account's other devices. | `lib/server/security.ts`, `lib/server/accounts.ts`, `lib/server/sign-in-alert.ts` |
+| Pages | A policy on every page for what may load, frame and connect; no inline event handlers; its own process (COOP, Origin-Agent-Cluster); answers from the API can't be opened as pages. Anything that changes something is refused from another site's page. | `next.config.ts`, `lib/server/uploads.ts` (`fromOwnPage`) |
 
 ## What we'd like checked first
 
@@ -73,8 +76,7 @@ group's member list. It isn't trusted with any message text or key. A server tha
 - Pages allow inline scripts: a nonce per page would need every page drawn per request, and Parley's are drawn ahead and kept
   on the device for opening offline. The script policy still limits where scripts come from (`next.config.ts`). Google Maps,
   when a Maps key is built in, needs `unsafe-eval`.
-- scrypt runs at Node's default cost (N=16384, r=8, p=1).
-- A device's keys sit in the browser's own storage; anything that can run script as Parley on that device can read them. The text
+- On the web, a device's keys sit in the browser's own storage; anything that can run script as Parley on that device can read them. The text
   of messages a device has opened is kept there too, in the clear, relying on the device's own disk encryption (always on for
   Android and iPhone; BitLocker or Device Encryption on Windows). Sealing it again with a key kept beside it would add nothing.
 - Face unlock uses an ordinary camera. A good enough photo or video of the owner may get past its liveness and anti-spoof
@@ -88,5 +90,7 @@ group's member list. It isn't trusted with any message text or key. A server tha
 
 `npm run test:unit` runs the crypto unit checks (`e2e/crypto-binding.mjs`, `e2e/pq-layer.mjs`, `e2e/backup-crypto.mjs`,
 `e2e/cloud-backup-crypto.mjs`, `scripts/kt-merkle-check.mjs` and others). `npm run test:e2e` runs the browser suites against a
-running server; the encryption ones are `encrypt*.mjs`, `group-encrypt.mjs`, `group-sender-keys.mjs`, `post-quantum.mjs`,
+running server; the encryption ones are `hardening.mjs`, `encrypt*.mjs`, `group-encrypt.mjs`, `group-sender-keys.mjs`, `post-quantum.mjs`,
 `safety-number.mjs`, `sealed-profile.mjs`, `history-sync.mjs` and `native-push.mjs`. The README says how to start a server.
+The app's engine is checked with `cargo test --lib` in `native/core`; `SafetyTest.kt` runs the app against a server that lies about
+someone's keys and reads its files off the disk.

@@ -82,7 +82,8 @@ import dynamic from "next/dynamic";
 // A plan's link drawn as the plan (plan-card.tsx), loaded only for a chat that has one. It keeps its height while it loads.
 import { StateButton } from "./state-button";
 import { PollBar, SongFile, SongLink, isSong, songIn } from "./message-cards";
-import { BillCard, billOf } from "./bill-card";
+import { moneyIn } from "@/lib/ledger";
+import { BillCard, PaidCard, billOf } from "./bill-card";
 import { EtaChip, WayCard } from "./way-card";
 const PlanCard = dynamic(() => import("./plan-card").then((m) => m.PlanCard), {
   ssr: false,
@@ -1228,7 +1229,13 @@ function Content({
       if (bill)
         return (
           <Bubble mine={mine} tail={tail} className="w-[236px] max-w-full overflow-hidden p-0">
-            <BillCard m={m} bill={bill} mine={mine} top={hasHeader ? <div className="pb-0.5">{header}</div> : undefined} stamp={<Stamp m={m} mine={mine} />} />
+            <BillCard m={m} bill={bill} top={hasHeader ? <div className="pb-0.5">{header}</div> : undefined} stamp={<Stamp m={m} mine={mine} />} />
+          </Bubble>
+        );
+      if (m.meta.paid && moneyIn(m, [m.senderId], true))
+        return (
+          <Bubble mine={mine} tail={tail} className="w-[236px] max-w-full overflow-hidden p-0">
+            <PaidCard m={m} paid={m.meta.paid} top={hasHeader ? <div className="pb-0.5">{header}</div> : undefined} stamp={<Stamp m={m} mine={mine} />} />
           </Bubble>
         );
       // One to three emoji: large, with no bubble. The time and ticks sit at their bottom-end corner on the same small pill

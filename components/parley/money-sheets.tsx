@@ -1,0 +1,340 @@
+"use client";
+
+// The sheets money is typed on: a bill between people, and money given back (native/android ui/thread/BillCard.kt billSheet, paySheet).
+// Loaded when one is first opened (bill-card.tsx, composer.tsx, money.tsx).
+import { useState } from "react";
+import { ArrowRightLeft, ArrowUpRight, Check, ChevronDown, Copy } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
+import { CURRENCIES, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
+import { payWay } from "@/lib/plan-costs";
+import { PLAN_PAY_CHARS } from "@/lib/plan-rules";
+import type { Bill, Id, Paid } from "@/lib/types";
+import { BILL_PEOPLE, PAY_PAGES, PersonFace, evenShares, store, type Shared } from "./bill-card";
+import { useI18n } from "./i18n";
+import { openLink } from "./link-open";
+import type { Person } from "./money-data";
+import { MoneyFields, MoneyPad, MoneySheet, MoneyShown, centsOf, moneyWords, typedMoney } from "./plan-expense";
+import { useApp } from "./provider";
+import { RollText } from "./roll-text";
+import { SelectField } from "./select-field";
+import { ActionMenu } from "./ui";
+
+// What it came to, who paid, who it is between and how they pay you back. It starts even; a press on someone's amount sets theirs, and
+// what is left is shared by the rest. Between two people one press makes it all the other's. The payer's name changes who paid.
+export function BillSheet({ open, people: others, edit, onClose, onSend }: { open: boolean; people: Person[]; edit?: Shared; onClose: () => void; onSend: (bill: Bill, body: string) => void }) {
+  const { state } = useApp();
+  const { t, locale } = useI18n();
+  const me = state.me;
+  const region = typeof navigator === "undefined" ? null : (new Intl.Locale(navigator.language).region ?? null);
+  const [out, setOut] = useState<Id[] | null>(null);
+  const [cur, setCur] = useState(() => deviceCurrency(region));
+  const [total, setTotal] = useState("");
+  // Amounts set by hand, as typed, the oldest first.
+  const [set, setSet] = useState<[Id, string][]>([]);
+  const [target, setTarget] = useState<Id | null>(null);
+  const [payer, setPayer] = useState<Id>(me.id);
+  const [what, setWhat] = useState("");
+  const [pay, setPay] = useState("");
+  const [menu, setMenu] = useState(false);
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      const digits = edit ? minorDigits(edit.cur) : 2;
+      const words = (n: number) => String(n / 10 ** digits);
+      const even = edit && Math.max(...edit.shares) - Math.min(...edit.shares) < edit.ids.length;
+      setOut(edit ? others.map((p) => p.id).filter((id) => !edit.ids.includes(id)) : null);
+      setTotal(edit ? words(edit.cents) : "");
+      // (All of it one of two’s stays all of it when the total changes.)
+      setSet(edit && others.length === 1 && !edit.shares[0] ? [[edit.ids[0], "0"]] : edit && !even ? edit.ids.slice(1).map((id, k) => [id, words(edit.shares[k + 1])]) : []);
+      setTarget(null);
+      setPayer(edit?.ids[0] ?? me.id);
+      setWhat(edit?.what ?? "");
+      setPay(edit?.pay ?? store.get(`parley-pay:${me.id}`));
+      if (edit) setCur(edit.cur);
+      setMenu(false);
+    }
+  }
+  const digits = minorDigits(cur);
+  // A small group starts with everyone in it; a large one with nobody.
+  const left = out ?? (others.length <= 8 ? [] : others.map((p) => p.id));
+  const faces: Person[] = [{ id: me.id, name: me.name, hue: me.hue, photo: me.photo }, ...others];
+  const inIt = faces.map((p) => p.id).filter((id) => !left.includes(id));
+  // Whoever paid is first: they take what doesn't divide.
+  const ids = [payer, ...inIt.filter((id) => id !== payer)];
+  const pair = others.length === 1;
+  const cents = centsOf(total, digits);
+  const typedOf = (id: Id) => set.find((x) => x[0] === id)?.[1];
+  const free = ids.filter((id) => typedOf(id) === undefined);
+  const rest = cents - set.reduce((n, x) => n + centsOf(x[1], digits), 0);
+  const fits = rest >= 0 && (free.length > 0 || rest === 0);
+  const between = free.length && rest > 0 ? evenShares(rest, free.length) : [];
+  const shareOf = (id: Id) => {
+    const own = typedOf(id);
+    return own === undefined ? (between[free.indexOf(id)] ?? 0) : centsOf(own, digits);
+  };
+  const nameOf = (id: Id) => (id === me.id ? t("common.you") : (faces.find((p) => p.id === id)?.name ?? "").split(" ")[0]);
+  const all = pair && set.length === 1 && set[0][0] === payer && !centsOf(set[0][1], digits);
+  const press = (key: string) => {
+    haptic("light");
+    if (!target) return setTotal((v) => typedMoney(v, key, digits));
+    const now = typedMoney(typedOf(target) ?? "", key, digits);
+    let next = set.filter((x) => x[0] !== target);
+    if (now) {
+      // Somebody has to take what is left: the one set longest ago goes back to sharing it.
+      if (next.length + 1 >= ids.length) next = next.slice(1);
+      next = [...next, [target, now]];
+    }
+    setSet(next);
+  };
+  const paidBy = (id: Id) => {
+    haptic("light");
+    setPayer(id);
+    setOut(left.filter((x) => x !== id));
+    setTarget(null);
+    if (all) setSet([[id, "0"]]);
+  };
+  const ready = cents > 0 && ids.length > 1 && fits && ids.slice(1).some((id) => shareOf(id) > 0);
+  const go = () => {
+    if (!ready) return;
+    haptic("success");
+    const named = what.trim().replace(/\s+/g, " ");
+    const to = payer === me.id ? pay.trim().replace(/\s+/g, " ") : "";
+    if (payer === me.id) store.set(`parley-pay:${me.id}`, to);
+    const shares = ids.map(shareOf);
+    const even = Math.max(...shares) - Math.min(...shares) < ids.length;
+    const sum = formatPrice(cents, cur, locale);
+    const names = Object.fromEntries(others.filter((p) => p.outside).map((p) => [p.id, p.name]));
+    onSend({ what: named, cents, cur, ids, shares, ...(to ? { pay: to } : {}), ...(Object.keys(names).length ? { names } : {}) }, (named ? `${named}: ` : "") + (even ? t("chats.plan.costsEach", { total: sum, each: formatPrice(shares[1], cur, locale) }) : sum));
+    onClose();
+  };
+  const typed = target ? (typedOf(target) ?? "") : total;
+  return (
+    <MoneySheet
+      open={open}
+      onClose={onClose}
+      title={t("thread.bill.menu")}
+      onKey={press}
+      onEnter={go}
+      corner={
+        <span className="w-[116px]"><SelectField
+          bare
+          className="h-10 w-full rounded-full glass-tile px-3 text-[13.5px] font-semibold"
+          value={cur}
+          onChange={(c) => {
+            setCur(c);
+            setTotal((v) => v.split(".")[0]);
+            setSet([]);
+          }}
+          label={t("chats.plan.currency")}
+          options={CURRENCIES.map((c) => ({ value: c, label: c, image: `/flags/${c.toLowerCase()}.svg` }))}
+        /></span>
+      }
+    >
+      <button type="button" onClick={() => setTarget(null)} className="block w-full shrink-0 pt-2" data-bill-total>
+        <MoneyShown text={typed ? moneyWords(typed, cur, locale) : formatPrice(target ? shareOf(target) : 0, cur, locale)} faint={!typed} wrong={!fits} />
+      </button>
+      <div className="mt-2 grid h-9 shrink-0 place-items-center">
+        {target ? (
+          <span className="text-[13.5px] font-semibold text-foreground/65">{nameOf(target)}</span>
+        ) : (
+          <button type="button" onClick={() => (pair ? paidBy(payer === me.id ? others[0].id : me.id) : setMenu(true))} className="flex h-9 max-w-full items-center gap-2 rounded-full glass-tile ps-1.5 pe-3 text-[13.5px] font-semibold transition-transform active:scale-[0.96]" data-bill-payer={payer === me.id ? "me" : payer}>
+            <PersonFace person={faces.find((p) => p.id === payer)!} size={24} />
+            <span className="truncate">{payer === me.id ? t("chats.money.paidByYou") : t("chats.money.paidBy", { name: nameOf(payer) })}</span>
+            {pair ? <ArrowRightLeft size={14} strokeWidth={2.2} aria-hidden className="shrink-0 text-foreground/55" /> : <ChevronDown size={15} strokeWidth={2.2} aria-hidden className="shrink-0 text-foreground/55" />}
+          </button>
+        )}
+      </div>
+      <div className={cn("no-scrollbar -mx-5 mt-1.5 flex shrink-0 gap-0.5 overflow-x-auto px-3 pb-0.5", pair && "justify-center gap-5")} role="group" aria-label={t("chats.plan.splitWith")}>
+        {faces.map((u) => {
+          const id = u.id;
+          const on = ids.includes(id);
+          const fixed = id === payer || pair;
+          const lit = target === id;
+          return (
+            <div key={id} className="flex w-[78px] shrink-0 flex-col items-center gap-1 py-1">
+              <button
+                type="button"
+                aria-pressed={fixed ? undefined : on}
+                aria-label={u.name}
+                disabled={fixed || (!on && ids.length >= BILL_PEOPLE)}
+                onClick={() => {
+                  haptic("light");
+                  setOut(on ? [...left, id] : left.filter((x) => x !== id));
+                  setSet((v) => v.filter((x) => x[0] !== id));
+                  if (lit) setTarget(null);
+                }}
+                className="flex w-full flex-col items-center gap-[3px] transition-transform active:scale-95"
+                data-bill-person={fixed ? undefined : id}
+              >
+                <span className="relative">
+                  <span className={cn("block transition-opacity duration-200", !on && "opacity-40")}>
+                    <PersonFace person={u} size={40} />
+                  </span>
+                  {!fixed && (
+                    <span className="swap-mark metal absolute -end-1 -bottom-0.5 grid size-[18px] place-items-center rounded-full" data-off={on ? undefined : ""}>
+                      <Check size={11} strokeWidth={3.2} aria-hidden />
+                    </span>
+                  )}
+                </span>
+                <span dir="auto" className={cn("w-full truncate px-1 text-center text-[12px] leading-[15px]", on ? "text-foreground" : "text-foreground/50")}>{nameOf(id)}</span>
+              </button>
+              {/* What theirs comes to; pressed, the keys set it. */}
+              <button
+                type="button"
+                disabled={!on || !cents}
+                aria-label={`${nameOf(id)} ${formatPrice(shareOf(id), cur, locale)}`}
+                onClick={() => {
+                  haptic("light");
+                  setTarget(lit ? null : id);
+                }}
+                className={cn("h-[26px] max-w-full rounded-full px-[9px] text-[12px] font-semibold tabular-nums transition-[opacity,scale] active:scale-[0.94] disabled:opacity-0", lit ? "metal" : "glass-tile", !lit && typedOf(id) === undefined && "text-foreground/75")}
+                data-bill-share={id}
+              >
+                <RollText text={formatPrice(shareOf(id), cur, locale)} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+      {pair && (
+        <div role="radiogroup" aria-label={t("chats.plan.splitWith")} className="relative mx-auto mt-2 grid shrink-0 grid-cols-2 rounded-full glass-tile p-[3px]">
+          <span aria-hidden className={cn("metal absolute inset-y-[3px] start-[3px] w-[calc(50%-3px)] rounded-full transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]", all && "translate-x-full rtl:-translate-x-full")} />
+          {(
+            [
+              [false, t("chats.money.equally")],
+              [true, t("chats.money.full")],
+            ] as const
+          ).map(([k, words]) => {
+            const on = k === all && (k || set.length === 0);
+            return (
+              <button
+                key={words}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => {
+                  haptic("light");
+                  setTarget(null);
+                  setSet(k ? [[payer, "0"]] : []);
+                }}
+                className={cn("relative h-8 min-w-[112px] rounded-full px-3 text-[13px] font-semibold transition-colors duration-200", k === all ? "text-(--metal-text,var(--background))" : "text-foreground/70")}
+                data-bill-way={k ? "full" : "even"}
+              >
+                {words}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      <MoneyFields
+        fields={[
+          { id: "what", value: what, set: setWhat, label: t("chats.plan.costWhat"), max: 60 },
+          ...(payer === me.id && !others.every((p) => p.outside) ? [{ id: "pay", value: pay, set: setPay, label: t("chats.plan.payToHint"), max: PLAN_PAY_CHARS }] : []),
+        ]}
+      />
+      <MoneyPad digits={digits} onKey={press} tall={46} />
+      <button type="button" disabled={!ready} onClick={go} data-expense-save className="metal mt-3 flex h-[52px] shrink-0 items-center justify-center rounded-full text-[16px] font-semibold transition-[opacity,scale] active:scale-[0.98] disabled:opacity-40">
+        {edit || others.every((p) => p.outside) ? t("common.done") : t("thread.composer.send")}
+      </button>
+      <ActionMenu open={menu} onClose={() => setMenu(false)} layer="z-[70]" className="invite-sheet" items={faces.map((p) => ({ key: p.id, label: p.id === me.id ? t("common.you") : p.name, checked: p.id === payer, onSelect: () => paidBy(p.id) }))} />
+    </MoneySheet>
+  );
+}
+
+// Money given back, all of it or a part: which way it went, how much, and a log entry saying so. Parley moves no money itself.
+export function PaySheet({ open, person, cur, net, pay, onClose, onSend }: { open: boolean; person: Person | null; cur: string; net: number; pay?: string; onClose: () => void; onSend: (paid: Paid, body: string) => void }) {
+  const { state, toast } = useApp();
+  const { t, locale } = useI18n();
+  const me = state.me;
+  const [typed, setTyped] = useState("");
+  const [theirs, setTheirs] = useState(true);
+  const [held, setHeld] = useState({ person, cur, net });
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setTyped("");
+      setTheirs(net >= 0);
+      setHeld({ person, cur, net });
+    }
+  }
+  const digits = minorDigits(held.cur);
+  const owed = Math.abs(held.net);
+  const cents = typed ? centsOf(typed, digits) : owed;
+  const who = held.person;
+  if (!who) return <MoneySheet open={false} onClose={onClose} title="" onKey={() => {}} onEnter={() => {}}>{null}</MoneySheet>;
+  const first = who.name.split(" ")[0];
+  const from = theirs ? who : me;
+  const to = theirs ? me : who;
+  const amount = formatPrice(cents, held.cur, locale);
+  const sideways = (held.net >= 0) === theirs;
+  const left = sideways ? owed - cents : null;
+  const words = (n: number) => (n % 10 ** digits ? (n / 10 ** digits).toFixed(digits) : String(n / 10 ** digits));
+  const go = () => {
+    if (cents <= 0) return;
+    haptic("success");
+    onSend({ from: from.id, to: to.id, cents, cur: held.cur, ...(who.outside ? { names: { [who.id]: who.name } } : {}) }, t("chats.money.sent", { from: from.name.split(" ")[0], to: to.name.split(" ")[0], amount }));
+    onClose();
+  };
+  const way = pay && !theirs ? payWay(pay, cents, held.cur, digits, who.name, "Parley") : null;
+  const face = (p: { name: string; hue: number; photo?: string; outside?: boolean; id: Id }) => <PersonFace person={p} size={58} />;
+  return (
+    <MoneySheet open={open} onClose={onClose} title={t("chats.money.settle")} onKey={(k) => (haptic("light"), setTyped((v) => typedMoney(v, k, digits)))} onEnter={go}>
+      {/* Who gave it to who: pressed, the other way round. */}
+      <button type="button" onClick={() => (haptic("light"), setTheirs((v) => !v))} aria-label={theirs ? t("chats.money.theyPaid", { name: first, amount }) : t("chats.money.youPaid", { name: first, amount })} className="mx-auto mt-3 flex shrink-0 items-center gap-3 transition-transform active:scale-[0.97]" data-pay-way={theirs ? "in" : "out"}>
+        {face(who)}
+        <span aria-hidden className={cn("money-flow relative h-6 w-14 transition-[rotate] duration-500 ease-[cubic-bezier(0.34,1.3,0.5,1)]", !theirs && "rotate-180")}>
+          <svg viewBox="0 0 56 24" className="size-full rtl:-scale-x-100" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 12h46" strokeDasharray="0.1 7.6" />
+            <path d="M44 5.5 51 12l-7 6.5" />
+          </svg>
+        </span>
+        {face(me)}
+      </button>
+      <div className="shrink-0 pt-4">
+        <MoneyShown text={typed ? moneyWords(typed, held.cur, locale) : formatPrice(owed, held.cur, locale)} faint={false} />
+      </div>
+      <p className="mt-2 h-[18px] text-center text-[13.5px] leading-[18px] font-medium text-foreground/65" aria-live="polite" data-pay-left>{left === null || !owed ? "" : left > 0 ? t("chats.money.left", { amount: formatPrice(left, held.cur, locale) }) : left === 0 ? t("thread.bill.settled") : ""}</p>
+      {owed > 1 && (
+        <div className="mt-2 flex shrink-0 justify-center gap-2">
+          {(
+            [
+              ["all", owed, t("chats.money.all")],
+              ["half", Math.round(owed / 2), t("chats.money.half")],
+            ] as const
+          ).map(([k, n, label]) => (
+            <button key={k} type="button" aria-pressed={cents === n} onClick={() => (haptic("light"), setTyped(k === "all" ? "" : words(digits ? n : Math.round(n))))} className={cn("h-9 min-w-[84px] rounded-full px-4 text-[14px] font-semibold transition-[scale] active:scale-95", cents === n ? "metal" : "glass-tile")} data-pay-part={k}>
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+      <MoneyPad digits={digits} onKey={(k) => (haptic("light"), setTyped((v) => typedMoney(v, k, digits)))} tall={50} />
+      <div className="mt-3 flex shrink-0 gap-2.5">
+        {way && (
+          <button
+            type="button"
+            onClick={() => {
+              if (way.kind === "link") {
+                if (PAY_PAGES.test(new URL(way.url).hostname) || !openLink(way.url)) window.open(way.url, "_blank", "noopener,noreferrer");
+              } else {
+                void navigator.clipboard?.writeText(pay!).catch(() => {});
+                toast(t("chats.plan.payCopied", { name: first, amount }));
+              }
+            }}
+            className="flex h-[52px] min-w-0 items-center justify-center gap-1.5 rounded-full glass-tile px-5 text-[16px] font-semibold transition-transform active:scale-[0.97]"
+            data-pay-go
+          >
+            {way.kind === "link" ? <ArrowUpRight size={18} strokeWidth={2.2} aria-hidden /> : <Copy size={17} strokeWidth={2.1} aria-hidden />}
+            <span className="truncate">{t("chats.money.pay")}</span>
+          </button>
+        )}
+        <button type="button" disabled={cents <= 0} onClick={go} data-pay-save className="metal flex h-[52px] min-w-0 flex-1 items-center justify-center rounded-full px-4 text-[16px] font-semibold transition-[opacity,scale] active:scale-[0.98] disabled:opacity-40">
+          <span className="truncate">{theirs ? t("chats.money.theyPaid", { name: first, amount }) : t("chats.money.youPaid", { name: first, amount })}</span>
+        </button>
+      </div>
+    </MoneySheet>
+  );
+}

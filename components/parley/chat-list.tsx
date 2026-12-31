@@ -13,7 +13,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Music, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, MessageCircleQuestion, ShieldQuestion, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
+import { AlertCircle, ReceiptText, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Music, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, MessageCircleQuestion, ShieldQuestion, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -589,6 +589,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, section: 1, onSelect: () => router.push("/new/broadcast") },
     { key: "newFolder", label: t("chats.folders.new"), icon: FolderPlus, section: 1, onSelect: () => setFolderSheet({ open: true, folder: null }) },
     { key: "calendar", label: t("chats.calendar.title"), icon: CalendarDays, section: 1, onSelect: () => router.push("/calendar") },
+    { key: "money", label: t("chats.money.title"), icon: ReceiptText, section: 1, onSelect: () => router.push("/money") },
     {
       key: "read",
       label: t("chats.menu.markAllRead"),

@@ -6314,3 +6314,42 @@ html[data-reduce-motion="true"] .arrive { animation: none; }
 
 /* A question asked on a page tinted by its picture (a plan): the page's own dark glass under its light words. */
 .menu-glass.invite-sheet { background-color: color-mix(in oklab, var(--plan-ground) 90%, transparent); box-shadow: var(--rim), var(--cast-float); }
+
+/* Who owes who (money.tsx): green for what is owed to you, orange for what you owe. */
+.money {
+  --in: oklch(0.55 0.15 152);
+  --out: oklch(0.6 0.17 45);
+}
+.dark .money {
+  --in: oklch(0.82 0.19 150);
+  --out: oklch(0.78 0.15 60);
+}
+@keyframes money-float {
+  from {
+    translate: 0 -2.5px;
+  }
+  to {
+    translate: 0 3px;
+  }
+}
+.money-float {
+  animation: money-float calc(2.6s + var(--n) * 0.37s) ease-in-out calc(var(--n) * -0.9s) infinite alternate;
+}
+/* The dots between two faces, on their way from who paid to who was paid. */
+@keyframes money-flow {
+  to {
+    stroke-dashoffset: -7.7;
+  }
+}
+.money-flow path:first-child {
+  animation: money-flow 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .money-float,
+  .money-flow path:first-child {
+    animation: none;
+  }
+}
+html[data-reduce-motion="true"] :is(.money-float, .money-flow path:first-child) {
+  animation: none;
+}

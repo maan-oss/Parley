@@ -149,6 +149,7 @@ private fun SignedIn() {
             Route.Blocked -> app.parley.android.ui.chats.BlockedScreen(nav)
             Route.AppLock -> app.parley.android.ui.settings.AppLockScreen(nav)
             Route.Requests -> app.parley.android.ui.chats.RequestsScreen(nav)
+            is Route.Money -> app.parley.android.ui.money.MoneyScreen(nav, route.with, route.chatId)
             is Route.Calendar -> app.parley.android.ui.calendar.CalendarScreen(nav, route.chatId, route.day)
             Route.HomePhotos -> app.parley.android.home.HomePhotosScreen(nav)
             is Route.HomeCamera -> app.parley.android.home.HomeCameraScreen(nav, route.to)

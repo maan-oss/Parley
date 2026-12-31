@@ -471,6 +471,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         }
     }
     val bills = remember(messages) { paymentsIn(messages) }
+    val book = app.parley.android.ui.money.rememberBook(messages)
     // Days, from the newest item to the oldest: which day each row of the list belongs to (for the label that floats at the top).
     val dayOf = remember(items) {
         val out = arrayOfNulls<Item.Day>(items.size)
@@ -616,7 +617,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     is Chip.Money -> moneySheet(chip, if (m.mine) myId.orEmpty() else m.senderId, if (m.mine) "" else m.senderName)
                 }
             }
-            androidx.compose.runtime.CompositionLocalProvider(LocalLocationAsks provides asks, LocalBills provides bills, LocalFind provides if (searching && !findLeaving) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalLocationAsks provides asks, LocalBills provides bills, app.parley.android.ui.money.LocalBook provides book, LocalFind provides if (searching && !findLeaving) query else "", LocalChipOpen provides chipOpen, LocalTrustLinks provides (chat?.screen.isNullOrEmpty())) {
                 // What the glass looks through to is never drawn as that glass.
                 app.parley.android.ui.components.GlassOver(null) { androidx.compose.runtime.CompositionLocalProvider(LocalWall provides wallBehind) { Box(Modifier.fillMaxSize().glassSource(listBehind)) {
                 LazyColumn(
@@ -2527,7 +2528,7 @@ private fun messageItems(
     if (m.kind != "event" && chat != null && !m.metaJson.contains("\"undecryptable\":true")) add("remind", reminderMenuLabel(m.id), Lucide.alarmClock) { remindSheet(m, chat) }
     if (!exited) add("pin", if (pinned) t("thread.msg.unpin") else t("thread.msg.pin"), Lucide.pin, run = pin)
     add("select", t("thread.msg.select"), Lucide.listChecks, run = select)
-    val editable = (m.kind == "text" && !m.metaJson.contains("\"bill\"") && !m.metaJson.contains("\"billPaid\"") && !isLocationAsk(m)) || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
+    val editable = (m.kind == "text" && !app.parley.android.data.Ledger.isMoney(m) && !isLocationAsk(m)) || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
     if (m.mine && editable && System.currentTimeMillis() - m.createdAt < 15 * 60_000 && !exited) add("edit", t("thread.msg.edit"), Lucide.pencil, run = edit)
     if (m.mine) add("minfo", t("thread.msg.info"), Lucide.info, run = info)
     add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m, admin) }

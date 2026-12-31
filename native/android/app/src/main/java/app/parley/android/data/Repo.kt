@@ -101,6 +101,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             is EngineEvent.SignedOut -> {
                 app.parley.android.home.HomeScreen.touch()
                 app.parley.android.ui.calendar.Dates.forget()
+                app.parley.android.ui.money.Book.forget()
                 _signedIn.value = false
                 _chats.value = emptyList()
                 _me.value = null

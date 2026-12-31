@@ -10,16 +10,16 @@ interface Timed {
   kind: string;
   createdAt: number;
   starred?: boolean;
-  meta?: { startsAt?: number; eventEnds?: number; allDay?: boolean; repeat?: string };
+  meta?: { startsAt?: number; eventEnds?: number; allDay?: boolean; repeat?: string; keep?: boolean };
 }
 
 // The longest the server keeps an event past its chat's timer: a date can be set two years ahead, and it can't read which.
 const EVENT_KEEP = 2 * 365 * DAY;
 
 // Whether a message is past its chat's timer. A starred one stays; so does an event until it is over (one that repeats, until it
-// is deleted), as a date agreed on is no use gone before it comes. The server, which can't open an event, keeps it its two years.
+// is deleted), as a date agreed on is no use gone before it comes, and an entry of who owes who (meta.keep). The server, which can't open an event, keeps it its two years.
 export function outlived(m: Timed, ttl: number, now: number): boolean {
-  if (m.starred || now - m.createdAt < ttl) return false;
+  if (m.starred || m.meta?.keep || now - m.createdAt < ttl) return false;
   if (m.kind !== "event") return true;
   const { startsAt, eventEnds, allDay, repeat } = m.meta ?? {};
   if (startsAt === undefined) return now - m.createdAt >= EVENT_KEEP + ttl;

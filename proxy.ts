@@ -83,6 +83,7 @@ export const config = {
     "/admin/:path*",
     "/chats/:path*",
     "/calendar/:path*",
+    "/money/:path*",
     "/calls/:path*",
     "/call/:path*",
     "/call-room/:path*",

@@ -25,6 +25,7 @@ import { CircleX, ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
+import { isMoney } from "@/lib/is-money";
 import { useMemberTags } from "./member-tags";
 import { useToggleFavorite } from "./favorite-toggle";
 import { RemindMessageSheet, reminderWhen } from "./reminders";
@@ -1467,7 +1468,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     }
     items.push({ key: "select", label: t("thread.msg.select"), icon: ListChecks, onSelect: () => setPick({ chatId, ids: [m.id] }) });
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
-    const editable = (m.kind === "text" && !m.meta.statusMention && !m.meta.locAsk && !m.meta.bill && !m.meta.billPaid) || m.kind === "poll" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
+    const editable = (m.kind === "text" && !m.meta.statusMention && !m.meta.locAsk && !isMoney(m)) || m.kind === "poll" || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
     if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
@@ -2403,7 +2404,7 @@ function forwardable(m: Message): boolean {
 // the clear (an event) carries no count, so the server never has one.
 function forwardInput(m: Message): SendInput & { forwarded: true } {
   const meta: Meta = { ...m.meta };
-  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "askedBy", "resent", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived", "locAsk", "bill", "billPaid"] as const) {
+  for (const key of ["preview", "mentions", "mentionAll", "status", "statusMention", "openedBy", "askedBy", "resent", "copies", "notice", "rsvps", "votes", "live", "undecryptable", "viewOnce", "forwards", "dest", "arrived", "locAsk", "bill", "billPaid", "paid", "moneyOff", "keep"] as const) {
     delete meta[key];
   }
   if (meta.options) meta.options = meta.options.map((o) => ({ text: o.text, votes: [] }));

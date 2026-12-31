@@ -100,6 +100,25 @@ export function CommunitiesGlyphSolid({ size = 22 }: { size?: number | string })
   return <CommunitiesArt size={size} stroke={2.2} />;
 }
 
+// Money: two coins, one half behind the other.
+export function MoneyGlyph({ size = 22, strokeWidth = 1.6 }: GlyphProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={strokeWidth} {...SHARED}>
+      <circle cx="9.2" cy="14.6" r="6.2" />
+      <path d="M9.4 5.4a6.2 6.2 0 1 1 8.9 8.5M9.2 12.1v5" />
+    </svg>
+  );
+}
+
+export function MoneyGlyphSolid({ size = 22 }: { size?: number | string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path fillRule="evenodd" d="M9.2 7.5a7.1 7.1 0 1 0 0 14.2 7.1 7.1 0 0 0 0-14.2zm.95 4.6a.95.95 0 0 0-1.9 0v5a.95.95 0 0 0 1.9 0z" />
+      <path d="M8.7 5.7a7 7 0 1 1 9.3 9.3 8.9 8.9 0 0 0-9.3-9.3z" />
+    </svg>
+  );
+}
+
 // The calendar: a page with its two rings and the rule under its heading. Solid, the rule is cut out of the fill.
 export function CalendarGlyph({ size = 22, strokeWidth = 1.6 }: GlyphProps) {
   return (

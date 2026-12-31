@@ -7,7 +7,7 @@ import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AtSign, CalendarDays, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, MessageSquareWarning, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, X, type LucideIcon } from "lucide-react";
+import { AtSign, CalendarDays, ReceiptText, MessageCirclePlus, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, MessageSquareWarning, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, X, type LucideIcon } from "lucide-react";
 import { HERO_FADE, HERO_KEY, ProfileHero } from "./settings-hero";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
@@ -684,6 +684,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             <Row icon={CalendarDays} title={t("chats.front.plans")} value={format.number(chatPlans.length)} onClick={() => setPlansOpen(true)} />
           )}
           {!chat.exited && !chat.screen && <Row icon={CalendarDays} title={t("chats.calendar.title")} onClick={() => router.push(`/calendar?chat=${encodeURIComponent(chat.id)}`)} />}
+          {!chat.exited && !chat.screen && !selfChat && chat.kind !== "announcement" && <Row icon={ReceiptText} title={t("chats.money.title")} onClick={() => router.push(partner ? `/money?with=${encodeURIComponent(partner.id)}` : `/money?chat=${encodeURIComponent(chat.id)}`)} />}
           {/* Opens over the info in a sheet, as Media, links and docs does. */}
           <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : undefined} onClick={() => setStarredOpen(true)} />
         </Group>

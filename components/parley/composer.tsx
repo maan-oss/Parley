@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import type { EffectName } from "@/lib/effects";
 import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
@@ -47,7 +48,6 @@ import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberCheckIn, rememberLiveShare } from "./live-location";
 import { LOCATION_ANSWER, LOCATION_GO, LOCATION_WAY } from "./location-ask";
-import { BillSheet } from "./bill-card";
 import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadAhead, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
 import { planVideo } from "@/lib/media/video-plan";
@@ -71,6 +71,8 @@ import { STICKER_SIDE } from "@/lib/stickers";
 import { GIF_MAX_SECONDS } from "@/lib/gifs";
 import { pageVar, setPageVar } from "@/lib/page-vars";
 import { addOwnGif, noteGifSent } from "@/lib/gif-store";
+
+const BillSheet = dynamic(() => import("./money-sheets").then((m) => m.BillSheet));
 
 // The sticker maker, Make a GIF and the pack sheet load when they first open, so the composer doesn't carry them.
 const StickerMaker = lazyPart(() => import("./sticker-maker").then((m) => m.StickerMaker));
@@ -402,6 +404,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !keys ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
   const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue" | "bill">(null);
+  const [billed, setBilled] = useState(false);
+  if (sheet === "bill" && !billed) setBilled(true);
   // An event begun from a time in a message (a chip, thread.tsx): its name and time filled in.
   const [eventDraft, setEventDraft] = useState<{ title: string; at: number } | null>(null);
   // The ask for where they are being answered (location-ask.tsx): the answer goes as a reply to it.
@@ -1983,7 +1987,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     return () => window.removeEventListener(LOCATION_WAY, go);
   }, [chat.id]);
   const sendBill = (bill: Bill, body: string) => {
-    sendTo({ kind: "text", body, meta: { bill } });
+    sendTo({ kind: "text", body, meta: { bill, keep: true } });
   };
 
   // WhatsApp's set and order: the gallery (photos and videos) and the camera, then location, contact, document (with Scan, the
@@ -2828,7 +2832,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       />
       )}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
-      <BillSheet open={sheet === "bill"} chat={chat} onClose={() => setSheet(null)} onSend={sendBill} />
+      {billed && <BillSheet open={sheet === "bill"} people={chat.memberIds.flatMap((id) => (id !== state.me.id && state.users[id] ? [state.users[id]] : []))} onClose={() => setSheet(null)} onSend={sendBill} />}
       <LocationSheet
         open={sheet === "location"}
         onClose={() => {

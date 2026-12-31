@@ -1,6 +1,7 @@
 // Folding a delta (lib/sync.ts) into the state, once the browser has opened what was sealed in it (lib/sync-client.ts). Pure,
 // so the reducer applies it (the "synced" operation in lib/ops.ts) to the state as it is at that moment.
 import { SINGLE_KEYS, type ListDelta, type SyncDelta } from "./sync";
+import { isMoney } from "./is-money";
 import { TIMER_MS, outlived } from "./server/retention";
 import { keepOpened } from "./message-pages";
 import type { Chat, Message, State, Status, User } from "./types";
@@ -29,15 +30,17 @@ function mergeList<T extends { id: string }>(current: T[], change: ListDelta<T> 
   return current.map((i) => pick(i.id) ?? i);
 }
 
-// Messages past their chat's disappearing timer, as the server hides them.
+// Messages past their chat's disappearing timer, as the server hides them. One marked to be kept is kept only as what that is for: an
+// entry of who owes who. Words sent with the mark go like the rest.
 function prune(messages: State["messages"], chats: Chat[], now: number): State["messages"] {
   let out = messages;
   for (const c of chats) {
     if (c.disappearing === "off") continue;
     const ttl = TIMER_MS[c.disappearing];
     const list = out[c.id];
-    if (!ttl || !list?.some((m) => m.ticks !== "sending" && outlived(m, ttl, now))) continue;
-    out = { ...out, [c.id]: list.filter((m) => m.ticks === "sending" || !outlived(m, ttl, now)) };
+    if (!ttl || !list) continue;
+    const past = (m: Message) => m.ticks !== "sending" && outlived(m.meta.keep && !isMoney(m) && !m.meta.undecryptable ? { ...m, meta: { ...m.meta, keep: undefined } } : m, ttl, now);
+    if (list.some(past)) out = { ...out, [c.id]: list.filter((m) => !past(m)) };
   }
   return out;
 }

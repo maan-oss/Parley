@@ -383,6 +383,7 @@ fun ChatsScreen(nav: Navigator) {
         val entries = buildList {
             if (view == "chats" && !searching) {
                 add(E(MenuItem("calendar", t("chats.calendar.title"), Lucide.calendarDays) { nav.push(Route.Calendar()) }, 0))
+                add(E(MenuItem("money", t("chats.money.title"), Lucide.receipt) { nav.push(Route.Money()) }, 0))
                 add(E(MenuItem("homePhotos", t("chats.home.title"), Lucide.images) { nav.push(Route.HomePhotos) }, 0))
             }
             add(E(MenuItem("newFolder", t("chats.folders.new"), Lucide.folderPlus) { editFolder(null, folders, scope) }, 1))

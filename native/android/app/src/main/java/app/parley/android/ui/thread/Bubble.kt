@@ -273,6 +273,10 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             if (bill != null) return@BubbleFace Column {
                 BillCard(m, bill, header?.let { h -> { androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark.copy(bubbleOutText = Color.White)) { h() } } }) { MetaRow(time, Color.White.copy(alpha = 0.7f), if (mine) m.ticks else null, m.edited) }
             }
+            val paid = remember(m.metaJson, m.deleted) { if (m.waiting || !m.metaJson.contains("\"paid\":")) null else app.parley.android.data.Ledger.read(m, listOf(m.senderId), true)?.paid }
+            if (paid != null) return@BubbleFace Column {
+                PaidCard(m, paid, header?.let { h -> { androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.theme.Dark.copy(bubbleOutText = Color.White)) { h() } } }) { MetaRow(time, Color.White.copy(alpha = 0.7f), if (mine) m.ticks else null, m.edited) }
+            }
             if (isLocationAsk(m)) return@BubbleFace LocationAskBlock(m, fg) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
             if (plainText) {
                 // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.

@@ -24,7 +24,7 @@ import type { Message } from "../types";
 // What stays in the table: each chat's newest KEEP_PER_CHAT (30) messages (a chat opens from them at once), everything newer
 // than PARLEY_ARCHIVE_DAYS (7 by default; "off" or 0 keeps every row), and whatever may still change on its own: an
 // envelope some device hasn't opened yet (lib/server/envelopes.ts), a group message whose sealed copy is still kept, a
-// starred or pinned message, a live location, a view once file, a message of a disappearing chat (it goes by itself), and
+// starred or pinned message, a live location, a view once file, an event, an entry of who owes who, a message of a disappearing chat (it goes by itself), and
 // your own message that the other side hasn't read yet, for its first 30 days.
 //
 // A bundle never changes once written. A message brought back from one is listed in its row (dropped), so it is read from
@@ -360,6 +360,8 @@ export async function cutArchive(userId: string, chatIds: readonly string[], at 
 // Whether a row may be put away now (see the top of this file).
 function mayGo(m: Message, userId: string, now: number, timers: Map<string, number>): boolean {
   if (m.starred || m.pinnedAt || m.meta?.live || m.meta?.viewOnce) return false;
+  // The calendar and who owes who are made of these, wherever they are in the chat.
+  if (m.kind === "event" || m.meta?.keep) return false;
   if (holdsEntries(m)) return false;
   if (m.cipher === GROUP_STUB && now - m.createdAt < groupCopyKeepMs()) return false;
   if (timers.has(m.chatId)) return false;

@@ -562,6 +562,7 @@ function cleanMeta(meta: Message["meta"]): Message["meta"] {
   if (out.effect !== undefined && !isEffect(out.effect)) delete out.effect;
   // A video message's mark is a plain true (and only a clip keeps it: see commitInsert).
   if (out.videoNote !== true) delete out.videoNote;
+  if (out.keep !== true) delete out.keep;
   if (out.mentionAll !== true) delete out.mentionAll;
   // A role mention: the message reaches people only through a member tag (lib/message-meta.ts findMentions).
   if (out.mentionRole !== true) delete out.mentionRole;
@@ -963,6 +964,7 @@ async function commitInsert(actor: string, op: Extract<Op, { type: "insert" }>, 
     ticksAt: undefined,
   };
   if (message.kind !== "video") delete message.meta.videoNote;
+  if (message.kind !== "text") delete message.meta.keep;
   if (JSON.stringify(message.meta).length > MAX_META_CHARS) return failure("message.tooLong");
   // An encrypted message: the text and its details are in the envelope, and only the media pointers are in the clear.
   // A group message may be sealed once with the sender's group session (lib/server/sender-keys.ts), or per device as before.

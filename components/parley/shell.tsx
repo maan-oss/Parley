@@ -10,7 +10,7 @@ import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, u
 import { Bug, ChevronRight, MessageCircle, Search, Settings } from "lucide-react";
 import { PhoneGlyph as Phone } from "./call-glyphs";
 import { InsecureBar } from "./insecure-bar";
-import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CalendarGlyph, CalendarGlyphSolid, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
+import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CalendarGlyph, CalendarGlyphSolid, MoneyGlyph, MoneyGlyphSolid, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, useCallView, useGroupView, useShownLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { checkWaitingNow, markOpened, serverAheadAtOpen, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
@@ -85,8 +85,9 @@ const ROOT_TABS: RootTab[] = [
 // than a step in from them. A phone reaches it from the chat list.
 const RAIL_ONLY: RootTab = { href: "/communities", label: "groups.community.title", icon: CommunitiesGlyph, solid: CommunitiesGlyphSolid };
 
-// So does the calendar, after Calls. A phone opens it from the chat list's menu.
+// So do the calendar and who owes who, after Calls. A phone opens them from the chat list's menu.
 const RAIL_CALENDAR: RootTab = { href: "/calendar", label: "chats.calendar.title", icon: CalendarGlyph, solid: CalendarGlyphSolid };
+const RAIL_MONEY: RootTab = { href: "/money", label: "chats.money.title", icon: MoneyGlyph, solid: MoneyGlyphSolid };
 
 // Statuses have a tab only while the setting that shows them is on; without it the rail and the phone bar are the other five.
 function railTabs(showUpdates: boolean) {
@@ -731,6 +732,8 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
       return id ? (state.communities.find((c) => c.id === id)?.name ?? t("groups.community.heading")) : t("groups.community.title");
     case "calendar":
       return t("chats.calendar.title");
+    case "money":
+      return t("chats.money.title");
     case "calls":
       return t("chats.nav.calls");
     case "settings":
@@ -757,8 +760,8 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
 // Every item the rail shows, by key. The chats list's "..." menu reads this on a computer and leaves these out, so a
 // computer never shows the same item in both places. Keep it in step with the rail below. A tablet's rail has no Report a
 // bug or search (TOUCH_RAIL_ITEMS), so its menu keeps Report a bug.
-export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "calendar", "feedback", "search"];
-export const TOUCH_RAIL_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "calendar"];
+export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "calendar", "money", "feedback", "search"];
+export const TOUCH_RAIL_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "calendar", "money"];
 
 // The rail beside every screen on a computer. At the top, you (your photo and first name, to your profile) and the
 // tabs; at the foot, Report a bug and search. Every item is the same size, an icon
@@ -871,7 +874,7 @@ const RailView = memo(function RailView({
   const pillRef = useRef<HTMLSpanElement>(null);
   const railStill = usePrefersReducedMotion();
   // Your profile is one of the rail's places too: the same pill sits behind your photo while it is open.
-  const activeTab = meActive ? "/settings/account" : (railTabs(showUpdates).find((tab) => tab.href !== "/settings" && isActive(here, tab.href))?.href ?? ([RAIL_ONLY, RAIL_CALENDAR].find((tab) => isActive(here, tab.href))?.href ?? ""));
+  const activeTab = meActive ? "/settings/account" : (railTabs(showUpdates).find((tab) => tab.href !== "/settings" && isActive(here, tab.href))?.href ?? ([RAIL_ONLY, RAIL_CALENDAR, RAIL_MONEY].find((tab) => isActive(here, tab.href))?.href ?? ""));
   useLayoutEffect(() => {
     const nav = railRef.current;
     const pill = pillRef.current;
@@ -908,7 +911,7 @@ const RailView = memo(function RailView({
     railRef.current?.querySelector<HTMLElement>('[data-rail-tab="on"] [data-tab-icon]')?.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
   }, [activeTab, railStill, railRef]);
   // The rail has no Settings item: your photo at its top is the way in, to your profile and the settings beside it.
-  const tabs = railTabs(showUpdates).flatMap((tab) => (tab.href === "/settings" ? [] : tab.href === "/channels" ? [tab, RAIL_ONLY] : tab.href === "/calls" ? [tab, RAIL_CALENDAR] : [tab]));
+  const tabs = railTabs(showUpdates).flatMap((tab) => (tab.href === "/settings" ? [] : tab.href === "/channels" ? [tab, RAIL_ONLY] : tab.href === "/calls" ? [tab, RAIL_CALENDAR, RAIL_MONEY] : [tab]));
   // Pressing and holding (or right-clicking) your photo opens the Accounts sheet (accounts-store.tsx).
   const press = useAccountsPress();
 
@@ -937,7 +940,7 @@ const RailView = memo(function RailView({
           <Tooltip key={tab.href} text={label} side="end">
           <Link scroll={false}
             href={href}
-            prefetch={tab.href !== RAIL_CALENDAR.href}
+            prefetch={tab.href !== RAIL_CALENDAR.href && tab.href !== RAIL_MONEY.href}
             data-glide-row={active ? "off" : ""}
             data-rail-tab={active ? "on" : ""}
             aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label}
@@ -1065,7 +1068,7 @@ const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdate
   // it was opened from lit; arriving there first, it's Updates, where Discover lives.
   const found = tabs.findIndex((tab) => isActive(here, tab.href));
   // Communities are reached from the Chats list on a phone, so arriving there first lights Chats.
-  const [lastTab, setLastTab] = useState(() => (found >= 0 ? found : Math.max(0, tabs.findIndex((tab) => tab.href === (/^\/(?:communities|calendar)/.test(here) ? "/chats" : "/updates")))));
+  const [lastTab, setLastTab] = useState(() => (found >= 0 ? found : Math.max(0, tabs.findIndex((tab) => tab.href === (/^\/(?:communities|calendar|money)/.test(here) ? "/chats" : "/updates")))));
   if (found >= 0 && found !== lastTab) setLastTab(found);
   const index = found >= 0 ? found : Math.min(lastTab, tabs.length - 1);
 

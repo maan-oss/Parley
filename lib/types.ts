@@ -301,6 +301,12 @@ export interface Meta {
   // A bill split in the chat, and a share of one that has been paid (bill-card.tsx). Inside the sealed payload only.
   bill?: Bill;
   billPaid?: BillPaid;
+  // Money given back, in part or in full, and an entry taken back by whoever made it (lib/ledger.ts).
+  paid?: Paid;
+  moneyOff?: Id;
+  // One of those: kept past the chat's disappearing timer, as a debt is no use gone before it is paid. In the clear, so the server
+  // keeps it too; it says nothing of what the message is.
+  keep?: true;
   // The content key of a message's sealed parts, as its payload carries it (base64). Set in the browser only: the server
   // never keeps it.
   key?: string;
@@ -363,7 +369,7 @@ interface LiveShare {
   ended?: number;
 }
 
-// What it was, how much in the currency's smallest unit, and who it is split between (whoever sent it paid, and is one of them).
+// What it was, how much in the currency's smallest unit, and who it is split between (whoever sent it is one of them).
 export interface Bill {
   what: string;
   cents: number;
@@ -373,8 +379,18 @@ export interface Bill {
   shares?: number[];
   // How to pay them back: a payment link, a UPI ID or a PayID.
   pay?: string;
+  // The names of people who aren't on Parley, in the notes a person keeps for themselves (their ids start "x:").
+  names?: Record<Id, string>;
 }
-// The bill, and whose share: the sender's own, or, from whoever sent the bill, somebody else's.
+// Money one person gave another, by either of them.
+export interface Paid {
+  from: Id;
+  to: Id;
+  cents: number;
+  cur: string;
+  names?: Record<Id, string>;
+}
+// The bill, and whose share: the sender's own, or, from whoever paid or sent the bill, somebody else's.
 export interface BillPaid {
   bill: Id;
   who: Id;
