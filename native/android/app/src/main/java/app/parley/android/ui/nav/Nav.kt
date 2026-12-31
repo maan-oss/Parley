@@ -73,6 +73,8 @@ sealed interface Route {
     data class Thread(val chatId: String) : Route { override val key = "thread:$chatId" }
     // The Parley AI chat (ai/AiChatScreen.kt), as /chats/parley-ai on the website.
     data object ParleyAi : Route { override val key = "parley-ai" }
+    /** A PDF from a chat (ui/pdf/PdfScreen.kt), at a place in it where there is one to show. */
+    data class Pdf(val messageId: String, val src: String, val name: String, val at: app.parley.android.ai.PdfHit? = null) : Route { override val key = "pdf:$messageId" }
     data object NewChat : Route { override val key = "newchat" }
     data class Person(val userId: String) : Route { override val key = "person:$userId" }
     data object Profile : Route { override val key = "profile" }

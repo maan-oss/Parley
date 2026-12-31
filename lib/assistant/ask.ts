@@ -2,6 +2,7 @@
 // WhatsApp, except that it runs on the phone, so what you ask never leaves it and it works with no connection. This file is
 // what the model is told and how much of the conversation it reads; it has no imports at run time, so the gym tests it in Node.
 
+import type { PdfHit } from "../pdf-ask";
 import type { ChatLine } from "./recap";
 
 // The chat's address in the chat list (/chats/parley-ai). Nobody's chat id has this shape (they're generated ids).
@@ -22,6 +23,9 @@ export type Turn = {
   subject?: TurnSubject | null;
   points?: TurnPoint[];
   asks?: TurnPoint[];
+  // The places in one's PDFs that answer (lib/pdf-ask.ts), and how many PDFs were left out for not being on this device.
+  pdfs?: PdfHit[];
+  more?: number;
 };
 
 // A 4096-token window: the instructions, the conversation's newest turns up to this many characters, and room for the answer.

@@ -45,6 +45,8 @@ httpdate = "1"
 flate2 = "1"
 # Photos of me: faces found and told apart on the phone (native/face), shared with the website.
 parley-face = { path = "../face" }
+# Ask your PDFs: a PDF's words read and an answer found in them on the phone (native/pdf), shared with the website.
+parley-pdf = { path = "../pdf" }
 
 [target.'cfg(target_os = "android")'.dependencies]
 android_logger = "0.15"
@@ -53,9 +55,13 @@ android_logger = "0.15"
 [profile.dev.package.parley-face]
 opt-level = 3
 
+[profile.dev.package.parley-pdf]
+opt-level = 2
+
 [profile.release]
 opt-level = 3
 lto = "fat"
 codegen-units = 1
-panic = "abort"
+# Unwinding, not aborting: a PDF made wrongly (or on purpose) that stops its reader must not take the app with it (src/pdf.rs).
+panic = "unwind"
 strip = "symbols"

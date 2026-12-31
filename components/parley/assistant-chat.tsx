@@ -13,15 +13,19 @@ import { chatLines, scopeLines } from "@/lib/assistant/from-chat";
 import { RECENT_LINES, catchUp as catchUpPrompt, forModel, history as brainHistory, lines as answerLines, question as questionPrompt, shown as shownText, system as brainSystem, worthReading } from "@/lib/assistant/brain";
 import { MODELS, cancelDownload, download, generate } from "@/lib/assistant/engine";
 import { quickRecap, type ChatLine, type Point } from "@/lib/assistant/recap";
-import { findLines, intent, type Intent, type Subject } from "@/lib/assistant/scope";
+import { findLines, intent, saysAll, type Intent, type Subject } from "@/lib/assistant/scope";
 import { tidyPoints, withChanges } from "@/lib/assistant/tidy";
 import { languageInfo } from "@/lib/i18n";
+import { askPdfs, keptPdf, pdfsIn, sortPdfs, sweepPdfs, type PdfHit } from "@/lib/pdf-ask";
 import type { Chat, Id, State } from "@/lib/types";
 import { useApp, uid } from "./provider";
 import { useI18n } from "./i18n";
 import { useAppRouter } from "./app-nav";
 import { DOWNLOADED, useEngine } from "./catch-up";
 import { openAt } from "./reminder-cards";
+import { networkNow } from "./media-gate";
+import { drawFace } from "./pdfjs";
+import "./pdf-answer";
 import { AiChatView, DownloadBar, type AiSubject, type AiTurn } from "./ai-chat";
 
 // The answer being written, if any. One Parley AI chat shows at a time, so it lives here rather than in the component.
@@ -55,6 +59,8 @@ export function AssistantThread({ className }: { className?: string }) {
   const engine = useEngine();
   const turns = useConversation();
   const [busy, setBusy] = useState<string | null>(null);
+  // The PDFs being looked through for the question just asked: their first pages, as each is read.
+  const [looking, setLooking] = useState<string[] | null>(null);
   const downloaded = DOWNLOADED.has(engine.phase);
   const me = state.me.name;
   const meFirst = me.split(" ")[0] || me;
@@ -79,6 +85,51 @@ export function AssistantThread({ className }: { className?: string }) {
         .map((u) => ({ id: u.id, kind: "person", name: u.name, hue: u.hue, photo: u.photo || undefined })),
     [state.users, state.me.id],
   );
+
+  // The PDFs in the chats shown. Words kept of ones whose message has gone are let go of.
+  const pdfs = useMemo(() => pdfsIn(shown, state.messages), [shown, state.messages]);
+  const [fan, setFan] = useState<string[]>([]);
+  const pdfKey = pdfs.map((d) => d.messageId).join();
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      const everything = new Set(Object.values(state.messages).flatMap((l) => l.filter((m) => m.kind === "document" && !m.deleted).map((m) => m.id)));
+      if (everything.size) await sweepPdfs(everything);
+      // The newest are read as the chat opens, so the empty chat can show them and the first question finds them ready.
+      const { now } = await sortPdfs(pdfs.slice(0, 3), networkNow() === "wifi");
+      if (!now.length || !live) return;
+      const quiet = new AbortController();
+      await askPdfs("", now, { signal: quiet.signal, face: drawFace }).catch(() => []);
+      const faces = (await Promise.all(now.map((d) => keptPdf(d.messageId)))).flatMap((k) => (k?.face ? [k.face] : []));
+      if (live) setFan(faces);
+    })();
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pdfKey]);
+
+  // Looks a question up in the PDFs: those here already and, on Wi-Fi, those that aren't too big to fetch; or `all`, when asked to.
+  const lookUp = async (words: string, subject: TurnSubject | null, signal: AbortSignal, all = false): Promise<{ hits: PdfHit[]; more: number }> => {
+    // Named with a chat or a person, a question is about what is in that chat.
+    const within = subject ? pdfs.filter((d) => (subject.kind === "chat" ? d.chatId === subject.id : shown.find((c) => c.id === d.chatId)?.memberIds.includes(subject.id))) : pdfs;
+    const { now, later } = all ? { now: within, later: [] } : await sortPdfs(within, networkNow() === "wifi");
+    if (!now.length) return { hits: [], more: later.length };
+    const faces: string[] = [];
+    const show = (face?: string) => {
+      if (!face || signal.aborted || faces.length >= 12) return;
+      faces.push(face);
+      setLooking([...faces]);
+    };
+    try {
+      const hits = await askPdfs(words, now, { signal, face: drawFace, onRead: (_, k) => show(k.face) });
+      // The pile is on the screen before the answer is, however quickly that came.
+      await new Promise((ok) => window.setTimeout(ok, 60));
+      return { hits, more: later.length };
+    } catch {
+      return { hits: [], more: later.length };
+    }
+  };
 
   // The lines a recap or a question reads for a chat, a person, or (no subject) everything.
   const linesFor = (subject: TurnSubject | null): { lines: ChatLine[]; many: boolean } => {
@@ -140,6 +191,7 @@ export function AssistantThread({ className }: { className?: string }) {
       if (ctrl.signal.aborted) conversation.update(turn.id, { stopped: true });
       if (writing.now === ctrl) writing.now = null;
       setBusy(null);
+      setLooking(null);
     }
   };
 
@@ -148,6 +200,35 @@ export function AssistantThread({ className }: { className?: string }) {
     const said = brainHistory(turns);
     const turn = reply(subject);
     void run(turn, async (signal) => {
+      // A PDF that says it is the best answer there is: the page itself. Where a message says it too, only a very sure one is.
+      let nearest: PdfHit[] = [];
+      if (asked.kind === "ask" || asked.kind === "outside") {
+        const { hits, more } = await lookUp(words, asked.kind === "ask" ? subject : null, signal);
+        if (signal.aborted) return;
+        const said = asked.kind === "ask" ? findLines(asked.question, linesFor(subject).lines, 4, subject ? [subject.name] : []) : [];
+        if (hits[0]?.sure && (hits[0].score >= 1 || !said.some((l) => saysAll(words, l.text, subject ? [subject.name] : [])))) return conversation.update(turn.id, { pdfs: hits, text: hits[0].answer || hits[0].text, more });
+        nearest = asked.kind === "ask" ? hits : [];
+        if (more) conversation.update(turn.id, { more });
+        setLooking(null);
+        // Without the model: the messages that say it, or else the nearest page.
+        if (!downloaded) {
+          if (said.length) {
+            const lines = linesFor(subject);
+            // A plan with the change that came to it later, as one.
+            const near = withChanges(said.slice(0, 3), lines.lines);
+            const points = dressed(tidyPoints(near.map((l) => ({ text: l.text, refs: [l.id] })), near, me), lines.lines, { names: true, chats: !subject });
+            return conversation.update(turn.id, { text: points.map((p) => p.text).join("\n"), points });
+          }
+          if (nearest.length) return conversation.update(turn.id, { pdfs: nearest, text: nearest[0].text });
+          return conversation.update(turn.id, { text: t(asked.kind === "outside" ? "thread.ai.tooMuch" : "thread.ai.notFound") });
+        }
+      } else if (!downloaded) {
+        if (asked.kind === "hello") return conversation.update(turn.id, { text: t("thread.ai.hi") });
+        const lines = subject ? linesFor(subject).lines : shown.filter((c) => c.unread > 0).flatMap((c) => linesOf(state, c, lang).lines.slice(-c.unread));
+        const recap = quickRecap(worthReading(lines), me);
+        const points = dressed(tidyPoints(recap.points, lines, me), lines, { names: true, chats: !subject });
+        return conversation.update(turn.id, { text: points.map((p) => p.text).join("\n"), points, asks: dressed(tidyPoints(recap.asks, lines, me), lines, { names: true, chats: !subject }) });
+      }
       let given: ChatLine[] = [];
       let asks: TurnPoint[] = [];
       let maxTokens = 160;
@@ -195,7 +276,7 @@ export function AssistantThread({ className }: { className?: string }) {
       let raw = "";
       for await (const piece of generate({ messages }, signal, [], { maxTokens, temperature: 0.15 })) {
         raw += piece;
-        conversation.live(turn.id, { text: shownText(raw) });
+        conversation.update(turn.id, { text: shownText(raw) }, false);
       }
       if (signal.aborted) return;
       // What's waiting on the person shows under its own heading, so a line that only says it again goes.
@@ -207,7 +288,7 @@ export function AssistantThread({ className }: { className?: string }) {
   };
 
   const ask = (words: string) => {
-    if (busy || !downloaded) return;
+    if (busy) return;
     conversation.add({ id: uid(), role: "user", text: words, at: Date.now() });
     const subjects = (list: AiSubject[]): Subject[] => list.map(({ id, kind, name }) => ({ id, kind, name }));
     const asked = intent(words, subjects(chats), subjects(people));
@@ -223,10 +304,23 @@ export function AssistantThread({ className }: { className?: string }) {
     replyTo("", { kind: "catchup", subject: { id: s.id, kind: s.kind, name: s.name } }, s);
   };
 
+  // The PDFs left out are fetched and asked the same question, in the same answer.
+  const askMore = (turnId: string) => {
+    const at = turns.findIndex((x) => x.id === turnId);
+    const turn = turns[at];
+    const words = turns[at - 1]?.text;
+    if (busy || !turn || !words) return;
+    conversation.update(turn.id, { text: "", points: [], pdfs: undefined, more: 0 });
+    void run(turn, async (signal) => {
+      const { hits } = await lookUp(words, turn.subject ?? null, signal, true);
+      if (!signal.aborted) conversation.update(turn.id, hits.length ? { pdfs: hits, text: hits[0].answer || hits[0].text } : { text: t("thread.ai.notFound") });
+    });
+  };
+
   const view: AiTurn[] = turns.map((turn) =>
     turn.role === "user"
       ? { id: turn.id, role: "user", subject: turn.subject ?? undefined, text: turn.text || undefined }
-      : { id: turn.id, role: "assistant", subject: turn.subject, text: turn.text || undefined, points: turn.points ?? [], asks: turn.asks ?? [], stopped: turn.stopped },
+      : { id: turn.id, role: "assistant", subject: turn.subject, text: turn.text || undefined, points: turn.points ?? [], asks: turn.asks ?? [], stopped: turn.stopped, pdfs: turn.pdfs, more: turn.more },
   );
 
   const size = format.bytes(engine.size || MODELS[engine.choice].bytes);
@@ -244,6 +338,9 @@ export function AssistantThread({ className }: { className?: string }) {
         onCancel={cancelDownload}
       />
     ) : undefined;
+  // The model is offered with the empty chat, while it comes in, and when an answer needed it.
+  const lastTurn = turns.at(-1);
+  const wanted = !turns.length || getting || (!busy && lastTurn?.role === "assistant" && !lastTurn.pdfs?.length && !lastTurn.points?.length);
   return (
     <AiChatView
       className={className}
@@ -253,7 +350,10 @@ export function AssistantThread({ className }: { className?: string }) {
       name={meFirst}
       chats={chats}
       people={people}
-      download={bar}
+      download={wanted && engine.phase !== "unsupported" && engine.phase !== "unknown" ? bar : undefined}
+      looking={looking}
+      fan={fan}
+      onMore={askMore}
       onSettings={() => router.push("/settings/parley-ai")}
       onCatchUp={pick}
       onAsk={ask}

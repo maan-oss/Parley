@@ -611,6 +611,8 @@ export async function plainFor(messageId: string): Promise<Payload | undefined> 
 
 // Forgets the text kept here for a message: a send the server refused, or a message deleted for everyone.
 export function forgetPlain(messageId: string): Promise<void> {
+  // And the words of its PDF, if it was asked about (lib/pdf-ask.ts).
+  void deleteItem("kv", `pdf:${messageId}`);
   return deleteItem("plain", messageId);
 }
 

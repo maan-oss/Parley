@@ -2,7 +2,6 @@
 // synced to other devices and never in a backup. One conversation, the newest turns kept, cleared from the chat's menu.
 
 import type { Turn } from "./ask";
-import { ASSISTANT_ID } from "../small";
 
 const KEY = "parley.ai.chat";
 const SHOWN_KEY = "parley.ai.inList";
@@ -36,7 +35,6 @@ function write(next: Turn[], keep = true) {
 }
 
 export const conversation = {
-  id: ASSISTANT_ID,
   subscribe(listener: () => void) {
     listeners.add(listener);
     const onStorage = (e: StorageEvent) => {
@@ -56,15 +54,9 @@ export const conversation = {
   add(turn: Turn) {
     write([...read(), turn]);
   },
-  update(id: string, change: Partial<Turn>) {
-    write(read().map((t) => (t.id === id ? { ...t, ...change } : t)));
-  },
-  // While an answer is being written: shown at once, kept on this device when it's done (update), not at every word.
-  live(id: string, change: Partial<Turn>) {
-    write(read().map((t) => (t.id === id ? { ...t, ...change } : t)), false);
-  },
-  remove(id: string) {
-    write(read().filter((t) => t.id !== id));
+  // Not kept (`keep` false) while an answer is being written: shown at once, and on this device when it's done, not at every word.
+  update(id: string, change: Partial<Turn>, keep = true) {
+    write(read().map((t) => (t.id === id ? { ...t, ...change } : t)), keep);
   },
   clear() {
     write([]);

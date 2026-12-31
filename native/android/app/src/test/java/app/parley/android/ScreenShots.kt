@@ -3538,14 +3538,15 @@ class ScreenShots {
         compose.onNodeWithText("Parley AI").performClick()
         compose.mainClock.advanceTimeBy(1500)
         shot("251-ai-welcome")
-        // Every reply comes from the model on the phone, so until it's here the foot of the chat is its download (no box, no
-        // ready-made answers), and the first look says what Parley AI is.
+        // Without the model the box is there all the same: it finds what a message or a PDF says (PdfShots). The model is offered only
+        // where it can run (the engine's host build, -PaiLib).
         compose.onNodeWithText("Works offline", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Your chats never leave your phone", useUnmergedTree = true).assertExists()
-        org.junit.Assert.assertEquals(0, compose.onAllNodesWithContentDescription("Ask about your chats").fetchSemanticsNodes().size)
-        // With the engine's host build (-PaiLib) the bar offers the download; without it this "phone" can't run the model.
-        val foot = if (app.parley.android.ai.ParleyAiNative.linked) "Get Parley AI · ${app.parley.android.data.Fmt.bytes(app.parley.android.ai.AiEngine.MODEL.bytes)}" else "Parley AI can't run on this phone."
-        org.junit.Assert.assertTrue(compose.onAllNodesWithText(foot, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        org.junit.Assert.assertEquals(if (app.parley.android.ai.ParleyAiNative.linked) 1 else 0, compose.onAllNodesWithText("Get Parley AI", substring = true, useUnmergedTree = true).fetchSemanticsNodes().size)
+        compose.onNodeWithContentDescription("Ask your chats and PDFs").performTextReplacement("when is dinner?")
+        compose.onNodeWithContentDescription("Send").performClick()
+        waitFor("the plan as it stands") { org.robolectric.shadows.ShadowLooper.idleMainLooper(); compose.mainClock.advanceTimeBy(100); app.parley.android.ai.AiChatStore.turns.value.lastOrNull()?.text?.contains("Saturday at 8pm") == true }
+        compose.mainClock.advanceTimeBy(1500); shot("251-ai-answer")
         compose.onNodeWithContentDescription("Parley AI settings").performClick()
         compose.mainClock.advanceTimeBy(1200)
         shot("252-ai-settings")

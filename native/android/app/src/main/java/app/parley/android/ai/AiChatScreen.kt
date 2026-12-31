@@ -158,8 +158,42 @@ fun AiChatScreen(nav: Navigator) {
             .sortedBy { it.name }.map { AiChatStore.Subject(it.id, "person", it.name, it.hue, it.photo, 0) }
     }
 
-    LaunchedEffect(turns.size, turns.lastOrNull()?.let { it.points.size + it.asks.size + it.text.length / 40 }) {
+    // The PDFs in the chats shown, the newest read as the chat opens: the empty chat shows them and the first question finds them ready.
+    var pdfs by remember { mutableStateOf<List<PdfAsk.Doc>>(emptyList()) }
+    var fan by remember { mutableStateOf<List<android.graphics.Bitmap>>(emptyList()) }
+    var looking by remember { mutableStateOf<List<android.graphics.Bitmap>>(emptyList()) }
+    LaunchedEffect(shown.map { it.id to it.lastAt }) {
+        val all = PdfAsk.docs(shown)
+        if (chats.isNotEmpty()) PdfAsk.sweep(ctx, all.mapTo(HashSet()) { it.messageId })
+        pdfs = all
+    }
+    LaunchedEffect(pdfs.take(3).map { it.messageId }) {
+        val first = withContext(Dispatchers.IO) { PdfAsk.sort(ctx, pdfs.take(3)).first }
+        PdfAsk.ready(ctx, first)
+        fan = withContext(Dispatchers.IO) { first.mapNotNull { PdfAsk.faceOf(ctx, it) } }
+    }
+
+    /** Looks a question up in the PDFs: those here already and, on Wi-Fi, those not too big to fetch; or all, when asked to. */
+    suspend fun lookUp(words: String, subject: AiChatStore.Subject?, all: Boolean = false): Pair<List<PdfHit>, Int> {
+        // Named with a chat or a person, a question is about what is in that chat.
+        val within = if (subject == null) pdfs else pdfs.filter { it.chatId == subject.id || (subject.kind == "person" && subject.id in it.memberIds) }
+        val (now, later) = if (all) within to emptyList() else withContext(Dispatchers.IO) { PdfAsk.sort(ctx, within) }
+        if (now.isEmpty()) return emptyList<PdfHit>() to later.size
+        // The pile is on the screen before the answer is, however quickly that comes.
+        looking = withContext(Dispatchers.IO) { now.take(6).mapNotNull { PdfAsk.faceOf(ctx, it) } }
+        val known = looking.isNotEmpty()
+        if (known) delay(60)
+        val hits = try {
+            PdfAsk.ask(ctx, words, now) { d -> if (!known && looking.size < 12) scope.launch { withContext(Dispatchers.IO) { PdfAsk.faceOf(ctx, d) }?.let { if (busy != null) looking = looking + it } } }
+        } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { emptyList() }
+        if (!known && looking.isNotEmpty()) delay(60)
+        return hits to later.size
+    }
+
+    LaunchedEffect(turns.size, busy, turns.lastOrNull()?.let { it.points.size + it.asks.size + it.text.length / 40 }) {
         if (turns.isNotEmpty()) list.animateScrollToItem(turns.size - 1 + 1)
+        // Its bubble opens as its words are typed out: once more when they are.
+        if (busy == null && turns.isNotEmpty()) { delay(600); if (list.canScrollForward) list.animateScrollToItem(turns.size) }
     }
 
     fun run(turn: AiChatStore.Turn, block: suspend () -> Unit) {
@@ -175,13 +209,14 @@ fun AiChatScreen(nav: Navigator) {
                 AiChatStore.update(turn.id) { t -> if (t.text.isEmpty()) t.copy(text = t("assistant.chatFailed")) else t }
             } finally {
                 busy = null
+                looking = emptyList()
                 pleased = true
             }
         }
     }
 
     fun ask(words: String) {
-        if (busy != null || !ready) return
+        if (busy != null) return
         val history = AiBrain.history(turns)
         AiChatStore.add(AiChatStore.Turn(user = true, text = words))
         val asked = Scope.intent(words, chatSubjects.map { Scope.Subject(it.id, it.kind, it.name) }, peopleSubjects.map { Scope.Subject(it.id, it.kind, it.name) })
@@ -189,7 +224,41 @@ fun AiChatScreen(nav: Navigator) {
         val subject = when (asked) { is Scope.Intent.CatchUp -> subjectOf(asked.subject); is Scope.Intent.Ask -> subjectOf(asked.subject); else -> null }
         val turn = AiChatStore.Turn(user = false, subject = subject)
         AiChatStore.add(turn)
-        run(turn) { AiWork.reply(turn.id, words, asked, subject, history, shown, meName, meFirst) }
+        run(turn) {
+            // A PDF that says it is the best answer there is: the page itself. Where a message says it too, only a very sure one is.
+            if (asked is Scope.Intent.Ask || asked is Scope.Intent.Outside) {
+                val (hits, more) = lookUp(words, subject)
+                val said = if (asked is Scope.Intent.Ask) withContext(Dispatchers.IO) { AiWork.found(asked, subject, shown, meName) } else emptyList()
+                val best = hits.firstOrNull()
+                if (best != null && best.sure && (best.score >= 1.0 || said.none { Scope.saysAll(words, it.text, listOfNotNull(subject?.name)) })) { AiChatStore.update(turn.id) { it.copy(pdfs = hits, more = more, text = best.answer.ifEmpty { best.text }) }; return@run }
+                if (more > 0) AiChatStore.update(turn.id) { it.copy(more = more) }
+                looking = emptyList()
+                // Without the model: the messages that say it, or else the nearest page.
+                if (!ready) {
+                    AiChatStore.update(turn.id) {
+                        if (said.isNotEmpty()) it.copy(points = said, text = said.joinToString("\n") { p -> p.text })
+                        else if (best != null && asked is Scope.Intent.Ask) it.copy(pdfs = hits, text = best.text)
+                        else it.copy(text = t(if (asked is Scope.Intent.Outside) "thread.ai.tooMuch" else "thread.ai.notFound"))
+                    }
+                    return@run
+                }
+            } else if (!ready) {
+                val quick = if (asked is Scope.Intent.Hello) null else withContext(Dispatchers.IO) { AiWork.quick(subject, shown, meName) }
+                AiChatStore.update(turn.id) { if (quick == null) it.copy(text = t("thread.ai.hi")) else it.copy(points = quick.first, asks = quick.second, text = quick.first.joinToString("\n") { p -> p.text }.ifEmpty { if (quick.second.isEmpty()) t("thread.ai.nothing") else "" }) }
+                return@run
+            }
+            AiWork.reply(turn.id, words, asked, subject, history, shown, meName, meFirst)
+        }
+    }
+    /** The PDFs left out are fetched and asked the same question, in the same answer. */
+    fun askMore(turn: AiChatStore.Turn) {
+        val words = turns.getOrNull(turns.indexOfFirst { it.id == turn.id } - 1)?.text.orEmpty()
+        if (busy != null || words.isEmpty()) return
+        AiChatStore.update(turn.id) { it.copy(text = "", points = emptyList(), pdfs = emptyList(), more = 0) }
+        run(turn) {
+            val (hits, _) = lookUp(words, turn.subject, all = true)
+            AiChatStore.update(turn.id) { if (hits.isEmpty()) it.copy(text = t("thread.ai.notFound")) else it.copy(pdfs = hits, text = hits[0].answer.ifEmpty { hits[0].text }) }
+        }
     }
 
     fun pick(s: AiChatStore.Subject) {
@@ -229,27 +298,40 @@ fun AiChatScreen(nav: Navigator) {
         }
 
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (turns.isEmpty()) item(key = "welcome") { Welcome(meFirst) }
+            if (turns.isEmpty()) item(key = "welcome") { Welcome(meFirst, fan) }
             items(turns, key = { it.id }) { turn ->
-                if (turn.user) Asked(turn) else Answer(turn, live = turn.id == busy, face = if (turn.id == lastAnswer) mood else FaceMood.Idle, ctx = ctx) { r ->
+                if (turn.user) Asked(turn)
+                else if (turn.pdfs.isNotEmpty() || (turn.id == busy && looking.isNotEmpty() && turn.text.isEmpty())) Column {
+                    PdfAnswer(turn.pdfs, if (turn.id == busy || turn.id == lastAnswer) looking else emptyList(), live = turn.id == busy, onHold = { copy(ctx, turn) }) {
+                        if (turn.id == turns.lastOrNull()?.id) scope.launch { list.animateScrollToItem(turns.size) }
+                    }
+                    if (turn.more > 0 && turn.id != busy) More(turn.more) { askMore(turn) }
+                }
+                else Column {
+                    Answer(turn, live = turn.id == busy, face = if (turn.id == lastAnswer) mood else FaceMood.Idle, ctx = ctx) { r ->
                     val chatId = r.substringBefore('/')
                     val messageId = r.substringAfter('/', "")
                     if (chatId.isNotEmpty() && messageId.isNotEmpty()) nav.toThread(chatId, focus = messageId)
+                }
+                    if (turn.more > 0 && turn.id != busy) More(turn.more) { askMore(turn) }
                 }
             }
             item(key = "foot") { Spacer(Modifier.height(4.dp)) }
         }
 
-        // The foot: until the model is here, its download; then the bird's catch-up key, the box, and send (stop while it writes).
+        // The model is offered with the empty chat, while it comes in, and when an answer needed it.
+        val last = turns.lastOrNull()
+        val offer = !ready && engine.phase != AiEngine.Phase.Unsupported && engine.phase != AiEngine.Phase.Unknown && (turns.isEmpty() || engine.phase == AiEngine.Phase.Downloading || engine.problem != null || (busy == null && last?.user == false && last.pdfs.isEmpty() && last.points.isEmpty()))
+        AnimatedVisibility(offer, enter = fadeIn(tween(220)) + expandVertically(), exit = fadeOut(tween(140)) + shrinkVertically()) { Box(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp)) { DownloadBar(engine) } }
+        // The foot: the bird's catch-up key once the model is here, the box, and send (stop while it writes).
         AnimatedContent(
             ready,
             transitionSpec = { (fadeIn(tween(260, delayMillis = 80)) + scaleIn(initialScale = 0.96f)) togetherWith fadeOut(tween(160)) using SizeTransform(clip = false) },
             label = "foot",
             modifier = Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars).padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
         ) { here ->
-            if (!here) DownloadBar(engine)
-            else Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (here) Box(
                     Modifier.size(52.dp).semantics { contentDescription = t("thread.ai.catchUp"); role = Role.Button }
                         .press(enabled = busy == null) { showPicker(chatSubjects, peopleSubjects, ::pick) }.metal(c, CircleShape),
                     contentAlignment = Alignment.Center,
@@ -297,14 +379,18 @@ fun AiChatScreen(nav: Navigator) {
 
 /** The first look: the bird, hello, and what it is in three short lines. */
 @Composable
-private fun Welcome(name: String) {
+private fun Welcome(name: String, fan: List<android.graphics.Bitmap>) {
     val c = P.colors
     Column(Modifier.fillMaxWidth().padding(top = 40.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         AssistantFace(152.dp, FaceMood.Idle, plate = false)
         Spacer(Modifier.height(8.dp))
         Txt(t("thread.ai.hello", "name" to name), P.type.title.copy(fontSize = 28.sp), weight = FontWeight.SemiBold)
         Spacer(Modifier.height(18.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (fan.isNotEmpty()) {
+            PdfFan(fan)
+            Spacer(Modifier.height(10.dp))
+            Txt(t("thread.ai.pdfHint"), P.type.callout.copy(fontSize = 15.sp), weight = FontWeight.Medium)
+        } else Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             for ((icon, words) in listOf(Lucide.wifiOff to t("thread.ai.offline"), Lucide.lock to t("thread.ai.private"), Lucide.sparkles to t("thread.ai.helps"))) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(icon, c.mutedForeground, size = 17.dp, stroke = 1.8f)
@@ -312,6 +398,15 @@ private fun Welcome(name: String) {
                 }
             }
         }
+    }
+}
+
+/** PDFs that aren't on this phone yet: they are looked in when asked to. */
+@Composable
+private fun More(count: Int, onClick: () -> Unit) {
+    val c = P.colors
+    Box(Modifier.padding(top = 10.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.065f)).press(onClick = onClick).padding(horizontal = 14.dp, vertical = 9.dp)) {
+        Txt(t("thread.ai.pdfMore", "count" to count.toString()), P.type.callout.copy(fontSize = 13.5.sp), weight = FontWeight.SemiBold)
     }
 }
 
@@ -415,7 +510,7 @@ private fun Answer(turn: AiChatStore.Turn, live: Boolean, face: FaceMood, ctx: C
                     BasicText(
                         words,
                         style = P.type.body.copy(color = c.foreground, fontSize = 15.5.sp, lineHeight = 22.sp),
-                        modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                        modifier = Modifier.clip(RoundedCornerShape(10.dp))
                             .then(if (ref != null) Modifier.press(scaleTo = 0.98f) { onJump(ref) } else Modifier)
                             .padding(horizontal = 4.dp, vertical = 3.dp),
                     )
@@ -456,7 +551,8 @@ private fun bold(text: String): AnnotatedString = buildAnnotatedString {
 
 private fun copy(ctx: Context, turn: AiChatStore.Turn) {
     val asks = turn.asks.map { (it.where?.let { w -> "$w: " } ?: "") + it.text.replace("**", "") }
-    val text = listOf(turn.text.replace("**", "")).plus(asks).filter { it.isNotBlank() }.joinToString("\n")
+    val pdf = turn.pdfs.firstOrNull()
+    val text = if (pdf != null) listOf(pdf.said, pdf.text, pdf.name).filter { it.isNotBlank() }.joinToString("\n") else listOf(turn.text.replace("**", "")).plus(asks).filter { it.isNotBlank() }.joinToString("\n")
     (ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText(t("assistant.name"), text))
 }
 
@@ -508,6 +604,23 @@ object AiWork {
     private fun forModel(lines: List<Recap.Line>, meFirst: String = "", direct: Boolean = false) = AiBrain.forModel(lines, meFirst, direct)
 
     private fun language() = languageInfo(Words.language).name
+
+    /** The messages that say it, as points, for a phone without the model. */
+    fun found(asked: Scope.Intent.Ask, subject: AiChatStore.Subject?, chats: List<uniffi.parley_core.ChatRow>, meName: String): List<Recap.Point> {
+        val scoped = if (subject == null) chats else chats.filter { it.id == subject.id || (subject.kind == "person" && subject.id in it.memberIds) }
+        val pool = scoped.flatMap { linesOf(it, meName).first.takeLast(SEARCH_PER_CHAT) }
+        // A plan with the change that came to it later, as one.
+        val near = Recap.withChanges(Scope.findLines(asked.question, pool, 3, listOfNotNull(subject?.name)), pool)
+        return Recap.tidy(near.map { Recap.Point(it.text, listOf(it.id), null) }, near, meName)
+    }
+    /** A quick recap without the model: the points, and what waits on one. */
+    fun quick(subject: AiChatStore.Subject?, chats: List<uniffi.parley_core.ChatRow>, meName: String): Pair<List<Recap.Point>, List<Recap.Point>> {
+        val lines = if (subject != null) chats.filter { it.id == subject.id || (subject.kind == "person" && subject.id in it.memberIds) }.flatMap { linesOf(it, meName).first.takeLast(PERSON_LINES) }
+        else chats.filter { it.unread > 0 }.flatMap { c -> linesOf(c, meName).first.takeLast(c.unread) }
+        val given = AiBrain.worthReading(lines)
+        val r = Recap.quick(given, meName)
+        return Recap.tidy(r.points, given, meName) to Recap.tidy(r.asks, given, meName)
+    }
 
     suspend fun reply(
         turnId: String, words: String, intent: Scope.Intent, subject: AiChatStore.Subject?, history: List<Pair<String, String>>,

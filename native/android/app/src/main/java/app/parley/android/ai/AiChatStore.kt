@@ -25,6 +25,9 @@ object AiChatStore {
         val points: List<Recap.Point> = emptyList(),
         val asks: List<Recap.Point> = emptyList(),
         val stopped: Boolean = false,
+        /** The places in one's PDFs that answer (PdfAsk), and how many PDFs were left out for not being on this phone. */
+        val pdfs: List<PdfHit> = emptyList(),
+        val more: Int = 0,
     )
 
     private const val KEY = "parley.ai.chat"
@@ -68,11 +71,13 @@ object AiChatStore {
 
     private fun json(t: Turn) = JSONObject().put("id", t.id).put("user", t.user).put("text", t.text).put("at", t.at).put("stopped", t.stopped)
         .put("points", points(t.points)).put("asks", points(t.asks))
+        .apply { if (t.pdfs.isNotEmpty()) put("pdfs", JSONArray(t.pdfs.map { it.json() })); if (t.more > 0) put("more", t.more) }
         .apply { t.subject?.let { s -> put("subject", JSONObject().put("id", s.id).put("kind", s.kind).put("name", s.name).put("hue", s.hue).put("photo", s.photo)) } }
 
     private fun turn(o: JSONObject) = Turn(
         id = o.optString("id"), user = o.optBoolean("user"), text = o.optString("text"), at = o.optLong("at"), stopped = o.optBoolean("stopped"),
         subject = o.optJSONObject("subject")?.let { Subject(it.optString("id"), it.optString("kind"), it.optString("name"), it.optInt("hue"), it.optString("photo")) },
         points = points(o.optJSONArray("points")), asks = points(o.optJSONArray("asks")),
+        pdfs = o.optJSONArray("pdfs")?.let { a -> (0 until a.length()).map { PdfHit.of(a.getJSONObject(it)) } } ?: emptyList(), more = o.optInt("more"),
     )
 }

@@ -1128,7 +1128,8 @@ self.addEventListener("fetch", (event) => {
   }
   // The face unlock's code and models (public/face/<version>/, lib/face/engine.ts): kept once fetched and never fetched again,
   // since a version's files never change, so the lock screen knows a face with no network.
-  if (url.pathname.startsWith("/face/")) {
+  // So is the reader that finds an answer in a PDF (public/pdf/<version>/, lib/pdf-ask.ts), which works with no network then.
+  if (url.pathname.startsWith("/face/") || url.pathname.startsWith("/pdf/")) {
     event.respondWith(faceFile(request));
     return;
   }
