@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.28.0",
-  "code": 50,
+  "name": "2.29.0",
+  "code": 51,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Uses less battery and data when Parley isn't on screen\n• Photos set to wait for a tap now wait on contact pages and in shared media too\n• Says so when something couldn't be saved\n• Videos show their picture before they play\n• Messages at the top of the screen show over open drawers\n• Lots of small fixes to how screens look and move"
+    "en-GB": "• Money: see who owes who, split bills, log part payments\n• A calendar for your chats\n• Send a photo to a friend's home screen\n• Animated invites, cards and gifts for plans\n• Find photos of you in your chats\n• Messages no longer get stuck on \"sending\"\n• Your chats are now encrypted on your phone too\n• Lots of fixes and smoother sliders"
   }
 }
