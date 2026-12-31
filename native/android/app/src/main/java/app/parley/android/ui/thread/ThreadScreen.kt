@@ -208,6 +208,14 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     LaunchedEffect(chatId, limit) {
         lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { repo.messages(chatId, limit).collect { messages = it } }
     }
+    // Whatever is sent from here can be taken back for a few seconds (Moments.kt UndoSend); not what was there when the chat opened.
+    val newestRow = messages.lastOrNull()
+    val firstSeen = remember(chatId) { arrayOfNulls<String>(1) }
+    LaunchedEffect(newestRow?.id) {
+        val m = newestRow ?: return@LaunchedEffect
+        if (firstSeen[0] == null) { firstSeen[0] = m.id; return@LaunchedEffect }
+        if (m.mine && m.kind != "system" && m.kind != "pin" && !m.deleted && repo.chat(chatId) != null && (m.ticks == "sending" || Math.abs(System.currentTimeMillis() - m.createdAt) < 3000)) UndoSend.sent(chatId, m.id, if (m.kind == "text" && !m.viewOnce && !app.parley.android.data.Ledger.isMoney(m)) m.body else null)
+    }
     val typingAll by repo.typing.collectAsStateWithLifecycle()
     val typing = typingAll[chatId].orEmpty()
     val preparingAll by repo.preparing.collectAsStateWithLifecycle()
@@ -856,7 +864,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             // The item asked about goes with these words (meta.product), sealed with them.
                             BusinessAsk.asks.remove(chatId)
                             try { repo.engine.sendKind(chatId, "text", text, org.json.JSONObject().put("product", ask).toString(), replyTo?.id) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")) }
-                        } else UndoSend.sent(chatId, repo.send(chatId, text, replyTo?.id, ids, all, quiet, moment) ?: run { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")); null }, text)
+                        } else if (repo.send(chatId, text, replyTo?.id, ids, all, quiet, moment) == null) app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent"))
                         replyTo = null
                         if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
                     },
@@ -2242,7 +2250,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                 val done = voiceTake.finish()
                 if (done != null) {
                     val id = repo.sendVoice(chatId, done, reply, moment, once)
-                    if (id == null) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) else UndoSend.sent(chatId, id)
+                    if (id == null) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
                 } else rs.hint++
             }
             rs.phase = RecPhase.Idle

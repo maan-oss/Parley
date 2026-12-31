@@ -1013,7 +1013,7 @@ export async function commit(op: Op, clientId: string): Promise<Result> {
 
 // Opens a view once photo or video. Refused if this person has opened it before, on any device. On success
 // the media route serves the file to them one time, in the next minute.
-export async function openViewOnceMessage(messageId: string): Promise<Result<{ src: string; kind: "image" | "video" | "text" }>> {
+export async function openViewOnceMessage(messageId: string): Promise<Result<{ src: string; kind: "image" | "video" | "voice" | "text" }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
   if (typeof messageId !== "string" || messageId.length > 100) return failure("media.viewOnceGone");

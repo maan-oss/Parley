@@ -12,6 +12,7 @@ import { PhoneGlyph as Phone } from "./call-glyphs";
 import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CalendarGlyph, CalendarGlyphSolid, MoneyGlyph, MoneyGlyphSolid, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
+import { useVoiceStarted } from "./voice-on";
 import { useApp, useCallView, useGroupView, useShownLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { checkWaitingNow, markOpened, serverAheadAtOpen, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
 import { dropEarlyUpdate, finishUpdate, startUpdate, updateMissedLately } from "./updating";
@@ -47,6 +48,7 @@ import { LinkBrowserHost } from "./link-browser-host";
 import { revealTab, screenArea, screensDrawn } from "./tab-reveal";
 
 // Bump to share's sheet loads the first time a bump starts.
+const VoiceMini = lazyPart(() => import("./voice-mini"));
 const BumpSheet = lazyPart(() => import("./bump").then((m) => m.BumpSheet));
 // The Accounts sheet, adding an account and the switch's veil (accounts.tsx) load once the app has drawn.
 const AccountsHost = lazyPart(() => import("./accounts").then((m) => m.AccountsHost));
@@ -134,6 +136,11 @@ function badgeName(t: Translate, href: string, label: string, count: number) {
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(href + "/");
+}
+
+// A voice message still playing after its chat was left (voice-mini.tsx), its code fetched the first time one is played.
+function SaysOn({ pathname }: { pathname: string }) {
+  return useVoiceStarted() ? <VoiceMini pathname={pathname} /> : null;
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -318,6 +325,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <main ref={mainRef} data-screens className="relative flex min-h-0 min-w-0 flex-1 flex-col" style={{ "--pane-w": `${paneWidth}px` } as CSSProperties}>
             <CallMini />
             <GroupCallMini />
+            <SaysOn pathname={pathname} />
             {children}
           </main>
         </div>

@@ -2,10 +2,10 @@
 import { putKeysAway } from "@/lib/keyboard-viewport";
 
 import { blockedBy, ensureDevice } from "./permission-store";
-import { AnimatePresence, type MotionValue, useIsPresent, useTransform } from "motion/react";
+import { type MotionValue, useIsPresent, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type Ref } from "react";
-import { ChevronLeft, ChevronUp, Lock, Pause, Play, Square, Trash2 } from "lucide-react";
+import { ChevronLeft, Trash2 } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -13,12 +13,15 @@ import { failure, type Failure } from "@/lib/i18n/errors";
 import { fadeFast, spring } from "./ui";
 import { useI18n } from "./i18n";
 import { startTranscript, type Transcript } from "./transcript";
+import { RecordRings, TrimWave, useTakePlayer } from "./record-side";
+import { dropTake, keepTake, keptTake } from "@/lib/takes";
+import type { Id } from "@/lib/types";
 
 // Recording a voice message, as in WhatsApp. On a phone: hold the microphone to record and let go to send; slide
 // towards the start of the line to cancel, or up to lock, which frees the finger and leaves Delete, Stop and Send.
 // With a mouse or the keyboard: one click starts a locked recording, one click on Send ends and sends it. Stop
-// (on a locked recording) ends it for a listen first: play, delete or send. A recording stops by itself just
-// under the 100 MB a file may be.
+// (on a locked recording) pauses it: heard, cut at either end, gone on with, deleted or sent (record-side.tsx). A recording
+// stops by itself just under the 100 MB a file may be. One left unsent waits in its chat, on this device (lib/takes.ts).
 
 const VOICE_MAX_BYTES = 99.5 * 1024 * 1024;
 // Voice messages are speech, so they go as mono Opus at 24 kbps where the browser records Opus (Chrome, Edge, Firefox,
@@ -37,11 +40,13 @@ function voiceRecorder(stream: MediaStream): MediaRecorder {
 }
 const BARS = 30;
 
+type Piece = { blob: Blob; duration: number; levels: number[]; transcript?: string };
+
 type RecorderPhase =
   | { phase: "idle" }
   | { phase: "starting"; mode: "hold" | "locked" }
   | { phase: "recording"; mode: "hold" | "locked"; startedAt: number }
-  | { phase: "review"; blob: Blob; url: string; duration: number; wave: number[]; transcript?: string };
+  | { phase: "review"; blob: Blob; url: string; duration: number; levels: number[]; wave: number[]; transcript?: string };
 
 export interface VoiceNote {
   blob: Blob;
@@ -49,6 +54,8 @@ export interface VoiceNote {
   wave: number[];
   // The words said in it, when the browser could write them down (transcript.ts).
   transcript?: string;
+  // Opens once for each person, then goes.
+  once?: boolean;
 }
 
 // The microphone's refusal in words: blocked, missing, or a browser (or plain http) that can't record.
@@ -82,6 +89,7 @@ export function useVoiceRecorder({
   onLimit,
   transcribe = null,
   bars = BARS,
+  chatId,
 }: {
   onSend: (note: VoiceNote) => void;
   onProblem: (problem: Failure) => void;
@@ -90,6 +98,8 @@ export function useVoiceRecorder({
   transcribe?: string | null;
   // How many bars the finished recording's waveform has (a voice status shows more than a voice message).
   bars?: number;
+  // The chat it is for: what is left unsent waits there. A status has none.
+  chatId?: Id;
 }) {
   const barsRef = useRef(bars);
   useEffect(() => {
@@ -113,7 +123,10 @@ export function useVoiceRecorder({
     // The finger came up before the microphone was ready.
     released: boolean;
     transcript: Transcript | null;
+    // What was recorded before a pause, which this goes on from.
+    before: Piece | null;
   } | null>(null);
+  const level = useRef(0);
   const live = useRef(state);
   useEffect(() => {
     live.current = state;
@@ -123,6 +136,7 @@ export function useVoiceRecorder({
     callbacks.current = { onSend, onProblem, onLimit, transcribe };
   });
 
+  const gone = useRef(false);
   const teardown = useCallback(() => {
     const r = rec.current;
     if (!r) return;
@@ -134,21 +148,89 @@ export function useVoiceRecorder({
   }, []);
 
   useEffect(
-    () => () => {
-      const r = rec.current;
-      r?.transcript?.cancel();
-      if (r?.recorder && r.recorder.state !== "inactive") {
-        r.then = "cancel";
-        r.recorder.stop();
+    () => {
+      // Come back to a page kept as it was: what waited here has its sound again.
+      if (gone.current) {
+        const s = live.current;
+        if (s.phase === "review") queueMicrotask(() => setState((now) => (now.phase === "review" ? { ...now, url: URL.createObjectURL(now.blob) } : now)));
       }
+      gone.current = false;
+      return () => {
+      gone.current = true;
+      const r = rec.current;
+      // Left while it recorded: what there is so far waits in the chat (onstop keeps it).
+      if (r?.recorder && r.recorder.state !== "inactive") {
+        if (r.then !== "cancel") r.then = "review";
+        r.recorder.stop();
+        return;
+      }
+      r?.transcript?.cancel();
       teardown();
+      };
     },
     [teardown],
   );
 
+  // One left here before, paused.
+  useEffect(() => {
+    if (!chatId) return;
+    let here = true;
+    void (async () => {
+      let k = await keptTake(chatId);
+      if (k?.tail) {
+        // Cut short by a closed tab: whatever of it was written is one recording again.
+        const { joinSound } = await import("@/lib/media/cut-sound");
+        const one = await joinSound([k.blob, k.tail].filter((b) => b.size).map((blob) => ({ blob }))).catch(() => null);
+        k = one ? { blob: one.blob, duration: one.seconds, levels: k.levels, transcript: k.transcript } : k.blob.size ? { ...k, tail: undefined } : null;
+        if (k) void keepTake(chatId, k);
+        else void dropTake(chatId);
+      }
+      if (here && k && live.current.phase === "idle" && !rec.current) setState({ phase: "review", blob: k.blob, url: URL.createObjectURL(k.blob), duration: k.duration, levels: k.levels, wave: toWave(k.levels, 38), transcript: k.transcript });
+    })();
+    return () => {
+      here = false;
+    };
+  }, [chatId]);
+
+  // Another app in front, or the tab hidden on a phone, can have the browser stop the microphone: paused, nothing is lost.
+  useEffect(() => {
+    const hide = () => {
+      const r = rec.current;
+      if (document.visibilityState === "hidden" && r?.recorder?.state === "recording" && window.matchMedia("(pointer: coarse)").matches) {
+        r.then = "review";
+        r.recorder.stop();
+      }
+    };
+    document.addEventListener("visibilitychange", hide);
+    return () => document.removeEventListener("visibilitychange", hide);
+  }, []);
+
+  const showPiece = useCallback((p: Piece) => {
+    setState({ phase: "review", blob: p.blob, url: URL.createObjectURL(p.blob), duration: p.duration, levels: p.levels, wave: toWave(p.levels, 38), transcript: p.transcript });
+  }, []);
+
+  // What is between the two ends of it: cut there, with its levels. The words may tell of what was cut away, so they go.
+  const cutPiece = useCallback(async (p: Piece, [from, to]: [number, number]): Promise<Piece> => {
+    if (from <= 0.001 && to >= 0.999) return p;
+    const { joinSound } = await import("@/lib/media/cut-sound");
+    const cut = await joinSound([{ blob: p.blob, from: from * p.duration, to: to * p.duration }]).catch(() => null);
+    if (!cut) return p;
+    const n = p.levels.length;
+    return { blob: cut.blob, duration: cut.seconds, levels: p.levels.slice(Math.floor(from * n), Math.ceil(to * n)) };
+  }, []);
+
+  const give = useCallback(
+    async (p: Piece, cut: [number, number], once: boolean) => {
+      const piece = await cutPiece(p, cut);
+      if (chatId) void dropTake(chatId);
+      callbacks.current.onSend({ blob: piece.blob, duration: Math.max(1, Math.round(piece.duration)), wave: toWave(piece.levels, barsRef.current), transcript: piece.transcript, ...(once ? { once } : {}) });
+    },
+    [chatId, cutPiece],
+  );
+
   const start = useCallback(
-    async (mode: "hold" | "locked") => {
-      if (live.current.phase !== "idle") return;
+    async (mode: "hold" | "locked", before: Piece | null = null) => {
+      if (live.current.phase !== "idle" && !before) return;
       // The keys go as the recording starts (WhatsApp's way): nothing is typed while it runs, and they'd cover its bar.
       putKeysAway();
       if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
@@ -165,7 +247,7 @@ export function useVoiceRecorder({
       // Held from here, before anything is awaited: a finger that lifts while the microphone is still being asked for (a
       // quick tap, which only switches the button) marks it released, and nothing is recorded. Taken only after the
       // question below, the lift found nothing to stop, and the recording started anyway and ran on with nobody holding it.
-      const r = { recorder: null, stream: null, ctx, raf: 0, timer: 0, chunks: [] as Blob[], bytes: 0, levels: [] as number[], startedAt: 0, then: "send" as const, transcript: null as Transcript | null, released: false };
+      const r = { recorder: null, stream: null, ctx, raf: 0, timer: 0, chunks: [] as Blob[], bytes: 0, levels: [] as number[], startedAt: 0, then: "send" as const, transcript: null as Transcript | null, released: false, before };
       rec.current = r as NonNullable<typeof rec.current>;
       // The first time, what the microphone is for, before the browser asks (permission-store.ts). A hold has to be made
       // again after that question, which took the hold away.
@@ -177,13 +259,14 @@ export function useVoiceRecorder({
       }
       setState({ phase: "starting", mode });
       setLevels([]);
-      setElapsed(0);
+      setElapsed(before ? Math.floor(before.duration) : 0);
       let stream: MediaStream;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: { ideal: 1 } } });
       } catch (err) {
         teardown();
-        setState({ phase: "idle" });
+        if (before) showPiece(before);
+        else setState({ phase: "idle" });
         // Blocked: the sheet that says how to allow it, rather than a line of red.
         if (!blockedBy(err, "mic")) callbacks.current.onProblem(micProblem(err));
         return;
@@ -200,10 +283,17 @@ export function useVoiceRecorder({
       current.transcript = callbacks.current.transcribe ? startTranscript(callbacks.current.transcribe) : null;
       const recorder = voiceRecorder(stream);
       current.recorder = recorder;
+      let kept = 0;
       recorder.ondataavailable = (e) => {
         if (!e.data.size) return;
         current.chunks.push(e.data);
         current.bytes += e.data.size;
+        // Written down every couple of seconds as it goes, so a closed tab or a flat battery loses no more than that.
+        if (chatId && Date.now() - kept > (current.bytes > 1e6 ? 8000 : 1500)) {
+          kept = Date.now();
+          const secs = (before?.duration ?? 0) + (kept - current.startedAt) / 1000;
+          void keepTake(chatId, { blob: before?.blob ?? new Blob([]), tail: new Blob(current.chunks, { type: recorder.mimeType || "audio/webm" }), duration: secs, levels: [...(before?.levels ?? []), ...current.levels], transcript: before?.transcript });
+        }
         if (current.bytes >= VOICE_MAX_BYTES && recorder.state === "recording") {
           current.then = "review";
           recorder.stop();
@@ -211,15 +301,14 @@ export function useVoiceRecorder({
         }
       };
       recorder.onstop = () => {
-        const duration = Math.max(1, Math.round((Date.now() - current.startedAt) / 1000));
+        const seconds = Math.max(0.2, (Date.now() - current.startedAt) / 1000);
         const blob = new Blob(current.chunks, { type: recorder.mimeType || "audio/webm" });
-        const wave = toWave(current.levels, barsRef.current);
-        const then = current.then;
-        const transcript = current.transcript;
+        const { then, transcript, before: earlier } = current;
         current.transcript = null;
         teardown();
         if (then === "cancel" || current.chunks.length === 0) {
           transcript?.cancel();
+          if (chatId) void dropTake(chatId);
           setState({ phase: "idle" });
           return;
         }
@@ -227,10 +316,22 @@ export function useVoiceRecorder({
         const words = transcript ? transcript.finish() : Promise.resolve("");
         if (then === "send") {
           setState({ phase: "idle" });
-          void words.then((text) => callbacks.current.onSend({ blob, duration, wave, transcript: text || undefined }));
-          return;
+          if (chatId) void dropTake(chatId);
         }
-        void words.then((text) => setState({ phase: "review", blob, url: URL.createObjectURL(blob), duration, wave, transcript: text || undefined }));
+        void (async () => {
+          const said = [earlier?.transcript, await words].filter(Boolean).join(" ");
+          let piece: Piece = { blob, duration: seconds, levels: current.levels, transcript: said || undefined };
+          if (earlier) {
+            // One recording out of the two. Should this browser not manage it, what was there before is not lost.
+            const { joinSound } = await import("@/lib/media/cut-sound");
+            const one = await joinSound([{ blob: earlier.blob }, { blob }]).catch(() => null);
+            piece = one ? { blob: one.blob, duration: one.seconds, levels: [...earlier.levels, ...current.levels], transcript: said || undefined } : earlier;
+          }
+          if (then === "send") return give(piece, [0, 1], false);
+          if (chatId) void keepTake(chatId, piece);
+          // A page left can be kept as it was, and come back to: it is there, paused.
+          showPiece(piece);
+        })();
       };
       // The sound level, about twelve times a second, for the moving waveform.
       if (ctx) {
@@ -250,9 +351,10 @@ export function useVoiceRecorder({
               let sum = 0;
               for (const v of data) sum += ((v - 128) / 128) ** 2;
               // Loudness on a gentle curve, so quiet speech still shows and a shout doesn't flatten the rest.
-              const level = Math.min(1, Math.pow(Math.sqrt(sum / data.length) * 4, 0.7));
-              current.levels.push(level);
-              setLevels((l) => (l.length > 120 ? [...l.slice(-80), level] : [...l, level]));
+              const loud = Math.min(1, Math.pow(Math.sqrt(sum / data.length) * 4, 0.7));
+              current.levels.push(loud);
+              level.current = loud;
+              setLevels((l) => (l.length > 120 ? [...l.slice(-80), loud] : [...l, loud]));
             }
             current.raf = requestAnimationFrame(sample);
           };
@@ -265,10 +367,10 @@ export function useVoiceRecorder({
       recorder.start(250);
       // A firm knock the moment the microphone is listening, and again as it stops (lib/haptics.ts).
       haptic("rigid");
-      current.timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - current.startedAt) / 1000)), 250);
+      current.timer = window.setInterval(() => setElapsed(Math.floor((before?.duration ?? 0) + (Date.now() - current.startedAt) / 1000)), 250);
       setState({ phase: "recording", mode, startedAt: current.startedAt });
     },
-    [teardown],
+    [teardown, chatId, give, showPiece],
   );
 
   // Ends a recording: "send" sends it, "review" keeps it to listen to first, "cancel" throws it away.
@@ -293,14 +395,31 @@ export function useVoiceRecorder({
     setState((s) => (s.phase === "recording" || s.phase === "starting" ? { ...s, mode: "locked" } : s));
   }, []);
 
-  const sendReview = useCallback(() => {
-    const s = live.current;
-    if (s.phase !== "review") return;
-    // The composer makes its own preview of the note, so the review's copy is no longer needed.
-    URL.revokeObjectURL(s.url);
-    setState({ phase: "idle" });
-    callbacks.current.onSend({ blob: s.blob, duration: s.duration, wave: s.wave, transcript: s.transcript });
-  }, []);
+  const sendReview = useCallback(
+    (cut: [number, number] = [0, 1], once = false) => {
+      const s = live.current;
+      if (s.phase !== "review") return;
+      // The composer makes its own preview of the note, so the review's copy is no longer needed.
+      URL.revokeObjectURL(s.url);
+      setState({ phase: "idle" });
+      void give(s, cut, once);
+    },
+    [give],
+  );
+
+  // On from where it was paused, less what was cut away.
+  const more = useCallback(
+    async (cut: [number, number] = [0, 1]) => {
+      const s = live.current;
+      if (s.phase !== "review") return;
+      const piece = await cutPiece(s, cut);
+      URL.revokeObjectURL(s.url);
+      await start("locked", piece);
+      // Not allowed the microphone after all: it is there as it was.
+      if (!rec.current && live.current.phase === "review") showPiece(piece);
+    },
+    [cutPiece, start, showPiece],
+  );
 
   // Leaving the screen while a take is still being reviewed frees its sound.
   useEffect(
@@ -315,10 +434,11 @@ export function useVoiceRecorder({
     const s = live.current;
     if (s.phase !== "review") return;
     URL.revokeObjectURL(s.url);
+    if (chatId) void dropTake(chatId);
     setState({ phase: "idle" });
-  }, []);
+  }, [chatId]);
 
-  return { state, levels, elapsed, start, stop, lock, sendReview, discardReview };
+  return { state, levels, level, elapsed, start, stop, lock, sendReview, discardReview, more };
 }
 
 function clockOf(sec: number, number: (n: number) => string) {
@@ -369,33 +489,9 @@ export function HoldBar({ elapsed, dragX, starting }: { elapsed: number; dragX: 
   );
 }
 
-// Above the held microphone: a lock that rises as the finger slides up.
-export function LockPill({ dragY }: { dragY: MotionValue<number> }) {
-  const { t } = useI18n();
-  const lift = useTransform(dragY, [-90, 0], [-18, 0]);
-  const glow = useTransform(dragY, [-90, -10], [1, 0.55]);
-  return (
-    <motion.div
-      initial={{ opacity: 0, transform: "translateY(16px) scale(0.8)" }}
-      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-      exit={{ opacity: 0, transform: "translateY(10px) scale(0.85)", transition: fadeFast }}
-      transition={spring}
-      aria-label={t("thread.voice.lockHint")}
-      role="img"
-      className="glass-strong pointer-events-none absolute end-1.5 bottom-[calc(100%+14px)] flex h-[92px] w-11 flex-col items-center justify-start gap-1 rounded-full pt-3 shadow-[0_14px_30px_-14px_rgb(0_0_0/0.5)]"
-      data-lock-pill
-    >
-      <motion.span style={{ y: lift, opacity: glow }} className="grid place-items-center">
-        <Lock size={18} strokeWidth={2} />
-      </motion.span>
-      <ChevronUp size={16} className="mt-auto mb-3 animate-bounce text-muted-foreground" />
-    </motion.div>
-  );
-}
-
-// A locked recording (or one started with a click): Delete, the time and the live waveform, Stop to listen first.
-// Send sits where the microphone was, outside this bar.
-export function LockedBar({ elapsed, levels, onDelete, onStop }: { elapsed: number; levels: number[]; onDelete: () => void; onStop: () => void }) {
+// A locked recording (or one started with a click): Delete, the time and the live waveform. Pause stands over Send
+// (record-side.tsx RecordSide), and Send where the microphone was, both outside this bar.
+export function LockedBar({ elapsed, levels, onDelete }: { elapsed: number; levels: number[]; onDelete: () => void }) {
   const { t, format } = useI18n();
   return (
     // Delete close beside the recording, and the recording itself one long track (the time, then its sound filling the rest),
@@ -409,82 +505,36 @@ export function LockedBar({ elapsed, levels, onDelete, onStop }: { elapsed: numb
         <span className="w-10 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
         <LiveWave levels={levels} className="h-8 text-foreground/70" />
         <span className="sr-only" role="status">{t("thread.voice.locked")}</span>
-        <button type="button" aria-label={t("thread.voice.stop")} title={t("thread.voice.stop")} onClick={onStop} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-(--call-end) transition-[background-color,transform] hover:bg-(--call-end)/10 active:scale-[0.92]">
-          <span className="grid size-[22px] place-items-center rounded-full ring-2 ring-current">
-            <Square size={9} fill="currentColor" strokeWidth={0} />
-          </span>
-        </button>
       </div>
     </div>
   );
 }
 
-// After Stop: listen, then delete or send.
-export function ReviewBar({ url, duration, wave, onDelete }: { url: string; duration: number; wave: number[]; onDelete: () => void }) {
-  const { t, format } = useI18n();
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const raf = useRef(0);
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(raf.current);
-      audio.current?.pause();
-    },
-    [],
-  );
-  const toggle = () => {
-    if (!audio.current) {
-      const a = new Audio(url);
-      a.onended = () => {
-        cancelAnimationFrame(raf.current);
-        setPlaying(false);
-        setProgress(0);
-      };
-      audio.current = a;
+// Paused: heard, cut at either end, deleted or sent.
+export function ReviewBar({ url, duration, wave, onDelete, cut, onCut }: { url: string; duration: number; wave: number[]; onDelete: () => void; cut: [number, number]; onCut: (cut: [number, number]) => void }) {
+  const { t } = useI18n();
+  const audio = useRef<{ url: string; el: HTMLAudioElement } | null>(null);
+  const media = useCallback(() => {
+    if (audio.current?.url !== url) {
+      audio.current?.el.pause();
+      audio.current = { url, el: new Audio(url) };
     }
-    const a = audio.current;
-    if (playing) {
-      a.pause();
-      cancelAnimationFrame(raf.current);
-      setPlaying(false);
-      return;
-    }
-    void a.play().then(
-      () => {
-        setPlaying(true);
-        const frame = () => {
-          const d = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : duration;
-          setProgress(Math.min(1, a.currentTime / d));
-          raf.current = requestAnimationFrame(frame);
-        };
-        raf.current = requestAnimationFrame(frame);
-      },
-      () => setPlaying(false),
-    );
-  };
-  const shown = playing || progress > 0 ? Math.round(progress * duration) : duration;
+    return audio.current!.el;
+  }, [url]);
+  useEffect(() => () => audio.current?.el.pause(), []);
+  const play = useTakePlayer(media, duration, cut);
   return (
-    // As while recording: Delete close beside it, and the recording one long track to play it back from, its sound filling it.
-    <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1" data-voice-review>
+    <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-1 ps-0.5" data-voice-review>
       <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full glass-tile ps-1 pe-3">
-      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full glass-tile transition-[background-color,transform] hover:bg-foreground/[0.13] active:scale-[0.92]">
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
-            {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ms-0.5" />}
-          </motion.span>
-        </AnimatePresence>
-      </button>
-      <div aria-hidden className="flex h-8 min-w-0 flex-1 items-center justify-between gap-[2px]">
-        {wave.map((v, i) => (
-          <span key={i} className={cn("w-[3px] shrink-0 rounded-full transition-colors duration-150", (i + 0.5) / wave.length <= progress ? "bg-foreground" : "bg-foreground/30")} style={{ height: `${Math.max(14, v * 100)}%` }} />
-        ))}
-      </div>
-      <span className="w-9 shrink-0 text-end text-[13px] tabular-nums text-muted-foreground" dir="ltr">{clockOf(shown, format.number)}</span>
-      </div>
+      <TrimWave seconds={duration} cut={cut} onCut={duration > 1.3 ? onCut : undefined} playing={play.playing} at={play.at} onPlay={play.toggle} onSeek={play.seek}>
+        <div aria-hidden className="flex h-full items-center justify-between gap-[2px]">
+          {wave.map((v, i) => (
+            <span key={i} className={cn("max-w-[3px] min-w-px flex-1 rounded-full transition-colors duration-150", (i + 0.5) / wave.length <= play.at ? "bg-foreground" : "bg-foreground/40")} style={{ height: `${Math.max(12, v * 66)}%` }} />
+          ))}
+        </div>
+      </TrimWave>
     </div>
   );
 }
@@ -492,7 +542,8 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
 // The send button for a recording, where the microphone was. It takes a ref, so AnimatePresence can lift it out
 // of the row while it leaves. A video message names itself with `label`. With `autoFocus` it takes the focus as it
 // appears, so Enter or Space sends a recording started from the keyboard.
-export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: () => void; ref?: Ref<HTMLButtonElement>; label?: string; autoFocus?: boolean }) {
+// `rings`: it is still recording; they swell about it with the voice.
+export function SendVoiceButton({ onClick, ref, label, autoFocus, rings }: { onClick: () => void; ref?: Ref<HTMLButtonElement>; label?: string; autoFocus?: boolean; rings?: () => number }) {
   const { t } = useI18n();
   const name = label ?? t("thread.voice.send");
   // Called back while it was still leaving (a new recording straight after one was cancelled), it's the same button
@@ -524,6 +575,11 @@ export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: (
       transition={spring}
       className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-[0.92]"
     >
+      {rings && (
+        <span className="absolute inset-0 -z-10 scale-[0.72]">
+          <RecordRings level={rings} />
+        </span>
+      )}
       <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />
     </motion.button>
   );

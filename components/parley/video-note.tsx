@@ -2,7 +2,8 @@
 
 import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { stopVoice } from "./voice-play";
+import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Download, Pause, Play, VolumeX } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Message } from "@/lib/types";
@@ -81,6 +82,9 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
   const share = useMotionValue(0);
   const offset = useTransform(share, (v) => 100 - v * 100);
   const pressedAt = useRef(0);
+  // A finger on the ring takes it to a moment, going round with it; the click that ends it is not a tap.
+  const turning = useRef<{ id: number; last: number } | null>(null);
+  const turned = useRef(false);
   // While it grows to play, the chat follows it so it never grows under the composer.
   const growing = useRef(false);
   const big = mode !== "loop";
@@ -183,6 +187,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
     }
     // From the start, with sound. Asked inside the tap, so the browser lets the sound play.
     claim(id, () => stopRef.current());
+    stopVoice();
     v.pause();
     v.loop = false;
     v.muted = false;
@@ -201,6 +206,32 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
       stopRef.current();
     });
   };
+
+  const go = (f: number) => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.currentTime = f * (Number.isFinite(v.duration) && v.duration > 0 ? v.duration : length || 1);
+    share.set(f);
+    setAt(Math.floor(v.currentTime));
+  };
+  const turnOf = (e: { clientX: number; clientY: number }) => {
+    const r = boxRef.current!.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width / 2;
+    const y = e.clientY - r.top - r.height / 2;
+    const a = Math.atan2(x, -y) / (2 * Math.PI);
+    return { f: a < 0 ? a + 1 : a, far: Math.hypot(x, y) / (r.width / 2) };
+  };
+  // An answer to a moment of it, pressed (messages.tsx playMoment): it plays from there.
+  const fromMoment = useEffectEvent((at: number) => {
+    if (mode === "loop") toggle();
+    if (videoRef.current) videoRef.current.currentTime = at;
+  });
+  useEffect(() => {
+    const el = boxRef.current?.parentElement;
+    const hear = (e: Event) => fromMoment((e as CustomEvent<number>).detail);
+    el?.addEventListener("parley:moment", hear);
+    return () => el?.removeEventListener("parley:moment", hear);
+  }, []);
 
   // The speed: 1×, 1.5× or 2×, from the button over the note. Shown while it plays or is paused, not while it loops.
   const cycleRate = () => {
@@ -268,9 +299,31 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
             aria-describedby={`${id}-about`}
             onPointerDown={(e) => {
               pressedAt.current = e.pointerType === "mouse" ? 0 : performance.now();
+              turned.current = false;
+              if (mode === "loop" || e.button !== 0) return;
+              const { f, far } = turnOf(e);
+              if (far < 0.78) return;
+              e.stopPropagation();
+              e.currentTarget.setPointerCapture?.(e.pointerId);
+              turning.current = { id: e.pointerId, last: f };
+              turned.current = true;
+              go(f);
             }}
+            onPointerMove={(e) => {
+              const g = turning.current;
+              if (!g || g.id !== e.pointerId) return;
+              e.stopPropagation();
+              const { f } = turnOf(e);
+              // Not over the top: past the end it stays at the end.
+              g.last = g.last > 0.8 && f < 0.3 ? 0.995 : g.last < 0.2 && f > 0.7 ? 0 : f;
+              go(g.last);
+            }}
+            onPointerUp={() => (turning.current = null)}
+            onPointerCancel={() => (turning.current = null)}
+            style={mode === "loop" ? undefined : { touchAction: "none" }}
             onClick={(e) => {
               // A long press opens the message's menu; the click that ends it isn't a tap on the clip.
+              if (turned.current) return void (turned.current = false);
               if (pressedAt.current && performance.now() - pressedAt.current > 420) return;
               e.stopPropagation();
               toggle();

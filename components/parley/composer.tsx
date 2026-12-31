@@ -56,8 +56,12 @@ import { compressVideo } from "@/lib/media/video-compress";
 
 // Every file in a message is encrypted before it goes up (lib/e2e/media.ts).
 const uploadMessageBlob = (id: string, blob: Blob, opts: Parameters<typeof uploadBlobRaw>[2] = {}) => uploadBlobRaw(id, blob, { ...opts, encrypt: true, forMessage: true });
-import { HoldBar, LockPill, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecorder, type VoiceNote } from "./voice-recorder";
-import { RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMode, useVideoNoteRecorder, type VideoNoteTake } from "./video-note-recorder";
+import { LockPill, RecordRings, RecordSide } from "./record-side";
+import { HoldBar, LockedBar, ReviewBar, SendVoiceButton, useVoiceRecorder, type VoiceNote } from "./voice-recorder";
+import { UndoSend, type JustSent } from "./undo-send";
+import { MomentMark } from "./messages";
+import { pauseVoice as pauseVoicePlayer, voiceNow } from "./voice-play";
+import { NoteReview, RecordFace, VideoLockedBar, VideoNoteStage, setRecordMode, useRecordMode, useVideoNoteRecorder, type VideoNoteTake } from "./video-note-recorder";
 import { useI18n } from "./i18n";
 import { useMemberTags } from "./member-tags";
 import { SPEECH_LANG } from "./transcript";
@@ -327,7 +331,7 @@ let emojiUsed = false;
 
 export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onCancelEdit, broadcast, darkGlass = false }: Props) {
   "use memo";
-  const { state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
+  const { discardSend, state, act, send, sendWithUpload, scheduleSend, toast, notifyTyping } = useApp();
   // A guest writing from a contact link (guest-chat.tsx) sends words only: no files, voice, stickers or anything from +.
   const wordsOnly = state.me.guest === true;
   const remindEvent = useEventReminder();
@@ -337,10 +341,45 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // A reply to a message in this chat points at it. One to a message in another chat (Message privately) carries a copy.
   const reply = replyTo && replyTo.chatId === chat.id ? replyTo.id : null;
   const quote = replyTo && replyTo.chatId !== chat.id ? quoteOf(replyTo) : null;
+  const answering = replyTo?.id;
+  const [playedTo, setPlayedTo] = useState<{ id: string; at: number } | null>(null);
+  const moment = playedTo && playedTo.id === answering ? playedTo.at : null;
+  useEffect(() => {
+    if (!answering) return;
+    const id = requestAnimationFrame(() => {
+      const said = voiceNow();
+      const note = document.querySelector<HTMLElement>(`[data-video-note="${answering}"]:not([data-note-mode="loop"])`)?.querySelector("video");
+      const at = said?.id === answering ? said.at : (note?.currentTime ?? 0);
+      setPlayedTo(at >= 1 ? { id: answering, at: Math.floor(at) } : null);
+      if (said?.id === answering) pauseVoicePlayer();
+    });
+    return () => cancelAnimationFrame(id);
+  }, [answering]);
+  // What was just sent, while it can still be taken back.
+  const [justSent, setJustSent] = useState<JustSent | null>(null);
+  const sentNow = (id: string | null, words?: string) => {
+    if (id && !broadcast && state.settings.undoSend !== false) setJustSent({ id, words });
+    return id;
+  };
+  const forgetSent = useCallback(() => setJustSent(null), []);
+  const takeBack = (s: JustSent) => {
+    setJustSent(null);
+    haptic("light");
+    // One whose files are still going up stops there; anything else is taken off everyone's copy.
+    const there = state.messages[chat.id]?.find((m) => m.id === s.id);
+    if (there?.ticks === "sending" && there.meta.src?.startsWith("blob:")) discardSend(s.id);
+    else act({ type: "delete", messageId: s.id, forEveryone: true, undo: true });
+    if (s.words && !text.trim()) {
+      setText(s.words);
+      requestAnimationFrame(() => document.querySelector<HTMLElement>("[data-composer-pill] textarea")?.focus({ preventScroll: true }));
+    }
+  };
   // A reply to one photo of an album says which (Meta.replyItem), so its quote shows that photo.
   const withQuote = (input: SendInput): SendInput => {
     let out = quote ? { ...input, meta: { ...(input.meta ?? {}), quote } } : input;
     if (replyPart !== undefined && reply && out.replyToId === reply) out = { ...out, meta: { ...(out.meta ?? {}), replyItem: replyPart } };
+    // To a moment of a voice or video message: the one it was playing at when it was answered.
+    if (moment !== null && reply && out.replyToId === reply) out = { ...out, meta: { ...(out.meta ?? {}), replyAt: moment } };
     return out;
   };
   // Everything sent from here flies into the chat from where it was sent (lib/send-flight.ts): words from the box (armed
@@ -350,7 +389,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     // A send is felt as a light tap, with its own sound (tones.ts), not the sheet-open sound a light tap usually makes.
     haptic("light", false, "send");
     if (!broadcast && input.kind !== "text") armNext(chat.id, placeOrigin());
-    if (!broadcast) return send(chat.id, withQuote(input));
+    if (!broadcast) return sentNow(send(chat.id, withQuote(input)), input.kind === "text" && !input.meta?.viewOnce ? input.body : undefined);
     broadcast.send(input);
     return null;
   };
@@ -850,7 +889,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         window.clearInterval(again);
       }
     };
-    sendWithUpload(chat.id, withQuote(input), told, cleanup);
+    sentNow(sendWithUpload(chat.id, withQuote(input), told, cleanup));
     onCancelReply();
   };
 
@@ -858,18 +897,20 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   const sendVoice = (note: VoiceNote) => {
     const preview = URL.createObjectURL(note.blob);
-    const meta = { duration: note.duration, wave: note.wave, ...(note.transcript ? { transcript: note.transcript } : {}) };
+    // One that opens once says nothing of itself before it is opened: no bars, no words.
+    const meta = { duration: note.duration, ...(note.once ? { viewOnce: true } : { wave: note.wave, ...(note.transcript ? { transcript: note.transcript } : {}) }) };
     sendFiles(
       { kind: "voice", meta: { src: preview, ...meta }, replyToId: reply },
       async (report, signal) => {
         const id = mediaIdFor(note.blob);
-        const res = await uploadMessageBlob(id, note.blob, { signal, onProgress: report });
+        const res = await uploadMessageBlob(id, note.blob, { once: note.once, signal, onProgress: report });
         return res.ok ? { ok: true, meta: { src: `/media/${id}`, ...meta } } : res;
       },
       () => URL.revokeObjectURL(preview),
     );
   };
   const voice = useVoiceRecorder({
+    chatId: broadcast ? undefined : chat.id,
     onSend: sendVoice,
     onProblem: showNotice,
     // A recording is held in memory while it is made, so it stops just under 100 MB (voice-recorder.tsx), not at the 4 GB a
@@ -878,6 +919,17 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     transcribe: state.settings.voiceTranscripts ? SPEECH_LANG[state.settings.language] : null,
   });
   const recState = voice.state;
+  const beginVoice = (mode: "hold" | "locked") => {
+    setVoiceOnce(false);
+    void voice.start(mode);
+  };
+  // Paused: where it is cut, and whether it opens only once.
+  const [cut, setCut] = useState<[number, number]>([0, 1]);
+  const [voiceOnce, setVoiceOnce] = useState(false);
+  const pauseVoice = () => {
+    setCut([0, 1]);
+    voice.stop("review");
+  };
 
   // A video message is a clip marked as one (meta.videoNote). It goes the way a video from the gallery goes (sendClip), so
   // it is sealed the same way. View once is chosen on the locked recorder; a view once note carries no still, as a view
@@ -891,6 +943,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     sendClip(take.blob, once ? null : take.poster, { w: take.side, h: take.side, duration: take.duration, videoNote: true, ...(once ? { viewOnce: true } : {}), ...(thumb ? { thumb } : {}) }, once);
   };
   const note = useVideoNoteRecorder({
+    chatId: broadcast ? undefined : chat.id,
     onSend: (take) => void sendVideoNote(take),
     onProblem: showNotice,
     onLimit: () => toast(t("thread.videoNote.limitSent")),
@@ -924,7 +977,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const startAsked = useEffectEvent((kind: "voice" | "video") => {
     router.replace(pathname);
     if (kind === "video") void note.start("locked");
-    else void voice.start("locked");
+    else beginVoice("locked");
   });
   useEffect(() => {
     if (!autoRecord || autoRecorded.current) return;
@@ -932,7 +985,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     startAsked(autoRecord);
   }, [autoRecord]);
   const recording = recState.phase === "starting" || recState.phase === "recording";
-  const noteOn = noteState.phase !== "idle";
+  const noteReview = noteState.phase === "review" ? noteState : null;
+  const noteOn = noteState.phase === "starting" || noteState.phase === "recording";
+  // The paused one plays in the round over the chat, driven from its strip in the box.
+  const noteVideo = useRef<HTMLVideoElement | null>(null);
+  const noteMedia = useCallback(() => noteVideo.current, []);
+  const setNoteVideo = useCallback((v: HTMLVideoElement | null) => void (noteVideo.current = v), []);
+  const noteAt = useMotionValue(0);
+  const noteToggle = useRef(() => {});
   const holding = (recording && recState.mode === "hold") || (noteOn && noteState.mode === "hold");
   const lockedRec = recording && recState.mode === "locked";
   const noteLocked = noteOn && noteState.mode === "locked";
@@ -954,6 +1014,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const dragY = useMotionValue(0);
   const sign = dir === "rtl" ? -1 : 1;
   const micX = useTransform(dragX, (v) => v * sign);
+  // Going up it only leans after the finger: the lock over it comes down to meet it.
+  const micY = useTransform(dragY, (v) => v * 0.22);
   // `started`: the recording was asked for, the microphone or the camera (it waits NOTE_HOLD_DELAY after the finger lands).
   const gesture = useRef<{ id: number; x0: number; y0: number; t0: number; done: boolean; mode: "voice" | "video"; timer: number; started: boolean } | null>(null);
   // When a finger last came off the button: the click the browser sends after it is the same tap.
@@ -1004,7 +1066,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     g.timer = window.setTimeout(() => {
       if (gesture.current !== g || g.done) return;
       g.started = true;
-      if (g.mode === "voice") void voice.start("hold");
+      if (g.mode === "voice") beginVoice("hold");
       else beginNote("hold");
     }, NOTE_HOLD_DELAY);
   };
@@ -1035,7 +1097,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       // A slide up before anything started starts it locked.
       if (!g.started) {
         if (g.mode === "video") beginNote("locked");
-        else void voice.start("locked");
+        else beginVoice("locked");
       } else if (g.mode === "video") note.lock();
       else voice.lock();
       settleMic();
@@ -1076,7 +1138,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     if (performance.now() - touchEnded.current < 800) return;
     setFocusSend(true);
     if (recordMode === "video") beginNote("locked");
-    else void voice.start("locked");
+    else beginVoice("locked");
   };
 
   // ----- Words -----
@@ -2093,7 +2155,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   const hasWords = !!text.trim() || !!editing || !!tray;
   const reviewing = recState.phase === "review";
-  const voiceBusy = recording || reviewing || noteOn;
+  const voiceBusy = recording || reviewing || noteOn || !!noteReview;
   const emojiOpen = panel === "emoji";
   const keyboardIcon = emojiOpen && !keys;
 
@@ -2139,7 +2201,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       />
       {/* While a video message records: the camera, large and round over the chat (under this dock). */}
       <AnimatePresence>
-        {noteOn && (
+        {(noteOn || noteReview) && (
           <VideoNoteStage
             key="note-stage"
             preview={note.preview}
@@ -2148,6 +2210,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             locked={noteLocked}
             canFlip={note.canFlip}
             onFlip={() => void note.flip()}
+            zoom={note.zoom}
+            onZoom={note.zoomTo}
+            lit={note.lit}
+            onLight={note.light}
+            review={noteReview ? { url: noteReview.url, at: noteAt, attach: setNoteVideo, onTap: () => noteToggle.current() } : null}
           />
         )}
       </AnimatePresence>
@@ -2406,6 +2473,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         )}
 
         <div className="relative z-20 flex items-end gap-2">
+          <UndoSend sent={voiceBusy ? null : justSent} onUndo={takeBack} onDone={forgetSent} />
           {/* Attach: its own round button at the start of the dock, the same height as the pill beside it. */}
           <AnimatePresence initial={false} mode="popLayout">
             {!voiceBusy && !wordsOnly && !tray && (
@@ -2468,6 +2536,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                           </p>
                           <p dir="auto" className="mt-0.5 truncate text-start text-[13px] leading-tight text-muted-foreground">
                             {editing ? captionOf(editing) : captionOf(target) || previewBody(target, t)}
+                            {!editing && moment !== null && (
+                              <button type="button" aria-label={t("common.cancel")} onMouseDown={(e) => e.preventDefault()} onClick={() => setPlayedTo(null)} className="hit-area relative ms-1 inline-flex align-[-2px] text-foreground active:scale-[0.94]">
+                                <MomentMark at={moment} />
+                              </button>
+                            )}
                           </p>
                         </div>
                         {thumb && (
@@ -2518,7 +2591,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
               <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} levels={voice.levels} onDelete={() => {
                 haptic("warning");
                 voice.stop("cancel");
-              }} onStop={() => voice.stop("review")} />
+              }} />
             ) : noteLocked ? (
               <VideoLockedBar
                 elapsed={noteState.phase === "recording" ? note.elapsed : 0}
@@ -2526,12 +2599,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   haptic("warning");
                   note.stop("cancel");
                 }}
-                viewOnce={noteOnce}
-                onViewOnce={() => setNoteOnce((v) => !v)}
-                allowViewOnce={!broadcast}
               />
+            ) : noteReview ? (
+              <NoteReview url={noteReview.url} seconds={noteReview.seconds} making={noteReview.making} cut={cut} onCut={typeof VideoEncoder === "undefined" ? undefined : setCut} media={noteMedia} at={noteAt} toggleRef={noteToggle} onDelete={() => {
+                haptic("warning");
+                void note.finish("cancel");
+              }} />
             ) : reviewing ? (
-              <ReviewBar url={recState.url} duration={recState.duration} wave={recState.wave} onDelete={() => {
+              <ReviewBar cut={cut} onCut={setCut} url={recState.url} duration={recState.duration} wave={recState.wave} onDelete={() => {
                 haptic("warning");
                 voice.discardReview();
               }} />
@@ -2680,13 +2755,37 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
               </>
             )}
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
+            {/* Over Send once it goes on by itself: Pause (then Keep recording), and whether it opens only once. */}
+            <AnimatePresence>
+              {(lockedRec || reviewing || noteLocked || noteReview) && (
+                <RecordSide
+                  key="side"
+                  video={noteLocked || !!noteReview}
+                  paused={reviewing || !!noteReview}
+                  once={noteLocked || noteReview ? noteOnce : voiceOnce}
+                  onOnce={broadcast ? undefined : () => (noteLocked || noteReview ? setNoteOnce((v) => !v) : setVoiceOnce((v) => !v))}
+                  onPause={() => {
+                    if (!noteLocked) return pauseVoice();
+                    setCut([0, 1]);
+                    note.stop("review");
+                  }}
+                  onMore={() => {
+                    if (noteReview) void note.finish("more", cut);
+                    else void voice.more(cut);
+                    setCut([0, 1]);
+                  }}
+                />
+              )}
+            </AnimatePresence>
             <AnimatePresence initial={false} mode="popLayout">
               {lockedRec ? (
-                <SendVoiceButton key="send-voice" autoFocus={focusSend} onClick={() => voice.stop("send")} />
+                <SendVoiceButton key="send-voice" autoFocus={focusSend} onClick={() => voice.stop("send")} rings={() => voice.level.current} />
               ) : noteLocked ? (
-                <SendVoiceButton key="send-note" autoFocus={focusSend} label={t("thread.videoNote.send")} onClick={() => note.stop("send")} />
+                <SendVoiceButton key="send-note" autoFocus={focusSend} label={t("thread.videoNote.send")} onClick={() => note.stop("send")} rings={() => 0.3} />
+              ) : noteReview ? (
+                <SendVoiceButton key="send-note-review" label={t("thread.videoNote.send")} onClick={() => void note.finish("send", cut)} />
               ) : reviewing ? (
-                <SendVoiceButton key="send-review" onClick={voice.sendReview} />
+                <SendVoiceButton key="send-review" onClick={() => voice.sendReview(cut, voiceOnce)} />
               ) : hasWords || wordsOnly ? (
                 <motion.button
                   key="send"
@@ -2742,14 +2841,16 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   onPointerCancel={micCancel}
                   onClick={micClick}
                   onContextMenu={(e) => e.preventDefault()}
-                  style={{ x: micX, y: dragY, touchAction: "none" }}
+                  style={{ x: micX, y: micY, touchAction: "none" }}
                   initial={{ scale: 0.5, opacity: 0, rotate: 45 }}
-                  animate={{ scale: holding ? 1.45 : 1, opacity: 1, rotate: 0 }}
+                  animate={{ scale: holding ? 1.95 : 1, opacity: 1, rotate: 0 }}
                   exit={{ scale: 0.5, opacity: 0 }}
                   transition={spring}
-                  className={cn("metal hit-area relative z-10 grid size-10 shrink-0 place-items-center rounded-full select-none [-webkit-touch-callout:none]", holding && "shadow-[0_0_0_8px_rgb(229_72_77/0.14),0_10px_22px_-12px_rgb(0_0_0/0.6)]")}
+                  className={cn("metal hit-area relative z-10 grid size-10 shrink-0 place-items-center rounded-full select-none [-webkit-touch-callout:none]", holding && "shadow-[0_10px_22px_-12px_rgb(0_0_0/0.6)]")}
                 >
-                  <RecordFace mode={recordMode} />
+                  {/* Drawn at the size it is seen: the button itself is grown (1.95). */}
+                  <AnimatePresence>{holding && <span key="rings" className="absolute inset-0 -z-10 scale-[0.513]"><RecordRings level={() => (noteOn ? 0.3 : voice.level.current)} /></span>}</AnimatePresence>
+                  <span className="grid place-items-center transition-transform duration-200" style={{ transform: holding ? "scale(0.82)" : undefined }}><RecordFace mode={recordMode} /></span>
                 </motion.button>
               )}
             </AnimatePresence>

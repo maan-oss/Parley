@@ -102,7 +102,7 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
   if (m.meta.undecryptable) return { icon: Clock3, text: t("thread.preview.message") };
   if (m.meta.viewOnce) {
     const opened = m.senderId === state.me.id ? (m.meta.openedBy?.length ?? 0) > 0 : !!m.meta.openedBy?.includes(state.me.id);
-    return { icon: opened ? ViewOnceOpenedIcon : ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : m.kind === "text" ? t("media.viewOnce.textNoun") : isVideoNote(m) ? t("thread.preview.videoNote") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
+    return { icon: opened ? ViewOnceOpenedIcon : ViewOnceIcon, text: opened ? t("media.viewOnce.opened") : m.kind === "text" ? t("media.viewOnce.textNoun") : m.kind === "voice" ? t("thread.preview.voice") : isVideoNote(m) ? t("thread.preview.videoNote") : m.kind === "video" ? t("thread.preview.video") : t("thread.preview.photo") };
   }
   switch (m.kind) {
     case "text": {

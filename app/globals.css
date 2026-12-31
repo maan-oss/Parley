@@ -6353,3 +6353,6 @@ html[data-reduce-motion="true"] .arrive { animation: none; }
 html[data-reduce-motion="true"] :is(.money-float, .money-flow path:first-child) {
   animation: none;
 }
+
+/* undo-send.tsx: its ring running out. */
+@keyframes undo-ring { to { stroke-dashoffset: 100; } }

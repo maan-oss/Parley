@@ -1320,9 +1320,9 @@ async function commitLive(actor: string, op: Extract<Op, { type: "liveLocation" 
 
 // Opens a view once photo or video, once. Records the open (so the media route serves the file this one
 // time), and tells the opener's other devices and the sender. A second open is refused, on any device.
-export async function openViewOnce(actor: string, messageId: string): Promise<Result & { src?: string; kind?: "image" | "video" | "text" }> {
+export async function openViewOnce(actor: string, messageId: string): Promise<Result & { src?: string; kind?: "image" | "video" | "voice" | "text" }> {
   try {
-    return await tx(async (): Promise<Result & { src?: string; kind?: "image" | "video" | "text" }> => {
+    return await tx(async (): Promise<Result & { src?: string; kind?: "image" | "video" | "voice" | "text" }> => {
       const own = await readDoc(actor);
       const found = own ? findMessage(own, messageId) : null;
       if (!found || found.message.deleted || !found.message.meta.viewOnce) return failure("media.viewOnceGone");
@@ -1340,7 +1340,7 @@ export async function openViewOnce(actor: string, messageId: string): Promise<Re
       await send(actor, [op]);
       if (await isMember(found.chatId, m.senderId)) await send(m.senderId, [op]);
       if (m.kind === "text") return { ok: true as const, src: "", kind: "text" as const };
-      return { ok: true as const, src: m.meta.src!, kind: m.kind === "video" ? ("video" as const) : ("image" as const) };
+      return { ok: true as const, src: m.meta.src!, kind: m.kind === "video" || m.kind === "voice" ? m.kind : ("image" as const) };
     });
   } catch (err) {
     console.error("view once", err);

@@ -838,7 +838,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                 } catch (e: EngineException) { null } finally { v.file.delete() }
             }
             withContext(Dispatchers.Main) {
-                if (id == null) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) else app.parley.android.ui.thread.UndoSend.sent(chatId, id)
+                if (id == null) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
             }
         }
     }

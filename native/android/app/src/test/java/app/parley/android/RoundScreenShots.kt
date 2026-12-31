@@ -1,6 +1,7 @@
 package app.parley.android
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
@@ -107,7 +108,9 @@ class RoundScreenShots {
         compose.runOnUiThread { repo.openRequest.value = r }
         settle(2500)
         compose.mainClock.autoAdvance = false
-        compose.onAllNodesWithContentDescription(t("thread.voice.record")).onLast().performTouchInput { down(center); up() }
+        app.parley.android.data.VoiceTake.pretend = java.io.File(javaClass.classLoader!!.getResource("voice/a.aac")!!.toURI())
+        // As a screen reader starts it: locked.
+        compose.onAllNodesWithContentDescription(t("thread.voice.record")).onLast().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         frames("voice", 6)
         settle(1500); shot("voice-on")
         compose.onAllNodesWithContentDescription(t("thread.voice.cancel")).onLast().performTouchInput { down(center); up() }

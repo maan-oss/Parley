@@ -24,6 +24,7 @@ import { EventReminderSheet, repeatLabel, useAnswerEvent, useReminderFor } from 
 import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
+import { playVoice, seekVoice, setSkipSilence, setVoiceRate, toggleVoice, useSkipSilence, useVoice, useVoiceRate } from "./voice-play";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { hueGradient } from "@/lib/hues";
 import { OwnSticker, StickerArt, stickerName } from "./sticker-art";
@@ -107,7 +108,7 @@ const ENGLISH = translator("en");
 // One line for a message where there is no room for the message itself: a quote, a pin, Starred messages.
 // `t` is the reader's language; callers not yet converted get English.
 export function previewBody(m: Message, t: Translate = ENGLISH) {
-  if (m.meta.viewOnce) return m.kind === "video" ? t("media.viewOnce.videoTitle") : m.kind === "text" ? t("media.viewOnce.textTitle") : t("media.viewOnce.photoTitle");
+  if (m.meta.viewOnce) return m.kind === "video" ? t("media.viewOnce.videoTitle") : m.kind === "text" || m.kind === "voice" ? t("media.viewOnce.textTitle") : t("media.viewOnce.photoTitle");
   if (m.kind === "location" && m.meta.live) return t("thread.preview.live");
   if (m.kind === "location" && m.meta.arrived) return m.meta.place ? t("thread.preview.arrivedAt", { place: m.meta.place }) : t("thread.preview.arrived");
   switch (m.kind) {
@@ -1193,7 +1194,7 @@ function Content({
         ))}
       {m.meta.status && <StatusQuoteCard quote={m.meta.status} mine={mine} state={state} />}
       {quote && (
-        <ReplyQuote quoted={quote.quoted} part={typeof m.meta.replyItem === "number" ? m.meta.replyItem : undefined} mine={mine} bare={jumbo > 0 || m.kind === "sticker" || (m.kind === "video" && isVideoNote(m))} state={state} onJump={quote.onJump} />
+        <ReplyQuote quoted={quote.quoted} moment={typeof m.meta.replyAt === "number" ? m.meta.replyAt : undefined} part={typeof m.meta.replyItem === "number" ? m.meta.replyItem : undefined} mine={mine} bare={jumbo > 0 || m.kind === "sticker" || (m.kind === "video" && isVideoNote(m))} state={state} onJump={quote.onJump} />
       )}
     </>
   );
@@ -1345,6 +1346,7 @@ function Content({
       );
 
     case "voice":
+      if (m.meta.viewOnce) return <ViewOnceBubble m={m} state={state} mine={mine} tail={tail} header={hasHeader ? header : null} senderName={senderName} />;
       if (songIn(m))
         return (
           <Bubble mine={mine} tail={tail} className="w-[262px] max-w-full overflow-hidden p-0">
@@ -2233,12 +2235,27 @@ export function quoteThumb(m: Message, part?: number): string | null {
   return null;
 }
 
+// The moment of a voice or video message an answer is to: a play sign and the time.
+export function MomentMark({ at }: { at: number }) {
+  const { format } = useI18n();
+  return (
+    <span data-moment={at} dir="ltr" className="ms-0.5 inline-flex h-[17px] shrink-0 items-center gap-[3px] rounded-full bg-current/12 px-1.5 text-[11px] leading-none font-semibold tabular-nums">
+      <Play size={8} fill="currentColor" strokeWidth={2.5} />
+      {format.number(Math.floor(at / 60))}:{format.number(Math.floor((at % 60) / 10))}{format.number(Math.floor(at % 10))}
+    </span>
+  );
+}
+function playMoment(m: Message, at: number) {
+  if (m.kind === "voice") playVoice(m, at);
+  else document.querySelector(`[data-video-note="${m.id}"]`)?.dispatchEvent(new CustomEvent("parley:moment", { detail: at }));
+}
+
 // The message a reply answers, as Telegram draws it: inside the reply, at its top, on a wash of the sender's colour with a solid
 // bar down its side; whose it was over a line of it, and a small picture for a photo or video. On your own bubble it takes the
 // bubble's ink. A sticker or a large emoji has no bubble to hold it, so there it stands on a face of its own (`bare`). Tapping it
 // jumps to the original.
 const QuoteCtx = createContext<{ quoted: Message; onJump: (id: Id) => void } | null>(null);
-function ReplyQuote({ quoted, part, mine, bare, state, onJump }: { quoted: Message; part?: number; mine: boolean; bare: boolean; state: State; onJump: (id: Id) => void }) {
+function ReplyQuote({ quoted, part, moment, mine, bare, state, onJump }: { quoted: Message; part?: number; moment?: number; mine: boolean; bare: boolean; state: State; onJump: (id: Id) => void }) {
   const { t } = useI18n();
   const own = quoted.senderId === state.me.id;
   const hue = own ? state.me.hue : (state.users[quoted.senderId]?.hue ?? 0);
@@ -2256,6 +2273,8 @@ function ReplyQuote({ quoted, part, mine, bare, state, onJump }: { quoted: Messa
         onClick={(e) => {
           e.stopPropagation();
           onJump(quoted.id);
+          // The moment it answers, played from there.
+          if (moment !== undefined) playMoment(quoted, moment);
         }}
         aria-label={own ? t("thread.reply.labelYou", { text: line }) : t("thread.reply.label", { name, text: line })}
         className={cn("relative flex w-full min-w-[132px] items-center gap-2 overflow-hidden rounded-[8px] py-[4px] ps-[11px] pe-2.5 text-start transition-[filter,scale] duration-150 active:scale-[0.985]", ink ? "bg-(--bubble-out-wash)/[0.13]" : "quote-wash")}
@@ -2271,6 +2290,7 @@ function ReplyQuote({ quoted, part, mine, bare, state, onJump }: { quoted: Messa
           <span dir="auto" className={cn("flex min-w-0 items-center gap-1 text-start text-[13.5px] leading-[18px]", ink ? "opacity-85" : "text-foreground/85")}>
             {Icon && <Icon size={13} className="shrink-0" />}
             <span className="min-w-0 truncate">{line}</span>
+            {moment !== undefined && <MomentMark at={moment} />}
           </span>
         </span>
       </button>
@@ -3192,129 +3212,43 @@ const WAVE = 34;
 export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean; state: State; stamp: ReactNode }) {
   const { t, format } = useI18n();
   const out = useOutgoing();
-  const [playing, setPlaying] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [started, setStarted] = useState(false);
-  const [speed, setSpeed] = useState(1);
-  const [length, setLength] = useState(m.meta.duration ?? 0);
-  const audio = useRef<HTMLAudioElement | null>(null);
-  const raf = useRef(0);
-  const sim = useRef({ pos: 0, last: 0 });
-  const rate = useRef(1);
+  // Played by the one player of the whole app (voice-play.ts), so it goes on when the chat is left.
+  const now = useVoice(m.id);
+  const speed = useVoiceRate();
+  const skips = useSkipSilence();
+  const playing = !!now?.playing;
+  const progress = now?.progress ?? 0;
+  const length = now?.length || m.meta.duration || 0;
   // The words that came with it, or the ones this device wrote down (voice-words.ts).
   const heard = useHeard(m.id);
   const words = m.meta.transcript || (heard?.phase === "done" ? heard.text : "");
   const wordsShown = useWordsShown(m.id);
   const waveRef = useRef<HTMLDivElement>(null);
   const seekRef = useRef<(f: number) => void>(() => {});
+  const seek = (f: number) => seekVoice(m, f);
   const bars = (m.meta.wave ?? Array.from({ length: 30 }, (_, i) => 0.3 + ((i * 37) % 7) / 10)).slice(0, 32);
   // A note with no known length (an audio file whose length the browser can't tell yet) plays as four seconds.
   const span = length || 4;
-
-  useEffect(
-    () => () => {
-      cancelAnimationFrame(raf.current);
-      audio.current?.pause();
-    },
-    [],
-  );
-
-  const player = () => {
-    if (!m.meta.src) return null;
-    if (!audio.current) {
-      const a = new Audio(m.meta.src);
-      a.preload = "auto";
-      a.onloadedmetadata = () => {
-        if (Number.isFinite(a.duration) && a.duration > 0) setLength((l) => l || a.duration);
-      };
-      a.onended = () => {
-        cancelAnimationFrame(raf.current);
-        setPlaying(false);
-        setProgress(0);
-      };
-      audio.current = a;
-    }
-    audio.current.playbackRate = rate.current;
-    return audio.current;
-  };
 
   // Voice messages that load by themselves (Settings → Chats → Media auto-download) get their audio made now, so the
   // file starts coming in before anyone taps play. Otherwise the audio is made on the first tap.
   const gate = useMediaGate(m, mine, "audio");
   const prefetch = gate.show;
-  // Only the message and its setting decide when the audio is fetched (player is made again on every render).
-  const fetchAudio = useEffectEvent(() => {
-    player();
-  });
   const audioSrc = m.meta.src;
   useEffect(() => {
-    if (prefetch && audioSrc) fetchAudio();
+    if (!prefetch || !audioSrc) return;
+    const a = new Audio(audioSrc);
+    a.preload = "auto";
+    return () => {
+      a.removeAttribute("src");
+    };
   }, [prefetch, audioSrc]);
 
-  // One loop for both: the audio's own clock, or a stand-in clock for a note without a file.
-  const frame = (now: number) => {
-    const a = audio.current;
-    if (a) {
-      const d = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : span;
-      setProgress(Math.min(1, a.currentTime / d));
-    } else {
-      const s = sim.current;
-      s.pos += ((now - s.last) / 1000) * rate.current;
-      s.last = now;
-      if (s.pos >= span) {
-        s.pos = 0;
-        setProgress(0);
-        setPlaying(false);
-        return;
-      }
-      setProgress(s.pos / span);
-    }
-    raf.current = requestAnimationFrame(frame);
-  };
-
-  const toggle = () => {
-    cancelAnimationFrame(raf.current);
-    if (playing) {
-      audio.current?.pause();
-      setPlaying(false);
-      return;
-    }
-    setPlaying(true);
-    setStarted(true);
-    const a = player();
-    if (a) {
-      void a.play().catch(() => {
-        cancelAnimationFrame(raf.current);
-        setPlaying(false);
-      });
-    } else {
-      sim.current.last = performance.now();
-    }
-    raf.current = requestAnimationFrame(frame);
-  };
-
-  const seek = (f: number) => {
-    const p = Math.max(0, Math.min(1, f));
-    setProgress(p);
-    setStarted(true);
-    const a = player();
-    if (a) {
-      const d = Number.isFinite(a.duration) && a.duration > 0 ? a.duration : span;
-      a.currentTime = p * d;
-    } else {
-      sim.current.pos = p * span;
-    }
-  };
   useEffect(() => {
     seekRef.current = seek;
   });
 
-  const cycleSpeed = () => {
-    const next = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length];
-    rate.current = next;
-    setSpeed(next);
-    if (audio.current) audio.current.playbackRate = next;
-  };
+  const cycleSpeed = () => setVoiceRate(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]);
 
   // Tapping or dragging along the waveform moves through the note. The listeners are the element's own, so the
   // touch never reaches the bubble's swipe-to-reply or long press.
@@ -3356,7 +3290,7 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
 
   const clockText = (sec: number) => format.callDuration(Math.max(0, Math.round(sec))) || `${format.number(0)}:${format.number(0)}${format.number(0)}`;
 
-  const live = playing || progress > 0;
+  const live = playing || !!now;
   // The waveform as it is drawn: the note's own, brought to the number of bars there is room for.
   const drawn = Array.from({ length: WAVE }, (_, i) => {
     const part = bars.slice(Math.floor((i * bars.length) / WAVE), Math.max(Math.floor((i * bars.length) / WAVE) + 1, Math.floor(((i + 1) * bars.length) / WAVE)));
@@ -3372,7 +3306,7 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
           <button
             type="button"
             data-voice-play
-            onClick={toggle}
+            onClick={() => toggleVoice(m)}
             aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")}
             className={cn("hit-area relative grid size-[42px] shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.9]", mine ? "bg-(--bubble-out-wash)/18" : "metal")}
           >
@@ -3429,6 +3363,26 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
                     className={cn("hit-area relative h-[17px] min-w-[30px] rounded-full px-1.5 text-[11px] leading-none font-semibold tabular-nums", mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.08]")}
                   >
                     <bdi dir="ltr">{format.number(speed)}×</bdi>
+                  </motion.button>
+                )}
+                {live && (
+                  <motion.button
+                    key="skip"
+                    type="button"
+                    role="switch"
+                    aria-checked={skips}
+                    onClick={() => setSkipSilence(!skips)}
+                    aria-label={t("thread.voice.skipSilence")}
+                    title={t("thread.voice.skipSilence")}
+                    initial={{ transform: "scale(0.6)", opacity: 0 }}
+                    animate={{ transform: "scale(1)", opacity: 1 }}
+                    exit={{ transform: "scale(0.6)", opacity: 0 }}
+                    transition={spring}
+                    className={cn("hit-area relative grid h-[17px] w-[26px] place-items-center rounded-full", skips ? "bg-current" : mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.08]")}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cn("rtl:-scale-x-100", skips && (mine ? "text-(--bubble-out)" : "text-(--bubble-in)"))}>
+                      <path d="M3 10v4M6.5 7v10M20.9 10v4M17.5 7v10M9.3 13.4c1-2.6 4.4-2.6 5.4 0M15.1 10.9l-.3 2.7-2.6-.5" />
+                    </svg>
                   </motion.button>
                 )}
               </AnimatePresence>
@@ -4070,11 +4024,12 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
   const { t, format, errorText } = useI18n();
   const mounted = useMounted();
   const [busy, setBusy] = useState(false);
-  const [shown, setShown] = useState<{ url: string; kind: "image" | "video" } | null>(null);
+  const [shown, setShown] = useState<{ url: string; kind: "image" | "video" | "voice" } | null>(null);
+  const voice = m.kind === "voice";
   const video = m.kind === "video";
   const isText = m.kind === "text";
   const [words, setWords] = useState<string | null>(null);
-  const noun = isText ? t("media.viewOnce.textNoun") : isVideoNote(m) ? t("thread.preview.videoNote") : video ? t("thread.preview.video") : t("thread.preview.photo");
+  const noun = isText ? t("media.viewOnce.textNoun") : voice ? t("thread.preview.voice") : isVideoNote(m) ? t("thread.preview.videoNote") : video ? t("thread.preview.video") : t("thread.preview.photo");
   const openedBy = m.meta.openedBy ?? [];
   const opened = mine ? openedBy.length > 0 : openedBy.includes(state.me.id);
   const group = state.chats.find((c) => c.id === m.chatId)?.kind !== "direct";
@@ -4108,7 +4063,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       const preview = URL.createObjectURL(blob);
       sendWithUpload(
         m.chatId,
-        { kind: video ? "video" : "image", body: "", meta: { src: preview, ...meta } },
+        { kind: voice ? "voice" : video ? "video" : "image", body: "", meta: { src: preview, ...meta } },
         async (report, signal) => {
           const id = mediaIdFor(blob);
           const res = await uploadBlob(id, blob, { encrypt: true, forMessage: true, once: true, signal, onProgress: report });
@@ -4189,7 +4144,7 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       {header && <div className="px-0.5">{header}</div>}
       <div data-view-once-bubble={m.id} className="flex w-[236px] max-w-full flex-col">
         {live ? (
-          <button type="button" data-view-once={m.id} onClick={() => void open()} disabled={busy} aria-label={isText ? t("media.viewOnce.openText") : video ? t("media.viewOnce.openVideo") : t("media.viewOnce.openPhoto")} className="group/once flex min-w-0 items-center gap-3 rounded-[12px] text-start">
+          <button type="button" data-view-once={m.id} onClick={() => void open()} disabled={busy} aria-label={isText || voice ? t("media.viewOnce.openText") : video ? t("media.viewOnce.openVideo") : t("media.viewOnce.openPhoto")} className="group/once flex min-w-0 items-center gap-3 rounded-[12px] text-start">
             {face}
           </button>
         ) : (
@@ -4214,12 +4169,56 @@ function ViewOnceBubble({ m, state, mine, tail, header, senderName }: { m: Messa
       {mounted &&
         createPortal(
           <AnimatePresence>
-            {shown && <ViewOnceViewer key="once" src={shown.url} kind={shown.kind as "image" | "video"} round={isVideoNote(m)} senderId={m.senderId} at={m.createdAt} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}
+            {shown?.kind === "voice" && <ViewOnceVoice key="once" src={shown.url} seconds={m.meta.duration ?? 0} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}
+            {shown && shown.kind !== "voice" && <ViewOnceViewer key="once" src={shown.url} kind={shown.kind as "image" | "video"} round={isVideoNote(m)} senderId={m.senderId} at={m.createdAt} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={close} />}
             {words !== null && <ViewOnceWords key="words" words={words} sub={`${senderName} · ${format.clock(m.createdAt)}`} onClose={() => setWords(null)} />}
           </AnimatePresence>,
           document.body,
         )}
     </Bubble>
+  );
+}
+
+// A voice message that opens once: a round that breathes with it, its ring going round. At its end it is gone.
+function ViewOnceVoice({ src, seconds, sub, onClose }: { src: string; seconds: number; sub: string; onClose: () => void }) {
+  const { t, format } = useI18n();
+  const still = useReduceMotion();
+  useLayer(true, onClose);
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    const a = audio.current;
+    void a?.play().catch(() => {});
+    return () => a?.pause();
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    let raf = 0;
+    const tick = () => {
+      setAt(audio.current?.currentTime ?? 0);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing]);
+  const share = Math.min(1, at / Math.max(0.5, seconds));
+  return (
+    <motion.div role="dialog" aria-label={t("media.viewOnce.textTitle")} data-view-once-voice className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-black/80 text-white backdrop-blur-2xl select-none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onContextMenu={(e) => e.preventDefault()}>
+      <audio ref={audio} src={src} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => window.setTimeout(onClose, 350)} />
+      <button type="button" autoFocus onClick={() => (playing ? audio.current?.pause() : void audio.current?.play())} aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")} className="relative grid size-[196px] place-items-center rounded-full outline-none">
+        <span aria-hidden className={cn("absolute -inset-3 rounded-full bg-white/[0.07]", playing && !still && "animate-pulse")} />
+        <span aria-hidden className="absolute inset-4 rounded-full bg-white/[0.08]" />
+        <svg viewBox="0 0 100 100" aria-hidden className="absolute inset-0 size-full -rotate-90">
+          <circle cx="50" cy="50" r="49" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="2" />
+          <circle cx="50" cy="50" r="49" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 - share * 100} />
+        </svg>
+        {playing ? <Pause size={44} fill="currentColor" strokeWidth={0} className="relative" /> : <Play size={42} fill="currentColor" className="relative ms-1.5" />}
+      </button>
+      <p className="mt-6 text-[17px] font-semibold tabular-nums" dir="ltr">{format.number(Math.floor(at / 60))}:{format.number(Math.floor((at % 60) / 10))}{format.number(Math.floor(at % 10))}</p>
+      <p className="mt-1.5 text-[13px] text-white/55">{sub}</p>
+      <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark focus-light absolute start-4 top-[calc(env(safe-area-inset-top)+14px)] grid size-11 place-items-center rounded-full active:scale-[0.92]"><X size={20} /></button>
+    </motion.div>
   );
 }
 
