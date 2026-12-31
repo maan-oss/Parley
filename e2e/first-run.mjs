@@ -1,5 +1,5 @@
 // The first run, from the first frame to the first Chats frame (components/parley/first-run.tsx, night.tsx).
-// - A browser that has never opened Parley sees the opening: the mark alone on black, which goes as light comes in from the top in
+// - A browser that has never opened Parley sees the opening: the mark alone, which goes as light comes in from the top in
 //   rings and three lines of large words stack up; then Create account and Sign in at the foot, and the mark small over the words.
 //   It rests there until one of the two is chosen, and the dark clears onto the form, on the way in that was chosen.
 // - Any tap or key during it goes straight to its end. On a computer the first choice has the keys, and after it the form's first
@@ -7,7 +7,7 @@
 // - It plays once: the next visit opens on the whole mark and is at the form in under a second.
 // - The app on a phone plays it too, the first time it is opened.
 // - With reduced motion there is no opening: the form follows.
-// - All of it is black whatever the theme, set-up too, and Chats has the theme back.
+// - All of it is on the app's own page, light or dark as the theme is.
 // - Leaving setup for Chats carries the mark across the page change and lands it on the first Chats screen, on a phone
 //   (the drawing) and on a computer (the mark in the start pane).
 // Every other suite opens a browser that has already seen the film (e2e/wait-for-hydration.mjs); `fresh` here takes that away.
@@ -67,7 +67,7 @@ try {
   log(await helloCookie(first.ctx), "the browser remembers that it has seen the film");
   const bars = () => first.page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content).join(" "));
   const filmBars = await bars();
-  log(filmBars.split(" ").every((c) => c === "#070605"), "while the opening is up, the phone's own bars are its dark", filmBars);
+  log(filmBars.split(" ").every((c) => c === "#f5f1e8"), "while the opening is up, the phone's own bars are the page's cream", filmBars);
   const box = await create.boundingBox();
   log(!!box && box.y + box.height > 844 * 0.8 && box.width > 300, "on a phone the two ways in are at the foot, full width", JSON.stringify(box));
   await create.tap();
@@ -77,7 +77,7 @@ try {
   log(await first.page.locator("main").evaluate((el) => !el.inert), "and the form can be used");
   log(await first.page.evaluate(() => document.activeElement?.id !== "auth-birthDate"), "a phone's keyboard stays down until the field is tapped, so the whole screen is seen first");
   const pageBars = await bars();
-  log(pageBars.split(" ").every((c) => c === "#070605"), "and the phone's bars stay black with it", pageBars);
+  log(pageBars.split(" ").every((c) => c === "#f5f1e8"), "and the phone's bars stay with it", pageBars);
 
   // ----- The same browser again: no film -----
   const again = await first.ctx.newPage();

@@ -166,6 +166,20 @@ class ScreenShots {
         compose.mainClock.autoAdvance = true
     }
 
+    /** The same opening for someone whose theme is dark. */
+    @Test
+    fun signedOutDark() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { ParleyTheme(true) { AppRoot() } }
+        fun go(ms: Long) = repeat((ms / 32).toInt()) { compose.mainClock.advanceTimeBy(32); Thread.sleep(4) }
+        go(4000)
+        shot("01-welcome-dark")
+        compose.onNodeWithText("Sign in").performClick()
+        go(1600)
+        shot("02-sign-in-dark")
+        compose.mainClock.autoAdvance = true
+    }
+
     /** Turns the three wheels of the date of birth. */
     private fun born(year: Int, month: Int, day: Int) {
         fun turn(part: String, to: Int) = compose.onNodeWithContentDescription("Date of birth: $part").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(to.toFloat()) }

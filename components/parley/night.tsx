@@ -3,13 +3,11 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 
-// The look of the first run, from the opening to the end of set-up: a black screen whatever the theme, light moving in it, one
-// question at a time near the top and one button at the foot. The Android app draws the same (ui/auth/Night.kt). What is here:
-// the rings of light behind the opening (LightRings), the two soft lights that travel to a new place at each question
-// (NightGlow), a question whose letters come in one after the other (WaveTitle), the bars that say how far along it is
-// (StepBars), and paper thrown at the end (Confetti).
-
-export const NIGHT = "#070605";
+// The look of the first run, from the opening to the end of set-up: the app's own page, light or dark as the theme is, with soft
+// light moving in it, one question at a time near the top and one button at the foot. The Android app draws the same
+// (ui/auth/Night.kt). What is here: the rings spreading behind the opening (LightRings), the two soft lights that travel to a new
+// place at each question (NightGlow), a question whose letters come in one after the other (WaveTitle), the bars that say how far
+// along it is (StepBars), and paper thrown at the end (Confetti).
 
 const calm = () => document.documentElement.dataset.powerSave === "true" || document.documentElement.dataset.reduceMotion === "true" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
@@ -26,36 +24,37 @@ const chance = (n: number) => {
 // Where a ring's light is along it: two bright stretches, one far stronger than the other.
 const SHINE: [number, number][] = [[0, 0.1], [0.08, 0.3], [0.15, 1], [0.22, 0.3], [0.32, 0.1], [0.55, 0.1], [0.64, 0.5], [0.73, 0.1], [1, 0.1]];
 
-export function drawRings(g: CanvasRenderingContext2D, w: number, h: number, t: number) {
+// By day a ring is pressed into the page: a warm line with a white one under it. At night it is the ivory of the app's words.
+export function drawRings(g: CanvasRenderingContext2D, w: number, h: number, t: number, dark: boolean) {
   if (!w || !h) return;
   const come = ease(t / 1.9);
-  g.globalCompositeOperation = "source-over";
-  g.fillStyle = NIGHT;
-  g.fillRect(0, 0, w, h);
+  g.clearRect(0, 0, w, h);
   const cx = w / 2;
   const cy = h * 0.085;
   const far = h * 0.78;
-  g.globalCompositeOperation = "lighter";
   g.save();
   g.translate(cx, cy);
   g.scale(Math.max(0.86, Math.min(1.5, (w / h) * 1.5)), 1);
   const glow = g.createRadialGradient(0, 0, 0, 0, 0, far * (0.45 + 0.55 * come));
-  const lit = (a: number) => (a * come).toFixed(3);
-  glow.addColorStop(0, "rgba(6,20,40,0)");
-  glow.addColorStop(0.12, `rgba(7,34,70,${lit(0.35)})`);
-  glow.addColorStop(0.3, `rgba(9,78,150,${lit(0.8)})`);
-  glow.addColorStop(0.55, `rgba(8,46,104,${lit(0.72)})`);
-  glow.addColorStop(0.82, `rgba(4,18,46,${lit(0.6)})`);
-  glow.addColorStop(1, "rgba(2,8,22,0)");
+  const lit = (rgb: string, a: number) => `rgba(${rgb},${(a * come).toFixed(3)})`;
+  const [core, mid] = dark ? ["120,104,80", "74,64,50"] : ["255,255,255", "255,220,174"];
+  glow.addColorStop(0, lit(core, dark ? 0.3 : 0.95));
+  glow.addColorStop(0.24, lit(mid, dark ? 0.62 : 0.62));
+  glow.addColorStop(0.55, lit(mid, dark ? 0.34 : 0.42));
+  glow.addColorStop(1, lit(mid, 0));
   g.fillStyle = glow;
   g.fillRect(-w * 2, -h, w * 4, h * 3);
   const gap = h * 0.026;
   const go = t * 0.55;
   const first = Math.floor(go);
   // One wheel of brightness for every ring, turned and dimmed for each.
-  const ink = g.createConicGradient(0, 0, 0);
-  for (const [at, a] of SHINE) ink.addColorStop(at, `rgba(${Math.round(60 + 90 * a)},${Math.round(150 + 70 * a)},255,${a})`);
-  g.strokeStyle = ink;
+  const wheel = (rgb: string, k: number) => {
+    const ink = g.createConicGradient(0, 0, 0);
+    for (const [at, a] of SHINE) ink.addColorStop(at, `rgba(${rgb},${(a * k).toFixed(3)})`);
+    return ink;
+  };
+  const line = wheel(dark ? "242,226,196" : "158,118,68", dark ? 0.62 : 0.6);
+  const under = dark ? null : wheel("255,255,255", 1);
   for (let i = 0; i < 32; i += 1) {
     const r = h * 0.05 + (i + (go - first)) * gap;
     const id = i - first;
@@ -64,28 +63,29 @@ export function drawRings(g: CanvasRenderingContext2D, w: number, h: number, t: 
     if (seen <= 0.01) continue;
     const c = chance(id);
     const turn = id * 2.4 + t * (0.16 + 0.22 * chance(id + 40)) * (id % 2 ? 1 : -1);
+    const wide = 0.9 + 2.2 * c * c;
     g.save();
     g.scale(0.92, 1);
     g.rotate(turn);
     g.globalAlpha = (0.35 + 0.65 * c) * seen;
-    g.lineWidth = 0.9 + 2.2 * c * c;
+    if (under) {
+      g.strokeStyle = under;
+      g.lineWidth = wide + 0.8;
+      g.beginPath();
+      g.arc(0, 0, r + wide * 0.9 + 0.4, 0, Math.PI * 2);
+      g.stroke();
+    }
+    g.strokeStyle = line;
+    g.lineWidth = wide;
     g.beginPath();
     g.arc(0, 0, r, 0, Math.PI * 2);
     g.stroke();
     g.restore();
   }
   g.restore();
-  // It goes out towards the foot, where the buttons are.
-  g.globalCompositeOperation = "source-over";
-  const foot = g.createLinearGradient(0, h * 0.5, 0, h);
-  foot.addColorStop(0, "rgba(7,6,5,0)");
-  foot.addColorStop(0.75, "rgba(7,6,5,0.86)");
-  foot.addColorStop(1, NIGHT);
-  g.fillStyle = foot;
-  g.fillRect(0, h * 0.5, w, h * 0.5);
 }
 
-/** Rings of light spreading from the top of the screen, drawn for as long as they are on it. `delay`: how long they wait, in ms. */
+/** Rings of light spreading from the top of the page and going out towards its foot, where the buttons are. `delay`: how long they wait, in ms. */
 export function LightRings({ delay = 0, className }: { delay?: number; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -104,7 +104,7 @@ export function LightRings({ delay = 0, className }: { delay?: number; className
         el.height = Math.round(h * d);
       }
       g.setTransform(d, 0, 0, d, 0, 0);
-      drawRings(g, w, h, t);
+      drawRings(g, w, h, t, document.documentElement.classList.contains("dark"));
     };
     const tick = (now: number) => {
       began ||= now + delay;
@@ -121,10 +121,10 @@ export function LightRings({ delay = 0, className }: { delay?: number; className
       window.removeEventListener("resize", again);
     };
   }, [delay]);
-  return <canvas ref={ref} aria-hidden data-light-rings className={cn("pointer-events-none absolute inset-0 size-full", className)} />;
+  return <canvas ref={ref} aria-hidden data-light-rings className={cn("pointer-events-none absolute inset-0 size-full [mask-image:linear-gradient(#000_50%,transparent_92%)]", className)} />;
 }
 
-// Where the blue light and the warm one stand at each question, their middles as shares of the screen.
+// Where the warm light and the pale one stand at each question, their middles as shares of the screen.
 const PLACES: [number, number, number, number][] = [
   [-0.08, 0.74, 0.84, 0.99],
   [-0.12, 0.66, 0.92, 0.9],
@@ -139,8 +139,8 @@ export function NightGlow({ at = 0, className }: { at?: number; className?: stri
   const place = (x: number, y: number): CSSProperties => ({ transform: `translate3d(${(x * 100).toFixed(1)}cqw, ${(y * 100).toFixed(1)}cqh, 0)` });
   return (
     <div aria-hidden data-night-glow className={cn("pointer-events-none absolute inset-0 overflow-hidden [container-type:size]", className)}>
-      <span className="night-light" style={{ ...place(bx, by), "--light": "18 104 176" } as CSSProperties} />
-      <span className="night-light" style={{ ...place(wx, wy), "--light": "168 40 26" } as CSSProperties} />
+      <span className="night-light" style={{ ...place(bx, by), "--light": "var(--glow-warm)" } as CSSProperties} />
+      <span className="night-light" style={{ ...place(wx, wy), "--light": "var(--glow-pale)" } as CSSProperties} />
     </div>
   );
 }
@@ -182,7 +182,8 @@ export function StepBars({ count, at, label, name, className }: { count: number;
   );
 }
 
-const PAPER = ["#f2ede3", "#f2ede3", "#3fa3f5", "#1f6fc0", "#e8622e", "#f2a03d"];
+// The app's ink or ivory, and warm papers beside it.
+const PAPER = { light: ["#1a1814", "#1a1814", "#ffffff", "#c79a5c", "#e8622e", "#f2a03d"], dark: ["#f2ede3", "#f2ede3", "#8d8579", "#c79a5c", "#e8622e", "#f2a03d"] };
 
 /** Curled strips of paper thrown over the screen once, falling and gone. */
 export function Confetti({ delay = 0 }: { delay?: number }) {
@@ -203,7 +204,7 @@ export function Confetti({ delay = 0 }: { delay?: number }) {
       began ||= now + delay;
       const t = (now - began) / 1000;
       g.clearRect(0, 0, w, h);
-      if (t > 0) drawConfetti(g, w, h, t);
+      if (t > 0) drawConfetti(g, w, h, t, document.documentElement.classList.contains("dark"));
       if (t < 4.2) raf = requestAnimationFrame(tick);
       else g.clearRect(0, 0, w, h);
     };
@@ -213,7 +214,8 @@ export function Confetti({ delay = 0 }: { delay?: number }) {
   return <canvas ref={ref} aria-hidden data-confetti className="pointer-events-none fixed inset-0 z-10 size-full" />;
 }
 
-export function drawConfetti(g: CanvasRenderingContext2D, w: number, h: number, t: number) {
+export function drawConfetti(g: CanvasRenderingContext2D, w: number, h: number, t: number, dark: boolean) {
+  const paper = PAPER[dark ? "dark" : "light"];
   g.lineCap = "round";
   for (let i = 0; i < 110; i += 1) {
     const [a, b, c, e] = [chance(i), chance(i + 200), chance(i + 400), chance(i + 600)];
@@ -228,7 +230,7 @@ export function drawConfetti(g: CanvasRenderingContext2D, w: number, h: number, 
     g.translate(x, y);
     g.rotate(i + t * (2 + 5 * c) * side);
     g.scale(1, Math.cos(t * (5 + 6 * a) + i));
-    g.strokeStyle = PAPER[i % PAPER.length];
+    g.strokeStyle = paper[i % paper.length];
     g.globalAlpha = 1 - smooth((t - 3.1) / 1);
     g.lineWidth = 2.6 + 1.6 * b;
     g.beginPath();

@@ -2898,8 +2898,9 @@ html[data-reduce-motion="true"] .scroll-recede {
 @keyframes film-word { from { opacity: 0; transform: translateY(46px); filter: blur(6px); } 60% { filter: none; } to { opacity: 1; transform: none; } }
 @keyframes film-way { from { opacity: 0; transform: translateY(72px) scale(0.94); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
 @keyframes film-small { from { opacity: 0; transform: translateY(18px) scale(0.6); } to { opacity: 1; transform: none; } }
-/* The first run's black screens (components/parley/night.tsx), whatever the theme (THEME_SCRIPT, lib/theme.ts). */
-:root[data-night].dark { --background: #070605; }
+/* The first run's screens (components/parley/night.tsx): the page's own light, moving. */
+:root { --glow-warm: 255 205 146; --glow-pale: 255 255 255; }
+:root.dark { --glow-warm: 112 94 66; --glow-pale: 78 73 64; }
 .night-light { position: absolute; left: -62cqmin; top: -62cqmin; width: 124cqmin; height: 124cqmin; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--light) / 0.66), rgb(var(--light) / 0.36) 38%, rgb(var(--light) / 0.1) 70%, transparent); transition: transform 1100ms cubic-bezier(0.45, 0, 0.15, 1); }
 @media (width >= 48rem) { .night-light { left: -78cqmin; top: -78cqmin; width: 156cqmin; height: 156cqmin; opacity: 0.85; } }
 .wave-letter { display: inline-block; white-space: pre; animation: wave-letter 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both; animation-delay: var(--d, 0ms); }

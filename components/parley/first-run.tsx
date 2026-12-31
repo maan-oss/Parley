@@ -5,12 +5,12 @@ import { HELLO_COOKIE } from "@/lib/first-run";
 import { haptic } from "@/lib/haptics";
 import { useT } from "./i18n";
 import { Logo } from "./logo";
-import { LightRings, NIGHT } from "./night";
+import { LightRings } from "./night";
 
 // The first run's opening, played once per browser (HELLO_COOKIE, lib/first-run.ts), on a phone, on a computer and in the Android
 // app alike (ui/auth/Night.kt):
 //
-//   1. The mark alone, large, on black. It draws in a little and goes.
+//   1. The mark alone, large, on the app's own page. It draws in a little and goes.
 //   2. Light comes in from the top of the screen in rings, and three lines of large words stack up in the middle, each rising into
 //      place a beat after the last.
 //   3. The two ways in spring up at the foot, one after the other, and the mark comes back small, over the words. The rings go on
@@ -22,7 +22,7 @@ import { LightRings, NIGHT } from "./night";
 // When the words start, and when everything is up, in milliseconds.
 const WORDS_AT = 560;
 const REST_AT = 1900;
-// The dark clearing off the first screen at the end.
+// The opening clearing off the first screen at the end.
 export const LIGHTS_UP_MS = 520;
 // The mark's width on the launch screen (the native apps' launch screens draw it at this size too).
 export const LAUNCH_MARK = 96;
@@ -106,9 +106,9 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
   }, []);
 
   const lines = t("auth.welcome.words").split("|");
-  const way = "inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-8 text-[17px] font-semibold tracking-[-0.01em] outline-offset-[3px] outline-[#f2ede3] transition-[scale,background-color] duration-150 ease-out select-none active:scale-[0.97] focus-visible:outline-2";
+  const way = "inline-flex h-14 cursor-pointer items-center justify-center rounded-full px-8 text-[17px] font-semibold tracking-[-0.01em] outline-offset-[3px] outline-foreground transition-[scale,background-color] duration-150 ease-out select-none active:scale-[0.97] focus-visible:outline-2";
   return (
-    <div ref={layer} data-film-stage className="absolute inset-0 overflow-hidden text-[#f2ede3]" style={{ background: NIGHT }}>
+    <div ref={layer} data-film-stage className="absolute inset-0 overflow-hidden bg-background text-foreground">
       <LightRings delay={WORDS_AT - 160} />
       {/* The mark alone (in the app its launch screen has just shown it, at the launch screen's own size). */}
       <div ref={big} aria-hidden className="pointer-events-none absolute inset-0 grid place-items-center">
@@ -124,17 +124,17 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
           </div>
           <h1 aria-label={lines.join(" ")} className="mt-9 text-[clamp(44px,14vw,60px)] leading-[1.06] font-extrabold tracking-[-0.035em] md:mt-8 md:text-[clamp(64px,7vw,104px)] [@media(max-height:560px)]:mt-3 [@media(max-height:560px)]:text-[34px]">
             {lines.map((line, i) => (
-              <span key={i} aria-hidden data-in="word" className={line.includes("Parley") ? "block text-[#3fa9ff]" : "block"} style={{ "--i": i * 105 } as CSSProperties}>
+              <span key={i} aria-hidden data-in="word" className="block" style={{ "--i": i * 105 } as CSSProperties}>
                 {line}
               </span>
             ))}
           </h1>
         </div>
         <div className="flex w-full max-w-[440px] flex-col items-stretch gap-3 px-5 pb-[max(1.1rem,env(safe-area-inset-bottom))] md:mt-[3.4vw] md:w-auto md:max-w-none md:flex-row md:items-center md:px-0 md:pb-0 [@media(max-height:560px)]:flex-row [@media(max-height:560px)]:justify-center">
-          <button type="button" data-in="way" data-way="up" onClick={() => choose.current("up")} className={`${way} bg-[linear-gradient(#fffaf0,#e6dfd1)] text-[#141311] hover:brightness-105 md:min-w-[230px]`} style={{ "--i": 330 } as CSSProperties}>
+          <button type="button" data-in="way" data-way="up" onClick={() => choose.current("up")} className={`${way} metal hover:brightness-105 md:min-w-[230px]`} style={{ "--i": 330 } as CSSProperties}>
             {t("auth.mode.signUp")}
           </button>
-          <button type="button" data-in="way" data-way="in" onClick={() => choose.current("in")} className={`${way} bg-[#f2ede3]/12 backdrop-blur-xl hover:bg-[#f2ede3]/18 md:min-w-[180px]`} style={{ "--i": 430 } as CSSProperties}>
+          <button type="button" data-in="way" data-way="in" onClick={() => choose.current("in")} className={`${way} glass md:min-w-[180px]`} style={{ "--i": 430 } as CSSProperties}>
             {t("auth.mode.signIn")}
           </button>
         </div>

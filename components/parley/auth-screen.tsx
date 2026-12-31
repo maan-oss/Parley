@@ -202,7 +202,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // this device kept, or its cookie, could bring back) are taken off. Not while adding an account over the one signed in.
   useEffect(() => {
     if (adding) return;
-    // The phone's own bars take this screen's black (THEME_SCRIPT).
+    // The phone's own bars take this page's colour (THEME_SCRIPT).
     (window as Window & { __parleyTheme?: () => void }).__parleyTheme?.();
     const root = document.documentElement;
     root.removeAttribute("data-plus-theme");
@@ -1570,7 +1570,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
                 onFocus={(e) => e.currentTarget.select()}
                 style={sized ? undefined : { width: `${PART_LENGTH[part] * 0.68 + 0.2}em` }}
                 className={cn(
-                  "h-full min-w-0 bg-transparent p-0 text-center text-[34px] font-bold tracking-[-0.02em] tabular-nums caret-[#3fa9ff] outline-none placeholder:font-bold placeholder:text-foreground/20 [@media(max-width:350px)]:text-[27px]",
+                  "h-full min-w-0 bg-transparent p-0 text-center text-[34px] font-bold tracking-[-0.02em] tabular-nums caret-foreground outline-none placeholder:font-bold placeholder:text-foreground/20 [@media(max-width:350px)]:text-[27px]",
                   sized && "[field-sizing:content] min-w-[1.2em]",
                 )}
               />
@@ -1759,7 +1759,7 @@ function HugeInput({ id, label, value, onChange, invalid, disabled, trailing, pr
           "h-[54px] min-w-0 bg-transparent font-bold tracking-[-0.02em] outline-none transition-[font-size] duration-200 placeholder:text-foreground/20 [field-sizing:content]",
           prefix ? "max-w-[85%] !w-auto text-start" : "w-full text-center [field-sizing:fixed]",
           trailing && "px-11",
-          invalid ? "text-destructive caret-destructive" : "text-foreground caret-[#3fa9ff]",
+          invalid ? "text-destructive caret-destructive" : "text-foreground caret-foreground",
         )}
       />
       {trailing && <span className="absolute end-0 top-1/2 -translate-y-1/2 [&>button]:me-0">{trailing}</span>}
@@ -1852,7 +1852,7 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
   const [settled, setSettled] = useState(() => intro && introPlayed);
   // Where the mark was in the middle of the screen when the launch ended: the first screen's mark moves from there.
   const [from, setFrom] = useState<DOMRect | null>(null);
-  // The film ended with its dark still on screen: its layer stays, clearing, while the first screen comes up under it.
+  // The film ended still on screen: its layer stays, clearing, while the first screen comes up under it.
   const [lifting, setLifting] = useState(false);
   const chose = useRef(onWay);
   useEffect(() => {
@@ -1888,7 +1888,7 @@ function Shell({ children, intro = false, hello = false, splash = false, stage =
       {/* The launch layer: the mark alone in the middle of the screen, over the same canvas the first screen has (the form
           under it is hidden until the mark has settled). On a later visit it goes at once, with no fade, so the mark is handed
           to its place on the first screen as one solid thing. On a first visit it is the film, which has two buttons on its
-          last frame, so it is not hidden from a screen reader; it stays a moment after the choice while its dark clears. */}
+          last frame, so it is not hidden from a screen reader; it stays a moment after the choice while it clears. */}
       {(launching || lifting) && (
         <div aria-hidden={hello && !lifting ? undefined : true} data-launch className={cn("fixed inset-0 z-50 grid place-items-center", lifting && "pointer-events-none")}>
           {hello ? (

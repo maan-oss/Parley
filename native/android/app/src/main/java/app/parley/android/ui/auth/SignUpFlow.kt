@@ -93,12 +93,12 @@ data class SocialStart(val proof: String, val name: String)
  * their guidelines ask. Signs straight in when the account is tied to one already; otherwise sign-up carries on from its name.
  */
 @Composable
-internal fun SocialButtons(bot: BotCheck, offer: PhoneProof.Config, onSocial: (SocialStart) -> Unit, night: Boolean) {
+internal fun SocialButtons(bot: BotCheck, offer: PhoneProof.Config, onSocial: (SocialStart) -> Unit) {
     val c = P.colors
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf<String?>(null) }
     var error by remember { mutableStateOf<String?>(null) }
-    val ink = if (night) Color(0xFFF2EDE3) else c.foreground
+    val ink = c.foreground
     fun go(provider: String) {
         val activity = app.parley.android.MainActivity.current ?: return
         if (busy != null) return
@@ -120,7 +120,7 @@ internal fun SocialButtons(bot: BotCheck, offer: PhoneProof.Config, onSocial: (S
         for (p in offer.providers) {
             Row(
                 Modifier.fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, enabled = busy == null) { go(p) }
-                    .glass(if (night) app.parley.android.ui.theme.Dark else c, CircleShape),
+                    .glass(c, CircleShape),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
@@ -132,7 +132,7 @@ internal fun SocialButtons(bot: BotCheck, offer: PhoneProof.Config, onSocial: (S
                 }
             }
         }
-        if (error != null) Txt(error!!, P.type.subhead, color = if (night) Color(0xFFFF8A7A) else c.destructive, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        if (error != null) Txt(error!!, P.type.subhead, color = c.destructive, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
     }
 }
 

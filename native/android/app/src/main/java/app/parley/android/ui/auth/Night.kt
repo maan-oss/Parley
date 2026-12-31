@@ -25,7 +25,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -69,6 +68,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.press
 import app.parley.android.ui.theme.LocalReduceMotion
 import app.parley.android.ui.theme.P
@@ -77,22 +77,20 @@ import kotlin.math.max
 import kotlin.math.pow
 import kotlin.math.sin
 
-// The look of the first run (the website's components/parley/night.tsx): a black screen whatever the theme, light moving in it, one
-// question at a time near the top and one button at the foot.
-
-internal val NIGHT = Color(0xFF070605)
-internal val IVORY = Color(0xFFF2EDE3)
-/** The one colour of the opening's words, and of the cursor in an answer. */
-internal val SKY = Color(0xFF3FA9FF)
+// The look of the first run (the website's components/parley/night.tsx): the app's own page, light or
+// dark as the theme is, with soft light moving in it, one question at a time near the top and one button at the foot.
 
 private fun smooth(v: Float): Float { val t = v.coerceIn(0f, 1f); return t * t * (3f - 2f * t) }
 private fun chance(n: Int): Float { val x = sin(n * 127.1 + 311.7) * 43758.5453; return (x - floor(x)).toFloat() }
 
 /** Where a ring's light is along it: two bright stretches, one far stronger than the other. */
 private val SHINE = listOf(0f to 0.1f, 0.08f to 0.3f, 0.15f to 1f, 0.22f to 0.3f, 0.32f to 0.1f, 0.55f to 0.1f, 0.64f to 0.5f, 0.73f to 0.1f, 1f to 0.1f)
-    .map { (at, a) -> at to Color((60 + 90 * a) / 255f, (150 + 70 * a) / 255f, 1f, a) }.toTypedArray()
+private fun wheel(c: Color, k: Float) = Brush.sweepGradient(*SHINE.map { (at, a) -> at to c.copy(alpha = a * k) }.toTypedArray(), center = Offset.Zero)
 
-/** Rings of light spreading from the top of the screen, for as long as they are on it. */
+/**
+ * Rings of light spreading from the top of the page and going out towards its foot. By day a ring is pressed into the page, a warm
+ * line with a white one under it; at night it is the ivory of the app's words.
+ */
 @Composable
 internal fun LightRings(modifier: Modifier = Modifier, wait: Long = 0L) {
     val still = LocalReduceMotion.current
@@ -102,8 +100,13 @@ internal fun LightRings(modifier: Modifier = Modifier, wait: Long = 0L) {
         val began = withInfiniteAnimationFrameMillis { it } + wait
         while (true) withInfiniteAnimationFrameMillis { now = max(0f, (it - began) / 1000f) }
     }
-    val shine = remember { Brush.sweepGradient(*SHINE, center = Offset.Zero) }
-    Canvas(modifier.fillMaxSize()) {
+    val dark = P.colors.dark
+    val line = remember(dark) { if (dark) wheel(Color(0xFFF2E2C4), 0.62f) else wheel(Color(0xFF9E7644), 0.6f) }
+    val under = remember(dark) { if (dark) null else wheel(Color.White, 1f) }
+    val core = if (dark) Color(0xFF786850) else Color.White
+    val mid = if (dark) Color(0xFF4A4032) else Color(0xFFFFDCAE)
+    val foot = remember { Brush.verticalGradient(0.5f to Color.Black, 0.92f to Color.Transparent) }
+    Canvas(modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }) {
         val t = now
         val w = size.width
         val h = size.height
@@ -113,9 +116,9 @@ internal fun LightRings(modifier: Modifier = Modifier, wait: Long = 0L) {
         val top = Offset(w / 2f, h * 0.085f)
         val across = ((w / h) * 1.5f).coerceIn(0.86f, 1.5f)
         withTransform({ translate(top.x, top.y); scale(across, 1f, Offset.Zero) }) {
-            fun lit(c: Long, a: Float) = Color(c).copy(alpha = a * come)
+            fun lit(c: Color, a: Float) = c.copy(alpha = a * come)
             drawCircle(
-                Brush.radialGradient(0f to lit(0xFF061428, 0f), 0.12f to lit(0xFF072246, 0.35f), 0.3f to lit(0xFF094E96, 0.8f), 0.55f to lit(0xFF082E68, 0.72f), 0.82f to lit(0xFF04122E, 0.6f), 1f to Color.Transparent, center = Offset.Zero, radius = far * (0.45f + 0.55f * come)),
+                Brush.radialGradient(0f to lit(core, if (dark) 0.3f else 0.95f), 0.24f to lit(mid, 0.62f), 0.55f to lit(mid, if (dark) 0.34f else 0.42f), 1f to lit(mid, 0f), center = Offset.Zero, radius = far * (0.45f + 0.55f * come)),
                 far, Offset.Zero,
             )
             val gap = h * 0.026f
@@ -131,16 +134,19 @@ internal fun LightRings(modifier: Modifier = Modifier, wait: Long = 0L) {
                 val turn = id * 2.4f + t * (0.16f + 0.22f * chance(id + 40)) * (if (id % 2 != 0) 1 else -1)
                 // An oval, by squeezing the page; its light is one wheel of brightness, turned.
                 withTransform({ scale(0.92f, 1f, Offset.Zero); rotate(Math.toDegrees(turn.toDouble()).toFloat() % 360f, Offset.Zero) }) {
-                    drawCircle(shine, r, Offset.Zero, alpha = ((0.35f + 0.65f * c) * seen).coerceIn(0f, 1f), style = Stroke((0.9f + 2.2f * c * c) * density), blendMode = BlendMode.Plus)
+                    val a = ((0.35f + 0.65f * c) * seen).coerceIn(0f, 1f)
+                    val wide = (0.9f + 2.2f * c * c) * density
+                    if (under != null) drawCircle(under, r + wide * 0.9f + 0.4f * density, Offset.Zero, alpha = a, style = Stroke(wide + 0.8f * density))
+                    drawCircle(line, r, Offset.Zero, alpha = a, style = Stroke(wide))
                 }
             }
         }
         // It goes out towards the foot, where the buttons are.
-        drawRect(Brush.verticalGradient(0f to NIGHT.copy(alpha = 0f), 0.75f to NIGHT.copy(alpha = 0.86f), 1f to NIGHT, startY = h * 0.5f, endY = h), Offset(0f, h * 0.5f), Size(w, h * 0.5f))
+        drawRect(foot, blendMode = BlendMode.DstIn)
     }
 }
 
-/** Where the blue light and the warm one stand at each question, their middles as shares of the screen. */
+/** Where the warm light and the pale one stand at each question, their middles as shares of the screen. */
 private val PLACES = listOf(floatArrayOf(-0.08f, 0.74f, 0.84f, 0.99f), floatArrayOf(-0.12f, 0.66f, 0.92f, 0.9f), floatArrayOf(0.12f, 1f, 1.06f, 0.68f), floatArrayOf(0.62f, 1.02f, -0.1f, 0.74f), floatArrayOf(1.06f, 0.72f, 0.16f, 1.02f))
 
 /** The two lights behind a question. They travel to their next place as `at` changes. */
@@ -150,9 +156,11 @@ internal fun NightGlow(at: Int, modifier: Modifier = Modifier) {
     val still = LocalReduceMotion.current
     val travel = tween<Float>(if (still) 0 else 1100, easing = CubicBezierEasing(0.45f, 0f, 0.15f, 1f))
     val p = to.mapIndexed { i, v -> animateFloatAsState(v, travel, label = "light$i") }
-    Canvas(modifier.fillMaxSize().background(NIGHT)) {
+    val c0 = P.colors
+    val lights = if (c0.dark) listOf(Color(0xFF705E42), Color(0xFF4E4940)) else listOf(Color(0xFFFFCD92), Color.White)
+    Canvas(modifier.fillMaxSize().ground(c0)) {
         val r = size.minDimension * 0.62f
-        for ((x, y, c) in listOf(Triple(p[0].value, p[1].value, Color(0xFF1268B0)), Triple(p[2].value, p[3].value, Color(0xFFA8281A)))) {
+        for ((x, y, c) in listOf(Triple(p[0].value, p[1].value, lights[0]), Triple(p[2].value, p[3].value, lights[1]))) {
             val o = Offset(x * size.width, y * size.height)
             drawCircle(Brush.radialGradient(0f to c.copy(alpha = 0.66f), 0.38f to c.copy(alpha = 0.36f), 0.7f to c.copy(alpha = 0.1f), 1f to c.copy(alpha = 0f), center = o, radius = r), r, o)
         }
@@ -243,7 +251,7 @@ internal fun HugeField(
     Box(modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
         BasicTextField(
             value, onChange, Modifier.then(if (prefix == null) Modifier.fillMaxWidth() else Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)).padding(horizontal = if (password) 44.dp else 0.dp).semantics { contentDescription = label },
-            enabled = enabled, singleLine = true, textStyle = style, cursorBrush = SolidColor(SKY),
+            enabled = enabled, singleLine = true, textStyle = style, cursorBrush = SolidColor(c.foreground),
             visualTransformation = if (password && !shown) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(capitalization = if (capitalize) KeyboardCapitalization.Words else KeyboardCapitalization.None, autoCorrectEnabled = capitalize, keyboardType = if (password) KeyboardType.Password else KeyboardType.Text, imeAction = ime),
             keyboardActions = KeyboardActions(onDone = { onDone() }, onGo = { onDone() }),
@@ -264,12 +272,8 @@ internal fun HugeField(
     }
 }
 
-/** The first run's screens stand on this: black whatever the theme, with the two lights, which stand where `light` says. */
+/** The first run's screens stand on this: the app's page, with the two lights, which stand where `light` says. */
 @Composable
 internal fun NightStage(light: Int, content: @Composable () -> Unit) {
-    val night = remember { app.parley.android.ui.theme.Dark.copy(background = NIGHT) }
-    CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides night) {
-        LightBars()
-        Box(Modifier.fillMaxSize()) { NightGlow(light); content() }
-    }
+    Box(Modifier.fillMaxSize()) { NightGlow(light); content() }
 }

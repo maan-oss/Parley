@@ -89,6 +89,7 @@ import app.parley.android.ui.components.Field
 import app.parley.android.ui.components.PrimaryButton
 import app.parley.android.ui.components.SecondaryButton
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.ground
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
@@ -115,7 +116,7 @@ fun AuthFlow() {
     AnimatedContent(
         step,
         transitionSpec = {
-            // One screen dims away and the next comes in on its own beats over the same black: nothing slides.
+            // One screen dims away and the next comes in on its own beats over the same page: nothing slides.
             fadeIn(tween(260, 140)) togetherWith fadeOut(tween(260))
         },
         label = "auth",
@@ -131,22 +132,8 @@ fun AuthFlow() {
     }
 }
 
-/** Light status bar icons while a dark screen shows (the welcome), put back after. */
-@Composable
-internal fun LightBars() {
-    val view = androidx.compose.ui.platform.LocalView.current
-    val dark = P.colors.dark
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        val window = (view.context as? android.app.Activity)?.window
-        val bars = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, view) }
-        bars?.isAppearanceLightStatusBars = false
-        bars?.isAppearanceLightNavigationBars = false
-        onDispose { bars?.isAppearanceLightStatusBars = !dark; bars?.isAppearanceLightNavigationBars = !dark }
-    }
-}
-
 /**
- * The opening (the website's first-run.tsx): the mark alone and large on black, which draws in and goes; light comes in from the
+ * The opening (the website's first-run.tsx): the mark alone and large on the page, which draws in and goes; light comes in from the
  * top in rings and three lines of very large words stack up, each a beat after the last; the ways in spring up at the foot one
  * after the other, and the mark comes back small over the words. Come back to later, it is simply there.
  */
@@ -164,26 +151,26 @@ private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Con
         opened = true
     }
     val words = t("auth.welcome.words").split('|')
-    Box(Modifier.fillMaxSize().background(NIGHT)) {
+    Box(Modifier.fillMaxSize().ground(P.colors)) {
         LightRings(wait = (lead - 160).coerceAtLeast(0).toLong())
-        if (big.value < 1f) LogoMark(IVORY, 128.dp, Modifier.align(Alignment.Center).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - big.value; val k = 1f - 0.2f * big.value; scaleX = k; scaleY = k })
+        if (big.value < 1f) LogoMark(P.colors.foreground, 128.dp, Modifier.align(Alignment.Center).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - big.value; val k = 1f - 0.2f * big.value; scaleX = k; scaleY = k })
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (adding) Row(Modifier.fillMaxWidth().padding(top = 10.dp).offset(x = (-8).dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.92f) { (context as? android.app.Activity)?.let { app.parley.android.data.Accounts.cancelAdd(it) } },
                     contentAlignment = Alignment.Center,
-                ) { app.parley.android.ui.icons.Icon(Lucide.x, IVORY, size = 22.dp, stroke = 2f) }
-                Txt(app.parley.android.data.t("settings.accounts.addTitle"), P.type.headline.copy(fontSize = 17.sp), color = IVORY, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
+                ) { app.parley.android.ui.icons.Icon(Lucide.x, P.colors.foreground, size = 22.dp, stroke = 2f) }
+                Txt(app.parley.android.data.t("settings.accounts.addTitle"), P.type.headline.copy(fontSize = 17.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 6.dp))
             }
             Spacer(Modifier.weight(1f))
-            LogoMark(IVORY, 58.dp, Modifier.nightIn(lead + 420, 18.dp, 0.6f))
+            LogoMark(P.colors.foreground, 58.dp, Modifier.nightIn(lead + 420, 18.dp, 0.6f))
             Spacer(Modifier.height(34.dp))
             // As large as the longest line has room for.
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 val size = minOf(58f, maxWidth.value / (words.maxOf { it.length } * 0.56f))
                 Column(Modifier.semantics(mergeDescendants = true) { contentDescription = words.joinToString(" ") }, horizontalAlignment = Alignment.CenterHorizontally) {
                     for ((i, w) in words.withIndex())
-                        Txt(w, P.type.largeTitle.copy(fontSize = size.sp, lineHeight = (size * 1.06f).sp, letterSpacing = (-0.035f * size).sp), color = if ("Parley" in w) SKY else IVORY, weight = FontWeight.ExtraBold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.nightIn(lead + i * 105))
+                        Txt(w, P.type.largeTitle.copy(fontSize = size.sp, lineHeight = (size * 1.06f).sp, letterSpacing = (-0.035f * size).sp), color = P.colors.foreground, weight = FontWeight.ExtraBold, maxLines = 1, align = TextAlign.Center, modifier = Modifier.nightIn(lead + i * 105))
                 }
             }
             Spacer(Modifier.weight(1.15f))
@@ -191,9 +178,9 @@ private fun Welcome(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Con
                 Txt(t("auth.mode.signUp"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = P.colors.metalText)
             }
             // Google and Apple, when the server offers them.
-            if (offer.providers.isNotEmpty()) Box(Modifier.nightIn(lead + 410, 90.dp, 0.94f, 0.68f).padding(top = 10.dp)) { SocialButtons(bot, offer, onSocial, night = true) }
+            if (offer.providers.isNotEmpty()) Box(Modifier.nightIn(lead + 410, 90.dp, 0.94f, 0.68f).padding(top = 10.dp)) { SocialButtons(bot, offer, onSocial) }
             Box(Modifier.nightIn(lead + 490, 90.dp, 0.94f, 0.68f).padding(top = 10.dp).fillMaxWidth().height(56.dp).press(scaleTo = 0.97f, onClick = onSignIn).glass(P.colors, CircleShape), contentAlignment = Alignment.Center) {
-                Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = IVORY)
+                Txt(t("auth.mode.signIn"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), color = P.colors.foreground)
             }
             Spacer(Modifier.height(18.dp))
         }
@@ -289,7 +276,7 @@ private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Conf
         StepTop(0, 0, onBack)
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
             // The mark, small, as the opening left it; it steps aside for the keyboard.
-            androidx.compose.animation.AnimatedVisibility(!keysUp()) { LogoMark(IVORY, 58.dp, Modifier.nightIn(40, 18.dp, 0.6f).padding(top = 26.dp)) }
+            androidx.compose.animation.AnimatedVisibility(!keysUp()) { LogoMark(P.colors.foreground, 58.dp, Modifier.nightIn(40, 18.dp, 0.6f).padding(top = 26.dp)) }
             Spacer(Modifier.height(22.dp))
             WaveTitle(t("auth.welcomeBack"), TITLE)
             Spacer(Modifier.height(18.dp))
@@ -304,7 +291,7 @@ private fun SignIn(bot: BotCheck, offer: app.parley.android.data.PhoneProof.Conf
             SmallGlass(t("auth.link.forgot"), Modifier.padding(top = 14.dp), onClick = onForgot)
             if (offer.providers.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
-                SocialButtons(bot, offer, onSocial, night = false)
+                SocialButtons(bot, offer, onSocial)
             }
             Spacer(Modifier.height(16.dp))
         }

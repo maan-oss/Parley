@@ -95,12 +95,6 @@ export function Setup({ next }: { next: string | null }) {
     looked.current = true;
     void saveLook();
   }, [firstRun]);
-  // Black, whatever the theme, as the screens before it (night.tsx): the theme is asked for again as this page comes and goes.
-  useEffect(() => {
-    const again = () => (window as Window & { __parleyTheme?: () => void }).__parleyTheme?.();
-    again();
-    return () => void window.setTimeout(again, 0);
-  }, []);
   const mounted = useRef(false);
   useEffect(() => {
     mounted.current = true;

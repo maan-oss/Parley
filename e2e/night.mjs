@@ -1,6 +1,6 @@
 // The first run's look (components/parley/night.tsx), photographed at each screen and part-way through its movement, on a phone and
-// on a computer, with the phone's theme light: every screen is black, the opening's words and buttons come in on their beats, a
-// question's answer is typed large in the middle, the bars fill, and set-up carries on in the same look and gives the theme back.
+// on a computer, in the light theme and in the dark: every screen stands on the app's own page, the opening's words and buttons come in on their beats, a
+// question's answer is typed large in the middle, the bars fill, and set-up carries on in the same look.
 // Needs PARLEY_URL. Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -18,19 +18,21 @@ const log = (ok, label, extra = "") => {
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ["--no-sandbox"] });
 const errors = [];
-for (const [where, options] of [["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }], ["computer", { viewport: { width: 1280, height: 800 } }]]) {
+const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 };
+for (const [where, options, theme] of [["phone", PHONE, "light"], ["night-phone", PHONE, "dark"], ["computer", { viewport: { width: 1280, height: 800 } }, "light"]]) {
   const ctx = await browser.newContext({ locale: "en-US", colorScheme: "light", ...options });
   await ctx.clearCookies({ name: "parley-hello" });
+  if (theme === "dark") await ctx.addCookies([{ name: "parley-theme", value: "dark", url: BASE }]);
   const p = await ctx.newPage();
   p.on("pageerror", (e) => errors.push(e.message));
   let n = 0;
   const shot = (name) => p.screenshot({ path: path.join(OUT, `${where}-${String((n += 1)).padStart(2, "0")}-${name}.png`) });
-  const dark = () => p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--background").trim() === "#070605" && document.documentElement.classList.contains("dark"));
+  const own = () => p.evaluate((want) => getComputedStyle(document.documentElement).getPropertyValue("--background").trim() === (want === "dark" ? "#141311" : "#f5f1e8") && document.documentElement.classList.contains("dark") === (want === "dark"), theme);
   const next = () => p.locator("form button[type=submit]").click();
   try {
     await p.goto(`${BASE}/welcome`, { waitUntil: "domcontentloaded" });
     await p.locator('[data-film="on"]').waitFor({ state: "attached", timeout: T });
-    log(await dark(), `${where}: the opening is black with a light theme`);
+    log(await own(), `${where}: the opening is on the app's own page`);
     await shot("mark");
     await p.locator("[data-film-title][data-on]").waitFor({ timeout: 8000 });
     await shot("words");
@@ -73,7 +75,7 @@ for (const [where, options] of [["phone", { viewport: { width: 390, height: 844 
     await p.waitForURL("**/setup", { timeout: T });
     await p.locator('[role="progressbar"]').waitFor({ timeout: T });
     await p.waitForTimeout(1400);
-    log(await dark(), `${where}: set-up is in the same black`);
+    log(await own(), `${where}: set-up is on the same page`);
     await shot("setup-people");
     await p.getByRole("button", { name: "Next", exact: true }).click();
     await p.waitForTimeout(1300);
@@ -89,7 +91,7 @@ for (const [where, options] of [["phone", { viewport: { width: 390, height: 844 
     await shot("done");
     await p.waitForURL("**/chats", { timeout: T });
     await p.waitForTimeout(2500);
-    log(!(await dark()), `${where}: Chats has the light theme back`);
+    log(theme === "dark" || (await own()), `${where}: and so is Chats`);
     await shot("chats");
     const back = await ctx.newPage();
     await ctx.clearCookies({ name: /session/ });
