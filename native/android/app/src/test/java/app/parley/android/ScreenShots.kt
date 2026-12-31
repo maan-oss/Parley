@@ -3255,6 +3255,8 @@ class ScreenShots {
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Posts ", substring = true).fetchSemanticsNodes().isNotEmpty() }
         settle()
         shot("239-channel-booked")
+        // The word that it is scheduled lies over the row a moment.
+        compose.waitUntil(20_000) { compose.mainClock.advanceTimeBy(200); compose.onAllNodesWithText("Scheduled for", substring = true).fetchSemanticsNodes().isEmpty() }
         compose.onAllNodesWithText("Posts ", substring = true).onFirst().performClick()
         settle()
         shot("239-channel-booked-list")

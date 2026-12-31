@@ -275,8 +275,8 @@ class NextShots {
         val r = chat(); open(r)
         compose.runOnUiThread { app.parley.android.ui.thread.eventSheet(r) }; settle(1500); shot("ev-0")
         compose.mainClock.autoAdvance = false
-        val day = compose.onAllNodesWithText(t("thread.schedule.date"), useUnmergedTree = true).onLast().fetchSemanticsNode().boundsInRoot
-        compose.onRoot().performTouchInput { down(Offset(width * 0.82f, day.center.y)); advanceEventTime(40); up() }; step("ev-cal", 8, 48); settle(700)
+        val day = compose.onAllNodesWithText(t("calls.schedule.starts"), useUnmergedTree = true).onLast().fetchSemanticsNode().boundsInRoot
+        compose.onRoot().performTouchInput { down(Offset(width * 0.56f, day.center.y)); advanceEventTime(40); up() }; step("ev-cal", 8, 48); settle(700)
         tap(compose.onAllNodesWithContentDescription(t("thread.schedule.nextMonth")).onLast()); step("ev-mon", 8, 48)
         compose.mainClock.autoAdvance = true
     }
