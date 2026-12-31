@@ -1,7 +1,8 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { BarChart3, MessageCircleQuestion, Mic, Play, Star } from "lucide-react";
+import { PlayMark } from "./play-marks";
+import { BarChart3, MessageCircleQuestion, Mic, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fitStatusText, isLightStatus, isStatusInk, statusBackground, statusTextStyle } from "@/lib/look";
 import type { Status } from "@/lib/types";
@@ -130,7 +131,7 @@ export function UpdateThumb({ status, size, image, play = false }: { status: Pic
       {src && <img ref={revealWhenLoaded} src={src} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
       {play && status.kind === "video" && (
         <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-6 place-items-center rounded-full glass-clear text-white">
-          <Play size={11} fill="currentColor" className="ms-px rtl:-scale-x-100" />
+          <PlayMark size={11} />
         </span>
       )}
     </span>

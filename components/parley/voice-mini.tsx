@@ -4,9 +4,10 @@
 // list on a computer: pause, whose it is, passing over silences, the speed, and away with it. Pressed, it opens the chat there.
 
 import { AnimatePresence } from "motion/react";
+import { PauseMark, PlayMark, SkipQuiet } from "./play-marks";
 import * as motion from "motion/react-m";
 import { useEffect } from "react";
-import { Pause, Play, X } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Message } from "@/lib/types";
 import { useApp } from "./provider";
@@ -54,7 +55,7 @@ export default function VoiceMini({ pathname }: { pathname: string }) {
         >
           <div className="flex h-[46px] items-center gap-0.5 ps-1.5 pe-1">
             <button type="button" onClick={() => toggleVoice(now.m!)} aria-label={now.playing ? t("thread.voice.pause") : t("thread.voice.play")} className={key}>
-              {now.playing ? <Pause size={18} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" className="ms-0.5" />}
+              {now.playing ? <PauseMark size={18} /> : <PlayMark size={17} />}
             </button>
             <button type="button" onClick={() => router.push(`/chats/${chat!.id}#m-${now.id}`)} className="flex h-full min-w-0 flex-1 items-center gap-2 ps-1 text-start">
               <span className="truncate text-[14.5px] font-semibold" dir="auto">{who}</span>
@@ -62,9 +63,7 @@ export default function VoiceMini({ pathname }: { pathname: string }) {
               <span className="ms-auto shrink-0 pe-1 text-[13px] tabular-nums text-muted-foreground" dir="ltr">{format.number(Math.floor(now.at / 60))}:{format.number(Math.floor((now.at % 60) / 10))}{format.number(Math.floor(now.at % 10))}</span>
             </button>
             <button type="button" role="switch" aria-checked={skips} aria-label={t("thread.voice.skipSilence")} title={t("thread.voice.skipSilence")} onClick={() => setSkipSilence(!skips)} className={cn(key, "size-8", skips && "bg-foreground text-background")}>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="rtl:-scale-x-100">
-                <path d="M3 10v4M6.5 7v10M20.9 10v4M17.5 7v10M9.3 13.4c1-2.6 4.4-2.6 5.4 0M15.1 10.9l-.3 2.7-2.6-.5" />
-              </svg>
+              <SkipQuiet size={19} className="rtl:-scale-x-100" />
             </button>
             <button type="button" onClick={() => setVoiceRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])} aria-label={t("thread.voice.speed", { speed: `${format.number(rate)}×` })} className={cn(key, "text-[14px] font-semibold tabular-nums")}>
               <bdi dir="ltr">{format.number(rate)}×</bdi>

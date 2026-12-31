@@ -8,9 +8,10 @@
 // Used for the app's ring (Settings → Notifications), a chat's and a folder's.
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { PauseMark, PlayMark } from "./play-marks";
 import { lazyPart } from "./lazy";
 import { AnimatePresence, motion } from "motion/react";
-import { ImagePlus, Lock, Minus, Pause, Play, Plus as PlusIcon, X } from "lucide-react";
+import { ImagePlus, Lock, Minus, Plus as PlusIcon, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DEFAULT_RINGTONE, OPEN_RINGTONES, PLUS_RINGTONES, type RingtoneId } from "@/lib/ringtones";
 import { MAX_SECONDS, MAX_SOUNDS, MIN_SECONDS, addSound, cut, deleteSound, peaksOf, serverSounds, soundsSnapshot, subscribeSounds, wavOf, type SoundListing } from "@/lib/custom-sounds";
@@ -115,7 +116,7 @@ function Listening({ on, bare = false }: { on: boolean; bare?: boolean }) {
         on ? "scale-100 opacity-100" : "scale-75 opacity-0",
       )}
     >
-      {!bare && <Pause size={10} fill="currentColor" strokeWidth={0} className="shrink-0" />}
+      {!bare && <PauseMark size={10} className="shrink-0" />}
       <span ref={ref} className="flex h-3.5 items-center gap-[2.5px]">
         {[0, 1, 2, 3, 4].map((i) => (
           <i key={i} className={cn("block h-full w-[3px] scale-y-[0.2] rounded-full will-change-transform", bare ? "bg-foreground" : "bg-white")} />
@@ -737,7 +738,7 @@ function SoundMaker({ file, onClose, onSaved, layer }: { file: File | null; onCl
               aria-label={playingAt !== null ? t("settings.ringtone.stop") : t("settings.notify.play", { tone: name || t("settings.ringtone.yourSound") })}
               className="metal grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.94] disabled:opacity-40"
             >
-              {playingAt !== null ? <Pause size={17} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" strokeWidth={0} className="ms-0.5" />}
+              {playingAt !== null ? <PauseMark size={17} /> : <PlayMark size={17} />}
             </button>
             <span className="min-w-0 flex-1 text-[13px] leading-snug text-muted-foreground">{buffer ? t("settings.ringtone.pick", { seconds: MAX_SECONDS }) : t("settings.ringtone.reading")}</span>
             <span className="shrink-0 text-[13px] font-semibold tabular-nums" dir="ltr">

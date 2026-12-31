@@ -6,9 +6,10 @@
 // are Parley's looks for a chat. Pictures draw words as bars, so they read the same in every language.
 
 import { useEffect, useState } from "react";
+import { PlayMark } from "./play-marks";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BellRing, Film, Folders, Gem, Palette, PanelTop, Pin, Play, Shapes, Square, Sticker, Wallpaper, X, type LucideIcon } from "lucide-react";
+import { BellRing, Film, Folders, Gem, Palette, PanelTop, Pin, Shapes, Square, Sticker, Wallpaper, X, type LucideIcon } from "lucide-react";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { PLUS_APP_ICONS } from "@/lib/billing-rules";
@@ -233,7 +234,7 @@ function RingtonesArt() {
           >
             <CoverTile id={id} playing={seen && !reduce} />
             <span className={cn("absolute start-2 bottom-2 grid size-8 place-items-center rounded-full glass-clear text-white transition-transform", on && "scale-110")}>
-              {on ? <Square size={10} fill="currentColor" strokeWidth={0} /> : <Play size={12} fill="currentColor" strokeWidth={0} className="ms-0.5" />}
+              {on ? <Square size={10} fill="currentColor" strokeWidth={0} /> : <PlayMark size={12} />}
             </span>
           </button>
         );

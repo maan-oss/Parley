@@ -697,8 +697,8 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
         ) {
             when {
                 mine && now!!.loading -> app.parley.android.ui.components.Spinner(fg, 18.dp)
-                mine && now!!.playing -> Icon(app.parley.android.ui.icons.LineIcon("pause", "M8 5h3v14H8z", "M13 5h3v14h-3z"), fg, size = 20.dp, filled = true, stroke = 1f)
-                else -> Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), fg, size = 20.dp, filled = true, stroke = 1.2f)
+                mine && now!!.playing -> Icon(app.parley.android.ui.thread.PauseMark, fg, size = 20.dp, filled = true, stroke = 1f)
+                else -> Icon(app.parley.android.ui.thread.PlayMark, fg, size = 20.dp, filled = true, stroke = 1.2f)
             }
         }
         Spacer(Modifier.width(10.dp))
@@ -789,7 +789,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
         if (sending) UploadRing(m.id)
         if (m.kind == "video") {
             if (!sending) Box(Modifier.size(52.dp).clearGlass(CircleShape), contentAlignment = Alignment.Center) {
-                Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 24.dp, filled = true)
+                Icon(app.parley.android.ui.thread.PlayMark, Color.White, size = 24.dp, filled = true)
             }
             if (media.durationMs > 0) {
                 val total = (media.durationMs / 1000).toInt()

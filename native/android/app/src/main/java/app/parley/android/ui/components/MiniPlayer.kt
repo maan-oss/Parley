@@ -55,7 +55,7 @@ import app.parley.android.ui.thread.speedMenu
 import app.parley.android.ui.thread.speedText
 
 /** A wave with a gap in it, stepped over. */
-private val SkipQuiet = LineIcon("skip-quiet", "M3 10v4", "M6.5 7v10", "M20.9 10v4", "M17.5 7v10", "M9.3 13.4c1-2.6 4.4-2.6 5.4 0", "M15.1 10.9l-.3 2.7-2.6-.5")
+private val SkipQuiet = LineIcon("skip-quiet", "M3 10v4", "M7 6.5v11", "M11.5 7l5 5-5 5", "M21 6.5v11")
 
 /** What plays on after its chat has been left: across the top of the app, which makes room for it (Framed). */
 object MiniPlayer {

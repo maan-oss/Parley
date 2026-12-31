@@ -8,7 +8,8 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type Ref } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ChevronRight, Music, Pause, Play, X } from "lucide-react";
+import { ChevronRight, Music, X } from "lucide-react";
+import { PauseMark, PlayMark } from "./play-marks";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { StatusMeta } from "@/lib/types";
@@ -243,7 +244,7 @@ export function MusicSheet({ open, initial, onClose, onDone, placeable = false }
                 aria-label={playing ? t("status.music.stop") : t("status.music.listen")}
                 className="metal grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.96]"
               >
-                {playing ? <Pause size={18} strokeWidth={2.2} /> : <Play size={18} strokeWidth={2.2} className="ms-0.5" />}
+                {playing ? <PauseMark size={18} /> : <PlayMark size={18} />}
               </button>
             </div>
             <div

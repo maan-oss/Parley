@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Ban, Images, Pause, Pipette, Play, Trash2, Upload } from "lucide-react";
+import { Ban, Images, Pipette, Trash2, Upload } from "lucide-react";
+import { PauseMark, PlayMark } from "./play-marks";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { EFFECTS, OPENINGS, OPENS, TUNES, WAX_AT, inviteStyle, tuneOf, type Effect, type InviteStyle, type Opening } from "@/lib/invite-scenes";
@@ -142,7 +143,7 @@ export function InviteStudio({ open, onClose, plan, design, onDesign, background
                 </button>
               )}
               <button type="button" onClick={() => { haptic("selection"); setRun((r) => ({ n: r.n + 1, at: look && look.open !== "none" ? null : performance.now() })); setFull(true); }} aria-label={t("media.viewer.play")} className="plan-glass grid size-11 place-items-center rounded-full transition-transform active:scale-90" data-studio-play>
-                <Play size={18} strokeWidth={2.1} className="ms-0.5" aria-hidden />
+                <PlayMark size={18} />
               </button>
             </div>
           </div>
@@ -436,7 +437,7 @@ function MusicChoice({ design, tune, playing, onDesign, play, stop }: { design: 
         {TUNES.map((name, i) => (
           <button key={name} type="button" role="radio" aria-checked={tune === name} aria-label={`${t("status.music.title")} ${format.number(i + 1)}`} data-invite-tune={name} onClick={() => pick(name)} className={cn("relative aspect-square overflow-hidden rounded-[18px] transition-[scale,box-shadow] active:scale-95", ring(tune === name))}>
             <span className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(/plan-covers/t${PLAN_SCENE_FIRST + i}.webp?v=3)` }} />
-            <span className="absolute inset-0 grid place-items-center bg-black/30 text-white">{tune === name ? <MusicBars on={playing} /> : <Play size={20} strokeWidth={2.1} className="ms-0.5" aria-hidden />}</span>
+            <span className="absolute inset-0 grid place-items-center bg-black/30 text-white">{tune === name ? <MusicBars on={playing} /> : <PlayMark size={20} />}</span>
           </button>
         ))}
         <button type="button" role="radio" aria-checked={!tune} onClick={() => { stop(); onDesign({ tune: "none" }); }} data-invite-tune="none" className={cn("glass-tile flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[18px] text-[13px] font-medium", ring(!tune))}>
@@ -532,7 +533,7 @@ function SongCutter({ file, onCut, onCancel }: { file: File; onCut: (song: OwnSo
           <span className="block text-[13px] text-muted-foreground tabular-nums">{shape ? `${mmss(start)} – ${mmss(start + span)}` : problem ? "" : "…"}</span>
         </span>
         <button type="button" disabled={!shape} onClick={() => setPlaying((p) => !p)} aria-label={playing ? t("status.music.stop") : t("status.music.listen")} className="metal grid size-11 shrink-0 place-items-center rounded-full transition-[scale,opacity] active:scale-95 disabled:opacity-40">
-          {!shape && !problem ? <Spinner size={17} /> : playing ? <Pause size={18} strokeWidth={2.2} /> : <Play size={18} strokeWidth={2.2} className="ms-0.5" />}
+          {!shape && !problem ? <Spinner size={17} /> : playing ? <PauseMark size={18} /> : <PlayMark size={18} />}
         </button>
       </div>
       <div

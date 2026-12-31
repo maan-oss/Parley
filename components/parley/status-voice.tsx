@@ -1,8 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import { PauseMark, PlayMark } from "./play-marks";
 import { useEffect, useRef, useState } from "react";
-import { Mic, Pause, Play, RotateCcw, Square, X } from "lucide-react";
+import { Mic, RotateCcw, Square, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, isLightStatus, statusBackground, statusColourHex } from "@/lib/look";
 import { STATUS_VOICE_BARS, STATUS_VOICE_MAX_SECONDS } from "@/lib/status";
@@ -175,7 +176,7 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
                 <RotateCcw size={20} strokeWidth={1.9} />
               </StageButton>
               <button type="button" onClick={toggle} aria-label={playing ? t("status.voice.pause") : t("status.voice.play")} className={cn("grid size-[84px] place-items-center rounded-full transition-transform active:scale-[0.96]", light ? "metal-ink" : "metal-bright")}>
-                {playing ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" className="ms-1 rtl:-scale-x-100" />}
+                {playing ? <PauseMark size={30} /> : <PlayMark size={30} />}
               </button>
               <span className="size-12" aria-hidden />
             </>
@@ -286,7 +287,7 @@ export function VoiceStory({ status, holding, muted, onProgress, onEnded }: { st
           }}
           className={cn("absolute top-1/2 left-1/2 z-[8] grid size-[68px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full", light ? "metal-ink" : "metal-bright")}
         >
-          <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />
+          <PlayMark size={28} />
         </button>
       )}
     </div>

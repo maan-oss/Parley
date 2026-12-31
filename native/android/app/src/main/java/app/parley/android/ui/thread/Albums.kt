@@ -125,7 +125,7 @@ private fun AlbumTile(m: MessageRow, r: MediaRef, modifier: Modifier, more: Int,
 /** The play mark over a video's still. */
 @Composable
 internal fun PlayDisc(size: Dp) = Box(Modifier.size(size).clip(CircleShape).background(Color.Black.copy(alpha = 0.42f)), contentAlignment = Alignment.Center) {
-    Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = size * 0.48f, filled = true)
+    Icon(app.parley.android.ui.thread.PlayMark, Color.White, size = size * 0.48f, filled = true)
 }
 
 /** How long a video among photos is, at the corner of its still. */

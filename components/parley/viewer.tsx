@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, animate, useIsPresent, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { PauseMark, PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { isMotionPath } from "@/lib/photo-path";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, Download, Ellipsis, Film, Forward, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Share2, Star, StarOff, Volume2, VolumeX, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download, Ellipsis, Film, Forward, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Reply, Share2, Star, StarOff, Volume2, VolumeX, X } from "lucide-react";
 import { GlassRange } from "./glass-controls";
 import { cn } from "@/lib/cn";
 import { noteOpened } from "@/lib/media-cache";
@@ -867,7 +868,7 @@ function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle
   return (
     <div dir="ltr" className="pointer-events-auto flex items-center gap-1.5">
       <ViewerButton label={play.playing ? t("media.viewer.pause") : t("media.viewer.play")} onClick={onToggle}>
-        {play.playing ? <Pause {...ICON} fill="currentColor" /> : <Play {...ICON} fill="currentColor" className="translate-x-px" />}
+        {play.playing ? <PauseMark size={ICON.size} /> : <PlayMark size={ICON.size} />}
       </ViewerButton>
       <span className="w-[3.25rem] shrink-0 text-end text-[12px] font-medium opacity-85 tabular-nums">{videoTime(play.at, locale)}</span>
       <GlassRange
@@ -949,7 +950,7 @@ function PlayOverlay({ show, label, onPlay }: { show: boolean; label: string; on
           exit={{ opacity: 0, transform: "scale(0.85)", transition: fade }}
           className="pointer-events-auto absolute top-1/2 left-1/2 z-10 -mt-8 -ml-8 grid size-16 place-items-center rounded-full glass-clear text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 transition-transform hover:scale-105 active:scale-[0.96] focus-light"
         >
-          <Play size={26} strokeWidth={1.8} fill="currentColor" className="translate-x-[2px]" />
+          <PlayMark size={26} />
         </motion.button>
       )}
     </AnimatePresence>

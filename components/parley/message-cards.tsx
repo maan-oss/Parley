@@ -2,7 +2,8 @@
 
 import "./x-motion.css";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Music2, Pause, Play, X } from "lucide-react";
+import { PauseMark, PlayMark } from "./play-marks";
+import { Check, Music2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { LinkPreview, Message } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -115,10 +116,10 @@ export function SongCard({ cover, title, by, playing, progress, seconds, label, 
         }}
       >
         <span className="swap-mark col-start-1 row-start-1" data-off={playing ? "" : undefined}>
-          <Play size={19} fill="currentColor" strokeWidth={0} className="ms-0.5" />
+          <PlayMark size={19} />
         </span>
         <span className="swap-mark col-start-1 row-start-1" data-off={playing ? undefined : ""}>
-          <Pause size={19} fill="currentColor" strokeWidth={0} />
+          <PauseMark size={19} />
         </span>
       </button>
       {onSeek && (

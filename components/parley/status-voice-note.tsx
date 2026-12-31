@@ -6,9 +6,10 @@
 // or a voice note, not both.
 
 import { AnimatePresence } from "motion/react";
+import { PauseMark, PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Mic, Pause, Play, RotateCcw, Square } from "lucide-react";
+import { Mic, RotateCcw, Square } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { Button, spring } from "./ui";
@@ -150,7 +151,7 @@ export function VoiceNoteSheet({ open, onClose, initial, onDone }: { open: boole
                 <RotateCcw size={19} strokeWidth={1.9} />
               </button>
               <button type="button" onClick={toggle} aria-label={playing ? t("status.voice.pause") : t("status.voice.play")} className="metal-ink grid size-[72px] place-items-center rounded-full transition-transform active:scale-[0.96]">
-                {playing ? <Pause size={26} fill="currentColor" /> : <Play size={26} fill="currentColor" className="ms-1 rtl:-scale-x-100" />}
+                {playing ? <PauseMark size={26} /> : <PlayMark size={26} />}
               </button>
               <span className="size-12" aria-hidden />
             </>

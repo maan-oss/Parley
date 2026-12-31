@@ -114,7 +114,7 @@ fun VideoViewer(id: String, src: String, who: ViewerWho? = null, more: List<app.
         else if (!failed) Spinner(Color.White)
         if (file != null && !playing) {
             Box(Modifier.size(64.dp).glassDark(CircleShape), contentAlignment = Alignment.Center) {
-                Icon(LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 30.dp, filled = true)
+                Icon(app.parley.android.ui.thread.PlayMark, Color.White, size = 30.dp, filled = true)
             }
         }
         app.parley.android.ui.components.BarMarks(false)

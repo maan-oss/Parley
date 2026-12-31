@@ -97,8 +97,6 @@ import uniffi.parley_core.MessageRow
 // Messages that are more than words (message-cards.tsx): a song with its cover, a plan as a ticket with its bill, and how long
 // someone on the way still needs. Each moves only when something about it does.
 
-private val PLAY = LineIcon("play", "M8 5.5v13l10.5-6.5z")
-private val PAUSE = LineIcon("pause", "M8 5h3v14H8z", "M13 5h3v14h-3z")
 
 // ----- A song -----
 
@@ -185,7 +183,7 @@ internal fun SongCard(
                 contentAlignment = Alignment.Center,
             ) {
                 if (loading) app.parley.android.ui.components.Spinner(Color.White, 18.dp)
-                else androidx.compose.animation.Crossfade(playing, animationSpec = tween(140), label = "key") { on -> Icon(if (on) PAUSE else PLAY, Color.White, size = 21.dp, filled = true, stroke = 1f) }
+                else androidx.compose.animation.Crossfade(playing, animationSpec = tween(140), label = "key") { on -> Icon(if (on) PauseMark else PlayMark, Color.White, size = 21.dp, filled = true, stroke = 1f) }
             }
             if (onSeek != null && k > 0.01f) {
                 val thick by animateFloatAsState(if (held != null) 9f else 5f, Motion.springOf(0.24f), label = "thick")

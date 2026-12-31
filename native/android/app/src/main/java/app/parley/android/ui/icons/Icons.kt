@@ -129,6 +129,8 @@ object Glyphs {
 }
 
 /** Draws a line icon. `filled` fills its shapes too (a tab that is open). */
+private val SOLID = setOf("play", "pause")
+
 @Composable
 fun Icon(icon: LineIcon, tint: Color, modifier: Modifier = Modifier, size: Dp = 22.dp, stroke: Float = 1.9f, filled: Boolean = false) {
     Canvas(modifier.size(size)) {
@@ -136,6 +138,8 @@ fun Icon(icon: LineIcon, tint: Color, modifier: Modifier = Modifier, size: Dp = 
         scale(s, s, pivot = Offset.Zero) {
             val st = Stroke(width = stroke, cap = StrokeCap.Round, join = StrokeJoin.Round)
             for (p in icon.paths) {
+                // Play and pause are solid shapes: a line round them too would close the gap between the bars.
+                if (icon.name in SOLID) { drawPath(p, tint, style = Fill); continue }
                 if (filled) drawPath(p, tint, style = Fill)
                 drawPath(p, tint, style = st)
             }

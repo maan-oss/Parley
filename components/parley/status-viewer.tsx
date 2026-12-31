@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { PauseMark, PlayMark } from "./play-marks";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
-import { Mic, Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, Ellipsis, Pause, Play, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { Mic, Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, Ellipsis, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
@@ -991,7 +992,7 @@ function Story({
             className="absolute top-1/2 left-1/2 z-[8] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5 text-white"
           >
             <span className="glass-dark grid size-[68px] place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-[0.96]">
-              <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />
+              <PlayMark size={28} />
             </span>
             {current.meta?.duration ? (
               <span dir="ltr" className="glass-dark rounded-full px-2.5 py-0.5 text-[12.5px] font-medium tabular-nums">
@@ -1124,7 +1125,7 @@ function Story({
                     setStopped((v) => !v);
                   }}
                 >
-                  {pausedLook ? <Play size={19} fill="currentColor" className="rtl:-scale-x-100" /> : <Pause size={19} fill="currentColor" />}
+                  {pausedLook ? <PlayMark size={19} /> : <PauseMark size={19} />}
                 </ViewerButton>
               )}
               <ViewerButton

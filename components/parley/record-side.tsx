@@ -6,9 +6,10 @@
 // recorded, in the message box: heard, cut at either end, and gone on with.
 
 import { AnimatePresence, useTransform, type MotionValue } from "motion/react";
+import { PauseMark, PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { Mic, Pause, Play } from "lucide-react";
+import { Mic } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { fadeFast, spring, useReduceMotion, VideoNoteIcon, ViewOnceIcon } from "./ui";
@@ -163,7 +164,7 @@ export function RecordSide({ paused, video, once, onOnce, onPause, onMore }: { p
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span key={paused ? "more" : "pause"} initial={{ transform: "scale(0.4)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.4)", opacity: 0 }} transition={spring} className="grid place-items-center">
-              {!paused ? <Pause size={18} fill="currentColor" strokeWidth={0} /> : video ? <VideoNoteIcon size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}
+              {!paused ? <PauseMark size={18} /> : video ? <VideoNoteIcon size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}
             </motion.span>
           </AnimatePresence>
         </button>
@@ -216,7 +217,7 @@ export function TrimWave({ seconds, cut, onCut, playing, at, onPlay, onSeek, chi
       <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={onPlay} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.08] transition-transform active:scale-[0.9]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
-            {playing ? <Pause size={16} fill="currentColor" strokeWidth={0} /> : <Play size={16} fill="currentColor" className="ms-0.5" />}
+            {playing ? <PauseMark size={16} /> : <PlayMark size={16} />}
           </motion.span>
         </AnimatePresence>
       </button>

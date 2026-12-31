@@ -1,6 +1,7 @@
 "use client";
 
 import { isEffect } from "@/lib/effects";
+import { PauseMark, PlayMark, SkipQuiet } from "./play-marks";
 import { findPlaces } from "@/lib/place-names";
 import { IrisSweep } from "./iris";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo, usePresence } from "motion/react";
@@ -1983,7 +1984,7 @@ function ClipMark({ seconds }: { seconds?: number }) {
   return (
     <span data-album-clip aria-hidden className="absolute inset-0 z-[2] grid place-items-center">
       <span className="grid size-10 place-items-center rounded-full bg-black/45 text-white">
-        <Play size={18} fill="currentColor" strokeWidth={0} className="ms-0.5" />
+        <PlayMark size={18} />
       </span>
       <span className="absolute start-1.5 bottom-1.5 flex items-center gap-1 rounded-[8px] bg-black/50 px-1.5 py-0.5 text-[12px] font-medium text-white tabular-nums" dir="ltr">
         <Video size={12} strokeWidth={2} />
@@ -2110,7 +2111,7 @@ function VideoClip({ m, mine, overlay, onOpen }: { m: Message; mine: boolean; ov
       {!out && (
         <span className="absolute inset-0 grid place-items-center">
           <span className="grid size-[52px] place-items-center rounded-full glass-clear text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 transition-transform duration-200 group-hover/video:scale-105 group-active/video:scale-95">
-            <Play size={22} fill="currentColor" className="ml-0.5" />
+            <PlayMark size={22} />
           </span>
         </span>
       )}
@@ -2148,7 +2149,7 @@ function StatusQuoteThumb({ quote, className }: { quote: StatusQuote; className?
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img ref={revealWhenLoaded} src={quote.thumb} alt="" className="absolute inset-0 size-full object-cover" />
-          {quote.kind === "video" && <Play size={14} fill="currentColor" className="relative drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)]" />}
+          {quote.kind === "video" && <PlayMark size={14} className="relative drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)]" />}
         </>
       ) : (
         Icon && <Icon size={16} />
@@ -2240,7 +2241,7 @@ export function MomentMark({ at }: { at: number }) {
   const { format } = useI18n();
   return (
     <span data-moment={at} dir="ltr" className="ms-0.5 inline-flex h-[17px] shrink-0 items-center gap-[3px] rounded-full bg-current/12 px-1.5 text-[11px] leading-none font-semibold tabular-nums">
-      <Play size={8} fill="currentColor" strokeWidth={2.5} />
+      <PlayMark size={8} />
       {format.number(Math.floor(at / 60))}:{format.number(Math.floor((at % 60) / 10))}{format.number(Math.floor(at % 10))}
     </span>
   );
@@ -3312,7 +3313,7 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
           >
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
-                {playing ? <Pause size={18} fill="currentColor" strokeWidth={0} /> : <Play size={17} fill="currentColor" className="ms-0.5" />}
+                {playing ? <PauseMark size={18} /> : <PlayMark size={17} />}
               </motion.span>
             </AnimatePresence>
           </button>
@@ -3380,9 +3381,7 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
                     transition={spring}
                     className={cn("hit-area relative grid h-[17px] w-[26px] place-items-center rounded-full", skips ? "bg-current" : mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.08]")}
                   >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cn("rtl:-scale-x-100", skips && (mine ? "text-(--bubble-out)" : "text-(--bubble-in)"))}>
-                      <path d="M3 10v4M6.5 7v10M20.9 10v4M17.5 7v10M9.3 13.4c1-2.6 4.4-2.6 5.4 0M15.1 10.9l-.3 2.7-2.6-.5" />
-                    </svg>
+                    <SkipQuiet size={14} className={cn("rtl:-scale-x-100", skips && (mine ? "text-(--bubble-out)" : "text-(--bubble-in)"))} />
                   </motion.button>
                 )}
               </AnimatePresence>
@@ -4213,7 +4212,7 @@ function ViewOnceVoice({ src, seconds, sub, onClose }: { src: string; seconds: n
           <circle cx="50" cy="50" r="49" fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth="2" />
           <circle cx="50" cy="50" r="49" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 - share * 100} />
         </svg>
-        {playing ? <Pause size={44} fill="currentColor" strokeWidth={0} className="relative" /> : <Play size={42} fill="currentColor" className="relative ms-1.5" />}
+        {playing ? <PauseMark size={44} className="relative" /> : <PlayMark size={42} className="relative" />}
       </button>
       <p className="mt-6 text-[17px] font-semibold tabular-nums" dir="ltr">{format.number(Math.floor(at / 60))}:{format.number(Math.floor((at % 60) / 10))}{format.number(Math.floor(at % 10))}</p>
       <p className="mt-1.5 text-[13px] text-white/55">{sub}</p>

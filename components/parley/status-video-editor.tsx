@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence } from "motion/react";
+import { PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { Crop, TrianglesCenterlineDashedVertical, Play, RotateCw, Sticker, Type, Volume2, VolumeX, X } from "lucide-react";
+import { Crop, TrianglesCenterlineDashedVertical, RotateCw, Sticker, Type, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { StoryFoot, StoryHead, StoryTool } from "./story-frame";
 import { haptic } from "@/lib/haptics";
@@ -795,7 +796,7 @@ export function VideoEditor({
               className="glass-dark absolute z-[8] -ms-8 -mt-8 grid size-16 place-items-center rounded-full text-white focus-light"
               style={{ left: box.left + box.w / 2, top: box.top + box.h / 2 }}
             >
-              <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />
+              <PlayMark size={28} />
             </motion.button>
           )}
         </AnimatePresence>

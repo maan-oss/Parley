@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence, useMotionValue, useTransform } from "motion/react";
+import { PauseMark, PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { stopVoice } from "./voice-play";
 import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Download, Pause, Play, VolumeX } from "lucide-react";
+import { Download, VolumeX } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Message } from "@/lib/types";
 import { useMediaGate, useMediaSize } from "./media-gate";
@@ -374,7 +375,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
                     className="absolute inset-0 grid place-items-center"
                   >
                     <span className="grid size-[52px] place-items-center rounded-full glass-clear text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25">
-                      <Play size={22} fill="currentColor" className="ms-0.5" />
+                      <PlayMark size={22} />
                     </span>
                   </motion.span>
                 )}
@@ -383,7 +384,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
                   while it loops without sound) at the start, the time and ticks at the end. */}
               <span className="pointer-events-none absolute inset-x-[17%] bottom-[12%] flex items-center justify-between gap-1.5">
                 <span aria-hidden dir="ltr" data-note-length className="flex h-6 items-center gap-1 rounded-full glass-clear px-2 text-[11px] font-medium text-white tabular-nums">
-                  {mode === "loop" ? <VolumeX size={12} strokeWidth={2.2} /> : mode === "paused" ? <Pause size={11} fill="currentColor" strokeWidth={0} /> : null}
+                  {mode === "loop" ? <VolumeX size={12} strokeWidth={2.2} /> : mode === "paused" ? <PauseMark size={11} /> : null}
                   {mode === "loop" ? lengthText : clock(at, format.number)}
                 </span>
                 {stamp}

@@ -1,10 +1,11 @@
 "use client";
 
 import { AnimatePresence } from "motion/react";
+import { PauseMark, PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, ChevronLeft, ChevronRight, Lock, Pause, Play, Repeat2, Settings2, Trash2, X } from "lucide-react";
+import { Archive, ChevronLeft, ChevronRight, Lock, Repeat2, Settings2, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
@@ -514,7 +515,7 @@ function VoicePlayer({ update: u }: { update: ArchivedUpdate }) {
         {f.callDuration(left || Math.round(duration))}
       </p>
       <motion.button type="button" whileTap={{ scale: 0.92 }} transition={spring} onClick={toggle} aria-label={playing ? t("status.voice.pause") : t("status.voice.play")} className={cn("grid size-[68px] place-items-center rounded-full", light ? "metal-ink" : "metal-bright")}>
-        {playing ? <Pause size={26} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />}
+        {playing ? <PauseMark size={26} /> : <PlayMark size={28} />}
       </motion.button>
     </div>
   );

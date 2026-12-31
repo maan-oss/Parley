@@ -305,8 +305,9 @@ internal fun BoxScope.RecordBloom(s: RecordState, level: StateFlow<Float>?, canO
     Hint(s)
 }
 
-internal val PauseMark = LineIcon("pause", "M8 5h3v14H8z", "M13 5h3v14h-3z")
-internal val PlayMark = LineIcon("play", "M8 5.5v13l10.5-6.5z")
+/** Drawn once for the whole app (the website has the same, play-marks.tsx): solid, round at every corner, the bars well apart. */
+internal val PauseMark = Lucide.pause
+internal val PlayMark = Lucide.play
 
 /** A ring that is never quite round: three slow waves around it, each at its own pace. */
 private fun DrawScope.blob(p: Path, at: Offset, r: Float, how: Float, time: Float, seed: Float) {
