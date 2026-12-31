@@ -56,6 +56,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     fun version(chatId: String): kotlinx.coroutines.flow.Flow<Long> = versions.map { it[chatId] ?: 0L }.distinctUntilChanged()
     /** A chat to open, from an alert that was tapped. */
     val openRequest = MutableStateFlow<String?>(null)
+    /** A page to open, from a widget on the home screen that was tapped. */
+    val openPage = MutableStateFlow<app.parley.android.ui.nav.Route?>(null)
     /** Bumped when the engine says the chats changed: imported chats (ui/settings/Imports.kt) read themselves again. */
     val importsTick = MutableStateFlow(0)
     private val chatsDirty = Channel<Unit>(Channel.CONFLATED)
@@ -75,7 +77,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         if (event is EngineEvent.ChatsChanged || event is EngineEvent.MeChanged || event is EngineEvent.MessagesChanged || event is EngineEvent.SignedOut) forgetPeople()
         when (event) {
             is EngineEvent.ChatsChanged -> { chatsDirty.trySend(Unit); changed.update { it + 1 }; importsTick.update { it + 1 }; app.parley.android.ui.chats.FolderLooks.forget() }
-            is EngineEvent.MessagesChanged -> touched(event.chatId)
+            is EngineEvent.MessagesChanged -> { touched(event.chatId); app.parley.android.home.HomeScreen.touch() }
             is EngineEvent.Typing -> {
                 val kind = event.kind
                 _typing.update { all ->
@@ -97,6 +99,8 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
                 loadReminders()
             }
             is EngineEvent.SignedOut -> {
+                app.parley.android.home.HomeScreen.touch()
+                app.parley.android.ui.calendar.Dates.forget()
                 _signedIn.value = false
                 _chats.value = emptyList()
                 _me.value = null
@@ -211,6 +215,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
      * screens show in Parley's own colours (they used to keep the last account's), keeping only light, dark or automatic.
      */
     private fun forgetLooks() {
+        app.parley.android.home.HomeScreen.touch()
         // And the face Photos of me was shown, with what it found.
         app.parley.android.ui.chats.FaceMatch.forget(app.parley.android.ParleyApp.instance)
         val was = settings.value

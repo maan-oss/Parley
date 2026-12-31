@@ -2,7 +2,7 @@ import { all } from "./pg";
 import { HISTORY_PAGE, projectBase } from "./projection";
 import { archivedChats } from "./archive";
 import { hydrateMessages } from "./sender-keys";
-import { TIMER_MS } from "./retention";
+import { TIMER_MS, outlived } from "./retention";
 import { goneHorizon, syncCursor, syncEpoch } from "./sync-epoch";
 import { SINGLE_KEYS, SYNC_VERSION, parseCursor, type ListDelta, type SyncDelta, type SyncHave } from "../sync";
 import { callHash, chatHash, presenceHash, singleHash, statusHash, userHash } from "../sync-hash";
@@ -62,7 +62,7 @@ function kept(state: State, now: number): (m: Message) => boolean {
   const timers = new Map(state.chats.map((c) => [c.id, c.disappearing !== "off" ? TIMER_MS[c.disappearing] : undefined]));
   return (m) => {
     const ttl = timers.get(m.chatId);
-    return !ttl || m.starred || now - m.createdAt < ttl;
+    return !ttl || !outlived(m, ttl, now);
   };
 }
 

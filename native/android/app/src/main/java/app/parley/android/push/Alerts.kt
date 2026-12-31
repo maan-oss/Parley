@@ -256,8 +256,12 @@ class ParleyMessaging : FirebaseMessagingService() {
         // A chat's message: opened here, then shown with its words and the face of who wrote it. What can't be is as the server said it.
         val chat = ChatAlert.chatOf(fields)
         // With alerts off it is still fetched, so it is here when Parley opens and its sender sees it was delivered.
-        if (chat != null && !Alerts.allowed(this)) { runCatching { kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(7_000) { ParleyApp.instance.repo.engine.refresh() } } }; return }
+        if (chat != null && !Alerts.allowed(this)) { runCatching { kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(7_000) { ParleyApp.instance.repo.engine.refresh() } } }; widgets(); return }
         val shown = chat != null && Alerts.allowed(this) && runCatching { kotlinx.coroutines.runBlocking { ChatAlert.show(this@ParleyMessaging, chat) } }.onFailure { android.util.Log.w("Alerts", "not opened: $it") }.getOrDefault(false)
         if (!shown) Alerts.show(this, fields)
+        if (chat != null) widgets()
     }
+
+    /** A photo for the home screen (or something for the calendar) may be what came: shown there before Android puts Parley away again. */
+    private fun widgets() { runCatching { kotlinx.coroutines.runBlocking { kotlinx.coroutines.withTimeoutOrNull(9_000) { app.parley.android.home.HomeScreen.draw(this@ParleyMessaging) } } } }
 }

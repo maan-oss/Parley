@@ -53,6 +53,9 @@ object Fmt {
         built = lang
     }
 
+    /** A number with no separators (a year, a day of the month), in the language's own figures. */
+    fun plain(n: Int): String { ready(); return whole.format(n) }
+
     /** Days since 1970 of the day a moment falls on, here. */
     private fun dayIndex(ts: Long): Long {
         val off = TimeZone.getDefault().getOffset(ts)

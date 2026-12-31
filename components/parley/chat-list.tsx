@@ -13,14 +13,11 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Music, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
+import { AlertCircle, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Music, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, MessageCircleQuestion, ShieldQuestion, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
 import { albumWords } from "@/lib/album";
-import type { strangerWarning } from "@/lib/scam";
-import type { copiedName } from "@/lib/identity-guard";
-import { useRequestActions } from "./requests";
 import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
@@ -43,7 +40,7 @@ import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./pr
 import { usePinChat } from "./pin-limit";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, useRootMark, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
+import { BackChevron, useRootMark, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -167,7 +164,7 @@ function callPreview(call: CallLog, t: Translate): Preview {
 }
 
 // A pin with no name of its own reads as the spot's name from Google, when there is one (google-map.tsx).
-function withPlaceName(preview: Preview, m: Message | undefined, named: string | null | undefined) {
+export function withPlaceName(preview: Preview, m: Message | undefined, named: string | null | undefined) {
   return named && m?.kind === "location" && isDefaultPlace(m.meta.place) ? { ...preview, text: named } : preview;
 }
 
@@ -188,7 +185,6 @@ const LazyEditFavorites = lazyPart(() => import("./favorites").then((m) => m.Edi
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
 const loadFolders = () => import("./folders");
 const FolderSheet = lazyPart(() => loadFolders().then((m) => m.FolderSheet));
-const PlansHomeSheet = lazyPart(() => import("./plans-home").then((m) => m.PlansHomeSheet));
 const AddToFolderSheet = lazyPart(() => loadFolders().then((m) => m.AddToFolderSheet));
 const LabelChatSheet = lazyPart(() => import("./label-sheets").then((m) => m.LabelChatSheet));
 // The selection's bars load with the first selection (or once idle, below).
@@ -197,6 +193,9 @@ const loadSelect = () => import("./chat-select");
 const BroadcastSection = lazyPart(() => import("./broadcast-list").then((m) => m.BroadcastSection));
 const ChatSelectMore = lazyPart(() => loadSelect().then((m) => m.ChatSelectMore));
 const ChatSelectFoot = lazyPart(() => loadSelect().then((m) => m.ChatSelectFoot));
+// Most people have no message requests: their rows load once there are some.
+const RequestRows = lazyPart(() => import("./request-rows").then((m) => m.RequestRows));
+
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
   return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
 }
@@ -300,8 +299,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
-  const [plansOpen, setPlansOpen] = useState(false);
-  const plansSeen = useLatch(plansOpen);
   const [confirm, setConfirm] = useState<ConfirmState>(null);
   // The one row whose swipe actions are showing. Opening another, or scrolling, closes it.
   const [swiped, setSwiped] = useState<string | null>(null);
@@ -335,6 +332,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // Message requests: first messages from people outside your contacts, in their own list behind one quiet row at the top
   // of Chats (lib/requests.ts). They make no sound and stay out of the Chats badge; the row shows how many there are.
   const requests = useMemo(() => requestChats(state), [state]);
+  const waiting = requests.length > 0;
+  useEffect(() => (waiting ? whenIdle(() => import("./request-rows"), 600) : undefined), [waiting]);
   // Once the last request is answered (accepted, replied to, deleted or blocked), the list goes back to Chats, where an
   // accepted chat now is, rather than staying on an empty list.
   const requestCount = requests.length;
@@ -589,6 +588,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     { key: "group", label: t("chats.menu.newGroup"), icon: Users, section: 1, phone: false, onSelect: () => router.push("/new/group") },
     { key: "broadcast", label: t("chats.menu.newBroadcast"), icon: Megaphone, section: 1, onSelect: () => router.push("/new/broadcast") },
     { key: "newFolder", label: t("chats.folders.new"), icon: FolderPlus, section: 1, onSelect: () => setFolderSheet({ open: true, folder: null }) },
+    { key: "calendar", label: t("chats.calendar.title"), icon: CalendarDays, section: 1, onSelect: () => router.push("/calendar") },
     {
       key: "read",
       label: t("chats.menu.markAllRead"),
@@ -607,7 +607,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     ...(lockedChats.length > 0
       ? [{ key: "locked", label: view === "locked" ? t("chats.backToChats") : t("chats.locked"), icon: Lock, section: 2 as const, phone: !state.settings.lockedChatsInList, onSelect: () => (view === "locked" ? setListView("chats") : lockedOpen ? setListView("locked") : openLocked.ask()) }]
       : []),
-    { key: "plans", label: t("chats.front.plans"), icon: CalendarDays, section: 2, onSelect: () => setPlansOpen(true) },
     { key: "starred", label: t("chats.starred"), icon: Star, section: 2, onSelect: () => router.push("/starred") },
     { key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, section: 3, phone: false, onSelect: () => setShortcutsOpen(true) },
   ];
@@ -1238,7 +1237,6 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       {openLocked.sheet}
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
-      {plansSeen && <PlansHomeSheet open={plansOpen} onClose={() => setPlansOpen(false)} />}
       <AddToFolderSheet chatId={folderFor} onClose={() => setFolderFor(null)} />
       {pinChat.sheet}
       <LabelChatSheet chatId={labelFor} onClose={() => setLabelFor(null)} />
@@ -1320,214 +1318,6 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
     </ul>
   );
 }
-
-// Message requests, newest first. Each opens its chat, where Accept, Block, Report and Delete sit over the message box; the
-// same four are in each row's menu (right-click, a long press, or the chevron on a computer). A request whose words look
-// like a scam (lib/scam.ts, run here on what this browser has read) says so in its row.
-function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selectedId?: string; desktop: boolean; now: number | null }) {
-  const router = useAppRouter();
-  const { t } = useI18n();
-  const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
-  const actions = useRequestActions((chat) => {
-    if (selectedId === chat.id) router.replace("/chats");
-  });
-  const firstShow = useFirstShow("request-rows");
-  const list = useHoverGlide<HTMLUListElement>(12, 3);
-  const items = (chat: Chat): MenuItem[] => [
-    { key: "accept", label: t("chats.requests.accept"), icon: Check, onSelect: () => void actions.accept(chat) },
-    { key: "delete", label: t("chats.requests.delete"), icon: Trash2, onSelect: () => actions.remove(chat) },
-    { key: "block", label: t("chats.requests.block"), icon: UserX, danger: true, divider: true, onSelect: () => actions.block(chat) },
-    { key: "report", label: t("chats.requests.report"), icon: Flag, danger: true, onSelect: () => actions.report(chat) },
-  ];
-  return (
-    <>
-      <ul ref={list} data-hover-glide="card" role="list" aria-label={t("chats.requests.title")} className="relative flex flex-col">
-        <FlipList box={list} order={chats.map((c) => c.id).join(",")}>
-          <AnimatePresence initial={firstShow}>
-            {chats.map((chat, i) => (
-              <ClosingRow
-                key={chat.id}
-                data-flip={chat.id}
-                initial={{ opacity: 0, transform: "translateY(8px) scale(1)" }}
-                animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
-                transition={spring}
-              >
-                <RequestRow chat={chat} selected={selectedId === chat.id} desktop={desktop} now={now} onMenu={(x, y) => setMenu({ chat, x, y })} />
-              </ClosingRow>
-            ))}
-          </AnimatePresence>
-        </FlipList>
-      </ul>
-      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? items(menu.chat) : []} anchor={menu ? { x: menu.x, y: menu.y } : null} title={menu?.chat.name} />
-      {actions.sheets}
-    </>
-  );
-}
-
-// The checks on a stranger's words and name (lib/scam.ts, lib/identity-guard.ts) load with the first request row: most
-// people have no requests, so the chat list doesn't carry them. A row shows its tag a moment after it first draws.
-type StrangerChecks = { strangerWarning: typeof strangerWarning; copiedName: typeof copiedName };
-let strangerChecks: StrangerChecks | null = null;
-let strangerChecksLoad: Promise<StrangerChecks> | null = null;
-function loadStrangerChecks(): Promise<StrangerChecks> {
-  strangerChecksLoad ??= Promise.all([import("@/lib/scam"), import("@/lib/identity-guard")]).then(([scam, guard]) => {
-    strangerChecks = { strangerWarning: scam.strangerWarning, copiedName: guard.copiedName };
-    return strangerChecks;
-  });
-  return strangerChecksLoad;
-}
-function useStrangerChecks(): StrangerChecks | null {
-  const [checks, setChecks] = useState(strangerChecks);
-  useEffect(() => {
-    if (checks) return;
-    let live = true;
-    loadStrangerChecks().then(
-      (c) => live && setChecks(c),
-      () => {
-        // Not loaded (offline on a build whose file isn't kept): the next row to draw tries again.
-        strangerChecksLoad = null;
-      },
-    );
-    return () => {
-      live = false;
-    };
-  }, [checks]);
-  return checks;
-}
-
-function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; selected: boolean; desktop: boolean; now: number | null; onMenu: (x: number, y: number) => void }) {
-  const { state, markRead } = useApp();
-  const { t, lang, dir, format } = useI18n();
-  const checks = useStrangerChecks();
-  const other = chat.memberIds.find((id) => id !== state.me.id) ?? "";
-  const messages = state.messages[chat.id];
-  const last = lastShown(messages);
-  const placed = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
-  const preview = { ...placed, text: usePlanWords(last, placed.text, t) };
-  // Marked when their messages asked for something scams ask for (lib/scam.ts), or when several people they wrote to blocked
-  // or reported them. Writing to many people who mostly don't answer is said in the request, but isn't a mark on its own: a
-  // school or a club writes to many people who only read.
-  const flagged = !!chat.screen?.sender?.flagged;
-  const scam = useMemo(
-    () => state.settings.scamShield !== false && (flagged || (checks?.strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }) ?? false)),
-    [checks, state.me.id, state.settings.scamShield, other, messages, flagged],
-  );
-  // A stranger with the name of someone you know (lib/identity-guard.ts) says whose name it copies, before anything else.
-  const copies = useMemo(() => {
-    const them = state.users[other];
-    if (!checks || !them || state.settings.scamShield === false) return null;
-    const known = new Map<Id, User>();
-    for (const c of state.chats) {
-      if (c.screen || (c.kind !== "direct" && c.kind !== "group")) continue;
-      for (const id of c.memberIds) if (id !== state.me.id && id !== other && state.users[id]) known.set(id, state.users[id]);
-    }
-    return checks.copiedName(them, [...known.values()]);
-  }, [checks, state.users, state.chats, state.me.id, state.settings.scamShield, other]);
-  const press = useRef<number | null>(null);
-  const held = useRef(false);
-  const sign = dir === "rtl" ? -1 : 1;
-  const cancel = () => {
-    if (press.current !== null) window.clearTimeout(press.current);
-    press.current = null;
-  };
-  return (
-    <div className="group relative" data-glide-row={desktop ? (selected ? "off" : "") : undefined}>
-      {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-[3px] rounded-2xl" transition={spring} />}
-      <Link scroll={false}
-        href={`/chats/${chat.id}`}
-        prefetch={false}
-        data-row=""
-        data-request-row={chat.id}
-        draggable={false}
-        aria-current={selected ? "page" : undefined}
-        onPointerDown={(e) => {
-          held.current = false;
-          if (e.pointerType === "mouse") return;
-          const r = e.currentTarget.getBoundingClientRect();
-          cancel();
-          press.current = window.setTimeout(() => {
-            held.current = true;
-            press.current = null;
-            onMenu(r.left + 24, r.bottom);
-          }, 460);
-        }}
-        onPointerUp={cancel}
-        onPointerCancel={cancel}
-        onPointerLeave={cancel}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          cancel();
-          if (held.current) return;
-          onMenu(e.clientX, e.clientY);
-        }}
-        onClick={(e) => {
-          if (held.current) {
-            e.preventDefault();
-            held.current = false;
-            return;
-          }
-          noteUnreadAtOpen(chat.id, chat.unread);
-          markRead(chat.id);
-        }}
-        className={cn(
-          "focus-inset relative flex items-center gap-3.5 px-4 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-3 md:rounded-2xl md:px-3 md:py-2.5",
-          "focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:active:bg-transparent",
-        )}
-      >
-        <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
-        <span className="min-w-0 flex-1">
-          <span className="flex items-baseline justify-between gap-2">
-            <span className="truncate text-[0.96875rem] leading-snug font-semibold tracking-[-0.01em]">{chat.name}</span>
-            {chat.lastAt > 0 && (
-              <span suppressHydrationWarning className={cn("shrink-0 text-[12px] leading-snug whitespace-nowrap text-muted-foreground tabular-nums", desktop && "group-hover:invisible group-focus-within:invisible")}>
-                {format.listTime(chat.lastAt)}
-              </span>
-            )}
-          </span>
-          {/* The room for the row's options button is always kept on desktop, so hovering moves nothing. */}
-          <span className="mt-0.5 flex items-center gap-1.5 md:pe-7">
-            {copies ? (
-              <span data-copy-tag className="inline-flex min-w-0 shrink items-center gap-1 rounded-full bg-(--danger)/10 px-1.5 py-px text-[11px] leading-[16px] font-semibold text-(--danger)">
-                <UserX size={11} strokeWidth={2.2} aria-hidden className="shrink-0" />
-                <span className="truncate">{t("chats.requests.copiesName", { name: copies.name })}</span>
-              </span>
-            ) : scam ? (
-              <span data-scam-tag className="inline-flex shrink-0 items-center gap-1 rounded-full bg-(--danger)/10 px-1.5 py-px text-[11px] leading-[16px] font-semibold text-(--danger)">
-                <ShieldAlert size={11} strokeWidth={2.2} aria-hidden />
-                {t("chats.requests.scam")}
-              </span>
-            ) : null}
-            <span dir="auto" className="min-w-0 flex-1 truncate text-start text-[0.875rem] leading-snug text-muted-foreground">
-              {preview.icon && <preview.icon size={14} className="me-1 -mt-0.5 inline align-middle" />}
-              {preview.text}
-            </span>
-            {chat.unread > 0 && (
-              // Quiet: grey, and never in the Chats badge.
-              <span data-unread="muted" aria-label={t("chats.unreadMuted", { count: chat.unread })} className="grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full bg-muted-foreground px-1.5 text-[11.5px] font-bold text-background tabular-nums">
-                {format.number(chat.unread)}
-              </span>
-            )}
-          </span>
-        </span>
-      </Link>
-      {desktop && (
-        <button
-          type="button"
-          aria-label={t("chats.row.options", { name: chat.name })}
-          onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            onMenu(sign === 1 ? r.right - 264 : r.left, r.bottom + 4);
-          }}
-          // Shown only under a pointer: a finger touches and holds the row instead, and an unseen button there would catch taps.
-          className="touch:hidden hit-area absolute end-4 top-[7px] grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
-        >
-          <ChevronDown size={17} />
-        </button>
-      )}
-    </div>
-  );
-}
-
 
 // Someone on Parley you have no chat with yet: tap to open one, as New chat's "On Parley" rows do.
 function PersonHitRow({ user, query, desktop }: { user: User; query: string; desktop: boolean }) {

@@ -100,6 +100,24 @@ export function CommunitiesGlyphSolid({ size = 22 }: { size?: number | string })
   return <CommunitiesArt size={size} stroke={2.2} />;
 }
 
+// The calendar: a page with its two rings and the rule under its heading. Solid, the rule is cut out of the fill.
+export function CalendarGlyph({ size = 22, strokeWidth = 1.6 }: GlyphProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={strokeWidth} {...SHARED}>
+      <rect x="3.4" y="4.8" width="17.2" height="16" rx="4.2" />
+      <path d="M8 2.8v3.8M16 2.8v3.8M3.4 10.2h17.2M8 14.6h.01M12 14.6h.01M16 14.6h.01" />
+    </svg>
+  );
+}
+
+export function CalendarGlyphSolid({ size = 22 }: { size?: number | string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M8 1.9a.9.9 0 0 1 .9.9V4h6.2V2.8a.9.9 0 0 1 1.8 0v1.24A5 5 0 0 1 21.4 9H2.6a5 5 0 0 1 4.5-4.96V2.8a.9.9 0 0 1 .9-.9zM2.6 10.8h18.8v5.8a5 5 0 0 1-5 5H7.6a5 5 0 0 1-5-5z" />
+    </svg>
+  );
+}
+
 // Message requests: a note in a speech bubble come down into an in-tray, waiting to be let in. The same weight and round
 // ends as Communities and Channels beside it on the Chats shelf.
 export function RequestsGlyph({ size = 22, strokeWidth = 1.6 }: GlyphProps) {

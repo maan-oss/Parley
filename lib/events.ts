@@ -1,4 +1,5 @@
 import type { Translate } from "./i18n";
+import type { Meta } from "./types";
 
 // Events: the reminders one can have, and Add to calendar (a Google Calendar link, or a calendar file in the iCalendar format,
 // RFC 5545). Everything here runs in the browser of the person who asks: an event's name, time and place are sealed in its
@@ -7,7 +8,12 @@ import type { Translate } from "./i18n";
 // The reminders an event can have: at the time, or 15 minutes, an hour or a day before it starts.
 export const EVENT_REMINDERS = [0, 15, 60, 1440] as const;
 
+// The ones an event for the whole day has instead: 9 in the morning that day, or the day before (minutes before its midnight).
+export const DAY_REMINDERS = [-540, 900] as const;
+
 export function beforeLabel(before: number, t: Translate): string {
+  if (before === -540) return t("chats.calendar.morningOf");
+  if (before === 900) return t("chats.calendar.dayBefore");
   if (before === 0) return t("thread.event.remind.atTime");
   if (before === 15) return t("thread.event.remind.min15");
   if (before === 60) return t("thread.event.remind.hour1");
@@ -17,57 +23,103 @@ export function beforeLabel(before: number, t: Translate): string {
 // An event with no end of its own gets an hour in a calendar.
 export const EVENT_LENGTH_MS = 60 * 60_000;
 
-// How an event can repeat: every week or every month, on the same weekday or date, at the same time where its maker is.
-export type EventRepeat = "weekly" | "monthly";
+// How an event can repeat: every day, week, month or year, on the same weekday or date, at the same time where its maker is.
+export type EventRepeat = NonNullable<Meta["repeat"]>;
 
 export { EVENT_GUESTS_MAX } from "./small";
 
-// An event's times, from its sealed meta: its first start, its length, and how it repeats.
-interface EventTimes {
-  startsAt?: number;
-  eventEnds?: number;
-  repeat?: EventRepeat;
+const DAY = 86_400_000;
+
+// An event's times, from its sealed meta: its first start, its length, how it repeats, and whether it is for the whole day.
+type EventTimes = Pick<Meta, "startsAt" | "eventEnds" | "repeat" | "allDay" | "tz">;
+
+// The date a moment falls on in a time zone, as midnight of that date here.
+function dateHere(at: number, zone: string): number {
+  try {
+    const part = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: zone, year: "numeric", month: "numeric", day: "numeric" }).formatToParts(at).map((p) => [p.type, Number(p.value)]));
+    return new Date(part.year, part.month - 1, part.day).getTime();
+  } catch {
+    return at;
+  }
+}
+
+// The event's first start here. A birthday on the 5th is on the 5th everywhere, so a day's start is kept by its date.
+function firstStart(meta: EventTimes): number {
+  const at = meta.startsAt ?? 0;
+  return meta.allDay && meta.tz && meta.tz !== deviceZone() ? dateHere(at, meta.tz) : at;
+}
+
+// How many days an event for the whole day lasts.
+function daysOf(meta: EventTimes): number {
+  return meta.eventEnds !== undefined && meta.startsAt !== undefined && meta.eventEnds > meta.startsAt ? Math.max(1, Math.round((meta.eventEnds - meta.startsAt) / DAY)) : 1;
+}
+
+function addDays(at: number, n: number): number {
+  // Counted on the calendar, not in hours, so the time of day holds across a change of daylight saving.
+  const d = new Date(at);
+  d.setDate(d.getDate() + n);
+  return d.getTime();
 }
 
 // The length of one occurrence.
 export function eventLength(meta: EventTimes): number {
+  if (meta.allDay) return daysOf(meta) * DAY;
   return meta.startsAt !== undefined && meta.eventEnds !== undefined && meta.eventEnds > meta.startsAt ? meta.eventEnds - meta.startsAt : EVENT_LENGTH_MS;
 }
 
-// The start of the n-th occurrence (0 is the first). A monthly event on the 31st falls on the last day of a shorter month.
+// When an occurrence that starts at `start` ends: for one that lasts the whole day, midnight after its last day.
+export function eventEnd(meta: EventTimes, start: number): number {
+  return meta.allDay ? addDays(start, daysOf(meta)) : start + eventLength(meta);
+}
+
+// The start of the n-th occurrence (0 is the first). A monthly event on the 31st falls on the last day of a shorter month, and a
+// yearly one on 29 February on the 28th.
 function occurrence(startsAt: number, repeat: EventRepeat | undefined, n: number): number {
   if (!repeat || n === 0) return startsAt;
-  if (repeat === "weekly") {
-    // Counted on the calendar, not in hours, so the time of day holds across a change of daylight saving.
-    const d = new Date(startsAt);
-    d.setDate(d.getDate() + 7 * n);
-    return d.getTime();
-  }
+  if (repeat === "daily" || repeat === "weekly") return addDays(startsAt, (repeat === "daily" ? 1 : 7) * n);
   const d = new Date(startsAt);
   const day = d.getDate();
   d.setDate(1);
-  d.setMonth(d.getMonth() + n);
+  d.setMonth(d.getMonth() + (repeat === "yearly" ? 12 : 1) * n);
   const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
   d.setDate(Math.min(day, last));
   return d.getTime();
 }
 
+// The least time between two of an event's occurrences: a rough jump close to a moment, then a step or two.
+const STEP: Record<EventRepeat, number> = { daily: DAY, weekly: 7 * DAY, monthly: 31 * DAY, yearly: 366 * DAY };
+
+// The first occurrence that ends after `from`, by its number.
+function firstAfter(meta: EventTimes, first: number, from: number): number {
+  let n = from > first ? Math.max(0, Math.floor((from - first) / STEP[meta.repeat!]) - 1) : 0;
+  while (eventEnd(meta, occurrence(first, meta.repeat, n)) <= from && n < 50_000) n++;
+  return n;
+}
+
 // When the event next starts: its start, or for one that repeats, the first occurrence that hasn't ended yet.
 export function eventStart(meta: EventTimes, now: number): number {
-  const first = meta.startsAt ?? 0;
-  if (!meta.repeat) return first;
-  const length = eventLength(meta);
-  let n = 0;
-  // A rough jump close to now first, then step: at most a few steps either way.
-  const step = meta.repeat === "weekly" ? 7 * 86_400_000 : 28 * 86_400_000;
-  if (now > first) n = Math.max(0, Math.floor((now - first) / step) - 1);
-  while (occurrence(first, meta.repeat, n) + length <= now && n < 5000) n++;
-  return occurrence(first, meta.repeat, n);
+  const first = firstStart(meta);
+  return meta.repeat ? occurrence(first, meta.repeat, firstAfter(meta, first, now)) : first;
+}
+
+// Every time the event is on between two moments: [start, end) of each, soonest first.
+export function eventTimes(meta: EventTimes, from: number, to: number): { start: number; end: number }[] {
+  if (meta.startsAt === undefined) return [];
+  const first = firstStart(meta);
+  const out: { start: number; end: number }[] = [];
+  for (let n = meta.repeat ? firstAfter(meta, first, from) : 0; out.length < 400; n++) {
+    const start = occurrence(first, meta.repeat, n);
+    if (start >= to) break;
+    const end = eventEnd(meta, start);
+    if (end > from) out.push({ start, end });
+    if (!meta.repeat) break;
+  }
+  return out;
 }
 
 // An event has passed when it has ended and doesn't repeat.
 export function eventPast(meta: EventTimes, now: number): boolean {
-  return !meta.repeat && meta.startsAt !== undefined && meta.startsAt + eventLength(meta) < now;
+  return !meta.repeat && meta.startsAt !== undefined && eventEnd(meta, firstStart(meta)) < now;
 }
 
 // The city of a time zone, for "7:00 pm in Brisbane": the last part of its name, with spaces for underscores.
@@ -102,6 +154,7 @@ export interface CalendarEvent {
   // When it ends; an hour after it starts when it has no end of its own.
   endsAt?: number;
   repeat?: EventRepeat;
+  allDay?: boolean;
   place?: string;
   // What the event is about, and its call link, as its maker wrote them.
   details?: string;
@@ -117,7 +170,7 @@ function calendarNote(e: CalendarEvent): string {
 }
 
 function rrule(repeat: EventRepeat | undefined): string | null {
-  return repeat === "weekly" ? "RRULE:FREQ=WEEKLY" : repeat === "monthly" ? "RRULE:FREQ=MONTHLY" : null;
+  return repeat ? `RRULE:FREQ=${repeat.toUpperCase()}` : null;
 }
 
 // A time as iCalendar and Google write it in UTC: 20261023T183000Z.
@@ -125,12 +178,18 @@ function utc(ms: number): string {
   return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 }
 
+// A date as they write a whole day: 20261023.
+function day(ms: number): string {
+  const d = new Date(ms);
+  return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+}
+
 // Google Calendar's page for a new event, filled in.
 export function googleCalendarUrl(e: CalendarEvent): string {
   const params = new URLSearchParams({
     action: "TEMPLATE",
     text: e.title,
-    dates: `${utc(e.startsAt)}/${utc(e.endsAt ?? e.startsAt + EVENT_LENGTH_MS)}`,
+    dates: e.allDay ? `${day(e.startsAt)}/${day(e.endsAt ?? addDays(e.startsAt, 1))}` : `${utc(e.startsAt)}/${utc(e.endsAt ?? e.startsAt + EVENT_LENGTH_MS)}`,
     details: calendarNote(e),
   });
   if (e.place) params.set("location", e.place);
@@ -177,15 +236,16 @@ export function icsFor(e: CalendarEvent, now = Date.now()): string {
     "BEGIN:VEVENT",
     `UID:${e.id.replace(/[^A-Za-z0-9_-]/g, "")}@parley`,
     `DTSTAMP:${utc(now)}`,
-    `DTSTART:${utc(e.startsAt)}`,
-    `DTEND:${utc(e.endsAt ?? e.startsAt + EVENT_LENGTH_MS)}`,
+    ...(e.allDay
+      ? [`DTSTART;VALUE=DATE:${day(e.startsAt)}`, `DTEND;VALUE=DATE:${day(e.endsAt ?? addDays(e.startsAt, 1))}`]
+      : [`DTSTART:${utc(e.startsAt)}`, `DTEND:${utc(e.endsAt ?? e.startsAt + EVENT_LENGTH_MS)}`]),
     ...(rrule(e.repeat) ? [rrule(e.repeat)!] : []),
     `SUMMARY:${text(e.title)}`,
     ...(e.place ? [`LOCATION:${text(e.place)}`] : []),
     ...(e.callUrl ? [`URL:${e.callUrl}`] : []),
     `DESCRIPTION:${text(calendarNote(e))}`,
     ...(e.before !== undefined
-      ? ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${text(e.title)}`, `TRIGGER:${e.before === 0 ? "PT0M" : `-PT${e.before}M`}`, "END:VALARM"]
+      ? ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${text(e.title)}`, `TRIGGER:${e.before === 0 ? "PT0M" : e.before < 0 ? `PT${-e.before}M` : `-PT${e.before}M`}`, "END:VALARM"]
       : []),
     "END:VEVENT",
     "END:VCALENDAR",

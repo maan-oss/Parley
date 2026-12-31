@@ -368,6 +368,31 @@ impl Store {
         .unwrap_or_default()
     }
 
+    /// Messages from every chat (or one), newest first: the ones the calendar is made of (events, and words that carry a plan's
+    /// link) or, with `home`, the photos sent for a home screen. Not deleted ones.
+    pub fn across(&self, chat_id: Option<&str>, home: bool, limit: i64) -> Vec<(Value, Option<Value>)> {
+        let which = if home {
+            "json_extract(opened, '$.kind') = 'image' AND COALESCE(json_extract(opened, '$.meta.home'), 0) = 1"
+        } else {
+            "(json_extract(opened, '$.kind') = 'event' OR (json_extract(opened, '$.kind') = 'text' AND json_extract(opened, '$.body') LIKE '%/plan/%'))"
+        };
+        // The words a row must hold are looked for in its text first: reading every message as JSON is what costs.
+        let quick = if home { "opened LIKE '%\"home\":true%'" } else { "(opened LIKE '%\"kind\":\"event\"%' OR opened LIKE '%/plan/%')" };
+        let sql = format!(
+            "SELECT raw, opened FROM messages WHERE (?1 IS NULL OR chat_id = ?1) AND opened IS NOT NULL AND {quick} AND {which} \
+             AND COALESCE(json_extract(opened, '$.deleted'), 0) = 0 ORDER BY created_at DESC LIMIT ?2"
+        );
+        self.with(|c| {
+            let mut stmt = c.prepare_cached(&sql)?;
+            let rows = stmt.query_map(params![chat_id, limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
+            Ok(rows
+                .filter_map(|r| r.ok())
+                .filter_map(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))
+                .collect())
+        })
+        .unwrap_or_default()
+    }
+
     /// What this device keeps, by kind (Settings → Storage and data, Saved here): texts, photos and videos, documents and their
     /// size. Not deleted ones.
     pub fn saved_counts(&self) -> (i64, i64, i64, i64) {

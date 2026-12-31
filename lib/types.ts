@@ -184,6 +184,9 @@ export interface Meta {
   pages?: number;
   // A song sent as a file: its name, whose it is and its small cover as a data: URL (components/parley/message-cards.tsx).
   song?: { title: string; artist?: string; art?: string };
+  // A photo sent for the other person's home screen: the widget on their phone shows it, if they have let this person's photos
+  // there. Sealed with the message, which is a photo like any other in the chat.
+  home?: boolean;
   // voice notes
   duration?: number;
   wave?: number[];
@@ -208,7 +211,10 @@ export interface Meta {
   // may bring guests, and a Parley call link to join it by.
   eventEnds?: number;
   details?: string;
-  repeat?: "weekly" | "monthly";
+  repeat?: "daily" | "weekly" | "monthly" | "yearly";
+  // An event that lasts the whole day (or days, to eventEnds): startsAt is midnight where its maker is (tz), and it falls on the
+  // same date everywhere (lib/events.ts).
+  allDay?: boolean;
   tz?: string;
   guests?: boolean;
   callUrl?: string;

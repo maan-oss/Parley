@@ -16,6 +16,8 @@ use std::sync::{Arc, RwLock};
 use std::time::Duration;
 use tokio::sync::{Mutex as AsyncMutex, Notify};
 
+/// What an event says of itself (lib/types.ts Meta), and so what a change to one can replace. Its key and its answers stay.
+const EVENT_KEYS: &[&str] = &["title", "startsAt", "eventEnds", "allDay", "repeat", "tz", "place", "details", "remind", "guests", "callUrl"];
 /// Meta the server writes itself, never sealed by the sender (lib/e2e/flow.ts SERVER_META).
 const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "askedBy", "resent", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"];
 /// Meta sent in the clear beside the envelope (lib/e2e/envelope.ts CLEAR_META_KEYS).
@@ -136,6 +138,49 @@ pub struct Inner {
 /// Whether a send that failed this way is tried again later (no connection, or the server is busy) rather than given up.
 fn not_now(code: &str) -> bool {
     code == "network" || code.starts_with("server.5") || code == "server.429" || code == "server.408"
+}
+
+/// An event's details as they may be kept: a name and a start are needed, words are kept to their lengths, and anything else that
+/// was given is left out.
+fn event_meta(given: &Value) -> Result<Value, EngineError> {
+    let words = |k: &str, most: usize| s(given, k).trim().chars().take(most).collect::<String>();
+    let (title, starts) = (words("title", 120), i(given, "startsAt"));
+    if title.is_empty() || starts <= 0 {
+        return Err(fail("thread.event.needTitle"));
+    }
+    let mut meta = json!({ "title": title, "startsAt": starts });
+    if i(given, "eventEnds") > starts {
+        meta["eventEnds"] = json!(i(given, "eventEnds"));
+    }
+    if ["daily", "weekly", "monthly", "yearly"].contains(&s(given, "repeat")) {
+        meta["repeat"] = given["repeat"].clone();
+    }
+    for (k, most) in [("place", 200), ("details", 1000), ("tz", 64), ("callUrl", 300)] {
+        let v = words(k, most);
+        if !v.is_empty() {
+            meta[k] = json!(v);
+        }
+    }
+    for k in ["allDay", "guests"] {
+        if b(given, k) {
+            meta[k] = json!(true);
+        }
+    }
+    if let Some(n) = given.get("remind").and_then(|r| r.as_i64()) {
+        meta["remind"] = json!(n);
+    }
+    Ok(meta)
+}
+
+/// An event's new details laid over the ones it had: what it no longer has goes too.
+fn lay_event(meta: &mut Map<String, Value>, next: Option<&Value>) {
+    let Some(next) = next.and_then(|n| n.as_object()) else { return };
+    for k in EVENT_KEYS {
+        meta.remove(*k);
+    }
+    for (k, v) in next {
+        meta.insert(k.clone(), v.clone());
+    }
 }
 
 /// The first web link in some words, as the website finds it (lib/message-meta.ts firstLink): http or https, up to a space or
@@ -615,6 +660,34 @@ impl Engine {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
+    }
+
+    /// Sends a photo for someone's home screen: a photo like any other in the chat, marked (sealed, `meta.home`) so the widget on
+    /// their phone shows it if they have let this person's photos there. Returns the message's id.
+    pub fn send_home_photo(&self, chat_id: String, bytes: Vec<u8>, mime: String, width: i32, height: i32, thumb: String, caption: String) -> Result<String, EngineError> {
+        let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
+        std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
+        let (media_id, file) = self.inner.seal_bytes(&dir, &bytes, &mime)?;
+        let mut meta = json!({ "src": format!("/media/{media_id}"), "w": width, "h": height, "home": true });
+        if !thumb.is_empty() {
+            meta["thumb"] = json!(thumb);
+        }
+        let id = self.inner.queue_message_with(&chat_id, "image", caption.trim().chars().take(80).collect(), meta, None, vec![file])?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// The photos sent for a home screen, to this person and by them, newest first. A locked chat's stay out of it, as do ones
+    /// whose chat's timer has run out.
+    pub fn home_photos(&self, limit: i64) -> Vec<MessageRow> {
+        self.inner.rows_across(None, true, limit)
+    }
+
+    /// What the calendar is made of, from every chat (or one): events, and words that carry a plan's link. A locked chat's are
+    /// only shown for that chat.
+    pub fn dates_in(&self, chat_id: Option<String>) -> Vec<MessageRow> {
+        self.inner.rows_across(chat_id.as_deref(), false, 2000)
     }
 
     /// Sends several photos as one album (lib/types.ts: kind "album", meta.items in the clear for the server, the first four
@@ -2861,6 +2934,27 @@ impl Engine {
         Ok(id)
     }
 
+    /// Makes an event with everything the website's can have (lib/types.ts: startsAt, eventEnds, allDay, repeat, tz, place, details,
+    /// remind, guests, callUrl), its details in `meta_json`.
+    pub fn send_event_with(&self, chat_id: String, meta_json: String) -> Result<String, EngineError> {
+        let given: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
+        let mut meta = event_meta(&given)?;
+        meta["key"] = json!(secret::new_key());
+        let id = self.inner.queue_message_with(&chat_id, "event", String::new(), meta, None, vec![])?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// Changes an event this person made: its details are sealed afresh, under the key everyone's answers already use, so those
+    /// stay. Shows at once.
+    pub fn change_event(&self, message_id: String, meta_json: String) -> Result<(), EngineError> {
+        let given: Value = serde_json::from_str(&meta_json).map_err(|_| fail("failed"))?;
+        let next = event_meta(&given)?;
+        self.inner.edit_event(&message_id, next);
+        Ok(())
+    }
+
     /// An event opened: its details, and everyone's answers counted from the sealed ones (or plain ones from before sealing).
     pub fn event(&self, message_id: String) -> Option<EventView> {
         let (raw, opened) = self.inner.store.message(&message_id)?;
@@ -5046,7 +5140,7 @@ impl Inner {
                 continue;
             }
             let answer = if s(&op, "type") == "edit" {
-                self.send_edit(&id, s(&op, "body")).await
+                self.send_edit(&id, s(&op, "body"), op.get("event").filter(|e| e.is_object())).await
             } else {
                 match self.api.commit(&op, &self.client_id).await {
                     Ok(v) => failure_code(&v).map_or(Ok(()), Err),
@@ -5103,6 +5197,9 @@ impl Inner {
                 if s(op, "type") == "edit" {
                     m["body"] = was["body"].clone();
                     m["edited"] = was["edited"].clone();
+                    if was["meta"].is_object() {
+                        m["meta"] = was["meta"].clone();
+                    }
                 }
                 let _ = self.store.set_opened(id, &self.reactions_afresh(&raw, m));
             }
@@ -5173,6 +5270,11 @@ impl Inner {
                 "edit" => {
                     m["body"] = op["body"].clone();
                     m["edited"] = json!(true);
+                    if op["event"].is_object() {
+                        let mut meta = m["meta"].as_object().cloned().unwrap_or_default();
+                        lay_event(&mut meta, Some(&op["event"]));
+                        m["meta"] = Value::Object(meta);
+                    }
                 }
                 _ => {}
             }
@@ -6339,6 +6441,39 @@ impl Inner {
         res.get("more").and_then(|m| m.as_bool()).unwrap_or(false)
     }
 
+    /// Rows from every chat (or one) for the calendar and the home screen's photos (Store::across), less what has run out.
+    fn rows_across(&self, chat_id: Option<&str>, home: bool, limit: i64) -> Vec<MessageRow> {
+        let rows = self.store.across(chat_id, home, limit);
+        let copy = self.copy.read().unwrap();
+        let me = copy.me_id();
+        let now = self.server_now();
+        let chats: HashMap<&str, &Value> = copy.chats.iter().map(|c| (s(c, "id"), c)).collect();
+        rows.iter()
+            .filter(|(raw, opened)| {
+                let Some(chat) = chats.get(s(raw, "chatId")) else { return false };
+                (chat_id.is_some() || !b(chat, "locked")) && !expired(opened.as_ref().unwrap_or(raw), timer_ms(s(chat, "disappearing")), now)
+            })
+            .map(|(raw, opened)| self.row_of(raw, opened.as_ref(), &copy, &me))
+            .collect()
+    }
+
+    /// An event's new details (event_meta) over the ones it has: they show at once, and go sealed as an edit does (send_edit).
+    fn edit_event(&self, message_id: &str, next: Value) {
+        let Some((raw, opened)) = self.store.message(message_id) else { return };
+        let mut m = opened.unwrap_or_else(|| raw.clone());
+        if s(&m, "senderId") != self.copy.read().unwrap().me_id() || s(&m, "kind") != "event" {
+            return;
+        }
+        let was = json!({ "body": m["body"], "edited": m["edited"], "meta": m["meta"] });
+        let mut meta = m["meta"].as_object().cloned().unwrap_or_default();
+        lay_event(&mut meta, Some(&next));
+        self.queue_op(json!({ "type": "edit", "messageId": message_id, "body": "", "event": next }), was);
+        m["meta"] = Value::Object(meta);
+        m["edited"] = json!(true);
+        let _ = self.store.set_opened(message_id, &m);
+        self.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+    }
+
     /// The new words show at once; sealing and sending follow (send_edit), when there is a connection.
     fn edit(&self, message_id: &str, body: &str) {
         let Some((raw, opened)) = self.store.message(message_id) else { return };
@@ -6354,7 +6489,7 @@ impl Inner {
         self.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
     }
 
-    async fn send_edit(&self, message_id: &str, body: &str) -> Result<(), String> {
+    async fn send_edit(&self, message_id: &str, body: &str, event: Option<&Value>) -> Result<(), String> {
         let gone = || "message.gone".to_string();
         let Some((raw, opened)) = self.store.message(message_id) else { return Err(gone()) };
         let m = opened.clone().unwrap_or(raw.clone());
@@ -6365,6 +6500,7 @@ impl Inner {
             (chat, c.me_id(), c.singles.get("senderKeys").map(sync::truthy).unwrap_or(false))
         };
         let mut meta = m.get("meta").and_then(|x| x.as_object()).cloned().unwrap_or_default();
+        lay_event(&mut meta, event);
         if let Some(rk) = self.reaction_key(&m) {
             meta.insert("rk".into(), json!(rk));
         }
@@ -6814,7 +6950,7 @@ impl Inner {
         let ttl = copy.chats.iter().find(|c| s(c, "id") == chat_id).and_then(|c| timer_ms(s(c, "disappearing")));
         let now = self.server_now();
         rows.iter()
-            .filter(|(raw, _)| !expired(raw, ttl, now))
+            .filter(|(raw, opened)| !expired(opened.as_ref().unwrap_or(raw), ttl, now))
             .map(|(raw, opened)| self.row_of(raw, opened.as_ref(), &copy, &me))
             .collect()
     }
@@ -6862,17 +6998,38 @@ fn timer_ms(timer: &str) -> Option<i64> {
     }
 }
 
-/// Past its chat's timer, as the server hides it (lib/sync-merge.ts prune): starred ones and ones still sending stay.
+/// Past its chat's timer, as the server hides it (lib/server/retention.ts outlived): starred ones and ones still sending stay, and an
+/// event until it is over (one that repeats, until it is deleted).
 fn expired(m: &Value, ttl: Option<i64>, now: i64) -> bool {
     match ttl {
-        Some(t) => !b(m, "starred") && s(m, "ticks") != "sending" && now - i(m, "createdAt") >= t,
+        Some(t) => !b(m, "starred") && s(m, "ticks") != "sending" && now - i(m, "createdAt") >= t && !still_on(m, now),
         None => false,
     }
+}
+
+/// An event that isn't over yet (or can't be opened here, so it can't be said to be).
+fn still_on(m: &Value, now: i64) -> bool {
+    let Some(meta) = m.get("meta").filter(|_| s(m, "kind") == "event") else { return false };
+    let starts = i(meta, "startsAt");
+    let hour = 3_600_000;
+    starts == 0 || !s(meta, "repeat").is_empty() || now < i(meta, "eventEnds").max(starts + if b(meta, "allDay") { 24 * hour } else { hour })
 }
 
 #[cfg(test)]
 mod timer_tests {
     use super::*;
+
+    #[test]
+    fn an_event_stays_until_it_is_over() {
+        let day = 24 * 60 * 60 * 1000;
+        let (now, week) = (30 * day, Some(7 * day));
+        let ev = |meta: Value| json!({ "createdAt": now - 10 * day, "ticks": "read", "kind": "event", "meta": meta });
+        assert!(!expired(&ev(json!({ "startsAt": now + 9 * day })), week, now));
+        assert!(expired(&ev(json!({ "startsAt": now - 2 * day })), week, now));
+        assert!(!expired(&ev(json!({ "startsAt": now - 2 * day, "eventEnds": now + day })), week, now));
+        assert!(!expired(&ev(json!({ "startsAt": now - 9 * day, "repeat": "weekly" })), week, now));
+        assert!(!expired(&ev(json!({ "startsAt": now - day / 2, "allDay": true })), week, now));
+    }
 
     #[test]
     fn messages_past_the_timer_go_but_starred_and_sending_stay() {

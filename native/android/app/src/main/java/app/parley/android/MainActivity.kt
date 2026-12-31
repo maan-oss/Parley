@@ -68,6 +68,17 @@ class MainActivity : ComponentActivity() {
             app.parley.android.ui.chats.PlanWatches.key(this, id)?.let { app.parley.android.ui.chats.PlanOverlay.show(id, it, null) }
             return
         }
+        // A widget: "/home-photos", "/home-photos/camera", "/home-photos/<message>", "/calendar" or "/calendar/<day in ms>".
+        if (url.startsWith("/home-photos") || url.startsWith("/calendar")) {
+            val rest = url.substringAfter('/', "").substringAfter('/', "")
+            ParleyApp.instance.repo.openPage.value = when {
+                url.startsWith("/calendar") -> app.parley.android.ui.nav.Route.Calendar(day = rest.toLongOrNull() ?: 0L)
+                rest == "camera" -> app.parley.android.ui.nav.Route.HomeCamera()
+                rest.isNotEmpty() -> app.parley.android.ui.nav.Route.HomeViewer(rest)
+                else -> app.parley.android.ui.nav.Route.HomePhotos
+            }
+            return
+        }
         // "/chats/<id>", or "/chats/<id>#m-<message>" (a reminder about a message): the chat, at that message.
         val chat = url.removePrefix("/chats/").takeIf { url.startsWith("/chats/") && it.isNotEmpty() } ?: return
         ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat.substringBefore('#')) + chat.substringAfter("#m-", "").let { if (it.isEmpty()) "" else "#$it" }

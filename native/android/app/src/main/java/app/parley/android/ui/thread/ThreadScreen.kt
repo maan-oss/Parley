@@ -1440,6 +1440,7 @@ private fun MessageColumn(
                 }
             }
             if (m.ticks == "failed") FailedLine(mine, onRetry)
+            else if (!mine && !group && app.parley.android.home.HomePhotos.marked(m)) LetOnHome(m)
         }
         if (m.reactions.isNotEmpty()) ReactionChip(m, Modifier.align(Alignment.BottomStart).offset(x = 10.dp, y = 30.dp))
     }
@@ -1457,6 +1458,23 @@ private fun QuoteAndBubble(mine: Boolean, quote: (@Composable () -> Unit)?, bubb
         layout(w, q.height + b.height) {
             q.place(if (mine) w - q.width else 0, 0)
             b.place(if (mine) w - b.width else 0, q.height)
+        }
+    }
+}
+
+/** Under a photo sent for the home screen by someone whose photos don't show there yet: the way to let them. */
+@Composable
+private fun LetOnHome(m: MessageRow) {
+    val people by app.parley.android.home.HomePhotos.people.collectAsStateWithLifecycle()
+    val on = remember(people) { m.senderId in app.parley.android.home.HomePhotos.load() }
+    val c = P.colors
+    app.parley.android.ui.components.Folds(!on) {
+        Row(
+            Modifier.padding(top = 6.dp, bottom = if (m.reactions.isNotEmpty()) 28.dp else 2.dp).height(38.dp).glass(c, CircleShape, shadow = false).press(scaleTo = 0.96f, haptic = true) { app.parley.android.home.HomePhotos.add(m.senderId) }.padding(start = 13.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Icon(Lucide.smartphone, c.foreground, size = 16.dp, stroke = 2f)
+            Txt(t("chats.home.let"), P.type.footnote.copy(fontSize = 13.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
         }
     }
 }

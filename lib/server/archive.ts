@@ -2,7 +2,7 @@ import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { brotliCompressSync, brotliDecompressSync, constants as zlib } from "node:zlib";
 import { all, one, run, tx, txVersions } from "./pg";
 import { deleteBlob, putColdBlob, readBlob } from "./blobs";
-import { TIMER_MS } from "./retention";
+import { TIMER_MS, outlived } from "./retention";
 import { GROUP_STUB, holdsEntries } from "../e2e/envelope";
 import type { Op } from "../ops";
 import type { Message } from "../types";
@@ -204,7 +204,7 @@ function stands(seg: Segment, chatId: string, m: Message, cuts: Map<string, numb
   const cut = cuts.get(chatId);
   if (cut !== undefined && seg.created_at <= cut) return false;
   const ttl = timers.get(chatId);
-  return !(ttl && now - m.createdAt >= ttl);
+  return !(ttl && outlived(m, ttl, now));
 }
 
 // The disappearing timers of a person's chats that have one on, read out of their saved copy by Postgres.

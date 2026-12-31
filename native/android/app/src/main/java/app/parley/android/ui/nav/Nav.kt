@@ -114,6 +114,12 @@ sealed interface Route {
     data class SharedMedia(val chatId: String) : Route { override val key = "shared:$chatId" }
     data object Blocked : Route { override val key = "blocked" }
     data object AppLock : Route { override val key = "app-lock" }
+    /** Everything with a day to it (ui/calendar), of one chat or of all; `day`: the day it opens on, or 0 for today. */
+    data class Calendar(val chatId: String? = null, val day: Long = 0L) : Route { override val key = "calendar:${chatId ?: "all"}" }
+    /** Photos for each other's home screen (home/HomePhotosScreen.kt), the camera they are taken with, and one looked at. */
+    data object HomePhotos : Route { override val key = "home-photos" }
+    data class HomeCamera(val to: String? = null) : Route { override val key = "home-camera" }
+    data class HomeViewer(val messageId: String) : Route { override val key = "home-viewer:$messageId" }
     data object Requests : Route { override val key = "requests" }
     data object Communities : Route { override val key = "communities" }
     data object Archived : Route { override val key = "archived" }
@@ -637,7 +643,7 @@ val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGro
     this is Route.ChannelComments || this is Route.EditGroup
 
 /** Screens that take the whole window whatever is beside them: updates being looked at or made. */
-val Route.isWhole: Boolean get() = this is Route.Status || this is Route.NewTextStatus || this is Route.NewPhotoStatus || this is Route.NewVideoStatus || this is Route.NewCollage || this is Route.ArchivedUpdate
+val Route.isWhole: Boolean get() = this is Route.Status || this is Route.NewTextStatus || this is Route.NewPhotoStatus || this is Route.NewVideoStatus || this is Route.NewCollage || this is Route.ArchivedUpdate || this is Route.HomeCamera || this is Route.HomeViewer
 
 /** Whether the tabs' strip is down this page's right side. */
 val LocalStrip = androidx.compose.runtime.compositionLocalOf { false }

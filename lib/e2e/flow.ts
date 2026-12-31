@@ -3,6 +3,7 @@
 import { reservedName } from "../reserved-names";
 import type { Op } from "../ops";
 import type { Chat, Community, LinkPreview, Message, Meta, ScheduledCall, Settings, State, Status, StatusMeta, User } from "../types";
+import { eventDetails, withDetails } from "../event-details";
 import { firstLink } from "../message-meta";
 import { trustedPictures } from "../picture-trust";
 import { linkPreviewFor } from "@/app/actions";
@@ -269,14 +270,14 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       // The edit carries the message's reaction key on, so its reactions still open once the edit has replaced its contents.
       const rk = await reactionKeyOf(message);
       // A poll's question is changed in what it carries too, for an app that reads it from there.
-      const meta = message.kind === "poll" && op.body ? { ...message.meta, question: op.body } : message.meta;
+      const meta = op.event && message.kind === "event" ? withDetails(message.meta, op.event) : message.kind === "poll" && op.body ? { ...message.meta, question: op.body } : message.meta;
       const payload = await payloadFor(op.body, rk ? { ...meta, rk } : meta);
       const cipher = sealsOnce(chat, state, options)
         ? await sealForGroup(chat.id, op.messageId, payload, options.refresh, shownMembers(chat))
         : await sealFor(payload, chat.memberIds, chatAloneFor(chat, state));
       const before = await plainFor(op.messageId);
       await rememberPlain(op.messageId, payload);
-      return sealedWith({ ...op, body: "", cipher }, () => (before ? rememberPlain(op.messageId, before) : forgetPlain(op.messageId)));
+      return sealedWith({ type: "edit", messageId: op.messageId, body: "", cipher }, () => (before ? rememberPlain(op.messageId, before) : forgetPlain(op.messageId)));
     }
     if (op.type === "addStatus" && op.status.cipher === undefined) return await sealStatus(op.status, state.me.id);
     // A vote on a status poll goes as its two sealed copies only (lib/e2e/status-poll.ts): the pick shown on this screen stays here.
@@ -654,7 +655,7 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
           ? await openGroupMessage(op.messageId, message.chatId, message.senderId, op.cipher, true)
           : await openEnvelope(op.messageId, message.senderId, op.cipher, true);
       // An edit this browser can't read is left out, so the message keeps the text it had.
-      if (payload) out.push({ type: "edit", messageId: op.messageId, body: payload.body });
+      if (payload) out.push({ type: "edit", messageId: op.messageId, body: payload.body, ...(message?.kind === "event" ? { event: eventDetails(payload.meta as Meta) } : {}) });
       if (payload && !isGroupCipher(op.cipher)) noteOpened(op.messageId, op.cipher, thisDeviceId);
     } else if (op.type === "react" && op.cipher !== undefined) {
       // A sealed reaction, opened with the message's reaction key into the person's pick. One that doesn't open still replaces

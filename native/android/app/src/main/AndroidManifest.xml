@@ -99,6 +99,19 @@
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_files" />
         </provider>
         <receiver android:name=".push.CallActions" android:exported="false" />
+        <!-- On the home screen (home/HomeScreen.kt): a friend's newest photo, and what's next on the calendar. -->
+        <receiver android:name=".home.PhotoWidget" android:exported="false" android:label="@string/widget_photo_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_photo" />
+        </receiver>
+        <receiver android:name=".home.NextWidget" android:exported="false" android:label="@string/widget_next_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
+        </receiver>
         <service android:name=".calls.CallService" android:exported="false" android:foregroundServiceType="microphone|camera" />
         <service android:name=".data.LiveLocationService" android:exported="false" android:foregroundServiceType="location" />
         <service android:name=".push.ParleyMessaging" android:exported="false">

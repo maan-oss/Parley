@@ -3,7 +3,7 @@ import type { PresenceMode } from "../types";
 import { callAtOf } from "./db";
 import { all, ifRolledBack, one, run, tx, txVersions } from "./pg";
 import { DAY, normaliseState } from "../defaults";
-import { TIMER_MS, keptCallLogs } from "./retention";
+import { TIMER_MS, keptCallLogs, outlived } from "./retention";
 import { isLive } from "../status";
 import { reduce, type Op } from "../ops";
 import { holdsEntries, holdsEnvelope, isGroupCipher } from "../e2e/envelope";
@@ -29,7 +29,7 @@ function pruneState(s: State): State {
   for (const [chatId, list] of Object.entries(s.messages)) {
     const chat = chats.get(chatId);
     const ttl = chat && chat.disappearing !== "off" ? TIMER_MS[chat.disappearing] : undefined;
-    messages[chatId] = ttl ? list.filter((m) => m.starred || now - m.createdAt < ttl) : list;
+    messages[chatId] = ttl ? list.filter((m) => !outlived(m, ttl, now)) : list;
   }
   return { ...s, statuses, messages, calls };
 }

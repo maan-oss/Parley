@@ -3,6 +3,7 @@ import type { MeetProfile } from "./meet";
 import type { FamilyView } from "./family";
 import type { ChatLabel } from "./business";
 import type { BroadcastList, Chat, ChatFolder, ChatScreen, Community, GroupPermissions, Id, LinkPreview, Message, Reminder, SettingsPatch, State, Status, CallLog, CallReminder, ScheduledCall, Ticks, User, RsvpChoice, PresenceMode } from "./types";
+import { withDetails, type EventDetails } from "./event-details";
 import { mergeSettings } from "./settings-merge";
 import { mergeDelta, type OpenedDelta } from "./sync-merge";
 
@@ -20,7 +21,7 @@ export type Op =
   | { type: "delete"; messageId: Id; forEveryone: boolean }
   | { type: "star"; messageId: Id; value: boolean }
   | { type: "pin"; messageId: Id; value: boolean; at: number; until?: number }
-  | { type: "edit"; messageId: Id; body: string; cipher?: string }
+  | { type: "edit"; messageId: Id; body: string; cipher?: string; event?: EventDetails }
   // A vote on a plain poll (before encryption): the option picked. A vote on an encrypted poll is the voter's whole selection,
   // sealed with the poll's key; the server keeps it as meta.votes[userId] and does not read it.
   | { type: "vote"; messageId: Id; index: number; userId: Id }
@@ -316,7 +317,7 @@ function reduceOp(state: State, op: Op): State {
       });
 
     case "edit":
-      return mapMessage(state, op.messageId, (m) => ({ ...m, body: op.body, cipher: op.cipher, edited: true }));
+      return mapMessage(state, op.messageId, (m) => ({ ...m, body: op.body, cipher: op.cipher, edited: true, ...(op.event && m.kind === "event" ? { meta: withDetails(m.meta, op.event) } : {}) }));
 
     case "vote":
       return mapMessage(state, op.messageId, (m) => {

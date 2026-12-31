@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
+import app.parley.android.data.EventTimes
 import app.parley.android.data.Fmt
 import app.parley.android.data.t
 import app.parley.android.ui.components.rememberAppIcon
@@ -66,44 +67,17 @@ import java.util.Calendar
 private const val MIN = 60_000L
 private const val HOUR = 60 * MIN
 private val EVENT_REMINDERS = listOf(0, 15, 60, 1440)
+/** For an event that lasts the whole day (lib/events.ts DAY_REMINDERS): 9 that morning, or 9 the day before, from its midnight. */
+private val DAY_REMINDERS = listOf(-540, 900)
+internal fun remindersFor(allDay: Boolean) = if (allDay) DAY_REMINDERS else EVENT_REMINDERS
 
-private fun beforeLabel(before: Int): String = when (before) {
+internal fun beforeLabel(before: Int): String = when (before) {
+    -540 -> t("chats.calendar.morningOf")
+    900 -> t("chats.calendar.dayBefore")
     0 -> t("thread.event.remind.atTime")
     15 -> t("thread.event.remind.min15")
     60 -> t("thread.event.remind.hour1")
     else -> t("thread.event.remind.day1")
-}
-
-/** The times lib/events.ts works with: the first start, the end (0 for none) and how it repeats ("weekly", "monthly" or ""). */
-private class EventTimes(val startsAt: Long, val endsAt: Long, val repeat: String) {
-    /** The length of one time: to its end, or an hour when it has none. */
-    val length: Long get() = if (endsAt > startsAt) endsAt - startsAt else HOUR
-
-    private fun occurrence(n: Int): Long {
-        if (repeat.isEmpty() || n == 0) return startsAt
-        val d = Calendar.getInstance().apply { timeInMillis = startsAt }
-        if (repeat == "weekly") {
-            d.add(Calendar.DATE, 7 * n)
-            return d.timeInMillis
-        }
-        val day = d.get(Calendar.DAY_OF_MONTH)
-        d.set(Calendar.DAY_OF_MONTH, 1)
-        d.add(Calendar.MONTH, n)
-        d.set(Calendar.DAY_OF_MONTH, minOf(day, d.getActualMaximum(Calendar.DAY_OF_MONTH)))
-        return d.timeInMillis
-    }
-
-    /** When it next starts: its start, or for one that repeats, the first time that hasn't ended yet. */
-    fun next(now: Long): Long {
-        if (repeat.isEmpty()) return startsAt
-        val step = if (repeat == "weekly") 7 * 86_400_000L else 28 * 86_400_000L
-        var n = if (now > startsAt) maxOf(0, ((now - startsAt) / step).toInt() - 1) else 0
-        while (occurrence(n) + length <= now && n < 5000) n++
-        return occurrence(n)
-    }
-
-    /** Over: it has ended and doesn't repeat. */
-    fun past(now: Long): Boolean = repeat.isEmpty() && startsAt + length < now
 }
 
 private fun sameDay(a: Long, b: Long): Boolean {
@@ -112,8 +86,46 @@ private fun sameDay(a: Long, b: Long): Boolean {
     return x.get(Calendar.YEAR) == y.get(Calendar.YEAR) && x.get(Calendar.DAY_OF_YEAR) == y.get(Calendar.DAY_OF_YEAR)
 }
 
+/** How an event repeats, in words. */
+internal fun repeatLabel(repeat: String): String = t(when (repeat) { "daily" -> "thread.schedule.repeatDaily"; "weekly" -> "thread.event.repeat.weekly"; "monthly" -> "thread.event.repeat.monthly"; "yearly" -> "chats.calendar.yearly"; else -> "thread.event.repeat.none" })
+
+/**
+ * Answers an event, and sets or takes back the reminder that goes with it: answering Going sets the one the event asks for (unless there
+ * is one); leaving Going takes back one Parley set.
+ */
+internal suspend fun answerEvent(m: MessageRow, title: String, info: JSONObject, times: EventTimes, next: String?) {
+    val repo = ParleyApp.instance.repo
+    try { repo.engine.rsvp(m.id, next) } catch (x: Exception) { Toasts.show(t("errors.network")) }
+    val reminder = repo.reminderOf(m.id)
+    val wants = if (info.has("remind")) info.optInt("remind", -1) else -1
+    if (next == "yes" && reminder == null && (wants >= 0 || wants == -540)) {
+        if (remindEvent(m, title, times, wants, null, auto = true) == null) Toasts.show(t("thread.event.remind.done", "when" to beforeLabel(wants)))
+    } else if (next != "yes" && reminder?.optJSONObject("content")?.optBoolean("auto") == true) repo.unremind(reminder.optString("id"))
+}
+
+/**
+ * An event moved to another day or time takes this person's reminder for it along: it stays as long before as it was. One whose new time
+ * has already gone is taken away, as it would otherwise come at the old one.
+ */
+internal suspend fun followEvents(events: List<MessageRow>) {
+    val repo = ParleyApp.instance.repo
+    val now = System.currentTimeMillis()
+    val byId = events.associateBy { it.id }
+    for (r in repo.reminders.value) {
+        val content = r.optJSONObject("content")?.takeIf { it.optString("kind") == "event" } ?: continue
+        val m = byId[content.optString("messageId")] ?: continue
+        val at = r.optLong("at")
+        if (at < now) continue
+        val info = runCatching { JSONObject(m.metaJson) }.getOrNull() ?: continue
+        val times = EventTimes.of(info)
+        val before = content.optInt("before")
+        if (times.next(at + before * MIN - 1).let { it == at + before * MIN }) continue
+        if (remindEvent(m, info.optString("title"), times, before, r.optString("id"), content.optBoolean("auto")) == "past") repo.unremind(r.optString("id"))
+    }
+}
+
 /** reminders.tsx useEventReminder: sets (or moves) this person's reminder on the event, `before` minutes before it next starts. */
-private suspend fun remindEvent(m: MessageRow, title: String, times: EventTimes, before: Int, currentId: String?, auto: Boolean = false): String? {
+internal suspend fun remindEvent(m: MessageRow, title: String, times: EventTimes, before: Int, currentId: String?, auto: Boolean = false): String? {
     val repo = ParleyApp.instance.repo
     val startsAt = times.next(System.currentTimeMillis())
     val at = startsAt - before * MIN
@@ -121,6 +133,7 @@ private suspend fun remindEvent(m: MessageRow, title: String, times: EventTimes,
     val previews = repo.settings.value.optJSONObject("notifications")?.optBoolean("previews", true) ?: true
     val time = Fmt.clock(startsAt)
     val body = when {
+        times.allDay -> if (before < 0) t("calls.schedule.today") else t("calls.schedule.tomorrow")
         before == 0 -> t("thread.event.remind.startsNow", "time" to time)
         before >= 1440 -> t("thread.event.remind.startsTomorrow", "time" to time)
         else -> t("thread.event.remind.startsAt", "time" to time)
@@ -146,11 +159,11 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
     LaunchedEffect(version, m.metaJson) { e = repo.engine.event(m.id) }
     val ev = e ?: return BodyWithMeta(previewText("event", ""), fg, meta, time, ticks, false, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
     val info = remember(m.metaJson) { runCatching { JSONObject(m.metaJson) }.getOrDefault(JSONObject()) }
-    val times = EventTimes(ev.startsAt, ev.endsAt, info.optString("repeat"))
+    val times = remember(m.metaJson) { EventTimes.of(info) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(Unit) { while (true) { app.parley.android.data.rest(60_000); now = System.currentTimeMillis() } }
     val startsAt = times.next(now)
-    val endsAt = startsAt + times.length
+    val endsAt = times.endOf(startsAt)
     val past = times.past(now)
     val reminders by repo.reminders.collectAsState()
     val reminder = reminders.lastOrNull { it.optJSONObject("content")?.optString("messageId") == m.id }
@@ -174,22 +187,22 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
             Column(Modifier.padding(start = 12.dp).weight(1f)) {
                 Txt(ev.title, P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 20.sp, letterSpacing = (-0.15).sp), color = fg, weight = FontWeight.SemiBold, maxLines = 2)
                 val end = when {
-                    ev.endsAt <= 0 -> ""
+                    times.allDay || ev.endsAt <= 0 -> ""
                     sameDay(startsAt, endsAt) -> " – " + Fmt.clock(endsAt)
                     else -> " – " + Fmt.date(endsAt) + " " + Fmt.clock(endsAt)
                 }
-                Txt(java.text.SimpleDateFormat("EEE", loc).format(day.time) + ", " + Fmt.clock(startsAt) + end, line, color = fg.copy(alpha = 0.72f), maxLines = 1, modifier = Modifier.padding(top = 2.dp))
+                Txt(java.text.SimpleDateFormat("EEE", loc).format(day.time) + ", " + (if (times.allDay) t("chats.calendar.allDay") + (if (times.length > 86_400_000L) " – " + Fmt.date(endsAt - 1) else "") else Fmt.clock(startsAt)) + end, line, color = fg.copy(alpha = 0.72f), maxLines = 1, modifier = Modifier.padding(top = 2.dp))
                 if (ev.place.isNotBlank()) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     Icon(Lucide.mapPin, fg.copy(alpha = 0.72f), size = 12.dp, stroke = 2f)
                     Txt(ev.place, line, color = fg.copy(alpha = 0.72f), maxLines = 1)
                 }
             }
         }
-        if (times.repeat.isNotEmpty()) EventLine(Lucide.repeat2, t(if (times.repeat == "weekly") "thread.event.repeat.weekly" else "thread.event.repeat.monthly"), fg)
+        if (times.repeat.isNotEmpty()) EventLine(Lucide.repeat2, repeatLabel(times.repeat), fg)
         // The time where its maker is, when that shows a different time from here.
         val zone = info.optString("tz")
         val here = java.util.TimeZone.getDefault()
-        if (zone.isNotEmpty() && zone != here.id) {
+        if (!times.allDay && zone.isNotEmpty() && zone != here.id) {
             val theirs = runCatching { java.time.ZoneId.of(zone) }.getOrNull()
             val at = java.time.Instant.ofEpochMilli(startsAt)
             if (theirs != null && theirs.rules.getOffset(at) != here.toZoneId().rules.getOffset(at)) {
@@ -214,15 +227,8 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
                             // Shown at once; the server's word follows (or puts it back).
                             e = ev.copy(mine = next.orEmpty(), going = ev.going - me.orEmpty() + listOfNotNull(me.takeIf { next == "yes" }), maybe = ev.maybe - me.orEmpty() + listOfNotNull(me.takeIf { next == "maybe" }), notGoing = ev.notGoing - me.orEmpty() + listOfNotNull(me.takeIf { next == "no" }))
                             scope.launch {
-                                try { repo.engine.rsvp(m.id, next) } catch (x: Exception) { Toasts.show(t("errors.network")) }
+                                answerEvent(m, ev.title, info, times, next)
                                 e = repo.engine.event(m.id)
-                                // Answering Going sets the reminder the event asks for (unless there is one); leaving Going takes back one Parley set.
-                                val wants = if (info.has("remind")) info.optInt("remind", -1) else -1
-                                if (next == "yes" && reminder == null && wants >= 0) {
-                                    if (remindEvent(m, ev.title, times, wants, null, auto = true) == null) Toasts.show(t("thread.event.remind.done", "when" to beforeLabel(wants)))
-                                } else if (next != "yes" && reminder?.optJSONObject("content")?.optBoolean("auto") == true) {
-                                    repo.unremind(reminder.optString("id"))
-                                }
                             }
                         },
                     horizontalArrangement = Arrangement.Center,
@@ -251,7 +257,7 @@ internal fun EventCard(m: MessageRow, fg: Color, meta: Color, time: String, tick
                     eventReminderSheet(m, ev.title, times)
                 }
                 EventKey(Lucide.calendarPlus, t("thread.event.calendar.action"), fg, false) {
-                    calendarSheet(m.id, ev.title, ev.startsAt, ev.startsAt + times.length, times.repeat, ev.place, ev.details, call, before)
+                    calendarSheet(m.id, ev.title, times, ev.place, ev.details, call, before)
                 }
             } else Spacer(Modifier.weight(1f))
             MetaRow(time, meta, ticks, m.edited)
@@ -307,7 +313,7 @@ internal fun openLink(context: android.content.Context, url: String) {
 }
 
 /** reminders.tsx EventReminderSheet: at the time, 15 minutes, an hour or a day before, or none. */
-private fun eventReminderSheet(m: MessageRow, title: String, times: EventTimes) {
+internal fun eventReminderSheet(m: MessageRow, title: String, times: EventTimes) {
     Sheets.show(t("thread.event.remind.title")) { close ->
         val repo = ParleyApp.instance.repo
         val c = P.colors
@@ -324,11 +330,11 @@ private fun eventReminderSheet(m: MessageRow, title: String, times: EventTimes) 
                 Icon(Lucide.calendarDays, c.mutedForeground, size = 19.dp, stroke = 1.9f)
                 Column(Modifier.weight(1f)) {
                     Txt(title, P.type.body.copy(fontSize = 14.5.sp, lineHeight = 19.sp), weight = FontWeight.SemiBold, maxLines = 1)
-                    Txt(Fmt.date(startsAt) + " · " + Fmt.clock(startsAt), P.type.body.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
+                    Txt(Fmt.date(startsAt) + " · " + if (times.allDay) t("chats.calendar.allDay") else Fmt.clock(startsAt), P.type.body.copy(fontSize = 13.sp, lineHeight = 17.sp), color = c.mutedForeground, maxLines = 1)
                 }
             }
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).border(1.dp, c.foreground.copy(alpha = 0.07f), RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))) {
-                EVENT_REMINDERS.forEach { before ->
+                remindersFor(times.allDay).forEach { before ->
                     val on = current?.optJSONObject("content")?.optInt("before", -1) == before
                     val gone = startsAt - before * MIN < now + 30_000
                     ReminderRow(Lucide.alarmClock, beforeLabel(before), on, !gone) {
@@ -369,8 +375,12 @@ private fun ReminderRow(icon: LineIcon, label: String, on: Boolean, enabled: Boo
 /** A time as Google Calendar and iCalendar write it, in UTC: 20261023T183000Z. */
 private fun utc(ms: Long): String = java.text.SimpleDateFormat("yyyyMMdd'T'HHmmss'Z'", java.util.Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }.format(java.util.Date(ms))
 
+/** A date as they write a whole day: 20261023. */
+private fun ymd(ms: Long): String = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date(ms))
+private fun rrule(repeat: String): String? = if (repeat in setOf("daily", "weekly", "monthly", "yearly")) "RRULE:FREQ=" + repeat.uppercase(java.util.Locale.US) else null
+
 /** lib/events.ts icsFor: the event as a calendar file most calendar apps open. */
-private fun icsFor(id: String, title: String, startsAt: Long, endsAt: Long, repeat: String, place: String, callUrl: String, note: String, before: Int?): String {
+private fun icsFor(id: String, title: String, startsAt: Long, endsAt: Long, repeat: String, place: String, callUrl: String, note: String, before: Int?, allDay: Boolean = false): String {
     fun text(v: String) = v.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace(Regex("\r?\n"), "\\n")
     fun fold(line: String): String {
         if (line.toByteArray().size <= 75) return line
@@ -389,26 +399,27 @@ private fun icsFor(id: String, title: String, startsAt: Long, endsAt: Long, repe
         out.add(current.toString())
         return out.joinToString("\r\n ")
     }
-    val rule = when (repeat) { "weekly" -> "RRULE:FREQ=WEEKLY"; "monthly" -> "RRULE:FREQ=MONTHLY"; else -> null }
+    val rule = rrule(repeat)
     val lines = buildList {
         addAll(listOf("BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Parley//Events//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT"))
         add("UID:${id.replace(Regex("[^A-Za-z0-9_-]"), "")}@parley")
         add("DTSTAMP:${utc(System.currentTimeMillis())}")
-        add("DTSTART:${utc(startsAt)}")
-        add("DTEND:${utc(endsAt)}")
+        add(if (allDay) "DTSTART;VALUE=DATE:${ymd(startsAt)}" else "DTSTART:${utc(startsAt)}")
+        add(if (allDay) "DTEND;VALUE=DATE:${ymd(endsAt)}" else "DTEND:${utc(endsAt)}")
         rule?.let { add(it) }
         add("SUMMARY:${text(title)}")
         if (place.isNotBlank()) add("LOCATION:${text(place)}")
         if (callUrl.isNotBlank()) add("URL:$callUrl")
         add("DESCRIPTION:${text(note)}")
-        if (before != null) addAll(listOf("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:${text(title)}", "TRIGGER:${if (before == 0) "PT0M" else "-PT${before}M"}", "END:VALARM"))
+        if (before != null) addAll(listOf("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:${text(title)}", "TRIGGER:${if (before == 0) "PT0M" else if (before < 0) "PT${-before}M" else "-PT${before}M"}", "END:VALARM"))
         addAll(listOf("END:VEVENT", "END:VCALENDAR"))
     }
     return lines.joinToString("\r\n") { fold(it) } + "\r\n"
 }
 
 /** messages.tsx CalendarSheet: Google Calendar's page with the event filled in, or a calendar file for any other calendar app. */
-private fun calendarSheet(id: String, title: String, startsAt: Long, endsAt: Long, repeat: String, place: String, details: String, callUrl: String, before: Int?) {
+internal fun calendarSheet(id: String, title: String, times: EventTimes, place: String, details: String, callUrl: String, before: Int?) {
+    val startsAt = times.startsAt; val endsAt = times.endOf(startsAt); val repeat = times.repeat; val allDay = times.allDay
     Sheets.show(t("thread.event.calendar.title")) { close ->
         val c = P.colors
         val context = androidx.compose.ui.platform.LocalContext.current
@@ -417,12 +428,12 @@ private fun calendarSheet(id: String, title: String, startsAt: Long, endsAt: Lon
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).border(1.dp, c.foreground.copy(alpha = 0.07f), RoundedCornerShape(20.dp)).background(c.foreground.copy(alpha = 0.035f))) {
                 CalendarRow(Lucide.calendarDays, t("thread.event.calendar.google"), true, app.parley.android.ui.components.GOOGLE_CALENDAR) {
-                    openGoogleCalendar(context, name, startsAt, endsAt, repeat, place, note)
+                    openGoogleCalendar(context, name, startsAt, endsAt, repeat, place, note, allDay)
                     close()
                 }
                 Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 CalendarRow(Lucide.download, t("thread.event.calendar.file"), false) {
-                    saveCalendarFile(context, id, name, startsAt, endsAt, repeat, place, callUrl, note, before)
+                    saveCalendarFile(context, id, name, startsAt, endsAt, repeat, place, callUrl, note, before, allDay)
                     close()
                 }
             }
@@ -431,22 +442,22 @@ private fun calendarSheet(id: String, title: String, startsAt: Long, endsAt: Lon
 }
 
 /** lib/events.ts googleCalendarUrl: Google Calendar's page for a new event, filled in. */
-internal fun openGoogleCalendar(context: android.content.Context, name: String, startsAt: Long, endsAt: Long, repeat: String, place: String, note: String) {
+internal fun openGoogleCalendar(context: android.content.Context, name: String, startsAt: Long, endsAt: Long, repeat: String, place: String, note: String, allDay: Boolean = false) {
     val q = android.net.Uri.Builder().scheme("https").authority("calendar.google.com").path("calendar/render")
         .appendQueryParameter("action", "TEMPLATE").appendQueryParameter("text", name)
-        .appendQueryParameter("dates", "${utc(startsAt)}/${utc(endsAt)}").appendQueryParameter("details", note)
+        .appendQueryParameter("dates", if (allDay) "${ymd(startsAt)}/${ymd(endsAt)}" else "${utc(startsAt)}/${utc(endsAt)}").appendQueryParameter("details", note)
     if (place.isNotBlank()) q.appendQueryParameter("location", place)
-    when (repeat) { "weekly" -> q.appendQueryParameter("recur", "RRULE:FREQ=WEEKLY"); "monthly" -> q.appendQueryParameter("recur", "RRULE:FREQ=MONTHLY") }
+    rrule(repeat)?.let { q.appendQueryParameter("recur", it) }
     openLink(context, q.build().toString())
 }
 
 /** The event as a calendar file, opened in the phone's calendar app (or offered to any app that takes one). */
-internal fun saveCalendarFile(context: android.content.Context, id: String, name: String, startsAt: Long, endsAt: Long, repeat: String, place: String, callUrl: String, note: String, before: Int?) {
+internal fun saveCalendarFile(context: android.content.Context, id: String, name: String, startsAt: Long, endsAt: Long, repeat: String, place: String, callUrl: String, note: String, before: Int?, allDay: Boolean = false) {
     try {
         val dir = java.io.File(context.cacheDir, "docs").apply { mkdirs() }
         val clean = name.replace(Regex("[\\\\/:*?\"<>|\\u0000-\\u001f]+"), " ").replace(Regex("\\s+"), " ").trim().take(60)
         val file = java.io.File(dir, "${clean.ifEmpty { "event" }}.ics")
-        file.writeText(icsFor(id, name, startsAt, endsAt, repeat, place, callUrl, note, before))
+        file.writeText(icsFor(id, name, startsAt, endsAt, repeat, place, callUrl, note, before, allDay))
         val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
         val view = android.content.Intent(android.content.Intent.ACTION_VIEW).setDataAndType(uri, "text/calendar")
             .addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION or android.content.Intent.FLAG_ACTIVITY_NEW_TASK)

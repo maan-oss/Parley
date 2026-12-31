@@ -16,7 +16,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Crop, FileImage, Pencil, RotateCw, Sticker, Trash2, Type, Undo2, WandSparkles, X } from "lucide-react";
+import { Crop, FileImage, Pencil, RotateCw, Smartphone, Sticker, Trash2, Type, Undo2, WandSparkles, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
 import { ColourPopover, StrokeIcon } from "./colour-popover";
@@ -59,6 +59,8 @@ export interface EditedPhoto {
   h: number;
   caption: string;
   viewOnce: boolean;
+  // For the other person's home screen (lib/types.ts, meta.home).
+  home?: boolean;
   // A tiny picture of it for the message (lib/media/image.ts), so it shows blurred where it waits for a tap.
   thumb?: string;
   quality: MediaQuality;
@@ -633,6 +635,7 @@ export function PhotoEditor({
   instant = false,
   initialViewOnce = false,
   allowViewOnce = true,
+  allowHome = false,
   allowOriginal = true,
   sendLabel,
   maxCaption = 1000,
@@ -659,6 +662,8 @@ export function PhotoEditor({
   initialViewOnce?: boolean;
   // Off where view once can't be sent (a broadcast list): the "1" button isn't shown.
   allowViewOnce?: boolean;
+  // Whether it can go to the home screen of who it is sent to (one person, not a group).
+  allowHome?: boolean;
   // Off where the photo as it was can't be sent (a status update): the "original" button isn't shown.
   allowOriginal?: boolean;
   // The send button's name, where it does something other than send a message ("Share photo").
@@ -714,6 +719,7 @@ export function PhotoEditor({
   const [cropping, setCropping] = useState(false);
   const [caption, setCaption] = useState(initialCaption);
   const [viewOnce, setViewOnce] = useState(initialViewOnce);
+  const [home, setHome] = useState(false);
   // Send original: the file goes up exactly as it is, edits set aside (README: Send original). Starts as the Settings choice.
   const [original, setOriginal] = useState(keepOriginal);
   const [hd, setHd] = useState(initialQuality === "hd");
@@ -1979,14 +1985,14 @@ export function PhotoEditor({
       if (file.size > MAX_ORIGINAL_BYTES) return onError(failure("media.originalTooBig", { size: "100 MB" }));
       // The picture goes exactly as it is, without where it was taken or what took it (lib/media/strip-metadata.ts).
       const clean = (await stripPhotoMetadata(file).catch(() => null))?.blob ?? file;
-      onSend({ blob: clean, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false, ...goesWith });
+      onSend({ blob: clean, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false, ...goesWith, ...(home && !viewOnce ? { home: true } : {}) });
       return;
     }
     // Nothing done to it: the copy made while it was open (and on its way already, when it could be).
     const ready = plain.current;
     if (untouched && ready && ready.quality === quality && ready.source === bmp) {
       sentAhead.current = true;
-      onSend({ blob: ready.blob, w: ready.w, h: ready.h, caption: text, viewOnce: false, thumb: ready.thumb, quality, edited: false, ...goesWith });
+      onSend({ blob: ready.blob, w: ready.w, h: ready.h, caption: text, viewOnce: false, thumb: ready.thumb, quality, edited: false, ...goesWith, ...(home && !viewOnce ? { home: true } : {}) });
       return;
     }
     const cw = crop.w * w;
@@ -2003,7 +2009,7 @@ export function PhotoEditor({
     draw(canvas, through, rotation, story ? cardRegion(crop, w, h, spot) : crop, outW, outH, marks, family, null, null, story ? { crop, ground: groundOf(through, rotation) } : null);
     const blob = await encodePhoto(canvas, quality).catch(() => null);
     if (!blob) return onError(failure("media.photoUnreadable"));
-    onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0, ...goesWith });
+    onSend({ blob, w: outW, h: outH, caption: text, viewOnce, thumb: viewOnce ? undefined : tinyThumb(canvas, outW, outH), quality, edited: edited || rotation % 360 !== 0, ...goesWith, ...(home && !viewOnce ? { home: true } : {}) });
   };
 
   // On the stack of layers: Escape leaves the crop (undoing it), finishes the text or the drawing, or closes the
@@ -2558,13 +2564,39 @@ export function PhotoEditor({
                     <FileImage size={20} strokeWidth={original ? 2.1 : 1.8} />
                   </button>
                   )}
+                  {allowHome && (
+                    <button
+                      type="button"
+                      aria-label={t("chats.home.send")}
+                      aria-pressed={home}
+                      title={t("chats.home.send")}
+                      onClick={() => {
+                        setHome((v) => !v);
+                        setViewOnce(false);
+                      }}
+                      data-photo-home
+                      className={cn("hit-area relative flex h-9 shrink-0 items-center justify-center rounded-full px-2 transition-[background-color,color] duration-200 focus-light", home ? "metal-bright text-[13px] font-semibold" : "text-white/75 hover:bg-white/10 hover:text-white")}
+                    >
+                      <Smartphone size={19} strokeWidth={home ? 2.1 : 1.8} />
+                      <AnimatePresence initial={false}>
+                        {home && (
+                          <motion.span key="home" className="overflow-hidden leading-none whitespace-nowrap" initial={{ width: 0, opacity: 0 }} animate={{ width: "auto", opacity: 1 }} exit={{ width: 0, opacity: 0 }} transition={spring}>
+                            <span className="inline-block ps-1.5 pe-1">{t("chats.home.tag")}</span>
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </button>
+                  )}
                   {allowViewOnce && (
                     <button
                       type="button"
                       aria-label={t("media.viewOnce.title")}
                       aria-pressed={viewOnce}
                       title={viewOnce ? t("media.editor.viewOnceOn") : t("media.viewOnce.title")}
-                      onClick={() => setViewOnce((v) => !v)}
+                      onClick={() => {
+                        setViewOnce((v) => !v);
+                        setHome(false);
+                      }}
                       className={cn(
                         "hit-area relative flex h-9 shrink-0 items-center justify-center rounded-full px-2 transition-[background-color,color] duration-200 focus-light",
                         viewOnce ? "metal-bright text-[13px] font-semibold" : "text-white/75 hover:bg-white/10 hover:text-white",

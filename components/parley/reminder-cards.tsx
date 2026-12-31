@@ -14,6 +14,7 @@ import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Button, spring, useNow } from "./ui";
 import { openedReminders, subscribeReminders, type OpenedReminder } from "./reminder-store";
+import { FollowEvents } from "./follow-events";
 
 const DAY = 86_400_000;
 
@@ -53,9 +54,11 @@ export function DueReminders() {
     if (r.content.kind === "link") router.push(r.content.url);
     else openAt(router, r.content.chatId, r.content.messageId);
   }, [all, act, router]);
-  if (!now) return null;
+  if (!now) return <FollowEvents />;
   const due = all.filter((r) => r.at <= now && r.at > now - DAY).slice(-2);
   return (
+    <>
+    <FollowEvents />
     <div className="pointer-events-none fixed inset-x-3 top-[calc(env(safe-area-inset-top)+10px)] z-[65] mx-auto flex max-w-[400px] flex-col gap-2 md:inset-x-auto md:end-6 md:top-6 md:w-[360px]">
       <AnimatePresence initial={false}>
         {due.map((r) => {
@@ -71,7 +74,7 @@ export function DueReminders() {
             : !m
               ? r.content.body || t("chats.reminder.gone")
               : event
-                ? `${format.date(m.meta.startsAt ?? 0)} · ${format.clock(m.meta.startsAt ?? 0)}`
+                ? `${format.date(m.meta.startsAt ?? 0)} · ${m.meta.allDay ? t("chats.calendar.allDay") : format.clock(m.meta.startsAt ?? 0)}`
                 : `${m.senderId === state.me.id ? t("common.you") : (sender?.name.split(" ")[0] ?? t("common.unknown"))}: ${messagePreview(m, lang)}`;
           const done = () => act({ type: "unremind", id: r.id });
           return (
@@ -142,6 +145,7 @@ export function DueReminders() {
         })}
       </AnimatePresence>
     </div>
+    </>
   );
 }
 

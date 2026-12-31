@@ -1,7 +1,7 @@
 // Folding a delta (lib/sync.ts) into the state, once the browser has opened what was sealed in it (lib/sync-client.ts). Pure,
 // so the reducer applies it (the "synced" operation in lib/ops.ts) to the state as it is at that moment.
 import { SINGLE_KEYS, type ListDelta, type SyncDelta } from "./sync";
-import { TIMER_MS } from "./server/retention";
+import { TIMER_MS, outlived } from "./server/retention";
 import { keepOpened } from "./message-pages";
 import type { Chat, Message, State, Status, User } from "./types";
 
@@ -36,8 +36,8 @@ function prune(messages: State["messages"], chats: Chat[], now: number): State["
     if (c.disappearing === "off") continue;
     const ttl = TIMER_MS[c.disappearing];
     const list = out[c.id];
-    if (!ttl || !list?.some((m) => !m.starred && m.ticks !== "sending" && now - m.createdAt >= ttl)) continue;
-    out = { ...out, [c.id]: list.filter((m) => m.starred || m.ticks === "sending" || now - m.createdAt < ttl) };
+    if (!ttl || !list?.some((m) => m.ticks !== "sending" && outlived(m, ttl, now))) continue;
+    out = { ...out, [c.id]: list.filter((m) => m.ticks === "sending" || !outlived(m, ttl, now)) };
   }
   return out;
 }

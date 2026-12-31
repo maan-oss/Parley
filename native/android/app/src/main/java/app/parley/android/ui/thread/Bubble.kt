@@ -797,6 +797,10 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
                 }
             }
         } else if (gate.waits && bmp == null) TapToLoad(gate, "", media.size)
+        // Sent for the home screen (home/HomePhotos.kt): said by a small phone at its corner.
+        if (app.parley.android.home.HomePhotos.marked(m)) Box(
+            Modifier.align(Alignment.TopStart).padding(9.dp).size(28.dp).clearGlass(CircleShape).semantics { contentDescription = t("chats.home.tag") }, contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.smartphone, Color.White, size = 15.dp, stroke = 2f) }
     }
 }
 

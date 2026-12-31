@@ -125,7 +125,7 @@ await check("A poll's question can be changed after it is sent, and Ben's follow
   await B.getByRole("group", { name: "Pizza or tacos?", exact: true }).waitFor({ timeout: T });
   await shot(B, "09-poll");
 });
-await check("An event shows under Plans, from the chat list's menu", async () => {
+await check("An event shows in the calendar, from the chat list's menu", async () => {
   await A.goto(group);
   await A.locator("[data-attach-button]").tap();
   await A.getByRole("button", { name: "Event", exact: true }).tap();
@@ -136,10 +136,10 @@ await check("An event shows under Plans, from the chat list's menu", async () =>
   await A.waitForTimeout(1500);
   await A.goto(`${BASE}/chats`);
   await A.getByRole("button", { name: "More", exact: true }).first().tap();
-  await A.getByRole("menuitem", { name: "Plans", exact: true }).tap();
-  await A.locator("[data-plans-home] [data-plans-event]", { hasText: `Pottery ${R}` }).waitFor({ timeout: T });
+  await A.getByRole("menuitem", { name: "Calendar", exact: true }).tap();
+  await A.locator("[data-calendar-entry]", { hasText: `Pottery ${R}` }).waitFor({ timeout: T });
   await A.waitForTimeout(700);
-  await shot(A, "10-plans");
+  await shot(A, "10-calendar");
 });
 await check("Two channels' posts come together under All posts, with marks, reactions and comments", async () => {
   const make = async (name, posts) => {

@@ -108,6 +108,16 @@ private fun SignedIn() {
             repo.openRequest.value = null
         }
     }
+    // A widget on the home screen opens what it shows (home/HomeScreen.kt): a photo, the camera, or a day of the calendar.
+    val page by repo.openPage.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(page) {
+        page?.let { p ->
+            repo.openPage.value = null
+            if (nav.stack.last().key == p.key) return@let
+            if (p is Route.HomeViewer || p is Route.HomeCamera) { while (nav.stack.last() is Route.HomeViewer || nav.stack.last() is Route.HomeCamera) nav.stack.removeAt(nav.stack.lastIndex) }
+            nav.push(p)
+        }
+    }
     // A chat export shared to Parley (WhatsApp's Export chat, say) opens the imported chats, which bring it in.
     val sharedFile by app.parley.android.ui.settings.ImportFlow.shared.collectAsStateWithLifecycle()
     androidx.compose.runtime.LaunchedEffect(sharedFile != null) {
@@ -138,6 +148,10 @@ private fun SignedIn() {
             Route.Blocked -> app.parley.android.ui.chats.BlockedScreen(nav)
             Route.AppLock -> app.parley.android.ui.settings.AppLockScreen(nav)
             Route.Requests -> app.parley.android.ui.chats.RequestsScreen(nav)
+            is Route.Calendar -> app.parley.android.ui.calendar.CalendarScreen(nav, route.chatId, route.day)
+            Route.HomePhotos -> app.parley.android.home.HomePhotosScreen(nav)
+            is Route.HomeCamera -> app.parley.android.home.HomeCameraScreen(nav, route.to)
+            is Route.HomeViewer -> app.parley.android.home.HomeViewerScreen(nav, route.messageId)
             Route.Communities -> app.parley.android.ui.chats.CommunitiesScreen(nav)
             Route.Archived -> app.parley.android.ui.chats.ArchivedScreen(nav)
             Route.Safety -> app.parley.android.ui.settings.SafetyScreen(nav)

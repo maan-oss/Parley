@@ -1698,7 +1698,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       if (chat.draft) act({ type: "chat", chatId: chat.id, patch: { draft: "" } });
     }
     const preview = URL.createObjectURL(photo.blob);
-    const meta = { w: photo.w, h: photo.h, ...(photo.caption ? { caption: photo.caption } : {}), ...(photo.viewOnce ? { viewOnce: true } : {}), ...(photo.thumb ? { thumb: photo.thumb } : {}) };
+    const meta = { w: photo.w, h: photo.h, ...(photo.caption ? { caption: photo.caption } : {}), ...(photo.viewOnce ? { viewOnce: true } : photo.home ? { home: true } : {}), ...(photo.thumb ? { thumb: photo.thumb } : {}) };
     sendFiles(
       { kind: "image", body: "", meta: { src: preview, ...meta }, replyToId: reply },
       async (report, signal) => {
@@ -2871,6 +2871,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             initialCaption={editor.seed}
             initialViewOnce={editor.viewOnce}
             allowViewOnce={!broadcast}
+            allowHome={!broadcast && chat.kind === "direct" && chat.memberIds.some((id) => id !== state.me.id)}
             motion
             ahead={broadcast ? undefined : sendAhead}
             onCancel={closeEditor}

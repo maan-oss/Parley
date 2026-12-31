@@ -564,7 +564,7 @@ function addMonths(month: number, n: number) {
 }
 
 // The day a week starts on in the person's locale (1 Monday … 7 Sunday), from Intl where the browser knows it.
-function firstWeekday(locale: string): number {
+export function firstWeekday(locale: string): number {
   try {
     const loc = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
     const info = loc.getWeekInfo?.() ?? loc.weekInfo;
@@ -830,13 +830,13 @@ function withDay(at: number, day: number) {
 // opens its picker in a card over the form (a month calendar between `min` and `max`, or wheels for the hour and minute), as an
 // iPhone's own date and time do: nothing opens between the rows, so the sheet around it keeps its size. A day in another year
 // shows its year. Schedule message, a group's New event, reminders and the rest use it.
-export function DateTimeCard({ value, min, max, onChange }: { value: number; min: number; max: number; onChange: (at: number) => void }) {
+export function DateTimeCard({ value, min, max, onChange, dayOnly = false, dayLabel }: { value: number; min: number; max: number; onChange: (at: number) => void; dayOnly?: boolean; dayLabel?: string }) {
   const { t, locale, format } = useI18n();
   const otherYear = new Date(value).getFullYear() !== new Date(min).getFullYear();
-  const day = otherYear ? new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(value) : datesFor(locale).dayTime.format(value);
+  const day = otherYear ? new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(value) : (dayOnly ? new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }) : datesFor(locale).dayTime).format(value);
   return (
     <div className="glass overflow-hidden rounded-[22px]">
-      <PillRow label={t("thread.schedule.date")} value={day} width={340} height={372}>
+      <PillRow label={dayLabel ?? t("thread.schedule.date")} value={day} width={340} height={372}>
         {(close) => (
           <MonthCalendar
             key={monthOf(value)}
@@ -850,10 +850,14 @@ export function DateTimeCard({ value, min, max, onChange }: { value: number; min
           />
         )}
       </PillRow>
-      <span aria-hidden className="mx-4 block h-px bg-foreground/[0.07]" />
-      <PillRow label={t("thread.schedule.time")} value={format.clock(value)} width={292} height={256}>
-        {() => <TimeWheels value={value} onChange={onChange} />}
-      </PillRow>
+      {!dayOnly && (
+        <>
+          <span aria-hidden className="mx-4 block h-px bg-foreground/[0.07]" />
+          <PillRow label={t("thread.schedule.time")} value={format.clock(value)} width={292} height={256}>
+            {() => <TimeWheels value={value} onChange={onChange} />}
+          </PillRow>
+        </>
+      )}
     </div>
   );
 }

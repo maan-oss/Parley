@@ -18,9 +18,9 @@ const PHONE = { name: "Pia More", handle: `mphone${R}`, pw: "more-Pass-2" };
 const T = 20000;
 
 // What the menu holds on a computer: every item except the one the rail shows (Report a bug).
-const COMPUTER_MENU = ["New group", "New broadcast list", "New folder", "Mark all as read", "Archived chats", "More"];
+const COMPUTER_MENU = ["New group", "New broadcast list", "New folder", "Mark all as read", "Archived chats", "Starred messages", "Keyboard shortcuts"];
 // What it holds on a phone: the items a phone can't reach another way.
-const PHONE_MENU = ["New broadcast list", "New folder", "Mark all as read", "Plans", "Starred messages"];
+const PHONE_MENU = ["New broadcast list", "New folder", "Calendar", "Mark all as read", "Starred messages"];
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 let failed = 0;

@@ -5825,6 +5825,34 @@ html[data-reduce-motion="true"] :is(.welcome-float, .welcome-twinkle, .welcome-s
   filter: invert(1) grayscale(1) contrast(9);
 }
 
+/* The calendar (calendar.tsx). A chat's colour is its own hue (--tint), at one strength in the light and one in the dark. */
+.calendar,
+[data-event-page] {
+  --cal-l: 0.62;
+  --cal-c: 0.17;
+}
+.dark .calendar,
+.dark [data-event-page] {
+  --cal-l: 0.76;
+  --cal-c: 0.13;
+}
+.calendar-tile {
+  background-image: linear-gradient(to right, color-mix(in oklab, var(--tint) 16%, transparent), color-mix(in oklab, var(--tint) 3%, transparent) 75%);
+}
+[dir="rtl"] .calendar-tile {
+  background-image: linear-gradient(to left, color-mix(in oklab, var(--tint) 16%, transparent), color-mix(in oklab, var(--tint) 3%, transparent) 75%);
+}
+.calendar-chip {
+  background: color-mix(in oklab, var(--tint) 24%, var(--background));
+}
+/* An event's face: its chat's colour, lit from one corner and warmer in the other. */
+.calendar-poster {
+  background:
+    radial-gradient(70% 90% at 92% -10%, oklch(0.74 0.14 calc(var(--h) + 37) / 0.85), transparent),
+    radial-gradient(60% 90% at 10% 110%, oklch(0.65 0.16 calc(var(--h) + 14) / 0.55), transparent),
+    linear-gradient(135deg, oklch(0.58 0.17 var(--h)), oklch(0.42 0.13 var(--h)));
+}
+
 /* The Plus deck's icon card: the name of the icon in front settles in as it comes. */
 @keyframes perk-name {
   from {

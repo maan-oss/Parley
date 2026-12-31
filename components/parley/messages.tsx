@@ -12,15 +12,15 @@ import { placeStamp, settleStamps } from "./stamp-place";
 import { grow, hasFlight, launch } from "@/lib/send-flight";
 import type { TypingKind } from "@/lib/protocol";
 import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
-import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, Copy, Download, ExternalLink, Eye, EyeOff, FileText, FileUp, Image as ImageIcon, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
+import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, Copy, Download, ExternalLink, Eye, EyeOff, FileText, FileUp, Image as ImageIcon, Forward, Globe, GraduationCap, Heart, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smartphone, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { supplySrc, useFileSupply } from "@/lib/file-supply";
 import { useRouter } from "next/navigation";
 import { isLive } from "@/lib/status";
 import { castAnswer, openAnswers, sealAnswer, type EventAnswer } from "@/lib/e2e/event";
-import { EVENT_GUESTS_MAX, beforeLabel, deviceZone, eventLength, eventPast, eventStart, googleCalendarUrl, icsFor, icsName, zoneCity, zonesDiffer, type CalendarEvent } from "@/lib/events";
-import { EventReminderSheet, useEventReminder, useReminderFor } from "./reminders";
+import { EVENT_GUESTS_MAX, beforeLabel, deviceZone, eventEnd, eventLength, eventPast, eventStart, googleCalendarUrl, icsFor, icsName, zoneCity, zonesDiffer, type CalendarEvent } from "@/lib/events";
+import { EventReminderSheet, repeatLabel, useAnswerEvent, useReminderFor } from "./reminders";
 import { forwardedManyTimes } from "@/lib/forwarding";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
@@ -1308,6 +1308,12 @@ function Content({
             <>
               <PhotoMedia m={m} items={items} mine={mine} onOpen={open} />
               {m.meta.gif && <GifBadge />}
+              {/* Sent for the home screen (the app's widget shows it there). */}
+              {m.meta.home && (
+                <span role="img" aria-label={t("chats.home.tag")} title={t("chats.home.tag")} data-home-photo className="glass-clear pointer-events-none absolute start-[9px] top-[9px] z-[1] grid size-7 place-items-center rounded-full text-white">
+                  <Smartphone size={15} strokeWidth={2} aria-hidden />
+                </span>
+              )}
             </>
           }
           veil={<UploadVeil label={m.kind === "album" && !m.meta.clips ? t("media.sending.photos", { count: items.length }) : undefined} />}
@@ -2411,7 +2417,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
   const { t, format, locale } = useI18n();
   const answers = useEventAnswers(m);
   const reminder = useReminderFor(m.id);
-  const remind = useEventReminder();
+  const answerEvent = useAnswerEvent();
   const now = useNow(60_000);
   const [remindOpen, setRemindOpen] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -2435,13 +2441,14 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
   const sending = m.ticks === "sending";
   const at = now ?? m.createdAt;
   const startsAt = m.meta.startsAt === undefined ? undefined : eventStart(m.meta, at);
-  const endsAt = startsAt !== undefined ? startsAt + eventLength(m.meta) : undefined;
-  const hasEnd = m.meta.eventEnds !== undefined;
+  const endsAt = startsAt !== undefined ? eventEnd(m.meta, startsAt) : undefined;
+  const allDay = !!m.meta.allDay;
+  const hasEnd = m.meta.eventEnds !== undefined && !allDay;
   const past = now !== null && eventPast(m.meta, now);
   const sameDay = startsAt !== undefined && endsAt !== undefined && new Date(startsAt).toDateString() === new Date(endsAt).toDateString();
   // Where its maker is, when that shows a different time from here.
   const myZone = deviceZone();
-  const theirZone = m.meta.tz && startsAt !== undefined && zonesDiffer(m.meta.tz, myZone, startsAt) ? m.meta.tz : undefined;
+  const theirZone = !allDay && m.meta.tz && startsAt !== undefined && zonesDiffer(m.meta.tz, myZone, startsAt) ? m.meta.tz : undefined;
   const theirTime =
     theirZone && startsAt !== undefined
       ? new Intl.DateTimeFormat(locale, { timeZone: theirZone, weekday: "short", hour: "numeric", minute: "2-digit" }).format(startsAt)
@@ -2454,16 +2461,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
       castAnswer(m.id, choice, async (c) => act({ type: "rsvp", messageId: m.id, userId: state.me.id, cipher: await sealAnswer(key, c, guests) }));
     }
   };
-  const answer = (choice: RsvpChoice | null) => {
-    send(choice, choice === "yes" ? myGuests : 0);
-    if (choice === "yes" && !reminder && typeof m.meta.remind === "number") {
-      void remind(m, m.meta.remind, undefined, true).then((res) => {
-        if (res === "set") toast(t("thread.event.remind.done", { when: beforeLabel(m.meta.remind ?? 0, t) }));
-      });
-    } else if (choice !== "yes" && reminder?.content.auto) {
-      act({ type: "unremind", id: reminder.id });
-    }
-  };
+  const answer = (choice: RsvpChoice | null) => answerEvent(m, choice, choice === "yes" ? myGuests : 0);
   const allowsGuests = m.meta.guests === true && key !== undefined;
   return (
     <div className="flex w-[272px] max-w-full flex-col">
@@ -2479,7 +2477,8 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
           <p dir="auto" className="line-clamp-2 text-start text-[15.5px] leading-5 font-semibold tracking-[-0.01em] [overflow-wrap:anywhere]">{m.meta.title}</p>
           {startsAt !== undefined && (
             <p suppressHydrationWarning className="mt-0.5 truncate text-[13px] opacity-70">
-              {new Intl.DateTimeFormat(locale, { weekday: "short" }).format(startsAt)}, {format.clock(startsAt)}
+              {new Intl.DateTimeFormat(locale, { weekday: "short" }).format(startsAt)}, {allDay ? t("chats.calendar.allDay") : format.clock(startsAt)}
+              {allDay && endsAt !== undefined && eventLength(m.meta) > 86_400_000 && ` – ${format.date(endsAt - 1)}`}
               {hasEnd && endsAt !== undefined && (sameDay ? ` – ${format.clock(endsAt)}` : ` – ${format.date(endsAt)} ${format.clock(endsAt)}`)}
             </p>
           )}
@@ -2494,7 +2493,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
       {m.meta.repeat && (
         <p className="mt-2 flex items-center gap-1.5 text-[13px] opacity-80">
           <Repeat2 size={13} className="shrink-0" />
-          <span>{t(m.meta.repeat === "weekly" ? "thread.event.repeat.weekly" : "thread.event.repeat.monthly")}</span>
+          <span>{repeatLabel(m.meta.repeat, t)}</span>
         </p>
       )}
       {theirTime && (
@@ -2602,7 +2601,8 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
           title: message.meta.title ?? t("thread.preview.event"),
           // The series from its first time, so a calendar repeats it the same way.
           startsAt: message.meta.startsAt,
-          endsAt: message.meta.startsAt + eventLength(message.meta),
+          endsAt: eventEnd(message.meta, message.meta.startsAt),
+          allDay: message.meta.allDay,
           repeat: message.meta.repeat,
           place: message.meta.place,
           details: message.meta.details,

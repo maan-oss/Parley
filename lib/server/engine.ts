@@ -1152,7 +1152,8 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   // The windows are kept here too, not only in the browser: a sender can edit for EDIT_WINDOW_MS and unsend for
   // UNSEND_WINDOW_MS. An admin can delete anyone's message for everyone at any time.
   const age = Date.now() - found.message.createdAt;
-  if (op.type === "edit" && age > EDIT_WINDOW_MS) return failure("message.editWindowClosed");
+  // An event is moved whenever its day changes, so its maker can change it for as long as it is there.
+  if (op.type === "edit" && age > EDIT_WINDOW_MS && found.message.kind !== "event") return failure("message.editWindowClosed");
   if (op.type === "delete" && op.forEveryone) {
     if (found.message.senderId !== actor) {
       // A moderator too, but not on what an admin wrote.
@@ -1162,7 +1163,7 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
       return failure("message.unsendWindowClosed");
     }
   }
-  if (op.type === "edit" && (op.body.length > 4000 || found.message.deleted || found.message.kind === "system" || found.message.kind === "event")) return failure("message.cantEdit");
+  if (op.type === "edit" && (op.body.length > 4000 || found.message.deleted || found.message.kind === "system" || (found.message.kind === "event" && op.cipher === undefined))) return failure("message.cantEdit");
   if (op.type === "vote" && found.message.kind !== "poll") return failure("message.notPoll");
   if (op.type === "vote") {
     // An encrypted poll takes a vote only as its sealed selection, and a plain poll only as an option. The selection is not

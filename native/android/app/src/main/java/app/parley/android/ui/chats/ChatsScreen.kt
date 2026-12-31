@@ -381,6 +381,10 @@ fun ChatsScreen(nav: Navigator) {
     fun headerItems(): List<MenuItem> {
         data class E(val item: MenuItem, val section: Int)
         val entries = buildList {
+            if (view == "chats" && !searching) {
+                add(E(MenuItem("calendar", t("chats.calendar.title"), Lucide.calendarDays) { nav.push(Route.Calendar()) }, 0))
+                add(E(MenuItem("homePhotos", t("chats.home.title"), Lucide.images) { nav.push(Route.HomePhotos) }, 0))
+            }
             add(E(MenuItem("newFolder", t("chats.folders.new"), Lucide.folderPlus) { editFolder(null, folders, scope) }, 1))
             if (view == "chats" && !searching) add(E(MenuItem("broadcast", t("chats.menu.newBroadcast"), Lucide.megaphone) { nav.push(Route.NewBroadcast) }, 1))
             add(E(MenuItem("read", t("chats.menu.markAllRead"), Lucide.checkCheck, hint = if (unreadChats > 0) Fmt.number(unreadChats) else null) {

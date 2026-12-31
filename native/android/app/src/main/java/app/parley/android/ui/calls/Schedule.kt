@@ -345,7 +345,7 @@ internal val pickerExit = shrinkVertically(spring(dampingRatio = 1f, stiffness =
  * card, lit in metal while open; tapping the other pill swaps them in one move, tapping a lit pill folds it.
  */
 @Composable
-fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -> Unit) {
+fun WhenRow(label: String, value: Long, min: Long, max: Long, dayOnly: Boolean = false, onChange: (Long) -> Unit) {
     val otherYear = Calendar.getInstance().apply { timeInMillis = value }.get(Calendar.YEAR) != Calendar.getInstance().get(Calendar.YEAR)
     val day = android.icu.text.DateFormat.getInstanceForSkeleton(if (otherYear) "EEEdMMMy" else "EEEdMMM", Fmt.javaLocale).format(java.util.Date(value))
     val dateKey = "$label/date"
@@ -366,8 +366,8 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -
                 }
             }
         }
-        Spacer(Modifier.width(8.dp))
-        Box(Modifier.boundsInto { timeAt = it }) {
+        // A whole day has no time: its pill folds away, and is there again when it does.
+        androidx.compose.animation.AnimatedVisibility(!dayOnly, enter = fadeIn(tween(180)) + androidx.compose.animation.expandHorizontally(spring(1f, 520f)), exit = fadeOut(tween(110)) + androidx.compose.animation.shrinkHorizontally(spring(1f, 520f))) { Box(Modifier.padding(start = 8.dp).boundsInto { timeAt = it }) {
             Pill(Fmt.clock(value), on = OpenPicker.key == timeKey) {
                 OpenPicker.key = timeKey
                 app.parley.android.ui.components.Popovers.show(timeAt, label, 292, 256, onClose = { if (OpenPicker.key == timeKey) OpenPicker.key = null }) {
@@ -375,7 +375,7 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, onChange: (Long) -
                     TimeWheels(live.value) { change.value(it) }
                 }
             }
-        }
+        } }
     }
 }
 

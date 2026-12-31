@@ -683,6 +683,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           {chatPlans.length > 0 && (
             <Row icon={CalendarDays} title={t("chats.front.plans")} value={format.number(chatPlans.length)} onClick={() => setPlansOpen(true)} />
           )}
+          {!chat.exited && !chat.screen && <Row icon={CalendarDays} title={t("chats.calendar.title")} onClick={() => router.push(`/calendar?chat=${encodeURIComponent(chat.id)}`)} />}
           {/* Opens over the info in a sheet, as Media, links and docs does. */}
           <Row icon={Star} title={t("chats.starred")} value={starred.length ? format.number(starred.length) : undefined} onClick={() => setStarredOpen(true)} />
         </Group>

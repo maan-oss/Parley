@@ -4,19 +4,20 @@ import { AnimatePresence } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AlarmClock, BellOff, CalendarClock, CalendarDays, Clock3, Moon, Sunrise, Trash2 } from "lucide-react";
 import { sameDay } from "@/lib/format";
-import { EVENT_REMINDERS, beforeLabel, eventStart } from "@/lib/events";
+import { castAnswer, sealAnswer } from "@/lib/e2e/event";
+import { DAY_REMINDERS, EVENT_REMINDERS, beforeLabel, eventStart } from "@/lib/events";
 import { messagePreview } from "@/lib/preview";
 import { accountKey } from "@/lib/import/vault";
 import { sealWith } from "@/lib/e2e/secret";
 import type { Translate } from "@/lib/i18n";
 import type { Formatters } from "@/lib/i18n/format";
-import type { CallMedia, Chat, Id, Message, State } from "@/lib/types";
+import type { CallMedia, Chat, Id, Message, Meta, RsvpChoice, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
 import { DateTimeCard } from "./schedule";
 import { uid, useApp } from "./provider";
 import { Unfold, Button, useNow, PickMark } from "./ui";
-import { openedContent, reminderOf, subscribeReminders, type OpenedReminder, type ReminderContent } from "./reminder-store";
+import { openedContent, openedReminders, reminderOf, subscribeReminders, type OpenedReminder, type ReminderContent } from "./reminder-store";
 
 export type { OpenedReminder, ReminderContent };
 
@@ -246,8 +247,33 @@ function eventAlert(m: Message, before: number, state: State, t: Translate, form
   const time = format.clock(startsAt);
   const previews = state.settings.notifications.previews;
   const title = previews && m.meta.title ? m.meta.title : t("thread.event.remind.alertTitle");
-  const body = before === 0 ? t("thread.event.remind.startsNow", { time }) : before >= 1440 ? t("thread.event.remind.startsTomorrow", { time }) : t("thread.event.remind.startsAt", { time });
+  const body = m.meta.allDay ? t(before < 0 ? "calls.schedule.today" : "calls.schedule.tomorrow") : before === 0 ? t("thread.event.remind.startsNow", { time }) : before >= 1440 ? t("thread.event.remind.startsTomorrow", { time }) : t("thread.event.remind.startsAt", { time });
   return { title, body };
+}
+
+// How an event repeats, in words.
+export function repeatLabel(repeat: Meta["repeat"], t: Translate): string {
+  if (repeat === "daily") return t("thread.schedule.repeatDaily");
+  if (repeat === "yearly") return t("chats.calendar.yearly");
+  return t(repeat === "weekly" ? "thread.event.repeat.weekly" : repeat === "monthly" ? "thread.event.repeat.monthly" : "thread.event.repeat.none");
+}
+
+// Answers an event, sealed with its key, and sets or takes back the reminder that goes with it: Going sets the one the event asks for
+// (unless this person has one); leaving Going takes back one Parley set.
+export function useAnswerEvent() {
+  const { state, act, toast } = useApp();
+  const { t } = useI18n();
+  const remind = useEventReminder();
+  return (m: Message, choice: RsvpChoice | null, guests = 0) => {
+    const key = m.meta.key;
+    if (key === undefined) act({ type: "rsvp", messageId: m.id, userId: state.me.id, choice });
+    else castAnswer(m.id, choice, async (c) => act({ type: "rsvp", messageId: m.id, userId: state.me.id, cipher: await sealAnswer(key, c, guests) }));
+    const reminder = openedReminders().findLast((r) => r.content.messageId === m.id);
+    if (choice === "yes" && !reminder && typeof m.meta.remind === "number") {
+      const before = m.meta.remind;
+      void remind(m, before, undefined, true).then((res) => res === "set" && toast(t("thread.event.remind.done", { when: beforeLabel(before, t) })));
+    } else if (choice !== "yes" && reminder?.content.auto) act({ type: "unremind", id: reminder.id });
+  };
 }
 
 // Sets (or moves) this person's reminder on an event, `before` minutes before it starts. Answers false when the time has passed
@@ -255,14 +281,16 @@ function eventAlert(m: Message, before: number, state: State, t: Translate, form
 export function useEventReminder() {
   const { state, act } = useApp();
   const { t, format } = useI18n();
-  return async (m: Message, before: number, current: OpenedReminder | undefined, auto = false): Promise<"set" | "past" | "locked"> => {
-    const startsAt = eventStart(m.meta, Date.now());
-    const at = startsAt - before * MIN;
-    if (at < Date.now() + 30_000) return "past";
-    const alert = eventAlert(m, before, state, t, format);
-    const done = await setReminder(act, current?.id ?? uid(), at, { v: 1, kind: "event", chatId: m.chatId, messageId: m.id, before, auto, ...alert, url: `/chats/${m.chatId}#m-${m.id}` });
-    return done ? "set" : "locked";
-  };
+  return (m: Message, before: number, current: OpenedReminder | undefined, auto = false) => remindEvent(act, state, t, format, m, before, current, auto);
+}
+
+export async function remindEvent(act: ReturnType<typeof useApp>["act"], state: State, t: Translate, format: Formatters, m: Message, before: number, current: OpenedReminder | undefined, auto = false): Promise<"set" | "past" | "locked"> {
+  const startsAt = eventStart(m.meta, Date.now());
+  const at = startsAt - before * MIN;
+  if (at < Date.now() + 30_000) return "past";
+  const alert = eventAlert(m, before, state, t, format);
+  const done = await setReminder(act, current?.id ?? uid(), at, { v: 1, kind: "event", chatId: m.chatId, messageId: m.id, before, auto, ...alert, url: `/chats/${m.chatId}#m-${m.id}` });
+  return done ? "set" : "locked";
 }
 
 // ----- A call link's call set for a time (call-link.tsx) -----
@@ -316,12 +344,12 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
           </span>
           <span className="min-w-0 flex-1">
             <span dir="auto" className="block truncate text-[14.5px] font-semibold">{message.meta.title}</span>
-            <EventWhen at={startsAt} />
+            <EventWhen at={startsAt} allDay={message.meta.allDay} />
           </span>
         </div>
       )}
       <ul role="radiogroup" aria-label={t("thread.event.remind.title")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[20px] glass-tile">
-        {EVENT_REMINDERS.map((before) => {
+        {(message?.meta.allDay ? DAY_REMINDERS : EVENT_REMINDERS).map((before) => {
           const on = current?.content.before === before;
           const past = now !== null && startsAt - before * MIN < now + 30_000;
           return (
@@ -346,11 +374,11 @@ export function EventReminderSheet({ message, onClose }: { message: Message | nu
   );
 }
 
-function EventWhen({ at }: { at: number }) {
-  const { format } = useI18n();
+function EventWhen({ at, allDay }: { at: number; allDay?: boolean }) {
+  const { t, format } = useI18n();
   return (
     <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
-      {format.date(at)} · {format.clock(at)}
+      {format.date(at)} · {allDay ? t("chats.calendar.allDay") : format.clock(at)}
     </span>
   );
 }
