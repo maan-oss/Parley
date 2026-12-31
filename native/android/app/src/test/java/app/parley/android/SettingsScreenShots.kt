@@ -690,7 +690,7 @@ class SettingsScreenShots {
         sql("UPDATE media SET gone_at = 1 WHERE id = '${ids[0]}'")
         low("Your data"); settle(1500); words("Manage storage").performClick(); settle(3000); shot("y1-manage")
         words("Storage limit").performScrollTo(); settle(500); shot("y1-limit")
-        compose.onNodeWithContentDescription("Storage limit").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(2f) }; until("it is the limit") { store.limit(ctx) == 5L shl 30 }; settle(500); shot("y1-moved")
+        compose.onNodeWithContentDescription("Storage limit").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.SetProgress) { it(2f) }; until("it is the limit") { store.limit(ctx) == 6L shl 30 }; settle(500); shot("y1-moved")
         org.junit.Assert.assertEquals(5, list().size)
         val sizes = list().map { it.bytes }
         away { store.setLimit(ctx, sizes[2] + sizes[4] + 1000) }

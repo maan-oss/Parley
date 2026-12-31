@@ -220,6 +220,10 @@ private fun LimitCard(media: Long) {
     var live by remember(limit) { mutableStateOf(at(limit).toFloat()) }
     var busy by remember { mutableStateOf(false) }
     var left by remember { mutableStateOf(0L) }
+    // While it is asked, the knob stays where it was put; not wanted after all, it goes back.
+    var asking by remember { mutableStateOf(false) }
+    val up = app.parley.android.ui.components.Dialogs.open
+    LaunchedEffect(up) { if (!up && asking) { asking = false; if (!busy) live = at(limit).toFloat() } }
     val shown = limits[Math.round(live).coerceIn(0, limits.lastIndex)]
     Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(horizontal = 20.dp, vertical = 18.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -235,7 +239,7 @@ private fun LimitCard(media: Long) {
             if (to != limit) scope.launch {
                 val size = DeviceMedia.overBy(context, to)
                 if (size <= 0L) return@launch DeviceMedia.setLimit(context, to)
-                live = at(limit).toFloat()
+                asking = true
                 Confirm.show(t("settings.manage.freeUpTitle", "size" to Fmt.bytes(size)), t("settings.limit.back"), t("settings.manage.freeUp")) {
                     busy = true
                     // Goes on if the page is left.

@@ -224,13 +224,13 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
   const knob = useRef<HTMLSpanElement>(null);
   const face = useRef<HTMLSpanElement>(null);
   const seen = useRef<HTMLSpanElement>(null);
-  const m = useRef<{ x: Spring; lift: LensLift; flex: LensFlex; ready: boolean } | null>(null);
+  const m = useRef<{ x: Spring; lift: LensLift; flex: LensFlex; ready: boolean; near: boolean } | null>(null);
   const run = useRef<ReturnType<typeof runner> | null>(null);
   const min = Number(rest.min ?? 0);
   const max = Number(rest.max ?? 100);
   const at = max > min ? Math.min(1, Math.max(0, (Number(rest.value ?? min) - min) / (max - min))) : 0;
   const want = useRef(at);
-  const get = () => (m.current ??= { x: new Spring(0), lift: new LensLift(), flex: new LensFlex(), ready: false });
+  const get = () => (m.current ??= { x: new Spring(0), lift: new LensLift(), flex: new LensFlex(), ready: false, near: false });
   const draw = () => {
     const el = box.current;
     const k = knob.current;
@@ -270,7 +270,10 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
     const to = want.current * Math.max(1, el.offsetWidth - KNOB.w);
     if (!s.ready || calm()) s.x.set(to);
     // Under a finger it is with the finger; touched somewhere else along it, it glides there.
-    else if (s.x.target !== to) s.x.to(to, s.lift.raised && Math.abs(s.x.value - to) < 26 ? 0.1 : 0.3, 1);
+    else if (s.x.target !== to) {
+      if (Math.abs(s.x.value - to) < 26) s.near = true;
+      s.x.to(to, s.lift.raised && s.near ? 0.1 : 0.3, 1);
+    }
     s.ready = el.offsetWidth > 0;
     run.current?.wake();
   };
@@ -320,6 +323,7 @@ export function GlassRange({ className, wrap, track, dark, onPointerDown, onPoin
         {...rest}
         type="range"
         onPointerDown={(e) => {
+          get().near = false;
           if (!calm()) get().lift.press();
           run.current?.wake();
           onPointerDown?.(e);

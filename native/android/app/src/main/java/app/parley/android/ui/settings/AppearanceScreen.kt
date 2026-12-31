@@ -121,7 +121,7 @@ import kotlin.math.roundToInt
 // chat it changes, the colour themes, the corners, the app's text size, motion, and the language.
 
 /** lib/text-scale.ts TEXT_STEPS. */
-private val TEXT_STEPS = listOf(0.85, 0.9, 0.95, 1.0, 1.06, 1.12, 1.18, 1.25, 1.32, 1.4)
+private val TEXT_STEPS = listOf(0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4)
 /** appearance.tsx ACCENTS. */
 private val ACCENTS = listOf("#0a84ff", "#2aabee", "#0e9f9a", "#34c759", "#5856d6", "#8e44ec", "#e64a8b", "#e53935", "#f57c00", "#f2b705")
 
@@ -278,7 +278,7 @@ fun AppearanceScreen(nav: Navigator) {
                 Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     Txt("A", P.type.body.copy(fontSize = 13.sp), weight = FontWeight.SemiBold)
-                    GlassSlider(at.toFloat(), { MessageLive.scale = TEXT_STEPS[it.roundToInt()] }, Modifier.weight(1f), 0f..TEXT_STEPS.lastIndex.toFloat(), label = t("settings.a11y.textSize"), onDone = { MessageLive.scale?.let { stay = place; set(JSONObject().put("textScale", it)) }; MessageLive.scale = null })
+                    GlassSlider(at.toFloat(), { MessageLive.scale = TEXT_STEPS[it.roundToInt()] }, Modifier.weight(1f), 0f..TEXT_STEPS.lastIndex.toFloat(), steps = TEXT_STEPS.lastIndex, label = t("settings.a11y.textSize"), onDone = { MessageLive.scale?.let { stay = place; set(JSONObject().put("textScale", it)) }; MessageLive.scale = null })
                     Txt("A", P.type.body.copy(fontSize = 21.sp), weight = FontWeight.SemiBold)
                 }
             } }

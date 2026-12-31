@@ -250,6 +250,9 @@ private inline fun androidx.compose.ui.graphics.drawscope.DrawScope.translateDra
 
 // ----- Slider -----
 
+/** Where a slider's knob is along its track at this moment, from 0 to 1: for tests, which can't see it move. */
+internal val SliderAt = androidx.compose.ui.semantics.SemanticsPropertyKey<() -> Float>("SliderAt")
+
 private class SliderMotion {
     val lift = LensLift(true)
     val flex = LensFlex()
@@ -262,6 +265,7 @@ private class SliderMotion {
     var still = false
     /** It has caught up with the finger that called it. */
     var near = false
+    var letGo = 0L
     private var quick = false
 
     val at get() = travel.value.coerceIn(0f, rail)
@@ -282,8 +286,8 @@ private class SliderMotion {
 
 /**
  * The slider: a track 6 high, a knob 37 by 24 that lifts into a lens under a finger and follows it on a soft spring; pulled past
- * an end the track gives a little. `steps` over 0: it lands on that many equal parts, shown as dots under the track. It can be
- * pressed anywhere along it.
+ * an end the track gives a little. `steps` over 0: it comes to rest on one of that many equal parts, shown as dots under the
+ * track; held, it is with the finger all the way between them too, and ticks as it passes each. It can be pressed anywhere along it.
  */
 @Composable
 fun GlassSlider(
@@ -309,6 +313,7 @@ fun GlassSlider(
     val send by rememberUpdatedState(onChange)
     val done by rememberUpdatedState(onDone)
     val was by rememberUpdatedState(part)
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val painter = remember { if (lensAble) LensPainter() else null }
     val face = if (ground == Color.Unspecified) c.glassFace() else ground
@@ -317,13 +322,18 @@ fun GlassSlider(
     // Its width as it is laid out, in the size things are drawn at now: at another text size the same slider is fewer steps wide.
     var px by remember { mutableStateOf(0) }
     val width = px / androidx.compose.ui.platform.LocalDensity.current.density
-    LaunchedEffect(part, width) { if (width > 0f) { m.rail = max(1f, width - 37f); if (!m.held) m.target = part * m.rail; clock.wake() } }
+    LaunchedEffect(part, width) {
+        // Just let go, what it was let go on may be a frame or two in coming back: it doesn't set off for where it was before.
+        if (!m.held && System.nanoTime() - m.letGo < 200_000_000L) repeat(3) { androidx.compose.runtime.withFrameNanos { } }
+        if (width > 0f) { m.rail = max(1f, width - 37f); if (!m.held) m.target = part * m.rail; clock.wake() }
+    }
     fun snap(f: Float) = if (steps > 0) round(f * steps) / steps else f
     Box(
         modifier.fillMaxWidth().height(44.dp).onSizeChanged { px = it.width }
             .semantics {
                 if (label != null) contentDescription = label
                 progressBarRangeInfo = ProgressBarRangeInfo(value, range, if (steps > 0) steps - 1 else 0)
+                this[SliderAt] = { if (m.rail > 0f) m.at / m.rail else 0f }
                 setProgress { v -> if (enabled) { send(range.start + snap(((v - range.start) / span).coerceIn(0f, 1f)) * span); done?.invoke() }; enabled }
             }
             .pointerInput(enabled, rtl, range, steps) {
@@ -342,11 +352,11 @@ fun GlassSlider(
                     fun move(px: Float) {
                         val raw = px - grab - 18.5f
                         val f = snap((raw / rail).coerceIn(0f, 1f))
-                        m.target = f * rail
+                        m.target = raw.coerceIn(0f, rail)
                         m.excess = raw - raw.coerceIn(0f, rail)
                         if (!m.near && abs(m.at - m.target) < 6f) m.near = true
                         clock.wake()
-                        if (f != given) { given = f; send(range.start + f * span) }
+                        if (f != given) { given = f; if (steps > 0) feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); send(range.start + f * span) }
                     }
                     // Taken by its knob, it is the slider's from the first touch: a finger that strays up or down doesn't lose it to the page.
                     m.near = onKnob
@@ -374,9 +384,10 @@ fun GlassSlider(
                     }
                     } finally {
                     m.held = false
+                    m.letGo = System.nanoTime()
                     m.excess = 0f
                     // It comes to rest on what was kept (the nearest step), not wherever between two the finger left it.
-                    m.target = was * rail
+                    m.target = (if (steps > 0) given else was) * rail
                     m.lift.release()
                     clock.wake()
                     done?.invoke()

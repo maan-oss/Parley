@@ -1157,7 +1157,7 @@ fun YourDataScreen(nav: Navigator) {
         app.parley.android.ui.components.Folds(power != "off") {
             Group {
                 if (power == "auto") Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
-                    val stops = listOf(5, 10, 15, 20, 25, 30, 40, 50, 60)
+                    val stops = (5..60 step 5).toList()
                     val saved = s.optInt("powerSavingAt", 20)
                     var held by remember { mutableStateOf<Int?>(null) }
                     val at = held ?: stops.indices.minBy { kotlin.math.abs(stops[it] - saved) }
@@ -1165,7 +1165,7 @@ fun YourDataScreen(nav: Navigator) {
                         Txt(t("settings.storage.powerBelow"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), modifier = Modifier.weight(1f))
                         Txt(percent(stops[at]), P.type.bodyMedium.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
                     }
-                    app.parley.android.ui.components.GlassSlider(at.toFloat(), { held = Math.round(it) }, Modifier.fillMaxWidth().height(48.dp), 0f..stops.lastIndex.toFloat(), label = t("settings.storage.powerBelow"), onDone = { held?.let { set(JSONObject().put("powerSavingAt", stops[it])) }; held = null })
+                    app.parley.android.ui.components.GlassSlider(at.toFloat(), { held = Math.round(it) }, Modifier.fillMaxWidth().height(48.dp), 0f..stops.lastIndex.toFloat(), steps = stops.lastIndex, label = t("settings.storage.powerBelow"), onDone = { held?.let { set(JSONObject().put("powerSavingAt", stops[it])) }; held = null })
                 }
                 val keep = idList(s, "powerKeep")
                 val parts = listOf(Triple("motion", Lucide.zap, "powerMotion"), Triple("glass", Lucide.contrast, "powerGlass"), Triple("loops", Lucide.play, "powerLoops"))

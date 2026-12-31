@@ -1,5 +1,7 @@
 package app.parley.android
 
+import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -267,4 +269,38 @@ class LookShots {
         tap(m); settle(900); check(app.parley.android.ui.components.Menus.spec == null) { "one tap opened it" }
         m.performTouchInput { doubleClick() }; settle(1200); check(app.parley.android.ui.components.Menus.spec != null) { "two taps did not" }; shot("tw-open")
     }
+
+    /** A slider with stops (GlassControls.kt), under a finger: with it between the stops, gliding to the nearest when let go, and to wherever else it is touched. */
+    @Test fun sliderStops() {
+        compose.mainClock.autoAdvance = false
+        var v by androidx.compose.runtime.mutableStateOf(10f)
+        val told = ArrayList<Float>(); var done = 0
+        compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.width(361)) { app.parley.android.ui.components.GlassSlider(v, { v = it; told += it }, range = 0f..10f, steps = 10, label = "Steps", onDone = { done++ }) } } }
+        settle(500)
+        val node = compose.onNodeWithContentDescription("Steps")
+        fun at() = node.fetchSemanticsNode().config[app.parley.android.ui.components.SliderAt]()
+        fun film(ms: Int) = (0 until ms / 16).map { compose.mainClock.advanceTimeBy(16); at() }
+        org.junit.Assert.assertEquals(1f, at(), 0.01f)
+        val d = 3f; val rail = (361f - 37f) * d
+        fun x(f: Float) = 18.5f * d + rail * f
+        // Taken by its knob and drawn to between the fourth stop and the fifth.
+        node.performTouchInput { down(Offset(x(1f), height / 2f)) }
+        val drawn = ArrayList<Float>()
+        for (i in 1..30) { node.performTouchInput { moveTo(Offset(x(1f - 0.56f * i / 30), height / 2f)) }; drawn += film(16) }
+        drawn += film(400)
+        org.junit.Assert.assertEquals("under the finger, between two stops", 0.44f, at(), 0.006f)
+        org.junit.Assert.assertTrue("it moves evenly with the finger", drawn.zipWithNext().maxOf { (a, b) -> kotlin.math.abs(a - b) } < 0.05f)
+        org.junit.Assert.assertEquals("each stop passed is told, once", (9 downTo 4).map { it.toFloat() }, told)
+        node.performTouchInput { up() }
+        val rest = film(900)
+        org.junit.Assert.assertEquals(0.4f, at(), 0.003f); org.junit.Assert.assertEquals(4f, v); org.junit.Assert.assertEquals(1, done)
+        org.junit.Assert.assertTrue("it glides to the stop and nowhere else", rest.all { it in 0.397f..0.445f })
+        // Touched far from it.
+        node.performTouchInput { down(Offset(x(0.9f), height / 2f)); up() }
+        val gone = film(1200)
+        org.junit.Assert.assertEquals(0.9f, at(), 0.003f); org.junit.Assert.assertEquals(9f, v)
+        org.junit.Assert.assertTrue("it goes there, and isn't just there", gone.count { it in 0.43f..0.87f } >= 4 && gone.zipWithNext().all { (a, b) -> b >= a - 0.004f })
+        println("SLIDER on the way: " + gone.filter { it in 0.41f..0.89f }.joinToString { "%.2f".format(it) })
+    }
+    private fun androidx.compose.ui.Modifier.width(n: Int) = this.then(androidx.compose.ui.Modifier.requiredWidth(androidx.compose.ui.unit.Dp(n.toFloat())))
 }

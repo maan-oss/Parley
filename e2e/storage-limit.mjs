@@ -159,7 +159,7 @@ try {
   await slider.focus();
   await B.keyboard.press("ArrowLeft"); await B.keyboard.press("ArrowLeft"); await B.keyboard.press("ArrowLeft");
   await B.waitForTimeout(500);
-  log(Number(await card.getAttribute("data-storage-limit")) === 5 * 1024 ** 3, "moved, it is the limit at once: nothing here is over it", await card.getAttribute("data-storage-limit"));
+  log(Number(await card.getAttribute("data-storage-limit")) === 16 * 1024 ** 3, "moved, it is the limit at once: nothing here is over it", await card.getAttribute("data-storage-limit"));
   await shot(B, "2-limit.png");
   log((await here()) === "1234", "and nothing goes");
 

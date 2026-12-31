@@ -15,6 +15,8 @@ export type KnobHandle = {
   release: () => void;
   /** Where its middle is, in px of the box it is in; `glide`: it goes there rather than being there. */
   place: (x: number, y: number, glide?: boolean) => void;
+  /** Its box is `k` times as wide as it was: it keeps its place in it, and whatever way it was on. */
+  fit: (k: number) => void;
 };
 
 const calm = () => document.documentElement.dataset.reduceMotion === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -58,9 +60,9 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style, tight 
   const holder = useRef<HTMLSpanElement>(null);
   const big = useRef<HTMLSpanElement>(null);
   const rim = useRef<HTMLSpanElement>(null);
-  const m = useRef<{ x: Spring; y: Spring; lift: LensLift; flex: LensFlex; ready: boolean; cut: boolean } | null>(null);
+  const m = useRef<{ x: Spring; y: Spring; lift: LensLift; flex: LensFlex; ready: boolean; cut: boolean; near: boolean } | null>(null);
   const run = useRef<ReturnType<typeof runner> | null>(null);
-  const get = () => (m.current ??= { x: new Spring(0), y: new Spring(0), lift: new LensLift(), flex: new LensFlex(), ready: false, cut: false });
+  const get = () => (m.current ??= { x: new Spring(0), y: new Spring(0), lift: new LensLift(), flex: new LensFlex(), ready: false, cut: false, near: false });
   const draw = () => {
     const k = knob.current;
     const box = k?.parentElement;
@@ -76,6 +78,8 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style, tight 
     k.style.height = `${h.toFixed(2)}px`;
     k.style.transform = `translate(${(x - w / 2).toFixed(2)}px, ${(y - h / 2).toFixed(2)}px)`;
     k.style.setProperty("--lift", lift.toFixed(3));
+    // For a bar that is filled up to the knob: it goes with it, wherever it is on its way.
+    box.style.setProperty("--knob", `${x.toFixed(2)}px`);
     rest.current.style.opacity = String(1 - lift);
     const clear = lift > 0.01;
     if (!holder.current) return;
@@ -111,12 +115,21 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style, tight 
   }, [size]);
   useImperativeHandle(ref, () => ({
     press: () => {
+      get().near = false;
       if (!calm()) get().lift.press();
       run.current?.wake();
     },
     release: () => {
       get().lift.release();
       run.current?.wake();
+    },
+    fit: (k) => {
+      const s = get();
+      s.x.value *= k;
+      s.x.target *= k;
+      s.x.velocity *= k;
+      if (run.current) run.current.wake();
+      else draw();
     },
     place: (x, y, glide = true) => {
       const s = get();
@@ -125,7 +138,9 @@ export function GlassKnob({ ref, size = 28, copy, face, className, style, tight 
         s.y.set(y);
         s.ready = true;
       } else {
-        const pace = s.lift.raised ? 0.12 : 0.36;
+        // Touched away from it, it glides there; once it has caught up with the finger it keeps to it.
+        if (Math.hypot(s.x.value - x, s.y.value - y) < 14) s.near = true;
+        const pace = s.lift.raised ? (s.near ? 0.1 : 0.3) : 0.36;
         if (s.x.target !== x) s.x.to(x, pace, 1);
         if (s.y.target !== y) s.y.to(y, pace, 1);
       }

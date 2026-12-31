@@ -167,7 +167,7 @@ object DeviceMedia {
     // server says it keeps its copy for good, and one that has left the server is sent back first, over Wi-Fi. What is starred,
     // saved in Message yourself, a chat theme's, kept in the last day or not from a chat stays, whatever the limit.
     private const val GB = 1024L * 1024 * 1024
-    val LIMITS = listOf(GB, 2 * GB, 5 * GB, 10 * GB, 20 * GB, 0L)
+    val LIMITS = (1..10).map { it * 2 * GB } + 0L
 
     /** How much media this phone may keep; 0 is no limit. This phone's own, for each account on it. */
     fun limit(c: Context): Long = prefs(c).getLong(own(c, "limit"), 0L)

@@ -101,10 +101,16 @@ export function StopSlider({
   const knob = useRef<KnobHandle>(null);
   const dragging = useRef(false);
   const [live, setLive] = useState<number | null>(null);
-  const shown = live ?? value;
-  const at = Math.max(0, values.indexOf(nearest(values, shown)));
   // Where the finger has it, between stops too; none while it rests.
   const [held, setHeld] = useState<number | null>(null);
+  // Let go, it stays on what it was let go on until its owner says that is the value now (or, not taken, a moment later).
+  useEffect(() => {
+    if (live === null || held !== null) return;
+    const wait = window.setTimeout(() => setLive(null), live === value ? 0 : 700);
+    return () => window.clearTimeout(wait);
+  }, [live, held, value]);
+  const shown = live ?? value;
+  const at = Math.max(0, values.indexOf(nearest(values, shown)));
   const grab = useRef(0);
   const frac = held ?? (values.length > 1 ? at / (values.length - 1) : 0);
   const f = dir === "rtl" ? 1 - frac : frac;
@@ -120,7 +126,14 @@ export function StopSlider({
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const sizes = new ResizeObserver(() => place(now.current, false));
+    // The page can change size under the finger (the text size does that): the knob keeps the way it is on.
+    let wide = 0;
+    const sizes = new ResizeObserver(() => {
+      const w = el.clientWidth;
+      if (wide && w) knob.current?.fit(w / wide);
+      else place(now.current, false);
+      if (w) wide = w;
+    });
     sizes.observe(el);
     return () => sizes.disconnect();
   }, []);
@@ -152,7 +165,7 @@ export function StopSlider({
   const bar = (
     <>
         <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground/[0.14]" />
-        <span className={cn("absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground", held === null && "transition-[width] duration-200 ease-out")} style={{ width: `${frac * 100}%` }} />
+        <span className="absolute start-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-foreground" style={{ width: dir === "rtl" ? "calc(100% - var(--knob, 100%))" : "var(--knob, 0px)" }} />
         {dots &&
           values.map((v, i) => (
             <span
@@ -200,7 +213,6 @@ export function StopSlider({
           dragging.current = false;
           knob.current?.release();
           const v = live ?? value;
-          setLive(null);
           setHeld(null);
           if (v !== value) onChange(v);
         }}

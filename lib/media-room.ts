@@ -12,7 +12,7 @@ import { keptFiles, type CleanupState } from "./media-cleanup";
 import { dropFromDevice, markFreed, mediaIdsOf, mediaOwners, openedAt, readDevice } from "./media-cache";
 
 const GB = 1024 ** 3;
-export const LIMITS = [GB, 2 * GB, 5 * GB, 10 * GB, 20 * GB, 0];
+export const LIMITS = [...Array.from({ length: 10 }, (_, i) => (i + 1) * 2 * GB), 0];
 const KEY = "parley.mediaLimit";
 const DAY = 86_400_000;
 const listeners = new Set<() => void>();

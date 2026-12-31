@@ -469,11 +469,13 @@ function LimitCard({ media }: { media: number }) {
   const shown = live ?? ask?.limit ?? limit;
   const name = (v: number) => (!v ? t("settings.limit.none") : v % 1024 ** 3 ? f.bytes(v) : new Intl.NumberFormat(locale, { style: "unit", unit: "gigabyte", unitDisplay: "short" }).format(v / 1024 ** 3));
   const pick = async (v: number) => {
-    setLive(null);
+    // It stays where it was let go while this is looked up and asked.
+    setLive(v);
     setLeft(0);
-    const size = await overBy(state, v);
+    const size = await overBy(state, v).catch(() => 0);
     if (size > 0) setAsk({ limit: v, size });
     else setMediaLimit(v);
+    setLive(null);
   };
   const go = async () => {
     if (!ask) return;

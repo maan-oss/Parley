@@ -2241,7 +2241,7 @@ function PowerSaving() {
                 <p className="flex items-baseline justify-between text-[15.5px] font-medium">
                   {t("settings.storage.powerBelow")} <span className="font-semibold tabular-nums">{percent(below / 100)}</span>
                 </p>
-                <StopSlider label={t("settings.storage.powerBelow")} values={[5, 10, 15, 20, 25, 30, 40, 50, 60]} dots={false} value={below} valueText={(v) => percent(v / 100)} onChange={(v) => set({ powerSavingAt: v })} start={null} end={null} />
+                <StopSlider label={t("settings.storage.powerBelow")} values={[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60]} dots={false} value={below} valueText={(v) => percent(v / 100)} onChange={(v) => set({ powerSavingAt: v })} start={null} end={null} />
               </div>
             )}
             {parts.map((p) => (
