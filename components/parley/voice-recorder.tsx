@@ -185,7 +185,7 @@ export function useVoiceRecorder({
         if (k) void keepTake(chatId, k);
         else void dropTake(chatId);
       }
-      if (here && k && live.current.phase === "idle" && !rec.current) setState({ phase: "review", blob: k.blob, url: URL.createObjectURL(k.blob), duration: k.duration, levels: k.levels, wave: toWave(k.levels, 38), transcript: k.transcript });
+      if (here && k && live.current.phase === "idle" && !rec.current) setState({ phase: "review", blob: k.blob, url: URL.createObjectURL(k.blob), duration: k.duration, levels: k.levels, wave: toWave(k.levels, 56), transcript: k.transcript });
     })();
     return () => {
       here = false;
@@ -206,7 +206,7 @@ export function useVoiceRecorder({
   }, []);
 
   const showPiece = useCallback((p: Piece) => {
-    setState({ phase: "review", blob: p.blob, url: URL.createObjectURL(p.blob), duration: p.duration, levels: p.levels, wave: toWave(p.levels, 38), transcript: p.transcript });
+    setState({ phase: "review", blob: p.blob, url: URL.createObjectURL(p.blob), duration: p.duration, levels: p.levels, wave: toWave(p.levels, 56), transcript: p.transcript });
   }, []);
 
   // What is between the two ends of it: cut there, with its levels. The words may tell of what was cut away, so they go.
@@ -447,21 +447,6 @@ function clockOf(sec: number, number: (n: number) => string) {
   return `${number(m)}:${number(Math.floor(s / 10))}${number(s % 10)}`;
 }
 
-// The last few seconds of sound as bars that scroll in from the end, newest last.
-function LiveWave({ levels, className }: { levels: number[]; className?: string }) {
-  const { t } = useI18n();
-  // Enough bars to fill the longest track (what doesn't fit is cut at the start, the oldest).
-  const shown = levels.slice(-60);
-  const pad = Array.from({ length: Math.max(0, 60 - shown.length) }, () => 0);
-  return (
-    <div aria-hidden title={t("thread.voice.level")} className={cn("flex h-7 min-w-0 flex-1 items-center justify-end gap-[2px] overflow-hidden", className)} data-live-wave>
-      {[...pad, ...shown].map((v, i) => (
-        <span key={i} className="w-[3px] shrink-0 rounded-full bg-current transition-[height] duration-100" style={{ height: `${Math.max(12, Math.min(100, v * 100))}%`, opacity: v ? 0.85 : 0.25 }} />
-      ))}
-    </div>
-  );
-}
-
 function RedDot() {
   return (
     <span className="relative flex size-2.5 shrink-0">
@@ -480,7 +465,7 @@ export function HoldBar({ elapsed, dragX, starting }: { elapsed: number; dragX: 
   return (
     <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-3 ps-3 pe-1" role="status" aria-live="polite">
       <RedDot />
-      <span className="w-11 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr">{starting ? clockOf(0, format.number) : clockOf(elapsed, format.number)}</span>
+      {starting ? <span className="shrink-0 text-[16px] tabular-nums" dir="ltr">{clockOf(0, format.number)}</span> : <RecordTime elapsed={elapsed} />}
       <motion.span style={{ opacity: fade, x: shift }} className="flex min-w-0 flex-1 items-center justify-center gap-1 text-[14px] text-muted-foreground">
         <ChevronLeft size={16} className="shrink-0 animate-pulse rtl:-scale-x-100" />
         <span className="truncate">{t("thread.voice.slideCancel")}</span>
@@ -489,24 +474,54 @@ export function HoldBar({ elapsed, dragX, starting }: { elapsed: number; dragX: 
   );
 }
 
-// A locked recording (or one started with a click): Delete, the time and the live waveform. Pause stands over Send
-// (record-side.tsx RecordSide), and Send where the microphone was, both outside this bar.
-export function LockedBar({ elapsed, levels, onDelete }: { elapsed: number; levels: number[]; onDelete: () => void }) {
+// The time so far, to the hundredth: it is what shows that it is recording. From whole seconds, which is all the recorder tells.
+export function RecordTime({ elapsed }: { elapsed: number }) {
   const { t, format } = useI18n();
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useRef({ elapsed, at: 0 });
+  useEffect(() => {
+    seen.current = { elapsed, at: performance.now() };
+  }, [elapsed]);
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const part = Math.min(99, Math.floor((performance.now() - seen.current.at) / 10));
+      if (ref.current) ref.current.textContent = `,${format.number(Math.floor(part / 10))}${format.number(part % 10)}`;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [format]);
   return (
-    // Delete close beside the recording, and the recording itself one long track (the time, then its sound filling the rest),
-    // so the room goes to what is being recorded rather than to space between the buttons.
-    <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1">
-      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
-        <Trash2 size={19} strokeWidth={1.8} />
-      </button>
-      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 ps-2 pe-1">
-        <RedDot />
-        <span className="w-10 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
-        <LiveWave levels={levels} className="h-8 text-foreground/70" />
-        <span className="sr-only" role="status">{t("thread.voice.locked")}</span>
-      </div>
+    <span className="shrink-0 text-[16px] tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>
+      {clockOf(elapsed, format.number)}
+      <span ref={ref} aria-hidden />
+    </span>
+  );
+}
+
+// A locked recording (or one started with a click): the time, and Cancel in the middle. Pause stands over Send (record-side.tsx
+// RecordSide), and Send where the microphone was, both outside this bar.
+export function LockedBar({ elapsed, onDelete }: { elapsed: number; onDelete: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="voice-in relative flex min-h-10 min-w-0 flex-1 items-center gap-2 ps-3">
+      <RedDot />
+      <RecordTime elapsed={elapsed} />
+      <CancelTake onClick={onDelete} />
+      <span className="sr-only" role="status">{t("thread.voice.locked")}</span>
     </div>
+  );
+}
+
+export function CancelTake({ onClick }: { onClick: () => void }) {
+  const { t } = useI18n();
+  return (
+    <span className="pointer-events-none absolute inset-0 grid place-items-center">
+      <motion.button type="button" aria-label={t("thread.voice.cancel")} onClick={onClick} initial={{ opacity: 0, transform: "translateY(18px) scale(0.4)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} transition={{ type: "spring", visualDuration: 0.32, bounce: 0.2 }} className="pointer-events-auto rounded-full px-4 py-1.5 text-[17px] font-medium active:opacity-60">
+        {t("common.cancel")}
+      </motion.button>
+    </span>
   );
 }
 
@@ -523,6 +538,7 @@ export function ReviewBar({ url, duration, wave, onDelete, cut, onCut }: { url: 
   }, [url]);
   useEffect(() => () => audio.current?.el.pause(), []);
   const play = useTakePlayer(media, duration, cut);
+  const outside = (i: number) => (i + 0.5) / wave.length < cut[0] || (i + 0.5) / wave.length > cut[1];
   return (
     <div className="voice-in flex min-h-10 min-w-0 flex-1 items-center gap-1 ps-0.5" data-voice-review>
       <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
@@ -531,7 +547,7 @@ export function ReviewBar({ url, duration, wave, onDelete, cut, onCut }: { url: 
       <TrimWave seconds={duration} cut={cut} onCut={duration > 1.3 ? onCut : undefined} playing={play.playing} at={play.at} onPlay={play.toggle} onSeek={play.seek}>
         <div aria-hidden className="flex h-full items-center justify-between gap-[2px]">
           {wave.map((v, i) => (
-            <span key={i} className={cn("max-w-[3px] min-w-px flex-1 rounded-full transition-colors duration-150", (i + 0.5) / wave.length <= play.at ? "bg-foreground" : "bg-foreground/40")} style={{ height: `${Math.max(12, v * 66)}%` }} />
+            <span key={i} className={cn("w-[2px] shrink-0 rounded-full transition-colors duration-150", outside(i) ? "bg-foreground/30" : (i + 0.5) / wave.length <= play.at ? "bg-(--metal-text)" : "bg-(--metal-text)/50")} style={{ height: Math.max(2, v * 18) }} />
           ))}
         </div>
       </TrimWave>

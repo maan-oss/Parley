@@ -2266,16 +2266,20 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         Row(verticalAlignment = Alignment.Bottom) {
             // The + turns into a × as its menu opens, on a spring with a little life (composer.tsx TURN).
             val turn by animateFloatAsState(if (attachOpen) 45f else 0f, Motion.springOf(0.3f, 0.32f), label = "plusTurn")
+            // While it records the box has the whole width; paused, this is where it is thrown away.
+            val away by animateFloatAsState(if (rs.live) 1f else 0f, Motion.springOf(0.34f), label = "plusAway")
+            val bin by animateFloatAsState(if (rs.phase == RecPhase.Review) 1f else 0f, Motion.springOf(0.3f), label = "bin")
+            Box(Modifier.layout { m, cs -> val p = m.measure(cs); layout((p.width * (1f - away)).toInt().coerceAtLeast(0), p.height) { p.place(((p.width * (1f - away)) - p.width).toInt(), 0) } }.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - 1.6f * away).coerceIn(0f, 1f); val z = 1f - 0.4f * away; scaleX = z; scaleY = z }.padding(end = 8.dp)) {
             Box(
                 Modifier.size(48.dp).onGloballyPositioned { plusAt[0] = it }.liquidGlass(c, CircleShape)
                     .semantics { contentDescription = if (recording) t("thread.voice.cancel") else if (attachOpen) t("thread.composer.closeAttach") else t("thread.composer.attach"); role = androidx.compose.ui.semantics.Role.Button }
                     .press(scaleTo = 0.92f) { if (recording) { dropVoice(); return@press }; if (!attachOpen) { focus.clearFocus(); keyboard?.hide(); panel = false }; onAttach() },
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Lucide.plus, c.foreground, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = rec.value; rotationZ = turn + 90f * k; alpha = (1f - 1.4f * k).coerceIn(0f, 1f); val s = 1f - 0.5f * k; scaleX = s; scaleY = s }, size = 24.dp, stroke = 1.9f)
-                if (recording || rec.value > 0.01f) Icon(Lucide.trash2, c.destructive, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = rec.value; rotationZ = -40f * (1f - k); alpha = (1.4f * k - 0.4f).coerceIn(0f, 1f); val s = 0.5f + 0.5f * k; scaleX = s; scaleY = s }, size = 21.dp, stroke = 1.9f)
+                Icon(Lucide.plus, c.foreground, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = bin; rotationZ = turn + 90f * k; alpha = (1f - 1.4f * k).coerceIn(0f, 1f); val s = 1f - 0.5f * k; scaleX = s; scaleY = s }, size = 24.dp, stroke = 1.9f)
+                if (bin > 0.01f) Icon(Lucide.trash2, c.destructive, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = bin; rotationZ = -40f * (1f - k); alpha = (1.4f * k - 0.4f).coerceIn(0f, 1f); val s = 0.5f + 0.5f * k; scaleX = s; scaleY = s }, size = 21.dp, stroke = 1.9f)
             }
-            Spacer(Modifier.width(8.dp))
+            }
             val pill = RoundedCornerShape(24.dp)
             Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.liquidGlass(c, pill).padding(4.dp)) {
                 // Replying or editing: a slim quote inside the box, over the words.
@@ -2383,7 +2387,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         var review by remember { mutableStateOf(false) }
                         if (recording) review = rs.phase == RecPhase.Review
                         androidx.compose.animation.AnimatedContent(review, Modifier.align(Alignment.BottomStart).fillMaxWidth(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(200, 60)) + androidx.compose.animation.scaleIn(Motion.springOf(0.34f), 0.96f)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "take") { paused ->
-                            if (!paused) RecordStrip(rs, take, { rec.value })
+                            if (!paused) RecordStrip(rs, take, { rec.value }, dropVoice)
                             else Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.45f * rec.value - 0.45f).coerceIn(0f, 1f) }) { if (rs.note) NoteReview(rs, noteTake) else VoiceReview(rs, voiceTake) }
                         }
                     }

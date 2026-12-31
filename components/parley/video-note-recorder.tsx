@@ -8,6 +8,7 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExtern
 import { createPortal } from "react-dom";
 import { Mic, SwitchCamera, Trash2, Zap } from "lucide-react";
 import { TrimWave, useTakePlayer } from "./record-side";
+import { CancelTake, RecordTime } from "./voice-recorder";
 import { dropNote, keepNote, keptNote } from "@/lib/takes";
 import type { Id } from "@/lib/types";
 import { cn } from "@/lib/cn";
@@ -816,25 +817,14 @@ function RedDot() {
   );
 }
 
-// A locked video message in the composer: Delete and the time. Pause and View once stand over Send (record-side.tsx RecordSide), and
-// Send where the button was.
+// A locked video message in the composer: the time, and Cancel in the middle. Pause and View once stand over Send (record-side.tsx
+// RecordSide), and Send where the button was.
 export function VideoLockedBar({ elapsed, onDelete }: { elapsed: number; onDelete: () => void }) {
-  const { t, format } = useI18n();
   return (
-    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-1 pe-1" data-note-locked>
-      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
-        <Trash2 size={19} strokeWidth={1.8} />
-      </button>
+    <div className="relative flex min-h-10 min-w-0 flex-1 items-center gap-2 ps-3" data-note-locked>
       <RedDot />
-      <span className="w-11 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>
-        {clockOf(elapsed, format.number)}
-      </span>
-      <span className="min-w-0 flex-1 truncate text-[13.5px] text-muted-foreground">
-        <span aria-hidden className="inline-flex items-center gap-1.5">
-          <VideoNoteIcon size={15} strokeWidth={1.9} className="shrink-0" />
-          {t("thread.preview.videoNote")}
-        </span>
-      </span>
+      <RecordTime elapsed={elapsed} />
+      <CancelTake onClick={onDelete} />
     </div>
   );
 }
@@ -894,8 +884,8 @@ export function NoteReview({ url, seconds, making, cut, onCut, media, at, toggle
       <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <TrimWave seconds={seconds} cut={cut} onCut={onCut && seconds > 1.3 ? trim : undefined} playing={play.playing} at={play.at} onPlay={play.toggle} onSeek={play.seek}>
-        <div aria-hidden className="absolute inset-y-0 -inset-x-4 flex">
+      <TrimWave pictures seconds={seconds} cut={cut} onCut={onCut && seconds > 1.3 ? trim : undefined} playing={play.playing} at={play.at} onPlay={play.toggle} onSeek={play.seek}>
+        <div aria-hidden className="absolute inset-0 flex">
           {frames.map((f, i) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={i} src={f} alt="" className="h-full min-w-0 flex-1 object-cover" />

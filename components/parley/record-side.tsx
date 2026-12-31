@@ -160,7 +160,7 @@ export function RecordSide({ paused, video, once, onOnce, onPause, onMore }: { p
           aria-label={paused ? t("thread.voice.keepRecording") : video ? t("thread.voice.pauseRecording") : t("thread.voice.stop")}
           title={paused ? t("thread.voice.keepRecording") : t("thread.voice.pauseRecording")}
           onClick={run}
-          className={cn(key, "glass-strong shadow-[0_10px_24px_-14px_rgb(0_0_0/0.5)]", !paused && "text-(--call-end)")}
+          className={cn(key, "glass-strong shadow-[0_10px_24px_-14px_rgb(0_0_0/0.5)]")}
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span key={paused ? "more" : "pause"} initial={{ transform: "scale(0.4)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.4)", opacity: 0 }} transition={spring} className="grid place-items-center">
@@ -176,10 +176,16 @@ export function RecordSide({ paused, video, once, onOnce, onPause, onMore }: { p
 const clock = (sec: number, n: (v: number) => string) => `${n(Math.floor(sec / 60))}:${n(Math.floor((sec % 60) / 10))}${n(Math.floor(sec % 10))}`;
 
 // What was recorded: play, and it drawn along (`children`) in a frame whose two ends come in to cut it. `cut` is 0 to 1 of it.
-export function TrimWave({ seconds, cut, onCut, playing, at, onPlay, onSeek, children }: { seconds: number; cut: [number, number]; onCut?: (cut: [number, number]) => void; playing: boolean; at: number; onPlay: () => void; onSeek: (at: number) => void; children: ReactNode }) {
+export function TrimWave({ seconds, cut, onCut, playing, at, onPlay, onSeek, pictures, children }: { pictures?: boolean; seconds: number; cut: [number, number]; onCut?: (cut: [number, number]) => void; playing: boolean; at: number; onPlay: () => void; onSeek: (at: number) => void; children: ReactNode }) {
   const { t, format } = useI18n();
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<{ part: 0 | 1 | 2; off: number } | null>(null);
+  const [wide, setWide] = useState(240);
+  useEffect(() => {
+    const seen = new ResizeObserver(([e]) => setWide(e.contentRect.width));
+    seen.observe(box.current!);
+    return () => seen.disconnect();
+  }, []);
   const least = Math.min(1, 1 / Math.max(1, seconds));
   const GRIP = 14;
   const along = (x: number) => {
@@ -212,52 +218,58 @@ export function TrimWave({ seconds, cut, onCut, playing, at, onPlay, onSeek, chi
     move(part, cut[part] + (step * 0.25) / Math.max(1, seconds));
   };
   const pos = (v: number) => `calc(${GRIP}px + (100% - ${GRIP * 2}px) * ${v})`;
+  const inside = `(100% - ${GRIP * 2}px)`;
+  const span = Math.max(0, wide - GRIP * 2) * (cut[1] - cut[0]);
+  const full = span > 80;
   return (
-    <div className="flex h-10 min-w-0 flex-1 items-center gap-2 pe-1">
-      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={onPlay} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.08] transition-transform active:scale-[0.9]">
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
-            {playing ? <PauseMark size={16} /> : <PlayMark size={16} />}
-          </motion.span>
-        </AnimatePresence>
-      </button>
-      <div
-        ref={box}
-        data-trim-wave
-        onPointerDown={down}
-        onPointerMove={(e) => drag.current && move(drag.current.part, along(e.clientX) + drag.current.off)}
-        onPointerUp={() => (drag.current = null)}
-        onPointerCancel={() => (drag.current = null)}
-        className="relative h-9 min-w-0 flex-1 cursor-pointer touch-none overflow-hidden rounded-[12px] bg-foreground/[0.06] select-none"
-      >
-        <div className="absolute inset-y-0" style={{ insetInline: GRIP + 3 }}>{children}</div>
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 start-0 bg-background/70" style={{ width: `calc((100% - ${GRIP * 2}px) * ${cut[0]})` }} />
-        <span aria-hidden className="pointer-events-none absolute inset-y-0 end-0 bg-background/70" style={{ width: `calc((100% - ${GRIP * 2}px) * ${1 - cut[1]})` }} />
-        {(playing || at > cut[0]) && <span aria-hidden className="pointer-events-none absolute inset-y-1 w-[2px] -translate-x-1/2 rounded-full bg-foreground rtl:translate-x-1/2" style={{ insetInlineStart: pos(at) }} />}
-        {onCut && (
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 rounded-[12px] border-2 border-(--metal-mid)" style={{ insetInlineStart: `calc((100% - ${GRIP * 2}px) * ${cut[0]})`, insetInlineEnd: `calc((100% - ${GRIP * 2}px) * ${1 - cut[1]})` }} />
-        )}
-        {onCut &&
-          ([0, 1] as const).map((part) => (
-            <span
-              key={part}
-              role="slider"
-              tabIndex={0}
-              aria-label={part === 0 ? t("thread.trim.start") : t("thread.trim.end")}
-              aria-valuemin={0}
-              aria-valuemax={Math.round(seconds)}
-              aria-valuenow={Math.round(cut[part] * seconds)}
-              aria-valuetext={clock(cut[part] * seconds, format.number)}
-              data-trim-end={part === 0 ? "start" : "end"}
-              onKeyDown={keys(part)}
-              className={cn("absolute inset-y-0 grid w-[14px] place-items-center bg-(--metal-mid) outline-offset-[-3px]", part === 0 ? "rounded-s-[12px]" : "rounded-e-[12px]")}
-              style={part === 0 ? { insetInlineStart: `calc((100% - ${GRIP * 2}px) * ${cut[0]})` } : { insetInlineEnd: `calc((100% - ${GRIP * 2}px) * ${1 - cut[1]})` }}
-            >
-              <span className="h-3 w-[2px] rounded-full bg-(--metal-text)" />
-            </span>
-          ))}
-      </div>
-      <span className="w-8 shrink-0 text-end text-[13px] font-medium tabular-nums text-muted-foreground" dir="ltr" data-trim-length>{clock((cut[1] - cut[0]) * seconds, format.number)}</span>
+    // One capsule holds all of it: the sound or the pictures, the two ends, and play with how long it is in its middle.
+    <div
+      ref={box}
+      data-trim-wave
+      onPointerDown={down}
+      onPointerMove={(e) => drag.current && move(drag.current.part, along(e.clientX) + drag.current.off)}
+      onPointerUp={() => (drag.current = null)}
+      onPointerCancel={() => (drag.current = null)}
+      className="relative me-1 h-9 min-w-0 flex-1 cursor-pointer touch-none overflow-hidden rounded-full bg-foreground/[0.07] select-none"
+    >
+      {!pictures && <span aria-hidden className="absolute inset-y-0 rounded-full bg-(--metal-mid)" style={{ insetInlineStart: `calc(${inside} * ${cut[0]})`, insetInlineEnd: `calc(${inside} * ${1 - cut[1]})` }} />}
+      <div className="absolute inset-y-0" style={{ insetInline: pictures ? 0 : GRIP + 2 }}>{children}</div>
+      {pictures && <span aria-hidden className="pointer-events-none absolute inset-y-0 start-0 bg-background/70" style={{ width: `calc(${inside} * ${cut[0]})` }} />}
+      {pictures && <span aria-hidden className="pointer-events-none absolute inset-y-0 end-0 bg-background/70" style={{ width: `calc(${inside} * ${1 - cut[1]})` }} />}
+      {pictures && <span aria-hidden className="pointer-events-none absolute inset-y-0 rounded-full border-2 border-(--metal-mid)" style={{ insetInlineStart: `calc(${inside} * ${cut[0]})`, insetInlineEnd: `calc(${inside} * ${1 - cut[1]})` }} />}
+      {(playing || at > cut[0]) && <span aria-hidden className="pointer-events-none absolute inset-y-1 w-[2px] -translate-x-1/2 rounded-full bg-(--metal-text) rtl:translate-x-1/2" style={{ insetInlineStart: pos(at) }} />}
+      {onCut &&
+        ([0, 1] as const).map((part) => (
+          <span
+            key={part}
+            role="slider"
+            tabIndex={0}
+            aria-label={part === 0 ? t("thread.trim.start") : t("thread.trim.end")}
+            aria-valuemin={0}
+            aria-valuemax={Math.round(seconds)}
+            aria-valuenow={Math.round(cut[part] * seconds)}
+            aria-valuetext={clock(cut[part] * seconds, format.number)}
+            data-trim-end={part === 0 ? "start" : "end"}
+            onKeyDown={keys(part)}
+            className={cn("absolute inset-y-0 grid w-[14px] place-items-center bg-(--metal-mid) outline-offset-[-3px]", part === 0 ? "rounded-s-full" : "rounded-e-full")}
+            style={part === 0 ? { insetInlineStart: `calc(${inside} * ${cut[0]})` } : { insetInlineEnd: `calc(${inside} * ${1 - cut[1]})` }}
+          >
+            <span className="h-3 w-[2px] rounded-full bg-(--metal-text)" />
+          </span>
+        ))}
+      {span > 34 && (
+        <button
+          type="button"
+          aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={onPlay}
+          className="absolute top-1/2 flex h-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-[5px] rounded-full text-[13px] font-semibold tabular-nums text-(--metal-text) transition-[width] duration-200 active:scale-[0.94] rtl:translate-x-1/2"
+          style={{ insetInlineStart: pos((cut[0] + cut[1]) / 2), width: full ? 66 : 30, background: "color-mix(in srgb, var(--metal-text) 22%, var(--metal-mid))" }}
+        >
+          {playing ? <PauseMark size={12} /> : <PlayMark size={12} />}
+          {full && <span dir="ltr" data-trim-length>{clock((playing ? Math.max(0, at - cut[0]) : cut[1] - cut[0]) * seconds, format.number)}</span>}
+        </button>
+      )}
     </div>
   );
 }

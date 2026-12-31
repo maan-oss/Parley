@@ -689,16 +689,19 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
     }
     val progress = if (mine) now!!.progress else 0f
     val total = media.durationMs
-    Column(Modifier.width(270.dp)) {
-    Row(Modifier.padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp).width(250.dp), verticalAlignment = Alignment.CenterVertically) {
+    // A longer one is wider, up to half a minute.
+    val wide = 208.dp + 66.dp * (total / 30_000f).coerceIn(0f, 1f)
+    val disc = if (m.mine) fg else P.colors.metalMid
+    val mark = if (m.mine) P.colors.bubbleOut else P.colors.metalText
+    Column(Modifier.width(wide)) {
+    Row(Modifier.padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.12f)).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(m) }) },
+            Modifier.size(44.dp).clip(CircleShape).background(disc).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(m) }) },
             contentAlignment = Alignment.Center,
         ) {
             when {
-                mine && now!!.loading -> app.parley.android.ui.components.Spinner(fg, 18.dp)
-                mine && now!!.playing -> Icon(app.parley.android.ui.thread.PauseMark, fg, size = 20.dp, filled = true, stroke = 1f)
-                else -> Icon(app.parley.android.ui.thread.PlayMark, fg, size = 20.dp, filled = true, stroke = 1.2f)
+                mine && now!!.loading -> app.parley.android.ui.components.Spinner(mark, 20.dp)
+                else -> androidx.compose.animation.AnimatedContent(mine && now!!.playing, transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(120)) + androidx.compose.animation.scaleIn(androidx.compose.animation.core.tween(180), 0.4f)).togetherWith(androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(90)) + androidx.compose.animation.scaleOut(androidx.compose.animation.core.tween(140), 0.4f)) }, label = "play") { p -> Icon(if (p) PauseMark else PlayMark, mark, size = 21.dp, filled = true) }
             }
         }
         Spacer(Modifier.width(10.dp))
@@ -713,18 +716,17 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
                     } else Modifier,
                 ),
             ) {
-                val n = wave.size
-                val gap = 2.5.dp.toPx()
-                val w = ((size.width - gap * (n - 1)) / n).coerceAtLeast(1.5f)
-                for ((k, v) in wave.withIndex()) {
-                    val h = (v.coerceIn(0.12f, 1f)) * size.height
-                    val on = (k + 0.5f) / n <= progress
-                    drawRoundRect(
-                        if (on) fg else fg.copy(alpha = 0.32f),
-                        topLeft = androidx.compose.ui.geometry.Offset(k * (w + gap), (size.height - h) / 2),
-                        size = androidx.compose.ui.geometry.Size(w, h),
-                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(w / 2),
-                    )
+                // Fine and even, standing on one line, as many as there is room for.
+                val step = 4.dp.toPx(); val w = 2.dp.toPx()
+                val n = (size.width / step).toInt()
+                for (i in 0 until n) {
+                    val k = (i + 0.5f) / n
+                    val x = k * wave.size - 0.5f
+                    val a = wave[x.toInt().coerceIn(0, wave.lastIndex)]; val b = wave[(x.toInt() + 1).coerceIn(0, wave.lastIndex)]
+                    // Between two of the bars that came with it, a little life of its own.
+                    val v = (a + (b - a) * (x - x.toInt()).coerceIn(0f, 1f)) * (0.78f + 0.22f * kotlin.math.abs(kotlin.math.sin(i * 2.3f)))
+                    val h = kotlin.math.max(w, v.coerceIn(0f, 1f) * 20.dp.toPx())
+                    drawRoundRect(if (k <= progress) fg else fg.copy(alpha = 0.34f), androidx.compose.ui.geometry.Offset(i * step, size.height - 2.dp.toPx() - h), androidx.compose.ui.geometry.Size(w, h), androidx.compose.ui.geometry.CornerRadius(w / 2))
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -737,6 +739,11 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
                     Box(
                         Modifier.clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = t("thread.voice.speed", "speed" to "").trim() }.pointerInput(Unit) { detectTapGestures(onLongPress = { speedMenu() }, onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
                     ) { Txt(if (speed == 1.5f) "1.5×" else "${speed.toInt()}×", P.type.caption.copy(fontSize = 11.sp), color = fg, weight = FontWeight.SemiBold) }
+                    val skips = app.parley.android.data.VoicePlayer.skipsSilence
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        Modifier.size(26.dp, 16.dp).clip(CircleShape).background(if (skips) fg else app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = t("thread.voice.skipSilence") }.pointerInput(skips) { detectTapGestures { app.parley.android.data.VoicePlayer.setSkips(!skips) } }, contentAlignment = Alignment.Center,
+                    ) { Icon(app.parley.android.ui.components.SkipQuiet, if (skips) (if (m.mine) P.colors.bubbleOut else P.colors.bubbleIn) else fg, size = 12.dp, stroke = 2.4f) }
                 }
                 Spacer(Modifier.weight(1f))
                 MetaRow(time, metaTint, ticks, false)

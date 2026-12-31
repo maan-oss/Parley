@@ -55,11 +55,11 @@ import app.parley.android.ui.thread.speedMenu
 import app.parley.android.ui.thread.speedText
 
 /** A wave with a gap in it, stepped over. */
-private val SkipQuiet = LineIcon("skip-quiet", "M3 10v4", "M7 6.5v11", "M11.5 7l5 5-5 5", "M21 6.5v11")
+internal val SkipQuiet = LineIcon("skip-quiet", "M3 10v4", "M7 6.5v11", "M11.5 7l5 5-5 5", "M21 6.5v11")
 
 /** What plays on after its chat has been left: across the top of the app, which makes room for it (Framed). */
 object MiniPlayer {
-    val TALL = 46.dp
+    val TALL = 40.dp
 
     /** While a chat's message plays and that chat isn't the page in front. */
     @Composable
@@ -83,32 +83,22 @@ object MiniPlayer {
         val who = if (m.mine) t("common.you") else m.senderName
         val k = now?.takeIf { it.id == m.id }
         Column(Modifier.fillMaxWidth().statusBarsPadding().height(TALL)) {
-            Row(
-                Modifier.weight(1f).fillMaxWidth().press(scaleTo = 1f) { repo.openRequest.value = m.chatId + "#" + m.id }.padding(start = 6.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Key(if (k?.playing == true) PauseMark else PlayMark, t(if (k?.playing == true) "thread.voice.pause" else "thread.voice.play"), filled = true) { VoicePlayer.toggle(m) }
-                Spacer(Modifier.width(4.dp))
-                AnimatedContent(who + "\n" + chat?.name.orEmpty(), Modifier.weight(1f), transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "who") { w ->
+            Box(Modifier.weight(1f).fillMaxWidth().press(scaleTo = 1f) { repo.openRequest.value = m.chatId + "#" + m.id }.padding(horizontal = 4.dp)) {
+                Box(Modifier.align(Alignment.CenterStart)) { Key(if (k?.playing == true) PauseMark else PlayMark, t(if (k?.playing == true) "thread.voice.pause" else "thread.voice.play"), filled = true) { VoicePlayer.toggle(m) } }
+                AnimatedContent(who + "\n" + chat?.name.orEmpty(), Modifier.align(Alignment.Center).padding(horizontal = 84.dp), transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, label = "who") { w ->
                     val (a, b) = w.split("\n", limit = 2)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Txt(a, P.type.callout.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, maxLines = 1)
-                        if (b.isNotEmpty() && b != a) { Spacer(Modifier.width(7.dp)); Txt(b, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1) }
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Txt(a, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                        Txt(if (b.isNotEmpty() && b != a) b else t("thread.preview.voice"), P.type.caption.copy(fontSize = 11.sp, lineHeight = 13.sp), color = c.mutedForeground, maxLines = 1)
                     }
                 }
-                val ms = k?.positionMs ?: 0
-                Txt("%d:%02d".format(ms / 60000, (ms / 1000) % 60), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, maxLines = 1)
-                Spacer(Modifier.width(6.dp))
-                val skips = VoicePlayer.skipsSilence
-                Box(
-                    Modifier.size(34.dp).clip(CircleShape).background(if (skips) c.foreground else androidx.compose.ui.graphics.Color.Transparent).semantics { contentDescription = t("thread.voice.skipSilence"); role = Role.Switch; stateDescription = t(if (skips) "calls.effects.on" else "calls.effects.off") }
-                        .press(scaleTo = 0.9f, haptic = true) { VoicePlayer.setSkips(!skips) }, contentAlignment = Alignment.Center,
-                ) { Icon(SkipQuiet, if (skips) c.background else c.foreground, size = 18.dp, stroke = 1.9f) }
-                val speed by VoicePlayer.speed.collectAsState()
-                Box(Modifier.size(38.dp).semantics { contentDescription = t("thread.voice.speed", "speed" to speedText(speed)); role = Role.Button }.pointerInput(Unit) { detectTapGestures(onLongPress = { speedMenu() }, onTap = { VoicePlayer.cycleSpeed() }) }, contentAlignment = Alignment.Center) {
-                    Txt(speedText(speed), P.type.callout.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                Row(Modifier.align(Alignment.CenterEnd), verticalAlignment = Alignment.CenterVertically) {
+                    val speed by VoicePlayer.speed.collectAsState()
+                    Box(Modifier.size(38.dp).semantics { contentDescription = t("thread.voice.speed", "speed" to speedText(speed)); role = Role.Button }.pointerInput(Unit) { detectTapGestures(onLongPress = { speedMenu() }, onTap = { VoicePlayer.cycleSpeed() }) }, contentAlignment = Alignment.Center) {
+                        Txt(speedText(speed), P.type.callout.copy(fontSize = 14.sp), color = if (speed == 1f) c.mutedForeground else c.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+                    }
+                    Key(Lucide.x, t("common.close")) { VoicePlayer.stop() }
                 }
-                Key(Lucide.x, t("common.close")) { VoicePlayer.stop() }
             }
             val ink = c.foreground
             Canvas(Modifier.fillMaxWidth().height(2.dp)) {

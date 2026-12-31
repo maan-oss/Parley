@@ -3209,7 +3209,6 @@ const SPEEDS = [1, 1.5, 2];
 
 // A voice message: play, a waveform you can tap or drag along, and under it how long is left and the time it was sent. While it
 // plays, its speed (1×, 1.5×, 2×) stands by the length. Its words, when it has any, show under it once asked for from its menu.
-const WAVE = 34;
 export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean; state: State; stamp: ReactNode }) {
   const { t, format } = useI18n();
   const out = useOutgoing();
@@ -3292,28 +3291,33 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
   const clockText = (sec: number) => format.callDuration(Math.max(0, Math.round(sec))) || `${format.number(0)}:${format.number(0)}${format.number(0)}`;
 
   const live = playing || !!now;
-  // The waveform as it is drawn: the note's own, brought to the number of bars there is room for.
-  const drawn = Array.from({ length: WAVE }, (_, i) => {
-    const part = bars.slice(Math.floor((i * bars.length) / WAVE), Math.max(Math.floor((i * bars.length) / WAVE) + 1, Math.floor(((i + 1) * bars.length) / WAVE)));
-    return Math.max(...part);
+  // A longer one is wider, up to half a minute; its bars fine and even, as many as there is room for, a little life of their own
+  // between those that came with it.
+  const wide = Math.round(204 + 62 * Math.min(1, (m.meta.duration ?? 0) / 30));
+  const count = Math.floor((wide - 52) / 4);
+  const drawn = Array.from({ length: count }, (_, i) => {
+    const x = ((i + 0.5) / count) * bars.length - 0.5;
+    const from = bars[Math.max(0, Math.floor(x))] ?? 0;
+    const to = bars[Math.min(bars.length - 1, Math.floor(x) + 1)] ?? from;
+    return (from + (to - from) * Math.max(0, x - Math.floor(x))) * (0.78 + 0.22 * Math.abs(Math.sin(i * 2.3)));
   });
 
   return (
-    <div className="flex w-[258px] max-w-full flex-col">
-      <div className="flex items-center gap-2.5">
+    <div className="flex max-w-full flex-col" style={{ width: wide }}>
+      <div className="flex items-center gap-2">
         {out && (ringState(out) || retryable(out.error)) ? (
-          <OutgoingControl size={42} tone="bubble" />
+          <OutgoingControl size={44} tone="bubble" />
         ) : (
           <button
             type="button"
             data-voice-play
             onClick={() => toggleVoice(m)}
             aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")}
-            className={cn("hit-area relative grid size-[42px] shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.9]", mine ? "bg-(--bubble-out-wash)/18" : "metal")}
+            className={cn("hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.9]", mine ? "bg-current" : "metal")}
           >
             <AnimatePresence initial={false} mode="popLayout">
-              <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
-                {playing ? <PauseMark size={18} /> : <PlayMark size={17} />}
+              <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className={cn("grid place-items-center", mine && "text-(--bubble-out)")}>
+                {playing ? <PauseMark size={20} /> : <PlayMark size={20} />}
               </motion.span>
             </AnimatePresence>
           </button>
@@ -3337,13 +3341,13 @@ export function VoiceNote({ m, mine, state, stamp }: { m: Message; mine: boolean
               const rtl = getComputedStyle(e.currentTarget).direction === "rtl" && (e.key === "ArrowLeft" || e.key === "ArrowRight");
               seek(progress + ((on ? 1 : -1) * (rtl ? -1 : 1)) * 0.05);
             }}
-            className="relative flex h-[26px] w-full cursor-pointer touch-none items-center justify-between rounded-md outline-none"
+            className="relative flex h-[26px] w-full cursor-pointer touch-none items-end justify-between rounded-md pb-0.5 outline-none"
           >
             {drawn.map((h, i) => (
               <span
                 key={i}
-                className={cn("w-[2.5px] shrink-0 rounded-full transition-colors duration-150", (i + 0.5) / WAVE <= progress ? "bg-current" : "bg-current/35")}
-                style={{ height: `${Math.max(12, h * 100)}%` }}
+                className={cn("w-[2px] shrink-0 rounded-full transition-colors duration-150", (i + 0.5) / count <= progress ? "bg-current" : "bg-current/35")}
+                style={{ height: Math.max(2, h * 21) }}
               />
             ))}
           </div>

@@ -1,10 +1,10 @@
 "use client";
 
 // What plays on after its chat has been left (voice-play.ts), across the top of the page on a phone, on a card at the foot of the
-// list on a computer: pause, whose it is, passing over silences, the speed, and away with it. Pressed, it opens the chat there.
+// list on a computer: pause, whose it is, the speed, and away with it. Pressed, it opens the chat there.
 
 import { AnimatePresence } from "motion/react";
-import { PauseMark, PlayMark, SkipQuiet } from "./play-marks";
+import { PauseMark, PlayMark } from "./play-marks";
 import * as motion from "motion/react-m";
 import { useEffect } from "react";
 import { X } from "lucide-react";
@@ -14,7 +14,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { spring } from "./ui";
 import { useAppRouter } from "./app-nav";
-import { setNextVoice, setSkipSilence, setVoiceRate, stopVoice, toggleVoice, useSkipSilence, useVoiceNow, useVoiceRate } from "./voice-play";
+import { setNextVoice, setVoiceRate, stopVoice, toggleVoice, useVoiceNow, useVoiceRate } from "./voice-play";
 
 const SPEEDS = [1, 1.5, 2];
 
@@ -24,7 +24,6 @@ export default function VoiceMini({ pathname }: { pathname: string }) {
   const router = useAppRouter();
   const now = useVoiceNow();
   const rate = useVoiceRate();
-  const skips = useSkipSilence();
   useEffect(() => {
     // The next thing said, for as long as they follow each other: anything else between ends the run.
     setNextVoice((m) => {
@@ -45,32 +44,31 @@ export default function VoiceMini({ pathname }: { pathname: string }) {
         <motion.div
           key="voice-mini"
           initial={{ height: 0, opacity: 0 }}
-          animate={{ height: 46, opacity: 1 }}
+          animate={{ height: 40, opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={spring}
           role="region"
           aria-label={t("thread.preview.voice")}
           data-voice-mini
-          className="relative z-[45] shrink-0 overflow-hidden md:glass-strong md:fixed md:start-[88px] md:bottom-5 md:w-[336px] md:rounded-[23px]"
+          className="relative z-[45] shrink-0 overflow-hidden md:glass-strong md:fixed md:start-[88px] md:bottom-5 md:w-[336px] md:rounded-[20px]"
         >
-          <div className="flex h-[46px] items-center gap-0.5 ps-1.5 pe-1">
-            <button type="button" onClick={() => toggleVoice(now.m!)} aria-label={now.playing ? t("thread.voice.pause") : t("thread.voice.play")} className={key}>
-              {now.playing ? <PauseMark size={18} /> : <PlayMark size={17} />}
+          <div className="relative flex h-10 items-center justify-between px-1">
+            <button type="button" onClick={() => toggleVoice(now.m!)} aria-label={now.playing ? t("thread.voice.pause") : t("thread.voice.play")} className={cn(key, "z-10")}>
+              {now.playing ? <PauseMark size={18} /> : <PlayMark size={18} />}
             </button>
-            <button type="button" onClick={() => router.push(`/chats/${chat!.id}#m-${now.id}`)} className="flex h-full min-w-0 flex-1 items-center gap-2 ps-1 text-start">
-              <span className="truncate text-[14.5px] font-semibold" dir="auto">{who}</span>
-              {chat!.name !== who && <span className="min-w-0 truncate text-[13px] text-muted-foreground" dir="auto">{chat!.name}</span>}
-              <span className="ms-auto shrink-0 pe-1 text-[13px] tabular-nums text-muted-foreground" dir="ltr">{format.number(Math.floor(now.at / 60))}:{format.number(Math.floor((now.at % 60) / 10))}{format.number(Math.floor(now.at % 10))}</span>
+            {/* Whose it is, in the middle, whatever stands either side. */}
+            <button type="button" onClick={() => router.push(`/chats/${chat!.id}#m-${now.id}`)} className="absolute inset-0 flex flex-col items-center justify-center px-[84px] text-center">
+              <span className="max-w-full truncate text-[13px] leading-4 font-semibold" dir="auto">{who}</span>
+              <span className="max-w-full truncate text-[11px] leading-[13px] text-muted-foreground" dir="auto">{chat!.name !== who ? chat!.name : t("thread.preview.voice")}</span>
             </button>
-            <button type="button" role="switch" aria-checked={skips} aria-label={t("thread.voice.skipSilence")} title={t("thread.voice.skipSilence")} onClick={() => setSkipSilence(!skips)} className={cn(key, "size-8", skips && "bg-foreground text-background")}>
-              <SkipQuiet size={19} className="rtl:-scale-x-100" />
-            </button>
-            <button type="button" onClick={() => setVoiceRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])} aria-label={t("thread.voice.speed", { speed: `${format.number(rate)}×` })} className={cn(key, "text-[14px] font-semibold tabular-nums")}>
-              <bdi dir="ltr">{format.number(rate)}×</bdi>
-            </button>
-            <button type="button" onClick={stopVoice} aria-label={t("common.close")} className={key}>
-              <X size={17} />
-            </button>
+            <span className="z-10 flex items-center">
+              <button type="button" onClick={() => setVoiceRate(SPEEDS[(SPEEDS.indexOf(rate) + 1) % SPEEDS.length])} aria-label={t("thread.voice.speed", { speed: `${format.number(rate)}×` })} className={cn(key, "text-[14px] font-semibold tabular-nums", rate === 1 && "text-muted-foreground")}>
+                <bdi dir="ltr">{format.number(rate)}×</bdi>
+              </button>
+              <button type="button" onClick={stopVoice} aria-label={t("common.close")} className={key}>
+                <X size={17} />
+              </button>
+            </span>
           </div>
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-foreground/10">
             <span className="block h-full rounded-full bg-foreground" style={{ width: `${now.progress * 100}%` }} />

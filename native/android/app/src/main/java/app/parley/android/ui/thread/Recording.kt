@@ -60,6 +60,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -296,7 +297,7 @@ internal fun BoxScope.RecordBloom(s: RecordState, level: StateFlow<Float>?, canO
                 if (!locked) Padlock(s, c.foreground, still)
                 else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     AnimatedContent(s.phase == RecPhase.Review, transitionSpec = { (fadeIn(tween(160)) + scaleIn(Motion.springOf(0.3f, 0.25f), 0.4f)) togetherWith (fadeOut(tween(100)) + scaleOut(tween(140), 0.4f)) }, label = "pauseFace") { paused ->
-                        Icon(if (paused) (if (s.note) Lucide.video else Lucide.mic) else PauseMark, if (paused) c.foreground else c.destructive, size = 20.dp, filled = !paused, stroke = if (paused) 1.9f else 1f)
+                        Icon(if (paused) (if (s.note) Lucide.video else Lucide.mic) else PauseMark, c.foreground, size = if (paused) 20.dp else 17.dp, filled = !paused, stroke = if (paused) 1.9f else 1f)
                     }
                 }
             }
@@ -373,73 +374,56 @@ private fun BoxScope.Hint(s: RecordState) {
     ) { Txt(t(if (s.note) "thread.videoNote.holdHint" else "thread.voice.holdHint"), P.type.footnote.copy(fontSize = 13.sp), weight = FontWeight.Medium, maxLines = 1) }
 }
 
-/** What is being recorded, in the message box in place of the words (`k` 0 to 1): how long so far, and the way to drop it, or the voice. */
+/** What is being recorded, in the message box in place of the words (`k` 0 to 1): how long so far, and the way to drop it: sliding while it is held, Cancel once it is locked. */
 @Composable
-internal fun RecordStrip(s: RecordState, take: Take, k: () -> Float, modifier: Modifier = Modifier) {
+internal fun RecordStrip(s: RecordState, take: Take, k: () -> Float, onCancel: () -> Unit, modifier: Modifier = Modifier) {
     val c = P.colors
     val elapsed by take.elapsedMs.collectAsState()
-    val bars = remember { androidx.compose.runtime.mutableStateListOf<Float>() }
-    LaunchedEffect(elapsed) {
-        if (s.live) { bars.add(take.level.value.coerceIn(0.08f, 1f)); if (bars.size > 48) bars.removeAt(0) }
-    }
-    val dot = rememberInfiniteTransition(label = "rec").animateFloat(0.35f, 1f, infiniteRepeatable(tween(600), RepeatMode.Reverse), label = "dot")
+    val dot = rememberInfiniteTransition(label = "rec").animateFloat(0.25f, 1f, infiniteRepeatable(tween(550), RepeatMode.Reverse), label = "dot")
     val glide = rememberInfiniteTransition(label = "slide").animateFloat(0f, 1f, infiniteRepeatable(tween(1100, easing = Motion.Ease), RepeatMode.Reverse), label = "glide")
-    val held by animateFloatAsState(if (s.phase == RecPhase.Held) 1f else 0f, tween(200), label = "held")
+    // Cancel comes up from under as the way to slide goes.
+    val locked by animateFloatAsState(if (s.phase == RecPhase.Locked) 1f else 0f, Motion.springOf(0.32f, 0.2f), label = "locked")
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val still = LocalReduceMotion.current
-    Row(
+    Box(
         modifier.fillMaxWidth().height(40.dp)
             // Nothing under it is pressed through it.
             .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }
-            .graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val on = k(); alpha = (1.45f * on - 0.45f).coerceIn(0f, 1f); translationX = 18.dp.toPx() * (1f - on) }.padding(start = 12.dp, end = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val on = k(); alpha = (1.45f * on - 0.45f).coerceIn(0f, 1f); translationX = 18.dp.toPx() * (1f - on) },
     ) {
-        Box(Modifier.size(9.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = dot.value; val z = k().coerceIn(0f, 1f); scaleX = z; scaleY = z }.clip(CircleShape).background(c.destructive))
-        Spacer(Modifier.width(9.dp))
-        Txt("%d:%02d.%d".format(elapsed / 60000, (elapsed / 1000) % 60, (elapsed / 100) % 10), P.type.callout.copy(fontFeatureSettings = "tnum"), color = c.foreground, weight = FontWeight.Medium, modifier = Modifier.width(56.dp), maxLines = 1)
-        Spacer(Modifier.width(6.dp))
-        Box(Modifier.weight(1f).height(40.dp), contentAlignment = Alignment.CenterStart) {
-            Canvas(Modifier.fillMaxWidth().height(26.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = 1f - held }) {
-                val n = 48
-                val gap = 2.dp.toPx()
-                val w = (size.width - gap * (n - 1)) / n
-                val start = n - bars.size
-                // A quiet line of dots where nothing has been said yet, the voice coming in over it from the key's side.
-                for (x in 0 until n) {
-                    val v = if (x < start) 0f else bars[x - start]
-                    val h = max(w, v * size.height)
-                    drawRoundRect(c.foreground.copy(alpha = if (x < start) 0.18f else 0.7f), Offset((if (rtl) n - 1 - x else x) * (w + gap), (size.height - h) / 2), Size(w, h), CornerRadius(w / 2))
-                }
-            }
-            if (held > 0.01f) Row(
-                Modifier.fillMaxWidth().padding(end = 34.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val d = s.drop.value; alpha = held * (1f - 1.5f * d).coerceIn(0f, 1f); translationX = (if (rtl) 1 else -1) * (d * 44.dp.toPx() + if (still) 0f else glide.value * 5.dp.toPx() * (1f - d)) },
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
-            ) {
-                Icon(if (rtl) Lucide.chevronRight else Lucide.chevronLeft, c.mutedForeground, size = 16.dp, stroke = 2f)
-                Spacer(Modifier.width(3.dp))
-                Txt(t("thread.voice.slideCancel"), P.type.callout.copy(fontSize = 14.5.sp), color = c.mutedForeground, maxLines = 1)
-            }
+        Row(Modifier.align(Alignment.CenterStart).padding(start = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(9.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = dot.value; val z = k().coerceIn(0f, 1f); scaleX = z; scaleY = z }.clip(CircleShape).background(c.destructive))
+            Spacer(Modifier.width(9.dp))
+            Txt("%d:%02d,%02d".format(elapsed / 60000, (elapsed / 1000) % 60, (elapsed / 10) % 100), P.type.callout.copy(fontSize = 16.sp, fontFeatureSettings = "tnum"), color = c.foreground, maxLines = 1)
         }
+        if (locked < 0.99f) Row(
+            Modifier.align(Alignment.Center).padding(start = 46.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val d = s.drop.value; alpha = (1f - 1.5f * locked).coerceIn(0f, 1f) * (1f - 1.5f * d).coerceIn(0f, 1f); translationX = (if (rtl) 1 else -1) * (d * 44.dp.toPx() + if (still) 0f else glide.value * 5.dp.toPx() * (1f - d)); translationY = -locked * 14.dp.toPx() },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(if (rtl) Lucide.chevronRight else Lucide.chevronLeft, c.mutedForeground, size = 16.dp, stroke = 2f)
+            Spacer(Modifier.width(3.dp))
+            Txt(t("thread.voice.slideCancel"), P.type.callout.copy(fontSize = 14.5.sp), color = c.mutedForeground, maxLines = 1)
+        }
+        if (locked > 0.01f) Box(
+            Modifier.align(Alignment.Center).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = locked.coerceIn(0f, 1f); translationY = (1f - locked) * 18.dp.toPx(); val z = 0.4f + 0.6f * locked; scaleX = z; scaleY = z }
+                .semantics { contentDescription = t("thread.voice.cancel"); role = Role.Button }.press(scaleTo = 0.94f, haptic = true) { if (s.phase == RecPhase.Locked) onCancel() }.padding(horizontal = 18.dp, vertical = 9.dp),
+        ) { Txt(t("common.cancel"), P.type.body.copy(fontSize = 17.sp), color = c.foreground, weight = FontWeight.Medium, maxLines = 1) }
     }
 }
 
 /**
  * What was recorded, paused, in the message box: it can be heard, its ends drawn in to cut it, and a finger along it goes to a moment.
- * `behind` draws it (a voice's bars, a video's frames) in the room it is given.
+ * One capsule holds all of it: `behind` draws the sound or the frames in it, and play, with how long it is, sits in its middle.
  */
 @Composable
 internal fun TakeReview(s: RecordState, totalMs: Long, playing: Boolean, at: Float, onPlay: () -> Unit, onSeek: (Float) -> Unit, onCut: () -> Unit, modifier: Modifier = Modifier, behind: DrawScope.(from: Float, to: Float, at: Float) -> Unit) {
     val c = P.colors
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val least = (1000f / max(1000L, totalMs)).coerceAtMost(1f)
-    Row(modifier.fillMaxWidth().height(40.dp).padding(start = 2.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(36.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.08f)).semantics { contentDescription = t(if (playing) "thread.voice.pause" else "thread.voice.play"); role = Role.Button }.press(scaleTo = 0.9f, onClick = onPlay),
-            contentAlignment = Alignment.Center,
-        ) { AnimatedContent(playing, transitionSpec = { (fadeIn(tween(120)) + scaleIn(tween(160), 0.5f)) togetherWith (fadeOut(tween(90)) + scaleOut(tween(120), 0.5f)) }, label = "play") { p -> Icon(if (p) PauseMark else PlayMark, c.foreground, size = 18.dp, filled = true, stroke = 1f) } }
-        Spacer(Modifier.width(7.dp))
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier.fillMaxWidth().height(40.dp).padding(end = 5.dp, top = 2.dp, bottom = 2.dp)) {
+        val wide = maxWidth
         Canvas(
-            Modifier.weight(1f).height(36.dp)
+            Modifier.fillMaxWidth().height(36.dp)
                 .semantics { contentDescription = t("thread.voice.trim") }
                 .pointerInput(rtl, least) {
                     awaitEachGesture {
@@ -472,7 +456,7 @@ internal fun TakeReview(s: RecordState, totalMs: Long, playing: Boolean, at: Flo
         ) {
             val grip = 14.dp.toPx()
             val room = size.width - 2 * grip
-            val round = CornerRadius(12.dp.toPx())
+            val round = CornerRadius(18.dp.toPx())
             behind(s.from, s.to, at)
             val a = s.from * room; val b = grip * 2 + s.to * room
             // The frame and its two grips, of the key's metal.
@@ -480,18 +464,30 @@ internal fun TakeReview(s: RecordState, totalMs: Long, playing: Boolean, at: Flo
             drawRoundRect(c.metalMid, Offset(a + line / 2, line / 2), Size(b - a - line, size.height - line), round, style = Stroke(line))
             for (x in floatArrayOf(a, b - grip)) {
                 val p = Path().apply {
-                    val r = 12.dp.toPx()
+                    val r = 18.dp.toPx()
                     addRoundRect(if (x == a) androidx.compose.ui.geometry.RoundRect(x, 0f, x + grip, size.height, CornerRadius(r), CornerRadius.Zero, CornerRadius.Zero, CornerRadius(r)) else androidx.compose.ui.geometry.RoundRect(x, 0f, x + grip, size.height, CornerRadius.Zero, CornerRadius(r), CornerRadius(r), CornerRadius.Zero))
                 }
                 drawPath(p, c.metalMid)
                 drawRoundRect(c.metalText.copy(alpha = 0.85f), Offset(x + grip / 2 - 1.dp.toPx(), size.height / 2 - 6.dp.toPx()), Size(2.dp.toPx(), 12.dp.toPx()), CornerRadius(1.dp.toPx()))
             }
-            if (playing || at > s.from) drawRoundRect(c.foreground, Offset(grip + at.coerceIn(s.from, s.to) * room - 1.dp.toPx(), 4.dp.toPx()), Size(2.dp.toPx(), size.height - 8.dp.toPx()), CornerRadius(1.dp.toPx()))
+            if (playing || at > s.from) drawRoundRect(c.metalText, Offset(grip + at.coerceIn(s.from, s.to) * room - 1.dp.toPx(), 4.dp.toPx()), Size(2.dp.toPx(), size.height - 8.dp.toPx()), CornerRadius(1.dp.toPx()))
         }
-        Spacer(Modifier.width(9.dp))
-        val left = ((s.to - s.from) * totalMs).toLong()
-        Txt("%d:%02d".format(left / 60000, (left / 1000) % 60), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
-        Spacer(Modifier.width(4.dp))
+        val span = (wide - 28.dp) * (s.to - s.from)
+        val ms = if (playing) ((at - s.from).coerceAtLeast(0f) * totalMs).toLong() else ((s.to - s.from) * totalMs).toLong()
+        // Play, in the middle of what is kept; with no room for the time it is only the sign.
+        if (span > 34.dp) {
+            val full = span > 78.dp
+            val w by animateDpAsState(if (full) 66.dp else 30.dp, Motion.springOf(0.28f), label = "playPill")
+            Row(
+                Modifier.align(Alignment.CenterStart).offset(x = 14.dp + (wide - 28.dp) * ((s.from + s.to) / 2f) - w / 2).width(w).height(24.dp).clip(CircleShape)
+                    .background(c.metalText.copy(alpha = 0.2f).compositeOver(c.metalMid))
+                    .semantics { contentDescription = t(if (playing) "thread.voice.pause" else "thread.voice.play"); role = Role.Button }.press(scaleTo = 0.92f, onClick = onPlay),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
+            ) {
+                AnimatedContent(playing, transitionSpec = { (fadeIn(tween(120)) + scaleIn(tween(160), 0.5f)) togetherWith (fadeOut(tween(90)) + scaleOut(tween(120), 0.5f)) }, label = "play") { p -> Icon(if (p) PauseMark else PlayMark, c.metalText, size = 12.dp, filled = true) }
+                if (full) { Spacer(Modifier.width(5.dp)); Txt("%d:%02d".format(ms / 60000, (ms / 1000) % 60), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.metalText, weight = FontWeight.SemiBold, maxLines = 1) }
+            }
+        }
     }
 }
 
@@ -502,7 +498,7 @@ internal fun VoiceReview(s: RecordState, take: VoiceTake, modifier: Modifier = M
     val total by take.elapsedMs.collectAsState()
     val now by VoicePlayer.now.collectAsState()
     val id = "take:" + s.chatId
-    val bars = remember(total) { app.parley.android.data.waveOf(take.levels, 38).map { it.toFloat() } }
+    val bars = remember(total) { app.parley.android.data.waveOf(take.levels, 72).map { it.toFloat() } }
     val file = remember(total) { arrayOfNulls<java.io.File>(1) }
     androidx.compose.runtime.DisposableEffect(total) { onDispose { if (VoicePlayer.now.value?.id == id) VoicePlayer.stop(); file[0]?.delete() } }
     fun at(k: Float) = (k * total).toLong()
@@ -514,15 +510,17 @@ internal fun VoiceReview(s: RecordState, take: VoiceTake, modifier: Modifier = M
     ) { from, to, at ->
         val grip = 14.dp.toPx()
         val room = size.width - 2 * grip
-        drawRoundRect(c.foreground.copy(alpha = 0.06f), cornerRadius = CornerRadius(12.dp.toPx()))
-        val n = bars.size
-        val gap = 2.dp.toPx()
-        val w = ((room - 6.dp.toPx() - gap * (n - 1)) / n).coerceAtLeast(1f)
-        for ((i, v) in bars.withIndex()) {
+        val all = CornerRadius(18.dp.toPx())
+        drawRoundRect(c.foreground.copy(alpha = 0.07f), cornerRadius = all)
+        drawRoundRect(c.metalMid, Offset(from * room, 0f), Size((to - from) * room + 2 * grip, size.height), all)
+        val step = 4.dp.toPx(); val w = 2.dp.toPx()
+        val n = ((room - 4.dp.toPx()) / step).toInt()
+        for (i in 0 until n) {
             val k = (i + 0.5f) / n
-            val h = max(w, v * (size.height - 14.dp.toPx()))
-            val inside = k in from..to
-            drawRoundRect(c.foreground.copy(alpha = if (!inside) 0.16f else if (k <= at) 0.9f else 0.42f), Offset(grip + 3.dp.toPx() + i * (w + gap), (size.height - h) / 2), Size(w, h), CornerRadius(w / 2))
+            val v = bars[(k * bars.size).toInt().coerceIn(0, bars.lastIndex)]
+            val h = max(w, v * 18.dp.toPx())
+            val ink = if (k !in from..to) c.foreground.copy(alpha = 0.3f) else c.metalText.copy(alpha = if (k <= at) 1f else 0.5f)
+            drawRoundRect(ink, Offset(grip + 2.dp.toPx() + i * step, (size.height - h) / 2), Size(w, h), CornerRadius(w / 2))
         }
     }
 }

@@ -219,7 +219,7 @@ internal fun NoteReview(s: RecordState, take: NoteTake, modifier: Modifier = Mod
     TakeReview(s, total, take.playing, if (take.playing) take.at else maxOf(take.at, s.from), onPlay = { take.look() }, onSeek = { take.seek(it) }, onCut = { }, modifier) { from, to, _ ->
         val grip = 14.dp.toPx()
         val room = size.width - 2 * grip
-        val r = androidx.compose.ui.graphics.Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, CornerRadius(12.dp.toPx()))) }
+        val r = androidx.compose.ui.graphics.Path().apply { addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, CornerRadius(18.dp.toPx()))) }
         clipPath(r) {
             drawRect(c.foreground.copy(alpha = 0.08f))
             val w = size.width / maxOf(1, frames.size)

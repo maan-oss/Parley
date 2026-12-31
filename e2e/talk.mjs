@@ -233,7 +233,8 @@ try {
   // On after the chat is left, and the next after it.
   await A.locator('nav a[href="/calls"]').first().click();
   await check("it plays on when the chat is left", A.locator("[data-voice-mini]").waitFor({ timeout: 8000 }));
-  await wait(300);
+  await wait(1200);
+  await check("the player at the foot is its full height", A.locator("[data-voice-mini]").evaluate((n) => { if (n.getBoundingClientRect().height < 39.5) throw new Error(String(n.getBoundingClientRect().height)); }));
   await shot(A, "mini.png");
   await wait(2200);
   log((await A.locator("[data-voice-mini]").count()) === 1, "the next one said follows it");

@@ -2588,7 +2588,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             {holding ? (
               <HoldBar elapsed={noteOn ? note.elapsed : voice.elapsed} dragX={dragX} starting={noteOn ? noteState.phase === "starting" : recState.phase === "starting"} />
             ) : lockedRec ? (
-              <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} levels={voice.levels} onDelete={() => {
+              <LockedBar elapsed={recState.phase === "recording" ? voice.elapsed : 0} onDelete={() => {
                 haptic("warning");
                 voice.stop("cancel");
               }} />
