@@ -438,6 +438,7 @@ export const ta: Translation<typeof en> = {
   "timer.7d": "7 நாட்கள்",
   "timer.90d": "90 நாட்கள்",
   "chats.display": "காட்சி",
+  "chats.undoSend": "அனுப்பியதைத் திரும்பப் பெறு",
   "chats.enterSends": "Enter அனுப்பும்",
   "chats.listOpensOn": "உரையாடல் பட்டியல் திறக்கும் இடம்",
   "chats.newChats": "புதிய உரையாடல்கள்",

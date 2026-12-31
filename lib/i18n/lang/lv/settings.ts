@@ -444,6 +444,7 @@ export const lv: Translation<typeof en> = {
   "timer.7d": "7 dienas",
   "timer.90d": "90 dienas",
   "chats.display": "Attēlošana",
+  "chats.undoSend": "Atsaukt sūtīšanu",
   "chats.enterSends": "Enter sūta",
   "chats.listOpensOn": "Tērzēšanu saraksts atveras",
   "chats.newChats": "Jaunas tērzēšanas",

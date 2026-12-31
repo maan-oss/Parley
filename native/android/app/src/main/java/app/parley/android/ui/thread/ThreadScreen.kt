@@ -46,6 +46,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.zIndex
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -813,8 +815,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             }
             // A verified contact's new safety number holds the message box until it is checked (Safety > Hold messages).
             val heldBy = heldNumber(other.takeIf { !listMode && chat?.kind == "direct" && it != meId }, settingsNow.optBoolean("verifiedHold"), keyChanges.size)
+            // The camera of a round video message, over the chat and under the box it is held from.
+            val noteUp = RecordState.of(chatId).let { it.on && it.note }
+            if (!listMode) Box(Modifier.fillMaxSize().zIndex(if (noteUp) 1f else 0f)) { NoteStage(RecordState.of(chatId), remember(chatId) { app.parley.android.data.NoteTake.of(ParleyApp.instance, chatId) }) { (dockH.intValue + dockFloor.below()).toFloat() } }
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
-            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH.intValue = it.height - dockFloor.below() }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()
+            Box(Modifier.align(Alignment.BottomCenter).zIndex(if (noteUp) 2f else 0f).fillMaxWidth().onSizeChanged { dockH.intValue = it.height - dockFloor.below() }.onGloballyPositioned { if (it.isAttached) composerTop.floatValue = it.boundsInWindow().top }.liftsToasts()
                 // Searching, there is nothing to write: the box goes down out of sight, and is back as the search goes.
                 .layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height) { if (!searching || seek.floatValue < 0.96f) p.place(0, 0) } }
                 .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = selK(); val s = if (searching) (seek.floatValue * 1.15f).coerceIn(0f, 1f) else 0f; alpha = ((1f - k * 1.7f).coerceIn(0f, 1f)) * (1f - s); translationY = k * 28.dp.toPx() + s * size.height }) {
@@ -840,7 +845,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     partnerName = other?.let { repo.person(it)?.name } ?: "",
                     iAmBusiness = iAmBusiness,
                     guard = { text, go -> !listMode && sendGuard(chat, messages, text, go) },
-                    onSend = { text ->
+                    onSend = { said ->
+                        val quiet = said.startsWith(SILENT)
+                        val text = said.removePrefix(SILENT)
+                        val moment = Moments.take(chatId)
                         app.parley.android.data.Sounds.sent(runCatching { org.json.JSONObject(chat?.rawJson ?: "{}").optString("tone") }.getOrNull())
                         val (ids, all) = if (group) mentionsIn(text, groupPeople, iAmAdmin) else emptyList<String>() to false
                         val ask = BusinessAsk.asks[chatId]
@@ -848,9 +856,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             // The item asked about goes with these words (meta.product), sealed with them.
                             BusinessAsk.asks.remove(chatId)
                             try { repo.engine.sendKind(chatId, "text", text, org.json.JSONObject().put("product", ask).toString(), replyTo?.id) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")) }
-                        } else if (ids.isNotEmpty() || all) {
-                            try { repo.engine.sendTextMentioning(chatId, text, replyTo?.id, ids, all) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")) }
-                        } else repo.send(chatId, text, replyTo?.id)
+                        } else UndoSend.sent(chatId, repo.send(chatId, text, replyTo?.id, ids, all, quiet, moment) ?: run { app.parley.android.ui.components.Toasts.show(t("thread.native.someNotSent")); null }, text)
                         replyTo = null
                         if (!SendFlight.armed(chatId)) scope.launch { settleToFoot(list) }
                     },
@@ -1427,7 +1433,8 @@ private fun MessageColumn(
                         val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(thumb?.let { ParleyApp.instance.repo.cachedPicture(it.src) }, thumb?.src) {
                             if (value == null && thumb != null) value = ParleyApp.instance.repo.picture(thumb.src)
                         }
-                        ReplyQuote(r, mine, quoteHue, bmp, onJump)
+                        val moment = remember(m.metaJson) { Moments.of(m.metaJson) }
+                        ReplyQuote(r, mine, quoteHue, bmp, moment) { onJump(); if (moment != null) Moments.play(m.chatId, r.messageId, moment) }
                     }
                 },
             ) {
@@ -2066,8 +2073,9 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     androidx.compose.runtime.DisposableEffect(chatId) {
         ComposerWords.text[chatId] = { field.text }
         ComposerWords.clear[chatId] = { setText("") }
+        ComposerWords.put[chatId] = { setText(it) }
         ComposerWords.focus[chatId] = { runCatching { typeHereRef[0]?.requestFocus() } }
-        onDispose { ComposerWords.text.remove(chatId); ComposerWords.clear.remove(chatId); ComposerWords.focus.remove(chatId) }
+        onDispose { ComposerWords.text.remove(chatId); ComposerWords.clear.remove(chatId); ComposerWords.focus.remove(chatId); ComposerWords.put.remove(chatId) }
     }
     // What was typed and not sent stays the chat's draft (composer.tsx): kept a second after the last key, and at once on the way out,
     // so leaving the chat, or the app, loses nothing; and it is there on this person's other devices. Words typed before Edit was
@@ -2102,22 +2110,57 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     LaunchedEffect(editing?.id) { if (editing != null) { if (aside == null) aside = field.text; setText(editing.body) } }
     val context = LocalContext.current
     val density = androidx.compose.ui.platform.LocalDensity.current
+    val measurer = SendPreview.measurer()
     // Where a send leaves from (SendFlight): the words' field, the pill around it, the recording bar.
     val fieldAt = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
     val pillAt = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
-    val recorder = remember { app.parley.android.data.VoiceRecorder(context) }
-    var recording by remember { mutableStateOf(false) }
+    // Saying something instead (Recording.kt): a voice or a round video, in pieces kept as they are made. One left unsent, by leaving
+    // the chat, a call or a closed app, waits here paused.
+    val rs = remember(chatId) { RecordState.of(chatId) }
+    val canNote = repo.chat(chatId) != null
+    val voiceTake = remember(chatId) { app.parley.android.data.VoiceTake(context.applicationContext, chatId) }
+    val noteTake = remember(chatId) { app.parley.android.data.NoteTake.of(context, chatId) }
+    val take: Take = if (rs.note) noteTake else voiceTake
+    val recording = rs.on
     val feel = LocalHapticFeedback.current
-    fun startRecording() {
-        if (recorder.start()) {
-            recording = true
-            app.parley.android.data.Sounds.ui("record")
-            feel.performHapticFeedback(HapticFeedbackType.LongPress)
-            repo.engine.typing(chatId, "recording")
+    val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    noteTake.attach(owner)
+    fun pauseTake() {
+        if (!rs.live) return
+        take.pause()
+        repo.typing(chatId, false)
+        rs.from = 0f; rs.to = 1f
+        rs.phase = RecPhase.Review
+    }
+    fun begin(locked: Boolean): Boolean {
+        rs.once = false; rs.from = 0f; rs.to = 1f
+        if (!take.start()) return false
+        app.parley.android.data.Sounds.ui("record")
+        repo.engine.typing(chatId, if (rs.note) "recordingVideo" else "recording")
+        focus.clearFocus()
+        if (locked) rs.phase = RecPhase.Locked
+        return true
+    }
+    // Asked for once; a finger can't be kept on the key through the question, so it is held again after it.
+    val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()) { got -> if (got.values.all { it }) rs.hint++ }
+    fun allowed(): Boolean {
+        val need = listOfNotNull(android.Manifest.permission.RECORD_AUDIO, if (rs.note) android.Manifest.permission.CAMERA else null).filter { androidx.core.content.ContextCompat.checkSelfPermission(context, it) != android.content.pm.PackageManager.PERMISSION_GRANTED }
+        if (need.isNotEmpty()) askMic.launch(need.toTypedArray())
+        return need.isEmpty()
+    }
+    androidx.compose.runtime.DisposableEffect(chatId) {
+        voiceTake.onInterrupted = { pauseTake() }
+        noteTake.onInterrupted = { pauseTake() }
+        noteTake.onFull = { rs.from = 0f; rs.to = 1f; if (rs.live) rs.phase = RecPhase.Review }
+        noteTake.onFail = { rs.phase = RecPhase.Idle; app.parley.android.ui.components.Toasts.show(t("media.scan.noCamera")) }
+        if (rs.phase == RecPhase.Idle) { if (voiceTake.restore()) { rs.note = false; rs.phase = RecPhase.Review } else if (canNote && noteTake.restore()) { rs.note = true; rs.phase = RecPhase.Review } }
+        onDispose {
+            if (rs.live) { take.pause(); repo.typing(chatId, false) }
+            noteTake.stopPlaying()
+            rs.phase = RecPhase.Idle
         }
     }
-    val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> if (ok) startRecording() }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { recorder.cancel() } }
+    androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_STOP) { if (rs.live) pauseTake() }
     var lastTyping by remember { mutableLongStateOf(0L) }
     // The sticker panel opens in the keyboard's place (and the keyboard in its place), as WhatsApp's does.
     var panel by remember { mutableStateOf(false) }
@@ -2128,6 +2171,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     val toKeys = remember { booleanArrayOf(false) }
     // Replying (a swipe, or Reply in a held message's menu) puts the cursor in the box with the keys up, ready to type.
     LaunchedEffect(replyTo?.id) {
+        Moments.choose(chatId, replyTo)
         if (replyTo == null) return@LaunchedEffect
         delay(90)
         if (panel || attachOpen) toKeys[0] = true
@@ -2182,22 +2226,35 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         // microphone's key turns into the send key, all on one clock, in and out.
         val rec = animateFloatAsState(if (recording) 1f else 0f, Motion.springOf(0.36f), label = "recording")
         val dropVoice = {
-            recorder.cancel()
-            recording = false
+            take.cancel()
+            rs.phase = RecPhase.Idle
             repo.typing(chatId, false)
         }
         val sendVoice = {
-            val done = recorder.finish()
-            recording = false
+            val once = rs.once; val from = rs.from; val to = rs.to; val reply = replyTo?.id; val moment = Moments.take(chatId)
             repo.typing(chatId, false)
-            if (done != null) {
-                // A voice note leaves the pill it was recorded in.
-                SendFlight.armNext(chatId, pillAt[0]?.takeIf { it.isAttached }?.let { SendFlight.Place(it.boundsInWindow(), false) })
-                if (!repo.sendVoice(chatId, done, replyTo?.id)) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
+            // It leaves the pill it was recorded in.
+            SendFlight.armNext(chatId, pillAt[0]?.takeIf { it.isAttached }?.let { SendFlight.Place(it.boundsInWindow(), false) })
+            if (rs.note) repo.sendNote(chatId, noteTake, from, to, reply, moment, once)
+            else {
+                voiceTake.pause()
+                voiceTake.trim(from, to)
+                val done = voiceTake.finish()
+                if (done != null) {
+                    val id = repo.sendVoice(chatId, done, reply, moment, once)
+                    if (id == null) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) else UndoSend.sent(chatId, id)
+                } else rs.hint++
             }
+            rs.phase = RecPhase.Idle
             onCancelReply()
         }
-        androidx.activity.compose.BackHandler(recording) { dropVoice() }
+        val goOn = {
+            take.trim(rs.from, rs.to)
+            rs.from = 0f; rs.to = 1f
+            if (allowed() && take.start()) { rs.phase = RecPhase.Locked; repo.engine.typing(chatId, if (rs.note) "recordingVideo" else "recording") }
+        }
+        androidx.activity.compose.BackHandler(recording) { if (rs.live) pauseTake() else dropVoice() }
+        Box {
         Row(verticalAlignment = Alignment.Bottom) {
             // The + turns into a × as its menu opens, on a spring with a little life (composer.tsx TURN).
             val turn by animateFloatAsState(if (attachOpen) 45f else 0f, Motion.springOf(0.3f, 0.32f), label = "plusTurn")
@@ -2313,31 +2370,57 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         )
                     }
                     }
-                    if (recording || rec.value > 0.01f) VoiceStrip(recorder, { rec.value }, Modifier.align(Alignment.BottomStart))
+                    if (recording || rec.value > 0.01f) {
+                        // Being recorded, or paused to be heard and cut.
+                        var review by remember { mutableStateOf(false) }
+                        if (recording) review = rs.phase == RecPhase.Review
+                        androidx.compose.animation.AnimatedContent(review, Modifier.align(Alignment.BottomStart).fillMaxWidth(), transitionSpec = { (androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(200, 60)) + androidx.compose.animation.scaleIn(Motion.springOf(0.34f), 0.96f)) togetherWith androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(120)) }, label = "take") { paused ->
+                            if (!paused) RecordStrip(rs, take, { rec.value })
+                            else Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.45f * rec.value - 0.45f).coerceIn(0f, 1f) }) { if (rs.note) NoteReview(rs, noteTake) else VoiceReview(rs, voiceTake) }
+                        }
+                    }
                     }
                     val canSend = text.isNotBlank() || (staged.isNotEmpty() && editing == null)
                     // One key: its metal stays, and only the mark on it turns from the microphone to the arrow (or the tick), and back.
                     val face = if (recording) 3 else if (editing != null && canSend) 2 else if (canSend) 1 else 0
+                        val held = face == 0 || rs.phase == RecPhase.Held
+                        val direct = repo.chat(chatId)?.let { it.kind == "direct" && it.otherId != repo.me.value?.id } == true
                         Box(
                             Modifier.size(40.dp).metal(c, CircleShape)
-                                .semantics { contentDescription = when (face) { 2 -> t("thread.composer.saveEdit"); 1, 3 -> t("thread.composer.send"); else -> t("thread.voice.record") }; role = androidx.compose.ui.semantics.Role.Button }
-                                .press(scaleTo = 0.92f, haptic = face != 0) {
-                                    if (face == 3) { if (recording) sendVoice() } else if (face != 0) sendWords()
-                                    else if (editing == null) {
-                                        if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) startRecording()
-                                        else askMic.launch(android.Manifest.permission.RECORD_AUDIO)
-                                    }
-                                },
+                                .semantics { contentDescription = when (face) { 2 -> t("thread.composer.saveEdit"); 1, 3 -> t("thread.composer.send"); else -> t(if (rs.note) "thread.videoNote.record" else "thread.voice.record") }; role = androidx.compose.ui.semantics.Role.Button }
+                                .then(
+                                    if (held && editing == null) Modifier.recordKey(rs, canNote, begin = { locked -> allowed() && begin(locked) }, send = sendVoice, drop = dropVoice)
+                                    else Modifier.combinedClickable(
+                                        interactionSource = null, indication = app.parley.android.ui.components.PressLook.of(0.92f), role = androidx.compose.ui.semantics.Role.Button,
+                                        onLongClickLabel = t("thread.send.how"),
+                                        onLongClick = if (face == 1 && staged.isEmpty() && canNote) ({
+                                            feel.performHapticFeedback(HapticFeedbackType.LongPress)
+                                            val said = text.trim()
+                                            sendMenu(chatId, said, { fieldAt[0]?.takeIf { it.isAttached }?.let { SendPreview.home(it.boundsInWindow(), measurer, said, density) } }, direct, replyTo?.id, onSilent = {
+                                                if (!guard(said) { onSend(SILENT + said); emptied(false) }) { onSend(SILENT + said); emptied(false) }
+                                            }, onBooked = onCancelReply) { SendPreview.Face(said) }
+                                        }) else null,
+                                    ) {
+                                        feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        if (face == 3) { if (recording) sendVoice() } else if (face != 0) sendWords()
+                                    },
+                                ),
                             contentAlignment = Alignment.Center,
                         ) {
-                            for ((f, icon) in listOf(0 to Lucide.mic, 1 to app.parley.android.ui.icons.Glyphs.send, 2 to Lucide.check)) {
-                                val here = f == (if (face == 3) 1 else face)
+                            for ((f, icon) in listOf(0 to Lucide.mic, 4 to Lucide.video, 1 to app.parley.android.ui.icons.Glyphs.send, 2 to Lucide.check)) {
+                                val here = f == (if (face == 3) 1 else if (face == 0 && rs.note) 4 else face)
                                 val on by animateFloatAsState(if (here) 1f else 0f, Motion.springOf(0.32f), label = "keyFace")
-                                if (here || on > 0.01f) Icon(icon, c.metalText, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.6f * on - 0.6f).coerceIn(0f, 1f); val s = 0.4f + 0.6f * on; scaleX = s; scaleY = s; rotationZ = (if (f == 0) 50f else -50f) * (1f - on) }, size = if (f == 0) 20.dp else 18.dp, stroke = if (f == 0) 1.9f else 2f)
+                                if (here || on > 0.01f) Icon(icon, c.metalText, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.6f * on - 0.6f).coerceIn(0f, 1f); val s = 0.4f + 0.6f * on; scaleX = s; scaleY = s; rotationZ = (if (f == 0 || f == 4) 50f else -50f) * (1f - on) }, size = if (f == 0 || f == 4) 20.dp else 18.dp, stroke = if (f == 0 || f == 4) 1.9f else 2f)
                             }
                         }
                 }
             }
+        }
+        // Over the box without taking any room of their own.
+        Box(Modifier.matchParentSize()) {
+        RecordBloom(rs, take.level, canOnce = canNote, onSend = sendVoice, onPause = { pauseTake() }, onMore = goOn)
+        UndoPill(chatId, Modifier.align(Alignment.TopStart).offset(y = (-46).dp))
+        }
         }
     }
         ComposerDock(
@@ -2379,10 +2462,15 @@ private fun ComposerQuote(q: MessageRow, editing: Boolean, hue: Int, onCancel: (
                 Spacer(Modifier.width(6.dp))
                 Txt(t("thread.composer.editing"), head, weight = FontWeight.SemiBold, maxLines = 1)
             } else Txt(if (q.mine) t("common.you") else q.senderName.ifEmpty { t("common.unknown") }, head, color = app.parley.android.ui.theme.nameInk(hue, c.dark), weight = FontWeight.SemiBold, maxLines = 1)
+            val moment = Moments.at[q.chatId]
+            Row(verticalAlignment = Alignment.CenterVertically) {
             Txt(
-                if (editing || q.kind == "text") q.body.replace('\n', ' ') else q.body.ifEmpty { app.parley.android.ui.chats.previewText(q.kind, "") },
+                if (editing || q.kind == "text") q.body.replace('\n', ' ') else q.body.ifEmpty { if (q.kind == "voice") t("thread.preview.voice") else if (app.parley.android.data.VoicePlayer.isNote(q.metaJson)) t("thread.preview.videoNote") else app.parley.android.ui.chats.previewText(q.kind, "") },
                 P.type.footnote.copy(fontSize = 13.sp, lineHeight = 16.25.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.padding(top = 2.dp),
             )
+            // To this moment of it; pressed, to all of it.
+            if (!editing && moment != null) { Spacer(Modifier.width(7.dp)); MomentMark(moment, c.foreground, Modifier.padding(top = 2.dp).semantics { contentDescription = Moments.text(moment) }.press(scaleTo = 0.94f) { Moments.at.remove(q.chatId) }) }
+            }
         }
         Spacer(Modifier.width(10.dp))
         Box(Modifier.size(28.dp).clip(CircleShape).semantics { contentDescription = t("common.cancel"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f, onClick = onCancel), contentAlignment = Alignment.Center) {
@@ -2429,45 +2517,6 @@ private fun StillSticker(id: String, onClick: () -> Unit) {
     }
     Box(Modifier.aspectRatio(1f).padding(6.dp).flightTile().press(scaleTo = 0.9f, haptic = true, onClick = onClick), contentAlignment = Alignment.Center) {
         bmp?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize()) }
-    }
-}
-
-/** A voice being recorded, in the composer's pill in place of the words (`k` 0 to 1): how long so far, and the voice as it is heard. */
-@Composable
-private fun VoiceStrip(recorder: app.parley.android.data.VoiceRecorder, k: () -> Float, modifier: Modifier = Modifier) {
-    val c = P.colors
-    val elapsed by recorder.elapsedMs.collectAsStateWithLifecycle()
-    val level by recorder.level.collectAsStateWithLifecycle()
-    val bars = remember { androidx.compose.runtime.mutableStateListOf<Float>() }
-    LaunchedEffect(elapsed) {
-        bars.add(level.coerceIn(0.08f, 1f))
-        if (bars.size > 48) bars.removeAt(0)
-    }
-    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "rec")
-    val dot = pulse.animateFloat(0.35f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600), androidx.compose.animation.core.RepeatMode.Reverse), label = "dot")
-    Row(
-        modifier.fillMaxWidth().height(40.dp)
-            // Nothing under it is pressed through it.
-            .pointerInput(Unit) { detectTapGestures { } }
-            .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val on = k(); alpha = (1.45f * on - 0.45f).coerceIn(0f, 1f); translationX = 18.dp.toPx() * (1f - on) }.padding(start = 12.dp, end = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(Modifier.size(9.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = dot.value; val s = k().coerceIn(0f, 1f); scaleX = s; scaleY = s }.clip(CircleShape).background(c.destructive))
-        Spacer(Modifier.width(9.dp))
-        Txt("%d:%02d".format(elapsed / 60000, (elapsed / 1000) % 60), P.type.callout.copy(fontFeatureSettings = "tnum"), color = c.foreground, weight = FontWeight.Medium)
-        Spacer(Modifier.width(12.dp))
-        androidx.compose.foundation.Canvas(Modifier.weight(1f).height(26.dp)) {
-            val n = 48
-            val gap = 2.dp.toPx()
-            val w = (size.width - gap * (n - 1)) / n
-            val start = n - bars.size
-            // A quiet line of dots where nothing has been said yet, the voice coming in over it from the key's side.
-            for (x in 0 until n) {
-                val v = if (x < start) 0f else bars[x - start]
-                val h = maxOf(w, v * size.height)
-                drawRoundRect(c.foreground.copy(alpha = if (x < start) 0.18f else 0.7f), topLeft = androidx.compose.ui.geometry.Offset(x * (w + gap), (size.height - h) / 2), size = androidx.compose.ui.geometry.Size(w, h), cornerRadius = androidx.compose.ui.geometry.CornerRadius(w / 2))
-            }
-        }
     }
 }
 
@@ -2753,5 +2802,35 @@ private fun UnreadLine(count: Int, onSummarize: (() -> Unit)? = null) {
             Txt(words, P.type.caption.copy(fontSize = 12.sp), color = c.metalText, weight = FontWeight.SemiBold)
         }
         Box(Modifier.weight(1f).height(1.dp).background(c.foreground.copy(alpha = 0.1f)))
+    }
+}
+
+/** Before words on their way out: they go with no sound at the other end. Never part of what is sent. */
+private const val SILENT = "\u0000quiet\u0000"
+
+/** The words of the message box as the message they will be, for the send key's menu to hold up. */
+private object SendPreview {
+    private val wide = 296.dp
+    private val style @Composable get() = P.type.body.copy(fontSize = 15.5.sp, lineHeight = 22.sp)
+
+    @Composable
+    fun measurer(): (String, Int) -> androidx.compose.ui.unit.IntSize {
+        val m = androidx.compose.ui.text.rememberTextMeasurer(2)
+        val s = style
+        return { words, most -> m.measure(words, s, maxLines = 6, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, constraints = androidx.compose.ui.unit.Constraints(maxWidth = most)).size }
+    }
+
+    /** Its box in the window, over where the words are being written. */
+    fun home(field: androidx.compose.ui.geometry.Rect, measure: (String, Int) -> androidx.compose.ui.unit.IntSize, words: String, density: androidx.compose.ui.unit.Density): androidx.compose.ui.geometry.Rect = with(density) {
+        val at = measure(words, (wide - 24.dp).roundToPx())
+        androidx.compose.ui.geometry.Rect(androidx.compose.ui.geometry.Offset(field.left - 12.dp.toPx(), field.bottom - at.height - 7.dp.toPx()), androidx.compose.ui.geometry.Size(at.width + 24.dp.toPx() + 2f, at.height + 14.dp.toPx()))
+    }
+
+    @Composable
+    fun Face(words: String) {
+        val c = P.colors
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomEnd = 6.dp, bottomStart = 20.dp)).background(c.bubbleOut).padding(horizontal = 12.dp, vertical = 7.dp)) {
+            Txt(words, style, color = c.bubbleOutText, maxLines = 6)
+        }
     }
 }

@@ -438,6 +438,7 @@ export const ky: Translation<typeof en> = {
   "timer.7d": "7 күн",
   "timer.90d": "90 күн",
   "chats.display": "Көрсөтүү",
+  "chats.undoSend": "Жөнөтүүнү кайтаруу",
   "chats.enterSends": "Enter жөнөтөт",
   "chats.listOpensOn": "Чаттар тизмеси ачылат",
   "chats.newChats": "Жаңы чаттар",

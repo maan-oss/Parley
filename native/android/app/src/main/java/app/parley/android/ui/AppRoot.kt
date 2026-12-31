@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.draw.drawWithContent
@@ -49,7 +50,12 @@ fun AppRoot() {
     val menu = app.parley.android.ui.components.Menus.up || app.parley.android.ui.components.Popovers.up || app.parley.android.ui.components.Dialogs.open || app.parley.android.ui.components.Toasts.list.isNotEmpty()
     Box(Modifier.fillMaxSize().ground(P.colors).then(app.parley.android.ui.components.Popovers.guard).then(app.parley.android.ui.components.Menus.touches)) {
         // While a call is folded away, the app stands in a coloured frame with the call across its top (Frame.kt).
-        val barShown = signedIn && app.parley.android.calls.callBarShown()
+        val callShown = signedIn && app.parley.android.calls.callBarShown()
+        // Or what is still playing after its chat was left (MiniPlayer.kt), on the app's own ground.
+        val saysOn = signedIn && !callShown && app.parley.android.ui.components.MiniPlayer.shown()
+        val barShown = callShown || saysOn
+        val plain = remember { booleanArrayOf(false) }
+        if (barShown) plain[0] = saysOn
         // Everything a menu, a question or a notice can lie over, drawers included.
         Box(Modifier.fillMaxSize().then(if (menu) Modifier.glassSource(behind) else Modifier)) {
         // A drawer is glass over everything else (Sheets.kt), so what it is over is kept while one is up.
@@ -58,7 +64,7 @@ fun AppRoot() {
         // A plan's page, once open, hides everything under it: that isn't drawn meanwhile, nor any of its glass.
         val under = androidx.compose.runtime.remember { androidx.compose.runtime.derivedStateOf { app.parley.android.ui.chats.PlanOverlay.covers } }
         androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.components.LocalUnder provides under) {
-        app.parley.android.ui.components.Framed(barShown, { app.parley.android.calls.CallBarHost() }) {
+        app.parley.android.ui.components.Framed(barShown, { if (plain[0]) app.parley.android.ui.components.MiniPlayer.Bar() else app.parley.android.calls.CallBarHost() }, plain = plain[0]) {
         AnimatedContent(signedIn, modifier = Modifier.drawWithContent { if (!under.value) drawContent() }, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
         }

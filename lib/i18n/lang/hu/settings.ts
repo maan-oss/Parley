@@ -438,6 +438,7 @@ export const hu: Translation<typeof en> = {
   "timer.7d": "7 nap",
   "timer.90d": "90 nap",
   "chats.display": "Megjelenítés",
+  "chats.undoSend": "Küldés visszavonása",
   "chats.enterSends": "Az Enter küld",
   "chats.listOpensOn": "A csevegéslista ezzel nyílik meg",
   "chats.newChats": "Új csevegések",

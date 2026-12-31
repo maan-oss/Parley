@@ -116,7 +116,7 @@ object Accounts {
     /** The first account's things, kept in the files folder itself: its database and files, not the other accounts' folders. */
     private fun dropRootData(context: Context) {
         context.filesDir.listFiles()?.filter { it.name != "accounts" }?.forEach { f ->
-            if (f.name.startsWith("parley.db") || f.name == "outbox" || f.name == "media" || f.name == "cache") runCatching { f.deleteRecursively() }
+            if (f.name.startsWith("parley.db") || f.name == "outbox" || f.name == "drafts" || f.name == "media" || f.name == "cache") runCatching { f.deleteRecursively() }
         }
     }
 

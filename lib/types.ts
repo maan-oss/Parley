@@ -273,6 +273,8 @@ export interface Meta {
   viewOnce?: boolean;
   // Sent without sound: its alert comes quietly, with no tone or buzz.
   silent?: boolean;
+  // The second of the voice or video message this answers: the quote shows it, and pressed, plays from there. Sealed.
+  replyAt?: number;
   // Who has opened a view once photo or video. A recipient's copy holds their own open; the sender's holds everyone's.
   openedBy?: Id[];
   // Who has asked to see it again: their own copy holds their ask, the sender's everyone's. Sent again (as a new message, once),
@@ -859,6 +861,8 @@ export interface Settings {
   readReceipts: boolean;
   typingIndicator: boolean;
   enterToSend: boolean;
+  // Undo for a few seconds after sending (lib/message-policy.ts UNDO_SHOWN_MS). Off when false; missing means on.
+  undoSend?: boolean;
   // Someone who has this account's phone number can find it by that number (contacts, search). Off unless turned on: the
   // number is proved at sign-up and otherwise kept hidden (lib/server/phone-proof.ts).
   findByNumber?: boolean;

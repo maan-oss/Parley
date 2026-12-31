@@ -68,6 +68,8 @@ fun BarMarks(light: Boolean) {
 
 /** How far the app is in its frame, 0 to 1: a page in it starts under the frame's bar, clear of the phone's own bars. */
 private val LocalFramed = compositionLocalOf<State<Float>> { mutableStateOf(0f) }
+/** Whether what is over the app is only a bar on its own ground, with no frame round it (MiniPlayer). */
+private val LocalPlainFrame = compositionLocalOf { false }
 
 /** The room a page leaves for the phone's status bar. */
 @Composable
@@ -75,23 +77,23 @@ fun pageTop(): Dp = WindowInsets.statusBars.asPaddingValues().calculateTopPaddin
 
 /** The room a page leaves for the phone's own keys at the foot. */
 @Composable
-fun pageFoot(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() * (1f - LocalFramed.current.value)
+fun pageFoot(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() * (if (LocalPlainFrame.current) 1f else 1f - LocalFramed.current.value)
 
 /** What the frame takes from a page's height besides. */
 @Composable
-fun framedRoom(): Dp = (FRAME_BAR + FRAME_EDGE) * LocalFramed.current.value
+fun framedRoom(): Dp = (if (LocalPlainFrame.current) MiniPlayer.TALL else FRAME_BAR + FRAME_EDGE) * LocalFramed.current.value
 
-/** The app, drawn in from the window's edges to a rounded sheet in a frame while [on], with [bar] across the frame's top. */
+/** The app, drawn in from the window's edges to a rounded sheet in a frame while [on], with [bar] across the frame's top. [plain]: only moved down, under a bar on its own ground. */
 @Composable
-fun Framed(on: Boolean, bar: @Composable () -> Unit, content: @Composable () -> Unit) {
+fun Framed(on: Boolean, bar: @Composable () -> Unit, plain: Boolean = false, content: @Composable () -> Unit) {
     val c = P.colors
     val still = app.parley.android.ui.theme.LocalReduceMotion.current
     val k = animateFloatAsState(if (on) 1f else 0f, if (still) tween(0) else tween(340, easing = Motion.Push), label = "frame")
     val shown by remember { androidx.compose.runtime.derivedStateOf { k.value > 0f } }
     val look = remember(c) { FrameLook(c) }
-    if (on) FrameMarks(look)
-    Box(Modifier.fillMaxSize().drawBehind { if (k.value > 0f) drawRect(look.fill, alpha = (k.value * 2.5f).coerceAtMost(1f)) }) {
-        Sheet(k, shown, content)
+    if (on && !plain) FrameMarks(look)
+    Box(Modifier.fillMaxSize().drawBehind { if (k.value > 0f && !plain) drawRect(look.fill, alpha = (k.value * 2.5f).coerceAtMost(1f)) }) {
+        Sheet(k, shown, plain, content)
         if (shown) Box(Modifier.layout { m, cons ->
             val p = m.measure(cons)
             layout(p.width, p.height) { p.placeWithLayer(0, (-(1f - k.value) * p.height * 0.6f).roundToInt()) { alpha = ((k.value - 0.3f) / 0.7f).coerceIn(0f, 1f) } }
@@ -100,12 +102,12 @@ fun Framed(on: Boolean, bar: @Composable () -> Unit, content: @Composable () -> 
 }
 
 @Composable
-private fun Sheet(k: State<Float>, shown: Boolean, content: @Composable () -> Unit) {
+private fun Sheet(k: State<Float>, shown: Boolean, plain: Boolean, content: @Composable () -> Unit) {
     val density = LocalDensity.current
     val top = WindowInsets.statusBars.getTop(density)
-    val foot = WindowInsets.navigationBars.getBottom(density)
-    val edge = with(density) { FRAME_EDGE.roundToPx() }
-    val bar = with(density) { FRAME_BAR.roundToPx() }
+    val foot = if (plain) 0 else WindowInsets.navigationBars.getBottom(density)
+    val edge = if (plain) 0 else with(density) { FRAME_EDGE.roundToPx() }
+    val bar = with(density) { (if (plain) MiniPlayer.TALL else FRAME_BAR).roundToPx() }
     val v = if (shown) k.value else 0f
     val used = WindowInsets(0, (top * v).roundToInt(), 0, ((foot + edge) * v).roundToInt())
     Box(
@@ -117,7 +119,7 @@ private fun Sheet(k: State<Float>, shown: Boolean, content: @Composable () -> Un
                 val p = m.measure(cons.copy(minWidth = 0, minHeight = 0, maxWidth = (cons.maxWidth - 2 * side).coerceAtLeast(0), maxHeight = (cons.maxHeight - over - under).coerceAtLeast(0)))
                 layout(cons.maxWidth, cons.maxHeight) { p.place(side, over) }
             }
-            .then(if (v > 0f) Modifier.clip(RoundedCornerShape(FRAME_ROUND * v)).ground(P.colors) else Modifier)
+            .then(if (v > 0f && !plain) Modifier.clip(RoundedCornerShape(FRAME_ROUND * v)).ground(P.colors) else Modifier)
             .consumeWindowInsets(used),
-    ) { CompositionLocalProvider(LocalFramed provides k) { content() } }
+    ) { CompositionLocalProvider(LocalFramed provides k, LocalPlainFrame provides plain) { content() } }
 }

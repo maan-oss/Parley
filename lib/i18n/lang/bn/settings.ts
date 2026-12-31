@@ -438,6 +438,7 @@ export const bn: Translation<typeof en> = {
   "timer.7d": "7 দিন",
   "timer.90d": "90 দিন",
   "chats.display": "প্রদর্শন",
+  "chats.undoSend": "পাঠানো ফিরিয়ে নিন",
   "chats.enterSends": "Enter পাঠায়",
   "chats.listOpensOn": "চ্যাট তালিকা খোলে",
   "chats.newChats": "নতুন চ্যাট",

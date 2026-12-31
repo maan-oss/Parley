@@ -767,6 +767,8 @@ fun ChatSettingsScreen(nav: Navigator) {
             app.parley.android.ui.components.GroupTitle(t("settings.chats.display"))
             Group { ToggleRow(t("settings.chats.enterSends"), on = s.optBoolean("enterToSend"), icon = Lucide.cornerDownLeft, last = true) { set(JSONObject().put("enterToSend", it)) } }
         }
+        // For a few seconds after sending, a message can be taken back with nothing left in its place (Moments.kt UndoSend).
+        Group { ToggleRow(t("settings.chats.undoSend"), on = s.optBoolean("undoSend", true), icon = Lucide.undo2, last = true) { set(JSONObject().put("undoSend", it)) } }
         app.parley.android.ui.components.GroupTitle(t("settings.chats.listOpensOn"))
         app.parley.android.ui.components.Segmented(
             listOf("all" to t("chats.filter.all"), "unread" to t("chats.filter.unread"), "groups" to t("chats.filter.groups"), "personal" to t("chats.filter.personal")),

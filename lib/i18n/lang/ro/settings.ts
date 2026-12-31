@@ -448,6 +448,7 @@ export const ro: Translation<typeof en> = {
   "timer.7d": "7 zile",
   "timer.90d": "90 de zile",
   "chats.display": "Afișare",
+  "chats.undoSend": "Anulează trimiterea",
   "chats.enterSends": "Enter trimite",
   "chats.listOpensOn": "Lista de conversații se deschide la",
   "chats.newChats": "Conversații noi",

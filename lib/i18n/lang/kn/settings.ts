@@ -438,6 +438,7 @@ export const kn: Translation<typeof en> = {
   "timer.7d": "7 ದಿನಗಳು",
   "timer.90d": "90 ದಿನಗಳು",
   "chats.display": "ಪ್ರದರ್ಶನ",
+  "chats.undoSend": "ಕಳುಹಿಸಿದ್ದನ್ನು ಹಿಂಪಡೆಯಿರಿ",
   "chats.enterSends": "Enter ಕಳುಹಿಸುತ್ತದೆ",
   "chats.listOpensOn": "ಚಾಟ್ ಪಟ್ಟಿ ತೆರೆಯುವುದು",
   "chats.newChats": "ಹೊಸ ಚಾಟ್‌ಗಳು",

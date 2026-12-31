@@ -21,7 +21,7 @@ const EVENT_KEYS: &[&str] = &["title", "startsAt", "eventEnds", "allDay", "repea
 /// Meta the server writes itself, never sealed by the sender (lib/e2e/flow.ts SERVER_META).
 const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "askedBy", "resent", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"];
 /// Meta sent in the clear beside the envelope (lib/e2e/envelope.ts CLEAR_META_KEYS).
-const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote", "keep"];
+const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote", "keep", "silent"];
 /// The server refused a message because its keys must reach more devices: sealed again, fresh, and sent again.
 const RESEAL: &[&str] = &["e2e.groupDevices", "e2e.groupRotate", "e2e.directDevices"];
 /// How many parts of a large file go up at once (upload_parted).
@@ -603,6 +603,49 @@ impl Engine {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
+    }
+
+    /// Sends a text with more to it: `more_json` holds "silent" (its alert makes no sound) and "replyAt" (the second of the voice or
+    /// video message it answers).
+    pub fn send_text_more(&self, chat_id: String, body: String, reply_to: Option<String>, mentions: Vec<String>, mention_all: bool, more_json: String) -> Result<String, EngineError> {
+        let more: Value = serde_json::from_str(&more_json).unwrap_or(json!({}));
+        let mut meta = json!({});
+        if b(&more, "silent") {
+            meta["silent"] = json!(true);
+        }
+        if let Some(at) = more.get("replyAt").and_then(|v| v.as_f64()).filter(|v| *v >= 0.0) {
+            meta["replyAt"] = json!(at);
+        }
+        if !mentions.is_empty() {
+            meta["mentions"] = json!(mentions.into_iter().take(64).collect::<Vec<_>>());
+        }
+        if mention_all {
+            meta["mentionAll"] = json!(true);
+        }
+        let id = self.inner.queue_message(&chat_id, "text", body, meta, reply_to)?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// Takes back a message sent a moment ago: gone from everyone's chat with nothing left in its place (lib/message-policy.ts
+    /// UNDO_WINDOW_MS; after that the server says no and it is there again).
+    pub fn undo_send(&self, message_id: String) {
+        let Some((raw, opened)) = self.inner.store.message(&message_id) else { return };
+        if s(&raw, "senderId") != self.inner.copy.read().unwrap().me_id() {
+            return;
+        }
+        let was = json!({ "raw": raw, "opened": opened });
+        self.inner.erased.lock().unwrap().insert(message_id.clone(), false);
+        let going = ["sending", "failed"].contains(&s(&raw, "ticks"));
+        if going {
+            self.inner.drop_outbox(&message_id);
+        }
+        let _ = self.inner.store.delete_message(&message_id);
+        self.inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+        self.inner.notify(EngineEvent::ChatsChanged);
+        // One still on its way may have got there: the server is told either way, and one it never had is no matter.
+        self.inner.queue_op(json!({ "type": "delete", "messageId": message_id, "forEveryone": true, "undo": true }), was);
     }
 
     /// Books a text to go later (provider.tsx scheduleSend): sealed now for every device in the chat, kept by the server and sent
@@ -4275,7 +4318,7 @@ impl Inner {
         }
         let mut erased = self.erased.lock().unwrap().clone();
         for e in self.ops.lock().unwrap().iter().filter(|e| s(&e["op"], "type") == "delete") {
-            erased.insert(s(&e["op"], "messageId").to_string(), b(&e["op"], "forEveryone"));
+            erased.insert(s(&e["op"], "messageId").to_string(), b(&e["op"], "forEveryone") && !b(&e["op"], "undo"));
         }
         if erased.is_empty() {
             return;

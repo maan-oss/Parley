@@ -39,7 +39,7 @@ import { hasOpened, isViewOnceMedia, recordOpen, registerViewOnce, viewOnceByMes
 import { mediaUnusable, removeMedia } from "./uploads";
 import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
 import { strictBeforeOk } from "../strict-mode";
-import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
+import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, UNDO_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
 import { LOCAL_OPS, type Op } from "../ops";
 import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS, cleanListLook, cleanRules } from "../folders";
 import { MAX_LABELS, cleanLabel, cleanQuickReplies, type ChatLabel } from "../business";
@@ -1096,7 +1096,7 @@ async function checkViewOnce(actor: string, message: Message): Promise<ErrorCode
     delete message.meta.preview;
     return null;
   }
-  if (message.kind !== "image" && message.kind !== "video") return "media.viewOnceOnlyMedia";
+  if (message.kind !== "image" && message.kind !== "video" && message.kind !== "voice") return "media.viewOnceOnlyMedia";
   const id = mediaIdOf(message.meta.src);
   const owner = id ? await one<{ owner_id: string }>("SELECT owner_id FROM media WHERE id = ?", [id]) : undefined;
   if (!id || owner?.owner_id !== actor) return "media.photoNotUploaded";
@@ -1180,6 +1180,7 @@ async function commitShared(actor: string, op: Op, clientId: string): Promise<Re
   const age = Date.now() - found.message.createdAt;
   // An event is moved whenever its day changes, so its maker can change it for as long as it is there.
   if (op.type === "edit" && age > EDIT_WINDOW_MS && found.message.kind !== "event") return failure("message.editWindowClosed");
+  if (op.type === "delete" && op.undo && (op.undo !== true || !op.forEveryone || found.message.senderId !== actor || age > UNDO_WINDOW_MS)) return failure("message.unsendWindowClosed");
   if (op.type === "delete" && op.forEveryone) {
     if (found.message.senderId !== actor) {
       // A moderator too, but not on what an admin wrote.
@@ -1473,7 +1474,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   }
   if (patch.mediaCleanup !== undefined && !CLEANUPS.includes(patch.mediaCleanup)) return "settings.unavailable";
   if (patch.mediaQuality !== undefined && patch.mediaQuality !== "standard" && patch.mediaQuality !== "hd") return "settings.unavailable";
-  for (const k of ["keepArchived", "showUpdates", "statusArchive", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard", "findByNumber", "pictureList"] as const) {
+  for (const k of ["keepArchived", "showUpdates", "statusArchive", "linkPreviews", "voiceTranscripts", "lockedChatsInList", "silenceUnknownCalls", "fullQualityPhotos", "lessDataCalls", "protectCallIp", "allowCameraEffects", "securityAlerts", "darkBlack", "mediaStrangersTap", "verifiedHold", "haptics", "scamShield", "sendGuard", "findByNumber", "pictureList", "undoSend"] as const) {
     if (patch[k] !== undefined && typeof patch[k] !== "boolean") return "settings.unavailable";
   }
   if (patch.callScreening !== undefined && !["never", "ask", "silence"].includes(patch.callScreening)) return "settings.unavailable";

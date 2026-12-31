@@ -438,6 +438,7 @@ export const af: Translation<typeof en> = {
   "timer.7d": "7 dae",
   "timer.90d": "90 dae",
   "chats.display": "Vertoning",
+  "chats.undoSend": "Ontdoen stuur",
   "chats.enterSends": "Enter stuur",
   "chats.listOpensOn": "Kletslys open op",
   "chats.newChats": "Nuwe kletse",

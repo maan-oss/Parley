@@ -438,6 +438,7 @@ export const rw: Translation<typeof en> = {
   "timer.7d": "Iminsi 7",
   "timer.90d": "Iminsi 90",
   "chats.display": "Erekana",
+  "chats.undoSend": "Subiza inyuma ibyoherejwe",
   "chats.enterSends": "Enter yohereza",
   "chats.listOpensOn": "Urutonde rw’ibiganiro rufungukira kuri",
   "chats.newChats": "Ibiganiro bishya",

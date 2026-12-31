@@ -438,6 +438,7 @@ export const da: Translation<typeof en> = {
   "timer.7d": "7 dage",
   "timer.90d": "90 dage",
   "chats.display": "Visning",
+  "chats.undoSend": "Fortryd afsendelse",
   "chats.enterSends": "Enter sender",
   "chats.listOpensOn": "Chatlisten åbnes på",
   "chats.newChats": "Nye chats",

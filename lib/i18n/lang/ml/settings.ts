@@ -438,6 +438,7 @@ export const ml: Translation<typeof en> = {
   "timer.7d": "7 ദിവസം",
   "timer.90d": "90 ദിവസം",
   "chats.display": "പ്രദർശനം",
+  "chats.undoSend": "അയച്ചത് തിരിച്ചെടുക്കുക",
   "chats.enterSends": "Enter അയയ്ക്കും",
   "chats.listOpensOn": "ചാറ്റ് പട്ടിക തുറക്കുന്നത്",
   "chats.newChats": "പുതിയ ചാറ്റുകൾ",

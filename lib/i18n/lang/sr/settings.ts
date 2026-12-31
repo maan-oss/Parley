@@ -448,6 +448,7 @@ export const sr: Translation<typeof en> = {
   "timer.7d": "7 dana",
   "timer.90d": "90 dana",
   "chats.display": "Prikaz",
+  "chats.undoSend": "Опозови слање",
   "chats.enterSends": "Enter šalje",
   "chats.listOpensOn": "Lista razgovora se otvara na",
   "chats.newChats": "Novi razgovori",

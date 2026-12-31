@@ -7,6 +7,11 @@ export const EDIT_WINDOW_MS = 15 * 60_000;
 // A group or channel admin can delete anyone's message for everyone at any time.
 export const UNSEND_WINDOW_MS = 60 * 60 * 60_000;
 
+// Undo, just after sending: for this long a sender can take a message back with nothing left in its place. The button shows for
+// UNDO_SHOWN_MS; the rest is for a slow connection.
+export const UNDO_SHOWN_MS = 5_000;
+export const UNDO_WINDOW_MS = 60_000;
+
 // How long a pinned message stays at the top of its chat.
 export const PIN_DURATIONS = {
   day: 24 * 60 * 60_000,

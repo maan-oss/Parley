@@ -438,6 +438,7 @@ export const nb: Translation<typeof en> = {
   "timer.7d": "7 dager",
   "timer.90d": "90 dager",
   "chats.display": "Visning",
+  "chats.undoSend": "Angre sending",
   "chats.enterSends": "Enter sender",
   "chats.listOpensOn": "Chatlisten åpnes på",
   "chats.newChats": "Nye chatter",

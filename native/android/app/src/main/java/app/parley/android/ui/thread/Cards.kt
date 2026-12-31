@@ -247,7 +247,7 @@ internal fun SongFile(m: MessageRow, song: Song, modifier: Modifier = Modifier, 
     SongCard(
         cover, song.title, song.by, playing, progress = mine?.takeIf { playing || it.progress > 0f }?.progress, durationMs = media.durationMs.toLong(), loading = mine?.loading == true,
         label = t(if (playing) "thread.voice.pause" else "thread.voice.play"), modifier = modifier, onSeek = { VoicePlayer.seek(m.id, it) }, stamp = stamp,
-    ) { VoicePlayer.toggle(context, m.id, media.src, media.mime) }
+    ) { VoicePlayer.toggle(m) }
 }
 
 // ----- Someone on the way -----

@@ -438,6 +438,7 @@ export const ko: Translation<typeof en> = {
   "timer.7d": "7일",
   "timer.90d": "90일",
   "chats.display": "화면 표시",
+  "chats.undoSend": "보내기 취소",
   "chats.enterSends": "Enter로 보내기",
   "chats.listOpensOn": "채팅 목록을 여는 위치",
   "chats.newChats": "새 채팅",

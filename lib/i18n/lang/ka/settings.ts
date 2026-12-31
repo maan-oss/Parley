@@ -445,6 +445,7 @@ export const ka: Translation<typeof en> = {
   "timer.7d": "7 დღე",
   "timer.90d": "90 დღე",
   "chats.display": "ჩვენება",
+  "chats.undoSend": "გაგზავნის გაუქმება",
   "chats.enterSends": "Enter აგზავნის",
   "chats.listOpensOn": "ჩატების სია იხსნება",
   "chats.newChats": "ახალი ჩატები",

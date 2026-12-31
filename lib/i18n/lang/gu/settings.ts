@@ -439,6 +439,7 @@ export const gu: Translation<typeof en> = {
   "timer.7d": "7 દિવસ",
   "timer.90d": "90 દિવસ",
   "chats.display": "ડિસ્પ્લે",
+  "chats.undoSend": "મોકલેલું પાછું લો",
   "chats.enterSends": "Enter થી મોકલો",
   "chats.listOpensOn": "ચૅટ લિસ્ટ આ પર ખુલે છે",
   "chats.newChats": "નવી ચૅટ",

@@ -440,6 +440,7 @@ export const pt: Translation<typeof en> = {
   "timer.7d": "7 dias",
   "timer.90d": "90 dias",
   "chats.display": "Exibição",
+  "chats.undoSend": "Desfazer envio",
   "chats.enterSends": "Enter envia",
   "chats.listOpensOn": "A lista de conversas abre em",
   "chats.newChats": "Novas conversas",

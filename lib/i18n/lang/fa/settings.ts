@@ -438,6 +438,7 @@ export const fa: Translation<typeof en> = {
   "timer.7d": "۷ روز",
   "timer.90d": "۹۰ روز",
   "chats.display": "نمایش",
+  "chats.undoSend": "لغو ارسال",
   "chats.enterSends": "Enter ارسال کند",
   "chats.listOpensOn": "فهرست گفتگوها باز می‌شود روی",
   "chats.newChats": "گفتگوهای جدید",

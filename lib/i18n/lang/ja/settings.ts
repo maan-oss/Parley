@@ -438,6 +438,7 @@ export const ja: Translation<typeof en> = {
   "timer.7d": "7 日",
   "timer.90d": "90 日",
   "chats.display": "表示",
+  "chats.undoSend": "送信を取り消す",
   "chats.enterSends": "Enter で送信",
   "chats.listOpensOn": "チャット一覧を開くとき",
   "chats.newChats": "新しいチャット",

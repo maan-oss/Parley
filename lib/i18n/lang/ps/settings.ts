@@ -438,6 +438,7 @@ export const ps: Translation<typeof en> = {
   "timer.7d": "۷ ورځې",
   "timer.90d": "۹۰ ورځې",
   "chats.display": "ښودل",
+  "chats.undoSend": "لېږل بېرته واخلئ",
   "chats.enterSends": "Enter لیږي",
   "chats.listOpensOn": "د چټونو لیست پرانیستل کېږي پر",
   "chats.newChats": "نوې چټونه",

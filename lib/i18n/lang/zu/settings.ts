@@ -438,6 +438,7 @@ export const zu: Translation<typeof en> = {
   "timer.7d": "Izinsuku ezingu-7",
   "timer.90d": "Izinsuku ezingu-90",
   "chats.display": "Ukubonisa",
+  "chats.undoSend": "Hlehlisa ukuthumela",
   "chats.enterSends": "Enter ithumela",
   "chats.listOpensOn": "Uhlu lwezingxoxo luvula ku",
   "chats.newChats": "Izingxoxo ezintsha",

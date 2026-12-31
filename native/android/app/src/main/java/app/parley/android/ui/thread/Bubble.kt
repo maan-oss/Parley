@@ -235,6 +235,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
         { BubbleHeader(m, showName, mine) }
     } else null
     androidx.compose.runtime.CompositionLocalProvider(LocalReadTone provides if (mine) c.readOnOut else c.read) {
+        if (m.kind == "video" && m.media.isNotEmpty() && !m.waiting && !m.viewOnce && app.parley.android.data.VoicePlayer.isNote(m.metaJson)) return@CompositionLocalProvider NoteBubble(m, time, maxWidth, header, modifier)
         if (jumbo > 0) return@CompositionLocalProvider JumboBody(m, jumbo, time, header, modifier)
         val hasMedia = m.media.isNotEmpty() && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
         val isGif = hasMedia && (m.kind == "video" || m.kind == "image") && remember(m.metaJson) { m.metaJson.contains("\"gif\":true") }
@@ -479,7 +480,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
 
 /** A message's time, coming in as the message flies up from where it was sent. */
 @Composable
-private fun Modifier.rises(): Modifier { val p = LocalFlightProbe.current ?: return this; return graphicsLayer { alpha = p.rise() } }
+internal fun Modifier.rises(): Modifier { val p = LocalFlightProbe.current ?: return this; return graphicsLayer { alpha = p.rise() } }
 
 /** A small mark before the time: put on or taken off, its room opens or closes as it grows or goes, so the time slides over rather than jumping. */
 @Composable
@@ -606,11 +607,11 @@ internal fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String
  * and runs into the top of the reply. Up to two lines of it, and a thumbnail for a photo or video.
  */
 @Composable
-fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb: Bitmap?, onJump: () -> Unit) {
+fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb: Bitmap?, moment: Int? = null, onJump: () -> Unit) {
     val c = P.colors
     val own = r.mine
     val name = if (own) t("common.you") else r.senderName.ifEmpty { t("common.unknown") }
-    val line = r.text.ifEmpty { previewText(r.kind, "") }
+    val line = r.text.ifEmpty { if (r.kind == "voice") t("thread.preview.voice") else previewText(r.kind, "") }
     val shape = RoundedCornerShape(16.dp)
     val face = if (own) c.bubbleOut else c.bubbleIn
     val ink = if (own) c.bubbleOutText else c.foreground
@@ -662,6 +663,7 @@ fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb
                         Spacer(Modifier.width(4.dp))
                     }
                     Txt(line, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = tone, maxLines = 2)
+                    if (moment != null) { Spacer(Modifier.width(6.dp)); MomentMark(moment, tone) }
                 }
             }
             if (thumb != null) {
@@ -690,7 +692,7 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
     Column(Modifier.width(270.dp)) {
     Row(Modifier.padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp).width(250.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(
-            Modifier.size(40.dp).clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.12f)).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(context, m.id, media.src, media.mime) }) },
+            Modifier.size(40.dp).clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.12f)).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(m) }) },
             contentAlignment = Alignment.Center,
         ) {
             when {
@@ -733,7 +735,7 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
                     val speed by app.parley.android.data.VoicePlayer.speed.collectAsState()
                     Spacer(Modifier.width(8.dp))
                     Box(
-                        Modifier.clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = t("thread.voice.speed", "speed" to "").trim() }.pointerInput(Unit) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
+                        Modifier.clip(CircleShape).background(app.parley.android.ui.theme.shade(fg, 0.14f)).semantics { contentDescription = t("thread.voice.speed", "speed" to "").trim() }.pointerInput(Unit) { detectTapGestures(onLongPress = { speedMenu() }, onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
                     ) { Txt(if (speed == 1.5f) "1.5×" else "${speed.toInt()}×", P.type.caption.copy(fontSize = 11.sp), color = fg, weight = FontWeight.SemiBold) }
                 }
                 Spacer(Modifier.weight(1f))
@@ -1099,12 +1101,13 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
     val wanted = m.mine && !sentAgain && (asks?.length() ?: 0) > 0
     val noun = when {
         m.kind == "text" -> t("media.viewOnce.textNoun")
+        m.kind == "voice" -> t("thread.preview.voice")
         m.kind != "video" -> t("thread.preview.photo")
         details.optBoolean("videoNote") -> t("thread.preview.videoNote")
         else -> t("thread.preview.video")
     }
     val canOpen = !m.mine && !m.onceOpened
-    val label = t(when (m.kind) { "text" -> "media.viewOnce.openText"; "video" -> "media.viewOnce.openVideo"; else -> "media.viewOnce.openPhoto" })
+    val label = t(when (m.kind) { "text", "voice" -> "media.viewOnce.openText"; "video" -> "media.viewOnce.openVideo"; else -> "media.viewOnce.openPhoto" })
     val by = details.optJSONArray("openedBy")?.length() ?: 0
     val under = when {
         wanted -> t("chats.alert.onceAsked")
@@ -1113,7 +1116,7 @@ private fun ViewOnceBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
     }
     Column(Modifier.width(236.dp).padding(start = 9.dp, end = 9.dp, top = 8.dp, bottom = 7.dp)) {
         Row(
-            if (canOpen) Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = label }.press(scaleTo = 0.97f) { onOpenMedia("once:${m.id}:${m.kind}") } else Modifier.fillMaxWidth(),
+            if (canOpen) Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = label }.press(scaleTo = 0.97f) { onOpenMedia("once:${m.id}:${if (details.optBoolean("videoNote")) "note" else m.kind}") } else Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val shape = RoundedCornerShape(13.dp)

@@ -438,6 +438,7 @@ export const te: Translation<typeof en> = {
   "timer.7d": "7 రోజులు",
   "timer.90d": "90 రోజులు",
   "chats.display": "ప్రదర్శన",
+  "chats.undoSend": "పంపినది వెనక్కి తీసుకోండి",
   "chats.enterSends": "Enter పంపుతుంది",
   "chats.listOpensOn": "చాట్ జాబితా తెరుచుకునేది",
   "chats.newChats": "కొత్త చాట్‌లు",

@@ -53,6 +53,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -471,7 +473,7 @@ fun OnceMark(color: Color, size: androidx.compose.ui.unit.TextUnit) {
  */
 @Composable
 fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
-    val video = kind == "video"
+    val video = kind == "video" || kind == "note" || kind == "voice"
     var words by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val repo = ParleyApp.instance.repo
@@ -511,6 +513,7 @@ fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
         val f = file
         when {
             bmp != null -> Image(bmp!!.remembered(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
+            f != null && (kind == "voice" || kind == "note") -> OnceSaid(messageId, f, kind == "note", onClose)
             f != null -> OncePlayer(f)
             // View once words (messages.tsx ViewOnceWords): large, in the middle; they can't be selected or copied.
             words != null -> Box(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 96.dp).verticalScroll(rememberScrollState()), contentAlignment = Alignment.Center) {
@@ -523,8 +526,38 @@ fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
                 Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
             }
             Spacer(Modifier.width(12.dp))
-            Txt(t(if (kind == "text") "media.viewOnce.textTitle" else if (video) "media.viewOnce.videoTitle" else "media.viewOnce.photoTitle"), P.type.headline, color = Color.White)
+            Txt(t(if (kind == "text" || kind == "voice") "media.viewOnce.textTitle" else if (video) "media.viewOnce.videoTitle" else "media.viewOnce.photoTitle"), P.type.headline, color = Color.White)
         }
+    }
+}
+
+/** Something said, to be heard this once: a round that breathes with it (or its picture), its ring going round. At its end it is gone. */
+@Composable
+private fun OnceSaid(id: String, f: java.io.File, note: Boolean, onEnd: () -> Unit) {
+    val now by app.parley.android.data.VoicePlayer.now.collectAsState()
+    val key = "once:$id"
+    var begun by remember { mutableStateOf(false) }
+    LaunchedEffect(f) { app.parley.android.data.VoicePlayer.listen(key, f, 0); begun = true }
+    DisposableEffect(f) { onDispose { if (app.parley.android.data.VoicePlayer.now.value?.id == key) app.parley.android.data.VoicePlayer.stop() } }
+    val here = now?.takeIf { it.id == key }
+    LaunchedEffect(here == null, begun) { if (begun && here == null) { kotlinx.coroutines.delay(350); onEnd() } }
+    val beat = androidx.compose.animation.core.rememberInfiniteTransition(label = "said").animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(900), androidx.compose.animation.core.RepeatMode.Reverse), label = "beat")
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(if (note) 320.dp else 196.dp), contentAlignment = Alignment.Center) {
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                val w = 4.dp.toPx()
+                if (!note && here?.playing == true) drawCircle(Color.White.copy(alpha = 0.07f), size.width / 2 + (8.dp.toPx() + 14.dp.toPx() * beat.value))
+                val box = androidx.compose.ui.geometry.Size(size.width - w, size.height - w); val at = androidx.compose.ui.geometry.Offset(w / 2, w / 2)
+                drawArc(Color.White.copy(alpha = 0.18f), 0f, 360f, false, at, box, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                drawArc(Color.White, -90f, 360f * (here?.progress ?: 0f), false, at, box, style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            }
+            Box(Modifier.fillMaxSize().padding(if (note) 9.dp else 16.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f)).press(scaleTo = 0.97f) { app.parley.android.data.VoicePlayer.listen(key, f, 0) }.semantics { contentDescription = t(if (here?.playing == true) "thread.voice.pause" else "thread.voice.play") }, contentAlignment = Alignment.Center) {
+                if (note) app.parley.android.data.VoicePlayer.player?.let { RoundSurface(it) }
+                if (!note || here?.playing == false) Icon(if (here?.playing == true) PauseMark else PlayMark, Color.White, size = 44.dp, filled = true, stroke = 1f)
+            }
+        }
+        val ms = here?.positionMs ?: 0
+        Txt("%d:%02d".format(ms / 60000, (ms / 1000) % 60), P.type.headline.copy(fontFeatureSettings = "tnum"), color = Color.White, modifier = Modifier.padding(top = if (note) 380.dp else 260.dp))
     }
 }
 

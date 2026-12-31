@@ -18,7 +18,8 @@ export type Op =
   // reaction key (meta.rk, inside the message): `cipher` is that sealed pick ("" when taken back) and `emoji` is "" on the wire.
   // The server keeps the cipher as meta.reacts[userId] without reading it; each browser opens it into `reactions`.
   | { type: "react"; messageId: Id; userId: Id; emoji: string; set?: boolean; cipher?: string }
-  | { type: "delete"; messageId: Id; forEveryone: boolean }
+  // `undo`: taken back just after it was sent (lib/message-policy.ts UNDO_WINDOW_MS): gone from every copy, nothing in its place.
+  | { type: "delete"; messageId: Id; forEveryone: boolean; undo?: true }
   | { type: "star"; messageId: Id; value: boolean }
   | { type: "pin"; messageId: Id; value: boolean; at: number; until?: number }
   | { type: "edit"; messageId: Id; body: string; cipher?: string; event?: EventDetails }
@@ -285,6 +286,13 @@ function reduceOp(state: State, op: Op): State {
     case "delete": {
       const chatId = findChatOf(state, op.messageId);
       if (!chatId) return state;
+      if (op.undo) {
+        const list = state.messages[chatId];
+        const at = list.findIndex((m) => m.id === op.messageId);
+        const others = list.slice(at + 1).filter((m) => !m.deleted && m.senderId !== state.me.id && m.kind !== "system" && m.kind !== "pin").length;
+        const chats = list[at].senderId === state.me.id ? state.chats : state.chats.map((c) => (c.id === chatId && others < c.unread ? { ...c, unread: c.unread - 1 } : c));
+        return { ...state, chats, messages: { ...state.messages, [chatId]: list.filter((m) => m.id !== op.messageId) } };
+      }
       if (!op.forEveryone) {
         return { ...state, messages: { ...state.messages, [chatId]: state.messages[chatId].filter((m) => m.id !== op.messageId) } };
       }

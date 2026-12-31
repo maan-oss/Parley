@@ -465,6 +465,7 @@ export const ar: Translation<typeof en> = {
   "timer.7d": "7 أيام",
   "timer.90d": "90 يومًا",
   "chats.display": "العرض",
+  "chats.undoSend": "التراجع عن الإرسال",
   "chats.enterSends": "الإرسال بزر Enter",
   "chats.listOpensOn": "تُفتح قائمة الدردشات على",
   "chats.newChats": "الدردشات الجديدة",

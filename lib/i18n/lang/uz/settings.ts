@@ -438,6 +438,7 @@ export const uz: Translation<typeof en> = {
   "timer.7d": "7 kun",
   "timer.90d": "90 kun",
   "chats.display": "Ko‘rinish",
+  "chats.undoSend": "Yuborishni qaytarish",
   "chats.enterSends": "Enter yuboradi",
   "chats.listOpensOn": "Suhbatlar ro‘yxati ochiladi",
   "chats.newChats": "Yangi suhbatlar",

@@ -441,6 +441,7 @@ export const ca: Translation<typeof en> = {
   "timer.7d": "7 dies",
   "timer.90d": "90 dies",
   "chats.display": "Visualització",
+  "chats.undoSend": "Desfés l’enviament",
   "chats.enterSends": "Intro envia",
   "chats.listOpensOn": "La llista de xats s’obre a",
   "chats.newChats": "Xats nous",

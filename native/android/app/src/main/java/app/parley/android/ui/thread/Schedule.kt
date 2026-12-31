@@ -64,6 +64,8 @@ object ComposerWords {
     val clear = mutableStateMapOf<String, () -> Unit>()
     /** Puts the cursor in a chat's box (the keyboard comes up): photos staged from the gallery wait there for their caption. */
     val focus = mutableStateMapOf<String, () -> Unit>()
+    /** Puts words back in it (a message taken back). */
+    val put = mutableStateMapOf<String, (String) -> Unit>()
 
     /** Bumped when a chat's booked messages change, so its bar loads them again. */
     val booked = mutableStateMapOf<String, Int>()

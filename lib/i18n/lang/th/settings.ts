@@ -438,6 +438,7 @@ export const th: Translation<typeof en> = {
   "timer.7d": "7 วัน",
   "timer.90d": "90 วัน",
   "chats.display": "การแสดงผล",
+  "chats.undoSend": "เลิกทำการส่ง",
   "chats.enterSends": "Enter เพื่อส่ง",
   "chats.listOpensOn": "รายการแชทจะเปิดที่",
   "chats.newChats": "แชทใหม่",

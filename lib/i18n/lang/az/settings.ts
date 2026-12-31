@@ -438,6 +438,7 @@ export const az: Translation<typeof en> = {
   "timer.7d": "7 gün",
   "timer.90d": "90 gün",
   "chats.display": "Göstərmə",
+  "chats.undoSend": "Göndərməni geri al",
   "chats.enterSends": "Enter göndərir",
   "chats.listOpensOn": "Söhbətlər siyahısı açılır",
   "chats.newChats": "Yeni söhbətlər",

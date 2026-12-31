@@ -465,6 +465,7 @@ export const sl: Translation<typeof en> = {
   "timer.7d": "7 dni",
   "timer.90d": "90 dni",
   "chats.display": "Prikaz",
+  "chats.undoSend": "Razveljavi pošiljanje",
   "chats.enterSends": "Enter pošlje",
   "chats.listOpensOn": "Seznam klepetov se odpre na",
   "chats.newChats": "Novi klepeti",

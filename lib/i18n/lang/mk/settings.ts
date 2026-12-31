@@ -438,6 +438,7 @@ export const mk: Translation<typeof en> = {
   "timer.7d": "7 дена",
   "timer.90d": "90 дена",
   "chats.display": "Приказ",
+  "chats.undoSend": "Врати го праќањето",
   "chats.enterSends": "Enter испраќа",
   "chats.listOpensOn": "Листата на разговори се отвора на",
   "chats.newChats": "Нови разговори",

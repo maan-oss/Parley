@@ -438,6 +438,7 @@ export const sq: Translation<typeof en> = {
   "timer.7d": "7 ditë",
   "timer.90d": "90 ditë",
   "chats.display": "Shfaqja",
+  "chats.undoSend": "Zhbëj dërgimin",
   "chats.enterSends": "Enter dërgon",
   "chats.listOpensOn": "Lista e bisedave hapet te",
   "chats.newChats": "Bisedat e reja",

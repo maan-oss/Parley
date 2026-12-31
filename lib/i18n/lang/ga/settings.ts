@@ -456,6 +456,7 @@ export const ga: Translation<typeof en> = {
   "timer.7d": "7 lá",
   "timer.90d": "90 lá",
   "chats.display": "Taispeáint",
+  "chats.undoSend": "Cealaigh an seoladh",
   "chats.enterSends": "Seolann Enter",
   "chats.listOpensOn": "Liosta na gcomhrá osclaíonn ar",
   "chats.newChats": "Comhráite nua",

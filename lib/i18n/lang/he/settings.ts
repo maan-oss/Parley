@@ -441,6 +441,7 @@ export const he: Translation<typeof en> = {
   "timer.7d": "7 ימים",
   "timer.90d": "90 ימים",
   "chats.display": "תצוגה",
+  "chats.undoSend": "ביטול שליחה",
   "chats.enterSends": "Enter שולח",
   "chats.listOpensOn": "רשימת הצ'אטים נפתחת על",
   "chats.newChats": "צ'אטים חדשים",

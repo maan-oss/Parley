@@ -484,6 +484,7 @@ export const en = {
   "timer.90d": "90 days",
   "chats.display": "Display",
   "chats.enterSends": "Enter sends",
+  "chats.undoSend": "Undo send",
   "chats.quickSwipe": "Swipe left on a message",
   "chats.quick.forward": "Forward",
   "chats.quick.react": "Heart",

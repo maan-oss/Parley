@@ -438,6 +438,7 @@ export const mr: Translation<typeof en> = {
   "timer.7d": "7 दिवस",
   "timer.90d": "90 दिवस",
   "chats.display": "दृश्य",
+  "chats.undoSend": "पाठवणे मागे घ्या",
   "chats.enterSends": "Enter ने पाठवा",
   "chats.listOpensOn": "चॅट यादी यावर उघडते",
   "chats.newChats": "नवीन चॅट",

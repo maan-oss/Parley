@@ -451,6 +451,7 @@ export const lt: Translation<typeof en> = {
   "timer.7d": "7 dienos",
   "timer.90d": "90 dienų",
   "chats.display": "Rodymas",
+  "chats.undoSend": "Atšaukti siuntimą",
   "chats.enterSends": "Enter siunčia",
   "chats.listOpensOn": "Pokalbių sąrašas atsidaro su",
   "chats.newChats": "Nauji pokalbiai",

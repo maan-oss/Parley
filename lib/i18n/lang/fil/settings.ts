@@ -438,6 +438,7 @@ export const fil: Translation<typeof en> = {
   "timer.7d": "7 araw",
   "timer.90d": "90 araw",
   "chats.display": "Display", // en
+  "chats.undoSend": "I-undo ang pagpapadala",
   "chats.enterSends": "Nagpapadala ang Enter",
   "chats.listOpensOn": "Bumubukas ang listahan ng chat sa",
   "chats.newChats": "Mga bagong chat",

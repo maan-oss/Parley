@@ -438,6 +438,7 @@ export const ur: Translation<typeof en> = {
   "timer.7d": "7 دن",
   "timer.90d": "90 دن",
   "chats.display": "ڈسپلے",
+  "chats.undoSend": "بھیجنا واپس لیں",
   "chats.enterSends": "Enter سے بھیجیں",
   "chats.listOpensOn": "چیٹ کی فہرست یہاں کھلتی ہے",
   "chats.newChats": "نئی چیٹس",

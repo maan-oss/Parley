@@ -438,6 +438,7 @@ export const el: Translation<typeof en> = {
   "timer.7d": "7 ημέρες",
   "timer.90d": "90 ημέρες",
   "chats.display": "Εμφάνιση",
+  "chats.undoSend": "Αναίρεση αποστολής",
   "chats.enterSends": "Το Enter στέλνει",
   "chats.listOpensOn": "Η λίστα συνομιλιών ανοίγει στο",
   "chats.newChats": "Νέες συνομιλίες",

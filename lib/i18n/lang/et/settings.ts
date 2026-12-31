@@ -438,6 +438,7 @@ export const et: Translation<typeof en> = {
   "timer.7d": "7 päeva",
   "timer.90d": "90 päeva",
   "chats.display": "Kuvamine",
+  "chats.undoSend": "Võta saatmine tagasi",
   "chats.enterSends": "Enter saadab",
   "chats.listOpensOn": "Vestluste loend avaneb",
   "chats.newChats": "Uued vestlused",

@@ -438,6 +438,7 @@ export const pa: Translation<typeof en> = {
   "timer.7d": "7 ਦਿਨ",
   "timer.90d": "90 ਦਿਨ",
   "chats.display": "ਡਿਸਪਲੇ",
+  "chats.undoSend": "ਭੇਜਣਾ ਵਾਪਸ ਲਓ",
   "chats.enterSends": "Enter ਨਾਲ ਭੇਜੋ",
   "chats.listOpensOn": "ਚੈਟ ਸੂਚੀ ਇਹਨਾਂ 'ਤੇ ਖੁੱਲ੍ਹਦੀ ਹੈ",
   "chats.newChats": "ਨਵੀਆਂ ਚੈਟਾਂ",

@@ -438,6 +438,7 @@ export const lo: Translation<typeof en> = {
   "timer.7d": "7 ວັນ",
   "timer.90d": "90 ວັນ",
   "chats.display": "ການສະແດງຜົນ",
+  "chats.undoSend": "ຍົກເລີກການສົ່ງ",
   "chats.enterSends": "Enter ສົ່ງຂໍ້ຄວາມ",
   "chats.listOpensOn": "ລາຍຊື່ແຊັດເປີດຢູ່",
   "chats.newChats": "ແຊັດໃໝ່",

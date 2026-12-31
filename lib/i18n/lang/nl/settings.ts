@@ -438,6 +438,7 @@ export const nl: Translation<typeof en> = {
   "timer.7d": "7 dagen",
   "timer.90d": "90 dagen",
   "chats.display": "Weergave",
+  "chats.undoSend": "Versturen ongedaan maken",
   "chats.enterSends": "Enter verzendt",
   "chats.listOpensOn": "Chatlijst opent op",
   "chats.newChats": "Nieuwe chats",

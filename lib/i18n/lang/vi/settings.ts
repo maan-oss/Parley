@@ -438,6 +438,7 @@ export const vi: Translation<typeof en> = {
   "timer.7d": "7 ngày",
   "timer.90d": "90 ngày",
   "chats.display": "Hiển thị",
+  "chats.undoSend": "Hoàn tác gửi",
   "chats.enterSends": "Enter để gửi",
   "chats.listOpensOn": "Danh sách trò chuyện mở ở",
   "chats.newChats": "Trò chuyện mới",

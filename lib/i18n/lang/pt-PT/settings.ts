@@ -441,6 +441,7 @@ export const ptPT: Translation<typeof en> = {
   "timer.7d": "7 dias",
   "timer.90d": "90 dias",
   "chats.display": "Visualização",
+  "chats.undoSend": "Anular envio",
   "chats.enterSends": "Enter envia",
   "chats.listOpensOn": "A lista de conversas abre em",
   "chats.newChats": "Novas conversas",

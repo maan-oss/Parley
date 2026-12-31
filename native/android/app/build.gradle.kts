@@ -138,6 +138,11 @@ dependencies {
     implementation("androidx.media3:media3-ui-compose:1.11.1")
     implementation("androidx.media3:media3-transformer:1.11.1")
     implementation("io.getstream:stream-webrtc-android:1.3.10")
+    // Round video messages (ui/thread/NoteCamera.kt): one recording through a turn of the camera, or both cameras in one picture.
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-video:1.7.0")
+    implementation("androidx.camera:camera-view:1.7.0")
     implementation("androidx.media3:media3-effect:1.11.1")
     // QR codes drawn here (Share contact, an invite link), as the website draws them with qrcode at level Q.
     implementation("com.google.zxing:core:3.5.3")

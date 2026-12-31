@@ -438,6 +438,7 @@ export const si: Translation<typeof en> = {
   "timer.7d": "දින 7",
   "timer.90d": "දින 90",
   "chats.display": "සංදර්ශනය",
+  "chats.undoSend": "යැවීම ආපසු ගන්න",
   "chats.enterSends": "Enter යවයි",
   "chats.listOpensOn": "චැට් ලැයිස්තුව විවෘත වන්නේ",
   "chats.newChats": "නව චැට්",

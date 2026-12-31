@@ -438,6 +438,7 @@ export const zhCN: Translation<typeof en> = {
   "timer.7d": "7 天",
   "timer.90d": "90 天",
   "chats.display": "显示",
+  "chats.undoSend": "撤销发送",
   "chats.enterSends": "按 Enter 发送",
   "chats.listOpensOn": "聊天列表打开时显示",
   "chats.newChats": "新聊天",

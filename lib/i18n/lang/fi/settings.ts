@@ -438,6 +438,7 @@ export const fi: Translation<typeof en> = {
   "timer.7d": "7 päivää",
   "timer.90d": "90 päivää",
   "chats.display": "Näyttö",
+  "chats.undoSend": "Kumoa lähetys",
   "chats.enterSends": "Enter lähettää",
   "chats.listOpensOn": "Keskustelulista avautuu",
   "chats.newChats": "Uudet keskustelut",

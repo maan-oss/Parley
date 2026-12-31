@@ -438,6 +438,7 @@ export const zhTW: Translation<typeof en> = {
   "timer.7d": "7 天",
   "timer.90d": "90 天",
   "chats.display": "顯示",
+  "chats.undoSend": "復原傳送",
   "chats.enterSends": "Enter 鍵傳送",
   "chats.listOpensOn": "聊天列表開啟於",
   "chats.newChats": "新聊天",

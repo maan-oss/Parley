@@ -438,6 +438,7 @@ export const sw: Translation<typeof en> = {
   "timer.7d": "Siku 7",
   "timer.90d": "Siku 90",
   "chats.display": "Onyesho",
+  "chats.undoSend": "Tendua kutuma",
   "chats.enterSends": "Enter kutuma",
   "chats.listOpensOn": "Orodha ya mazungumzo inafunguka kwenye",
   "chats.newChats": "Mazungumzo mapya",

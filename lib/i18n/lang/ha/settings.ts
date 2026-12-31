@@ -438,6 +438,7 @@ export const ha: Translation<typeof en> = {
   "timer.7d": "Kwanaki 7",
   "timer.90d": "Kwanaki 90",
   "chats.display": "Nuni",
+  "chats.undoSend": "Soke aikawa",
   "chats.enterSends": "Enter yana aikawa",
   "chats.listOpensOn": "Jerin hirarraki yana buɗewa a",
   "chats.newChats": "Sababbin hirarraki",

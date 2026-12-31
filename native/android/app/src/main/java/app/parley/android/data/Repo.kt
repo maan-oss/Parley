@@ -239,8 +239,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     /** The account's own phone number, as Settings → Account shows it. */
     fun myPhone(): String = try { engine.myPhone() } catch (e: Exception) { "" }
 
-    fun send(chatId: String, text: String, replyTo: String?): String? = try {
-        engine.sendText(chatId, text, replyTo)
+    /** `quiet`: with no sound at the other end; `moment`: the second of the voice or video message it answers. */
+    fun send(chatId: String, text: String, replyTo: String?, mentions: List<String> = emptyList(), everyone: Boolean = false, quiet: Boolean = false, moment: Int? = null): String? = try {
+        if (!quiet && moment == null && mentions.isEmpty() && !everyone) engine.sendText(chatId, text, replyTo)
+        else engine.sendTextMore(chatId, text, replyTo, mentions, everyone, org.json.JSONObject().apply { if (quiet) put("silent", true); if (moment != null) put("replyAt", moment) }.toString())
     } catch (e: EngineException) {
         null
     }
@@ -811,13 +813,34 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         }
     }
 
-    fun sendVoice(chatId: String, done: VoiceRecorder.Done, replyTo: String?): Boolean = try {
-        val meta = org.json.JSONObject().put("duration", done.durationS).put("wave", org.json.JSONArray(done.wave)).toString()
+    fun sendVoice(chatId: String, done: VoiceRecorder.Done, replyTo: String?, moment: Int? = null, once: Boolean = false): String? = try {
+        val meta = org.json.JSONObject().put("duration", done.durationS)
+        // One that opens once says nothing of itself before it is opened, its bars included.
+        if (once) meta.put("viewOnce", true) else meta.put("wave", org.json.JSONArray(done.wave))
+        if (moment != null) meta.put("replyAt", moment)
         Usage.mediaOut(app.parley.android.ParleyApp.instance, done.bytes.size.toLong())
-        engine.sendMedia(chatId, "voice", done.bytes, "audio/mp4", meta, "", replyTo)
-        true
+        engine.sendMedia(chatId, "voice", done.bytes, "audio/mp4", meta.toString(), "", replyTo)
     } catch (e: EngineException) {
-        false
+        null
+    }
+
+    /** A round video message: made square and small, then on its way. */
+    fun sendNote(chatId: String, take: NoteTake, from: Float, to: Float, replyTo: String?, moment: Int?, once: Boolean) {
+        scope.launch(Dispatchers.Main) {
+            val v = take.finish(from, to) ?: return@launch
+            val id = withContext(Dispatchers.IO) {
+                val meta = org.json.JSONObject().put("duration", v.durationS).put("w", v.width).put("h", v.height).put("videoNote", true)
+                if (once) meta.put("viewOnce", true) else if (v.thumb.isNotEmpty()) meta.put("thumb", v.thumb)
+                if (moment != null) meta.put("replyAt", moment)
+                try {
+                    Usage.mediaOut(app.parley.android.ParleyApp.instance, v.file.length())
+                    engine.sendFile(chatId, "video", v.file.absolutePath, "video/mp4", meta.toString(), "", replyTo, if (once) null else v.poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg")
+                } catch (e: EngineException) { null } finally { v.file.delete() }
+            }
+            withContext(Dispatchers.Main) {
+                if (id == null) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed")) else app.parley.android.ui.thread.UndoSend.sent(chatId, id)
+            }
+        }
     }
 
     fun react(messageId: String, emoji: String) = engine.react(messageId, emoji)

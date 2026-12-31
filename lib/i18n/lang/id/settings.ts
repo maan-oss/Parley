@@ -438,6 +438,7 @@ export const id: Translation<typeof en> = {
   "timer.7d": "7 hari",
   "timer.90d": "90 hari",
   "chats.display": "Tampilan",
+  "chats.undoSend": "Urungkan kirim",
   "chats.enterSends": "Enter untuk kirim",
   "chats.listOpensOn": "Daftar chat dibuka di",
   "chats.newChats": "Chat baru",

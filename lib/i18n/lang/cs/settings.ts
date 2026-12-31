@@ -451,6 +451,7 @@ export const cs: Translation<typeof en> = {
   "timer.7d": "7 dní",
   "timer.90d": "90 dní",
   "chats.display": "Zobrazení",
+  "chats.undoSend": "Vrátit odeslání",
   "chats.enterSends": "Enter odesílá",
   "chats.listOpensOn": "Seznam chatů se otevírá na",
   "chats.newChats": "Nové chaty",

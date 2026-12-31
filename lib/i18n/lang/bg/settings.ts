@@ -438,6 +438,7 @@ export const bg: Translation<typeof en> = {
   "timer.7d": "7 дни",
   "timer.90d": "90 дни",
   "chats.display": "Показване",
+  "chats.undoSend": "Отмяна на изпращането",
   "chats.enterSends": "Enter изпраща",
   "chats.listOpensOn": "Списъкът с чатове се отваря на",
   "chats.newChats": "Нови чатове",
