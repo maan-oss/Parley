@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.29.0",
-  "code": 51,
+  "name": "2.30.0",
+  "code": 52,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Money: see who owes who, split bills, log part payments\n• A calendar for your chats\n• Send a photo to a friend's home screen\n• Animated invites, cards and gifts for plans\n• Find photos of you in your chats\n• Messages no longer get stuck on \"sending\"\n• Your chats are now encrypted on your phone too\n• Lots of fixes and smoother sliders"
+    "en-GB": "• Voice messages, redone: hold to record, slide up to lock, pause, listen back and cut the ends\n• Round video messages with zoom, light and pause\n• Voice messages play one after another, and carry on when you leave the chat\n• Send a voice message that opens once\n• Undo a message just after sending it\n• Hold Send to send without sound or later\n• Reply to an exact moment in a voice message"
   }
 }
