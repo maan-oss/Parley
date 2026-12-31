@@ -197,7 +197,6 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         engine.signOut()
         _signedIn.value = false
         forgetLooks()
-        app.parley.android.ai.PdfAsk.forget(app.parley.android.ParleyApp.instance)
     }
 
     /** After the account is gone (deleted): this phone forgets it, as signing out does, whatever the server says to the goodbye. */
@@ -205,7 +204,6 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         try { engine.signOut() } catch (e: Exception) {}
         _signedIn.value = false
         forgetLooks()
-        app.parley.android.ai.PdfAsk.forget(app.parley.android.ParleyApp.instance)
     }
 
     /**

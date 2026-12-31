@@ -19,16 +19,12 @@ import { AnimatePresence, type TargetAndTransition, type Variants } from "motion
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { Check, ChevronDown, ChevronUp, Copy, Download, ExternalLink, FileText, LayoutGrid, Minus, Plus, Search, Share, Sparkles, X } from "lucide-react";
+import { Check, ChevronDown, ChevronUp, Copy, Download, ExternalLink, FileText, LayoutGrid, Minus, Plus, Search, Share, X } from "lucide-react";
 import type { PDFDocumentProxy, PDFPageProxy, TextLayer } from "pdfjs-dist";
 import type { TextContent, TextItem } from "pdfjs-dist/types/src/display/api";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
-import { findInPdfs, hasWords, wordsOfPdf, type PdfBox, type PdfPageWords } from "@/lib/pdf-ask";
 import { useI18n } from "./i18n";
-import { Marks, asAnswer } from "./pdf-answer";
-import { Send } from "./glyphs";
-import { pdfjs, pdfjsLoaded } from "./pdfjs";
 import { BackChevron, IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion, Skeleton } from "./ui";
 import { motionReduced } from "./spring-css";
 
@@ -48,6 +44,18 @@ export function docShowOf(ext: string): DocShow {
 // How much of a text file is read: enough for any note or log anyone reads on a phone.
 const TEXT_MAX = 1024 * 1024;
 const ROWS_MAX = 1000;
+
+// pdf.js, loaded once, with its worker started from the same build.
+let lib: Promise<typeof import("pdfjs-dist")> | null = null;
+// The legacy build: the modern one leans on JavaScript that phones' web views don't have yet (Map.getOrInsertComputed).
+function pdfjs() {
+  lib ??= (import("pdfjs-dist/legacy/build/pdf.mjs") as Promise<typeof import("pdfjs-dist")>).then((m) => {
+    // Served by app/pdf-worker.mjs/route.ts; the version in the address keeps the cached copy right.
+    m.GlobalWorkerOptions.workerSrc = `/pdf-worker.mjs?v=${m.version}`;
+    return m;
+  });
+  return lib;
+}
 
 // Fetches pdf.js and its worker ahead, so a PDF kept on this device opens later without a network (the service worker keeps
 // both once fetched). Called by a document's card once its file is on the device (messages.tsx).
@@ -121,11 +129,7 @@ type ViewerProps = {
   size?: number;
   onClose: () => void;
   origin?: Origin;
-  // A place in a PDF to open at, its words marked (an answer from the Parley AI chat).
-  at?: Spot;
 };
-// A place in a PDF: its page (from 1), and the sentence and the answer in it, as boxes in ten-thousandths of the page.
-type Spot = { page: number; text: string; answer: string; line: PdfBox[]; mark: PdfBox[]; sure?: boolean };
 
 // A PDF, a text or a picture is read whole to be shown here. One larger than this shows its card instead (Save and Open in
 // another app), so a file of gigabytes is never read into memory to be shown.
@@ -141,7 +145,7 @@ type PdfApi = { step: (by: 1 | -1) => void };
 // bubble's own: a press and hold (to select words) would open the message's menu, a right click its desktop menu.
 const keepInside = (e: { stopPropagation: () => void }) => e.stopPropagation();
 
-function Viewer({ src, name, ext, color, details, size, onClose, origin, at }: ViewerProps) {
+function Viewer({ src, name, ext, color, details, size, onClose, origin }: ViewerProps) {
   const { t } = useI18n();
   const desktop = useIsDesktop();
   const show = size !== undefined && size > PREVIEW_MAX_BYTES ? "card" : docShowOf(ext);
@@ -166,9 +170,6 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin, at }: V
   const [found, setFound] = useState<Found | null>(null);
   const [pagesOpen, setPagesOpen] = useState(false);
   const pdf = useRef<PdfApi | null>(null);
-  // The place shown: the one it was opened at, then each answer to what is asked of it (AskBar).
-  const [spot, setSpot] = useState<Spot | null>(at ?? null);
-  const [asking, setAsking] = useState(false);
   const headRef = useRef<HTMLElement>(null);
   const findRef = useRef<HTMLInputElement>(null);
   // The PDF has been read and its pages counted: from here it can be searched and its pages shown.
@@ -379,7 +380,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin, at }: V
       {failed ? (
         <Trouble src={src} name={name} text={show === "pdf" ? t("thread.pdf.cantOpen") : t("thread.doc.cantRead")} />
       ) : show === "pdf" ? (
-        <PdfBody file={file} onPage={setPage} onFail={fail} onText={setText} api={pdf} finding={finding} query={finding ? query : ""} onFound={setFound} spot={finding ? null : spot} pagesOpen={pagesOpen} onPages={openPages} onPagesClose={closePages} />
+        <PdfBody file={file} onPage={setPage} onFail={fail} onText={setText} api={pdf} finding={finding} query={finding ? query : ""} onFound={setFound} pagesOpen={pagesOpen} onPages={openPages} onPagesClose={closePages} />
       ) : show === "text" || show === "table" ? (
         <TextBody file={file} table={show === "table" ? (ext === "TSV" ? "\t" : ",") : null} json={ext === "JSON"} />
       ) : show === "image" ? (
@@ -391,7 +392,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin, at }: V
       {/* Copy text, once a PDF's words are read: in the foot's start corner, clear of the page count in the middle and of
           the zoom buttons at the end. Its icon pops to a tick and its words change for a moment when it has copied. */}
       <AnimatePresence>
-        {show === "pdf" && text && !failed && !finding && !asking && (
+        {show === "pdf" && text && !failed && !finding && (
           <motion.button
             key="copy-text"
             type="button"
@@ -417,140 +418,12 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin, at }: V
           </motion.button>
         )}
       </AnimatePresence>
-      {pdfReady && file && !finding && <AskBar file={file} open={asking} onOpen={setAsking} onSpot={setSpot} />}
       <span role="status" className="sr-only">
         {copied === true ? t("thread.pdf.textCopied") : copied === false ? t("thread.pdf.copyFailed") : ""}
       </span>
 
       <motion.div ref={ghostRef} variants={ghost} aria-hidden className="pointer-events-none absolute top-0 left-0 z-30" />
     </motion.div>
-  );
-}
-
-// Ask this PDF: a pill at the foot that opens into a field; the answer stands over it in large letters while the pages move to
-// where it says so, a highlighter drawn over the words (PdfBody's spot). It is read and found on this device (lib/pdf-ask.ts).
-function AskBar({ file, open, onOpen, onSpot }: { file: Blob; open: boolean; onOpen: (on: boolean) => void; onSpot: (s: Spot | null) => void }) {
-  const { t, format } = useI18n();
-  const reduce = useReduceMotion();
-  const [q, setQ] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [said, setSaid] = useState<Spot[] | null>(null);
-  const [k, setK] = useState(0);
-  const [picture, setPicture] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
-  const words = useRef<Promise<PdfPageWords[]> | null>(null);
-  const close = useCallback(() => {
-    onOpen(false);
-    setSaid(null);
-    setQ("");
-    onSpot(null);
-  }, [onOpen, onSpot]);
-  useLayer(open, close);
-  const start = () => {
-    onOpen(true);
-    words.current ??= file.arrayBuffer().then(wordsOfPdf);
-    words.current.then((w) => setPicture(!hasWords(w))).catch(() => (words.current = null));
-  };
-  const ask = async () => {
-    const asked = q.trim();
-    if (!asked || busy || picture) return;
-    setBusy(true);
-    try {
-      words.current ??= file.arrayBuffer().then(wordsOfPdf);
-      const hits = await findInPdfs(asked, [{ name: "", pages: await words.current }]);
-      const spots = hits.map((h) => ({ ...h, page: h.page + 1 }));
-      setSaid(spots);
-      setK(0);
-      onSpot(spots[0] ?? null);
-      input.current?.blur();
-    } catch {
-      words.current = null;
-      setSaid([]);
-    } finally {
-      setBusy(false);
-    }
-  };
-  const go = (by: 1 | -1) => {
-    const next = said?.[k + by];
-    if (!next) return;
-    setK(k + by);
-    onSpot(next);
-  };
-  const now = said?.[k];
-  const line = picture ? t("thread.pdf.askPicture") : said && !now ? t("thread.pdf.askNone") : null;
-  return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-end gap-2 px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] md:pe-[76px]">
-      <AnimatePresence mode="popLayout">
-        {open && (now || line) && (
-          <motion.div
-            key={line ?? `${k}.${now?.text}`}
-            data-ask-said
-            aria-live="polite"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.14 } }}
-            transition={spring}
-            className="glass-strong pointer-events-auto flex w-full max-w-[460px] items-center gap-2 rounded-[24px] py-3 ps-4.5 pe-2.5"
-          >
-            {line || !now ? (
-              <p className="py-0.5 text-[15.5px] font-medium">{line}</p>
-            ) : (
-              <>
-                <div className="min-w-0 flex-1">
-                  <p dir="auto" className={cn("[overflow-wrap:anywhere]", now.answer ? "text-[23px] leading-[1.2] font-semibold tracking-[-0.025em]" : "line-clamp-3 text-[15.5px] leading-[1.36] font-medium")}>
-                    {asAnswer(now.answer) || (now.sure ? now.text : t("thread.ai.pdfClosest"))}
-                  </p>
-                  <p className="mt-0.5 text-[12.5px] text-muted-foreground tabular-nums">{t("thread.pdf.pages.page", { n: format.number(now.page) })}</p>
-                </div>
-                {said.length > 1 && (
-                  <div className="flex shrink-0">
-                    <IconButton label={t("thread.pdf.find.previous")} icon={ChevronUp} tone="ghost" iconSize={20} disabled={k === 0} onClick={() => go(-1)} />
-                    <IconButton label={t("thread.pdf.find.next")} icon={ChevronDown} tone="ghost" iconSize={20} disabled={k === said.length - 1} onClick={() => go(1)} />
-                  </div>
-                )}
-              </>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <motion.form
-        layout={!reduce}
-        transition={spring}
-        onSubmit={(e) => {
-          e.preventDefault();
-          void ask();
-        }}
-        style={{ borderRadius: 26 }}
-        className={cn("glass-strong pointer-events-auto flex items-center overflow-hidden", open ? "h-[52px] w-full max-w-[460px] ps-1.5 pe-1.5" : "h-11")}
-      >
-        {open ? (
-          <>
-            <IconButton label={t("common.close")} icon={X} tone="ghost" size="sm" iconSize={18} onClick={close} />
-            <input
-              ref={input}
-              autoFocus
-              data-focus-free
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder={t("thread.pdf.ask")}
-              aria-label={t("thread.pdf.ask")}
-              enterKeyHint="search"
-              autoComplete="off"
-              dir="auto"
-              className="min-w-0 flex-1 bg-transparent px-2 text-[16px] outline-none placeholder:text-muted-foreground"
-            />
-            <button type="submit" disabled={!q.trim() || busy || picture} aria-label={t("thread.composer.send")} className={cn("grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90", q.trim() ? "metal" : "bg-foreground/[0.07] text-muted-foreground")}>
-              {busy ? <Spinner size={16} /> : <Send size={17} strokeWidth={2} className="rtl:-scale-x-100" />}
-            </button>
-          </>
-        ) : (
-          <button type="button" data-ask-open onClick={start} className="flex h-full items-center gap-2 ps-4 pe-4.5 text-[14.5px] font-semibold transition-transform duration-150 active:scale-[0.97]">
-            <Sparkles size={17} strokeWidth={2} aria-hidden />
-            {t("thread.pdf.ask")}
-          </button>
-        )}
-      </motion.form>
-    </div>
   );
 }
 
@@ -1034,7 +907,6 @@ function PdfBody({
   finding,
   query,
   onFound,
-  spot,
   pagesOpen,
   onPages,
   onPagesClose,
@@ -1047,7 +919,6 @@ function PdfBody({
   finding: boolean;
   query: string;
   onFound: (found: Found | null) => void;
-  spot: Spot | null;
   pagesOpen: boolean;
   onPages: () => void;
   onPagesClose: () => void;
@@ -1126,7 +997,7 @@ function PdfBody({
   // pdf.js measures words with hidden canvases it adds to the page; they go when the viewer does.
   useEffect(
     () => () => {
-      void pdfjsLoaded()?.then((m) => m.TextLayer.cleanup());
+      void lib?.then((m) => m.TextLayer.cleanup());
     },
     [],
   );
@@ -1465,47 +1336,6 @@ function PdfBody({
     // The matches are read from hitsRef: only a new match shown moves the page, not more matches counted.
   }, [cur, words, reduce]);
 
-  // A place to show (an answer): the view moves to it, near enough to read, a little above the middle. One nearby is travelled to;
-  // one far off is gone to at once, so the pages between aren't drawn on the way.
-  const going = useRef<{ spot: Spot; was: DOMRect | null } | null>(null);
-  const arrive = useCallback(() => {
-    const g = going.current;
-    const el = scrollRef.current;
-    const content = contentRef.current;
-    const holder = g && el?.querySelector<HTMLElement>(`[data-pdf-page="${g.spot.page}"]`);
-    if (!g || !el || !holder || !content) return;
-    going.current = null;
-    const boxes = g.spot.mark.length ? g.spot.mark : g.spot.line;
-    const mid = (a: number, b: number) => (Math.min(...boxes.map((x) => x[a])) + Math.max(...boxes.map((x) => x[a] + x[b]))) / 20000;
-    const hr = holder.getBoundingClientRect();
-    const sr = el.getBoundingClientRect();
-    el.scrollTo({ left: hr.left - sr.left + el.scrollLeft + mid(0, 2) * hr.width - el.clientWidth / 2, top: hr.top - sr.top + el.scrollTop + mid(1, 3) * hr.height - el.clientHeight * 0.4, behavior: "auto" });
-    const now = holder.getBoundingClientRect();
-    if (!g.was || reduce || Math.abs(g.was.top - now.top) > el.clientHeight * 2) return;
-    const k = g.was.width / now.width;
-    const c = content.getBoundingClientRect();
-    content.style.transformOrigin = "0 0";
-    const dx = g.was.left - (c.left + (now.left - c.left) * k);
-    const dy = g.was.top - (c.top + (now.top - c.top) * k);
-    content.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${k})` }, { transform: "translate(0px, 0px) scale(1)" }], { duration: 560, easing: "cubic-bezier(0.4, 0, 0.1, 1)" });
-  }, [reduce]);
-  useLayoutEffect(() => arrive(), [zoom, arrive]);
-  useEffect(() => {
-    if (!spot || !doc || !width) return;
-    const s = sizes[spot.page - 1];
-    const el = scrollRef.current;
-    if (!s || !el) return;
-    const boxes = spot.mark.length ? spot.mark : spot.line;
-    const letter = Math.min(...boxes.map((b) => b[3])) / 10000;
-    const long = (Math.max(...boxes.map((b) => b[0] + b[2])) - Math.min(...boxes.map((b) => b[0]))) / 10000;
-    const wide = Math.min(Math.max(14.5 / (letter * (s.h / s.w)), width), (el.clientWidth * 0.9) / Math.max(long, 0.01));
-    const z = Math.min(2, Math.max(1, wide / width));
-    going.current = { spot, was: el.querySelector(`[data-pdf-page="${spot.page}"]`)?.getBoundingClientRect() ?? null };
-    if (Math.abs(z - zoomRef.current) < 0.001) arrive();
-    else setZoom(z);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spot, doc, width > 0]);
-
   // A page picked in the pages sheet: its top at the top of the screen, at once.
   const goTo = useCallback((n: number) => {
     const el = scrollRef.current;
@@ -1541,7 +1371,7 @@ function PdfBody({
           <div ref={contentRef} style={{ width: Math.max(columnWidth + PAD * 2, 0), margin: zoom === 1 ? "0 auto" : undefined, padding: PAD } as CSSProperties} className="will-change-transform">
             <div className="flex flex-col items-center" style={{ gap: GAP }}>
               {sizes.map((s, i) => (
-                <PdfPage key={i} doc={doc} words={words} index={i + 1} size={s} width={columnWidth} scroller={scrollRef} hits={hits?.[i] ?? NONE} current={cur?.page === i ? cur.k : -1} spot={spot?.page === i + 1 ? spot : null} />
+                <PdfPage key={i} doc={doc} words={words} index={i + 1} size={s} width={columnWidth} scroller={scrollRef} hits={hits?.[i] ?? NONE} current={cur?.page === i ? cur.k : -1} />
               ))}
             </div>
           </div>
@@ -1565,7 +1395,7 @@ function PdfBody({
             key="count"
             aria-hidden
             onClick={onPages}
-            className="glass-strong absolute start-1/2 bottom-[calc(env(safe-area-inset-bottom)+76px)] -translate-x-1/2 cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold tabular-nums select-none rtl:translate-x-1/2"
+            className="glass-strong absolute start-1/2 bottom-[calc(env(safe-area-inset-bottom)+18px)] -translate-x-1/2 cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold tabular-nums select-none rtl:translate-x-1/2"
             initial={{ opacity: 0, transform: "translateY(8px)" }}
             animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
             exit={{ opacity: 0, transform: "translateY(6px)" }}
@@ -1622,7 +1452,6 @@ const PdfPage = memo(function PdfPage({
   scroller,
   hits,
   current,
-  spot,
 }: {
   doc: PDFDocumentProxy;
   words: Words;
@@ -1632,7 +1461,6 @@ const PdfPage = memo(function PdfPage({
   scroller: RefObject<HTMLDivElement | null>;
   hits: Hit[];
   current: number;
-  spot: Spot | null;
 }) {
   const holder = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -1782,11 +1610,6 @@ const PdfPage = memo(function PdfPage({
                 transition={popSpring}
               />
             ))}
-        </div>
-      )}
-      {spot && (
-        <div aria-hidden className="pointer-events-none absolute inset-0" key={`${spot.page}.${spot.text}`}>
-          <Marks line={spot.line} mark={spot.mark} answer={spot.answer} text={spot.text} from={0.5} still={motionReduced()} />
         </div>
       )}
       <div ref={textRef} data-pdf-text className="pdf-text" />

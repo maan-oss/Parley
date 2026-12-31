@@ -2,7 +2,6 @@
 uniffi::setup_scaffolding!();
 
 mod faces;
-mod pdf;
 pub mod api;
 pub mod archive;
 pub mod b64;

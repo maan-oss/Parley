@@ -84,13 +84,6 @@ object Scope {
         return scored.sortedWith(compareByDescending<S> { it.hits }.thenByDescending { it.i }).take(max).map { it.l }
     }
 
-    /** Whether a line has every word of the question that matters, not just one it shares by chance. */
-    fun saysAll(question: String, line: String, skip: List<String> = emptyList()): Boolean {
-        val skipWords = skip.flatMap { norm(it).split(" ") }.toSet()
-        val have = keywords(line).map(::stem).toSet()
-        return keywords(question).filter { it !in skipWords }.all { stem(it) in have }
-    }
-
     fun askPrompt(question: String, lines: List<Recap.Line>, me: String, language: String): Pair<String, String> {
         val system = listOf(
             "You answer $me's question about their chat messages, in $language.",

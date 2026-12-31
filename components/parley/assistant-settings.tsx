@@ -16,7 +16,7 @@ import { Button, ConfirmSheet, Group, IconButton, Row, Spinner, Switch } from ".
 import { cn } from "@/lib/cn";
 import { spring } from "./motion";
 import { AssistantFace } from "./assistant-face";
-import { ModelKey } from "./ai-parts";
+import { ModelKey } from "./ai-chat";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { useEngine } from "./catch-up";

@@ -287,7 +287,6 @@ private fun DocRow(m: MessageRow, onHold: () -> Unit) {
     val size = info.optLong("size", m.media.firstOrNull()?.size ?: 0L)
     val ext = name.substringAfterLast('.', "").take(4).uppercase()
     var opening by remember { mutableStateOf(false) }
-    val nav = app.parley.android.ui.nav.LocalNav.current
     ListRow(
         icon = { IconSquare(Lucide.fileText, ext.ifEmpty { null }) },
         title = name,
@@ -295,7 +294,6 @@ private fun DocRow(m: MessageRow, onHold: () -> Unit) {
         onClick = {
             val media = m.media.firstOrNull() ?: return@ListRow
             if (opening) return@ListRow
-            if (nav != null && app.parley.android.data.PdfPages.isPdf(name, media.mime)) return@ListRow nav.push(app.parley.android.ui.nav.Route.Pdf(m.id, media.src, name))
             opening = true
             scope.launch {
                 val file = Documents.fileFor(context, m.id, name)

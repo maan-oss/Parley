@@ -42,7 +42,7 @@ const connection = (): Connection | undefined => (globalThis.navigator as (Navig
 // The Android app says whether the phone is on mobile data and whether it is roaming (lib/native/network.ts). Otherwise
 // only some phone browsers say which network they're on (Chrome on Android), and none says when it is roaming, so a phone
 // there on mobile data counts as mobile data. Everywhere else counts as Wi-Fi, as a computer almost always is.
-export function networkNow(): Network {
+function networkNow(): Network {
   const native = nativeNetwork();
   if (native) return native.roaming ? "roaming" : native.cellular ? "mobile" : "wifi";
   return connection()?.type === "cellular" ? "mobile" : "wifi";

@@ -20,7 +20,7 @@ import type { Id, Message } from "@/lib/types";
 import { Sheet } from "./ui";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { RecapBubble, type AiPoint } from "./ai-parts";
+import { RecapBubble, type AiPoint } from "./ai-chat";
 import { AssistantFace } from "./assistant-face";
 import { DOWNLOADED, useEngine } from "./catch-up";
 

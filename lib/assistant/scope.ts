@@ -100,14 +100,6 @@ export function findLines(question: string, lines: ChatLine[], max = 3, skip: st
   return scored.slice(0, max).map((s) => s.l);
 }
 
-// Whether a line has every word of the question that matters, not just one it shares by chance.
-export function saysAll(question: string, line: string, skip: string[] = []): boolean {
-  const have = new Set(keywords(line).map(stem));
-  return keywords(question)
-    .filter((w) => !skip.some((s) => norm(s).split(" ").includes(w)))
-    .every((w) => have.has(stem(w)));
-}
-
 // The model's instructions for a question about the messages, with the lines that may answer it.
 export function askPrompt(question: string, lines: ChatLine[], opts: { me: string; language: string }): { system: string; user: string } {
   const numbered = lines.map((l, i) => `[${i + 1}] ${l.mine ? `${l.who} (me)` : l.who}: ${l.text.replace(/\s+/g, " ").trim()}`).join("\n");

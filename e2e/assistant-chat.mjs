@@ -1,5 +1,5 @@
 // The Parley AI chat (/chats/parley-ai, assistant-chat.tsx): every answer is the on-device model's own. Without the model the
-// chat greets, says it works offline and privately, and offers the model's download over the box, which finds messages and PDFs without it; the settings key
+// chat greets, says it works offline and privately, and has the model's download bar where the box goes; the settings key
 // opens Parley AI's settings. With MODEL=1 the model is downloaded (1.28 GB from Hugging Face) and Ann's run of messages
 // about a family dinner is asked about: "when is dinner?", "catch me up on Ann", the catch-up key, and code turned down.
 // Needs PARLEY_URL and CHROME_PATH.
@@ -59,12 +59,11 @@ const MODEL = process.env.MODEL === "1";
 let A, B;
 async function askAi(p, words, want, label, timeout = T) {
   const before = await p.locator("[data-ai-answer]").count();
-  await p.getByLabel("Ask your chats and PDFs", { exact: true }).fill(words);
+  await p.getByLabel("Ask about your chats", { exact: true }).fill(words);
   await p.getByRole("button", { name: "Send", exact: true }).click();
   const answer = p.locator("[data-ai-answer]").nth(before);
   await answer.waitFor({ timeout });
   await p.waitForFunction((n) => !document.querySelector("[data-ai-busy]") && document.querySelectorAll("[data-ai-answer]").length > n, before, { timeout });
-  await p.waitForFunction(() => !document.querySelector(".ai-pen"), null, { timeout });
   const text = (await answer.innerText()).replace(/\s+/g, " ");
   log(want.test(text), label, text.slice(0, 160));
   return text;
@@ -95,9 +94,8 @@ try {
   log(await B.getByText("Your chats never leave your phone", { exact: true }).isVisible(), "the welcome says it is private");
   log((await B.evaluate(() => document.activeElement?.tagName)) !== "TEXTAREA", "the keyboard doesn't open by itself");
   const bar = B.getByRole("button", { name: /^Get Parley AI/ }).first();
-  await bar.waitFor({ timeout: T }).catch(() => undefined);
-  log(await bar.isVisible().catch(() => false), "the model is offered over the box");
-  await askAi(B, "when is dinner?", /dinner on Saturday at 8pm/, "without the model, the messages that say it");
+  log(await bar.isVisible().catch(() => false), "the download bar is where the box goes");
+  log((await B.getByLabel("Ask about your chats", { exact: true }).count()) === 0, "no box until the model is here");
   await B.screenshot({ path: path.join(OUT, "1-welcome.png") });
   await B.getByRole("button", { name: "Parley AI settings", exact: true }).click();
   await B.waitForURL("**/settings/parley-ai", { timeout: T });
@@ -108,7 +106,7 @@ try {
   if (MODEL) {
     await B.goto(`${BASE}/chats/parley-ai`);
     await bar.click();
-    await B.getByRole("button", { name: "Catch me up", exact: true }).waitFor({ timeout: 30 * 60_000 });
+    await B.getByLabel("Ask about your chats", { exact: true }).waitFor({ timeout: 30 * 60_000 });
     log(true, "the model downloaded");
     const AT = 10 * 60_000;
     await askAi(B, "hi", /\S/, "hi gets an answer of its own", AT);

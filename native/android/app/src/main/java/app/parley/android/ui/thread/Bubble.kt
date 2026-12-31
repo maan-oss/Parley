@@ -800,7 +800,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     }
 }
 
-/** A document: its kind, name and size; a tap opens a PDF here, and anything else in the app the phone has for it. Opened part by part to a file. */
+/** A document: its kind, name and size; tap to open it in the app the phone has for it. Opened part by part to a file. */
 @Composable
 private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
     FetchAhead(m)
@@ -812,11 +812,9 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
     val size = info.optLong("size", m.media.first().size)
     val ext = name.substringAfterLast('.', "").take(5).uppercase()
     var opening by remember { mutableStateOf(false) }
-    val nav = app.parley.android.ui.nav.LocalNav.current
     Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 5.dp)) {
         Row(
             Modifier.clip(RoundedCornerShape(13.dp)).background(app.parley.android.ui.theme.shade(fg, 0.07f)).press(enabled = !opening) {
-                if (nav != null && app.parley.android.data.PdfPages.isPdf(name, m.media.first().mime) && !m.media.first().src.startsWith("file")) return@press nav.push(app.parley.android.ui.nav.Route.Pdf(m.id, m.media.first().src, name))
                 opening = true
                 scope.launch {
                     val file = app.parley.android.data.Documents.fileFor(context, m.id, name)
