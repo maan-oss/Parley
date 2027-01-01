@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.31.0",
-  "code": 53,
+  "name": "2.32.0",
+  "code": 54,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• A fresh start: new welcome and sign-up screens\n• Parley Plus: set focus times, choose your own six reactions and show folder tags in your chat list\n• See each Plus feature in action, and swipe from one to the next\n• Sealing an envelope is smoother\n• Fixes"
+    "en-GB": "• India: an account with an Indian number now works with the SIM in your phone, as the new rules ask. Parley asks for phone access to check it\n• Clearer terms, privacy and complaints pages\n• Fixes"
   }
 }
