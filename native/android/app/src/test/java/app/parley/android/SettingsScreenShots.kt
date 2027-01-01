@@ -292,6 +292,7 @@ class SettingsScreenShots {
         app()
         compose.mainClock.autoAdvance = false; wait(1500)
         compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("focus") }; wait(1500); shot("useful-1-focus")
+        repeat(20) { if (compose.onAllNodesWithText("New focus time").fetchSemanticsNodes().isEmpty()) wait(500) }
         compose.onNodeWithText("New focus time").performScrollTo().performClick(); wait(1200); shot("useful-2-new")
         compose.onNodeWithText("Save").performClick(); wait(1500); shot("useful-3-saved")
         val times = repo.settings.value.optJSONArray("focusTimes")
