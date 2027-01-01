@@ -66,7 +66,7 @@ export const ga: Translation<typeof en> = {
   "sim.missingTitle": "Cuir do SIM ar ais sa ghuthán seo",
   "sim.missingBody": "Ní oibríonn an cuntas seo ach nuair atá an SIM a bhfuil sé ceangailte leis sa ghuthán seo. Cuir an SIM sin ar ais chun leanúint ar aghaidh.",
   "sim.check": "Seiceáil arís",
-  "session.signedOut": "Logálann an brabhsálaí seo amach gach sé huaire an chloig. Chun logáil isteach arís, nasc é ón aip Parley ar do ghuthán.",
+  "session.signedOut": "Chun logáil isteach arís, nasc é ón aip Parley ar do ghuthán.",
   "invited": "Tá cuireadh agat. Déan cuntas, nó sínigh isteach má tá ceann agat, agus rachaidh tú díreach ann.",
   "invitedShort": "Tá cuireadh agat.",
   "native.linkFromApp": "Síníonn an cuntas seo isteach óna fhón féin.",

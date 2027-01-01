@@ -70,6 +70,7 @@ export const da: Translation<typeof en> = {
   "auth.nameMissing": "Skriv dit navn.",
   "auth.nameReserved": "Navne med “Parley” er forbeholdt Parley. Vælg et andet navn.",
   "auth.phoneRequired": "Tilføj dit telefonnummer. Konti oprettet i Indien skal have ét.",
+  "auth.simNeeded": "Indiske numre kræver Parley-appen til Android på telefonen med dette SIM-kort i.",
   "auth.linkFromApp": "Denne konto logger kun ind i en browser med et link fra Parley-appen på din telefon. Åbn Parley dér, og forbind derefter denne browser.",
   "auth.handleInvalid": "Brugernavne har 3 til 24 bogstaver og tal.",
   "auth.passwordShort": "Brug mindst {min} tegn til din adgangskode.",

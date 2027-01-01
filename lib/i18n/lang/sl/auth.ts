@@ -66,7 +66,7 @@ export const sl: Translation<typeof en> = {
   "sim.missingTitle": "Vstavite kartico SIM nazaj v ta telefon",
   "sim.missingBody": "Ta račun deluje samo, dokler je kartica SIM, na katero je vezan, v tem telefonu. Vstavite jo nazaj, če želite nadaljevati.",
   "sim.check": "Preveri znova",
-  "session.signedOut": "Ta brskalnik se odjavi vsakih šest ur. Za ponovno prijavo ga povežite iz aplikacije Parley v telefonu.",
+  "session.signedOut": "Za ponovno prijavo ga povežite iz aplikacije Parley v telefonu.",
   "invited": "Povabljeni ste. Ustvarite račun ali se prijavite, če ga imate, in šli boste naravnost tja.",
   "invitedShort": "Povabljeni ste.",
   "native.linkFromApp": "Ta račun se prijavlja s svojega telefona.",

@@ -367,10 +367,13 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     val scope = rememberCoroutineScope()
     val focus = LocalFocusManager.current
     val context = LocalContext.current
-    val region = remember { Locale.getDefault().country.ifEmpty { null } }
+    // A phone with an Indian SIM is in India whatever its language is set to.
+    val region = remember { if (app.parley.android.data.Dial.here(context) == "IN") "IN" else Locale.getDefault().country.ifEmpty { null } }
     // An account made from India needs its number (app/actions.ts signUp), proved by a text message or not.
     val numbered = offer.required || region == "IN"
-    val steps = remember(numbered, social) { listOfNotNull(if (numbered) "phone" else null, "birth", "name", "handle", if (social == null) "password" else null) }
+    // An Indian number is tied to its SIM (data/SimCheck.kt), so the SIM comes right after it.
+    var simmed by rememberSaveable { mutableStateOf(false) }
+    val steps = remember(numbered, social, simmed) { listOfNotNull(if (numbered) "phone" else null, if (numbered && simmed) "sim" else null, "birth", "name", "handle", if (social == null) "password" else null) }
     var step by rememberSaveable { mutableStateOf("") }
     if (step !in steps) step = steps.first()
     val at = steps.indexOf(step)
@@ -402,6 +405,15 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     LaunchedEffect(sent) { while (sent != null) { now = System.currentTimeMillis(); delay(1000) } }
     val resendIn = if (sent == null) 0 else maxOf(0, 30 - ((now - sentAt) / 1000).toInt())
     val number = app.parley.android.data.Dial.codes[country]?.let { PhoneProof.e164(digits, country) }
+    val indian = app.parley.android.data.Sims.indian(number)
+    if (step != "sim" && simmed != indian) simmed = indian
+    var sims by remember { mutableStateOf<List<app.parley.android.data.Sim>?>(null) }
+    var sim by rememberSaveable { mutableStateOf<String?>(null) }
+    fun readSims() {
+        sims = app.parley.android.data.Sims.list(context).filter { app.parley.android.data.Sims.fits(it, number.orEmpty()) }.also { l -> if (l.none { it.id == sim }) sim = l.singleOrNull()?.id }
+    }
+    val allowSims = rememberSimAccess { if (it) readSims() }
+    LaunchedEffect(step) { if (step == "sim" && app.parley.android.data.Sims.allowed(context)) readSims() }
 
     // As it's typed: taken or not, and a few free ones to pick from when it is.
     LaunchedEffect(handle, step) {
@@ -427,6 +439,8 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
     val age = ageGate(birth)
     val ok = when (step) {
         "phone" -> if (sent == null) number != null else smsCode.length == 6
+        // Not allowed yet: the button asks. No SIM that fits: it looks again.
+        "sim" -> sims.isNullOrEmpty() || sim != null
         // Always pressable: pressed with a problem, it says what's wrong (under 13, or no date yet).
         "birth" -> true
         "name" -> first.isNotBlank()
@@ -440,6 +454,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         region?.let { input.put("region", it) }
         proved?.let { input.put("phoneProof", it.second) }
         social?.let { input.put("oauth", it.proof) }
+        if (indian) sim?.let { input.put("sim", it) }
         bot.await()?.let { input.put("botToken", it) }
         repo.signInAction("signUp", JSONArray().put(input), hold = true)
             .onSuccess { recovery = it.optString("recoveryCode") }
@@ -491,6 +506,8 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
         if (step == "birth" && age != "ok") { birthShown = true; return@next }
         if (!ok) return@next
         when {
+            step == "sim" && sims == null -> allowSims()
+            step == "sim" && sim == null -> readSims()
             step == "phone" && offer.required && sent != null -> checkCode()
             step == "phone" && offer.required && proved?.first != number -> sendCode()
             at < last -> on()
@@ -522,6 +539,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                     WaveTitle(
                         when (screen) {
                             "phone" -> t(if (coding) "auth.step.code" else "auth.step.phoneProof")
+                            "sim" -> t(if (sims == null) "auth.sim.allowPhone" else if (sims!!.isEmpty()) "auth.sim.missingTitle" else "auth.sim.pick")
                             "birth" -> t("auth.step.birthDate")
                             "name" -> t("auth.step.name")
                             "handle" -> t("auth.step.username")
@@ -534,6 +552,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                         if (coding) app.parley.android.data.Dial.shown(sentTo) else t("auth.field.phoneProofHint"),
                         P.type.body.copy(fontSize = 15.sp, lineHeight = 22.sp, lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.beat(2).padding(top = 6.dp).widthIn(max = 330.dp),
                     )
+                    if (screen == "sim") Txt(t(if (sims == null) "auth.sim.noPermission" else if (sims!!.isEmpty()) "auth.sim.missingBody" else "auth.sim.pickHint"), P.type.body.copy(fontSize = 15.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.beat(2).padding(top = 6.dp).widthIn(max = 330.dp))
                     Spacer(Modifier.height(12.dp))
                     Column(Modifier.fillMaxWidth().beat(3), horizontalAlignment = Alignment.CenterHorizontally) {
                         when (screen) {
@@ -550,6 +569,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                                 PhoneField(country, digits, { a, b -> country = a; digits = b; error = null }, invalid = error != null, onDone = next)
                                 Under(null, error)
                             }
+                            "sim" -> sims?.let { l -> Spacer(Modifier.height(9.dp)); SimRows(l, sim) { sim = it } }
                             "birth" -> {
                                 BirthWheels(birth) { birth = it; birthShown = false }
                                 Under(null, if (!birthShown || age == "ok") null else t(if (age == "tooYoung") "errors.auth.tooYoung" else "errors.auth.birthDateNeeded"))
@@ -582,7 +602,7 @@ internal fun SignUp(bot: BotCheck, offer: PhoneProof.Config, social: SocialStart
                 }
             }
             if (at == last && !keysUp) Legal(context)
-            MainButton(if (at < last) t("common.next") else t("auth.mode.signUp"), on = true, modifier = Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = if (step == "birth") age == "ok" else ok, can = ok, busy = busy) { next() }
+            MainButton(if (step == "sim" && sims.isNullOrEmpty()) t(if (sims == null) "auth.sim.allowPhone" else "auth.sim.check") else if (at < last) t("common.next") else t("auth.mode.signUp"), on = true, modifier = Modifier.padding(top = 8.dp, bottom = if (keysUp) 12.dp else 20.dp), ready = if (step == "birth") age == "ok" else ok, can = ok, busy = busy) { next() }
         }
     }
 }

@@ -70,6 +70,7 @@ export const it: Translation<typeof en> = {
   "auth.nameMissing": "Inserisca il Suo nome.",
   "auth.nameReserved": "I nomi con “Parley” sono riservati a Parley. Scegli un altro nome.",
   "auth.phoneRequired": "Aggiungi il tuo numero di telefono. Gli account creati in India ne hanno bisogno.",
+  "auth.simNeeded": "I numeri indiani richiedono l’app Parley per Android, sul telefono con questa SIM.",
   "auth.linkFromApp": "Questo account accede a un browser solo con un link dall'app Parley sul tuo telefono. Apri Parley lì, poi collega questo browser.",
   "auth.handleInvalid": "I nomi utente hanno da 3 a 24 lettere e numeri.",
   "auth.passwordShort": "Usi almeno {min} caratteri per la Sua password.",

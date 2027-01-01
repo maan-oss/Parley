@@ -457,6 +457,7 @@ export const ps: Translation<typeof en> = {
   "pins.morePlus": "له Parley Plus سره تر {count} پورې پین کړئ",
   "signIn.title": "په {device} کې نوی ننوتل",
   "signIn.body": "{time}. که دا تاسو نه وئ، ویې باسئ.",
+  "rules.reminder": "د Parley د شرطونو ماتول کولی شي د پوسټونو د لرې کولو یا ستاسو د حساب د تړلو لامل شي.",
   "signIn.review": "وسیلې وګورئ",
   "newContact.title": "نوې اړیکه",
   "newContact.find": "د موندلو لپاره یې په Parley کې کارن نوم ولیکئ.",

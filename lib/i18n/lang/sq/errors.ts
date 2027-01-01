@@ -70,6 +70,7 @@ export const sq: Translation<typeof en> = {
   "auth.nameMissing": "Shkruani emrin tuaj.",
   "auth.nameReserved": "Emrat me “Parley” janë të rezervuar për Parley. Zgjidhni një emër tjetër.",
   "auth.phoneRequired": "Shtoni numrin tuaj të telefonit. Llogaritë e krijuara në Indi e kërkojnë.",
+  "auth.simNeeded": "Numrat indianë kanë nevojë për aplikacionin Parley për Android, në telefonin me këtë SIM.",
   "auth.linkFromApp": "Kjo llogari hyn në një shfletues vetëm me një lidhje nga aplikacioni Parley në telefonin tuaj. Hapni Parley aty, më pas lidhni këtë shfletues.",
   "auth.handleInvalid": "Emrat e përdoruesit kanë 3 deri në 24 shkronja dhe numra.",
   "auth.passwordShort": "Përdorni të paktën {min} karaktere për fjalëkalimin tuaj.",

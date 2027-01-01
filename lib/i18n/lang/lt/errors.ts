@@ -70,6 +70,7 @@ export const lt: Translation<typeof en> = {
   "auth.nameMissing": "Įveskite savo vardą.",
   "auth.nameReserved": "Vardai su „Parley“ paliekami Parley. Pasirinkite kitą vardą.",
   "auth.phoneRequired": "Pridėkite telefono numerį. Indijoje sukurtoms paskyroms jo reikia.",
+  "auth.simNeeded": "Indijos numeriams reikia „Parley“ programėlės „Android“ telefone, kuriame yra ši SIM kortelė.",
   "auth.linkFromApp": "Ši paskyra naršyklėje prisijungia tik per nuorodą iš Parley programos jūsų telefone. Ten atidarykite Parley, tada susiekite šią naršyklę.",
   "auth.handleInvalid": "Naudotojo vardą sudaro nuo 3 iki 24 raidžių ir skaičių.",
   "auth.passwordShort": "Slaptažodyje naudokite bent {min} simbolių.",

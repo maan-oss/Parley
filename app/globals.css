@@ -6284,6 +6284,8 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
 /* The terms, the privacy notes and the grievance page (legal-shell.tsx): the title and its lead on the page, then each part on a
    card of its own. */
 .legal-parts { display: flex; flex-direction: column; gap: 14px; }
+/* A link to one part (/terms#sim) stops with its title clear of the bar. */
+.legal-parts section { scroll-margin-top: 84px; }
 .legal-parts > h1 { margin: 0; padding: 14px 6px 0; }
 .legal-parts > p { margin: 0 0 10px; padding: 0 6px; }
 .legal-parts > p.inline-flex { align-self: flex-start; margin: 14px 6px 0; padding: 0 12px; }

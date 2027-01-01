@@ -474,6 +474,7 @@ export const ro: Translation<typeof en> = {
   "pins.morePlus": "Fixați până la {count} cu Parley Plus",
   "signIn.title": "Conectare nouă pe {device}",
   "signIn.body": "{time}. Dacă nu ai fost tu, deconecteaz-o.",
+  "rules.reminder": "Încălcarea termenilor Parley poate duce la eliminarea postărilor sau la închiderea contului tău.",
   "signIn.review": "Verifică dispozitivele",
   "newContact.title": "Contact nou",
   "newContact.find": "Scrie numele de utilizator Parley ca să-l găsești.",

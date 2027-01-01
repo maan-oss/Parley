@@ -457,6 +457,7 @@ export const id: Translation<typeof en> = {
   "pins.morePlus": "Sematkan hingga {count} dengan Parley Plus",
   "signIn.title": "Login baru di {device}",
   "signIn.body": "{time}. Jika itu bukan kamu, keluarkan.",
+  "rules.reminder": "Melanggar ketentuan Parley dapat membuat kiriman dihapus atau akun Anda ditutup.",
   "signIn.review": "Tinjau perangkat",
   "newContact.title": "Kontak baru",
   "newContact.find": "Ketik nama pengguna Parley-nya untuk menemukannya.",

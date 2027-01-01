@@ -66,7 +66,7 @@ export const ja: Translation<typeof en> = {
   "sim.missingTitle": "SIMをこの電話に戻してください",
   "sim.missingBody": "このアカウントは、紐づけられたSIMがこの電話に入っている間だけ使えます。続けるには、そのSIMを戻してください。",
   "sim.check": "もう一度確認",
-  "session.signedOut": "このブラウザーは6時間ごとにサインアウトされます。もう一度サインインするには、お使いの電話のParleyアプリから連携してください。",
+  "session.signedOut": "もう一度サインインするには、お使いの電話のParleyアプリから連携してください。",
   "invited": "招待されています。アカウントを作るか、お持ちならサインインすると、そのまま移動します。",
   "invitedShort": "招待されています。",
   "native.linkFromApp": "このアカウントは自分のスマートフォンからサインインします。",

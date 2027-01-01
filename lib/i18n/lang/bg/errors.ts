@@ -70,6 +70,7 @@ export const bg: Translation<typeof en> = {
   "auth.nameMissing": "Въведете името си.",
   "auth.nameReserved": "Имената с „Parley“ са запазени за Parley. Изберете друго име.",
   "auth.phoneRequired": "Добавете телефонния си номер. Профилите, създадени в Индия, го изискват.",
+  "auth.simNeeded": "Индийските номера изискват приложението Parley за Android на телефона с тази SIM карта.",
   "auth.linkFromApp": "Този профил влиза в браузър само чрез връзка от приложението Parley на телефона ви. Отворете Parley там, после свържете този браузър.",
   "auth.handleInvalid": "Потребителските имена са от 3 до 24 букви и цифри.",
   "auth.passwordShort": "Използвайте поне {min} символа за паролата си.",

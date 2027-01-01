@@ -457,6 +457,7 @@ export const ml: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus ഉപയോഗിച്ച് {count} വരെ പിൻ ചെയ്യുക",
   "signIn.title": "{device}-ൽ പുതിയ സൈൻ-ഇൻ",
   "signIn.body": "{time}. ഇത് നിങ്ങളല്ലെങ്കിൽ, സൈൻ ഔട്ട് ചെയ്യുക.",
+  "rules.reminder": "Parley-യുടെ നിബന്ധനകൾ ലംഘിച്ചാൽ പോസ്റ്റുകൾ നീക്കം ചെയ്യുകയോ നിങ്ങളുടെ അക്കൗണ്ട് അടയ്ക്കുകയോ ചെയ്യാം.",
   "signIn.review": "ഉപകരണങ്ങൾ കാണുക",
   "newContact.title": "പുതിയ കോൺടാക്റ്റ്",
   "newContact.find": "കണ്ടെത്താൻ Parley-യിലെ അവരുടെ യൂസർനെയിം ടൈപ്പ് ചെയ്യുക.",

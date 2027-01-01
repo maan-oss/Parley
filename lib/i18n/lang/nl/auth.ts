@@ -66,7 +66,7 @@ export const nl: Translation<typeof en> = {
   "sim.missingTitle": "Plaats uw simkaart terug in deze telefoon",
   "sim.missingBody": "Dit account werkt alleen zolang de simkaart waaraan het gekoppeld is in deze telefoon zit. Plaats die simkaart terug om door te gaan.",
   "sim.check": "Opnieuw controleren",
-  "session.signedOut": "Deze browser logt elke zes uur uit. Om opnieuw in te loggen, koppelt u hem via de Parley-app op uw telefoon.",
+  "session.signedOut": "Om opnieuw in te loggen, koppelt u hem via de Parley-app op uw telefoon.",
   "invited": "Je bent uitgenodigd. Maak een account, of log in als je er een hebt, en je gaat er direct heen.",
   "invitedShort": "Je bent uitgenodigd.",
   "native.linkFromApp": "Dit account logt in vanaf de eigen telefoon.",

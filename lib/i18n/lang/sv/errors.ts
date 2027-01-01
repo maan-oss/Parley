@@ -70,6 +70,7 @@ export const sv: Translation<typeof en> = {
   "auth.nameMissing": "Lägg till ert namn.",
   "auth.nameReserved": "Namn med ”Parley” är reserverade för Parley. Välj ett annat namn.",
   "auth.phoneRequired": "Lägg till ditt telefonnummer. Konton som skapas i Indien behöver ett.",
+  "auth.simNeeded": "Indiska nummer kräver Parley-appen för Android, på telefonen med det här SIM-kortet i.",
   "auth.linkFromApp": "Det här kontot loggar bara in i en webbläsare med en länk från Parley-appen i din telefon. Öppna Parley där och länka sedan den här webbläsaren.",
   "auth.handleInvalid": "Användarnamn har 3 till 24 bokstäver och siffror.",
   "auth.passwordShort": "Använd minst {min} tecken i ert lösenord.",

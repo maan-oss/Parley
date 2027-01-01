@@ -70,6 +70,7 @@ export const lv: Translation<typeof en> = {
   "auth.nameMissing": "Ievadiet savu vārdu.",
   "auth.nameReserved": "Vārdi ar “Parley” ir rezervēti Parley. Izvēlieties citu vārdu.",
   "auth.phoneRequired": "Pievienojiet tālruņa numuru. Indijā izveidotajiem kontiem tas ir jāievada.",
+  "auth.simNeeded": "Indijas numuriem vajadzīga Parley lietotne Android tālrunī, kurā ir šī SIM karte.",
   "auth.linkFromApp": "Šis konts pārlūkprogrammā piesakās tikai ar saiti no Parley lietotnes jūsu tālrunī. Tur atveriet Parley un pēc tam savienojiet šo pārlūkprogrammu.",
   "auth.handleInvalid": "Lietotājvārdā ir 3 līdz 24 burti un cipari.",
   "auth.passwordShort": "Parolē izmantojiet vismaz {min} rakstzīmes.",

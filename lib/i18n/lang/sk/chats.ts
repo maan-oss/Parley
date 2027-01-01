@@ -490,6 +490,7 @@ export const sk: Translation<typeof en> = {
   "pins.morePlus": "S Parley Plus pripnite až {count}",
   "signIn.title": "Nové prihlásenie na {device}",
   "signIn.body": "{time}. Ak ste to neboli vy, odhláste ho.",
+  "rules.reminder": "Porušenie podmienok Parley môže viesť k odstráneniu príspevkov alebo zrušeniu účtu.",
   "signIn.review": "Skontrolovať zariadenia",
   "newContact.title": "Nový kontakt",
   "newContact.find": "Zadajte jeho používateľské meno v Parley a nájdite ho.",

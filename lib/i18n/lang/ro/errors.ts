@@ -70,6 +70,7 @@ export const ro: Translation<typeof en> = {
   "auth.nameMissing": "Adăugați numele dumneavoastră.",
   "auth.nameReserved": "Numele cu „Parley” sunt rezervate pentru Parley. Alege alt nume.",
   "auth.phoneRequired": "Adăugați numărul de telefon. Conturile create în India au nevoie de unul.",
+  "auth.simNeeded": "Numerele din India au nevoie de aplicația Parley pentru Android, pe telefonul cu acest SIM.",
   "auth.linkFromApp": "Acest cont se conectează într-un browser doar printr-un link din aplicația Parley de pe telefonul dvs. Deschideți Parley acolo, apoi conectați acest browser.",
   "auth.handleInvalid": "Numele de utilizator au între 3 și 24 de litere și cifre.",
   "auth.passwordShort": "Folosiți cel puțin {min} caractere pentru parolă.",

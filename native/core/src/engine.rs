@@ -2629,6 +2629,11 @@ impl Engine {
             "findByNumbers",
             "suggestHandles",
             "recentSignIns",
+            // The SIM an account with an Indian number is tied to (SimCheck.kt): what it is, tying it, whether it is there, a new one.
+            "simBinding",
+            "bindSim",
+            "simFound",
+            "changeSim",
             // How many looked at one's photo this week (settings.tsx PhotoViewsRow), and the channels one runs (channel-manage.tsx).
             "myPhotoViews",
             "managedChannels",

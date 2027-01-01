@@ -70,6 +70,7 @@ export const bn: Translation<typeof en> = {
   "auth.nameMissing": "আপনার নাম লিখুন।",
   "auth.nameReserved": "“Parley” থাকা নাম Parley-এর জন্য রাখা। অন্য নাম বেছে নিন।",
   "auth.phoneRequired": "আপনার ফোন নম্বর দিন। ভারতে তৈরি অ্যাকাউন্টে এটি লাগবে।",
+  "auth.simNeeded": "ভারতীয় নম্বরের জন্য Android-এর Parley অ্যাপ দরকার, যে ফোনে এই SIM আছে সেখানে।",
   "auth.linkFromApp": "এই অ্যাকাউন্ট ব্রাউজারে শুধু আপনার ফোনের Parley অ্যাপ থেকে লিংক দিয়ে সাইন ইন হয়। সেখানে Parley খুলে এই ব্রাউজার লিংক করুন।",
   "auth.handleInvalid": "ইউজারনেমে ৩ থেকে ২৪টি অক্ষর ও সংখ্যা থাকে।",
   "auth.passwordShort": "পাসওয়ার্ডে অন্তত {min} টি অক্ষর ব্যবহার করুন।",

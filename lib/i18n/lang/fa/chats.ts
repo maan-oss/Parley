@@ -457,6 +457,7 @@ export const fa: Translation<typeof en> = {
   "pins.morePlus": "با Parley Plus تا {count} مورد سنجاق کنید",
   "signIn.title": "ورود تازه روی {device}",
   "signIn.body": "{time}. اگر تو نبودی، از آن خارج شو.",
+  "rules.reminder": "نقض شرایط Parley ممکن است به حذف پست‌ها یا بسته شدن حساب شما منجر شود.",
   "signIn.review": "بررسی دستگاه‌ها",
   "newContact.title": "مخاطب تازه",
   "newContact.find": "برای پیدا کردنش، نام کاربری او در Parley را بنویس.",

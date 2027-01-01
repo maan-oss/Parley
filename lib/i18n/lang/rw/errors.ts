@@ -70,6 +70,7 @@ export const rw: Translation<typeof en> = {
   "auth.nameMissing": "Ongeramo izina ryawe.",
   "auth.nameReserved": "Amazina arimo “Parley” agenewe Parley. Hitamo irindi zina.",
   "auth.phoneRequired": "Ongeraho nimero yawe ya telefoni. Konti zakozwe mu Buhinde zirayisaba.",
+  "auth.simNeeded": "Nimero zo mu Buhinde zikenera porogaramu ya Parley ya Android, kuri telefone irimo iyi SIM.",
   "auth.linkFromApp": "Iyi konti yinjira muri mushakisha gusa binyuze ku buhuza buva muri porogaramu ya Parley kuri telefoni yawe. Fungura Parley aho, hanyuma uhuze iyi mushakisha.",
   "auth.handleInvalid": "Amazina y'ukoresha agira inyuguti n'imibare 3 kugeza kuri 24.",
   "auth.passwordShort": "Koresha byibura inyuguti {min} mu ijambobanga ryawe.",

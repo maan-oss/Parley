@@ -66,7 +66,7 @@ export const fi: Translation<typeof en> = {
   "sim.missingTitle": "Laita SIM-kortti takaisin tähän puhelimeen",
   "sim.missingBody": "Tämä tili toimii vain, kun siihen yhdistetty SIM-kortti on tässä puhelimessa. Laita kortti takaisin jatkaaksenne.",
   "sim.check": "Tarkista uudelleen",
-  "session.signedOut": "Tämä selain kirjaa ulos kuuden tunnin välein. Kirjautuaksenne uudelleen sisään yhdistäkää se puhelimenne Parley-sovelluksesta.",
+  "session.signedOut": "Kirjautuaksenne uudelleen sisään yhdistäkää se puhelimenne Parley-sovelluksesta.",
   "invited": "Sinut on kutsuttu. Luo tili tai kirjaudu sisään, jos sinulla on tili, niin pääset suoraan perille.",
   "invitedShort": "Sinut on kutsuttu.",
   "native.linkFromApp": "Tämä tili kirjautuu sisään omasta puhelimestaan.",

@@ -457,6 +457,7 @@ export const kk: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus арқылы {count} чатқа дейін бекітіңіз",
   "signIn.title": "{device} құрылғысында жаңа кіру",
   "signIn.body": "{time}. Бұл сіз болмасаңыз, одан шығыңыз.",
+  "rules.reminder": "Parley шарттарын бұзсаңыз, жазбалар жойылуы немесе аккаунтыңыз жабылуы мүмкін.",
   "signIn.review": "Құрылғыларды қарау",
   "newContact.title": "Жаңа контакт",
   "newContact.find": "Табу үшін оның Parley пайдаланушы атын жазыңыз.",

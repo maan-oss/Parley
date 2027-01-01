@@ -457,6 +457,7 @@ export const zhCN: Translation<typeof en> = {
   "pins.morePlus": "使用 Parley Plus 最多置顶 {count} 个",
   "signIn.title": "{device} 上有新的登录",
   "signIn.body": "{time}。如果不是你本人，请将其退出登录。",
+  "rules.reminder": "违反 Parley 条款可能导致帖子被移除或账号被关闭。",
   "signIn.review": "查看设备",
   "newContact.title": "新联系人",
   "newContact.find": "输入对方的 Parley 用户名来查找。",

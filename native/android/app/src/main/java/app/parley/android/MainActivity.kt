@@ -129,6 +129,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         app.parley.android.data.AppLock.load(this)
+        app.parley.android.data.SimCheck.load(this)
         // With app lock on, the recent apps screen shows no chats.
         if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!app.parley.android.data.AppLock.enabled)
         // Once: the window made again (or opened again from the recent apps) comes with the same alert, already seen to. It would open

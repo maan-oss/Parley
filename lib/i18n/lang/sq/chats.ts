@@ -457,6 +457,7 @@ export const sq: Translation<typeof en> = {
   "pins.morePlus": "Fiksoni deri në {count} me Parley Plus",
   "signIn.title": "Hyrje e re në {device}",
   "signIn.body": "{time}. Nëse nuk ishe ti, nxirre.",
+  "rules.reminder": "Shkelja e kushteve të Parley mund të çojë në heqjen e postimeve ose mbylljen e llogarisë suaj.",
   "signIn.review": "Shiko pajisjet",
   "newContact.title": "Kontakt i ri",
   "newContact.find": "Shkruaj emrin e përdoruesit në Parley për ta gjetur.",

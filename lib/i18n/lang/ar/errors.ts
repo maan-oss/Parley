@@ -70,6 +70,7 @@ export const ar: Translation<typeof en> = {
   "auth.nameMissing": "أضف اسمك.",
   "auth.nameReserved": "الأسماء التي فيها «Parley» محجوزة لـ Parley. اختر اسمًا آخر.",
   "auth.phoneRequired": "أضف رقم هاتفك. الحسابات المُنشأة في الهند تحتاج إليه.",
+  "auth.simNeeded": "الأرقام الهندية تحتاج إلى تطبيق Parley على Android، في الهاتف الذي توجد فيه شريحة SIM هذه.",
   "auth.linkFromApp": "يسجّل هذا الحساب الدخول إلى المتصفح بالربط من تطبيق Parley على هاتفك فقط. افتح Parley هناك، ثم اربط هذا المتصفح.",
   "auth.handleInvalid": "تتكوّن أسماء المستخدمين من 3 إلى 24 حرفًا ورقمًا.",
   "auth.passwordShort": "استخدم {min} أحرف على الأقل في كلمة المرور.",

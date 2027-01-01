@@ -13,6 +13,7 @@ import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from
 import { cn } from "@/lib/cn";
 import { DatePicker, isoOf } from "./date-picker";
 import { browserRegion } from "@/lib/region";
+import { isIndianMobile } from "@/lib/session-policy";
 import { callingCode, joinNumber, splitNumber, type Country } from "@/lib/dial";
 import { keepSignupLook, type SignupLook } from "@/lib/signup-look";
 import { PhoneField } from "./phone-field";
@@ -88,6 +89,7 @@ const FIELD_OF: Partial<Record<string, FieldName>> = {
   "auth.phoneTaken": "phone",
   "auth.phoneRequired": "phone",
   "auth.phoneUnproved": "phone",
+  "auth.simNeeded": "phone",
   "auth.passwordShort": "password",
   "auth.passwordShortCase": "password",
   "auth.passwordShortNumber": "password",
@@ -474,6 +476,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       }
       case "phone":
         if (mode === "up" && proveOn) return !splitNumber(value).rest.trim() ? { failure: failure("auth.phoneInvalid") } : !e164Of(value, country) ? { failure: failure("auth.phoneInvalid") } : undefined;
+        // An Indian number makes its account in the Android app, where its SIM is (lib/session-policy.ts simNeeded).
+        if (mode === "up" && !canListSims() && isIndianMobile((e164Of(value, country) ?? "").replace(/\D/g, ""))) return { failure: failure("auth.simNeeded") };
         // An account made from India needs its number (auth.phoneRequired): it is what ties the account to a SIM.
         return mode === "up" && !splitNumber(value).rest.trim() && browserRegion() === "IN" ? { failure: failure("auth.phoneRequired") } : undefined;
     }

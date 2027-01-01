@@ -76,7 +76,7 @@ export const en = {
   "sim.missingTitle": "Put your SIM back in this phone",
   "sim.missingBody": "This account works only while the SIM it is tied to is in this phone. Put that SIM back to carry on.",
   "sim.check": "Check again",
-  "session.signedOut": "This browser signs out every six hours. To sign in again, link it from the Parley app on your phone.",
+  "session.signedOut": "To sign in again, link it from the Parley app on your phone.",
   // Over sign in when someone came from an invite link (a group's, or a person's).
   "invited": "You’re invited. Make an account, or sign in if you have one, and you’ll go straight there.",
   "invitedShort": "You’re invited.",

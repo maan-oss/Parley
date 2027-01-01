@@ -487,6 +487,7 @@ export const lt: Translation<typeof en> = {
   "pins.morePlus": "Su Parley Plus prisekite iki {count}",
   "signIn.title": "Naujas prisijungimas: {device}",
   "signIn.body": "{time}. Jei tai buvote ne jūs, atjunkite jį.",
+  "rules.reminder": "Pažeidus „Parley“ sąlygas, įrašai gali būti pašalinti arba jūsų paskyra uždaryta.",
   "signIn.review": "Peržiūrėti įrenginius",
   "newContact.title": "Naujas kontaktas",
   "newContact.find": "Įveskite jo Parley naudotojo vardą, kad rastumėte.",

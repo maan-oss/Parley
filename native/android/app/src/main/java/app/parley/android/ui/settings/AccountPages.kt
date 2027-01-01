@@ -560,6 +560,8 @@ private fun PhoneForm() {
         val res = repo.action("setPhone", JSONArray().put(value).put(region ?: JSONObject.NULL).apply { if (proof != null) put(proof) }.toString())
         if (!ok(res)) { error = failText(res); return }
         sent = null; code = ""
+        // Another number, another SIM: an Indian one is looked for at once.
+        app.parley.android.data.SimCheck.look(fresh = true)
         Toasts.show(t(if (value.isNotBlank()) "settings.phone.saved" else "settings.phone.removed"))
     }
     suspend fun send(again: Boolean) {

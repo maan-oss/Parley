@@ -457,6 +457,7 @@ export const th: Translation<typeof en> = {
   "pins.morePlus": "ปักหมุดได้สูงสุด {count} แชทด้วย Parley Plus",
   "signIn.title": "เข้าสู่ระบบใหม่บน {device}",
   "signIn.body": "{time} หากไม่ใช่คุณ ให้ออกจากระบบ",
+  "rules.reminder": "การละเมิดข้อกำหนดของ Parley อาจทำให้โพสต์ถูกลบหรือบัญชีของคุณถูกปิด",
   "signIn.review": "ดูอุปกรณ์",
   "newContact.title": "ผู้ติดต่อใหม่",
   "newContact.find": "พิมพ์ชื่อผู้ใช้ Parley ของเขาเพื่อค้นหา",

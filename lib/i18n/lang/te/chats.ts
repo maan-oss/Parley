@@ -457,6 +457,7 @@ export const te: Translation<typeof en> = {
   "pins.morePlus": "Parley Plusతో {count} వరకు పిన్ చేయండి",
   "signIn.title": "{device}లో కొత్త సైన్-ఇన్",
   "signIn.body": "{time}. ఇది మీరు కాకపోతే, సైన్ అవుట్ చేయండి.",
+  "rules.reminder": "Parley నిబంధనలను ఉల్లంఘిస్తే పోస్ట్‌లు తొలగించబడవచ్చు లేదా మీ ఖాతా మూసివేయబడవచ్చు.",
   "signIn.review": "పరికరాలను చూడండి",
   "newContact.title": "కొత్త పరిచయం",
   "newContact.find": "వారిని కనుగొనడానికి Parleyలో వారి వినియోగదారు పేరు టైప్ చేయండి.",

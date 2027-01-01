@@ -457,6 +457,7 @@ export const gu: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus સાથે {count} સુધી પિન કરો",
   "signIn.title": "{device} પર નવું સાઇન-ઇન",
   "signIn.body": "{time}. જો આ તમે ન હતા, તો તેને સાઇન આઉટ કરો.",
+  "rules.reminder": "Parleyની શરતો તોડવાથી પોસ્ટ દૂર થઈ શકે છે અથવા તમારું એકાઉન્ટ બંધ થઈ શકે છે.",
   "signIn.review": "ડિવાઇસ જુઓ",
   "newContact.title": "નવો સંપર્ક",
   "newContact.find": "તેમને શોધવા Parley પરનું તેમનું યુઝરનેમ લખો.",

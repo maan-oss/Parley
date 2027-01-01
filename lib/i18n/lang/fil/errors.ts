@@ -70,6 +70,7 @@ export const fil: Translation<typeof en> = {
   "auth.nameMissing": "Ilagay ang iyong pangalan.",
   "auth.nameReserved": "Ang mga pangalang may “Parley” ay nakalaan para sa Parley. Pumili ng ibang pangalan.",
   "auth.phoneRequired": "Ilagay ang numero ng telepono mo. Kailangan ito ng mga account na ginawa sa India.",
+  "auth.simNeeded": "Kailangan ng mga numero sa India ang Parley app para sa Android, sa teleponong may ganitong SIM.",
   "auth.linkFromApp": "Sa browser lang nag-si-sign in ang account na ito gamit ang link mula sa Parley app sa telepono mo. Buksan ang Parley doon, pagkatapos i-link ang browser na ito.",
   "auth.handleInvalid": "Ang username ay 3 hanggang 24 na letra at numero.",
   "auth.passwordShort": "Gumamit ng hindi bababa sa {min} na karakter para sa iyong password.",

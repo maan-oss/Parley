@@ -66,7 +66,7 @@ export const it: Translation<typeof en> = {
   "sim.missingTitle": "Rimetta la SIM in questo telefono",
   "sim.missingBody": "Questo account funziona solo finché la SIM a cui è collegato è in questo telefono. Rimetta quella SIM per continuare.",
   "sim.check": "Controlla di nuovo",
-  "session.signedOut": "Questo browser esce dall’account ogni sei ore. Per accedere di nuovo, lo colleghi dall’app Parley sul suo telefono.",
+  "session.signedOut": "Per accedere di nuovo, lo colleghi dall’app Parley sul suo telefono.",
   "invited": "Sei invitato. Crea un account, o accedi se ne hai uno, e ci andrai direttamente.",
   "invitedShort": "Sei invitato.",
   "native.linkFromApp": "Questo account accede dal proprio telefono.",

@@ -467,6 +467,7 @@ export const ptPT: Translation<typeof en> = {
   "pins.morePlus": "Afixe até {count} com o Parley Plus",
   "signIn.title": "Novo início de sessão em {device}",
   "signIn.body": "{time}. Se não foi você, termine-a.",
+  "rules.reminder": "Violar os termos do Parley pode levar à remoção de publicações ou ao encerramento da sua conta.",
   "signIn.review": "Rever dispositivos",
   "newContact.title": "Novo contacto",
   "newContact.find": "Escreva o nome de utilizador da pessoa no Parley para a encontrar.",

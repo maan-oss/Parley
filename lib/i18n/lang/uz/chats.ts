@@ -457,6 +457,7 @@ export const uz: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus bilan {count} tagacha mahkamlang",
   "signIn.title": "{device} qurilmasida yangi kirish",
   "signIn.body": "{time}. Bu siz bo‘lmasangiz, undan chiqing.",
+  "rules.reminder": "Parley shartlarini buzish postlar olib tashlanishiga yoki hisobingiz yopilishiga olib kelishi mumkin.",
   "signIn.review": "Qurilmalarni ko‘rish",
   "newContact.title": "Yangi kontakt",
   "newContact.find": "Topish uchun uning Parley foydalanuvchi nomini yozing.",

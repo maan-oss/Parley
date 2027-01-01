@@ -475,6 +475,7 @@ export const lv: Translation<typeof en> = {
   "pins.morePlus": "Ar Parley Plus piespraudiet līdz {count}",
   "signIn.title": "Jauna pierakstīšanās ierīcē {device}",
   "signIn.body": "{time}. Ja tas nebiji tu, izraksti to.",
+  "rules.reminder": "Par Parley noteikumu pārkāpšanu ieraksti var tikt noņemti vai jūsu konts slēgts.",
   "signIn.review": "Pārskatīt ierīces",
   "newContact.title": "Jauns kontakts",
   "newContact.find": "Ieraksti viņa Parley lietotājvārdu, lai atrastu.",

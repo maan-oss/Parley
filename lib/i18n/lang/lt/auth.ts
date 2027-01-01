@@ -66,7 +66,7 @@ export const lt: Translation<typeof en> = {
   "sim.missingTitle": "Įdėkite SIM kortelę atgal į šį telefoną",
   "sim.missingBody": "Ši paskyra veikia tik tol, kol su ja susieta SIM kortelė yra šiame telefone. Norėdami tęsti, įdėkite ją atgal.",
   "sim.check": "Patikrinti dar kartą",
-  "session.signedOut": "Ši naršyklė atsijungia kas šešias valandas. Norėdami vėl prisijungti, susiekite ją per Parley programėlę savo telefone.",
+  "session.signedOut": "Norėdami vėl prisijungti, susiekite ją per Parley programėlę savo telefone.",
   "invited": "Esate pakviesti. Susikurkite paskyrą arba prisijunkite, jei ją turite, ir pateksite tiesiai ten.",
   "invitedShort": "Esate pakviesti.",
   "native.linkFromApp": "Ši paskyra prisijungia iš savo telefono.",

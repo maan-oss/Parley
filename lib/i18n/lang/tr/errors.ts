@@ -70,6 +70,7 @@ export const tr: Translation<typeof en> = {
   "auth.nameMissing": "Adınızı ekleyin.",
   "auth.nameReserved": "İçinde “Parley” geçen adlar Parley'ye ayrılmıştır. Başka bir ad seçin.",
   "auth.phoneRequired": "Telefon numaranı ekle. Hindistan'da oluşturulan hesaplar için gerekli.",
+  "auth.simNeeded": "Hindistan numaraları için bu SIM’in takılı olduğu telefonda Android için Parley uygulaması gerekir.",
   "auth.linkFromApp": "Bu hesap bir tarayıcıda yalnızca telefonundaki Parley uygulamasından gelen bir bağlantıyla oturum açar. Orada Parley'i aç, sonra bu tarayıcıyı bağla.",
   "auth.handleInvalid": "Kullanıcı adları 3 ila 24 harf ve rakamdan oluşur.",
   "auth.passwordShort": "Parolanız için en az {min} karakter kullanın.",

@@ -53,6 +53,9 @@ export const SCHEMA = `
   -- Whether a session is a browser's or the app's (lib/session-policy.ts), and the SIM an app session is tied to.
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS kind TEXT NOT NULL DEFAULT 'web';
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS sim TEXT;
+  -- When that SIM was last found in the phone, and since when it has been out of it (null while it is there).
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS sim_seen BIGINT;
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS sim_missing BIGINT;
   -- The address a session signed in from, kept while the device stays linked. Sign-in alerts use it to call out an address
   -- the account hasn't been seen on before. Sessions made before this have none.
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip TEXT;
@@ -300,6 +303,8 @@ export const SCHEMA = `
   -- One-to-one chats someone started with a person who didn't have them as a contact (a message request), and what that
   -- person did about it: wrote back or accepted, blocked them, reported them. What the warnings about a sender say comes from
   -- these rows only (lib/server/outreach.ts). Rows go after 60 days.
+  -- What sign-up asked of a closed account with an Indian number, sealed, for 180 days (lib/server/closed-accounts.ts).
+  CREATE TABLE IF NOT EXISTS closed_accounts (id TEXT PRIMARY KEY, record TEXT NOT NULL, closed_at BIGINT NOT NULL);
   CREATE TABLE IF NOT EXISTS outreach (
     sender_id TEXT NOT NULL,
     recipient_id TEXT NOT NULL,

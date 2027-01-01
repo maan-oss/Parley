@@ -70,6 +70,7 @@ export const sk: Translation<typeof en> = {
   "auth.nameMissing": "Zadajte svoje meno.",
   "auth.nameReserved": "Mená so slovom „Parley“ sú vyhradené pre Parley. Zvoľte iné meno.",
   "auth.phoneRequired": "Pridajte telefónne číslo. Účty vytvorené v Indii ho potrebujú.",
+  "auth.simNeeded": "Indické čísla vyžadujú aplikáciu Parley pre Android v telefóne s touto SIM kartou.",
   "auth.linkFromApp": "Tento účet sa v prehliadači prihlasuje len odkazom z aplikácie Parley vo vašom telefóne. Otvorte tam Parley a potom prepojte tento prehliadač.",
   "auth.handleInvalid": "Používateľské mená majú 3 až 24 písmen a číslic.",
   "auth.passwordShort": "Heslo musí mať aspoň {min} znakov.",

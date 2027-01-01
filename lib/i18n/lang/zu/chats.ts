@@ -457,6 +457,7 @@ export const zu: Translation<typeof en> = {
   "pins.morePlus": "Phina zifike ku-{count} nge-Parley Plus",
   "signIn.title": "Ukungena okusha ku-{device}",
   "signIn.body": "{time}. Uma bekungewona wena, kuphume.",
+  "rules.reminder": "Ukwephula imigomo ye-Parley kungenza okuthunyelwe kususwe noma i-akhawunti yakho ivalwe.",
   "signIn.review": "Buka amadivayisi",
   "newContact.title": "Oxhumana naye omusha",
   "newContact.find": "Bhala igama lakhe lomsebenzisi ku-Parley ukuze umthole.",

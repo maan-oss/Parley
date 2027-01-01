@@ -66,7 +66,7 @@ export const vi: Translation<typeof en> = {
   "sim.missingTitle": "Lắp lại SIM vào điện thoại này",
   "sim.missingBody": "Tài khoản này chỉ hoạt động khi SIM được gắn với nó đang ở trong điện thoại này. Hãy lắp lại SIM đó để tiếp tục.",
   "sim.check": "Kiểm tra lại",
-  "session.signedOut": "Trình duyệt này tự đăng xuất sau mỗi sáu giờ. Để đăng nhập lại, hãy liên kết nó từ ứng dụng Parley trên điện thoại của bạn.",
+  "session.signedOut": "Để đăng nhập lại, hãy liên kết nó từ ứng dụng Parley trên điện thoại của bạn.",
   "invited": "Bạn được mời. Tạo tài khoản, hoặc đăng nhập nếu đã có, và bạn sẽ đến thẳng đó.",
   "invitedShort": "Bạn được mời.",
   "native.linkFromApp": "Tài khoản này đăng nhập từ điện thoại của chính nó.",

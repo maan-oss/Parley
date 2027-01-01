@@ -70,6 +70,7 @@ export const ru: Translation<typeof en> = {
   "auth.nameMissing": "Укажите ваше имя.",
   "auth.nameReserved": "Имена со словом «Parley» зарезервированы для Parley. Выберите другое имя.",
   "auth.phoneRequired": "Укажите номер телефона. Аккаунтам, созданным в Индии, он нужен.",
+  "auth.simNeeded": "Для индийских номеров нужно приложение Parley для Android на телефоне с этой SIM-картой.",
   "auth.linkFromApp": "Этот аккаунт входит в браузер только по ссылке из приложения Parley на вашем телефоне. Откройте там Parley и привяжите этот браузер.",
   "auth.handleInvalid": "Имя пользователя — от 3 до 24 букв и цифр.",
   "auth.passwordShort": "Пароль должен содержать не менее {min} символов.",

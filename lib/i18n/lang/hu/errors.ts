@@ -70,6 +70,7 @@ export const hu: Translation<typeof en> = {
   "auth.nameMissing": "Adja meg a nevét.",
   "auth.nameReserved": "A „Parley” szót tartalmazó nevek a Parley-nek vannak fenntartva. Válassz másik nevet.",
   "auth.phoneRequired": "Add meg a telefonszámodat. Indiában létrehozott fiókokhoz ez kell.",
+  "auth.simNeeded": "Az indiai számokhoz az androidos Parley alkalmazás kell, azon a telefonon, amelyben ez a SIM van.",
   "auth.linkFromApp": "Ez a fiók böngészőben csak a telefonodon lévő Parley-alkalmazásból kapott hivatkozással jelentkezik be. Nyisd meg ott a Parley-t, majd kapcsold össze ezt a böngészőt.",
   "auth.handleInvalid": "A felhasználónév 3–24 betűből és számból áll.",
   "auth.passwordShort": "A jelszava legalább {min} karakterből álljon.",

@@ -70,6 +70,7 @@ export const ps: Translation<typeof en> = {
   "auth.nameMissing": "خپل نوم اضافه کړئ.",
   "auth.nameReserved": "هغه نومونه چې «Parley» لري د Parley لپاره ساتل شوي. بل نوم وټاکئ.",
   "auth.phoneRequired": "خپل تلیفون شمېره ورکړئ. په هند کې جوړ شوي حسابونو ته دا اړینه ده.",
+  "auth.simNeeded": "هندي شمېرې د Android لپاره د Parley اپلیکېشن ته اړتیا لري، په هغه تلیفون کې چې دا سیم پکې وي.",
   "auth.linkFromApp": "دا حساب یوازې ستاسو په تلیفون کې د Parley اپلیکېشن له لینک څخه براوزر ته ننوځي. هلته Parley خلاص کړئ، بیا دا براوزر وصل کړئ.",
   "auth.handleInvalid": "کارن نومونه له ۳ تر ۲۴ پورې توري او شمېرې لري.",
   "auth.passwordShort": "د پټنوم لپاره لږ تر لږه {min} نښې وکاروئ.",

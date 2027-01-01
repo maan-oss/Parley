@@ -70,6 +70,7 @@ export const pa: Translation<typeof en> = {
   "auth.nameMissing": "ਆਪਣਾ ਨਾਮ ਲਿਖੋ।",
   "auth.nameReserved": "“Parley” ਵਾਲੇ ਨਾਂ Parley ਲਈ ਰਾਖਵੇਂ ਹਨ। ਕੋਈ ਹੋਰ ਨਾਂ ਚੁਣੋ।",
   "auth.phoneRequired": "ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਜੋੜੋ। ਭਾਰਤ ਵਿੱਚ ਬਣੇ ਖਾਤਿਆਂ ਲਈ ਇਹ ਲੋੜੀਂਦਾ ਹੈ।",
+  "auth.simNeeded": "ਭਾਰਤੀ ਨੰਬਰਾਂ ਲਈ, ਇਸ SIM ਵਾਲੇ ਫ਼ੋਨ 'ਤੇ Android ਲਈ Parley ਐਪ ਚਾਹੀਦੀ ਹੈ।",
   "auth.linkFromApp": "ਇਹ ਖਾਤਾ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਫ਼ੋਨ ਦੀ Parley ਐਪ ਦੇ ਲਿੰਕ ਰਾਹੀਂ ਸਾਈਨ ਇਨ ਹੁੰਦਾ ਹੈ। ਉੱਥੇ Parley ਖੋਲ੍ਹੋ, ਫਿਰ ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਲਿੰਕ ਕਰੋ।",
   "auth.handleInvalid": "ਯੂਜ਼ਰਨੇਮ ਵਿੱਚ 3 ਤੋਂ 24 ਅੱਖਰ ਅਤੇ ਅੰਕ ਹੁੰਦੇ ਹਨ।",
   "auth.passwordShort": "ਆਪਣੇ ਪਾਸਵਰਡ ਲਈ ਘੱਟੋ-ਘੱਟ {min} ਅੱਖਰ ਵਰਤੋ।",

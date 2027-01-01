@@ -70,6 +70,7 @@ export const ur: Translation<typeof en> = {
   "auth.nameMissing": "اپنا نام لکھیں۔",
   "auth.nameReserved": "“Parley” والے نام Parley کے لیے مخصوص ہیں۔ کوئی اور نام چنیں۔",
   "auth.phoneRequired": "اپنا فون نمبر شامل کریں۔ بھارت میں بنائے گئے اکاؤنٹس کے لیے یہ ضروری ہے۔",
+  "auth.simNeeded": "بھارتی نمبروں کے لیے Android کی Parley ایپ چاہیے، اسی فون پر جس میں یہ SIM ہے۔",
   "auth.linkFromApp": "یہ اکاؤنٹ براؤزر میں صرف آپ کے فون پر Parley ایپ کے لنک سے سائن ان ہوتا ہے۔ وہاں Parley کھولیں، پھر یہ براؤزر لنک کریں۔",
   "auth.handleInvalid": "یوزر نیم میں 3 سے 24 حروف اور نمبر ہوتے ہیں۔",
   "auth.passwordShort": "اپنے پاس ورڈ کے لیے کم از کم {min} حروف استعمال کریں۔",

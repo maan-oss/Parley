@@ -1,8 +1,7 @@
-// The session lengths of India's rule (lib/session-policy.ts), on the test server. A browser's session of an account tied to an
-// Indian number lasts six hours; any other browser's, and the Parley app's, keep their 90 days. Each account's session is aged
-// in the database (DATABASE_URL), then: a browser of an Indian-number account that has run seven hours is signed out and told
-// why, one at five hours is still in, another account's browser at seven hours is still in, and the app at seven hours is still in.
-// Screenshots go to OUT.
+// India's SIM rule (lib/session-policy.ts), on the test server: a browser of an account tied to an Indian number stays signed in
+// while the phone finds its SIM, and is signed out, told why, once that SIM has been gone for three days; any other browser, and the
+// Parley app, keep their own lengths; and a new account with an Indian number isn't made in a browser. Sessions are aged in the
+// database (DATABASE_URL). Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -37,6 +36,18 @@ async function indianNumber(handle) {
   await withDb((db) => db.run("UPDATE sessions SET kind = 'web' WHERE kind = 'browser' AND user_id = (SELECT id FROM users WHERE handle = ?)", handle));
 }
 
+// A phone signed in to the account with its SIM tied, that has been out of it for `days`.
+async function phoneWithSim(handle, days) {
+  await withDb(async (db) => {
+    await db.run("DELETE FROM sessions WHERE kind = 'app' AND user_id = (SELECT id FROM users WHERE handle = ?)", handle);
+    const now = Date.now();
+    await db.run(
+      "INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim, sim_seen, sim_missing) SELECT ?, ?, id, 'Parley on Android', ?, ?, 'app', '4', ?, ? FROM users WHERE handle = ?",
+      `t${now}`, `s${now}`, now, now, now - days * 24 * HOUR, now - days * 24 * HOUR, handle,
+    );
+  });
+}
+
 // The account's session rows in the database.
 async function sessionRows(handle) {
   return withDb(async (db) => Number((await db.one("SELECT COUNT(*) AS n FROM sessions s JOIN users u ON u.id = s.user_id WHERE u.handle = ?", handle))?.n ?? 0));
@@ -65,37 +76,43 @@ const web = await browser.newContext({ viewport: { width: 390, height: 844 }, is
 const app = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: APP_UA });
 
 try {
-  // ----- A browser: seven hours is too long -----
+  // ----- A browser of an account tied to an Indian number: it lasts while the phone finds its SIM -----
   const WEB7 = { name: "Browser Seven", handle: `bs${R}`, pw: "session-Pass-1" };
   const p7 = await web.newPage();
   await createAccount(p7, WEB7);
   await indianNumber(WEB7.handle);
-  // The signing-up tab stays open, as a person's tab does. Once the six hours run out, a request from that tab (not a page
-  // visit) must leave the session in place, or the sign-in screen loses the reason (HANDOFF section 2.8).
   await age(WEB7.handle, 7);
+  await p7.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
+  log(!new URL(p7.url()).pathname.startsWith("/welcome"), "a browser at seven hours is still signed in: the six-hour rule is gone");
+  await phoneWithSim(WEB7.handle, 2);
+  await p7.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
+  log(!new URL(p7.url()).pathname.startsWith("/welcome"), "the phone's SIM out for two days: the browser is still signed in");
+  await phoneWithSim(WEB7.handle, 4);
   await p7.request.get(`${BASE}/chats`, { headers: { rsc: "1" } });
-  log((await sessionRows(WEB7.handle)) === 1, "a tab still open after its six hours run out does not remove the session");
+  log((await sessionRows(WEB7.handle)) === 2, "a tab still open then does not remove the session");
   await p7.close();
   const p7b = await web.newPage();
   await p7b.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
   await p7b.waitForURL((u) => u.pathname === "/welcome", { timeout: T });
   const u7 = new URL(p7b.url());
-  log(u7.pathname === "/welcome" && u7.searchParams.get("ended") === "1", "a browser's session at seven hours is signed out, with the reason shown", u7.pathname + u7.search);
-  const why = p7b.getByText("signs out every six hours", { exact: false });
-  log(await why.first().waitFor({ timeout: T }).then(() => true, () => false), "the sign-in screen says a browser signs out every six hours");
+  log(u7.searchParams.get("ended") === "1", "the phone's SIM out for four days: the browser is signed out, with the way back in", u7.pathname + u7.search);
+  const why = p7b.getByText("link it from the Parley app", { exact: false });
+  log(await why.first().waitFor({ timeout: T }).then(() => true, () => false), "the sign-in screen says to link it from the phone");
   await p7b.screenshot({ path: path.join(OUT, "01-browser-signed-out.png") });
-  await p7b.close();
 
-  // ----- A browser: five hours is still inside the six -----
-  const WEB5 = { name: "Browser Five", handle: `bf${R}`, pw: "session-Pass-2" };
-  const p5 = await web.newPage();
-  await createAccount(p5, WEB5);
-  await indianNumber(WEB5.handle);
-  await age(WEB5.handle, 5);
-  await p5.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
-  const u5 = new URL(p5.url());
-  log(!u5.pathname.startsWith("/welcome"), "a browser's session at five hours is still signed in", u5.pathname);
-  await p5.close();
+  // ----- A new account with an Indian number, in a browser -----
+  await p7b.goto(`${BASE}/welcome`);
+  const made = await (await browser.newContext({ locale: "en-IN", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })).newPage();
+  await made.context().addCookies([{ name: "parley-hello", value: "1", url: BASE }]);
+  await made.goto(`${BASE}/welcome`);
+  await made.getByRole("button", { name: "Create account", exact: true }).click();
+  await made.locator("#auth-phone").fill("98765 43210");
+  await made.locator("form button[type=submit]").click();
+  log(await made.getByText("need the Parley app for Android", { exact: false }).first().waitFor({ timeout: T }).then(() => true, () => false), "an Indian number in a browser is sent to the Android app");
+  await made.waitForTimeout(700);
+  await made.screenshot({ path: path.join(OUT, "03-india-in-a-browser.png") });
+  await made.context().close();
+  await p7b.close();
 
   // ----- A browser of an account with no Indian number: seven hours is inside its 90 days -----
   const ANY7 = { name: "Browser Any", handle: `ba${R}`, pw: "session-Pass-4" };

@@ -1,14 +1,17 @@
 // How long a signed-in session lasts, and what ties an account to a SIM. India's rules for app-based communication services
-// (DoT direction of 28 Nov 2025, as reported) say that a web or desktop instance must sign out at least every six hours
-// ("not later than 6 hours"), with a re-link by QR code, and that an account stays linked to the SIM in the device it was
-// registered on. Kept free of server imports, so the unit test (e2e/sim-binding-unit.mjs) can read it directly.
+// (DoT: direction of 28 Nov 2025; PIB releases 2348099 and 2348812 of 10 and 12 Dec 2026): from 1 January 2027 a new account
+// with an Indian number is made only with its SIM in the phone; the SIM is looked for again at least once in 24 hours; an
+// account that was there before is helped first, then limited. A browser may stay linked to the phone that holds the SIM: the
+// six-hour sign-out of the first direction was dropped (Rajya Sabha, 2 April 2026) for one that goes by risk, so here a
+// browser ends when the phone it was linked from has lost its SIM. Notes: claude/parley-legal-2027-01-02.md in the Project.
+// Kept free of server imports, so the unit test (e2e/sim-binding-unit.mjs) can read it directly.
 
 export const HOUR_MS = 60 * 60 * 1000;
 
-// A browser or desktop session of an account tied to an Indian number ends six hours after it began. Every other session (the
-// Parley app's, and a browser's for any other account) lasts 90 days from when it was last used, so a device in use stays
-// signed in (and keeps getting its alerts), as WhatsApp's does.
-export const WEB_SESSION_MS = 6 * HOUR_MS;
+// A browser of an account tied to an Indian number lasts as any other browser does, as long as the phone it was linked from
+// goes on finding its SIM (simLapsed). The Parley app's session lasts 90 days from when it was last used, so a phone in use
+// stays signed in (and keeps getting its alerts), as WhatsApp's does.
+export const WEB_SESSION_MS = 30 * 24 * HOUR_MS;
 export const APP_SESSION_MS = 90 * 24 * HOUR_MS;
 // Any other browser or computer: 30 days from its last use, then it signs in again, as WhatsApp's linked devices do.
 export const BROWSER_SESSION_MS = 30 * 24 * HOUR_MS;
@@ -19,7 +22,7 @@ export const MAX_DEVICES = 5;
 // is a browser.
 export const APP_MARK = "ParleyApp";
 
-// "web": a browser's, for an account tied to an Indian number (the six-hour rule); "browser": any other account's browser;
+// "web": a browser's, for an account tied to an Indian number (it follows the phone's SIM); "browser": any other account's browser;
 // "app": the Parley app's.
 export type SessionKind = "web" | "browser" | "app";
 
@@ -31,10 +34,9 @@ export function sessionLifetimeMs(kind: SessionKind): number {
   return kind === "web" ? WEB_SESSION_MS : kind === "browser" ? BROWSER_SESSION_MS : APP_SESSION_MS;
 }
 
-// Whether a session has run past its lifetime. A browser's check is absolute: a busy session still ends at six hours. An app's
-// counts from `lastSeen`, its latest use, when that is known.
+// Whether a session has run past its lifetime, counted from `lastSeen`, its latest use, when that is known.
 export function sessionEnded(kind: SessionKind, createdAt: number, now: number = Date.now(), lastSeen?: number | null): boolean {
-  const from = kind === "web" ? createdAt : Math.max(createdAt, Number(lastSeen ?? createdAt));
+  const from = Math.max(createdAt, Number(lastSeen ?? createdAt));
   return now - from > sessionLifetimeMs(kind);
 }
 
@@ -44,9 +46,25 @@ export function isIndianMobile(stored: string | null | undefined): boolean {
   return !!stored && /^91[6-9]\d{9}$/.test(stored);
 }
 
-// A SIM tied to an account may be out of the phone for this long before the app covers itself (components/parley/sim-gate.tsx).
-// The hour lets a person move a SIM, reboot or swap phones without being shut out at once.
-export const SIM_GRACE_MS = HOUR_MS;
+// The SIM is looked for when the app opens and comes back, and never less often than this.
+export const SIM_CHECK_MS = 24 * HOUR_MS;
+
+// A SIM tied to an account may be out of the phone for this long before the app covers itself (components/parley/sim-gate.tsx,
+// and SimCheck.kt in the Android app). The app says so from the first look: three days to put it back, on a trip or while a
+// new SIM comes, before anything is closed.
+export const SIM_GRACE_MS = 3 * 24 * HOUR_MS;
+
+// Whether the phone an account's browsers are linked from has lost its SIM: it said so, and the grace is over. `missing` is
+// when it first said so, null while the SIM is there (or was never tied: an account from before the rule is not signed out).
+export function simLapsed(missing: number | null | undefined, now: number = Date.now()): boolean {
+  return !!missing && now - Number(missing) >= SIM_GRACE_MS;
+}
+
+// Whether a new account with this number may be made here: with an Indian mobile, only in the Parley app, with the SIM named.
+// `off` is for a server whose owner has turned the rule off (SIM_BINDING=off).
+export function simNeeded(kind: SessionKind, stored: string | null | undefined, sim: unknown, off = false): boolean {
+  return !off && isIndianMobile(stored) && (kind !== "app" || !validSimId(sim));
+}
 
 // Whether the time a tied SIM went missing has run out its grace. `since` is when the app first saw the SIM absent.
 export function simGraceOver(since: number, now: number = Date.now()): boolean {

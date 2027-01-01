@@ -457,6 +457,7 @@ export const ja: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus なら{count}件まで固定できます",
   "signIn.title": "{device}で新しいログイン",
   "signIn.body": "{time}。心当たりがなければログアウトしてください。",
+  "rules.reminder": "Parleyの規約に違反すると、投稿の削除やアカウントの閉鎖につながることがあります。",
   "signIn.review": "デバイスを確認",
   "newContact.title": "新しい連絡先",
   "newContact.find": "相手のParleyのユーザー名を入力して探します。",

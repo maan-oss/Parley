@@ -457,6 +457,7 @@ export const ko: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus로 {count}개까지 고정하기",
   "signIn.title": "{device}에서 새 로그인",
   "signIn.body": "{time}. 본인이 아니라면 로그아웃하세요.",
+  "rules.reminder": "Parley 약관을 위반하면 게시물이 삭제되거나 계정이 폐쇄될 수 있습니다.",
   "signIn.review": "기기 확인",
   "newContact.title": "새 연락처",
   "newContact.find": "찾으려면 상대의 Parley 사용자 이름을 입력하세요.",

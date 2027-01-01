@@ -70,6 +70,7 @@ export const ha: Translation<typeof en> = {
   "auth.nameMissing": "Ku ƙara sunanku.",
   "auth.nameReserved": "Sunayen da ke da “Parley” an keɓe su ga Parley. Zaɓi wani suna.",
   "auth.phoneRequired": "Ƙara lambar wayarka. Asusun da aka yi a Indiya suna buƙatarta.",
+  "auth.simNeeded": "Lambobin Indiya suna buƙatar manhajar Parley ta Android, a wayar da wannan SIM yake ciki.",
   "auth.linkFromApp": "Wannan asusun yana shiga cikin burauza ta hanyar hanyar haɗi daga app ɗin Parley a wayarka kawai. Buɗe Parley a can, sannan ka haɗa wannan burauzar.",
   "auth.handleInvalid": "Sunayen masu amfani suna da haruffa da lambobi 3 zuwa 24.",
   "auth.passwordShort": "Yi amfani da aƙalla haruffa {min} don kalmar sirrinku.",

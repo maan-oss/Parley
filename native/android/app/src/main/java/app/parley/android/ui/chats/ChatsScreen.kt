@@ -320,6 +320,7 @@ fun ChatsScreen(nav: Navigator) {
     // whole phone number, less the ones already in a chat above.
     var people by remember { mutableStateOf(emptyList<uniffi.parley_core.Person>()) }
     // New sign-ins to this account (recentSignIns), less the ones already looked at; asked again each time Chats is shown.
+    val context = androidx.compose.ui.platform.LocalContext.current
     val seenSignIns by SignInNotices.seenIds.collectAsStateWithLifecycle()
     var signInList by remember { mutableStateOf(emptyList<JSONObject>()) }
     LaunchedEffect(Unit) {
@@ -476,6 +477,12 @@ fun ChatsScreen(nav: Navigator) {
                         Box(Modifier.size(36.dp).semantics { contentDescription = t("settings.focus.endNow") }.press(scaleTo = 0.9f) { app.parley.android.ui.settings.Focus.end(f) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 16.dp, stroke = 2.2f) }
                     }
                 }
+            }
+            // The SIM this account is tied to isn't here, or can't be looked for (data/SimCheck.kt).
+            if (view == "chats" && !searching && app.parley.android.data.SimCheck.need != null) item(key = "sim", contentType = "sim") { app.parley.android.ui.auth.SimCard(Modifier.animateItem()) }
+            // What breaking the terms can mean, said again every three months, as India's rules for services like this ask.
+            if (view == "chats" && !searching && RulesReminder.due) item(key = "rules", contentType = "rules") {
+                RulesCard(Modifier.animateItem(), onRead = { RulesReminder.seen(); app.parley.android.ui.thread.openLink(context, app.parley.android.BuildConfig.SERVER + "/terms") }) { RulesReminder.seen() }
             }
             // A device that signed in to this account after this phone did: said once, at the top, until it's looked at or closed.
             if (view == "chats" && !searching) signIns.firstOrNull()?.let { s ->
@@ -1546,6 +1553,28 @@ object SignInNotices {
         val next = (seenIds.value + id).toList().takeLast(30).toSet()
         seenIds.value = next
         prefs.edit().putStringSet(KEY, next).apply()
+    }
+}
+
+/** When the terms were last brought up here: at sign-up or sign-in, and then every ninety days (rules-reminder.tsx). */
+internal object RulesReminder {
+    private const val EVERY = 90L * 24 * 3_600_000L
+    private val prefs get() = app.parley.android.ParleyApp.instance.getSharedPreferences("parley", android.content.Context.MODE_PRIVATE)
+    var due by mutableStateOf(prefs.getLong("rules-at", 0L).let { at -> if (at == 0L) { seenNow(); false } else System.currentTimeMillis() - at > EVERY })
+        private set
+    private fun seenNow() = prefs.edit().putLong("rules-at", System.currentTimeMillis()).apply()
+    fun seen() { seenNow(); due = false }
+}
+
+@Composable
+private fun RulesCard(modifier: Modifier, onRead: () -> Unit, onClose: () -> Unit) {
+    val c = P.colors
+    Row(modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(start = 16.dp, end = 6.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Txt(t("chats.rules.reminder"), P.type.subhead.copy(fontSize = 14.5.sp, lineHeight = 19.sp), weight = FontWeight.Medium)
+            Txt(t("settings.help.terms"), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp).clip(CircleShape).press(scaleTo = 0.96f, onClick = onRead).padding(vertical = 2.dp))
+        }
+        Box(Modifier.size(36.dp).clip(CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.9f, onClick = onClose), contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp, stroke = 2f) }
     }
 }
 

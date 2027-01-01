@@ -457,6 +457,7 @@ export const tr: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus ile {count} sohbete kadar sabitleyin",
   "signIn.title": "{device} cihazında yeni giriş",
   "signIn.body": "{time}. Sen değilsen oturumu kapat.",
+  "rules.reminder": "Parley koşullarını ihlal etmek gönderilerin kaldırılmasına veya hesabınızın kapatılmasına yol açabilir.",
   "signIn.review": "Cihazları incele",
   "newContact.title": "Yeni kişi",
   "newContact.find": "Bulmak için kişinin Parley kullanıcı adını yaz.",

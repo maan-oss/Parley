@@ -18,6 +18,7 @@ import { sweepStaleUploads } from "./uploads";
 import { sweepStaleBackups } from "./cloud-backup";
 import { sweepAttempts } from "./security";
 import { sweepOutreach } from "./outreach";
+import { sweepClosedAccounts } from "./closed-accounts";
 import { sweepGuests } from "./guests";
 import { inAnyCall } from "./calls";
 import { sweepGroupData } from "./sender-keys";
@@ -214,6 +215,7 @@ export function startScheduler() {
           await sweepWanted();
           await pruneGone();
           await sweepOutreach();
+          await sweepClosedAccounts();
           // Plans a month past their last time (lib/server/plans.ts).
           await sweepPlans();
         } catch (err) {

@@ -478,6 +478,7 @@ export const hr: Translation<typeof en> = {
   "pins.morePlus": "S Parley Plusom prikvačite do {count}",
   "signIn.title": "Nova prijava na {device}",
   "signIn.body": "{time}. Ako to nisi bio ti, odjavi je.",
+  "rules.reminder": "Kršenje uvjeta Parleyja može dovesti do uklanjanja objava ili zatvaranja vašeg računa.",
   "signIn.review": "Pregledaj uređaje",
   "newContact.title": "Novi kontakt",
   "newContact.find": "Upiši njegovo korisničko ime na Parleyju da ga pronađeš.",

@@ -457,6 +457,7 @@ export const lo: Translation<typeof en> = {
   "pins.morePlus": "ປັກໝຸດໄດ້ເຖິງ {count} ດ້ວຍ Parley Plus",
   "signIn.title": "ເຂົ້າສູ່ລະບົບໃໝ່ໃນ {device}",
   "signIn.body": "{time}. ຖ້າບໍ່ແມ່ນທ່ານ, ໃຫ້ອອກຈາກລະບົບ.",
+  "rules.reminder": "ການລະເມີດເງື່ອນໄຂຂອງ Parley ອາດເຮັດໃຫ້ໂພສຖືກລຶບ ຫຼື ບັນຊີຂອງທ່ານຖືກປິດ.",
   "signIn.review": "ເບິ່ງອຸປະກອນ",
   "newContact.title": "ລາຍຊື່ຕິດຕໍ່ໃໝ່",
   "newContact.find": "ພິມຊື່ຜູ້ໃຊ້ Parley ຂອງເຂົາເພື່ອຊອກຫາ.",

@@ -66,7 +66,7 @@ export const sq: Translation<typeof en> = {
   "sim.missingTitle": "Vendoseni SIM-in përsëri në këtë telefon",
   "sim.missingBody": "Kjo llogari funksionon vetëm kur SIM-i me të cilin është lidhur është në këtë telefon. Vendoseni përsëri për të vazhduar.",
   "sim.check": "Kontrollo sërish",
-  "session.signedOut": "Ky shfletues del nga llogaria çdo gjashtë orë. Për të hyrë përsëri, lidheni nga aplikacioni Parley në telefonin tuaj.",
+  "session.signedOut": "Për të hyrë përsëri, lidheni nga aplikacioni Parley në telefonin tuaj.",
   "invited": "Je i ftuar. Krijo një llogari, ose hyr nëse ke një, dhe do të shkosh drejt atje.",
   "invitedShort": "Je i ftuar.",
   "native.linkFromApp": "Kjo llogari identifikohet nga telefoni i vet.",

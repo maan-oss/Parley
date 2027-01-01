@@ -1,5 +1,6 @@
 package app.parley.android.ui
 
+import androidx.lifecycle.repeatOnLifecycle
 import app.parley.android.ui.thread.takesTouches
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.glassSource
@@ -85,6 +86,8 @@ fun AppRoot() {
         }
         if (signedIn) app.parley.android.ui.thread.StickerMaker.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) app.parley.android.ui.settings.AppLockCover()
+        // India's SIM rule (data/SimCheck.kt), once its three days are over. A call still rings over it, as over the lock.
+        if (signedIn && app.parley.android.data.SimCheck.covered) app.parley.android.ui.auth.SimCover()
         if (signedIn) app.parley.android.calls.CallOverlay()
         if (signedIn && !app.parley.android.data.AppLock.locked) app.parley.android.ui.components.GlassOver(behind) { app.parley.android.ui.thread.DueCallbacks(Modifier.align(androidx.compose.ui.Alignment.TopCenter)) }
         app.parley.android.calls.CallPermissions.Host()
@@ -99,6 +102,13 @@ private fun SignedIn() {
     val repo = ParleyApp.instance.repo
     val open by repo.openRequest.collectAsStateWithLifecycle()
     app.parley.android.ui.settings.DirectoryWatch(nav)
+    // The SIM this account is tied to, where it is (an Indian number): looked for now, on coming back, and hourly while open.
+    val front = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.LaunchedEffect(front) {
+        front.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) {
+            while (true) { app.parley.android.data.SimCheck.look(); kotlinx.coroutines.delay(3_600_000L) }
+        }
+    }
     // Closed and opened again, Parley starts on Chats, as it is meant to: what was open the last time isn't kept (and what an older
     // version kept is let go).
     androidx.compose.runtime.LaunchedEffect(Unit) {

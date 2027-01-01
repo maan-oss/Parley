@@ -70,6 +70,7 @@ export const gu: Translation<typeof en> = {
   "auth.nameMissing": "તમારું નામ ઉમેરો.",
   "auth.nameReserved": "“Parley” વાળા નામ Parley માટે રાખેલા છે. બીજું નામ પસંદ કરો.",
   "auth.phoneRequired": "તમારો ફોન નંબર ઉમેરો. ભારતમાં બનાવેલા ખાતાને તે જરૂરી છે.",
+  "auth.simNeeded": "ભારતીય નંબર માટે, આ SIM જે ફોનમાં છે તેમાં Android માટેની Parley ઍપ જોઈએ.",
   "auth.linkFromApp": "આ ખાતું બ્રાઉઝરમાં ફક્ત તમારા ફોનની Parley એપમાંથી લિંક દ્વારા સાઇન ઇન થાય છે. ત્યાં Parley ખોલો, પછી આ બ્રાઉઝર લિંક કરો.",
   "auth.handleInvalid": "યુઝરનેમમાં 3 થી 24 અક્ષર અને અંક હોય છે.",
   "auth.passwordShort": "તમારા પાસવર્ડમાં ઓછામાં ઓછા {min} અક્ષર વાપરો.",

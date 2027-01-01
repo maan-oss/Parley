@@ -457,6 +457,7 @@ export const vi: Translation<typeof en> = {
   "pins.morePlus": "Ghim tới {count} với Parley Plus",
   "signIn.title": "Đăng nhập mới trên {device}",
   "signIn.body": "{time}. Nếu không phải bạn, hãy đăng xuất nó.",
+  "rules.reminder": "Vi phạm điều khoản của Parley có thể khiến bài đăng bị gỡ hoặc tài khoản của bạn bị đóng.",
   "signIn.review": "Xem thiết bị",
   "newContact.title": "Liên hệ mới",
   "newContact.find": "Nhập tên người dùng Parley của họ để tìm.",

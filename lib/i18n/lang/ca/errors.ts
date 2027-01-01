@@ -70,6 +70,7 @@ export const ca: Translation<typeof en> = {
   "auth.nameMissing": "Afegeixi el seu nom.",
   "auth.nameReserved": "Els noms amb «Parley» estan reservats per a Parley. Tria'n un altre.",
   "auth.phoneRequired": "Afegeix el teu número de telèfon. Els comptes creats a l'Índia en necessiten un.",
+  "auth.simNeeded": "Els números de l’Índia necessiten l’app Parley per a Android, al telèfon que té aquesta SIM.",
   "auth.linkFromApp": "Aquest compte només inicia la sessió en un navegador amb un enllaç des de l'app Parley del teu telèfon. Obre Parley allà i després enllaça aquest navegador.",
   "auth.handleInvalid": "Els noms d'usuari tenen de 3 a 24 lletres i números.",
   "auth.passwordShort": "Utilitzi almenys {min} caràcters per a la contrasenya.",

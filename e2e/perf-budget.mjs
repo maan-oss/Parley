@@ -26,8 +26,8 @@ fs.mkdirSync(OUT, { recursive: true });
 // 390 since. On 21 Dec it was 391.2, with the search under the title putting itself away on a scroll, the words for a chat's
 // Shared page and plan link pictures, and New chat's sheet closing before the page goes (picture mode itself is loaded only
 // for those who turn it on): 392 since. On 22 Dec it was 393.2, with group moderators, view once messages leaving the list,
-// message styles and sizes from the first paint and the power saving choices: 395 since.
-const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 395);
+// message styles and sizes from the first paint and the power saving choices: 395 since. The rules reminder and the SIM words: 396.
+const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 396);
 // A three-frame GIF, 96 by 64.
 const MOVING_GIF = "R0lGODlhYABAAIEAANw8PAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAFAAAACwAAAAAYABAAAAIgAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bkwEBACH5BAEUAAEALAAAAABgAEAAgTxa3AAAAAAAAAAAAAiAAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWLGDNq3Mixo8ePIEOKHEmypMmTKFOqXMmypcuXMGPKnEmzps2bOHPq3Mmzp8+fQIMKHUq0qNGjSJMqXcq0qdOnUKNKnUq1qtWrWLNq3cq1q9evYMOKHUu2rNmzaNOqXcu2rduTAQEAIfkEARQAAQAsAAAAAGAAQACBPLRaAAAAAAAAAAAACIAAAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYsYM2rcyLGjx48gQ4ocSbKkyZMoU6pcybKly5cwY8qcSbOmzZs4c+rcybOnz59AgwodSrSo0aNIkypdyrSp06dQo0qdSrWq1atYs2rdyrWr169gw4odS7as2bNo06pdy7at25MBAQA7";
 const R = Date.now().toString(36).slice(-5);

@@ -66,7 +66,7 @@ export const hu: Translation<typeof en> = {
   "sim.missingTitle": "Tegye vissza a SIM-kártyát a telefonba",
   "sim.missingBody": "Ez a fiók csak akkor működik, ha a hozzá kötött SIM-kártya a telefonban van. A folytatáshoz tegye vissza.",
   "sim.check": "Újraellenőrzés",
-  "session.signedOut": "Ez a böngésző hat óránként kijelentkezik. Az újbóli bejelentkezéshez kapcsolja össze a telefonján lévő Parley alkalmazással.",
+  "session.signedOut": "Az újbóli bejelentkezéshez kapcsolja össze a telefonján lévő Parley alkalmazással.",
   "invited": "Meghívást kaptál. Hozz létre fiókot, vagy jelentkezz be, ha van, és egyenesen oda jutsz.",
   "invitedShort": "Meghívást kaptál.",
   "native.linkFromApp": "Ez a fiók a saját telefonjáról jelentkezik be.",

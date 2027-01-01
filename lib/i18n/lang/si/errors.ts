@@ -70,6 +70,7 @@ export const si: Translation<typeof en> = {
   "auth.nameMissing": "ඔබේ නම එක් කරන්න.",
   "auth.nameReserved": "“Parley” ඇති නම් Parley සඳහා වෙන් කර ඇත. වෙනත් නමක් තෝරන්න.",
   "auth.phoneRequired": "ඔබේ දුරකථන අංකය එකතු කරන්න. ඉන්දියාවේ තනි කළ ගිණුම්වලට එය අවශ්‍යයි.",
+  "auth.simNeeded": "ඉන්දියානු අංක සඳහා, මෙම SIM එක ඇති දුරකථනයේ Android සඳහා වන Parley යෙදුම අවශ්‍යයි.",
   "auth.linkFromApp": "මෙම ගිණුම බ්‍රව්සරයට ඇතුල් වන්නේ ඔබේ දුරකථනයේ Parley යෙදුමෙන් සබැඳියක් මගින් පමණි. එහි Parley විවෘත කර, මෙම බ්‍රව්සරය සම්බන්ධ කරන්න.",
   "auth.handleInvalid": "පරිශීලක නාමවල අකුරු සහ අංක 3 සිට 24 දක්වා ඇත.",
   "auth.passwordShort": "ඔබේ මුරපදය සඳහා අවම වශයෙන් අක්ෂර {min} භාවිත කරන්න.",

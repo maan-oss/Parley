@@ -457,6 +457,7 @@ export const hu: Translation<typeof en> = {
   "pins.morePlus": "Akár {count} kitűzése a Parley Plusszal",
   "signIn.title": "Új bejelentkezés: {device}",
   "signIn.body": "{time}. Ha nem te voltál, jelentkeztesd ki.",
+  "rules.reminder": "A Parley feltételeinek megsértése bejegyzések eltávolításával vagy a fiókja lezárásával járhat.",
   "signIn.review": "Eszközök áttekintése",
   "newContact.title": "Új névjegy",
   "newContact.find": "A megtalálásához írd be a Parley-felhasználónevét.",

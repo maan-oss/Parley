@@ -70,6 +70,7 @@ export const zu: Translation<typeof en> = {
   "auth.nameMissing": "Engeza igama lakho.",
   "auth.nameReserved": "Amagama ane-“Parley” agcinelwe i-Parley. Khetha elinye igama.",
   "auth.phoneRequired": "Engeza inombolo yakho yocingo. Ama-akhawunti adalwe e-India adinga le nombolo.",
+  "auth.simNeeded": "Izinombolo zase-India zidinga uhlelo lokusebenza lwe-Parley lwe-Android, efonini ene-SIM le.",
   "auth.linkFromApp": "I-akhawunti le ingena kusiphequluli ngesixhumanisi esivela ku-app ye-Parley ocingweni lwakho kuphela. Vula i-Parley lapho, bese uxhumanisa lo msebenzi wesiphequluli.",
   "auth.handleInvalid": "Amagama omsebenzisi anezinhlamvu nezinombolo ezi-3 kuya kwezingama-24.",
   "auth.passwordShort": "Sebenzisa okungenani izinhlamvu ezingu-{min} ephasiwedini lakho.",

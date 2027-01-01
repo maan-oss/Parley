@@ -77,6 +77,7 @@ export const en = {
   // A name that reads as "Parley" (lib/reserved-names.ts): kept so nobody can pass for Parley or Parley AI.
   "auth.nameReserved": "Names with “Parley” in them are kept for Parley. Choose another name.",
   "auth.phoneRequired": "Add your phone number. Accounts made in India need one.",
+  "auth.simNeeded": "Indian numbers need the Parley app for Android, on the phone with this SIM in it.",
   "auth.linkFromApp": "This account signs in to a browser only by a link from the Parley app on your phone. Open Parley there, then link this browser.",
   "auth.handleInvalid": "Usernames use 3 to 24 letters and numbers.",
   "auth.passwordShort": "Use at least {min} characters for your password.",

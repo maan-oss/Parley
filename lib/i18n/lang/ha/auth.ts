@@ -66,7 +66,7 @@ export const ha: Translation<typeof en> = {
   "sim.missingTitle": "Mayar da SIM ɗinku cikin wannan wayar",
   "sim.missingBody": "Wannan asusun yana aiki ne kawai muddin SIM ɗin da aka haɗa shi da shi yana cikin wannan wayar. Ku mayar da SIM ɗin don ci gaba.",
   "sim.check": "Sake dubawa",
-  "session.signedOut": "Wannan browser yana fita daga asusu duk bayan awa shida. Don sake shiga, ku haɗa shi daga app ɗin Parley a wayarku.",
+  "session.signedOut": "Don sake shiga, ku haɗa shi daga app ɗin Parley a wayarku.",
   "invited": "An gayyace ka. Ƙirƙiri asusu, ko shiga idan kana da shi, za ka tafi can kai tsaye.",
   "invitedShort": "An gayyace ka.",
   "native.linkFromApp": "Wannan asusun yana shiga daga wayarsa.",

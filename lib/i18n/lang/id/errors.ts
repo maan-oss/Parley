@@ -70,6 +70,7 @@ export const id: Translation<typeof en> = {
   "auth.nameMissing": "Isi nama Anda.",
   "auth.nameReserved": "Nama dengan “Parley” disimpan untuk Parley. Pilih nama lain.",
   "auth.phoneRequired": "Tambahkan nomor telepon kamu. Akun yang dibuat di India memerlukannya.",
+  "auth.simNeeded": "Nomor India memerlukan aplikasi Parley untuk Android, di ponsel yang berisi SIM ini.",
   "auth.linkFromApp": "Akun ini hanya masuk ke browser dengan tautan dari aplikasi Parley di ponsel kamu. Buka Parley di sana, lalu tautkan browser ini.",
   "auth.handleInvalid": "Nama pengguna terdiri dari 3 sampai 24 huruf dan angka.",
   "auth.passwordShort": "Gunakan minimal {min} karakter untuk kata sandi Anda.",

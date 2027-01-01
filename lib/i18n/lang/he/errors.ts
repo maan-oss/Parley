@@ -70,6 +70,7 @@ export const he: Translation<typeof en> = {
   "auth.nameMissing": "הוסף את השם שלך.",
   "auth.nameReserved": "שמות עם ”Parley“ שמורים ל-Parley. בחרו שם אחר.",
   "auth.phoneRequired": "הוסיפו את מספר הטלפון שלכם. חשבונות שנוצרו בהודו צריכים אחד.",
+  "auth.simNeeded": "למספרים מהודו דרושה אפליקציית Parley ל-Android, בטלפון שבו נמצא ה-SIM הזה.",
   "auth.linkFromApp": "החשבון הזה נכנס לדפדפן רק באמצעות קישור מאפליקציית Parley בטלפון שלכם. פתחו שם את Parley, ואז קשרו את הדפדפן הזה.",
   "auth.handleInvalid": "שם משתמש כולל 3 עד 24 אותיות ומספרים.",
   "auth.passwordShort": "השתמש בלפחות {min} תווים לסיסמה שלך.",

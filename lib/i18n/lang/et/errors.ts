@@ -70,6 +70,7 @@ export const et: Translation<typeof en> = {
   "auth.nameMissing": "Lisage oma nimi.",
   "auth.nameReserved": "Nimed sõnaga „Parley“ on hoitud Parleyle. Vali teine nimi.",
   "auth.phoneRequired": "Lisa oma telefoninumber. Indias tehtud kontodel on see vaja.",
+  "auth.simNeeded": "India numbrid vajavad Androidi rakendust Parley telefonis, milles on see SIM-kaart.",
   "auth.linkFromApp": "See konto logib brauseris sisse ainult lingiga oma telefoni Parley rakendusest. Ava seal Parley ja seejärel seo see brauser.",
   "auth.handleInvalid": "Kasutajanimes on 3 kuni 24 tähte ja numbrit.",
   "auth.passwordShort": "Parool peab olema vähemalt {min} tähemärki.",

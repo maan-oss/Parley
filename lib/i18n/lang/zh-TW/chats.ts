@@ -457,6 +457,7 @@ export const zhTW: Translation<typeof en> = {
   "pins.morePlus": "使用 Parley Plus 最多可釘選 {count} 個",
   "signIn.title": "{device} 有新的登入",
   "signIn.body": "{time}。如果不是你本人，請將其登出。",
+  "rules.reminder": "違反 Parley 條款可能導致貼文遭移除或帳號遭關閉。",
   "signIn.review": "查看裝置",
   "newContact.title": "新聯絡人",
   "newContact.find": "輸入對方的 Parley 使用者名稱來尋找。",

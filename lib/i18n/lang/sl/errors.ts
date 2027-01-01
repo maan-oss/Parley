@@ -70,6 +70,7 @@ export const sl: Translation<typeof en> = {
   "auth.nameMissing": "Vpišite svoje ime.",
   "auth.nameReserved": "Imena z »Parley« so pridržana za Parley. Izberite drugo ime.",
   "auth.phoneRequired": "Dodajte telefonsko številko. Računi, ustvarjeni v Indiji, jo potrebujejo.",
+  "auth.simNeeded": "Indijske številke potrebujejo aplikacijo Parley za Android v telefonu s to kartico SIM.",
   "auth.linkFromApp": "Ta račun se v brskalnik prijavi samo s povezavo iz aplikacije Parley v vašem telefonu. Tam odprite Parley in nato povežite ta brskalnik.",
   "auth.handleInvalid": "Uporabniška imena imajo 3 do 24 črk in številk.",
   "auth.passwordShort": "Geslo mora imeti vsaj {min} znakov.",

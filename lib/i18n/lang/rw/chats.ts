@@ -457,6 +457,7 @@ export const rw: Translation<typeof en> = {
   "pins.morePlus": "Shyira hejuru ibigera kuri {count} ukoresheje Parley Plus",
   "signIn.title": "Kwinjira gushya kuri {device}",
   "signIn.body": "{time}. Niba atari wowe, kisohore.",
+  "rules.reminder": "Kurenga ku mategeko ya Parley bishobora gutuma ibyo watangaje bikurwaho cyangwa konti yawe igafungwa.",
   "signIn.review": "Reba ibikoresho",
   "newContact.title": "Umuntu mushya",
   "newContact.find": "Andika izina rye ry'ukoresha kuri Parley kugira ngo umubone.",

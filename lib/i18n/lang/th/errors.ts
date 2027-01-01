@@ -70,6 +70,7 @@ export const th: Translation<typeof en> = {
   "auth.nameMissing": "กรุณากรอกชื่อของคุณ",
   "auth.nameReserved": "ชื่อที่มี “Parley” สงวนไว้สำหรับ Parley เลือกชื่ออื่น",
   "auth.phoneRequired": "เพิ่มเบอร์โทรศัพท์ของคุณ บัญชีที่สร้างในอินเดียต้องใช้เบอร์",
+  "auth.simNeeded": "หมายเลขอินเดียต้องใช้แอป Parley สำหรับ Android บนโทรศัพท์ที่ใส่ซิมนี้",
   "auth.linkFromApp": "บัญชีนี้จะลงชื่อเข้าใช้บนเบราว์เซอร์ได้ด้วยลิงก์จากแอป Parley ในโทรศัพท์ของคุณเท่านั้น เปิด Parley ในโทรศัพท์ แล้วเชื่อมเบราว์เซอร์นี้",
   "auth.handleInvalid": "ชื่อผู้ใช้มีตัวอักษรและตัวเลข 3 ถึง 24 ตัว",
   "auth.passwordShort": "รหัสผ่านต้องมีอย่างน้อย {min} ตัวอักษร",

@@ -70,6 +70,7 @@ export const fi: Translation<typeof en> = {
   "auth.nameMissing": "Lisää nimenne.",
   "auth.nameReserved": "Nimet, joissa on ”Parley”, on varattu Parleylle. Valitse toinen nimi.",
   "auth.phoneRequired": "Lisää puhelinnumerosi. Intiassa luotuihin tileihin se tarvitaan.",
+  "auth.simNeeded": "Intialaiset numerot tarvitsevat Parleyn Android-sovelluksen puhelimessa, jossa tämä SIM-kortti on.",
   "auth.linkFromApp": "Tämä tili kirjautuu selaimeen vain linkillä puhelimesi Parley-sovelluksesta. Avaa Parley siellä ja yhdistä sitten tämä selain.",
   "auth.handleInvalid": "Käyttäjänimessä on 3–24 kirjainta ja numeroa.",
   "auth.passwordShort": "Käytä salasanassa vähintään {min} merkkiä.",

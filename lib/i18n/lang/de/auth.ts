@@ -66,7 +66,7 @@ export const de: Translation<typeof en> = {
   "sim.missingTitle": "Setzen Sie Ihre SIM-Karte wieder in dieses Telefon ein",
   "sim.missingBody": "Dieses Konto funktioniert nur, solange die SIM-Karte, mit der es verknüpft ist, in diesem Telefon steckt. Setzen Sie diese SIM-Karte wieder ein, um fortzufahren.",
   "sim.check": "Erneut prüfen",
-  "session.signedOut": "Dieser Browser meldet sich alle sechs Stunden ab. Um sich wieder anzumelden, verknüpfen Sie ihn über die Parley-App auf Ihrem Telefon.",
+  "session.signedOut": "Um sich wieder anzumelden, verknüpfen Sie ihn über die Parley-App auf Ihrem Telefon.",
   "invited": "Du bist eingeladen. Erstelle ein Konto oder melde dich an, falls du eins hast, und du landest direkt dort.",
   "invitedShort": "Du bist eingeladen.",
   "native.linkFromApp": "Dieses Konto meldet sich auf seinem eigenen Handy an.",

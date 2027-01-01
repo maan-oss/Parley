@@ -552,6 +552,7 @@ export const en = {
   "update.wait": "Just a moment",
   "signIn.title": "New sign-in on {device}",
   "signIn.body": "{time}. If this wasn't you, sign it out.",
+  "rules.reminder": "Breaking Parley’s terms can get posts removed or your account closed.",
   "signIn.review": "Review devices",
   "newContact.title": "New contact",
   "newContact.find": "Type their username on Parley to find them.",

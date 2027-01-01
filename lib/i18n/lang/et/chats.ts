@@ -457,6 +457,7 @@ export const et: Translation<typeof en> = {
   "pins.morePlus": "Parley Plusiga kinnitage kuni {count}",
   "signIn.title": "Uus sisselogimine seadmes {device}",
   "signIn.body": "{time}. Kui see polnud sina, logi see välja.",
+  "rules.reminder": "Parley tingimuste rikkumisel võidakse postitused eemaldada või sinu konto sulgeda.",
   "signIn.review": "Vaata seadmeid",
   "newContact.title": "Uus kontakt",
   "newContact.find": "Leidmiseks sisesta tema Parley kasutajanimi.",

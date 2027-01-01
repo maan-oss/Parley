@@ -32,6 +32,9 @@ import {
   bindSimToSession,
   freeNumber,
   simOfSession,
+  noteSim,
+  retieSim,
+  untieSims,
   profileFor as profileForAccount,
 } from "@/lib/server/accounts";
 import { forgetDoc, readDoc, writeDoc } from "@/lib/server/docs";
@@ -159,9 +162,10 @@ import { iceServersFor } from "@/lib/server/ice";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { allow, allowChange } from "@/lib/server/limits";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
+import { keepRegistration } from "@/lib/server/closed-accounts";
 import { identityFromProof, looksLikeProof, phoneFromProof, phoneProofConfig, phoneProofProject, type PhoneProofConfig } from "@/lib/server/phone-proof";
 import { alertSecurityChange } from "@/lib/server/sign-in-alert";
-import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
+import { isIndianMobile, needsAppLink, sessionKindOf, simNeeded, validSimId } from "@/lib/session-policy";
 import { contactCodeFor, contactLinkCard, contactLinkFor, shortLinkFor, openByContactLink, openGuestChat, type ContactLinkCard } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
@@ -170,8 +174,7 @@ export type Result<T = object> = ({ ok: true } & T) | Failure;
 
 // Signs this browser in. The account joins the others signed in here (lib/server/wallet.ts) and becomes the active one; an
 // account that is signed in here already becomes active with the session it has. A guest's session stands alone.
-// The Android app says which SIM it is signed in with (`sim`), and its session stays tied to it (lib/session-policy.ts). A
-// browser's session ends after six hours.
+// The Android app says which SIM it is signed in with (`sim`), and its session stays tied to it (lib/session-policy.ts).
 async function startSession(userId: string, sim: string | null = null) {
   if (!isGuestId(userId) && (await activateHeld(userId))) return;
   const reqHeaders = await headers();
@@ -192,11 +195,11 @@ async function requireUser(): Promise<string | null> {
 // The Android app's SIM check (components/parley/sim-gate.tsx). `app` says whether this session is the app's; `required` is
 // whether the account's number is an Indian mobile, which is tied to a SIM (lib/session-policy.ts); `sim` is the SIM this
 // session is tied to, if one was reported.
-export async function simBinding(): Promise<Result<{ app: boolean; required: boolean; sim: string | null }>> {
+export async function simBinding(): Promise<Result<{ app: boolean; required: boolean; sim: string | null; phone: string }>> {
   const session = await currentSession();
   const row = session ? await simOfSession(session.sessionId) : undefined;
   if (!row) return failure("session.signInAgain");
-  return { ok: true, app: row.kind === "app", required: isIndianMobile(row.phone), sim: row.sim };
+  return { ok: true, app: row.kind === "app", required: isIndianMobile(row.phone), sim: row.sim, phone: row.kind === "app" ? (row.phone ?? "") : "" };
 }
 
 // Ties the app's session to the SIM the phone reports. Once a session has a SIM, it keeps it: a different SIM needs a new
@@ -209,6 +212,30 @@ export async function bindSim(sim: string): Promise<Result<{ sim: string | null 
   const bound = await simOfSession(session.sessionId);
   return { ok: true, sim: bound?.sim ?? null };
 }
+
+// What the app found when it looked for the SIM it is tied to (SimCheck.kt): there, or not. Only a yes or no comes here.
+export async function simFound(there: boolean): Promise<Result> {
+  const session = await currentSession();
+  const row = session ? await simOfSession(session.sessionId) : undefined;
+  if (!session || !row || row.kind !== "app" || typeof there !== "boolean") return failure("session.signInAgain");
+  await noteSim(session.sessionId, there);
+  return { ok: true };
+}
+
+// The number moved to another SIM: the password says it is the same person.
+export async function changeSim(sim: string, password: string): Promise<Result<{ sim: string }>> {
+  const session = await currentSession();
+  const row = session ? await simOfSession(session.sessionId) : undefined;
+  if (!session || !row || row.kind !== "app" || !validSimId(sim) || typeof password !== "string" || password.length > PASSWORD_MOST) return failure("session.signInAgain");
+  if (!allow("number", session.userId)) return failure("auth.tooManyAttempts", { count: 60 });
+  const me = await userRow(session.userId);
+  if (!me || !(await verifyPassword(password, me.password_hash))) return failure("settings.passwordIncorrect");
+  await retieSim(session.sessionId, sim);
+  return { ok: true, sim };
+}
+
+// India's rule for new accounts (lib/session-policy.ts simNeeded), unless this server's owner has turned it off.
+const simRuleOff = () => process.env.SIM_BINDING?.trim() === "off";
 
 // The signed-in person or a guest: for what a call link's call needs (joining it, its media and keys, and the state the
 // call screen reads). Everything else uses requireUser.
@@ -420,6 +447,7 @@ export async function signUp(input: { name: string; handle: string; password: st
   if (phone === "unproved") return failure("auth.phoneUnproved");
   // An account made from India needs its number: it is tied to a SIM (lib/session-policy.ts), and that is checked by the number.
   if (phone === null && input.region === "IN") return failure("auth.phoneRequired");
+  if (simNeeded(sessionKindOf((await headers()).get("user-agent") ?? ""), phone, input.sim, simRuleOff())) return failure("auth.simNeeded");
   if (await userRowByHandle(handle)) return failure("auth.handleTaken");
   const proved = !!phoneProofProject() && !!phone;
   // Made beside the accounts already signed in here: refused past the limit, or when family rules keep this device to one.
@@ -658,12 +686,15 @@ export async function setPhone(raw: string, region?: string, proof?: string): Pr
   // number applies the rule afresh: a browser's password sign-in reads it (browserSignInRefused), and the app's SIM check
   // asks for the binding again when it next opens or comes to the front (sim-cover.tsx).
   if (phone === null && region === "IN") return failure("auth.phoneRequired");
+  // An Indian number is taken on only in the app, where its SIM is looked for next (SimCheck.kt).
+  if (phone !== current && isIndianMobile(phone) && !simRuleOff() && sessionKindOf((await headers()).get("user-agent") ?? "") !== "app") return failure("auth.simNeeded");
   // Checking that the number is free and saving it are one write, so two people can't take the same number at once.
   return tx<Result>(async () => {
     const proved = !!phoneProofProject() && !!phone;
     if (phone && !(await freeNumber(phone, userId, proved))) return failure("auth.phoneTaken");
     const kept = phoneColumns(userId, phone);
     await run("UPDATE users SET phone = ?, phone_cipher = ?, phone_proved = ? WHERE id = ?", [kept.phone, kept.phone_cipher, proved ? 1 : 0, userId]);
+    if (phone !== current) await untieSims(userId);
     return { ok: true };
   });
 }
@@ -888,6 +919,8 @@ export async function deleteAccount(password: string): Promise<Result<{ next: st
     await purgeBackups(row.id);
     // Its old messages, put away in bundles (lib/server/archive.ts).
     await purgeArchive(row.id);
+    const number = phoneOf(row);
+    if (number && isIndianMobile(number)) await keepRegistration({ id: row.id, name: row.name, handle: row.handle, phone: number, createdAt: Number(row.created_at) });
     await run("DELETE FROM users WHERE id = ?", [row.id]);
     forgetDoc(row.id);
     return ids;

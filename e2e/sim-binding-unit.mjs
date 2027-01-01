@@ -10,6 +10,8 @@ import {
   isIndianMobile,
   needsAppLink,
   sessionEnded,
+  simLapsed,
+  simNeeded,
   sessionKindOf,
   sessionLifetimeMs,
   simGraceOver,
@@ -34,21 +36,18 @@ check(sessionKindOf(appWebView) === "app", "the Parley app's user agent (with it
 check(sessionKindOf("") === "web", "an empty user agent is a web session");
 
 // ----- Lifetimes -----
-check(WEB_SESSION_MS === 6 * HOUR, "a browser's session lasts six hours", `${WEB_SESSION_MS / HOUR} h`);
-check(sessionLifetimeMs("web") === 6 * HOUR && sessionLifetimeMs("app") === APP_SESSION_MS, "the lifetime follows the session's kind");
+check(WEB_SESSION_MS === 30 * DAY, "a browser's session lasts thirty days from its last use", `${WEB_SESSION_MS / DAY} d`);
+check(sessionLifetimeMs("web") === 30 * DAY && sessionLifetimeMs("app") === APP_SESSION_MS, "the lifetime follows the session's kind");
 check(APP_SESSION_MS === 90 * DAY, "the app keeps its 90 days");
 
 const t0 = 1_700_000_000_000;
-check(!sessionEnded("web", t0, t0 + 6 * HOUR), "a browser session at exactly six hours is still open");
-check(sessionEnded("web", t0, t0 + 6 * HOUR + 1), "a browser session one millisecond past six hours has ended");
-check(!sessionEnded("web", t0, t0 + 5 * HOUR + 59 * 60_000), "a browser session at 5 h 59 min is still open");
-check(sessionEnded("web", t0, t0 + 7 * HOUR), "a browser session at seven hours has ended, even if it was in use");
 check(!sessionEnded("app", t0, t0 + 7 * HOUR), "an app session at seven hours is still open");
 check(!sessionEnded("app", t0, t0 + 89 * DAY), "an app session at 89 days is still open");
 check(sessionEnded("app", t0, t0 + 91 * DAY), "an app session at 91 days has ended");
 check(!sessionEnded("app", t0, t0 + 200 * DAY, t0 + 150 * DAY), "an app session used 50 days ago is still open, however old it is");
+check(!sessionEnded("web", t0, t0 + 40 * DAY, t0 + 20 * DAY), "a browser used 20 days ago is still open");
+check(sessionEnded("web", t0, t0 + 31 * DAY), "a browser unused for 31 days has ended");
 check(sessionEnded("app", t0, t0 + 200 * DAY, t0 + 100 * DAY), "an app session unused for 100 days has ended");
-check(sessionEnded("web", t0, t0 + 7 * HOUR, t0 + 7 * HOUR), "a browser session's use doesn't extend its six hours");
 
 // ----- Accounts tied to a SIM: Indian mobile numbers, as stored -----
 check(isIndianMobile("919876543210"), "an Indian mobile as stored (91, then 6 to 9) is tied to a SIM");
@@ -82,13 +81,20 @@ check(!simReported("4", [{ id: "40", slot: 0, embedded: false, carrier: "Jio" }]
 check(validSimId("4") && validSimId("2147483647"), "a subscription id of digits is accepted");
 check(!validSimId("") && !validSimId("abc") && !validSimId("12345678901") && !validSimId(7), "an empty, non-digit, too-long or non-string id is refused");
 
-// ----- The hour a tied SIM may be out of the phone (components/parley/sim-gate.tsx) -----
+// ----- The three days a tied SIM may be out of the phone (components/parley/sim-gate.tsx, SimCheck.kt) -----
 const since = 1_000_000;
-check(SIM_GRACE_MS === HOUR, "a SIM may be out of the phone for an hour before the app covers itself");
-check(!simGraceOver(since, since), "the grace has not run out the moment the SIM is first missing");
-check(!simGraceOver(since, since + HOUR - 1), "the grace has not run out a second before the hour");
-check(simGraceOver(since, since + HOUR), "the grace has run out at the hour");
-check(simGraceOver(since, since + 3 * HOUR), "and stays run out");
+check(SIM_GRACE_MS === 3 * DAY, "a SIM may be out of the phone for three days before the app covers itself");
+check(!simGraceOver(since, since) && !simGraceOver(since, since + 3 * DAY - 1), "the grace has not run out before then");
+check(simGraceOver(since, since + 3 * DAY) && simGraceOver(since, since + 9 * DAY), "it has at three days, and stays run out");
+check(!simLapsed(null) && !simLapsed(0), "a phone that has its SIM, or never tied one, keeps its browsers");
+check(!simLapsed(since, since + 2 * DAY) && simLapsed(since, since + 3 * DAY), "a phone without its SIM for three days lets its browsers go");
+
+// ----- A new account with an Indian number (app/actions.ts signUp) -----
+check(simNeeded("web", "919876543210", "4"), "a browser can't make one, whatever it says");
+check(simNeeded("app", "919876543210", undefined) && simNeeded("app", "919876543210", "x"), "the app can't make one without naming its SIM");
+check(!simNeeded("app", "919876543210", "4"), "the app makes one with its SIM");
+check(!simNeeded("web", "61412345678", undefined) && !simNeeded("web", null, undefined), "any other number, or none, is not asked");
+check(!simNeeded("web", "919876543210", undefined, true), "a server whose owner turned the rule off doesn't ask");
 
 // ----- A browser's sign-in for an account with an Indian number (app/actions.ts: browserSignInRefused) -----
 check(needsAppLink("web", "919876543210"), "a browser's sign-in for an Indian number is refused: the app links it");

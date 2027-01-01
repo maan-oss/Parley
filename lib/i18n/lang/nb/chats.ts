@@ -457,6 +457,7 @@ export const nb: Translation<typeof en> = {
   "pins.morePlus": "Fest opptil {count} med Parley Plus",
   "signIn.title": "Ny pålogging på {device}",
   "signIn.body": "{time}. Hvis det ikke var deg, logg den ut.",
+  "rules.reminder": "Brudd på vilkårene til Parley kan føre til at innlegg fjernes eller at kontoen din stenges.",
   "signIn.review": "Se gjennom enheter",
   "newContact.title": "Ny kontakt",
   "newContact.find": "Skriv brukernavnet deres på Parley for å finne dem.",

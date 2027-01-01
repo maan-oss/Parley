@@ -499,6 +499,7 @@ export const ga: Translation<typeof en> = {
   "pins.morePlus": "Greamaigh suas le {count} le Parley Plus",
   "signIn.title": "Síniú isteach nua ar {device}",
   "signIn.body": "{time}. Murarbh tusa a bhí ann, sínigh amach é.",
+  "rules.reminder": "Má sháraíonn tú téarmaí Parley, féadfar postálacha a bhaint nó do chuntas a dhúnadh.",
   "signIn.review": "Féach ar ghléasanna",
   "newContact.title": "Teagmháil nua",
   "newContact.find": "Clóscríobh a ainm úsáideora ar Parley chun é a aimsiú.",

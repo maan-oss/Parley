@@ -70,6 +70,7 @@ export const ga: Translation<typeof en> = {
   "auth.nameMissing": "Cuir d’ainm leis.",
   "auth.nameReserved": "Coinnítear ainmneacha ina bhfuil “Parley” do Parley. Roghnaigh ainm eile.",
   "auth.phoneRequired": "Cuir d'uimhir ghutháin leis. Teastaíonn sé ó chuntais a dhéantar san India.",
+  "auth.simNeeded": "Teastaíonn aip Parley do Android le haghaidh uimhreacha Indiacha, ar an bhfón a bhfuil an SIM seo ann.",
   "auth.linkFromApp": "Ní logálann an cuntas seo isteach i mbrabhsálaí ach le nasc ó aip Parley ar do ghuthán. Oscail Parley ansin, ansin nasc an brabhsálaí seo.",
   "auth.handleInvalid": "Bíonn 3 go 24 litir agus uimhir in ainmneacha úsáideora.",
   "auth.passwordShort": "Úsáid {min} gcarachtar ar a laghad don phasfhocal.",

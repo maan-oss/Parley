@@ -66,7 +66,7 @@ export const ko: Translation<typeof en> = {
   "sim.missingTitle": "SIM을 이 휴대폰에 다시 넣어 주세요",
   "sim.missingBody": "이 계정은 연결된 SIM이 이 휴대폰에 들어 있을 때만 쓸 수 있어요. 계속하려면 그 SIM을 다시 넣어 주세요.",
   "sim.check": "다시 확인",
-  "session.signedOut": "이 브라우저는 6시간마다 로그아웃돼요. 다시 로그인하려면 휴대폰의 Parley 앱에서 연결해 주세요.",
+  "session.signedOut": "다시 로그인하려면 휴대폰의 Parley 앱에서 연결해 주세요.",
   "invited": "초대받았습니다. 계정을 만들거나 계정이 있으면 로그인하세요. 바로 이동합니다.",
   "invitedShort": "초대받았습니다.",
   "native.linkFromApp": "이 계정은 자신의 휴대전화에서 로그인합니다.",

@@ -70,6 +70,7 @@ export const ko: Translation<typeof en> = {
   "auth.nameMissing": "이름을 입력하세요.",
   "auth.nameReserved": "‘Parley’가 들어간 이름은 Parley 전용입니다. 다른 이름을 고르세요.",
   "auth.phoneRequired": "전화번호를 입력하세요. 인도에서 만든 계정에는 필요합니다.",
+  "auth.simNeeded": "인도 번호는 이 SIM이 들어 있는 휴대전화의 Android용 Parley 앱에서만 쓸 수 있습니다.",
   "auth.linkFromApp": "이 계정은 휴대폰의 Parley 앱에서 보낸 링크로만 브라우저에 로그인할 수 있습니다. 휴대폰에서 Parley를 열고 이 브라우저를 연결하세요.",
   "auth.handleInvalid": "사용자 이름은 영문자와 숫자 3~24자예요.",
   "auth.passwordShort": "비밀번호는 {min}자 이상으로 입력하세요.",

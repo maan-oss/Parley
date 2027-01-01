@@ -499,6 +499,7 @@ export const pl: Translation<typeof en> = {
   "pins.morePlus": "Przypnij do {count} z Parley Plus",
   "signIn.title": "Nowe logowanie na {device}",
   "signIn.body": "{time}. Jeśli to nie ty, wyloguj je.",
+  "rules.reminder": "Naruszenie warunków Parley może skutkować usunięciem wpisów lub zamknięciem konta.",
   "signIn.review": "Przejrzyj urządzenia",
   "newContact.title": "Nowy kontakt",
   "newContact.find": "Wpisz jego nazwę użytkownika w Parley, aby go znaleźć.",

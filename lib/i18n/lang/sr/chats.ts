@@ -473,6 +473,7 @@ export const sr: Translation<typeof en> = {
   "pins.morePlus": "Sa Parley Plusom prikačite do {count}",
   "signIn.title": "Нова пријава на {device}",
   "signIn.body": "{time}. Ако то нисте били ви, одјавите је.",
+  "rules.reminder": "Kršenje uslova Parley-ja može dovesti do uklanjanja objava ili zatvaranja vašeg naloga.",
   "signIn.review": "Прегледај уређаје",
   "newContact.title": "Нови контакт",
   "newContact.find": "Унесите његово корисничко име на Parley-ју да га нађете.",

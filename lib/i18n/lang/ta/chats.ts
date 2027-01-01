@@ -457,6 +457,7 @@ export const ta: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus மூலம் {count} வரை பின் செய்யுங்கள்",
   "signIn.title": "{device} இல் புதிய உள்நுழைவு",
   "signIn.body": "{time}. இது நீங்கள் இல்லையெனில், வெளியேற்றவும்.",
+  "rules.reminder": "Parley விதிமுறைகளை மீறினால் பதிவுகள் அகற்றப்படலாம் அல்லது உங்கள் கணக்கு மூடப்படலாம்.",
   "signIn.review": "சாதனங்களைப் பார்க்கவும்",
   "newContact.title": "புதிய தொடர்பு",
   "newContact.find": "அவர்களைக் கண்டறிய Parley இல் அவர்களின் பயனர்பெயரை உள்ளிடவும்.",

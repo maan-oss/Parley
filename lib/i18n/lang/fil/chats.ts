@@ -457,6 +457,7 @@ export const fil: Translation<typeof en> = {
   "pins.morePlus": "Mag-pin ng hanggang {count} gamit ang Parley Plus",
   "signIn.title": "Bagong sign-in sa {device}",
   "signIn.body": "{time}. Kung hindi ikaw ito, i-sign out ito.",
+  "rules.reminder": "Kapag nilabag ang mga tuntunin ng Parley, puwedeng alisin ang mga post o isara ang account mo.",
   "signIn.review": "Tingnan ang mga device",
   "newContact.title": "Bagong contact",
   "newContact.find": "I-type ang username nila sa Parley para mahanap sila.",

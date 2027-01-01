@@ -66,7 +66,7 @@ export const ptPT: Translation<typeof en> = {
   "sim.missingTitle": "Volte a colocar o cartão SIM neste telefone",
   "sim.missingBody": "Esta conta só funciona enquanto o cartão SIM a que está associada estiver neste telefone. Volte a colocar esse cartão SIM para continuar.",
   "sim.check": "Verificar novamente",
-  "session.signedOut": "Este navegador termina a sessão de seis em seis horas. Para iniciar sessão novamente, associe-o a partir da aplicação Parley no seu telefone.",
+  "session.signedOut": "Para iniciar sessão novamente, associe-o a partir da aplicação Parley no seu telefone.",
   "invited": "Foi convidado. Crie uma conta, ou inicie sessão se já tiver uma, e irá diretamente para lá.",
   "invitedShort": "Foi convidado.",
   "native.linkFromApp": "Esta conta inicia sessão a partir do próprio telemóvel.",

@@ -70,6 +70,7 @@ export const nl: Translation<typeof en> = {
   "auth.nameMissing": "Vul uw naam in.",
   "auth.nameReserved": "Namen met ‘Parley’ zijn voorbehouden aan Parley. Kies een andere naam.",
   "auth.phoneRequired": "Voeg je telefoonnummer toe. Accounts die in India zijn gemaakt, hebben er een nodig.",
+  "auth.simNeeded": "Voor Indiase nummers is de Parley-app voor Android nodig, op de telefoon met deze simkaart.",
   "auth.linkFromApp": "Dit account logt alleen in een browser in met een link uit de Parley-app op je telefoon. Open Parley daar en koppel daarna deze browser.",
   "auth.handleInvalid": "Gebruikersnamen hebben 3 tot 24 letters en cijfers.",
   "auth.passwordShort": "Gebruik minstens {min} tekens voor uw wachtwoord.",

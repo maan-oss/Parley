@@ -457,6 +457,7 @@ export const sw: Translation<typeof en> = {
   "pins.morePlus": "Bandika hadi {count} ukiwa na Parley Plus",
   "signIn.title": "Kuingia kupya kwenye {device}",
   "signIn.body": "{time}. Kama si wewe, kitoe.",
+  "rules.reminder": "Kukiuka masharti ya Parley kunaweza kusababisha machapisho kuondolewa au akaunti yako kufungwa.",
   "signIn.review": "Kagua vifaa",
   "newContact.title": "Mwasiliani mpya",
   "newContact.find": "Andika jina lake la mtumiaji kwenye Parley ili umpate.",

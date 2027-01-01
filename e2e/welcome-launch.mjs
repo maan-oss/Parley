@@ -8,6 +8,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
+import { withDb } from "./support/db.mjs";
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "welcome-launch");
 fs.mkdirSync(OUT, { recursive: true });
@@ -111,6 +112,10 @@ try {
   await ip.screenshot({ path: path.join(OUT, "signup-india-phone-required.png") });
   await ip.locator("#auth-phone").fill(phone());
   await ip.locator("form button[type=submit]").click();
+  log(await ip.getByText("need the Parley app for Android", { exact: false }).first().waitFor({ timeout: T }).then(() => true, () => false), "an Indian number is sent to the Android app, where its SIM is");
+  // A number from somewhere else, whole: taken in a browser.
+  await ip.locator("#auth-phone").fill(`+614${String(Math.floor(Math.random() * 1e8)).padStart(8, "0")}`);
+  await ip.locator("form button[type=submit]").click();
   await ip.locator("#auth-birthDate").fill("2000-01-01");
   await ip.locator("form button[type=submit]").click();
   await ip.getByLabel("First name", { exact: true }).fill("India Test");
@@ -125,10 +130,12 @@ try {
 
   // ----- A browser can't sign an Indian account in with a password (it links from the app) -----
   const indianHandle = `ib${R}`;
-  const who = { name: "India Browser", handle: indianHandle, pw: "India-kettle-1", phone: phone() };
-  const maker = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-IN" });
+  const who = { name: "India Browser", handle: indianHandle, pw: "India-kettle-1" };
+  const maker = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-US" });
   await createAccount(await maker.newPage(), who);
   await maker.close();
+  // Given its Indian number in the database: an account can't be made with one in a browser (above).
+  await withDb((db) => db.run("UPDATE users SET phone = ? WHERE handle = ?", `91${phone()}`, indianHandle));
 
   const fresh = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "en-IN" });
   const fp = await fresh.newPage();

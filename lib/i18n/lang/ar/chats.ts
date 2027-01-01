@@ -493,6 +493,7 @@ export const ar: Translation<typeof en> = {
   "pins.morePlus": "ثبّت حتى {count} مع Parley Plus",
   "signIn.title": "تسجيل دخول جديد على {device}",
   "signIn.body": "{time}. إذا لم تكن أنت، فسجّل خروجه.",
+  "rules.reminder": "مخالفة شروط Parley قد تؤدي إلى إزالة المنشورات أو إغلاق حسابك.",
   "signIn.review": "مراجعة الأجهزة",
   "newContact.title": "جهة اتصال جديدة",
   "newContact.find": "اكتب اسم المستخدم الخاص به على Parley للعثور عليه.",

@@ -70,6 +70,7 @@ export const vi: Translation<typeof en> = {
   "auth.nameMissing": "Hãy thêm tên của bạn.",
   "auth.nameReserved": "Tên có “Parley” được dành riêng cho Parley. Hãy chọn tên khác.",
   "auth.phoneRequired": "Thêm số điện thoại của bạn. Tài khoản được tạo ở Ấn Độ cần số này.",
+  "auth.simNeeded": "Số Ấn Độ cần ứng dụng Parley cho Android, trên điện thoại có lắp SIM này.",
   "auth.linkFromApp": "Tài khoản này chỉ đăng nhập trên trình duyệt bằng liên kết từ ứng dụng Parley trên điện thoại của bạn. Hãy mở Parley trên đó, rồi liên kết trình duyệt này.",
   "auth.handleInvalid": "Tên người dùng có 3 đến 24 chữ cái và số.",
   "auth.passwordShort": "Mật khẩu cần có ít nhất {min} ký tự.",

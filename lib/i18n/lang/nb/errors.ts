@@ -70,6 +70,7 @@ export const nb: Translation<typeof en> = {
   "auth.nameMissing": "Legg til navnet ditt.",
   "auth.nameReserved": "Navn med «Parley» er forbeholdt Parley. Velg et annet navn.",
   "auth.phoneRequired": "Legg til telefonnummeret ditt. Kontoer laget i India trenger et.",
+  "auth.simNeeded": "Indiske numre krever Parley-appen for Android, på telefonen med dette SIM-kortet i.",
   "auth.linkFromApp": "Denne kontoen logger bare inn i en nettleser med en lenke fra Parley-appen på telefonen din. Åpne Parley der, og koble deretter til denne nettleseren.",
   "auth.handleInvalid": "Brukernavn har 3 til 24 bokstaver og tall.",
   "auth.passwordShort": "Bruk minst {min} tegn i passordet ditt.",

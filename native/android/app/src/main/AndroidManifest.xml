@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <!-- Which SIM an account with an Indian number is tied to (data/SimCheck.kt): asked for only there. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.VIBRATE" />
@@ -124,6 +127,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
         </receiver>
+        <service android:name=".data.SimJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <service android:name=".calls.CallService" android:exported="false" android:foregroundServiceType="microphone|camera" />
         <service android:name=".data.LiveLocationService" android:exported="false" android:foregroundServiceType="location" />
         <service android:name=".push.ParleyMessaging" android:exported="false">

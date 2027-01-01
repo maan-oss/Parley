@@ -8,7 +8,7 @@ import { randomToken, sha256 } from "./security";
 import { dropSessions, isAttentive } from "./bus";
 import { businessCards } from "./business";
 import type { SealedProfile, User, Visibility } from "../types";
-import { MAX_DEVICES, isIndianMobile, sessionEnded, type SessionKind } from "../session-policy";
+import { MAX_DEVICES, isIndianMobile, sessionEnded, simLapsed, type SessionKind } from "../session-policy";
 
 // The viewer's copy of each of these people's profile keys (lib/server/profile-keys.ts), for the current key only. Read here
 // rather than there, so this module needn't load that one's.
@@ -211,11 +211,11 @@ export function deviceLabel(userAgent: string): string {
   return `${browser} on ${os}`;
 }
 
-// `kind` says whether this is a browser's session (six hours) or the Android app's (lib/session-policy.ts); `sim` is the SIM the
+// `kind` says whether this is a browser's session or the Android app's (lib/session-policy.ts); `sim` is the SIM the
 // app's session is tied to, when the app reported one. `ip` is the address the sign-in came from (clientAddress), kept while the
 // device stays linked.
 export async function createSession(userId: string, device: string, kind: SessionKind = "web", sim: string | null = null, ip: string | null = null): Promise<string> {
-  // Only a browser of an account tied to an Indian number keeps the six-hour rule; any other browser stays signed in as the app.
+  // A browser of an account tied to an Indian number follows its phone's SIM; any other browser doesn't.
   if (kind === "web") {
     const u = await one<{ id: string; phone: string | null; phone_cipher: string | null }>("SELECT id, phone, phone_cipher FROM users WHERE id = ?", [userId]);
     if (!u || !isIndianMobile(phoneOf(u))) kind = "browser";
@@ -273,7 +273,7 @@ export type SessionLookup = { row: SessionRow } | "ranOut" | null;
 export async function lookupSession(token: string, { remove = false }: { remove?: boolean } = {}): Promise<SessionLookup> {
   const row = await one<SessionRow>("SELECT id, user_id, created_at, last_seen, kind FROM sessions WHERE token_hash = ?", [sha256(token)]);
   if (!row) return null;
-  if (sessionEnded(row.kind, row.created_at, Date.now(), row.last_seen)) {
+  if (sessionEnded(row.kind, row.created_at, Date.now(), row.last_seen) || (row.kind === "web" && (await simGone(row.user_id)))) {
     if (remove) await run("DELETE FROM sessions WHERE id = ?", [row.id]);
     return "ranOut";
   }
@@ -368,8 +368,8 @@ export async function revokeOtherDevices(userId: string, keepSessionId: string):
 
 // Whether a session is still signed in (not revoked, not expired). The live stream checks this as it beats.
 async function sessionAlive(sessionId: string): Promise<boolean> {
-  const row = await one<{ created_at: number; last_seen: number; kind: SessionKind }>("SELECT created_at, last_seen, kind FROM sessions WHERE id = ?", [sessionId]);
-  return !!row && !sessionEnded(row.kind, row.created_at, Date.now(), row.last_seen);
+  const row = await one<{ user_id: string; created_at: number; last_seen: number; kind: SessionKind }>("SELECT user_id, created_at, last_seen, kind FROM sessions WHERE id = ?", [sessionId]);
+  return !!row && !sessionEnded(row.kind, row.created_at, Date.now(), row.last_seen) && !(row.kind === "web" && (await simGone(row.user_id)));
 }
 
 // The session's kind, the SIM it is tied to (the Android app only) and the account's number, for the SIM check
@@ -382,9 +382,33 @@ export async function simOfSession(sessionId: string): Promise<{ kind: SessionKi
   return row ? { kind: row.kind, sim: row.sim, phone: phoneOf(row) } : undefined;
 }
 
-// Ties an app session to a SIM, once: a session already tied to one keeps it (a different SIM means signing in again).
+// Ties an app session to a SIM, once: a session already tied to one keeps it (another SIM takes the password: retieSim).
 export async function bindSimToSession(sessionId: string, sim: string): Promise<void> {
-  await run("UPDATE sessions SET sim = ? WHERE id = ? AND sim IS NULL", [sim, sessionId]);
+  await run("UPDATE sessions SET sim = ?, sim_seen = ?, sim_missing = NULL WHERE id = ? AND sim IS NULL", [sim, Date.now(), sessionId]);
+}
+
+// The same account on a new SIM (a lost one replaced, a move to an eSIM): the session follows it, once the password has said so.
+export async function retieSim(sessionId: string, sim: string): Promise<void> {
+  await run("UPDATE sessions SET sim = ?, sim_seen = ?, sim_missing = NULL WHERE id = ?", [sim, Date.now(), sessionId]);
+}
+
+// What the app found when it looked for its SIM: there now, or not there (the first time it wasn't is kept).
+export async function noteSim(sessionId: string, there: boolean): Promise<void> {
+  const now = Date.now();
+  if (there) await run("UPDATE sessions SET sim_seen = ?, sim_missing = NULL WHERE id = ? AND sim IS NOT NULL", [now, sessionId]);
+  else await run("UPDATE sessions SET sim_missing = COALESCE(sim_missing, ?) WHERE id = ? AND sim IS NOT NULL", [now, sessionId]);
+}
+
+// A new number starts the rule afresh: every app session is tied again to the SIM that carries it.
+export async function untieSims(userId: string): Promise<void> {
+  await run("UPDATE sessions SET sim = NULL, sim_seen = NULL, sim_missing = NULL WHERE user_id = ?", [userId]);
+}
+
+// Whether every phone this account is tied on has lost its SIM for longer than the grace. One that still has it, or none tied
+// yet, keeps the account's browsers signed in.
+async function simGone(userId: string): Promise<boolean> {
+  const tied = await all<{ sim_missing: number | null }>("SELECT sim_missing FROM sessions WHERE user_id = ? AND kind = 'app' AND sim IS NOT NULL", [userId]);
+  return tied.length > 0 && tied.every((r) => simLapsed(r.sim_missing));
 }
 
 // The accounts whose number is one of these (digits only, as they were signed up with). Used to find people among a

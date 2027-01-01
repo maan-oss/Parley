@@ -70,6 +70,7 @@ export const lo: Translation<typeof en> = {
   "auth.nameMissing": "ກະລຸນາໃສ່ຊື່ຂອງທ່ານ.",
   "auth.nameReserved": "ຊື່ທີ່ມີ “Parley” ຖືກສະຫງວນໄວ້ໃຫ້ Parley. ເລືອກຊື່ອື່ນ.",
   "auth.phoneRequired": "ເພີ່ມເບີໂທລະສັບຂອງທ່ານ. ບັນຊີທີ່ສ້າງໃນອິນເດຍຕ້ອງການມັນ.",
+  "auth.simNeeded": "ເບີອິນເດຍຕ້ອງໃຊ້ແອັບ Parley ສຳລັບ Android ໃນໂທລະສັບທີ່ມີ SIM ນີ້.",
   "auth.linkFromApp": "ບັນຊີນີ້ເຂົ້າສູ່ລະບົບໃນບຣາວເຊີໄດ້ດ້ວຍລິ້ງຈາກແອັບ Parley ໃນໂທລະສັບຂອງທ່ານເທົ່ານັ້ນ. ເປີດ Parley ຢູ່ບ່ອນນັ້ນ ແລ້ວເຊື່ອມຕໍ່ບຣາວເຊີນີ້.",
   "auth.handleInvalid": "ຊື່ຜູ້ໃຊ້ມີຕົວອັກສອນ ແລະ ຕົວເລກ 3 ຫາ 24 ຕົວ.",
   "auth.passwordShort": "ກະລຸນາໃຊ້ລະຫັດຜ່ານຢ່າງໜ້ອຍ {min} ຕົວອັກສອນ.",

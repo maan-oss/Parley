@@ -70,6 +70,7 @@ export const ja: Translation<typeof en> = {
   "auth.nameMissing": "名前を入力してください。",
   "auth.nameReserved": "「Parley」を含む名前は Parley 用に予約されています。別の名前を選んでください。",
   "auth.phoneRequired": "電話番号を入力してください。インドで作成されたアカウントには必要です。",
+  "auth.simNeeded": "インドの番号には、このSIMが入ったスマートフォンのAndroid版Parleyアプリが必要です。",
   "auth.linkFromApp": "このアカウントは、お使いの電話の Parley アプリからのリンクでのみブラウザにサインインできます。そちらで Parley を開き、このブラウザをリンクしてください。",
   "auth.handleInvalid": "ユーザー名は3〜24文字の英数字です。",
   "auth.passwordShort": "パスワードは {min} 文字以上にしてください。",

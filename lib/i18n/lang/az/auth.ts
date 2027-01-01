@@ -66,7 +66,7 @@ export const az: Translation<typeof en> = {
   "sim.missingTitle": "SIM kartınızı bu telefona qaytarın",
   "sim.missingBody": "Bu hesab yalnız ona bağlı SIM bu telefonda olduqda işləyir. Davam etmək üçün həmin SIM-i geri qoyun.",
   "sim.check": "Yenidən yoxlayın",
-  "session.signedOut": "Bu brauzer hər altı saatdan bir hesabdan çıxır. Yenidən daxil olmaq üçün onu telefonunuzdakı Parley tətbiqindən bağlayın.",
+  "session.signedOut": "Yenidən daxil olmaq üçün onu telefonunuzdakı Parley tətbiqindən bağlayın.",
   "invited": "Siz dəvətlisiniz. Hesab yaradın və ya hesabınız varsa daxil olun, birbaşa ora keçəcəksiniz.",
   "invitedShort": "Siz dəvətlisiniz.",
   "native.linkFromApp": "Bu hesab öz telefonundan daxil olur.",

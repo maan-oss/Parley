@@ -457,6 +457,7 @@ export const si: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus සමඟ {count}ක් දක්වා තබන්න",
   "signIn.title": "{device} හි නව පුරනයක්",
   "signIn.body": "{time}. මෙය ඔබ නොවේ නම්, එය ඉවත් කරන්න.",
+  "rules.reminder": "Parley කොන්දේසි කඩ කළහොත් පළ කිරීම් ඉවත් කිරීමට හෝ ඔබේ ගිණුම වසා දැමීමට හැකිය.",
   "signIn.review": "උපාංග බලන්න",
   "newContact.title": "නව සම්බන්ධතාවය",
   "newContact.find": "ඔවුන් සොයා ගැනීමට Parley හි ඔවුන්ගේ පරිශීලක නාමය ටයිප් කරන්න.",

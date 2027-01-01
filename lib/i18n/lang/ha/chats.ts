@@ -457,6 +457,7 @@ export const ha: Translation<typeof en> = {
   "pins.morePlus": "Liƙa har {count} da Parley Plus",
   "signIn.title": "Sabuwar shiga a {device}",
   "signIn.body": "{time}. Idan ba kai ba ne, fitar da ita.",
+  "rules.reminder": "Karya sharuɗɗan Parley na iya sa a cire rubuce-rubuce ko a rufe asusunka.",
   "signIn.review": "Duba na'urori",
   "newContact.title": "Sabuwar lamba",
   "newContact.find": "Rubuta sunan mai amfani nasu a Parley don samun su.",

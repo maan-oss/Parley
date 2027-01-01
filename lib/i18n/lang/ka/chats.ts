@@ -457,6 +457,7 @@ export const ka: Translation<typeof en> = {
   "pins.morePlus": "Parley Plus-ით დაამაგრეთ {count}-მდე",
   "signIn.title": "ახალი შესვლა: {device}",
   "signIn.body": "{time}. თუ ეს თქვენ არ იყავით, გამოიყვანეთ.",
+  "rules.reminder": "Parley-ის პირობების დარღვევამ შეიძლება გამოიწვიოს პოსტების წაშლა ან თქვენი ანგარიშის დახურვა.",
   "signIn.review": "მოწყობილობების ნახვა",
   "newContact.title": "ახალი კონტაქტი",
   "newContact.find": "მოსაძებნად ჩაწერეთ მისი Parley-ის მომხმარებლის სახელი.",

@@ -175,6 +175,7 @@ const MAX_SHORTCUTS = 6;
 // can animate away.
 // The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
 const AlertsNotice = lazyPart(() => import("./alerts-notice").then((m) => m.AlertsNotice));
+const RulesReminder = lazyPart(() => import("./rules-reminder").then((m) => m.RulesReminder));
 const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
 // Telegram's search tabs and their panes (search-kinds.tsx), off the list's first load.
 const SearchTabs = lazyPart(() => import("./search-kinds").then((m) => m.SearchTabs));
@@ -890,6 +891,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           {/* A new device's note about its earlier messages, while the other device is asked (history-share.tsx). */}
           <EarlierNotice />
           <AlertsNotice />
+          <RulesReminder />
         </div>
       )}
       {/* The search sits close under the title, with room under it, so the first row's highlight (Locked chats, Communities,

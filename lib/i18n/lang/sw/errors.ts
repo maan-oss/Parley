@@ -70,6 +70,7 @@ export const sw: Translation<typeof en> = {
   "auth.nameMissing": "Ongeza jina lako.",
   "auth.nameReserved": "Majina yenye “Parley” yamehifadhiwa kwa Parley. Chagua jina lingine.",
   "auth.phoneRequired": "Ongeza namba yako ya simu. Akaunti zilizotengenezwa India zinahitaji namba.",
+  "auth.simNeeded": "Nambari za India zinahitaji programu ya Parley ya Android, kwenye simu yenye SIM hii.",
   "auth.linkFromApp": "Akaunti hii huingia kwenye kivinjari kwa kiungo kutoka kwenye programu ya Parley kwenye simu yako pekee. Fungua Parley hapo, kisha unganisha kivinjari hiki.",
   "auth.handleInvalid": "Majina ya mtumiaji yana herufi na nambari 3 hadi 24.",
   "auth.passwordShort": "Tumia angalau herufi {min} kwa nenosiri lako.",

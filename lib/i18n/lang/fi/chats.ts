@@ -457,6 +457,7 @@ export const fi: Translation<typeof en> = {
   "pins.morePlus": "Kiinnitä jopa {count} Parley Plusilla",
   "signIn.title": "Uusi kirjautuminen laitteella {device}",
   "signIn.body": "{time}. Jos se et ollut sinä, kirjaa se ulos.",
+  "rules.reminder": "Parleyn ehtojen rikkominen voi johtaa julkaisujen poistamiseen tai tilisi sulkemiseen.",
   "signIn.review": "Tarkista laitteet",
   "newContact.title": "Uusi yhteystieto",
   "newContact.find": "Löydät henkilön kirjoittamalla hänen Parley-käyttäjänimensä.",

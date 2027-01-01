@@ -66,7 +66,7 @@ export const he: Translation<typeof en> = {
   "sim.missingTitle": "החזר את כרטיס ה-SIM לטלפון הזה",
   "sim.missingBody": "החשבון הזה פועל רק כל עוד כרטיס ה-SIM שהוא קשור אליו נמצא בטלפון הזה. החזר אותו כדי להמשיך.",
   "sim.check": "בדוק שוב",
-  "session.signedOut": "הדפדפן הזה מתנתק כל שש שעות. כדי להיכנס שוב, קשר אותו מאפליקציית Parley בטלפון שלך.",
+  "session.signedOut": "כדי להיכנס שוב, קשר אותו מאפליקציית Parley בטלפון שלך.",
   "invited": "הוזמנתם. צרו חשבון, או התחברו אם יש לכם, ותגיעו ישר לשם.",
   "invitedShort": "הוזמנתם.",
   "native.linkFromApp": "החשבון הזה מתחבר מהטלפון שלו.",

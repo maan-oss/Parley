@@ -66,7 +66,7 @@ export const sv: Translation<typeof en> = {
   "sim.missingTitle": "Sätt tillbaka SIM-kortet i telefonen",
   "sim.missingBody": "Det här kontot fungerar bara när SIM-kortet det är kopplat till sitter i den här telefonen. Sätt tillbaka det SIM-kortet för att fortsätta.",
   "sim.check": "Kontrollera igen",
-  "session.signedOut": "Den här webbläsaren loggas ut var sjätte timme. Länka den från Parley-appen i telefonen för att logga in igen.",
+  "session.signedOut": "Länka den från Parley-appen i telefonen för att logga in igen.",
   "invited": "Du är inbjuden. Skapa ett konto, eller logga in om du har ett, så kommer du direkt dit.",
   "invitedShort": "Du är inbjuden.",
   "native.linkFromApp": "Det här kontot loggar in från sin egen telefon.",
