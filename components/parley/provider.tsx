@@ -38,6 +38,7 @@ import { announceSpace, heldForAdding, knownAccounts, onAccountMoved, pageAccoun
 import { catchMediaDownloads } from "@/lib/save-media";
 import { trackInputMode } from "@/lib/input-mode";
 import { modeQuiets } from "@/lib/presence";
+import { focusQuiets } from "@/lib/focus";
 import { advance } from "@/lib/sync";
 import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
 import { BootShell, bootWasShown } from "./boot-shell";
@@ -1397,6 +1398,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       if (s.settings.quietPeople?.includes(m.senderId) && mention !== "direct") return;
       // Focus or Do Not Disturb (lib/presence.ts), as on the server.
       if (modeQuiets(s.settings, s.favorites, m.senderId, mention === "direct")) return;
+      // A focus time (Parley Plus): only its folder's chats alert while it runs.
+      if (s.plus?.plus && focusQuiets(s.settings, s.folders, chat, Date.now())) return;
       // Groups set to mentions and replies only.
       if (chat.kind !== "direct" && s.settings.groupsMentionsOnly && !mention && !(m.replyToId && s.messages[chat.id]?.find((x) => x.id === m.replyToId)?.senderId === s.me.id)) return;
       const enabled = chat.kind === "direct" ? s.settings.notifications.messages : s.settings.notifications.groups;

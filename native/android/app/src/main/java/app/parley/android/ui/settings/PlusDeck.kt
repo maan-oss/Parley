@@ -514,6 +514,9 @@ internal fun perkIcon(perk: String): app.parley.android.ui.icons.LineIcon = when
     "ringtones" -> app.parley.android.ui.icons.Lucide.bellRing
     "lists" -> app.parley.android.ui.icons.Lucide.folders
     "pins" -> app.parley.android.ui.icons.Lucide.pin
+    "focus" -> FOCUS_ICON
+    "reactions" -> app.parley.android.ui.icons.Lucide.smilePlus
+    "tags" -> app.parley.android.ui.icons.Lucide.tag
     "wallpapers" -> app.parley.android.ui.icons.Lucide.wallpaper
     "portrait" -> app.parley.android.ui.icons.Lucide.panelTop
     "moving" -> app.parley.android.ui.icons.Lucide.circleUserRound

@@ -55,6 +55,9 @@ import org.json.JSONObject
 // plan can be set to end, or kept after all.
 
 private val PERKS: List<Triple<String, LineIcon, Pair<String, String>>> = listOf(
+    Triple("focus", FOCUS_ICON, "settings.plus.row.focus" to "settings.plus.perkText.focus"),
+    Triple("reactions", Lucide.smilePlus, "settings.plus.row.reactions" to "settings.plus.perkText.reactions"),
+    Triple("tags", Lucide.tag, "settings.plus.row.tags" to "settings.plus.perkText.tags"),
     Triple("stickers", Lucide.sticker, "settings.plus.row.stickers" to "settings.plus.perkText.stickers"),
     Triple("moving", Lucide.circleUserRound, "settings.plus.row.moving" to "settings.plus.perkText.moving"),
     Triple("colours", Lucide.palette, "settings.plus.row.colours" to "settings.plus.perkText.appColour"),
@@ -194,7 +197,7 @@ object PlusOffer {
         Sheets.show(null) { close ->
             val c = P.colors
             Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                PerkArt(key)
+                if (hasDemo(key)) PlusDemo(key) else PerkArt(key)
                 Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
                 Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                 // plus-perks.tsx PerkSheet: someone with Plus already knows what it is (the picture, the name, Done); before it's

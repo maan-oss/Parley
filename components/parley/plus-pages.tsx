@@ -23,7 +23,8 @@ import { ScrollPage } from "./shell";
 import { goBack } from "./app-nav";
 import { SubHeader } from "./settings";
 import { Button, IconButton, RadioMark, Sheet, Unfold, useMounted } from "./ui";
-import { PerkArt, PlusIncluded } from "./plus-perks";
+import { PlusIncluded } from "./plus-perks";
+import { PlusDemo } from "./plus-demo";
 import { TONES, previewTone } from "./tone-preview";
 // The mixer comes with the pickers this page already loads (wallpaperName), so it is there in the fold's first frame: loaded
 // on demand, the fold opened an empty box and the mixer popped in after it.
@@ -378,9 +379,7 @@ export function FoldersSheet({ open, onClose }: { open: boolean; onClose: () => 
         <div className="relative flex flex-col gap-4 px-5 pb-6" data-plus-folders>
           <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
           <div className="flex flex-col items-center text-center">
-            <div aria-hidden className="relative flex h-[200px] w-full items-center justify-center overflow-hidden">
-              <PerkArt perk="lists" />
-            </div>
+            <PlusDemo perk="lists" height={272} className="mt-10" />
             <p className="mt-2 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
             <h2 className="mt-1 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t("settings.plus.row.lists")}</h2>
             <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.perkText.lists")}</p>

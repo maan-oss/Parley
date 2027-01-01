@@ -12,8 +12,8 @@ import { KeptPresence } from "./kept-presence";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
-import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, ReceiptText, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Music, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, MessageCircleQuestion, ShieldQuestion, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
+import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type CSSProperties } from "react";
+import { X, Focus as FocusIcon, AlertCircle, ReceiptText, AtSign, Clock3, ChevronLeft, ChevronRight, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Music, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, MessageCircleQuestion, ShieldQuestion, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus, MessageCirclePlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -22,6 +22,7 @@ import { cn } from "@/lib/cn";
 import { translator, type Lang, type Translate } from "@/lib/i18n";
 import { systemText } from "@/lib/notices";
 import { folderFilter, folderOf, inFolder } from "@/lib/folders";
+import { focusRunning } from "@/lib/focus";
 import { labelColor, labelFilter, labelOfFilter, type ChatLabel } from "@/lib/labels";
 import { canFavorite, favoriteIdOf, isFavorite } from "@/lib/favorites";
 import { groupsInCommon } from "@/lib/groups";
@@ -739,6 +740,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     }
     return out;
   }, [state.statuses, state.mutedUpdates, state.me.id, now]);
+  const tagged = !!state.settings.folderTags && !!state.plus?.plus;
   const rowProps = (chat: Chat): RowProps => {
     const fns = fnsFor(chat.id);
     const other = chat.kind === "direct" ? chat.memberIds.find((id) => id !== state.me.id) : undefined;
@@ -758,6 +760,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       touch,
       now,
       query: q,
+      tags: tagged ? state.folders.flatMap((f, i) => (inFolder(f, chat, now ?? 0) ? [`${i} ${f.name}`] : [])).slice(0, 2).join("\n") : "",
       open: swiped === chat.id,
       onSwipe: fns.onSwipe,
       onMenu: fns.onMenu,
@@ -771,6 +774,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       locale,
     };
   };
+
+  // The focus time running now (lib/focus.ts), and whether each chat's folders are named on its row: both are Plus's.
+  const focus = state.plus?.plus && now !== null ? focusRunning(state.settings, state.folders, now)[0] : undefined;
 
   // "Search or start a new chat" finds people on Parley too, as WhatsApp's and Telegram's search do: by name, username or a
   // whole phone number, less anyone already in a one-to-one chat listed above.
@@ -1019,6 +1025,24 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           <div className="h-3" />
         )}
 
+        {/* A focus time running (Parley Plus): whose it is and until when, a tap to just those chats, and the way out of it. */}
+        <Folding show={view === "chats" && !searching && !selecting && !!focus} id="focus-now">
+          {focus && (
+            <div className="-mt-2 flex px-4 pb-3 md:px-6" data-focus-now>
+              <span className="glass flex min-w-0 items-center rounded-full">
+                <button type="button" onClick={() => setFilter(folderFilter(focus.folder.id))} className="focus-inset flex h-10 min-w-0 items-center gap-2 rounded-full ps-3.5 pe-2 text-start">
+                  <FocusIcon size={17} strokeWidth={2} aria-hidden className="shrink-0 text-(--fresh-ink)" />
+                  <span className="truncate text-[14px] font-semibold" dir="auto">{focus.folder.name}</span>
+                  <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums">{t("thread.liveNow.until", { time: format.clock(focus.until) })}</span>
+                </button>
+                <button type="button" aria-label={t("settings.focus.endNow")} title={t("settings.focus.endNow")} onClick={() => act({ type: "settings", patch: { focusPaused: focus.until } })} className="hit-area relative me-1.5 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:text-foreground">
+                  <X size={16} strokeWidth={2.2} aria-hidden />
+                </button>
+              </span>
+            </div>
+          )}
+        </Folding>
+
         {/* Archived, Locked chats and Requests as rows over the chats, as WhatsApp's Archived row is: the icon where a picture
             would be, the name, and how many on the far side. Only under All, and folded away while a search is on and while
             chats are being chosen: none of them can be chosen. */}
@@ -1258,6 +1282,24 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   );
 });
 
+// A chat's folders on its row: up to two names, each in its folder's own tint.
+const TAG_HUES = [215, 340, 150, 32, 265, 190, 8, 95];
+function FolderTags({ tags }: { tags: string }) {
+  return (
+    <span className="flex min-w-0 shrink-[2] items-center gap-1" data-folder-tags>
+      {tags.split("\n").map((x) => {
+        const at = x.indexOf(" ");
+        const hue = TAG_HUES[Number(x.slice(0, at)) % TAG_HUES.length];
+        return (
+          <span key={x} dir="auto" className="max-w-[6.5rem] truncate rounded-full px-1.5 py-px text-[10.5px] leading-[15px] font-semibold text-[hsl(var(--tag)_55%_36%)] bg-[hsl(var(--tag)_70%_50%/0.15)] dark:text-[hsl(var(--tag)_75%_78%)]" style={{ "--tag": hue } as CSSProperties}>
+            {x.slice(at + 1)}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 type RowProps = Parameters<typeof ChatRowView>[0];
 
 // The rows of one view. A new message moves its row to the top with a short spring; a row that is archived,
@@ -1449,6 +1491,7 @@ function ChatRowView({
   messages,
   call,
   labels,
+  tags,
   pending,
   me,
   users,
@@ -1477,6 +1520,8 @@ function ChatRowView({
   call: CallLog | undefined;
   // A business's labels on this chat (labels.tsx), shown as dots by its name.
   labels: ChatLabel[];
+  // The folders it is in, a name a line with its colour before it, when they are shown (Parley Plus). A string, so a row's props stay equal.
+  tags: string;
   pending: Outgoing | undefined;
   me: User;
   users: State["users"];
@@ -1749,6 +1794,7 @@ function ChatRowView({
                 </span>
                 {selfChat && <span className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-px text-[10.5px] leading-[16px] font-semibold text-muted-foreground">{t("common.you")}</span>}
                 <LabelDots labels={labels} named={desktop} />
+                {tags && <FolderTags tags={tags} />}
                 {safety ? <ShieldQuestion size={14} strokeWidth={1.9} aria-label={t("chats.requests.reviewGroup")} className="shrink-0 text-muted-foreground" /> : muted && <MuteMark chat={chat} left={muteLeft} />}
               </span>
               {lastAt > 0 && (

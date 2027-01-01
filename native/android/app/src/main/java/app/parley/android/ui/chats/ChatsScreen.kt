@@ -229,6 +229,10 @@ fun ChatsScreen(nav: Navigator) {
     LaunchedEffect(requests.size) { if (ChatsView.view == "requests" && requests.isEmpty()) ChatsView.view = "chats" }
     val archived = all.filter { it.archived && !it.locked && it.screen != "request" }
     val folder = folders.firstOrNull { filter == "folder:${it.id}" }
+    // Parley Plus: the focus time running now, and whether each chat's folders are named on its row.
+    val plus = remember(settings, me) { app.parley.android.ui.settings.hasPlus() }
+    val focusNow = remember(settings, folders, now / 60_000, plus) { if (plus) app.parley.android.ui.settings.Focus.running(settings, folders.map { it.id to it.name }, System.currentTimeMillis()) else null }
+    val tagged = plus && settings.optBoolean("folderTags")
     val label = labels.firstOrNull { filter == "label:${it.optString("id")}" }
     val liveFilter = if (folder != null || label != null || FILTERS.any { it.first == filter }) filter else "all"
     val wanted = if (view == "chats") liveFilter else "all"
@@ -460,6 +464,19 @@ fun ChatsScreen(nav: Navigator) {
                 }, onNewFolder = { editFolder(null, folders, scope) })
                 }
             } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
+            // A focus time running (Parley Plus): whose it is and until when, a tap to just those chats, and the way out of it.
+            if (view == "chats" && !searching && !selecting) focusNow?.let { f ->
+                item(key = "focus-now", contentType = "focus-now") {
+                    Row(Modifier.animateItem().padding(start = 16.dp, end = 16.dp, bottom = 12.dp).offset(y = (-4).dp).glass(c, CircleShape).height(40.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Row(Modifier.fillMaxHeight().press(scaleTo = 0.98f) { filter = "folder:${f.folderId}" }.padding(start = 14.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Icon(app.parley.android.ui.settings.FOCUS_ICON, c.freshInk, size = 17.dp, stroke = 2f)
+                            Txt(f.name, P.type.bodyMedium.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                            Txt(t("thread.liveNow.until", "time" to Fmt.clock(f.until)), P.type.caption.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
+                        }
+                        Box(Modifier.size(36.dp).semantics { contentDescription = t("settings.focus.endNow") }.press(scaleTo = 0.9f) { app.parley.android.ui.settings.Focus.end(f) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 16.dp, stroke = 2.2f) }
+                    }
+                }
+            }
             // A device that signed in to this account after this phone did: said once, at the top, until it's looked at or closed.
             if (view == "chats" && !searching) signIns.firstOrNull()?.let { s ->
                 item(key = "signin:" + s.optString("id"), contentType = "signin") {
@@ -528,6 +545,7 @@ fun ChatsScreen(nav: Navigator) {
                     onHold = { choose(chat) },
                     onOpen = { if (selection != null) choose(chat) else { repo.read(chat.id); nav.push(Route.Thread(chat.id)) } },
                     labels = labelsOf(chat.id),
+                    tags = if (tagged) folders.withIndex().filter { it.value.has(chat, now) }.take(2).map { it.value.name to it.index } else emptyList(),
                     modifier = Modifier.then(swapped)
                         .animateItem(fadeInSpec = null, fadeOutSpec = null, placementSpec = if (swapping || folding || pickMoves) null else Motion.springOf(0.28f))
                         .then(if (drop != null) Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val k = drop.value; alpha = k; translationY = (1f - k) * -14.dp.toPx() } else Modifier),
@@ -816,6 +834,8 @@ private fun ChatRowView(
     onHold: () -> Unit,
     onOpen: () -> Unit,
     swipes: Boolean = true,
+    /** The folders it is in, when they are shown (Parley Plus): each name and which folder it is. */
+    tags: List<Pair<String, Int>> = emptyList(),
     /** Choosing, coming, on or going: the circle at the row's start is drawn, as far in as [pickK] (0 to 1). */
     pickShown: Boolean = false,
     pickK: () -> Float = { 0f },
@@ -937,6 +957,7 @@ private fun ChatRowView(
                         if (labels.isNotEmpty()) Row(Modifier.semantics { contentDescription = t("chats.labels.on", "names" to labels.joinToString(", ") { it.optString("name") }) }, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                             labels.take(4).forEach { l -> Box(Modifier.size(11.dp).clip(CircleShape).background(c.background).padding(1.5.dp).clip(CircleShape).background(app.parley.android.ui.settings.labelColor(l.optInt("color")))) }
                         }
+                        tags.forEach { (name, i) -> app.parley.android.ui.settings.FolderTag(name, i) }
                         if (safety) Icon(Lucide.shieldQuestion, c.mutedForeground, size = 14.dp, stroke = 1.9f)
                         else if (isMuted) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                             Icon(Lucide.bellOff, c.mutedForeground, size = 13.dp, stroke = 2f)

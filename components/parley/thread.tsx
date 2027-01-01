@@ -2685,7 +2685,7 @@ function FocusLayer({
                 style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
                 {...scrubHandlers}
               >
-                {EMOJI_QUICK.map((e, i) => (
+                {(state.plus?.plus && state.settings.reactionPicks?.length === 6 ? state.settings.reactionPicks : EMOJI_QUICK).map((e, i) => (
                   <motion.button
                     key={e}
                     type="button"

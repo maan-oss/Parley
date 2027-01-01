@@ -107,6 +107,9 @@ object PlusDrawers {
             "stickers" -> Sheets.show(t("settings.plus.row.stickers")) { _ -> StickersBody() }
             "colours" -> { mixerOpen.value = false; Sheets.show(t("settings.section.plusColour")) { _ -> ColoursBody() } }
             "ringtones" -> Sheets.show(t("settings.ringtone.title")) { close -> RingtonesBody(close) }
+            "focus" -> Sheets.show(null) { _ -> PlusUseful.FocusBody() }
+            "reactions" -> Sheets.show(null) { _ -> PlusUseful.ReactionsBody() }
+            "tags" -> Sheets.show(null) { _ -> PlusUseful.TagsBody() }
             "lists" -> Sheets.show(null) { close -> FoldersBody(close) }
             // "Use premium chat themes": the chat themes themselves, for every chat.
             "wallpapers" -> app.parley.android.ui.thread.Wallpapers.open()
@@ -269,7 +272,7 @@ object PlusDrawers {
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                PerkArt("lists")
+                PlusDemo("lists", tall = 272.dp)
                 Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
                 Txt(t("settings.plus.row.lists"), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                 Txt(t("settings.plus.perkText.lists"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))

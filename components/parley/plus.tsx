@@ -22,6 +22,7 @@ import { useApp } from "./provider";
 import { Segmented, Button, FitText, SectionLabel, Spinner, Sheet, useIsDesktop, useMounted, usePrefersReducedMotion } from "./ui";
 import { useRouter } from "next/navigation";
 import { spring } from "./motion";
+import { FocusSheet, ReactionsSheet, TagsSheet } from "./plus-useful";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
 import { DECK, PlusDeck } from "./plus-deck";
@@ -465,6 +466,9 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <FoldersSheet open={open === "lists"} onClose={closeOpen} />
           <WallpaperSheet open={open === "wallpapers"} onClose={closeOpen} current={state.settings.wallpaperDefault} onPick={(id) => act({ type: "settings", patch: { wallpaperDefault: id } })} />
           <HeaderSheet open={open === "portrait"} onClose={closeOpen} style={state.settings.chatStyle} />
+          <FocusSheet open={open === "focus"} onClose={closeOpen} />
+          <ReactionsSheet open={open === "reactions"} onClose={closeOpen} />
+          <TagsSheet open={open === "tags"} onClose={closeOpen} />
           <PerkSheet perk={open === "pins" || open === "moving" ? open : null} onClose={closeOpen} member onOpen={() => {}} />
         </>
       )}

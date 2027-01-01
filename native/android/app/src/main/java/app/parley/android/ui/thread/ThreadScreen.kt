@@ -2691,6 +2691,7 @@ private fun askPin(chatId: String, messageId: String, pinned: () -> Unit) {
 @Composable
 internal fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> Unit) {
     val c = P.colors
+    val six = remember { app.parley.android.ui.settings.quickReactions() }
     // A finger sliding along the reactions: the one under it grows and ticks as the finger reaches it, and lifting there picks
     // it (thread.tsx scrub). A slide that moved doesn't also pick the one it started on.
     var hovered by remember { mutableStateOf<String?>(null) }
@@ -2699,7 +2700,7 @@ internal fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) ->
         Modifier.crisp(c, CircleShape).pointerInput(Unit) {
             val step = 42.dp.toPx()
             val pad = 6.dp.toPx()
-            fun at(x: Float): String? = ((x - pad) / step).toInt().takeIf { x >= pad && it in REACTIONS.indices }?.let { REACTIONS[it] }
+            fun at(x: Float): String? = ((x - pad) / step).toInt().takeIf { x >= pad && it in six.indices }?.let { six[it] }
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
                 var over = at(down.position.x)
@@ -2722,7 +2723,7 @@ internal fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) ->
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        REACTIONS.forEachIndexed { i, e ->
+        six.forEachIndexed { i, e ->
             val inn = remember { Animatable(0f) }
             LaunchedEffect(Unit) { delay(20L + i * 25L); inn.animateTo(1f, Motion.webSpring) }
             val lift by animateFloatAsState(if (hovered == e) 1f else 0f, androidx.compose.animation.core.tween(150), label = "lift")

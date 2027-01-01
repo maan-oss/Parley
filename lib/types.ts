@@ -835,6 +835,16 @@ export interface Community {
   admin?: boolean;
 }
 
+// One focus time (lib/focus.ts): a folder, the days it begins on (0 is Sunday), and from when to when in minutes after midnight.
+export interface FocusTime {
+  id: Id;
+  folderId: Id;
+  days: number[];
+  from: number;
+  to: number;
+  off?: boolean;
+}
+
 export interface Settings {
   theme: ThemeMode;
   // At night, true black instead of the warm dark grey (for OLED screens, which then light fewer pixels).
@@ -881,6 +891,15 @@ export interface Settings {
   quietPeople?: Id[];
   // In groups, alert only for a mention of this person or a reply to one of their messages (Settings → Notifications).
   groupsMentionsOnly?: boolean;
+  // Focus times (lib/focus.ts, Parley Plus): the hours when one folder is the only one that can alert, the time zone they are in,
+  // and until when the running ones were ended by hand.
+  focusTimes?: FocusTime[];
+  focusZone?: string;
+  focusPaused?: number;
+  // The six reactions over a held message (Parley Plus). Missing: the app's own.
+  reactionPicks?: string[];
+  // Each chat's folders named on its row in the list (Parley Plus). Missing: off.
+  folderTags?: boolean;
   reduceMotion: boolean;
   highContrast: boolean;
   notifications: {

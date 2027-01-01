@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { PlayMark } from "./play-marks";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BellRing, Film, Folders, Gem, Palette, PanelTop, Pin, Shapes, Square, Sticker, Wallpaper, X, type LucideIcon } from "lucide-react";
+import { BellRing, Film, Focus, Folders, Gem, Palette, PanelTop, Pin, Shapes, SmilePlus, Square, Sticker, Tag, Wallpaper, X, type LucideIcon } from "lucide-react";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { PLUS_APP_ICONS } from "@/lib/billing-rules";
@@ -25,8 +25,9 @@ import { PERK_ART, type PicturedPerk } from "./plus-art";
 import { CoverTile } from "./cover-tile";
 import { previewRingtone, stopRingtonePreview } from "./tone-preview";
 import { ringtoneKey } from "./ringtone-name";
+import { PlusDemo, hasDemo } from "./plus-demo";
 
-export type PerkKey = "stickers" | "icon" | "colours" | "ringtones" | "lists" | "pins" | "wallpapers" | "portrait" | "moving";
+export type PerkKey = "stickers" | "icon" | "colours" | "ringtones" | "lists" | "pins" | "wallpapers" | "portrait" | "moving" | "focus" | "reactions" | "tags";
 
 export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> = {
   stickers: { icon: Sticker, row: "settings.plus.row.stickers", text: "settings.plus.perkText.stickers" },
@@ -37,11 +38,14 @@ export const PERKS: Record<PerkKey, { icon: LucideIcon; row: Key; text: Key }> =
   pins: { icon: Pin, row: "settings.plus.row.pins", text: "settings.plus.perkText.pins" },
   wallpapers: { icon: Wallpaper, row: "settings.plus.row.wallpapers", text: "settings.plus.perkText.wallpapers" },
   portrait: { icon: PanelTop, row: "settings.plus.row.portrait", text: "settings.plus.perkText.portrait" },
+  focus: { icon: Focus, row: "settings.plus.row.focus", text: "settings.plus.perkText.focus" },
+  reactions: { icon: SmilePlus, row: "settings.plus.row.reactions", text: "settings.plus.perkText.reactions" },
+  tags: { icon: Tag, row: "settings.plus.row.tags", text: "settings.plus.perkText.tags" },
   moving: { icon: Film, row: "settings.plus.row.moving", text: "settings.plus.perkText.moving" },
 };
 
 // WhatsApp Plus's six, with the moving photo among them, then Parley's own. The app icon is a browser tab's, so the phone app leaves it out.
-export const MAIN_PERKS: PerkKey[] = ["stickers", "moving", "icon", "colours", "ringtones", "lists", "pins"];
+export const MAIN_PERKS: PerkKey[] = ["focus", "reactions", "tags", "pins", "lists", "stickers", "moving", "icon", "colours", "ringtones"];
 export const MORE_PERKS: PerkKey[] = ["portrait"];
 export function shownPerks(keys: PerkKey[]): PerkKey[] {
   return inPhoneApp() ? keys.filter((k) => k !== "icon") : keys;
@@ -87,10 +91,12 @@ export function PerkSheet({ perk, onClose, onGet, getLabel, member = false, onOp
       {p && shown && (
         <div className="relative flex flex-col items-center px-5 pb-6 text-center" data-plus-perk={shown}>
           <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
-          {/* Pictures only, so hidden from screen readers; the ringtones' art holds real play buttons, so it stays reachable. */}
-          <div className="relative flex h-[232px] w-full items-center justify-center overflow-hidden" aria-hidden={shown !== "ringtones" || undefined}>
-            <PerkArt perk={shown} />
-          </div>
+          {/* The phone, doing it (plus-demo.tsx). Pictures only, so hidden from screen readers. */}
+          {hasDemo(shown) ? <PlusDemo perk={shown} className="mt-10" /> : (
+            <div className="relative flex h-[232px] w-full items-center justify-center overflow-hidden" aria-hidden>
+              <PerkArt perk={shown} />
+            </div>
+          )}
           <p className="mt-3 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
           <h2 className="mt-1 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t(p.row)}</h2>
           {/* Someone who has Plus already knows what it is: the drawer is the picture, the name and the way in. */}

@@ -64,6 +64,7 @@ import { storeShare } from "./member-share";
 import { profileKeysChanged } from "./profile-keys";
 import { AUTO_DOWNLOAD_CHOICES, AUTO_MEDIA_KINDS } from "../auto-download";
 import { darkHoursOk, isThemeMode } from "../theme";
+import { cleanFocusTimes, focusQuiets, reactionPicksOk, zoneOk } from "../focus";
 import { QUICK_SWIPES } from "../types";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { messageStyleOk } from "../message-style";
@@ -818,6 +819,8 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   if (doc.settings.quietPeople?.includes(message.senderId) && mention !== "direct") return;
   // Focus or Do Not Disturb.
   if (modeQuiets(doc.settings, doc.favorites, message.senderId, mention === "direct")) return;
+  // A focus time (Parley Plus): only its folder's chats alert while it runs.
+  if (focusQuiets(doc.settings, doc.folders, chat, Date.now()) && (await plusFor(recipient))) return;
   // Groups set to mentions and replies only: anything else waits quietly in the list.
   if (chat.kind !== "direct" && doc.settings.groupsMentionsOnly && !mention && !repliesTo(doc.messages[chatId], message, recipient)) return;
   const enabled = chat.kind === "direct" ? doc.settings.notifications.messages : doc.settings.notifications.groups;
@@ -1496,6 +1499,16 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.textScale !== undefined && !isTextScale(patch.textScale)) return "settings.unavailable";
   if (patch.messageStyle !== undefined && !messageStyleOk(patch.messageStyle)) return "settings.unavailable";
   if (patch.mode !== undefined && patch.mode !== "" && !isMode(patch.mode)) return "settings.unavailable";
+  // Focus times, the person's own six reactions and folder tags (lib/focus.ts): kept as they were checked.
+  if (patch.focusTimes !== undefined) {
+    const times = cleanFocusTimes(patch.focusTimes);
+    if (!times) return "settings.unavailable";
+    patch.focusTimes = times;
+  }
+  if (patch.focusZone !== undefined && !zoneOk(patch.focusZone)) return "settings.unavailable";
+  if (patch.focusPaused !== undefined && !(Number.isFinite(patch.focusPaused) && patch.focusPaused >= 0 && patch.focusPaused < Date.now() + 2 * 86_400_000)) return "settings.unavailable";
+  if (patch.reactionPicks !== undefined && !reactionPicksOk(patch.reactionPicks)) return "settings.unavailable";
+  if (patch.folderTags !== undefined && typeof patch.folderTags !== "boolean") return "settings.unavailable";
   if (patch.groupsMentionsOnly !== undefined && typeof patch.groupsMentionsOnly !== "boolean") return "settings.unavailable";
   if (patch.quietPeople !== undefined && (!Array.isArray(patch.quietPeople) || patch.quietPeople.length > 500 || patch.quietPeople.some((x) => typeof x !== "string" || x.length > 64))) return "settings.unavailable";
   // The chat-theme photos: at most a few hundred, each a photo wallpaper id.
@@ -2267,7 +2280,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
       // An app from before whole looks went still sends one; it is dropped.
       delete (op.patch as { plusLook?: unknown }).plusLook;
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumMessageStyle(op.patch.messageStyle) || isPremiumRingtone(op.patch.ringtone)) && !(await plusFor(actor)) ? "plus.required" : null);
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumMessageStyle(op.patch.messageStyle) || isPremiumRingtone(op.patch.ringtone) || !!op.patch.focusTimes?.length || op.patch.reactionPicks !== undefined || op.patch.folderTags === true) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).

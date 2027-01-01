@@ -265,6 +265,50 @@ class SettingsScreenShots {
         }
     }
 
+    /** Every Plus drawer without Plus: the phone in use, at four moments each (PlusDemo.kt). */
+    @Test
+    fun plusInUse() {
+        signUp(photo = false); app()
+        for (k in listOf("focus", "reactions", "tags", "pins", "lists", "stickers", "moving", "colours", "ringtones", "portrait")) {
+            compose.mainClock.autoAdvance = false
+            compose.runOnUiThread { app.parley.android.ui.settings.PlusOffer.open(k) }
+            // Its pictures are fetched in real time, so the first turn of it is only to get them.
+            repeat(4) { compose.mainClock.advanceTimeBy(400); Thread.sleep(500) }
+            repeat(6) { i -> compose.mainClock.advanceTimeBy(1200); Thread.sleep(60); shot("use-$k-$i") }
+            compose.mainClock.autoAdvance = true
+            compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600)
+        }
+    }
+
+    /** With Plus: a focus time made in its drawer and running over the chats, the folder on a chat's row, and the six reactions. */
+    @Test
+    fun plusUseful() {
+        // The phone in each drawer never stops, so the clock is moved by hand, with real time for what is asked for.
+        fun wait(ms: Long) { repeat((ms / 250).toInt() + 2) { compose.mainClock.advanceTimeBy(250); Thread.sleep(250) } }
+        signUp(photo = false, plus = true)
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.engine.newGroup("Design team", "", emptyList()) }
+        runBlocking { repo.engine.setOwnList("folders", """[{"id":"f-work-1","name":"Work","chatIds":[],"rules":{"groups":true}}]"""); repo.refresh() }
+        app()
+        compose.mainClock.autoAdvance = false; wait(1500)
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("focus") }; wait(1500); shot("useful-1-focus")
+        compose.onNodeWithText("New focus time").performScrollTo().performClick(); wait(1200); shot("useful-2-new")
+        compose.onNodeWithText("Save").performClick(); wait(1500); shot("useful-3-saved")
+        val times = repo.settings.value.optJSONArray("focusTimes")
+        check(times != null && times.length() == 1 && times.getJSONObject(0).getString("folderId") == "f-work-1") { "the focus time was not kept: $times" }
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("reactions") }; wait(1500); shot("useful-4-reactions")
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("tags") }; wait(1500); shot("useful-5-tags")
+        // All day, every day, so it runs whenever this does; and the tags on.
+        val all = org.json.JSONObject(times.getJSONObject(0).toString()).put("days", org.json.JSONArray((0..6).toList())).put("from", 0).put("to", 1439)
+        compose.runOnUiThread { repo.changeSettings(org.json.JSONObject().put("focusTimes", org.json.JSONArray().put(all)).put("focusZone", "UTC").put("folderTags", true).put("reactionPicks", org.json.JSONArray(listOf("🔥", "🎉", "😂", "👀", "🙏", "💯")))); app.parley.android.ui.components.Sheets.clear() }
+        wait(1200)
+        compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open("reactions") }; wait(1500); shot("useful-6-own")
+        compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear(); app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats; app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats) }
+        wait(2000); shot("useful-7-chats")
+        compose.onNodeWithContentDescription("End focus").performClick(); wait(1200); shot("useful-8-ended")
+        check(repo.settings.value.optLong("focusPaused") > System.currentTimeMillis()) { "ending it did not hold" }
+    }
+
     @Test
     fun settingsPlus() {
         signUp(photo = false, plus = true); app()
