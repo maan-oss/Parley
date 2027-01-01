@@ -120,7 +120,7 @@ private fun dayText(on: List<Int>): String {
 internal fun PerkTop(perk: String, row: String, text: String) {
     val c = P.colors
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        PlusDemo(perk, tall = 272.dp)
+        PlusDemo(perk, tall = 290.dp)
         Txt(t(row), P.type.title.copy(fontSize = 23.sp, lineHeight = 28.sp, letterSpacing = (-0.46).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 16.dp))
         Txt(t(text), P.type.body.copy(fontSize = 14.5.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).widthIn(max = 340.dp))
     }

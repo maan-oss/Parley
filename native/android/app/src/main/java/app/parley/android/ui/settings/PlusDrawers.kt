@@ -272,7 +272,7 @@ object PlusDrawers {
         }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                PlusDemo("lists", tall = 272.dp)
+                PlusDemo("lists", tall = 290.dp)
                 Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 8.dp))
                 Txt(t("settings.plus.row.lists"), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
                 Txt(t("settings.plus.perkText.lists"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))

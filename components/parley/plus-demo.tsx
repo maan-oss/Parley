@@ -3,7 +3,8 @@
 // What each Plus benefit does, shown by using it: a phone with Parley on it, a finger on the phone, and a camera that goes in to
 // what is being tapped and back out to what it changed. One timeline each (SCENES), drawn by the page at the screen's own rate
 // and only while it can be seen. Under reduced motion it stands at the moment that shows the benefit (`rest`).
-// The app has the same scenes: ui/settings/PlusDemo.kt.
+// The phone is always close, running off one edge of its panel; each benefit has its own colours behind it, with slow sparkles, and
+// what happens on the phone bursts out past its edge (STAGE). The app has the same scenes: ui/settings/PlusDemo.kt.
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { BellOff, ChevronLeft, Ellipsis, Mic, Phone, PhoneOff, Pin, Plus, Search, Smile, Users, Video } from "lucide-react";
@@ -40,6 +41,60 @@ const put = (el: HTMLElement | null, { o, x = 0, y = 0, s = 1, r = 0 }: { o?: nu
   el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${s.toFixed(4)})${r ? ` rotate(${r.toFixed(2)}deg)` : ""}`;
 };
 
+// ----- Around the phone -----
+
+type Burst = [at: number, x: number, y: number, kind: "paper" | "star" | "note" | string, many?: number];
+/** Behind each: two colours, corner to corner, and what bursts out of the phone. */
+const STAGE: Partial<Record<PerkKey, { from: string; to: string; bursts?: Burst[] }>> = {
+  stickers: { from: "#6f6bf2", to: "#e36fc9", bursts: [[2.75, 214, 476, "paper", 26]] },
+  moving: { from: "#2f8fe8", to: "#7fdde0", bursts: [[2.15, 150, 104, "star", 16]] },
+  colours: { from: "#f08a4b", to: "#e5528f", bursts: [[1.32, 105, 548, "#2A7A84", 12], [3.42, 150, 548, "#B04A26", 12], [4.62, 240, 548, "#A43D78", 12]] },
+  ringtones: { from: "#4f56e8", to: "#b070f0", bursts: [[2.95, 150, 150, "note", 8], [4.05, 150, 150, "note", 8], [5.15, 150, 150, "note", 8]] },
+  lists: { from: "#14a394", to: "#4c9bf0" },
+  pins: { from: "#f2a33a", to: "#ee6459", bursts: [[2.2, 284, 196, "star", 12], [4.3, 284, 196, "star", 12]] },
+  portrait: { from: "#f07fb0", to: "#9078f2", bursts: [[1.4, 150, 88, "star", 16]] },
+  focus: { from: "#3f62e6", to: "#43b9e6" },
+  reactions: { from: "#388eea", to: "#5fd0dc", bursts: [[3.55, 44, 328, "💯", 14]] },
+  tags: { from: "#2fa56e", to: "#94cf58" },
+  // A browser tab's, so only the website has it.
+  icon: { from: "#8a63ee", to: "#43a6ee", bursts: [[1.3, 150, 306, "star", 12]] },
+};
+const CLOSE = 0.86;
+const NEAR = 0.81;
+const PAPER = ["#ffd54a", "#ff6b6b", "#4dd0a5", "#5aa9ff", "#ffffff", "#c58bff"];
+const rnd = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+
+function star(g: CanvasRenderingContext2D, r: number) {
+  g.beginPath();
+  for (let i = 0; i < 4; i++) { const a = (i * Math.PI) / 2; g[i ? "lineTo" : "moveTo"](Math.cos(a) * r, Math.sin(a) * r); g.quadraticCurveTo(0, 0, Math.cos(a + Math.PI / 2) * r, Math.sin(a + Math.PI / 2) * r); }
+  g.fill();
+}
+/** The sparkles behind the phone: each leaves the middle slowly, and twinkles. */
+function dust(g: CanvasRenderingContext2D, w: number, h: number, time: number) {
+  g.fillStyle = "#fff";
+  for (let i = 0; i < 34; i++) {
+    const life = 5 + rnd(i, 1) * 5, k = (time / life + rnd(i, 2)) % 1, a = rnd(i, 3) * Math.PI * 2, far = (0.28 + k * 0.5) * Math.max(w, h);
+    g.save(); g.globalAlpha = Math.sin(k * Math.PI) * (0.3 + 0.5 * rnd(i, 4)); g.translate(w / 2 + Math.cos(a) * far, h / 2 + Math.sin(a) * far * 0.8); g.rotate(rnd(i, 5) * 0.6);
+    star(g, 2 + rnd(i, 6) * 4.5); g.restore();
+  }
+}
+/** What bursts out of the phone, in the phone's own measure. */
+function burst(g: CanvasRenderingContext2D, [at, x, y, kind, many = 14]: Burst, time: number) {
+  const n = time - at;
+  if (n < 0 || n > 1.7) return;
+  for (let i = 0; i < many; i++) {
+    const a = -Math.PI / 2 + (rnd(i, 7) - 0.5) * (kind === "note" ? 2.6 : Math.PI * 2), v = (kind === "note" ? 90 : 130) + rnd(i, 8) * 190, go = (1 - Math.exp(-2.6 * n)) / 2.6, size = 0.7 + rnd(i, 9) * 0.7;
+    g.save();
+    g.globalAlpha = clamp(n / 0.08) * (1 - ease((n - 0.95 - rnd(i, 10) * 0.35) / 0.4));
+    g.translate(x + Math.cos(a) * v * go, y + Math.sin(a) * v * go + (kind === "note" ? 0 : 60 * n * n));
+    if (kind === "paper") { g.rotate(rnd(i, 11) * 6 + n * 5); g.scale(1, Math.cos(n * 9 + i)); g.fillStyle = PAPER[i % PAPER.length]; g.fillRect(-5 * size, -3 * size, 10 * size, 6 * size); }
+    else if (kind === "star") { g.rotate(rnd(i, 11) + n); g.fillStyle = "#fff"; star(g, 9 * size * (1 - 0.4 * clamp(n))); }
+    else if (kind[0] === "#") { g.fillStyle = kind; g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 6 * size, 0, 7); g.fill(); g.stroke(); }
+    else { g.rotate((rnd(i, 11) - 0.5) * 0.9); g.font = `${Math.round((kind === "note" ? 20 : 22) * size)}px "Apple Color Emoji","Noto Color Emoji",sans-serif`; g.textAlign = "center"; g.fillStyle = "#fff"; g.fillText(kind === "note" ? (i % 2 ? "\u266A" : "\u266B") : kind, 0, 8); }
+    g.restore();
+  }
+}
+
 // ----- The parts of the phone's screen -----
 
 const plain = (s: string) => s.replace(/\p{Extended_Pictographic}️?/gu, "").trim();
@@ -48,6 +103,7 @@ function Status() {
   return (
     <span className="absolute inset-x-0 top-0 z-[5] flex h-9 items-center justify-between px-6 text-[11.5px] font-semibold tabular-nums">
       9:41
+      <span className="absolute top-[9px] left-1/2 h-[20px] w-[72px] -translate-x-1/2 rounded-full bg-black" />
       <span className="relative h-[9px] w-[18px] rounded-[3px] border border-current p-[1.5px]"><span className="block h-full w-3/4 rounded-[1px] bg-current" /></span>
     </span>
   );
@@ -459,19 +515,25 @@ const SCENES: Partial<Record<PerkKey, Scene>> = {
 
 export const hasDemo = (perk: PerkKey): boolean => !!SCENES[perk];
 
-/** Where the camera stands at `t`: each stop is reached over 0.8 s, and the last one leads back to the first. No zoom is the whole phone. */
-function camera(cams: Cam[], t: number, whole: number): [number, number, number] {
-  let at: [number, number, number] = [cams[0][1], cams[0][2], cams[0][3] || whole];
-  for (const [a, x, y, z] of cams.slice(1)) { const k = ease((t - a) / 0.8); if (k > 0) at = [mix(at[0], x, k), mix(at[1], y, k), mix(at[2], z || whole, k)]; }
+/** Where the camera stands at `t`: each stop is reached over 0.8 s, and the last one leads back to the first. A stop with no zoom is where
+ *  it rests: the phone most of the panel wide, its top or its foot (whichever the benefit is at) just inside. */
+function camera(cams: Cam[], t: number, height: number): [number, number, number] {
+  const half = height / 2 / CLOSE;
+  const home = (cams[1]?.[2] ?? 0) > H / 2 ? H + 24 - half : half - 24;
+  const stop = ([, x, y, z]: Cam): [number, number, number] => (z ? [x, y, z * NEAR] : [W / 2, home, CLOSE]);
+  let at = stop(cams[0]);
+  for (const c of cams.slice(1)) { const k = ease((t - c[0]) / 0.8), to = stop(c); if (k > 0) at = [mix(at[0], to[0], k), mix(at[1], to[1], k), mix(at[2], to[2], k)]; }
   return at;
 }
 
-export function PlusDemo({ perk, height = 300, className }: { perk: PerkKey; height?: number; className?: string }) {
+export function PlusDemo({ perk, height = 320, className }: { perk: PerkKey; height?: number; className?: string }) {
   const t = useT();
   const reduce = usePrefersReducedMotion();
   const [ref, on] = useInView<HTMLDivElement>(0.3);
   const shot = useRef<HTMLDivElement>(null);
   const finger = useRef<HTMLSpanElement>(null);
+  const behind = useRef<HTMLCanvasElement>(null);
+  const before = useRef<HTMLCanvasElement>(null);
   const scene = SCENES[perk];
   useEffect(() => {
     const root = shot.current;
@@ -479,8 +541,22 @@ export function PlusDemo({ perk, height = 300, className }: { perk: PerkKey; hei
     if (!root || !box || !scene) return;
     const kept = new Map<string, HTMLElement | null>();
     const $: Find = (n) => { if (!kept.has(n)) kept.set(n, root.querySelector<HTMLElement>(`[data-p="${n}"]`)); return kept.get(n) ?? null; };
-    const frame = (time: number) => {
-      const [x, y, z] = camera(scene.cam, time, height / (H + 48));
+    const bursts = STAGE[perk]?.bursts ?? [];
+    const canvas = (c: HTMLCanvasElement | null) => {
+      const g = c?.getContext("2d");
+      if (!c || !g) return null;
+      const d = Math.min(3, window.devicePixelRatio || 1), w = Math.round(box.clientWidth * d), h = Math.round(height * d);
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h); g.scale(d, d);
+      return g;
+    };
+    // `all`: the sparkles' own clock, which never starts again.
+    const frame = (time: number, all = time) => {
+      const [x, y, z] = camera(scene.cam, time, height);
+      const g = canvas(behind.current);
+      if (g) dust(g, box.clientWidth, height, all);
+      const f = bursts.length ? canvas(before.current) : null;
+      if (f) { f.translate(box.clientWidth / 2 - x * z, height / 2 - y * z); f.scale(z, z); for (const b of bursts) burst(f, b, time); }
       root.style.transform = `translate(${(box.clientWidth / 2 - x * z).toFixed(2)}px, ${(height / 2 - y * z).toFixed(2)}px) scale(${z.toFixed(4)})`;
       scene.draw(time, $);
       // The finger: in a little before each tap, pressing, and away.
@@ -501,21 +577,24 @@ export function PlusDemo({ perk, height = 300, className }: { perk: PerkKey; hei
     if (!on) return;
     let id = 0;
     const began = performance.now();
-    const step = (now: number) => { frame(((now - began) / 1000) % scene.len); id = requestAnimationFrame(step); };
+    const step = (now: number) => { frame(((now - began) / 1000) % scene.len, (now - began) / 1000); id = requestAnimationFrame(step); };
     id = requestAnimationFrame(step);
     return () => cancelAnimationFrame(id);
-  }, [scene, on, reduce, height, ref]);
+  }, [scene, perk, on, reduce, height, ref]);
   if (!scene) return null;
+  const stage = STAGE[perk];
   return (
-    <div ref={ref} dir="ltr" aria-hidden data-plus-demo={perk} data-keep-motion className={cn("relative w-full overflow-hidden rounded-[28px] bg-foreground/[0.045]", className)} style={{ height }}>
+    <div ref={ref} dir="ltr" aria-hidden data-plus-demo={perk} data-keep-motion className={cn("relative w-full overflow-hidden rounded-[28px]", className)} style={{ height, background: `linear-gradient(135deg, ${stage?.from}, ${stage?.to})` }}>
+      <canvas ref={behind} className="absolute inset-0 h-full w-full" />
       <div ref={shot} className="absolute top-0 left-0 origin-top-left will-change-transform" style={{ width: W, height: H }}>
-        <div className="absolute -inset-[7px] rounded-[49px] bg-[#111]" />
+        <div className="absolute -inset-[7px] rounded-[49px] bg-[#111] shadow-[0_18px_50px_-8px_rgb(0_0_0/0.45)]" />
         <div className="absolute inset-0 overflow-hidden rounded-[42px] bg-background text-start text-foreground" data-chat-bubble="plain">
           {scene.view({ t })}
           <span className="absolute bottom-[7px] left-1/2 z-[7] h-1 w-[104px] -translate-x-1/2 rounded-full bg-current opacity-60" />
           <span ref={finger} className="pointer-events-none absolute top-0 left-0 z-[9] block size-[34px] rounded-full border-2 border-white/90 bg-black/30 opacity-0 shadow-[0_3px_12px_rgb(0_0_0/0.35)]" />
         </div>
       </div>
+      <canvas ref={before} className="pointer-events-none absolute inset-0 h-full w-full" />
     </div>
   );
 }

@@ -37,11 +37,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -70,7 +74,8 @@ import kotlin.math.sin
 // What each Plus benefit does, shown by using it (the website's plus-demo.tsx, scene for scene): a phone with Parley on it, a
 // finger on the phone, and a camera that goes in to what is tapped and back out to what it changed. Everything that moves reads
 // the one clock while it is drawn, so a frame never composes anything again. Under reduced motion it stands at the moment that
-// shows the benefit.
+// shows the benefit. The phone is always close, running off one edge of its panel; each benefit has its own colours behind it,
+// with slow sparkles, and what happens on the phone bursts out past its edge (STAGE).
 
 private const val W = 300f
 private const val H = 612f
@@ -107,6 +112,72 @@ private const val OUT2 = "settings.plus.previewOut"
 private val PEOPLE = listOf("Maya Chen" to 312, "Design team" to 208, "Jonas Weber" to 28, "Mum" to 352, "Priya Nair" to 158, "Football" to 96, "Leo Martin" to 262)
 private val SAID = listOf(IN1, IN2, OUT2, OUT1, IN2, IN1, OUT2)
 
+// ----- Around the phone (the website's STAGE, number for number) -----
+
+private class Burst(val at: Float, val x: Float, val y: Float, val kind: String, val many: Int = 14)
+private class Stage(val from: Long, val to: Long, vararg val bursts: Burst)
+private val STAGE = mapOf(
+    "stickers" to Stage(0xFF6F6BF2, 0xFFE36FC9, Burst(2.75f, 214f, 476f, "paper", 26)),
+    "moving" to Stage(0xFF2F8FE8, 0xFF7FDDE0, Burst(2.15f, 150f, 104f, "star", 16)),
+    "colours" to Stage(0xFFF08A4B, 0xFFE5528F, Burst(1.32f, 105f, 548f, "#2A7A84", 12), Burst(3.42f, 150f, 548f, "#B04A26", 12), Burst(4.62f, 240f, 548f, "#A43D78", 12)),
+    "ringtones" to Stage(0xFF4F56E8, 0xFFB070F0, Burst(2.95f, 150f, 150f, "note", 8), Burst(4.05f, 150f, 150f, "note", 8), Burst(5.15f, 150f, 150f, "note", 8)),
+    "lists" to Stage(0xFF14A394, 0xFF4C9BF0),
+    "pins" to Stage(0xFFF2A33A, 0xFFEE6459, Burst(2.2f, 284f, 196f, "star", 12), Burst(4.3f, 284f, 196f, "star", 12)),
+    "portrait" to Stage(0xFFF07FB0, 0xFF9078F2, Burst(1.4f, 150f, 88f, "star", 16)),
+    "focus" to Stage(0xFF3F62E6, 0xFF43B9E6),
+    "reactions" to Stage(0xFF388EEA, 0xFF5FD0DC, Burst(3.55f, 44f, 328f, "💯", 14)),
+    "tags" to Stage(0xFF2FA56E, 0xFF94CF58),
+)
+private const val CLOSE = 0.86f
+private const val NEAR = 0.81f
+private val PAPER = listOf(0xFFFFD54A, 0xFFFF6B6B, 0xFF4DD0A5, 0xFF5AA9FF, 0xFFFFFFFF, 0xFFC58BFF)
+private fun rnd(i: Int, k: Int): Float { val v = sin(i * 127.1 + k * 311.7) * 43758.5453; return (v - kotlin.math.floor(v)).toFloat() }
+private const val TURN = 6.2831855f
+
+private fun starPath(r: Float) = androidx.compose.ui.graphics.Path().apply {
+    moveTo(r, 0f)
+    for (i in 1..4) { val a = i * TURN / 4; quadraticTo(0f, 0f, cos(a) * r, sin(a) * r) }
+    close()
+}
+private val STAR = starPath(10f)
+
+/** The sparkles behind the phone: each leaves the middle slowly, and twinkles. */
+private fun DrawScope.dust(time: Float) {
+    val px = density
+    for (i in 0 until 34) {
+        val life = 5 + rnd(i, 1) * 5; val k = (time / life + rnd(i, 2)) % 1f; val a = rnd(i, 3) * TURN; val far = (0.28f + k * 0.5f) * maxOf(size.width, size.height)
+        withTransform({
+            translate(size.width / 2 + cos(a) * far, size.height / 2 + sin(a) * far * 0.8f); rotate(rnd(i, 5) * 34, Offset.Zero)
+            val s = (2 + rnd(i, 6) * 4.5f) / 10 * px; scale(s, s, Offset.Zero)
+        }) { drawPath(STAR, Color.White, alpha = sin(k * TURN / 2) * (0.3f + 0.5f * rnd(i, 4))) }
+    }
+}
+
+/** What bursts out of the phone, in the phone's own measure; [glyphs] are the burst's characters, laid out once. */
+private fun DrawScope.burst(b: Burst, time: Float, glyphs: List<androidx.compose.ui.text.TextLayoutResult>) {
+    val px = density
+    val n = time - b.at
+    if (n < 0 || n > 1.7f) return
+    val note = b.kind == "note"
+    for (i in 0 until b.many) {
+        val a = -TURN / 4 + (rnd(i, 7) - 0.5f) * (if (note) 2.6f else TURN); val v = (if (note) 90 else 130) + rnd(i, 8) * 190
+        val go = (1 - exp(-2.6f * n)) / 2.6f; val big = 0.7f + rnd(i, 9) * 0.7f
+        val o = cl(n / 0.08f) * (1 - ease((n - 0.95f - rnd(i, 10) * 0.35f) / 0.4f))
+        withTransform({ translate((b.x + cos(a) * v * go) * px, (b.y + sin(a) * v * go + (if (note) 0f else 60 * n * n)) * px) }) {
+            when {
+                b.kind == "paper" -> withTransform({ rotate((rnd(i, 11) * 6 + n * 5) * 57.3f, Offset.Zero); scale(big * px, cos(n * 9 + i) * big * px, Offset.Zero) }) {
+                    drawRect(Color(PAPER[i % PAPER.size]), Offset(-5f, -3f), androidx.compose.ui.geometry.Size(10f, 6f), alpha = o)
+                }
+                b.kind == "star" -> withTransform({ rotate((rnd(i, 11) + n) * 57.3f, Offset.Zero); val s = 0.9f * big * (1 - 0.4f * cl(n)) * px; scale(s, s, Offset.Zero) }) { drawPath(STAR, Color.White, alpha = o) }
+                b.kind[0] == '#' -> { drawCircle(Color(android.graphics.Color.parseColor(b.kind)), (6 * big).dp.toPx(), Offset.Zero, alpha = o); drawCircle(Color.White, (6 * big).dp.toPx(), Offset.Zero, alpha = o, style = Stroke(1.5.dp.toPx())) }
+                else -> glyphs.getOrNull(i % maxOf(1, glyphs.size))?.let { g ->
+                    withTransform({ rotate((rnd(i, 11) - 0.5f) * 52, Offset.Zero); scale(big, big, Offset.Zero) }) { drawText(g, Color.White, Offset(-g.size.width / 2f, -g.size.height / 2f), alpha = o) }
+                }
+            }
+        }
+    }
+}
+
 // ----- The parts of the phone's screen -----
 
 @Composable
@@ -116,7 +187,8 @@ private fun Words(s: String, size: Float, modifier: Modifier = Modifier, color: 
 @Composable
 private fun BoxScope.Status(ink: Color = P.colors.foreground) = Row(Modifier.zIndex(5f).fillMaxWidth().height(36.dp).padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
     Words("9:41", 11.5f, Modifier.weight(1f), ink, FontWeight.SemiBold)
-    Box(Modifier.size(18.dp, 9.dp).border(1.dp, ink, RoundedCornerShape(3.dp)).padding(2.5.dp)) { Box(Modifier.fillMaxSize().background(ink, RoundedCornerShape(1.dp))) }
+    Box(Modifier.size(72.dp, 20.dp).background(Color.Black, CircleShape)); 
+    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) { Box(Modifier.size(18.dp, 9.dp).border(1.dp, ink, RoundedCornerShape(3.dp)).padding(2.5.dp)) { Box(Modifier.fillMaxSize().background(ink, RoundedCornerShape(1.dp))) } }
 }
 
 @Composable
@@ -368,27 +440,47 @@ internal fun FolderTag(name: String, at: Int, modifier: Modifier = Modifier) {
 
 /** The phone doing [perk]. */
 @Composable
-internal fun PlusDemo(perk: String, modifier: Modifier = Modifier, tall: Dp = 300.dp) {
+internal fun PlusDemo(perk: String, modifier: Modifier = Modifier, tall: Dp = 320.dp, playing: Boolean = true) {
     val scene = SCENES[perk] ?: return
     val still = LocalReduceMotion.current
     val clock = remember(perk) { mutableFloatStateOf(if (still) scene.rest else 0f) }
-    LaunchedEffect(perk, still) {
+    // The sparkles' own clock, which never starts again.
+    val all = remember(perk) { mutableFloatStateOf(0f) }
+    val stage = STAGE.getValue(perk)
+    val measure = androidx.compose.ui.text.rememberTextMeasurer()
+    val glyphs = remember(perk) {
+        val kind = stage.bursts.firstOrNull()?.kind.orEmpty()
+        (if (kind == "note") listOf("\u266A", "\u266B") else if (kind.isEmpty() || kind.length > 2 || kind[0] == '#') emptyList() else listOf(kind)).map { measure.measure(it, androidx.compose.ui.text.TextStyle(fontSize = 21.sp)) }
+    }
+    LaunchedEffect(perk, still, playing) {
         if (still) { clock.floatValue = scene.rest; return@LaunchedEffect }
+        if (!playing) return@LaunchedEffect
         val began = withFrameNanos { it }
-        while (true) withFrameNanos { clock.floatValue = ((it - began) / 1_000_000_000.0 % scene.len).toFloat() }
+        while (true) withFrameNanos { val n = (it - began) / 1_000_000_000.0; clock.floatValue = (n % scene.len).toFloat(); all.floatValue = n.toFloat() }
     }
     val t = { clock.floatValue }
     CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides LayoutDirection.Ltr) {
-        BoxWithConstraints(modifier.fillMaxWidth().height(tall).clip(RoundedCornerShape(28.dp)).background(P.colors.foreground.copy(alpha = 0.045f)).clearAndSetSemantics { }) {
+        BoxWithConstraints(modifier.fillMaxWidth().height(tall).clip(RoundedCornerShape(28.dp)).background(Brush.linearGradient(listOf(Color(stage.from), Color(stage.to)))).drawBehind { dust(all.floatValue) }.clearAndSetSemantics { }) {
             val wide = maxWidth.value
+            // Where the camera stands (plus-demo.tsx camera): a stop with no zoom is where it rests, the phone most of the panel
+            // wide, its top or its foot, whichever the benefit is at, just inside.
+            val half = tall.value / 2 / CLOSE
+            val home = if ((scene.cam.getOrNull(1)?.y ?: 0f) > H / 2) H + 24 - half else half - 24
+            val camera = { n: Float ->
+                var x = 0f; var y = 0f; var z = 0f
+                scene.cam.forEachIndexed { i, c ->
+                    val k = if (i == 0) 1f else ease((n - c.at) / 0.8f)
+                    if (k > 0f) { val rest = c.zoom == 0f; x = mixed(x, if (rest) W / 2 else c.x, k); y = mixed(y, if (rest) home else c.y, k); z = mixed(z, if (rest) CLOSE else c.zoom * NEAR, k) }
+                }
+                Triple(x, y, z)
+            }
+            val placed: androidx.compose.ui.graphics.GraphicsLayerScope.() -> Unit = {
+                val (x, y, z) = camera(t())
+                transformOrigin = TransformOrigin(0f, 0f); scaleX = z; scaleY = z
+                translationX = (wide / 2 - x * z).dp.toPx(); translationY = (tall.value / 2 - y * z).dp.toPx()
+            }
             Box(
-                Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).requiredSize(W.dp, H.dp).graphicsLayer {
-                    val n = t()
-                    var x = scene.cam[0].x; var y = scene.cam[0].y; val whole = tall.value / (H + 48f); var z = scene.cam[0].zoom.let { if (it == 0f) whole else it }
-                    for (c in scene.cam.drop(1)) { val k = ease((n - c.at) / 0.8f); if (k > 0f) { x = mixed(x, c.x, k); y = mixed(y, c.y, k); z = mixed(z, if (c.zoom == 0f) whole else c.zoom, k) } }
-                    transformOrigin = TransformOrigin(0f, 0f); scaleX = z; scaleY = z
-                    translationX = (wide / 2 - x * z).dp.toPx(); translationY = (tall.value / 2 - y * z).dp.toPx()
-                }.drawBehind { val b = 7.dp.toPx(); drawRoundRect(Color(0xFF111111), Offset(-b, -b), androidx.compose.ui.geometry.Size(size.width + 2 * b, size.height + 2 * b), androidx.compose.ui.geometry.CornerRadius(49.dp.toPx())) },
+                Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).requiredSize(W.dp, H.dp).graphicsLayer(placed).shadow(26.dp, RoundedCornerShape(42.dp), clip = false).drawBehind { val b = 7.dp.toPx(); drawRoundRect(Color(0xFF111111), Offset(-b, -b), androidx.compose.ui.geometry.Size(size.width + 2 * b, size.height + 2 * b), androidx.compose.ui.geometry.CornerRadius(49.dp.toPx())) },
             ) {
                 Box(Modifier.fillMaxSize().clip(RoundedCornerShape(42.dp)).background(P.colors.background)) {
                     scene.view(this, t)
@@ -410,6 +502,7 @@ internal fun PlusDemo(perk: String, modifier: Modifier = Modifier, tall: Dp = 30
                     )
                 }
             }
+            if (stage.bursts.isNotEmpty()) Spacer(Modifier.wrapContentSize(Alignment.TopStart, unbounded = true).requiredSize(W.dp, H.dp).graphicsLayer(placed).drawBehind { for (b in stage.bursts) burst(b, t(), glyphs) })
         }
     }
 }

@@ -5,7 +5,7 @@
 // does, and the way to get it (or, for someone who has Plus, the way to it). The first six are WhatsApp Plus's own; the rest
 // are Parley's looks for a chat. Pictures draw words as bars, so they read the same in every language.
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PlayMark } from "./play-marks";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -84,7 +84,8 @@ export function PerkSheet({ perk, onClose, onGet, getLabel, member = false, onOp
   const router = useRouter();
   // Kept while the sheet slides away, so its words don't empty as it goes.
   const [shown, setShown] = useState<PerkKey | null>(perk);
-  if (perk && perk !== shown) setShown(perk);
+  const [was, setWas] = useState(perk);
+  if (perk !== was) { setWas(perk); if (perk) setShown(perk); }
   const p = shown ? PERKS[shown] : null;
   return (
     <Sheet open={!!perk} onClose={onClose} bare>
@@ -92,17 +93,10 @@ export function PerkSheet({ perk, onClose, onGet, getLabel, member = false, onOp
         <div className="relative flex flex-col items-center px-5 pb-6 text-center" data-plus-perk={shown}>
           <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
           {/* The phone, doing it (plus-demo.tsx). Pictures only, so hidden from screen readers. */}
-          {hasDemo(shown) ? <PlusDemo perk={shown} className="mt-10" /> : (
-            <div className="relative flex h-[232px] w-full items-center justify-center overflow-hidden" aria-hidden>
-              <PerkArt perk={shown} />
-            </div>
-          )}
-          <p className="mt-3 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
-          <h2 className="mt-1 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t(p.row)}</h2>
           {/* Someone who has Plus already knows what it is: the drawer is the picture, the name and the way in. */}
-          {!member && <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t(p.text)}</p>}
+          {member || !hasDemo(shown) ? <PerkPage perk={shown} words={!member} /> : <PerkPages perk={shown} onPerk={setShown} />}
           <Button
-            className="mt-6 w-full"
+            className="mt-5 w-full"
             data-plus-perk-go
             onClick={() => {
               onClose();
@@ -117,6 +111,60 @@ export function PerkSheet({ perk, onClose, onGet, getLabel, member = false, onOp
         </div>
       )}
     </Sheet>
+  );
+}
+
+function PerkPage({ perk, words = true, near = true }: { perk: PerkKey; words?: boolean; near?: boolean }) {
+  const t = useT();
+  return (
+    <div className="flex w-full flex-col items-center">
+      {!hasDemo(perk) ? (
+        <div className="relative flex h-[232px] w-full items-center justify-center overflow-hidden" aria-hidden><PerkArt perk={perk} /></div>
+      ) : near ? <PlusDemo perk={perk} className="mt-12" /> : <div className="mt-12 h-[320px] w-full" />}
+      <h2 className="mt-5 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t(PERKS[perk].row)}</h2>
+      {words && <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t(PERKS[perk].text)}</p>}
+    </div>
+  );
+}
+
+// Every benefit, one beside the other, opened at the one that was tapped and swiped through, with a dot for each.
+function PerkPages({ perk, onPerk }: { perk: PerkKey; onPerk: (perk: PerkKey) => void }) {
+  const t = useT();
+  const keys = [...MAIN_PERKS, ...MORE_PERKS].filter(hasDemo);
+  const row = useRef<HTMLDivElement>(null);
+  const first = useRef(perk);
+  const at = keys.indexOf(perk);
+  useLayoutEffect(() => {
+    const el = row.current;
+    const page = el?.children[keys.indexOf(first.current)] as HTMLElement | undefined;
+    if (el && page) el.scrollLeft = page.offsetLeft - el.offsetLeft;
+    // Only as it opens: after that the finger has it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const go = (i: number) => (row.current?.children[i] as HTMLElement | undefined)?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+  return (
+    <>
+      <div
+        ref={row}
+        className="no-scrollbar -mx-5 flex w-[calc(100%+40px)] snap-x snap-mandatory overflow-x-auto"
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
+          if (keys[i] && keys[i] !== perk) onPerk(keys[i]);
+        }}
+      >
+        {keys.map((k, i) => (
+          <div key={k} className="w-full shrink-0 snap-center px-5" aria-hidden={k !== perk}><PerkPage perk={k} near={Math.abs(i - at) < 2} /></div>
+        ))}
+      </div>
+      <div className="mt-4 flex items-center">
+        {keys.map((k, i) => (
+          <button key={k} type="button" aria-label={t(PERKS[k].row)} aria-current={k === perk} onClick={() => go(i)} className="grid h-6 place-items-center px-[3px]">
+            <span className={cn("block h-1.5 rounded-full bg-foreground transition-[width,opacity] duration-300", k === perk ? "w-4 opacity-90" : "w-1.5 opacity-20")} />
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
 

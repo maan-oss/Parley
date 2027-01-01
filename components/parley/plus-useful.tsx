@@ -29,7 +29,7 @@ function Top({ perk, onClose }: { perk: PerkKey; onClose: () => void }) {
   return (
     <div className="flex flex-col items-center text-center">
       <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
-      <PlusDemo perk={perk} height={272} className="mt-10" />
+      <PlusDemo perk={perk} height={290} className="mt-10" />
       <h2 className="mt-4 text-[23px] leading-tight font-bold tracking-[-0.02em] text-balance">{t(PERKS[perk].row)}</h2>
       <p className="mt-1.5 max-w-[340px] text-[14.5px] leading-snug text-pretty text-muted-foreground">{t(PERKS[perk].text)}</p>
     </div>

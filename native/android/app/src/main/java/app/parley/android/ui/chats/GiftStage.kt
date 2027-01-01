@@ -385,7 +385,9 @@ private fun GiveStage(to: GiftsTo, title: String, host: String, myName: String, 
         scope.launch {
             val quick = if (still) 0 else 420
             if (pose.flap > 0f) glide(pose.flap, 0f, quick) { pose.flap = it }
-            glide(pose.turn, 1f, quick) { pose.turn = it }
+            if (pose.turn != 1f) glide(pose.turn, 1f, quick) { pose.turn = it }
+            // The wax it was shown with comes off as it opens; the real one is pressed at the end.
+            if (pose.wax > 0f) glide(pose.wax, 0f, if (still) 0 else 220, EaseIn) { pose.wax = it }
             pose.wax = 0f; pose.card = 0f
             if (!still) {
                 launch { low.animateTo(0.42f, tween(620)) }
@@ -449,11 +451,17 @@ private fun GiveStage(to: GiftsTo, title: String, host: String, myName: String, 
                 val w = letterWidth(maxWidth, screen.screenHeightDp.dp)
                 val come = remember { Animatable(if (still) 1f else 0f) }
                 LaunchedEffect(Unit) { come.animateTo(1f, spring(dampingRatio = 0.85f, stiffness = 210f)) }
+                // The panel under it goes and the desk is taller: the envelope stays where it was and eases to the new middle.
+                val tall = constraints.maxHeight
+                val was = remember { intArrayOf(tall) }
+                val gap = remember { mutableFloatStateOf(0f) }
+                if (was[0] != tall) { if (!still) gap.floatValue += (was[0] - tall) / 2f; was[0] = tall }
+                LaunchedEffect(tall) { if (gap.floatValue != 0f) androidx.compose.animation.core.animate(gap.floatValue, 0f, animationSpec = tween(520)) { v, _ -> gap.floatValue = v } }
                 Box(Modifier.testTag("gift-envelope").graphicsLayer {
                     // Held a moment, drawn in, and up off the desk.
                     val a = away; val dip = if (a < 0.3f) InOut.transform(a / 0.3f) else 1f; val go = ((a - 0.3f) / 0.7f).coerceIn(0f, 1f).let { it * it * it }
                     alpha = come.value.coerceIn(0f, 1f) * fresh; val k = (1f + 0.03f * dip) * (0.97f + 0.03f * fresh); scaleX = k; scaleY = k
-                    translationY = (1f - come.value) * 40.dp.toPx() + low.value * w.toPx() + dip * 10.dp.toPx() - go * screen.screenHeightDp.dp.toPx(); rotationZ = -5f * go
+                    translationY = gap.floatValue + (1f - come.value) * 40.dp.toPx() + low.value * w.toPx() + dip * 10.dp.toPx() - go * screen.screenHeightDp.dp.toPx(); rotationZ = -5f * go
                 }.press(enabled = step == "envelope", scaleTo = 0.985f) { side = !side }) {
                     Letter(look, w, to = host, from = sender, mark = mark, pose = pose, opens = true) { Note(look, w * 0.865f, amount, said, sender, aim, lines) }
                 }

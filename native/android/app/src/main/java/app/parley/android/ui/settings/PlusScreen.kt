@@ -1,5 +1,10 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
@@ -197,13 +202,46 @@ object PlusOffer {
         Sheets.show(null) { close ->
             val c = P.colors
             Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (hasDemo(key)) PlusDemo(key) else PerkArt(key)
-                Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
-                Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
-                // plus-perks.tsx PerkSheet: someone with Plus already knows what it is (the picture, the name, Done); before it's
-                // bought, what it does and the way in. The button only closes the drawer: it never takes you to another page.
-                if (!plusNow) Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
-                Button(t(if (plusNow) "settings.plus.done" else "settings.plus.getPlus"), Modifier.fillMaxWidth().padding(top = 24.dp), icon = Lucide.gem) { close() }
+                // Someone with Plus already knows what it is: the picture and the name. Before it's bought, every benefit, one beside
+                // the other, opened at the one that was tapped and swiped through (plus-perks.tsx PerkPages).
+                if (plusNow || !hasDemo(key)) PerkPage(key, words, plusNow) else PerkPages(key)
+                // The button only closes the drawer: it never takes you to another page.
+                Button(t(if (plusNow) "settings.plus.done" else "settings.plus.getPlus"), Modifier.fillMaxWidth().padding(top = 20.dp), icon = Lucide.gem) { close() }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PerkPage(key: String, words: Pair<String, String>, short: Boolean, playing: Boolean = true) = Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+    if (hasDemo(key)) PlusDemo(key, playing = playing) else PerkArt(key)
+    Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 20.dp))
+    if (!short) Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
+}
+
+@Composable
+private fun PerkPages(first: String) {
+    val c = P.colors
+    val all = remember { PERKS.filter { hasDemo(it.first) } }
+    val pager = androidx.compose.foundation.pager.rememberPagerState(all.indexOfFirst { it.first == first }.coerceAtLeast(0)) { all.size }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // As tall as the tallest page, so the button under it never moves as they are swiped.
+    Box(Modifier.fillMaxWidth()) {
+        for ((_, _, words) in all) Column(Modifier.fillMaxWidth().graphicsLayer { alpha = 0f }.clearAndSetSemantics { }, horizontalAlignment = Alignment.CenterHorizontally) {
+            androidx.compose.foundation.layout.Spacer(Modifier.height(320.dp))
+            Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 20.dp))
+            Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
+        }
+        androidx.compose.foundation.pager.HorizontalPager(pager, Modifier.matchParentSize().testTag("plus-pages"), pageSpacing = 20.dp, verticalAlignment = Alignment.Top, key = { all[it].first }) { i ->
+            PerkPage(all[i].first, all[i].third, false, playing = i == pager.currentPage)
+        }
+    }
+    Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        all.forEachIndexed { i, (_, _, words) ->
+            val on = pager.currentPage == i
+            val wide by androidx.compose.animation.core.animateDpAsState(if (on) 16.dp else 6.dp, label = "dot")
+            Box(Modifier.height(24.dp).clickable(remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, null, onClickLabel = t(words.first)) { scope.launch { pager.animateScrollToPage(i) } }.padding(horizontal = 3.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.width(wide).height(6.dp).background(c.foreground.copy(alpha = if (on) 0.9f else 0.2f), androidx.compose.foundation.shape.CircleShape))
             }
         }
     }

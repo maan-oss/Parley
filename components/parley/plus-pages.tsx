@@ -379,7 +379,7 @@ export function FoldersSheet({ open, onClose }: { open: boolean; onClose: () => 
         <div className="relative flex flex-col gap-4 px-5 pb-6" data-plus-folders>
           <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
           <div className="flex flex-col items-center text-center">
-            <PlusDemo perk="lists" height={272} className="mt-10" />
+            <PlusDemo perk="lists" height={290} className="mt-10" />
             <p className="mt-2 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
             <h2 className="mt-1 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t("settings.plus.row.lists")}</h2>
             <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.perkText.lists")}</p>
