@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.30.0",
-  "code": 52,
+  "name": "2.31.0",
+  "code": 53,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Voice messages, redone: hold to record, slide up to lock, pause, listen back and cut the ends\n• Round video messages with zoom, light and pause\n• Voice messages play one after another, and carry on when you leave the chat\n• Send a voice message that opens once\n• Undo a message just after sending it\n• Hold Send to send without sound or later\n• Reply to an exact moment in a voice message"
+    "en-GB": "• A fresh start: new welcome and sign-up screens\n• Parley Plus: set focus times, choose your own six reactions and show folder tags in your chat list\n• See each Plus feature in action, and swipe from one to the next\n• Sealing an envelope is smoother\n• Fixes"
   }
 }
