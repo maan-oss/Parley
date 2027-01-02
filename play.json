@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.34.0",
-  "code": 56,
+  "name": "2.35.0",
+  "code": 57,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Pages, menus and drawers slide much more smoothly\n• Emoji, GIFs and stickers open up nearly full screen\n• Home photos redone, with a new home screen widget\n• Smaller, quicker date and time pickers\n• Change everything about your channel in one place\n• Ringtones in simple lists\n• Lots of fixes"
+    "en-GB": "• Money is simpler: the amount stays in view and shares always add up\n• Plan and money drawers match the app\n• Colours and backgrounds you pick change every chat\n• New banners and photos show at once\n• Switch cameras while recording a round video\n• Edit, delete or undo your channel comments\n• Lots of fixes"
   }
 }
