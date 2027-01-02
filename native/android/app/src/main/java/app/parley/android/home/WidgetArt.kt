@@ -136,6 +136,14 @@ internal class WidgetArt(private val context: Context, private val d: Float) {
         else { say(s.name, x, cy - 1.5f * d, wide, name); say(s.line, x, cy + 13.5f * d, wide, words(12.5f, 480, 0xE6FFFFFF.toInt()).apply { setShadowLayer(6f * d, 0f, d, 0x59000000) }) }
     }
 
+    /** Faces in a row, each over the edge of the last, in white rims. */
+    fun faces(list: List<Bitmap>): Bitmap {
+        val r = 15f * d; val rim = 2f * d; val step = r * 1.5f
+        val out = page((2 * (r + rim) + step * (list.size - 1)).toInt(), (2 * (r + rim)).toInt()); val g = Canvas(out)
+        list.forEachIndexed { i, f -> val x = r + rim + i * step; g.drawCircle(x, r + rim, r + rim, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = -1 }); g.disc(f, x, r + rim, r) }
+        return out
+    }
+
     private fun Canvas.paper(w: Int, h: Int, dark: Boolean) {
         val r = corner(w, h); val all = RectF(0f, 0f, w.toFloat(), h.toFloat())
         val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG)
@@ -168,8 +176,8 @@ internal class WidgetArt(private val context: Context, private val d: Float) {
      * has the date over the first of them; a wide one has it down the side.
      */
     fun next(w: Int, h: Int, dark: Boolean, weekday: String, number: String, list: List<Next>, free: String): Bitmap {
+        // (Its ground is the widget's own, under it: this is only what is written on it.)
         val out = page(w, h); val g = Canvas(out)
-        g.paper(w, h, dark)
         val c = if (dark) Dark else Light
         val ink = c.foreground.toArgb(); val quiet = c.mutedForeground.toArgb(); val red = c.danger.toArgb()
         val pad = 16f * d

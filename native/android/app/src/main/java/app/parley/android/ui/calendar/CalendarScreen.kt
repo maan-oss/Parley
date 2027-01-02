@@ -473,8 +473,9 @@ private fun EntryTile(e: Entry, now: Long, onOpen: (Entry, Rect?) -> Unit) {
     val over = e.end < now
     val going = remember(e.event) { e.event?.let { repo.engine.event(it.id)?.going }.orEmpty() }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 58.dp).glass(c, shape, shadow = false).background(Brush.horizontalGradient(0f to tint.copy(alpha = if (c.dark) 0.2f else 0.16f), 0.75f to tint.copy(alpha = 0.03f)))
-            .press(scaleTo = 0.985f) { onOpen(e, null) }.graphicsLayer { alpha = if (over) 0.55f else 1f }.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp).testTag("calendar-entry"),
+        Modifier.fillMaxWidth().heightIn(min = 58.dp).press(scaleTo = 0.985f) { onOpen(e, null) }
+            // One even colour, its own: glass over a tint went cloudy at the sides.
+            .clip(shape).background(c.card).background(tint.copy(alpha = if (c.dark) 0.22f else 0.15f)).graphicsLayer { alpha = if (over) 0.55f else 1f }.padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp).testTag("calendar-entry"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(4.dp).height(36.dp).clip(CircleShape).background(tint))

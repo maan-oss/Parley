@@ -106,6 +106,23 @@ object EmbeddedGallery {
         Build.VERSION.SDK_INT >= 34 && runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 15 }.getOrDefault(false)
     }
 
+    /** Whether the phone's picker can be scrolled as its plain grid, with no search and no tabs over it (Google Play's update 23 and later). */
+    val plainScrolls: Boolean by lazy { Build.VERSION.SDK_INT >= 34 && runCatching { android.os.ext.SdkExtensions.getExtensionVersion(Build.VERSION_CODES.UPSIDE_DOWN_CAKE) >= 23 }.getOrDefault(false) }
+
+    /** What every picker here asks for: many, in order, in the app's own light or dark, and the plain grid to scroll. */
+    @RequiresApi(34)
+    fun look(most: Int, dark: Boolean, accent: Int? = null): android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo {
+        val night = if (dark) android.content.res.Configuration.UI_MODE_NIGHT_YES else android.content.res.Configuration.UI_MODE_NIGHT_NO
+        fun base() = android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder().setMaxSelectionLimit(most).setOrderedSelection(true).setThemeNightMode(night).also { b ->
+            if (plainScrolls) runCatching { scrolls(b) }
+        }
+        // The app's colour on the picker's ticks; a colour it won't take (too light or too dark) leaves its own.
+        return if (accent == null) base().build() else runCatching { base().setAccentColor(android.graphics.Color.pack(accent)).build() }.getOrElse { base().build() }
+    }
+
+    @android.annotation.SuppressLint("NewApi")
+    private fun scrolls(b: android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder) { b.setCollapsedModeScrollingEnabled(true) }
+
     /** The Gallery key in the + menu, itself: where it is is asked as the gallery is drawn, as the dock may have grown since. */
     var key: androidx.compose.ui.layout.LayoutCoordinates? = null
 }
@@ -133,10 +150,11 @@ internal fun GalleryPage(tint: Color, progress: MutableFloatState, onBack: () ->
         onSelectionComplete = { if (picked.isNotEmpty()) onSend(picked) },
     )
     LaunchedEffect(Unit) {
-        // Always opened whole: collapsed, the phone's picker shows the latest few photos and its grid doesn't scroll.
-        state.isExpanded = true
         grow.animateTo(1f, spring(dampingRatio = 0.86f, stiffness = 340f)) { progress.floatValue = value.coerceIn(0f, 1f) }
     }
+    // Only the photos: whole, the phone's picker puts a search and two tabs over them. Where its plain grid can't be scrolled yet, pulling
+    // the drawer up opens the whole of it.
+    LaunchedEffect(tall) { state.isExpanded = tall && !EmbeddedGallery.plainScrolls }
     // Shown once it has grown into place, and kept until it leaves: the picker is drawn by the phone over the app, so it can't
     // be part of the morph itself.
     var ready by remember { mutableStateOf(false) }
@@ -248,27 +266,12 @@ internal fun GalleryPage(tint: Color, progress: MutableFloatState, onBack: () ->
                 }
             }
             Box(Modifier.fillMaxWidth().weight(1f)) {
-                // Should the phone take long to get its picker ready there is something to see, never a bare drawer.
-                val slow = remember { Animatable(0f) }
-                LaunchedEffect(Unit) { kotlinx.coroutines.delay(1100); slow.animateTo(1f, tween(260)) }
-                Box(Modifier.fillMaxSize().graphicsLayer { alpha = slow.value }, contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(c.mutedForeground, 22.dp) }
                 if (ready) {
                     val accent = c.primary.toArgb()
                     EmbeddedPhotoPicker(
                         state,
                         Modifier.fillMaxSize(),
-                        embeddedPhotoPickerFeatureInfo = remember(accent, c.dark) {
-                            val night = if (c.dark) android.content.res.Configuration.UI_MODE_NIGHT_YES else android.content.res.Configuration.UI_MODE_NIGHT_NO
-                            // The app's colour on the picker's ticks; a colour it won't take (too light or too dark) leaves its own.
-                            runCatching {
-                                android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night)
-                                    .setAccentColor(android.graphics.Color.pack(accent)).build()
-                            }.getOrElse {
-                                android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                                    .setMaxSelectionLimit(30).setOrderedSelection(true).setThemeNightMode(night).build()
-                            }
-                        },
+                        embeddedPhotoPickerFeatureInfo = remember(accent, c.dark) { EmbeddedGallery.look(30, c.dark, accent) },
                     )
                 }
             }

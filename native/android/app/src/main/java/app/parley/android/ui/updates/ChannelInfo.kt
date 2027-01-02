@@ -1,5 +1,6 @@
 package app.parley.android.ui.updates
 
+import androidx.compose.foundation.layout.offset
 import app.parley.android.ui.components.glassTop
 import android.icu.text.MeasureFormat
 import android.icu.util.Measure
@@ -220,9 +221,9 @@ internal fun ChannelPage(open: Boolean, spots: HeadSpots, share: Animatable<Floa
         Box(Modifier.fillMaxSize().glassSource(behind)) {
             // The whole layer it is drawn on is brought to where the picture stood in the bar, and grows from there.
             Box(Modifier.fillMaxWidth().travels({ spots.face }, { p.value }, { flies }) { Rect(Offset((wide - hero.toPx()) / 2f, photoTop.toPx()), Size(hero.toPx(), hero.toPx())) }) {
-                app.parley.android.ui.settings.MeltingPhoto(ch.optString("name"), ch.optInt("hue"), photo, hero, photoTop, ::scrolled, pull, face = { ChannelFace(ch, hero) }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
+                app.parley.android.ui.settings.MeltingPhoto(ch.optString("name"), ch.optInt("hue"), photo, hero, photoTop, ::scrolled, pull, face = { ChannelFace(ch, hero) }, scroller = scroll) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             }
-            Column(Modifier.fillMaxSize().nestedScroll(pull).glassTop(c, shown = { (scroll.value / 60.dp.toPx() - 1f).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }) { (top + 58.dp).toPx() }.verticalScroll(scroll).navigationBarsPadding().padding(bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxSize().nestedScroll(pull).glassTop(c, shown = { (scroll.value / 40.dp.toPx() - 3.4f).coerceIn(0f, 1f) * p.value.coerceIn(0f, 1f) }) { (top + 58.dp).toPx() }.verticalScroll(scroll).navigationBarsPadding().padding(bottom = 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.padding(top = photoTop).size(hero).then(if (photo.isNotEmpty()) Modifier.press(scaleTo = 1f) { pull.settle(if (pull.open > 0.5f) 0f else 1f) } else Modifier))
                 // The name's room; it is drawn once, over the page.
                 androidx.compose.foundation.layout.Spacer(Modifier.layout { m, k -> val h = (46.dp.toPx() + pull.room * pull.open).toInt(); val b = m.measure(k.copy(minHeight = h, maxHeight = h)); layout(b.width, h) { b.place(0, 0) } })
@@ -471,25 +472,73 @@ private fun editChannel(ch: JSONObject, does: ChannelDoes) = Sheets.show(t("chan
         }
     }
     val choose = { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-    Column(SHEET, verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.size(104.dp).boundsInto { at = it }.press {
-            if (photo.isEmpty()) choose()
-            else Menus.show(MenuSpec(listOf(
-                MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { choose() },
-                MenuItem("remove", t("media.photo.remove"), Lucide.trash, danger = true, divider = true) { scope.launch { change("") } },
-            ), anchor = at))
-        }) {
-            ChannelFace(remember(photo) { JSONObject(ch.toString()).apply { photoIs(photo) } }, 104.dp)
-            Box(Modifier.align(Alignment.BottomEnd).size(34.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.camera, c.foreground, size = 16.dp, stroke = 1.9f) }
+    val pictures = {
+        if (photo.isEmpty()) choose()
+        else Menus.show(MenuSpec(listOf(
+            MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { choose() },
+            MenuItem("remove", t("media.photo.remove"), Lucide.trash, danger = true, divider = true) { scope.launch { change("") } },
+        ), anchor = at))
+    }
+    // Who can find it, what may be said under its posts, how long they stay and who runs it: all of it here, as its own page has it.
+    var visibility by remember { mutableStateOf(ch.optString("visibility", "discoverable")) }
+    var link by remember { mutableStateOf(ch.text("link")) }
+    var note by remember { mutableStateOf<Pair<Boolean, String>?>(null) }
+    LaunchedEffect(link) {
+        note = null
+        if (link.isEmpty() || link == ch.text("link")) return@LaunchedEffect
+        delay(300)
+        val res = repo.action("checkChannelLink", JSONArray().put(link).put(id).toString())
+        note = if (res?.optBoolean("ok") == true) true to t("channels.create.linkFree", "link" to link) else false to failText(res)
+    }
+    var comments by remember { mutableStateOf(ch.optBoolean("comments")) }
+    var slow by remember { mutableIntStateOf(ch.optInt("slow")) }
+    var keep by remember { mutableIntStateOf(ch.optInt("keep")) }
+    fun <V : Any> set(key: String, was: V, value: V, action: String, show: (V) -> Unit) {
+        show(value); does.patch { put(key, value) }
+        repo.scope.launch {
+            val res = repo.action(action, JSONArray().put(id).put(value).toString())
+            if (res?.optBoolean("ok") != true) { show(was); does.patch { put(key, was) }; Toasts.show(failText(res)) }
         }
-        FloatField(name, { if (it.length <= NAME_MAX) name = it }, t("channels.create.name"), Modifier.fillMaxWidth(), capitalize = true)
+    }
+    Column(SHEET, verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(104.dp).press(scaleTo = 0.97f) { pictures() }) {
+            ChannelFace(remember(photo) { JSONObject(ch.toString()).apply { photoIs(photo) } }, 104.dp)
+            app.parley.android.ui.components.CameraKey(t("media.photo.gallery"), Modifier.align(Alignment.BottomEnd).offset(8.dp, 8.dp), 36.dp, ring = c.surface, at = { at = it }) { pictures() }
+        }
+        FloatField(name, { if (it.length <= NAME_MAX) name = it }, t("channels.create.name"), Modifier.fillMaxWidth().padding(top = 4.dp), capitalize = true)
         FloatField(about, { if (it.length <= ABOUT_MAX) about = it }, t("channels.create.description"), Modifier.fillMaxWidth(), lines = 3, capitalize = true)
-        PrimaryButton(t("common.save"), Modifier.fillMaxWidth(), enabled = !busy && name.isNotBlank() && (name.trim() != ch.optString("name") || about.trim() != ch.text("description"))) {
+        RadioCard(listOf(Triple("discoverable", t("channels.create.public"), t("channels.create.publicText")), Triple("link", t("channels.create.private"), t("channels.create.privateText"))), visibility, Modifier.fillMaxWidth()) { visibility = it }
+        app.parley.android.ui.components.Folds(visibility == "discoverable") { Column {
+            FloatField(link, { v -> link = v.filter { (it.isLetterOrDigit() && it.code < 128) || it == '_' }.take(32) }, t("channels.create.link"), Modifier.fillMaxWidth(), prefix = app.parley.android.BuildConfig.SERVER.substringAfter("//") + "/c/")
+            note?.let { Txt(it.second, P.type.footnote, color = if (!it.first) c.danger else c.mutedForeground, modifier = Modifier.padding(start = 6.dp, end = 6.dp, top = 8.dp)) }
+        } }
+        val off = t("channels.info.slowOff")
+        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
+            ToggleRow(t("channels.info.comments"), on = comments, icon = Lucide.messageCircle) { v -> set("comments", comments, v, "setChannelComments") { comments = it } }
+            app.parley.android.ui.components.Folds(comments) { PickRow(Lucide.timer, t("groups.slowMode.label"), if (slow == 0) off else span(slow, true), last = false) { SLOW.map { s -> MenuItem("$s", if (s == 0) off else span(s), checked = slow == s) { set("slow", slow, s, "setChannelSlow") { slow = it } } } } }
+            PickRow(Lucide.rotateCcwClock, t("channels.info.autoDelete"), if (keep == 0) off else span(keep), last = false) { KEEP.map { s -> MenuItem("$s", if (s == 0) off else span(s), checked = keep == s) { set("keep", keep, s, "setChannelKeep") { keep = it } } } }
+            SettingRow(Lucide.shieldCheck, t("channels.info.admins"), last = true) { admins(ch) }
+        }
+        val moved = visibility != ch.optString("visibility", "discoverable") || visibility == "discoverable" && link != ch.text("link")
+        val said = name.trim() != ch.optString("name") || about.trim() != ch.text("description")
+        PrimaryButton(t("common.save"), Modifier.fillMaxWidth(), enabled = !busy && name.isNotBlank() && (said || moved) && !(visibility == "discoverable" && note?.first == false)) {
             busy = true
             scope.launch {
-                val res = repo.action("editChannelAction", JSONArray().put(id).put(JSONObject().put("name", name.trim()).put("description", about.trim())).toString())
+                var res: JSONObject? = JSONObject().put("ok", true)
+                if (said) {
+                    res = repo.action("editChannelAction", JSONArray().put(id).put(JSONObject().put("name", name.trim()).put("description", about.trim())).toString())
+                    if (res?.optBoolean("ok") == true) does.patch { put("name", name.trim()); put("description", about.trim()) }
+                }
+                if (res?.optBoolean("ok") == true && visibility != ch.optString("visibility", "discoverable")) {
+                    res = repo.action("setChannelVisibility", JSONArray().put(id).put(visibility).toString())
+                    if (res?.optBoolean("ok") == true) does.patch { put("visibility", visibility); if (visibility == "link") remove("link") }
+                }
+                if (res?.optBoolean("ok") == true && visibility == "discoverable" && link != ch.text("link")) {
+                    res = repo.action("editChannelAction", JSONArray().put(id).put(JSONObject().put("link", link)).toString())
+                    if (res?.optBoolean("ok") == true) does.patch { if (link.isNotEmpty()) put("link", link) else remove("link") }
+                }
                 busy = false
-                if (res?.optBoolean("ok") == true) { does.patch { put("name", name.trim()); put("description", about.trim()) }; close() } else Toasts.show(failText(res))
+                if (res?.optBoolean("ok") == true) close() else Toasts.show(failText(res))
             }
         }
     }

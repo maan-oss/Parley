@@ -95,6 +95,15 @@ class HomeShots {
         val face = { n: String, h: Int -> runBlocking { app.parley.android.push.ChatAlert.face(n, h, "") } }
         val s = listOf(WidgetArt.Shot(picture(24), "Lena", face("Lena Okafor", 200), "Sunday with these two"), WidgetArt.Shot(picture(37), "Hitarth", face("Hitarth Shah", 24)), WidgetArt.Shot(picture(45), "Tom", face("Tom Birch", 150)), WidgetArt.Shot(picture(30), "Ana", face("Ana", 330)), WidgetArt.Shot(picture(50), "Dev", face("Dev", 280)))
         fun px(dp: Int) = (dp * d).toInt()
+        // The real one, in every size a launcher might give it, and in one it did not say it would.
+        fun live(name: String, w: Int, h: Int, said: Pair<Int, Int> = w to h, shots: List<WidgetArt.Shot>, people: List<android.graphics.Bitmap> = emptyList()) {
+            val v = app.parley.android.home.HomeScreen.photoViews(ParleyApp.instance, px(said.first), px(said.second), shots, people).apply(compose.activity, android.widget.FrameLayout(compose.activity))
+            v.measure(android.view.View.MeasureSpec.makeMeasureSpec(px(w), android.view.View.MeasureSpec.EXACTLY), android.view.View.MeasureSpec.makeMeasureSpec(px(h), android.view.View.MeasureSpec.EXACTLY)); v.layout(0, 0, px(w), px(h))
+            keep(name, android.graphics.Bitmap.createBitmap(px(w), px(h), android.graphics.Bitmap.Config.ARGB_8888).also { b -> val g = android.graphics.Canvas(b); g.clipPath(android.graphics.Path().apply { addRoundRect(0f, 0f, px(w).toFloat(), px(h).toFloat(), 72f, 72f, android.graphics.Path.Direction.CW) }); v.draw(g) })
+        }
+        val two = listOf(face("Lena Okafor", 200), face("Hitarth Shah", 110))
+        live("v-square", 170, 180, shots = s.take(1)); live("v-wide", 360, 180, shots = s); live("v-wide-one", 360, 180, shots = s.take(1)); live("v-big", 360, 376, shots = s); live("v-tall", 150, 260, shots = s)
+        live("v-lied", 350, 216, 160 to 160, s.take(1)); live("v-empty", 350, 216, 160 to 160, emptyList(), two); live("v-none", 170, 180, shots = emptyList()); live("v-small", 110, 110, shots = s.take(1))
         keep("w-square", art.photos(px(170), px(180), s.take(1))); keep("w-plain", art.photos(px(170), px(180), s.drop(1).take(1)))
         keep("w-wide", art.photos(px(360), px(180), s)); keep("w-wide-one", art.photos(px(360), px(180), s.take(1))); keep("w-big", art.photos(px(360), px(376), s))
         keep("w-empty", art.empty(px(170), px(180), false, emptyList())); keep("w-empty-dark", art.empty(px(170), px(180), true, listOf(face("Lena Okafor", 200), face("Tom Birch", 150))))

@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.liquidGlass
 import app.parley.android.ui.components.underKeys
 import app.parley.android.ui.components.fieldGlass
 import app.parley.android.ui.components.redGlass
@@ -106,6 +107,7 @@ import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
+import app.parley.android.ui.theme.inked
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -170,6 +172,7 @@ object PlanOverlay {
 
     /** Open all the way: nothing under it can be seen, so it isn't drawn (AppRoot.kt). */
     val covers: Boolean get() = full && open != null && !leaving
+    val up: Boolean get() = open != null
 
     /** Gone at once (an account signed out, another one in). */
     fun close() {
@@ -426,13 +429,13 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         PlanContent(plan, makerId, creator.optString("name"), creator.optInt("hue"), me, people, off, ownPhoto, scroll, top, acts, ref = id to key, album = album, invite = invite, gifts = GiftKept.list(ready), myName = myName) {
             TopBar(top, onBack) {
                 // Add to a calendar, and everything else (share it, copy its link; for its maker, change it or call it off).
-                app.parley.android.ui.components.PillKey(padding = 0.dp) {
+                // A key each, so the menu comes out of the one pressed.
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (music.has) Box(
-                        Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.92f) { if (music.on) music.stop() else music.play() },
+                        Modifier.size(44.dp).liquidGlass(P.colors, CircleShape).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.92f) { if (music.on) music.stop() else music.play() },
                         contentAlignment = Alignment.Center,
                     ) { MusicBars(music.on) }
-                    if (at != null && !off) Box(
-                        Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("thread.event.calendar.action") }.press(scaleTo = 0.92f) {
+                    if (at != null && !off) app.parley.android.ui.components.CircleButton(Lucide.calendarPlus, t("thread.event.calendar.action")) {
                             val start = at.optLong("start")
                             val end = if (at.has("end") && !at.isNull("end")) at.optLong("end") else start + 3_600_000L
                             planMenu(t("thread.event.calendar.title"), null, listOf(
@@ -443,11 +446,8 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                                     app.parley.android.ui.thread.saveCalendarFile(context, "plan-$id", plan.optString("title"), start, end, "", plan.optString("place"), "", plan.optString("details"), null)
                                 },
                             ))
-                        },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.calendarPlus, Color.White, size = 19.dp, stroke = 1.9f) }
-                    Box(
-                        Modifier.size(width = 46.dp, height = 40.dp).semantics { contentDescription = t("common.more") }.press(scaleTo = 0.92f) {
+                    }
+                    app.parley.android.ui.components.CircleButton(Lucide.ellipsis, t("common.more")) {
                             planMenu(plan.optString("title"), null, listOfNotNull(
                                 if (off) null else PlanAct(Lucide.share, t("chats.plan.shareLink")) {
                                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_SUBJECT, plan.optString("title")).putExtra(android.content.Intent.EXTRA_TEXT, link)
@@ -468,9 +468,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
                                     }
                                 } else null,
                             ))
-                        },
-                        contentAlignment = Alignment.Center,
-                    ) { Icon(Lucide.ellipsis, Color.White, size = 20.dp, stroke = 2.2f) }
+                    }
                 }
             }
         }
@@ -1127,7 +1125,8 @@ internal fun invitePalette(base: app.parley.android.ui.theme.Palette): app.parle
     glassLine = Color.White.copy(alpha = 0.14f),
     glassShadow = Color.Transparent,
     chrome = Color.White.copy(alpha = 0.14f),
-    metalTop = Color.White, metalMid = Color(0xFFF3F3F3), metalBottom = Color(0xFFDCDCDC), metalText = Color(0xFF111111),
+    // Its keys are the app's own colour; where that is as good as black, white, which is the same key on a dark page.
+    metalTop = if (base.inked) Color.White else base.metalTop, metalMid = if (base.inked) Color(0xFFF3F3F3) else base.metalMid, metalBottom = if (base.inked) Color(0xFFDCDCDC) else base.metalBottom, metalText = if (base.inked) Color(0xFF111111) else base.metalText,
     danger = base.danger,
 )
 

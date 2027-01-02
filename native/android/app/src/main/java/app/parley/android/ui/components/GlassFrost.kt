@@ -49,7 +49,12 @@ internal class GlassFrost(val source: Backdrop, private val top: GraphicsLayer, 
     var onTop = true
     /** Something solid lies over the whole of its page (a plan's page), which then isn't drawn either. */
     var under: androidx.compose.runtime.State<Boolean>? = null
+    /** The page's own corner: everything is measured from it, so a page that slides across the window has nothing of its glass made again. */
+    var root: LayoutCoordinates? = null
     private var tall = 0f
+    /** Where each piece was last seen on its page. Settled as it is laid out, read as it is drawn. */
+    private val spots = HashMap<Any, androidx.compose.runtime.MutableState<Offset>>()
+    private val coords = HashMap<Any, LayoutCoordinates>()
     internal val slabs = listOf(Slab(top), Slab(foot))
     /** Those of a page that shows. */
     val drawn get() = if (onTop && under?.value != true) slabs.filter { it.frame.height > 0f } else emptyList()
@@ -58,15 +63,20 @@ internal class GlassFrost(val source: Backdrop, private val top: GraphicsLayer, 
 
     fun place(key: Any, at: LayoutCoordinates, density: Float) {
         if (!at.isAttached) return
-        val r = Rect(at.positionInWindow(), androidx.compose.ui.geometry.Size(at.size.width.toFloat(), at.size.height.toFloat()))
-        tall = at.findRootCoordinates().size.height.toFloat()
+        val from = root?.takeIf { it.isAttached }
+        // Every frame of a slide comes through here: nothing below is done unless the piece has moved on its own page.
+        val spot = if (from != null) at.positionInWindow() - from.positionInWindow() else at.positionInWindow()
+        val r = Rect(Offset(Math.round(spot.x * 4f) / 4f, Math.round(spot.y * 4f) / 4f), androidx.compose.ui.geometry.Size(at.size.width.toFloat(), at.size.height.toFloat()))
+        coords[key] = at
+        spots.getOrPut(key) { mutableStateOf(r.topLeft) }.let { if (it.value != r.topLeft) it.value = r.topLeft }
+        if (tall == 0f || from == null) tall = at.findRootCoordinates().size.height.toFloat()
         val half = tall / 2f
         val own = if (r.center.y < half) 0 else 1
         slabs[1 - own].let { if (it.pieces.remove(key) != null) settle(it, density) }
         if (slabs[own].pieces.put(key, r) != r) settle(slabs[own], density)
     }
 
-    fun drop(key: Any, density: Float) { for (s in slabs) if (s.pieces.remove(key) != null) settle(s, density) }
+    fun drop(key: Any, density: Float) { spots.remove(key); coords.remove(key); for (s in slabs) if (s.pieces.remove(key) != null) settle(s, density) }
 
     /** Round its pieces, on a coarse grid, so one that moves a little doesn't have the frost cut again each frame. */
     private fun settle(s: Slab, density: Float) {
@@ -83,14 +93,17 @@ internal class GlassFrost(val source: Backdrop, private val top: GraphicsLayer, 
 
     /** The page behind one piece, already frosted. */
     inner class Behind(private val key: Any) : Backdrop {
-        override val isCoordinatesDependent: Boolean get() = true
+        // It knows its own place ([place]): the library would draw it again on every frame its page moves.
+        override val isCoordinatesDependent: Boolean get() = false
+        private val spot = spots.getOrPut(key) { mutableStateOf(Offset.Zero) }
 
         override fun DrawScope.drawBackdrop(density: Density, coordinates: LayoutCoordinates?, layerBlock: (GraphicsLayerScope.() -> Unit)?) {
-            val at = coordinates?.takeIf { it.isAttached } ?: return
+            val pos = spot.value
+            val at = (coordinates ?: coords[key])?.takeIf { it.isAttached } ?: return
+            GlassLoad.drawn++
             val slab = slabs.firstOrNull { key in it.pieces } ?: return
             val f = slab.frame
             if (f.width <= 0f || f.height <= 0f) return
-            val pos = at.positionInWindow()
             val px = density.density
             val blur = blurRadius(FROST * px / DOWN)
             slab.layer.renderEffect = BlurEffect(blur, blur, TileMode.Clamp)
@@ -115,11 +128,64 @@ internal fun rememberGlassFrost(source: Backdrop?): GlassFrost? {
     val top = rememberGraphicsLayer()
     val foot = rememberGraphicsLayer()
     val onTop = app.parley.android.ui.nav.LocalOnTop.current
-    return remember(source, top, foot) { GlassFrost(source, top, foot) }.also { it.onTop = onTop; it.under = LocalUnder.current }
+    val root = app.parley.android.ui.nav.LocalScreenRoot.current?.at
+    return remember(source, top, foot) { GlassFrost(source, top, foot) }.also { it.onTop = onTop; it.under = LocalUnder.current; it.root = root }
+}
+
+// ----- What lies over everything: a drawer, a menu, a pop-over, the page out of focus behind a held message -----
+
+/**
+ * The whole page behind, blurred once at a quarter of its size and kept. A drawer used to blur a screenful at full size for every frame it
+ * rose, and a menu for every frame it grew. What they look through to doesn't change as they move: only where they are over it does.
+ */
+internal class SoftPage(val source: Backdrop, private val make: () -> GraphicsLayer) {
+    private class Kept(val layer: GraphicsLayer) { var size = IntSize.Zero; var by = -1f }
+    private val kept = HashMap<Int, Kept>()
+    var window by mutableStateOf(IntSize.Zero)
+
+    /** The page with a blur of [sigma] dp, as one piece over it sees it. */
+    inner class Seen(private val sigma: Float) : Backdrop {
+        override val isCoordinatesDependent: Boolean get() = true
+
+        override fun DrawScope.drawBackdrop(density: Density, coordinates: LayoutCoordinates?, layerBlock: (GraphicsLayerScope.() -> Unit)?) {
+            val at = coordinates?.takeIf { it.isAttached } ?: return
+            val pos = at.positionInWindow()
+            val whole = window.takeIf { it.width > 0 } ?: at.findRootCoordinates().size
+            val k = kept.getOrPut((sigma * 10).toInt()) { Kept(make()) }
+            val small = IntSize(ceil(whole.width / DOWN).toInt(), ceil(whole.height / DOWN).toInt())
+            if (k.size != small || k.by != density.density) {
+                k.size = small; k.by = density.density
+                val blur = blurRadius(sigma * density.density / DOWN)
+                k.layer.renderEffect = BlurEffect(blur, blur, TileMode.Clamp)
+                val page = source
+                k.layer.record(Density(density.density, density.fontScale), layoutDirection, small) {
+                    scale(1f / DOWN, 1f / DOWN, Offset.Zero) { 
+                        // What lies over everything is over the whole window, and its page starts at the window's own corner.
+                        if (page is com.kyant.backdrop.backdrops.LayerBackdrop) drawLayer(page.graphicsLayer) else translate(pos.x, pos.y) { with(page) { drawBackdrop(density, at, null) } }
+                    }
+                }
+            }
+            translate(-pos.x, -pos.y) { scale(DOWN, DOWN, Offset.Zero) { drawLayer(k.layer) } }
+        }
+    }
+}
+
+internal val LocalSoftPage = compositionLocalOf<SoftPage?> { null }
+
+@Composable
+internal fun rememberSoftPage(source: Backdrop?): SoftPage? {
+    if (source == null) return null
+    val context = androidx.compose.ui.platform.LocalGraphicsContext.current
+    val window = androidx.compose.ui.platform.LocalWindowInfo.current.containerSize
+    val layers = remember(source) { ArrayList<GraphicsLayer>() }
+    androidx.compose.runtime.DisposableEffect(source) { onDispose { layers.forEach { context.releaseGraphicsLayer(it) }; layers.clear() } }
+    return remember(source) { SoftPage(source) { context.createGraphicsLayer().also { layers += it } } }.also { it.window = window }
 }
 
 /** What the glass on screen costs, for the screen tests: each live blur, and how many pixels it covers. */
 internal object GlassLoad {
+    /** How many times a piece of glass has been drawn again: for the tests, which count them while a page slides. */
+    var drawn = 0
     val frosts = ArrayList<java.lang.ref.WeakReference<GlassFrost>>()
     /** Glass that blurs for itself (a menu, a question, a notice). */
     val own = HashMap<Any, Rect>()

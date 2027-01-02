@@ -27,6 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -100,7 +102,8 @@ fun eventSheet(draft: EventDraft) = Sheets.show(t(if (draft.edit != null) "chats
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (draft.chatId == null) WithWho(chatId) { chatId = it }
         FloatField(title, { if (it.length <= 120) title = it }, t("thread.event.title"), capitalize = true)
-        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
+        // One even card: glass has an edge, which over a drawer reads as a line down each side.
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(if (c.dark) c.foreground.copy(alpha = 0.06f) else Color.White.copy(alpha = 0.72f))) {
             ToggleRow(t("chats.calendar.allDay"), on = allDay) { on ->
                 allDay = on
                 remind = if (remind == null) null else if (on) -540 else 60

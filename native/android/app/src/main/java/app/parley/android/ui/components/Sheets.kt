@@ -120,7 +120,8 @@ internal class DrawerShape(private val floated: Float) : androidx.compose.ui.gra
         val top = androidx.compose.ui.geometry.CornerRadius(34f * d)
         val foot = androidx.compose.ui.geometry.CornerRadius(34f * d * floated)
         if (size.width <= 2 * by || size.height <= by + 1f) return androidx.compose.ui.graphics.Outline.Rectangle(androidx.compose.ui.geometry.Rect(0f, 0f, size.width, size.height))
-        return androidx.compose.ui.graphics.Outline.Generic(continuousPath(androidx.compose.ui.geometry.RoundRect(by, 0f, size.width - by, size.height - by, top, top, foot, foot)))
+        // A plain rounded box, which the phone cuts for nothing: a path of its own was cut again for every frame a drawer grew.
+        return androidx.compose.ui.graphics.Outline.Rounded(androidx.compose.ui.geometry.RoundRect(by, 0f, size.width - by, size.height - by, top, top, foot, foot))
     }
 }
 
@@ -424,10 +425,8 @@ object Sheets {
                 val under = rememberGlassSource(sheetGround(c))
                 val fold = androidx.compose.animation.core.animateFloatAsState(if (entry.spec.folded) 1f else 0f, tween(380, easing = LiftCurve), label = "fold")
                 // Scrolled, what goes up under the name and the close goes into frosted glass (the pages' glassTop).
-                // And out at the foot the same way, while there is more under it.
-                val more by androidx.compose.animation.core.animateFloatAsState(if (scroll.canScrollForward && scroll.maxValue > 24) 1f else 0f, tween(200), label = "more")
-                val scrollFoot = WindowInsets.navigationBars.getBottom(density).toFloat()
-                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.6f, shown = { pillOn * (1f - fold.value) }, ground = sheetGround(c), foot = { 44.dp.toPx() + scrollFoot }, footShown = { more }) { 62.dp.toPx() }
+                // (Nothing at its foot: glass there lay over the very field being typed in, just above the keys.)
+                val topFade = Modifier.glassTop(c, wash = if (c.contrasted) 0.9f else 0.6f, shown = { pillOn * (1f - fold.value) }, ground = sheetGround(c)) { 62.dp.toPx() }
                 val side = DRAWER_IN * floated
                 Column(Modifier.fillMaxWidth().padding(horizontal = side).glassSource(under).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = seen.value }.then(if (over) topFade else Modifier).verticalScroll(scroll).navigationBarsPadding().padding(bottom = side)) {
                     if (entry.spec.centred) Spacer(Modifier.height(66.dp))

@@ -42,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
@@ -323,19 +324,16 @@ fun Modifier.glassEnds(list: androidx.compose.foundation.gestures.ScrollableStat
 }
 
 /**
- * A panel with a bar of its own along its top (the emoji, the GIFs, the stickers): the bar stands over what scrolls, which goes up
- * under it into glass, and out at the foot the same way under whatever floats there. [under]: how much further down the glass goes, for a
- * section's name that stands just under the bar. [body] is given the room to keep clear of the bar.
+ * A panel with a bar of its own along its top (the emoji, the GIFs, the stickers): one plain bar on the panel's ground, a hairline under
+ * it once what it stands over has been scrolled. What scrolls is cut at it: blurred under it, every frame of a scroll was drawn four times.
  */
 @Composable
-fun GlassHead(ground: Color, foot: Dp, modifier: Modifier = Modifier, key: Any? = null, under: Dp = 0.dp, head: @Composable () -> Unit, body: @Composable (top: Dp) -> Unit) {
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(0) }
+fun PanelHead(ground: Color, modifier: Modifier = Modifier, key: Any? = null, head: @Composable () -> Unit, body: @Composable () -> Unit) {
     val gone = androidx.compose.runtime.remember(key) { ScrolledBy() }
-    val shown = { (gone.px / with(density) { 24.dp.toPx() }).coerceIn(0f, 1f) }
-    Box(modifier) {
-        Box(Modifier.fillMaxSize().nestedScroll(gone).glassTop(P.colors, shown = { shown() }, ground = ground, foot = { foot.toPx() }) { headH + under.toPx() }) { if (headH > 0) body(with(density) { headH.toDp() }) }
-        Box(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) { head() }
+    val line = P.colors.foreground.copy(alpha = 0.08f)
+    androidx.compose.foundation.layout.Column(modifier) {
+        Box(Modifier.fillMaxWidth().background(ground).drawWithContent { drawContent(); val k = (gone.px / 24.dp.toPx()).coerceIn(0f, 1f); if (k > 0f) drawRect(line.copy(alpha = line.alpha * k), Offset(0f, size.height - 1f), androidx.compose.ui.geometry.Size(size.width, 1f)) }) { head() }
+        Box(Modifier.weight(1f).fillMaxWidth().nestedScroll(gone).clipToBounds()) { body() }
     }
 }
 

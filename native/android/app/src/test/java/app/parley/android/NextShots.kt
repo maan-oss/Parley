@@ -321,7 +321,7 @@ class NextShots {
         up(); up(); shot("pn-emoji-s")
         tap(compose.onAllNodesWithText(t("thread.emoji.stickers"), useUnmergedTree = true).onLast()); settle(9000); shot("pn-stick"); up(); shot("pn-stick-s")
         tap(compose.onAllNodesWithText(t("thread.emoji.gifs"), useUnmergedTree = true).onLast()); settle(1500)
-        tap(compose.onAllNodesWithText(t("thread.gif.trending"), useUnmergedTree = true).onLast()); settle(4500); shot("pn-gif"); up(); up(); shot("pn-gif-s"); down(); shot("pn-gif-b1"); down(); shot("pn-gif-b2")
+        tap(compose.onAllNodesWithContentDescription(t("thread.gif.trending")).onLast()); settle(4500); shot("pn-gif"); up(); up(); shot("pn-gif-s"); down(); shot("pn-gif-b1"); down(); shot("pn-gif-b2")
         look(true, true); settle(500); shot("pn-gif-black")
     }
 

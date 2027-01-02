@@ -227,6 +227,8 @@ internal fun ComposerDock(
     pillAt: Array<androidx.compose.ui.layout.LayoutCoordinates?>,
     replyTo: String?,
     onSent: () -> Unit,
+    /** The emoji drawer opened out to nearly the whole screen (the arrow in the box). */
+    big: Boolean = false,
 ) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
@@ -249,9 +251,10 @@ internal fun ComposerDock(
     // never grows or shrinks under them. Otherwise a grown dock goes back to the keys' height for the + menu (composer.tsx
     // shrinkDock), and the gallery grows it.
     if (kind == "attach" && tall && !gallery) tall = false
-    // The emoji panel stands exactly where the keys stand, at their height, and stays at it however far it is scrolled, so the chat over
-    // it keeps its room (WhatsApp).
-    val emojiH = base
+    // The emoji panel stands exactly where the keys stand, at their height, however far it is scrolled, until the arrow opens it out.
+    val wholeH = win.height - (app.parley.android.ui.components.pageTop() + app.parley.android.ui.components.framedRoom()).let { with(density) { (it + 72.dp).roundToPx() } }
+    // (Opened out, it stops under the box: what is typed or picked is seen going into it.)
+    val emojiH = if (big) wholeH - with(density) { 60.dp.roundToPx() } else base
     val tallH = base
     // The gallery's own height: a little over half the screen, as a drawer of photos opens, and pulled up by its bar, the whole of
     // it under the status bar. Its photos scroll at either.
@@ -259,7 +262,7 @@ internal fun ComposerDock(
     var galleryGoes by remember { mutableStateOf(false) }
     if (!gallery && galleryGoes) galleryGoes = false
     if (!gallery && galleryTall) galleryTall = false
-    val galleryH = if (galleryTall) win.height - (app.parley.android.ui.components.pageTop() + app.parley.android.ui.components.framedRoom()).let { with(density) { (it + 72.dp).roundToPx() } } else maxOf(base, (win.height * 0.58f).toInt())
+    val galleryH = if (galleryTall) wholeH else maxOf(base, (win.height * 0.58f).toInt())
     // How high the dock's top edge stands over the foot of the screen (its own height, the system bar's included). The box
     // sits on it, or on the keys when they are higher.
     val hold = remember { Animatable(0f) }
@@ -279,7 +282,7 @@ internal fun ComposerDock(
     // The keys coming up in its place, what is in it goes down out of their way at once, rather than standing over them as they rise.
     val sink = remember { Animatable(0f) }
     // One sequence for every move, so two can never pull against each other.
-    androidx.compose.runtime.LaunchedEffect(open, kind == "emoji", tall, gallery && !galleryGoes, galleryH) {
+    androidx.compose.runtime.LaunchedEffect(open, kind == "emoji", tall, gallery && !galleryGoes, galleryH, emojiH) {
         val want = if (!open) 0 else if (gallery && !galleryGoes) galleryH else if (tall) tallH else if (kind == "emoji") emojiH else base
         if (open) { laidOut = maxOf(laidOut, want); sink.snapTo(0f) }
         val keysNow = ime.getBottom(density)

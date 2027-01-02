@@ -313,7 +313,8 @@ private val WAX_RIGHT = half(0.54f to -0.1f, 1.1f to -0.1f, 1.1f to 1.1f, 0.51f 
 @Composable
 internal fun InviteCountdown(to: Long, modifier: Modifier = Modifier) {
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) { while (true) { delay(1000L - System.currentTimeMillis() % 1000L); now = System.currentTimeMillis() } }
+    // Woken just past each second of what is left (not of the clock): woken a hair before one, it said the same second twice and then missed one.
+    LaunchedEffect(to) { while (true) { val t = System.currentTimeMillis(); now = t; delay(((to - t) % 1000L).let { if (it < 0) it + 1000 else it } + 8L) } }
     val left = (to - now) / 1000
     if (left <= 0) return
     val parts = listOf(android.icu.util.MeasureUnit.DAY to left / 86_400, android.icu.util.MeasureUnit.HOUR to left / 3600 % 24, android.icu.util.MeasureUnit.MINUTE to left / 60 % 60, android.icu.util.MeasureUnit.SECOND to left % 60)
@@ -322,9 +323,12 @@ internal fun InviteCountdown(to: Long, modifier: Modifier = Modifier) {
         (if (left >= 86_400) parts else parts.drop(1)).forEach { (unit, n) ->
             val (figure, word) = app.parley.android.data.Fmt.unit(unit, n)
             Column(Modifier.weight(1f, fill = false).tile(androidx.compose.foundation.shape.RoundedCornerShape(16.dp)).padding(horizontal = if (slim) 5.dp else 8.dp).padding(top = 7.dp, bottom = 8.dp).widthIn(min = 46.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                androidx.compose.animation.AnimatedContent(figure, transitionSpec = { (androidx.compose.animation.slideInVertically { -it / 2 } + androidx.compose.animation.fadeIn()).togetherWith(androidx.compose.animation.fadeOut(tween(90))) }, label = "left") {
-                    Txt(it, P.type.headline.copy(fontSize = 21.sp, lineHeight = 25.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold)
-                }
+                // Figure by figure, so only what changes turns, and nothing round it is laid out again.
+                Row { for ((i, f) in figure.withIndex()) androidx.compose.runtime.key(figure.length - i) {
+                    androidx.compose.animation.AnimatedContent(f, transitionSpec = { (androidx.compose.animation.slideInVertically(tween(240, easing = app.parley.android.ui.theme.Motion.Push)) { -it } + androidx.compose.animation.fadeIn(tween(160))).togetherWith(androidx.compose.animation.slideOutVertically(tween(240, easing = app.parley.android.ui.theme.Motion.Push)) { it } + androidx.compose.animation.fadeOut(tween(140))) using androidx.compose.animation.SizeTransform(clip = true) { _, _ -> androidx.compose.animation.core.snap() } }, label = "left") {
+                        Txt("$it", P.type.headline.copy(fontSize = 21.sp, lineHeight = 25.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold)
+                    }
+                } }
                 Txt(word, P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = Color.White.copy(alpha = 0.8f), maxLines = 1)
             }
         }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <ImageView
-        android:id="@+id/widget_picture"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:scaleType="fitXY" />
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_ground"
+    android:clipToOutline="true"
+    tools:targetApi="31">
+    <!-- Drawn at the size the launcher says it is. Where that was wrong it stays as it was drawn, from its top, and is never pulled to fit. -->
+    <ImageView android:id="@+id/widget_picture" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitStart" />
 </FrameLayout>

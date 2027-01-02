@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -220,8 +221,8 @@ internal fun ContactPicture(d: ContactDraft, name: String, hue: Int?, photo: Str
     val camera = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.TakePicture()) { ok -> took.value?.let { if (ok) take(it) } }
     val fresh = androidx.compose.runtime.remember(d.picked) { d.picked?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }?.asImageBitmap() }
     val shown = d.photo.ifEmpty { photo }
-    Box(
-        Modifier.size(104.dp).semantics { contentDescription = t(if (shown.isEmpty() && fresh == null) "media.photo.addProfile" else "media.photo.changeProfile"); role = Role.Button }.press(scaleTo = 0.96f) {
+    var key by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
+    val menu = {
             app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOfNotNull(
                 app.parley.android.ui.components.MenuItem("camera", t("media.photo.take"), Lucide.camera) {
                     val file = java.io.File(java.io.File(context.cacheDir, "camera").apply { mkdirs() }, "take-${System.currentTimeMillis()}.jpg")
@@ -231,7 +232,11 @@ internal fun ContactPicture(d: ContactDraft, name: String, hue: Int?, photo: Str
                 },
                 app.parley.android.ui.components.MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 if (d.photo.isNotEmpty() || d.picked != null) app.parley.android.ui.components.MenuItem("remove", t("media.photo.remove"), Lucide.trash, danger = true) { d.removePhoto() } else null,
-            )))
+            ), anchor = key))
+    }
+    Box(
+        Modifier.size(104.dp).semantics { contentDescription = t(if (shown.isEmpty() && fresh == null) "media.photo.addProfile" else "media.photo.changeProfile"); role = Role.Button }.press(scaleTo = 0.96f) {
+            menu()
         },
     ) {
         when {
@@ -239,7 +244,7 @@ internal fun ContactPicture(d: ContactDraft, name: String, hue: Int?, photo: Str
             name.isBlank() && shown.isEmpty() -> Box(Modifier.size(104.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) { Icon(Lucide.userRound, c.mutedForeground, size = 44.dp, stroke = 1.5f) }
             else -> Avatar(name, hue ?: app.parley.android.ui.settings.hueForName(name), shown, 104.dp)
         }
-        Box(Modifier.align(Alignment.BottomEnd).size(36.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.camera, c.metalText, size = 17.dp, stroke = 2f) }
+        app.parley.android.ui.components.CameraKey(t("media.photo.take"), Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp), 36.dp, at = { key = it }) { menu() }
     }
 }
 

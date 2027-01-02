@@ -70,7 +70,7 @@ private const val TURN = 39.0
 private const val RAD = PI / 180
 private val ROW = 46.dp
 private val RADIUS = 46.dp / sin(TURN * RAD).toFloat()
-private val WHEEL_H = 176.dp
+private val WHEEL_H = 158.dp
 private const val COAST = 0.35f
 
 /** The figures' face: Fredoka Bold with its digits on one width (components/parley/figures/OFL.txt), drawn a little heavier. */
@@ -105,7 +105,7 @@ fun TimeWheels(value: Long, onChange: (Long) -> Unit) {
     val pm = hours >= 12
     val symbols = java.text.DateFormatSymbols.getInstance(Fmt.javaLocale).amPmStrings
     val ink = P.colors.foreground
-    Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         // Hours before minutes in every language, as a clock is written.
         androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
             Row(verticalAlignment = Alignment.CenterVertically) {

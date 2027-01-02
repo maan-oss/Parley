@@ -173,7 +173,7 @@ object Popovers {
             }
             if (measured > 0) androidx.compose.foundation.layout.Box(
                 Modifier.offset { IntOffset(room.left.toInt(), room.top.toInt()) }.wrapContentSize(androidx.compose.ui.Alignment.TopStart, unbounded = true).size(with(density) { room.width.toDp() }, with(density) { room.height.toDp() })
-                    .meltingOrSolid(c, source.takeIf { lensAble }, 0.7f, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
+                    .meltingOrSolid(c, source.takeIf { lensAble }, 0.5f, now) { Offset(room.left.toInt().toFloat(), room.top.toInt().toFloat()) },
             )
             val path = remember { androidx.compose.ui.graphics.Path() }
             androidx.compose.foundation.layout.Box(
@@ -193,7 +193,7 @@ object Popovers {
                 Column(
                     Modifier.wrapContentHeight(androidx.compose.ui.Alignment.Top, unbounded = true).onSizeChanged { measured = it.height; set = true }
                         .pointerInput(Unit) { awaitEachGesture { awaitFirstDown(requireUnconsumed = false) } }
-                        .padding(12.dp),
+                        .padding(10.dp),
                 ) { s.content(this) }
             }
         }

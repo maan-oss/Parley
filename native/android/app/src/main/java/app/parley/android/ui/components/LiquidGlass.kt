@@ -61,10 +61,10 @@ fun rememberGlassSources(under: LayerBackdrop?, over: LayerBackdrop?): Backdrop?
     if (under == null || over == null) null else com.kyant.backdrop.backdrops.rememberCombinedBackdrop(under, over).also { GlassReading.join(it, under, over) }
 
 /** What the glass over it looks through to. Nothing drawn inside it may be that same glass. */
-fun Modifier.glassSource(source: LayerBackdrop?): Modifier = if (source == null) this else GlassReading.of(source).let { this.layerBackdrop(source).nestedScroll(it.scrolls).then(ReadingElement(it)) }
+fun Modifier.glassSource(source: LayerBackdrop?): Modifier = if (source == null) this else GlassReading.of(source).let { it.source = source; this.layerBackdrop(source).nestedScroll(it.scrolls).then(ReadingElement(it)) }
 
 @Composable
-fun GlassOver(source: Backdrop?, content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassSource provides source, LocalGlassFrost provides rememberGlassFrost(source), content = content)
+fun GlassOver(source: Backdrop?, content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassSource provides source, LocalGlassFrost provides rememberGlassFrost(source), LocalSoftPage provides rememberSoftPage(source), content = content)
 
 /** A menu's glass: the same material, floating higher (a wider shadow). It never turns dark over a dark page, as small pieces may. */
 fun Modifier.menuGlass(c: Palette, shape: Shape, solid: Color = c.glassFace()): Modifier = this.liquidGlass(c, shape, solid = solid, deep = true)
@@ -170,13 +170,13 @@ fun Modifier.liquidGlass(c: Palette, shape: Shape, face: Float = WORDS, solid: C
 }
 
 /** Glass of two bodies that melt into each other, drawn over this whole area (a menu coming out of its key). Android 13 and up. */
-internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, veil: Float, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier = this.drawBackdrop(
-    backdrop = source,
+internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, veil: Float, frame: () -> MenuMorph.Frame, origin: () -> androidx.compose.ui.geometry.Offset): Modifier = this.softened(source, FROST_WORDS) { behind, soft -> drawBackdrop(
+    backdrop = behind,
     shape = { androidx.compose.ui.graphics.RectangleShape },
     effects = effects@{
         val f = frame()
         if (!size.isSpecified || size.width <= 0f || size.height <= 0f) return@effects
-        blur(blurRadius((FROST + (FROST_WORDS - FROST) * f.thick) * density))
+        if (!soft) blur(blurRadius((FROST + (FROST_WORDS - FROST) * f.thick) * density))
         val pad = padding
         val o = origin()
         fun dp(v: Float) = v / density
@@ -206,7 +206,14 @@ internal fun Modifier.meltingGlass(c: Palette, source: Backdrop, veil: Float, fr
     },
     highlight = null,
     shadow = null,
-)
+) }
+
+/** With the page behind already blurred by [sigma] and kept ([SoftPage]), where there is one; else the page itself, to be blurred by what draws it. */
+private fun Modifier.softened(source: Backdrop, sigma: Float, then: Modifier.(Backdrop, Boolean) -> Modifier): Modifier = composed {
+    val page = LocalSoftPage.current?.takeIf { it.source === source }
+    val seen = remember(page, sigma) { page?.Seen(sigma) }
+    this.then(seen ?: source, seen != null)
+}
 
 /** [meltingGlass], or, where nothing behind can be bent, the same shapes in solid glass with its edge and shadow. */
 // veil: how far its face hides what is behind it (a calendar full of small figures hides more than a menu).
@@ -232,27 +239,27 @@ internal fun Modifier.meltingOrSolid(c: Palette, source: Backdrop?, veil: Float,
     }
 
 /** The page behind, frosted and washed with [wash], with no edge, light or shadow: a drawer's ground. */
-fun Modifier.frosted(source: Backdrop, wash: Color, shape: Shape = androidx.compose.ui.graphics.RectangleShape): Modifier = this.drawBackdrop(
-    backdrop = source,
+fun Modifier.frosted(source: Backdrop, wash: Color, shape: Shape = androidx.compose.ui.graphics.RectangleShape): Modifier = this.softened(source, FROST_WORDS) { behind, soft -> drawBackdrop(
+    backdrop = behind,
     shape = { shape },
-    effects = { if (size.isSpecified && size.width > 0f && size.height > 0f) blur(blurRadius(FROST_WORDS * density)) },
+    effects = { if (!soft && size.isSpecified && size.width > 0f && size.height > 0f) blur(blurRadius(FROST_WORDS * density)) },
     highlight = null,
     shadow = null,
     onDrawSurface = { drawRect(wash) },
-)
+) }
 
 /** The page behind out of focus and a little dimmed, for what is held up over it; where nothing behind can be blurred, a thick shade. */
 internal fun Modifier.outOfFocus(source: Backdrop?, c: Palette): Modifier {
     val wash = if (c.dark) Color.Black.copy(alpha = 0.42f) else Color(0xFF8E8A82).copy(alpha = 0.2f)
     if (source == null) return this.background(if (c.dark) Color.Black.copy(alpha = 0.72f) else Color(0xFF6E6A62).copy(alpha = 0.55f))
-    return this.drawBackdrop(
-        backdrop = source,
+    return this.softened(source, 22f) { behind, soft -> drawBackdrop(
+        backdrop = behind,
         shape = { androidx.compose.ui.graphics.RectangleShape },
-        effects = { if (size.isSpecified && size.width > 0f && size.height > 0f) blur(blurRadius(22f * density)) },
+        effects = { if (!soft && size.isSpecified && size.width > 0f && size.height > 0f) blur(blurRadius(22f * density)) },
         highlight = null,
         shadow = null,
         onDrawSurface = { drawRect(wash) },
-    )
+    ) }
 }
 
 /** globals.css glass-clear: clear glass over a picture or a video (a play key, a photo's time): a breath of shade and the same rim. */

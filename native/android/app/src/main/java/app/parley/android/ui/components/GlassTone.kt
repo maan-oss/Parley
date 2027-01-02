@@ -20,16 +20,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
-import androidx.compose.ui.node.invalidateDraw
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.node.requireDensity
 import androidx.compose.ui.node.requireGraphicsContext
 import androidx.compose.ui.node.requireLayoutCoordinates
 import androidx.compose.ui.platform.InspectorInfo
@@ -63,6 +62,7 @@ internal class GlassReading {
     private var stir = FloatArray(0)
     private var box = Rect.Zero
     internal var node: ReadingNode? = null
+    internal var source: LayerBackdrop? = null
 
     fun take(luma: FloatArray, cover: FloatArray, stir: FloatArray, box: Rect) { this.luma = luma; this.cover = cover; this.stir = stir; this.box = box; tick++ }
 
@@ -107,9 +107,8 @@ internal data class ReadingElement(val reading: GlassReading) : ModifierNodeElem
     override fun InspectorInfo.inspectableProperties() { name = "glassReading" }
 }
 
-internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), DrawModifierNode {
+internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), androidx.compose.ui.node.LayoutAwareModifierNode {
     private var small: GraphicsLayer? = null
-    private var want = false
     private var run: Job? = null
     private var again = false
 
@@ -117,7 +116,7 @@ internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), DrawMod
     override fun onDetach() {
         if (reading.node === this) reading.node = null
         small?.let { requireGraphicsContext().releaseGraphicsLayer(it) }
-        small = null; run = null; want = false
+        small = null; run = null
     }
 
     /** Looks at the page again: now, and once more after if it was still moving. */
@@ -127,22 +126,29 @@ internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), DrawMod
         run = coroutineScope.launch {
             do {
                 again = false
-                want = true
-                invalidateDraw()
+                take()
                 withFrameNanos { }
                 withFrameNanos { }
-                // Not drawn yet (its page is hidden, or a frame was late): a little longer, then not this time.
-                var left = 8
-                while (want && left-- > 0) withFrameNanos { }
                 read()
-                delay(180)
+                // While a list runs it looks twice a second: each look is a picture taken back from the screen's own chip.
+                delay(460)
             } while (again)
         }
     }
 
+    /** The page as it is already drawn, very small. (Drawn again for this, a whole page was worked out twice for each look, in the middle of a scroll.) */
+    private fun take() {
+        val page = reading.source?.graphicsLayer ?: return
+        if (page.size.width <= 0 || page.size.height <= 0) return
+        val l = small ?: requireGraphicsContext().createGraphicsLayer().also { small = it }
+        val sx = GlassReading.COLS / page.size.width.toFloat()
+        val sy = GlassReading.ROWS / page.size.height.toFloat()
+        l.record(requireDensity(), androidx.compose.ui.unit.LayoutDirection.Ltr, IntSize(GlassReading.COLS, GlassReading.ROWS)) { scale(sx, sy, Offset.Zero) { drawLayer(page) } }
+    }
+
     private suspend fun read() {
         val l = small ?: return
-        if (want || l.size.width <= 0) return
+        if (l.size.width <= 0) return
         val box = requireLayoutCoordinates().boundsInWindow()
         val pic = runCatching { l.toImageBitmap().asAndroidBitmap() }.getOrNull() ?: return
         val (luma, cover, stir) = withContext(Dispatchers.Default) {
@@ -169,16 +175,6 @@ internal class ReadingNode(var reading: GlassReading) : Modifier.Node(), DrawMod
             Triple(lit, over, busy)
         }
         reading.take(luma, cover, stir, box)
-    }
-
-    override fun ContentDrawScope.draw() {
-        drawContent()
-        if (!want || size.width <= 0f || size.height <= 0f) return
-        want = false
-        val l = small ?: requireGraphicsContext().createGraphicsLayer().also { small = it }
-        val sx = GlassReading.COLS / size.width
-        val sy = GlassReading.ROWS / size.height
-        l.record(IntSize(GlassReading.COLS, GlassReading.ROWS)) { scale(sx, sy, Offset.Zero) { this@draw.drawContent() } }
     }
 }
 

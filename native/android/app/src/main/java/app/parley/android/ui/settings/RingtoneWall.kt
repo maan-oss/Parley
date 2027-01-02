@@ -143,59 +143,6 @@ object OwnSounds {
         refresh()
     }
 
-    // A sound's picture (the video's frame or the song's cover), kept on this phone beside its sound.
-    private val covers = java.util.concurrent.ConcurrentHashMap<String, androidx.compose.ui.graphics.ImageBitmap>()
-    fun coverFile(id: String) = File(File(ParleyApp.instance.filesDir, "sound-covers").apply { mkdirs() }, "${id.removePrefix("sound:").filter { it.isLetterOrDigit() || it == '-' }}.jpg")
-    fun coverCached(id: String) = covers[id.removePrefix("sound:")]
-    suspend fun cover(id: String): androidx.compose.ui.graphics.ImageBitmap? = withContext(Dispatchers.IO) {
-        val key = id.removePrefix("sound:")
-        covers[key] ?: coverFile(key).takeIf { it.exists() }?.let { f -> android.graphics.BitmapFactory.decodeFile(f.path)?.asImageBitmap()?.also { covers[key] = it } }
-    }
-    fun keepCover(id: String, bmp: android.graphics.Bitmap) {
-        val key = id.removePrefix("sound:")
-        runCatching { coverFile(key).outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 86, it) } }
-        covers[key] = bmp.asImageBitmap()
-        coverVersion.intValue++
-    }
-    /** Bumped whenever a ringtone's picture is set or taken away, so every cover showing it draws it again. */
-    val coverVersion = androidx.compose.runtime.mutableIntStateOf(0)
-    fun hasCover(id: String) = coverFile(id.removePrefix("sound:")).exists()
-    fun dropCover(id: String) {
-        val key = id.removePrefix("sound:")
-        runCatching { coverFile(key).delete() }
-        covers.remove(key)
-        coverVersion.intValue++
-    }
-    /** A photo chosen for a ringtone: its middle square, 640 across, kept as its picture. */
-    suspend fun setCover(context: android.content.Context, id: String, uri: Uri): Boolean = withContext(Dispatchers.IO) {
-        val src = runCatching {
-            if (android.os.Build.VERSION.SDK_INT >= 28) android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(context.contentResolver, uri)) { d, info, _ ->
-                d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
-                val m = minOf(info.size.width, info.size.height)
-                if (m > 1280) d.setTargetSampleSize(m / 1280)
-            } else context.contentResolver.openInputStream(uri)!!.use { android.graphics.BitmapFactory.decodeStream(it) }
-        }.getOrNull() ?: return@withContext false
-        val side = minOf(src.width, src.height)
-        val sq = android.graphics.Bitmap.createBitmap(src, (src.width - side) / 2, (src.height - side) / 2, side, side)
-        val out = android.graphics.Bitmap.createScaledBitmap(sq, 640, 640, true)
-        withContext(Dispatchers.Main) { keepCover(id, out) }
-        true
-    }
-
-    /** The picture a file gives a ringtone made from it: a song's own cover, else a video's frame at `at` seconds. */
-    fun pictureOf(context: android.content.Context, uri: Uri, at: Double): android.graphics.Bitmap? = runCatching {
-        val r = android.media.MediaMetadataRetriever()
-        try {
-            r.setDataSource(context, uri)
-            val art = r.embeddedPicture?.let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) }
-            val pic = art ?: r.getFrameAtTime((at * 1_000_000).toLong(), android.media.MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-            pic?.let { b ->
-                val side = 480f / maxOf(b.width, b.height)
-                if (side < 1f) android.graphics.Bitmap.createScaledBitmap(b, (b.width * side).toInt().coerceAtLeast(1), (b.height * side).toInt().coerceAtLeast(1), true) else b
-            }
-        } finally { r.release() }
-    }.getOrNull()
-
     fun name(ref: String): String = _list.value.firstOrNull { "sound:${it.id}" == ref }?.name?.takeIf { it.isNotBlank() } ?: t("settings.ringtone.yourSound")
 
     /** custom-sounds.ts peaksOf: the loudness in `n` steps, 0 to 1. */
@@ -241,62 +188,6 @@ object OwnSounds {
         b.put("data".toByteArray()).putInt(data.size * 2)
         for (s in shorts(data)) b.putShort(s)
         return b.array()
-    }
-}
-
-// ringtone-picker.tsx SOUND_HUES: a sound of one's own gets a colour of its own, from its id.
-private val SOUND_HUES = listOf(262 to 78, 200 to 82, 338 to 76, 24 to 88, 160 to 62, 292 to 64)
-
-/** ringtone-picker.tsx SoundCover: a sound of one's own drawn as its loudness, a skyline of bars on a colour of its own. */
-@Composable
-private fun SoundCover(id: String, peaks: List<Float>, modifier: Modifier = Modifier) {
-    var h = 0L
-    for (ch in id) h = (h * 31 + ch.code) and 0xffffffffL
-    val (hue, sat) = SOUND_HUES[(h % SOUND_HUES.size).toInt()]
-    val light = Color.hsl(hue.toFloat(), sat / 100f, 0.72f)
-    val deep = Color.hsl(((hue + 28) % 360).toFloat(), sat / 100f, 0.46f)
-    // Its own picture where it has one: the video's frame at the part chosen, or the song's own cover.
-    val version = OwnSounds.coverVersion.intValue
-    val picture by androidx.compose.runtime.produceState(OwnSounds.coverCached(id), id, version) { value = OwnSounds.coverCached(id) ?: OwnSounds.cover(id) }
-    val bars = peaks.ifEmpty { List(24) { 0.4f } }
-    val count = 12
-    val shown = List(count) { k -> bars.getOrElse((k * bars.size) / count) { 0.4f }.coerceIn(0f, 1f) }
-    Box(modifier.fillMaxSize()) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.radialGradient(listOf(light, deep), center = Offset(size.width * 0.3f, size.height * 0.15f), radius = size.width * 1.1f))
-        }
-        picture?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
-        Canvas(Modifier.fillMaxSize()) {
-            // The sound's own shape: twelve bars, centred in the tile and well inside its edges (over a picture, along its foot
-            // on a soft shade so they read on any frame).
-            val onPicture = picture != null
-            val band = if (onPicture) size.height * 0.22f else size.height * 0.5f
-            val mid = if (onPicture) size.height - band * 0.5f - size.height * 0.09f else size.height / 2f
-            if (onPicture) drawRect(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.42f)), startY = size.height * 0.55f, endY = size.height), Offset(0f, size.height * 0.55f), Size(size.width, size.height * 0.45f))
-            val span = size.width * 0.62f
-            val gap = span * 0.045f
-            val w = (span - gap * (count - 1)) / count
-            val x0 = (size.width - span) / 2f
-            shown.forEachIndexed { i, p ->
-                val bh = (band * (0.22f + p * 0.78f)).coerceAtLeast(w)
-                val x = x0 + i * (w + gap)
-                drawRoundRect(Color.White.copy(alpha = 0.92f), Offset(x, mid - bh / 2), Size(w, bh), CornerRadius(w / 2))
-            }
-        }
-    }
-}
-
-/** One of Parley's rings: its own picture where one has been put on it, else its drawn cover. */
-@Composable
-private fun BuiltInCover(id: String) {
-    val version = OwnSounds.coverVersion.intValue
-    val picture by androidx.compose.runtime.produceState(OwnSounds.coverCached(id), id, version) { value = OwnSounds.coverCached(id) ?: OwnSounds.cover(id) }
-    Box(Modifier.fillMaxSize()) {
-        val (light, deep) = RING_COVERS.getValue(id)
-        if (picture == null) CoverTile(id, light, deep, Modifier.fillMaxSize())
-        androidx.compose.animation.AnimatedVisibility(picture != null, Modifier.fillMaxSize(), enter = androidx.compose.animation.fadeIn(tween(260)), exit = androidx.compose.animation.fadeOut(tween(200))) {
-            picture?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop) }
-        }
     }
 }
 
@@ -353,122 +244,11 @@ private fun Listening(on: Boolean, modifier: Modifier = Modifier, bare: Color? =
     }
 }
 
-/** A cover on the wall: its picture, ringed when chosen, the pill while it plays, a lock while it's Plus's, and its name under it. */
-@Composable
-private fun RingCover(
-    label: String,
-    on: Boolean,
-    playing: Boolean,
-    locked: Boolean,
-    modifier: Modifier = Modifier,
-    editing: Boolean = false,
-    onRemove: (() -> Unit)? = null,
-    onPicture: (() -> Unit)? = null,
-    onTap: () -> Unit,
-    art: @Composable () -> Unit,
-) {
-    val c = P.colors
-    // The ring eases in and out without passing zero (a spring that overshot gave the cover a negative padding: a crash).
-    val ring = animateFloatAsState(if (on) 1f else 0f, tween(220, easing = FastOutSlowInEasing), label = "ring").value.coerceIn(0f, 1f)
-    val ink = c.foreground
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box {
-            Box(
-                Modifier.fillMaxWidth().aspectRatio(1f)
-                    .drawWithContent {
-                        drawContent()
-                        if (ring > 0f) {
-                            val w = 2.dp.toPx()
-                            drawRoundRect(ink.copy(alpha = ring), topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w), cornerRadius = CornerRadius(24.dp.toPx() - w / 2), style = Stroke(w))
-                        }
-                    }
-                    .semantics { role = Role.RadioButton; stateDescription = if (on) t("chats.group.selected") else "" }
-                    .then(
-                        if (onPicture == null) Modifier.press(scaleTo = 0.96f, onClick = onTap)
-                        // Held, it offers a picture of one's own for it.
-                        else Modifier.combinedClickable(interactionSource = null, indication = app.parley.android.ui.components.PressLook.of(0.96f), onLongClick = onPicture, onClick = { if (editing) onPicture() else onTap() }),
-                    ),
-            ) {
-                // The ring is drawn and the cover shrinks inside it as pictures only: nothing is laid out again while it moves.
-                Box(Modifier.fillMaxSize().graphicsLayer { val k = 1f - 2f * 5.dp.toPx() * ring / size.width.coerceAtLeast(1f); scaleX = k; scaleY = k }.clip(RoundedCornerShape(22.dp))) {
-                    art()
-                    Listening(playing, Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp))
-                    if (locked) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) {
-                        Icon(Lucide.lock, c.mutedForeground, size = 11.dp, stroke = 2.4f)
-                    }
-                }
-            }
-            if (onPicture != null) {
-                // Editing, each cover carries a small picture key at its foot: a tap there (or anywhere on it) puts a photo on it.
-                val k by animateFloatAsState(if (editing) 1f else 0f, spring(dampingRatio = 0.62f, stiffness = 520f), label = "picture")
-                if (k > 0.01f) Box(
-                    Modifier.align(Alignment.BottomEnd).offset(6.dp, 6.dp).size(30.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 0.4f + 0.6f * k; scaleY = 0.4f + 0.6f * k; alpha = k.coerceIn(0f, 1f) }
-                        .metal(c, CircleShape)
-                        .semantics { contentDescription = t("setup.name.changePhoto") }
-                        .press(scaleTo = 0.9f, enabled = editing, onClick = onPicture),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.imagePlus, c.metalText, size = 15.dp, stroke = 2.2f) }
-            }
-            if (onRemove != null) {
-                val k by animateFloatAsState(if (editing) 1f else 0f, spring(dampingRatio = 0.62f, stiffness = 520f), label = "remove")
-                if (k > 0.01f) Box(
-                    Modifier.align(Alignment.TopStart).offset((-6).dp, (-6).dp).size(28.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; scaleX = 0.4f + 0.6f * k; scaleY = 0.4f + 0.6f * k; alpha = k.coerceIn(0f, 1f) }
-                        .clip(CircleShape).background(c.danger)
-                        .semantics { contentDescription = t("settings.ringtone.delete", "name" to label) }
-                        .press(scaleTo = 0.9f, enabled = editing, onClick = onRemove),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Lucide.minus, Color.White, size = 15.dp, stroke = 3f) }
-            }
-        }
-        Txt(label, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = if (on) c.foreground else c.mutedForeground, weight = if (on) FontWeight.SemiBold else FontWeight.Normal, maxLines = 1)
-    }
-}
-
-/** Three across; a cell that moves (one made, one deleted) glides to its new place rather than jumping. */
-@Composable
-private fun CoverGrid(keys: List<String>, cell: @Composable (String) -> Unit) {
-    val scope = rememberCoroutineScope()
-    val places = remember { HashMap<String, Animatable<IntOffset, AnimationVector2D>>() }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Layout(content = { keys.forEach { k -> key(k) { Box(Modifier.layoutId(k)) { cell(k) } } } }) { measurables, cons ->
-        val gx = 12.dp.roundToPx()
-        val gy = 16.dp.roundToPx()
-        val w = (cons.maxWidth - 2 * gx) / 3
-        val ps = measurables.map { it.measure(Constraints.fixedWidth(w)) }
-        val h = ps.maxOfOrNull { it.height } ?: 0
-        val rows = (ps.size + 2) / 3
-        places.keys.retainAll(measurables.map { it.layoutId as String }.toSet())
-        layout(cons.maxWidth, max(0, rows * h + (rows - 1) * gy)) {
-            ps.forEachIndexed { i, p ->
-                val k = measurables[i].layoutId as String
-                val col = if (rtl) 2 - i % 3 else i % 3
-                val target = IntOffset(col * (w + gx), (i / 3) * (h + gy))
-                val a = places.getOrPut(k) { Animatable(target, IntOffset.VectorConverter) }
-                if (a.targetValue != target) scope.launch { a.animateTo(target, spring(dampingRatio = 0.78f, stiffness = 420f)) }
-                p.place(a.value)
-            }
-        }
-    }
-}
-
-/** One of your own as it comes and goes: it grows in when made and shrinks away when deleted. */
-@Composable
-private fun Arriving(fresh: Boolean, leaving: Boolean, onGone: () -> Unit, content: @Composable () -> Unit) {
-    val k = remember { Animatable(if (fresh) 0f else 1f) }
-    LaunchedEffect(leaving) {
-        if (leaving) {
-            k.animateTo(0f, tween(200, easing = CubicBezierEasing(0.4f, 0f, 1f, 1f)))
-            onGone()
-        } else k.animateTo(1f, spring(dampingRatio = 0.8f, stiffness = 420f))
-    }
-    Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.6f + 0.4f * k.value; scaleX = s; scaleY = s; alpha = k.value.coerceIn(0f, 1f) }) { content() }
-}
-
 /**
- * ringtone-picker.tsx RingtoneSheet: the ringtones as a wall of covers, each a picture of something you can hear. A tap picks it
- * and plays it, the cover listening back while it plays; a tap on the one playing stops it. Parley's own first; then Plus's,
- * each with a lock while the account hasn't Plus (a tap then only plays it); then "Your ringtones": any video or song made into
- * a ring (SoundMaker), kept on every device of the account. `reopen` shows the wall again after the maker closes.
+ * ringtone-picker.tsx RingtoneSheet: the ringtones by their names, in plain lists. A tap picks one and plays it, five bars moving with it
+ * at its end; a tap on the one playing stops it. Parley's own first; then Plus's, each with a lock while the account hasn't Plus (a tap
+ * then only plays it); then "Your ringtones": any video or song made into a ring (SoundMaker), kept on every device of the account.
+ * `reopen` shows the list again after the maker closes.
  */
 @Composable
 internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, reopen: () -> Unit = {}, defaultLabel: String? = null, onPick: (String) -> Unit) {
@@ -479,10 +259,8 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
     val sounds by OwnSounds.list.collectAsStateWithLifecycle()
     var editing by remember { mutableStateOf(false) }
     var leaving by remember { mutableStateOf(setOf<String>()) }
-    val firstSeen = remember { mutableStateOf<Set<String>?>(null) }
     LaunchedEffect(Unit) {
         OwnSounds.refresh()
-        firstSeen.value = OwnSounds.list.value.map { it.id }.toSet()
         OwnSounds.sync()
     }
     DisposableEffect(Unit) { onDispose { Rings.stopPreview() } }
@@ -500,28 +278,6 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
         if (uri == null) return@rememberLauncherForActivityResult
         Rings.stopPreview()
         SoundMaker.open(uri, onSaved = { id -> picked = id; onPick(id) }, back = reopen)
-    }
-    // A picture of one's own on any ring (Parley's, Plus's, or one made): from the photos, its middle square.
-    val context = androidx.compose.ui.platform.LocalContext.current
-    var pictureFor by remember { mutableStateOf<String?>(null) }
-    val photo = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? ->
-        val id = pictureFor
-        pictureFor = null
-        if (uri == null || id == null) return@rememberLauncherForActivityResult
-        scope.launch { if (!OwnSounds.setCover(context, id, uri)) Toasts.show(t("errors.media.photoUnreadableTry")) }
-    }
-    fun choosePicture(id: String) {
-        pictureFor = id
-        runCatching { photo.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
-    }
-    val holdAt = remember { HashMap<String, androidx.compose.ui.geometry.Rect>() }
-    fun pictureMenu(id: String) {
-        if (editing) return choosePicture(id)
-        val items = buildList {
-            add(app.parley.android.ui.components.MenuItem("photo", t("setup.name.changePhoto"), Lucide.imagePlus) { choosePicture(id) })
-            if (OwnSounds.hasCover(id)) add(app.parley.android.ui.components.MenuItem("drop", t("settings.business.items.removePhoto"), Lucide.trash2, danger = true) { OwnSounds.dropCover(id) })
-        }
-        app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(items, anchor = holdAt[id] ?: androidx.compose.ui.geometry.Rect.Zero))
     }
     fun make() {
         if (!plus) return onLocked()
@@ -581,47 +337,42 @@ internal fun RingtoneWall(current: String, plus: Boolean, onLocked: () -> Unit, 
             Icon(Lucide.gem, c.foreground, size = 21.dp, stroke = 1.9f)
             Txt(t("settings.plus.title"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold)
         }
-        CoverGrid(RING_COVERS.keys.filter { it != "classic" }) { id ->
-            RingCover(t("settings.ringtone.$id"), picked == id, playing == id, !plus, Modifier.boundsAt { holdAt[id] = it }, editing = editing, onPicture = { pictureMenu(id) }, onTap = { tap(id, locked = !plus) }) {
-                BuiltInCover(id)
+        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp))) {
+            RING_COVERS.keys.filter { it != "classic" }.forEachIndexed { i, id ->
+                if (i > 0) RowLine()
+                RingRow(t("settings.ringtone.$id"), picked == id, playing == id, locked = !plus) { tap(id, locked = !plus) }
             }
         }
         Row(Modifier.fillMaxWidth().heightIn(min = 32.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Txt(t("settings.ringtone.yours"), P.type.headline.copy(fontSize = 15.5.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            Box(Modifier.clip(CircleShape).press(scaleTo = 0.95f) { editing = !editing }.padding(horizontal = 8.dp, vertical = 4.dp)) {
+            if (sounds.isNotEmpty()) Box(Modifier.clip(CircleShape).press(scaleTo = 0.95f) { editing = !editing }.padding(horizontal = 8.dp, vertical = 4.dp)) {
                 Txt(if (editing) t("common.done") else t("settings.ringtone.edit"), P.type.body.copy(fontSize = 14.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold)
             }
         }
-        CoverGrid(listOf("+make") + sounds.map { it.id }) { key ->
-            if (key == "+make") {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Box(Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(22.dp)).press(scaleTo = 0.96f) { make() }.semantics { role = Role.Button; contentDescription = t("settings.ringtone.make") }) {
-                        CoverTile("yours", 0xFFFFE6F0, 0xFFF3A2C4, Modifier.fillMaxSize())
-                        Box(Modifier.align(Alignment.BottomStart).padding(8.dp).size(28.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) {
-                            Icon(Lucide.plus, c.metalText, size = 15.dp, stroke = 2.6f)
-                        }
-                        if (!plus) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(24.dp).clip(CircleShape).background(c.card), contentAlignment = Alignment.Center) {
-                            Icon(Lucide.lock, c.mutedForeground, size = 11.dp, stroke = 2.4f)
-                        }
-                    }
-                    Txt(t("settings.ringtone.make"), P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.sp), color = c.mutedForeground, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center)
-                }
-            } else {
-                val s = sounds.firstOrNull { it.id == key } ?: return@CoverGrid
+        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp))) {
+            sounds.forEach { s -> key(s.id) {
                 val ref = "sound:${s.id}"
-                val seen = firstSeen.value
-                Arriving(fresh = seen != null && s.id !in seen, leaving = s.id in leaving, onGone = {
+                val label = s.name.ifBlank { t("settings.ringtone.yourSound") }
+                app.parley.android.ui.components.Folds(s.id !in leaving) { Column {
+                    RingRow(label, picked == ref, playing == ref, onRemove = if (editing) ({ remove(s) }) else null) { if (!editing) tap(ref) }
+                    RowLine()
+                } }
+                if (s.id in leaving) LaunchedEffect(Unit) {
+                    kotlinx.coroutines.delay(320)
                     Rings.forget(ref)
-                    scope.launch {
-                        withContext(Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.soundsRemove(ref); OwnSounds.coverFile(ref).delete() } }
-                        OwnSounds.refresh()
-                        leaving = leaving - s.id
-                        Toasts.show(t("settings.ringtone.deleted"))
-                    }
-                }) {
-                    val label = s.name.ifBlank { t("settings.ringtone.yourSound") }
-                    RingCover(label, picked == ref, playing == ref, false, Modifier.boundsAt { holdAt[ref] = it }, editing = editing, onRemove = { remove(s) }, onPicture = { pictureMenu(ref) }, onTap = { if (!editing) tap(ref) }) { SoundCover(s.id, s.peaks) }
+                    withContext(Dispatchers.IO) { runCatching { ParleyApp.instance.repo.engine.soundsRemove(ref) } }
+                    OwnSounds.refresh()
+                    leaving = leaving - s.id
+                    Toasts.show(t("settings.ringtone.deleted"))
                 }
+            } }
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 54.dp).semantics { role = Role.Button; contentDescription = t("settings.ringtone.make") }.press(scaleTo = 0.99f) { make() }.padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) { Icon(Lucide.plus, c.foreground, size = 20.dp, stroke = 2f) }
+                Txt(t("settings.ringtone.make"), P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
+                if (!plus) Icon(Lucide.lock, c.mutedForeground, size = 15.dp, stroke = 2f)
             }
         }
     }
@@ -660,7 +411,6 @@ object SoundMaker {
         var name by remember { mutableStateOf(fileName(context, uri)) }
         var busy by remember { mutableStateOf(false) }
         var preview by remember { mutableStateOf<Preview?>(null) }
-        var picture by remember { mutableStateOf<android.graphics.Bitmap?>(null) }
         var head by remember { mutableFloatStateOf(0f) }
         val saved = remember { mutableStateOf(false) }
 
@@ -700,7 +450,6 @@ object SoundMaker {
             length = span
             from = min(bestAt * per, max(0.0, read.seconds - span))
             sound = read
-            if (testSound == null) picture = withContext(Dispatchers.IO) { OwnSounds.pictureOf(context, uri, from + length / 2) }
         }
         // The playhead crosses the part once, as long as it plays.
         LaunchedEffect(preview) {
@@ -748,8 +497,6 @@ object SoundMaker {
                 }
                 busy = false
                 id.onSuccess { ref ->
-                    val pic = if (testSound == null) withContext(Dispatchers.IO) { OwnSounds.pictureOf(context, uri, from + length / 2) } ?: picture else picture
-                    pic?.let { b -> withContext(Dispatchers.IO) { OwnSounds.keepCover(ref, b) } }
                     OwnSounds.refresh()
                     saved.value = true
                     onSaved(ref)
@@ -879,15 +626,7 @@ object SoundMaker {
                 Txt(t("settings.ringtone.fade"), P.type.body.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
                 Toggle(fade)
             }
-            // The ringtone as it will show on the wall: its picture and its name.
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Box(Modifier.size(60.dp).clip(RoundedCornerShape(16.dp))) {
-                    val pic = picture
-                    if (pic != null) androidx.compose.foundation.Image(remember(pic) { pic.asImageBitmap() }, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
-                    else SoundCover("maker", peaks)
-                }
-                FloatField(name, { name = it.take(32) }, t("settings.ringtone.name"), Modifier.weight(1f))
-            }
+            FloatField(name, { name = it.take(32) }, t("settings.ringtone.name"), Modifier.fillMaxWidth())
             Button(t("settings.ringtone.save"), Modifier.fillMaxWidth(), enabled = ready && !busy, busy = busy) { save() }
             Spacer(Modifier.height(0.dp))
         }
@@ -904,13 +643,15 @@ object SoundMaker {
 private fun RowLine() = Box(Modifier.fillMaxWidth().height(1.dp).background(P.colors.foreground.copy(alpha = 0.07f)))
 
 @Composable
-private fun RingRow(name: String, on: Boolean, playing: Boolean, tap: () -> Unit) = Row(
+private fun RingRow(name: String, on: Boolean, playing: Boolean, locked: Boolean = false, onRemove: (() -> Unit)? = null, tap: () -> Unit) = Row(
     Modifier.fillMaxWidth().heightIn(min = 54.dp).semantics { role = Role.RadioButton; contentDescription = name }.press(scaleTo = 0.99f) { tap() }.padding(horizontal = 16.dp, vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
 ) {
     app.parley.android.ui.components.RadioMark(on)
     Txt(name, P.type.body.copy(fontSize = 15.5.sp), weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.weight(1f))
     Listening(playing, bare = P.colors.foreground)
+    if (locked) Icon(Lucide.lock, P.colors.mutedForeground, size = 15.dp, stroke = 2f)
+    if (onRemove != null) Box(Modifier.size(28.dp).clip(CircleShape).background(P.colors.danger).semantics { contentDescription = t("settings.ringtone.delete", "name" to name) }.press(scaleTo = 0.9f, onClick = onRemove), contentAlignment = Alignment.Center) { Icon(Lucide.minus, Color.White, size = 15.dp, stroke = 3f) }
 }
 
 /** The phone's own ringtones: whatever it rings with itself first, then each by its name. */
@@ -925,8 +666,12 @@ internal fun phoneRingSheet(back: () -> Unit, onPick: (String) -> Unit) {
         LaunchedEffect(Unit) { list = withContext(Dispatchers.IO) { rings.all(context) } }
         DisposableEffect(Unit) { onDispose { Rings.stopPreview() } }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp))) {
-                (listOf(rings.same to t("settings.ringtone.phoneOwn")) + list.orEmpty()).forEachIndexed { i, (id, name) ->
+            // Only the rows on screen are built: a phone has a hundred of these, and building them all held the drawer up as it opened.
+            // As tall as it will be from the start, so it opens once rather than growing as they are read.
+            val rows = listOf(rings.same to t("settings.ringtone.phoneOwn")) + list.orEmpty()
+            androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxWidth().height((androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp * 0.56f).dp).glass(c, RoundedCornerShape(22.dp), shadow = false).clip(RoundedCornerShape(22.dp))) {
+                items(rows.size, key = { rows[it].first }) { i ->
+                    val (id, name) = rows[i]
                     if (i > 0) RowLine()
                     RingRow(name, picked == id, playing == id) { if (playing == id) Rings.stopPreview() else { onPick(id); Rings.preview(id) } }
                 }

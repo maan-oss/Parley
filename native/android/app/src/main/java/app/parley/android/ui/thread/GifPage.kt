@@ -234,12 +234,14 @@ fun GifPage(onPick: (GifSend) -> Unit, onMake: () -> Unit) {
         loadingMore = false
         if (more is GifAnswer.Page) GifSearch.lists[key] = GifAnswer.Page((page.gifs + more.gifs).distinctBy { it.id }, more.next)
     }
-    app.parley.android.ui.components.GlassHead(c.surface, 64.dp, Modifier.fillMaxSize(), key = key, head = {
-        if (giphy) Column(Modifier.padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            PanelSearch(q, { q = it }, t("thread.gif.search"), Modifier)
-            if (words.isEmpty()) ViewChips(shown) { v -> GifSearch.view = v; q = "" }
+    app.parley.android.ui.components.PanelHead(c.surface, Modifier.fillMaxSize(), key = key, head = {
+        // The same bar as the emoji's and the stickers', then the search.
+        if (giphy) Column {
+            if (words.isEmpty()) SectionBar(VIEWS.keys.toList(), shown, Modifier.padding(top = 6.dp, bottom = 6.dp), { v -> t("thread.gif.$v") }, { v, on -> Icon(VIEWS.getValue(v), if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f) }) { v -> GifSearch.view = v; q = "" }
+            PanelSearch(q, { q = it }, t("thread.gif.search"), Modifier.padding(start = 8.dp, end = 8.dp, top = if (words.isEmpty()) 2.dp else 8.dp, bottom = 6.dp))
         } else Spacer(Modifier.height(4.dp))
-    }) { top ->
+    }) {
+            val top = 0.dp
             val onGiphy = giphy && (words.isNotEmpty() || shown != "yours")
             when {
                 !onGiphy -> YourGifs(top, onPick, onMake)
@@ -299,11 +301,7 @@ private fun By() = Txt(t("thread.gif.powered"), P.type.caption.copy(fontSize = 1
 /** A tile's height for its width, kept between a wide strip and a tall card so the columns stay even. */
 private fun shapeOf(w: Int, h: Int): Float = (if (w > 0 && h > 0) h.toFloat() / w else 0.75f).coerceIn(0.5f, 1.5f)
 
-/** Your GIFs, Trending and Categories: the app's one row of tabs, its lens held and slid as anywhere. */
-@Composable
-private fun ViewChips(shown: String?, onView: (String) -> Unit) = app.parley.android.ui.components.Segmented(
-    listOf("yours" to t("thread.gif.yours"), "trending" to t("thread.gif.trending"), "categories" to t("thread.gif.categories")), shown ?: "", Modifier.fillMaxWidth(), tall = 36.dp, onChoose = onView,
-)
+private val VIEWS = mapOf("yours" to Lucide.clapperboard, "trending" to Lucide.flame, "categories" to Lucide.layoutGrid)
 
 /** The handlers every tile shares: a tap sends, a long press opens its menu (gif-panel.tsx tileHandlers). */
 @OptIn(ExperimentalFoundationApi::class)

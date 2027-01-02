@@ -79,6 +79,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import app.parley.android.ui.components.boundsInto
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import app.parley.android.ParleyApp
@@ -383,21 +385,14 @@ internal fun MoneyPad(digits: Int, modifier: Modifier = Modifier, tall: androidx
 /** The currency an amount is in, and the others to pick from. */
 @Composable
 internal fun CurrencyPicker(currency: String, onPick: (String) -> Unit) {
-    var listing by remember { mutableStateOf(false) }
-    androidx.compose.animation.AnimatedContent(listing, transitionSpec = { fadeIn(tween(180)) togetherWith fadeOut(tween(120)) }, contentAlignment = Alignment.Center, label = "currency") { open ->
-        if (!open) Row(
-            Modifier.height(34.dp).semantics { contentDescription = t("chats.plan.currency") + " " + currency; role = Role.Button }.press(scaleTo = 0.95f) { listing = true }.glass(P.colors, CircleShape).padding(horizontal = 13.dp),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) { app.parley.android.ui.components.CurrencyFlag(currency, 18.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
-        else Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            (listOf(currency) + CURRENCIES.filter { it != currency }).forEach { code ->
-                Row(Modifier.height(34.dp).semantics { selected = code == currency; role = Role.Button }.press(scaleTo = 0.95f) { listing = false; if (code != currency) onPick(code) }.then(if (code == currency) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).padding(start = 9.dp, end = 13.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                    app.parley.android.ui.components.CurrencyFlag(code, 18.dp)
-                    Txt(code, P.type.subhead.copy(fontSize = 13.5.sp), color = if (code == currency) P.colors.metalText else Color.White, weight = FontWeight.SemiBold)
-                }
-            }
-        }
-    }
+    // A menu out of the key, as every other choice is: the row of them opened in the key's own place and squeezed the words beside it to a letter.
+    var at by remember { mutableStateOf(Rect.Zero) }
+    Row(
+        Modifier.boundsInto { at = it }.height(34.dp).semantics { contentDescription = t("chats.plan.currency") + " " + currency; role = Role.Button }
+            .press(scaleTo = 0.95f) { app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec((listOf(currency) + CURRENCIES.filter { it != currency }).map { code -> app.parley.android.ui.components.MenuItem(code, code, checked = code == currency) { onPick(code) } }, anchor = at)) }
+            .glass(P.colors, CircleShape).padding(horizontal = 13.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) { app.parley.android.ui.components.CurrencyFlag(currency, 18.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
 }
 
 internal fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?, onSave: (JSONObject) -> Unit) {

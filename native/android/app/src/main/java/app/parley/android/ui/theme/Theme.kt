@@ -253,6 +253,9 @@ val Black = Dark.copy(
     chrome = Color(0xFF1C1C1C), fresh = Color(0xFFFFFFFF), freshInk = Color(0xFFFFFFFF), badge = Color(0xFFFFFFFF), badgeText = Color(0xFF111111), swipePin = Color(0xFF5A5A5A), swipeMute = Color(0xFF444444),
 )
 
+/** Whether the app's own colour is as good as black: no colour has been chosen. */
+internal val Palette.inked: Boolean get() = maxOf(metalMid.red, metalMid.green, metalMid.blue).let { most -> most < 0.3f && most - minOf(metalMid.red, metalMid.green, metalMid.blue) < 0.08f }
+
 val LocalPalette = androidx.compose.runtime.compositionLocalOf { Light }
 
 /** Reduce motion (Appearance): html[data-reduce-motion] turns movement into a plain cut, so lifts, rises and springs read this. */

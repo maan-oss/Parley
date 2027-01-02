@@ -34,6 +34,7 @@ await open();
 const ids = ["classic", "glass", "ripple", "pulse", "horizon", "telephone", "digital"];
 const row = (id) => page.locator(`[data-ringtone="${id}"]`);
 is((await Promise.all(ids.map((id) => row(id).count()))).every((n) => n === 1), "seven free ringtones");
+is((await page.locator("[data-ringtone-sheet] img, [data-ringtone-sheet] canvas").count()) === 0 && (await row("marimba").count()) === 1, "Plus's are names in a list too, no pictures");
 await page.screenshot({ path: `${OUT}/list.png` });
 for (const id of [...ids.slice(1), "classic"]) {
   const got = page.waitForResponse((r) => r.url().includes(`/ringtones/${id}.m4a`), { timeout: 8000 }).then((r) => r.status(), () => 0);

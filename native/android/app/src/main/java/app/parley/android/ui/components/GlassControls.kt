@@ -170,6 +170,9 @@ fun GlassSwitch(on: Boolean, onChange: ((Boolean) -> Unit)? = null, modifier: Mo
     val act by rememberUpdatedState(onChange)
     val now by rememberUpdatedState(on)
     LaunchedEffect(on) { m.set(on, true); clock.wake() }
+    // What it asked for was a page of its own (a PIN to choose): come back from without an answer, it is as it was.
+    val front = app.parley.android.ui.nav.LocalOnTop.current
+    LaunchedEffect(front) { if (front && !m.held) { m.set(now, true); clock.wake() } }
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     val painter = remember { if (lensAble) LensPainter() else null }
     val face = if (ground == Color.Unspecified) c.glassFace() else ground

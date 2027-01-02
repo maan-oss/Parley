@@ -1,5 +1,7 @@
 package app.parley.android.ui.money
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -113,6 +115,12 @@ import kotlin.math.sqrt
 // other (data/Ledger.kt); Parley moves no money and its server has none of this.
 
 private const val BUBBLES = 9
+/** The light behind the faces: green when more is owed to you, orange when you owe, so which way it goes is seen before it is read. */
+private fun Modifier.glow(ink: Color, strength: Float = 0.2f) = drawBehind {
+    val r = size.width * 0.62f
+    val at = Offset(size.width / 2, size.height * 0.56f)
+    drawCircle(Brush.radialGradient(0f to ink.copy(alpha = strength), 0.45f to ink.copy(alpha = strength * 0.45f), 1f to Color.Transparent, center = at, radius = r), r, at)
+}
 private val FIELD = 236.dp
 /** Green for what is owed to you, orange for what you owe. */
 @Composable private fun inkOf(net: Long): Color = if (net == 0L) P.colors.foreground else if (P.colors.dark) (if (net > 0) IN_DARK else OUT_DARK) else if (net > 0) IN else OUT
@@ -146,7 +154,7 @@ fun MoneyScreen(nav: Navigator, with: String?, chatId: String?) {
         else Everyone(nav, book, if (group != null) book.inGroup(group.id) else book.mine, top, fade, start) { add(listOf(it), null) }
     }
     // The sheets an amount is typed on, over the page.
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.components.Stage) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
+    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.chats.invitePalette(P.colors)) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
 }
 
 // ---------- Everyone ----------
@@ -167,14 +175,15 @@ private fun Everyone(nav: Navigator, book: Book, balances: List<Balance>, top: D
     val short = remember { android.icu.text.DateFormat.getInstanceForSkeleton("MMMd", Fmt.javaLocale) }
     LazyColumn(Modifier.fillMaxSize().then(fade).testTag("money-list"), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = top + 6.dp, bottom = pageFoot() + 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (balances.isEmpty()) item {
-            Column(Modifier.fillMaxWidth().padding(top = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.fillMaxWidth().padding(top = 28.dp).glow(IN, 0.13f), horizontalAlignment = Alignment.CenterHorizontally) {
                 val few = remember { repo.chats.value.filter { it.kind == "direct" && !it.archived && !it.locked && it.screen.isEmpty() && !it.blocked }.mapNotNull { it.otherId }.filter { it.isNotEmpty() && it != repo.me.value?.id }.take(6).map(book::person) }
                 if (few.isNotEmpty()) Field(few.mapIndexed { i, p -> Dot(p, 38f - i * 3) }) { id -> onAdd(few.first { it.id == id }) }
                 Txt(t("chats.money.empty"), P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 16.dp).widthIn(max = 260.dp))
                 MetalKey(t("chats.money.add"), Modifier.padding(top = 20.dp)) { onStart() }
             }
         } else item(key = "top") {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            val light by androidx.compose.animation.animateColorAsState(if (total == 0L) Color.Transparent else inkOf(total), tween(500), label = "light")
+            Column(Modifier.fillMaxWidth().glow(light), horizontalAlignment = Alignment.CenterHorizontally) {
                 Txt(if (here.isEmpty()) t("thread.bill.settled") else t(if (total < 0) "chats.money.youOwe" else "chats.money.owedYou"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, weight = FontWeight.Medium)
                 RollingText(shortPrice(abs(total), cur), P.type.title.copy(fontSize = 54.sp, lineHeight = 62.sp, letterSpacing = (-1.8).sp), inkOf(total))
                 if (owed > 0 && owing > 0) Row(Modifier.padding(top = 4.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -276,7 +285,8 @@ private fun One(nav: Navigator, book: Book, person: Payer, top: Dp, fade: Modifi
     val months = remember(b) { b?.lines.orEmpty().groupBy { month.format(Date(it.at)).replaceFirstChar { ch -> ch.titlecase(Fmt.javaLocale) } } }
     LazyColumn(Modifier.fillMaxSize().then(fade).testTag("money-log"), contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = top + 10.dp, bottom = pageFoot() + 36.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         item(key = "top") {
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            val light by androidx.compose.animation.animateColorAsState(if (net == 0L) Color.Transparent else inkOf(net), tween(500), label = "light")
+            Column(Modifier.fillMaxWidth().glow(light), horizontalAlignment = Alignment.CenterHorizontally) {
                 val arc = remember { Animatable(if (still) done else 0f) }
                 LaunchedEffect(done) { arc.animateTo(done, if (still) tween(1) else Motion.springOf(0.9f, 0f)) }
                 val ink = inkOf(net); val green = inkOf(1)

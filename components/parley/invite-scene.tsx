@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -314,9 +314,16 @@ export function InviteCountdown({ to, className }: { to: number; className?: str
   const { locale } = useI18n();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
+    // Woken just past each second of what is left. A plain one-second timer drifts, and now and then a second was missed.
+    let id = 0;
+    const tick = () => {
+      const t = Date.now();
+      setNow(t);
+      id = window.setTimeout(tick, (((to - t) % 1000) + 1000) % 1000 + 8);
+    };
+    tick();
+    return () => window.clearTimeout(id);
+  }, [to]);
   const left = Math.floor((to - now) / 1000);
   if (left <= 0) return null;
   const parts = [["day", Math.floor(left / 86_400)], ["hour", Math.floor(left / 3600) % 24], ["minute", Math.floor(left / 60) % 60], ["second", left % 60]] as const;

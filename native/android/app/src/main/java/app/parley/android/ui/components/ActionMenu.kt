@@ -177,6 +177,7 @@ object Menus {
         this.spec = short(spec)
         leaving = false
         taken = false
+        chose = false
         shownSeq = ++seq
     }
 
@@ -186,8 +187,10 @@ object Menus {
 
     /** The card fades where it is rather than going back to its key. */
     private var taken by mutableStateOf(false)
+    private var chose = false
     private fun pick(item: MenuItem) {
         taken = item.takes
+        chose = true
         close()
         item.onSelect()
     }
@@ -206,6 +209,18 @@ object Menus {
         if (rows.size <= 7 || rows.any { it.children.isNotEmpty() }) return spec
         val more = MenuItem("more", app.parley.android.data.t("common.more"), app.parley.android.ui.icons.Lucide.ellipsis, divider = true, children = rows.drop(5)) {}
         return MenuSpec(spec.items.filter { it.strip } + rows.take(5) + more, spec.title, spec.anchor, spec.note, spec.top, spec.fromStart, spec.lift)
+    }
+
+    /** A key of metal goes into the menu it opens, and comes out again as that closes. (One of glass is part of the same drop: see `into`.) */
+    internal var solid by mutableStateOf<Pair<Rect, Float>?>(null, androidx.compose.runtime.neverEqualPolicy())
+        private set
+    fun Modifier.goesIn(at: () -> Rect): Modifier = this.graphicsLayer {
+        val (from, k) = solid ?: return@graphicsLayer
+        val me = at()
+        if ((me.center - from.center).getDistance() > 10f * density || me.width > from.width + 16f * density) return@graphicsLayer
+        alpha = (1f - k * 3.2f).coerceIn(0f, 1f)
+        compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha
+        scaleX = 1f + 0.25f * k.coerceIn(0f, 1f); scaleY = scaleX
     }
 
     /** Takes the menu away at once (a fresh start). */
@@ -272,12 +287,16 @@ object Menus {
         val fade = remember { androidx.compose.animation.core.Animatable(1f) }
         LaunchedEffect(leaving) {
             if (!leaving) return@LaunchedEffect
-            if (taken && !still) { fade.animateTo(0f, tween(90)); gone(at); return@LaunchedEffect }
-            // Its choice opened a page: it draws in to the key standing there as that page slides over (Nav.push, KeyMorph).
-            m.away = app.parley.android.ui.nav.KeyMorph.nav?.busy == true
+            // Its choice opened something else (a page with no such key, a drawer, a page over everything): it goes where it is, at once.
+            // Drawn back into a key that was itself leaving, it shrank into nothing.
+            val nav = app.parley.android.ui.nav.KeyMorph.nav
+            val left = chose && nav?.keepsKey != true && (nav?.busy == true || Sheets.open || app.parley.android.ui.chats.PlanOverlay.up)
+            if ((taken || left) && !still) { taken = true; fade.animateTo(0f, tween(110)); gone(at); return@LaunchedEffect }
+            // Or a page that has that key too: it draws in to it as the page slides over (KeyMorph).
+            m.away = nav?.busy == true
             m.go(false, still); clock.wake()
-            var left = 90
-            while (left-- > 0 && !m.fadedOut && !still) androidx.compose.runtime.withFrameNanos { }
+            var most = 90
+            while (most-- > 0 && !m.fadedOut && !still) androidx.compose.runtime.withFrameNanos { }
             gone(at)
         }
         with(density) {
@@ -304,13 +323,14 @@ object Menus {
             LaunchedEffect(panel, ready) {
                 if (!ready || still) return@LaunchedEffect
                 androidx.compose.runtime.snapshotFlow { clock.tick }.collect {
-                    if (taken) { held.keys.forEach { it.into = null }; return@collect }
+                    if (taken) { held.keys.forEach { it.into = null }; solid = null; return@collect }
+                    solid = if (MenuMorph.isKey(anchor, d)) anchor to m.open.value.coerceAtLeast(0f) else null
                     if (held.isEmpty() || leaving) for (p in keysAt(anchor, d)) if (p !in held) held[p] = p.box()
                     held.forEach { (p, box) -> p.into = m.key(panel, box, d) }
                     carried = if (leaving && m.away) m.key(panel, seed, d) else null
                 }
             }
-            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { carried = null; held.keys.forEach { it.into = null } } }
+            androidx.compose.runtime.DisposableEffect(Unit) { onDispose { carried = null; solid = null; held.keys.forEach { it.into = null } } }
             val room = Rect(minOf(panel.left, anchor.left), minOf(panel.top, anchor.top), maxOf(panel.right, anchor.right), maxOf(panel.bottom, anchor.bottom)).inflate(100.dp.toPx())
             Box(Modifier.fillMaxSize()) {
                 Shade(Color.Black.copy(alpha = 0.055f)) { clock.tick; m.open.value.coerceIn(0f, 1f) * fade.value }

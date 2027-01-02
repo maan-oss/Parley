@@ -179,10 +179,7 @@ private fun AlbumGrid(cap: Int, onGranted: (List<Uri>) -> Unit, onRevoked: (List
         if (ready) EmbeddedPhotoPicker(
             state,
             Modifier.fillMaxSize(),
-            embeddedPhotoPickerFeatureInfo = remember(cap) {
-                android.widget.photopicker.EmbeddedPhotoPickerFeatureInfo.Builder()
-                    .setMaxSelectionLimit(cap).setOrderedSelection(true).setThemeNightMode(android.content.res.Configuration.UI_MODE_NIGHT_YES).build()
-            },
+            embeddedPhotoPickerFeatureInfo = remember(cap) { EmbeddedGallery.look(cap, true) },
         )
     }
 }

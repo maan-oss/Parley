@@ -343,9 +343,9 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 }
             }
             if (alone) Box(Modifier.padding(end = sideRoom)) { androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-                app.parley.android.ui.settings.MeltingPhoto(faceName, chat.hue, facePhoto, hero, photoTop, ::scrolled, pull) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
+                app.parley.android.ui.settings.MeltingPhoto(faceName, chat.hue, facePhoto, hero, photoTop, ::scrolled, pull, scroller = pageScroll) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             } }
-            Column(Modifier.fillMaxSize().padding(end = sideRoom).nestedScroll(pull).glassTop(c, shown = { scrolled() / 60.dp.toPx() - 1f }) { (top + 58.dp).toPx() }.verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
+            Column(Modifier.fillMaxSize().padding(end = sideRoom).nestedScroll(pull).glassTop(c, shown = { scrolled() / 40.dp.toPx() - 3.4f }) { (top + 58.dp).toPx() }.verticalScroll(pageScroll).navigationBarsPadding().padding(bottom = 40.dp)) {
             // Whoever may change the banner taps it, or picks it in ⋯.
             Box(Modifier.fillMaxWidth().height(photoTop).then(if (isGroup && canEditInfo) Modifier.press(scaleTo = 1f) { pictureMenu("banner") } else if (banner.isNotEmpty()) Modifier.press(scaleTo = 1f) { app.parley.android.ui.components.Overlays.show { app.parley.android.ui.thread.PhotoViewer(banner) { app.parley.android.ui.components.Overlays.close() } } } else Modifier))
             Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -360,9 +360,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                     // What sits on the photo's edge isn't part of the picture: gone as it starts to melt or open.
                     Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - scrolled() / 24.dp.toPx()).coerceIn(0f, 1f) * (1f - pull.open * 6f).coerceIn(0f, 1f) }) {
                         if (alone && (here || presence.isNotEmpty())) PresenceDot(presence, hero)
-                        if (isGroup && canEditInfo) Box(Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { pictureMenu("photo") }, contentAlignment = Alignment.Center) {
-                            Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
-                        }
+                        if (isGroup && canEditInfo) app.parley.android.ui.components.CameraKey(t("media.photo.take"), Modifier.align(Alignment.BottomEnd).offset(10.dp, 10.dp), 38.dp) { pictureMenu("photo") }
                     }
                 }
                 // The name's own room; the name itself is drawn once, over the page, and docks between the keys.

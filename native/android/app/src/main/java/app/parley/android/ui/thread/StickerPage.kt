@@ -65,6 +65,8 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
@@ -429,10 +431,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     val searchRow: @Composable () -> Unit = { PanelSearch(q, { q = it }, t("thread.sticker.search"), Modifier.padding(start = 2.dp, end = 2.dp, top = 8.dp, bottom = 2.dp)) }
     val tiles = remember { PeekTiles() }
     androidx.compose.runtime.CompositionLocalProvider(LocalPeekTiles provides tiles) {
-    val stuck by remember(sections) { derivedStateOf { val u = list.under(); if (u == null || u.index < 1 || u.offset > -4) null else sections.getOrNull(u.index - 1) } }
-    app.parley.android.ui.components.GlassHead(c.surface, foot, Modifier.fillMaxSize().peeks(tiles), key = topic to (results == null), under = if (topic == null && results == null) 14.dp else 0.dp, head = { Column {
+    app.parley.android.ui.components.PanelHead(c.surface, Modifier.fillMaxSize().peeks(tiles), key = topic to (results == null), head = { Column {
         if (results == null) {
-            SectionBar(tabs, active, Modifier.padding(top = 6.dp, bottom = 6.dp)) { s ->
+            SectionBar(tabs, active, Modifier.padding(top = 6.dp, bottom = 6.dp), ::sectionName, { s, on -> StickerTab(s, on) }) { s ->
                 if (s in StickerTrends.topics) { topic = s; return@SectionBar }
                 topic = null
                 val at = sections.indexOf(s)
@@ -442,9 +443,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     try { list.scrollToItem(at + 1) } finally { delay(60); jumping = null }
                 }
             }
-            SectionHeading(if (topic == null) stuck?.let { sectionName(it) } else null)
         }
-    } }) { top ->
+    } }) {
+        val top = 0.dp
         val heading = P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp)
         if (results != null) {
             LazyColumn(Modifier.fillMaxSize().browses(onBrowse), contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top, bottom = foot)) {
@@ -455,9 +456,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                     } else Box(Modifier.padding(top = 6.dp)) { Grid(results.map { Cell(it.id, it.id, null) }) { cell -> StickerCell(cell, tick, onPick) } }
                 }
             }
-            return@GlassHead
+            return@PanelHead
         }
-        topic?.let { k -> TrendPage(k, top, onPick, onBrowse, Modifier.fillMaxSize()); return@GlassHead }
+        topic?.let { k -> TrendPage(k, top, onPick, onBrowse, Modifier.fillMaxSize()); return@PanelHead }
         LazyColumn(Modifier.fillMaxSize().browses(onBrowse), state = list, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, top = top, bottom = foot)) {
             // The search is the first thing in the list, and goes up with it.
             item(key = "search") { searchRow() }
@@ -575,7 +576,7 @@ private fun CreateTile(onCreate: () -> Unit) {
  * sets marked with Plus's gem; a soft pill slides under the one the list is on.
  */
 @Composable
-private fun SectionBar(sections: List<String>, active: String, modifier: Modifier, onJump: (String) -> Unit) {
+internal fun SectionBar(sections: List<String>, active: String, modifier: Modifier, name: (String) -> String, face: @Composable (String, Boolean) -> Unit, onJump: (String) -> Unit) {
     val c = P.colors
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val gap = 2.dp
@@ -597,28 +598,34 @@ private fun SectionBar(sections: List<String>, active: String, modifier: Modifie
             for (s in sections) {
                 val on = s == active
                 Box(
-                    Modifier.width(w).height(34.dp).clip(CircleShape).semantics { contentDescription = sectionName(s) }.press(scaleTo = 0.94f) { onJump(s) },
+                    Modifier.width(w).height(34.dp).clip(CircleShape).semantics { contentDescription = name(s); role = androidx.compose.ui.semantics.Role.Tab; selected = on }.press(scaleTo = 0.94f, role = androidx.compose.ui.semantics.Role.Tab) { onJump(s) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    when (s) {
-                        RECENT -> Icon(Lucide.clock3, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
-                        TRENDING -> Icon(Lucide.flame, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
-                        in StickerTrends.topics -> Icon(CATEGORY_ICONS[s]!!, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
-                        YOURS -> Icon(Lucide.sticker, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
-                        else -> {
-                            val pack = Stickers.packs.firstOrNull { it.id == s }
-                            Box(Modifier.size(22.dp)) {
-                                if (pack != null) app.parley.android.ui.settings.SiteArt(StickerArt.stillPath(pack.icon), Modifier.size(22.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (on) 1f else 0.75f })
-                                if (pack?.plus == true) Box(
-                                    Modifier.align(Alignment.BottomEnd).offset(x = 5.dp, y = 3.dp).size(15.dp).clip(CircleShape).background(c.surface),
-                                    contentAlignment = Alignment.Center,
-                                ) { Icon(Lucide.gem, c.foreground, size = 10.dp, stroke = 2.3f) }
-                            }
-                        }
-                    }
+                    face(s, on)
                 }
             }
         }
+        }
+    }
+}
+
+@Composable
+private fun StickerTab(s: String, on: Boolean) {
+    val c = P.colors
+    when (s) {
+        RECENT -> Icon(Lucide.clock3, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+        TRENDING -> Icon(Lucide.flame, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+        in StickerTrends.topics -> Icon(CATEGORY_ICONS[s]!!, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+        YOURS -> Icon(Lucide.sticker, if (on) c.foreground else c.mutedForeground, size = 17.dp, stroke = 1.9f)
+        else -> {
+            val pack = Stickers.packs.firstOrNull { it.id == s }
+            Box(Modifier.size(22.dp)) {
+                if (pack != null) app.parley.android.ui.settings.SiteArt(StickerArt.stillPath(pack.icon), Modifier.size(22.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = if (on) 1f else 0.75f })
+                if (pack?.plus == true) Box(
+                    Modifier.align(Alignment.BottomEnd).offset(x = 5.dp, y = 3.dp).size(15.dp).clip(CircleShape).background(c.surface),
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Lucide.gem, c.foreground, size = 10.dp, stroke = 2.3f) }
+            }
         }
     }
 }

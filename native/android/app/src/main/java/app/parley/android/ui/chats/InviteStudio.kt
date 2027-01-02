@@ -100,11 +100,7 @@ import kotlin.math.min
 internal object InviteStudio {
     private val TABS = listOf("background" to "chats.plan.background", "effects" to "calls.effects.title", "opening" to "chats.plan.opening", "music" to "status.music.title", "text" to "status.compose.mode.text", "link" to "chats.plan.linkPreview")
     val SHADES = listOf("#d81e3a", "#f0457c", "#f58f2a", "#f3c644", "#2f9e5b", "#1f9aa8", "#2f6fe0", "#7a48d6", "#a2623a", "#f4efe6", "#23232a")
-    /** The invite at its own size, over everything, when it is being tried. */
-    private var full by mutableStateOf<Pair<PlanDraft, InviteMusic>?>(null)
-
     fun open(d: PlanDraft, id: String?, key: String?, onCamera: () -> Unit, onPhotos: () -> Unit) {
-        full = null
         InviteSheets.show(t("chats.plan.design"), done = t("common.done"), onDone = {}, fixed = true) { _ -> Studio(d, id, key, onCamera, onPhotos) }
     }
 
@@ -119,10 +115,10 @@ internal object InviteStudio {
         Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
             if (tab == "link") LinkPicture(d, id)
             else {
-                Phone(high) { if (full == null) key(run) { Stage(d, sealed = run > 0 && d.style?.open.let { it != null && it != "none" }, after = 1100) } }
+                Phone(high) { key(run) { Stage(d, sealed = run > 0 && d.style?.open.let { it != null && it != "none" }, after = 1100) } }
                 Column(Modifier.align(Alignment.BottomCenter).offset(x = high * (390f / 720f) / 2 + 36.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (music.has) Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.9f) { if (music.on) music.stop() else music.play() }, contentAlignment = Alignment.Center) { MusicBars(music.on) }
-                    Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("media.viewer.play") }.press(scaleTo = 0.9f, haptic = true) { music.stop(); full = d to music }, contentAlignment = Alignment.Center) { Icon(Lucide.play, Color.White, size = 18.dp, stroke = 2.1f) }
+                    Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("media.viewer.play") }.press(scaleTo = 0.9f, haptic = true) { run++; if (music.has) music.play() }, contentAlignment = Alignment.Center) { Icon(Lucide.play, Color.White, size = 18.dp, stroke = 2.1f) }
                 }
             }
         }
@@ -199,22 +195,6 @@ internal object InviteStudio {
                 }
             }
             if (sealed) InviteSeal(invite, name.trim().split(Regex("\\s+")).first(), { PlanFace(name, me?.hue ?: 250, null, 92.dp, src = me?.photo.orEmpty()) }, d.hello, waxOf(d.wax, name), d.font, after) { invite.open(); onOpen() }
-        }
-    }
-
-    /** The invite as someone opening its link meets it, over the whole screen. */
-    @Composable
-    fun Full() {
-        val (d, music) = full ?: return
-        val close = { music.stop(); full = null }
-        androidx.activity.compose.BackHandler { close() }
-        val came = remember { Animatable(0f) }
-        LaunchedEffect(Unit) { came.animateTo(1f, tween(220)) }
-        val top = with(androidx.compose.ui.platform.LocalDensity.current) { androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(this).toDp() }
-        Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { } }.graphicsLayer { alpha = came.value }.background(Color.Black)) {
-            Stage(d, sealed = d.style?.open.let { it != null && it != "none" }, after = null) { music.play() }
-            LaunchedEffect(Unit) { if (d.style?.open.let { it == null || it == "none" }) music.play() }
-            Box(Modifier.align(Alignment.TopEnd).padding(top = top + 10.dp, end = 14.dp).size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("common.close") }.press(scaleTo = 0.9f) { close() }, contentAlignment = Alignment.Center) { Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2.2f) }
         }
     }
 
@@ -397,7 +377,7 @@ internal object InviteStudio {
             val p = player ?: return@LaunchedEffect
             if (!playing) { p.pause(); return@LaunchedEffect }
             p.seekTo((start * 1000).toLong()); p.play()
-            while (true) { app.parley.android.ui.theme.FastScreen.frame(); at = p.currentPosition / 1000.0; if (at >= start + span || p.playbackState == androidx.media3.common.Player.STATE_ENDED) p.seekTo((start * 1000).toLong()) }
+            while (true) { androidx.compose.animation.core.withInfiniteAnimationFrameNanos { }; at = p.currentPosition / 1000.0; if (at >= start + span || p.playbackState == androidx.media3.common.Player.STATE_ENDED) p.seekTo((start * 1000).toLong()) }
         }
         Column(Modifier.fillMaxWidth().glass(P.colors, RoundedCornerShape(22.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

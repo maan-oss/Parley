@@ -2172,6 +2172,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
     var lastTyping by remember { mutableLongStateOf(0L) }
     // The sticker panel opens in the keyboard's place (and the keyboard in its place), as WhatsApp's does.
     var panel by remember { mutableStateOf(false) }
+    var bigPanel by remember { mutableStateOf(false) }
+    LaunchedEffect(panel) { if (!panel) bigPanel = false }
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     val typeHere = remember { androidx.compose.ui.focus.FocusRequester() }
     typeHereRef[0] = typeHere
@@ -2394,12 +2396,20 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     }
                     val canSend = text.isNotBlank() || (staged.isNotEmpty() && editing == null)
                     // One key: its metal stays, and only the mark on it turns from the microphone to the arrow (or the tick), and back.
-                    val face = if (recording) 3 else if (editing != null && canSend) 2 else if (canSend) 1 else 0
+                    // With the emoji, GIFs and stickers open it is an arrow, which opens them out to nearly the whole screen and back; with words to
+                    // send the arrow stands beside it.
+                    val opens = panel && !recording
+                    val face = if (recording) 3 else if (editing != null && canSend) 2 else if (canSend) 1 else if (opens) 5 else 0
+                    val turned by animateFloatAsState(if (bigPanel) 180f else 0f, Motion.springOf(0.34f), label = "arrow")
+                    val widen = { feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); bigPanel = !bigPanel }
+                    androidx.compose.animation.AnimatedVisibility(opens && canSend, enter = androidx.compose.animation.fadeIn(androidx.compose.animation.core.tween(140)) + androidx.compose.animation.expandHorizontally(Motion.springOf(0.3f)), exit = androidx.compose.animation.fadeOut(androidx.compose.animation.core.tween(90)) + androidx.compose.animation.shrinkHorizontally(Motion.springOf(0.3f))) {
+                        Box(Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t(if (bigPanel) "thread.text.less" else "thread.text.more"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.9f) { widen() }, contentAlignment = Alignment.Center) { Icon(Lucide.chevronUp, c.mutedForeground, Modifier.graphicsLayer { rotationZ = turned }, size = 22.dp, stroke = 2f) }
+                    }
                         val held = face == 0 || rs.phase == RecPhase.Held
                         val direct = repo.chat(chatId)?.let { it.kind == "direct" && it.otherId != repo.me.value?.id } == true
                         Box(
                             Modifier.size(40.dp).metal(c, CircleShape)
-                                .semantics { contentDescription = when (face) { 2 -> t("thread.composer.saveEdit"); 1, 3 -> t("thread.composer.send"); else -> t(if (rs.note) "thread.videoNote.record" else "thread.voice.record") }; role = androidx.compose.ui.semantics.Role.Button }
+                                .semantics { contentDescription = when (face) { 5 -> t(if (bigPanel) "thread.text.less" else "thread.text.more"); 2 -> t("thread.composer.saveEdit"); 1, 3 -> t("thread.composer.send"); else -> t(if (rs.note) "thread.videoNote.record" else "thread.voice.record") }; role = androidx.compose.ui.semantics.Role.Button }
                                 .then(
                                     if (held && editing == null) Modifier.recordKey(rs, canNote, begin = { locked -> allowed() && begin(locked) }, send = sendVoice, drop = dropVoice)
                                     else Modifier.combinedClickable(
@@ -2414,15 +2424,15 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                                         }) else null,
                                     ) {
                                         feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        if (face == 3) { if (recording) sendVoice() } else if (face != 0) sendWords()
+                                        if (face == 5) bigPanel = !bigPanel else if (face == 3) { if (recording) sendVoice() } else if (face != 0) sendWords()
                                     },
                                 ),
                             contentAlignment = Alignment.Center,
                         ) {
-                            for ((f, icon) in listOf(0 to Lucide.mic, 4 to Lucide.video, 1 to app.parley.android.ui.icons.Glyphs.send, 2 to Lucide.check)) {
+                            for ((f, icon) in listOf(5 to Lucide.chevronUp, 0 to Lucide.mic, 4 to Lucide.video, 1 to app.parley.android.ui.icons.Glyphs.send, 2 to Lucide.check)) {
                                 val here = f == (if (face == 3) 1 else if (face == 0 && rs.note) 4 else face)
                                 val on by animateFloatAsState(if (here) 1f else 0f, Motion.springOf(0.32f), label = "keyFace")
-                                if (here || on > 0.01f) Icon(icon, c.metalText, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.6f * on - 0.6f).coerceIn(0f, 1f); val s = 0.4f + 0.6f * on; scaleX = s; scaleY = s; rotationZ = (if (f == 0 || f == 4) 50f else -50f) * (1f - on) }, size = if (f == 0 || f == 4) 20.dp else 18.dp, stroke = if (f == 0 || f == 4) 1.9f else 2f)
+                                if (here || on > 0.01f) Icon(icon, c.metalText, Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1.6f * on - 0.6f).coerceIn(0f, 1f); val s = 0.4f + 0.6f * on; scaleX = s; scaleY = s; rotationZ = (if (f == 0 || f == 4) 50f else -50f) * (1f - on) + (if (f == 5) turned else 0f) }, size = if (f == 5) 22.dp else if (f == 0 || f == 4) 20.dp else 18.dp, stroke = if (f == 0 || f == 4) 1.9f else 2f)
                             }
                         }
                 }
@@ -2447,6 +2457,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             pillAt = pillAt,
             replyTo = replyTo?.id,
             onSent = { panel = false; onCancelReply() },
+            big = bigPanel,
         )
     }
 }

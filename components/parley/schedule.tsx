@@ -916,18 +916,18 @@ function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { va
   const cells: (number | null)[] = [...Array.from({ length: lead }, () => null), ...Array.from({ length: daysIn }, (_, i) => new Date(start.getFullYear(), start.getMonth(), i + 1).getTime())];
 
   return (
-    <div className="px-3 pt-1 pb-3">
-      <div className="flex items-center gap-1 px-1 pb-1">
+    <div className="px-2 pt-0.5 pb-2">
+      <div className="flex items-center gap-1 px-1">
         <p className="min-w-0 flex-1 truncate ps-1 text-[14.5px] font-semibold" aria-live="polite">{title}</p>
         <IconButton label={t("thread.schedule.prevMonth")} icon={ChevronLeft} mirror tone="ghost" size="sm" disabled={!canBack} onClick={() => setMonth((m) => addMonths(m, -1))} />
         <IconButton label={t("thread.schedule.nextMonth")} icon={ChevronRight} mirror tone="ghost" size="sm" disabled={!canOn} onClick={() => setMonth((m) => addMonths(m, 1))} />
       </div>
       <div className="grid grid-cols-7 text-center" aria-hidden>
         {heads.map((h, i) => (
-          <span key={i} className="py-1.5 text-[11.5px] font-semibold text-muted-foreground">{h}</span>
+          <span key={i} className="py-1 text-[11px] font-semibold text-muted-foreground">{h}</span>
         ))}
       </div>
-      <div className="grid grid-cols-7 gap-y-1" role="group" aria-label={title}>
+      <div className="grid grid-cols-7" role="group" aria-label={title}>
         {cells.map((d, i) => {
           if (d === null) return <span key={`b-${i}`} />;
           const off = d < earliest || d > last || (allowed ? !allowed(d) : false);
@@ -942,7 +942,7 @@ function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { va
                 aria-label={longDay.format(d)}
                 onClick={() => onPick(d)}
                 className={cn(
-                  "relative grid size-10 place-items-center rounded-full text-[14.5px] tabular-nums transition-[background-color,transform] duration-150 active:scale-[0.92] disabled:pointer-events-none",
+                  "relative my-px grid size-9 place-items-center rounded-full text-[14.5px] tabular-nums transition-[background-color,transform] duration-150 active:scale-[0.92] disabled:pointer-events-none",
                   on ? "metal font-semibold" : off ? "text-muted-foreground/40" : "hover:bg-foreground/[0.06]",
                   isToday && !on && "font-semibold ring-1 ring-foreground/25 ring-inset",
                 )}

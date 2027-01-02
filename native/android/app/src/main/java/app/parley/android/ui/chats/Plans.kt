@@ -1435,7 +1435,7 @@ object PlanComposer {
         InviteSheets.show(t("chats.plan.giftTitle"), done = t("common.done")) { _ ->
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 val sets = LetterArt.sets
-                Box(Modifier.height(112.dp).padding(top = 6.dp), contentAlignment = Alignment.Center) {
+                Box(Modifier.fillMaxWidth().height(112.dp).padding(top = 6.dp), contentAlignment = Alignment.Center) {
                     Letter(sets[1], 118.dp, Modifier.graphicsLayer { translationX = -74.dp.toPx(); translationY = 7.dp.toPx(); rotationZ = -11f })
                     Letter(sets[2], 118.dp, Modifier.graphicsLayer { translationX = 74.dp.toPx(); translationY = 5.dp.toPx(); rotationZ = 10f })
                     Letter(sets[0], 136.dp, Modifier.graphicsLayer { rotationZ = -2f })
@@ -1445,7 +1445,7 @@ object PlanComposer {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         val head = P.type.body.copy(fontSize = 16.sp)
                         Row(Modifier.fillMaxWidth().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Txt(t("chats.plan.giftWays"), head, color = Color.White, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(end = 12.dp))
+                            Txt(t("chats.plan.giftWays"), head, color = Color.White, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f).padding(end = 12.dp))
                             CurrencyPicker(d.giftCur) { d.giftCur = it }
                         }
                         GiftLines(d.giftWays, d.giftWay, { d.giftWay = it }, t("chats.plan.payToHint"), GIFT_WAYS, 200, "gift-way")
@@ -1518,7 +1518,6 @@ object PlanComposer {
                     }
                 }
                 InviteSheets.Host(PlanTint.of(s.d.cover, s.d.photo))
-                InviteStudio.Full()
             }
         }
     }

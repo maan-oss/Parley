@@ -138,7 +138,7 @@ class FixShots {
         val (r, _) = chat()
         open(r)
         tap(compose.onAllNodesWithContentDescription(t("thread.composer.emoji")).onLast()); settle(1500); shot("emoji-0")
-        tap(compose.onAllNodesWithText("\uD83D\uDE00", useUnmergedTree = true).onFirst()); settle(900); shot("emoji-1")
+        tap(compose.onAllNodesWithContentDescription(t("thread.emoji.insert", "emoji" to "\uD83D\uDE00")).onFirst()); settle(900); shot("emoji-1")
         tap(compose.onAllNodesWithText(t("thread.emoji.gifs"), useUnmergedTree = true).onLast()); settle(900); shot("emoji-2")
     }
 

@@ -368,10 +368,8 @@ fun ProfileCard() {
                 Box(Modifier.size(100.dp).onGloballyPositioned { face = it.boundsInWindow() }.viewerSource(me?.photo.orEmpty(), 50.dp).press(scaleTo = 0.96f) { if (me?.photo.isNullOrEmpty()) menu("photo", face) else look("photo") }) {
                     app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
                 }
-                Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) {
-                    if (busy == "photo") Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) }
-                    else app.parley.android.ui.components.CircleButton(Lucide.camera, t("media.photo.take"), dark = true) { menu("photo", null) }
-                }
+                if (busy == "photo") Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) { Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) } }
+                else app.parley.android.ui.components.CameraKey(t("media.photo.take"), Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp), 42.dp) { menu("photo", null) }
             }
             Spacer(Modifier.height(14.dp))
             EditableLine(me?.name ?: "", t("settings.profile.editName"), null, P.type.title.copy(fontSize = 26.sp, lineHeight = 32.5.sp, letterSpacing = (-0.52).sp), FontWeight.Bold, c.foreground, 40) { name ->

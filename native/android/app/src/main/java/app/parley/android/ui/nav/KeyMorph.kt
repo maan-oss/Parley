@@ -127,10 +127,8 @@ private fun Piece(nav: Navigator, top: Route, info: KeyMorph.Key, chat: KeyMorph
         },
         contentAlignment = Alignment.Center,
     ) {
-        // Each screen's glass bends what is behind it there; the one gives way to the other.
-        // (One over the other whole was twice as white as either, and jumped as the move ended.)
-        CompositionLocalProvider(LocalGlassSource provides chat.glass) { Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - over(nav.shownFor(top) - 0.18f) }.liquidGlass(c, shape)) }
-        CompositionLocalProvider(LocalGlassSource provides info.glass) { Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = over(nav.shownFor(top) + 0.1f) }.liquidGlass(c, shape)) }
+        // While they move they are plain milky glass: bending two moving pages in six pieces at once was most of what the slide cost.
+        CompositionLocalProvider(LocalGlassSource provides null) { Box(Modifier.fillMaxSize().liquidGlass(c, shape)) }
         for ((of, isInfo) in listOf(chat to false, info to true)) {
             if (same && !isInfo) continue
             val r = of.rest() ?: continue

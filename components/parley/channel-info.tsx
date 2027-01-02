@@ -153,6 +153,21 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
         ...(channel.following ? [{ key: "leave", label: t("channels.leave"), icon: LogOut, danger: true, onSelect: () => onAsk("unfollow") }] : []),
       ];
 
+  // What may be said under its posts and how long they stay: on its page, and where it is edited.
+  const rules = (
+    <>
+      {owner && <Row icon={MessageCircle} title={t("channels.info.comments")} trailing={<Switch checked={channel.comments} onChange={(on) => set("comments", on, () => setChannelComments(channel.id, on))} label={t("channels.info.allowComments")} />} />}
+      {channel.comments && (
+        <div onClick={(e) => at(e, "slow")} data-channel-slow>
+          <Row icon={Timer} title={t("groups.slowMode.label")} value={channel.slow ? spanText(channel.slow, locale, "short") : t("channels.info.slowOff")} onClick={() => {}} />
+        </div>
+      )}
+      <div onClick={(e) => at(e, "keep")} data-channel-keep>
+        <Row icon={TimerReset} title={t("channels.info.autoDelete")} value={channel.keep ? spanText(channel.keep, locale) : t("channels.info.slowOff")} onClick={() => {}} />
+      </div>
+    </>
+  );
+
   return (
     <>
       <div data-scroll-page className="no-scrollbar relative min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain" data-channel-page>
@@ -216,19 +231,7 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
               {owner && <Row icon={channel.visibility === "link" ? Lock : Globe2} title={t("channels.create.type")} value={channel.visibility === "link" ? t("channels.create.private") : t("channels.create.public")} onClick={() => setSheet("type")} />}
             </Group>
           )}
-          {runs && (
-            <Group className="mb-0">
-              {owner && <Row icon={MessageCircle} title={t("channels.info.comments")} trailing={<Switch checked={channel.comments} onChange={(on) => set("comments", on, () => setChannelComments(channel.id, on))} label={t("channels.info.allowComments")} />} />}
-              {channel.comments && (
-                <div onClick={(e) => at(e, "slow")} data-channel-slow>
-                  <Row icon={Timer} title={t("groups.slowMode.label")} value={channel.slow ? spanText(channel.slow, locale, "short") : t("channels.info.slowOff")} onClick={() => {}} />
-                </div>
-              )}
-              <div onClick={(e) => at(e, "keep")} data-channel-keep>
-                <Row icon={TimerReset} title={t("channels.info.autoDelete")} value={channel.keep ? spanText(channel.keep, locale) : t("channels.info.slowOff")} onClick={() => {}} />
-              </div>
-            </Group>
-          )}
+          {runs && <Group className="mb-0">{rules}</Group>}
           {(!!posts?.length || staff) && (
             <Group className="mb-0">
               {!!posts?.length && <Row icon={CalendarDays} title={t("channels.info.calendar")} onClick={() => setSheet("calendar")} />}
@@ -255,7 +258,18 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
         }
       />
       <ChannelQr open={sheet === "qr"} onClose={shut} channel={channel} />
-      <EditChannelSheet open={sheet === "edit"} channel={channel} onClose={shut} onPatch={onPatch} />
+      <EditChannelSheet
+        open={sheet === "edit"}
+        channel={channel}
+        onClose={shut}
+        onPatch={onPatch}
+        more={
+          <Group className="mb-0">
+            {rules}
+            <Row icon={ShieldCheck} title={t("channels.info.admins")} onClick={() => setSheet("admins")} />
+          </Group>
+        }
+      />
       <TypeSheet open={sheet === "type"} channel={channel} onClose={shut} onPatch={onPatch} />
       <KeepSheet open={sheet === "keep"} days={Math.max(1, Math.round(channel.keep / 86_400)) || 3} onClose={shut} onSave={(days) => set("keep", days * 86_400, () => setChannelKeep(channel.id, days * 86_400))} />
       <FollowersSheet open={sheet === "followers"} channel={channel} onClose={shut} onPatch={onPatch} />
@@ -274,12 +288,15 @@ function PageBody({ channel, similar = [], posts = null, onClose, onSearch, onSh
   );
 }
 
-// The channel's picture, name and description, changed by its owner.
-function EditChannelSheet({ open, channel, onClose, onPatch }: { open: boolean; channel: Channel; onClose: () => void; onPatch: (patch: Partial<Channel>) => void }) {
+// All there is to change about a channel, in one place: its picture, name and description, who can find it, and its rules (`more`).
+function EditChannelSheet({ open, channel, onClose, onPatch, more }: { open: boolean; channel: Channel; onClose: () => void; onPatch: (patch: Partial<Channel>) => void; more: ReactNode }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const [name, setName] = useState(channel.name);
   const [description, setDescription] = useState(channel.description);
+  const [visibility, setVisibility] = useState(channel.visibility);
+  const [link, setLink] = useState(channel.link ?? "");
+  const [ok, setOk] = useState(true);
   const [busy, setBusy] = useState(false);
   const [was, setWas] = useState(open);
   if (open !== was) {
@@ -287,14 +304,35 @@ function EditChannelSheet({ open, channel, onClose, onPatch }: { open: boolean; 
     if (open) {
       setName(channel.name);
       setDescription(channel.description);
+      setVisibility(channel.visibility);
+      setLink(channel.link ?? "");
+      setOk(true);
     }
   }
+  const said = name.trim() !== channel.name || description.trim() !== channel.description;
+  const moved = visibility !== channel.visibility || (visibility === "discoverable" && link !== (channel.link ?? ""));
   const save = async () => {
     setBusy(true);
-    const res = await answered(() => editChannelAction(channel.id, { name, description }));
+    const res = await answered(async () => {
+      if (said) {
+        const done = await editChannelAction(channel.id, { name, description });
+        if (!done.ok) return done;
+        onPatch({ name: name.trim(), description: description.trim() });
+      }
+      if (visibility !== channel.visibility) {
+        const done = await setChannelVisibility(channel.id, visibility);
+        if (!done.ok) return done;
+        onPatch({ visibility, ...(visibility === "link" ? { link: undefined } : {}) });
+      }
+      if (visibility === "discoverable" && link !== (channel.link ?? "")) {
+        const done = await editChannelAction(channel.id, { link });
+        if (!done.ok) return done;
+        onPatch({ link: link || undefined });
+      }
+      return { ok: true as const };
+    });
     setBusy(false);
     if (!res.ok) return toast(errorText(res));
-    onPatch({ name: name.trim(), description: description.trim() });
     onClose();
   };
   return (
@@ -323,7 +361,9 @@ function EditChannelSheet({ open, channel, onClose, onPatch }: { open: boolean; 
         </div>
         <FloatField id="channel-edit-name" value={name} onChange={setName} maxLength={CHANNEL_NAME_MAX} label={t("channels.create.name")} dir="auto" />
         <FloatField id="channel-edit-description" multiline rows={3} value={description} onChange={setDescription} maxLength={CHANNEL_DESCRIPTION_MAX} label={t("channels.create.description")} dir="auto" />
-        <Button className="w-full" disabled={busy || !name.trim() || (name === channel.name && description === channel.description)} onClick={() => void save()}>
+        <ChannelTypeEditor visibility={visibility} onVisibility={setVisibility} link={link} onLink={setLink} onOk={setOk} channelId={channel.id} />
+        {more}
+        <Button className="w-full" disabled={busy || !name.trim() || !(said || moved) || (visibility === "discoverable" && !!link && !ok)} onClick={() => void save()}>
           {t("common.save")}
         </Button>
       </div>

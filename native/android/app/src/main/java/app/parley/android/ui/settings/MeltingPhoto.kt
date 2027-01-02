@@ -1,5 +1,6 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.ui.layout.onSizeChanged
 import android.graphics.Bitmap
 import android.graphics.RenderEffect
@@ -147,9 +148,10 @@ private fun dropAt(hole: CameraHole, restY: Float, restR: Float, scroll: Float, 
     // It follows the page until the camera has hold of it, then is taken in a little quicker than the page moves.
     val far = (restY - hole.y) * 0.94f
     val p = ramp(scroll, 0f, far)
-    val pull = smooth(ramp(p, 0.55f, 1f))
+    val pull = smooth(ramp(p, 0.7f, 1f))
     val y = mix(restY - scroll, hole.y, pull)
-    val r = mix(restR, hole.round * 0.5f, ramp(p, 0.12f, 1f).pow(1.35f))
+    // It grows small from the first touch, evenly with the finger, and is a bead by the time the camera takes it.
+    val r = mix(restR, hole.round * 0.62f, p.pow(1.12f))
     return Drop(mix(restX(hole), hole.x, pull), y, r, p, 30f * dp)
 }
 
@@ -196,7 +198,7 @@ half4 main(float2 p) {
     float dark = clamp(near * min(1.0, ink * 2.2) + smoothstep(0.45, 0.95, ink), 0.0, 1.0);
     // The camera itself is always black.
     dark = max(dark, 1.0 - smoothstep(-0.5, 1.0, rim));
-    if (a > 0.0) dark = max(dark, smoothstep(0.0, join * 0.35, a) * min(1.0, ink * 3.0));
+    if (a > 0.0) dark = max(dark, smoothstep(0.0, join * 0.22, a) * min(1.0, ink * 6.0));
     return half4(rgb * half(1.0 - dark), 1.0) * half(cover);
 }
 """
@@ -224,7 +226,7 @@ private class Melt {
  * (0.5 a round one, a person's or a group's; 0.41 a channel's), and `face` draws it where it isn't a plain Avatar.
  */
 @Composable
-internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restTop: Dp, scrolled: () -> Float, pull: HeroPull, grown: () -> Float = { 0f }, corner: Float = 0.5f, face: (@Composable () -> Unit)? = null, pictureFoot: () -> Float) {
+internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restTop: Dp, scrolled: () -> Float, pull: HeroPull, grown: () -> Float = { 0f }, corner: Float = 0.5f, face: (@Composable () -> Unit)? = null, scroller: androidx.compose.foundation.gestures.ScrollableState? = null, pictureFoot: () -> Float) {
     val view = LocalView.current
     val density = LocalDensity.current.density
     val melt = remember { if (Build.VERSION.SDK_INT >= 33) runCatching { Melt() }.getOrNull() else null }
@@ -239,6 +241,17 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
     var hole by remember { mutableStateOf<CameraHole?>(null) }
     fun camera(width: Float) = hole?.takeIf { !it.real || abs(it.x - width / 2f) < 40f * density } ?: Camera.of(view, width, density).also { hole = it }
     LaunchedEffect(view) { hole = null }
+    // Let go of half way in, it goes the rest of the way, or back out: never left hanging under the camera.
+    if (scroller != null) LaunchedEffect(scroller, restY) {
+        androidx.compose.runtime.snapshotFlow { scroller.isScrollInProgress }.collect { going ->
+            val s = scrolled()
+            if (going || s <= 0.5f || pull.open > 0.004f) return@collect
+            val far = (restY - camera(across()).y) * 0.94f
+            if (s >= far) return@collect
+            val by = if (s > far * 0.45f) far + 1f - s else -s
+            scroller.animateScrollBy(by, Motion.springOf(0.36f, 0f))
+        }
+    }
 
     Box(
         Modifier.fillMaxWidth().height(restTop + size + 24.dp).onSizeChanged { page.intValue = it.width }.graphicsLayer {
@@ -248,12 +261,13 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
             val cam = camera(this.size.width)
             val d = dropAt(cam, restY, restR, s, density)
             if (d.p >= 1f) { alpha = 0f; renderEffect = null; return@graphicsLayer }
-            val held = smooth(ramp(d.p, 0.25f, 0.7f))
+            // Joined only once it is near: the black reaches out to it, and it goes in through that.
+            val held = smooth(ramp(d.p, 0.42f, 0.78f))
             compositingStrategy = CompositingStrategy.Offscreen
             renderEffect = melt.effect(
-                d, cam, blur = smooth(ramp(d.p, 0.28f, 0.8f)) * 9f * density,
-                join = held * 22f * density * (1f - 0.75f * smooth(ramp(d.p, 0.82f, 1f))),
-                ink = ramp(d.p, 0.3f, 0.94f), shadeTo = 46f * density,
+                d, cam, blur = smooth(ramp(d.p, 0.4f, 0.88f)) * 11f * density,
+                join = held * 30f * density * (1f - 0.7f * smooth(ramp(d.p, 0.86f, 1f))),
+                ink = ramp(d.p, 0.46f, 0.94f), shadeTo = 38f * density,
                 // The camera never changes size: the photo goes in behind it. With no hole, the drop grows out of the edge.
                 grown = if (cam.real) 1f else smooth(ramp(d.p, 0.2f, 0.6f)) * (1f - smooth(ramp(d.p, 0.9f, 1f))) + 0.01f,
                 corner = cornerAt(corner, d),

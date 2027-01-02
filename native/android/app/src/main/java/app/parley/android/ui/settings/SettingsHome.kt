@@ -152,11 +152,11 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
         Box(Modifier.fillMaxSize().glassSource(behind).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - open.value.coerceIn(0f, 1f) }) {
             // Placed by hand from the screen's own left edge, in every language.
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
-                MeltingPhoto(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", HERO, photoTop, ::scrolled, pull, { grown.floatValue }) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
+                MeltingPhoto(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", HERO, photoTop, ::scrolled, pull, { grown.floatValue }, scroller = state) { with(density) { (nameTop + 34.dp).toPx() } + pull.room }
             }
             LazyColumn(
                 state = state,
-                modifier = Modifier.fillMaxSize().nestedScroll(pull).glassTop(c, shown = { scrolled() / 60.dp.toPx() - 1f }) { (top + 58.dp).toPx() },
+                modifier = Modifier.fillMaxSize().nestedScroll(pull).glassTop(c, shown = { scrolled() / 40.dp.toPx() - 3.4f }) { (top + 58.dp).toPx() },
                 contentPadding = PaddingValues(top = top + 58.dp, bottom = foot + 88.dp),
             ) {
                 item(key = "me") {

@@ -302,11 +302,30 @@ fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, s
                 contentDescription = label
                 role = Role.Button
             }
-            .press(enabled = enabled) { if (!dark) Menus.from(at[0]); onClick() }
+            .press(enabled = enabled) { Menus.from(at[0]); onClick() }
+            .then(if (dark) with(Menus) { Modifier.goesIn { at[0] } } else Modifier)
             .then(if (dark) Modifier.metal(c, CircleShape) else Modifier.liquidGlass(c, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
         SwapIcon(icon, if (dark) c.metalText else c.foreground, Modifier.graphicsLayer { alpha = if (enabled) 1f else 0.35f; if (icon == Lucide.chevronLeft) translationX = -1.dp.toPx() }, size = if (small) (if (iconSize > 0.dp) iconSize else 16.dp) else keySymbol(icon), stroke = 2f)
+    }
+}
+
+/**
+ * The camera on a picture that can be changed: the app's own colour in a ring of the page's, never see-through, or on a picture it is
+ * lost. Its menu comes out of it; [at] is told where it is, for a menu asked for by the picture itself.
+ */
+@Composable
+fun CameraKey(label: String, modifier: Modifier = Modifier, size: Dp = 40.dp, ring: Color = P.colors.background, at: (androidx.compose.ui.geometry.Rect) -> Unit = {}, onClick: () -> Unit) {
+    val c = P.colors
+    val here = remember { arrayOf(androidx.compose.ui.geometry.Rect.Zero) }
+    Box(modifier.size(size + 8.dp).clip(CircleShape).background(ring), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier.size(size).onGloballyPositioned { here[0] = it.boundsInWindow(); at(here[0]) }
+                .semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f) { Menus.from(here[0]); onClick() }
+                .then(with(Menus) { Modifier.goesIn { here[0] } }).metal(c, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.camera, c.metalText, size = size * 0.46f, stroke = 2f) }
     }
 }
 

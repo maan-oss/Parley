@@ -195,6 +195,8 @@ class Navigator(private val scope: CoroutineScope) {
     var pulling by mutableStateOf(false)
         private set
     val busy: Boolean get() = move != null || pulling
+    /** The page on its way in has the same ⋯ at its top as the one it leaves: a menu goes into that key. */
+    val keepsKey: Boolean get() = busy && stack.lastOrNull().let { it is Route.Person || it is Route.GroupInfo } && stack.getOrNull(stack.size - 2) is Route.Thread
 
     val canPop get() = stack.size > 1
 
@@ -246,13 +248,11 @@ class Navigator(private val scope: CoroutineScope) {
         soft = wide && !route.isSheet && !route.isWhole && (takes || stack.size == 1)
         val old = if (takes) stack.drop(1).map { it.key } else emptyList()
         stack.add(route)
-        // Chosen in a menu: it starts gently, so the menu is a drop on its way to the key before the page passes under it, and both arrive together.
-        val chosen = app.parley.android.ui.components.Menus.up
         play(Move.In) {
             shown.snapTo(0f)
             // The new screen is composed and laid out (off screen) before the clock starts, so its first frame costs no motion.
             withFrameNanos { }
-            shown.animateTo(1f, if (chosen) tween(460, easing = androidx.compose.animation.core.CubicBezierEasing(0.42f, 0.02f, 0.12f, 1f)) else tween(Motion.PushMs, easing = Motion.Push))
+            shown.animateTo(1f, tween(Motion.PushMs, easing = Motion.Push))
             if (old.isNotEmpty()) { while (stack.size > 2) stack.removeAt(1) }
         }
     }
@@ -580,16 +580,15 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                         .drawWithCache {
                             val w = 40.dp.toPx()
                             val shade = Brush.horizontalGradient(*EdgeShade.map { (at, a) -> at to Color.Black.copy(alpha = a) }.toTypedArray(), startX = -w, endX = 0f)
-                            val round = androidx.compose.ui.graphics.Path()
-                            // Moving, the page is a sheet of its own with the screen's round corners, which it settles out of as it lands.
-                            onDrawWithContent {
-                                val off = 1f - nav.shownFor(top)
-                                if (off <= 0f || stack.size < 2) { drawContent(); return@onDrawWithContent }
-                                drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height))
-                                val r = androidx.compose.ui.geometry.CornerRadius(42.dp.toPx() * (off * 7f).coerceIn(0f, 1f))
-                                round.rewind(); round.addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0f, size.width, size.height, r, r, r, r))
-                                clipPath(round) { this@onDrawWithContent.drawContent() }
-                            }
+                            onDrawBehind { if (nav.busy && stack.size > 1) drawRect(shade, topLeft = Offset(-w, 0f), size = Size(w, size.height)) }
+                        }
+                        // Moving, the page is one picture, drawn once and slid (everything on it was drawn again for each frame), and a
+                        // sheet of its own with the screen's round corners, which it settles out of as it lands.
+                        .graphicsLayer {
+                            if (!nav.busy || stack.size < 2) return@graphicsLayer
+                            compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen
+                            val off = 1f - nav.shownFor(top)
+                            if (off > 0f) { clip = true; shape = androidx.compose.foundation.shape.RoundedCornerShape(42.dp * (off * 7f).coerceIn(0f, 1f)) }
                         }
                         .then(if (stack.size > 1) Modifier.edgePull(nav, width, topEdge, scope) else Modifier)
                     else -> part
@@ -604,6 +603,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
                                 drawRect(Color.Black.copy(alpha = 0.10f * nav.shownFor(top)))
                             }
                         }
+                        .graphicsLayer { if (nav.busy) compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
                 }
                 // Inside the drawer a page moves within it: the one coming in from the end, the one under it back a little.
                 val inner: Modifier = when {

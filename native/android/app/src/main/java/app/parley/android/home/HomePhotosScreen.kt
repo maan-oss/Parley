@@ -114,8 +114,8 @@ internal fun addPerson() {
 }
 
 /**
- * Home photos: until the widget is on the home screen, a phone's with it on, as it will look; then the newest photo. Under it the people
- * chosen, and every photo there has been by the day it was sent, a month at a time.
+ * Home photos: the newest from each of the people chosen, large, one beside the next, each with a key that sends one back; the people;
+ * the widget, until it is on the home screen; and every photo there has been, newest first.
  */
 @Composable
 fun HomePhotosScreen(nav: Navigator) {
@@ -131,18 +131,20 @@ fun HomePhotosScreen(nav: Navigator) {
     var placed by remember { mutableStateOf(HomeScreen.has(context)) }
     val front by app.parley.android.data.Front.on.collectAsStateWithLifecycle()
     LaunchedEffect(front) { while (true) { placed = HomeScreen.has(context); app.parley.android.data.rest(1500) } }
+    var asked by remember { mutableStateOf(false) }
     val showing = remember(all, people) { all.orEmpty().filter { !it.mine && it.senderId in people }.distinctBy { it.senderId } }
-    val months = remember(all) { all.orEmpty().groupBy { monthStart(it.createdAt) }.toList().sortedByDescending { it.first } }
+    val months = remember(all) { all.orEmpty().sortedByDescending { it.createdAt }.groupBy { monthStart(it.createdAt) }.toList().sortedByDescending { it.first } }
     PillPage(header = { BackHeader(t("chats.home.title"), onBack = { nav.pop() }, morph = { morph.value }) }) { top, fade ->
-        LazyColumn(Modifier.fillMaxSize().then(fade).testTag("home-photos"), state, contentPadding = PaddingValues(top = top + 6.dp, bottom = pageFoot() + 128.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        LazyColumn(Modifier.fillMaxSize().then(fade).testTag("home-photos"), state, contentPadding = PaddingValues(top = top + 8.dp, bottom = pageFoot() + 124.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             if (all != null) item(key = "front") {
-                if (!placed) Column(Modifier.fillMaxWidth().padding(bottom = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    PhoneFront(showing)
-                    Button(t("chats.home.widget"), Modifier.padding(top = 2.dp).testTag("home-add-widget"), icon = Lucide.plus) { if (!HomeScreen.pin(context, PhotoWidget::class.java)) byHand() }
-                } else showing.firstOrNull()?.let { m -> Newest(m) { nav.push(Route.HomeViewer(m.id)) } }
+                if (showing.isNotEmpty()) Newest(showing, onOpen = { nav.push(Route.HomeViewer(it.id)) }, onBack = { nav.push(Route.HomeCamera(it)) })
+                else Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Image(androidx.compose.ui.res.painterResource(if (c.dark) app.parley.android.R.drawable.empty_photos_night else app.parley.android.R.drawable.empty_photos), null, Modifier.height(168.dp))
+                    Txt(t("chats.home.text"), P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 260.dp).padding(top = 10.dp))
+                }
             }
             item(key = "people") {
-                LazyRow(Modifier.fillMaxWidth().padding(bottom = 26.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, if (people.size < 4) Alignment.CenterHorizontally else Alignment.Start)) {
+                LazyRow(Modifier.fillMaxWidth().padding(bottom = 22.dp), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, if (people.size < 4) Alignment.CenterHorizontally else Alignment.Start)) {
                     items(people, key = { it }) { id ->
                         val p = repo.person(id) ?: return@items
                         var at by remember { mutableStateOf(Rect.Zero) }
@@ -159,14 +161,22 @@ fun HomePhotosScreen(nav: Navigator) {
                     if (people.size < HomePhotos.MOST) item(key = "add") {
                         Column(Modifier.width(70.dp).semantics(mergeDescendants = true) { contentDescription = t("chats.home.people"); role = Role.Button }.press(scaleTo = 0.94f) { addPerson() }.testTag("home-add-person"), horizontalAlignment = Alignment.CenterHorizontally) {
                             Box(Modifier.size(68.dp), contentAlignment = Alignment.Center) { Box(Modifier.size(62.dp).glass(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.userPlus, c.foreground, size = 23.dp, stroke = 1.9f) } }
+                            Txt(t("chats.plan.add"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp), color = c.mutedForeground, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.padding(top = 5.dp))
                         }
                     }
                 }
             }
-            if (all != null && all.isEmpty()) item(key = "text") {
-                Txt(t("chats.home.text"), P.type.body.copy(fontSize = 15.5.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 320.dp).padding(horizontal = 24.dp))
+            if (all != null && !placed) item(key = "widget") {
+                WidgetCard(showing, asked) { asked = true; HomeScreen.pin(context, PhotoWidget::class.java) }
             }
-            items(months, key = { it.first }) { (month, photos) -> MonthOfPhotos(month, photos, Modifier.animateItem()) { nav.push(Route.HomeViewer(it.id)) } }
+            for ((month, photos) in months) {
+                item(key = "m$month") { MonthName(month, Modifier.animateItem()) }
+                items(photos.chunked(3), key = { it.first().id }) { row ->
+                    Row(Modifier.animateItem().widthIn(max = 520.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        for (i in 0 until 3) row.getOrNull(i).let { m -> if (m == null) Box(Modifier.weight(1f)) else Past(m, Modifier.weight(1f)) { nav.push(Route.HomeViewer(m.id)) } }
+                    }
+                }
+            }
         }
         Box(Modifier.fillMaxSize().padding(bottom = pageFoot() + 22.dp), contentAlignment = Alignment.BottomCenter) {
             Box(
@@ -178,79 +188,53 @@ fun HomePhotosScreen(nav: Navigator) {
     }
 }
 
-/** A launcher that can't be asked: how it is done there. */
-private fun byHand() = Sheets.show(t("chats.home.widget")) { _ ->
-    Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        PhoneFront(emptyList())
-        Txt(t("chats.home.hold"), P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), align = TextAlign.Center)
-    }
-}
-
 /**
- * The top of a phone, its home screen with the widget on it: the real one, drawn as the home screen will have it, with the photos there
- * are (or, before any, a few of Parley's own pictures) coming one after another.
+ * The widget as it will look, small, beside the words that put it there. Not every home screen can be asked, and some say they were and do
+ * nothing: once pressed, how it is done by hand is written under it.
  */
 @Composable
-private fun PhoneFront(showing: List<MessageRow>) {
-    val context = LocalContext.current
-    val still = LocalReduceMotion.current
-    val density = LocalDensity.current
-    val repo = ParleyApp.instance.repo
-    val side = with(density) { 126.dp.toPx() }.toInt()
-    val faces by produceState(emptyList<Bitmap>(), showing) {
-        value = withContext(Dispatchers.IO) {
-            val art = WidgetArt(context, density.density * 126f / 172f)
-            val real = if (showing.isEmpty()) emptyList() else HomeScreen.shotsFor(4).map { it.second }
-            val who = HomePhotos.load().mapNotNull { repo.person(it) }.ifEmpty { listOfNotNull(repo.me.value) }
-            real.ifEmpty { listOf(24, 37, 45).mapIndexedNotNull { i, k -> PlanCoverArt.of(k)?.let { p -> who.getOrNull(i % maxOf(1, who.size))?.let { u -> WidgetArt.Shot(p.asAndroidBitmap(), u.name.substringBefore(' '), HomeScreen.faceOf(u.id, u.name, u.hue)) } } } }
-                .map { art.photos(side, side, listOf(it)) }
-        }
-    }
-    var at by remember { mutableIntStateOf(0) }
-    LaunchedEffect(faces.size) { if (faces.size > 1 && !still) while (true) { app.parley.android.data.rest(2800); at++ } }
-    val pop = remember { Animatable(if (still) 1f else 0f) }
-    LaunchedEffect(faces.isNotEmpty()) { if (faces.isNotEmpty()) pop.animateTo(1f, Motion.springOf(0.5f, 0.28f)) }
-    val rim = RoundedCornerShape(topStart = 46.dp, topEnd = 46.dp)
-    Box(
-        Modifier.width(290.dp).height(296.dp)
-            // It fades away below, as a phone held in the hand would go on.
-            .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
-            .drawWithContent { drawContent(); drawRect(Brush.verticalGradient(0.7f to Color.Black, 0.98f to Color.Transparent), blendMode = BlendMode.DstIn) }
-            .clip(rim).background(Color(0xFF14130F)).padding(start = 7.dp, end = 7.dp, top = 7.dp).clip(RoundedCornerShape(topStart = 39.dp, topEnd = 39.dp))
-            .drawBehind {
-                drawRect(Brush.linearGradient(listOf(Color(0xFF3E5C76), Color(0xFF7D8CA3), Color(0xFFE0B394)), Offset(0f, 0f), Offset(size.width * 0.7f, size.height)))
-                drawRect(Brush.radialGradient(listOf(Color(0xB3F4C9A0), Color.Transparent), Offset(size.width, size.height * 0.75f), size.width * 0.85f))
-                drawRect(Brush.radialGradient(listOf(Color(0x99294B63), Color.Transparent), Offset(0f, 0f), size.width * 0.8f))
-            },
-    ) {
-        Txt(Fmt.clock(System.currentTimeMillis()), P.type.caption.copy(fontSize = 12.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 24.dp, top = 13.dp))
-        Box(Modifier.align(Alignment.TopCenter).padding(top = 14.dp).size(11.dp).clip(CircleShape).background(Color(0xFF0B0B0A)))
-        // The widget two wide and two tall among the apps, which stay plain shapes: it is the one thing to look at.
-        val gap = 14.dp; val tile = 49.dp
-        Box(Modifier.padding(start = 18.dp, top = 52.dp)) {
-            for (row in 0 until 4) for (col in 0 until 4) if (row > 1 || col > 1) Box(Modifier.offset((tile + gap) * col + if (col > 1) 14.dp else 0.dp, (tile + gap + 6.dp) * row).size(tile).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.2f)))
-            Box(Modifier.size(126.dp).graphicsLayer { val k = pop.value; scaleX = 0.7f + 0.3f * k; scaleY = 0.7f + 0.3f * k; alpha = k.coerceIn(0f, 1f); shadowElevation = 14.dp.toPx(); shape = RoundedCornerShape(26.dp); clip = false }) {
-                if (faces.isNotEmpty()) Crossfade(at % faces.size, animationSpec = tween(700), label = "widget") { i -> faces.getOrNull(i)?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize()) } }
+private fun WidgetCard(showing: List<MessageRow>, asked: Boolean, onAdd: () -> Unit) {
+    val c = P.colors
+    val face by produceState<Bitmap?>(null, showing.firstOrNull()?.id) { value = withContext(Dispatchers.IO) { showing.firstOrNull()?.let { ParleyApp.instance.repo.picture(it.media[0].src, 320) } } }
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 26.dp).widthIn(max = 520.dp).fillMaxWidth().glass(c, RoundedCornerShape(28.dp), shadow = false).press(scaleTo = 0.985f, haptic = true, onClick = onAdd).testTag("home-add-widget").padding(14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(64.dp).clip(RoundedCornerShape(18.dp)).background(c.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
+                val b = face
+                if (b != null) Image(b.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                else Image(androidx.compose.ui.res.painterResource(if (c.dark) app.parley.android.R.drawable.empty_photos_night else app.parley.android.R.drawable.empty_photos), null, Modifier.size(50.dp))
             }
+            Txt(t("chats.home.widget"), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp), weight = FontWeight.SemiBold, maxLines = 2, modifier = Modifier.weight(1f).padding(horizontal = 14.dp))
+            Box(Modifier.size(40.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.plus, c.metalText, size = 20.dp, stroke = 2.4f) }
         }
+        app.parley.android.ui.components.Folds(asked) { Txt(t("chats.home.hold"), P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 4.dp, end = 4.dp, top = 12.dp)) }
     }
 }
 
-/** The newest photo, as large as the page, with whose it is on it. */
+/** The newest photo from each, as large as the page, the next one's edge in sight. */
 @Composable
-private fun Newest(m: MessageRow, onOpen: () -> Unit) {
+private fun Newest(showing: List<MessageRow>, onOpen: (MessageRow) -> Unit, onBack: (String) -> Unit) {
     val repo = ParleyApp.instance.repo
-    val photo by produceState(repo.cachedPicture(m.media[0].src), m.id) { value = repo.picture(m.media[0].src, 1440) }
-    val shape = RoundedCornerShape(38.dp)
-    val p = repo.person(m.senderId)
-    Box(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp).widthIn(max = 520.dp).fillMaxWidth().aspectRatio(1f).clip(shape).background(P.colors.foreground.copy(alpha = 0.06f)).press(scaleTo = 0.985f, onClick = onOpen)) {
-        photo?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.5f))))
-        Row(Modifier.align(Alignment.BottomStart).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            app.parley.android.ui.components.Avatar(p?.name ?: m.senderName, m.senderHue, p?.photo.orEmpty(), 40.dp, Modifier.border(2.dp, Color.White, CircleShape))
-            Column(Modifier.padding(start = 11.dp)) {
-                Txt((p?.name ?: m.senderName).substringBefore(' '), P.type.headline.copy(fontSize = 18.sp, lineHeight = 22.sp), color = Color.White, weight = FontWeight.Bold, maxLines = 1)
-                Txt(m.body.ifEmpty { app.parley.android.ui.components.When.day(m.createdAt) + ", " + Fmt.clock(m.createdAt) }, P.type.footnote.copy(fontSize = 13.5.sp), color = Color.White.copy(alpha = 0.85f), maxLines = 1)
+    val pages = androidx.compose.foundation.pager.rememberPagerState { showing.size }
+    val one = showing.size == 1
+    // A new one is the first, and is come back to.
+    LaunchedEffect(showing.first().id) { if (pages.currentPage != 0) pages.animateScrollToPage(0) }
+    androidx.compose.foundation.pager.HorizontalPager(
+        pages, Modifier.fillMaxWidth().padding(bottom = 24.dp).testTag("home-newest"), contentPadding = PaddingValues(start = 16.dp, end = if (one) 16.dp else 44.dp), pageSpacing = 10.dp, beyondViewportPageCount = 1, key = { showing[it].id },
+    ) { i ->
+        val m = showing[i]
+        val p = repo.person(m.senderId)
+        val name = (p?.name ?: m.senderName).substringBefore(' ')
+        val photo by produceState(repo.cachedPicture(m.media[0].src), m.id) { value = repo.picture(m.media[0].src, 1080) }
+        Box(Modifier.fillMaxWidth().aspectRatio(0.94f).clip(RoundedCornerShape(34.dp)).background(P.colors.foreground.copy(alpha = 0.06f)).press(scaleTo = 0.985f) { onOpen(m) }) {
+            photo?.let { Image(it.asImageBitmap(), name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.58f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.55f))))
+            Row(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                app.parley.android.ui.components.Avatar(p?.name ?: m.senderName, m.senderHue, p?.photo.orEmpty(), 42.dp, Modifier.border(2.dp, Color.White, CircleShape))
+                Column(Modifier.weight(1f).padding(start = 11.dp, end = 10.dp)) {
+                    Txt(name, P.type.headline.copy(fontSize = 18.sp, lineHeight = 22.sp), color = Color.White, weight = FontWeight.Bold, maxLines = 1)
+                    Txt(m.body.ifEmpty { app.parley.android.ui.components.When.day(m.createdAt) + ", " + Fmt.clock(m.createdAt) }, P.type.footnote.copy(fontSize = 13.5.sp), color = Color.White.copy(alpha = 0.88f), maxLines = 1)
+                }
+                app.parley.android.ui.components.CameraKey(t("media.attach.camera"), size = 44.dp, ring = Color.Transparent) { onBack(m.senderId) }
             }
         }
     }
@@ -258,42 +242,28 @@ private fun Newest(m: MessageRow, onOpen: () -> Unit) {
 
 private fun monthStart(at: Long): Long = Calendar.getInstance().apply { timeInMillis = dayOf(at); set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
 
-/** A month as its photos: each day's last one in the day's own place, the days without one a faint number. */
 @Composable
-private fun MonthOfPhotos(month: Long, photos: List<MessageRow>, modifier: Modifier, onOpen: (MessageRow) -> Unit) {
-    val c = P.colors
-    val cal = remember(month) { Calendar.getInstance().apply { timeInMillis = month } }
-    val lead = remember(month) { (cal.get(Calendar.DAY_OF_WEEK) - Calendar.getInstance(Fmt.javaLocale).firstDayOfWeek + 7) % 7 }
-    val days = remember(month) { cal.getActualMaximum(Calendar.DAY_OF_MONTH) }
-    val by = remember(photos) { photos.groupBy { dayOf(it.createdAt) } }
-    val today = dayOf(System.currentTimeMillis())
-    Column(modifier.widthIn(max = 520.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 26.dp)) {
-        val name = android.icu.text.DateFormat.getInstanceForSkeleton(if (cal.get(Calendar.YEAR) == Calendar.getInstance().get(Calendar.YEAR)) "LLLL" else "LLLLy", Fmt.javaLocale).format(java.util.Date(month))
-        Txt(name.replaceFirstChar { it.titlecase(Fmt.javaLocale) }, P.type.headline.copy(fontSize = 17.sp), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 4.dp, bottom = 10.dp))
-        for (r in 0 until (lead + days + 6) / 7) Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            for (i in 0 until 7) {
-                val n = r * 7 + i - lead + 1
-                Box(Modifier.weight(1f).aspectRatio(1f), contentAlignment = Alignment.Center) {
-                    if (n in 1..days) {
-                        val day = addDays(month, n - 1)
-                        val here = by[day].orEmpty()
-                        if (here.isEmpty()) Txt(Fmt.plain(n), P.type.caption.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = if (day == today) c.danger else c.mutedForeground.copy(alpha = if (day > today) 0.35f else 0.7f), weight = FontWeight.Medium)
-                        else DayPhoto(here, day) { onOpen(here.first()) }
-                    }
-                }
-            }
-        }
+private fun MonthName(month: Long, modifier: Modifier) {
+    val name = remember(month) {
+        val here = Calendar.getInstance().get(Calendar.YEAR) == Calendar.getInstance().apply { timeInMillis = month }.get(Calendar.YEAR)
+        android.icu.text.DateFormat.getInstanceForSkeleton(if (here) "LLLL" else "LLLLy", Fmt.javaLocale).format(java.util.Date(month)).replaceFirstChar { it.titlecase(Fmt.javaLocale) }
     }
+    Txt(name, P.type.headline.copy(fontSize = 20.sp, lineHeight = 26.sp, letterSpacing = (-0.3).sp), weight = FontWeight.Bold, modifier = modifier.widthIn(max = 520.dp).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 10.dp))
 }
 
+/** One there has been: the photo, the day it came, and whose it is. */
 @Composable
-private fun DayPhoto(here: List<MessageRow>, day: Long, onOpen: () -> Unit) {
-    val c = P.colors
-    val label = android.icu.text.DateFormat.getInstanceForSkeleton("EEEEdMMMM", Fmt.javaLocale).format(java.util.Date(day)) + ", " + Fmt.number(here.size)
-    Box(Modifier.fillMaxSize().semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.92f, onClick = onOpen).testTag("home-day")) {
-        // More than one that day: the edge of the next shows behind.
-        if (here.size > 1) Box(Modifier.fillMaxSize().padding(start = 3.dp, end = 3.dp, bottom = 5.dp).graphicsLayer { rotationZ = 5f }.clip(RoundedCornerShape(12.dp)).background(c.foreground.copy(alpha = 0.22f)))
-        SmallPhoto(here.first(), Modifier.fillMaxSize().then(if (here.size > 1) Modifier.padding(top = 3.dp) else Modifier).clip(RoundedCornerShape(12.dp)))
+private fun Past(m: MessageRow, modifier: Modifier, onOpen: () -> Unit) {
+    val p = ParleyApp.instance.repo.person(m.senderId)
+    val day = remember(m.id) { android.icu.text.DateFormat.getInstanceForSkeleton("dMMM", Fmt.javaLocale).format(java.util.Date(m.createdAt)) }
+    val name = p?.name ?: m.senderName
+    Box(modifier.aspectRatio(1f).clip(RoundedCornerShape(18.dp)).semantics(mergeDescendants = true) { contentDescription = "$name, $day"; role = Role.Button }.press(scaleTo = 0.95f, onClick = onOpen).testTag("home-day")) {
+        SmallPhoto(m, Modifier.fillMaxSize(), 360)
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.6f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.5f))))
+        Row(Modifier.align(Alignment.BottomStart).padding(7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            app.parley.android.ui.components.Avatar(name, m.senderHue, p?.photo.orEmpty(), 22.dp, Modifier.border(1.2.dp, Color.White, CircleShape))
+            Txt(day, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+        }
     }
 }
 

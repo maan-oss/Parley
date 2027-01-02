@@ -121,7 +121,11 @@ internal object InviteSheets {
             Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = shown.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.45f)).pointerInput(Unit) { detectTapGestures { close() } })
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.92f).dp)
-                    .graphicsLayer { translationY = (1f - shown.value) * size.height + drag.value - lift() }
+                    .graphicsLayer {
+                        translationY = (1f - shown.value) * size.height + drag.value - lift()
+                        // Rising or going it is one picture, so what is in it can't shift about as it goes.
+                        if (shown.isRunning || leaving) compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen
+                    }
                     .onGloballyPositioned { typing.sheet = it }
                     // Lifted off the screen's foot, its ground goes on under it to there.
                     .then(if (s.still) Modifier.drawBehind { val l = lift(); if (l > 0f) drawRect(ground, androidx.compose.ui.geometry.Offset(0f, size.height - 1f), androidx.compose.ui.geometry.Size(size.width, l + 1f)) } else Modifier)

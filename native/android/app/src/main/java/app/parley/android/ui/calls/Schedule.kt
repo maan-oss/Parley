@@ -57,6 +57,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.unit.sp
 import app.parley.android.ParleyApp
 import app.parley.android.data.Fmt
@@ -361,7 +366,7 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, dayOnly: Boolean =
         Box(Modifier.boundsInto { dayAt = it }) {
             Pill(day, on = OpenPicker.key == dateKey) {
                 OpenPicker.key = dateKey
-                app.parley.android.ui.components.Popovers.show(dayAt, label, 340, 372, onClose = { if (OpenPicker.key == dateKey) OpenPicker.key = null }) {
+                app.parley.android.ui.components.Popovers.show(dayAt, label, 296, 268, onClose = { if (OpenPicker.key == dateKey) OpenPicker.key = null }) {
                     MonthCalendar(live.value, min, max) { d -> change.value(withDay(live.value, d)); app.parley.android.ui.components.Popovers.close() }
                 }
             }
@@ -370,8 +375,7 @@ fun WhenRow(label: String, value: Long, min: Long, max: Long, dayOnly: Boolean =
         androidx.compose.animation.AnimatedVisibility(!dayOnly, enter = fadeIn(tween(180)) + androidx.compose.animation.expandHorizontally(spring(1f, 520f)), exit = fadeOut(tween(110)) + androidx.compose.animation.shrinkHorizontally(spring(1f, 520f))) { Box(Modifier.padding(start = 8.dp).boundsInto { timeAt = it }) {
             Pill(Fmt.clock(value), on = OpenPicker.key == timeKey) {
                 OpenPicker.key = timeKey
-                app.parley.android.ui.components.Popovers.show(timeAt, label, 292, 256, onClose = { if (OpenPicker.key == timeKey) OpenPicker.key = null }) {
-                    Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 8.dp, top = 2.dp, bottom = 8.dp))
+                app.parley.android.ui.components.Popovers.show(timeAt, label, 276, 190, onClose = { if (OpenPicker.key == timeKey) OpenPicker.key = null }) {
                     TimeWheels(live.value) { change.value(it) }
                 }
             }
@@ -439,68 +443,103 @@ internal fun withDay(value: Long, day: Long): Long {
     return Calendar.getInstance().apply { timeInMillis = day; set(Calendar.HOUR_OF_DAY, v.get(Calendar.HOUR_OF_DAY)); set(Calendar.MINUTE, v.get(Calendar.MINUTE)) }.timeInMillis
 }
 
-/** schedule.tsx MonthCalendar: a month at a time, the weekdays across the top, today ringed, the chosen day in metal. */
+/** A month worked out once: each day it has, in the weeks it falls in. */
+private class MonthOf(month: Long, firstDay: Int) {
+    val lead: Int
+    val days: List<Long>
+    val weeks: Int
+    init {
+        val cal = Calendar.getInstance().apply { timeInMillis = month }
+        lead = (cal.get(Calendar.DAY_OF_WEEK) - firstDay + 7) % 7
+        days = List(cal.getActualMaximum(Calendar.DAY_OF_MONTH)) { i -> Calendar.getInstance().apply { timeInMillis = month; set(Calendar.DAY_OF_MONTH, i + 1) }.timeInMillis }
+        weeks = (lead + days.size + 6) / 7
+    }
+}
+
+private val WEEK_H = 37.dp
+
+/**
+ * schedule.tsx MonthCalendar: a month at a time, the weekdays across the top, today ringed, the chosen day in metal. Only as tall as the
+ * month is. Its days are drawn as one picture with one touch over it: forty-two boxes each with words in them, built as the card was
+ * coming out of its pill, were what made it stutter.
+ */
 @Composable
 fun MonthCalendar(value: Long, min: Long, max: Long, onPick: (Long) -> Unit) {
     val c = P.colors
     var month by remember { mutableLongStateOf(Calendar.getInstance().apply { timeInMillis = startOfDay(value); set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis) }
-    val firstDay = Calendar.getInstance(Fmt.javaLocale).firstDayOfWeek
-    val earliest = startOfDay(min)
-    val last = startOfDay(max)
-    val chosen = startOfDay(value)
-    val minMonth = Calendar.getInstance().apply { timeInMillis = earliest; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
-    val maxMonth = Calendar.getInstance().apply { timeInMillis = last; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis
+    val firstDay = remember { Calendar.getInstance(Fmt.javaLocale).firstDayOfWeek }
+    val earliest = remember(min) { startOfDay(min) }
+    val last = remember(max) { startOfDay(max) }
+    val chosen = remember(value) { startOfDay(value) }
+    val minMonth = remember(earliest) { Calendar.getInstance().apply { timeInMillis = earliest; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis }
+    val maxMonth = remember(last) { Calendar.getInstance().apply { timeInMillis = last; set(Calendar.DAY_OF_MONTH, 1) }.timeInMillis }
     var way by remember { androidx.compose.runtime.mutableIntStateOf(0) }
     val shift = { n: Int -> way = n; month = Calendar.getInstance().apply { timeInMillis = month; add(Calendar.MONTH, n) }.timeInMillis }
-    val narrow = android.icu.text.DateFormat.getInstanceForSkeleton("EEEEE", Fmt.javaLocale)
-    Column(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp).padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Txt(android.icu.text.DateFormat.getInstanceForSkeleton("MMMMy", Fmt.javaLocale).format(java.util.Date(month)), P.type.body.copy(fontSize = 14.5.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f).padding(start = 4.dp))
+    val names = remember { val f = android.icu.text.DateFormat.getInstanceForSkeleton("EEEEE", Fmt.javaLocale); List(7) { i -> f.format(Calendar.getInstance().apply { set(2026, 0, 4); add(Calendar.DAY_OF_MONTH, (firstDay - 1 + i) % 7) }.time) } }
+    val title = remember { android.icu.text.DateFormat.getInstanceForSkeleton("MMMMy", Fmt.javaLocale) }
+    Column(Modifier.fillMaxWidth().padding(start = 2.dp, end = 2.dp)) {
+        Row(Modifier.fillMaxWidth().padding(start = 9.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(title.format(java.util.Date(month)), P.type.body.copy(fontSize = 15.sp), weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             NavKey(Lucide.chevronLeft, t("thread.schedule.prevMonth"), month > minMonth) { shift(-1) }
             NavKey(Lucide.chevronRight, t("thread.schedule.nextMonth"), month < maxMonth) { shift(1) }
         }
         Row(Modifier.fillMaxWidth()) {
-            for (i in 0 until 7) {
-                val d = Calendar.getInstance().apply { set(2026, 0, 4); add(Calendar.DAY_OF_MONTH, (firstDay - 1 + i) % 7) }
-                Txt(narrow.format(d.time), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 15.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f).padding(vertical = 6.dp))
-            }
+            for (n in names) Txt(n, P.type.caption.copy(fontSize = 11.sp, lineHeight = 14.sp), color = c.mutedForeground, weight = FontWeight.SemiBold, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.weight(1f).padding(top = 3.dp, bottom = 3.dp))
         }
-        // The next month slides in from its side as this one slides out. Six weeks of room always, so the card never changes height.
+        // The next month slides in from its side as this one slides out, the card going to its height with it.
         androidx.compose.animation.AnimatedContent(
             month, Modifier.fillMaxWidth().clipToBounds(),
             transitionSpec = {
-                val move = tween<androidx.compose.ui.unit.IntOffset>(300, easing = app.parley.android.ui.theme.Motion.Push)
-                (androidx.compose.animation.slideInHorizontally(move) { it * way } + androidx.compose.animation.fadeIn(tween(220))) togetherWith (androidx.compose.animation.slideOutHorizontally(move) { -it * way } + androidx.compose.animation.fadeOut(tween(180)))
+                val move = tween<androidx.compose.ui.unit.IntOffset>(260, easing = app.parley.android.ui.theme.Motion.Push)
+                (androidx.compose.animation.slideInHorizontally(move) { it * way } togetherWith androidx.compose.animation.slideOutHorizontally(move) { -it * way }) using androidx.compose.animation.SizeTransform(clip = false) { _, _ -> tween(260, easing = app.parley.android.ui.theme.Motion.Push) }
             },
             label = "month",
-        ) { shownMonth ->
-        val cells = remember(shownMonth) {
-            val cal = Calendar.getInstance().apply { timeInMillis = shownMonth }
-            List((cal.get(Calendar.DAY_OF_WEEK) - firstDay + 7) % 7) { null } + List(cal.getActualMaximum(Calendar.DAY_OF_MONTH)) { i -> Calendar.getInstance().apply { timeInMillis = shownMonth; set(Calendar.DAY_OF_MONTH, i + 1) }.timeInMillis }
+        ) { shown ->
+            val m = remember(shown) { MonthOf(shown, firstDay) }
+            Days(m, chosen, earliest, last, onPick)
         }
-        Column(Modifier.height(264.dp)) { for (row in cells.chunked(7)) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
-                for (k in 0 until 7) {
-                    val d = row.getOrNull(k)
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-                        if (d != null) {
-                            val off = d < earliest || d > last
-                            val on = d == chosen
-                            val today = d == earliest
-                            Box(
-                                Modifier.size(40.dp).clip(CircleShape)
-                                    .then(if (on) Modifier.metal(c, CircleShape) else Modifier)
-                                    .then(if (today && !on) Modifier.border(1.dp, c.foreground.copy(alpha = 0.25f), CircleShape) else Modifier)
-                                    .press(scaleTo = 0.92f, enabled = !off) { onPick(d) },
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                Txt(Fmt.number(Calendar.getInstance().apply { timeInMillis = d }.get(Calendar.DAY_OF_MONTH)), P.type.body.copy(fontSize = 14.5.sp, fontFeatureSettings = "tnum"), color = if (on) c.metalText else if (off) c.mutedForeground.copy(alpha = 0.4f) else c.foreground, weight = if (on || today) FontWeight.SemiBold else FontWeight.Normal)
-                            }
-                        }
-                    }
+    }
+}
+
+@Composable
+private fun Days(m: MonthOf, chosen: Long, earliest: Long, last: Long, onPick: (Long) -> Unit) {
+    val c = P.colors
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer(64)
+    val style = P.type.body.copy(fontSize = 15.sp, lineHeight = 18.sp, fontFeatureSettings = "tnum")
+    val words = remember(m, style) { List(m.days.size) { i -> Fmt.number(i + 1) } }
+    val plain = remember(m, style) { words.map { measurer.measure(it, style) } }
+    val bold = remember(m, style) { words.map { measurer.measure(it, style.copy(fontWeight = FontWeight.SemiBold)) } }
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+    val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+    val pick by androidx.compose.runtime.rememberUpdatedState(onPick)
+    val say = remember { android.icu.text.DateFormat.getInstanceForSkeleton("EEEEdMMMM", Fmt.javaLocale) }
+    androidx.compose.foundation.layout.BoxWithConstraints(
+        Modifier.fillMaxWidth().height(WEEK_H * m.weeks)
+            .drawBehind {
+                val w = size.width / 7f; val h = WEEK_H.toPx(); val r = 17.dp.toPx()
+                for ((i, d) in m.days.withIndex()) {
+                    val at = m.lead + i; val col = at % 7
+                    val x = w * ((if (rtl) 6 - col else col) + 0.5f); val y = h * (at / 7 + 0.5f)
+                    val on = d == chosen; val today = d == earliest; val off = d < earliest || d > last
+                    if (on) drawCircle(Brush.verticalGradient(listOf(c.metalTop, c.metalMid, c.metalBottom), y - r, y + r), r, androidx.compose.ui.geometry.Offset(x, y))
+                    else if (today) drawCircle(c.foreground.copy(alpha = 0.25f), r, androidx.compose.ui.geometry.Offset(x, y), style = androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+                    val t = if (on || today) bold[i] else plain[i]
+                    drawText(t, if (on) c.metalText else if (off) c.mutedForeground.copy(alpha = 0.4f) else c.foreground, androidx.compose.ui.geometry.Offset(x - t.size.width / 2f, y - t.size.height / 2f))
                 }
             }
-        } }
+            .pointerInput(m, earliest, last, rtl) {
+                detectTapGestures { p ->
+                    val col = (p.x / (size.width / 7f)).toInt().coerceIn(0, 6).let { if (rtl) 6 - it else it }
+                    val d = m.days.getOrNull((p.y / WEEK_H.toPx()).toInt() * 7 + col - m.lead) ?: return@detectTapGestures
+                    if (d in earliest..last) { feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); pick(d) }
+                }
+            },
+    ) {
+        // The places of the days, for a screen reader.
+        val w = maxWidth / 7
+        for ((i, d) in m.days.withIndex()) if (d in earliest..last) {
+            val at = m.lead + i
+            Spacer(Modifier.offset(w * (at % 7), WEEK_H * (at / 7)).size(w, WEEK_H).semantics { contentDescription = say.format(java.util.Date(d)); role = androidx.compose.ui.semantics.Role.Button; this.onClick { pick(d); true } })
         }
     }
 }

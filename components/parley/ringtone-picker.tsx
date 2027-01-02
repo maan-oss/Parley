@@ -1,26 +1,21 @@
 "use client";
 
-// Ringtones as a wall of covers: each one a picture of something you can hear (a marimba, a lantern, a kite), drawn and
-// moving (plus-art.ts). A tap picks it and plays it; the cover listens back while it plays (live bars from the
-// sound itself, tones.ts `previewLevels`). Under Plus's ten, "Your ringtones": any video or song made into a ring, cut to
-// the part you choose (SoundMaker), kept on every device of the account (lib/custom-sounds.ts).
-// Over them, everyone's own seven in a plain list, as a phone's sound settings have them: a tap picks one and plays it.
-// Used for the app's ring (Settings → Notifications), a chat's and a folder's.
+// Ringtones by their names, in plain lists as a phone's sound settings have them: a tap picks one and plays it. Everyone's seven, then
+// Plus's, then "Your ringtones": any video or song made into a ring, cut to the part you choose (SoundMaker), kept on every device of the
+// account (lib/custom-sounds.ts). Used for the app's ring (Settings → Notifications), a chat's and a folder's.
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent } from "react";
 import { PauseMark, PlayMark } from "./play-marks";
 import { lazyPart } from "./lazy";
-import { AnimatePresence, motion } from "motion/react";
-import { ImagePlus, Lock, Minus, Plus as PlusIcon, X } from "lucide-react";
+import { Lock, Minus, Plus as PlusIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DEFAULT_RINGTONE, OPEN_RINGTONES, PLUS_RINGTONES, type RingtoneId } from "@/lib/ringtones";
 import { MAX_SECONDS, MAX_SOUNDS, MIN_SECONDS, addSound, cut, deleteSound, peaksOf, serverSounds, soundsSnapshot, subscribeSounds, wavOf, type SoundListing } from "@/lib/custom-sounds";
 import { useT } from "./i18n";
-import { ringtoneKey, ringtoneName, type CoverName } from "./ringtone-name";
-import { CoverTile } from "./cover-tile";
+import { ringtoneKey, ringtoneName } from "./ringtone-name";
 import { useApp } from "./provider";
 import { previewLevels, previewRingtone, stopRingtonePreview } from "./tone-preview";
-import { Button, NotchedField, PickMark, Sheet, Spinner, Switch, useReduceMotion } from "./ui";
+import { Button, NotchedField, PickMark, Sheet, Spinner, Switch } from "./ui";
 import { PlusHeading } from "./plus-heading";
 import { usePlusGate } from "./plus-gate";
 
@@ -32,53 +27,6 @@ function useSounds(): SoundListing[] {
   const { state } = useApp();
   const me = state.me.id;
   return useSyncExternalStore((l) => subscribeSounds(me, l), soundsSnapshot, serverSounds);
-}
-
-// A picture of one's own on any ring (Parley's, Plus's, or one made), kept on this device: its middle square, 320 across.
-const PICTURES_KEY = "parley.ringPictures";
-const pictureListeners = new Set<() => void>();
-let pictures: Record<string, string> | null = null;
-function readPictures(): Record<string, string> {
-  if (pictures) return pictures;
-  try {
-    pictures = JSON.parse(localStorage.getItem(PICTURES_KEY) ?? "{}") as Record<string, string>;
-  } catch {
-    pictures = {};
-  }
-  return pictures;
-}
-function setPicture(id: string, url: string | null) {
-  const next = { ...readPictures() };
-  if (url) next[id] = url;
-  else delete next[id];
-  pictures = next;
-  try {
-    localStorage.setItem(PICTURES_KEY, JSON.stringify(next));
-  } catch {
-    // Storage full or off: it still shows until the page reloads.
-  }
-  pictureListeners.forEach((l) => l());
-}
-function usePictures(): Record<string, string> {
-  return useSyncExternalStore(
-    (l) => (pictureListeners.add(l), () => void pictureListeners.delete(l)),
-    readPictures,
-    () => EMPTY_PICTURES,
-  );
-}
-const EMPTY_PICTURES: Record<string, string> = {};
-async function squareOf(file: File): Promise<string | null> {
-  try {
-    const bmp = await createImageBitmap(file);
-    const side = Math.min(bmp.width, bmp.height);
-    const c = document.createElement("canvas");
-    c.width = c.height = 320;
-    c.getContext("2d")?.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 320, 320);
-    bmp.close();
-    return c.toDataURL("image/jpeg", 0.84);
-  } catch {
-    return null;
-  }
 }
 
 // What plays, over its cover: one small glass pill at the foot, the pause sign and five bars that move with the sound's own
@@ -126,163 +74,27 @@ function Listening({ on, bare = false }: { on: boolean; bare?: boolean }) {
   );
 }
 
-// A sound of one's own drawn as its own cover: its loudness as a skyline of bars on a colour of its own.
-const SOUND_HUES = [[262, 78], [200, 82], [338, 76], [24, 88], [160, 62], [292, 64]] as const;
-function SoundCover({ id, peaks }: { id: string; peaks: number[] }) {
-  let h = 0;
-  for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const [hue, sat] = SOUND_HUES[h % SOUND_HUES.length];
-  const bars = peaks.length ? peaks : Array.from({ length: 24 }, () => 0.4);
-  const step = Math.max(1, Math.floor(bars.length / 16));
-  const shown = bars.filter((_, i) => i % step === 0).slice(0, 16);
-  return (
-    <span
-      aria-hidden
-      className="absolute inset-0 flex items-center justify-center gap-[3px] px-[16%]"
-      style={{ background: `radial-gradient(120% 90% at 30% 15%, hsl(${hue} ${sat}% 72%), hsl(${(hue + 28) % 360} ${sat}% 46%))` } as CSSProperties}
-    >
-      {shown.map((p, i) => (
-        <i key={i} className="block w-full rounded-full bg-white/90 shadow-[0_1px_2px_rgb(0_0_0/0.2)]" style={{ height: `${14 + p * 52}%` }} />
-      ))}
-    </span>
-  );
-}
+const LIST = "divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px] glass-tile";
+const ROW = "focus-inset flex min-h-[54px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.08]";
 
-function Cover({
-  id,
-  label,
-  on,
-  playing,
-  locked,
-  onTap,
-  art,
-  editing,
-  onRemove,
-  picture,
-  onPicture,
-  group,
-  own = false,
-}: {
-  id: string;
-  label: string;
-  on: boolean;
-  playing: boolean;
-  locked?: boolean;
-  onTap: () => void;
-  art: React.ReactNode;
-  editing?: boolean;
-  onRemove?: () => void;
-  picture?: string;
-  onPicture?: () => void;
-  group: string;
-  // One of your own: it grows in when made, shrinks away when deleted, and the others glide to close the gap.
-  own?: boolean;
-}) {
+// A ringtone by its name: a tap picks and plays it, the bars at its end moving with it; a lock while it is Plus's.
+function RingRow({ id, label, on, playing, locked, onTap, onRemove }: { id: string; label: string; on: boolean; playing: boolean; locked?: boolean; onTap: () => void; onRemove?: () => void }) {
   const t = useT();
-  const reduce = useReduceMotion();
-  const moves = own && !reduce;
   return (
-    <motion.li
-      role="none"
-      layout={moves ? "position" : false}
-      initial={moves ? { opacity: 0, scale: 0.6 } : false}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={moves ? { opacity: 0, scale: 0.6, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } } : undefined}
-      transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.9 }}
-      className="relative flex min-w-0 flex-col items-center gap-1.5"
-    >
-      <button
-        type="button"
-        role="radio"
-        aria-checked={on}
-        aria-describedby={group}
-        data-ringtone={id}
-        onClick={editing && onPicture ? onPicture : onTap}
-        onContextMenu={
-          onPicture
-            ? (e) => {
-                e.preventDefault();
-                onPicture();
-              }
-            : undefined
-        }
-        className={cn(
-          "relative block aspect-square w-full overflow-hidden rounded-[22px] bg-foreground/[0.045] transition-[transform,box-shadow] duration-200 active:scale-[0.96]",
-          // The same shadows in both, so the ring grows evenly as it comes.
-          on
-            ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground),0_10px_24px_-14px_rgb(0_0_0/0.5),inset_0_0_0_1px_rgb(0_0_0/0)]"
-            : "shadow-[0_0_0_0_var(--background),0_0_0_0_var(--foreground),0_10px_24px_-14px_rgb(0_0_0/0),inset_0_0_0_1px_rgb(0_0_0/0.04)]",
-        )}
-      >
-        {art}
-        {picture && <img src={picture} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />}
-        <Listening on={playing} />
-        {locked && (
-          <span aria-hidden className="absolute end-2 top-2 grid size-6 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.2)]">
-            <Lock size={11} strokeWidth={2.4} />
-          </span>
-        )}
+    <li role="none" className="flex items-center">
+      <button type="button" role="radio" aria-checked={on} data-ringtone={id} onClick={onTap} className={cn(ROW, "min-w-0 flex-1")}>
+        <PickMark on={on} />
+        <span className="min-w-0 flex-1 truncate text-[15.5px] font-medium">{label}</span>
+        <Listening bare on={playing} />
+        {locked && <Lock size={15} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />}
       </button>
-      <AnimatePresence initial={false}>
-        {editing && onRemove && (
-          <motion.button
-            key="remove"
-            type="button"
-            aria-label={t("settings.ringtone.delete", { name: label })}
-            onClick={onRemove}
-            initial={reduce ? false : { opacity: 0, scale: 0.4 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, scale: 0.4, transition: { duration: 0.14 } }}
-            transition={{ type: "spring", stiffness: 520, damping: 26 }}
-            className="absolute -start-1.5 -top-1.5 z-10 grid size-7 place-items-center rounded-full bg-(--danger) text-white shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
-          >
-            <Minus size={15} strokeWidth={3} />
-          </motion.button>
-        )}
-      </AnimatePresence>
-      <AnimatePresence initial={false}>
-        {editing && onPicture && (
-          <motion.button
-            key="picture"
-            type="button"
-            aria-label={t("setup.name.changePhoto")}
-            onClick={onPicture}
-            initial={reduce ? false : { opacity: 0, scale: 0.4 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, scale: 0.4, transition: { duration: 0.14 } }}
-            transition={{ type: "spring", stiffness: 520, damping: 26 }}
-            className="metal absolute -end-1.5 top-[calc(100%-2.6rem)] z-10 grid size-[30px] place-items-center rounded-full"
-          >
-            <ImagePlus size={15} strokeWidth={2.2} />
-          </motion.button>
-        )}
-      </AnimatePresence>
-      <AnimatePresence initial={false}>
-        {editing && picture && onPicture && (
-          <motion.button
-            key="unpicture"
-            type="button"
-            aria-label={t("settings.business.items.removePhoto")}
-            onClick={() => setPicture(id, null)}
-            initial={reduce ? false : { opacity: 0, scale: 0.4 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={reduce ? undefined : { opacity: 0, scale: 0.4, transition: { duration: 0.14 } }}
-            transition={{ type: "spring", stiffness: 520, damping: 26 }}
-            className="absolute -start-1.5 top-[calc(100%-2.6rem)] z-10 grid size-[30px] place-items-center rounded-full bg-(--surface) text-foreground shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
-          >
-            <X size={14} strokeWidth={2.6} />
-          </motion.button>
-        )}
-      </AnimatePresence>
-      <span className={cn("w-full truncate text-center text-[13px] leading-tight", on ? "font-semibold" : "font-medium text-foreground/85")}>{label}</span>
-    </motion.li>
+      {onRemove && (
+        <button type="button" aria-label={t("settings.ringtone.delete", { name: label })} onClick={onRemove} className="hit-area relative me-4 grid size-7 shrink-0 place-items-center rounded-full bg-(--danger) text-white active:scale-90">
+          <Minus size={15} strokeWidth={3} aria-hidden />
+        </button>
+      )}
+    </li>
   );
-}
-
-// A cover moves while the picker is open (still under reduced motion).
-function RenderedArt({ id }: { id: CoverName }) {
-  const reduce = useReduceMotion();
-  return <CoverTile id={id} playing={!reduce} />;
 }
 
 export function RingtoneSheet({
@@ -322,13 +134,6 @@ export function RingtoneSheet({
       setPicked(null);
     }
   }
-  const pics = usePictures();
-  const photoInput = useRef<HTMLInputElement>(null);
-  const [pictureFor, setPictureFor] = useState<string | null>(null);
-  const choosePicture = (id: string) => {
-    setPictureFor(id);
-    photoInput.current?.click();
-  };
   const [file, setFile] = useState<File | null>(null);
   const picker = useRef<HTMLInputElement>(null);
   const group = useId();
@@ -396,30 +201,17 @@ export function RingtoneSheet({
               </span>
             </button>
           )}
-          <ul role="radiogroup" aria-label={t("settings.ringtone.title")} className="divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px] glass-tile">
+          <ul role="radiogroup" aria-label={t("settings.ringtone.title")} className={LIST}>
             {OPEN_RINGTONES.map((id) => (
-              <li key={id} role="none">
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={current === id}
-                  data-ringtone={id}
-                  onClick={() => tap(id)}
-                  className="focus-inset flex min-h-[54px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.08]"
-                >
-                  <PickMark on={current === id} />
-                  <span className="min-w-0 flex-1 truncate text-[15.5px] font-medium">{t(ringtoneKey(id))}</span>
-                  <Listening bare on={playing === id} />
-                </button>
-              </li>
+              <RingRow key={id} id={id} label={t(ringtoneKey(id))} on={current === id} playing={playing === id} onTap={() => tap(id)} />
             ))}
           </ul>
           {showPlus && (
             <section className="flex flex-col gap-3" aria-labelledby={`${group}-plus`}>
               <PlusHeading id={`${group}-plus`} />
-              <ul role="radiogroup" aria-labelledby={`${group}-plus`} className="grid grid-cols-3 gap-x-3 gap-y-4">
+              <ul role="radiogroup" aria-labelledby={`${group}-plus`} className={LIST}>
                 {PLUS_RINGTONES.map((id) => (
-                  <Cover key={id} id={id} label={t(ringtoneKey(id))} on={current === id} playing={playing === id} locked={!member} onTap={() => (member ? tap(id) : (setPlaying(id), void previewRingtone(id, () => setPlaying((p) => (p === id ? null : p)))))} art={<RenderedArt id={id} />} editing={editing} picture={pics[id]} onPicture={() => choosePicture(id)} group={group} />
+                  <RingRow key={id} id={id} label={t(ringtoneKey(id))} on={current === id} playing={playing === id} locked={!member} onTap={() => (member ? tap(id) : playing === id ? (stopRingtonePreview(), setPlaying(null)) : play(id))} />
                 ))}
               </ul>
             </section>
@@ -430,57 +222,27 @@ export function RingtoneSheet({
                 <h3 id={`${group}-own`} className="min-w-0 flex-1 text-[15.5px] font-semibold tracking-[-0.01em]">
                   {t("settings.ringtone.yours")}
                 </h3>
-                {(
+                {sounds.length > 0 && (
                   <button type="button" onClick={() => setEditing((e) => !e)} className="hit-area relative rounded-full px-2 py-1 text-[14px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">
                     {editing ? t("common.done") : t("settings.ringtone.edit")}
                   </button>
                 )}
               </div>
-              <ul role="radiogroup" aria-labelledby={`${group}-own`} className="grid grid-cols-3 gap-x-3 gap-y-4">
-                <li role="none" className="flex min-w-0 flex-col items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={make}
-                    data-make-ringtone
-                    className="relative block aspect-square w-full overflow-hidden rounded-[22px] shadow-[0_10px_22px_-14px_rgb(0_0_0/0.45)] transition-transform duration-200 active:scale-[0.96]"
-                  >
-                    <RenderedArt id="yours" />
-                    <span aria-hidden className="metal absolute start-2 bottom-2 grid size-7 place-items-center rounded-full">
-                      <PlusIcon size={15} strokeWidth={2.6} />
-                    </span>
-                    {!member && (
-                      <span aria-hidden className="absolute end-2 top-2 grid size-6 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.2)]">
-                        <Lock size={11} strokeWidth={2.4} />
-                      </span>
-                    )}
+              <ul role="radiogroup" aria-labelledby={`${group}-own`} className={LIST}>
+                {sounds.map((s) => {
+                  const ref = `sound:${s.id}`;
+                  return <RingRow key={s.id} id={ref} label={s.name || t("settings.ringtone.yourSound")} on={current === ref} playing={playing === ref} onTap={() => (editing ? undefined : tap(ref))} onRemove={editing ? () => remove(s) : undefined} />;
+                })}
+                <li role="none">
+                  <button type="button" onClick={make} data-make-ringtone className={ROW}>
+                    <PlusIcon size={20} strokeWidth={2} aria-hidden className="mx-px shrink-0" />
+                    <span className="min-w-0 flex-1 truncate text-[15.5px] font-medium">{t("settings.ringtone.make")}</span>
+                    {!member && <Lock size={15} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />}
                   </button>
-                  <span className="w-full text-center text-[12.5px] leading-tight text-muted-foreground">{t("settings.ringtone.make")}</span>
                 </li>
-                <AnimatePresence initial={false}>
-                  {sounds.map((s) => {
-                    const ref = `sound:${s.id}`;
-                    return (
-                      <Cover key={s.id} own id={ref} label={s.name || t("settings.ringtone.yourSound")} on={current === ref} playing={playing === ref} onTap={() => (editing ? undefined : tap(ref))} art={<SoundCover id={s.id} peaks={s.peaks} />} editing={editing} onRemove={() => remove(s)} picture={pics[ref]} onPicture={() => choosePicture(ref)} group={group} />
-                    );
-                  })}
-                </AnimatePresence>
               </ul>
             </section>
           )}
-          <input
-            ref={photoInput}
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              const id = pictureFor;
-              setPictureFor(null);
-              if (!f || !id) return;
-              void squareOf(f).then((url) => (url ? setPicture(id, url) : toast(t("errors.media.photoUnreadableTry"))));
-            }}
-          />
           <input
             ref={picker}
             type="file"
