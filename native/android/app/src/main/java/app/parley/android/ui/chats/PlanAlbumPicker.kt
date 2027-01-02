@@ -104,7 +104,7 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
     app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 20.dp).testTag("plan-album-picker"), gap = 12.dp) {
         Txt(
             t("chats.plan.photosRoom", "count" to (room - picked.size).coerceAtLeast(0)),
-            P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.68f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+            P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = P.colors.foreground.copy(alpha = 0.68f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
         // What's picked, in the order it was picked.
         app.parley.android.ui.components.Folds(picked.isNotEmpty()) {
@@ -121,23 +121,23 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
                 onRevoked = { uris -> picked = picked - uris.toSet() },
                 onBroken = { inside = false },
                 letGo = { letGo = it },
-                modifier = Modifier.fillMaxWidth().height(372.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.06f)),
+                modifier = Modifier.fillMaxWidth().height(372.dp).clip(RoundedCornerShape(20.dp)).background(P.colors.foreground.copy(alpha = 0.06f)),
             )
         } else if (picked.size < cap) {
             Row(
                 Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f, haptic = true) { pickOver() },
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
             ) {
-                Icon(Lucide.imagePlus, Color.White, size = 18.dp, stroke = 2f)
-                Txt(t(if (picked.isEmpty()) "media.attach.photos" else "chats.plan.photosMore"), P.type.body.copy(fontSize = 17.sp), color = Color.White)
+                Icon(Lucide.imagePlus, P.colors.foreground, size = 18.dp, stroke = 2f)
+                Txt(t(if (picked.isEmpty()) "media.attach.photos" else "chats.plan.photosMore"), P.type.body.copy(fontSize = 17.sp), color = P.colors.foreground)
             }
         }
         if (picked.size < cap) Row(
             Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f, haptic = true) { camera = true }.testTag("plan-album-camera"),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
         ) {
-            Icon(Lucide.camera, Color.White, size = 18.dp, stroke = 2f)
-            Txt(t("media.attach.camera"), P.type.body.copy(fontSize = 17.sp), color = Color.White)
+            Icon(Lucide.camera, P.colors.foreground, size = 18.dp, stroke = 2f)
+            Txt(t("media.attach.camera"), P.type.body.copy(fontSize = 17.sp), color = P.colors.foreground)
         }
         // Add, with how many: white once there is something to add.
         val some = picked.isNotEmpty()
@@ -146,7 +146,7 @@ private fun AlbumPicker(room: Int, onAdd: (List<Uri>) -> Unit) {
                 .press(enabled = some, scaleTo = 0.98f, haptic = true) { scope.launch { onAdd(picked) } }.testTag("plan-album-add"),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally),
         ) {
-            val ink = if (some) P.colors.metalText else Color.White.copy(alpha = 0.5f)
+            val ink = if (some) P.colors.metalText else P.colors.foreground.copy(alpha = 0.5f)
             Txt(t("chats.plan.addPhotos"), P.type.body.copy(fontSize = 17.sp), color = ink, weight = FontWeight.SemiBold)
             if (some) Box(Modifier.heightIn(min = 24.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.12f)).padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
                 Txt(Fmt.number(picked.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = ink, weight = FontWeight.SemiBold)
@@ -200,7 +200,7 @@ private fun AlbumPick(uri: Uri, modifier: Modifier, onRemove: () -> Unit) {
     LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = 0.6f, stiffness = 480f)) }
     Box(
         modifier.size(64.dp).graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; val s = 0.6f + 0.4f * pop.value; scaleX = s; scaleY = s; alpha = pop.value.coerceIn(0f, 1f) }
-            .clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.1f))
+            .clip(RoundedCornerShape(14.dp)).background(P.colors.foreground.copy(alpha = 0.1f))
             .semantics { contentDescription = t("calls.remove.remove") }.press(scaleTo = 0.92f, onClick = onRemove),
     ) {
         bmp?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }

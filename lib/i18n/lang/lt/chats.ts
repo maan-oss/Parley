@@ -510,6 +510,7 @@ export const lt: Translation<typeof en> = {
   "plan.addBackground": "Pridėti foną",
   "plan.editBackground": "Keisti foną",
   "plan.dateTime": "Data ir laikas",
+  "plan.missing": "Trūksta. Užpildykite.",
   "plan.hostedBy": "Organizuoja {name}",
   "plan.addDescription": "Pridėkite aprašymą.",
   "plan.preview": "Peržiūra",

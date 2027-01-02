@@ -480,6 +480,7 @@ export const zhCN: Translation<typeof en> = {
   "plan.addBackground": "添加背景",
   "plan.editBackground": "编辑背景",
   "plan.dateTime": "日期和时间",
+  "plan.missing": "还没填，请补充。",
   "plan.hostedBy": "主办人：{name}",
   "plan.addDescription": "添加描述。",
   "plan.preview": "预览",

@@ -480,6 +480,7 @@ export const tr: Translation<typeof en> = {
   "plan.addBackground": "Arka plan ekle",
   "plan.editBackground": "Arka planı düzenle",
   "plan.dateTime": "Tarih ve saat",
+  "plan.missing": "Eksik. Bunu doldurun.",
   "plan.hostedBy": "Ev sahibi: {name}",
   "plan.addDescription": "Bir açıklama ekle.",
   "plan.preview": "Önizleme",

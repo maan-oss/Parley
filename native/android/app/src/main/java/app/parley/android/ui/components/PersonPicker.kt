@@ -1,5 +1,6 @@
 package app.parley.android.ui.components
 
+import androidx.compose.ui.layout.layout
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -105,11 +106,26 @@ object PersonPicker {
         }
         val needle = q.trim().removePrefix("@").lowercase()
         val shown = (if (needle.isEmpty()) known else known.filter { it.name.lowercase().contains(needle) || it.handle.lowercase().startsWith(needle) }) + found
-        Column(Modifier.fillMaxWidth()) {
-            SearchField(q, { q = it }, t("common.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
-            if (note != null) Txt(note, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.5.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 4.dp, bottom = 8.dp))
+        // While its search is lifted it is as tall as it was, and by what the name folded away gives back: its top stays where it is.
+        val sheet = LocalSheet.current
+        var lifted by remember { mutableStateOf(false) }
+        var tall by remember { mutableStateOf(0) }
+        val give = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, androidx.compose.animation.core.tween(380, easing = LiftCurve), label = "give")
+        Column(Modifier.fillMaxWidth().layout { m, cons ->
+            val held = lifted || give.value > 0f
+            val least = if (held) tall + ((sheet?.foldGives ?: 0) * give.value).toInt() else 0
+            val p = m.measure(cons.copy(minHeight = least.coerceIn(0, cons.maxHeight)))
+            if (!held) tall = p.height
+            layout(p.width, p.height) { p.place(0, 0) }
+        }) {
             // A chat folder with people in it, to take or leave all of them at once (status-privacy.tsx).
             val groups by androidx.compose.runtime.produceState(emptyList<Pair<String, List<String>>>()) { if (folders) value = foldersWithPeople(known.map { it.id }.toSet()) }
+            val list = androidx.compose.foundation.lazy.rememberLazyListState()
+            // The search goes up with the list and is back at its top, as Chats' own.
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 580.dp).glassEnds(list), state = list, contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = if (picked == null) 18.dp else 4.dp)) {
+                item(key = "search") { Column {
+            SearchField(q, { q = it }, t("common.search"), Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp), onLift = { lifted = it })
+            if (note != null) Txt(note, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.5.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 28.dp, end = 28.dp, top = 4.dp, bottom = 8.dp))
             if (groups.isNotEmpty() && needle.isEmpty() && picked != null) Row(
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -126,9 +142,8 @@ object PersonPicker {
                     }
                 }
             }
-            if (shown.isEmpty()) {
-                Txt(emptyText, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp))
-            } else { val list = androidx.compose.foundation.lazy.rememberLazyListState(); LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp).glassEnds(list), state = list, contentPadding = androidx.compose.foundation.layout.PaddingValues(bottom = if (picked == null) 18.dp else 4.dp)) {
+                } }
+                if (shown.isEmpty()) item(key = "none") { Txt(emptyText, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 40.dp)) }
                 items(shown, key = { it.id }) { p -> androidx.compose.foundation.layout.Column(moves()) {
                     Row(Modifier.fillMaxWidth().press(scaleTo = 0.99f) { onPick(p) }.padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Avatar(p.name, p.hue, p.photo, 44.dp)
@@ -140,7 +155,7 @@ object PersonPicker {
                         if (picked != null) PickMark(p.id in picked)
                     }
                 } }
-            } }
+            }
         }
     }
 }

@@ -492,6 +492,7 @@ export const he: Translation<typeof en> = {
   "plan.addBackground": "הוספת רקע",
   "plan.editBackground": "עריכת הרקע",
   "plan.dateTime": "תאריך ושעה",
+  "plan.missing": "חסר. יש למלא.",
   "plan.hostedBy": "מארח/ת: {name}",
   "plan.addDescription": "הוסיפו תיאור.",
   "plan.preview": "תצוגה מקדימה",

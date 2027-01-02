@@ -480,6 +480,7 @@ export const th: Translation<typeof en> = {
   "plan.addBackground": "เพิ่มพื้นหลัง",
   "plan.editBackground": "แก้ไขพื้นหลัง",
   "plan.dateTime": "วันที่และเวลา",
+  "plan.missing": "ยังไม่ได้กรอก โปรดกรอก",
   "plan.hostedBy": "จัดโดย {name}",
   "plan.addDescription": "เพิ่มคำอธิบาย",
   "plan.preview": "ดูตัวอย่าง",

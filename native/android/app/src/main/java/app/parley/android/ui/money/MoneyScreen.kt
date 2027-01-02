@@ -15,6 +15,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,6 +47,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
@@ -153,8 +155,6 @@ fun MoneyScreen(nav: Navigator, with: String?, chatId: String?) {
         if (with != null) One(nav, book, book.person(with), top, fade, start)
         else Everyone(nav, book, if (group != null) book.inGroup(group.id) else book.mine, top, fade, start) { add(listOf(it), null) }
     }
-    // The sheets an amount is typed on, over the page.
-    androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.chats.invitePalette(P.colors)) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
 }
 
 // ---------- Everyone ----------
@@ -177,7 +177,7 @@ private fun Everyone(nav: Navigator, book: Book, balances: List<Balance>, top: D
         if (balances.isEmpty()) item {
             Column(Modifier.fillMaxWidth().padding(top = 28.dp).glow(IN, 0.13f), horizontalAlignment = Alignment.CenterHorizontally) {
                 val few = remember { repo.chats.value.filter { it.kind == "direct" && !it.archived && !it.locked && it.screen.isEmpty() && !it.blocked }.mapNotNull { it.otherId }.filter { it.isNotEmpty() && it != repo.me.value?.id }.take(6).map(book::person) }
-                if (few.isNotEmpty()) Field(few.mapIndexed { i, p -> Dot(p, 38f - i * 3) }) { id -> onAdd(few.first { it.id == id }) }
+                if (few.isNotEmpty()) Field(few.mapIndexed { i, p -> Dot(p, 40f - i * 2.5f) }) { id -> onAdd(few.first { it.id == id }) }
                 Txt(t("chats.money.empty"), P.type.body.copy(fontSize = 16.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 16.dp).widthIn(max = 260.dp))
                 MetalKey(t("chats.money.add"), Modifier.padding(top = 20.dp)) { onStart() }
             }
@@ -193,7 +193,14 @@ private fun Everyone(nav: Navigator, book: Book, balances: List<Balance>, top: D
                 if (curs.size > 1) Currencies(curs, cur) { chosen = it }
                 if (here.isNotEmpty()) {
                     val most = here.maxOf { abs(it.net) }
-                    androidx.compose.runtime.key(cur) { Field(here.take(BUBBLES).map { b -> Dot(book.person(b.id), if (here.size == 1) 62f else 25f + 37f * sqrt(abs(b.net).toFloat() / most), b.net, shortPrice(abs(b.net), cur)) }, open) }
+                    androidx.compose.runtime.key(cur) { Field(here.take(BUBBLES).map { b -> Dot(book.person(b.id), if (here.size == 1) 62f else 25f + 37f * sqrt(abs(b.net).toFloat() / most), b.net, shortPrice(abs(b.net), cur)) }, { dot, at ->
+                        // Held: what is done with them, without opening their page.
+                        val b = here.first { it.id == dot.person.id }
+                        Menus.show(MenuSpec(listOf(
+                            MenuItem("settle", t("chats.money.settle"), Lucide.check) { paySheet(dot.person, cur, b.net, "", null) },
+                            MenuItem("add", t("chats.money.add"), Lucide.plus) { onAdd(dot.person) },
+                        ), title = dot.person.name, anchor = at))
+                    }, open) }
                 }
                 Spacer(Modifier.height(8.dp))
             }
@@ -220,7 +227,7 @@ private class Dot(val person: Payer, val size: Float, val net: Long? = null, val
 
 /** The faces, each as large as what is between you, set close together and never quite still. */
 @Composable
-private fun Field(dots: List<Dot>, onOpen: (String) -> Unit) {
+private fun Field(dots: List<Dot>, onHold: ((Dot, Rect) -> Unit)? = null, onOpen: (String) -> Unit) {
     val c = P.colors
     val still = LocalReduceMotion.current
     val tall = if (dots.size < 3) FIELD - 64.dp else FIELD
@@ -235,16 +242,26 @@ private fun Field(dots: List<Dot>, onOpen: (String) -> Unit) {
                 LaunchedEffect(Unit) { kotlinx.coroutines.delay(i * 35L); come.animateTo(1f, Motion.springOf(0.45f, 0.25f)) }
                 val sway = drift?.animateFloat(-1f, 1f, infiniteRepeatable(tween(2600 + i * 370, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse, androidx.compose.animation.core.StartOffset(i * 610, androidx.compose.animation.core.StartOffsetType.FastForward)), label = "sway")
                 val ink = dot.net?.let { inkOf(it) } ?: c.foreground.copy(alpha = 0.14f)
+                val round = (r * 2).dp
+                var at by remember { mutableStateOf(Rect.Zero) }
                 Box(
-                    Modifier.absoluteOffsetOf(x, y).graphicsLayer { val k = 0.3f + 0.7f * come.value; scaleX = k; scaleY = k; alpha = come.value.coerceIn(0f, 1f); translationY = (sway?.value ?: 0f) * 2.8.dp.toPx() }.size((r * 2).dp)
-                        .testTag("money-bubble").semantics { role = Role.Button; contentDescription = dot.person.name + (dot.words?.let { " $it" } ?: "") }.press(scaleTo = 0.94f, haptic = true) { onOpen(dot.person.id) },
+                    Modifier.absoluteOffsetOf(x, y).graphicsLayer { val k = 0.3f + 0.7f * come.value; scaleX = k; scaleY = k; alpha = come.value.coerceIn(0f, 1f); translationY = (sway?.value ?: 0f) * 2.8.dp.toPx() }.size(round).boundsInto { at = it }
+                        .testTag("money-bubble").semantics { role = Role.Button; contentDescription = dot.person.name + (dot.words?.let { " $it" } ?: "") }
+                        .combinedClickable(interactionSource = null, indication = app.parley.android.ui.components.PressLook.of(0.94f), onLongClick = onHold?.let { hold -> { hold(dot, at) } }) { onOpen(dot.person.id) },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Box(Modifier.fillMaxSize().border(if (dot.net == null) 1.5.dp else 2.5.dp, ink, CircleShape))
-                    PayerFace(dot.person, (r * 2 - 11f).dp)
+                    // A drop of glass in the colour of which way it goes, the face in it, lit from above.
+                    Box(Modifier.fillMaxSize().drawBehind {
+                        if (dot.net == null) return@drawBehind
+                        drawCircle(Brush.radialGradient(0.72f to ink.copy(alpha = 0.34f), 1f to Color.Transparent, center = Offset(size.width / 2, size.height * 0.56f), radius = size.width * 0.62f), size.width * 0.62f, Offset(size.width / 2, size.height * 0.56f))
+                        drawCircle(Brush.verticalGradient(listOf(androidx.compose.ui.graphics.lerp(ink, Color.White, 0.42f), ink)))
+                    }.then(if (dot.net == null) Modifier.glass(c, CircleShape) else Modifier))
+                    PayerFace(dot.person, (r * 2 - if (dot.net == null) 9f else 7f).dp)
+                    // What it comes to, or for someone there is nothing with yet, the plus that starts it.
                     if (dot.words != null) Box(
-                        Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = size.height * 0.38f }.wrapContentWidth(unbounded = true).background(c.background, CircleShape).border(1.dp, c.foreground.copy(alpha = 0.09f), CircleShape).padding(horizontal = 8.dp, vertical = 3.dp),
-                    ) { Txt(dot.words, P.type.caption.copy(fontSize = (r * 0.27f).coerceIn(11.5f, 15f).sp, lineHeight = 17.sp, fontFeatureSettings = "tnum"), color = ink, weight = FontWeight.Bold, maxLines = 1) }
+                        Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = size.height * 0.42f }.wrapContentWidth(unbounded = true).shadow(5.dp, CircleShape).background(if (c.dark) Color(0xFF24221E) else Color.White, CircleShape).padding(horizontal = 9.dp, vertical = 3.dp),
+                    ) { Txt(dot.words, P.type.caption.copy(fontSize = (r * 0.27f).coerceIn(12f, 15.5f).sp, lineHeight = 18.sp, fontFeatureSettings = "tnum"), color = ink, weight = FontWeight.Bold, maxLines = 1) }
+                    else Box(Modifier.align(Alignment.BottomEnd).size((r * 0.62f).coerceAtLeast(20f).dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.plus, c.metalText, size = (r * 0.34f).coerceAtLeast(12f).dp, stroke = 2.8f) }
                 }
             }
         }
@@ -343,7 +360,7 @@ private fun LogLine(nav: Navigator, book: Book, person: Payer, l: LedgerLine, cu
             add(MenuItem("show", t("chats.money.show"), Lucide.messageCircle) { nav.toThread(l.chatId, focus = l.id) })
             if (own && bill != null) add(MenuItem("edit", t("chats.plan.edit"), Lucide.pencil) {
                 val people = bill.ids.filter { it != repo.me.value?.id }.map(book::person)
-                billSheet(people, bill) { meta, body -> Book.log(person.id, l.chatId, body, meta) { Book.takeBack(m, person.id) } }
+                billSheet(people, t("chats.plan.edit"), bill) { meta, body -> Book.log(person.id, l.chatId, body, meta) { Book.takeBack(m, person.id) } }
             })
             if (own) add(MenuItem("remove", t("calls.remove.remove"), Lucide.trash2, danger = true) { Book.takeBack(m, person.id) })
         }, anchor = at))
@@ -381,8 +398,9 @@ private fun whoSheet(book: Book, onPick: (List<Payer>, String?) -> Unit) = Sheet
     }
     val found = rows.filter { typed.isEmpty() || it.first.name.contains(typed, true) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp).padding(bottom = 10.dp)) {
-        SearchField(q, { q = it.take(40) }, t("chats.money.search"), Modifier.fillMaxWidth().testTag("money-who"))
-        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 460.dp), contentPadding = PaddingValues(top = 8.dp, bottom = 12.dp)) {
+        // The search goes up with the list and is back at its top, as Chats' own.
+        LazyColumn(Modifier.fillMaxWidth().heightIn(max = 520.dp).testTag("money-people"), contentPadding = PaddingValues(bottom = 12.dp)) {
+            item(key = "search") { SearchField(q, { q = it.take(40) }, t("chats.money.search"), Modifier.fillMaxWidth().padding(bottom = 8.dp).testTag("money-who")) }
             if (typed.isNotEmpty() && found.none { it.first.name.equals(typed, true) }) item(key = "+") {
                 Row(Modifier.fillMaxWidth().testTag("money-outside").press(scaleTo = 0.985f) { close(); onPick(listOf(Payer("x:" + UUID.randomUUID(), typed, 0, "", true)), null) }.padding(horizontal = 6.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Box(Modifier.size(44.dp).border(1.5.dp, c.foreground.copy(alpha = 0.3f), CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.userPlus, c.foreground, size = 19.dp, stroke = 1.9f) }

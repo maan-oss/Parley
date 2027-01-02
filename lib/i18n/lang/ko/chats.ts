@@ -480,6 +480,7 @@ export const ko: Translation<typeof en> = {
   "plan.addBackground": "배경 추가",
   "plan.editBackground": "배경 편집",
   "plan.dateTime": "날짜 및 시간",
+  "plan.missing": "비어 있어요. 입력해 주세요.",
   "plan.hostedBy": "주최: {name}",
   "plan.addDescription": "설명을 추가하세요.",
   "plan.preview": "미리보기",

@@ -480,6 +480,7 @@ export const rw: Translation<typeof en> = {
   "plan.addBackground": "Ongeraho ishusho y’inyuma",
   "plan.editBackground": "Hindura ishusho y’inyuma",
   "plan.dateTime": "Itariki n’isaha",
+  "plan.missing": "Birabura. Uzuza hano.",
   "plan.hostedBy": "Uwakiriye: {name}",
   "plan.addDescription": "Ongeraho ibisobanuro.",
   "plan.preview": "Reba mbere",

@@ -150,7 +150,7 @@ private fun patchOf(p: Preset, accent: String?, bubble: String): JSONObject {
 fun AppearanceScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val s by repo.settings.collectAsStateWithLifecycle()
-    val set = { patch: JSONObject -> repo.changeSettings(patch) }
+    val set = { patch: JSONObject -> if (patch.has("wallpaperDefault") || patch.has("bubbleDefault")) Wallpapers.everywhere(patch) else repo.changeSettings(patch) }
     val theme = s.optString("theme", "light")
     val system = androidx.compose.foundation.isSystemInDarkTheme()
     val c = P.colors
@@ -489,7 +489,7 @@ private fun ThemePage(current: Preset, accentNow: String?, bubble: String, close
         Button(t("settings.appearance.apply"), Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 12.dp)) {
             val patch = patchOf(pick, accent, bubble)
             close()
-            ThemeReveal.run(turns = !pick.day != dark || pick.mode == "black") { ParleyApp.instance.repo.changeSettings(patch) }
+            ThemeReveal.run(turns = !pick.day != dark || pick.mode == "black") { Wallpapers.everywhere(patch) }
         }
     }
 }

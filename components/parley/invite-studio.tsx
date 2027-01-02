@@ -86,7 +86,10 @@ export interface StudioPlan {
   readSong?: () => Promise<ArrayBuffer | null>;
 }
 
-export function InviteStudio({ open, onClose, plan, design, onDesign, backgrounds }: { open: boolean; onClose: () => void; plan: StudioPlan; design: InviteDesign; onDesign: (change: Partial<InviteDesign>) => void; backgrounds: (replay: () => void) => ReactNode }) {
+const SLIDE = { from: (way: number) => ({ opacity: 0, x: 90 * way }), here: { opacity: 1, x: 0 }, to: (way: number) => ({ opacity: 0, x: -90 * way, transition: { duration: 0.16 } }) };
+const FADE = { from: { opacity: 0 }, here: { opacity: 1 }, to: { opacity: 0, transition: { duration: 0.1 } } };
+
+export function InviteStudio({ open, onClose, plan, design, onDesign, backgrounds }: { open: boolean; onClose: () => void; plan: StudioPlan; design: InviteDesign; onDesign: (change: Partial<InviteDesign>) => void; backgrounds: () => ReactNode }) {
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [tab, setTab] = useState<Tab>("background");
@@ -112,7 +115,10 @@ export function InviteStudio({ open, onClose, plan, design, onDesign, background
   ];
   const bar = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
+  // Which side the next kind comes in from.
+  const [way, setWay] = useState(1);
   const go = (to: Tab) => {
+    setWay(tabs.findIndex((x) => x.key === to) >= tabs.findIndex((x) => x.key === tab) ? 1 : -1);
     setTab(to);
     panel.current?.scrollTo(0, 0);
     // (The row alone: scrollIntoView moved the sheet it is in as well.)
@@ -126,7 +132,7 @@ export function InviteStudio({ open, onClose, plan, design, onDesign, background
       onClose={onClose}
       title={t("chats.plan.design")}
       layer="z-[60]"
-      className="invite-sheet h-[calc(100dvh-max(20px,env(safe-area-inset-top)))] md:h-[min(860px,92vh)] md:max-w-[980px]!"
+      className="h-[calc(100dvh-max(20px,env(safe-area-inset-top)))] md:h-[min(860px,92vh)] md:max-w-[980px]!"
       bodyClassName="flex! flex-col overflow-hidden!"
     >
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
@@ -150,17 +156,19 @@ export function InviteStudio({ open, onClose, plan, design, onDesign, background
         )}
       </div>
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <div ref={bar} role="tablist" aria-label={t("chats.plan.design")} className="flex shrink-0 gap-2 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:px-1 md:pe-6">
+        <div ref={bar} role="tablist" aria-label={t("chats.plan.design")} className="flex shrink-0 gap-0.5 overflow-x-auto px-4 pb-3 [scrollbar-width:none] md:px-1 md:pe-6">
           {tabs.map((x) => (
-            <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} data-studio-tab={x.key} onClick={() => go(x.key)} className={cn("h-10 shrink-0 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap transition-[scale] active:scale-95", tab === x.key ? "metal" : "glass-tile")}>
-              {x.label}
+            <button key={x.key} type="button" role="tab" aria-selected={tab === x.key} data-studio-tab={x.key} onClick={() => go(x.key)} className={cn("relative h-10 shrink-0 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap transition-[scale,color] duration-200 active:scale-95", tab === x.key && "text-(--metal-text)")}>
+              {/* One pill for the chosen one, which slides to the next. */}
+              {tab === x.key && <motion.span layoutId={reduce ? undefined : "studio-tab"} aria-hidden className="metal absolute inset-0 rounded-full" transition={{ type: "spring", visualDuration: 0.32, bounce: 0.14 }} />}
+              <span className="relative">{x.label}</span>
             </button>
           ))}
         </div>
         <div ref={panel} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-1.5 pb-6 md:ps-1 md:pe-6" role="tabpanel" data-studio-panel>
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.1 } }} transition={{ type: "spring", stiffness: 320, damping: 32 }} className="flex flex-col gap-5">
-              {tab === "background" && backgrounds(() => setRun((r) => ({ n: r.n + 1, at: null })))}
+          <AnimatePresence mode="popLayout" initial={false} custom={way}>
+            <motion.div key={tab} custom={way} variants={reduce ? FADE : SLIDE} initial="from" animate="here" exit="to" transition={{ duration: 0.26, ease: [0.32, 0.72, 0, 1] }} className="flex flex-col gap-5">
+              {tab === "background" && backgrounds()}
               {tab === "effects" && <Effects cover={body.cover} photo={photo} design={design} look={look} still={reduce} onDesign={onDesign} />}
               {tab === "opening" && (
                 <Openings
@@ -427,7 +435,7 @@ function MusicChoice({ design, tune, playing, onDesign, play, stop }: { design: 
       ) : (
         <div className={cn("glass-tile flex items-center gap-3.5 rounded-[20px] py-2.5 ps-3 pe-3 transition-shadow", ring(own))}>
           <button type="button" onClick={() => (design.song ? pick(tune && own ? tune : "own") : file.current?.click())} className="flex min-w-0 flex-1 items-center gap-3.5 text-start" data-invite-own-song>
-            <span className="grid size-12 shrink-0 place-items-center rounded-[13px] bg-white/12">{own ? <MusicBars on={playing} /> : <Upload size={20} strokeWidth={1.9} aria-hidden />}</span>
+            <span className="grid size-12 shrink-0 place-items-center rounded-[13px] bg-foreground/12">{own ? <MusicBars on={playing} /> : <Upload size={20} strokeWidth={1.9} aria-hidden />}</span>
             <span className="min-w-0 truncate text-[16px] font-semibold" dir="auto">{design.song?.name ?? t("status.music.choose")}</span>
           </button>
           {design.song && <Button variant="glass" className="shrink-0" onClick={() => file.current?.click()}>{t("status.music.another")}</Button>}
@@ -584,7 +592,7 @@ function Words({ design, title, onDesign }: { design: InviteDesign; title: strin
     <>
       <div role="radiogroup" aria-label={t("media.editor.colour")} className="grid grid-cols-4 gap-2.5">
         {Array.from({ length: PLAN_INKS }, (_, i) => (
-          <button key={i} type="button" role="radio" aria-checked={(design.ink ?? 0) === i} aria-label={`${t("media.editor.colour")} ${format.number(i + 1)}`} data-invite-ink={i} onClick={() => { haptic("selection"); onDesign({ ink: i || undefined }); }} className={cn("grid h-14 place-items-center rounded-[16px] bg-black/22 transition-[scale,box-shadow] active:scale-95", ring((design.ink ?? 0) === i))}>
+          <button key={i} type="button" role="radio" aria-checked={(design.ink ?? 0) === i} aria-label={`${t("media.editor.colour")} ${format.number(i + 1)}`} data-invite-ink={i} onClick={() => { haptic("selection"); onDesign({ ink: i || undefined }); }} className={cn("grid h-14 place-items-center rounded-[16px] bg-[#2b2930] transition-[scale,box-shadow] active:scale-95", ring((design.ink ?? 0) === i))}>
             <span className={cn("text-[24px] leading-none font-bold", planFontClass(design.font), inkClass(i))}>Aa</span>
           </button>
         ))}
@@ -643,8 +651,8 @@ function LinkPicture({ plan, design }: { plan: StudioPlan; design: InviteDesign 
   const title = design.names && plan.body.title ? plan.body.title : t("chats.plan.invited", { name: first });
   return (
     <div className="w-[min(100%,400px)] px-4 md:px-5" data-link-picture={busy ? "busy" : url ? "ready" : "none"}>
-      <div className="overflow-hidden rounded-[20px] bg-white/[0.11] shadow-[0_14px_34px_rgb(0_0_0/0.28)]">
-        <div className="relative aspect-[1200/630] bg-white/[0.07]">
+      <div className="overflow-hidden rounded-[20px] bg-foreground/[0.11] shadow-[0_14px_34px_rgb(0_0_0/0.28)]">
+        <div className="relative aspect-[1200/630] bg-foreground/[0.07]">
           {url && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={url} alt="" className={cn("absolute inset-0 size-full object-cover transition-opacity duration-300", busy && "opacity-70")} />

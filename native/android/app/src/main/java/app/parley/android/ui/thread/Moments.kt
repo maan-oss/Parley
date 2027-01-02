@@ -117,7 +117,8 @@ object UndoSend {
 @Composable
 internal fun UndoPill(chatId: String, modifier: Modifier = Modifier) {
     val c = P.colors
-    val now = UndoSend.last[chatId]
+    // Once the message has landed: shown as it flew, the message went over it on its way up and under it as it came down.
+    val now = UndoSend.last[chatId]?.takeIf { SendFlight.flying.isEmpty() && SendFlight.leaving[chatId] == null }
     var shown by remember { mutableStateOf(now) }
     if (now != null) shown = now
     val left = remember { Animatable(1f) }
@@ -127,7 +128,7 @@ internal fun UndoPill(chatId: String, modifier: Modifier = Modifier) {
         left.animateTo(0f, tween(UndoSend.MS, easing = LinearEasing))
         if (UndoSend.last[chatId]?.id == now.id) UndoSend.last.remove(chatId)
     }
-    val k by animateFloatAsState(if (now != null) 1f else 0f, Motion.springOf(0.32f, 0.2f), label = "undo")
+    val k by animateFloatAsState(if (now != null) 1f else 0f, if (now != null) Motion.springOf(0.32f, 0.2f) else tween(90), label = "undo")
     if (shown == null || (now == null && k < 0.01f)) return
     Row(
         modifier.graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = k.coerceIn(0f, 1f); val z = 0.8f + 0.2f * k; scaleX = z; scaleY = z; translationY = (1f - k) * 14.dp.toPx() }

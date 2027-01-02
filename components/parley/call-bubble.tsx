@@ -75,12 +75,12 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
         <button type="button" onClick={callBack} aria-label={`${title}. ${sub}`} className="flex w-full items-center gap-2.5 rounded-[inherit] px-2.5 py-2 text-start">
           <span className={cn("relative grid size-9 shrink-0 place-items-center rounded-full", missed ? "bg-(--danger)/12 text-(--danger)" : mine ? "bg-(--bubble-out-wash)/15" : "bg-foreground/[0.06] text-muted-foreground")}>
             <Icon size={19} strokeWidth={2} aria-hidden />
-            {/* Which way the call went, in the bubble's own ink (an answered call) or red (no answer). */}
+            {/* Which way the call went, green (an answered call; the bubble's own ink on a coloured one) or red (no answer). */}
             {!missed && (
               <Arrow
                 size={12}
                 strokeWidth={2.6}
-                className={cn("absolute -end-0.5 -bottom-0.5 rounded-full p-[1px]", mine ? "bg-(--bubble-out)" : "bg-(--bubble-in)", call.result !== "answered" ? "text-(--danger)" : mine ? "text-(--bubble-out-text)/75" : "text-foreground/60")}
+                className={cn("absolute -end-0.5 -bottom-0.5 rounded-full p-[1px]", mine ? "bg-(--bubble-out)" : "bg-(--bubble-in)", call.result !== "answered" ? "text-(--danger)" : mine ? "text-(--bubble-out-text)" : "text-(--fresh-ink)")}
                 aria-hidden
               />
             )}

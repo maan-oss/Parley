@@ -43,7 +43,7 @@ export function GiftBook({ open, gifts, list, title, link, onClose, onOpen, onAd
   const key = "flex h-12 min-w-0 flex-1 items-center justify-center gap-2 rounded-full glass-tile px-3 text-[15px] font-semibold transition-transform active:scale-[0.96]";
   return (
     <>
-      <Sheet open={open} onClose={onClose} title={t("chats.plan.giftBook")} className="invite-sheet h-[min(92dvh,820px)] md:max-w-[480px]">
+      <Sheet open={open} onClose={onClose} title={t("chats.plan.giftBook")} className="h-[min(92dvh,820px)] md:max-w-[480px]">
         <div className="flex flex-col gap-4 px-4 pb-6 md:px-5" data-gift-book-sheet>
           <div className={cn("flex flex-col items-center pt-1 text-center", !totals.length && !gifts?.ways?.length && "hidden")} data-gift-total>
             <span className="max-w-full font-bold tracking-[-0.035em]" style={{ fontSize: `${44 * amountFit(sum, 12)}px`, lineHeight: "52px" }}><RollText text={sum} /></span>
@@ -232,7 +232,7 @@ function VenueCard({ gifts, title, link, onClose }: { gifts: PlanGifts; title: s
     doc.body.append(img);
   };
   return (
-    <Sheet open onClose={onClose} title={t("channels.info.qr")} className="invite-sheet md:max-w-[440px]" layer="z-[58]">
+    <Sheet open onClose={onClose} title={t("channels.info.qr")} className="md:max-w-[440px]" layer="z-[58]">
       <div className="flex flex-col items-center gap-4 pb-6" data-gift-venue>
         {upi && <div className="w-full px-5"><Segmented id="gift-card-way" label={t("chats.plan.giftCard")} value={way} onChange={setWay} options={[{ value: "invite", label: t("chats.plan.giftSend") }, { value: "upi", label: "UPI" }]} /></div>}
         <canvas ref={el} width={W} height={H} role="img" aria-label={`${title}. ${scan}`} className="h-[min(52dvh,480px)] w-auto rounded-[14px] shadow-[0_18px_44px_rgb(0_0_0/0.4)]" />

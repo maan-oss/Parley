@@ -480,6 +480,7 @@ export const ml: Translation<typeof en> = {
   "plan.addBackground": "പശ്ചാത്തലം ചേർക്കുക",
   "plan.editBackground": "പശ്ചാത്തലം മാറ്റുക",
   "plan.dateTime": "തീയതിയും സമയവും",
+  "plan.missing": "ഇത് ബാക്കിയാണ്. പൂരിപ്പിക്കുക.",
   "plan.hostedBy": "ആതിഥേയൻ: {name}",
   "plan.addDescription": "ഒരു വിവരണം ചേർക്കുക.",
   "plan.preview": "പ്രിവ്യൂ",

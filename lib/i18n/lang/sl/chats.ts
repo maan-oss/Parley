@@ -522,6 +522,7 @@ export const sl: Translation<typeof en> = {
   "plan.addBackground": "Dodaj ozadje",
   "plan.editBackground": "Uredi ozadje",
   "plan.dateTime": "Datum in ura",
+  "plan.missing": "Manjka. Izpolnite to.",
   "plan.hostedBy": "Gosti {name}",
   "plan.addDescription": "Dodajte opis.",
   "plan.preview": "Predogled",

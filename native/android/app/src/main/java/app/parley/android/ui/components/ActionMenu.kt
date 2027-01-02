@@ -577,7 +577,10 @@ object Menus {
                     strip.forEach { item -> StripTile(item, Modifier.weight(1f)) }
                 }
             }
-            list.forEachIndexed { i, item ->
+            // A long one (fifty currencies) comes up with what can be seen of it, and is filled in below once it is up.
+            var most by remember(spec) { mutableStateOf(18) }
+            LaunchedEffect(spec) { if (list.size > most) { kotlinx.coroutines.delay(380); most = Int.MAX_VALUE } }
+            list.take(most).forEachIndexed { i, item ->
                 val first = i == 0 && strip.isEmpty()
                 if (item.divider && !first) Box(Modifier.padding(horizontal = 18.dp, vertical = 6.dp).fillMaxWidth().height(0.75.dp).background(c.foreground.copy(alpha = 0.12f)))
                 if (item.children.isNotEmpty()) {

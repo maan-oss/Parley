@@ -496,6 +496,7 @@ export const sr: Translation<typeof en> = {
   "plan.addBackground": "Додај позадину",
   "plan.editBackground": "Измени позадину",
   "plan.dateTime": "Датум и време",
+  "plan.missing": "Недостаје. Попуните ово.",
   "plan.hostedBy": "Домаћин: {name}",
   "plan.addDescription": "Додајте опис.",
   "plan.preview": "Преглед",

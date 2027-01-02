@@ -1,5 +1,6 @@
 "use client";
 
+import { lookEverywhere } from "./look-everywhere";
 import { useDirectory } from "./directory";
 export { useDirectory };
 
@@ -1039,7 +1040,7 @@ export function WallpaperSheet({
     startTransition(() => {
       if (onPick) onPick(id);
       else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
-      else act({ type: "settings", patch: { wallpaperDefault: id } });
+      else lookEverywhere(state.chats, act, { wallpaperDefault: id });
     });
   };
   // A picked look takes effect at once. The chat's picture fades into the new one where it is drawn (StageWallpaper,
@@ -1053,7 +1054,7 @@ export function WallpaperSheet({
     usedLook("colours", bubbleColour(id));
     startTransition(() => {
       if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
-      else act({ type: "settings", patch: { bubbleDefault: id } });
+      else lookEverywhere(state.chats, act, { bubbleDefault: id });
     });
     say(t("thread.wallpaper.bubbleApplied", { name: id === "default" ? t("thread.wallpaper.default") : (bubbleColour(id) ?? bubbleName(id, t)) }));
   };
@@ -1134,8 +1135,13 @@ export function WallpaperSheet({
   const gridItem = "min-w-0";
   // Beside Upload: the one in use, then the ones used lately, then the plain page, and the rest of the person's own photos.
   const before = useMemo(() => (open ? recentLooks("walls") : []), [open]);
-  const lately = [...new Set([active, ...before.filter((id) => id !== "default")])].filter((id) => (isPhotoWallpaper(id) ? photos.includes(id) : !!findWallpaper(id))).slice(0, active === "default" ? 5 : 4);
-  const first = [...new Set([...lately, "default"]), ...photos.filter((id) => !lately.includes(id))];
+  // Each is here once: in a chat, the one every chat has is the Default tile itself, and what is up here isn't again further down.
+  const every = chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : null;
+  const [asOpened, setAsOpened] = useState({ open, active });
+  if (asOpened.open !== open) setAsOpened({ open, active });
+  const lately = [...new Set([asOpened.active, ...before.filter((id) => id !== "default")])].filter((id) => id !== every).filter((id) => (isPhotoWallpaper(id) ? photos.includes(id) : !!findWallpaper(id))).slice(0, asOpened.active === "default" ? 5 : 4);
+  const first = [...new Set([...lately, "default"]), ...photos.filter((id) => !lately.includes(id) && id !== every)];
+  const further = (w: Wallpaper) => !first.includes(w.id) && w.id !== every;
   const photoTile = (id: string) => (
     <motion.div key={id} layout initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className={gridItem}>
       <ThemeTile
@@ -1151,7 +1157,7 @@ export function WallpaperSheet({
   );
   const wallTile = (w: Wallpaper) => (
     <div key={w.id} className={gridItem}>
-      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} picture={wallpaperThumb(w, dark)} data={w.id} disabled={selecting} warm={w.css} onClick={() => setPreviewing(w.id)} />
+      <ThemeTile label={label(w.id)} on={active === w.id || (w.id === "default" && active === every)} background={look(w.id)} picture={wallpaperThumb(w, dark)} data={w.id} disabled={selecting} warm={w.css} onClick={() => setPreviewing(w.id)} />
     </div>
   );
   // A Plus look: picked when the account has Plus; otherwise it shows a lock and opens Parley Plus instead. A look already in use
@@ -1244,17 +1250,17 @@ export function WallpaperSheet({
         </AnimatePresence>
         {/* The photographs first, then the glass, the doodles and the drawn pictures. */}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("media.attach.photos")}</p>
-        {PHOTO_WALLPAPERS.map(wallTile)}
+        {PHOTO_WALLPAPERS.filter(further).map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("thread.wallpaper.bubble.glass")}</p>
-        {GLASS_WALLPAPERS.map(wallTile)}
+        {GLASS_WALLPAPERS.filter(further).map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.doodles")}</p>
-        {DOODLE_WALLPAPERS.map(wallTile)}
+        {DOODLE_WALLPAPERS.filter(further).map(wallTile)}
         <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.wallpaper.pictures")}</p>
-        {ARTWORK_WALLPAPERS.slice(1).map(wallTile)}
+        {ARTWORK_WALLPAPERS.slice(1).filter(further).map(wallTile)}
         {plus.shown && (
           <>
             <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.plus.wallpapersGroup")}</p>
-            {PLUS_WALLPAPERS.map(plusTile)}
+            {PLUS_WALLPAPERS.filter(further).map(plusTile)}
           </>
         )}
       </div>

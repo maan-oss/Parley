@@ -520,6 +520,7 @@ export const be: Translation<typeof en> = {
   "plan.addBackground": "Дадаць фон",
   "plan.editBackground": "Змяніць фон",
   "plan.dateTime": "Дата і час",
+  "plan.missing": "Не хапае. Запоўніце гэта.",
   "plan.hostedBy": "Арганізатар: {name}",
   "plan.addDescription": "Дадайце апісанне.",
   "plan.preview": "Перадпрагляд",

@@ -8,11 +8,11 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowLeft, ArrowUp, ArrowUpRight, Check, ChevronUp, Copy, Dices, Gift as GiftIcon, HandHeart, Pencil, QrCode, Undo2, X } from "lucide-react";
+import { ArrowLeft, ArrowUp, ArrowUpRight, Check, ChevronDown, ChevronUp, Copy, Dices, Gift as GiftIcon, HandHeart, Pencil, QrCode, Undo2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { haptic } from "@/lib/haptics";
-import { amountFit, amountFromText, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
+import { CURRENCIES, amountFit, amountFromText, deviceCurrency, formatPrice, minorDigits } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { payWay } from "@/lib/plan-costs";
 import { LETTERINGS, LETTER_INKS, LETTER_SETS, LINERS, PAPERS, SEALS, STAMPS, WAXES, dustOf, inkOf, inksFor, type LetterLook } from "@/lib/letter-art";
@@ -173,7 +173,8 @@ export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: {
   const [step, setStep] = useState<"card" | "envelope" | "seal" | "pay" | "post">("card");
   // What the panel under the card is for just now.
   const [tool, setTool] = useState<"none" | "draw" | "gift">("none");
-  const cur = gifts.cur ?? deviceCurrency(browserRegion());
+  // Theirs to choose: an amount is in whatever they pay in.
+  const [cur, setCur] = useState(() => gifts.cur ?? deviceCurrency(browserRegion()));
   const pays = !!gifts.ways?.length;
   const amounts = giftAmounts(cur);
   const unit = 10 ** minorDigits(cur);
@@ -328,6 +329,7 @@ export function GiveStage({ gifts, title, host, name, mark, onGive, onClose }: {
                 <div role="radiogroup" aria-label={t("chats.plan.costAmount")} className="grid grid-cols-3 gap-2">
                   {amounts.map((n, i) => <button key={n} type="button" role="radio" aria-checked={picked === i} onClick={() => { haptic("light"); setPicked(picked === i ? -1 : i); setTyped(""); }} className={cn("h-12 rounded-full text-[16px] font-semibold tabular-nums transition-[background-color,color,scale] duration-200 active:scale-[0.95]", picked === i ? "bg-(--ink) text-[#fbf6ec]" : "bg-[#efe9de]")} data-gift-amount={n}>{formatPrice(n * unit, cur, locale)}</button>)}
                 </div>
+                <CurrencyKey cur={cur} onPick={setCur} />
                 <Field id="gift-own" label={`${t("chats.plan.giftOther")} (${cur})`} value={typed} onChange={(v) => { setTyped(v); setPicked(v.trim() ? -2 : -1); }} max={18} mode="decimal" />
                 {!!gifts.aims?.length && (
                   <div role="radiogroup" aria-label={t("chats.plan.giftAims")} className="-mx-6 flex gap-5 overflow-x-auto px-6 [scrollbar-width:none]">
@@ -430,11 +432,27 @@ function Pencils({ lines, setLines, onDone }: { lines: Line[]; setLines: (f: (l:
 
 // How it is paid: each way its host gave. A UPI ID by its code or copied (a tap can't fill a UPI app in for a person's ID: lib/plan-gifts.ts), a
 // link opened with the amount where the service takes it, anything else copied.
+// The currency given in: the device's own list, over its name and flag.
+function CurrencyKey({ cur, onPick }: { cur: string; onPick: (cur: string) => void }) {
+  const { t } = useI18n();
+  return (
+    <label className="relative mx-auto flex h-10 items-center gap-2 rounded-full bg-[#efe9de] ps-3.5 pe-3 text-[15px] font-semibold transition-[scale] active:scale-[0.96]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`/flags/${cur.toLowerCase()}.svg`} alt="" className="size-5 rounded-full object-cover" />
+      {cur}
+      <ChevronDown size={15} strokeWidth={2.2} aria-hidden className="opacity-60" />
+      <select value={cur} aria-label={t("chats.plan.currency")} onChange={(e) => onPick(e.target.value)} className="absolute inset-0 cursor-pointer text-[16px] opacity-0" data-gift-cur>
+        {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
+      </select>
+    </label>
+  );
+}
+
 function PayBy({ gifts, cents, cur, amount, host }: { gifts: PlanGifts; cents: number; cur: string; amount: string; host: string }) {
   const { t } = useI18n();
   const [phone] = useState(() => typeof matchMedia !== "undefined" && matchMedia("(pointer: coarse)").matches);
   const [showing, setShowing] = useState(!phone);
-  const code = upiCode(gifts, cents);
+  const code = upiCode(gifts, cur === "INR" ? cents : undefined);
   return (
     <>
       <h3 className="text-center text-[20px] leading-tight font-semibold tracking-[-0.015em] text-balance">{t(code && gifts.ways!.length === 1 ? "chats.plan.giftPay" : "chats.plan.giftPayOther", { amount })}</h3>

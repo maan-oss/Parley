@@ -480,6 +480,7 @@ export const kk: Translation<typeof en> = {
   "plan.addBackground": "Фон қосу",
   "plan.editBackground": "Фонды өзгерту",
   "plan.dateTime": "Күні мен уақыты",
+  "plan.missing": "Жетіспейді. Осыны толтырыңыз.",
   "plan.hostedBy": "Ұйымдастырушы: {name}",
   "plan.addDescription": "Сипаттама қосыңыз.",
   "plan.preview": "Алдын ала қарау",

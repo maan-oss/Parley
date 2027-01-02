@@ -480,6 +480,7 @@ export const hu: Translation<typeof en> = {
   "plan.addBackground": "Háttér hozzáadása",
   "plan.editBackground": "Háttér szerkesztése",
   "plan.dateTime": "Dátum és idő",
+  "plan.missing": "Hiányzik. Töltsd ki.",
   "plan.hostedBy": "Házigazda: {name}",
   "plan.addDescription": "Adj hozzá leírást.",
   "plan.preview": "Előnézet",

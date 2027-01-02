@@ -122,7 +122,7 @@ private fun CallMark(call: CallRow, video: Boolean, missed: Boolean, ink: androi
             Icon(if (missed) (if (video) Lucide.videoOff else Lucide.phoneMissed) else if (video) Glyphs.video else Glyphs.phone, ink, size = 19.dp, stroke = 2f)
         }
         if (!missed) Box(Modifier.align(Alignment.BottomEnd).offset(2.dp, 1.dp).size(14.dp).clip(CircleShape).background(ground), contentAlignment = Alignment.Center) {
-            Icon(if (call.direction == "out") Lucide.arrowUpRight else Lucide.arrowDownLeft, if (call.result == "answered") ink.copy(alpha = 0.8f) else P.colors.danger, size = 11.dp, stroke = 2.8f)
+            Icon(if (call.direction == "out") Lucide.arrowUpRight else Lucide.arrowDownLeft, if (call.result != "answered") P.colors.danger else if (androidx.core.graphics.ColorUtils.calculateLuminance(android.graphics.Color.rgb(ground.red, ground.green, ground.blue)) > 0.35) androidx.compose.ui.graphics.Color(0xFF15803D) else androidx.compose.ui.graphics.Color(0xFF6BE39A), size = 11.dp, stroke = 2.8f)
         }
     }
 }

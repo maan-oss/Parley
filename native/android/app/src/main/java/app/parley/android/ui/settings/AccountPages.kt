@@ -290,24 +290,28 @@ fun ProfileCard() {
     val dark = c.background.luminance() < 0.5f
     var busy by remember { mutableStateOf<String?>(null) }
     var target by remember { mutableStateOf("photo") }
+    // What has been picked (or taken away) is shown at once, and stays if the server takes it.
+    val picked = remember { androidx.compose.runtime.mutableStateMapOf<String, String>() }
+    val photoNow = picked["photo"] ?: me?.photo.orEmpty(); val bannerNow = picked["banner"] ?: me?.banner.orEmpty()
     val save = { field: String, bytes: ByteArray ->
         busy = field
+        if (bytes.isEmpty()) picked[field] = ""
         scope.launch {
             val done = if (field == "banner") repo.setBanner(bytes) else repo.setPhoto(bytes)
             busy = null
-            when {
-                !done -> Toasts.show(t("errors.network"))
-                field == "banner" -> Toasts.show(t(if (bytes.isEmpty()) "settings.profile.bannerRemoved" else "settings.profile.bannerUpdated"))
-                else -> Toasts.show(t(if (bytes.isEmpty()) "settings.account.photoRemoved" else "settings.account.photoUpdated"))
-            }
+            if (done) picked[field]?.let { repo.pickedIs(it, (if (field == "banner") repo.me.value?.banner else repo.me.value?.photo).orEmpty()) }
+            else Toasts.show(t("errors.network"))
+            picked -= field
         }
         Unit
     }
     val took = remember { mutableStateOf<Uri?>(null) }
     val handle = { uri: Uri ->
         scope.launch {
-            val jpeg = withContext(Dispatchers.Default) { if (target == "banner") widePhoto(context, uri) else squarePhotoOf(context, uri) }
-            if (jpeg == null) Toasts.show(t("errors.network")) else save(target, jpeg)
+            val field = target
+            quickLook(context, uri, field != "banner")?.let { picked[field] = repo.showPicked(it) }
+            val jpeg = withContext(Dispatchers.Default) { if (field == "banner") widePhoto(context, uri) else squarePhotoOf(context, uri) }
+            if (jpeg == null) { picked -= field; Toasts.show(t("errors.network")) } else save(field, jpeg)
         }
         Unit
     }
@@ -322,14 +326,14 @@ fun ProfileCard() {
     // The picture opened whole: from its own Preview, or a tap on it anywhere but the camera. With none there yet, a tap asks for one, as
     // the camera does.
     val look = { field: String ->
-        val src = (if (field == "banner") me?.banner else me?.photo).orEmpty()
+        val src = if (field == "banner") bannerNow else photoNow
         app.parley.android.ui.components.Overlays.show { app.parley.android.ui.thread.PhotoViewer(src) { app.parley.android.ui.components.Overlays.close() } }
     }
     // Asked for by the photo itself, its menu hangs from the photo.
     var face by remember { mutableStateOf<androidx.compose.ui.geometry.Rect?>(null) }
     val menu = { field: String, from: androidx.compose.ui.geometry.Rect? ->
         target = field
-        val has = if (field == "banner") !me?.banner.isNullOrEmpty() else !me?.photo.isNullOrEmpty()
+        val has = (if (field == "banner") bannerNow else photoNow).isNotEmpty()
         app.parley.android.ui.components.Menus.show(
             app.parley.android.ui.components.MenuSpec(
                 listOfNotNull(
@@ -348,8 +352,8 @@ fun ProfileCard() {
     }
     Column(Modifier.fillMaxWidth()) {
         // The banner: three to one, rounded 22, its own picture or the person's colours; its camera key at the end corner.
-        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(me?.banner.orEmpty(), 22.dp).press(scaleTo = 0.99f) { if (me?.banner.isNullOrEmpty()) menu("banner", null) else look("banner") }) {
-            val banner = me?.banner ?: ""
+        Box(Modifier.fillMaxWidth().aspectRatio(3f).clip(RoundedCornerShape(22.dp)).bannerTone(me?.hue ?: 0, dark).viewerSource(bannerNow, 22.dp).press(scaleTo = 0.99f) { if (bannerNow.isEmpty()) menu("banner", null) else look("banner") }) {
+            val banner = bannerNow
             var bmp by remember(banner) { mutableStateOf<Bitmap?>(if (banner.isNotEmpty()) repo.cachedPicture(banner) else null) }
             LaunchedEffect(banner) { if (banner.isNotEmpty() && bmp == null) bmp = repo.picture(banner, maxSide = 1500) }
             bmp?.let { Image(it.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize()) }
@@ -365,8 +369,8 @@ fun ProfileCard() {
         ) {
             // ring-[5px] ring-background: drawn outside the photo, taking no room.
             Box(Modifier.size(100.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
-                Box(Modifier.size(100.dp).onGloballyPositioned { face = it.boundsInWindow() }.viewerSource(me?.photo.orEmpty(), 50.dp).press(scaleTo = 0.96f) { if (me?.photo.isNullOrEmpty()) menu("photo", face) else look("photo") }) {
-                    app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
+                Box(Modifier.size(100.dp).onGloballyPositioned { face = it.boundsInWindow() }.viewerSource(photoNow, 50.dp).press(scaleTo = 0.96f) { if (photoNow.isEmpty()) menu("photo", face) else look("photo") }) {
+                    app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, photoNow, 100.dp)
                 }
                 if (busy == "photo") Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(50.dp).clip(CircleShape).background(c.background), contentAlignment = Alignment.Center) { Box(Modifier.size(44.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Spinner(c.metalText, 17.dp) } }
                 else app.parley.android.ui.components.CameraKey(t("media.photo.take"), Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp), 42.dp) { menu("photo", null) }
@@ -440,6 +444,18 @@ private fun EditableLine(value: String, label: String, placeholder: String?, sty
 }
 
 /** A picked or taken picture as a profile photo: the middle square, 1080, as sharp as fits what the server takes (512 KB). */
+/** A picked picture at the size of the screen, to show at once; [square]: its middle, as a photo will have it. */
+suspend fun quickLook(context: android.content.Context, uri: Uri, square: Boolean): Bitmap? = withContext(Dispatchers.IO) {
+    runCatching {
+        val whole = android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(context.contentResolver, uri)) { d, info, _ ->
+            d.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+            val k = 1280f / maxOf(info.size.width, info.size.height)
+            if (k < 1f) d.setTargetSize((info.size.width * k).toInt().coerceAtLeast(1), (info.size.height * k).toInt().coerceAtLeast(1))
+        }
+        if (!square) whole else { val n = minOf(whole.width, whole.height); Bitmap.createBitmap(whole, (whole.width - n) / 2, (whole.height - n) / 2, n, n) }
+    }.getOrNull()
+}
+
 fun squarePhotoOf(context: android.content.Context, uri: Uri): ByteArray? = cropTo(context, uri, 1f, 1080)
 
 /** A picked or taken picture as a banner: all of it, its longer side 2048 at most. The page shows its middle, three to one; opened, it is whole. */

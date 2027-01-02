@@ -238,6 +238,8 @@ export interface ChannelComment {
   role: "owner" | ChannelStaff | null;
   // The viewer wrote it.
   mine: boolean;
+  // Its writer has changed it since.
+  edited?: boolean;
 }
 
 export interface CommentThread {

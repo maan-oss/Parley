@@ -262,7 +262,7 @@ object VoicePlayer {
                 if (p.currentPosition >= until) { p.pause(); p.seekTo(0); pause(); break }
                 _now.value = cur.copy(progress = (p.currentPosition.toFloat() / total(p)).coerceIn(0f, 1f), positionMs = p.currentPosition.toInt(), playing = p.playWhenReady)
                 if (!p.playWhenReady) break
-                app.parley.android.ui.theme.FastScreen.frame()
+                app.parley.android.ui.theme.FastScreen.beat()
             }
         }
     }

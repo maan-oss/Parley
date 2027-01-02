@@ -78,8 +78,6 @@ sealed interface Route {
     data object Profile : Route { override val key = "profile" }
     data object Account : Route { override val key = "account" }
     data class Forward(val messageId: String) : Route { override val key = "forward:$messageId" }
-    data class NewPoll(val chatId: String) : Route { override val key = "new-poll:$chatId" }
-    data class NewChannelPoll(val channelId: String) : Route { override val key = "new-channel-poll:$channelId" }
     data class GroupInfo(val chatId: String) : Route { override val key = "group-info:$chatId" }
     data class EditGroup(val chatId: String) : Route { override val key = "edit-group:$chatId" }
     data class AddMembers(val chatId: String) : Route { override val key = "add-members:$chatId" }
@@ -640,7 +638,7 @@ private fun Stack(nav: Navigator, holder: androidx.compose.runtime.saveable.Save
 val Route.isSheet: Boolean get() = this is Route.NewChat || this is Route.NewGroup || this is Route.NewContact || this is Route.NewBroadcast ||
     // Drawers on the website (pickers.tsx, message-info.tsx, chat-media.tsx, chat-sheets.tsx, safety-number.tsx,
     // channel-comments.tsx, channel-create.tsx, event-sheet.tsx), drawn as the same tall drawer here.
-    this is Route.Forward || this is Route.NewPoll || this is Route.MessageInfo || this is Route.Timer ||
+    this is Route.Forward || this is Route.MessageInfo || this is Route.Timer ||
     this is Route.SharedMedia || this is Route.AddMembers || this is Route.Report || this is Route.LockChat || this is Route.SafetyNumber ||
     this is Route.ChannelComments || this is Route.EditGroup
 

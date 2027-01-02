@@ -480,6 +480,7 @@ export const et: Translation<typeof en> = {
   "plan.addBackground": "Lisa taust",
   "plan.editBackground": "Muuda tausta",
   "plan.dateTime": "Kuupäev ja kellaaeg",
+  "plan.missing": "Puudu. Täida see.",
   "plan.hostedBy": "Korraldab {name}",
   "plan.addDescription": "Lisa kirjeldus.",
   "plan.preview": "Eelvaade",

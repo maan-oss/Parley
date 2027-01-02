@@ -490,6 +490,7 @@ export const ca: Translation<typeof en> = {
   "plan.addBackground": "Afegeix un fons",
   "plan.editBackground": "Edita el fons",
   "plan.dateTime": "Data i hora",
+  "plan.missing": "Hi falta això. Omple-ho.",
   "plan.hostedBy": "Organitza: {name}",
   "plan.addDescription": "Afegeix una descripció.",
   "plan.preview": "Previsualitza",

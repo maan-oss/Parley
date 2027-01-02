@@ -205,7 +205,7 @@ internal fun GiftTile(id: String, key: String, to: GiftsTo?, list: List<GiftKept
                     // Sent by mistake: taken back while nobody has opened it.
                     if (!g.opened && !g.got) Box(Modifier.size(40.dp).semantics { contentDescription = t("common.delete") }.press(scaleTo = 0.9f) { drop(g) }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 17.dp, stroke = 2.1f) }
                 }
-                if (g.thanks.isNotEmpty()) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.1f)).padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (g.thanks.isNotEmpty()) Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(P.colors.foreground.copy(alpha = 0.1f)).padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(Lucide.handHeart, accent, size = 19.dp, stroke = 1.9f)
                     Txt(g.thanks, P.type.body.copy(fontSize = 15.sp, lineHeight = 21.sp), modifier = Modifier.weight(1f))
                 }
@@ -220,9 +220,9 @@ private fun Modifier.wrap(w: Dp): Modifier = this.requiredSize(w, w * 0.6667f)
 
 @Composable
 internal fun GiftKey(label: String, icon: app.parley.android.ui.icons.LineIcon?, modifier: Modifier = Modifier, end: String = "", tall: Dp = 46.dp, onClick: () -> Unit) {
-    Row(modifier.height(tall).clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).press(scaleTo = 0.98f, onClick = onClick).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-        if (icon != null) Icon(icon, Color.White, size = 17.dp, stroke = 2f)
-        Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-        if (end.isNotEmpty()) Txt(end, P.type.subhead.copy(fontSize = 15.sp), color = Color.White.copy(alpha = 0.6f))
+    Row(modifier.height(tall).clip(CircleShape).background(P.colors.foreground.copy(alpha = 0.14f)).press(scaleTo = 0.98f, onClick = onClick).padding(horizontal = 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+        if (icon != null) Icon(icon, P.colors.foreground, size = 17.dp, stroke = 2f)
+        Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+        if (end.isNotEmpty()) Txt(end, P.type.subhead.copy(fontSize = 15.sp), color = P.colors.foreground.copy(alpha = 0.6f))
     }
 }

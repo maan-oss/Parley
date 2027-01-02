@@ -410,32 +410,19 @@ fun Field(
     lines: Int = 1,
 ) = NamedField(value, onChange, placeholder, modifier, password = password, keyboard = keyboard, ime = ime, icon = lead, grows = grows, lines = lines, capitalize = keyboard == KeyboardType.Text && !password)
 
-/** The search field at the top of a list. */
+/**
+ * The search field at the top of a list. Pressed, it lifts, as New chat's does: it draws in for Cancel, and in a drawer the drawer's name
+ * and close go up out of the way ([SheetSpec.folded]); [onLift] tells a page of its own to do the same. Cancel or Back puts it down.
+ */
 @Composable
-fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
-    val c = P.colors
-    Row(
-        modifier.fillMaxWidth().height(SEARCH_H).fieldGlass(c).padding(start = 16.dp, end = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(Lucide.search, c.mutedForeground, size = 18.dp, stroke = 2f)
-        Spacer(Modifier.width(9.dp))
-        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-            if (value.isEmpty()) Txt(placeholder, SEARCH_TYPE, color = c.mutedForeground, maxLines = 1)
-            BasicTextField(
-                value = value,
-                onValueChange = onChange,
-                singleLine = true,
-                textStyle = SEARCH_TYPE.copy(color = c.foreground),
-                cursorBrush = SolidColor(c.foreground),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().semantics { contentDescription = placeholder },
-            )
-        }
-        if (value.isNotEmpty()) Box(Modifier.size(24.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f)).semantics { contentDescription = t("chats.search.clear") }.clickable(interactionSource = null, indication = null) { onChange("") }, contentAlignment = Alignment.Center) {
-            Icon(Lucide.x, c.mutedForeground, size = 13.dp, stroke = 2f)
-        }
-    }
+fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier, onLift: (Boolean) -> Unit = {}) {
+    var lifted by remember { mutableStateOf(false) }
+    val sheet = LocalSheet.current
+    val tell = androidx.compose.runtime.rememberUpdatedState(onLift)
+    LaunchedEffect(lifted) { sheet?.folded = lifted; tell.value(lifted) }
+    androidx.compose.runtime.DisposableEffect(sheet) { onDispose { sheet?.folded = false } }
+    androidx.activity.compose.BackHandler(lifted) { onChange(""); lifted = false }
+    app.parley.android.ui.chats.SearchBar(value, onChange, placeholder, modifier, lifted = lifted, label = placeholder, onLift = { lifted = true }, onDrop = { lifted = false })
 }
 
 /** Every search field in the app is one size and one look (chats, sheets, panels): as high as the keys beside it, the words at 16. */
@@ -527,6 +514,8 @@ object Toasts {
     /** One notice: its words, and how long it stays (ui.tsx ToastPill). */
     class Item(val id: Long, val text: String, val ms: Long) {
         var leaving by mutableStateOf(false)
+        /** How many times it has been said again while it was up. */
+        var again by androidx.compose.runtime.mutableIntStateOf(0)
     }
 
     /** At most three at a time, the newest at the foot (provider.tsx pushToast). */
@@ -541,9 +530,13 @@ object Toasts {
      */
     val lifts = androidx.compose.runtime.mutableStateMapOf<Any, Float>()
 
-    /** Shows a notice for about four seconds (longer for a long one). The same words again start that one's time over. */
+    /**
+     * Shows a notice for about four seconds (longer for a long one). The same words again while it is up: that one swells for a moment
+     * where it is and its time starts over. It never goes and comes back in.
+     */
     fun show(message: String) {
         val ms = minOf(8000L, 4000L + maxOf(0, message.length - 60) * 40L)
+        list.firstOrNull { it.text == message && !it.leaving }?.let { it.again++; return }
         list.removeAll { it.text == message }
         while (list.size > 2) list.removeAt(0)
         list.add(Item(++seq, message, ms))
@@ -629,7 +622,9 @@ object Toasts {
         val c = P.colors
         // It rises in on the spring from 14 below at 96%; it leaves the way it came, quickly.
         val k = remember { Animatable(0f) }
-        LaunchedEffect(item.leaving) {
+        val swell = remember { Animatable(0f) }
+        LaunchedEffect(item.again) { if (item.again > 0) { swell.animateTo(1f, tween(110, easing = Motion.Ease)); swell.animateTo(0f, Motion.springOf(0.42f, 0.35f)) } }
+        LaunchedEffect(item.leaving, item.again) {
             if (!item.leaving) {
                 k.animateTo(1f, Motion.webSpring)
                 kotlinx.coroutines.delay(item.ms)
@@ -639,7 +634,7 @@ object Toasts {
                 list.remove(item)
             }
         }
-        val done = item.text == app.parley.android.data.t("common.copied")
+        val done = item.text in listOf("common.copied", "settings.qr.copied", "settings.qr.imageSaved", "groups.invite.copied", "info.share.usernameCopied", "settings.home.usernameCopied").map { app.parley.android.data.t(it) }
         val shape = RoundedCornerShape(24.dp)
         val pull = remember { Animatable(0f) }
         val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -650,7 +645,7 @@ object Toasts {
                     val v = k.value
                     alpha = (v * 1.6f).coerceIn(0f, 1f)
                     translationY = way * (1f - v) * 12.dp.toPx() + pull.value
-                    val s = 0.93f + 0.07f * v
+                    val s = 0.93f + 0.07f * v + 0.06f * swell.value
                     scaleX = s
                     scaleY = s
                     clip = false
@@ -671,7 +666,7 @@ object Toasts {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (done) {
-                DoneTick()
+                androidx.compose.runtime.key(item.again) { DoneTick() }
                 Spacer(Modifier.width(6.dp))
             }
             Txt(item.text, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f, fill = false).padding(vertical = 4.dp))
@@ -758,7 +753,7 @@ fun Button(
         !enabled && (kind == ButtonKind.Metal || kind == ButtonKind.Destructive) -> Modifier.glass(c, CircleShape, shadow = false)
         kind == ButtonKind.Metal -> Modifier.metal(c, CircleShape)
         kind == ButtonKind.Glass -> Modifier.glass(c, CircleShape)
-        kind == ButtonKind.Destructive -> Modifier.redGlass(c, CircleShape)
+        kind == ButtonKind.Destructive || (kind == ButtonKind.Danger && !small) -> Modifier.redGlass(c, CircleShape)
         kind == ButtonKind.Danger -> Modifier.clip(CircleShape).background(if (pressed) danger.copy(alpha = 0.1f) else Color.Transparent)
         else -> Modifier.clip(CircleShape).background(if (pressed) c.foreground.copy(alpha = 0.06f) else Color.Transparent)
     }

@@ -480,6 +480,7 @@ export const ja: Translation<typeof en> = {
   "plan.addBackground": "背景を追加",
   "plan.editBackground": "背景を編集",
   "plan.dateTime": "日時",
+  "plan.missing": "未入力です。入力してください。",
   "plan.hostedBy": "主催：{name}",
   "plan.addDescription": "説明を追加。",
   "plan.preview": "プレビュー",

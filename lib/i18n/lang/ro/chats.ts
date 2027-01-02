@@ -497,6 +497,7 @@ export const ro: Translation<typeof en> = {
   "plan.addBackground": "Adaugă fundal",
   "plan.editBackground": "Editează fundalul",
   "plan.dateTime": "Data și ora",
+  "plan.missing": "Lipsește. Completează.",
   "plan.hostedBy": "Organizat de {name}",
   "plan.addDescription": "Adaugă o descriere.",
   "plan.preview": "Previzualizare",

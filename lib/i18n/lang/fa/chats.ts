@@ -480,6 +480,7 @@ export const fa: Translation<typeof en> = {
   "plan.addBackground": "افزودن پس‌زمینه",
   "plan.editBackground": "ویرایش پس‌زمینه",
   "plan.dateTime": "تاریخ و زمان",
+  "plan.missing": "خالی است. این را پر کنید.",
   "plan.hostedBy": "میزبان: {name}",
   "plan.addDescription": "توضیحی اضافه کنید.",
   "plan.preview": "پیش‌نمایش",

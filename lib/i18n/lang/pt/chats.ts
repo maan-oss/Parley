@@ -481,6 +481,7 @@ export const pt: Translation<typeof en> = {
   "plan.addBackground": "Adicionar fundo",
   "plan.editBackground": "Editar fundo",
   "plan.dateTime": "Data e hora",
+  "plan.missing": "Falta isto. Preencha.",
   "plan.hostedBy": "Organizado por {name}",
   "plan.addDescription": "Adicione uma descrição.",
   "plan.preview": "Prévia",

@@ -35,7 +35,8 @@ import { ScrollPage } from "./shell";
 import { groupCallHref } from "./call-href";
 import { ContactCardRows, ContactEditSheet } from "./contact-edit";
 import { Unfold, BackChevron, Avatar, ActionMenu, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
-import { ShareLinkPanel } from "./invite";
+import { LinkPill, ShareLinkPanel, ShareRound } from "./invite";
+import { usePictureHue } from "./photo-accent";
 import { LinkedText } from "./channel-parts";
 import { morphToChat } from "./chat-morph";
 import { StarredList } from "./starred";
@@ -269,7 +270,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // A person's banner, as their privacy lets this viewer see it. A group's is its own banner picture, and its band takes the
   // group's colour unless the group has chosen one (chat.bannerHue).
   const banner = isGroup ? chat.banner ?? "" : partner?.banner || (selfChat ? state.me.banner : "") || "";
-  const bandHue = isGroup ? chat.bannerHue ?? chat.hue : chat.hue;
+  // With none chosen it is the picture's own, and changes with the picture.
+  const ownHue = usePictureHue(isGroup && chat.bannerHue != null ? undefined : (selfChat ? state.me.photo : chat.photo) || undefined);
+  const bandHue = (isGroup ? chat.bannerHue : undefined) ?? ownHue ?? chat.hue;
   // This chat's labels, when this person runs a business (labels.tsx).
   const chatLabels = (state.labels ?? []).filter((l) => l.chatIds.includes(chat.id));
 
@@ -1087,7 +1090,11 @@ function ShareContactBody({ user }: { user: User }) {
   const first = user.name.split(" ")[0];
   const url = `${window.location.origin}/new/chat?q=${encodeURIComponent(user.handle)}`;
   const native = canShareNatively();
-  const copy = (text: string, done: string) => void copyToClipboard(text).then((ok) => toast(ok ? done : t("common.copyFailed")));
+  const copy = async (text: string) => {
+    const ok = await copyToClipboard(text);
+    if (!ok) toast(t("common.copyFailed"));
+    return ok;
+  };
   // Every block is as wide as the sheet's body and no wider: nothing here is pulled past the padding, so no edge shows.
   return (
     <div className="flex min-w-0 flex-col gap-4 px-5 pt-0.5 pb-6">
@@ -1100,12 +1107,11 @@ function ShareContactBody({ user }: { user: User }) {
         </div>
       </div>
 
-      <LinkField url={url} onCopy={() => copy(url, t("info.share.copied"))} />
-
-      <div className={cn("grid gap-2.5", native ? "grid-cols-3" : "grid-cols-2")}>
-        <ShareTile icon={MessageCirclePlus} label={t("info.share.send")} onClick={() => setPicking(true)} />
-        <ShareTile icon={AtSign} label={t("info.share.copyUsername")} onClick={() => copy(`@${user.handle}`, t("info.share.usernameCopied"))} />
-        {native && <ShareTile icon={Share2} label={t("info.share.more")} onClick={() => void navigator.share({ title: user.name, text: t("info.share.text", { name: user.name }), url }).catch(() => {})} />}
+      <div className="flex justify-center gap-1.5 pt-1">
+        <ShareRound icon={<MessageCirclePlus size={24} strokeWidth={1.8} />} label={t("info.share.send")} onClick={() => setPicking(true)} />
+        <ShareRound icon={<Link2 size={24} strokeWidth={1.8} />} label={t("chats.plan.copyLink")} copies={() => copy(url)} />
+        <ShareRound icon={<AtSign size={24} strokeWidth={1.8} />} label={t("info.share.copyUsername")} copies={() => copy(`@${user.handle}`)} />
+        {native && <ShareRound icon={<Share2 size={23} strokeWidth={1.8} />} label={t("info.share.more")} onClick={() => void navigator.share({ title: user.name, text: t("info.share.text", { name: user.name }), url }).catch(() => {})} />}
       </div>
 
       <ForwardSheet
@@ -1119,20 +1125,6 @@ function ShareContactBody({ user }: { user: User }) {
           if (send(chatId, { kind: "contact", meta: { contactId: user.id } })) toast(t("info.share.sent", { chat: target }));
         }}
       />
-    </div>
-  );
-}
-
-// The link itself, in a pill with a Copy button. The address reads left to right in every language.
-function LinkField({ url, onCopy }: { url: string; onCopy: () => void }) {
-  const { t } = useI18n();
-  return (
-    <div className="field flex items-center gap-2.5 rounded-full py-1.5 ps-4 pe-1.5">
-      <Link2 size={15} className="shrink-0 text-muted-foreground" aria-hidden />
-      <span dir="ltr" className="min-w-0 flex-1 truncate text-start text-[13.5px] select-all">{url}</span>
-      <Button size="sm" variant="metal" onClick={onCopy} className="shrink-0">
-        <Copy size={14} aria-hidden /> {t("common.copy")}
-      </Button>
     </div>
   );
 }

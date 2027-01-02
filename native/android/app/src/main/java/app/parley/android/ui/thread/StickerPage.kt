@@ -421,6 +421,7 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
     // The section the list is on, unless a tap on the bar is still taking it to the one picked.
     var jumping by remember { mutableStateOf<String?>(null) }
     val scrolled by remember(sections) { derivedStateOf { sections.getOrElse(((list.under()?.index ?: 0) - 1).coerceAtLeast(0)) { sections.last() } } }
+    LaunchedEffect(list) { list.interactionSource.interactions.collect { if (it is androidx.compose.foundation.interaction.DragInteraction.Start) jumping = null } }
     val active = topic ?: jumping ?: scrolled
     // The bar: the recent ones and yours, then what is trending and its topics, then the packs.
     val tabs = if (!giphy) sections else sections.filter { it == RECENT || it == YOURS } + StickerTrends.topics + sections.filter { it != RECENT && it != YOURS }
@@ -440,7 +441,9 @@ fun StickerPage(onPick: (StickerPick) -> Unit, onCreate: (() -> Unit)?, onBrowse
                 if (at < 0) return@SectionBar
                 jumping = s
                 scope.launch {
-                    try { list.scrollToItem(at + 1) } finally { delay(60); jumping = null }
+                    // It stays the one picked until the list is moved by hand: the last sets are too short to reach the top, so the bar
+                    // went straight back to the one before them, as if it had refused.
+                    list.scrollToItem(at + 1)
                 }
             }
         }

@@ -480,6 +480,7 @@ export const ta: Translation<typeof en> = {
   "plan.addBackground": "பின்னணியைச் சேர்",
   "plan.editBackground": "பின்னணியைத் திருத்து",
   "plan.dateTime": "தேதி மற்றும் நேரம்",
+  "plan.missing": "இது விடுபட்டுள்ளது. நிரப்பவும்.",
   "plan.hostedBy": "நடத்துபவர்: {name}",
   "plan.addDescription": "விளக்கத்தைச் சேர்க்கவும்.",
   "plan.preview": "முன்னோட்டம்",

@@ -74,7 +74,7 @@ private fun channelSheet(nav: Navigator, list: MutableState<List<JSONObject>>, i
             Group {
                 SettingRow(Lucide.eye, t("settings.chats.channelType"), t(if (open) "channels.create.discoverable" else "channels.create.linkOnly"), chevron = false) { if (owner) run("setChannelVisibility", JSONArray().put(id).put(if (open) "link" else "discoverable"), t("settings.chats.channelSaved")) }
                 SettingRow(Lucide.chartColumn, t("settings.chats.channelStats"), chevron = false) { go(Route.Channel(id)); app.parley.android.ui.updates.insights(id) }
-                SettingRow(Lucide.listChecks, t("settings.chats.channelPoll"), chevron = false) { go(Route.NewChannelPoll(id)) }
+                SettingRow(Lucide.listChecks, t("settings.chats.channelPoll"), chevron = false) { app.parley.android.ui.thread.pollSheet("", id) }
                 SettingRow(Lucide.messageSquare, t("settings.chats.channelPermissions"), t(if (ch.optBoolean("comments")) "settings.chats.channelCommentsOn" else "settings.chats.channelCommentsOff"), chevron = false, last = true) { if (owner) run("setChannelComments", JSONArray().put(id).put(!ch.optBoolean("comments")), t("settings.chats.channelSaved")) }
             }
             if (owner) Group {

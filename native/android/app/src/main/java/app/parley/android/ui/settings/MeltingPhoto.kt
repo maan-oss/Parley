@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -232,7 +233,8 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
     val melt = remember { if (Build.VERSION.SDK_INT >= 33) runCatching { Melt() }.getOrNull() else null }
     // The photo at the size of the screen, for the picture it opens into; asked for once the page is at rest.
     var big by remember(photo) { mutableStateOf<Bitmap?>(null) }
-    LaunchedEffect(photo) { if (photo.isNotEmpty()) big = ParleyApp.instance.repo.picture(photo, maxSide = 1280) }
+    // With no photo it is the letters on their colour that open, as large.
+    LaunchedEffect(photo, name, hue) { big = if (photo.isEmpty()) (if (face == null) lettersPicture(name, hue) else null) else ParleyApp.instance.repo.picture(photo, maxSide = 1280) }
     val restY = (restTop + size / 2).value * density
     val restR = size.value * density / 2f
     // As wide as the page, which beside a list is less than the screen.
@@ -309,6 +311,19 @@ internal fun MeltingPhoto(name: String, hue: Int, photo: String, size: Dp, restT
             if (fade > 0f) drawRect(Brush.verticalGradient(0f to Color.Black, mix(1f, 0.66f, fade) to Color.Black, 1f to Color.Black.copy(alpha = 1f - fade), startY = at.top, endY = at.bottom), topLeft = Offset(0f, 0f), size = Size(this.size.width, at.bottom + 2f), blendMode = BlendMode.DstIn)
         }
     }
+}
+
+/** The letters of a name on its colour, as a picture to open out. */
+private suspend fun lettersPicture(name: String, hue: Int): Bitmap = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+    val n = 720
+    val b = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888)
+    val canvas = android.graphics.Canvas(b)
+    val (from, to) = app.parley.android.ui.theme.hueColors(hue)
+    canvas.drawPaint(android.graphics.Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, n.toFloat(), n.toFloat(), from.toArgb(), to.toArgb(), android.graphics.Shader.TileMode.CLAMP) })
+    canvas.drawPaint(android.graphics.Paint().apply { shader = android.graphics.LinearGradient(0f, 0f, 0f, n / 2f, 0x40FFFFFF, 0x00FFFFFF, android.graphics.Shader.TileMode.CLAMP) })
+    val ink = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = android.graphics.Color.WHITE; textSize = n * 0.3f; textAlign = android.graphics.Paint.Align.CENTER; typeface = android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL) }
+    canvas.drawText(app.parley.android.ui.components.initials(name), n / 2f, n * 0.48f - (ink.ascent() + ink.descent()) / 2f, ink)
+    b
 }
 
 /** Before Android 13: the same drop drawn with outlines: the photo's circle, the camera and a bridge between them, darkening. */

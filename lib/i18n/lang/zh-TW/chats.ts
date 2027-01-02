@@ -480,6 +480,7 @@ export const zhTW: Translation<typeof en> = {
   "plan.addBackground": "加入背景",
   "plan.editBackground": "編輯背景",
   "plan.dateTime": "日期與時間",
+  "plan.missing": "尚未填寫，請補上。",
   "plan.hostedBy": "主辦人：{name}",
   "plan.addDescription": "加入描述。",
   "plan.preview": "預覽",

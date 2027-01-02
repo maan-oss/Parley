@@ -78,6 +78,26 @@ async function hueOf(src: string): Promise<number | null> {
   return dominantHue(ctx.getImageData(0, 0, 40, 40).data);
 }
 
+// A picture's own colour, for what stands behind it (a group's band): null until it is known, or where it has none.
+const hues = new Map<string, number | null>();
+export function usePictureHue(src: string | undefined): number | null {
+  const [, seen] = useState(0);
+  useEffect(() => {
+    if (!src || hues.has(src)) return;
+    let alive = true;
+    void hueOf(src)
+      .then((h) => {
+        hues.set(src, h);
+        if (alive) seen((n) => n + 1);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [src]);
+  return src ? (hues.get(src) ?? null) : null;
+}
+
 // The theme as a chat draws it: a photo theme gets the tint picked from its picture once it has been worked out.
 export function usePhotoAccent(wall: Wallpaper | undefined): Wallpaper | undefined {
   const id = wall && !wall.accent && wallpaperPhoto(wall.id) ? wall.id : null;

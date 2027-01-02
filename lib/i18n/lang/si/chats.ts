@@ -480,6 +480,7 @@ export const si: Translation<typeof en> = {
   "plan.addBackground": "පසුබිමක් එක් කරන්න",
   "plan.editBackground": "පසුබිම සංස්කරණය",
   "plan.dateTime": "දිනය සහ වේලාව",
+  "plan.missing": "මෙය අඩුයි. පුරවන්න.",
   "plan.hostedBy": "සත්කාරක: {name}",
   "plan.addDescription": "විස්තරයක් එක් කරන්න.",
   "plan.preview": "පෙරදසුන",

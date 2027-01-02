@@ -480,6 +480,7 @@ export const ps: Translation<typeof en> = {
   "plan.addBackground": "شالید زیات کړئ",
   "plan.editBackground": "شالید سم کړئ",
   "plan.dateTime": "نېټه او وخت",
+  "plan.missing": "دا پاتې دی. ډک یې کړئ.",
   "plan.hostedBy": "کوربه: {name}",
   "plan.addDescription": "یوه تشریح زیاته کړئ.",
   "plan.preview": "مخکتنه",

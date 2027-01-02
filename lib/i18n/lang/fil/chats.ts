@@ -480,6 +480,7 @@ export const fil: Translation<typeof en> = {
   "plan.addBackground": "Magdagdag ng background",
   "plan.editBackground": "I-edit ang background",
   "plan.dateTime": "Petsa at oras",
+  "plan.missing": "Kulang ito. Punan mo.",
   "plan.hostedBy": "Host: {name}",
   "plan.addDescription": "Magdagdag ng paglalarawan.",
   "plan.preview": "Preview",

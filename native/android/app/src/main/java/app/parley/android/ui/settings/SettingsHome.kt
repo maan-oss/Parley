@@ -127,7 +127,7 @@ internal fun SettingsHome(nav: Navigator, me: uniffi.parley_core.Person?, signOu
     // Where the photo and the name are on a page at rest, and the room an opened photo takes over the name.
     val photoTop = top + 74.dp
     val nameTop = photoTop + HERO + 14.dp
-    val room = if (me?.photo.isNullOrEmpty()) 0.dp else (minOf(screenW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
+    val room = (minOf(screenW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
     // The photo swells a little while the status tray is open; the tray folds when the page moves or is touched elsewhere.
     val grown = remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { androidx.compose.runtime.snapshotFlow { scrolled() > 14f }.collect { if (it) app.parley.android.ui.components.ModeTray.open = false } }

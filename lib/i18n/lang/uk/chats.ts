@@ -522,6 +522,7 @@ export const uk: Translation<typeof en> = {
   "plan.addBackground": "Додати фон",
   "plan.editBackground": "Змінити фон",
   "plan.dateTime": "Дата й час",
+  "plan.missing": "Не заповнено. Заповніть це.",
   "plan.hostedBy": "Організатор: {name}",
   "plan.addDescription": "Додайте опис.",
   "plan.preview": "Перегляд",

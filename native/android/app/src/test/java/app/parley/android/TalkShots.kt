@@ -77,6 +77,7 @@ class TalkShots {
         NoteTake.pretend = BitmapFactory.decodeFile(res("vframe3.png").path)
         NoteTake.pretendClip = res("voice/a.aac")
         org.robolectric.Shadows.shadowOf(ParleyApp.instance).grantPermissions(android.Manifest.permission.RECORD_AUDIO, android.Manifest.permission.CAMERA)
+        app.parley.android.ui.chats.BoardOverlay.close();
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
         if (dark) repo.changeSettings(JSONObject().put("theme", "dark"))
         pal = friend("Hitarth Shah")

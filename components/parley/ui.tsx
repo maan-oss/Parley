@@ -5079,7 +5079,7 @@ export function Toasts() {
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
-          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} done={copiedWords.has(toast.text)} saved={savedWords.has(toast.text)} closeLabel={t("common.close")} high={high} onDismiss={dismissToast} />
+          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} again={toast.again ?? 0} done={copiedWords.has(toast.text)} saved={savedWords.has(toast.text)} closeLabel={t("common.close")} high={high} onDismiss={dismissToast} />
         ))}
       </AnimatePresence>
     </div>
@@ -5089,10 +5089,19 @@ export function Toasts() {
 // A notice arrives as Telegram's do: a dot appears where it will stand and swells into the pill, overshooting a little, as
 // its words come into focus inside it; it goes back to a dot as it leaves. A notice that something was saved or copied draws
 // its own small picture as it lands (a tray taking an arrow, a tick).
-function ToastPill({ id, text, ms, done, saved, closeLabel, high, onDismiss }: { id: string; text: string; ms: number; done: boolean; saved: boolean; closeLabel: string; high: boolean; onDismiss: (id: string) => void }) {
+function ToastPill({ id, text, ms, again, done, saved, closeLabel, high, onDismiss }: { id: string; text: string; ms: number; again: number; done: boolean; saved: boolean; closeLabel: string; high: boolean; onDismiss: (id: string) => void }) {
   const [paused, setPaused] = useState(false);
   const left = useRef(ms);
   const reduce = useReduceMotion();
+  const pill = useRef<HTMLDivElement>(null);
+  // Said again while it is up: it swells a little where it stands, and its time starts over.
+  const said = useRef(again);
+  useEffect(() => {
+    if (said.current === again) return;
+    said.current = again;
+    left.current = ms;
+    if (!reduce) pill.current?.animate([{ scale: 1 }, { scale: 1.06, offset: 0.32 }, { scale: 1 }], { duration: 300, easing: "cubic-bezier(0.32,0.72,0,1)" });
+  }, [again, ms, reduce]);
   // It comes from, and goes back to, the edge of the screen it stands by.
   const way = high ? -1 : 1;
   useEffect(() => {
@@ -5103,11 +5112,12 @@ function ToastPill({ id, text, ms, done, saved, closeLabel, high, onDismiss }: {
       window.clearTimeout(timer);
       left.current = Math.max(800, left.current - (Date.now() - started));
     };
-  }, [paused, id, onDismiss]);
+  }, [paused, id, onDismiss, again]);
   // A pill of glass that comes up whole, from a little lower and a little smaller, and settles; it goes as it came. Tapped, or
   // pushed down, it goes at once: it needs no cross of its own.
   return (
     <motion.div
+      ref={pill}
       layout="position"
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12 * way, scale: 0.93 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -5130,7 +5140,7 @@ function ToastPill({ id, text, ms, done, saved, closeLabel, high, onDismiss }: {
       <div className={cn("flex min-h-11 w-max max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 py-1.5 text-[15px] font-medium", done || saved ? "ps-3 pe-5" : "px-5")}>
         {done && (
           // A small ink disc whose tick is drawn in, stroke by stroke, a beat after the pill lands.
-          <span aria-hidden className="toast-done me-1.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground text-background">
+          <span key={again} aria-hidden className="toast-done me-1.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground text-background">
             <svg viewBox="0 0 24 24" className="size-[13px]" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
               <path pathLength={1} d="M5.5 12.6l4.3 4.2L18.5 7.6" />
             </svg>
@@ -5138,7 +5148,7 @@ function ToastPill({ id, text, ms, done, saved, closeLabel, high, onDismiss }: {
         )}
         {saved && !done && (
           // A tray taking an arrow: the arrow drops in and the tray gives a little as it lands.
-          <span aria-hidden className="toast-saved me-1.5 grid size-[24px] shrink-0 place-items-center">
+          <span key={again} aria-hidden className="toast-saved me-1.5 grid size-[24px] shrink-0 place-items-center">
             <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
               <g className="toast-saved-arrow">
                 <path d="M12 3.5v10" />

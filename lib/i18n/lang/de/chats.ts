@@ -480,6 +480,7 @@ export const de: Translation<typeof en> = {
   "plan.addBackground": "Hintergrund hinzufügen",
   "plan.editBackground": "Hintergrund bearbeiten",
   "plan.dateTime": "Datum und Uhrzeit",
+  "plan.missing": "Fehlt noch. Bitte ausfüllen.",
   "plan.hostedBy": "Gastgeber: {name}",
   "plan.addDescription": "Beschreibung hinzufügen.",
   "plan.preview": "Vorschau",

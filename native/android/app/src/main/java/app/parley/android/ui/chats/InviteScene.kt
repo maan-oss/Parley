@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import kotlinx.coroutines.flow.first
 import android.graphics.Bitmap
 import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Animatable
@@ -118,6 +119,9 @@ internal class Invite(style: InviteStyle, opened: Boolean) {
     }
 }
 
+/** Whether scenes stand still just now: a drawer is over them, or what they are on is moving and has the phone's whole time. */
+internal val LocalSceneStill = androidx.compose.runtime.compositionLocalOf<() -> Boolean> { { false } }
+
 /** The scene, alive over its painting: `away` is how far the page has gone up over it. */
 @Composable
 internal fun InviteLayer(invite: Invite, modifier: Modifier = Modifier, small: Boolean = false, away: () -> Float = { 0f }) {
@@ -132,12 +136,14 @@ internal fun InviteLayer(invite: Invite, modifier: Modifier = Modifier, small: B
         value = if (!letter || room.width == 0) emptyMap() else withContext(Dispatchers.Default) { InviteDraw.fold((room.width / density).toDouble(), (room.height / density).toDouble(), density, style.shade, InviteArt.open("paper"), InviteArt.open("liner")) }
     }
     val lean = rememberLean(!small && !still)
+    val held by androidx.compose.runtime.rememberUpdatedState(LocalSceneStill.current)
     LaunchedEffect(invite, still) {
         if (still) return@LaunchedEffect
         var last = 0L
         var slow = 0f
         var halved = false
         while (true) {
+            if (held()) { androidx.compose.runtime.snapshotFlow { held() }.first { !it }; last = 0L }
             withFrameNanos { now ->
                 if (last != 0L) {
                     val dt = (now - last) / 1e9
@@ -355,10 +361,10 @@ internal fun inkBrush(ink: Int): Brush? = when (ink) {
 }
 /** Words in one of the inks; gold has a light pass over it now and then. */
 @Composable
-internal fun InkTxt(text: String, style: androidx.compose.ui.text.TextStyle, ink: Int, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, alpha: Float = 1f) {
+internal fun InkTxt(text: String, style: androidx.compose.ui.text.TextStyle, ink: Int, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, alpha: Float = 1f, shines: Boolean = true) {
     val brush = inkBrush(ink)
     if (brush == null) return Txt(text, style, color = Color.White.copy(alpha = alpha), weight = style.fontWeight, align = TextAlign.Center, modifier = modifier, maxLines = maxLines)
-    val shine = if (ink == 1 && !LocalReduceMotion.current) rememberInfiniteTransition(label = "gold").animateFloat(0f, 1f, infiniteRepeatable(tween(6500, delayMillis = 600, easing = LinearEasing), RepeatMode.Restart), label = "gold") else null
+    val shine = if (shines && ink == 1 && !LocalReduceMotion.current) rememberInfiniteTransition(label = "gold").animateFloat(0f, 1f, infiniteRepeatable(tween(6500, delayMillis = 600, easing = LinearEasing), RepeatMode.Restart), label = "gold") else null
     androidx.compose.foundation.text.BasicText(
         text,
         modifier.then(

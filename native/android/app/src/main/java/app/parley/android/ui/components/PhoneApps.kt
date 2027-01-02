@@ -52,6 +52,10 @@ internal fun openInMaps(context: Context, geo: String, web: String) {
 @Composable
 internal fun CurrencyFlag(code: String, size: androidx.compose.ui.unit.Dp) {
     val context = LocalContext.current
-    val flag = remember(code) { runCatching { context.assets.open("flags/${code.lowercase()}.webp").use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull() } ?: return
+    // Read off the thread that draws, once each: a menu of fifty currencies opened fifty of them as it was coming up.
+    val flag = androidx.compose.runtime.produceState(FLAGS[code], code) { if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { context.assets.open("flags/${code.lowercase()}.webp").use { android.graphics.BitmapFactory.decodeStream(it) }?.asImageBitmap() }.getOrNull()?.also { FLAGS[code] = it } } }.value
+    if (flag == null) { androidx.compose.foundation.layout.Spacer(Modifier.size(size)); return }
     androidx.compose.foundation.Image(flag, null, Modifier.size(size).clip(CircleShape).border(0.5.dp, Color.Black.copy(alpha = 0.14f), CircleShape), contentScale = ContentScale.Crop)
 }
+
+private val FLAGS = java.util.concurrent.ConcurrentHashMap<String, androidx.compose.ui.graphics.ImageBitmap>()

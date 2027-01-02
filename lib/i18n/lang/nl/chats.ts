@@ -480,6 +480,7 @@ export const nl: Translation<typeof en> = {
   "plan.addBackground": "Achtergrond toevoegen",
   "plan.editBackground": "Achtergrond bewerken",
   "plan.dateTime": "Datum en tijd",
+  "plan.missing": "Ontbreekt. Vul dit in.",
   "plan.hostedBy": "Georganiseerd door {name}",
   "plan.addDescription": "Voeg een beschrijving toe.",
   "plan.preview": "Voorbeeld",

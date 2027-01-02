@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.glass
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.geometry.Size
@@ -86,8 +87,8 @@ internal object GiftBook {
 
     @Composable
     private fun Act(icon: LineIcon, label: String, said: String, modifier: Modifier, enabled: Boolean = true, onClick: () -> Unit) {
-        Row(modifier.height(48.dp).clip(CircleShape).background(Color.White.copy(alpha = if (enabled) 0.1f else 0.05f)).semantics(mergeDescendants = true) { contentDescription = said }.press(enabled = enabled, scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
-            val ink = Color.White.copy(alpha = if (enabled) 1f else 0.4f)
+        Row(modifier.height(48.dp).glass(P.colors, CircleShape).semantics(mergeDescendants = true) { contentDescription = said }.press(enabled = enabled, scaleTo = 0.96f, onClick = onClick).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            val ink = P.colors.foreground.copy(alpha = if (enabled) 1f else 0.4f)
             Icon(icon, ink, size = 17.dp, stroke = 2f)
             Txt(label, P.type.subhead.copy(fontSize = 15.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
         }
@@ -98,7 +99,7 @@ internal object GiftBook {
     private fun Got(on: Boolean) {
         val said = t("chats.plan.giftGot")
         if (on) Box(Modifier.size(19.dp).background(Color(0xFF7EE2A0), CircleShape).semantics { contentDescription = said }, contentAlignment = Alignment.Center) { Icon(Lucide.check, Color(0xFF10301F), size = 12.dp, stroke = 3.4f) }
-        else Box(Modifier.size(19.dp).border(1.75.dp, Color.White.copy(alpha = 0.32f), CircleShape))
+        else Box(Modifier.size(19.dp).border(1.75.dp, P.colors.foreground.copy(alpha = 0.32f), CircleShape))
     }
 
     @Composable
@@ -121,7 +122,7 @@ internal object GiftBook {
             if (totals.isNotEmpty() || to?.ways?.isNotEmpty() == true) Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                 val big = totals.firstOrNull()
                 val sum = giftPrice(big?.value?.sumOf { it.cents } ?: 0, big?.key ?: cur)
-                RollText(sum, P.type.largeTitle.copy(fontSize = 44.sp * amountFit(sum, 12), lineHeight = 52.sp, letterSpacing = (-1.4).sp), Modifier.testTag("gift-total"), color = Color.White, weight = FontWeight.Bold)
+                RollText(sum, P.type.largeTitle.copy(fontSize = 44.sp * amountFit(sum, 12), lineHeight = 52.sp, letterSpacing = (-1.4).sp), Modifier.testTag("gift-total"), color = P.colors.foreground, weight = FontWeight.Bold)
                 totals.drop(1).forEach { Txt(giftPrice(it.value.sumOf { g -> g.cents }, it.key), P.type.body.copy(fontSize = 17.sp), color = c.mutedForeground, weight = FontWeight.SemiBold) }
                 val cash = big?.value?.filter { it.cash }?.sumOf { it.cents } ?: 0
                 if (cash > 0 && big != null && big.value.any { !it.cash }) Txt(t("chats.plan.giftCashPart", "amount" to giftPrice(cash, big.key)), P.type.footnote.copy(fontSize = 14.sp), color = c.mutedForeground)
@@ -144,7 +145,7 @@ internal object GiftBook {
             }
             if (fresh.isNotEmpty()) Row(Modifier.fillMaxWidth().inviteGroup().press(scaleTo = 0.985f) { onOpen(fresh.first()) }.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 Letter(fresh.first().look, 62.dp, pose = remember(fresh.first().id) { LetterPose(turn = 1f) })
-                Txt(t("chats.plan.giftToOpen", "count" to fresh.size), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
+                Txt(t("chats.plan.giftToOpen", "count" to fresh.size), P.type.body.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold)
             }
             if (list.isEmpty()) Txt(t("chats.plan.giftNone"), P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 20.dp))
             seen.forEach { g ->
@@ -153,7 +154,7 @@ internal object GiftBook {
                 Row(Modifier.fillMaxWidth().inviteGroup().testTag("gift-row").press(scaleTo = 0.985f) { if (g.cash) asked = if (sure) null else g.id else onOpen(g) }.padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     if (g.cash) { val notes = remember { LetterArt.picture("cash") }; Box(Modifier.size(62.dp, 41.dp), contentAlignment = Alignment.Center) { if (notes != null) Image(notes, null, Modifier.requiredSize(66.dp, 35.dp), contentScale = ContentScale.Fit, filterQuality = androidx.compose.ui.graphics.FilterQuality.High) } } else Letter(g.look, 62.dp)
                     Column(Modifier.weight(1f)) {
-                        Txt(g.name, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                        Txt(g.name, P.type.body.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             if (g.thanks.isNotEmpty()) Icon(Lucide.handHeart, c.mutedForeground, size = 14.dp, stroke = 2f)
                             Txt(g.words.ifEmpty { Fmt.date(g.at) }, P.type.footnote.copy(fontSize = 13.sp), color = c.mutedForeground, maxLines = 1)
@@ -161,7 +162,7 @@ internal object GiftBook {
                     }
                     if (sure) Box(Modifier.height(40.dp).clip(CircleShape).background(c.danger).semantics { contentDescription = t("common.delete") + ": " + g.name }.press(scaleTo = 0.95f) { asked = null; onRemove(g) }.padding(horizontal = 16.dp), contentAlignment = Alignment.Center) { Txt(t("common.delete"), P.type.footnote.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.SemiBold) }
                     else if (g.cents > 0) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Txt(g.price, P.type.body.copy(fontSize = 16.sp * amountFit(g.price, 12), fontFeatureSettings = "tnum"), color = if (got) Color.White else c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
+                        Txt(g.price, P.type.body.copy(fontSize = 16.sp * amountFit(g.price, 12), fontFeatureSettings = "tnum"), color = if (got) P.colors.foreground else c.mutedForeground, weight = FontWeight.SemiBold, maxLines = 1)
                         Got(got)
                     }
                 }
@@ -230,13 +231,13 @@ internal object GiftBook {
         suspend fun png() = withContext(Dispatchers.Default) { card?.let { b -> java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray() } }
         Column(Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 28.dp).testTag("gift-venue"), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (upi != null) Box(Modifier.padding(horizontal = 20.dp)) { app.parley.android.ui.components.Segmented(listOf("invite" to t("chats.plan.giftSend"), "upi" to "UPI"), way) { way = it } }
-            Box(Modifier.width(290.dp).aspectRatio(1200f / 1700f).clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.06f)).semantics { contentDescription = "$title. $scan" }) {
+            Box(Modifier.width(290.dp).aspectRatio(1200f / 1700f).clip(RoundedCornerShape(14.dp)).background(P.colors.foreground.copy(alpha = 0.06f)).semantics { contentDescription = "$title. $scan" }) {
                 card?.let { b -> Image(remember(b) { b.asImageBitmap() }, null, Modifier.fillMaxWidth().aspectRatio(1200f / 1700f), contentScale = ContentScale.Fit) }
             }
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 LetterArt.sets.forEachIndexed { i, e ->
                     val img = rememberPaper("front", e.paper, 64.dp)
-                    Box(Modifier.size(48.dp).semantics { contentDescription = t("chats.plan.giftPaper") + " " + Fmt.number(i + 1); selected = at == i }.press(scaleTo = 0.9f, haptic = true) { at = i }.then(if (at == i) Modifier.border(1.5.dp, Color.White, CircleShape) else Modifier).padding(5.dp).clip(CircleShape).drawBehind { drawRect(LetterArt.colour(e.paper)); whole(img, Size(size.height * 1.45f, size.height)) })
+                    Box(Modifier.size(48.dp).semantics { contentDescription = t("chats.plan.giftPaper") + " " + Fmt.number(i + 1); selected = at == i }.press(scaleTo = 0.9f, haptic = true) { at = i }.then(if (at == i) Modifier.border(1.5.dp, P.colors.foreground, CircleShape) else Modifier).padding(5.dp).clip(CircleShape).drawBehind { drawRect(LetterArt.colour(e.paper)); whole(img, Size(size.height * 1.45f, size.height)) })
                 }
             }
             Row(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

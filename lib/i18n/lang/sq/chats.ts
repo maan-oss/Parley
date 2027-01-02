@@ -480,6 +480,7 @@ export const sq: Translation<typeof en> = {
   "plan.addBackground": "Shto sfond",
   "plan.editBackground": "Ndrysho sfondin",
   "plan.dateTime": "Data dhe ora",
+  "plan.missing": "Mungon. Plotësojeni.",
   "plan.hostedBy": "Organizon {name}",
   "plan.addDescription": "Shto një përshkrim.",
   "plan.preview": "Parapamje",

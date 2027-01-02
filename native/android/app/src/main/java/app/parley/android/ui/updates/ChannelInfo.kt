@@ -397,12 +397,10 @@ private fun Body(ch: JSONObject, posts: List<JSONObject>, owner: Boolean, runs: 
     if (about.isNotBlank()) Card { androidx.compose.foundation.text.BasicText(remember(about, c.dark) { app.parley.android.ui.thread.linked(about, "") }, style = P.type.body.copy(fontSize = 15.5.sp, lineHeight = 24.sp, color = c.foreground), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) }
     val context = LocalContext.current
     Card { Column {
-        Row(Modifier.fillMaxWidth().height(60.dp).drawBehind { drawLine(c.foreground.copy(alpha = 0.08f), Offset(54.dp.toPx(), size.height), Offset(size.width, size.height), 1.dp.toPx()) }.press(scaleTo = 0.99f) {
-            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("", channelUrl(ch)))
-            Toasts.show(t("channels.feed.linkCopied"))
-        }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth().height(60.dp).drawBehind { drawLine(c.foreground.copy(alpha = 0.08f), Offset(54.dp.toPx(), size.height), Offset(size.width, size.height), 1.dp.toPx()) }.padding(start = 16.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Box(Modifier.width(24.dp), contentAlignment = Alignment.Center) { Icon(Lucide.link2, c.foreground, size = 22.dp, stroke = 1.8f) }
-            Txt(channelUrl(ch).substringAfter("//"), P.type.body.copy(fontSize = 16.sp), maxLines = 1, modifier = Modifier.weight(1f))
+            Txt(ch.text("link").takeIf { it.isNotEmpty() }?.let { "/c/$it" } ?: channelUrl(ch).substringAfter("//").substringBefore('/'), P.type.body.copy(fontSize = 16.sp), maxLines = 1, modifier = Modifier.weight(1f))
+            app.parley.android.ui.components.CopyKey(quiet = true) { app.parley.android.ui.components.copyWords(context, channelUrl(ch)) }
         }
         SettingRow(Lucide.qrCode, t("channels.info.qr"), last = true) { channelQr(ch) }
     } }
@@ -621,9 +619,9 @@ private fun followers(ch: JSONObject, does: ChannelDoes?, adding: Boolean = fals
     val id = ch.optString("id")
     val owner = ch.optString("role") == "owner"
     var query by remember { mutableStateOf("") }
-    var people by remember { mutableStateOf<List<JSONObject>?>(null) }
+    var people by remember { mutableStateOf(repo.had("channelSubscribers", JSONArray().put(id).put("").toString())?.items("people")) }
     // Whose channel it is follows it too and is counted, so they are in the list, first; nobody can take them off.
-    var boss by remember { mutableStateOf<JSONObject?>(null) }
+    var boss by remember { mutableStateOf(if (adding) null else repo.had("channelAdmins", JSONArray().put(id).toString())?.optJSONObject("owner")) }
     if (!adding) LaunchedEffect(Unit) { boss = repo.load("channelAdmins", JSONArray().put(id).toString()).optJSONObject("owner") }
     LaunchedEffect(query) {
         if (query.isNotBlank()) delay(220)
@@ -666,7 +664,7 @@ private fun admins(ch: JSONObject): Unit = Sheets.show(t("channels.info.admins")
     val repo = ParleyApp.instance.repo
     val id = ch.optString("id")
     val owner = ch.optString("role") == "owner"
-    var team by remember { mutableStateOf<JSONObject?>(null) }
+    var team by remember { mutableStateOf(repo.had("channelAdmins", JSONArray().put(id).toString())) }
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(tick) { team = repo.load("channelAdmins", JSONArray().put(id).toString()) }
     fun change(p: JSONObject, on: Boolean, role: String = "admin") = repo.scope.launch {
@@ -684,7 +682,7 @@ private fun admins(ch: JSONObject): Unit = Sheets.show(t("channels.info.admins")
     }
     Column(SHEET) {
         val tm = team
-        if (tm == null) Skeleton(SkeletonKind.Rows, 2)
+        if (tm == null) Skeleton(SkeletonKind.Rows, 3)
         else {
             tm.optJSONObject("owner")?.let { PersonLine(it, t("channels.comments.ownerTag")) }
             val list = tm.items("admins")

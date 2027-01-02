@@ -144,7 +144,7 @@ internal fun ChannelComposer(nav: Navigator, channelId: String, onPosted: () -> 
             CircleButton(Lucide.plus, t("channels.composer.add"), Modifier.padding(bottom = 2.dp).onGloballyPositioned { plusAt = it.boundsInWindow() }, enabled = !busy) {
                 Menus.show(MenuSpec(listOfNotNull(
                     MenuItem("picture", t("channels.composer.attach"), Lucide.imagePlus) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                    MenuItem("poll", t("channels.composer.addPoll"), Lucide.chartColumn) { nav.push(Route.NewChannelPoll(channelId)) },
+                    MenuItem("poll", t("channels.composer.addPoll"), Lucide.chartColumn) { app.parley.android.ui.thread.pollSheet("", channelId) { onPosted() } },
                     if (ready) MenuItem("schedule", t("channels.composer.schedule"), Lucide.calendarClock, divider = true) {
                         whenSheet(t("channels.scheduled.sheetTitle"), text.trim(), null, null) { _, at -> send(at) }
                     } else null,

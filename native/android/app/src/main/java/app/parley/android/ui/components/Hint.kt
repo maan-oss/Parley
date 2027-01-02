@@ -24,7 +24,7 @@ class HintState {
     @Composable
     fun Show(content: @Composable () -> Unit) {
         val k = animateFloatAsState(if (focused) 0f else 1f, tween(140), label = "hint")
-        Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = k.value }, propagateMinConstraints = true) { content() }
+        Box(Modifier.graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = k.value * 0.66f }, propagateMinConstraints = true) { content() }
     }
 }
 

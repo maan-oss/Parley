@@ -480,6 +480,7 @@ export const bg: Translation<typeof en> = {
   "plan.addBackground": "Добави фон",
   "plan.editBackground": "Редактирай фона",
   "plan.dateTime": "Дата и час",
+  "plan.missing": "Липсва. Попълнете това.",
   "plan.hostedBy": "Домакин: {name}",
   "plan.addDescription": "Добавете описание.",
   "plan.preview": "Преглед",

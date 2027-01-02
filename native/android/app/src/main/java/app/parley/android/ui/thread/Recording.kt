@@ -391,13 +391,13 @@ internal fun RecordStrip(s: RecordState, take: Take, k: () -> Float, onCancel: (
             .pointerInput(Unit) { awaitEachGesture { awaitFirstDown().consume() } }
             .graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val on = k(); alpha = (1.45f * on - 0.45f).coerceIn(0f, 1f); translationX = 18.dp.toPx() * (1f - on) },
     ) {
-        Row(Modifier.align(Alignment.CenterStart).padding(start = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.align(Alignment.CenterStart).height(40.dp).glass(c, CircleShape, floating = true).padding(start = 14.dp, end = 15.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(9.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; alpha = dot.value; val z = k().coerceIn(0f, 1f); scaleX = z; scaleY = z }.clip(CircleShape).background(c.destructive))
             Spacer(Modifier.width(9.dp))
             Txt("%d:%02d,%02d".format(elapsed / 60000, (elapsed / 1000) % 60, (elapsed / 10) % 100), P.type.callout.copy(fontSize = 16.sp, fontFeatureSettings = "tnum"), color = c.foreground, maxLines = 1)
         }
         if (locked < 0.99f) Row(
-            Modifier.align(Alignment.Center).padding(start = 46.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val d = s.drop.value; alpha = (1f - 1.5f * locked).coerceIn(0f, 1f) * (1f - 1.5f * d).coerceIn(0f, 1f); translationX = (if (rtl) 1 else -1) * (d * 44.dp.toPx() + if (still) 0f else glide.value * 5.dp.toPx() * (1f - d)); translationY = -locked * 14.dp.toPx() },
+            Modifier.align(Alignment.Center).padding(start = 62.dp).graphicsLayer { compositingStrategy = CompositingStrategy.ModulateAlpha; val d = s.drop.value; alpha = (1f - 1.5f * locked).coerceIn(0f, 1f) * (1f - 1.5f * d).coerceIn(0f, 1f); translationX = (if (rtl) 1 else -1) * (d * 44.dp.toPx() + if (still) 0f else glide.value * 5.dp.toPx() * (1f - d)); translationY = -locked * 14.dp.toPx() },
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(if (rtl) Lucide.chevronRight else Lucide.chevronLeft, c.mutedForeground, size = 16.dp, stroke = 2f)

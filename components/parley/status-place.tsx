@@ -270,14 +270,17 @@ function MusicBars({ playing, audio, color }: { playing: boolean; audio?: RefObj
 
 // The song's own cover when it has one; else a sleeve drawn in colours from its name.
 function SongCover({ title, art, size, radius }: { title?: string; art?: string | null; size: number; radius: number }) {
-  const hue = title ? songHue(title) : 30;
   return (
     <span
       aria-hidden
+      data-cover={art ? undefined : title ?? ""}
       className="relative block shrink-0 overflow-hidden shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]"
-      style={{ width: size, height: size, borderRadius: radius, background: art ? `center / cover no-repeat url("${art}")` : `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}
+      style={{ width: size, height: size, borderRadius: radius, background: art ? `center / cover no-repeat url("${art}")` : "linear-gradient(135deg, #6b4712, #2b1a05)" }}
     >
-      {!art && <span className="absolute rounded-full border-white/25" style={{ right: -size * 0.24, bottom: -size * 0.24, width: size * 0.77, height: size * 0.77, borderWidth: Math.max(3, size * 0.1) }} />}
+      {/* No cover: a gold record, its grooves and the light across it. */}
+      {!art && (
+        <span className="absolute inset-[9%] rounded-full" style={{ background: "radial-gradient(circle, #1e1203 0 3%, transparent 3.5%), radial-gradient(circle, #6a4410 0 17%, #ffe9a8 17.4% 18%, transparent 18.4%), repeating-radial-gradient(circle, transparent 0 3.2%, rgb(94 61 12 / 0.34) 3.5% 3.9%), conic-gradient(#b07a22, #e2b24c, #fff0b8, #e2b24c, #b07a22, #e2b24c, #fff0b8, #e2b24c, #b07a22)" }} />
+      )}
     </span>
   );
 }

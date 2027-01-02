@@ -1,5 +1,8 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ime
+import androidx.compose.ui.focus.onFocusChanged
 import app.parley.android.ui.chats.InviteButton
 import app.parley.android.ui.chats.InviteField
 import app.parley.android.ui.chats.InviteSheets
@@ -325,135 +328,144 @@ internal fun BillCard(m: MessageRow, bill: Bill, top: (@Composable () -> Unit)? 
 internal fun billSheet(chatId: String, others: List<String>) {
     val repo = ParleyApp.instance.repo
     val people = others.filter { it != repo.me.value?.id }.mapNotNull { id -> repo.person(id)?.let { Payer(id, it.name, it.hue, it.photo) } }
-    billSheet(people) { meta, body -> app.parley.android.ui.money.Book.log(people[0].id, chatId, body, meta) }
+    billSheet(people, t("thread.bill.menu")) { meta, body -> app.parley.android.ui.money.Book.log(people[0].id, chatId, body, meta) }
+}
+
+/** The number being typed, large, in its own place at the top: it never leaves the screen while its keys are used. */
+@Composable
+internal fun BigAmount(words: String, faint: Boolean, tag: String, onTap: () -> Unit) {
+    val c = P.colors
+    val k = if (androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 680) 0.78f else 1f
+    Box(Modifier.testTag(tag).semantics { role = Role.Button }.press(scaleTo = 0.98f) { onTap() }) {
+        RollingText(words, P.type.title.copy(fontSize = 50.sp * k * app.parley.android.ui.chats.amountFit(words, 11), lineHeight = 58.sp * k, letterSpacing = (-1.6).sp), if (faint) c.foreground.copy(alpha = 0.28f) else c.foreground, fromLeft = true)
+    }
+}
+
+/** How tall the money keys are: everything in the drawer on the screen at once, on a small phone too. */
+@Composable
+internal fun padKey(): androidx.compose.ui.unit.Dp { val h = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp; return if (h < 680) 34.dp else if (h < 760) 43.dp else 48.dp }
+
+/** Whether words are being typed: the money keys step aside for the phone's own, and come back with them put away. */
+@Composable
+internal fun rememberWords(): androidx.compose.runtime.MutableState<Boolean> {
+    val words = remember { mutableStateOf(false) }
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val d = androidx.compose.ui.platform.LocalDensity.current
+    val ime = androidx.compose.foundation.layout.WindowInsets.ime
+    LaunchedEffect(Unit) {
+        var was = false
+        androidx.compose.runtime.snapshotFlow { ime.getBottom(d) > 0 }.collect { up -> if (was && !up) focus.clearFocus(); was = up }
+    }
+    return words
 }
 
 /**
- * What it came to, who paid, who it is between and how they pay you back. It starts even; a tap on someone's amount sets theirs, and what
- * is left is shared by the rest. Between two people one tap makes it all the other's. The payer's name changes who paid.
+ * What it came to, who paid and who it is between (Sharing.kt does the sums). Between two people one tap makes it all the other's,
+ * and a line says what that leaves; in a group each face is in or out, and a tap on someone's amount sets theirs.
  */
-internal fun billSheet(people: List<Payer>, edit: Bill? = null, onSend: (JSONObject, String) -> Unit) {
+internal fun billSheet(people: List<Payer>, title: String = t("chats.money.add"), edit: Bill? = null, onSend: (JSONObject, String) -> Unit) {
     val repo = ParleyApp.instance.repo
     val mine = repo.me.value ?: return
     if (people.isEmpty()) return
-    val pair = people.size == 1
     val faces = listOf(Payer(mine.id, mine.name, mine.hue, mine.photo)) + people
-    fun typedOf(n: Long, cur: String) = java.math.BigDecimal.valueOf(n, minor(cur)).stripTrailingZeros().toPlainString()
-    // A small group starts with everyone in it; a large one with nobody.
-    val picked = mutableStateListOf<String>().apply { if (edit != null) addAll(edit.ids) else { add(mine.id); if (people.size <= 8) addAll(people.map { it.id }) } }
-    // Amounts set by hand, as typed, the oldest first.
-    val set = mutableStateMapOf<String, String>()
-    val order = ArrayList<String>()
-    // (All of it one of two's stays all of it when the total changes.)
-    if (edit != null && pair && edit.shares[0] == 0L) { set[edit.ids[0]] = "0"; order += edit.ids[0] }
-    else if (edit != null && !edit.even) for (k in 1 until edit.ids.size) { set[edit.ids[k]] = typedOf(edit.shares[k], edit.cur); order += edit.ids[k] }
-    var total by mutableStateOf(edit?.let { typedOf(it.cents, it.cur) }.orEmpty()); var target by mutableStateOf<String?>(null)
-    var cur by mutableStateOf(edit?.cur ?: deviceCurrency())
+    val s = Sharing(mine.id, people.map { it.id }, edit, deviceCurrency())
+    val pair = s.pair
+    var target by mutableStateOf<String?>(null)
     var what by mutableStateOf(edit?.what.orEmpty())
-    var payer by mutableStateOf(edit?.ids?.first() ?: mine.id)
     var sent = false
-    InviteSheets.show(t("thread.bill.menu"), still = true) { close ->
+    InviteSheets.show(title) { close ->
+        val c = P.colors
         val focus = androidx.compose.ui.platform.LocalFocusManager.current
         val context = androidx.compose.ui.platform.LocalContext.current
         val kept = remember { context.getSharedPreferences("parley.pay", android.content.Context.MODE_PRIVATE) }
         var pay by remember { mutableStateOf(edit?.pay ?: kept.getString("to:" + mine.id, "").orEmpty()) }
+        var payOpen by remember { mutableStateOf(false) }
+        var words by rememberWords()
         val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
-        val digits = minor(cur)
-        fun centsOf(typed: String) = typed.toBigDecimalOrNull()?.movePointRight(digits)?.toLong() ?: 0L
-        val cents = centsOf(total)
-        // Whoever paid is first: they take what doesn't divide.
-        val ids = listOf(payer) + faces.map { it.id }.filter { it != payer && it in picked }
-        val free = ids.filter { it !in set }
-        val rest = cents - ids.sumOf { id -> set[id]?.let(::centsOf) ?: 0L }
-        val fits = rest >= 0 && (free.isNotEmpty() || rest == 0L)
-        val between = if (free.isNotEmpty() && rest > 0) free.zip(evenShares(rest, free.size)).toMap() else emptyMap()
-        fun shareOf(id: String) = set[id]?.let(::centsOf) ?: between[id] ?: 0L
+        val cur = s.cur; val payer = s.payer; val cents = s.cents
+        val ids = s.ids; val shares = s.shares()
+        fun shareOf(id: String) = ids.indexOf(id).let { if (it < 0) 0L else shares[it] }
         fun name(id: String) = if (id == mine.id) t("common.you") else faces.firstOrNull { it.id == id }?.first.orEmpty()
-        val all = pair && set.size == 1 && set[payer]?.let(::centsOf) == 0L
-        fun paidBy(id: String) { val whole = all; payer = id; if (id !in picked) picked += id; target = null; if (whole) { set.clear(); order.clear(); set[id] = "0"; order += id } }
-        fun type(k: Char) {
-            feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
-            val who = target
-            if (who == null) { total = typedMoney(total, k, digits); return }
-            val now = typedMoney(set[who].orEmpty(), k, digits)
-            if (now.isEmpty()) { set -= who; order -= who; return }
-            set[who] = now
-            if (who !in order) order += who
-            // Somebody has to take what is left: the one set longest ago goes back to sharing it.
-            if (ids.all { it in set }) order.firstOrNull { it != who }?.let { set -= it; order -= it }
-        }
         Column(Modifier.fillMaxWidth().padding(bottom = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val who = target
-            val typed = if (who == null) total else set[who].orEmpty()
-            val large = if (typed.isEmpty()) formatPrice(if (who == null) 0L else shareOf(who), cur) else app.parley.android.ui.chats.moneyWords(typed, cur)
-            Box(Modifier.semantics { role = Role.Button }.press(scaleTo = 0.98f) { target = null; focus.clearFocus() }) {
-                RollingText(large, P.type.title.copy(fontSize = 44.sp, lineHeight = 52.sp, letterSpacing = (-1.3).sp), if (!fits) Color(0xFFFF6961) else if (typed.isEmpty()) Color.White.copy(alpha = 0.3f) else Color.White, fromLeft = true)
-            }
-            Crossfade(who, Modifier.height(36.dp), tween(180), label = "whose") { w ->
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    if (w == null) CurrencyPicker(cur) { c -> cur = c; total = total.substringBefore('.'); set.clear(); order.clear() }
-                    else Txt(name(w), P.type.subhead.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.7f), weight = FontWeight.SemiBold)
-                }
-            }
-            // Who paid: tapped, the other one of two, or a pick from more.
+            val typed = if (who == null) s.total else s.typedFor(who)
+            BigAmount(if (typed.isEmpty()) formatPrice(if (who == null) 0L else shareOf(who), cur) else app.parley.android.ui.chats.moneyWords(typed, cur), typed.isEmpty(), "bill-amount") { target = null; focus.clearFocus() }
+            // The currency and who paid; while one person's part is typed, whose it is.
             var at by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
             val by = faces.first { it.id == payer }
-            Row(
-                Modifier.padding(top = 10.dp).height(36.dp).testTag("bill-payer").boundsInto { at = it }.semantics { role = Role.Button }.press(scaleTo = 0.96f, haptic = true) {
-                    if (pair) paidBy(if (payer == mine.id) people[0].id else mine.id)
-                    else Menus.show(MenuSpec(faces.map { f -> MenuItem(f.id, if (f.id == mine.id) t("common.you") else f.name, checked = f.id == payer) { paidBy(f.id) } }, anchor = at))
-                }.glass(Stage, CircleShape).padding(start = 6.dp, end = 12.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                PayerFace(by, 24.dp)
-                Txt(if (payer == mine.id) t("chats.money.paidByYou") else t("chats.money.paidBy", "name" to by.first), P.type.subhead.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-                Icon(if (pair) Lucide.arrowRightLeft else Lucide.chevronDown, Color.White.copy(alpha = 0.6f), size = 14.dp, stroke = 2.2f)
+            Crossfade(who, Modifier.padding(top = 4.dp).height(38.dp), tween(180), label = "whose") { w ->
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    if (w != null) Txt(name(w), P.type.subhead.copy(fontSize = 15.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
+                    else Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        CurrencyPicker(cur) { s.currency(it) }
+                        Row(
+                            Modifier.height(34.dp).testTag("bill-payer").boundsInto { at = it }.semantics { role = Role.Button }.press(scaleTo = 0.96f, haptic = true) {
+                                if (pair) s.paidBy(if (payer == mine.id) people[0].id else mine.id)
+                                else Menus.show(MenuSpec(faces.map { f -> MenuItem(f.id, if (f.id == mine.id) t("common.you") else f.name, checked = f.id == payer) { s.paidBy(f.id) } }, anchor = at))
+                            }.glass(c, CircleShape).padding(start = 5.dp, end = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp),
+                        ) {
+                            PayerFace(by, 24.dp)
+                            Txt(if (payer == mine.id) t("chats.money.paidByYou") else t("chats.money.paidBy", "name" to by.first), P.type.subhead.copy(fontSize = 14.sp), weight = FontWeight.SemiBold, maxLines = 1)
+                            Icon(if (pair) Lucide.arrowRightLeft else Lucide.chevronDown, c.mutedForeground, size = 14.dp, stroke = 2.2f)
+                        }
+                    }
+                }
             }
-            Row(Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp).then(if (pair) Modifier.widthIn(min = 336.dp) else Modifier), horizontalArrangement = if (pair) Arrangement.spacedBy(22.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(2.dp)) {
+            if (pair) {
+                TwoWays(if (s.whole) true else if (faces.any { s.own(it.id) }) null else false, t("chats.money.equally"), t("chats.money.full"), Modifier.padding(top = 12.dp)) { all -> target = null; if (all) s.all() else s.even() }
+                // What it leaves between them; the amount tapped, the keys set it.
+                val other = people[0]; val owes = if (payer == mine.id) other.id else mine.id
+                val lit = target != null
+                Row(
+                    Modifier.padding(top = 8.dp).height(40.dp).testTag("bill-owes").alpha(if (cents > 0) 1f else 0.35f).semantics { role = Role.Button }.press(enabled = cents > 0, scaleTo = 0.97f, haptic = true) { target = if (lit) null else owes; focus.clearFocus() }.padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Txt(if (payer == mine.id) t("chats.money.owesYou", "name" to other.first) else t("chats.plan.youOwe", "name" to other.first), P.type.body.copy(fontSize = 15.5.sp), color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                    Box(Modifier.height(30.dp).then(if (lit) Modifier.metal(c, CircleShape) else Modifier.glass(c, CircleShape)).padding(horizontal = 11.dp), contentAlignment = Alignment.Center) {
+                        RollText(formatPrice(shareOf(owes), cur), P.type.subhead.copy(fontSize = 15.sp, fontFeatureSettings = "tnum"), color = if (lit) c.metalText else c.foreground, weight = FontWeight.SemiBold)
+                    }
+                }
+            } else Row(Modifier.fillMaxWidth().padding(top = 8.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 faces.forEach { p ->
                     val id = p.id
                     val on = id in ids
-                    val fixed = id == payer || pair
+                    val fixed = id == payer
                     val a by animateFloatAsState(if (on) 1f else 0.4f, tween(200), label = "on")
                     Column(Modifier.width(78.dp).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Column(
-                            Modifier.semantics { selected = on; role = Role.Checkbox; contentDescription = p.name }.press(enabled = !fixed, scaleTo = 0.95f, haptic = true) {
-                                if (on) { picked -= id; set -= id; order -= id; if (target == id) target = null } else if (ids.size < BILL_PEOPLE) picked += id
-                            },
+                            Modifier.semantics { selected = on; role = Role.Checkbox; contentDescription = p.name }.press(enabled = !fixed, scaleTo = 0.95f, haptic = true) { if (target == id) target = null; s.toggle(id, BILL_PEOPLE) },
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(3.dp),
                         ) {
                             Box {
-                                Box(Modifier.alpha(a)) { PayerFace(p, 40.dp) }
+                                Box(Modifier.alpha(a)) { PayerFace(p, 44.dp) }
                                 if (!fixed) androidx.compose.animation.AnimatedVisibility(on, Modifier.align(Alignment.BottomEnd).offset(4.dp, 2.dp), enter = fadeIn(tween(120)) + androidx.compose.animation.scaleIn(Motion.springOf(0.3f, 0.3f), 0.4f), exit = fadeOut(tween(100)) + androidx.compose.animation.scaleOut(tween(120), 0.4f)) {
-                                    Box(Modifier.size(18.dp).metal(Stage, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.check, Stage.metalText, size = 11.dp, stroke = 3.2f) }
+                                    Box(Modifier.size(18.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.check, c.metalText, size = 11.dp, stroke = 3.2f) }
                                 }
                             }
-                            Txt(name(id), P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = Color.White.copy(alpha = if (on) 1f else 0.5f), maxLines = 1, align = TextAlign.Center)
+                            Txt(name(id), P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 16.sp), color = c.foreground.copy(alpha = if (on) 1f else 0.5f), maxLines = 1, align = TextAlign.Center)
                         }
                         // What theirs comes to; tapped, the keys set it.
                         val lit = target == id
                         Box(
-                            Modifier.alpha(if (on && cents > 0) 1f else 0f).height(26.dp).widthIn(max = 76.dp).semantics { role = Role.Button; contentDescription = name(id) + " " + formatPrice(shareOf(id), cur) }
-                                .press(enabled = on && cents > 0, scaleTo = 0.94f, haptic = true) { target = if (lit) null else id; focus.clearFocus() }.then(if (lit) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape)).padding(horizontal = 9.dp),
+                            Modifier.alpha(if (on && cents > 0) 1f else 0f).height(28.dp).widthIn(max = 76.dp).semantics { role = Role.Button; contentDescription = name(id) + " " + formatPrice(shareOf(id), cur) }
+                                .press(enabled = on && cents > 0, scaleTo = 0.94f, haptic = true) { target = if (lit) null else id; focus.clearFocus() }.then(if (lit) Modifier.metal(c, CircleShape) else Modifier.glass(c, CircleShape)).padding(horizontal = 9.dp),
                             contentAlignment = Alignment.Center,
-                        ) { RollText(shortPrice(shareOf(id), cur), P.type.caption.copy(fontSize = 12.sp), color = if (lit) Stage.metalText else if (id in set) Color.White else Color.White.copy(alpha = 0.75f), weight = FontWeight.SemiBold) }
+                        ) { RollText(shortPrice(shareOf(id), cur), P.type.caption.copy(fontSize = 12.5.sp), color = if (lit) c.metalText else if (s.own(id)) c.foreground else c.mutedForeground, weight = FontWeight.SemiBold) }
                     }
                 }
             }
-            if (pair) TwoWays(all, t("chats.money.equally"), t("chats.money.full"), Modifier.padding(top = 6.dp)) { whole -> target = null; set.clear(); order.clear(); if (whole) { set[payer] = "0"; order += payer } }
-            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp)) {
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    InviteField(what, { what = it }, t("chats.plan.costWhat"), max = 60)
-                    if (payer == mine.id && people.any { !it.outside }) InviteField(pay, { pay = it }, t("chats.plan.payToHint"), max = PAY_CHARS, capitalize = false)
-                }
-                MoneyPad(digits, Modifier.padding(top = 8.dp, bottom = 10.dp), 46.dp) { type(it) }
-                InviteButton(t(if (edit != null || people.all { it.outside }) "common.done" else "thread.composer.send"), enabled = cents > 0 && ids.size > 1 && fits && ids.drop(1).any { shareOf(it) > 0 }) {
-                    if (sent) return@InviteButton
+            Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+                val asks = payer == mine.id && people.any { !it.outside }
+                // On a short phone the button stands beside the words, so all of it is on the screen at once.
+                val tight = androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp < 680
+                val send: () -> Unit = send@{
+                    if (sent) return@send
                     sent = true
                     val named = what.trim().replace(Regex("\\s+"), " ")
                     val to = if (payer == mine.id) pay.trim().replace(Regex("\\s+"), " ") else ""
                     if (payer == mine.id) kept.edit().putString("to:" + mine.id, to).apply()
-                    val bill = Bill(named, cents, cur, ids, ids.map(::shareOf), to)
+                    val bill = Bill(named, cents, cur, ids, shares, to)
                     val sum = formatPrice(cents, cur)
                     val body = (if (named.isEmpty()) "" else "$named: ") + if (bill.even) t("chats.plan.costsEach", "total" to sum, "each" to formatPrice(bill.each, cur)) else sum
                     val names = people.filter { it.outside }
@@ -465,21 +477,38 @@ internal fun billSheet(people: List<Payer>, edit: Bill? = null, onSend: (JSONObj
                     )
                     close()
                 }
+                Column(Modifier.fillMaxWidth().onFocusChanged { words = it.hasFocus }) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.weight(1f)) { InviteField(what, { what = it }, t("chats.plan.costWhat"), max = 60) }
+                        // How they can pay you back, kept from the last time: opened only to change it.
+                        if (asks) app.parley.android.ui.components.CircleButton(Lucide.banknoteUp, t("chats.plan.payToHint"), Modifier.testTag("bill-pay"), size = 50.dp, dark = payOpen) { payOpen = !payOpen }
+                        if (tight) Box(Modifier.width(92.dp)) { InviteButton(t(if (edit != null || people.all { it.outside }) "common.done" else "thread.composer.send"), enabled = s.ready, onClick = send) }
+                    }
+                    app.parley.android.ui.components.Folds(asks && payOpen) { Box(Modifier.padding(top = 8.dp)) { InviteField(pay, { pay = it }, t("chats.plan.payToHint"), max = PAY_CHARS, capitalize = false) } }
+                }
+                app.parley.android.ui.components.Folds(!words) { MoneyPad(s.digits, Modifier.padding(top = 10.dp), padKey()) { feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); s.type(it, target) } }
+                if (!tight) Spacer(Modifier.height(10.dp))
+                if (!tight) InviteButton(t(if (edit != null || people.all { it.outside }) "common.done" else "thread.composer.send"), enabled = s.ready, onClick = send)
             }
         }
     }
 }
 
+/** Paid, in a drawer: the green that reads on its ground. */
+@Composable private fun paidInk() = if (P.colors.dark) PAID else app.parley.android.ui.theme.oklch(0.55, 0.15, 152.0)
+
 /** One of two, the picked one under a key of metal that slides between them. */
 @Composable
-private fun TwoWays(second: Boolean, one: String, two: String, modifier: Modifier, onPick: (Boolean) -> Unit) {
-    val at by animateFloatAsState(if (second) 1f else 0f, Motion.springOf(0.32f, 0.1f), label = "way")
+private fun TwoWays(second: Boolean?, one: String, two: String, modifier: Modifier, onPick: (Boolean) -> Unit) {
+    val at by animateFloatAsState(if (second == true) 1f else 0f, Motion.springOf(0.32f, 0.1f), label = "way")
+    // Neither, once a part has been typed: the key goes, and comes back to the one pressed.
+    val there by animateFloatAsState(if (second == null) 0f else 1f, tween(180), label = "there")
     val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
-    Box(modifier.height(38.dp).glass(Stage, CircleShape).padding(3.dp)) {
-        Box(Modifier.width(124.dp).height(32.dp).graphicsLayer { translationX = (if (rtl) -1 else 1) * at * 124.dp.toPx() }.metal(Stage, CircleShape))
+    Box(modifier.height(38.dp).glass(P.colors, CircleShape).padding(3.dp)) {
+        Box(Modifier.width(124.dp).height(32.dp).graphicsLayer { translationX = (if (rtl) -1 else 1) * at * 124.dp.toPx(); alpha = there }.metal(P.colors, CircleShape))
         Row {
             for ((k, words) in listOf(false to one, true to two)) Box(Modifier.width(124.dp).height(32.dp).testTag(if (k) "bill-full" else "bill-even").semantics { selected = k == second; role = Role.RadioButton }.press(scaleTo = 0.97f, haptic = true) { onPick(k) }.padding(horizontal = 8.dp), contentAlignment = Alignment.Center) {
-                Txt(words, P.type.subhead.copy(fontSize = 13.5.sp), color = if (k == second) Stage.metalText else Color.White.copy(alpha = 0.75f), weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(words, P.type.subhead.copy(fontSize = 13.5.sp), color = if (k == second) P.colors.metalText else P.colors.foreground.copy(alpha = 0.75f), weight = FontWeight.SemiBold, maxLines = 1)
             }
         }
     }
@@ -506,7 +535,7 @@ internal fun paySheet(person: Payer, cur: String, net: Long, pay: String, chatId
     var typed by mutableStateOf(""); var theirs by mutableStateOf(net >= 0)
     val owed = kotlin.math.abs(net)
     var sent = false
-    InviteSheets.show(t("chats.money.settle"), still = true) { close ->
+    InviteSheets.show(t("chats.money.settle")) { close ->
         val context = androidx.compose.ui.platform.LocalContext.current
         val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
         val still = LocalReduceMotion.current
@@ -522,27 +551,28 @@ internal fun paySheet(person: Payer, cur: String, net: Long, pay: String, chatId
                 val turn by animateFloatAsState(if (theirs) 0f else 180f, if (still) tween(1) else Motion.springOf(0.42f, 0.2f), label = "turn")
                 val flow = if (still) 0f else rememberInfiniteTransition(label = "flow").animateFloat(0f, 1f, androidx.compose.animation.core.infiniteRepeatable(tween(700, easing = androidx.compose.animation.core.LinearEasing)), label = "dots").value
                 val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+                val line = P.colors.foreground
                 androidx.compose.foundation.Canvas(Modifier.size(56.dp, 24.dp).graphicsLayer { rotationZ = turn; if (rtl) scaleX = -1f }) {
                     val y = size.height / 2; val step = 7.6.dp.toPx(); val r = 1.3.dp.toPx(); val end = 44.dp.toPx()
                     var x = r + flow * step
-                    while (x < end) { drawCircle(Color.White.copy(alpha = minOf(1f, x / step, (end - x) / step + 0.35f)), r, androidx.compose.ui.geometry.Offset(x, y)); x += step }
+                    while (x < end) { drawCircle(line.copy(alpha = minOf(1f, x / step, (end - x) / step + 0.35f)), r, androidx.compose.ui.geometry.Offset(x, y)); x += step }
                     val tip = 52.dp.toPx(); val w = 7.dp.toPx(); val h = 6.5.dp.toPx(); val pen = 2.4.dp.toPx()
-                    drawLine(Color.White, androidx.compose.ui.geometry.Offset(tip - w, y - h), androidx.compose.ui.geometry.Offset(tip, y), pen, androidx.compose.ui.graphics.StrokeCap.Round)
-                    drawLine(Color.White, androidx.compose.ui.geometry.Offset(tip - w, y + h), androidx.compose.ui.geometry.Offset(tip, y), pen, androidx.compose.ui.graphics.StrokeCap.Round)
+                    drawLine(line, androidx.compose.ui.geometry.Offset(tip - w, y - h), androidx.compose.ui.geometry.Offset(tip, y), pen, androidx.compose.ui.graphics.StrokeCap.Round)
+                    drawLine(line, androidx.compose.ui.geometry.Offset(tip - w, y + h), androidx.compose.ui.geometry.Offset(tip, y), pen, androidx.compose.ui.graphics.StrokeCap.Round)
                 }
                 PayerFace(me, 58.dp)
             }
-            Box(Modifier.padding(top = 14.dp)) { RollingText(if (typed.isEmpty()) formatPrice(owed, cur) else app.parley.android.ui.chats.moneyWords(typed, cur), P.type.title.copy(fontSize = 48.sp, lineHeight = 56.sp, letterSpacing = (-1.4).sp), Color.White, fromLeft = true) }
-            Txt(if (left == null || owed == 0L || left < 0) "" else if (left > 0) t("chats.money.left", "amount" to formatPrice(left, cur)) else t("thread.bill.settled"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), color = if (left == 0L) PAID else Color.White.copy(alpha = 0.65f), weight = FontWeight.Medium, modifier = Modifier.height(20.dp))
+            Box(Modifier.padding(top = 14.dp)) { RollingText(if (typed.isEmpty()) formatPrice(owed, cur) else app.parley.android.ui.chats.moneyWords(typed, cur), P.type.title.copy(fontSize = 48.sp, lineHeight = 56.sp, letterSpacing = (-1.4).sp), P.colors.foreground, fromLeft = true) }
+            Txt(if (left == null || owed == 0L || left < 0) "" else if (left > 0) t("chats.money.left", "amount" to formatPrice(left, cur)) else t("thread.bill.settled"), P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), color = if (left == 0L) paidInk() else P.colors.foreground.copy(alpha = 0.65f), weight = FontWeight.Medium, modifier = Modifier.height(20.dp))
             if (owed > 1) Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for ((words, n, whole) in listOf(Triple(t("chats.money.all"), owed, true), Triple(t("chats.money.half"), (owed + 1) / 2, false))) {
                     val on = cents == n
-                    Box(Modifier.height(36.dp).widthIn(min = 88.dp).testTag(if (whole) "pay-all" else "pay-half").semantics { selected = on; role = Role.Button }.press(scaleTo = 0.95f, haptic = true) { typed = if (whole) "" else java.math.BigDecimal.valueOf(n, digits).let { x -> if (x.stripTrailingZeros().scale() <= 0) x.stripTrailingZeros() else x }.toPlainString() }.then(if (on) Modifier.metal(Stage, CircleShape) else Modifier.glass(Stage, CircleShape)).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
-                        Txt(words, P.type.subhead.copy(fontSize = 14.sp), color = if (on) Stage.metalText else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                    Box(Modifier.height(36.dp).widthIn(min = 88.dp).testTag(if (whole) "pay-all" else "pay-half").semantics { selected = on; role = Role.Button }.press(scaleTo = 0.95f, haptic = true) { typed = if (whole) "" else java.math.BigDecimal.valueOf(n, digits).let { x -> if (x.stripTrailingZeros().scale() <= 0) x.stripTrailingZeros() else x }.toPlainString() }.then(if (on) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+                        Txt(words, P.type.subhead.copy(fontSize = 14.sp), color = if (on) P.colors.metalText else P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
             }
-            MoneyPad(digits, Modifier.padding(top = 12.dp, bottom = 12.dp), 50.dp) { k -> feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); typed = typedMoney(typed, k, digits) }
+            MoneyPad(digits, Modifier.padding(top = 12.dp, bottom = 12.dp), padKey() + 2.dp) { k -> feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove); typed = typedMoney(typed, k, digits) }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (pay.isNotEmpty() && !theirs) {
                     val way = payWay(pay, cents, cur, person.name, "Parley")
@@ -551,9 +581,9 @@ internal fun paySheet(person: Payer, cur: String, net: Long, pay: String, chatId
                             context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("Parley", pay))
                             Toasts.show(t("chats.plan.payCopied", "name" to person.first, "amount" to amount))
                         }
-                    }.glass(Stage, CircleShape).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        Icon(if (way is PayWay.Link) Lucide.arrowUpRight else Lucide.copy, Color.White, size = 17.dp, stroke = 2.2f)
-                        Txt(t("chats.money.pay"), P.type.headline.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                    }.glass(P.colors, CircleShape).padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        Icon(if (way is PayWay.Link) Lucide.arrowUpRight else Lucide.copy, P.colors.foreground, size = 17.dp, stroke = 2.2f)
+                        Txt(t("chats.money.pay"), P.type.headline.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
                 Box(Modifier.weight(1f)) {

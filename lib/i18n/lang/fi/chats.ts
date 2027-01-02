@@ -480,6 +480,7 @@ export const fi: Translation<typeof en> = {
   "plan.addBackground": "Lisää tausta",
   "plan.editBackground": "Muokkaa taustaa",
   "plan.dateTime": "Päivä ja aika",
+  "plan.missing": "Puuttuu. Täytä tämä.",
   "plan.hostedBy": "Järjestäjä: {name}",
   "plan.addDescription": "Lisää kuvaus.",
   "plan.preview": "Esikatselu",

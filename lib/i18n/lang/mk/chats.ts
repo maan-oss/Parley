@@ -480,6 +480,7 @@ export const mk: Translation<typeof en> = {
   "plan.addBackground": "Додај позадина",
   "plan.editBackground": "Уреди позадина",
   "plan.dateTime": "Датум и време",
+  "plan.missing": "Недостасува. Пополнете го ова.",
   "plan.hostedBy": "Домаќин: {name}",
   "plan.addDescription": "Додајте опис.",
   "plan.preview": "Преглед",

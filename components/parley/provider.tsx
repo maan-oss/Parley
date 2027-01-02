@@ -94,6 +94,7 @@ interface Toast {
   text: string;
   // How long it stays, in milliseconds, unless paused.
   ms: number;
+  again?: number;
 }
 
 // Someone typing or recording a voice message in a chat, as the server last said.
@@ -2802,13 +2803,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
 }
 
 // A toast stays about four seconds (longer for a long one), at most three at a time, the newest at the foot.
-// The same words again while one is still up don't stack a copy: that one starts its time over. The Toasts
+// The same words again while one is still up don't stack a copy, or go and come back: that one gives a small bump where it is and
+// starts its time over (`again`). The Toasts
 // component pauses the time while it is pointed at or focused, and has a close button.
 const TOAST_MS = 4000;
 function pushToast(set: Dispatch<SetStateAction<Toast[]>>, text: string) {
   const id = uid();
   const ms = Math.min(8000, TOAST_MS + Math.max(0, text.length - 60) * 40);
-  set((list) => [...list.filter((x) => x.text !== text).slice(-2), { id, text, ms }]);
+  set((list) => (list.some((x) => x.text === text) ? list.map((x) => (x.text === text ? { ...x, ms, again: (x.again ?? 0) + 1 } : x)) : [...list.slice(-2), { id, text, ms }]));
 }
 
 // The app, where there is one (a plan's page opened from its link has none).

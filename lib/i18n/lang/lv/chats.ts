@@ -498,6 +498,7 @@ export const lv: Translation<typeof en> = {
   "plan.addBackground": "Pievienot fonu",
   "plan.editBackground": "Rediģēt fonu",
   "plan.dateTime": "Datums un laiks",
+  "plan.missing": "Trūkst. Aizpildiet šo.",
   "plan.hostedBy": "Rīko {name}",
   "plan.addDescription": "Pievienojiet aprakstu.",
   "plan.preview": "Priekšskatījums",

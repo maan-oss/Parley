@@ -133,11 +133,14 @@ private fun toneOf(tone: Int): Color {
     return (if (c.dark) dark else light).getOrElse(tone) { c.card }
 }
 
+/** A card on the board: glass over the board's own colours, tinted with its note's. */
 @Composable
 private fun Modifier.paper(tone: Int, radius: Int = 20): Modifier {
     val shape = RoundedCornerShape(radius.dp)
-    return this.softShadow(shape, Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.07f), offset = DpOffset(0.dp, 7.dp)))
-        .clip(shape).background(toneOf(tone)).border(1.dp, P.colors.foreground.copy(alpha = 0.07f), shape)
+    val c = P.colors
+    if (app.parley.android.ui.components.LocalGlassSource.current == null) return this.softShadow(shape, Shadow(radius = 16.dp, color = Color.Black.copy(alpha = 0.07f), offset = DpOffset(0.dp, 7.dp)))
+        .clip(shape).background(toneOf(tone)).border(1.dp, c.foreground.copy(alpha = 0.07f), shape)
+    return this.liquidGlass(c, shape, tint = toneOf(tone).copy(alpha = if (tone == 0) 0.2f else 0.88f)).clip(shape)
 }
 
 /**
@@ -591,8 +594,16 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
 
     // Back, Share and the settings stay at the top as the board goes up under them: scrolled away with its cover, there was no way out.
     val behind = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
+    // What the cards are glass over: the cover's colours, soft and quiet, staying where they are as the board goes up over them.
+    val ground = app.parley.android.ui.components.rememberGlassSource(P.colors.background)
+    val tint = PlanTint.of(cover, null)
     Box(Modifier.fillMaxSize()) {
-        Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
+        Box(Modifier.fillMaxSize().glassSource(ground).background(c.background).drawBehind {
+            val k = if (c.dark) 0.3f else 0.26f
+            drawRect(androidx.compose.ui.graphics.Brush.radialGradient(listOf(tint.copy(alpha = k), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width * 0.1f, size.height * 0.45f), size.width * 0.95f))
+            drawRect(androidx.compose.ui.graphics.Brush.radialGradient(listOf(PlanTint.accent(tint).copy(alpha = k * 0.9f), Color.Transparent), androidx.compose.ui.geometry.Offset(size.width, size.height * 0.85f), size.width * 0.9f))
+        })
+        app.parley.android.ui.components.GlassOver(ground) { Column(Modifier.fillMaxSize().glassSource(behind).glassTop(P.colors, shown = { scroll.value / 60.dp.toPx() - 1f }) { (top + 62.dp).toPx() }.verticalScroll(scroll)) {
             // The cover: the group's face and its line, Back, Share and the board's settings on it.
             Box {
                 Column(
@@ -717,7 +728,7 @@ private fun GroupBoard(chatId: String, scroll: androidx.compose.foundation.Scrol
                     }
                 }
             }
-        }
+        } }
         app.parley.android.ui.components.GlassOver(behind) {
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = top + 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back"), onClick = onBack)
@@ -1205,11 +1216,8 @@ internal fun settingsSheet(chatId: String, name: String, about: String) {
                     Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Row(Modifier.fillMaxWidth().height(44.dp).fieldGlass(c, lit = false).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Icon(Lucide.link2, c.mutedForeground, size = 15.dp)
-                            Txt(link, P.type.subhead.copy(fontSize = 13.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
-                            Button(t("common.copy"), small = true, icon = Lucide.copy) {
-                                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText("board", link))
-                                Toasts.show(t("groups.invite.copied"))
-                            }
+                            Txt(link.substringAfter("//").substringBefore('/'), P.type.subhead.copy(fontSize = 15.sp), maxLines = 1, modifier = Modifier.weight(1f))
+                            app.parley.android.ui.components.CopyKey { app.parley.android.ui.components.copyWords(context, link) }
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(t("common.share"), Modifier.weight(1f), kind = ButtonKind.Glass, icon = Lucide.share2) {

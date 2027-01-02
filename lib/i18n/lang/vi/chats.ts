@@ -480,6 +480,7 @@ export const vi: Translation<typeof en> = {
   "plan.addBackground": "Thêm hình nền",
   "plan.editBackground": "Sửa hình nền",
   "plan.dateTime": "Ngày và giờ",
+  "plan.missing": "Còn thiếu. Hãy điền vào.",
   "plan.hostedBy": "Chủ trì: {name}",
   "plan.addDescription": "Thêm mô tả.",
   "plan.preview": "Xem trước",

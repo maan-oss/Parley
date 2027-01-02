@@ -480,6 +480,7 @@ export const te: Translation<typeof en> = {
   "plan.addBackground": "బ్యాక్‌గ్రౌండ్ జోడించండి",
   "plan.editBackground": "బ్యాక్‌గ్రౌండ్ మార్చండి",
   "plan.dateTime": "తేదీ మరియు సమయం",
+  "plan.missing": "ఇది మిగిలి ఉంది. పూరించండి.",
   "plan.hostedBy": "హోస్ట్: {name}",
   "plan.addDescription": "వివరణ జోడించండి.",
   "plan.preview": "ప్రివ్యూ",

@@ -1484,6 +1484,8 @@ export const SCHEMA = `
   ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_mark TEXT;
   -- What is known of a plan's photo beyond the picture (when it was taken), sealed with the plan's key like the picture itself.
   ALTER TABLE plan_photos ADD COLUMN IF NOT EXISTS meta TEXT;
+  -- When its writer last changed a comment on a channel's post.
+  ALTER TABLE channel_comments ADD COLUMN IF NOT EXISTS edited_at BIGINT;
 
   -- How many people opened a profile photo in the last week, for people who turned that on (lib/server/photo-views.ts). The mark
   -- tells one viewer from another and can't be turned back into who.

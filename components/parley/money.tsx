@@ -97,6 +97,7 @@ export function MoneyScreen({ person, only }: { person?: Id; only?: Id }) {
       <BillSheet
         open={!!adding}
         people={adding?.people ?? []}
+        title={adding?.edit ? t("chats.plan.edit") : t("chats.money.add")}
         edit={adding?.edit ? (billOf(adding.edit) ?? undefined) : undefined}
         onClose={() => setAdding(null)}
         onSend={async (bill, body) => {

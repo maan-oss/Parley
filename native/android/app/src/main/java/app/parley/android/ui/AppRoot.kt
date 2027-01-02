@@ -195,8 +195,6 @@ private fun SignedIn() {
             Route.Profile -> ProfileScreen(nav)
             Route.Account -> app.parley.android.ui.settings.AccountScreen(nav)
             is Route.Forward -> app.parley.android.ui.thread.ForwardScreen(nav, route.messageId)
-            is Route.NewChannelPoll -> app.parley.android.ui.thread.PollComposer(nav, "", route.channelId)
-            is Route.NewPoll -> app.parley.android.ui.thread.PollComposer(nav, route.chatId)
             is Route.GroupInfo -> app.parley.android.ui.chats.InfoScreen(nav, route.chatId)
             is Route.EditGroup -> app.parley.android.ui.chats.EditGroupScreen(nav, route.chatId)
             is Route.AddMembers -> app.parley.android.ui.chats.AddMembersScreen(nav, route.chatId)

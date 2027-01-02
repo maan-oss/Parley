@@ -1,5 +1,9 @@
 package app.parley.android.ui.updates
 
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
@@ -283,7 +287,9 @@ fun newChannel(nav: Navigator) = app.parley.android.ui.components.Sheets.show(t(
 fun ChannelScreen(nav: Navigator, channelId: String) {
     val repo = ParleyApp.instance.repo
     val scope = rememberCoroutineScope()
-    var view by remember { mutableStateOf<JSONObject?>(null) }
+    // What it had last is here at once; opened for the first time, its name and its foot are known already from the list it was opened from.
+    var view by remember { mutableStateOf(repo.had("channelView", JSONArray().put(channelId).toString())?.optJSONObject("view")) }
+    val known = remember { repo.had("channelOverview")?.optJSONObject("overview")?.let { o -> (o.list("following") + o.list("discover")).firstOrNull { it.optString("id") == channelId } } }
     var failed by remember { mutableStateOf(false) }
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(channelId, tick) {
@@ -294,7 +300,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
             repo.action("markChannelSeen", JSONArray().put(channelId).toString())
         } else failed = true
     }
-    val ch = view?.optJSONObject("channel")
+    val ch = view?.optJSONObject("channel") ?: known
     val role = ch?.optString("role").orEmpty()
     val canPost = role == "owner" || role == "admin" || role == "editor"
     val following = ch?.optBoolean("following") == true
@@ -345,8 +351,12 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
     LaunchedEffect(looking) { matchAt = 0; listing = false; if (looking.isNotEmpty()) { kotlinx.coroutines.delay(260); matches.firstOrNull()?.let { go(it.optString("id")) } } }
     val context = androidx.compose.ui.platform.LocalContext.current
     fun endFind() { find = null; listing = false }
-    var foot by remember { mutableIntStateOf(0) }
     val density = androidx.compose.ui.platform.LocalDensity.current
+    // As high as the foot will be, from the first: measured only once it was there, the posts jumped up by its height.
+    val barFoot = with(androidx.compose.foundation.layout.WindowInsets) { navigationBars }.getBottom(density)
+    var foot by remember { mutableIntStateOf(barFoot + with(density) { 64.dp.roundToPx() }) }
+    val come = remember { androidx.compose.animation.core.Animatable(if (view != null) 1f else 0f) }
+    LaunchedEffect(view == null) { if (view != null) come.animateTo(1f, androidx.compose.animation.core.tween(220)) }
     val openInfo = { infoUp = true; infoOpen = true }
     val settings by repo.settings.collectAsStateWithLifecycle()
     // As a chat (channel-bars.tsx): glass over the feed, the posts fading as they go up under it, on the chats' own background.
@@ -361,7 +371,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
                 failed -> Txt(t("channels.feed.missingTitle"), P.type.callout, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.align(Alignment.Center).fillMaxWidth().padding(40.dp))
                 view == null -> Box(Modifier.padding(top = top + 64.dp)) { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 6) }
                 posts.isEmpty() -> ChannelNote(ch!!, following, Modifier.align(Alignment.Center))
-                else -> Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = 1f - asList }) {
+                else -> Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - asList) * come.value }) {
                     androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.thread.LocalFind provides (find?.trim().orEmpty())) {
                         LazyColumn(Modifier.fillMaxSize().glassTop(c, wash = 0.2f) { (top + 60.dp).toPx() }, state = feed, reverseLayout = true, contentPadding = PaddingValues(top = top + 66.dp, bottom = with(density) { foot.toDp() } + 6.dp)) {
                             itemsIndexed(newest, key = { _, it -> it.optString("id") }) { i, p ->
@@ -569,61 +579,120 @@ private fun ChannelPoll(poll: JSONObject, onVote: (List<Int>) -> Unit) {
 
 /** The box at the bottom of a channel for its owner and admins. */
 @Composable
-private fun PostBox(placeholder: String = t("channels.composer.placeholder"), onPost: (String) -> Unit) {
+private fun PostBox(placeholder: String = t("channels.composer.placeholder"), editing: String? = null, onDrop: () -> Unit = {}, onPost: (String) -> Unit) {
     val c = P.colors
-    var text by remember { mutableStateOf("") }
+    var field by remember { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
+    val text = field.text
+    val put = { s: String -> field = androidx.compose.ui.text.input.TextFieldValue(s, androidx.compose.ui.text.TextRange(s.length)) }
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
+    val here = remember { androidx.compose.ui.focus.FocusRequester() }
+    // One being changed: its words are in the box, with a cross to leave it as it was.
+    LaunchedEffect(editing) { if (editing != null) { put(editing); runCatching { here.requestFocus() } } }
     Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.Bottom) {
+        androidx.compose.animation.AnimatedVisibility(editing != null) {
+            Box(Modifier.padding(end = 8.dp).size(48.dp).liquidGlass(c, CircleShape).semantics { contentDescription = t("common.cancel") }.press(scaleTo = 0.92f) { put(""); focus.clearFocus(); onDrop() }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.foreground, size = 21.dp, stroke = 2f) }
+        }
         Box(Modifier.weight(1f).heightIn(min = 48.dp).liquidGlass(c, RoundedCornerShape(24.dp)).padding(horizontal = 18.dp, vertical = 13.dp)) {
             val hint = app.parley.android.ui.components.rememberHint()
             if (text.isEmpty()) hint.Show { Txt(placeholder, P.type.body, color = c.mutedForeground) }
-            BasicTextField(text, { if (it.length <= 500) text = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.hinted(hint).fillMaxWidth())
+            BasicTextField(field, { if (it.text.length <= 500) field = it }, textStyle = P.type.body.copy(color = c.foreground), cursorBrush = SolidColor(c.foreground), maxLines = 6, keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences), modifier = Modifier.focusRequester(here).hinted(hint).fillMaxWidth())
         }
         Spacer(Modifier.width(8.dp))
-        Box(Modifier.size(48.dp).metal(c, CircleShape).press(enabled = text.isNotBlank(), haptic = true) {
+        Box(Modifier.size(48.dp).testTag("comment-send").metal(c, CircleShape).press(enabled = text.isNotBlank(), haptic = true) {
             onPost(text.trim())
-            text = ""
+            put("")
             focus.clearFocus()
         }, contentAlignment = Alignment.Center) { Icon(Lucide.arrowUp, c.metalText, size = 22.dp, stroke = 2.2f) }
     }
 }
 
-/** A post's comments, oldest first, with a box to add one. */
+/** A post's comments, oldest first, with a box to add one. One held: copied, and your own changed or taken out (with a moment to undo it). */
 @Composable
 fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     val repo = ParleyApp.instance.repo
     val scope = rememberCoroutineScope()
-    var thread by remember { mutableStateOf<JSONObject?>(null) }
+    val c = P.colors
+    val asked = JSONArray().put(postId).toString()
+    var thread by remember { mutableStateOf(repo.had("channelComments", asked)?.optJSONObject("thread")) }
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(postId) { repo.linkEvents.collect { if (it.optString("channelPost") == postId) tick++ } }
-    LaunchedEffect(tick) { thread = repo.load("channelComments", JSONArray().put(postId).toString()).optJSONObject("thread") ?: JSONObject() }
+    LaunchedEffect(tick) { thread = repo.load("channelComments", asked).optJSONObject("thread") ?: JSONObject() }
     val comments = thread?.list("comments").orEmpty()
+    val moderator = thread?.optBoolean("moderator") == true
+    // Taken out here: gone from the list at once, and from the channel once the moment to undo it is over (or the page is left).
+    val leaving = remember { androidx.compose.runtime.mutableStateMapOf<String, kotlinx.coroutines.Job>() }
+    var last by remember { mutableStateOf<String?>(null) }
+    fun remove(id: String) {
+        last = id
+        leaving[id] = repo.scope.launch {
+            try { kotlinx.coroutines.delay(5_000) } finally {
+                if (leaving.containsKey(id)) kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
+                    val res = repo.action("deleteChannelComment", JSONArray().put(id).toString())
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+                        if (res?.optBoolean("ok") != true) { leaving.remove(id); Toasts.show(app.parley.android.ui.settings.failText(res)) }
+                        if (last == id) last = null
+                        tick++
+                    }
+                }
+            }
+        }
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { leaving.values.toList().forEach { it.cancel() } } }
+    var editing by remember { mutableStateOf<JSONObject?>(null) }
+    val shown = comments.filter { it.optString("id") !in leaving }
     PillPage(Modifier.imePadding(), header = { BackHeader(t("channels.comments.title"), onBack = { nav.pop() }) }) { top, fade -> Column(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.weight(1f).fillMaxWidth().then(fade), contentPadding = PaddingValues(top = top + 8.dp, bottom = 8.dp)) {
-            if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 4) }
-            else if (comments.isEmpty()) item(key = "none") { Txt(t("channels.comments.emptyTitle") + "\n" + t("channels.comments.emptyText"), P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
-            items(comments, key = { it.optString("id") }) { cm -> androidx.compose.foundation.layout.Column(moves()) {
+            if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 4) }
+            else if (shown.isEmpty()) item(key = "none") { Txt(t("channels.comments.emptyTitle") + "\n" + t("channels.comments.emptyText"), P.type.subhead, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
+            items(shown, key = { it.optString("id") }) { cm -> androidx.compose.foundation.layout.Column(moves()) {
                 val who = cm.optJSONObject("author") ?: JSONObject()
-                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                val mine = cm.optBoolean("mine")
+                var at by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+                val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
+                val menu = {
+                    feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec(listOfNotNull(
+                        app.parley.android.ui.components.MenuItem("copy", t("common.copy"), Lucide.copy) { app.parley.android.ui.components.copyWords(ParleyApp.instance, cm.optString("body")); Toasts.show(t("common.copied")) },
+                        if (mine) app.parley.android.ui.components.MenuItem("edit", t("thread.msg.edit"), Lucide.pencil) { editing = cm } else null,
+                        if (mine || moderator) app.parley.android.ui.components.MenuItem("delete", t("common.delete"), Lucide.trash2, danger = true, divider = true) { remove(cm.optString("id")) } else null,
+                    ), anchor = at))
+                }
+                Row(Modifier.fillMaxWidth().onGloballyPositioned { at = it.boundsInWindow() }.combinedClickable(interactionSource = null, indication = app.parley.android.ui.components.PressLook.of(0.985f), onLongClick = menu, onClick = menu).padding(horizontal = 16.dp, vertical = 8.dp).testTag("comment")) {
                     Avatar(who.optString("name"), who.optInt("hue"), who.optString("photo"), 36.dp)
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Txt(if (cm.optBoolean("mine")) t("common.you") else who.optString("name"), P.type.subhead, weight = FontWeight.SemiBold)
+                            Txt(if (mine) t("common.you") else who.optString("name"), P.type.subhead, weight = FontWeight.SemiBold)
                             val role = cm.optString("role")
-                            if (role == "owner" || role == "admin") { Spacer(Modifier.width(6.dp)); Txt(if (role == "owner") t("channels.comments.ownerTag") else t("channels.comments.adminTag"), P.type.caption, color = P.colors.mutedForeground) }
+                            if (role == "owner" || role == "admin") { Spacer(Modifier.width(6.dp)); Txt(if (role == "owner") t("channels.comments.ownerTag") else t("channels.comments.adminTag"), P.type.caption, color = c.mutedForeground) }
                             Spacer(Modifier.weight(1f))
-                            Txt(When.short(cm.optLong("at")), P.type.caption, color = P.colors.mutedForeground)
+                            Txt(listOfNotNull(t("thread.edited").takeIf { cm.optBoolean("edited") }, When.short(cm.optLong("at"))).joinToString(" · "), P.type.caption, color = c.mutedForeground)
                         }
                         Txt(cm.optString("body"), P.type.body)
                     }
                 }
             } }
         }
-        PostBox(t("channels.comments.placeholder")) { text ->
+        app.parley.android.ui.components.Folds(last != null) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
+                Row(
+                    Modifier.height(40.dp).liquidGlass(c, CircleShape).press(scaleTo = 0.95f, haptic = true) { last?.let { id -> val j = leaving.remove(id); last = null; j?.cancel() } }.padding(start = 13.dp, end = 17.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Lucide.undo2, c.foreground, size = 16.dp, stroke = 2.1f)
+                    Txt(t("chats.plan.undo"), P.type.callout.copy(fontSize = 15.sp), weight = FontWeight.SemiBold)
+                }
+            }
+        }
+        PostBox(t("channels.comments.placeholder"), editing?.optString("body"), onDrop = { editing = null }) { text ->
+            val of = editing
+            editing = null
+            // Changed: shown at once, then told.
+            if (of != null) thread = thread?.let { th -> JSONObject(th.toString()).also { n -> n.list("comments").firstOrNull { it.optString("id") == of.optString("id") }?.put("body", text)?.put("edited", true) } }
             scope.launch {
-                val res = repo.action("commentOnPost", JSONArray().put(postId).put(text).toString())
-                if (res?.optBoolean("ok") == true) tick++ else Toasts.show(app.parley.android.ui.settings.failText(res))
+                val res = repo.action("commentOnPost", JSONArray().put(postId).put(text).apply { if (of != null) put(of.optString("id")) }.toString())
+                if (res?.optBoolean("ok") != true) Toasts.show(app.parley.android.ui.settings.failText(res))
+                tick++
             }
         }
     } }

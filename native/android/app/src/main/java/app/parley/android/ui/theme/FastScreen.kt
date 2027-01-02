@@ -31,6 +31,9 @@ object FastScreen {
         return modes.filter { it.width == at.width && it.height == at.height }.maxByOrNull { it.rate }?.takeIf { it.rate > 61f }?.id ?: 0
     }
 
+    /** The same for what is playing, which a screen test (whose frames come without end) follows by the clock. */
+    suspend fun beat() = if (Build.FINGERPRINT == "robolectric") kotlinx.coroutines.delay(16) else frame()
+
     /** Until the screen's next frame, for what moves outside Compose. With the screen off there are none: it goes on all the same. */
     suspend fun frame() {
         withTimeoutOrNull(40) {

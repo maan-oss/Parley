@@ -129,6 +129,7 @@ internal class AlbumOf(val id: String, val key: String, val title: String, val p
 
 internal object PlanAlbumDrawer {
     private var open by mutableStateOf<AlbumOf?>(null)
+    val up: Boolean get() = open != null
     fun show(a: AlbumOf) { open = a }
     fun close() { open = null }
 

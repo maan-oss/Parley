@@ -419,13 +419,23 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // while the person hasn't typed in it: it takes a draft that arrives, and clears what it took when the draft is cleared.
   const typedHere = useRef(false);
   const taken = useRef(chat.draft);
+  const lastMine = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    lastMine.current = state.messages[chat.id]?.findLast((m) => m.senderId === state.me.id)?.body;
+  }, [state.messages, chat.id, state.me.id]);
   useEffect(() => {
     if (typedHere.current) return;
     // The update runs later, during the next render, so the value it compares with is taken now.
     const previous = taken.current;
+    // Any message from here clears the saved draft, a sticker or a GIF too: the words being typed stay, and are saved again, unless
+    // they are what was sent (from another device).
+    if (!chat.draft && previous.trim() && (lastMine.current ?? "").trim() !== previous.trim()) {
+      const keep = window.setTimeout(() => act({ type: "chat", chatId: chat.id, patch: { draft: previous } }), 600);
+      return () => window.clearTimeout(keep);
+    }
     taken.current = chat.draft;
     setText((current) => (current === previous ? chat.draft : current));
-  }, [chat.draft]);
+  }, [chat.draft, chat.id, act]);
   // A link typed or pasted has its card fetched while the rest is written, so Send doesn't wait on it (when previews are on,
   // which the server checks).
   useEffect(() => {
@@ -2010,6 +2020,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     onCancelReply();
   };
   // Asking where they are (location-ask.tsx): a card in the chat with a way for them to answer in one tap.
+  const withMyself = chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id);
   const askLocation = () => {
     sendTo({ kind: "text", body: t("thread.askLocation.body"), meta: { locAsk: 1 } });
   };
@@ -2072,9 +2083,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           },
         ]
       : []),
-    { key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") },
+    // (With yourself there is nobody to share where you are with, or to ask.)
+    ...(!withMyself ? [{ key: "location", label: t("thread.preview.location"), icon: MapPin, run: () => setSheet("location") }] : []),
     // Ask where they are (WhatsApp is testing the same; KakaoTalk asks the other person to agree before a map shows anyone).
-    ...(!broadcast ? [{ key: "askLocation", label: t("thread.askLocation.menu"), icon: LocateFixed, run: askLocation }] : []),
+    ...(!broadcast && !withMyself ? [{ key: "askLocation", label: t("thread.askLocation.menu"), icon: LocateFixed, run: askLocation }] : []),
     { key: "contact", label: t("thread.preview.contact"), icon: Contact, run: () => setSheet("contact") },
     { key: "document", label: t("thread.preview.document"), icon: FileText, run: () => void pickDocument() },
     { key: "scan", label: t("media.attach.scan"), icon: ScanLine, run: () => setScanning(true) },

@@ -480,6 +480,7 @@ export const az: Translation<typeof en> = {
   "plan.addBackground": "Fon əlavə et",
   "plan.editBackground": "Fonu dəyiş",
   "plan.dateTime": "Tarix və vaxt",
+  "plan.missing": "Çatışmır. Bunu doldurun.",
   "plan.hostedBy": "Ev sahibi: {name}",
   "plan.addDescription": "Təsvir əlavə edin.",
   "plan.preview": "Önizləmə",

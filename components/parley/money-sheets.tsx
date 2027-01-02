@@ -22,7 +22,7 @@ import { ActionMenu } from "./ui";
 
 // What it came to, who paid, who it is between and how they pay you back. It starts even; a press on someone's amount sets theirs, and
 // what is left is shared by the rest. Between two people one press makes it all the other's. The payer's name changes who paid.
-export function BillSheet({ open, people: others, edit, onClose, onSend }: { open: boolean; people: Person[]; edit?: Shared; onClose: () => void; onSend: (bill: Bill, body: string) => void }) {
+export function BillSheet({ open, people: others, edit, title, onClose, onSend }: { open: boolean; people: Person[]; edit?: Shared; title?: string; onClose: () => void; onSend: (bill: Bill, body: string) => void }) {
   const { state } = useApp();
   const { t, locale } = useI18n();
   const me = state.me;
@@ -66,27 +66,28 @@ export function BillSheet({ open, people: others, edit, onClose, onSend }: { ope
   const pair = others.length === 1;
   const cents = centsOf(total, digits);
   const typedOf = (id: Id) => set.find((x) => x[0] === id)?.[1];
-  const free = ids.filter((id) => typedOf(id) === undefined);
-  const rest = cents - set.reduce((n, x) => n + centsOf(x[1], digits), 0);
-  const fits = rest >= 0 && (free.length > 0 || rest === 0);
-  const between = free.length && rest > 0 ? evenShares(rest, free.length) : [];
-  const shareOf = (id: Id) => {
-    const own = typedOf(id);
-    return own === undefined ? (between[free.indexOf(id)] ?? 0) : centsOf(own, digits);
-  };
+  // The typed amounts that stand: the newest first, as long as they fit, and always somebody left to take the rest. One that no longer
+  // fits waits, and comes back when the total is large enough again.
+  const held = new Map<Id, number>();
+  for (const [id, v] of [...set].reverse()) {
+    const n = centsOf(v, digits);
+    const used = [...held.values()].reduce((a, b) => a + b, 0);
+    if (ids.includes(id) && held.size < ids.length - 1 && used + n <= cents) held.set(id, n);
+  }
+  const free = ids.filter((id) => !held.has(id));
+  const rest = cents - [...held.values()].reduce((a, b) => a + b, 0);
+  const between = evenShares(rest, free.length);
+  const shareOf = (id: Id) => held.get(id) ?? between[free.indexOf(id)] ?? 0;
   const nameOf = (id: Id) => (id === me.id ? t("common.you") : (faces.find((p) => p.id === id)?.name ?? "").split(" ")[0]);
   const all = pair && set.length === 1 && set[0][0] === payer && !centsOf(set[0][1], digits);
   const press = (key: string) => {
     haptic("light");
     if (!target) return setTotal((v) => typedMoney(v, key, digits));
-    const now = typedMoney(typedOf(target) ?? "", key, digits);
-    let next = set.filter((x) => x[0] !== target);
-    if (now) {
-      // Somebody has to take what is left: the one set longest ago goes back to sharing it.
-      if (next.length + 1 >= ids.length) next = next.slice(1);
-      next = [...next, [target, now]];
-    }
-    setSet(next);
+    let now = typedMoney(all ? "" : (typedOf(target) ?? ""), key, digits);
+    // Nobody’s part is more than all of it.
+    if (centsOf(now, digits) > cents) now = String(cents / 10 ** digits);
+    const next = all ? [] : set.filter((x) => x[0] !== target);
+    setSet(now ? [...next, [target, now]] : next);
   };
   const paidBy = (id: Id) => {
     haptic("light");
@@ -95,7 +96,7 @@ export function BillSheet({ open, people: others, edit, onClose, onSend }: { ope
     setTarget(null);
     if (all) setSet([[id, "0"]]);
   };
-  const ready = cents > 0 && ids.length > 1 && fits && ids.slice(1).some((id) => shareOf(id) > 0);
+  const ready = cents > 0 && ids.length > 1 && ids.slice(1).some((id) => shareOf(id) > 0);
   const go = () => {
     if (!ready) return;
     haptic("success");
@@ -114,7 +115,7 @@ export function BillSheet({ open, people: others, edit, onClose, onSend }: { ope
     <MoneySheet
       open={open}
       onClose={onClose}
-      title={t("thread.bill.menu")}
+      title={title ?? t("thread.bill.menu")}
       onKey={press}
       onEnter={go}
       corner={
@@ -133,7 +134,7 @@ export function BillSheet({ open, people: others, edit, onClose, onSend }: { ope
       }
     >
       <button type="button" onClick={() => setTarget(null)} className="block w-full shrink-0 pt-2" data-bill-total>
-        <MoneyShown text={typed ? moneyWords(typed, cur, locale) : formatPrice(target ? shareOf(target) : 0, cur, locale)} faint={!typed} wrong={!fits} />
+        <MoneyShown text={typed ? moneyWords(typed, cur, locale) : formatPrice(target ? shareOf(target) : 0, cur, locale)} faint={!typed} />
       </button>
       <div className="mt-2 grid h-9 shrink-0 place-items-center">
         {target ? (
@@ -238,7 +239,7 @@ export function BillSheet({ open, people: others, edit, onClose, onSend }: { ope
       <button type="button" disabled={!ready} onClick={go} data-expense-save className="metal mt-3 flex h-[52px] shrink-0 items-center justify-center rounded-full text-[16px] font-semibold transition-[opacity,scale] active:scale-[0.98] disabled:opacity-40">
         {edit || others.every((p) => p.outside) ? t("common.done") : t("thread.composer.send")}
       </button>
-      <ActionMenu open={menu} onClose={() => setMenu(false)} layer="z-[70]" className="invite-sheet" items={faces.map((p) => ({ key: p.id, label: p.id === me.id ? t("common.you") : p.name, checked: p.id === payer, onSelect: () => paidBy(p.id) }))} />
+      <ActionMenu open={menu} onClose={() => setMenu(false)} layer="z-[70]" items={faces.map((p) => ({ key: p.id, label: p.id === me.id ? t("common.you") : p.name, checked: p.id === payer, onSelect: () => paidBy(p.id) }))} />
     </MoneySheet>
   );
 }

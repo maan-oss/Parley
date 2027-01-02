@@ -611,7 +611,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val closing = remember { androidx.compose.runtime.mutableStateOf(false) }
         val keysNow = remember(items) { items.map { it.key } }
         val keysWere = remember { arrayOf(keysNow) }
-        if (keysWere[0] != keysNow) { keysWere[0] = keysNow; closing.value = true }
+        // (Not for one flying in from the box: its flight carries the chat itself, and slid as well, everything in it dipped and came back up.)
+        if (keysWere[0] != keysNow) { closing.value = keysNow.size < keysWere[0].size || !SendFlight.busy(chatId); keysWere[0] = keysNow }
         LaunchedEffect(keysNow) { delay(480); closing.value = false }
         val portraitOn = themeSettings.optString("chatStyle") == "portrait" && !listMode
         val bands = if (pins.isNotEmpty() && !searching) 58.dp else 0.dp
@@ -784,12 +785,14 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
                     else askCamera.launch(android.Manifest.permission.CAMERA)
                 })
-                add(AttachItem("location", t("thread.preview.location"), Lucide.mapPin) {
+                // (With yourself there is nobody to share where you are with, or to ask.)
+                val alone = chat?.kind == "direct" && chat.otherId == meId
+                if (!alone) add(AttachItem("location", t("thread.preview.location"), Lucide.mapPin) {
                     answering = null
                     if (app.parley.android.data.Where.allowed(context)) locationNext = true
                     else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
                 })
-                add(AttachItem("askLocation", t("thread.askLocation.menu"), Lucide.locateFixed) {
+                if (!alone) add(AttachItem("askLocation", t("thread.askLocation.menu"), Lucide.locateFixed) {
                     try { repo.engine.sendKind(chatId, "text", t("thread.askLocation.body"), "{\"locAsk\":1}", null) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
                 })
                 add(AttachItem("contact", t("thread.preview.contact"), Lucide.contact) {
@@ -813,7 +816,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         .addOnFailureListener { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
                 })
                 add(AttachItem("audio", t("media.attach.audio"), Lucide.headphones) { pickAudio.launch(arrayOf("audio/*")) })
-                add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
+                add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { pollSheet(chatId) })
                 if (payable) add(AttachItem("bill", t("thread.bill.menu"), Lucide.receipt) { billSheet(chatId, chat?.memberIds.orEmpty()) })
                 if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { eventSheet(chatId) })
                 if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
@@ -949,8 +952,6 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         risk?.let { r -> if (chat != null && !searching && choosing == null) ScamWarning(nav, chat, r, { riskPx.intValue = it }, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp)) }
         // Someone new to a group is pointed to where its board says to start.
         val isNew = remember(messages, chat?.kind) { chat?.kind == "group" && hasBoard(chat) && app.parley.android.ui.chats.newHere(messages) }
-        // The sheet a bill is split on (BillCard.kt).
-        androidx.compose.runtime.CompositionLocalProvider(app.parley.android.ui.theme.LocalPalette provides app.parley.android.ui.components.Stage) { app.parley.android.ui.chats.InviteSheets.Host(Color(0xFF2A2A30)) }
         if (isNew && !searching && !chat!!.exited && chat.screen.isEmpty()) app.parley.android.ui.chats.StartHere(chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty()) 122.dp else 66.dp))
         app.parley.android.ui.components.Folds(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = (if (portrait) 84.dp else 0.dp) + if (pins.isNotEmpty() && !searching) 120.dp else 62.dp)) {
             val l = liveHere ?: return@Folds
@@ -2101,6 +2102,13 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         val now = drafts ?: return@LaunchedEffect
         // An echo of what was kept here a moment ago, with newer words kept since, is not one from elsewhere.
         if (android.os.SystemClock.uptimeMillis() - keptAt[0] < 4_000) return@LaunchedEffect
+        // Any message from here clears it on the server, a sticker or a GIF too: what was being typed stays, unless these very words were
+        // what was sent (from another device).
+        if (now.isEmpty() && field.text.isNotBlank()) {
+            delay(900)
+            val mine = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.messages(chatId, null, 6).lastOrNull { it.mine }?.body?.trim() }.getOrNull() }
+            if (mine != field.text.trim()) { kept[0] = ""; keepDraft(); return@LaunchedEffect }
+        }
         if (now != kept[0]) { if (aside == null && field.text == kept[0]) setText(now); kept[0] = now }
     }
     LaunchedEffect(text, aside) { delay(1000); keepDraft() }
@@ -2283,7 +2291,10 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             }
             }
             val pill = RoundedCornerShape(24.dp)
-            Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.liquidGlass(c, pill).padding(4.dp)) {
+            Box(Modifier.weight(1f).onGloballyPositioned { pillAt[0] = it }) {
+            // While it records there is no message box here: what is said of the recording stands free, each part in its own glass.
+            if (away < 0.99f) Box(Modifier.matchParentSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.ModulateAlpha; alpha = (1f - away * 1.3f).coerceIn(0f, 1f) }.liquidGlass(c, pill))
+            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(4.dp)) {
                 // Replying or editing: a slim quote inside the box, over the words.
                 val quoted = editing ?: replyTo
                 app.parley.android.ui.components.Folds(quoted != null) {
@@ -2317,7 +2328,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                     val e = editing
                     // A card number, a code, a password or an ID number is asked about first; the words stay in the box.
                     val words0 = text.trim()
-                    if (e == null && guard(words0) { onSend(words0); emptied(false); focus.clearFocus() }) return@sendWords
+                    if (e == null && guard(words0) { onSend(words0); emptied(false) }) return@sendWords
                     if (e != null) onEdit(e.id, text.trim()) else {
                         // The words leave from where their first line sits in the box.
                         val f = fieldAt[0]?.takeIf { it.isAttached }
@@ -2328,7 +2339,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         onSend(text.trim())
                     }
                     emptied(e != null)
-                    focus.clearFocus()
+                    // The keys stay up for the next one. Going down with every send, they moved the chat under the words still flying into it.
+                    if (e != null) focus.clearFocus()
                 }
                 Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                     Box(Modifier.weight(1f)) {
@@ -2437,6 +2449,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                         }
                 }
             }
+        }
         }
         // Over the box without taking any room of their own.
         Box(Modifier.matchParentSize()) {
@@ -2618,7 +2631,10 @@ private fun messageItems(
 /** thread.tsx DeleteSheet for several: for everyone (all one's own, still in time) or for me. */
 /** message-policy.ts: one's own for 60 hours after it went, or anyone's for an admin of the group (thread.tsx everyoneOk). */
 private const val UNSEND_WINDOW_MS = 60L * 60 * 60_000
-private fun everyoneOk(m: MessageRow, admin: Boolean) = (if (m.mine) System.currentTimeMillis() - m.createdAt < UNSEND_WINDOW_MS else admin)
+private fun everyoneOk(m: MessageRow, admin: Boolean) = !withMyself(m.chatId) && (if (m.mine) System.currentTimeMillis() - m.createdAt < UNSEND_WINDOW_MS else admin)
+
+/** Message yourself: there is no one else to delete a message for. */
+private fun withMyself(chatId: String) = ParleyApp.instance.repo.let { r -> r.chat(chatId)?.let { it.kind == "direct" && it.otherId == r.me.value?.id } == true }
 
 private fun askDeleteMany(msgs: List<MessageRow>, admin: Boolean = false, done: () -> Unit) {
     val repo = ParleyApp.instance.repo
@@ -2628,7 +2644,6 @@ private fun askDeleteMany(msgs: List<MessageRow>, admin: Boolean = false, done: 
             val tall = Modifier.fillMaxWidth().height(48.dp)
             if (everyone) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { msgs.forEach { repo.delete(it.id, true) }; close(); done() }
             app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { msgs.forEach { repo.delete(it.id, false) }; close(); done() }
-            app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
         }
     }
 }
@@ -2660,7 +2675,6 @@ private fun askDelete(m: MessageRow, admin: Boolean = false) {
             val tall = Modifier.fillMaxWidth().height(48.dp)
             if (everyoneOk(m, admin)) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, true); close() }
             app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, false); close() }
-            app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
         }
     }
 }

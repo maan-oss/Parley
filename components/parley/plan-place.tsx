@@ -58,7 +58,7 @@ export const PLACE_ICONS: Record<PlaceKind, LucideIcon> = {
 export function PlaceGlyph({ kind, size = 40, className }: { kind: PlaceKind; size?: number; className?: string }) {
   const Icon = PLACE_ICONS[kind] ?? MapPin;
   return (
-    <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-[30%] bg-white/14 text-white", className)} style={{ width: size, height: size }} data-place-kind={kind}>
+    <span aria-hidden className={cn("grid shrink-0 place-items-center rounded-[30%] bg-foreground/14 text-foreground", className)} style={{ width: size, height: size }} data-place-kind={kind}>
       <Icon size={Math.round(size * 0.5)} strokeWidth={1.9} />
     </span>
   );
@@ -130,7 +130,7 @@ export function PlaceSheet({ open, onClose, value, onPick }: { open: boolean; on
   };
   const row = "flex min-h-[60px] w-full items-center gap-3 px-3.5 py-2.5 text-start transition-[background-color] active:bg-foreground/[0.06]";
   return (
-    <Sheet open={open} onClose={onClose} title={t("thread.preview.location")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(640px,86vh)]">
+    <Sheet open={open} onClose={onClose} title={t("thread.preview.location")} layer="z-[60]" className="h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(640px,86vh)]">
       <div className="flex flex-col gap-3 px-4 pb-6 md:px-5">
         <label className="field flex h-[50px] items-center gap-2.5 px-5">
           <Search size={18} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />

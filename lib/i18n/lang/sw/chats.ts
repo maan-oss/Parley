@@ -480,6 +480,7 @@ export const sw: Translation<typeof en> = {
   "plan.addBackground": "Ongeza mandharinyuma",
   "plan.editBackground": "Hariri mandharinyuma",
   "plan.dateTime": "Tarehe na saa",
+  "plan.missing": "Haijajazwa. Jaza hapa.",
   "plan.hostedBy": "Mwenyeji: {name}",
   "plan.addDescription": "Ongeza maelezo.",
   "plan.preview": "Hakiki",

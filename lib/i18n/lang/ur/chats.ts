@@ -480,6 +480,7 @@ export const ur: Translation<typeof en> = {
   "plan.addBackground": "پس منظر شامل کریں",
   "plan.editBackground": "پس منظر میں ترمیم",
   "plan.dateTime": "تاریخ اور وقت",
+  "plan.missing": "یہ باقی ہے۔ اسے پُر کریں۔",
   "plan.hostedBy": "میزبان: {name}",
   "plan.addDescription": "تفصیل شامل کریں۔",
   "plan.preview": "پیش منظر",

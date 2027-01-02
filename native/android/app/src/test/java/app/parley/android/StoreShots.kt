@@ -675,7 +675,6 @@ c.commit(); print(json.dumps(kept))
             sheet("$n-family", "123") { app.parley.android.ui.settings.joinSheet(null) }
             sheet("$n-language", "Gu") { app.parley.android.ui.settings.pickLanguage() }
             sheet("$n-bill") { app.parley.android.ui.thread.billSheet(d.group, listOf(repo.chats.value.first { it.id == d.mum }.otherId!!)) }
-            page("$n-poll", app.parley.android.ui.nav.Route.NewPoll(d.group), "Where should we go in March?")
             page("$n-contact", app.parley.android.ui.nav.Route.NewContact, "Aunt Rose")
             page("$n-account", app.parley.android.ui.nav.Route.Account)
             compose.runOnUiThread { nav.push(app.parley.android.ui.nav.Route.Account) }; settle(1500)
@@ -717,7 +716,6 @@ c.commit(); print(json.dumps(kept))
             page("$at-look", app.parley.android.ui.nav.Route.Appearance)
             if (n == "one") continue
             page("$at-account", app.parley.android.ui.nav.Route.Account)
-            page("$at-poll", app.parley.android.ui.nav.Route.NewPoll(d.group))
             sheet("$at-event") { app.parley.android.ui.thread.eventSheet(d.mum) }
             for (tab in listOf(app.parley.android.ui.Tab.Updates, app.parley.android.ui.Tab.Calls, app.parley.android.ui.Tab.Settings)) { compose.runOnUiThread { app.parley.android.ui.Tabs.current = tab }; settle(1800); shot("$at-${tab.name}") }
             compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats }; settle(1200)

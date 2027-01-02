@@ -589,7 +589,11 @@ private fun MyCode(look: QrLook, colour: Int, night: Boolean, still: Boolean, on
                     contentAlignment = Alignment.Center,
                 ) { DayNight(night, still) }
             }
-            CircleButton(Lucide.download, t("settings.qr.saveImage")) { if (!colours) work { val p = picture(); if (p != null) Toasts.show(t(if (savePicture(context, p)) "settings.qr.imageSaved" else "media.viewer.saveFailed")) } }
+            val saved = app.parley.android.ui.components.rememberDone()
+            // (Pressed again while it says so, it isn't saved a second time.)
+            app.parley.android.ui.components.TickKey(Lucide.download, t("settings.qr.saveImage"), saved.on) {
+                if (!colours && !saved.on) work { val p = picture(); if (p != null) { val ok = savePicture(context, p); if (ok) saved.now(); Toasts.show(t(if (ok) "settings.qr.imageSaved" else "media.viewer.saveFailed")) } }
+            }
         }
 
         // The colours, grown out of the middle key: one box of the same glass that swells into a panel and shrinks back into it.

@@ -480,6 +480,7 @@ export const el: Translation<typeof en> = {
   "plan.addBackground": "Προσθήκη φόντου",
   "plan.editBackground": "Επεξεργασία φόντου",
   "plan.dateTime": "Ημερομηνία και ώρα",
+  "plan.missing": "Λείπει. Συμπληρώστε το.",
   "plan.hostedBy": "Οικοδεσπότης: {name}",
   "plan.addDescription": "Προσθέστε περιγραφή.",
   "plan.preview": "Προεπισκόπηση",

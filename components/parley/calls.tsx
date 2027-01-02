@@ -371,7 +371,7 @@ export function CallsScreen() {
             const grp = c.chatId ? state.chats.find((x) => x.id === c.chatId) : undefined;
             const who = grp ?? state.users[c.userId];
             if (!who) return null;
-            // Red is for calls that came in and weren't answered. My own unanswered calls stay in ink.
+            // The arrow is green for a call that was answered, either way, and red for one that wasn't. Only a missed call's name is red.
             const missedIn = c.direction === "in" && c.result !== "answered";
             const Arrow = c.direction === "in" ? (missedIn ? PhoneMissed : ArrowDownLeft) : ArrowUpRight;
             const outcome = c.result === "declined" ? t("calls.log.declined") : c.result === "missed" ? (c.direction === "in" ? t("calls.log.missed") : t("calls.log.noAnswer")) : null;
@@ -419,7 +419,7 @@ export function CallsScreen() {
                       </span>
                       {/* One line, so every row is the same height: the facts give way first, the time always shows. */}
                       <span className="mt-0.5 flex items-center gap-1.5 text-[13px] leading-[18px] text-muted-foreground">
-                        <Arrow size={14} strokeWidth={2} className={cn("shrink-0", !missedIn && "rtl:-scale-x-100", missedIn && "text-(--danger)")} aria-hidden />
+                        <Arrow size={15} strokeWidth={2.3} className={cn("shrink-0", !missedIn && "rtl:-scale-x-100", c.result === "answered" ? "text-(--fresh-ink)" : "text-(--danger)")} aria-hidden />
                         <span className="min-w-0 truncate">{facts.join(" · ")}</span>
                         <span suppressHydrationWarning className="shrink-0">
                           · {format.listTime(c.at)}

@@ -2,20 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { ArrowUp, CalendarPlus, Mail, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
+import { ArrowUp, CalendarPlus, CircleAlert, Mail, Image as ImageIcon, Images, Link2, MapPin, Palette, Trash2, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UserCheck, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_ART, PLAN_COVERS, PLAN_FONTS, PLAN_LINKS_MAX, type PlanLink, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, colourHex, type PlanBody, type PlanPlace } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { Button, FloatField, Sheet, Spinner, Switch, Unfold, useReduceMotion } from "./ui";
 import { DateTimeCard } from "./schedule";
-import { CURRENCIES, deviceCurrency } from "@/lib/money";
+import { deviceCurrency } from "@/lib/money";
 import { SelectField } from "./select-field";
 import { browserRegion } from "@/lib/region";
 import { InviteScene } from "./invite-scene";
 import { InviteStudio, designBody, designOf, type InviteDesign } from "./invite-studio";
 import { READY, inviteStyle, sceneOf, sceneStyle, type ReadyLook } from "@/lib/invite-scenes";
-import { GIFT_AIMS, GIFT_NAME, GIFT_WAYS, giftsFrom, type PlanGifts } from "@/lib/plan-gifts";
+import { GIFT_AIMS, GIFT_NAME, GIFT_WAYS, UPI_ID, giftsFrom, type PlanGifts } from "@/lib/plan-gifts";
 import { readInvite } from "@/lib/invite-words";
 import { haptic } from "@/lib/haptics";
 import { COVER_SHELVES, SCENE_COVERS, CoverSwatch, PlanCover, PlanFace, Stepper, coverTint, inkClass, planFontClass, tintFromImage, usePlanPhoto, whenWords } from "./plan-parts";
@@ -136,6 +136,9 @@ export function PlanForm({
   const [naming, setNaming] = useState(false);
   const [timeSet, setTimeSet] = useState(!!initial);
   const nameField = useRef<HTMLTextAreaElement>(null);
+  // How many times it was asked to go on with something missing.
+  const [tries, setTries] = useState(0);
+  const noName = tries > 0 && !title.trim();
   const whenRow = useRef<HTMLButtonElement>(null);
   const [timing, setTiming] = useState(false);
   const pickPhoto = useRef<HTMLInputElement>(null);
@@ -279,7 +282,8 @@ export function PlanForm({
   const [giftTo, setGiftTo] = useState<PlanGifts>(from?.gifts ?? {});
   const [way, setWay] = useState("");
   const [aim, setAim] = useState("");
-  const giftCur = giftTo.cur ?? deviceCurrency(browserRegion());
+  // Guests give in the currency they like; this is only what theirs starts from (rupees for a UPI ID).
+  const giftCur = [...(giftTo.ways ?? []), way.trim()].some((w) => UPI_ID.test(w)) ? "INR" : (giftTo.cur ?? deviceCurrency(browserRegion()));
   // One typed and not yet added is kept with the rest.
   const gifts = gifting ? giftsFrom({ ...giftTo, cur: giftCur, ways: [...(giftTo.ways ?? []), way], aims: [...(giftTo.aims ?? []), aim] }) : undefined;
   const [busy, setBusy] = useState(false);
@@ -288,6 +292,7 @@ export function PlanForm({
 
   // A time already in the plan stays where it is; one made now must not have passed.
   const past = times.some((x, i) => i >= kept.times && x.start < opened);
+  const noTime = tries > 0 && (!timeSet || past);
   const [said, setSaid] = useState("");
   const say = () => {
     const read = readInvite(said, Date.now());
@@ -331,12 +336,13 @@ export function PlanForm({
   };
 
   const submit = async () => {
-    // Something missing: the key goes to it, its name first, then when it is.
-    if (!title.trim()) return nameField.current?.focus();
-    if (!timeSet) {
-      setTimeSet(true);
-      setTiming(true);
-      whenRow.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    // Something missing: each says so, and the page goes to the first of them.
+    if (!title.trim() || !timeSet || past) {
+      setTries((n) => n + 1);
+      if (!title.trim()) {
+        nameField.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+        nameField.current?.focus({ preventScroll: true });
+      } else whenRow.current?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }
     if (!valid) return;
@@ -402,7 +408,7 @@ export function PlanForm({
     chooseCover(look.cover);
     change({ fx: look.fx, open: look.open, shade: look.shade, much: undefined, font: look.font, ink: look.ink || undefined, ...(design.tune === "own" ? {} : { tune: look.tune }) });
   };
-  const backgrounds = (replay?: () => void) => (
+  const backgrounds = () => (
     <div className="flex flex-col gap-6" data-plan-backgrounds>
       {/* Your own first: a white round with the picture inside in colour, named under. */}
       <div className="flex gap-5 px-1">
@@ -412,6 +418,13 @@ export function PlanForm({
           </span>
           <span className="text-[15px]">{t("media.attach.photos")}</span>
         </button>
+        {photoUrl && (
+          <span className="flex min-w-[68px] flex-col items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={photoUrl} alt="" className="size-[66px] rounded-full object-cover shadow-[0_0_0_2px_var(--background),0_0_0_4.5px_var(--foreground)]" />
+            <span className="text-[15px]">{t("chats.plan.cover")}</span>
+          </span>
+        )}
         {photoUrl && (
           <button type="button" onClick={() => chooseCover(cover)} className="flex min-w-[68px] flex-col items-center gap-2 transition-[scale] active:scale-[0.94]">
             <span className="grid size-[66px] place-items-center rounded-full bg-foreground/[0.12] text-(--danger)">
@@ -434,7 +447,7 @@ export function PlanForm({
               aria-checked={chosen && !photoUrl && cover === look.cover && design.fx === look.fx && design.open === look.open}
               aria-label={`${t("settings.search.suggested")} ${format.number(i + 1)}`}
               data-plan-look={i}
-              onClick={() => { wear(look); replay?.(); }}
+              onClick={() => wear(look)}
               className={cn("relative h-[236px] w-full overflow-hidden rounded-[22px] text-white transition-[scale,box-shadow] duration-200 active:scale-[0.96]", chosen && !photoUrl && cover === look.cover && design.fx === look.fx && design.open === look.open && "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground)]")}
             >
               <InviteScene look={{ scene: sceneOf(look.cover), fx: look.fx, open: "none", much: 1, ...(look.shade ? { shade: look.shade } : {}) }} cover={look.cover} openedAt={0} still={reduce} small />
@@ -491,7 +504,7 @@ export function PlanForm({
           </button>
         </PlanCover>
         {/* Add background: a sheet of its own over this one. Choosing puts it away, and the plan takes the picture and its colour. */}
-        <Sheet open={picking} onClose={() => setPicking(false)} title={t("chats.plan.addBackground")} layer="z-[60]" className="invite-sheet h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(720px,86vh)]">
+        <Sheet open={picking} onClose={() => setPicking(false)} title={t("chats.plan.addBackground")} layer="z-[60]" className="h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(720px,86vh)]">
           <div className="px-4 pb-8 md:px-5">{backgrounds()}</div>
         </Sheet>
         <InviteStudio
@@ -549,8 +562,10 @@ export function PlanForm({
               rows={1}
               dir="auto"
               enterKeyHint="done"
-              className={cn("w-full resize-none bg-transparent text-center text-[34px] leading-[1.12] outline-none [field-sizing:content] placeholder:text-foreground/50", planFontClass(font), title && inkClass(design.ink))}
+              className={cn("w-full resize-none bg-transparent text-center text-[34px] leading-[1.12] outline-none [field-sizing:content] placeholder:text-foreground/50", planFontClass(font), title && inkClass(design.ink), noName && "placeholder:text-(--danger)")}
+              aria-invalid={noName || undefined}
             />
+            <Missing show={noName} asked={tries} />
             {/* The style the name is set in, there from the first of its letters on: each choice shows itself. */}
             <AnimatePresence initial={false}>
               {(naming || !!title.trim()) && (
@@ -579,9 +594,10 @@ export function PlanForm({
           <div className="h-px bg-foreground/[0.09]" />
           <button ref={whenRow} type="button" onClick={() => { setTiming((v) => !v); setTimeSet(true); }} aria-expanded={timing} className="scroll-mt-20 flex flex-col items-center gap-[5px] px-[18px] py-[15px] text-center transition-[background-color] active:bg-foreground/[0.04]" data-plan-when>
             <CalendarPlus size={20} strokeWidth={1.8} aria-hidden className="text-(--plan-accent,currentColor) opacity-90" />
-            <span className={cn("text-[17px] leading-[22px]", timeSet && "font-medium")} suppressHydrationWarning>
+            <span className={cn("text-[17px] leading-[22px]", timeSet && "font-medium", noTime && "text-(--danger)")} suppressHydrationWarning>
               {!timeSet ? t("chats.plan.dateTime") : times.length > 1 ? t("chats.plan.finding") : whenWords({ start: first }, locale, format)}
             </span>
+            <Missing show={noTime} asked={tries} />
           </button>
           <AnimatePresence initial={false}>
             {timing && (
@@ -770,10 +786,7 @@ export function PlanForm({
             {gifting && (
               <Unfold key="gifts">
                 <div className="flex flex-col gap-2.5 pt-1.5 pb-3.5">
-                  <p className="flex items-center justify-between gap-3 text-[15px] font-semibold">
-                    {t("chats.plan.giftWays")}
-                    <SelectField bare className="h-9 w-[108px] rounded-full glass-tile px-3 text-[13.5px] font-semibold" value={giftCur} onChange={(cur) => setGiftTo((g) => ({ ...g, cur }))} label={t("chats.plan.currency")} options={CURRENCIES.map((c) => ({ value: c, label: c, image: `/flags/${c.toLowerCase()}.svg` }))} />
-                  </p>
+                  <p className="text-[15px] font-semibold">{t("chats.plan.giftWays")}</p>
                   {giftTo.ways?.map((w) => <GiftLine key={w} text={w} onRemove={() => setGiftTo((g) => ({ ...g, ways: g.ways?.filter((x) => x !== w) }))} />)}
                   {(giftTo.ways?.length ?? 0) < GIFT_WAYS && <AddField value={way} onValue={setWay} onAdd={() => { if (!way.trim()) return; setGiftTo((g) => ({ ...g, ways: [...new Set([...(g.ways ?? []), way.trim()])] })); setWay(""); }} hint={t("chats.plan.payToHint")} label={t("chats.plan.giftWays")} max={200} />}
                   <FloatField id="plan-gift-name" label={t("chats.plan.giftBank")} value={giftTo.name ?? ""} onChange={(name) => setGiftTo((g) => ({ ...g, name }))} maxLength={GIFT_NAME} dir="auto" autoComplete="name" />
@@ -822,7 +835,7 @@ export function PlanForm({
             {failed ? t("chats.plan.failed") : t("thread.event.past")}
           </p>
         )}
-        <Button className="w-full" disabled={past || busy || readying} onClick={() => void submit()} data-plan-submit>
+        <Button className="w-full" disabled={busy || readying} onClick={() => void submit()} data-plan-submit>
           {busy ? <Spinner size={16} /> : submitLabel}
         </Button>
       </div>
@@ -843,6 +856,22 @@ function GiftLine({ text, onRemove }: { text: string; onRemove: () => void }) {
 
 // A link's card as the plan's page will show it: its picture across the top, what it is and where it goes. A grey band stands
 // where the picture will be while the page is read.
+// What is missing, said under it, with a small shake each time it is asked for again.
+function Missing({ show, asked }: { show: boolean; asked: number }) {
+  const { t } = useI18n();
+  return (
+    <AnimatePresence initial={false}>
+      {show && (
+        <Unfold key="missing">
+          <span key={asked} role="alert" className="missing flex items-center justify-center gap-1.5 pt-0.5 text-[14px] leading-[18px] font-semibold text-(--danger)" data-plan-missing>
+            <CircleAlert size={15} strokeWidth={2.1} aria-hidden /> {t("chats.plan.missing")}
+          </span>
+        </Unfold>
+      )}
+    </AnimatePresence>
+  );
+}
+
 function LinkPreviewCard({ link, card, shot, onRemove }: { link: PlanLink; card?: PlanLink["preview"] | "reading" | null; shot?: string; onRemove?: () => void }) {
   const { t } = useI18n();
   const reading = card === "reading";

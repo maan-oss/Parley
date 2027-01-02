@@ -501,6 +501,7 @@ export const hr: Translation<typeof en> = {
   "plan.addBackground": "Dodaj pozadinu",
   "plan.editBackground": "Uredi pozadinu",
   "plan.dateTime": "Datum i vrijeme",
+  "plan.missing": "Nedostaje. Ispunite ovo.",
   "plan.hostedBy": "Domaćin: {name}",
   "plan.addDescription": "Dodajte opis.",
   "plan.preview": "Pregled",

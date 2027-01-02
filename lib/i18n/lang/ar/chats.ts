@@ -516,6 +516,7 @@ export const ar: Translation<typeof en> = {
   "plan.addBackground": "إضافة خلفية",
   "plan.editBackground": "تعديل الخلفية",
   "plan.dateTime": "التاريخ والوقت",
+  "plan.missing": "ناقص. املأ هذا الحقل.",
   "plan.hostedBy": "المضيف: {name}",
   "plan.addDescription": "أضف وصفًا.",
   "plan.preview": "معاينة",

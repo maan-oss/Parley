@@ -38,7 +38,7 @@ import {
   subscribersOf,
   type Result,
 } from "@/lib/server/channels";
-import { addComment, deleteComment, threadFor, watchThread } from "@/lib/server/channel-comments";
+import { addComment, deleteComment, editComment, threadFor, watchThread } from "@/lib/server/channel-comments";
 import { cancelScheduled, editScheduled, schedulePost, scheduledIn, sendScheduledNow } from "@/lib/server/channel-schedule";
 import { channelsAllowed } from "@/lib/server/family-rules";
 import { failure } from "@/lib/i18n/errors";
@@ -226,10 +226,12 @@ export async function channelComments(postId: string): Promise<Result<{ thread: 
   return threadFor(me, String(postId));
 }
 
-export async function commentOnPost(postId: string, body: string): Promise<Result<{ comment: ChannelComment; total: number }>> {
+// `commentId`: one of the viewer's own, changed to these words, rather than a new one.
+export async function commentOnPost(postId: string, body: string, commentId?: string): Promise<Result<{ comment: ChannelComment; total: number }>> {
   const me = await signedIn();
   if (!me) return failure("session.signInAgain");
-  return addComment(me, String(postId), typeof body === "string" ? body : "");
+  const words = typeof body === "string" ? body : "";
+  return typeof commentId === "string" ? editComment(me, String(postId), commentId, words) : addComment(me, String(postId), words);
 }
 
 export async function deleteChannelComment(commentId: string): Promise<Result<{ postId: string; total: number }>> {

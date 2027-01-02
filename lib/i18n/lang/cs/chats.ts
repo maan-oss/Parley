@@ -513,6 +513,7 @@ export const cs: Translation<typeof en> = {
   "plan.addBackground": "Přidat pozadí",
   "plan.editBackground": "Upravit pozadí",
   "plan.dateTime": "Datum a čas",
+  "plan.missing": "Chybí. Vyplňte to.",
   "plan.hostedBy": "Pořádá {name}",
   "plan.addDescription": "Přidejte popis.",
   "plan.preview": "Náhled",

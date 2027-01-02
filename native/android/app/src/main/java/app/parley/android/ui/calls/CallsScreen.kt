@@ -425,7 +425,7 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = 
                 }
                 // One line, so every row is the same height: the facts give way first, the time always shows.
                 Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(arrow, if (missedIn) c.danger else c.mutedForeground, size = 14.dp, stroke = 2f)
+                    Icon(arrow, callInk(call.result == "answered"), size = 15.dp, stroke = 2.3f)
                     Spacer(Modifier.width(6.dp))
                     val style = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp)
                     Txt(facts.joinToString(" · "), style, color = c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
@@ -436,6 +436,10 @@ private fun LogRow(e: Entry, nav: Navigator, rows: List<Entry>, mark: String? = 
         CallKey(if (call.media == "video") Glyphs.video else Glyphs.phone, if (call.media == "video") t("calls.log.callVideo", "name" to call.name) else t("calls.log.callVoice", "name" to call.name)) { callBack() }
     } }
 }
+
+/** Which way a call went, in the colour of how it went: green when it was answered, either way; red when it wasn't. */
+@Composable
+internal fun callInk(answered: Boolean): androidx.compose.ui.graphics.Color = if (!answered) P.colors.danger else if (P.colors.dark) androidx.compose.ui.graphics.Color(0xFF45C878) else androidx.compose.ui.graphics.Color(0xFF15803D)
 
 /** calls.tsx CallInfoSheet: who, Message, Voice and Video, then each call the entry stands for. */
 private fun callInfo(e: Entry, nav: Navigator) {
@@ -463,7 +467,7 @@ private fun callInfo(e: Entry, nav: Navigator) {
             for (x in all) {
                 val missedIn = x.direction == "in" && x.result != "answered"
                 Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (x.direction == "in") (if (missedIn) Lucide.phoneMissed else Lucide.arrowDownLeft) else Lucide.arrowUpRight, if (missedIn) c.danger else c.mutedForeground, size = 16.dp, stroke = 2f)
+                    Icon(if (x.direction == "in") (if (missedIn) Lucide.phoneMissed else Lucide.arrowDownLeft) else Lucide.arrowUpRight, callInk(x.result == "answered"), size = 17.dp, stroke = 2.3f)
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Txt(Fmt.dateTime(x.at), P.type.body.copy(fontSize = 15.sp), maxLines = 1)

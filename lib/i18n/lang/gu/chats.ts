@@ -480,6 +480,7 @@ export const gu: Translation<typeof en> = {
   "plan.addBackground": "બેકગ્રાઉન્ડ ઉમેરો",
   "plan.editBackground": "બેકગ્રાઉન્ડ બદલો",
   "plan.dateTime": "તારીખ અને સમય",
+  "plan.missing": "આ બાકી છે. તેને ભરો.",
   "plan.hostedBy": "યજમાન: {name}",
   "plan.addDescription": "વર્ણન ઉમેરો.",
   "plan.preview": "પ્રીવ્યૂ",

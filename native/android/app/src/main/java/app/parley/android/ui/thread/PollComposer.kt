@@ -1,5 +1,6 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import app.parley.android.data.t
 import androidx.compose.foundation.layout.Row
@@ -21,34 +22,34 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.parley.android.ParleyApp
 import app.parley.android.ui.components.Field
-import app.parley.android.ui.components.PrimaryButton
-import app.parley.android.ui.components.SectionLabel
 import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
-import app.parley.android.ui.nav.Navigator
-import app.parley.android.ui.settings.Group
-import app.parley.android.ui.settings.SettingsPage
-import app.parley.android.ui.settings.ToggleRow
 import app.parley.android.ui.theme.P
 
 /** A new poll: a question, two to twelve options (a new empty one appears as the last is filled), one choice or several. */
-@Composable
-fun PollComposer(nav: Navigator, chatId: String, channelId: String? = null) {
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
+internal fun pollSheet(chatId: String, channelId: String? = null, onPosted: () -> Unit = {}) = app.parley.android.ui.components.Sheets.show(t("thread.poll.new")) { close ->
     val repo = ParleyApp.instance.repo
+    val c = P.colors
     var question by remember { mutableStateOf("") }
     val options = remember { mutableStateListOf("", "") }
     var multi by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(false) }
+    // Asked to go with something missing: what is missing says so.
+    var asked by remember { mutableStateOf(false) }
     val filled = options.map { it.trim() }.filter { it.isNotEmpty() }
-    val ready = question.isNotBlank() && filled.size >= 2 && filled.size == filled.toSet().size
-    SettingsPage(nav, t("thread.poll.new")) {
-        Field(question, { if (it.length <= 255) question = it }, t("thread.poll.question"), Modifier.fillMaxWidth().padding(horizontal = 16.dp), grows = true)
-        SectionLabel(t("thread.native.pollOptions"))
+    val twice = filled.size != filled.toSet().size
+    val noQuestion = question.isBlank()
+    val few = filled.size < 2
+    val say: @Composable (Boolean) -> Unit = { on -> app.parley.android.ui.components.Folds(asked && on) { Txt(t("chats.plan.missing"), P.type.footnote.copy(fontSize = 13.5.sp), color = c.danger, weight = androidx.compose.ui.text.font.FontWeight.Medium, modifier = Modifier.padding(start = 16.dp, top = 6.dp)) } }
+    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 20.dp)) {
+        Field(question, { if (it.length <= 255) question = it }, t("thread.poll.question"), Modifier.fillMaxWidth(), grows = true)
+        say(noQuestion)
+        Spacer(Modifier.height(14.dp))
         options.forEachIndexed { k, text ->
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Field(
                     text,
                     { v ->
@@ -59,23 +60,25 @@ fun PollComposer(nav: Navigator, chatId: String, channelId: String? = null) {
                     Modifier.weight(1f),
                     ime = ImeAction.Next,
                 )
-                if (options.size > 2 && text.isNotEmpty()) {
-                    Spacer(Modifier.width(6.dp))
-                    Icon(Lucide.x, P.colors.mutedForeground, size = 18.dp, modifier = Modifier.size(36.dp).press { options.removeAt(k) }.padding(9.dp))
-                }
+                if (options.size > 2 && text.isNotEmpty()) Icon(Lucide.x, c.mutedForeground, size = 18.dp, modifier = Modifier.padding(start = 4.dp).size(36.dp).press { options.removeAt(k) }.padding(9.dp))
             }
         }
+        say(few && !noQuestion)
+        app.parley.android.ui.settings.ToggleRow(t("thread.native.pollMulti"), on = multi, last = true) { multi = it }
         Spacer(Modifier.height(8.dp))
-        Group { ToggleRow(t("thread.native.pollMulti"), on = multi, last = true) { multi = it } }
-        PrimaryButton(t("thread.poll.send"), Modifier.fillMaxWidth().padding(16.dp), enabled = ready) {
+        app.parley.android.ui.components.Button(t("thread.poll.send"), Modifier.fillMaxWidth().height(50.dp), busy = busy) {
+            if (noQuestion || few) { asked = true; return@Button }
+            val said = filled.distinct()
+            if (twice && said.size < 2) { asked = true; return@Button }
             // In a channel it is a post, which its followers vote in (channel-actions.ts postToChannel).
-            if (channelId != null) return@PrimaryButton run { scope.launch {
-                val poll = org.json.JSONObject().put("question", question).put("options", org.json.JSONArray(filled)).put("multi", multi).put("duration", org.json.JSONObject.NULL)
+            if (channelId != null) return@Button run { busy = true; repo.scope.launch(kotlinx.coroutines.Dispatchers.Main) {
+                val poll = org.json.JSONObject().put("question", question.trim()).put("options", org.json.JSONArray(said)).put("multi", multi).put("duration", org.json.JSONObject.NULL)
                 val res = repo.action("postToChannel", org.json.JSONArray().put(channelId).put("").put(org.json.JSONObject.NULL).put(poll).toString())
-                if (res?.optBoolean("ok") == true) nav.swap(app.parley.android.ui.nav.Route.Channel(channelId)) else Toasts.show(app.parley.android.ui.settings.failText(res))
+                busy = false
+                if (res?.optBoolean("ok") == true) { close(); onPosted() } else Toasts.show(app.parley.android.ui.settings.failText(res))
             }; Unit }
-            val ok = try { repo.engine.sendPoll(chatId, question, filled, multi); true } catch (e: Exception) { false }
-            if (ok) nav.pop() else Toasts.show(t("thread.native.pollFailed"))
+            val ok = try { repo.engine.sendPoll(chatId, question.trim(), said, multi); true } catch (e: Exception) { false }
+            if (ok) close() else Toasts.show(t("thread.native.pollFailed"))
         }
     }
 }

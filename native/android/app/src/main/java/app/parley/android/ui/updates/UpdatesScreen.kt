@@ -77,11 +77,12 @@ fun UpdatesScreen(nav: Navigator) {
     val people = app.parley.android.ui.rememberRead(chats, StatusSeen.tick) { repo.engine.statusPeople() }
     val mine = people.firstOrNull { it.mine }
     // Channels: read again each time the tab shows (they aren't in the sync).
-    var channels by remember { mutableStateOf<org.json.JSONObject?>(null) }
+    // (What it had is there at once: with nothing until the server answered, the page came back blank.)
+    var channels by remember { mutableStateOf(repo.had("channelOverview")?.optJSONObject("overview")) }
     val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     LaunchedEffect(Unit) {
         lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
-            repo.action("channelOverview", "[]")?.optJSONObject("overview")?.let { channels = it }
+            repo.load("channelOverview").optJSONObject("overview")?.let { channels = it }
         }
     }
     val others = people.filter { !it.mine }

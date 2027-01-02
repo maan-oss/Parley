@@ -480,6 +480,7 @@ export const kn: Translation<typeof en> = {
   "plan.addBackground": "ಹಿನ್ನೆಲೆ ಸೇರಿಸಿ",
   "plan.editBackground": "ಹಿನ್ನೆಲೆ ಬದಲಿಸಿ",
   "plan.dateTime": "ದಿನಾಂಕ ಮತ್ತು ಸಮಯ",
+  "plan.missing": "ಇದು ಬಾಕಿ ಇದೆ. ಭರ್ತಿ ಮಾಡಿ.",
   "plan.hostedBy": "ಆತಿಥೇಯ: {name}",
   "plan.addDescription": "ವಿವರಣೆ ಸೇರಿಸಿ.",
   "plan.preview": "ಪೂರ್ವವೀಕ್ಷಣೆ",

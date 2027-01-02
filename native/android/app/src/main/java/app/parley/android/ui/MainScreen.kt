@@ -134,7 +134,12 @@ fun MainScreen(nav: Navigator) {
         val still = app.parley.android.ui.theme.LocalReduceMotion.current
         val was = remember(tab) { lastTab.also { lastTab = tab } }
         val turn = remember(tab) { androidx.compose.animation.core.Animatable(if (was == tab || still) 1f else 0f) }
-        androidx.compose.runtime.LaunchedEffect(turn) { if (turn.value < 1f) turn.animateTo(1f, androidx.compose.animation.core.tween(300, easing = Motion.Push)) }
+        androidx.compose.runtime.LaunchedEffect(turn) {
+            if (turn.value >= 1f) return@LaunchedEffect
+            // However the way in ends (cut short, or its clock held up by a busy phone), the page it opens is there, whole.
+            try { kotlinx.coroutines.withTimeoutOrNull(900) { turn.animateTo(1f, androidx.compose.animation.core.tween(300, easing = Motion.Push)) } }
+            finally { kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) { turn.snapTo(1f) } }
+        }
         val way = if (tab.ordinal > was.ordinal) 1f else -1f
         // The tabs not opened yet are made ready one at a time while nothing is going on, so the first visit is as quick as the next.
         val small = remember { android.os.Build.FINGERPRINT == "robolectric" || bootContext.getSystemService(android.app.ActivityManager::class.java)?.isLowRamDevice == true }

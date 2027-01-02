@@ -318,7 +318,8 @@ private fun GiveStage(to: GiftsTo, title: String, host: String, myName: String, 
     var step by remember { mutableStateOf("card") }
     /** What the panel under the card is for just now. */
     var tool by remember { mutableStateOf("") }
-    val cur = to.currency
+    // Theirs to choose: an amount is in whatever they pay in.
+    var cur by remember { mutableStateOf(to.currency) }
     val pays = to.ways.isNotEmpty()
     val amounts = giftAmounts(cur)
     // -1: none; -2: an amount of their own.
@@ -428,6 +429,7 @@ private fun GiveStage(to: GiftsTo, title: String, host: String, myName: String, 
                 "card-draw" -> Pencils(pen, { pen = it }, lines.isNotEmpty(), { lines = lines.dropLast(1) }) { tool = "" }
                 "card-gift" -> Column(Modifier.padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
                     amounts.chunked(3).forEachIndexed { r, row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEachIndexed { c, n -> val i = r * 3 + c; Quiet(giftPrice((n * scale).toLong(), cur), null, Modifier.weight(1f), on = picked == i) { picked = if (picked == i) -1 else i; typed = ""; focus.clearFocus() } } } }
+                    Box(Modifier.align(Alignment.CenterHorizontally)) { CurrencyPicker(cur, DESK_INK) { cur = it } }
                     DeskField(t("chats.plan.giftOther") + " (" + cur + ")", typed, { v -> typed = v.filter { it.isDigit() || it == '.' || it == ',' }; picked = if (typed.isBlank()) -1 else -2 }, 18, number = true)
                     if (to.aims.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(22.dp)) { to.aims.forEach { a -> Tab(a, aim == a, "gift-aim") { aim = a } } }
                     DeskGo(t("common.done"), !(picked == -2 && cents == 0L), "gift-tool-done") { focus.clearFocus(); tool = "" }
@@ -522,7 +524,7 @@ private fun ColumnScope.Pencils(pen: Pair<Int, Int>, setPen: (Pair<Int, Int>) ->
 @Composable
 private fun ColumnScope.PayBy(to: GiftsTo, cents: Long, cur: String, amount: String, host: String) {
     val context = LocalContext.current
-    val code = to.code(cents)
+    val code = to.code(cents.takeIf { cur == "INR" })
     Txt(t(if (code != null && to.ways.size == 1) "chats.plan.giftPay" else "chats.plan.giftPayOther", "amount" to amount), P.type.title.copy(fontSize = 20.sp, lineHeight = 26.sp, letterSpacing = (-0.4).sp), color = DESK_INK, weight = FontWeight.SemiBold, align = TextAlign.Center)
     to.ways.forEach { way ->
         val pay = payWay(way, cents, cur, host, "Parley")

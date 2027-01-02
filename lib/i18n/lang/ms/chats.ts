@@ -480,6 +480,7 @@ export const ms: Translation<typeof en> = {
   "plan.addBackground": "Tambah latar",
   "plan.editBackground": "Edit latar",
   "plan.dateTime": "Tarikh dan masa",
+  "plan.missing": "Belum diisi. Lengkapkan ini.",
   "plan.hostedBy": "Tuan rumah: {name}",
   "plan.addDescription": "Tambah penerangan.",
   "plan.preview": "Pratonton",

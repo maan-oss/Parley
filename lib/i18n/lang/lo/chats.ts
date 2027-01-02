@@ -480,6 +480,7 @@ export const lo: Translation<typeof en> = {
   "plan.addBackground": "ເພີ່ມພື້ນຫຼັງ",
   "plan.editBackground": "ແກ້ໄຂພື້ນຫຼັງ",
   "plan.dateTime": "ວັນທີ ແລະ ເວລາ",
+  "plan.missing": "ຍັງຂາດ. ກະລຸນາຕື່ມ.",
   "plan.hostedBy": "ເຈົ້າພາບ: {name}",
   "plan.addDescription": "ເພີ່ມຄຳອະທິບາຍ.",
   "plan.preview": "ເບິ່ງຕົວຢ່າງ",

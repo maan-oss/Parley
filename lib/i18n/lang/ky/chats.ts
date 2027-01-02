@@ -480,6 +480,7 @@ export const ky: Translation<typeof en> = {
   "plan.addBackground": "Фон кошуу",
   "plan.editBackground": "Фонду өзгөртүү",
   "plan.dateTime": "Күнү жана убактысы",
+  "plan.missing": "Жетишпейт. Муну толтуруңуз.",
   "plan.hostedBy": "Уюштуруучу: {name}",
   "plan.addDescription": "Сүрөттөмө кошуңуз.",
   "plan.preview": "Алдын ала көрүү",

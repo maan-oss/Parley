@@ -522,6 +522,7 @@ export const ga: Translation<typeof en> = {
   "plan.addBackground": "Cuir cúlra leis",
   "plan.editBackground": "Cuir an cúlra in eagar",
   "plan.dateTime": "Dáta agus am",
+  "plan.missing": "Ar iarraidh. Líon isteach é seo.",
   "plan.hostedBy": "Óstach: {name}",
   "plan.addDescription": "Cuir cur síos leis.",
   "plan.preview": "Réamhamharc",

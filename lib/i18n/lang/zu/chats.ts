@@ -480,6 +480,7 @@ export const zu: Translation<typeof en> = {
   "plan.addBackground": "Engeza ingemuva",
   "plan.editBackground": "Hlela ingemuva",
   "plan.dateTime": "Usuku nesikhathi",
+  "plan.missing": "Kuyashoda. Gcwalisa lokhu.",
   "plan.hostedBy": "Umsingathi: {name}",
   "plan.addDescription": "Engeza incazelo.",
   "plan.preview": "Buka kuqala",

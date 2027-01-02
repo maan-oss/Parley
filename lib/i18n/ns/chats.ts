@@ -575,6 +575,7 @@ export const en = {
   "plan.addBackground": "Add background",
   "plan.editBackground": "Edit background",
   "plan.dateTime": "Date and time",
+  "plan.missing": "Missing. Fill this in.",
   "plan.hostedBy": "Hosted by {name}",
   "plan.addDescription": "Add a description.",
   "plan.preview": "Preview",

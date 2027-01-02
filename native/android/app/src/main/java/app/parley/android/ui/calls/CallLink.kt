@@ -137,16 +137,9 @@ private fun LinkMade(linkId: String, media: String, expiresAt: Long) {
             Txt(t("calls.link.madeElsewhere"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 19.sp), color = c.mutedForeground)
             return@Column
         }
-        Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(18.dp)).padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Txt(t("calls.link.field"), P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
-            Txt(url, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 20.sp), maxLines = 2, modifier = Modifier.padding(top = 2.dp))
-        }
         url.let { callLinkToken(it) }?.let { token -> Button(t("calls.link.joinCall"), Modifier.fillMaxWidth(), icon = if (media == "video") app.parley.android.ui.icons.Glyphs.video else app.parley.android.ui.icons.Glyphs.phone) { callLobby(token) } }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Button(t("calls.link.copy"), Modifier.weight(1f), app.parley.android.ui.components.ButtonKind.Glass, icon = Lucide.copy) {
-                (context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("link", url))
-                Toasts.show(t("calls.link.copied"))
-            }
+            app.parley.android.ui.components.CopyKey(Modifier.weight(1f).height(44.dp), t("calls.link.copy"), quiet = true) { app.parley.android.ui.components.copyWords(context, url) }
             Button(t("calls.link.sendInChat"), Modifier.weight(1f), app.parley.android.ui.components.ButtonKind.Glass, icon = Lucide.send) {
                 val text = if (media == "video") t("calls.link.messageVideo", "url" to url) else t("calls.link.messageVoice", "url" to url)
                 context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), t("calls.link.sendTo")).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))

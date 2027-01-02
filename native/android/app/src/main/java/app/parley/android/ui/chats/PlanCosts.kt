@@ -82,6 +82,7 @@ import androidx.compose.ui.unit.dp
 import app.parley.android.ui.components.boundsInto
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.zIndex
 import app.parley.android.ParleyApp
 import app.parley.android.data.t
@@ -373,8 +374,8 @@ internal fun MoneyPad(digits: Int, modifier: Modifier = Modifier, tall: androidx
                         Modifier.weight(1f).height(tall).semantics { contentDescription = label; role = Role.Button }.press(scaleTo = 0.95f) { onKey(k) }.glass(P.colors, RoundedCornerShape(16.dp)),
                         contentAlignment = Alignment.Center,
                     ) {
-                        if (k == '<') Icon(Lucide.delete, Color.White, size = 23.dp, stroke = 1.9f)
-                        else Txt(label, P.type.title.copy(fontSize = 23.sp), color = Color.White, weight = FontWeight.Medium, modifier = Modifier.clearAndSetSemantics { })
+                        if (k == '<') Icon(Lucide.delete, P.colors.foreground, size = 23.dp, stroke = 1.9f)
+                        else Txt(label, P.type.title.copy(fontSize = 23.sp), color = P.colors.foreground, weight = FontWeight.Medium, modifier = Modifier.clearAndSetSemantics { })
                     }
                 }
             }
@@ -384,7 +385,7 @@ internal fun MoneyPad(digits: Int, modifier: Modifier = Modifier, tall: androidx
 
 /** The currency an amount is in, and the others to pick from. */
 @Composable
-internal fun CurrencyPicker(currency: String, onPick: (String) -> Unit) {
+internal fun CurrencyPicker(currency: String, ink: Color = P.colors.foreground, onPick: (String) -> Unit) {
     // A menu out of the key, as every other choice is: the row of them opened in the key's own place and squeezed the words beside it to a letter.
     var at by remember { mutableStateOf(Rect.Zero) }
     Row(
@@ -392,7 +393,7 @@ internal fun CurrencyPicker(currency: String, onPick: (String) -> Unit) {
             .press(scaleTo = 0.95f) { app.parley.android.ui.components.Menus.show(app.parley.android.ui.components.MenuSpec((listOf(currency) + CURRENCIES.filter { it != currency }).map { code -> app.parley.android.ui.components.MenuItem(code, code, checked = code == currency) { onPick(code) } }, anchor = at)) }
             .glass(P.colors, CircleShape).padding(horizontal = 13.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) { app.parley.android.ui.components.CurrencyFlag(currency, 18.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, Color.White.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
+    ) { app.parley.android.ui.components.CurrencyFlag(currency, 18.dp); Txt(currency, P.type.subhead.copy(fontSize = 13.5.sp), color = ink, weight = FontWeight.SemiBold); Icon(Lucide.chevronDown, ink.copy(alpha = 0.7f), size = 14.dp, stroke = 2.2f) }
 }
 
 internal fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?, onSave: (JSONObject) -> Unit) {
@@ -401,25 +402,26 @@ internal fun expenseSheet(startCurrency: String, onCurrency: ((String) -> Unit)?
     var note by mutableStateOf("")
     var saved by mutableStateOf(false)
     var currency by mutableStateOf(startCurrency)
-    InviteSheets.show(t("chats.plan.addExpense"), still = true) { close ->
+    InviteSheets.show(t("chats.plan.addExpense")) { close ->
         val digits = minor(currency)
         val feel = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()
         val cents = typed.toBigDecimalOrNull()?.movePointRight(digits)?.toLong() ?: 0L
+        var words by app.parley.android.ui.thread.rememberWords()
         Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.padding(top = 4.dp, bottom = 8.dp)) {
-                RollingText(remember(typed, currency) { moneyWords(typed, currency) }, P.type.title.copy(fontSize = 52.sp, lineHeight = 60.sp, letterSpacing = (-1.5).sp), if (typed.isEmpty()) Color.White.copy(alpha = 0.3f) else Color.White, fromLeft = true)
-            }
+            val focus = androidx.compose.ui.platform.LocalFocusManager.current
+            Box(Modifier.padding(bottom = 6.dp)) { app.parley.android.ui.thread.BigAmount(remember(typed, currency) { moneyWords(typed, currency) }, typed.isEmpty(), "expense-amount") { focus.clearFocus() } }
             // Its maker sets the currency for the whole plan.
             if (onCurrency != null) CurrencyPicker(currency) { currency = it; typed = typed.substringBefore('.') }
-            else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
+            else Txt(currency, P.type.subhead.copy(fontSize = 13.sp), color = P.colors.foreground.copy(alpha = 0.6f), weight = FontWeight.SemiBold)
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
                 // What it was, and anything to say about it: one group, a fine line between.
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(Modifier.fillMaxWidth().onFocusChanged { words = it.hasFocus }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     InviteField(what, { what = it }, t("settings.account.name"), max = COST_CHARS)
                     InviteField(note, { note = it }, t("groups.board.notes"), max = COST_NOTE_CHARS)
                 }
-                MoneyPad(digits, Modifier.padding(top = 10.dp, bottom = 10.dp)) { k -> feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); typed = typedMoney(typed, k, digits) }
+                app.parley.android.ui.components.Folds(!words) { MoneyPad(digits, Modifier.padding(top = 10.dp), app.parley.android.ui.thread.padKey()) { k -> feel.performHapticFeedback(HapticFeedbackType.TextHandleMove); typed = typedMoney(typed, k, digits) } }
+                androidx.compose.foundation.layout.Spacer(Modifier.height(10.dp))
                 InviteButton(t(if (saved) "chats.plan.saved" else "chats.plan.saveExpense"), enabled = cents > 0 && what.isNotBlank()) {
                     if (saved) return@InviteButton
                     saved = true
@@ -468,12 +470,10 @@ private object SplitSent {
     var now by mutableStateOf<Gone?>(null)
 }
 
-private val INK = Color(0xFFF6F4EE)
-private val ON_INK = Color(0xFF17161A)
-
 private fun splitSheet(what: String, cents: Long, currency: String, me: String, people: List<SplitPerson>, value: List<String>, planTitle: String, onSave: (List<String>) -> Unit) {
     var picked by mutableStateOf(value.filter { v -> people.any { it.who == v } })
     InviteSheets.show(t("chats.plan.splitTitle", "amount" to formatPrice(cents, currency))) { close ->
+        val blob = P.colors.foreground; val onBlob = P.colors.background
         val density = LocalDensity.current
         val feel = LocalHapticFeedback.current
         val scope = rememberCoroutineScope()
@@ -545,7 +545,7 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
 
         Box(Modifier.fillMaxWidth().onGloballyPositioned { outer = it }) {
             Column(Modifier.fillMaxWidth().padding(bottom = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Txt(what, P.type.subhead.copy(fontSize = 14.5.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 1, modifier = Modifier.padding(horizontal = 20.dp))
+                Txt(what, P.type.subhead.copy(fontSize = 14.5.sp), color = P.colors.foreground.copy(alpha = 0.6f), maxLines = 1, modifier = Modifier.padding(horizontal = 20.dp))
                 Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(tall.dp).onGloballyPositioned { stage = it; wide = with(density) { it.size.width.toDp().value } }) {
                     // Blurred, then the see-through pulled back hard, so drops near each other run together (Android 12 and newer;
                     // before that they are plain rounds on necks).
@@ -565,16 +565,16 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                                 // The neck to the one it came out of: thick while close, thinning as it is drawn out, then gone.
                                 val gap = hypot(b.x - src.x, b.y - src.y) - src.r - b.r
                                 val neck = max(0f, min(b.r, src.r) * 1.15f * (1 - max(0f, gap + b.r * 0.55f) / max(1f, b.r * 0.85f)))
-                                if (neck > 0f) drawLine(INK, Offset(src.x * d, src.y * d), Offset(b.x * d, b.y * d), neck * d, StrokeCap.Round)
+                                if (neck > 0f) drawLine(blob, Offset(src.x * d, src.y * d), Offset(b.x * d, b.y * d), neck * d, StrokeCap.Round)
                             }
                             // Stretched along its way by its speed, its volume kept.
                             val k = min(0.2f, hypot(b.vx, b.vy) / 1700f)
                             rotate(atan2(b.vy, b.vx) * 180f / PI.toFloat(), Offset(b.x * d, b.y * d)) {
                                 val rx = b.r * (1 + k) * d; val ry = b.r * (1 - k * 0.8f) * d
-                                drawOval(INK, Offset(b.x * d - rx, b.y * d - ry), Size(rx * 2, ry * 2))
+                                drawOval(blob, Offset(b.x * d - rx, b.y * d - ry), Size(rx * 2, ry * 2))
                             }
                         }
-                        if (lip > 0.4f) drawCircle(INK, lip * d, Offset(hand.x * d, hand.y * d))
+                        if (lip > 0.4f) drawCircle(blob, lip * d, Offset(hand.x * d, hand.y * d))
                     }
                     ids.forEachIndexed { i, id ->
                         key(id) {
@@ -592,15 +592,15 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                                 }.then(if (p == null) Modifier else Modifier.semantics { contentDescription = "${p.name} $amount" }.press(scaleTo = 1f) { toggle(id) }),
                                 verticalArrangement = Arrangement.spacedBy(5.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
-                                if (p == null) Txt(t("chats.plan.youPay"), P.type.footnote.copy(fontSize = max(11f, r * 0.2f).sp), color = ON_INK.copy(alpha = 0.6f), weight = FontWeight.Medium, maxLines = 1)
+                                if (p == null) Txt(t("chats.plan.youPay"), P.type.footnote.copy(fontSize = max(11f, r * 0.2f).sp), color = onBlob.copy(alpha = 0.6f), weight = FontWeight.Medium, maxLines = 1)
                                 else Avatar(p.name, p.hue, p.photo, (r * 0.62f).dp)
                                 val size = min(r * 0.5f, r * 1.45f / max(3f, amount.length * 0.58f))
-                                RollingText(amount, P.type.title.copy(fontSize = size.sp, lineHeight = (size * 1.15f).sp, letterSpacing = (-0.5).sp), ON_INK)
+                                RollingText(amount, P.type.title.copy(fontSize = size.sp, lineHeight = (size * 1.15f).sp, letterSpacing = (-0.5).sp), onBlob)
                             }
                         }
                     }
                 }
-                Txt(t("chats.plan.splitHint"), P.type.subhead.copy(fontSize = 14.sp), color = Color.White.copy(alpha = 0.6f), modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
+                Txt(t("chats.plan.splitHint"), P.type.subhead.copy(fontSize = 14.sp), color = P.colors.foreground.copy(alpha = 0.6f), modifier = Modifier.padding(top = 4.dp, bottom = 12.dp))
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     people.forEach { p ->
                         val on = p.who in picked
@@ -650,7 +650,7 @@ private fun splitSheet(what: String, cents: Long, currency: String, me: String, 
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Avatar(p.name, p.hue, p.photo, 56.dp, Modifier.alpha(fade))
-                            Txt(p.name.trim().split(" ").first(), P.type.footnote.copy(fontSize = 13.sp), color = Color.White.copy(alpha = if (on || lifted) 0.4f else 1f), weight = FontWeight.Medium, maxLines = 1)
+                            Txt(p.name.trim().split(" ").first(), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.foreground.copy(alpha = if (on || lifted) 0.4f else 1f), weight = FontWeight.Medium, maxLines = 1)
                         }
                     }
                 }
@@ -712,8 +712,8 @@ internal fun SplitSentPill(top: Dp, tint: Color) {
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Row(horizontalArrangement = Arrangement.spacedBy((-8).dp)) { gone.people.take(3).forEach { Avatar(it.name, it.hue, it.photo, 32.dp) } }
-                Txt(t("chats.plan.requestSent"), P.type.headline.copy(fontSize = 15.5.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-                Txt(gone.amount, P.type.headline.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.7f), weight = FontWeight.Medium, maxLines = 1)
+                Txt(t("chats.plan.requestSent"), P.type.headline.copy(fontSize = 15.5.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(gone.amount, P.type.headline.copy(fontSize = 15.5.sp, fontFeatureSettings = "tnum"), color = P.colors.foreground.copy(alpha = 0.7f), weight = FontWeight.Medium, maxLines = 1)
             }
         }
     }

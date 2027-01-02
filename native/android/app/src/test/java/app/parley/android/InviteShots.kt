@@ -47,7 +47,7 @@ class InviteShots {
     private fun begin(tab: Tab) {
         Tabs.current = tab
         Tabs.opened.clear(); Tabs.opened.add(tab)
-        Sheets.clear(); app.parley.android.ui.components.Menus.clear(); app.parley.android.ui.components.Toasts.clear(); app.parley.android.ui.chats.PlanOverlay.close()
+        Sheets.clear(); app.parley.android.ui.components.Menus.clear(); app.parley.android.ui.components.Toasts.clear(); app.parley.android.ui.chats.PlanOverlay.close(); app.parley.android.ui.chats.PlanComposer.dismiss()
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1995-05-05", "AU", "en", null) }
     }
     private fun tap(n: SemanticsNodeInteraction) = n.performTouchInput { down(center); advanceEventTime(40); up() }
@@ -230,7 +230,7 @@ class InviteShots {
         settle(1500); reach("plan-gifts"); settle(500); shot("gift-32-row")
         tag("plan-gifts"); settle(1500)
         compose.onNodeWithContentDescription("Honeymoon, new home, a good cause").performTextInput("New home"); settle(200); tag("gift-aim"); settle(500); shot("gift-33-setup")
-        click(compose.onAllNodesWithText("Done").onLast()); settle(900)
+        click(compose.onAllNodesWithContentDescription("Close").onLast()); settle(900)
         click(compose.onAllNodesWithText("Done").onLast())
         waitFor("what gifts go towards") { page(f, oid, okey).getJSONObject("plan").optJSONObject("gifts")?.optJSONArray("aims")?.optString(0) == "New home" }
         compose.runOnUiThread { app.parley.android.ui.chats.PlanOverlay.close() }
@@ -351,7 +351,7 @@ class InviteShots {
         settle(400); waitFor("the link's picture") { compose.onAllNodesWithContentDescription("Link preview").fetchSemanticsNodes().isNotEmpty() }
         settle(2500); shot("studio-11-link")
         pick("Link preview 2"); settle(3000); shot("studio-12-link")
-        tap(compose.onAllNodesWithText("Done").onFirst()); settle(900); shot("studio-13-form")
+        tap(compose.onAllNodesWithContentDescription("Close").onLast()); settle(900); shot("studio-13-form")
         tap(compose.onNodeWithText("Preview")); settle(1500); shot("studio-14-preview")
         tap(compose.onNodeWithText("Next")); waitFor("made") { compose.onAllNodesWithText("Open plan").fetchSemanticsNodes().isNotEmpty() || compose.onAllNodesWithText("Open plan").fetchSemanticsNodes().isNotEmpty() }
         settle(900); shot("studio-15-made")

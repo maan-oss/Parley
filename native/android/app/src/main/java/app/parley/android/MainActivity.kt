@@ -32,6 +32,13 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    /** Another app over this one (a document, the camera) can end it while it is away: it comes back to the chat it was in, not to the start. */
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        val at = app.parley.android.ui.nav.Navigator.here?.get()?.stack?.lastOrNull { it is app.parley.android.ui.nav.Route.Thread } as? app.parley.android.ui.nav.Route.Thread
+        if (at != null && ParleyApp.instance.repo.chat(at.chatId)?.locked != true) outState.putString("chat", at.chatId)
+    }
+
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
         // The newest is the one kept, so Android doesn't hand an old one back when it makes the window again.
@@ -137,6 +144,7 @@ class MainActivity : ComponentActivity() {
         // Once: the window made again (or opened again from the recent apps) comes with the same alert, already seen to. It would open
         // its chat again, or join its call again.
         if (savedInstanceState == null && (intent.flags and android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) handle(intent)
+        savedInstanceState?.getString("chat")?.let { if (ParleyApp.instance.repo.openRequest.value == null) ParleyApp.instance.repo.openRequest.value = it }
         setContent {
             // The account's Appearance (as on the website): light by default, dark, or the phone's own; and the text size.
             val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()

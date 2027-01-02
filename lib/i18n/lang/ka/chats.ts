@@ -480,6 +480,7 @@ export const ka: Translation<typeof en> = {
   "plan.addBackground": "ფონის დამატება",
   "plan.editBackground": "ფონის შეცვლა",
   "plan.dateTime": "თარიღი და დრო",
+  "plan.missing": "აკლია. შეავსეთ.",
   "plan.hostedBy": "მასპინძელი: {name}",
   "plan.addDescription": "დაამატეთ აღწერა.",
   "plan.preview": "გადახედვა",

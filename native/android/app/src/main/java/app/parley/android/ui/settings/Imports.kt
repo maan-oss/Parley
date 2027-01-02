@@ -947,10 +947,7 @@ private fun GroupMoveBar(nav: Navigator, chat: JSONObject) {
                         context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), null))
                         close()
                     }
-                    Button(t("groups.invite.copy"), Modifier.fillMaxWidth().height(48.dp), ButtonKind.Ghost, icon = Lucide.copy) {
-                        context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
-                        Toasts.show(t("groups.invite.copied"))
-                    }
+                    app.parley.android.ui.components.CopyKey(Modifier.fillMaxWidth().height(48.dp), t("groups.invite.copy"), quiet = true) { app.parley.android.ui.components.copyWords(context, text) }
                 }
             }
         }

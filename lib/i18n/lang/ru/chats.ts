@@ -512,6 +512,7 @@ export const ru: Translation<typeof en> = {
   "plan.addBackground": "Добавить фон",
   "plan.editBackground": "Изменить фон",
   "plan.dateTime": "Дата и время",
+  "plan.missing": "Не заполнено. Заполните это.",
   "plan.hostedBy": "Организатор: {name}",
   "plan.addDescription": "Добавьте описание.",
   "plan.preview": "Предпросмотр",

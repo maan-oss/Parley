@@ -1,5 +1,10 @@
 package app.parley.android.ui.chats
 
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.animation.togetherWith
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -101,7 +106,7 @@ internal object InviteStudio {
     private val TABS = listOf("background" to "chats.plan.background", "effects" to "calls.effects.title", "opening" to "chats.plan.opening", "music" to "status.music.title", "text" to "status.compose.mode.text", "link" to "chats.plan.linkPreview")
     val SHADES = listOf("#d81e3a", "#f0457c", "#f58f2a", "#f3c644", "#2f9e5b", "#1f9aa8", "#2f6fe0", "#7a48d6", "#a2623a", "#f4efe6", "#23232a")
     fun open(d: PlanDraft, id: String?, key: String?, onCamera: () -> Unit, onPhotos: () -> Unit) {
-        InviteSheets.show(t("chats.plan.design"), done = t("common.done"), onDone = {}, fixed = true) { _ -> Studio(d, id, key, onCamera, onPhotos) }
+        InviteSheets.show(t("chats.plan.design"), fixed = true) { _ -> Studio(d, id, key, onCamera, onPhotos) }
     }
 
     @Composable
@@ -112,35 +117,49 @@ internal object InviteStudio {
         val music = rememberInviteMusic(d.tuneNow) { d.songNew ?: d.songId?.let { s -> if (id != null && key != null) InviteSong.fetch(id, key, s) else null } }
         LaunchedEffect(music) { if (d.playNext) { d.playNext = false; music.play() } }
         val high = (LocalConfiguration.current.screenHeightDp * 0.36f).dp
-        Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 12.dp), contentAlignment = Alignment.Center) {
-            if (tab == "link") LinkPicture(d, id)
-            else {
-                Phone(high) { key(run) { Stage(d, sealed = run > 0 && d.style?.open.let { it != null && it != "none" }, after = 1100) } }
-                Column(Modifier.align(Alignment.BottomCenter).offset(x = high * (390f / 720f) / 2 + 36.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    if (music.has) Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.9f) { if (music.on) music.stop() else music.play() }, contentAlignment = Alignment.Center) { MusicBars(music.on) }
-                    Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("media.viewer.play") }.press(scaleTo = 0.9f, haptic = true) { run++; if (music.has) music.play() }, contentAlignment = Alignment.Center) { Icon(Lucide.play, Color.White, size = 18.dp, stroke = 2.1f) }
+        val at = TABS.indexOfFirst { it.first == tab }
+        // What the panel shows stands still while the panel is moving, or being scrolled, and comes alive once it has come to rest.
+        val panels = remember { TABS.associate { it.first to androidx.compose.foundation.ScrollState(0) } }
+        var settled by remember { mutableStateOf(true) }
+        LaunchedEffect(tab) { settled = false; delay(360); settled = true }
+        val outer = LocalSceneStill.current
+        val linked by androidx.compose.animation.core.animateFloatAsState(if (tab == "link") 1f else 0f, app.parley.android.ui.theme.Motion.springOf(0.36f, 0f), label = "linked")
+        Box(Modifier.fillMaxWidth().height(high + 16.dp), contentAlignment = Alignment.Center) {
+            // The small phone is kept under the link's picture, so it is as it was when it is come back to, and nothing on it plays again.
+            Box(Modifier.fillMaxSize().graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen; alpha = 1f - linked; val k = 1f - 0.06f * linked; scaleX = k; scaleY = k }, contentAlignment = Alignment.Center) {
+                androidx.compose.runtime.CompositionLocalProvider(LocalSceneStill provides { outer() || linked > 0.99f }) {
+                    Phone(high) {
+                        key(run) { Stage(d, sealed = run > 0 && d.style?.open.let { it != null && it != "none" }, after = 1100) }
+                        androidx.compose.animation.AnimatedVisibility(d.readying, enter = androidx.compose.animation.fadeIn(tween(200)), exit = androidx.compose.animation.fadeOut(tween(260))) {
+                            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) { Spinner(Color.White, 54.dp) }
+                        }
+                    }
+                }
+                if (tab != "link") Column(Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp).offset(x = high * (390f / 720f) / 2 + 36.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    androidx.compose.animation.AnimatedVisibility(music.has, enter = androidx.compose.animation.fadeIn(tween(200)) + androidx.compose.animation.scaleIn(tween(260), 0.7f), exit = androidx.compose.animation.fadeOut(tween(160)) + androidx.compose.animation.scaleOut(tween(180), 0.7f)) {
+                        Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("status.music.title"); selected = music.on }.press(scaleTo = 0.9f) { if (music.on) music.stop() else music.play() }, contentAlignment = Alignment.Center) { MusicBars(music.on) }
+                    }
+                    Box(Modifier.size(44.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("media.viewer.play") }.press(scaleTo = 0.9f, haptic = true) { run++; if (music.has) music.play() }, contentAlignment = Alignment.Center) { Icon(Lucide.play, P.colors.foreground, size = 18.dp, stroke = 2.1f) }
                 }
             }
+            if (tab == "link" || linked > 0.01f) Box(Modifier.graphicsLayer { alpha = linked; val k = 0.94f + 0.06f * linked; scaleX = k; scaleY = k }) { LinkPicture(d, id) }
         }
-        val bar = rememberScrollState()
-        val scope = rememberCoroutineScope()
-        val panel = rememberScrollState()
-        Row(Modifier.fillMaxWidth().horizontalScroll(bar).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TABS.forEachIndexed { i, (name, words) ->
-                val on = tab == name
-                Box(
-                    Modifier.height(40.dp).then(if (on) Modifier.metal(P.colors, CircleShape) else Modifier.glass(P.colors, CircleShape)).semantics { selected = on }
-                        .press(scaleTo = 0.95f) { tab = name; scope.launch { panel.scrollTo(0); bar.animateScrollTo(bar.maxValue * i / (TABS.size - 1)) } }.padding(horizontal = 16.dp),
-                    contentAlignment = Alignment.Center,
-                ) { Txt(t(words), P.type.subhead.copy(fontSize = 15.sp), color = if (on) P.colors.metalText else Color.White, weight = FontWeight.SemiBold, maxLines = 1) }
-            }
-        }
-        Column(Modifier.fillMaxWidth().weight(1f).padding(top = 6.dp).verticalScroll(panel).padding(top = 8.dp, bottom = 28.dp)) {
-            Crossfade(tab, animationSpec = tween(180), label = "studio") { at ->
-                val pad = if (at == "background") Modifier else Modifier.padding(horizontal = 16.dp)
-                Column(Modifier.fillMaxWidth().then(pad), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-                    when (at) {
-                        "background" -> PlanComposer.Backgrounds(d, onCamera, onPhotos, onReady = { run++ }) {}
+        Tabs(at) { tab = TABS[it].first }
+        androidx.compose.runtime.CompositionLocalProvider(LocalSceneStill provides { outer() || !settled || panels.getValue(tab).isScrollInProgress }) {
+            // The next kind comes in from its own side as this one goes, both on one short spring.
+            androidx.compose.animation.AnimatedContent(
+                tab, Modifier.fillMaxWidth().weight(1f).clipToBounds(),
+                transitionSpec = {
+                    val way = if (TABS.indexOfFirst { it.first == targetState } > TABS.indexOfFirst { it.first == initialState }) 1 else -1
+                    val move = tween<androidx.compose.ui.unit.IntOffset>(300, easing = app.parley.android.ui.theme.Motion.Push)
+                    (androidx.compose.animation.slideInHorizontally(move) { it * way } + androidx.compose.animation.fadeIn(tween(160))) togetherWith (androidx.compose.animation.slideOutHorizontally(move) { -it * way } + androidx.compose.animation.fadeOut(tween(200))) using null
+                },
+                label = "studio",
+            ) { kind ->
+                val pad = if (kind == "background") Modifier else Modifier.padding(horizontal = 16.dp)
+                Column(Modifier.fillMaxSize().verticalScroll(panels.getValue(kind)).padding(top = 14.dp, bottom = 28.dp).then(pad), verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                    when (kind) {
+                        "background" -> PlanComposer.Backgrounds(d, onCamera, onPhotos) {}
                         "effects" -> Effects(d)
                         "opening" -> Openings(d) { run++ }
                         "music" -> Tunes(d, music)
@@ -152,9 +171,45 @@ internal object InviteStudio {
         }
     }
 
+    /** The kinds of thing to change: one bar of glass, the chosen one's pill sliding to it. */
+    @Composable
+    private fun Tabs(at: Int, onPick: (Int) -> Unit) {
+        val bar = rememberScrollState()
+        val spots = remember { androidx.compose.runtime.mutableStateMapOf<Int, Pair<Float, Float>>() }
+        val x = remember { androidx.compose.animation.core.Animatable(-1f) }
+        val w = remember { androidx.compose.animation.core.Animatable(0f) }
+        var room by remember { mutableIntStateOf(0) }
+        val spot = spots[at]
+        LaunchedEffect(spot) {
+            val (tx, tw) = spot ?: return@LaunchedEffect
+            if (x.value < 0f) { x.snapTo(tx); w.snapTo(tw); return@LaunchedEffect }
+            val go = app.parley.android.ui.theme.Motion.springOf<Float>(0.34f, 0.12f)
+            launch { x.animateTo(tx, go) }; launch { w.animateTo(tw, go) }
+            launch { bar.animateScrollTo((tx + tw / 2 - room / 2).toInt().coerceIn(0, bar.maxValue), tween(300, easing = app.parley.android.ui.theme.Motion.Push)) }
+        }
+        Box(Modifier.fillMaxWidth().onSizeChanged { room = it.width }.horizontalScroll(bar).padding(horizontal = 16.dp, vertical = 2.dp)) {
+            Box(Modifier.glass(P.colors, CircleShape).padding(4.dp)) {
+                if (spot != null) Box(Modifier.layout { m, _ ->
+                    val p = m.measure(Constraints.fixed(w.value.toInt().coerceAtLeast(0), 38.dp.roundToPx()))
+                    layout(0, p.height) { p.place(x.value.toInt(), 0) }
+                }.metal(P.colors, CircleShape, lifted = false))
+                Row {
+                    TABS.forEachIndexed { i, (_, words) ->
+                        val ink by androidx.compose.animation.animateColorAsState(if (i == at) P.colors.metalText else P.colors.foreground.copy(alpha = 0.86f), tween(180), label = "ink")
+                        Box(
+                            Modifier.onGloballyPositioned { val a = it.positionInParent().x to it.size.width.toFloat(); if (spots[i] != a) spots[i] = a }.height(38.dp).clip(CircleShape).semantics { selected = i == at }.press(scaleTo = 0.95f) { onPick(i) }.padding(horizontal = 15.dp),
+                            contentAlignment = Alignment.Center,
+                        ) { Txt(t(words), P.type.subhead.copy(fontSize = 15.sp), color = ink, weight = FontWeight.SemiBold, maxLines = 1) }
+                    }
+                }
+            }
+        }
+    }
+
     // A phone's screen, laid out at a phone's own size and made small, so the small one is the real one.
     @Composable
     private fun Phone(high: Dp, content: @Composable () -> Unit) {
+        val ink0 = P.colors.foreground
         val shape = RoundedCornerShape(26.dp)
         Box(Modifier.height(high).width(high * (390f / 720f)).clip(shape).background(Color.Black)) {
             Box(Modifier.layout { m, c ->
@@ -162,7 +217,7 @@ internal object InviteStudio {
                 val p = m.measure(Constraints.fixed(w, h))
                 layout(c.maxWidth, c.maxHeight) { p.placeWithLayer(0, 0) { scaleX = c.maxWidth.toFloat() / w; scaleY = c.maxHeight.toFloat() / h; transformOrigin = TransformOrigin(0f, 0f) } }
             }) { content() }
-            Box(Modifier.fillMaxSize().drawBehind { drawRoundRect(Color.White.copy(alpha = 0.18f), cornerRadius = CornerRadius(26.dp.toPx()), style = Stroke(1.dp.toPx() * 2)) })
+            Box(Modifier.fillMaxSize().drawBehind { drawRoundRect(ink0.copy(alpha = 0.18f), cornerRadius = CornerRadius(26.dp.toPx()), style = Stroke(1.dp.toPx() * 2)) })
         }
     }
 
@@ -177,7 +232,7 @@ internal object InviteStudio {
         val tint = PlanTint.of(d.cover, d.photo)
         val born = remember { System.currentTimeMillis() }
         Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { invite.toss(it.x / density, it.y / density) } }) {
-            Box(Modifier.fillMaxSize().inviteBack(invite).planCover(d.cover, d.photo, small = false))
+            PlanPicture(d.cover, d.photo, Modifier.fillMaxSize().inviteBack(invite))
             InviteLayer(invite)
             InviteFade(tint, 0.74f) { if (invite.shown) 1f else 0f }
             if (invite.shown) {
@@ -200,7 +255,8 @@ internal object InviteStudio {
 
     // ----- Tiles -----
 
-    private fun Modifier.ring(on: Boolean, r: Dp) = drawBehind { if (on) { val g = 3.5.dp.toPx(); drawRoundRect(Color.White, Offset(-g, -g), Size(size.width + 2 * g, size.height + 2 * g), CornerRadius(r.toPx() + g), style = Stroke(2.5.dp.toPx())) } }
+    @Composable
+    private fun Modifier.ring(on: Boolean, r: Dp): Modifier { val ink = P.colors.foreground; return drawBehind { if (on) { val g = 3.5.dp.toPx(); drawRoundRect(ink, Offset(-g, -g), Size(size.width + 2 * g, size.height + 2 * g), CornerRadius(r.toPx() + g), style = Stroke(2.5.dp.toPx())) } } }
     @Composable
     private fun <T> Tiles(items: List<T>, across: Int, content: @Composable (T, Int, Modifier) -> Unit) {
         Column(Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalArrangement = Arrangement.spacedBy(11.dp)) {
@@ -215,8 +271,8 @@ internal object InviteStudio {
     @Composable
     private fun None(on: Boolean, modifier: Modifier, shape: Shape, onPick: () -> Unit) {
         Column(modifier.ring(on, 18.dp).glass(P.colors, shape).semantics { selected = on }.press(scaleTo = 0.96f, haptic = true, onClick = onPick), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterVertically)) {
-            Icon(Lucide.ban, Color.White.copy(alpha = 0.7f), size = 21.dp, stroke = 1.7f)
-            Txt(t("calls.effects.none"), P.type.footnote.copy(fontSize = 13.5.sp), color = Color.White, weight = FontWeight.Medium, maxLines = 1)
+            Icon(Lucide.ban, P.colors.foreground.copy(alpha = 0.7f), size = 21.dp, stroke = 1.7f)
+            Txt(t("calls.effects.none"), P.type.footnote.copy(fontSize = 13.5.sp), color = P.colors.foreground, weight = FontWeight.Medium, maxLines = 1)
         }
     }
 
@@ -226,14 +282,14 @@ internal object InviteStudio {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(5.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val none = d.shade == null
-            Box(Modifier.size(36.dp).ring(none, 18.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("calls.effects.none"); selected = none }.press(scaleTo = 0.9f, haptic = true) { d.shade = null; d.restyle() }, contentAlignment = Alignment.Center) { Icon(Lucide.ban, Color.White.copy(alpha = 0.75f), size = 17.dp, stroke = 1.8f) }
+            Box(Modifier.size(36.dp).ring(none, 18.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("calls.effects.none"); selected = none }.press(scaleTo = 0.9f, haptic = true) { d.shade = null; d.restyle() }, contentAlignment = Alignment.Center) { Icon(Lucide.ban, P.colors.foreground.copy(alpha = 0.75f), size = 17.dp, stroke = 1.8f) }
             SHADES.forEachIndexed { i, hex ->
                 val on = d.shade == hex
                 Box(Modifier.size(36.dp).ring(on, 18.dp).clip(CircleShape).background(Color(InviteDraw.rgbOf(hex) or (0xFF shl 24))).semantics { contentDescription = t("media.editor.colour") + " " + Fmt.number(i + 1); selected = on }.press(scaleTo = 0.9f, haptic = true) { d.shade = hex; d.restyle() })
             }
             // Any other: mixed on two sliders that open under the row.
             val own = d.shade?.takeIf { it !in SHADES }
-            Box(Modifier.size(36.dp).ring(own != null, 18.dp).then(if (own != null) Modifier.clip(CircleShape).background(Color(InviteDraw.rgbOf(own) or (0xFF shl 24))) else Modifier.glass(P.colors, CircleShape)).semantics { contentDescription = t("media.editor.colour"); selected = mixing }.press(scaleTo = 0.9f, haptic = true) { mixing = !mixing }, contentAlignment = Alignment.Center) { Icon(Lucide.pipette, Color.White, size = 16.dp, stroke = 1.9f) }
+            Box(Modifier.size(36.dp).ring(own != null, 18.dp).then(if (own != null) Modifier.clip(CircleShape).background(Color(InviteDraw.rgbOf(own) or (0xFF shl 24))) else Modifier.glass(P.colors, CircleShape)).semantics { contentDescription = t("media.editor.colour"); selected = mixing }.press(scaleTo = 0.9f, haptic = true) { mixing = !mixing }, contentAlignment = Alignment.Center) { Icon(Lucide.pipette, P.colors.foreground, size = 16.dp, stroke = 1.9f) }
         }
         app.parley.android.ui.components.Folds(mixing) { app.parley.android.ui.updates.ColourPicker(d.shade ?: "#d81e3a", alpha = false, light = false, room = false) { d.shade = it.take(7).lowercase(); d.restyle() } }
         }
@@ -243,17 +299,16 @@ internal object InviteStudio {
     private fun Effects(d: PlanDraft) {
         val now = d.style?.fx ?: "none"
         val shape = RoundedCornerShape(18.dp)
-        Shades(d)
-        if (now != "none") app.parley.android.ui.components.Segmented(
+        app.parley.android.ui.components.Folds(now != "none") { Column(verticalArrangement = Arrangement.spacedBy(14.dp)) { Shades(d); app.parley.android.ui.components.Segmented(
             (0..2).map { "$it" to "" }, "${d.much}",
             lead = { v ->
-                val many = listOf(2, 4, 7)[v.toInt()]
+                val many = listOf(2, 4, 7)[v.toInt()]; val dots = P.colors.foreground
                 androidx.compose.foundation.Canvas(Modifier.width(36.dp).height(14.dp).semantics { contentDescription = t("calls.effects.title") + " " + Fmt.number(v.toInt() + 1) }) {
                     val order = listOf(0, 5, 2, 7, 1, 6, 3, 4)
-                    for (i in 0 until 8) drawCircle(Color.White.copy(alpha = if (order.indexOf(i) < many) 0.95f else 0.22f), 2.3.dp.toPx(), Offset(size.width * ((i % 4) + 0.5f) / 4, size.height * (if (i < 4) 0.2f else 0.8f)))
+                    for (i in 0 until 8) drawCircle(dots.copy(alpha = if (order.indexOf(i) < many) 0.95f else 0.22f), 2.3.dp.toPx(), Offset(size.width * ((i % 4) + 0.5f) / 4, size.height * (if (i < 4) 0.2f else 0.8f)))
                 }
             },
-        ) { d.much = it.toInt(); d.restyle() }
+        ) { d.much = it.toInt(); d.restyle() } } }
         Tiles(listOf("none") + InviteDraw.EFFECTS.dropLast(1), 3) { fx, i, m ->
             val on = now == fx
             if (fx == "none") None(on, m.aspectRatio(0.75f), shape) { d.fx = "none"; d.restyle() }
@@ -270,7 +325,7 @@ internal object InviteStudio {
         val now = d.style?.open ?: "none"
         val shape = RoundedCornerShape(18.dp)
         val name = ParleyApp.instance.repo.me.value?.name.orEmpty()
-        val pick = { o: String -> d.open = o; d.restyle(); onPlay() }
+        val pick = { o: String -> val new = d.open != o; d.open = o; d.restyle(); if (o != "none" || new) onPlay() }
         Tiles(InviteDraw.OPENINGS, 3) { open, i, m ->
             val on = now == open
             if (open == "none") None(on, m.aspectRatio(0.75f), shape) { pick(open) }
@@ -289,16 +344,16 @@ internal object InviteStudio {
                 }
             }
         }
-        if (now != "none") {
+        app.parley.android.ui.components.Folds(now != "none") { Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
             InviteField(d.hello, { d.hello = it }, t("chats.plan.invited", "name" to name.trim().split(Regex("\\s+")).first()), max = 60)
-            if (now == "envelope") {
+            app.parley.android.ui.components.Folds(now == "envelope") { Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Txt(t("chats.plan.initials"), P.type.body.copy(fontSize = 17.sp), color = Color.White, modifier = Modifier.weight(1f).padding(start = 6.dp))
+                    Txt(t("chats.plan.initials"), P.type.body.copy(fontSize = 17.sp), color = P.colors.foreground, modifier = Modifier.weight(1f).padding(start = 6.dp))
                     Box(Modifier.width(128.dp)) { InviteField(d.wax, { d.wax = it.filterNot(Char::isWhitespace) }, waxOf("", name), max = 4) }
                 }
                 Shades(d)
-            }
-        }
+            } }
+        } }
     }
     @Composable
     private fun Art(name: String, modifier: Modifier, scale: ContentScale) {
@@ -340,9 +395,9 @@ internal object InviteStudio {
             else if (own) { if (music.on) music.stop() else music.play() }
             else { d.playNext = true; d.tune = "own" }
         }.padding(10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp)).background(Color.White.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) { if (busy) Spinner(Color.White, 18.dp) else if (own) MusicBars(music.on) else Icon(Lucide.upload, Color.White, size = 20.dp, stroke = 1.9f) }
-            Txt(d.songName.ifEmpty { t("status.music.choose") }, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
-            if (d.songName.isNotEmpty()) Box(Modifier.height(38.dp).glass(P.colors, CircleShape).press(scaleTo = 0.95f) { choose.launch(arrayOf("audio/*")) }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) { Txt(t("status.music.another"), P.type.subhead.copy(fontSize = 14.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1) }
+            Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp)).background(P.colors.foreground.copy(alpha = 0.12f)), contentAlignment = Alignment.Center) { if (busy) Spinner(P.colors.foreground, 18.dp) else if (own) MusicBars(music.on) else Icon(Lucide.upload, P.colors.foreground, size = 20.dp, stroke = 1.9f) }
+            Txt(d.songName.ifEmpty { t("status.music.choose") }, P.type.body.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
+            if (d.songName.isNotEmpty()) Box(Modifier.height(38.dp).glass(P.colors, CircleShape).press(scaleTo = 0.95f) { choose.launch(arrayOf("audio/*")) }.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) { Txt(t("status.music.another"), P.type.subhead.copy(fontSize = 14.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1) }
         }
         problem?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp), color = Color(0xFFFF8A80), modifier = Modifier.padding(horizontal = 6.dp)) }
         Tiles(InviteDraw.SCENES + "none", 4) { tune, i, m ->
@@ -360,6 +415,7 @@ internal object InviteStudio {
     @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
     @Composable
     private fun Cutter(file: File, title: String, total: Double, onCancel: () -> Unit, onCut: (File) -> Unit) {
+        val ink0 = P.colors.foreground
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
         var long by remember { mutableIntStateOf(30) }
@@ -382,8 +438,8 @@ internal object InviteStudio {
         Column(Modifier.fillMaxWidth().glass(P.colors, RoundedCornerShape(22.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Column(Modifier.weight(1f).padding(start = 4.dp)) {
-                    Txt(title, P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-                    Txt("${mmss(start)} – ${mmss(start + span)}", P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White.copy(alpha = 0.6f))
+                    Txt(title, P.type.body.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+                    Txt("${mmss(start)} – ${mmss(start + span)}", P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = P.colors.foreground.copy(alpha = 0.6f))
                 }
                 Box(Modifier.size(44.dp).metal(P.colors, CircleShape).semantics { contentDescription = t(if (playing) "status.music.stop" else "status.music.listen") }.press(scaleTo = 0.92f) { playing = !playing }, contentAlignment = Alignment.Center) { Icon(if (playing) Lucide.pause else Lucide.play, P.colors.metalText, size = 18.dp, stroke = 2.2f) }
             }
@@ -396,11 +452,11 @@ internal object InviteStudio {
                 bars.forEachIndexed { i, v ->
                     val p = (i + 0.5) / bars.size
                     val tall = (6 + v * 46).dp.toPx()
-                    drawRoundRect(Color.White.copy(alpha = if (p >= start / total && p <= (start + span) / total) 1f else 0.24f), Offset(i * step + (step - w) / 2, (size.height - tall) / 2), Size(w, tall), CornerRadius(w / 2))
+                    drawRoundRect(ink0.copy(alpha = if (p >= start / total && p <= (start + span) / total) 1f else 0.24f), Offset(i * step + (step - w) / 2, (size.height - tall) / 2), Size(w, tall), CornerRadius(w / 2))
                 }
                 val x = (start / total * size.width).toFloat(); val wide = (span / total * size.width).toFloat(); val g = 4.dp.toPx()
-                drawRoundRect(Color.White, Offset(x + 1.dp.toPx(), g), Size(wide - 2.dp.toPx(), size.height - 2 * g), CornerRadius(12.dp.toPx()), style = Stroke(2.dp.toPx()))
-                if (playing && at in start..(start + span)) { val px = (at / total * size.width).toFloat(); drawLine(Color.White, Offset(px, 2 * g), Offset(px, size.height - 2 * g), 2.dp.toPx()) }
+                drawRoundRect(ink0, Offset(x + 1.dp.toPx(), g), Size(wide - 2.dp.toPx(), size.height - 2 * g), CornerRadius(12.dp.toPx()), style = Stroke(2.dp.toPx()))
+                if (playing && at in start..(start + span)) { val px = (at / total * size.width).toFloat(); drawLine(ink0, Offset(px, 2 * g), Offset(px, size.height - 2 * g), 2.dp.toPx()) }
             }
             if (total > 16) {
                 val seconds = { n: Int -> Fmt.number(n) + " " + Fmt.unit(android.icu.util.MeasureUnit.SECOND, n.toLong(), short = true).second.trimEnd('.') }
@@ -408,7 +464,7 @@ internal object InviteStudio {
             }
             if (failed) Txt(t("status.music.unreadable"), P.type.footnote.copy(fontSize = 13.5.sp), color = Color(0xFFFF8A80))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Box(Modifier.height(48.dp).glass(P.colors, CircleShape).press(scaleTo = 0.96f) { onCancel() }.padding(horizontal = 20.dp), contentAlignment = Alignment.Center) { Txt(t("common.cancel"), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold) }
+                Box(Modifier.height(48.dp).glass(P.colors, CircleShape).press(scaleTo = 0.96f) { onCancel() }.padding(horizontal = 20.dp), contentAlignment = Alignment.Center) { Txt(t("common.cancel"), P.type.body.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold) }
                 Box(Modifier.weight(1f).height(48.dp).metal(P.colors, CircleShape).press(enabled = !busy, scaleTo = 0.97f, haptic = true) {
                     busy = true; playing = false; failed = false
                     scope.launch { val f = InviteSong.cut(file, start, span); busy = false; if (f == null) failed = true else onCut(f) }
@@ -424,15 +480,15 @@ internal object InviteStudio {
         val said = d.title.trim().ifEmpty { t("chats.plan.name") }
         Tiles((0 until PLAN_INKS).toList(), 4) { ink, _, m ->
             val on = d.ink == ink
-            Box(m.height(56.dp).ring(on, 16.dp).clip(RoundedCornerShape(16.dp)).background(Color.Black.copy(alpha = 0.22f)).semantics { contentDescription = t("media.editor.colour") + " " + Fmt.number(ink + 1); selected = on }.press(scaleTo = 0.95f, haptic = true) { d.ink = ink }, contentAlignment = Alignment.Center) {
-                InkTxt("Aa", planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = 0.sp)), ink, maxLines = 1)
+            Box(m.height(56.dp).ring(on, 16.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF2B2930)).semantics { contentDescription = t("media.editor.colour") + " " + Fmt.number(ink + 1); selected = on }.press(scaleTo = 0.95f, haptic = true) { d.ink = ink }, contentAlignment = Alignment.Center) {
+                InkTxt("Aa", planTitleStyle(d.font, P.type.largeTitle.copy(fontSize = 24.sp, lineHeight = 30.sp, letterSpacing = 0.sp)), ink, maxLines = 1, shines = false)
             }
         }
         Tiles((0 until PLAN_FONTS).toList(), 2) { f, _, m ->
             val on = d.font == f
             Box(m.height(68.dp).ring(on, 18.dp).glass(P.colors, RoundedCornerShape(18.dp)).semantics { contentDescription = t("chats.plan.titleStyle") + " " + Fmt.number(f + 1); selected = on }.press(scaleTo = 0.96f, haptic = true) { d.font = f }.padding(horizontal = 12.dp), contentAlignment = Alignment.Center) {
                 val style = planTitleStyle(f, P.type.largeTitle.copy(fontSize = 21.sp, lineHeight = 28.sp, letterSpacing = (-0.4).sp))
-                Txt(said, style, color = Color.White, weight = style.fontWeight, align = TextAlign.Center, maxLines = 1)
+                Txt(said, style, color = P.colors.foreground, weight = style.fontWeight, align = TextAlign.Center, maxLines = 1)
             }
         }
         Row(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 16.dp).heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -459,15 +515,15 @@ internal object InviteStudio {
         val name = ParleyApp.instance.repo.me.value?.name.orEmpty().trim().split(Regex("\\s+")).first()
         val invited = t("chats.plan.invited", "name" to name)
         val named = d.preview && d.title.isNotBlank()
-        Column(Modifier.padding(horizontal = 16.dp).widthIn(max = 420.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.11f))) {
-            Box(Modifier.fillMaxWidth().aspectRatio(1200f / 630f).background(Color.White.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
+        Column(Modifier.padding(horizontal = 16.dp).widthIn(max = 420.dp).fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(P.colors.foreground.copy(alpha = 0.11f))) {
+            Box(Modifier.fillMaxWidth().aspectRatio(1200f / 630f).background(P.colors.foreground.copy(alpha = 0.07f)), contentAlignment = Alignment.Center) {
                 shown?.let { Image(it, t("chats.plan.linkPreview"), Modifier.fillMaxSize().graphicsLayer { alpha = if (busy) 0.7f else 1f }, contentScale = ContentScale.Crop) }
-                if (busy) Spinner(Color.White, 22.dp)
+                if (busy) Spinner(P.colors.foreground, 22.dp)
             }
             Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Txt(if (named) d.title.trim() else invited, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 20.sp), color = Color.White, weight = FontWeight.SemiBold, maxLines = 1)
-                Txt(d.cardLine.trim().ifEmpty { if (named) invited else t("chats.plan.ogText") }, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.75f), maxLines = 2)
-                Txt("parleymessenger.com", P.type.footnote.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.55f), maxLines = 1)
+                Txt(if (named) d.title.trim() else invited, P.type.body.copy(fontSize = 15.5.sp, lineHeight = 20.sp), color = P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
+                Txt(d.cardLine.trim().ifEmpty { if (named) invited else t("chats.plan.ogText") }, P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = P.colors.foreground.copy(alpha = 0.75f), maxLines = 2)
+                Txt("parleymessenger.com", P.type.footnote.copy(fontSize = 13.sp), color = P.colors.foreground.copy(alpha = 0.55f), maxLines = 1)
             }
         }
     }
@@ -478,10 +534,11 @@ internal object InviteStudio {
         val scope = rememberCoroutineScope()
         val choose = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri: Uri? -> if (uri != null) scope.launch { cardOf(context, uri)?.let { d.cardNew = it } } }
         Tiles(listOf(0, 1, 2), 3) { i, _, m ->
+            val plain = P.colors.foreground
             val on = d.cardStyle == i
             Box(m.aspectRatio(1.7f).ring(on, 16.dp).glass(P.colors, RoundedCornerShape(16.dp)).semantics { contentDescription = t("chats.plan.linkPreview") + " " + Fmt.number(i + 1); selected = on }.press(scaleTo = 0.95f, haptic = true) { d.cardStyle = i }) {
                 androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
-                    val ink = if (i == 2) Color(0xFF33241A) else Color.White
+                    val ink = if (i == 2) Color(0xFF33241A) else plain
                     if (i == 2) drawRoundRect(Color(0xFFFBF2E2), Offset(size.width * 0.17f, size.height * 0.14f), Size(size.width * 0.66f, size.height * 0.72f), CornerRadius(5.dp.toPx()))
                     val lines = listOf(0.24f to 4f, 0.5f to 8f, 0.34f to 4f)
                     var y = if (i == 0) size.height - 34.dp.toPx() else size.height / 2 - 13.dp.toPx()
@@ -493,12 +550,12 @@ internal object InviteStudio {
         InviteField(d.cardLine, { d.cardLine = it }, t("chats.plan.ogText"), max = 90)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(Modifier.weight(1f).height(48.dp).glass(P.colors, CircleShape).press(scaleTo = 0.97f) { choose.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp, Alignment.CenterHorizontally)) {
-                Icon(Lucide.images, Color.White, size = 18.dp, stroke = 1.9f)
-                Txt(t("media.attach.photos"), P.type.body.copy(fontSize = 16.sp), color = Color.White, weight = FontWeight.SemiBold)
+                Icon(Lucide.images, P.colors.foreground, size = 18.dp, stroke = 1.9f)
+                Txt(t("media.attach.photos"), P.type.body.copy(fontSize = 16.sp), color = P.colors.foreground, weight = FontWeight.SemiBold)
             }
-            if (d.cardNew != null || d.cardPic != null) Box(Modifier.size(48.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("media.photo.remove") }.press(scaleTo = 0.92f) { d.cardNew = null; d.cardPic = null }, contentAlignment = Alignment.Center) { Icon(Lucide.trash, Color.White, size = 18.dp, stroke = 1.9f) }
+            if (d.cardNew != null || d.cardPic != null) Box(Modifier.size(48.dp).glass(P.colors, CircleShape).semantics { contentDescription = t("media.photo.remove") }.press(scaleTo = 0.92f) { d.cardNew = null; d.cardPic = null }, contentAlignment = Alignment.Center) { Icon(Lucide.trash, P.colors.foreground, size = 18.dp, stroke = 1.9f) }
         }
-        Txt(t("chats.plan.cardPublic"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.62f), modifier = Modifier.padding(horizontal = 4.dp))
+        Txt(t("chats.plan.cardPublic"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = P.colors.foreground.copy(alpha = 0.62f), modifier = Modifier.padding(horizontal = 4.dp))
     }
     /** A picture made a link card's size (1200 by 630), filled and cut to its middle, as a JPEG. */
     private suspend fun cardOf(context: android.content.Context, uri: Uri): ByteArray? = withContext(Dispatchers.Default) {

@@ -271,7 +271,7 @@ export const planFontClass = (font?: number): string => PLAN_FONT_CLASS[font && 
 export function PlanFace({ name, hue, photo, size }: { name: string; hue: number; photo?: string | null; size: number }) {
   if (photo) {
     return (
-      <span className="relative block shrink-0 overflow-hidden rounded-full bg-white/10" style={{ width: size, height: size }} data-plan-face="photo">
+      <span className="relative block shrink-0 overflow-hidden rounded-full bg-foreground/10" style={{ width: size, height: size }} data-plan-face="photo">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={photo} alt="" draggable={false} className="size-full object-cover" />
       </span>
@@ -279,7 +279,7 @@ export function PlanFace({ name, hue, photo, size }: { name: string; hue: number
   }
   if (!initials(name).trim()) {
     return (
-      <span aria-hidden className="grid shrink-0 place-items-center rounded-full bg-white/16 text-white" style={{ width: size, height: size }} data-plan-face="figure">
+      <span aria-hidden className="grid shrink-0 place-items-center rounded-full bg-foreground/16 text-foreground" style={{ width: size, height: size }} data-plan-face="figure">
         <UserRound size={Math.round(size * 0.56)} strokeWidth={1.8} />
       </span>
     );
@@ -307,7 +307,7 @@ export const CLUSTER_MAX = 7;
 export function TileHead({ id, icon: Icon, children, end, className }: { id?: string; icon: LucideIcon; children: ReactNode; end?: ReactNode; className?: string }) {
   return (
     <div className={cn("flex items-center gap-2.5", className)}>
-      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-white/14">
+      <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-foreground/14">
         <Icon size={15} strokeWidth={2.1} />
       </span>
       <h2 id={id} className="min-w-0 flex-1 truncate text-[15px] font-semibold text-(--plan-accent)">

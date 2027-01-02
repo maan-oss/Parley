@@ -2275,7 +2275,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           />
         </div>
       </Sheet>
-      <DeleteSheet open={!!deleting} count={deleting?.messages.length ?? 0} canEveryone={!!deleting?.everyone} onClose={() => {
+      <DeleteSheet open={!!deleting} count={deleting?.messages.length ?? 0} canEveryone={!!deleting?.everyone && !selfChat} onClose={() => {
           setDeleting(null);
         }}
         onDelete={deleteNow}
@@ -2831,11 +2831,11 @@ function DeleteSheet({
     <Sheet open={open} onClose={onClose} title={count === 1 ? t("thread.deleteOne") : t("thread.deleteMany", { count })}>
       <div className="flex gap-2.5 px-5 pt-1 pb-6">
         {canEveryone && (
-          <Button variant="danger" className="glass h-[52px] min-w-0 flex-1 px-3" onClick={() => onDelete(true)}>
+          <Button variant="destructive" className="h-[52px] min-w-0 flex-1 px-3" onClick={() => onDelete(true)}>
             {t("thread.msg.deleteForEveryone")}
           </Button>
         )}
-        <Button variant="danger" className="glass h-[52px] min-w-0 flex-1 px-3" onClick={() => onDelete(false)}>
+        <Button variant="destructive" className="h-[52px] min-w-0 flex-1 px-3" onClick={() => onDelete(false)}>
           {t("thread.msg.deleteForMe")}
         </Button>
       </div>

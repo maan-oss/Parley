@@ -480,6 +480,7 @@ export const bn: Translation<typeof en> = {
   "plan.addBackground": "ব্যাকগ্রাউন্ড যোগ করুন",
   "plan.editBackground": "ব্যাকগ্রাউন্ড সম্পাদনা",
   "plan.dateTime": "তারিখ ও সময়",
+  "plan.missing": "বাকি আছে। এটি পূরণ করুন।",
   "plan.hostedBy": "আয়োজক: {name}",
   "plan.addDescription": "একটি বিবরণ যোগ করুন।",
   "plan.preview": "প্রিভিউ",

@@ -46,15 +46,6 @@ function WhatsAppMark() {
     </svg>
   );
 }
-function InstagramMark() {
-  return (
-    <svg viewBox="2.6 2.6 18.8 18.8" width="29" height="29" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
-      <rect x="4" y="4" width="16" height="16" rx="5" />
-      <circle cx="12" cy="12" r="3.6" />
-      <circle cx="16.8" cy="7.2" r="0.4" />
-    </svg>
-  );
-}
 function TelegramMark() {
   return (
     <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
@@ -78,94 +69,91 @@ const onApple = () => typeof navigator !== "undefined" && /iPhone|iPad|iPod|Maci
 
 export type ShareTarget = { key: string; label: string; mark: React.ReactNode; run: (text: string, url: string) => void };
 
-// The link as a small card, the whole of it a button that copies it, and under it the apps to send it with: wide keys, two to a
-// row (three on a wider screen). WhatsApp, Instagram, Telegram, iMessage on an Apple device, and the phone's own share sheet.
-// `lead` puts one of Parley's own first (Send in a chat, for a call link), in place of Instagram. `message` is what goes with
-// the link. `who` heads the card with the person whose link it is.
+// A link to send: whose it is (`who`), the link small with its copy key, and one row of rounds for the apps to send it with.
+// `lead` puts one of Parley's own first (Send in a chat, for a call link). `message` is what goes with the link.
 export function ShareLinkPanel({ url, message, lead, who, className }: { url: string | null; message: (url: string) => string; lead?: ShareTarget; who?: { name: string; hue: number; photo: string; line: string }; className?: string }) {
-  const { toast } = useApp();
   const { t } = useI18n();
   const [canShare] = useState(() => typeof navigator !== "undefined" && typeof navigator.share === "function");
-  const [copied, setCopied] = useState(0);
-  useEffect(() => {
-    if (!copied) return;
-    const id = window.setTimeout(() => setCopied(0), 1800);
-    return () => window.clearTimeout(id);
-  }, [copied]);
   const open = (href: string) => window.open(href, "_blank", "noopener,noreferrer");
-  const copyThen = async (u: string, note: string) => {
-    const ok = await copyToClipboard(u);
-    toast(ok ? note : t("common.copyFailed"));
-    return ok;
-  };
   const whatsapp: ShareTarget = { key: "whatsapp", label: "WhatsApp", mark: <WhatsAppMark />, run: (m) => open(`https://wa.me/?text=${encodeURIComponent(m)}`) };
-  const instagram: ShareTarget = {
-    key: "instagram",
-    label: "Instagram",
-    mark: <InstagramMark />,
-    // Instagram takes no message from a link: the message is copied, and its inbox opens to paste it in.
-    run: (m) => void copyThen(m, t("settings.invite.pasteHint")).then((ok) => ok && open("https://www.instagram.com/direct/inbox/")),
-  };
   const telegram: ShareTarget = { key: "telegram", label: "Telegram", mark: <TelegramMark />, run: (m, u) => open(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(m.replace(u, "").trim())}`) };
   const imessage: ShareTarget = { key: "imessage", label: "iMessage", mark: <MessagesMark />, run: (m) => window.location.assign(`sms:&body=${encodeURIComponent(m)}`) };
   const more: ShareTarget = { key: "more", label: t("common.more"), mark: <Share2 size={25} strokeWidth={1.8} />, run: (m, u) => void navigator.share({ text: m.replace(u, "").trim(), url: u }).catch(() => {}) };
   const apple = useSyncExternalStore(never, onApple, () => false);
   // A computer has the apps alone; its own share sheet is only the same few again.
   const phone = useSyncExternalStore(never, () => window.matchMedia("(pointer: coarse)").matches, () => false);
-  const targets = [...(lead ? [lead, whatsapp, telegram] : [whatsapp, instagram, telegram]), ...(apple ? [imessage] : []), ...(canShare && phone ? [more] : [])];
-  // The address in two weights: where it is, quietly, and the part that is this link's own.
-  const shown = url?.replace(/^https?:\/\//, "") ?? "";
-  const cut = shown.lastIndexOf("/") + 1;
-  const own = shown.slice(cut);
+  const targets = [...(lead ? [lead] : []), whatsapp, telegram, ...(apple && !(lead && phone) ? [imessage] : []), ...(canShare && phone ? [more] : [])];
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
-      <button
-        type="button"
-        disabled={!url}
-        onClick={() => {
-          if (!url) return;
-          void copyToClipboard(url).then((ok) => (ok ? setCopied((n) => n + 1) : toast(t("common.copyFailed"))));
-        }}
-        data-share-card
-        className="metal relative flex w-full flex-col overflow-hidden rounded-[24px] py-3 ps-5 pe-3 text-start transition-transform duration-200 active:scale-[0.98] disabled:opacity-70"
-      >
-        {who && (
-          <span className="mb-3 flex items-center gap-3 pt-1.5">
-            <Avatar name={who.name} hue={who.hue} photo={who.photo} size={40} />
-            <span className="min-w-0 flex-1">
-              <span dir="auto" className="block truncate text-[16px] leading-tight font-semibold">{who.name}</span>
-              <span dir="ltr" className="block truncate text-[13.5px] opacity-65">{who.line}</span>
-            </span>
-          </span>
-        )}
-        <span className="flex w-full items-center gap-3">
-          <span dir="ltr" data-share-url={url ?? undefined} className="flex min-w-0 flex-1 text-[15px]">
-            {/* Short of room, it is where the link is that gives way, not the link's own letters. */}
-            {url ? <><span className="min-w-0 truncate opacity-60">{shown.slice(0, cut)}</span><span className={cn("font-semibold", own.length > 24 ? "min-w-0 truncate" : "shrink-0")}>{own}</span></> : t("common.loading")}
-          </span>
-          <span className="done-fill relative flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-current/[0.12] px-3.5 text-[14px] font-semibold" data-done={copied ? "" : undefined}>
-            <SwapMark on={!!copied} from={<Copy size={16} strokeWidth={2} />} to={<Check size={17} strokeWidth={2.4} />} />
-            <span aria-live="polite" className="relative"><MorphText text={t(copied ? "common.copied" : "common.copy")} /></span>
-          </span>
-        </span>
-      </button>
-      {/* Where to send it: each opens that app with the message ready (or copies it, for Instagram). */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+    <div className={cn("flex flex-col gap-5", className)}>
+      {who && (
+        <div className="flex flex-col items-center gap-1 pt-1 text-center">
+          <Avatar name={who.name} hue={who.hue} photo={who.photo} size={76} />
+          <span dir="auto" className="mt-1.5 block max-w-full truncate text-[19px] leading-tight font-bold tracking-[-0.015em]">{who.name}</span>
+          <span dir="ltr" className="block max-w-full truncate text-[14px] text-muted-foreground">{who.line}</span>
+        </div>
+      )}
+      <LinkPill url={url} />
+      {/* Where to send it: each opens that app with the message ready. */}
+      <div className="flex justify-center gap-1.5">
         {targets.map((x) => (
-          <button
-            key={x.key}
-            type="button"
-            disabled={!url}
-            onClick={() => url && x.run(message(url), url)}
-            className="flex h-[68px] min-w-0 last:odd:col-span-2 sm:last:odd:col-span-1 items-center gap-3 rounded-[24px] glass-tile ps-4 pe-3 text-start transition-[background-color,transform] duration-200 hover:bg-foreground/[0.09] active:scale-[0.96] disabled:opacity-40"
-          >
-            <span className="grid size-8 shrink-0 place-items-center">{x.mark}</span>
-            {/* Up to two lines, so a longer name ("Send in a chat") reads whole rather than cut off. */}
-            <span className="line-clamp-2 min-w-0 flex-1 text-[16px] leading-[1.2] font-semibold break-words">{x.label}</span>
-          </button>
+          <ShareRound key={x.key} label={x.label} icon={x.mark} disabled={!url} onClick={() => url && x.run(message(url), url)} />
         ))}
       </div>
     </div>
+  );
+}
+
+// A link to copy: only where it is, as the rest of it is for a browser to read, and a key that turns into "Copied". All of it is
+// the button.
+export function LinkPill({ url, className }: { url: string | null; className?: string }) {
+  const { toast } = useApp();
+  const { t } = useI18n();
+  const [copied, flash] = useCopied();
+  return (
+    <button
+      type="button"
+      disabled={!url}
+      onClick={() => url && void copyToClipboard(url).then((ok) => (ok ? flash() : toast(t("common.copyFailed"))))}
+      data-share-card
+      className={cn("glass mx-auto flex h-12 max-w-full items-center gap-3 rounded-full ps-5 pe-1.5 transition-transform duration-200 active:scale-[0.97] disabled:opacity-70", className)}
+    >
+      <span dir="ltr" data-share-url={url ?? undefined} className="min-w-0 truncate text-[15px] text-muted-foreground">{url ? new URL(url).host : t("common.loading")}</span>
+      <span className="done-fill relative flex h-9 shrink-0 items-center gap-1.5 rounded-full metal px-3.5 text-[14px] font-semibold" data-done={copied ? "" : undefined}>
+        <SwapMark on={copied} from={<Copy size={15} strokeWidth={2} />} to={<Check size={16} strokeWidth={2.4} />} />
+        <span aria-live="polite" className="relative"><MorphText text={t(copied ? "common.copied" : "common.copy")} /></span>
+      </span>
+    </button>
+  );
+}
+
+// Whether something was copied just now: the key that did it says so for a moment.
+export function useCopied(): [boolean, () => void] {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!n) return;
+    const id = window.setTimeout(() => setN(0), 1800);
+    return () => window.clearTimeout(id);
+  }, [n]);
+  return [n > 0, () => setN((x) => x + 1)];
+}
+
+// One way to send something on: a round of glass with its name under it. One that copies turns into its tick (`copies`).
+export function ShareRound({ label, icon, onClick, copies, disabled, ...rest }: { label: string; icon: React.ReactNode; onClick?: () => void; copies?: () => Promise<boolean>; disabled?: boolean } & Record<`data-${string}`, string | boolean | undefined>) {
+  const { t } = useI18n();
+  const [copied, flash] = useCopied();
+  return (
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={() => (copies ? void copies().then((ok) => ok && flash()) : onClick?.())}
+      className="group flex w-[86px] min-w-0 flex-col items-center gap-2 transition-transform duration-200 active:scale-[0.94] disabled:opacity-40"
+      {...rest}
+    >
+      <span className="done-fill relative grid size-[58px] place-items-center rounded-full glass-tile" data-done={copied ? "" : undefined}>
+        {copies ? <SwapMark on={copied} from={icon} to={<Check size={24} strokeWidth={2.4} />} /> : icon}
+      </span>
+      <span aria-live={copies ? "polite" : undefined} className="line-clamp-2 max-w-full text-[13px] leading-[1.2] font-medium break-words">{copies ? <MorphText text={copied ? t("common.copied") : label} /> : label}</span>
+    </button>
   );
 }
 

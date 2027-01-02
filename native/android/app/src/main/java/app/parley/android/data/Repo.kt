@@ -724,7 +724,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     }
 
     /** What a screen needs to show anything at all: asked for until it comes, so one opened without a connection fills in by itself. */
-    suspend fun load(name: String, argsJson: String = "[]"): org.json.JSONObject = untilHere { action(name, argsJson) }
+    suspend fun load(name: String, argsJson: String = "[]"): org.json.JSONObject = untilHere { action(name, argsJson) }.also { if (it.optBoolean("ok")) answers[name + argsJson] = it }
+    private val answers = java.util.concurrent.ConcurrentHashMap<String, org.json.JSONObject>()
+    /** What [load] had last for the same question: shown at once as a page or a drawer opens again, and then put right. */
+    fun had(name: String, argsJson: String = "[]"): org.json.JSONObject? = answers[name + argsJson]
     suspend fun loadList(name: String, argsJson: String = "[]"): org.json.JSONArray = untilHere { actionList(name, argsJson) }
     private suspend fun <T : Any> untilHere(ask: suspend () -> T?): T {
         var wait = 2_000L
@@ -905,6 +908,10 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private val pictureLock = Mutex()
 
     fun cachedPicture(src: String): Bitmap? = pictures.get(src)
+    /** A picture just picked, kept under a name of its own: it is shown at once, while it is made ready and sent. */
+    fun showPicked(b: Bitmap): String { val src = "picked:" + java.util.UUID.randomUUID(); wholePictures += src; pictures.put(src, b); return src }
+    /** What was picked is now the server's [src]: the same picture, with nothing to fetch. */
+    fun pickedIs(picked: String, src: String) { val b = pictures.get(picked) ?: return; if (src.isNotEmpty()) { wholePictures += src; pictures.put(src, b) } }
     /** Taken off this phone (Manage storage): not kept in memory either. */
     fun forgetPicture(src: String) { pictures.remove(src); wholePictures -= src }
 

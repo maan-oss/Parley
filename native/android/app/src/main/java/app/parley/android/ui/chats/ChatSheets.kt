@@ -433,37 +433,20 @@ object InviteSheet {
             } catch (e: Exception) { null }
         }
         val message = custom ?: { u: String -> t("settings.invite.text", "url" to u) }
-        fun copy(text: String, note: String) {
-            val cb = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
-            cb.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
-            Toasts.show(note)
-        }
         fun openUri(uri: String) = try { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(uri)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { }
-        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).border(1.dp, c.foreground.copy(alpha = 0.12f), RoundedCornerShape(18.dp)).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Txt(url?.removePrefix("https://")?.removePrefix("http://") ?: t("common.loading"), P.type.body.copy(fontSize = 15.sp), color = if (url != null) c.foreground else c.mutedForeground, maxLines = 1, modifier = Modifier.weight(1f))
-                Row(
-                    Modifier.height(40.dp).glass(c, CircleShape).press(enabled = url != null) { url?.let { copy(it, t("settings.qr.copied")) } }.padding(horizontal = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Icon(Lucide.copy, c.foreground, size = 15.dp, stroke = 2f)
-                    Txt(t("settings.qr.copyLink"), P.type.subhead, weight = FontWeight.SemiBold)
-                }
-            }
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 26.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(24.dp)) {
+            app.parley.android.ui.components.LinkPill(url)
             fun target(label: String, run: (String, String) -> Unit) = label to run
             val targets = listOf(
                 target("WhatsApp") { m: String, _: String -> openUri("https://wa.me/?text=${android.net.Uri.encode(m)}") },
-                target("Instagram") { m: String, _: String -> copy(m, t("settings.invite.pasteHint")); openUri("https://www.instagram.com/direct/inbox/") },
                 target("Telegram") { m: String, u: String -> openUri("https://t.me/share/url?url=${android.net.Uri.encode(u)}&text=${android.net.Uri.encode(m.replace(u, "").trim())}") },
                 target(t("settings.invite.sms")) { m: String, _: String -> openUri("sms:${to.filter { it.isDigit() || it == '+' }}?&body=${android.net.Uri.encode(m)}") },
-                target(t("settings.invite.email")) { m: String, _: String -> openUri("mailto:?body=${android.net.Uri.encode(m)}") },
                 target(t("common.more")) { m: String, u: String ->
                     context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, m), null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 },
             )
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                targets.chunked(3).forEach { row ->
+                targets.chunked(4).forEach { row ->
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         row.forEachIndexed { i, (label, run) ->
                             Column(Modifier.weight(1f).clickable(enabled = url != null, interactionSource = null, indication = null) { url?.let { run(message(it), it) } }, horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -473,10 +456,8 @@ object InviteSheet {
                                             Icon(app.parley.android.ui.icons.Glyphs.whatsappBubble, c.metalText, size = 30.dp, filled = true, stroke = 0.01f)
                                             Icon(app.parley.android.ui.icons.Glyphs.whatsappPhone, c.metalMid, size = 30.dp, filled = true, stroke = 0.01f)
                                         }
-                                        "Instagram" -> Icon(app.parley.android.ui.icons.Glyphs.instagram, c.metalText, size = 28.dp, stroke = 1.9f)
                                         "Telegram" -> Icon(app.parley.android.ui.icons.Glyphs.telegram, c.metalText, size = 30.dp, filled = true, stroke = 0.01f)
                                         t("settings.invite.sms") -> Icon(Lucide.messageSquareText, c.metalText, size = 27.dp, stroke = 2f)
-                                        t("settings.invite.email") -> Icon(Lucide.mail, c.metalText, size = 27.dp, stroke = 2f)
                                         else -> Icon(Lucide.share2, c.metalText, size = 25.dp, stroke = 2f)
                                     }
                                 }

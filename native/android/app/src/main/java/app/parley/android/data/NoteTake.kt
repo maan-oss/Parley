@@ -88,7 +88,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
     private var ticker: Job? = null
     private var recording: Recording? = null
     private var thrown = false
-    val going get() = recording != null || pretending
+    val going get() = recording != null || pretending || turning
 
     // The camera.
     var front by mutableStateOf(true)
@@ -111,11 +111,11 @@ class NoteTake private constructor(private val context: Context, chatId: String)
     val view: PreviewView? by lazy {
         if (pretend != null) null else PreviewView(context).apply { implementationMode = PreviewView.ImplementationMode.COMPATIBLE; scaleType = PreviewView.ScaleType.FILL_CENTER }
     }
-    private val recorder by lazy {
+    private var recorder: Recorder? = null
+    private fun newRecorder() =
         Recorder.Builder().setQualitySelector(QualitySelector.from(Quality.SD, FallbackStrategy.higherQualityOrLowerThan(Quality.SD))).setTargetVideoEncodingBitRate(2_500_000).build()
-    }
-    private var preview: Preview? = null
-    private var video: VideoCapture<Recorder>? = null
+    /** The camera is being changed while it records: one piece has ended and the next begins once the other camera is open. */
+    private var turning = false
 
     private fun readBack() {
         pieces = dir.listFiles { f -> f.name.endsWith(".mp4") }?.sortedBy { it.name }.orEmpty().mapNotNull { f ->
@@ -139,13 +139,19 @@ class NoteTake private constructor(private val context: Context, chatId: String)
         val p = provider ?: return
         val who = owner ?: return
         p.unbindAll()
-        val pv = preview ?: Preview.Builder().build().also { preview = it; it.surfaceProvider = view!!.surfaceProvider }
-        val vc = video ?: VideoCapture.Builder(recorder).setMirrorMode(MirrorMode.MIRROR_MODE_ON_FRONT_ONLY).build().also { video = it }
+        // New ones each time: one that has served a camera keeps that camera's shape, and giving it to another ended the app on some phones.
+        fun made(): Pair<Preview, VideoCapture<Recorder>> {
+            val r = newRecorder().also { recorder = it }
+            return Preview.Builder().build().also { it.surfaceProvider = view!!.surfaceProvider } to VideoCapture.Builder(r).setMirrorMode(MirrorMode.MIRROR_MODE_ON_FRONT_ONLY).build()
+        }
         if (both) {
-            val group = UseCaseGroup.Builder().addUseCase(pv).addUseCase(vc).build()
-            val a = if (front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA
-            val b = if (front) CameraSelector.DEFAULT_BACK_CAMERA else CameraSelector.DEFAULT_FRONT_CAMERA
             val made = runCatching {
+                val (pv, vc) = made()
+                val group = UseCaseGroup.Builder().addUseCase(pv).addUseCase(vc).build()
+                // The two this phone says can go together, which need not be the ones it uses by default.
+                val two = pairOf(p)!!
+                val a = (if (front) two.first else two.second).cameraSelector
+                val b = (if (front) two.second else two.first).cameraSelector
                 p.bindToLifecycle(listOf(
                     ConcurrentCamera.SingleCameraConfig(a, group, CompositionSettings.Builder().setAlpha(1f).setOffset(0f, 0f).setScale(1f, 1f).build(), who),
                     // The other one, small, inside the round of the picture at its lower side.
@@ -157,8 +163,16 @@ class NoteTake private constructor(private val context: Context, chatId: String)
             p.unbindAll()
             app.parley.android.ui.components.Toasts.show(t("thread.videoNote.oneCamera"))
         }
+        val (pv, vc) = made()
         camera = p.bindToLifecycle(who, if (front) CameraSelector.DEFAULT_FRONT_CAMERA else CameraSelector.DEFAULT_BACK_CAMERA, pv, vc)
         settle()
+    }
+
+    /** This phone's front and back cameras that can be used at the same time. */
+    private fun pairOf(p: ProcessCameraProvider): Pair<androidx.camera.core.CameraInfo, androidx.camera.core.CameraInfo>? = p.availableConcurrentCameraInfos.firstNotNullOfOrNull { set ->
+        val f = set.firstOrNull { it.lensFacing == CameraSelector.LENS_FACING_FRONT }
+        val b = set.firstOrNull { it.lensFacing == CameraSelector.LENS_FACING_BACK }
+        if (f != null && b != null) f to b else null
     }
 
     /** The zoom and the light, as they were before the camera was turned. */
@@ -173,17 +187,42 @@ class NoteTake private constructor(private val context: Context, chatId: String)
         if (provider == null) provider = ProcessCameraProvider.awaitInstance(context)
         val p = provider ?: return false
         if (!p.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)) front = false
-        canBoth = runCatching { p.availableConcurrentCameraInfos.any { set -> set.map { it.lensFacing }.toSet().containsAll(listOf(CameraSelector.LENS_FACING_FRONT, CameraSelector.LENS_FACING_BACK)) } }.getOrDefault(false)
+        canBoth = runCatching { pairOf(p) != null }.getOrDefault(false)
         return try { bind(); true } catch (e: Exception) { false }
     }
 
-    fun flip() {
-        front = !front
-        if (pretend != null) return
-        runCatching { bind() }
+    /**
+     * Another camera, or both. What is recorded so far is closed as a piece and the next begins on the new one; they are joined as it is
+     * sent. (One recording carried over from camera to camera broke on many phones.)
+     */
+    private fun turnTo(change: () -> Unit, back: () -> Unit) {
+        if (turning || settling) return
+        if (pretend != null) return change()
+        val was = recording
+        change()
+        if (was == null) { if (runCatching { bind() }.isFailure) { back(); runCatching { bind() } }; return }
+        turning = true
+        ticker?.cancel()
+        level.value = 0f
+        settling = true
+        was.stop()
+        opening?.cancel()
+        opening = scope.launch {
+            try {
+                while (settling) delay(10)
+                if (thrown) return@launch
+                if (runCatching { bind() }.isFailure) { back(); if (runCatching { bind() }.isFailure) { turning = false; sound.give(); return@launch onFail() } }
+                record()
+            } finally { turning = false }
+        }
     }
 
-    fun toggleBoth() { both = !both; if (pretend == null) runCatching { bind() } }
+    fun flip() {
+        if (provider?.let { p -> runCatching { p.hasCamera(if (front) CameraSelector.DEFAULT_BACK_CAMERA else CameraSelector.DEFAULT_FRONT_CAMERA) }.getOrDefault(true) } == false) return
+        turnTo({ front = !front }) { front = !front }
+    }
+
+    fun toggleBoth() = turnTo({ both = !both }) { both = false }
 
     fun toggleLight() { light = !light; if (!front) camera?.cameraControl?.enableTorch(light) }
 
@@ -217,19 +256,20 @@ class NoteTake private constructor(private val context: Context, chatId: String)
     private var leaving = false
 
     @SuppressLint("MissingPermission")
-    @OptIn(androidx.camera.video.ExperimentalPersistentRecording::class, androidx.camera.video.ExperimentalAudioApi::class)
+    @OptIn(androidx.camera.video.ExperimentalAudioApi::class)
     private fun record() {
         val f = File(dir, "%04d.mp4".format((pieces.lastOrNull()?.file?.name?.take(4)?.toIntOrNull() ?: -1) + 1))
         since = System.currentTimeMillis()
+        val r = recorder
         if (pretend != null) pretending = true
-        else recording = recorder.prepareRecording(context, FileOutputOptions.Builder(f).build()).withAudioEnabled().asPersistentRecording().start(ContextCompat.getMainExecutor(context)) { e ->
+        else recording = try { r!!.prepareRecording(context, FileOutputOptions.Builder(f).build()).withAudioEnabled().start(ContextCompat.getMainExecutor(context)) { e ->
             when (e) {
                 is VideoRecordEvent.Start -> since = System.currentTimeMillis()
                 is VideoRecordEvent.Status -> level.value = (e.recordingStats.audioStats.audioAmplitude.toFloat() * 1.6f).coerceIn(0f, 1f)
                 is VideoRecordEvent.Finalize -> closed(f, e.recordingStats.recordedDurationNanos / 1_000_000, f.length() > 0)
                 else -> {}
             }
-        }
+        } } catch (e: Exception) { android.util.Log.e("Parley", "round video", e); sound.give(); closeCamera(); return onFail() }
         ticker?.cancel()
         ticker = scope.launch {
             while (isActive) {
@@ -237,7 +277,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
                 elapsedMs.value = ms.coerceAtMost(MAX_MS)
                 if (pretending) level.value = 0.45f + 0.35f * kotlin.math.sin(ms / 130f)
                 if (ms >= MAX_MS) { pause(); onFull(); break }
-                app.parley.android.ui.theme.FastScreen.frame()
+                app.parley.android.ui.theme.FastScreen.beat()
             }
         }
         pretendFile = f
@@ -255,6 +295,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
 
     override fun pause() {
         opening?.cancel()
+        turning = false
         ticker?.cancel()
         sound.give()
         level.value = 0f
@@ -276,6 +317,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
 
     override fun cancel() {
         thrown = true
+        turning = false
         opening?.cancel()
         ticker?.cancel()
         stopPlaying()
@@ -368,7 +410,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
             while (isActive && player === p) {
                 at = ((pieces.take(p.currentMediaItemIndex).sumOf { it.ms } + p.currentPosition) / before.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                 if (at >= bounds.second || at < bounds.first - 0.02f) seek(bounds.first)
-                app.parley.android.ui.theme.FastScreen.frame()
+                app.parley.android.ui.theme.FastScreen.beat()
             }
         }
     }

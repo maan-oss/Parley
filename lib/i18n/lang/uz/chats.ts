@@ -480,6 +480,7 @@ export const uz: Translation<typeof en> = {
   "plan.addBackground": "Fon qo‘shish",
   "plan.editBackground": "Fonni o‘zgartirish",
   "plan.dateTime": "Sana va vaqt",
+  "plan.missing": "Yetishmayapti. Buni to‘ldiring.",
   "plan.hostedBy": "Mezbon: {name}",
   "plan.addDescription": "Tavsif qo‘shing.",
   "plan.preview": "Oldindan ko‘rish",

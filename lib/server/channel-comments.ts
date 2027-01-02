@@ -45,6 +45,7 @@ interface CommentRow {
   user_id: string;
   body: string;
   created_at: number;
+  edited_at?: number | null;
 }
 
 // Comments as the viewer sees them: each author's name and photo as the author's own privacy lets the viewer see them.
@@ -61,6 +62,7 @@ async function commentsOf(viewer: string, rows: CommentRow[], ownerId: string, a
         author,
         role: r.user_id === ownerId ? ("owner" as const) : (admins.get(r.user_id) ?? null),
         mine: r.user_id === viewer,
+        ...(r.edited_at ? { edited: true } : {}),
       },
     ];
   });
@@ -71,7 +73,7 @@ export async function threadFor(viewer: string, postId: string): Promise<Result<
   const at = await threadPlace(viewer, postId);
   if ("ok" in at) return at;
   const rows = await all<CommentRow>(
-    `SELECT k.id, k.user_id, k.body, k.created_at FROM channel_comments k
+    `SELECT k.id, k.user_id, k.body, k.created_at, k.edited_at FROM channel_comments k
       WHERE k.post_id = ? AND NOT EXISTS (SELECT 1 FROM blocks b WHERE b.user_id = ? AND b.blocked_id = k.user_id)
       ORDER BY k.created_at DESC, k.id DESC LIMIT ?`,
     [postId, viewer, CHANNEL_COMMENTS_SHOWN],
@@ -100,6 +102,26 @@ export async function addComment(viewer: string, postId: string, raw: string): P
   await countDay(at.channelId, "comments", 1, row.created_at);
   void tellWatchers(postId);
   const [comment] = await commentsOf(viewer, [row], at.place.ownerId, await adminIds(at.channelId));
+  const total = await one<{ n: number }>("SELECT COUNT(*) AS n FROM channel_comments WHERE post_id = ?", [postId]);
+  return comment ? { ok: true, comment, total: Number(total?.n ?? 0) } : failure("channels.commentNotFound");
+}
+
+// Changes a comment's words: only whoever wrote it may, by the same rules as writing one.
+export async function editComment(viewer: string, postId: string, commentId: string, raw: string): Promise<Result<{ comment: ChannelComment; total: number }>> {
+  if (!CHANNEL_ID.test(commentId)) return failure("channels.commentNotFound");
+  const at = await threadPlace(viewer, postId);
+  if ("ok" in at) return at;
+  const body = cleanText(raw, true);
+  if (!body) return failure("channels.commentRequired");
+  if (charCount(body) > CHANNEL_COMMENT_MAX) return failure("channels.commentTooLong", { max: CHANNEL_COMMENT_MAX });
+  if (!takeTurn(`channel-comment:${viewer}`, COMMENTS_PER_MINUTE, MINUTE)) return failure("channels.tooMany");
+  const row = await one<CommentRow>("SELECT id, user_id, body, created_at FROM channel_comments WHERE id = ? AND post_id = ?", [commentId, postId]);
+  if (!row) return failure("channels.commentNotFound");
+  if (row.user_id !== viewer) return failure("channels.notYourComment");
+  const now = Date.now();
+  await run("UPDATE channel_comments SET body = ?, edited_at = ? WHERE id = ? AND user_id = ?", [body, now, commentId, viewer]);
+  void tellWatchers(postId);
+  const [comment] = await commentsOf(viewer, [{ ...row, body, edited_at: now }], at.place.ownerId, await adminIds(at.channelId));
   const total = await one<{ n: number }>("SELECT COUNT(*) AS n FROM channel_comments WHERE post_id = ?", [postId]);
   return comment ? { ok: true, comment, total: Number(total?.n ?? 0) } : failure("channels.commentNotFound");
 }

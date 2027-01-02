@@ -194,10 +194,23 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     val mayTag = { target: String -> chat.kind == "group" && !chat.exited && encrypted && (me in admins || (target == me && canTagSelf)) }
     val shortcuts = remember(app.parley.android.ui.changedTick(), chats) { runCatching { JSONArray(repo.engine.single("shortcuts")).let { a -> (0 until a.length()).map { a.optString(it) } } }.getOrDefault(emptyList()) }
     val isShortcut = chat.id in shortcuts
-    val banner by produceState(if (isGroup) "" else partner?.banner ?: (if (selfChat) meP?.banner else "") ?: "", chat.rawJson, partner?.banner) {
+    val picked = remember(chatId) { androidx.compose.runtime.mutableStateMapOf<String, String>() }
+    val landed = remember(chatId) { HashMap<String, String>() }
+    val bannerThere by produceState(if (isGroup) "" else partner?.banner ?: (if (selfChat) meP?.banner else "") ?: "", chat.rawJson, partner?.banner) {
         value = if (isGroup) withContext(Dispatchers.IO) { repo.engine.chatBanner(chatId) } else (partner?.banner ?: if (selfChat) meP?.banner ?: "" else "")
     }
-    val bandHue = if (isGroup) raw.optInt("bannerHue", chat.hue).let { if (raw.isNull("bannerHue") || !raw.has("bannerHue")) chat.hue else it } else chat.hue
+    // What has been picked (or taken away) is shown at once, until the chat itself says the same.
+    val photoThere = if (selfChat) meP?.photo?.ifEmpty { null } ?: chat.photo else chat.photo
+    LaunchedEffect(bannerThere, photoThere) { for ((f, src) in listOf("banner" to bannerThere, "photo" to photoThere)) if (landed[f] == src) { landed -= f; picked -= f } }
+    val banner = picked["banner"] ?: bannerThere
+    val facePhoto = picked["photo"] ?: photoThere
+    val setHue = if (isGroup) raw.optInt("bannerHue", chat.hue).let { if (raw.isNull("bannerHue") || !raw.has("bannerHue")) chat.hue else it } else chat.hue
+    // Nobody has chosen a colour: it is the picture's own, and changes with the picture.
+    val own = isGroup && raw.has("bannerHue") && !raw.isNull("bannerHue")
+    val hueFrom = if (own) "" else facePhoto
+    val bandHue = produceState(hues[hueFrom] ?: setHue, hueFrom, setHue) {
+        value = if (hueFrom.isEmpty()) setHue else hues[hueFrom] ?: repo.picture(hueFrom, maxSide = 256)?.let { app.parley.android.ui.thread.Wallpapers.hueOf(it) }?.also { hues[hueFrom] = it } ?: setHue
+    }.value
     val starred by produceState(0, chat.id, chat.lastAt) { value = withContext(Dispatchers.IO) { runCatching { repo.engine.starred(chat.id).size }.getOrDefault(0) } }
     val shared by produceState(0, chat.id, chat.lastAt) { value = withContext(Dispatchers.IO) { runCatching { repo.engine.sharedCount(chat.id) }.getOrDefault(0) } }
     val strip by produceState(emptyList<Pair<uniffi.parley_core.MessageRow, uniffi.parley_core.MediaRef>>(), chat.id, chat.lastAt) {
@@ -229,41 +242,47 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     // The pictures a group's editors change from here: the photo, and the banner over it.
     var pictureFor by remember { mutableStateOf("photo") }
     val putPicture = { field: String, bytes: ByteArray ->
+        if (bytes.isEmpty()) picked[field] = ""
         scope.launch {
-            val ok = runCatching { repo.engine.setChatPicture(chat.id, field, bytes, "image/jpeg") }.isSuccess
-            Toasts.show(
-                when {
-                    !ok -> t("errors.network")
-                    field == "banner" -> t(if (bytes.isEmpty()) "settings.profile.bannerRemoved" else "settings.profile.bannerUpdated")
-                    else -> t(if (bytes.isEmpty()) "info.photo.removed" else "info.photo.updated")
-                },
-            )
+            val before = if (field == "banner") bannerThere else photoThere
+            if (runCatching { repo.engine.setChatPicture(chat.id, field, bytes, "image/jpeg") }.isFailure) { picked -= field; Toasts.show(t("errors.network")); return@launch }
+            // Its place on the server, as soon as this phone has heard of it: the same picture goes on under that name.
+            val now = kotlinx.coroutines.withTimeoutOrNull(6000) {
+                while (true) {
+                    val src = withContext(Dispatchers.IO) { if (field == "banner") repo.engine.chatBanner(chat.id) else repo.engine.chats().firstOrNull { it.id == chat.id }?.photo.orEmpty() }
+                    if (src != before || bytes.isEmpty() && src.isEmpty()) return@withTimeoutOrNull src
+                    kotlinx.coroutines.delay(150)
+                }
+                @Suppress("UNREACHABLE_CODE") ""
+            }
+            if (now == null) { picked -= field; return@launch }
+            picked[field]?.let { repo.pickedIs(it, now) }
+            landed[field] = now
+            if (now == (if (field == "banner") bannerThere else repo.chat(chat.id)?.photo.orEmpty())) { landed -= field; picked -= field }
         }
         Unit
     }
     val pick = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) scope.launch {
-            val jpeg = withContext(Dispatchers.Default) { if (pictureFor == "banner") app.parley.android.ui.settings.widePhoto(context, uri) else app.parley.android.ui.settings.squarePhotoOf(context, uri) }
-            if (jpeg == null) Toasts.show(t("errors.network")) else putPicture(pictureFor, jpeg)
+            val field = pictureFor
+            app.parley.android.ui.settings.quickLook(context, uri, field != "banner")?.let { picked[field] = repo.showPicked(it) }
+            val jpeg = withContext(Dispatchers.Default) { if (field == "banner") app.parley.android.ui.settings.widePhoto(context, uri) else app.parley.android.ui.settings.squarePhotoOf(context, uri) }
+            if (jpeg == null) { picked -= field; Toasts.show(t("errors.network")) } else putPicture(field, jpeg)
         }
     }
-    val pictureMenu = { field: String ->
-        pictureFor = field
-        val has = if (field == "banner") banner.isNotEmpty() else chat.photo.isNotEmpty()
-        Menus.show(
-            MenuSpec(
-                listOfNotNull(
-                    MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+    // What a picture can become: its own menu from a tap on it, and the same few inside the page's menu.
+    val pictureItems = { field: String ->
+        val has = if (field == "banner") banner.isNotEmpty() else facePhoto.isNotEmpty()
+        listOfNotNull(
+                    MenuItem("gallery", t("media.photo.gallery"), Lucide.imagePlus) { pictureFor = field; pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                     if (field == "banner") MenuItem("colour", t("info.banner.colour"), Lucide.palette) { BannerTone.open(raw.optInt("bannerHue", -1).takeIf { raw.has("bannerHue") && !raw.isNull("bannerHue") }, { hue -> act(JSONObject().put("type", "chatTone").put("chatId", chat.id).put("hue", hue ?: JSONObject.NULL)) }) { pictureFor = "banner"; pick.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } } else null,
                     if (has) MenuItem("remove", t(if (field == "banner") "media.banner.remove" else "media.photo.remove"), Lucide.trash, danger = true, divider = true) {
                         if (field == "banner") Confirm.show(t("media.banner.remove"), t("media.banner.removeBody"), t("media.banner.removeAction"), danger = true) { putPicture("banner", ByteArray(0)) }
                         else Confirm.show(t("media.photo.removeGroup"), t("media.photo.removeBodyOther"), t("media.photo.removeAction"), danger = true) { putPicture("photo", ByteArray(0)) }
                     } else null,
-                ),
-                title = t(if (field == "banner") "media.banner.title" else "media.photo.group"),
-            ),
         )
     }
+    val pictureMenu = { field: String -> Menus.show(MenuSpec(pictureItems(field), title = t(if (field == "banner") "media.banner.title" else "media.photo.group"))) }
     val editName = {
         TextEdit.open(t("info.editName"), t("info.editName"), info?.name ?: chat.name, 60, required = true, preview = Triple(chat.name, chat.hue, chat.photo)) { name ->
             scope.launch { runCatching { repo.engine.editGroup(chat.id, name, info?.description ?: "") }.onFailure { Toasts.show(t("errors.network")) } }
@@ -282,7 +301,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         if (shareUser != null) items += MenuItem("share", t("info.share.contact"), Lucide.qrCode) { ShareContact.open(shareUser) }
         if (canInvite) items += MenuItem("invite", t("groups.invite.title"), Lucide.link2) { openInvite() }
         if (canExport) items += MenuItem("export", t("info.export"), Lucide.share) { ExportChat.open(chat) }
-        if (isGroup && canEditInfo) items += MenuItem("banner", t("media.banner.title"), Lucide.imagePlus) { scope.launch { kotlinx.coroutines.delay(280); pictureMenu("banner") } }
+        if (isGroup && canEditInfo) items += MenuItem("banner", t("media.banner.title"), Lucide.imagePlus, children = pictureItems("banner")) { }
         if (!chat.locked && !chat.exited) items += MenuItem("folder", t("chats.folders.addTo"), Lucide.folderInput) { FolderEditor.addTo(chat.id) }
         items += MenuItem("clear", t("info.clear.action"), Lucide.eraser, danger = true, divider = true) { Decisions.clear(chat, nav, hasMessages, privacy) }
         Menus.show(MenuSpec(items))
@@ -312,7 +331,6 @@ fun InfoScreen(nav: Navigator, chatId: String) {
     fun scrolled() = pageScroll.value.toFloat()
     val pull = remember { app.parley.android.ui.settings.HeroPull(scope, { scrolled() <= 0.5f }) { feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove) } }
     val faceName = if (selfChat) meP?.name ?: chat.name else chat.name
-    val facePhoto = if (selfChat) meP?.photo?.ifEmpty { null } ?: chat.photo else chat.photo
     val presence = if (chat.blocked || selfChat) "" else partner?.mode.orEmpty()
     val here = partner?.online == true && !chat.blocked && !selfChat
     val hero = 104.dp
@@ -324,7 +342,7 @@ fun InfoScreen(nav: Navigator, chatId: String) {
         val pageW = maxWidth - sideRoom
         val alone = !app.parley.android.ui.nav.LocalWide.current
         // It opens only once the large picture is here: pulled before that, it opened on nothing.
-        val ready by produceState(false, facePhoto) { value = facePhoto.isNotEmpty() && repo.picture(facePhoto, maxSide = 1280) != null }
+        val ready by produceState(false, facePhoto) { value = facePhoto.isEmpty() || repo.picture(facePhoto, maxSide = 1280) != null }
         val room = if (!ready || !alone) 0.dp else (minOf(pageW, 520.dp) - 18.dp - nameTop).coerceAtLeast(0.dp)
         pull.room = with(density) { room.toPx() }
         Box(Modifier.fillMaxSize().glassSource(behind)) {
@@ -337,9 +355,11 @@ fun InfoScreen(nav: Navigator, chatId: String) {
                 drawContent()
                 drawRect(Brush.verticalGradient(0.4f to Color.Black, 1f to Color.Transparent), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn)
             }.bannerTone(bandHue, c.dark)) {
-                if (banner.isNotEmpty()) {
-                    val bmp by produceState<Bitmap?>(repo.cachedPicture(banner), banner) { if (value == null) value = repo.picture(banner, maxSide = 1500) }
-                    bmp?.let { Image(it.remembered(), null, Modifier.matchParentSize(), contentScale = ContentScale.Crop) }
+                // A new one comes up through the old.
+                androidx.compose.animation.Crossfade(banner, Modifier.matchParentSize(), androidx.compose.animation.core.tween(260), label = "banner") { src ->
+                    if (src.isEmpty()) return@Crossfade
+                    val bmp by produceState<Bitmap?>(repo.cachedPicture(src), src) { if (value == null) value = repo.picture(src, maxSide = 1500) }
+                    bmp?.let { Image(it.remembered(), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                 }
             }
             if (alone) Box(Modifier.padding(end = sideRoom)) { androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
@@ -736,11 +756,6 @@ object ShareContact {
         val c = P.colors
         val context = LocalContext.current
         val url = "https://parleymessenger.com/new/chat?q=" + java.net.URLEncoder.encode(user.handle, "UTF-8")
-        // The key that copies says so itself; a toast is only for the ones that don't.
-        val copy = { text: String, done: String? ->
-            context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), text))
-            if (done != null) Toasts.show(done)
-        }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // The card: their name at the top and the code big in the middle, ringed with a fine line, their picture whole in it.
             Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(28.dp)).padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -752,9 +767,8 @@ object ShareContact {
                     }
                 }
             }
-            LinkField(url) { copy(url, null) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ShareTile(Lucide.messageCirclePlus, t("info.share.send"), Modifier.weight(1f)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                app.parley.android.ui.components.ShareRound(Lucide.send, t("info.share.send"), Modifier.weight(1f)) {
                     ChatPicker.pick(t("info.share.sendTitle", "name" to user.name.substringBefore(' '))) { chatId, name ->
                         ParleyApp.instance.repo.scope.launch {
                             val ok = runCatching { ParleyApp.instance.repo.engine.sendKind(chatId, "contact", "", JSONObject().put("contactId", user.id).toString(), null) }.isSuccess
@@ -762,34 +776,14 @@ object ShareContact {
                         }
                     }
                 }
-                ShareTile(Lucide.atSign, t("info.share.copyUsername"), Modifier.weight(1f)) { copy("@" + user.handle, t("info.share.usernameCopied")) }
-                ShareTile(Lucide.share2, t("info.share.more"), Modifier.weight(1f)) {
+                app.parley.android.ui.components.ShareRound(Lucide.link2, t("settings.qr.copyLink"), Modifier.weight(1f), copies = true) { app.parley.android.ui.components.copyWords(context, url) }
+                app.parley.android.ui.components.ShareRound(Lucide.atSign, t("auth.field.username"), Modifier.weight(1f), copies = true) { app.parley.android.ui.components.copyWords(context, "@" + user.handle) }
+                app.parley.android.ui.components.ShareRound(Lucide.share2, t("info.share.more"), Modifier.weight(1f)) {
                     val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, t("info.share.text", "name" to user.name) + "\n" + url)
                     runCatching { context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun ShareTile(icon: LineIcon, label: String, modifier: Modifier, onClick: () -> Unit) {
-    val c = P.colors
-    Column(modifier.heightIn(min = 76.dp).glass(c, RoundedCornerShape(20.dp)).press(scaleTo = 0.96f, onClick = onClick).padding(horizontal = 6.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
-        Icon(icon, c.foreground, size = 20.dp, stroke = 1.8f)
-        // One line each: a long word is set a touch smaller rather than broken over two.
-        androidx.compose.foundation.text.BasicText(label, style = P.type.footnote.copy(fontSize = 13.sp, lineHeight = 15.6.sp, fontWeight = FontWeight.Medium, color = c.foreground, textAlign = TextAlign.Center), maxLines = 1, autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = 13.sp))
-    }
-}
-
-/** info.tsx LinkField: the address on a field's face, and Copy on the end. */
-@Composable
-private fun LinkField(url: String, onCopy: () -> Unit) {
-    val c = P.colors
-    Row(Modifier.fillMaxWidth().glass(c, CircleShape).padding(start = 16.dp, end = 6.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Icon(Lucide.link2, c.mutedForeground, size = 15.dp)
-        Txt(url, P.type.footnote.copy(fontSize = 13.5.sp), maxLines = 1, modifier = Modifier.weight(1f))
-        app.parley.android.ui.components.CopyKey { onCopy() }
     }
 }
 
@@ -812,16 +806,14 @@ object InviteLink {
                     QrPlate(link) { Avatar(chat.name, chat.hue, chat.photo, app.parley.android.ui.components.LocalQrHole.current) }
                 }
             }
-            LinkField(link) {
-                context.getSystemService(android.content.ClipboardManager::class.java)?.setPrimaryClip(android.content.ClipData.newPlainText(t("settings.plus.iconDefault"), link))
-            }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ShareTile(Lucide.send, t("info.share.send"), Modifier.weight(1f)) {
+                app.parley.android.ui.components.ShareRound(Lucide.send, t("info.share.send"), Modifier.weight(1f)) {
                     ChatPicker.pick(t("groups.invite.title")) { chatId, name ->
                         repo.scope.launch { Toasts.show(if (repo.send(chatId, message(), null) != null) t("info.share.sent", "chat" to name) else t("errors.network")) }
                     }
                 }
-                ShareTile(Lucide.share2, t("info.share.more"), Modifier.weight(1f)) {
+                app.parley.android.ui.components.ShareRound(Lucide.link2, t("settings.qr.copyLink"), Modifier.weight(1f), copies = true) { app.parley.android.ui.components.copyWords(context, link) }
+                app.parley.android.ui.components.ShareRound(Lucide.share2, t("info.share.more"), Modifier.weight(1f)) {
                     runCatching { context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, message()), null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }
             }
@@ -1046,3 +1038,6 @@ object ChatPicker {
         }
     }
 }
+
+/** The colour found in each picture here, so a page opens in it. */
+private val hues = java.util.concurrent.ConcurrentHashMap<String, Int>()

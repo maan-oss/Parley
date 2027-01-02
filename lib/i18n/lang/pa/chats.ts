@@ -480,6 +480,7 @@ export const pa: Translation<typeof en> = {
   "plan.addBackground": "ਬੈਕਗ੍ਰਾਊਂਡ ਜੋੜੋ",
   "plan.editBackground": "ਬੈਕਗ੍ਰਾਊਂਡ ਬਦਲੋ",
   "plan.dateTime": "ਤਾਰੀਖ਼ ਅਤੇ ਸਮਾਂ",
+  "plan.missing": "ਇਹ ਬਾਕੀ ਹੈ। ਇਸਨੂੰ ਭਰੋ।",
   "plan.hostedBy": "ਮੇਜ਼ਬਾਨ: {name}",
   "plan.addDescription": "ਵੇਰਵਾ ਜੋੜੋ।",
   "plan.preview": "ਪ੍ਰੀਵਿਊ",

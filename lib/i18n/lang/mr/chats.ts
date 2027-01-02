@@ -480,6 +480,7 @@ export const mr: Translation<typeof en> = {
   "plan.addBackground": "बॅकग्राउंड जोडा",
   "plan.editBackground": "बॅकग्राउंड बदला",
   "plan.dateTime": "तारीख आणि वेळ",
+  "plan.missing": "हे बाकी आहे. भरा.",
   "plan.hostedBy": "यजमान: {name}",
   "plan.addDescription": "वर्णन जोडा.",
   "plan.preview": "पूर्वावलोकन",

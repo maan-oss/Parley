@@ -480,6 +480,7 @@ export const sv: Translation<typeof en> = {
   "plan.addBackground": "Lägg till bakgrund",
   "plan.editBackground": "Redigera bakgrund",
   "plan.dateTime": "Datum och tid",
+  "plan.missing": "Saknas. Fyll i det här.",
   "plan.hostedBy": "Värd: {name}",
   "plan.addDescription": "Lägg till en beskrivning.",
   "plan.preview": "Förhandsvisning",

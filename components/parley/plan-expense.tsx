@@ -180,7 +180,7 @@ export function MoneySheet({ open, onClose, title, corner, onKey, onEnter, child
             role="dialog"
             aria-label={title}
             data-add-expense
-            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col overflow-y-auto rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
+            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex max-h-[96dvh] w-full max-w-[480px] flex-col overflow-y-auto rounded-t-[34px] bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] shadow-[0_-20px_60px_-20px_rgb(0_0_0/0.35)]"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
@@ -655,7 +655,7 @@ export function SplitSheet({
             role="dialog"
             aria-label={t("chats.plan.splitTitle", { amount: money(cents) })}
             data-split-sheet
-            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex w-full max-w-[480px] flex-col rounded-t-[34px] invite-sheet bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]"
+            className="fixed inset-x-0 bottom-0 z-[61] mx-auto flex w-full max-w-[480px] flex-col rounded-t-[34px] bg-background text-foreground px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+16px)]"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%", transition: { type: "spring", visualDuration: 0.5, bounce: 0, delay: 0 } }}

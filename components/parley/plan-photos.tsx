@@ -374,7 +374,7 @@ export function PlanPhotos({
         title={t("chats.plan.addPhotos")}
         description={t("chats.plan.photosRoom", { count: Math.max(0, room - (picks?.length ?? 0)) })}
         layer="z-[60]"
-        className="invite-sheet"
+       
       >
         <div className="flex flex-col gap-4 px-4 pb-[calc(env(safe-area-inset-bottom)+16px)] md:px-5" data-plan-picks>
           <div className="grid grid-cols-3 gap-1.5">
@@ -402,7 +402,7 @@ export function PlanPhotos({
               <button
                 type="button"
                 onClick={() => pick.current?.click()}
-                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-white/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-white/12 active:scale-[0.97]"
+                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-foreground/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-foreground/12 active:scale-[0.97]"
                 data-plan-pick-more
               >
                 {picks?.length ? <Plus size={22} strokeWidth={1.9} aria-hidden /> : <Images size={22} strokeWidth={1.8} aria-hidden />}
@@ -413,7 +413,7 @@ export function PlanPhotos({
               <button
                 type="button"
                 onClick={() => setCamera(true)}
-                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-white/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-white/12 active:scale-[0.97]"
+                className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[14px] bg-foreground/8 text-[13px] font-semibold shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.16)] transition-[background-color,scale] hover:bg-foreground/12 active:scale-[0.97]"
                 data-plan-pick-camera
               >
                 <Camera size={22} strokeWidth={1.8} aria-hidden />

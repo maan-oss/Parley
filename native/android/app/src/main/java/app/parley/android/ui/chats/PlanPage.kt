@@ -292,6 +292,8 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     val scope = rememberCoroutineScope()
     var tick by remember { mutableIntStateOf(0) }
     var page by remember { mutableStateOf<String?>(null) }
+    // Read once, off the thread that draws: read as the page was drawn, it was read again for every small change on it.
+    var read by remember { mutableStateOf<JSONObject?>(null) }
     // What this person just changed, shown at once while it goes (and kept if it doesn't).
     var mineNow by remember { mutableStateOf<JSONObject?>(null) }
     var failed by remember { mutableStateOf(false) }
@@ -300,7 +302,11 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
     LaunchedEffect(id, tick) {
         while (true) {
             val got = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { repo.engine.planPage(id, key) }.getOrDefault("") }
-            if (got.isNotEmpty()) { page = got; mineNow = null }
+            if (got.isNotEmpty()) {
+                // (The same again changes nothing, so nothing is drawn again.)
+                if (got != page) { val whole = if (got.startsWith("{")) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { JSONObject(got) }.getOrNull() } else null; read = whole; page = got }
+                mineNow = null
+            }
             app.parley.android.data.rest(30_000)
         }
     }
@@ -317,7 +323,7 @@ private fun PlanView(id: String, key: String, scroll: androidx.compose.foundatio
         }
         return
     }
-    val ready = raw?.takeIf { it.startsWith("{") }?.let { runCatching { JSONObject(it) }.getOrNull() }
+    val ready = if (raw?.startsWith("{") == true) read else null
     if (ready == null) {
         // Waiting for it: the cover's place and two tiles, softly.
         Column(Modifier.fillMaxSize()) {
@@ -828,7 +834,6 @@ internal fun PlanContent(
             }
         }
         app.parley.android.ui.components.GlassOver(behind) { bar() }
-        InviteSheets.Host(tint)
         SplitSentPill(top, tint)
     } }
 }
@@ -844,7 +849,7 @@ private fun replySheet(start: String, party: Boolean, headsMax: Int, mine: Perso
     InviteSheets.show(t("chats.plan.question")) { closeSheet ->
         app.parley.android.ui.components.FoldColumn(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp), gap = 12.dp) {
             // The answer, the same capsule of three as on the page: it can still be changed here.
-            Row(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(32.dp)).background(Color.White.copy(alpha = 0.08f)).padding(5.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().height(64.dp).clip(RoundedCornerShape(32.dp)).background(P.colors.foreground.copy(alpha = 0.08f)).padding(5.dp), verticalAlignment = Alignment.CenterVertically) {
                 choices.forEach { (value, words) ->
                     val on = choice == value
                     val shut = value == "yes" && full
@@ -858,16 +863,16 @@ private fun replySheet(start: String, party: Boolean, headsMax: Int, mine: Perso
                             .semantics { selected = on }.press(enabled = !shut, scaleTo = 0.96f, haptic = true) { choice = value },
                         verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Icon(icon, if (on) ink else Color.White.copy(alpha = 0.92f), size = 18.dp, stroke = 1.9f)
-                        Txt(words, P.type.subhead.copy(fontSize = 15.sp), color = if (on) ink else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
+                        Icon(icon, if (on) ink else P.colors.foreground.copy(alpha = 0.92f), size = 18.dp, stroke = 1.9f)
+                        Txt(words, P.type.subhead.copy(fontSize = 15.sp), color = if (on) ink else P.colors.foreground, weight = FontWeight.SemiBold, maxLines = 1)
                     }
                 }
             }
             app.parley.android.ui.components.Folds(party && choice != "no") {
                 Row(Modifier.fillMaxWidth().inviteGroup().padding(start = 16.dp, end = 8.dp, top = 9.dp, bottom = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Txt(t("chats.plan.howMany"), P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White)
-                        Txt(if (heads > 1) t("chats.plan.withMore", "count" to (heads - 1)) else t("chats.plan.justYou"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White.copy(alpha = 0.6f), maxLines = 1)
+                        Txt(t("chats.plan.howMany"), P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = P.colors.foreground)
+                        Txt(if (heads > 1) t("chats.plan.withMore", "count" to (heads - 1)) else t("chats.plan.justYou"), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.foreground.copy(alpha = 0.6f), maxLines = 1)
                     }
                     Stepper(heads, 1, maxOf(heads, headsMax)) { heads = it }
                 }
@@ -890,10 +895,10 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
                 PlanFace(name, hue, if (host) hostFace else null, 40.dp, src = if (host) hostSrc else "")
                 Column(Modifier.weight(1f)) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Txt(shown, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
-                        if (plus > 0) Box(Modifier.clip(CircleShape).background(Color.White.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 2.dp)) { Txt("+" + Fmt.number(plus), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold) }
+                        Txt(shown, P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = P.colors.foreground, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                        if (plus > 0) Box(Modifier.clip(CircleShape).background(P.colors.foreground.copy(alpha = 0.14f)).padding(horizontal = 8.dp, vertical = 2.dp)) { Txt("+" + Fmt.number(plus), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = P.colors.foreground, weight = FontWeight.SemiBold) }
                     }
-                    if (note.isNotEmpty()) Txt(note, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = Color.White.copy(alpha = 0.62f), maxLines = 2)
+                    if (note.isNotEmpty()) Txt(note, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp, fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = P.colors.foreground.copy(alpha = 0.62f), maxLines = 2)
                 }
                 end?.invoke()
             }
@@ -903,19 +908,19 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
             val done = remember { androidx.compose.runtime.mutableStateListOf<String>() }
             val waiting = host?.queue.orEmpty().filter { it.who !in done }
             if (host != null && waiting.isNotEmpty()) {
-                Txt(t("chats.requests.reviewGroup") + " (" + Fmt.number(waiting.size) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
+                Txt(t("chats.requests.reviewGroup") + " (" + Fmt.number(waiting.size) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = P.colors.foreground.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
                 waiting.forEach { p ->
                     androidx.compose.runtime.key(p.who) {
                         Column(Modifier.fillMaxWidth().inviteGroup().padding(horizontal = 14.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 PlanFace(p.name, hueOf(p.who), null, 40.dp)
                                 Column(Modifier.weight(1f)) {
-                                    Txt(p.name + if (p.plus > 0) "  +" + Fmt.number(p.plus) else "", P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = Color.White, maxLines = 1)
-                                    Txt(p.note.ifEmpty { t(if (p.choice == "yes") "thread.event.going" else "thread.event.maybe") }, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp), color = Color.White.copy(alpha = 0.62f), maxLines = 1)
+                                    Txt(p.name + if (p.plus > 0) "  +" + Fmt.number(p.plus) else "", P.type.body.copy(fontSize = 17.sp, lineHeight = 22.sp), color = P.colors.foreground, maxLines = 1)
+                                    Txt(p.note.ifEmpty { t(if (p.choice == "yes") "thread.event.going" else "thread.event.maybe") }, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 20.sp), color = P.colors.foreground.copy(alpha = 0.62f), maxLines = 1)
                                 }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Box(Modifier.weight(1f).height(42.dp).glass(P.colors, CircleShape).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f) { done.add(p.who); host.guest(p.who, false) }, contentAlignment = Alignment.Center) { Txt(t("calls.remove.remove"), P.type.subhead.copy(fontSize = 15.sp), color = Color.White, weight = FontWeight.SemiBold) }
+                                Box(Modifier.weight(1f).height(42.dp).glass(P.colors, CircleShape).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f) { done.add(p.who); host.guest(p.who, false) }, contentAlignment = Alignment.Center) { Txt(t("calls.remove.remove"), P.type.subhead.copy(fontSize = 15.sp), color = P.colors.foreground, weight = FontWeight.SemiBold) }
                                 Box(Modifier.weight(1f).height(42.dp).metal(P.colors, CircleShape).semantics { role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.96f, haptic = true) { done.add(p.who); host.guest(p.who, true) }, contentAlignment = Alignment.Center) { Txt(t("calls.request.approve"), P.type.subhead.copy(fontSize = 15.sp), color = P.colors.metalText, weight = FontWeight.SemiBold) }
                             }
                         }
@@ -928,13 +933,13 @@ private fun guestList(groups: List<Triple<String, String, List<Person>>>, makerI
                 FaceCluster(coming.sortedByDescending { it.who == makerId }.map { Face(it.name, if (it.who == makerId) makerHue else hueOf(it.who), if (it.who == makerId) hostFace else null, if (it.who == makerId) hostSrc else guestPhoto(it.who)) }, Color(0xFF1D1D21))
             }
             groups.filter { it.third.isNotEmpty() }.forEach { (_, words, them) ->
-                Txt(words + " (" + Fmt.number(them.sumOf { it.heads }) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = Color.White.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
+                Txt(words + " (" + Fmt.number(them.sumOf { it.heads }) + ")", P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = P.colors.foreground.copy(alpha = 0.6f), weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
                 them.filter { it.who !in done }.sortedByDescending { it.who == makerId }.forEach { p ->
                     Line(p.name, if (p.who == me) t("common.you") else p.name, if (p.who == makerId) makerHue else hueOf(p.who), p.plus, p.note, p.who == makerId, end = if (host == null || p.who == makerId) null else ({
                         // Its maker can take someone's answer out.
                         Box(Modifier.size(40.dp).semantics { contentDescription = t("calls.remove.remove"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.9f) {
                             planConfirm(p.name, t("chats.plan.guestList"), t("calls.remove.remove")) { done.add(p.who); host.guest(p.who, false) }
-                        }, contentAlignment = Alignment.Center) { Icon(Lucide.x, Color.White.copy(alpha = 0.6f), size = 18.dp, stroke = 2f) }
+                        }, contentAlignment = Alignment.Center) { Icon(Lucide.x, P.colors.foreground.copy(alpha = 0.6f), size = 18.dp, stroke = 2f) }
                     }))
                 }
             }
@@ -956,10 +961,10 @@ private fun planMenu(title: String, note: String?, acts: List<PlanAct>) {
 private fun planConfirm(title: String, body: String, label: String, run: () -> Unit) {
     InviteSheets.show(title) { close ->
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 2.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            Txt(body, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 21.sp), color = Color.White.copy(alpha = 0.72f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
+            Txt(body, P.type.subhead.copy(fontSize = 15.sp, lineHeight = 21.sp), color = P.colors.foreground.copy(alpha = 0.72f), align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.weight(1f).height(52.dp).glass(P.colors, CircleShape).press(scaleTo = 0.97f) { close() }, contentAlignment = Alignment.Center) {
-                    Txt(t("common.cancel"), P.type.headline.copy(fontSize = 17.sp), color = Color.White, weight = FontWeight.SemiBold)
+                    Txt(t("common.cancel"), P.type.headline.copy(fontSize = 17.sp), color = P.colors.foreground, weight = FontWeight.SemiBold)
                 }
                 Box(Modifier.weight(1f).height(52.dp).redGlass(P.colors, CircleShape).press(scaleTo = 0.97f, haptic = true) { close(); run() }, contentAlignment = Alignment.Center) {
                     Txt(label, P.type.headline.copy(fontSize = 17.sp), color = P.colors.danger, weight = FontWeight.SemiBold)
@@ -996,8 +1001,8 @@ private fun FaceCluster(faces: List<Face>, ground: Color) {
             val (x, y, d) = spots[i]
             val size = (d * width).dp
             Box(Modifier.offset(x = (x * width).dp, y = (y * width).dp).size(size + 5.dp).clip(CircleShape).background(ground.copy(alpha = 0.7f)), contentAlignment = Alignment.Center) {
-                if (i == shown.lastIndex && more > 0) Box(Modifier.size(size).clip(CircleShape).background(Color.White.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
-                    Txt("+" + Fmt.number(more + 1), P.type.footnote.copy(fontSize = (d * width * 0.34f).sp, fontFeatureSettings = "tnum"), color = Color.White, weight = FontWeight.SemiBold)
+                if (i == shown.lastIndex && more > 0) Box(Modifier.size(size).clip(CircleShape).background(P.colors.foreground.copy(alpha = 0.22f)), contentAlignment = Alignment.Center) {
+                    Txt("+" + Fmt.number(more + 1), P.type.footnote.copy(fontSize = (d * width * 0.34f).sp, fontFeatureSettings = "tnum"), color = P.colors.foreground, weight = FontWeight.SemiBold)
                 } else PlanFace(face.name, face.hue, face.photo, size, src = face.src)
             }
         }
@@ -1021,20 +1026,27 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     var batch by remember { mutableIntStateOf(0) }
     var landed by remember { mutableIntStateOf(0) }
     val shots = remember { androidx.compose.runtime.mutableStateListOf<androidx.compose.ui.graphics.ImageBitmap>() }
+    // The ones on their way, each with its own picture as soon as that is ready and its id once it is there. The page itself is read
+    // again once, after the last of them: read after each, all of it was laid out again a dozen times over as it was being looked at.
+    val going = remember { androidx.compose.runtime.mutableStateListOf<GoingPhoto>() }
     val add: (List<android.net.Uri>) -> Unit = { uris ->
         if (uris.isNotEmpty()) {
             failed = false
             if (sending == 0) { batch = 0; landed = 0; shots.clear() }
             sending += uris.size
             batch += uris.size
+            val mine = uris.map { GoingPhoto() }
+            going.addAll(mine)
             scope.launch {
-                for (uri in uris) {
+                for ((n, uri) in uris.withIndex()) {
                     val pick = PlanPhotos.prepare(context, uri)
-                    if (pick == null || PlanPhotos.send(id, key, pick) == null) { failed = true; batch -= 1 }
-                    else { landed += 1; if (shots.size < 3) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.bitmapOf(pick.thumb) }?.let { shots += it } }
+                    if (pick != null) mine[n].shown = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { PlanPhotos.bitmapOf(pick.thumb) }
+                    val there = pick?.let { PlanPhotos.send(id, key, it) }
+                    if (there == null) { failed = true; batch -= 1; going.remove(mine[n]) }
+                    else { landed += 1; mine[n].id = there; mine[n].shown?.let { PlanPhotos.keepSmall(id, there, it); if (shots.size < 3) shots += it } }
                     sending -= 1
-                    onChanged()
                 }
+                onChanged()
                 // The pill keeps the photos a moment, then gives its place back to Add photos.
                 if (sending == 0) { kotlinx.coroutines.delay(2600); if (sending == 0) batch = 0 }
             }
@@ -1050,20 +1062,24 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
             } else if (ordered.isNotEmpty()) Txt(Fmt.number(ordered.size), P.type.footnote.copy(fontSize = 13.sp, fontFeatureSettings = "tnum"), color = c.mutedForeground)
         }
         // Three across, square, with a little space between: the tiles of what is on its way first.
-        val tiles = ordered.size + sending
+        val here = photos.mapTo(HashSet()) { it.optString("id") }
+        val waiting = going.filter { it.id == null || it.id !in here }
+        LaunchedEffect(here.size) { going.removeAll { it.id != null && it.id in here } }
+        val tiles = ordered.size + waiting.size
         if (tiles > 0) Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             (0 until tiles).chunked(3).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     row.forEach { i ->
-                        val p = ordered.getOrNull(i - sending)
-                        val small = PlanPhotos.rememberSmall(id, key, p?.optString("id"))
+                        val p = ordered.getOrNull(i - waiting.size)
+                        val w = waiting.getOrNull(i)
+                        val small = if (w != null) w.shown else PlanPhotos.rememberSmall(id, key, p?.optString("id"))
                         Box(
                             Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color.White.copy(alpha = 0.08f))
-                                .press(enabled = p != null, scaleTo = 0.97f) { p?.let { albumPhoto(id, key, ordered, i - sending, { q -> isMaker || q.optString("who") == me }, onChanged) } },
+                                .press(enabled = p != null, scaleTo = 0.97f) { p?.let { albumPhoto(id, key, ordered, i - waiting.size, { q -> isMaker || q.optString("who") == me }, onChanged) } },
                             contentAlignment = Alignment.Center,
                         ) {
                             if (small != null) androidx.compose.foundation.Image(small, null, Modifier.fillMaxSize(), contentScale = androidx.compose.ui.layout.ContentScale.Crop)
-                            else if (p == null) Icon(Lucide.loaderCircle, Color.White.copy(alpha = 0.6f), size = 20.dp, stroke = 2f)
+                            if (w != null && w.id == null) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = if (small != null) 0.3f else 0f)), contentAlignment = Alignment.Center) { app.parley.android.ui.components.Spinner(Color.White, 20.dp) }
                         }
                     }
                     repeat(3 - row.size) { Box(Modifier.weight(1f)) }
@@ -1082,6 +1098,13 @@ private fun PlanAlbum(id: String, key: String, photos: List<JSONObject>, me: Str
     }
 }
 
+/** A photo on its way up to the plan. */
+@androidx.compose.runtime.Stable
+private class GoingPhoto {
+    var shown by mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null)
+    var id by mutableStateOf<String?>(null)
+}
+
 /** One of a plan's photos, large, on a sheet, swiped to the next; whoever may take it out has the way to under it. */
 private fun albumPhoto(id: String, key: String, photos: List<JSONObject>, start: Int, mayRemove: (JSONObject) -> Boolean, onChanged: () -> Unit) {
     InviteSheets.show(t("chats.plan.photos")) { closeSheet ->
@@ -1089,7 +1112,7 @@ private fun albumPhoto(id: String, key: String, photos: List<JSONObject>, start:
         val ids = remember { photos.map { it.optString("id") } }
         var at by remember { mutableIntStateOf(start) }
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.fillMaxWidth().height(480.dp).clip(RoundedCornerShape(20.dp)).background(Color.White.copy(alpha = 0.06f))) { PhotoPager(id, key, ids, start, Modifier.fillMaxSize()) { at = it } }
+            Box(Modifier.fillMaxWidth().height(480.dp).clip(RoundedCornerShape(20.dp)).background(P.colors.foreground.copy(alpha = 0.06f))) { PhotoPager(id, key, ids, start, Modifier.fillMaxSize()) { at = it } }
             if (photos.getOrNull(at)?.let(mayRemove) == true) Box(
                 Modifier.fillMaxWidth().height(52.dp).inviteGroup().press(scaleTo = 0.98f, haptic = true) {
                     val photoId = ids[at]

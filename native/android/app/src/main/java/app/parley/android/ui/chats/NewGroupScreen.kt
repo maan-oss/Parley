@@ -1,5 +1,6 @@
 package app.parley.android.ui.chats
 
+import app.parley.android.ui.components.foldAway
 import app.parley.android.ui.components.ground
 import app.parley.android.ui.components.moves
 import app.parley.android.ui.components.hinted
@@ -113,6 +114,7 @@ fun NewGroupScreen(nav: Navigator) {
     val toggle = { u: Person -> picked = if (u.id in pickedIds) picked.filter { it.id != u.id } else picked + u }
     androidx.activity.compose.BackHandler(step == 2) { step = 1 }
 
+    val focus = androidx.compose.ui.platform.LocalFocusManager.current
     AnimatedContent(
         step,
         transitionSpec = {
@@ -128,9 +130,11 @@ fun NewGroupScreen(nav: Navigator) {
                 val tucked = app.parley.android.ui.components.rememberTitleMorph(listState)
                 // The header floats: the list goes up under the name's pill and the search with nothing behind them.
                 var headH by remember { mutableStateOf(0) }
+                var lifted by remember { mutableStateOf(false) }
+                val fold = androidx.compose.animation.core.animateFloatAsState(if (lifted) 1f else 0f, tween(380, easing = app.parley.android.ui.components.LiftCurve), label = "fold")
                 Column(Modifier.zIndex(1f).onSizeChanged { headH = it.height }) {
-                    PickHeader(t("chats.menu.newGroup"), null, morph = { tucked.value }) { nav.pop() }
-                    SearchField(q, { q = it }, t("chats.group.search"), Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 12.dp))
+                    Box(Modifier.fillMaxWidth().foldAway(fold, 8.dp)) { PickHeader(t("chats.menu.newGroup"), null, morph = { if (lifted) 0f else tucked.value }) { nav.pop() } }
+                    SearchField(q, { q = it }, t("chats.group.search"), Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 12.dp), onLift = { lifted = it })
                 }
                 val headDp = with(androidx.compose.ui.platform.LocalDensity.current) { headH.toDp() }
                 // The A to Z down the edge, as New chat has it, while the list is longer than its room.
@@ -187,11 +191,12 @@ fun NewGroupScreen(nav: Navigator) {
                         if (app.parley.android.data.ReservedNames.reserved(name)) { problem = t("errors.auth.nameReserved"); return@Button }
                         busy = true
                         problem = null
+                        // The keys go down while it is made, so the chat slides in over a page at rest.
+                        focus.clearFocus()
                         scope.launch {
                             val id = repo.newGroup(name.trim(), about.trim(), picked.map { it.id })
                             busy = false
                             if (id != null) {
-                                Toasts.show(t("chats.group.created", "name" to name.trim()))
                                 nav.swap(Route.Thread(id))
                             } else problem = t("errors.network")
                         }

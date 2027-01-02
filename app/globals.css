@@ -2099,7 +2099,7 @@ html[data-contrast="high"] :is(.notched:focus-within > fieldset, .field:is(:focu
 .notched:is(:focus-within, [data-filled="true"]) > [data-date-parts] { opacity: 1; }
 /* A placeholder (an example, a rule) takes the name's place while the cursor is in the field. */
 .notched > :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 0; }
-.notched:focus-within > :is(input, textarea)::placeholder { opacity: 0.8; }
+.notched:focus-within > :is(input, textarea)::placeholder { opacity: 0.62; }
 .notched[data-invalid="true"] > label { color: var(--destructive); }
 .notched[data-disabled] { opacity: 0.6; }
 /* Filled in by the browser (a saved username and password, a name, a birthday): the name goes up on the line and the gap
@@ -6279,7 +6279,11 @@ html[data-kb-overlay][data-keyboard][data-story-open] .fixed.inset-0:not([data-l
 @media (prefers-reduced-motion: reduce) { .moving-drift, .moving-ring { animation: none; } }
 /* What an empty field says of itself goes as the field is tapped, so nothing stands under the caret, and is back if it is left
    empty. A search, and the box a message is written in, keep theirs until something is typed. */
-:is(input, textarea)::placeholder { transition: opacity 140ms ease-out; }
+/* A hint is fainter than anything typed, so an empty field never reads as one already filled in. */
+:is(input, textarea)::placeholder { transition: opacity 140ms ease-out; opacity: 0.68; }
+.missing { animation: missing 320ms var(--ease-out); }
+@keyframes missing { 20% { translate: -7px 0; } 45% { translate: 6px 0; } 70% { translate: -3px 0; } }
+@media (prefers-reduced-motion: reduce) { .missing { animation: none; } }
 :is(input:not([type="search"], [enterkeyhint="search"]), textarea):not(:is(.notched, [data-search-field], [data-composer-root], [data-date-parts], [data-huge]) *):focus::placeholder { opacity: 0; }
 /* The terms, the privacy notes and the grievance page (legal-shell.tsx): the title and its lead on the page, then each part on a
    card of its own. */

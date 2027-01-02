@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareRound } from "./invite";
 import { useAppMaybe } from "./provider";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
@@ -777,7 +778,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
       </main>
       {footer}
       </>}
-      <ActionMenu className="invite-sheet" open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : menu?.kind === "maps" ? t("thread.location.openMaps") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menuItems} title={menu?.kind === "calendar" ? t("thread.event.calendar.title") : menu?.kind === "maps" ? t("thread.location.openMaps") : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ReplySheet
         open={replying !== null}
         start={replying ?? "yes"}
@@ -796,17 +797,13 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
         }}
       />
       <NoteSheet open={noting} onClose={() => setNoting(false)} onPost={async (text) => !!(await postNews(text))} />
-      <Sheet open={inviting} onClose={() => setInviting(false)} title={t("chats.plan.inviteGuests")} className="invite-sheet">
-        <div className="grid grid-cols-2 gap-2.5 px-5 pb-6 md:px-6">
-          <Button variant="glass" onClick={() => void share()} data-plan-share>
-            <Share size={16} aria-hidden /> {t("chats.plan.shareLink")}
-          </Button>
-          <Button variant="glass" onClick={() => void copyText(link).then(() => setInviting(false))} data-plan-copy>
-            <Link2 size={16} aria-hidden /> {t("chats.plan.copyLink")}
-          </Button>
+      <Sheet open={inviting} onClose={() => setInviting(false)} title={t("chats.plan.inviteGuests")}>
+        <div className="flex justify-center gap-4 px-5 pt-1 pb-7 md:px-6">
+          <ShareRound icon={<Link2 size={24} strokeWidth={1.8} />} label={t("chats.plan.copyLink")} copies={() => copyText(link)} data-plan-copy="" />
+          <ShareRound icon={<Share size={23} strokeWidth={1.8} />} label={t("chats.plan.shareLink")} onClick={() => void share()} data-plan-share="" />
         </div>
       </Sheet>
-      <Sheet open={listing} onClose={() => setListing(false)} title={t("chats.plan.guestList")} className="invite-sheet">
+      <Sheet open={listing} onClose={() => setListing(false)} title={t("chats.plan.guestList")}>
         <div className="flex flex-col gap-2 px-4 pb-6 md:px-5">
           {isMaker && waiting.length > 0 && (
             <div className="flex flex-col gap-2" data-plan-group="waiting">
@@ -905,7 +902,7 @@ export function PlanView({ id, planKey, onBack, footer, chatId }: { id: string; 
           }}
         />
       </Sheet>
-      <ConfirmSheet className="invite-sheet" state={confirm} onClose={() => setConfirm(null)} />
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
   );
 }
@@ -992,7 +989,7 @@ function ReplySheet({
     onSend({ choice, plus: party && choice !== "no" ? heads - 1 : 0, note: note.trim().slice(0, PLAN_NOTE_CHARS) }, askName ? who.trim() : undefined);
   };
   return (
-    <Sheet open={open} onClose={onClose} title={t("chats.plan.question")} className="invite-sheet">
+    <Sheet open={open} onClose={onClose} title={t("chats.plan.question")}>
       <div className="flex flex-col gap-3 px-4 pb-5 md:px-5" data-plan-reply-sheet>
         {/* The answer, the same capsule of three as on the page: it can still be changed here. */}
         <div role="radiogroup" aria-label={t("chats.plan.question")} className="flex h-16 rounded-full bg-foreground/[0.08] p-[5px]">
@@ -1085,7 +1082,7 @@ function NoteSheet({ open, onClose, onPost }: { open: boolean; onClose: () => vo
     onClose();
   };
   return (
-    <Sheet open={open} onClose={onClose} title={t("chats.plan.sendNote")} className="invite-sheet">
+    <Sheet open={open} onClose={onClose} title={t("chats.plan.sendNote")}>
       <div className="flex flex-col gap-3 px-4 pb-5 md:px-5">
         <textarea
           value={text}

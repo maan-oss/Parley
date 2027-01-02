@@ -1,5 +1,6 @@
 "use client";
 
+import { lookEverywhere } from "./look-everywhere";
 import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
@@ -133,7 +134,7 @@ export function useSettings() {
   const { state, act, toast } = useApp();
   return {
     s: state.settings,
-    set: (patch: SettingsPatch) => act({ type: "settings", patch }),
+    set: (patch: SettingsPatch) => (patch.wallpaperDefault !== undefined || patch.bubbleDefault !== undefined ? lookEverywhere(state.chats, act, patch) : act({ type: "settings", patch })),
     toast,
   };
 }

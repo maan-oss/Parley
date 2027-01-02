@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Copy, Flag, MessageCircle, Trash2 } from "lucide-react";
+import { Copy, Flag, MessageCircle, Trash2, Pencil, X } from "lucide-react";
 import { channelComments, commentOnPost, deleteChannelComment, reportChannelAction, watchChannelComments } from "@/app/channel-actions";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -58,6 +58,8 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
   const [thread, setThread] = useState<CommentThread | null>(null);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const [text, setText] = useState("");
+  const [editing, setEditing] = useState<ChannelComment | null>(null);
+  const box = useRef<HTMLTextAreaElement>(null);
   const [busy, setBusy] = useState(false);
   const [waitUntil, setWaitUntil] = useState(0);
   const tick = useNow(500);
@@ -140,7 +142,9 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
     if (busy || !text.trim() || wait > 0) return;
     setBusy(true);
     setSendError(null);
-    const res = await answered(() => commentOnPost(postId, text));
+    // One of your own being changed (`editing`), or a new one.
+    const of = editing;
+    const res = await answered(() => commentOnPost(postId, text, of?.id));
     setBusy(false);
     if (!res.ok) {
       // Slow mode's wait counts down where it stands, and goes when it is over.
@@ -148,6 +152,11 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
       return setSendError(res);
     }
     setText("");
+    setEditing(null);
+    if (of) {
+      setThread((th) => (th ? { ...th, comments: th.comments.map((c) => (c.id === of.id ? res.comment : c)) } : th));
+      return;
+    }
     if (channel.slow > 0 && channel.role === "follower") setWaitUntil(Date.now() + channel.slow * 1000);
     atEnd.current = true;
     setThread((th) => (th ? { ...th, comments: [...th.comments.filter((c) => c.id !== res.comment.id), res.comment], total: res.total } : th));
@@ -175,6 +184,7 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
   const items: MenuItem[] = menu
     ? [
         { key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(menu.comment.body).then((ok) => ok && toast(t("channels.post.copied"))) },
+        ...(menu.comment.mine ? [{ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => { setEditing(menu.comment); setText(menu.comment.body); window.setTimeout(() => box.current?.focus(), 60); } }] : []),
         ...(!menu.comment.mine ? [{ key: "report", label: t("channels.comments.report"), icon: Flag, danger: true, onSelect: () => setConfirm({ kind: "report", comment: menu.comment }) }] : []),
         ...(menu.comment.mine || thread?.moderator
           ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: () => setConfirm({ kind: "delete", comment: menu.comment }) }]
@@ -253,6 +263,7 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
                         <LinkedText text={c.body} />
                       </span>
                       <time dateTime={new Date(c.at).toISOString()} suppressHydrationWarning className="float-end ms-2 mt-[7px] text-[11.5px] leading-none tabular-nums opacity-60">
+                        {c.edited && `${t("thread.edited")} `}
                         {format.clock(c.at)}
                       </time>
                     </button>
@@ -278,7 +289,9 @@ function Thread({ postId, post, channel, onCount }: { postId: string; post: Chan
             )
           )}
           <div className="flex items-end gap-2">
+            {editing && <IconButton type="button" label={t("common.cancel")} icon={X} tone="glass" iconSize={20} onClick={() => { setEditing(null); setText(""); }} className="size-12" data-comment-drop />}
             <textarea
+              ref={box}
               value={text}
               onChange={(e) => setText(e.target.value)}
               onKeyDown={(e) => {

@@ -480,6 +480,7 @@ export const ha: Translation<typeof en> = {
   "plan.addBackground": "Ƙara bango",
   "plan.editBackground": "Gyara bango",
   "plan.dateTime": "Kwanan wata da lokaci",
+  "plan.missing": "Babu wannan. Cika shi.",
   "plan.hostedBy": "Mai masauki: {name}",
   "plan.addDescription": "Ƙara bayani.",
   "plan.preview": "Duba kafin aikawa",

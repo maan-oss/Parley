@@ -83,13 +83,23 @@ fun SongCover(title: String?, art: Bitmap?, size: Dp, radius: Dp) {
     val hue = title?.let { songHue(it) } ?: 30f
     Box(Modifier.size(size).clip(RoundedCornerShape(radius)).border(1.dp, Color.Black.copy(alpha = 0.06f), RoundedCornerShape(radius))) {
         if (art != null) Image(art.remembered(), null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        else Canvas(Modifier.fillMaxSize()) {
-            drawRect(Brush.linearGradient(listOf(Color.hsl(hue, 0.82f, 0.66f), Color.hsl((hue + 48f) % 360f, 0.70f, 0.44f)), start = Offset(0f, 0f), end = Offset(this.size.width, this.size.height)))
-            val d = this.size.width * 0.77f
-            val w = maxOf(3.dp.toPx(), this.size.width * 0.1f)
-            drawCircle(Color.White.copy(alpha = 0.25f), d / 2 - w / 2, Offset(this.size.width * 1.24f - d / 2, this.size.height * 1.24f - d / 2), style = androidx.compose.ui.graphics.drawscope.Stroke(w))
-        }
+        else Canvas(Modifier.fillMaxSize()) { goldRecord() }
     }
+}
+
+/** The cover of a song that has none: a gold record on deep gold, with its grooves and the light across it. */
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.goldRecord() {
+    val w = size.width
+    drawRect(Brush.linearGradient(listOf(Color(0xFF6B4712), Color(0xFF2B1A05)), start = Offset(0f, 0f), end = Offset(w, size.height)))
+    val at = Offset(w * 0.5f, size.height * 0.5f)
+    val r = w * 0.41f
+    // Light as it lies on a record: two bright fans opposite each other, fading to deep gold between.
+    val deep = Color(0xFFB07A22); val gold = Color(0xFFE2B24C); val light = Color(0xFFFFF0B8)
+    drawCircle(Brush.sweepGradient(listOf(deep, gold, light, gold, deep, gold, light, gold, deep), at), r, at)
+    for (k in 0 until 7) drawCircle(Color(0xFF5E3D0C).copy(alpha = 0.34f), r * (0.46f + 0.078f * k), at, style = androidx.compose.ui.graphics.drawscope.Stroke(maxOf(0.6f, w * 0.006f)))
+    drawCircle(Brush.linearGradient(listOf(Color(0xFF8A5B16), Color(0xFF4A2E08)), start = at - Offset(r, r), end = at + Offset(r, r)), r * 0.36f, at)
+    drawCircle(Color(0xFFFFE9A8).copy(alpha = 0.7f), r * 0.36f, at, style = androidx.compose.ui.graphics.drawscope.Stroke(maxOf(0.6f, w * 0.008f)))
+    drawCircle(Color(0xFF1E1203), r * 0.07f, at)
 }
 
 /**

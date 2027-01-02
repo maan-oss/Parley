@@ -480,6 +480,7 @@ export const nb: Translation<typeof en> = {
   "plan.addBackground": "Legg til bakgrunn",
   "plan.editBackground": "Rediger bakgrunn",
   "plan.dateTime": "Dato og tid",
+  "plan.missing": "Mangler. Fyll ut dette.",
   "plan.hostedBy": "Vert: {name}",
   "plan.addDescription": "Legg til en beskrivelse.",
   "plan.preview": "Forhåndsvisning",
