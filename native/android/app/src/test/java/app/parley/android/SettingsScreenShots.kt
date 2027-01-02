@@ -313,7 +313,7 @@ class SettingsScreenShots {
     @Test
     fun settingsPlus() {
         signUp(photo = false, plus = true); app()
-        for (u in listOf("/stickers/still/plus-hi.webp?r=17", "/ringtones/still/marimba.webp", "/stickers/plus-hi.webp?r=17", "/stickers/still/plus-laughing.webp?r=17", "/stickers/still/plus-bao-hi.webp?r=17", "/stickers/still/plus-cool.webp?r=17")) println("PIC $u " + runBlocking { val t0 = System.nanoTime(); val r = runCatching { ParleyApp.instance.repo.engine.media(u).size }; val b = ParleyApp.instance.repo.picture(u, 512); "$r bmp=${b?.width} ${(System.nanoTime() - t0) / 1_000_000}ms" })
+        for (u in listOf("/stickers/still/plus-hi.webp?r=18", "/ringtones/still/marimba.webp", "/stickers/plus-hi.webp?r=18", "/stickers/still/plus-laughing.webp?r=18", "/stickers/still/plus-bao-hi.webp?r=18", "/stickers/still/plus-cool.webp?r=18")) println("PIC $u " + runBlocking { val t0 = System.nanoTime(); val r = runCatching { ParleyApp.instance.repo.engine.media(u).size }; val b = ParleyApp.instance.repo.picture(u, 512); "$r bmp=${b?.width} ${(System.nanoTime() - t0) / 1_000_000}ms" })
         for (k in listOf("ringtones", "stickers")) { compose.runOnUiThread { app.parley.android.ui.settings.PlusDrawers.open(k) }; repeat(8) { settle(500); Thread.sleep(400) }; shot("s11-$k"); compose.runOnUiThread { app.parley.android.ui.components.Sheets.clear() }; settle(600) }
         openRow("Parley Plus"); settle(1500); Thread.sleep(3000); settle(1500); shot("s11-plus")
         compose.onRoot().performTouchInput { swipeUp() }; settle(900); shot("s11-plus-2")

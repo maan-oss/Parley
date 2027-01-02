@@ -4,6 +4,10 @@ import app.parley.android.ui.components.glass
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.ime
 import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.preferredFrameRate
 import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.compose.animation.core.Animatable
@@ -182,24 +186,33 @@ object StickerShelf {
 }
 
 /**
- * The stickers' pictures (sticker-art.tsx): the still of each, and its sixteen frames side by side (the sheet it plays from),
- * read at the size it is shown at so a panel of them stays light. Kept a while, by size.
+ * The stickers' pictures (sticker-art.tsx): the still of each, and the one sharp picture it is drawn live from (StickerRig.kt), read
+ * at the size it is shown at so a panel of them stays light. Kept a while, by size.
  */
 object StickerArt {
-    private val sheets = object : LruCache<String, ImageBitmap>(56 * 1024 * 1024) {
+    private val live = object : LruCache<String, ImageBitmap>(48 * 1024 * 1024) {
         override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
     }
     private val own = object : LruCache<String, ImageBitmap>(12 * 1024 * 1024) {
         override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
     }
 
-    fun stillPath(id: String) = "/stickers/still/$id.webp?r=17"
-    fun cachedSheet(id: String, px: Int): ImageBitmap? = sheets.get("$id@$px")
+    fun stillPath(id: String) = "/stickers/still/$id.webp?r=18"
+    fun cachedLive(id: String, px: Int): ImageBitmap? = live.get("$id@$px")
+    private val rigs = HashMap<String, StickerRig>()
+    private var specs: org.json.JSONObject? = null
+    fun cachedRig(id: String): StickerRig? = rigs[id]
 
-    /** The frames, each about `px` square (never larger than they were drawn). */
-    suspend fun sheet(id: String, px: Int): ImageBitmap? = sheets.get("$id@$px") ?: withContext(Dispatchers.IO) {
-        val bytes = try { ParleyApp.instance.repo.engine.media("/stickers/$id.webp?r=17") } catch (e: Exception) { return@withContext null }
-        decodeScaled(bytes, px)?.also { sheets.put("$id@$px", it) }
+    /** How it moves. All the stickers' are one small file, read once. */
+    suspend fun rig(id: String): StickerRig? = rigs[id] ?: withContext(Dispatchers.IO) {
+        val all = specs ?: try { org.json.JSONObject(String(ParleyApp.instance.repo.engine.media("/stickers/live/rigs.json?r=18"))).also { specs = it } } catch (e: Exception) { return@withContext null }
+        all.optJSONObject(id)?.let { StickerRig(it) }
+    }?.also { rigs[id] = it }
+
+    /** The picture, about `px` square (never larger than it was drawn). */
+    suspend fun picture(id: String, px: Int): ImageBitmap? = live.get("$id@$px") ?: withContext(Dispatchers.IO) {
+        val bytes = try { ParleyApp.instance.repo.engine.media("/stickers/live/$id.webp?r=18") } catch (e: Exception) { return@withContext null }
+        decodeScaled(bytes, px)?.also { live.put("$id@$px", it) }
     }
 
     fun cachedOwn(id: String): ImageBitmap? = own.get(id)
@@ -237,28 +250,27 @@ object StickerArt {
 }
 
 /**
- * One of Parley's stickers as the panel shows it (sticker-art.tsx PackStickerImage): its still at once, then its frames playing
- * on the panel's one clock (`tick`, read only as it is drawn, so a frame is a draw and nothing more). `tick` null: the still.
+ * One of Parley's stickers (sticker-art.tsx PackStickerImage): its still at once, then drawn live on every frame the screen shows, from
+ * the same pose. `tick`, the time now, is read only as it is drawn, so a frame is a draw and nothing more. `tick` null: the still.
  */
 @Composable
-internal fun StickerArtwork(id: String, tick: State<Int>?, modifier: Modifier, large: Boolean = false) {
+internal fun StickerArtwork(id: String, tick: State<Long>?, modifier: Modifier, large: Boolean = false, side: androidx.compose.ui.unit.Dp = if (large) 210.dp else 84.dp) {
     val repo = ParleyApp.instance.repo
     val density = LocalDensity.current
-    val px = with(density) { (if (large) 210.dp else 84.dp).roundToPx() }
+    val px = with(density) { side.roundToPx() }
     val still by produceState(repo.cachedPicture(StickerArt.stillPath(id))?.asImageBitmap(), id) { if (value == null) value = repo.picture(StickerArt.stillPath(id), maxSide = 512)?.asImageBitmap() }
-    val sheet by produceState(if (tick != null) StickerArt.cachedSheet(id, px) else null, id, tick != null) {
-        if (tick != null && value == null) { delay(120); value = StickerArt.sheet(id, px) }
-    }
-    Canvas(modifier) {
-        val w = size.width.roundToInt()
-        val h = size.height.roundToInt()
-        val sh = sheet
-        if (sh != null && tick != null) {
-            val fh = sh.height.coerceAtLeast(1)
-            val frames = (sh.width / fh).coerceIn(1, 32)
-            val f = tick.value % frames
-            drawImage(sh, srcOffset = IntOffset(f * fh, 0), srcSize = IntSize(fh, fh), dstSize = IntSize(w, h), filterQuality = FilterQuality.Medium)
-        } else still?.let { drawImage(it, dstSize = IntSize(w, h), filterQuality = FilterQuality.Medium) }
+    val art by produceState(if (tick != null) StickerArt.cachedLive(id, px) else null, id, tick != null) { if (tick != null && value == null) { delay(60); value = StickerArt.picture(id, px) } }
+    val rig by produceState(StickerArt.cachedRig(id), id, tick != null) { if (tick != null && value == null) value = StickerArt.rig(id) }
+    val began = remember(id, tick != null) { longArrayOf(0L) }
+    Canvas(modifier.then(if (tick != null) Modifier.preferredFrameRate(androidx.compose.ui.FrameRateCategory.High) else Modifier)) {
+        val a = art
+        val g = rig
+        if (a != null && g != null && tick != null) {
+            val now = tick.value
+            if (began[0] == 0L) began[0] = now
+            val p = ((now - began[0]) % StickerRig.LOOP_NANOS).coerceAtLeast(0L) / StickerRig.LOOP_NANOS.toFloat()
+            drawIntoCanvas { g.draw(it.nativeCanvas, a.asAndroidBitmap(), p, size.minDimension) }
+        } else still?.let { drawImage(it, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Medium) }
     }
 }
 
@@ -271,11 +283,12 @@ internal fun OwnStickerArtwork(id: String, modifier: Modifier) {
     Canvas(modifier) { bmp?.let { drawImage(it, dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Medium) } }
 }
 
-/** The panel's one clock for every sticker playing on it: a frame each 83 ms, as the website steps them. Null under reduced motion. */
+/** One clock for every sticker playing in a place: the time of each frame the screen shows, sixty a second or a hundred and twenty. Null under reduced motion. */
 @Composable
-internal fun stickerClock(playing: Boolean = true): State<Int>? {
+internal fun stickerClock(playing: Boolean = true): State<Long>? {
     val still = app.parley.android.ui.theme.LocalReduceMotion.current || app.parley.android.ui.theme.PowerSave.loops || !playing
-    val tick = produceState(0, still) { if (!still) while (true) { app.parley.android.data.rest(83); value = value + 1 } }
+    val tick = remember { androidx.compose.runtime.mutableLongStateOf(1L) }
+    LaunchedEffect(still) { if (!still) while (true) androidx.compose.animation.core.withInfiniteAnimationFrameNanos { tick.longValue = it } }
     return if (still) null else tick
 }
 
@@ -505,7 +518,7 @@ private val LocalPeekTiles = androidx.compose.runtime.staticCompositionLocalOf {
 
 /** A sticker to tap and send, or hold to see it large (sticker-panel.tsx cellButton). */
 @Composable
-private fun StickerCell(cell: Cell, tick: State<Int>?, onPick: (StickerPick) -> Unit, plus: Boolean = false) {
+private fun StickerCell(cell: Cell, tick: State<Long>?, onPick: (StickerPick) -> Unit, plus: Boolean = false) {
     val c = P.colors
     val tiles = LocalPeekTiles.current
     val spot = remember { Any() }

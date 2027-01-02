@@ -65,7 +65,6 @@ export const sq: Translation<typeof en> = {
   "sim.noPermission": "Parley ka nevojë për qasje te telefoni për të parë cili SIM është në këtë telefon. Lejojeni dhe provoni përsëri.",
   "sim.missingTitle": "Vendoseni SIM-in përsëri në këtë telefon",
   "sim.missingBody": "Kjo llogari funksionon vetëm kur SIM-i me të cilin është lidhur është në këtë telefon. Vendoseni përsëri për të vazhduar.",
-  "sim.watch": "Ja diçka për të parë ndërkohë.",
   "sim.check": "Kontrollo sërish",
   "session.signedOut": "Për të hyrë përsëri, lidheni nga aplikacioni Parley në telefonin tuaj.",
   "invited": "Je i ftuar. Krijo një llogari, ose hyr nëse ke një, dhe do të shkosh drejt atje.",

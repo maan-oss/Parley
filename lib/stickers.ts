@@ -1,12 +1,14 @@
 // The built-in stickers: Parley's own characters, drawn for Parley, in eight free packs and Parley Plus's (lib/billing-rules
-// gates sending those). Each is drawn once and moved through sixteen frames that start and end on its pose (StickerArt in
-// components/parley/sticker-art.tsx), served by Parley itself from public/stickers/:
+// gates sending those). Each is one drawing, moved live on every frame the screen shows (sticker-rig.ts, sticker-live.ts), served
+// by Parley itself from public/stickers/:
 //
-//   /stickers/<id>.webp        the sixteen frames side by side, 320 px each: the sprite the app steps through
-//   /stickers/still/<id>.webp  the first frame, 256 px: the panel before a sticker plays, previews, reduced motion
-//   /stickers/big/<id>.webp    a Plus sticker's frames at 448 px, for its moment in the middle of the screen
+//   /stickers/live/<id>.webp   the drawing, 1024 px
+//   /stickers/live/rigs.json   how each of them moves
+//   /stickers/still/<id>.webp  how it stands at rest, 384 px: the panel before a sticker plays, previews, reduced motion
+//   /stickers/<id>.webp        sixteen frames side by side, 320 px each: only for Android apps from before 2.33
+//   /stickers/big/<id>.webp    the same for a Plus sticker, larger: also only for those apps, so keep both on the server
 //
-// design/stickers/ has the drawn sheets and the rig that cuts and animates them into those files.
+// design/stickers/ has the drawn sheets and the rig.
 //
 // A sticker's id is "<character>-<name>" ("mochi-hi"; Plus's are "plus-<name>"). A message carries only that id
 // (meta.sticker), never the picture, so it stays a few bytes. `glyph` is the emoji it means, as code points: the chat
@@ -52,7 +54,7 @@ interface StickerPack {
   stickers: PackSticker[];
 }
 
-// Every built-in sticker is sixteen frames drawn as one loop, starting and ending on its pose (design/stickers/README.md).
+// How many frames the flipbook of each has, for the apps that still play those.
 export const STICKER_FRAMES = 16;
 const s = (pack: string, name: string, glyph: string, motion: StickerMotion, tags = "", frames = STICKER_FRAMES): PackSticker => ({ id: `${pack}-${name}`, name, tags, glyph, frames, motion });
 
@@ -244,9 +246,12 @@ function packStickerForGlyph(glyph: string | undefined): PackSticker | undefined
 
 // The drawings' round: the files keep their names when they are drawn again, so a copy kept by the browser or the service
 // worker from an earlier round (two frames, not sixteen) is never shown with this round's frame count.
-const STICKER_ROUND = 17;
-export function stickerSrc(id: string, still = false, big = false): string {
-  return `/stickers/${still ? "still/" : big ? "big/" : ""}${id}.webp?r=${STICKER_ROUND}`;
+const STICKER_ROUND = 18;
+// Drawn live (lib/sticker-live.ts): each one's single sharp picture, and how all of them move.
+export const liveStickerSrc = (id: string) => `/stickers/live/${id}.webp?r=${STICKER_ROUND}`;
+export const liveRigsSrc = () => `/stickers/live/rigs.json?r=${STICKER_ROUND}`;
+export function stickerSrc(id: string, still = false): string {
+  return `/stickers/${still ? "still/" : ""}${id}.webp?r=${STICKER_ROUND}`;
 }
 
 // The sticker a message shows: a built-in one by id (meta.sticker), one from before the packs by its emoji (meta.glyph),

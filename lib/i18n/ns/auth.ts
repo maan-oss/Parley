@@ -75,7 +75,6 @@ export const en = {
   "sim.noPermission": "Parley needs phone access to see which SIM is in this phone. Allow it, then try again.",
   "sim.missingTitle": "Put your SIM back in this phone",
   "sim.missingBody": "This account works only while the SIM it is tied to is in this phone. Put that SIM back to carry on.",
-  "sim.watch": "Here’s something to watch while you do.",
   "sim.check": "Check again",
   "session.signedOut": "To sign in again, link it from the Parley app on your phone.",
   // Over sign in when someone came from an invite link (a group's, or a person's).

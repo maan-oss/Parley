@@ -65,7 +65,6 @@ export const lv: Translation<typeof en> = {
   "sim.noPermission": "Parley ir nepieciešama piekļuve tālrunim, lai redzētu, kura SIM karte ir šajā tālrunī. Atļaujiet to un mēģiniet vēlreiz.",
   "sim.missingTitle": "Ielieciet SIM karti atpakaļ šajā tālrunī",
   "sim.missingBody": "Šis konts darbojas tikai tad, kamēr ar to saistītā SIM karte ir šajā tālrunī. Ielieciet šo SIM karti atpakaļ, lai turpinātu.",
-  "sim.watch": "Pa to laiku te ir kaut kas, ko paskatīties.",
   "sim.check": "Pārbaudīt vēlreiz",
   "session.signedOut": "Lai pierakstītos vēlreiz, savienojiet to no Parley lietotnes savā tālrunī.",
   "invited": "Jūs esat uzaicināts. Izveidojiet kontu vai pierakstieties, ja jums tāds ir, un nokļūsiet tieši tur.",

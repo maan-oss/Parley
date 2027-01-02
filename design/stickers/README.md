@@ -5,9 +5,9 @@ Chai the clay tea cup, nine stickers each; Biscuit the puppy, Boo the ghost, Wad
 twelve each, drawn in Figma's image generator on 2 January 2027) and Parley Plus's three sets (Ziggy the baby dragon, Bao the red panda and Kiko
 the koala, twelve each, the same twelve faces in every set).
 
-Every sticker is sixteen frames drawn as one loop, played at twelve frames a second with nothing laid over them. The loop
-starts and ends on the sticker's drawn pose, so it never jumps as it goes round, and the still (its first frame) is that
-pose too.
+Every sticker is one 1024 px drawing, moved live on every frame the screen shows: sixty a second on most screens, a
+hundred and twenty where the screen has them. Nothing is stored as frames. Each loop is a second and a half long and
+starts and ends on the sticker's drawn pose, so it never jumps as it goes round, and the still is that pose too.
 
 ## How they are made
 
@@ -24,11 +24,15 @@ pose too.
    a dark line round each (tears that stream and drop, hearts, Z's, confetti, steam, a sun, a moon, rings, notes).
    `rig/anim.py` holds the drawing: the canvas, the warps and the effects' shapes. Every motion is at rest at the start of
    the loop and comes back to it at the end.
-4. **The files.** `rig/run.py` renders the frames; `rig/export.py` writes the app's files, in `public/stickers/`:
-   - `<id>.webp`, the sixteen frames side by side, 320 px each, the sprite the app steps through
-   - `still/<id>.webp`, the first frame, 256 px, for the panel, previews and reduced motion
-   - `big/<id>.webp`, a Plus sticker's frames at 448 px, for its moment in the middle of the screen
-     (`components/parley/plus-moment.ts`)
+4. **Live.** `rig/bases.py` cuts every sticker again and enlarges it four times with Real-ESRGAN's
+   `realesr-animevideov3` (`rig/up.py`; BSD 3-Clause, Xintao Wang), `rig/live.py` writes the specs out as numbers, and
+   `rig/finish.py` adds the soft shadow and writes `public/stickers/live/`: one picture a sticker and `rigs.json`. The
+   website moves them in `lib/sticker-rig.ts` (the same motions as `moves.py`) and paints them in `lib/sticker-live.ts`;
+   Android does both in `StickerRig.kt`. The three must be kept in step.
+5. **The other files**, in `public/stickers/`:
+   - `still/<id>.webp`, the pose at rest as the live drawing has it, 384 px
+   - `<id>.webp` and `big/<id>.webp`, sixteen frames side by side from `rig/run.py` and `rig/export.py`. Only Android apps
+     from before 2.33 play these. They stay until nobody has one.
 
 The app's ids are the free packs' `<character>-<name>` as here; Plus's are `plus-<name>` for Ziggy (the first set, whose
 ids came first), `plus-bao-<name>` and `plus-kiko-<name>`. The emoji each stands for, and each Plus set's ground, are in
@@ -42,6 +46,12 @@ Python 3 with Pillow, NumPy, SciPy and pycairo. From a working folder with `base
     python3 rig/run.py ziggy-hi ziggy-laughing ...           # out/, and preview/<id>.gif to look at
     python3 rig/review.py check.png ziggy-hi ziggy-laughing  # every other frame of each, side by side
     python3 rig/export.py <the repository>
+
+Then, for the live files (also onnx, onnxruntime, OpenCV, and the model's own `realesr-animevideov3.pth` in `ESRGAN`):
+
+    python3 rig/bases.py
+    python3 rig/live.py specs.json
+    python3 rig/finish.py specs.json <the repository>
 
 `cut.py` takes the ids in the sheet's reading order. `zgrid.py` draws a grid with the canvas's coordinates over a few
 stickers, for reading where a part is when a new sticker's spec is written.

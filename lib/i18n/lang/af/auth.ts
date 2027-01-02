@@ -65,7 +65,6 @@ export const af: Translation<typeof en> = {
   "sim.noPermission": "Parley het foontoegang nodig om te sien watter SIM in hierdie foon is. Laat dit toe en probeer dan weer.",
   "sim.missingTitle": "Sit u SIM terug in hierdie foon",
   "sim.missingBody": "Hierdie rekening werk net solank die SIM waaraan dit gekoppel is in hierdie foon is. Sit daardie SIM terug om voort te gaan.",
-  "sim.watch": "Hier’s iets om te kyk terwyl jy dit doen.",
   "sim.check": "Kontroleer weer",
   "session.signedOut": "Om weer aan te meld, koppel dit vanaf die Parley-app op u foon.",
   "invited": "Jy is genooi. Maak ’n rekening, of meld aan as jy een het, en jy gaan reguit soontoe.",

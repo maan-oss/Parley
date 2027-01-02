@@ -1020,22 +1020,20 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
     val c = P.colors
     val repo = app.parley.android.ParleyApp.instance.repo
     val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
-    val src = info.optString("sticker").takeIf { it.isNotBlank() }?.let { "/stickers/$it.webp?r=17" } ?: m.media.firstOrNull()?.src ?: info.optString("src")
-    val sprite = info.optString("sticker").isNotBlank()
-    // One of Parley's: its frames read at the size shown and kept (StickerArt), so scrolling back to it reads nothing again.
-    val px = with(androidx.compose.ui.platform.LocalDensity.current) { 150.dp.roundToPx() }
+    val src = info.optString("sticker").takeIf { it.isNotBlank() }?.let { "/stickers/$it.webp?r=18" } ?: m.media.firstOrNull()?.src ?: info.optString("src")
+    // One of Parley's own is drawn live (StickerArtwork); what follows is for a picture of the sender's.
+    val own = info.optString("sticker").takeIf { Stickers.of(it) != null }
+    val tick = stickerClock(own != null)
     var drawable by remember(src) { mutableStateOf<android.graphics.drawable.Drawable?>(null) }
-    var sheet by remember(src) { mutableStateOf(if (sprite) StickerArt.cachedSheet(info.optString("sticker"), px) else null) }
     LaunchedEffect(src) {
         if (src.isNullOrBlank()) return@LaunchedEffect
-        if (sprite) { if (sheet == null) sheet = StickerArt.sheet(info.optString("sticker"), px); return@LaunchedEffect }
+        if (own != null) return@LaunchedEffect
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             try {
                 val bytes = repo.engine.media(src)
                 app.parley.android.data.Usage.mediaIn(app.parley.android.ParleyApp.instance, bytes.size.toLong())
-                if (sprite) sheet = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
-                else drawable = if (android.os.Build.VERSION.SDK_INT >= 28) android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)))
-                else android.graphics.drawable.BitmapDrawable(null, android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
+                drawable = if (android.os.Build.VERSION.SDK_INT >= 28) android.graphics.ImageDecoder.decodeDrawable(android.graphics.ImageDecoder.createSource(java.nio.ByteBuffer.wrap(bytes)))
+                    else android.graphics.drawable.BitmapDrawable(null, android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size))
             } catch (e: Exception) {}
         }
     }
@@ -1043,9 +1041,8 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
       Column(horizontalAlignment = Alignment.End) {
         Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
             val d = drawable
-            val img = sheet
             when {
-                img != null -> StickerSprite(img, Modifier.size(150.dp))
+                own != null -> StickerArtwork(own, tick, Modifier.size(150.dp), side = 150.dp)
                 d != null -> androidx.compose.ui.viewinterop.AndroidView(
                     factory = { ctx -> android.widget.ImageView(ctx).apply { scaleType = android.widget.ImageView.ScaleType.FIT_CENTER } },
                     update = { v ->
@@ -1059,32 +1056,6 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
         }
         Box(Modifier.tuckUp(10.dp).rises().padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, false) }
       }
-    }
-}
-
-/** One of Parley's stickers: its frames side by side in one picture (square each), stepped through at 83 ms a frame, as the
- * website plays them (components/parley/sticker-sprite.tsx). */
-@Composable
-fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Modifier) {
-    val frames = (sheet.width / sheet.height.coerceAtLeast(1)).coerceIn(1, 32)
-    var frame by remember(sheet) { androidx.compose.runtime.mutableIntStateOf(0) }
-    val rest = app.parley.android.ui.theme.PowerSave.loops
-    LaunchedEffect(sheet, rest) {
-        if (frames <= 1 || rest) return@LaunchedEffect
-        while (true) {
-            kotlinx.coroutines.delay(83)
-            frame = (frame + 1) % frames
-        }
-    }
-    androidx.compose.foundation.Canvas(modifier) {
-        val side = sheet.height
-        drawImage(
-            sheet,
-            srcOffset = androidx.compose.ui.unit.IntOffset(frame * side, 0),
-            srcSize = androidx.compose.ui.unit.IntSize(side, side),
-            dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()),
-            filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium,
-        )
     }
 }
 

@@ -65,7 +65,6 @@ export const ja: Translation<typeof en> = {
   "sim.noPermission": "この電話のSIMを確認するため、Parleyには電話へのアクセス権限が必要です。許可してから、もう一度お試しください。",
   "sim.missingTitle": "SIMをこの電話に戻してください",
   "sim.missingBody": "このアカウントは、紐づけられたSIMがこの電話に入っている間だけ使えます。続けるには、そのSIMを戻してください。",
-  "sim.watch": "その間、こちらをどうぞ。",
   "sim.check": "もう一度確認",
   "session.signedOut": "もう一度サインインするには、お使いの電話のParleyアプリから連携してください。",
   "invited": "招待されています。アカウントを作るか、お持ちならサインインすると、そのまま移動します。",

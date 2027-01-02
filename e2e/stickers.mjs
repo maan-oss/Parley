@@ -187,10 +187,25 @@ try {
   await bSticker.scrollIntoViewIfNeeded();
   await check("it plays while it's on screen", B.waitForFunction(() => {
     const el = [...document.querySelectorAll('[data-sticker-message=pack] [data-sticker-id="mochi-laughing"]')].at(-1);
-    const strip = el?.querySelector("img.stk-strip");
-    // Its sixteen frames side by side, 320 px each, stepping through the window over its first frame.
-    return !!el && el.hasAttribute("data-playing") && !!strip && new URL(strip.currentSrc).pathname === "/stickers/mochi-laughing.webp" && strip.complete && strip.naturalWidth === 5120 && getComputedStyle(strip).animationName === "stk-f6" && strip.classList.contains("stk-f16");
+    const live = el?.querySelector("canvas");
+    // Drawn live over its still, at the screen's own pixels.
+    return !!el && el.hasAttribute("data-playing") && el.hasAttribute("data-live") && !!live && live.width >= Math.floor(live.clientWidth * Math.min(3, devicePixelRatio));
   }, null, { timeout: 8000 }));
+  // Twelve looks, each on a new frame: no two next to each other are the same picture, so it moves on every frame and not in steps.
+  const moved = await bSticker.evaluate(async (el) => {
+    const c = el.querySelector("canvas");
+    const ctx = c.getContext("2d");
+    const seen = [];
+    for (let i = 0; i < 12; i++) {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+      const d = ctx.getImageData(0, 0, c.width, c.height).data;
+      let h = 0;
+      for (let k = 0; k < d.length; k += 97) h = (h * 31 + d[k]) | 0;
+      seen.push(h);
+    }
+    return seen.filter((h, i) => i && h !== seen[i - 1]).length;
+  });
+  log(moved >= 10, "and it is drawn anew on each frame", `${moved} of 11`);
   log(await bareSticker(bSticker), "it stands on the chat with no bubble or tile under it");
   const box = await bSticker.boundingBox();
   log(!!box && box.width >= 130 && box.width <= 150, "it's about 140 px wide on a phone", box ? `${Math.round(box.width)} px` : "");

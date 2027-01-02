@@ -65,7 +65,6 @@ export const zu: Translation<typeof en> = {
   "sim.noPermission": "I-Parley idinga ukufinyelela efonini ukuze ibone ukuthi iyiphi i-SIM esefonini. Vumela, bese uzama futhi.",
   "sim.missingTitle": "Buyisela i-SIM yakho kule foni",
   "sim.missingBody": "Le akhawunti isebenza kuphela uma i-SIM exhumene nayo isefonini. Buyisela leyo SIM ukuze uqhubeke.",
-  "sim.watch": "Nakhu ongakubuka okwamanje.",
   "sim.check": "Hlola futhi",
   "session.signedOut": "Ukuze ungene futhi, lixhume ku-app ye-Parley efonini lakho.",
   "invited": "Umenyiwe. Yenza i-akhawunti, noma ungene uma unayo, futhi uzoya khona ngqo.",

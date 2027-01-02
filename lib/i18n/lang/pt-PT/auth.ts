@@ -65,7 +65,6 @@ export const ptPT: Translation<typeof en> = {
   "sim.noPermission": "O Parley precisa de acesso ao telefone para ver que cartão SIM está nele. Permita o acesso e tente novamente.",
   "sim.missingTitle": "Volte a colocar o cartão SIM neste telefone",
   "sim.missingBody": "Esta conta só funciona enquanto o cartão SIM a que está associada estiver neste telefone. Volte a colocar esse cartão SIM para continuar.",
-  "sim.watch": "Aqui está algo para ver entretanto.",
   "sim.check": "Verificar novamente",
   "session.signedOut": "Para iniciar sessão novamente, associe-o a partir da aplicação Parley no seu telefone.",
   "invited": "Foi convidado. Crie uma conta, ou inicie sessão se já tiver uma, e irá diretamente para lá.",

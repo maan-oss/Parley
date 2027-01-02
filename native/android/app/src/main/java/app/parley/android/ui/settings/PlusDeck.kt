@@ -269,7 +269,7 @@ internal fun MovingFace(on: Boolean, modifier: Modifier = Modifier) {
     Box(modifier.clip(CircleShape), contentAlignment = Alignment.Center) {
         // The ground drifts slowly behind, and who is in it sways, breathes and turns a little.
         Box(Modifier.fillMaxSize().graphicsLayer { val a = clock.value; val k = live.value; scaleX = 1.3f; scaleY = 1.3f; translationX = sin(a) * size.width * 0.06f * k; translationY = cos(a) * size.height * 0.04f * k }) { Ground("kiko") }
-        SiteArt("/stickers/still/plus-kiko-cool.webp?r=17", Modifier.fillMaxSize(0.86f).graphicsLayer {
+        SiteArt("/stickers/still/plus-kiko-cool.webp?r=18", Modifier.fillMaxSize(0.86f).graphicsLayer {
             val a = clock.value; val k = live.value
             transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0.5f, 0.95f)
             rotationZ = sin(a) * 7f * k; translationY = (size.height * 0.09f) - abs(sin(a * 2)) * size.height * 0.05f * k
@@ -325,7 +325,7 @@ private fun PortraitCard(on: Boolean) {
                 Column(Modifier.fillMaxWidth().padding(top = h * 0.06f), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Box(Modifier.size(w * 0.3f).clip(CircleShape).background(setGround(SETS[i].first)), contentAlignment = Alignment.Center) {
                         Ground(SETS[i].first)
-                        SiteArt("/stickers/still/${faces[i]}.webp?r=17", Modifier.fillMaxSize(0.84f))
+                        SiteArt("/stickers/still/${faces[i]}.webp?r=18", Modifier.fillMaxSize(0.84f))
                     }
                     Box(Modifier.clip(RoundedCornerShape(14.dp)).background(Color.White.copy(alpha = 0.86f)).padding(horizontal = 14.dp, vertical = 5.dp)) {
                         Txt(SETS[i].second, P.type.subhead.copy(fontSize = 13.5.sp), color = Color(0xFF1F1D1A), weight = FontWeight.SemiBold)
@@ -375,7 +375,7 @@ private fun StickersCard(on: Boolean) {
             }
         }
         Crossfade(id, Modifier.fillMaxSize().padding(start = maxWidth * 0.12f, end = maxWidth * 0.12f, top = maxHeight * 0.22f, bottom = maxHeight * 0.06f), animationSpec = tween(260), label = "sticker") { s ->
-            SiteArt("/stickers/still/$s.webp?r=17", Modifier.fillMaxSize())
+            SiteArt("/stickers/still/$s.webp?r=18", Modifier.fillMaxSize())
         }
     }
 }

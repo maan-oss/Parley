@@ -282,12 +282,12 @@ private val SCENES: Map<String, Scene> = mapOf(
         Wall("plus-dawn"); Status(); Head("Maya Chen", 312)
         Column(Modifier.align(Alignment.BottomCenter).put(t) { n -> Put(y = mixed(136f, 0f, out((n - 2.6f) / 0.45f)) - open(n) * 184) }.padding(start = 12.dp, end = 12.dp, bottom = 76.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Said(IN1, false)
-            SiteArt("/stickers/still/plus-partyFace.webp?r=17", Modifier.align(Alignment.End).size(128.dp).put(t) { n -> Put(cl((n - 2.65f) / 0.1f), s = spr((n - 2.65f) / 0.8f), r = sin(maxOf(0f, n - 3.2f) * 5) * 5 * during(n, 3.2f, 5.2f)) })
+            SiteArt("/stickers/still/plus-partyFace.webp?r=18", Modifier.align(Alignment.End).size(128.dp).put(t) { n -> Put(cl((n - 2.65f) / 0.1f), s = spr((n - 2.65f) / 0.8f), r = sin(maxOf(0f, n - 3.2f) * 5) * 5 * during(n, 3.2f, 5.2f)) })
         }
         Composer()
         Tray(256.dp, Modifier.put(t) { n -> Put(y = (1 - open(n)) * 262) }) {
             Column(Modifier.padding(12.dp, 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                STICKERS.chunked(4).forEachIndexed { r, row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEachIndexed { i, id -> SiteArt("/stickers/still/$id.webp?r=17", Modifier.weight(1f).aspectRatio(1f).padding(4.dp).then(if (r == 0 && i == 2) Modifier.put(t) { n -> Put(s = 1 - 0.14f * during(n, 2.3f, 2.45f, 0.1f)) } else Modifier)) } } }
+                STICKERS.chunked(4).forEachIndexed { r, row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { row.forEachIndexed { i, id -> SiteArt("/stickers/still/$id.webp?r=18", Modifier.weight(1f).aspectRatio(1f).padding(4.dp).then(if (r == 0 && i == 2) Modifier.put(t) { n -> Put(s = 1 - 0.14f * during(n, 2.3f, 2.45f, 0.1f)) } else Modifier)) } } }
             }
         }
     },

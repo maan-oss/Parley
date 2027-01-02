@@ -7,7 +7,8 @@
 // particles a frame is canvas work. The canvas under the sticker holds what is behind it (a glow, rays, the sky); the one over
 // it holds what flies in front.
 
-import { plusSetOf, plusSticker, stickerSrc } from "@/lib/stickers";
+import { playSticker } from "@/lib/sticker-live";
+import { liveStickerSrc, plusSetOf, plusSticker, stickerSrc } from "@/lib/stickers";
 
 // Each Plus sticker's moment (lib/stickers.ts, PLUS_STICKERS), by its face: the same face in each of the three sets has the
 // same moment ("plus-hi", "plus-bao-hi" and "plus-kiko-hi" all wave).
@@ -30,9 +31,6 @@ const momentOf = (id: string): PlusMoment | undefined => {
   const face = plusSticker(id)?.name;
   return face && plusSetOf(id) ? MOMENTS[face] : undefined;
 };
-
-// A Plus sticker's frames drawn large (448 px a frame where the chat's are 320), for its moment in the middle of the screen.
-const bigStickerSrc = (id: string) => stickerSrc(id, false, true);
 
 const TAU = Math.PI * 2;
 const LIFT = 0.48;
@@ -152,6 +150,8 @@ class Moment {
   octx: CanvasRenderingContext2D;
   sticker: HTMLDivElement;
   img: HTMLImageElement;
+  live: HTMLCanvasElement;
+  stop: (() => void) | null = null;
   parts: Part[] = [];
   look: Look;
   w = 0;
@@ -212,31 +212,16 @@ class Moment {
       overflow: "hidden",
       willChange: "transform",
       transformOrigin: "50% 50%",
-      filter: "drop-shadow(0 18px 28px rgb(40 20 70 / 0.28))",
     });
     this.img = document.createElement("img");
     this.img.alt = "";
     this.img.decoding = "async";
-    // The chat's own frames first (already loaded), the large ones as soon as they are decoded: both are the frames side by
-    // side. Each is swapped in only once it can be drawn, so the sticker is never a blank box for a frame.
-    this.img.src = stickerSrc(id);
-    const strip = (img: HTMLImageElement) =>
-      Object.assign(img.style, { position: "absolute", left: "0", top: "0", height: "100%", width: `${FRAMES * 100}%`, maxWidth: "none", userSelect: "none" });
-    strip(this.img);
-    const big = new Image();
-    big.alt = "";
-    big.src = bigStickerSrc(id);
-    void big
-      .decode()
-      .then(() => {
-        if (this.done) return;
-        strip(big);
-        big.style.transform = this.img.style.transform;
-        this.img.replaceWith(big);
-        this.img = big;
-      })
-      .catch(() => {});
-    this.sticker.append(this.img);
+    // Its still (already loaded) until it is drawn live, in the same pose (lib/sticker-live.ts).
+    this.img.src = stickerSrc(id, true);
+    Object.assign(this.img.style, { position: "absolute", inset: "0", width: "100%", height: "100%", userSelect: "none" });
+    this.live = document.createElement("canvas");
+    Object.assign(this.live.style, { position: "absolute", inset: "0", width: "100%", height: "100%", visibility: "hidden" });
+    this.sticker.append(this.img, this.live);
     this.root.append(this.under, this.sticker, this.over);
     this.hide = document.createElement("style");
     // Nothing shows, and the message's own sticker stays, until this one can be drawn: hiding it first left the chat with an
@@ -262,6 +247,10 @@ class Moment {
     }
     this.from = { x: r.left + r.width / 2, y: r.top + r.height / 2, k: Math.max(0.2, r.width / this.size) };
     document.body.append(this.root);
+    this.stop = playSticker(this.live, this.id, () => {
+      this.live.style.visibility = "";
+      this.img.style.visibility = "hidden";
+    });
     this.hide.textContent = `[data-message="${CSS.escape(this.message)}"] [data-sticker-message]{visibility:hidden}[data-flight="${CSS.escape(this.message)}"]{display:none}`;
     document.head.append(this.hide);
     this.look.start?.(this);
@@ -346,7 +335,6 @@ class Moment {
     r += (idle.r ?? 0) * hold;
     const half = this.size / 2;
     this.sticker.style.transform = `translate3d(${(x - half).toFixed(2)}px, ${(y - half).toFixed(2)}px, 0) rotate(${r.toFixed(2)}deg) scale(${(k * sx).toFixed(4)}, ${(k * sy).toFixed(4)})`;
-    this.img.style.transform = `translateX(${(-this.frame * 100) / FRAMES}%)`;
   }
 
   draw(s: Scene) {
@@ -413,6 +401,7 @@ class Moment {
     if (this.done) return;
     this.done = true;
     cancelAnimationFrame(this.raf);
+    this.stop?.();
     this.hide.remove();
     this.root.remove();
     this.onDone();
@@ -1226,10 +1215,7 @@ export function playPlusMoment(id: string, message: string, el: HTMLElement, onD
   return () => m.cancel();
 }
 
-// Starts the large frames loading, so the moment opens on them.
+// Starts its picture loading, so the moment opens on it.
 export function warmPlusMoment(id: string): void {
-  const img = new Image();
-  img.decoding = "async";
-  img.src = bigStickerSrc(id);
+  void fetch(liveStickerSrc(id)).catch(() => {});
 }
-

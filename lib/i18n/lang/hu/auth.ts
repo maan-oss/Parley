@@ -65,7 +65,6 @@ export const hu: Translation<typeof en> = {
   "sim.noPermission": "A Parleynek telefonhozzáférésre van szüksége, hogy lássa, melyik SIM van a telefonban. Engedélyezze, majd próbálja újra.",
   "sim.missingTitle": "Tegye vissza a SIM-kártyát a telefonba",
   "sim.missingBody": "Ez a fiók csak akkor működik, ha a hozzá kötött SIM-kártya a telefonban van. A folytatáshoz tegye vissza.",
-  "sim.watch": "Itt van valami néznivaló addig is.",
   "sim.check": "Újraellenőrzés",
   "session.signedOut": "Az újbóli bejelentkezéshez kapcsolja össze a telefonján lévő Parley alkalmazással.",
   "invited": "Meghívást kaptál. Hozz létre fiókot, vagy jelentkezz be, ha van, és egyenesen oda jutsz.",

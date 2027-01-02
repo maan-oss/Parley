@@ -65,7 +65,6 @@ export const ha: Translation<typeof en> = {
   "sim.noPermission": "Parley yana buƙatar izinin shiga waya don ganin SIM ɗin da ke cikin wannan wayar. Ku ba da izini, sannan ku sake gwadawa.",
   "sim.missingTitle": "Mayar da SIM ɗinku cikin wannan wayar",
   "sim.missingBody": "Wannan asusun yana aiki ne kawai muddin SIM ɗin da aka haɗa shi da shi yana cikin wannan wayar. Ku mayar da SIM ɗin don ci gaba.",
-  "sim.watch": "Ga abin da za ka kalla kafin nan.",
   "sim.check": "Sake dubawa",
   "session.signedOut": "Don sake shiga, ku haɗa shi daga app ɗin Parley a wayarku.",
   "invited": "An gayyace ka. Ƙirƙiri asusu, ko shiga idan kana da shi, za ka tafi can kai tsaye.",

@@ -2522,7 +2522,7 @@ private fun StillSticker(id: String, onClick: () -> Unit) {
     LaunchedEffect(id) {
         bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
             try {
-                val bytes = repo.engine.media("/stickers/still/$id.webp?r=17")
+                val bytes = repo.engine.media("/stickers/still/$id.webp?r=18")
                 android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
             } catch (e: Exception) { null }
         }

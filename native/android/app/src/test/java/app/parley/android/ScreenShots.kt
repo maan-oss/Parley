@@ -1084,7 +1084,7 @@ class ScreenShots {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "Correct horse 7 battery!", "1990-01-01", "AU", "en", null) }
         // The pictures come from the website's own files.
-        runBlocking { listOf("/stickers/still/plus-hi.webp?r=17", "/plus-art/still/colours.webp", "/plus-art/still/lists.webp", "/plus-art/still/pins.webp", "/plus-art/still/looks.webp", "/plus-art/still/wallpapers.webp", "/plus-art/still/bubbles.webp", "/plus-art/still/portrait.webp", "/plus-art/still/moving.webp", "/ringtones/still/lantern.webp").forEach { repo.picture(it, maxSide = 512) } }
+        runBlocking { listOf("/stickers/still/plus-hi.webp?r=18", "/plus-art/still/colours.webp", "/plus-art/still/lists.webp", "/plus-art/still/pins.webp", "/plus-art/still/looks.webp", "/plus-art/still/wallpapers.webp", "/plus-art/still/bubbles.webp", "/plus-art/still/portrait.webp", "/plus-art/still/moving.webp", "/ringtones/still/lantern.webp").forEach { repo.picture(it, maxSide = 512) } }
         compose.setContent {
             ParleyTheme(false) {
                 val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -1118,9 +1118,9 @@ class ScreenShots {
         waitFor("Ravi reads Lena") { ravi.messages(chat, null, 20).any { it.body.contains("Saturday") } }
         ravi.sendText(chat, "Yes! Harbour Kitchen at 7", null)
         waitFor("Ravi's answer") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.mine && !it.waiting } }
-        runBlocking { listOf("/stickers/still/plus-hi.webp?r=17", "/stickers/still/plus-bao-hi.webp?r=17", "/stickers/still/plus-kiko-hi.webp?r=17", "/plus-art/still/lists.webp", "/icon-192.png", "/plus-icons/sunset-192.png", "/plus-icons/tide-192.png", "/plus-icons/ember-192.png").forEach { repo.picture(it, maxSide = 512) } }
+        runBlocking { listOf("/stickers/still/plus-hi.webp?r=18", "/stickers/still/plus-bao-hi.webp?r=18", "/stickers/still/plus-kiko-hi.webp?r=18", "/plus-art/still/lists.webp", "/icon-192.png", "/plus-icons/sunset-192.png", "/plus-icons/tide-192.png", "/plus-icons/ember-192.png").forEach { repo.picture(it, maxSide = 512) } }
         runBlocking { app.parley.android.ui.settings.RING_COVERS.keys.forEach { repo.picture("/ringtones/still/$it.webp", maxSide = 512) } }
-        runBlocking { app.parley.android.ui.thread.Stickers.packs.first { it.id == "ziggy" }.ids.forEach { repo.picture("/stickers/still/$it.webp?r=17", maxSide = 512) } }
+        runBlocking { app.parley.android.ui.thread.Stickers.packs.first { it.id == "ziggy" }.ids.forEach { repo.picture("/stickers/still/$it.webp?r=18", maxSide = 512) } }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.waitForIdle()
         for ((key, name) in listOf("bubbles" to "103-plus-bubbles", "colours" to "104-plus-colours", "portrait" to "106-plus-header", "stickers" to "107-plus-stickers", "ringtones" to "109-plus-ringtones")) {

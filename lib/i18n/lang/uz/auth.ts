@@ -65,7 +65,6 @@ export const uz: Translation<typeof en> = {
   "sim.noPermission": "Shu telefonda qaysi SIM-karta borligini ko‘rish uchun Parleyga telefonga kirish ruxsati kerak. Ruxsat bering va qayta urinib ko‘ring.",
   "sim.missingTitle": "SIM-kartani shu telefonga qaytaring",
   "sim.missingBody": "Bu hisob faqat unga bog‘langan SIM-karta shu telefonda bo‘lgandagina ishlaydi. Davom etish uchun o‘sha SIM-kartani joyiga qo‘ying.",
-  "sim.watch": "Ungacha mana buni tomosha qiling.",
   "sim.check": "Qayta tekshirish",
   "session.signedOut": "Qayta kirish uchun uni telefoningizdagi Parley ilovasidan bog‘lang.",
   "invited": "Siz taklif qilindingiz. Hisob oching yoki bo‘lsa kiring, shunda to‘g‘ri o‘sha yerga o‘tasiz.",

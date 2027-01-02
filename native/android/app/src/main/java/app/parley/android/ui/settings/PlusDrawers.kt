@@ -131,7 +131,7 @@ object PlusDrawers {
         var at by remember { mutableStateOf("ziggy") }
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // The three sets on the app's bar of tabs: tapped, or the lens held and slid to another.
-            app.parley.android.ui.components.Segmented(SETS, at, tall = 48.dp, lead = { id -> SiteArt("/stickers/still/${if (id == "ziggy") "plus-hi" else "plus-$id-hi"}.webp?r=17", Modifier.size(24.dp)) }) { at = it }
+            app.parley.android.ui.components.Segmented(SETS, at, tall = 48.dp, lead = { id -> SiteArt("/stickers/still/${if (id == "ziggy") "plus-hi" else "plus-$id-hi"}.webp?r=18", Modifier.size(24.dp)) }) { at = it }
             Crossfade(at, animationSpec = tween(300), label = "set") { set ->
                 val ids = app.parley.android.ui.thread.Stickers.packs.firstOrNull { it.id == set }?.ids.orEmpty()
                 Column(
@@ -140,7 +140,7 @@ object PlusDrawers {
                 ) {
                     ids.chunked(4).forEach { row ->
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            row.forEach { id -> SiteArt("/stickers/still/$id.webp?r=17", Modifier.weight(1f).aspectRatio(1f).padding(4.dp)) }
+                            row.forEach { id -> SiteArt("/stickers/still/$id.webp?r=18", Modifier.weight(1f).aspectRatio(1f).padding(4.dp)) }
                         }
                     }
                 }

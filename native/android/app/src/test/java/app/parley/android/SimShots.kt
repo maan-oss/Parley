@@ -10,7 +10,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
+import android.graphics.Bitmap
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.parley.android.data.Sim
 import app.parley.android.data.SimCheck
@@ -114,7 +119,6 @@ class SimShots {
         until("covered as the clock runs out") { SimCheck.covered }
         check(SimCheck.covered) { "covered after three days" }
         settle()
-        check(seen("Here’s something to watch while you do.")) { "the film's line" }
         shot("904-sim-cover")
         // Another SIM in its place: the password takes it on.
         here = listOf(airtel)
@@ -149,12 +153,31 @@ class SimShots {
             check(free.size == 8 && free.sumOf { it.stickers.size } == 84) { "${free.size} packs" }
             for (st in free.flatMap { it.stickers }) {
                 check(app.parley.android.data.t("media.sticker.name." + st.name) != "media.sticker.name." + st.name) { "${st.name} has a name" }
-                for (f in listOf("/stickers/${st.id}.webp?r=17", "/stickers/still/${st.id}.webp?r=17")) check(repo.engine.media(f).size > 1000) { f }
+                for (f in listOf("/stickers/${st.id}.webp?r=18", "/stickers/still/${st.id}.webp?r=18", "/stickers/live/${st.id}.webp?r=18")) check(repo.engine.media(f).size > 1000) { f }
             }
         }
         compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) { app.parley.android.ui.thread.StickerPage(onPick = {}, onCreate = {}, playing = false) } } }
         settle(6000)
         shot("905-stickers")
         for (k in 1..4) { compose.onRoot().performTouchInput { swipeUp(durationMillis = 500) }; settle(3000); shot("905-stickers-$k") }
+    }
+
+    /** A sticker as the chat and the panel show it: fetched, then drawn anew for every moment of the clock, an 1/120 s step included. */
+    @Test @Config(sdk = [35], qualifiers = "w393dp-h852dp-xxhdpi")
+    fun stickerMoves() {
+        runBlocking { ParleyApp.instance.repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), pw, "1995-05-05", "AU", "en", null) }
+        val tick = androidx.compose.runtime.mutableLongStateOf(1L)
+        val m = androidx.compose.ui.Modifier
+        compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(m.fillMaxSize()) { app.parley.android.ui.thread.StickerArtwork("waddle-dancing", tick, m.size(150.dp), side = 150.dp) } } }
+        settle(6000)
+        fun look(at: Long): Bitmap { tick.longValue = 1L + at; settle(300); return compose.onRoot().captureToImage().asAndroidBitmap() }
+        fun far(a: Bitmap, b: Bitmap): Int { var n = 0; for (x in 0 until 450) for (y in 0 until 450) if (a.getPixel(x, y) != b.getPixel(x, y)) n++; return n }
+        val rest = look(0)
+        val next = look(400_000_000L)
+        val step = look(408_333_333L)
+        check(far(rest, next) > 5000) { "it moves: ${far(rest, next)}" }
+        check(far(next, step) > 500) { "and on each frame of a 120 Hz screen: ${far(next, step)}" }
+        check(far(rest, look(app.parley.android.ui.thread.StickerRig.LOOP_NANOS)) < 50) { "and comes back to where it began" }
+        shot("907-sticker-live")
     }
 }

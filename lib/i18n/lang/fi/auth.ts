@@ -65,7 +65,6 @@ export const fi: Translation<typeof en> = {
   "sim.noPermission": "Parley tarvitsee puhelimen käyttöoikeuden nähdäkseen, mikä SIM-kortti tässä puhelimessa on. Salli se ja yritä uudelleen.",
   "sim.missingTitle": "Laita SIM-kortti takaisin tähän puhelimeen",
   "sim.missingBody": "Tämä tili toimii vain, kun siihen yhdistetty SIM-kortti on tässä puhelimessa. Laita kortti takaisin jatkaaksenne.",
-  "sim.watch": "Tässä on jotain katsottavaa sillä aikaa.",
   "sim.check": "Tarkista uudelleen",
   "session.signedOut": "Kirjautuaksenne uudelleen sisään yhdistäkää se puhelimenne Parley-sovelluksesta.",
   "invited": "Sinut on kutsuttu. Luo tili tai kirjaudu sisään, jos sinulla on tili, niin pääset suoraan perille.",

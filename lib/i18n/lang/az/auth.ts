@@ -65,7 +65,6 @@ export const az: Translation<typeof en> = {
   "sim.noPermission": "Parley-nin bu telefonda hansı SIM olduğunu görməsi üçün telefona giriş lazımdır. İcazə verin, sonra yenidən cəhd edin.",
   "sim.missingTitle": "SIM kartınızı bu telefona qaytarın",
   "sim.missingBody": "Bu hesab yalnız ona bağlı SIM bu telefonda olduqda işləyir. Davam etmək üçün həmin SIM-i geri qoyun.",
-  "sim.watch": "O vaxta qədər baxmaq üçün bir şey.",
   "sim.check": "Yenidən yoxlayın",
   "session.signedOut": "Yenidən daxil olmaq üçün onu telefonunuzdakı Parley tətbiqindən bağlayın.",
   "invited": "Siz dəvətlisiniz. Hesab yaradın və ya hesabınız varsa daxil olun, birbaşa ora keçəcəksiniz.",

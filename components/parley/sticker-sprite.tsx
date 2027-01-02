@@ -1,11 +1,11 @@
 "use client";
 
-// Drawn art that moves (a built-in sticker, lib/stickers.ts, or a picture of Parley Plus's, plus-art.ts): its first frame as
+// Drawn art that moves. A built-in sticker (StickerSprite) is drawn live; a picture of Parley Plus's (plus-art.ts) is its first frame as
 // a picture, and, while it plays, its frames stepping through a window over it, the whole of it carried by its motion
 // (app/globals.css, .stk-*). The frames take over from the picture only once they have loaded, so it never blinks as it
 // starts. A leaf: React, the class helper and the sticker list only.
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { stickerSrc, type PackSticker, type StickerMotion } from "@/lib/stickers";
 
@@ -105,7 +105,35 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
   );
 }
 
+// A built-in sticker: its still, and while it plays, itself drawn live on every frame the screen shows (lib/sticker-live.ts). The
+// still gives way only once the first live frame, the same pose, is there.
 export function StickerSprite({ sticker, playing, alt = "", className }: { sticker: PackSticker; playing: boolean; alt?: string; className?: string }) {
-  const art: SpriteArt = { key: sticker.id, src: stickerSrc(sticker.id), still: stickerSrc(sticker.id, true), frames: sticker.frames, motion: sticker.motion, sticker: true };
-  return <ArtSprite art={art} playing={playing} alt={alt} className={className} />;
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [live, setLive] = useState<string | null>(null);
+  const [was, setWas] = useState(playing);
+  if (was !== playing) {
+    setWas(playing);
+    if (!playing) setLive(null);
+  }
+  useEffect(() => {
+    const el = canvas.current;
+    if (!playing || !el) return;
+    let stop: (() => void) | null = null;
+    let gone = false;
+    void import("@/lib/sticker-live").then((m) => {
+      if (!gone) stop = m.playSticker(el, sticker.id, () => setLive(sticker.id));
+    });
+    return () => {
+      gone = true;
+      stop?.();
+    };
+  }, [playing, sticker.id]);
+  const ready = playing && live === sticker.id;
+  return (
+    <span role={alt ? "img" : undefined} aria-label={alt || undefined} data-sticker-id={sticker.id} data-playing={playing ? "" : undefined} data-live={ready ? "" : undefined} className={cn("relative block aspect-square select-none [-webkit-touch-callout:none]", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={stickerSrc(sticker.id, true)} alt="" draggable={false} decoding="async" fetchPriority="high" className={cn("absolute inset-0 block size-full", ready && "opacity-0")} />
+      {playing && <canvas ref={canvas} aria-hidden className={cn("absolute inset-0 block size-full", !ready && "invisible")} />}
+    </span>
+  );
 }

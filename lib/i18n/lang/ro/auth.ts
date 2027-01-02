@@ -65,7 +65,6 @@ export const ro: Translation<typeof en> = {
   "sim.noPermission": "Parley are nevoie de acces la telefon ca să vadă ce cartelă SIM se află în el. Permiteți accesul și încercați din nou.",
   "sim.missingTitle": "Puneți cartela SIM înapoi în acest telefon",
   "sim.missingBody": "Acest cont funcționează doar cât timp cartela SIM de care este legat se află în acest telefon. Puneți cartela SIM înapoi ca să continuați.",
-  "sim.watch": "Iată ceva de urmărit între timp.",
   "sim.check": "Verificați din nou",
   "session.signedOut": "Ca să intrați din nou, conectați-l din aplicația Parley de pe telefon.",
   "invited": "Ești invitat. Creează un cont sau conectează-te dacă ai unul și vei ajunge direct acolo.",

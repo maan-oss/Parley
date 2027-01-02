@@ -65,7 +65,6 @@ export const zhCN: Translation<typeof en> = {
   "sim.noPermission": "Parley 需要电话权限，才能查看这部手机中装的是哪张 SIM 卡。请允许后重试。",
   "sim.missingTitle": "请把 SIM 卡装回这部手机",
   "sim.missingBody": "此账号只有在所绑定的 SIM 卡装在这部手机中时才能使用。请装回该 SIM 卡后继续。",
-  "sim.watch": "这段时间，先看看这个吧。",
   "sim.check": "重新检查",
   "session.signedOut": "要重新登录，请在手机上的 Parley 应用中关联此浏览器。",
   "invited": "你收到了邀请。创建账号，或者已有账号就登录，即可直接前往。",

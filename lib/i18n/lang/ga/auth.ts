@@ -65,7 +65,6 @@ export const ga: Translation<typeof en> = {
   "sim.noPermission": "Teastaíonn rochtain ar an nguthán ó Parley le feiceáil cén SIM atá sa ghuthán seo. Ceadaigh é, ansin bain triail eile as.",
   "sim.missingTitle": "Cuir do SIM ar ais sa ghuthán seo",
   "sim.missingBody": "Ní oibríonn an cuntas seo ach nuair atá an SIM a bhfuil sé ceangailte leis sa ghuthán seo. Cuir an SIM sin ar ais chun leanúint ar aghaidh.",
-  "sim.watch": "Seo rud le féachaint air idir an dá linn.",
   "sim.check": "Seiceáil arís",
   "session.signedOut": "Chun logáil isteach arís, nasc é ón aip Parley ar do ghuthán.",
   "invited": "Tá cuireadh agat. Déan cuntas, nó sínigh isteach má tá ceann agat, agus rachaidh tú díreach ann.",
