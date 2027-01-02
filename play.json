@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.35.0",
-  "code": 57,
+  "name": "2.35.1",
+  "code": 58,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• Money is simpler: the amount stays in view and shares always add up\n• Plan and money drawers match the app\n• Colours and backgrounds you pick change every chat\n• New banners and photos show at once\n• Switch cameras while recording a round video\n• Edit, delete or undo your channel comments\n• Lots of fixes"
+    "en-GB": "• Custom amounts: set exactly what each person owes, or pay back any amount\n• Money is simpler: the amount stays in view and shares always add up\n• Plan and money drawers match the app\n• Colours and backgrounds you pick change every chat\n• New banners and photos show at once\n• Switch cameras while recording a round video\n• Edit, delete or undo your channel comments\n• Lots of fixes"
   }
 }
