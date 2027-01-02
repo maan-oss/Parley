@@ -126,13 +126,14 @@ try {
   await A.locator("[data-money-more]").click();
   await A.locator("[data-bill-payer]").click();
   log((await A.locator("[data-bill-payer=me]").count()) === 0, "Ben paid this one");
-  await A.locator("[data-bill-way=custom]").click();
-  await A.locator('[data-key="3"]').click();
-  await A.waitForTimeout(700);
-  log(/3/.test((await A.locator("[data-bill-share]").nth(1).getAttribute("aria-label")) + (await A.locator("[data-bill-share]").nth(0).getAttribute("aria-label"))) && (await A.locator("[data-bill-way=custom]").getAttribute("aria-checked")) === "true", "any amount: theirs is typed", await A.locator("[data-bill-share]").evaluateAll((l) => l.map((x) => x.getAttribute("aria-label")).join(", ")));
   await A.locator("[data-bill-way=full]").click();
   await AUD(A);
   await type(A, ["1", "0"]);
+  await A.locator("[data-bill-way=custom]").click();
+  await A.locator('[data-key="3"]').click();
+  await A.waitForTimeout(700);
+  log(/\$3(?!\d)/.test((await A.locator("[data-bill-share]").nth(1).getAttribute("aria-label")) + (await A.locator("[data-bill-share]").nth(0).getAttribute("aria-label"))) && (await A.locator("[data-bill-way=custom]").getAttribute("aria-checked")) === "true", "any amount: theirs is typed", await A.locator("[data-bill-share]").evaluateAll((l) => l.map((x) => x.getAttribute("aria-label")).join(", ")));
+  await A.locator("[data-bill-way=full]").click();
   await A.locator("[data-expense=what]").fill("Taxi");
   await shot(A, "09-he-paid");
   await A.locator("[data-expense-save]").click();
