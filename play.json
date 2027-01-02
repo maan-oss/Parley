@@ -1,12 +1,12 @@
 {
   "package": "app.parley.messenger",
   "track": "alpha",
-  "name": "2.32.0",
-  "code": 54,
+  "name": "2.33.0",
+  "code": 55,
   "keep": [
     9
   ],
   "notes": {
-    "en-GB": "• India: an account with an Indian number now works with the SIM in your phone, as the new rules ask. Parley asks for phone access to check it\n• Clearer terms, privacy and complaints pages\n• Fixes"
+    "en-GB": "• Every sticker redrawn, much sharper, and moving as smoothly as your screen can show\n• 48 new stickers: Biscuit, Boo, Waddle and Avo\n• The whole app uses your screen's fastest speed, up to 120 a second\n• India: a countdown shows how long you have to put your SIM back\n• Fixes"
   }
 }
