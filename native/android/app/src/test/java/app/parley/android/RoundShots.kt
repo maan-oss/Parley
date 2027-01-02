@@ -130,8 +130,8 @@ class RoundShots {
         val send = compose.onAllNodesWithText(t("thread.composer.send")).onLast().fetchSemanticsNode().boundsInRoot
         check(box("bill-amount").top > 0 && box("bill-amount").height > 20 && send.bottom < tall && send.height > 20) { "amount ${box("bill-amount")}, send $send of $tall" }
         tap(compose.onNodeWithTag("bill-full")); settle(600); tap(compose.onNodeWithTag("bill-payer")); settle(700); shot(d + "add-full")
-        tap(compose.onNodeWithTag("bill-owes")); settle(300); tapAll("12"); settle(600); shot(d + "add-part")
-        tap(compose.onNodeWithTag("bill-amount")); settle(500); tap(compose.onNodeWithTag("bill-payer")); settle(300)
+        tap(compose.onNodeWithTag("bill-custom")); settle(700); shot(d + "add-custom"); tapAll("12"); settle(600); shot(d + "add-part")
+        tap(compose.onNodeWithTag("bill-amount")); settle(500); tap(compose.onNodeWithTag("bill-payer")); settle(600); compose.onAllNodesWithText("$12", substring = true, useUnmergedTree = true).onLast(); shot(d + "add-swapped")
         compose.onAllNodesWithContentDescription(t("chats.plan.costWhat")).onLast().performTextInput("Dinner"); settle(600); keys(900); settle(900); shot(d + "add-words"); keys(0); settle(900); shot(d + "add-back")
         tap(compose.onAllNodesWithText(t("thread.composer.send")).onLast()); settle(2500); shot(d + "money-one")
         for ((i, c) in listOf(1 to 6200L, 2 to -3100L, 3 to 1500L)) { val meId = repo.me.value!!.id
@@ -139,8 +139,10 @@ class RoundShots {
         settle(4500); shot(d + "money-all")
         compose.onAllNodesWithTag("money-bubble").onFirst().performTouchInput { down(center) }; settle(900); compose.onAllNodesWithTag("money-bubble").onFirst().performTouchInput { up() }; settle(700); shot(d + "money-held")
         tap(compose.onAllNodesWithText(t("chats.money.settle")).onLast()); settle(1500); shot(d + "settle")
+        tap(compose.onNodeWithTag("pay-custom")); settle(600); shot(d + "settle-custom"); tapAll("17.5"); settle(600); shot(d + "settle-typed")
+        compose.onAllNodesWithText("17.50", substring = true).onLast().assertExists()
         compose.runOnUiThread { Sheets.clear() }; settle(500)
-        compose.runOnUiThread { app.parley.android.ui.thread.billSheet(g, ids) }; settle(1500); tapAll("100"); settle(500); shot(d + "split-group")
+        compose.runOnUiThread { app.parley.android.ui.thread.billSheet(g, ids) }; settle(1500); tapAll("100"); settle(500); shot(d + "split-group"); if (d != "small-") { tap(compose.onNodeWithTag("bill-custom")); settle(500); tapAll("40"); settle(600); shot(d + "split-custom"); tap(compose.onNodeWithTag("bill-total")); settle(500) }
         val s2 = compose.onAllNodesWithText(t("thread.composer.send")).onLast().fetchSemanticsNode().boundsInRoot
         check(box("bill-amount").top > 0 && s2.bottom < tall) { "group: amount ${box("bill-amount")}, send $s2 of $tall" }
         compose.runOnUiThread { Sheets.clear() }; settle(500)
