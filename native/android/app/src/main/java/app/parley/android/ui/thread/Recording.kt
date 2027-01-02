@@ -496,8 +496,8 @@ internal fun TakeReview(s: RecordState, totalMs: Long, playing: Boolean, at: Flo
 internal fun VoiceReview(s: RecordState, take: VoiceTake, modifier: Modifier = Modifier) {
     val c = P.colors
     val total by take.elapsedMs.collectAsState()
-    val now by VoicePlayer.now.collectAsState()
     val id = "take:" + s.chatId
+    val now by VoicePlayer.nowFor(id)
     val bars = remember(total) { app.parley.android.data.waveOf(take.levels, 72).map { it.toFloat() } }
     val file = remember(total) { arrayOfNulls<java.io.File>(1) }
     androidx.compose.runtime.DisposableEffect(total) { onDispose { if (VoicePlayer.now.value?.id == id) VoicePlayer.stop(); file[0]?.delete() } }

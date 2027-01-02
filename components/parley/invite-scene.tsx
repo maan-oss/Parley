@@ -92,6 +92,7 @@ export function InviteScene({ look, cover, photo, openedAt, still, small, tosses
     let t = 40;
     let sharp = Math.min(small ? 1.5 : 2, window.devicePixelRatio || 1);
     let slow = 0;
+    let lazy = false;
     let seen = true;
     const tilt: [number, number] = [0, 0];
     const art: Art = {};
@@ -141,19 +142,20 @@ export function InviteScene({ look, cover, photo, openedAt, still, small, tosses
     const tick = (now: number) => {
       raf = 0;
       if (gone) return;
-      // A tile on a shelf of a dozen is drawn at half the rate: they are small, and all alive at once.
-      if (small && last && now - last < 30) { raf = requestAnimationFrame(tick); return; }
+      // A shelf of a dozen tiles, all alive at once, is drawn at half the rate on a device that can't keep up with them.
+      if (lazy && last && now - last < 30) { raf = requestAnimationFrame(tick); return; }
       const dt = last ? (now - last) / 1000 : 1 / 60;
       last = now;
       t += Math.min(0.1, dt);
       if (!small) for (const [i, to] of [lean.x, lean.y].entries()) tilt[i] += (to - tilt[i]) * Math.min(1, dt * 5);
       paint(now);
       // A phone that can't keep up is given fewer dots to draw, not fewer frames.
-      slow = !small && dt > 0.024 && dt < 0.2 ? slow + 1 : Math.max(0, slow - 0.5);
+      slow = !lazy && dt > 0.024 && dt < 0.2 ? slow + 1 : Math.max(0, slow - 0.5);
       if (slow > 24) {
         slow = 0;
+        if (small) lazy = true;
         // And the frost of the tiles over it, which is worked out again for every frame, goes first (globals.css).
-        if (!document.documentElement.dataset.sceneSlow) document.documentElement.dataset.sceneSlow = "1";
+        else if (!document.documentElement.dataset.sceneSlow) document.documentElement.dataset.sceneSlow = "1";
         else sharp = Math.max(1, sharp - 0.5);
       }
       if (seen && !document.hidden) raf = requestAnimationFrame(tick);

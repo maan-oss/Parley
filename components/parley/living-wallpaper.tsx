@@ -10,12 +10,11 @@ import type { LivingScene } from "./living-scene";
 // Blossom's branch, stars twinkling over Nocturne's lake, sun glinting on Lagoon's shallows, motes floating in Moss's light,
 // and Dawn's sun breathing with light rising from the hills. The painting stays what you see; the motion only adds to it.
 //
-// Kept light: the drawing is small dots and petals on a canvas at most 1.5 times the screen's pixels, at most 30 frames a
-// second, and not at all while the chat is out of sight or the tab is in the background. With Reduce motion or Power saving
+// Kept light: the drawing is small dots and petals on a canvas at most 1.5 times the screen's pixels, on every frame the
+// screen shows (every other one on a device that can't draw it in time), and not at all while the chat is out of sight or the tab is in the background. With Reduce motion or Power saving
 // on, the painting holds still and nothing moves over it.
 
 type Mote = { x: number; y: number; vx: number; vy: number; r: number; a: number; ph: number; sp: number; rot: number };
-const FRAME_MS = 1000 / 30;
 
 // A soft round glow of one colour, drawn once and stamped for every spark and mote.
 const sprites = new Map<string, HTMLCanvasElement>();
@@ -178,10 +177,14 @@ export function LivingWallpaper({ scene, still: stillAsked, paused = false, clas
     const start = performance.now();
     let raf = 0;
     let last = 0;
+    let cost = 0;
+    let odd = false;
     let seen = true;
     const frame = (now: number) => {
       raf = 0;
-      if (now - last >= FRAME_MS - 2) {
+      odd = !odd;
+      if (still || cost < 5 || odd) {
+        const began = performance.now();
         const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
         last = now;
         const box = canvas.getBoundingClientRect();
@@ -193,6 +196,7 @@ export function LivingWallpaper({ scene, still: stillAsked, paused = false, clas
         }
         if (still) g.clearRect(0, 0, w, h);
         else drawScene(g, scene, motes, r, (now - start) / 1000, dt, w, h, k);
+        cost += (performance.now() - began - cost) * 0.05;
       }
       if (!still) loop();
     };

@@ -302,6 +302,9 @@ internal fun takenHere(uri: Uri): Long? = if (uri.scheme == "file") Regex("take-
 @Composable
 internal fun PlanCamera(room: Int, onClose: () -> Unit, onDone: (List<Uri>) -> Unit) {
     androidx.compose.ui.window.Dialog(onClose, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        // Its own window: it asks for the screen's fastest too.
+        val own = (androidx.compose.ui.platform.LocalView.current.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window
+        LaunchedEffect(own) { own?.let { app.parley.android.ui.theme.FastScreen.ask(it, !app.parley.android.ui.theme.PowerSave.on) } }
         CompositionLocalProvider(LocalPalette provides Dark) { CameraPage(room, onClose, onDone) }
     }
 }

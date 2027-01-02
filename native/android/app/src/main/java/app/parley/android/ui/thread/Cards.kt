@@ -237,7 +237,7 @@ internal fun songIn(metaJson: String): Song? {
 @Composable
 internal fun SongFile(m: MessageRow, song: Song, modifier: Modifier = Modifier, stamp: @Composable () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val now by VoicePlayer.now.collectAsState()
+    val now by VoicePlayer.nowFor(m.id)
     val mine = now?.takeIf { it.id == m.id }
     val media = m.media.first()
     val cover = remember(song.art) { runCatching { android.util.Base64.decode(song.art.substringAfter(","), android.util.Base64.DEFAULT).let { android.graphics.BitmapFactory.decodeByteArray(it, 0, it.size) } }.getOrNull() }

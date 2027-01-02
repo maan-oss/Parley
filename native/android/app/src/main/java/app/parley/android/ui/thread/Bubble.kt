@@ -681,7 +681,7 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
     val song = remember(m.metaJson) { songIn(m.metaJson) }
     if (song != null) return SongFile(m, song) { MetaRow(time, Color.White.copy(alpha = 0.7f), ticks, false) }
     val context = androidx.compose.ui.platform.LocalContext.current
-    val now by app.parley.android.data.VoicePlayer.now.collectAsState()
+    val now by app.parley.android.data.VoicePlayer.nowFor(m.id)
     val mine = now?.id == m.id
     val media = m.media.first()
     val wave = remember(m.metaJson) {

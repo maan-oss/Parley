@@ -263,15 +263,21 @@ function ChannelVideo({ src, label }: { src: string; label: string }) {
         playsInline
         preload="metadata"
         className="mx-auto max-h-[560px] w-full object-contain"
-        onTimeUpdate={(e) => {
+        onPlay={(e) => {
+          // On every frame while it plays, so the line glides.
           const v = e.currentTarget;
-          if (bar.current && Number.isFinite(v.duration)) bar.current.style.width = `${(v.currentTime / v.duration) * 100}%`;
+          const follow = () => {
+            if (v.paused || !v.isConnected) return;
+            if (bar.current && v.duration > 0) bar.current.style.transform = `scaleX(${v.currentTime / v.duration})`;
+            requestAnimationFrame(follow);
+          };
+          follow();
         }}
       />
       <span className="absolute end-3 bottom-3 grid size-9 place-items-center rounded-full glass-clear text-white" title={t(muted ? "calls.control.unmute" : "calls.control.mute")}>
         {muted ? <VolumeX size={18} strokeWidth={2} aria-hidden /> : <Volume2 size={18} strokeWidth={2} aria-hidden />}
       </span>
-      <span ref={bar} aria-hidden className="absolute bottom-0 left-0 h-[3px] bg-white/85 transition-[width] duration-200 ease-linear" style={{ width: 0 }} />
+      <span ref={bar} aria-hidden className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-white/85" style={{ transform: "scaleX(0)" }} />
     </button>
   );
 }

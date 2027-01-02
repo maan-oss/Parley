@@ -108,8 +108,10 @@ class MainActivity : ComponentActivity() {
     override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent?): Boolean =
         if ((keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP) && app.parley.android.calls.Ringer.hush()) true else super.onKeyDown(keyCode, event)
 
+    private var fast = true
     override fun onStart() {
         super.onStart()
+        app.parley.android.ui.theme.FastScreen.ask(window, fast)
         app.parley.android.data.AppLock.back()
     }
 
@@ -152,6 +154,9 @@ class MainActivity : ComponentActivity() {
             // recent apps. A view once photo makes it secure for itself, and leaves it so when this is on.
             val secure = settings.optBoolean("blockScreenshots")
             app.parley.android.ui.theme.PowerSave.Follow(settings)
+            val saving = app.parley.android.ui.theme.PowerSave.on
+            val shape = androidx.compose.ui.platform.LocalConfiguration.current
+            LaunchedEffect(saving, shape) { fast = !saving; app.parley.android.ui.theme.FastScreen.ask(window, fast) }
             // Remove old media (Your data): once Parley has settled after it opens, then once a day while it stays open.
             val cleanup = settings.optString("mediaCleanup", "off")
             LaunchedEffect(cleanup) {

@@ -145,13 +145,12 @@ internal fun InviteLayer(invite: Invite, modifier: Modifier = Modifier, small: B
                     lean.follow(dt.toFloat())
                     if (invite.tosses.isNotEmpty()) invite.tosses.removeAll { invite.clock - it.at > 2.7 }
                     // A phone that can't keep up draws it every other frame from then on, evenly, and has the rest of its time for the page.
-                    slow = if (!small && dt > 0.024 && dt < 0.2) slow + 1f else (slow - 0.5f).coerceAtLeast(0f)
+                    slow = if (dt > 0.024 && dt < 0.2) slow + 1f else (slow - 0.5f).coerceAtLeast(0f)
                     if (slow > 24f) halved = true
                 }
                 last = now
             }
-            // (And a tile on a shelf of a dozen always: they are small, and all alive at once.)
-            if (halved || small) withFrameNanos { }
+            if (halved) withFrameNanos { }
         }
     }
     androidx.compose.foundation.Canvas(modifier.fillMaxSize().onSizeChanged { room = it }.clipToBounds().graphicsLayer { alpha = 1f - away() * 0.75f }) {

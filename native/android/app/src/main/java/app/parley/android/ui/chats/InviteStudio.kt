@@ -397,7 +397,7 @@ internal object InviteStudio {
             val p = player ?: return@LaunchedEffect
             if (!playing) { p.pause(); return@LaunchedEffect }
             p.seekTo((start * 1000).toLong()); p.play()
-            while (true) { delay(33); at = p.currentPosition / 1000.0; if (at >= start + span || p.playbackState == androidx.media3.common.Player.STATE_ENDED) p.seekTo((start * 1000).toLong()) }
+            while (true) { app.parley.android.ui.theme.FastScreen.frame(); at = p.currentPosition / 1000.0; if (at >= start + span || p.playbackState == androidx.media3.common.Player.STATE_ENDED) p.seekTo((start * 1000).toLong()) }
         }
         Column(Modifier.fillMaxWidth().glass(P.colors, RoundedCornerShape(22.dp)).padding(14.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

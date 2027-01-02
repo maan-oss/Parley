@@ -821,7 +821,7 @@ private fun AudioRow(file: File, name: String) {
     LaunchedEffect(playing) {
         while (playing) {
             player?.let { p -> if (p.duration > 0) at = p.currentPosition.toFloat() / p.duration }
-            delay(120)
+            app.parley.android.ui.theme.FastScreen.frame()
         }
     }
     Row(Modifier.width(240.dp).padding(4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -16,6 +16,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -58,6 +60,13 @@ object VoicePlayer {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main + app.parley.android.data.steady)
     private val _now = MutableStateFlow<Playing?>(null)
     val now: StateFlow<Playing?> = _now.asStateFlow()
+    /** The same for one message: as it moves, frame by frame, while it is the one; while it is another, only that something plays. */
+    @androidx.compose.runtime.Composable
+    fun nowFor(id: String): androidx.compose.runtime.State<Playing?> {
+        val seen = androidx.compose.runtime.remember(id) { now.map { if (it == null || it.id == id) it else OTHER }.distinctUntilChanged() }
+        return seen.collectAsState(now.value.let { if (it == null || it.id == id) it else OTHER })
+    }
+    private val OTHER = Playing("", 0f, true, false, 0)
     /** The message playing, for the player at the top (MiniPlayer.kt); null for a recording being listened to before it goes. */
     var message by androidx.compose.runtime.mutableStateOf<uniffi.parley_core.MessageRow?>(null)
         private set
@@ -253,7 +262,7 @@ object VoicePlayer {
                 if (p.currentPosition >= until) { p.pause(); p.seekTo(0); pause(); break }
                 _now.value = cur.copy(progress = (p.currentPosition.toFloat() / total(p)).coerceIn(0f, 1f), positionMs = p.currentPosition.toInt(), playing = p.playWhenReady)
                 if (!p.playWhenReady) break
-                delay(40)
+                app.parley.android.ui.theme.FastScreen.frame()
             }
         }
     }

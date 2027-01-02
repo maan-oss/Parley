@@ -79,7 +79,7 @@ internal fun NoteBubble(m: MessageRow, time: String, maxWidth: Dp, header: (@Com
     val context = LocalContext.current
     val repo = ParleyApp.instance.repo
     val media = m.media.first()
-    val now by VoicePlayer.now.collectAsState()
+    val now by VoicePlayer.nowFor(m.id)
     val mine = now?.id == m.id
     val still = LocalReduceMotion.current
     val rest = minOf(maxWidth, 208.dp)

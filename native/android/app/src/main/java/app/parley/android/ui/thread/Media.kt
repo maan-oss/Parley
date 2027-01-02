@@ -534,8 +534,8 @@ fun OnceViewer(messageId: String, kind: String, onClose: () -> Unit) {
 /** Something said, to be heard this once: a round that breathes with it (or its picture), its ring going round. At its end it is gone. */
 @Composable
 private fun OnceSaid(id: String, f: java.io.File, note: Boolean, onEnd: () -> Unit) {
-    val now by app.parley.android.data.VoicePlayer.now.collectAsState()
     val key = "once:$id"
+    val now by app.parley.android.data.VoicePlayer.nowFor(key)
     var begun by remember { mutableStateOf(false) }
     LaunchedEffect(f) { app.parley.android.data.VoicePlayer.listen(key, f, 0); begun = true }
     DisposableEffect(f) { onDispose { if (app.parley.android.data.VoicePlayer.now.value?.id == key) app.parley.android.data.VoicePlayer.stop() } }

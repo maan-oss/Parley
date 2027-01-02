@@ -64,7 +64,7 @@ object MiniPlayer {
     /** While a chat's message plays and that chat isn't the page in front. */
     @Composable
     fun shown(): Boolean {
-        val now by VoicePlayer.now.collectAsState()
+        val now by VoicePlayer.nowFor("")
         val m = VoicePlayer.message ?: return false
         if (now == null || !VoicePlayer.spoken(m)) return false
         val top = Navigator.here?.get()?.stack?.lastOrNull()

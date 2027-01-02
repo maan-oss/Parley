@@ -863,8 +863,22 @@ interface Playback {
 const STOPPED: Playback = { playing: false, at: 0, length: 0, muted: false };
 
 // A video's own controls, under it: play or pause, where it is, the bar to move through it, and the sound.
-function VideoBar({ play, onToggle, onSeek, onMute }: { play: Playback; onToggle: () => void; onSeek: (to: number) => void; onMute: () => void }) {
+function VideoBar({ video, play: told, onToggle, onSeek, onMute }: { video: RefObject<HTMLVideoElement | null>; play: Playback; onToggle: () => void; onSeek: (to: number) => void; onMute: () => void }) {
   const { t, locale, dir } = useI18n();
+  // The element says where it is four times a second; while it plays, the bar asks it on every frame, so it glides.
+  const [at, setAt] = useState<number | null>(null);
+  useEffect(() => {
+    if (!told.playing) return;
+    let raf = requestAnimationFrame(function tick() {
+      setAt(video.current?.currentTime ?? null);
+      raf = requestAnimationFrame(tick);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      setAt(null);
+    };
+  }, [told.playing, video]);
+  const play = at === null ? told : { ...told, at };
   return (
     <div dir="ltr" className="pointer-events-auto flex items-center gap-1.5">
       <ViewerButton label={play.playing ? t("media.viewer.pause") : t("media.viewer.play")} onClick={onToggle}>
@@ -1579,7 +1593,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
           {/* A loop plays by itself, silent, with no bar: a tap on the picture pauses it, and its play button shows when it stops. */}
           {video && !item.gif && (
             <div className="mb-2.5 w-full px-3">
-              <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
+              <VideoBar video={videoRef} play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
             </div>
           )}
           {count > 1 && (
@@ -1806,7 +1820,7 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
         <div className="mx-auto flex w-full max-w-[720px] flex-col items-center gap-2.5 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
           {kind === "video" && (
             <div className="w-full">
-              <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
+              <VideoBar video={videoRef} play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
             </div>
           )}
           <p className="px-3 text-center text-[13px] text-balance text-white/75 [&>svg]:me-2 [&>svg]:inline-block [&>svg]:align-[-3px]">

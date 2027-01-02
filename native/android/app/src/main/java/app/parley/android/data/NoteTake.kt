@@ -237,7 +237,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
                 elapsedMs.value = ms.coerceAtMost(MAX_MS)
                 if (pretending) level.value = 0.45f + 0.35f * kotlin.math.sin(ms / 130f)
                 if (ms >= MAX_MS) { pause(); onFull(); break }
-                delay(33)
+                app.parley.android.ui.theme.FastScreen.frame()
             }
         }
         pretendFile = f
@@ -368,7 +368,7 @@ class NoteTake private constructor(private val context: Context, chatId: String)
             while (isActive && player === p) {
                 at = ((pieces.take(p.currentMediaItemIndex).sumOf { it.ms } + p.currentPosition) / before.coerceAtLeast(1).toFloat()).coerceIn(0f, 1f)
                 if (at >= bounds.second || at < bounds.first - 0.02f) seek(bounds.first)
-                delay(33)
+                app.parley.android.ui.theme.FastScreen.frame()
             }
         }
     }

@@ -195,8 +195,16 @@ export function SongFile({ m, song, stamp }: { m: Message; song: Song; stamp: Re
     if (!audio.current) {
       const a = new Audio(m.meta.src);
       a.onloadedmetadata = () => Number.isFinite(a.duration) && a.duration > 0 && setLength(a.duration);
-      a.ontimeupdate = () => a.duration > 0 && setProgress(a.currentTime / a.duration);
-      a.onplay = () => setPlaying(true);
+      // On every frame while it plays, so its line glides.
+      const follow = () => {
+        if (a.paused || a.ended) return;
+        if (a.duration > 0) setProgress(a.currentTime / a.duration);
+        requestAnimationFrame(follow);
+      };
+      a.onplay = () => {
+        setPlaying(true);
+        follow();
+      };
       a.onpause = () => setPlaying(false);
       a.onended = () => {
         setPlaying(false);
