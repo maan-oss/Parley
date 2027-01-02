@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -200,7 +201,7 @@ internal fun SimCard(modifier: Modifier) {
     }
 }
 
-/** Parley's own short film (design/sim-film): the phone that fell asleep without its SIM. Fifteen seconds, round and round, without a sound. */
+/** Parley's own short film (design/sim-film): the phone sneezes its SIM to the top of the shelves, and it comes all the way down again. Round and round, silent until the sound is asked for. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
 private fun SimFilm(modifier: Modifier) {
@@ -213,13 +214,20 @@ private fun SimFilm(modifier: Modifier) {
                 setMediaItem(androidx.media3.common.MediaItem.fromUri("android.resource://${context.packageName}/${app.parley.android.R.raw.sim_film}"))
                 repeatMode = androidx.media3.common.Player.REPEAT_MODE_ONE
                 volume = 0f
+                setAudioAttributes(androidx.media3.common.AudioAttributes.Builder().setUsage(androidx.media3.common.C.USAGE_MEDIA).setContentType(androidx.media3.common.C.AUDIO_CONTENT_TYPE_MOVIE).build(), false)
                 prepare()
             }
         }
+        var loud by remember { mutableStateOf(false) }
+        LaunchedEffect(loud) { player.volume = if (loud) 1f else 0f }
         androidx.compose.runtime.DisposableEffect(Unit) { onDispose { player.release() } }
         // Only while it is looked at.
         androidx.lifecycle.compose.LifecycleStartEffect(player) { player.play(); onStopOrDispose { player.pause() } }
         androidx.media3.ui.compose.PlayerSurface(player, Modifier.fillMaxSize(), surfaceType = androidx.media3.ui.compose.SURFACE_TYPE_TEXTURE_VIEW)
+        Box(
+            Modifier.align(Alignment.BottomEnd).padding(14.dp).size(44.dp).semantics { role = Role.Button; contentDescription = t(if (loud) "calls.control.mute" else "calls.control.unmute") }.press(scaleTo = 0.94f) { loud = !loud }.background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.42f), CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Icon(if (loud) Lucide.volume2 else Lucide.volumeX, androidx.compose.ui.graphics.Color.White, size = 20.dp) }
     }
 }
 
