@@ -65,6 +65,7 @@ export const sk: Translation<typeof en> = {
   "sim.noPermission": "Parley potrebuje prístup k telefónu, aby zistil, aká SIM karta je v tomto telefóne. Povoľte prístup a skúste to znova.",
   "sim.missingTitle": "Vložte SIM kartu späť do tohto telefónu",
   "sim.missingBody": "Tento účet funguje, len kým je SIM karta, na ktorú je viazaný, v tomto telefóne. Vložte túto SIM kartu späť a pokračujte.",
+  "sim.watch": "Medzitým si môžete pozrieť toto.",
   "sim.check": "Skontrolovať znova",
   "session.signedOut": "Ak sa chcete prihlásiť znova, prepojte ho v aplikácii Parley vo svojom telefóne.",
   "invited": "Ste pozvaní. Vytvorte si účet alebo sa prihláste, ak ho máte, a dostanete sa priamo tam.",

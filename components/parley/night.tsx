@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { cn } from "@/lib/cn";
 
 // The look of the first run, from the opening to the end of set-up: the app's own page in one plain colour (data-plain,
 // app/globals.css), light or dark as the theme is, with one question at a time near the top and one button at the foot. The
 // Android app draws the same (ui/auth/Night.kt). What is here: a question whose letters come in one after the other (WaveTitle),
-// the bars that say how far along it is (StepBars), and paper thrown at the end (Confetti).
+// and paper thrown at the end (Confetti).
 
 const calm = () => document.documentElement.dataset.powerSave === "true" || document.documentElement.dataset.reduceMotion === "true" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const smooth = (t: number) => {
@@ -40,19 +39,6 @@ export function WaveTitle({ text, className, delay = 60 }: { text: string; class
         </span>
       ))}
     </h1>
-  );
-}
-
-/** How far along a few questions are: a bar for each, filled as it is reached. */
-export function StepBars({ count, at, label, name, className }: { count: number; at: number; label: string; name: string; className?: string }) {
-  return (
-    <div role="progressbar" aria-label={name} aria-valuemin={1} aria-valuemax={count} aria-valuenow={at + 1} aria-valuetext={label} className={cn("pointer-events-none flex items-center gap-2", className)}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="relative h-1 flex-1 overflow-hidden rounded-full bg-foreground/20">
-          <i className={cn("absolute inset-0 origin-left rounded-full bg-foreground transition-transform duration-[620ms] ease-[cubic-bezier(0.32,0.72,0,1)] rtl:origin-right", i <= at ? "scale-x-100" : "scale-x-0")} />
-        </span>
-      ))}
-    </div>
   );
 }
 

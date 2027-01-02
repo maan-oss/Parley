@@ -65,6 +65,7 @@ export const cs: Translation<typeof en> = {
   "sim.noPermission": "Parley potřebuje přístup k telefonu, aby zjistil, která SIM karta v něm je. Povolte ho a zkuste to znovu.",
   "sim.missingTitle": "Vraťte SIM kartu do tohoto telefonu",
   "sim.missingBody": "Tento účet funguje, jen dokud je SIM karta, ke které je vázán, v tomto telefonu. Vraťte ji tam a pokračujte.",
+  "sim.watch": "Mezitím se můžete podívat na tohle.",
   "sim.check": "Zkontrolovat znovu",
   "session.signedOut": "Pro nové přihlášení ho propojte z aplikace Parley v telefonu.",
   "invited": "Jste pozváni. Vytvořte si účet, nebo se přihlaste, pokud ho máte, a půjdete rovnou tam.",

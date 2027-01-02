@@ -1,7 +1,8 @@
 # Parley's stickers
 
-Parley's own characters, drawn for Parley: four free packs (Mochi the kitten, Capy the capybara, Pip the songbird and
-Chai the clay tea cup, nine stickers each) and Parley Plus's three sets (Ziggy the baby dragon, Bao the red panda and Kiko
+Parley's own characters, drawn for Parley: eight free packs (Mochi the kitten, Capy the capybara, Pip the songbird and
+Chai the clay tea cup, nine stickers each; Biscuit the puppy, Boo the ghost, Waddle the penguin and Avo the avocado,
+twelve each, drawn in Figma's image generator on 2 January 2027) and Parley Plus's three sets (Ziggy the baby dragon, Bao the red panda and Kiko
 the koala, twelve each, the same twelve faces in every set).
 
 Every sticker is sixteen frames drawn as one loop, played at twelve frames a second with nothing laid over them. The loop

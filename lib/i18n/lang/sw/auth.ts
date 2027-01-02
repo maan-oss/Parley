@@ -65,6 +65,7 @@ export const sw: Translation<typeof en> = {
   "sim.noPermission": "Parley inahitaji ufikiaji wa simu ili kuona SIM kadi iliyo kwenye simu hii. Ruhusu, kisha ujaribu tena.",
   "sim.missingTitle": "Rudisha SIM kadi yako kwenye simu hii",
   "sim.missingBody": "Akaunti hii hufanya kazi tu SIM kadi iliyounganishwa nayo ikiwa kwenye simu hii. Rudisha SIM kadi hiyo ili uendelee.",
+  "sim.watch": "Hiki hapa cha kutazama kwa sasa.",
   "sim.check": "Angalia tena",
   "session.signedOut": "Ili kuingia tena, kiunganishe kutoka kwenye programu ya Parley kwenye simu yako.",
   "invited": "Umealikwa. Fungua akaunti, au ingia kama unayo, na utaenda moja kwa moja huko.",

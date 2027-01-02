@@ -14,8 +14,8 @@ import { dataUrlToBlob, uploadBlob } from "./upload";
 import { photoPath } from "@/lib/photo-path";
 import { takeSignupLook } from "@/lib/signup-look";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
-import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
-import { Confetti, StepBars, WaveTitle } from "./night";
+import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, StepDots, usePrefersReducedMotion, useShake } from "./ui";
+import { Confetti, WaveTitle } from "./night";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
@@ -244,8 +244,8 @@ export function Setup({ next }: { next: string | null }) {
               <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
           )}
-          {finished ? null : <StepBars count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("setup.label")} className={cn("min-w-0 flex-1", step > 0 && "ms-[60px]")} />}
-          <div className="ms-4 flex shrink-0 justify-end empty:hidden">
+          {finished ? null : <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("setup.label")} className="absolute inset-x-[60px] top-1/2 -translate-y-1/2" />}
+          <div className="ms-auto flex shrink-0 justify-end empty:hidden">
             {finished ? null : asking ? (
               <Button variant="glass" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
                 {t("setup.alerts.notNow")}

@@ -180,7 +180,7 @@ try {
   await shot(A, "1-a-panel-desktop.png");
   const playingInPanel = await A.locator("[data-section=mochi] [data-sticker-id][data-playing]").count();
   log(playingInPanel > 0, "stickers in view play in the panel", `${playingInPanel} playing`);
-  await A.getByRole("button", { name: "Send sticker: Laughing", exact: true }).click();
+  await A.getByRole("button", { name: "Send sticker: Laughing", exact: true }).first().click();
   await check("the panel closes once a sticker is sent", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
   const bSticker = B.locator('[data-sticker-message=pack] [data-sticker-id="mochi-laughing"]').last();
   await check("Ben gets the sticker", bSticker.waitFor({ timeout: T }));
@@ -202,16 +202,16 @@ try {
   await openStickers(A);
   await check("Recent is the top row and starts with the sticker just sent", A.locator('[data-section=recent] [data-sticker="mochi-laughing"]').first().waitFor({ timeout: 3000 }));
   log((await A.locator("[data-picker-page=stickers] [data-section]").first().getAttribute("data-section")) === "recent", "Recent comes first");
-  await A.getByRole("button", { name: "Send sticker: Party popper", exact: true }).click();
+  await A.getByRole("button", { name: "Send sticker: Party popper", exact: true }).first().click();
   await B.locator('[data-sticker-message=pack] [data-sticker-id="pip-partyPopper"]').waitFor({ timeout: T });
   await openStickers(A);
   const recent = await A.locator("[data-section=recent] [data-sticker]").evaluateAll((els) => els.map((e) => e.getAttribute("data-sticker")));
   log(recent[0] === "pip-partyPopper" && recent[1] === "mochi-laughing", "the newest sent goes to the front of Recent", recent.join(","));
   await A.getByLabel("Search stickers").fill("cheers");
-  await check("search finds a sticker by name", A.getByRole("button", { name: "Send sticker: Cheers", exact: true }).waitFor({ timeout: 3000 }));
+  await check("search finds a sticker by name", A.getByRole("button", { name: "Send sticker: Cheers", exact: true }).first().waitFor({ timeout: 3000 }));
   await A.keyboard.press("Escape");
   log((await A.getByLabel("Search stickers").inputValue()) === "", "Escape clears the search first");
-  log((await A.locator("[data-picker-page=stickers] [data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).slice(-7).join(",") === "mochi,capy,pip,chai,plus-ziggy,plus-bao,plus-kiko", "Parley's four packs, then Plus's three sets last");
+  log((await A.locator("[data-picker-page=stickers] [data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).slice(-11).join(",") === "mochi,capy,pip,chai,biscuit,boo,waddle,avo,plus-ziggy,plus-bao,plus-kiko", "Parley's eight packs, then Plus's three sets last");
   await A.getByRole("toolbar", { name: "Sticker packs" }).getByRole("button", { name: "Capy", exact: true }).click();
   await A.waitForTimeout(900);
   const gap = await A.evaluate(() => {

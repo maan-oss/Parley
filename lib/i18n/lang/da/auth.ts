@@ -65,6 +65,7 @@ export const da: Translation<typeof en> = {
   "sim.noPermission": "Parley skal have adgang til telefonen for at se, hvilket SIM-kort der sidder i den. Tillad det, og prøv igen.",
   "sim.missingTitle": "Sæt dit SIM-kort tilbage i denne telefon",
   "sim.missingBody": "Denne konto virker kun, mens det SIM-kort, den er knyttet til, sidder i denne telefon. Sæt det SIM-kort tilbage for at fortsætte.",
+  "sim.watch": "Her er noget at se på imens.",
   "sim.check": "Tjek igen",
   "session.signedOut": "Hvis du vil logge ind igen, skal du forbinde den fra Parley-appen på din telefon.",
   "invited": "Du er inviteret. Opret en konto, eller log ind, hvis du har en, så kommer du direkte derhen.",

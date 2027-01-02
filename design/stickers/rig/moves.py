@@ -548,6 +548,35 @@ def fx_clap(fx, pose, p, a, spec):
             segs.append(((x + ux * r0, y + uy * r0), (x + ux * r1, y + uy * r1)))
     stroke_lines(fx, segs, colour=a.get("colour", (1.0, 0.76, 0.16)), width=12, border=8, alpha=1 - smoothstep(0.55, 1.0, k))
 
+def drift(fx, a, p, shape, rising=False):
+    """Things that fall (or rise) through a box all the way round the loop: rain, snow, embers."""
+    x0, y0, x1, y1 = a["box"]; n = a.get("n", 9); rnd = random.Random(a.get("seed", 21)); life = a.get("life", 0.5)
+    items = [(i / n + rnd.uniform(0, 0.04), x0 + (x1 - x0) * ((i * 0.618 + rnd.uniform(0, 0.08)) % 1.0), rnd.uniform(0.8, 1.2)) for i in range(n)]
+    for b, x, sz in items:
+        def draw(k, bb, age, x=x, sz=sz):
+            y = y1 + (y0 - y1) * age if rising else y0 + (y1 - y0) * age
+            shape(x + a.get("wave", 0) * math.sin(age * TAU), y, sz, age, smoothstep(0, 0.12, age) * (1 - smoothstep(0.85, 1, age)))
+        particles([b], life, p, draw)
+
+def fx_rain(fx, pose, p, a, spec):
+    drift(fx, a, p, lambda x, y, s, age, al: tear(fx, x, y, a.get("size", 20) * s, 0.0, alpha=al))
+
+def fx_snow(fx, pose, p, a, spec):
+    drift(fx, {"wave": 22, "life": 0.9, **a}, p, lambda x, y, s, age, al: fx.sticker(path_circle(x, y, 13 * s * FXS), (0.86, 0.94, 1.0), line=4, border=6, alpha=al))
+
+def fx_embers(fx, pose, p, a, spec):
+    drift(fx, {"wave": 16, "life": 0.6, **a}, p, lambda x, y, s, age, al: fx.sticker(path_circle(x, y, 13 * s * (1 - 0.5 * age) * FXS), (1.0, 0.62 - 0.25 * age, 0.1), line=4, border=6, alpha=al), rising=True)
+
+def fx_popcorn(fx, pose, p, a, spec):
+    """Kernels that jump out of the bucket and drop back."""
+    ox, oy = a["at"]; rnd = random.Random(8); n = a.get("n", 7)
+    for i in range(n):
+        dx, h, r = rnd.uniform(-150, 150), rnd.uniform(110, 210), rnd.uniform(15, 21)
+        def draw(k, b, age, dx=dx, h=h, r=r):
+            x = ox + dx * age; y = oy - h * 4 * age * (1 - age) + 40 * age
+            fx.sticker(lambda c: [(c.new_sub_path(), c.arc(x + r * 0.6 * math.cos(q + age * 5), y + r * 0.6 * math.sin(q + age * 5), r * 0.72, 0, TAU)) for q in (0, 2.1, 4.2)], (1.0, 0.95, 0.72), line=4, border=7, alpha=smoothstep(0, 0.1, age) * (1 - smoothstep(0.86, 1, age)))
+        particles([i / n], 0.45, p, draw)
+
 FX = {k[3:]: v for k, v in globals().items() if k.startswith("fx_") and k not in ("fx_glint", "fx_orbit")}
 
 def play(spec):

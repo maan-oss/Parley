@@ -65,6 +65,7 @@ export const zhTW: Translation<typeof en> = {
   "sim.noPermission": "Parley 需要電話權限，才能查看這支手機中裝的是哪張 SIM 卡。請允許後再試一次。",
   "sim.missingTitle": "請把 SIM 卡裝回這支手機",
   "sim.missingBody": "此帳號只有在所綁定的 SIM 卡裝在這支手機中時才能使用。請裝回該 SIM 卡後繼續。",
+  "sim.watch": "這段時間，先看看這個吧。",
   "sim.check": "重新檢查",
   "session.signedOut": "若要重新登入，請在手機上的 Parley 應用程式中連結此瀏覽器。",
   "invited": "你收到了邀請。建立帳號，或已有帳號就登入，即可直接前往。",

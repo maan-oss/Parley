@@ -65,6 +65,7 @@ export const et: Translation<typeof en> = {
   "sim.noPermission": "Parley vajab juurdepääsu telefonile, et näha, milline SIM-kaart selles telefonis on. Lubage see ja proovige uuesti.",
   "sim.missingTitle": "Pange SIM-kaart tagasi sellesse telefoni",
   "sim.missingBody": "See konto töötab ainult seni, kuni sellega seotud SIM-kaart on selles telefonis. Jätkamiseks pange see SIM-kaart tagasi.",
+  "sim.watch": "Siin on midagi, mida seni vaadata.",
   "sim.check": "Kontrolli uuesti",
   "session.signedOut": "Uuesti sisselogimiseks ühendage see oma telefoni Parley rakendusest.",
   "invited": "Sind on kutsutud. Loo konto või logi sisse, kui sul see on, ja jõuad otse sinna.",

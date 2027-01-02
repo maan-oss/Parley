@@ -240,6 +240,26 @@ export const nl: Translation<typeof en> = {
   "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Watermeloen",
   "sticker.name.popcorn": "Popcorn", // en
+  "sticker.name.sorry": "Sorry", // en
+  "sticker.name.missYou": "Ik mis je",
+  "sticker.name.selfie": "Selfie", // en
+  "sticker.name.dead": "Ik ga dood",
+  "sticker.name.shush": "Sst",
+  "sticker.name.sneaky": "Stiekem",
+  "sticker.name.facepalm": "Hand voor het hoofd",
+  "sticker.name.shrug": "Geen idee",
+  "sticker.name.no": "Nee",
+  "sticker.name.gaming": "Gamen",
+  "sticker.name.music": "Muziek",
+  "sticker.name.workout": "Sporten",
+  "sticker.name.cold": "IJskoud",
+  "sticker.name.shopping": "Winkelen",
+  "sticker.name.cooking": "Koken",
+  "sticker.name.travelling": "Op reis",
+  "sticker.name.congrats": "Gefeliciteerd",
+  "sticker.name.goodLuck": "Succes",
+  "sticker.name.money": "Geld",
+  "sticker.name.relaxing": "Ontspannen",
   "photo.profile": "Profielfoto",
   "photo.group": "Groepsfoto",
   "photo.channel": "Kanaalfoto",

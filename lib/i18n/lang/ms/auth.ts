@@ -65,6 +65,7 @@ export const ms: Translation<typeof en> = {
   "sim.noPermission": "Parley memerlukan akses telefon untuk melihat SIM yang berada dalam telefon ini. Benarkan akses, kemudian cuba lagi.",
   "sim.missingTitle": "Letakkan semula SIM anda dalam telefon ini",
   "sim.missingBody": "Akaun ini hanya berfungsi selagi SIM yang dikaitkan dengannya berada dalam telefon ini. Letakkan semula SIM itu untuk teruskan.",
+  "sim.watch": "Ini sesuatu untuk ditonton sementara itu.",
   "sim.check": "Semak semula",
   "session.signedOut": "Untuk log masuk semula, pautkan pelayar ini daripada aplikasi Parley pada telefon anda.",
   "invited": "Anda dijemput. Buat akaun, atau log masuk jika sudah ada, dan anda akan terus ke sana.",

@@ -65,6 +65,7 @@ export const pt: Translation<typeof en> = {
   "sim.noPermission": "O Parley precisa de acesso ao telefone para ver qual chip está nele. Permita o acesso e tente de novo.",
   "sim.missingTitle": "Coloque seu chip de volta neste telefone",
   "sim.missingBody": "Esta conta só funciona enquanto o chip a que ela está vinculada estiver neste telefone. Coloque esse chip de volta para continuar.",
+  "sim.watch": "Aqui está algo para assistir enquanto isso.",
   "sim.check": "Verificar de novo",
   "session.signedOut": "Para entrar de novo, conecte-o pelo app Parley no seu telefone.",
   "invited": "Você foi convidado. Crie uma conta, ou entre se já tiver uma, e você vai direto para lá.",

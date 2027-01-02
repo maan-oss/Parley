@@ -8,6 +8,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.parley.android.data.Sim
 import app.parley.android.data.SimCheck
@@ -100,12 +103,18 @@ class SimShots {
         runBlocking { SimCheck.look(fresh = true) }
         check(SimCheck.need == SimCheck.Need.Missing && !SimCheck.covered) { "missing, and not covered yet" }
         until("said over the chats") { seen("Put your SIM back in this phone") }
+        check(SimCheck.endsAt - System.currentTimeMillis() in 3 * 24 * 3_600_000L - 60_000L..3 * 24 * 3_600_000L) { "three days to go" }
+        until("a clock that says so, and runs") { compose.onAllNodesWithText("2d 23:59:", substring = true).fetchSemanticsNodes().isNotEmpty() }
         settle()
         shot("903-sim-line")
-        prefs.edit().putLong("since", System.currentTimeMillis() - 4 * 24 * 3_600_000L).apply()
+        // The last seconds of it, with Parley open: it covers itself as the clock runs out, with no look at the SIM between.
+        prefs.edit().putLong("since", System.currentTimeMillis() - 3 * 24 * 3_600_000L + 4_000L).apply()
         runBlocking { SimCheck.look(fresh = true) }
+        check(!SimCheck.covered) { "four seconds left" }
+        until("covered as the clock runs out") { SimCheck.covered }
         check(SimCheck.covered) { "covered after three days" }
         settle()
+        check(seen("Here’s something to watch while you do.")) { "the film's line" }
         shot("904-sim-cover")
         // Another SIM in its place: the password takes it on.
         here = listOf(airtel)
@@ -128,5 +137,24 @@ class SimShots {
         Sims.standIn = { null }
         runBlocking { ParleyApp.instance.repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), pw, "1995-05-05", "AU", "en", null); SimCheck.look(fresh = true) }
         check(SimCheck.need == null && !SimCheck.covered)
+    }
+
+    /** The eight free packs: every sticker's file is on the server, and the panel has a tab and a heading for each. */
+    @Test @Config(sdk = [35], qualifiers = "w393dp-h852dp-xxhdpi")
+    fun stickers() {
+        runBlocking {
+            val repo = ParleyApp.instance.repo
+            repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), pw, "1995-05-05", "AU", "en", null)
+            val free = app.parley.android.ui.thread.Stickers.free
+            check(free.size == 8 && free.sumOf { it.stickers.size } == 84) { "${free.size} packs" }
+            for (st in free.flatMap { it.stickers }) {
+                check(app.parley.android.data.t("media.sticker.name." + st.name) != "media.sticker.name." + st.name) { "${st.name} has a name" }
+                for (f in listOf("/stickers/${st.id}.webp?r=17", "/stickers/still/${st.id}.webp?r=17")) check(repo.engine.media(f).size > 1000) { f }
+            }
+        }
+        compose.setContent { ParleyTheme(false) { androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize()) { app.parley.android.ui.thread.StickerPage(onPick = {}, onCreate = {}, playing = false) } } }
+        settle(6000)
+        shot("905-stickers")
+        for (k in 1..4) { compose.onRoot().performTouchInput { swipeUp(durationMillis = 500) }; settle(3000); shot("905-stickers-$k") }
     }
 }

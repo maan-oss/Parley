@@ -65,6 +65,7 @@ export const rw: Translation<typeof en> = {
   "sim.noPermission": "Parley ikeneye uburenganzira bwo gukoresha telefoni kugira ngo irebe SIM iri muri iyi telefoni. Bwemere hanyuma ugerageze nanone.",
   "sim.missingTitle": "Subiza SIM yawe muri iyi telefoni",
   "sim.missingBody": "Iyi konti ikora gusa mu gihe SIM iyihujwe na yo iri muri iyi telefoni. Subizamo iyo SIM kugira ngo ukomeze.",
+  "sim.watch": "Dore icyo waba ureba hagati aho.",
   "sim.check": "Ongera urebe",
   "session.signedOut": "Kugira ngo wongere kwinjira, uyihuze ukoresheje porogaramu ya Parley iri kuri telefoni yawe.",
   "invited": "Watumiwe. Fungura konti, cyangwa winjire niba uyifite, uhite ujyayo.",

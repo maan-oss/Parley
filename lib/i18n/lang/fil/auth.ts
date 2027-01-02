@@ -65,6 +65,7 @@ export const fil: Translation<typeof en> = {
   "sim.noPermission": "Kailangan ng Parley ng access sa telepono para makita kung aling SIM ang nasa teleponong ito. Payagan ito, saka subukan ulit.",
   "sim.missingTitle": "Ibalik ang SIM mo sa teleponong ito",
   "sim.missingBody": "Gagana lang ang account na ito habang nasa teleponong ito ang SIM na naka-link dito. Ibalik ang SIM na iyon para magpatuloy.",
+  "sim.watch": "May mapapanood ka habang ginagawa mo iyon.",
   "sim.check": "Suriin ulit",
   "session.signedOut": "Para mag-sign in ulit, i-link ito mula sa Parley app sa iyong telepono.",
   "invited": "Inimbitahan ka. Gumawa ng account, o mag-sign in kung mayroon ka na, at diretso ka roon.",

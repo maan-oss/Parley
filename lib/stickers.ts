@@ -1,4 +1,4 @@
-// The built-in stickers: Parley's own characters, drawn for Parley, in four free packs and Parley Plus's (lib/billing-rules
+// The built-in stickers: Parley's own characters, drawn for Parley, in eight free packs and Parley Plus's (lib/billing-rules
 // gates sending those). Each is drawn once and moved through sixteen frames that start and end on its pose (StickerArt in
 // components/parley/sticker-art.tsx), served by Parley itself from public/stickers/:
 //
@@ -41,7 +41,7 @@ export interface PackSticker {
   motion: StickerMotion;
 }
 
-export type StickerPackId = "mochi" | "capy" | "pip" | "chai";
+export type StickerPackId = "mochi" | "capy" | "pip" | "chai" | "biscuit" | "boo" | "waddle" | "avo";
 
 interface StickerPack {
   id: StickerPackId;
@@ -119,6 +119,82 @@ export const STICKER_PACKS: StickerPack[] = [
       s("chai", "wait", "23f3", "breathe", "later hourglass tea"),
       s("chai", "foodTime", "1f37d_fe0f", "bounce", "lunch dinner hungry eat tea"),
       s("chai", "studying", "1f4da", "nod", "books exams tea"),
+    ],
+  },
+  {
+    id: "biscuit",
+    title: "Biscuit",
+    icon: "biscuit-hi",
+    stickers: [
+      s("biscuit", "hi", "1f44b", "sway", "hello wave puppy dog"),
+      s("biscuit", "laughing", "1f602", "bounce", "lol haha funny puppy dog"),
+      s("biscuit", "crying", "1f62d", "shake", "sob tears sad puppy dog"),
+      s("biscuit", "sorry", "1f614", "breathe", "apologise please forgive pleading puppy dog"),
+      s("biscuit", "angry", "1f620", "shake", "mad cross grumpy puppy dog"),
+      s("biscuit", "bigHug", "1f917", "squeeze", "heart love hug puppy dog"),
+      s("biscuit", "sleeping", "1f634", "breathe", "zzz tired night puppy dog"),
+      s("biscuit", "thumbsUp", "1f44d", "nod", "yes ok good great puppy dog"),
+      s("biscuit", "missYou", "1f48c", "sway", "letter love far away puppy dog"),
+      s("biscuit", "foodTime", "1f963", "bounce", "hungry dinner lunch eat puppy dog"),
+      s("biscuit", "selfie", "1f933", "sway", "photo phone camera puppy dog"),
+      s("biscuit", "thankYou", "1f64f", "nod", "thanks please puppy dog"),
+    ],
+  },
+  {
+    id: "boo",
+    title: "Boo",
+    icon: "boo-peeking",
+    stickers: [
+      s("boo", "peeking", "1fae3", "sway", "shy scared hide ghost"),
+      s("boo", "dead", "1f480", "breathe", "lol dying rip ghost"),
+      s("boo", "shush", "1f92b", "sway", "quiet secret ghost"),
+      s("boo", "sneaky", "1f60f", "wiggle", "plan evil smirk ghost"),
+      s("boo", "mindBlown", "1f92f", "shake", "wow omg ghost"),
+      s("boo", "facepalm", "1f926", "nod", "ugh seriously ghost"),
+      s("boo", "shrug", "1f937", "sway", "dunno idk whatever ghost"),
+      s("boo", "no", "1f645", "shake", "nope stop never ghost"),
+      s("boo", "cool", "1f60e", "nod", "sunglasses ghost"),
+      s("boo", "melting", "1fae0", "breathe", "hot tired ghost"),
+      s("boo", "eyeRoll", "1f644", "sway", "whatever bored ghost"),
+      s("boo", "laughing", "1f606", "bounce", "lol haha funny ghost"),
+    ],
+  },
+  {
+    id: "waddle",
+    title: "Waddle",
+    icon: "waddle-music",
+    stickers: [
+      s("waddle", "popcorn", "1f37f", "bounce", "movie drama watching penguin"),
+      s("waddle", "coffee", "2615", "breathe", "morning break penguin"),
+      s("waddle", "gaming", "1f3ae", "shake", "game play controller penguin"),
+      s("waddle", "music", "1f3a7", "sway", "song headphones penguin"),
+      s("waddle", "workout", "1f3cb_fe0f", "bounce", "gym exercise penguin"),
+      s("waddle", "cold", "1f976", "shake", "winter snow brr penguin"),
+      s("waddle", "rainy", "2614", "sway", "umbrella weather penguin"),
+      s("waddle", "shopping", "1f6cd_fe0f", "bounce", "bags sale penguin"),
+      s("waddle", "cooking", "1f373", "nod", "chef kitchen egg penguin"),
+      s("waddle", "travelling", "1f9f3", "bounce", "holiday trip suitcase airport penguin"),
+      s("waddle", "working", "1f4bb", "nod", "laptop busy office penguin"),
+      s("waddle", "dancing", "1f57a", "wiggle", "dance party penguin"),
+    ],
+  },
+  {
+    id: "avo",
+    title: "Avo",
+    icon: "avo-heartEyes",
+    stickers: [
+      s("avo", "congrats", "1f389", "hop", "congratulations well done party avocado"),
+      s("avo", "goodLuck", "1f340", "sway", "clover exam avocado"),
+      s("avo", "birthdayCake", "1f382", "bounce", "happy birthday avocado"),
+      s("avo", "cheers", "1f942", "sway", "toast celebrate avocado"),
+      s("avo", "gift", "1f381", "bounce", "present avocado"),
+      s("avo", "money", "1f911", "bounce", "rich pay cash salary avocado"),
+      s("avo", "fire", "1f525", "shake", "lit hot amazing avocado"),
+      s("avo", "blowingKiss", "1f618", "pulse", "kiss mwah love avocado"),
+      s("avo", "goodMorning", "1f31e", "sway", "sun wake avocado"),
+      s("avo", "goodNight", "1f31b", "breathe", "sleep moon bed avocado"),
+      s("avo", "relaxing", "1f3d6_fe0f", "breathe", "beach holiday weekend chill avocado"),
+      s("avo", "heartEyes", "1f60d", "pulse", "love adore crush avocado"),
     ],
   },
 ];

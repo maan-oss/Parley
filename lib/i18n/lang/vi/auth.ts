@@ -65,6 +65,7 @@ export const vi: Translation<typeof en> = {
   "sim.noPermission": "Parley cần quyền truy cập điện thoại để biết SIM nào đang ở trong máy. Hãy cho phép, rồi thử lại.",
   "sim.missingTitle": "Lắp lại SIM vào điện thoại này",
   "sim.missingBody": "Tài khoản này chỉ hoạt động khi SIM được gắn với nó đang ở trong điện thoại này. Hãy lắp lại SIM đó để tiếp tục.",
+  "sim.watch": "Trong lúc đó, có cái này để xem.",
   "sim.check": "Kiểm tra lại",
   "session.signedOut": "Để đăng nhập lại, hãy liên kết nó từ ứng dụng Parley trên điện thoại của bạn.",
   "invited": "Bạn được mời. Tạo tài khoản, hoặc đăng nhập nếu đã có, và bạn sẽ đến thẳng đó.",

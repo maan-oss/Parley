@@ -65,6 +65,7 @@ export const pl: Translation<typeof en> = {
   "sim.noPermission": "Parley potrzebuje dostępu do telefonu, aby sprawdzić, jaka karta SIM jest w tym telefonie. Zezwól na dostęp i spróbuj ponownie.",
   "sim.missingTitle": "Włóż kartę SIM z powrotem do tego telefonu",
   "sim.missingBody": "To konto działa tylko wtedy, gdy powiązana z nim karta SIM jest w tym telefonie. Włóż tę kartę SIM z powrotem, aby kontynuować.",
+  "sim.watch": "A w międzyczasie coś do obejrzenia.",
   "sim.check": "Sprawdź ponownie",
   "session.signedOut": "Aby zalogować się ponownie, połącz ją w aplikacji Parley na telefonie.",
   "invited": "Masz zaproszenie. Załóż konto lub zaloguj się, jeśli je masz, a trafisz prosto tam.",

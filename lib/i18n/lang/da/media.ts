@@ -240,6 +240,26 @@ export const da: Translation<typeof en> = {
   "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Vandmelon",
   "sticker.name.popcorn": "Popcorn", // en
+  "sticker.name.sorry": "Undskyld",
+  "sticker.name.missYou": "Savner dig",
+  "sticker.name.selfie": "Selfie", // en
+  "sticker.name.dead": "Jeg er død",
+  "sticker.name.shush": "Tys",
+  "sticker.name.sneaky": "Luskepeter",
+  "sticker.name.facepalm": "Hånd for panden",
+  "sticker.name.shrug": "Trækker på skuldrene",
+  "sticker.name.no": "Nej",
+  "sticker.name.gaming": "Gaming", // en
+  "sticker.name.music": "Musik",
+  "sticker.name.workout": "Træning",
+  "sticker.name.cold": "Fryser",
+  "sticker.name.shopping": "Shopping", // en
+  "sticker.name.cooking": "Laver mad",
+  "sticker.name.travelling": "På rejse",
+  "sticker.name.congrats": "Tillykke",
+  "sticker.name.goodLuck": "Held og lykke",
+  "sticker.name.money": "Penge",
+  "sticker.name.relaxing": "Slapper af",
   "photo.profile": "Profilfoto",
   "photo.group": "Gruppefoto",
   "photo.channel": "Kanalfoto",

@@ -22,8 +22,8 @@ import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
-import { StepBars, WaveTitle } from "./night";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, StepDots, useReduceMotion, useShake } from "./ui";
+import { WaveTitle } from "./night";
 import { InsecureBar } from "./insecure-bar";
 import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
@@ -880,7 +880,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               <ChevronLeft size={23} strokeWidth={2} className="-ms-0.5" />
             </button>
             {/* How far along this is. */}
-            <StepBars count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute start-[60px] end-1 top-1/2 -translate-y-1/2" />
+            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute inset-x-[60px] top-1/2 -translate-y-1/2" />
           </>
         ) : null
       }

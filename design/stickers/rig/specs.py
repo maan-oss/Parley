@@ -366,3 +366,74 @@ def chai_study(steam_pts, book_pivot, book_region, neck, glints, foot=F):
 SPECS["chai-wait"] = chai_wait([(450, 290), (580, 290)], ((762, 690), (762, 550, 72, 112)), ((330, 700), (294, 585, 50, 85)))
 SPECS["chai-foodTime"] = chai_food([(450, 290), (580, 290)], [(470, 735), (575, 735)], ((243, 640), (185, 480, 60, 115)), ((768, 640), (835, 450, 62, 115)), (512, 570, 52, 46))
 SPECS["chai-studying"] = chai_study([(450, 285), (580, 285)], (538, 880), (538, 730, 220, 110), (512, 700), [(455, 465, 22), (700, 465, 22)])
+
+
+# ================= The second four: Biscuit, Boo, Waddle and Avo =================
+def sp(*pts, **k): return ("sparkles", dict(points=list(pts), cycles=k.pop("cycles", 2), **k))
+def limb(pivot, region, deg=12, **k): return ("limb", dict(pivot=pivot, region=region, deg=deg, r0=k.pop("r0", 22), r1=k.pop("r1", 115), **k))
+def prop(pivot, region, deg=5, **k): return ("prop", dict(pivot=pivot, region=region, deg=deg, r0=k.pop("r0", 10), r1=k.pop("r1", 70), **k))
+def head(neck=(512, 600), deg=3, **k): return ("head", dict(neck=neck, deg=deg, **k))
+def spec(body, parts=(), fx=(), back=(), foot=F, **k): return dict(foot=foot, body=list(body), parts=list(parts), fx=list(fx), back=list(back), **k)
+def b(kind, **k): return (kind, k)
+
+# ---------- Biscuit ----------
+SPECS["biscuit-hi"] = waving((372, 660), (283, 530, 88, 110), (505, 400, 260), (512, 600), [(150, 400, 32), (130, 620, 22), (230, 300, 20)], rot=0.4)
+SPECS["biscuit-laughing"] = laughing([(403, 408), (632, 414)], (506, 510, 100, 88), (512, 590), (505, 400, 260))
+SPECS["biscuit-crying"] = crying([(403, 402), (617, 402)], (508, 500, 110, 88), (512, 600), length=230)
+SPECS["biscuit-sorry"] = pleading([(397, 458), (606, 458)], (505, 420, 270), (512, 610))
+SPECS["biscuit-angry"] = angry((508, 420, 250), (665, 300), [(210, 330, -1), (800, 330, 1)], (512, 610))
+SPECS["biscuit-bigHug"] = red_heart((515, 655, 180, 160))
+SPECS["biscuit-sleeping"] = sleeping((545, 490), (790, 260), (512, 620))
+SPECS["biscuit-thumbsUp"] = thumbs((385, 680), (283, 560, 85, 105), (262, 470), (512, 610), deg=12)
+SPECS["biscuit-missYou"] = spec([b("sway", deg=2.5), b("breathe", amount=0.025)], [head(deg=-3.5), prop((534, 780), (534, 650, 150, 110), 4, cycles=1)],
+    [("heart_pop", dict(at=(820, 330), beats=1, per=3, size=30, dist=170, spread=0.7, delay=0.15, life=0.75)), sp((860, 250, 22), (160, 330, 20), cycles=1)])
+SPECS["biscuit-foodTime"] = spec([b("bounce", beats=4, amp=12, squash=0.03)], [("mouth", dict(at=(515, 525, 45, 50), amount=0.16, cycles=4)), head(deg=2.5, cycles=2), prop((515, 790), (515, 660, 170, 110), 3, cycles=4)],
+    [("steam", dict(points=[(450, 590), (575, 590)], height=120, wisps=1, speed=1)), sp((270, 640, 26), (770, 620, 24))])
+SPECS["biscuit-selfie"] = spec([b("sway", deg=2.5), b("bounce", beats=2, amp=6, squash=0.02)], [limb((300, 590), (255, 390, 130, 150), 6, cycles=1), head(deg=4, cycles=1)],
+    [("sparkles", dict(points=[(262, 250, 70)], cycles=1, phases=[0.0], colour=(1, 1, 1))), sp((880, 300, 26), (830, 200, 18)), ("heart_pop", dict(at=(700, 260), beats=1, per=2, size=26, dist=140, spread=0.8, delay=0.5, life=0.45))])
+SPECS["biscuit-thankYou"] = thank_you((512, 600), (505, 400, 260))
+
+# ---------- Boo ---------- (a ghost floats: no feet on the ground)
+FL = b("float", amp=16, cycles=1)
+SPECS["boo-peeking"] = spec([FL, b("sway", deg=2.5)], [limb((620, 770), (520, 620, 110, 110), 7, cycles=1, r1=150)], [("blush", dict(cheeks=[(622, 580, 60, 36)], alpha=0.55)), sp((790, 330, 26), (200, 380, 20), cycles=1)])
+SPECS["boo-dead"] = spec([b("breathe", amount=0.02), b("sway", deg=1.5)], [("mouth", dict(at=(470, 575, 55, 45), amount=0.12, cycles=2))], [("orbit", dict(center=(450, 330), rx=230, ry=50, n=4, size=30))])
+SPECS["boo-shush"] = spec([FL, b("lean", deg=3)], [limb((470, 770), (455, 635, 90, 90), 5, cycles=2)], [("lines", dict(head=(450, 560, 190), beats=2, colour=(0.62, 0.66, 0.95))), sp((800, 330, 26), cycles=1)])
+SPECS["boo-sneaky"] = spec([b("breathe", amount=0.03, cycles=2), b("sway", deg=2)], [limb((310, 700), (414, 660, 120, 70), 7, cycles=4, r1=90), limb((650, 720), (540, 670, 120, 70), -7, cycles=4, r1=90)], [sp((650, 430, 34), (200, 300, 18), cycles=1)])
+SPECS["boo-mindBlown"] = spec([b("shake", px=4, freq=10), b("bounce", beats=2, amp=10, squash=0.03)], [("pop", dict(at=(497, 255, 170, 110), beats=2, amount=0.14)), prop((620, 330), (720, 240, 120, 130), 8, beats=2), ("mouth", dict(at=(503, 592, 40, 42), amount=0.15, cycles=4))],
+    [("burst", dict(at=(497, 200), beats=2, per=6, angle=-1.57, spread=1.0, delay=0.05)), ("lines", dict(head=(497, 560, 330), beats=2))])
+SPECS["boo-facepalm"] = spec([b("bow", deg=-5, drop=12, a=0.05, b=0.3, c=0.65, d=0.92), b("breathe", amount=0.02)], [], [("dust", dict(at=(690, 600), dir=1, speed=1)), ("sweat", dict(at=(700, 330), slide=80, size=24))])
+SPECS["boo-shrug"] = spec([FL, b("sway", deg=2)], [limb((330, 650), (215, 575, 95, 80), 15, beats=2), limb((690, 650), (795, 570, 95, 80), -15, beats=2), head(deg=5, cycles=1)], [sp((170, 400, 24), (860, 390, 24), cycles=1)])
+SPECS["boo-no"] = spec([b("shake", px=14, deg=2.5, freq=3), b("breathe", amount=0.015)], [], [("lines", dict(head=(512, 480, 330), beats=3, colour=(1.0, 0.33, 0.36)))])
+SPECS["boo-cool"] = cool((512, 640), (290, 380, 740, 540), (740, 370, 38))
+SPECS["boo-melting"] = spec([b("breathe", amount=-0.07), b("sway", deg=1.2)], [], [("sweat", dict(at=(760, 500), slide=90, size=24)), ("sweat", dict(at=(250, 560), slide=70, size=18, cycles=1)), ("steam", dict(points=[(380, 300), (600, 290)], height=130, wisps=1, speed=1))], foot=(512, 890))
+SPECS["boo-eyeRoll"] = eye_roll((512, 640), (660, 560))
+SPECS["boo-laughing"] = laughing([(400, 400), (620, 430)], (497, 510, 90, 80), (512, 610), (505, 420, 280))
+
+# ---------- Waddle ----------
+SPECS["waddle-popcorn"] = spec([b("bounce", beats=4, amp=8, squash=0.02)], [("mouth", dict(at=(484, 500, 45, 42), amount=0.2, cycles=4)), ("pop", dict(at=(392, 440, 60, 60), beats=2, amount=0.1)), ("pop", dict(at=(587, 440, 60, 60), beats=2, amount=0.1)), limb((300, 690), (350, 610, 110, 90), 5, cycles=2)], [("popcorn", dict(at=(510, 570)))])
+SPECS["waddle-coffee"] = spec([b("breathe", amount=0.03), b("sway", deg=2.5)], [head((512, 560), -2.5, cycles=1)], [("steam", dict(points=[(465, 530), (555, 530)], height=170, wisps=1, speed=1)), ("blush", dict(cheeks=[(360, 505, 60, 36), (655, 505, 60, 36)], alpha=0.5, cycles=1)), ("hearts_rise", dict(box=(700, 130, 880, 420), n=2, size=26))])
+SPECS["waddle-gaming"] = spec([b("sway", deg=3.5, cycles=2), b("bounce", beats=4, amp=6, squash=0.02)], [prop((506, 860), (506, 670, 190, 90), 6, cycles=2, r0=40, r1=160), head((512, 580), -2.5, cycles=2)], [("lines", dict(head=(512, 420, 320), beats=4)), sp((850, 560, 26), (170, 520, 22))])
+SPECS["waddle-music"] = spec([b("sway", deg=5, cycles=2), b("bounce", beats=4, amp=12, squash=0.03)], [head((512, 600), -3.5, cycles=2), ("mouth", dict(at=(493, 528, 42, 38), amount=0.14, cycles=4))], [("notes", dict(at=(800, 300), n=3, rise=220, dx=90)), ("notes", dict(at=(210, 320), n=2, rise=200, dx=-80))])
+SPECS["waddle-workout"] = spec([b("bounce", beats=2, amp=10, squash=0.05), b("shake", px=2.5, freq=12)], [limb((350, 660), (300, 490, 190, 170), 13, beats=2, r1=170)], [("sweat", dict(at=(760, 330), slide=90, size=26)), ("sweat", dict(at=(690, 250), slide=60, size=18)), ("lines", dict(head=(260, 430, 190), beats=2))])
+SPECS["waddle-cold"] = spec([b("shake", px=7, freq=14), b("breathe", amount=0.015)], [("mouth", dict(at=(507, 545, 60, 24), amount=0.2, cycles=8))], [("snow", dict(box=(90, 40, 940, 900), n=9))])
+SPECS["waddle-rainy"] = spec([b("sway", deg=3), b("bounce", beats=2, amp=8, squash=0.02)], [prop((455, 660), (330, 300, 300, 220), 2.5, cycles=1, r0=40, r1=200, feather=80)], [], [("rain", dict(box=(60, 0, 980, 900), n=14, size=22))])
+SPECS["waddle-shopping"] = spec([b("bounce", beats=2, amp=22, squash=0.05)], [prop((250, 590), (233, 745, 120, 130), 9, cycles=2), prop((768, 585), (785, 745, 120, 130), -9, cycles=2), ("mouth", dict(at=(505, 585, 42, 45), amount=0.14, cycles=2))], [sp((140, 480, 30), (900, 470, 28), (840, 330, 20))])
+SPECS["waddle-cooking"] = spec([b("sway", deg=2), b("bounce", beats=2, amp=8, squash=0.02)], [prop((590, 690), (770, 565, 170, 120), -8, beats=2), prop((360, 360), (330, 230, 170, 120), 3, cycles=1, feather=60)], [("steam", dict(points=[(715, 490), (820, 490)], height=180, wisps=1, speed=1)), sp((900, 430, 26), (620, 420, 20))])
+SPECS["waddle-travelling"] = spec([b("bounce", beats=4, amp=16, squash=0.035), b("sway", deg=3, cycles=2)], [prop((330, 560), (270, 740, 150, 150), 4, cycles=2), limb((720, 650), (840, 620, 70, 70), -14, cycles=4), limb((560, 740), (530, 800, 70, 65), 12, cycles=4, r1=80)], [("speed", dict(box=(20, 420, 200, 620), n=3, speed=3)), ("dust", dict(at=(170, 880), dir=-1, speed=3))])
+SPECS["waddle-working"] = spec([b("bounce", beats=8, amp=3, squash=0.01)], [head((512, 660), 2, cycles=2), limb((720, 760), (600, 790, 80, 60), 6, cycles=8, r1=80)], [sp((200, 540, 28), (150, 690, 20)), ("sweat", dict(at=(790, 380), slide=70, size=20))])
+SPECS["waddle-dancing"] = spec([b("sway", deg=7, cycles=2), b("bounce", beats=4, amp=18, squash=0.04)], [limb((330, 650), (240, 570, 95, 95), 15, cycles=2), limb((690, 660), (770, 590, 95, 95), 15, cycles=2), limb((440, 730), (370, 790, 75, 75), 14, cycles=4, r1=80)], [("notes", dict(at=(840, 330), n=3, rise=220, dx=90)), ("notes", dict(at=(190, 360), n=2, rise=200, dx=-70))])
+
+# ---------- Avo ----------
+SPECS["avo-congrats"] = hooray((((310, 590), (245, 500, 80, 95)), ((700, 590), (765, 510, 80, 95))), (512, 620))
+SPECS["avo-goodLuck"] = spec([b("sway", deg=2.5), b("breathe", amount=0.02)], [prop((345, 580), (314, 370, 170, 170), 7, cycles=1, r0=30, r1=140)], [sp((120, 230, 32), (470, 180, 26), (150, 520, 22), (900, 400, 20))])
+SPECS["avo-birthdayCake"] = cake((499, 528), (500, 760), (505, 640, 190, 130), [(422, 433), (600, 433)])
+SPECS["avo-cheers"] = spec([b("sway", deg=2.5), b("bounce", beats=2, amp=8, squash=0.02)], [limb((310, 620), (272, 400, 110, 190), 9, beats=2)], [("bubbles", dict(at=(272, 300), n=6, rise=170)), sp((370, 220, 30), (160, 260, 22))])
+SPECS["avo-gift"] = gift((497, 780), (497, 620, 160, 160), (497, 610))
+SPECS["avo-money"] = spec([b("bounce", beats=2, amp=14, squash=0.035)], [prop((501, 800), (501, 620, 190, 130), 5, cycles=2), ("pop", dict(at=(414, 430, 62, 62), beats=2, amount=0.22)), ("pop", dict(at=(597, 430, 62, 62), beats=2, amount=0.22))], [sp((190, 400, 34), (830, 380, 30), (880, 620, 22), (140, 640, 22))])
+SPECS["avo-fire"] = spec([b("pulse", beats=2, amount=0.03), b("shake", px=2, freq=10)], [prop((480, 330), (480, 170, 130, 130), 7, cycles=3, feather=60), prop((270, 620), (190, 470, 90, 160), 5, cycles=3, phase=0.5), prop((730, 620), (800, 470, 90, 160), -5, cycles=3, phase=0.5)], [("embers", dict(box=(110, 0, 900, 560), n=9))])
+SPECS["avo-blowingKiss"] = spec([b("lean", deg=4), b("bounce", beats=1, amp=8, squash=0.02)], [limb((430, 690), (370, 585, 100, 85), -12, beats=1, sharp=1.5)], [("kiss", dict(at=(470, 490), dir=1, at_phase=0.35, life=0.6)), ("blush", dict(cheeks=[(340, 505, 60, 36), (585, 475, 60, 36)], alpha=0.45, cycles=1))])
+SPECS["avo-goodMorning"] = spec([b("bounce", beats=1, amp=14, squash=0.03, stretch=0.06), b("sway", deg=2)], [limb((300, 590), (240, 440, 90, 120), -9, beats=1), limb((715, 590), (785, 440, 90, 120), 9, beats=1), ("mouth", dict(at=(521, 475, 52, 55), amount=0.18, cycles=1))], [("sun", dict(at=(860, 160), r=66))], [("rays", dict(at=(860, 160), n=10, r0=70, r1=260, alpha=0.35, attached=False))])
+SPECS["avo-goodNight"] = spec([b("breathe", amount=0.03), b("sway", deg=1.6)], [prop((350, 340), (229, 440, 110, 120), 7, cycles=1, r0=20, r1=130, feather=60)], [("moon", dict(at=(880, 170), r=72)), sp((140, 200, 24), (950, 400, 20), (740, 100, 16), colour=(1.0, 0.9, 0.55))])
+SPECS["avo-relaxing"] = spec([b("breathe", amount=0.025), b("sway", deg=1.2)], [limb((270, 660), (235, 490, 120, 120), 5, cycles=1)], [("sun", dict(at=(150, 150), r=60)), sp((880, 250, 24), cycles=1)], [("rays", dict(at=(150, 150), n=10, r0=70, r1=250, alpha=0.35, attached=False))], glint=[dict(box=(325, 325, 660, 470), at=0.45)])
+SPECS["avo-heartEyes"] = in_love([(414, 432), (593, 436)], (505, 420, 250), cheeks=[(360, 490, 55, 34), (650, 500, 55, 34)])
+NEW = [k for k in SPECS if k.split("-")[0] in ("biscuit", "boo", "waddle", "avo")]

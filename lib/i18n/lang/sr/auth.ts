@@ -65,6 +65,7 @@ export const sr: Translation<typeof en> = {
   "sim.noPermission": "Parley treba pristup telefonu da bi video koji je SIM u ovom telefonu. Dozvolite ga i pokušajte ponovo.",
   "sim.missingTitle": "Vratite SIM u ovaj telefon",
   "sim.missingBody": "Ovaj nalog radi samo dok je SIM za koji je vezan u ovom telefonu. Vratite taj SIM da biste nastavili.",
+  "sim.watch": "Evo nečega za gledanje u međuvremenu.",
   "sim.check": "Proverite ponovo",
   "session.signedOut": "Da biste se ponovo prijavili, povežite ga iz aplikacije Parley na telefonu.",
   "invited": "Pozvani ste. Napravite nalog ili se prijavite ako ga imate i otići ćete pravo tamo.",

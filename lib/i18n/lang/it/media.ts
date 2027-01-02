@@ -247,6 +247,26 @@ export const it: Translation<typeof en> = {
   "sticker.name.mango": "Mango", // en
   "sticker.name.watermelon": "Anguria",
   "sticker.name.popcorn": "Popcorn", // en
+  "sticker.name.sorry": "Scusa",
+  "sticker.name.missYou": "Mi manchi",
+  "sticker.name.selfie": "Selfie", // en
+  "sticker.name.dead": "Sono morto",
+  "sticker.name.shush": "Sst",
+  "sticker.name.sneaky": "Furbetto",
+  "sticker.name.facepalm": "Mano in faccia",
+  "sticker.name.shrug": "Boh",
+  "sticker.name.no": "No", // en
+  "sticker.name.gaming": "Videogiochi",
+  "sticker.name.music": "Musica",
+  "sticker.name.workout": "Allenamento",
+  "sticker.name.cold": "Sto gelando",
+  "sticker.name.shopping": "Shopping", // en
+  "sticker.name.cooking": "Ai fornelli",
+  "sticker.name.travelling": "In viaggio",
+  "sticker.name.congrats": "Congratulazioni",
+  "sticker.name.goodLuck": "Buona fortuna",
+  "sticker.name.money": "Soldi",
+  "sticker.name.relaxing": "Relax",
   "photo.profile": "Foto profilo",
   "photo.group": "Foto del gruppo",
   "photo.channel": "Foto del canale",

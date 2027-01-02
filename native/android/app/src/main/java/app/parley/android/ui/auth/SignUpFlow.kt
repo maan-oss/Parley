@@ -334,12 +334,13 @@ private fun CountryList(value: String?, onPick: (String) -> Unit) {
     }
 }
 
-/** The top of every screen here: Back, and a bar for each question, filled as it is reached. */
+/** The top of every screen here: Back, and a circle for each question, the one being answered drawn out. */
 @Composable
 internal fun StepTop(at: Int, count: Int, onBack: (() -> Unit)?) {
     Row(Modifier.fillMaxWidth().padding(top = 12.dp, end = 4.dp).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         if (onBack != null) app.parley.android.ui.components.CircleButton(Lucide.chevronLeft, t("common.back")) { onBack() }
-        if (count > 0) StepBars(at, count)
+        // In the middle of the screen, whether or not Back is beside them.
+        if (count > 0) Box(Modifier.weight(1f).padding(start = if (onBack == null) 60.dp else 0.dp, end = 56.dp), contentAlignment = Alignment.Center) { StepDots(at, count) }
     }
 }
 

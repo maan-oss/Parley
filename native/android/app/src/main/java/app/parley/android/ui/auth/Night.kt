@@ -120,24 +120,6 @@ internal fun WaveTitle(text: String, style: TextStyle, modifier: Modifier = Modi
     )
 }
 
-/** How far along a few questions are: a bar for each, filled as it is reached. */
-@Composable
-internal fun RowScope.StepBars(at: Int, count: Int) {
-    val c = P.colors
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (i in 0 until count) {
-            val full by animateFloatAsState(if (i <= at) 1f else 0f, tween(620, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)), label = "bar")
-            Box(
-                Modifier.weight(1f).height(4.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.2f)).drawBehind {
-                    val w = size.width * full
-                    drawRoundRect(c.foreground, Offset(if (rtl) size.width - w else 0f, 0f), Size(w, size.height), CornerRadius(size.height / 2f))
-                },
-            )
-        }
-    }
-}
-
 /** An answer: very large, in the middle, with no box round it, its name faint until it is typed. It gets smaller as it gets long, so it is always seen whole. */
 @Composable
 internal fun HugeField(

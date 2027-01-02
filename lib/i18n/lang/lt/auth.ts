@@ -65,6 +65,7 @@ export const lt: Translation<typeof en> = {
   "sim.noPermission": "Parley reikia prieigos prie telefono, kad matytų, kuri SIM kortelė yra šiame telefone. Leiskite prieigą ir bandykite dar kartą.",
   "sim.missingTitle": "Įdėkite SIM kortelę atgal į šį telefoną",
   "sim.missingBody": "Ši paskyra veikia tik tol, kol su ja susieta SIM kortelė yra šiame telefone. Norėdami tęsti, įdėkite ją atgal.",
+  "sim.watch": "O kol kas pažiūrėkite štai ką.",
   "sim.check": "Patikrinti dar kartą",
   "session.signedOut": "Norėdami vėl prisijungti, susiekite ją per Parley programėlę savo telefone.",
   "invited": "Esate pakviesti. Susikurkite paskyrą arba prisijunkite, jei ją turite, ir pateksite tiesiai ten.",

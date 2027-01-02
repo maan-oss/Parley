@@ -74,6 +74,9 @@ object SimCheck {
         private set
     var covered by mutableStateOf(false)
         private set
+    /** When the three days are over (the clock in milliseconds), while something is in the way: the chats count down to it. */
+    var endsAt by mutableStateOf(0L)
+        private set
     /** The account's own number, to tell its SIM from the others. */
     var number = ""
         private set
@@ -88,12 +91,16 @@ object SimCheck {
         val p = prefs(context)
         val since = p.getLong("since", 0L)
         need = p.getString("need", null)?.let { n -> Need.entries.firstOrNull { it.name == n } }
-        covered = need != null && since > 0 && System.currentTimeMillis() - since >= GRACE
+        endsAt = if (need != null && since > 0) since + GRACE else 0L
+        covered = endsAt in 1..System.currentTimeMillis()
     }
+
+    /** The countdown has run out while the app is open. */
+    fun timeUp() { if (need != null && endsAt in 1..System.currentTimeMillis()) covered = true }
 
     fun forget(context: Context) {
         prefs(context).edit().clear().apply()
-        need = null; covered = false; number = ""; askedAt = 0L
+        need = null; covered = false; number = ""; askedAt = 0L; endsAt = 0L
         context.getSystemService(JobScheduler::class.java)?.cancel(JOB)
     }
 
@@ -102,7 +109,8 @@ object SimCheck {
         val since = if (now == null) 0L else p.getLong("since", 0L).takeIf { it > 0 } ?: System.currentTimeMillis()
         p.edit().putLong("since", since).putString("need", now?.name).apply()
         need = now
-        covered = now != null && System.currentTimeMillis() - since >= GRACE
+        endsAt = if (now == null) 0L else since + GRACE
+        covered = now != null && System.currentTimeMillis() >= endsAt
     }
 
     /** Looks for the SIM. [fresh]: asks the server what the account is tied to, whenever it was last asked. */
